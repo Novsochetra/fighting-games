@@ -37,25 +37,20 @@ describe('the touch controls of a phone that is a pad', () => {
     expect(Object.fromEntries(pad.held)).toEqual({ left: true });
   });
 
-  it('give the pad SELECT and START, each held as long as the thumb is on it', () => {
+  it('give the pad START, held as long as the thumb is on it', () => {
     const pad = fakePad();
-    const keys = ['select', 'start'].map((key) => {
-      const button = document.createElement('button');
-      button.dataset.padKey = key;
+    const start = document.createElement('button');
+    start.dataset.padKey = 'start';
+    installPadKeys([start], { pad, audio });
 
-      return button;
-    });
-    installPadKeys(keys, { pad, audio });
+    start.dispatchEvent(new PointerEvent('pointerdown', { pointerId: 1 }));
 
-    keys[1].dispatchEvent(new PointerEvent('pointerdown', { pointerId: 1 }));
-    keys[0].dispatchEvent(new PointerEvent('pointerdown', { pointerId: 2 }));
+    expect(pad.held.get('start')).toBe(true);
+    expect(start.classList.contains('on')).toBe(true);
 
-    expect(Object.fromEntries(pad.held)).toEqual({ start: true, select: true });
-    expect(keys[1].classList.contains('on')).toBe(true);
-
-    keys[1].dispatchEvent(new PointerEvent('pointerup', { pointerId: 1 }));
+    start.dispatchEvent(new PointerEvent('pointerup', { pointerId: 1 }));
 
     expect(pad.held.get('start')).toBe(false);
-    expect(keys[1].classList.contains('on')).toBe(false);
+    expect(start.classList.contains('on')).toBe(false);
   });
 });

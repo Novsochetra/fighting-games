@@ -245,10 +245,13 @@ A new game adds `withPhonePads` round the navigator its gamepad reader reads, a 
 `pad` mode, in which no fight runs and the stage, which a handheld skin frames as its screen, says
 how the pad is linked. Every skin and layout of the Skins screen is the pad's, saved in the same
 settings as for play on that phone; the moves press A (JUMP), B (DASH), X (ATTACK), Y (HEAVY) and RB
-(ULT), the stick or d-pad the d-pad, and SELECT and START stand on the stage under its status, for
-every skin (II is hidden there). Menu opens the pad's own menu (`padMenu`):
+(ULT), the stick or d-pad the d-pad, and START stands on the stage under its status, for every skin
+(II is hidden there). Menu opens the pad's own menu (`padMenu`):
 back to the pad, Skin and layout, Settings, join again once the link closed, or play the game on
 the phone. The page takes no pinch, double-tap zoom or selection, as in play (gesture guards).
+A browser goes full screen only on a click or a key on its own computer, never on a gamepad's
+press or a phone pad's: refused, full screen waits for the next click or key there, and the menus'
+Full screen button says "Click to go full screen" (`isWaiting` in the screen package).
 
 ## One app
 

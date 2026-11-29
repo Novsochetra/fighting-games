@@ -3,15 +3,29 @@ import {
   installFullscreen as installPageFullscreen,
 } from '../../../../../packages/screen/src/fullscreen.js';
 
+function labelOf(fullscreen) {
+  if (fullscreen.isActive()) {
+    return 'Exit full screen';
+  }
+
+  return fullscreen.isWaiting() ? 'Click to go full screen' : 'Full screen';
+}
+
 // phones lock to landscape in full screen where the browser allows it, and the menus' full screen
-// buttons ([data-fs]) say which way they go, or hide where there is none
+// buttons ([data-fs]) say which way they go, or hide where there is none. Picked with a gamepad or
+// a phone pad, the browser waits for a click or a key on this computer, and the button says so
 export function createFullscreen({ document, screen, ui }) {
-  const fullscreen = createPageFullscreen({ document, screen, lockLandscape: ui.isTouchOn });
+  const fullscreen = createPageFullscreen({
+    document,
+    screen,
+    lockLandscape: ui.isTouchOn,
+    refused: () => refreshLabels(),
+  });
 
   function refreshLabels() {
     for (const button of document.querySelectorAll('[data-fs]')) {
       button.hidden = !fullscreen.supported;
-      button.textContent = fullscreen.isActive() ? 'Exit full screen' : 'Full screen';
+      button.textContent = labelOf(fullscreen);
     }
   }
 

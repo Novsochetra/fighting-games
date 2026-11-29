@@ -29,8 +29,8 @@ export function createPadTouchActions({ pad, game, audio }) {
   };
 }
 
-// SELECT and START, which a player looks for on any pad and no skin draws: each presses its
-// button (`data-pad-key`) on the game the phone plays, held as long as the thumb is on it
+// START, which a player looks for on any pad and no skin draws: a key presses its button
+// (`data-pad-key`) on the game the phone plays, held as long as the thumb is on it
 export function installPadKeys(buttons, { pad, audio }) {
   for (const button of buttons) {
     const key = button.dataset.padKey;

@@ -60,7 +60,7 @@ body.pad-mode .tb-pause {
   gap: 12px;
 }
 
-/* SELECT and START, the pills in the middle of any pad */
+/* START, the pill in the middle of any pad */
 .pad-key {
   min-width: 86px;
   padding: 8px 14px;
