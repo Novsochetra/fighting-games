@@ -130,7 +130,7 @@ describe('the live service over HTTP', () => {
     });
     const elsewhere = await fetch(`${base}/api/party/make`);
 
-    expect(await health.json()).toEqual({ ok: true, parties: 0 });
+    expect(await health.json()).toEqual({ ok: true, parties: 0, padRooms: 0 });
     expect(preflight.status).toBe(204);
     expect(preflight.headers.get('access-control-allow-methods')).toContain('POST');
     expect(elsewhere.status).toBe(404);

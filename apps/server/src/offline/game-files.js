@@ -5,13 +5,15 @@ import { isHiddenName } from '../public-files.js';
 
 // What a game is shared by, which it never loads itself: the shots the arcade's card and a link
 // preview show, the trailer the arcade plays (megabytes a saved game has no use for), its notes,
-// and the pages it is worked on with (dev/, Naga Eleven's camera lab), which a player never opens.
+// the pages it is worked on with (dev/, Naga Eleven's camera lab), which a player never opens, and
+// its phone pad page (pad/), opened on another device and only ever online.
 const NOT_PLAYED = [
   /^assets\/screenshots\//,
   /^assets\/social\//,
   /^assets\/trailer\//,
   /\.md$/,
   /^dev\//,
+  /^pad\//,
 ];
 
 async function exists(file) {

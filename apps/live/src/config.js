@@ -1,8 +1,12 @@
+import { findLanAddress, withLanOrigins } from './pads/lan-address.js';
+
 export const DEFAULT_PORT = 8766;
 
 const DEFAULT_ORIGINS =
-  'https://morodokangkor.com,https://www.morodokangkor.com,https://khmerarcade.games';
+  'https://morodokangkor.com,https://www.morodokangkor.com,https://khmerarcade.games,https://www.khmerarcade.games';
 const DEFAULT_GAMES = 'morodok-angkor';
+// off Railway, the arcade's dev server (npm run dev) is a page too
+const DEV_ORIGIN = 'http://localhost:8765';
 const VOICE_VARIABLES = ['LIVEKIT_URL', 'LIVEKIT_API_KEY', 'LIVEKIT_API_SECRET'];
 
 function listOf(value, fallback) {
@@ -36,15 +40,24 @@ function readVoice(env) {
   };
 }
 
-// On Railway its edge proxy is the only way in: every interface, and one trusted hop.
-export function readLiveConfig(env) {
+function originsOf(env, onRailway) {
+  const origins = listOf(env.ALLOWED_ORIGINS, DEFAULT_ORIGINS);
+
+  return onRailway || origins.includes(DEV_ORIGIN) ? origins : [...origins, DEV_ORIGIN];
+}
+
+// On Railway its edge proxy is the only way in: every interface, and one trusted hop. On a Mac,
+// `lanAddress` is its Wi-Fi address, which a phone reaches a pad page on localhost by
+export function readLiveConfig(env, { lanAddressOf = findLanAddress } = {}) {
   const onRailway = Boolean(env.RAILWAY_ENVIRONMENT_ID);
+  const lanAddress = onRailway ? null : env.LAN_ADDRESS || lanAddressOf();
 
   return {
     port: readPort(env.PORT),
     host: env.HOST || (onRailway ? '0.0.0.0' : '127.0.0.1'),
     trustProxy: (env.TRUST_PROXY || (onRailway ? '1' : '')) === '1',
-    origins: listOf(env.ALLOWED_ORIGINS, DEFAULT_ORIGINS),
+    lanAddress,
+    origins: withLanOrigins(originsOf(env, onRailway), lanAddress),
     games: listOf(env.LIVE_GAMES, DEFAULT_GAMES),
     voice: readVoice(env),
   };

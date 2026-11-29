@@ -17,7 +17,7 @@ export async function answer({ request, response, live }) {
   if (request.method === 'GET' && pathname === HEALTH_PATH) {
     sendLiveJson(response, {
       status: 200,
-      json: { ok: true, parties: live.partyCount() },
+      json: { ok: true, parties: live.partyCount(), padRooms: live.padRoomCount() },
       headers,
     });
     return;

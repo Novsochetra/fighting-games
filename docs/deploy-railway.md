@@ -223,8 +223,8 @@ project, from the same repo, set in `.railway/railway.ts` (`@arcade/live`): it d
    LIVEKIT_URL=wss://voice.morodokangkor.com
    LIVEKIT_API_KEY=<the key>
    LIVEKIT_API_SECRET=<the secret>
-   ALLOWED_ORIGINS=https://morodokangkor.com,https://www.morodokangkor.com,https://khmerarcade.games
-   LIVE_GAMES=morodok-angkor
+   ALLOWED_ORIGINS=https://morodokangkor.com,https://www.morodokangkor.com,https://khmerarcade.games,https://www.khmerarcade.games
+   LIVE_GAMES=morodok-angkor,steel-and-dust
    ```
 
    The key and secret are the voice server's (`/etc/livekit/keys.yaml` on it: the key before the
@@ -234,7 +234,12 @@ project, from the same repo, set in `.railway/railway.ts` (`@arcade/live`): it d
 2. **Settings → Networking → Generate Domain**, port `8766`. A game is told this address.
 3. Check: `https://<its address>/api/health` answers `{"ok":true,"parties":0}`.
 
-On your Mac: `LIVEKIT_URL=… LIVEKIT_API_KEY=… LIVEKIT_API_SECRET=… npm run live`.
+On your Mac: `LIVEKIT_URL=… LIVEKIT_API_KEY=… LIVEKIT_API_SECRET=… npm run live`. It also lets the
+arcade's dev server (`http://localhost:8765`) in, and finds the Mac's Wi-Fi address (`LAN_ADDRESS`
+sets it by hand), which it prints. A phone pad on the Mac: start both with `HOST=0.0.0.0` (the
+arcade's `npm run dev` too) and `LIVE_GAMES=steel-and-dust`, open the game on `localhost`, and the
+QR code sends a phone on the same Wi-Fi to the Mac's address, never to `localhost`, which on a phone
+is the phone itself. macOS may ask once to let Node take connections.
 
 ## Rolling back
 

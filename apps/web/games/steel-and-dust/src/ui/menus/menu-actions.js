@@ -17,6 +17,7 @@ const QUIET_ACTIONS = new Set([
   'help',
   'settings',
   'skins',
+  'phone',
   'leaderboard',
   'post',
   'credits',
@@ -87,6 +88,7 @@ function panelActions(menus) {
     help: () => menus.open('help'),
     settings: () => menus.open('settings'),
     skins: () => menus.open('skins'),
+    phone: () => menus.open('phone'),
     continue: () => menus.open('heroes'),
     back: () => menus.back(),
   };

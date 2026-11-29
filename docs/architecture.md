@@ -72,7 +72,8 @@ apps/
       <name>/             code more than one game uses (input: the gamepad, keys, rumble;
                           touch-pad: the touch controls drawn from a skin; screen: the stage fit,
                           folds, notches, gesture guards, full screen; host: the way back to the
-                          arcade, JSON kept in storage), which knows no game;
+                          arcade, JSON kept in storage; phone-pad: a phone as a game's pad), which
+                          knows no game;
                           src/ and test/{unit,integration}, joined into each game
     games/
       <game-id>/          one self-contained app: it loads nothing from outside its folder but the
@@ -82,6 +83,8 @@ apps/
         assets/           sprites, icons, manifest
         styles/           the game page CSS; tokens.css holds the game's own design tokens
         src/              game modules
+        pad/              its phone pad page, when it has one (Steel & Dust): a phone as its pad,
+                          bundled beside itself, never in the game's offline download
         dev/              pages to work on the game with (Naga Eleven's camera lab), each bundled
                           beside itself (bundle-game.js), never in the game's offline download
         test/{unit,integration,regression,support}
@@ -206,6 +209,39 @@ scale, up to the one a player wants, at which a skin's own places keep every con
 it may take, a gap from the others, whole on the layer and clear of what the game keeps out (a
 shell's bezel round its screen). A game's tests check each skin it ships (`skinProblems`,
 `skin-check.js`), and `renderPad(layer, layout, { debug: true })` outlines every control and zone.
+
+### Phone pad
+
+`packages/phone-pad/` makes a phone a game's pad, through the live service (see Live service).
+The game opens a room (`createPhoneHost`, its `open` when the player asks), shows its QR code and
+code (`renderPairView`, in the game's words, painted by its styles) and reads every phone as a
+standard gamepad: `withPhonePads(navigator, pads)` adds them after its real pads, so the game's own
+gamepad reader plays them, with no code of its own for phones. A phone opens the game's pad page
+(`pad/index.html`), which draws a phone skin with the touch pad (`installPhonePage`). A phone skin's
+inputs are buttons of the standard pad by name (`a`, `b`, `x`, `y`, `start`, `up`… in `buttons.js`),
+so the game gives the moves their buttons as it does for a gamepad.
+
+- **Two ways in:** each phone sends what it holds, one bit per button, over the relay at first. It
+  then offers the game a direct WebRTC link with no STUN or TURN server, so only a phone on the
+  same network as the game links directly (a few ms instead of a trip to Singapore and back), and
+  nothing goes to anyone else's server. The phone moves to the link once it opens and back to the
+  relay if it closes; a message counts up, so the game takes only a newer one.
+- **No lost taps:** a direct link drops a late message rather than wait, so the phone sends what it
+  holds again every 100 ms while it is open; a press let go before the game's next read still reads
+  as down once (`createPhonePads`).
+- **Put away:** a phone hidden lets go of everything, so the game never sees a button stuck down,
+  and it asks the screen to stay lit while it is the pad.
+- **Addresses:** the game names its pad page and the live service's address on Railway; a page on
+  plain http is the dev server, whose live service is the Mac's own (`liveUrlFor`, port 8766). Off
+  Railway the live service puts the Mac's Wi-Fi address in a pad link in place of `localhost`
+  (`src/pads/lan-address.js`), which on a phone would be the phone.
+- **No zoom:** the pad page takes no pinch, double-tap zoom, selection or long-press menu, which
+  iPhone Safari gives even with `user-scalable=no` (the screen package's gesture guards, and
+  `touch-action: none` on the page).
+
+A new game adds a phone skin, its `pad/index.html` with a small entry calling `installPhonePage`,
+`withPhonePads` round the navigator its gamepad reader reads, and a panel that shows
+`renderPairView`.
 
 ## One app
 
@@ -1941,7 +1977,17 @@ service"), so a push to the arcade never restarts it and a busy night never slow
   only to the addresses in `ALLOWED_ORIGINS`; a POST from any other page is refused. Errors are
   `{ "error": "<word>" }` (`full`, `removed`, `no-party`, `not-member`, `not-maker`, `bad-name`,
   `bad-code`, `bad-game`, `slow-down`…), which each game turns into its own words.
-- **Limits:** 40 calls in 10 s and 6 parties made a minute per address (the server's rate limit).
+- **Phone pads:** a WebSocket at `/api/pad` (`src/pads/`). A game opens it with
+  `role=host&game=<id>&pad=<its pad page's path>` and is told a 6-letter code, the link to its pad
+  page on its own site (the page's origin, which must be in `ALLOWED_ORIGINS`) and that link as a QR
+  code, an SVG image (`qrcode-generator`). A phone joins with `role=phone&game=<id>&code=<code>`,
+  up to 4 a room. The service passes each phone's buttons to the game and the two devices'
+  WebRTC signals both ways, rebuilt from the fields WebRTC needs (off Railway, a link names the
+  Mac's Wi-Fi address in place of `localhost`, `LAN_ADDRESS` or found); it closes a socket with a word
+  (`no-room`, `full`, `slow-down`, `closed`). A room lives as long as the game's socket, a phone
+  that misses a 30 s ping is let go, and a socket may send 300 messages in 10 s.
+- **Limits:** 40 calls in 10 s and 6 parties made a minute per address (the server's rate limit);
+  a pad room opened counts as a party made.
 
 ## Tests
 

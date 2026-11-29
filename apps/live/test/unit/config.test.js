@@ -40,6 +40,30 @@ describe('the live service settings', () => {
     expect(config.voice.roomPrefix).toBe('test-');
   });
 
+  it('let a phone on the Mac’s Wi-Fi open the pad page the dev server shows on localhost', () => {
+    const config = readLiveConfig(voiceEnv, { lanAddressOf: () => '192.168.1.20' });
+
+    expect(config.lanAddress).toBe('192.168.1.20');
+    expect(config.origins).toEqual(
+      expect.arrayContaining(['http://localhost:8765', 'http://192.168.1.20:8765']),
+    );
+  });
+
+  it('take a Wi-Fi address that is set, and none on Railway', () => {
+    const mac = readLiveConfig(
+      { ...voiceEnv, LAN_ADDRESS: '10.0.0.7' },
+      { lanAddressOf: () => null },
+    );
+    const railway = readLiveConfig(
+      { ...voiceEnv, RAILWAY_ENVIRONMENT_ID: 'env' },
+      { lanAddressOf: () => '192.168.1.20' },
+    );
+
+    expect(mac.lanAddress).toBe('10.0.0.7');
+    expect(railway.lanAddress).toBeNull();
+    expect(railway.origins).not.toContain('http://localhost:8765');
+  });
+
   it('name the missing voice settings without showing any value', () => {
     expect(() => readLiveConfig({ LIVEKIT_URL: 'wss://x' })).toThrow(
       'Set LIVEKIT_API_KEY, LIVEKIT_API_SECRET for the voice server',

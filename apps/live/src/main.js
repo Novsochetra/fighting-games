@@ -10,6 +10,9 @@ const server = createLiveServer({ config, roomService });
 server.listen(config.port, config.host, () => {
   console.log(`Live service on port ${server.address().port}, voice at ${config.voice.url}`);
   console.log(`Games: ${config.games.join(', ')}; pages from: ${config.origins.join(', ')}`);
+  if (config.lanAddress) {
+    console.log(`Phones on this Wi-Fi reach it at http://${config.lanAddress}:${config.port}`);
+  }
 });
 
 // Railway sends SIGTERM before it stops an old deploy: finish the requests under way.

@@ -69,18 +69,20 @@ async function removeEmptyFolders(folder) {
   }
 }
 
-// A game's own page, and the pages it is worked on with in its dev/ folder (Naga Eleven's camera
-// lab), each with its own bundles beside it, so the game's bundles and download stay as they are.
+// A game's own page, its phone pad page (pad/, a phone as the game's pad) and the pages it is worked
+// on with in its dev/ folder (Naga Eleven's camera lab), each with its own bundles beside it, so
+// the game's bundles and download stay as they are.
 async function pagesOf(gameRoot) {
   const tools = await readdir(path.join(gameRoot, 'dev'), { withFileTypes: true }).catch(() => []);
   const devPages = tools
     .filter((tool) => tool.isDirectory())
     .map((tool) => path.join('dev', tool.name, 'index.html'));
+  const extraPages = [path.join('pad', 'index.html'), ...devPages];
   const found = await Promise.all(
-    devPages.map((page) => readFile(path.join(gameRoot, page)).then(Boolean, () => false)),
+    extraPages.map((page) => readFile(path.join(gameRoot, page)).then(Boolean, () => false)),
   );
 
-  return ['index.html', ...devPages.filter((_, i) => found[i])];
+  return ['index.html', ...extraPages.filter((_, i) => found[i])];
 }
 
 // A page's scripts are named from its own folder; the build knows them from the game's.

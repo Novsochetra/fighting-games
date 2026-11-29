@@ -4,6 +4,8 @@
   "type": "module",
   "main": "src/main.js",
   "dependencies": {
-    "livekit-server-sdk": "2.20.1"
+    "livekit-server-sdk": "2.20.1",
+    "qrcode-generator": "2.0.4",
+    "ws": "8.23.1"
   }
 }

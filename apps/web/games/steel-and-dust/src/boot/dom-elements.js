@@ -17,6 +17,7 @@ export function findElements(document) {
     leaderboardList: byId('leaderboardList'),
     postPanel: byId('postPanel'),
     credits: byId('m-credits'),
+    phonePair: byId('phonePair'),
     heroStage: byId('heroStage'),
     heroList: byId('heroList'),
   };

@@ -43,7 +43,7 @@ export function navigableItems(document, top) {
     return skinsItems(menu);
   }
 
-  if (top === 'credits') {
+  if (top === 'credits' || top === 'phone') {
     return [menu.querySelector('.xbtn')];
   }
 

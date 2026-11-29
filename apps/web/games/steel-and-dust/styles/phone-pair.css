@@ -1,0 +1,64 @@
+/* Phone as pad (src/ui/phone/phone-panel.js): the QR code and code a phone joins by, and the phones
+   in, drawn by packages/phone-pad/src/pair-view.js */
+.phone-pair {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+}
+
+.phone-pair p {
+  margin: 0;
+}
+
+.phone-pair-scan,
+.phone-pair-status {
+  font-size: var(--font-size-sm);
+}
+
+/* a QR code reads only dark on light, with its quiet margin, whatever the panel around it */
+.phone-pair-qr {
+  width: min(52vmin, 220px);
+  aspect-ratio: 1;
+  border-radius: var(--radius-md);
+  background: var(--color-white);
+  image-rendering: pixelated;
+  box-shadow: var(--shadow-pixel-md);
+}
+
+.phone-pair-code {
+  font-size: var(--font-size-xs);
+  color: var(--color-lilac-muted);
+}
+
+.phone-pair-letters {
+  display: block;
+  margin-top: 4px;
+  font-size: var(--font-size-xl);
+  letter-spacing: var(--tracking-wider);
+  color: var(--color-amber-light);
+}
+
+.phone-pair-link {
+  max-width: 100%;
+  font-size: var(--font-size-2xs);
+  color: var(--color-lilac-muted);
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+
+.phone-pair-phones {
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--font-size-xs);
+}
+
+.phone-pair-phone.is-direct {
+  color: var(--color-mint-light);
+}
+
+.phone-pair-none {
+  color: var(--color-lilac-muted);
+}

@@ -20,7 +20,7 @@ function installPointerTracking(window, { game, audio, ui, layout }) {
   );
 }
 
-export function installInput({ window, elements, game, audio, ui, layout, menus }) {
+export function installInput({ window, elements, game, audio, ui, layout, menus, phones }) {
   installAudioUnlock(window, audio);
   installKeyboard(window, { game, audio, menus, ui });
   installPointerTracking(window, { game, audio, ui, layout });
@@ -34,7 +34,7 @@ export function installInput({ window, elements, game, audio, ui, layout, menus 
   );
   const touchPad = installGameTouchPad({ elements, game, audio, layout });
   installPauseButton(elements.pauseButton, { game, audio });
-  const gamepad = createGamepadReader({ navigator: window.navigator, game, menus, ui });
+  const gamepad = createGamepadReader({ navigator: phones.navigator, game, menus, ui });
 
   return { touchPad, gamepad };
 }

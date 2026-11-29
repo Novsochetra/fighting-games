@@ -12,6 +12,7 @@ import { MenuController } from '../ui/menus/menu-controller.js';
 import { installMenuEvents } from '../ui/menus/menu-events.js';
 import { createNavigator, handleMenuKey } from '../ui/menus/menu-navigation.js';
 import { installPostEvents } from '../ui/post/post-events.js';
+import { createPhonePanel } from '../ui/phone/phone-panel.js';
 import { createPostPanel } from '../ui/post/post-panel.js';
 import { createFullscreen, installFullscreen } from '../ui/screen/fullscreen.js';
 import {
@@ -70,7 +71,7 @@ function installMenuInput({ document, elements, menus, act, ui, panels, audio })
   installCreditsEnd({ root: elements.credits, menus });
 }
 
-export function installUi({ window, elements, game, audio, ui, pad, online }) {
+export function installUi({ window, elements, game, audio, ui, pad, online, phones }) {
   const { document } = window;
   const layout = createScreenFit({ document, window, elements, game, ui });
   ui.onTouchShownChange = () => layout.applyTouchSettings();
@@ -79,6 +80,7 @@ export function installUi({ window, elements, game, audio, ui, pad, online }) {
   const fullscreen = createFullscreen({ document, screen: window.screen, ui });
   const supporters = createSupportersFeed((address) => window.fetch(address));
   const panels = createPanels({ elements, game, audio, layout, ui, window, supporters, online });
+  panels.phone = createPhonePanel({ root: elements.phonePair, phones });
   const share = createShare({ window, document });
   const context = () => ({
     ui,

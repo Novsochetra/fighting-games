@@ -8,6 +8,7 @@ import { installGameTouchPad } from '../../src/input/touch-actions.js';
 import { createUiState } from '../../src/ui/ui-state.js';
 import { createTestOnline } from './online-board.js';
 import { createTestGame } from './test-game.js';
+import { createTestPhones } from './test-phones.js';
 
 // happy-dom swaps the global URL for one that ignores file: bases, so the path is joined by hand
 const PAGE = readFileSync(join(import.meta.dirname, '../../index.html'), 'utf8');
@@ -31,6 +32,7 @@ export function openPage({ records, checkpoint, leaderboard, api, storage } = {}
   const audio = { sfx: vi.fn(), unlock: vi.fn(), syncVolumes: vi.fn() };
   const ui = createUiState(game);
   const elements = findElements(document);
+  const phones = createTestPhones();
   const { menus, act, layout, supporters } = installUi({
     window,
     elements,
@@ -39,6 +41,7 @@ export function openPage({ records, checkpoint, leaderboard, api, storage } = {}
     ui,
     pad: { connected: false },
     online,
+    phones,
   });
   // a fresh target per test, so keys never reach the listeners of an earlier test's page
   const keys = new EventTarget();
@@ -74,6 +77,7 @@ export function openPage({ records, checkpoint, leaderboard, api, storage } = {}
     ui,
     audio,
     online,
+    phones,
     boardApi: tested.api,
     storage: tested.storage,
   };

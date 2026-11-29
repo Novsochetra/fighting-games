@@ -22,7 +22,7 @@ function createCanvas(width, height) {
 }
 
 const elements = findElements(document);
-const { game, audio, ui, online } = createSession({ window });
+const { game, audio, ui, online, phones } = createSession({ window });
 const pad = { connected: false };
 const { layout, fullscreen, menus, act, supporters } = installUi({
   window,
@@ -32,8 +32,18 @@ const { layout, fullscreen, menus, act, supporters } = installUi({
   ui,
   pad,
   online,
+  phones,
 });
-const { touchPad, gamepad } = installInput({ window, elements, game, audio, ui, layout, menus });
+const { touchPad, gamepad } = installInput({
+  window,
+  elements,
+  game,
+  audio,
+  ui,
+  layout,
+  menus,
+  phones,
+});
 layout.onFit = () => touchPad.restStick();
 const titleScene = installTitleScene(window);
 let view = null;
@@ -119,4 +129,5 @@ window.__steelAndDust = {
   act,
   audio: audio.debugState,
   menus: () => menus.state.stack.slice(),
+  gamepad,
 };

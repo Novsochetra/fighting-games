@@ -66,6 +66,7 @@
     <link rel="stylesheet" href="styles/menus.css" />
     <link rel="stylesheet" href="styles/panels.css" />
     <link rel="stylesheet" href="styles/settings.css" />
+    <link rel="stylesheet" href="styles/phone-pair.css" />
     <link rel="stylesheet" href="styles/help.css" />
     <link rel="stylesheet" href="styles/leaderboard.css" />
     <link rel="stylesheet" href="styles/post.css" />
@@ -152,6 +153,7 @@
             <button class="mbtn" data-act="leaderboard">Leaderboard</button>
             <button class="mbtn" data-act="help">How to play</button>
             <button class="mbtn" data-act="settings">Settings</button>
+            <button class="mbtn" data-act="phone">Phone as pad</button>
             <button class="mbtn" data-act="fullscreen" data-fs>Full screen</button>
             <button class="mbtn" data-act="arcade">Back to arcade</button>
           </div>
@@ -165,6 +167,7 @@
             <button class="mbtn primary" data-act="resume">Resume</button>
             <button class="mbtn" data-act="help">How to play</button>
             <button class="mbtn" data-act="settings">Settings</button>
+            <button class="mbtn" data-act="phone">Phone as pad</button>
             <button class="mbtn" data-act="weapon" id="weaponBtn" hidden>Weapon: Fists</button>
             <button class="mbtn" data-act="fullscreen" data-fs>Full screen</button>
             <button class="mbtn" data-act="restart">Restart</button>
@@ -244,6 +247,16 @@
               <div class="hero-carousel" id="heroList"></div>
               <button class="hero-step" data-step="1" aria-label="Next hero"></button>
             </div>
+          </div>
+        </section>
+
+        <section class="menu sub" id="m-phone" aria-label="Phone as pad">
+          <div class="box stone-panel">
+            <header>
+              <h2>Phone as pad</h2>
+              <button class="xbtn stone-btn" data-act="back">Back</button>
+            </header>
+            <div class="scroll phone-pair" id="phonePair"></div>
           </div>
         </section>
 

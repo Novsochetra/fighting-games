@@ -1,6 +1,7 @@
 import { createAudio } from '../audio/index.js';
 import { createBoardApi } from '../online/board-api.js';
 import { createOnlineBoard } from '../online/online-board.js';
+import { createPhones } from '../online/phone-host.js';
 import { createRunTicket } from '../online/run-ticket.js';
 import { createHaptics } from '../platform/haptics.js';
 import { persistencePorts, loadSaved } from '../platform/persistence.js';
@@ -40,6 +41,7 @@ export function createSession({ window }) {
   const ui = createUiState(game);
   ports.haptics = createHaptics({ navigator: window.navigator, ui });
   placeOnTitle(game);
+  const phones = createPhones(window);
 
-  return { game, audio: ports.audio, ui, online };
+  return { game, audio: ports.audio, ui, online, phones };
 }

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"
+    />
+    <title>Steel &amp; Dust · Phone pad</title>
+    <meta name="description" content="Your phone as the pad for Steel &amp; Dust on a computer." />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#0c0910" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/icon-32.png" />
+    <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png" />
+    <link rel="stylesheet" href="../styles/fonts.css" />
+    <link rel="stylesheet" href="../styles/tokens.css" />
+    <link rel="stylesheet" href="../styles/page.css" />
+    <link rel="stylesheet" href="../styles/touch-buttons.css" />
+    <link rel="stylesheet" href="../styles/skin-dusk.css" />
+    <link rel="stylesheet" href="../styles/phone-pad.css" />
+    <script type="module" src="../src/pad/pad-main.js"></script>
+  </head>
+  <body class="phone-pad">
+    <header class="phone-bar">
+      <p class="phone-status" id="padStatus" role="status">Joining the game…</p>
+      <a class="phone-again" id="padAgain" href="" hidden>Join again</a>
+    </header>
+
+    <form class="phone-join" id="padJoin" method="get" hidden>
+      <label for="padCode">Type the code the game shows</label>
+      <input
+        id="padCode"
+        name="code"
+        autocomplete="off"
+        autocapitalize="characters"
+        spellcheck="false"
+        maxlength="7"
+        required
+      />
+      <button type="submit">Join</button>
+    </form>
+
+    <div class="phone-touch" id="padLayer"></div>
+  </body>
+</html>
