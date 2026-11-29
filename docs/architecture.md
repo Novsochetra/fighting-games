@@ -83,8 +83,6 @@ apps/
         assets/           sprites, icons, manifest
         styles/           the game page CSS; tokens.css holds the game's own design tokens
         src/              game modules
-        pad/              its phone pad page, when it has one (Steel & Dust): a phone as its pad,
-                          bundled beside itself, never in the game's offline download
         dev/              pages to work on the game with (Naga Eleven's camera lab), each bundled
                           beside itself (bundle-game.js), never in the game's offline download
         test/{unit,integration,regression,support}
@@ -216,10 +214,10 @@ shell's bezel round its screen). A game's tests check each skin it ships (`skinP
 The game opens a room (`createPhoneHost`, its `open` when the player asks), shows its QR code and
 code (`renderPairView`, in the game's words, painted by its styles) and reads every phone as a
 standard gamepad: `withPhonePads(navigator, pads)` adds them after its real pads, so the game's own
-gamepad reader plays them, with no code of its own for phones. A phone opens the game's pad page
-(`pad/index.html`), which draws a phone skin with the touch pad (`installPhonePage`). A phone skin's
-inputs are buttons of the standard pad by name (`a`, `b`, `x`, `y`, `start`, `up`… in `buttons.js`),
-so the game gives the moves their buttons as it does for a gamepad.
+gamepad reader plays them, with no code of its own for phones. The QR code opens the game itself
+with the room's code (`?code=`), and the game on the phone is the pad (`startPhonePad`): its pad
+mode, below. A phone presses buttons of the standard pad by name (`a`, `b`, `x`, `y`, `start`,
+`up`… in `buttons.js`), so the game gives the moves their buttons as it does for a gamepad.
 
 - **Two ways in:** each phone sends what it holds, one bit per button, over the relay at first. It
   then offers the game a direct WebRTC link with no STUN or TURN server, so only a phone on the
@@ -231,17 +229,26 @@ so the game gives the moves their buttons as it does for a gamepad.
   as down once (`createPhonePads`).
 - **Put away:** a phone hidden lets go of everything, so the game never sees a button stuck down,
   and it asks the screen to stay lit while it is the pad.
-- **Addresses:** the game names its pad page and the live service's address on Railway; a page on
+- **Addresses:** the game names its page and the live service's address on Railway; a page on
   plain http is the dev server, whose live service is the Mac's own (`liveUrlFor`, port 8766). Off
   Railway the live service puts the Mac's Wi-Fi address in a pad link in place of `localhost`
   (`src/pads/lan-address.js`), which on a phone would be the phone.
-- **No zoom:** the pad page takes no pinch, double-tap zoom, selection or long-press menu, which
-  iPhone Safari gives even with `user-scalable=no` (the screen package's gesture guards, and
-  `touch-action: none` on the page).
+- **Home screen:** on Android, Chrome opens a scanned link in the game or the arcade on the home
+  screen, as the link lies in its scope (`launch_handler` in each manifest takes it into one already
+  open). iPhone always opens it in Safari, so on a phone the game's Phone as pad panel asks for the
+  code instead, and the player stays in the game they opened.
 
-A new game adds a phone skin, its `pad/index.html` with a small entry calling `installPhonePage`,
-`withPhonePads` round the navigator its gamepad reader reads, and a panel that shows
-`renderPairView`.
+A new game adds `withPhonePads` round the navigator its gamepad reader reads, a panel that shows
+`renderPairView`, and a pad mode: on `?code=`, its touch controls press a phone pad's buttons.
+
+**Steel & Dust's pad mode** (`src/pad/`): `startPadMode` joins the room and puts the game in the
+`pad` mode, in which no fight runs and the stage, which a handheld skin frames as its screen, says
+how the pad is linked. Every skin and layout of the Skins screen is the pad's, saved in the same
+settings as for play on that phone; the moves press A (JUMP), B (DASH), X (ATTACK), Y (HEAVY) and RB
+(ULT), the stick or d-pad the d-pad, and SELECT and START stand on the stage under its status, for
+every skin (II is hidden there). Menu opens the pad's own menu (`padMenu`):
+back to the pad, Skin and layout, Settings, join again once the link closed, or play the game on
+the phone. The page takes no pinch, double-tap zoom or selection, as in play (gesture guards).
 
 ## One app
 

@@ -37,10 +37,11 @@ export function createTouchActions({ game, audio }) {
   };
 }
 
-// the pad answers on the touch layer, whatever skin the screen fit draws on it
-export function installGameTouchPad({ elements, game, audio, layout }) {
+// the pad answers on the touch layer, whatever skin the screen fit draws on it; a phone that is
+// another game's pad gives it a handler of its own (src/pad/pad-touch.js)
+export function installGameTouchPad({ elements, game, audio, layout, handler }) {
   return installTouchPad(elements.touch, {
-    handler: createTouchActions({ game, audio }),
+    handler: handler ?? createTouchActions({ game, audio }),
     stickMode: () => game.settings.stick,
     stickRest: () => layout.stickRest(layout.padScale()),
   });

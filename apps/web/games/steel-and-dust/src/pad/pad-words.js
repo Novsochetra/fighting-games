@@ -30,3 +30,10 @@ export const PAIR_WORDS = {
   phone: phoneWords,
   closed: (reason) => `${closedWords(reason)}. Open this again to try again`,
 };
+
+export const JOIN_WORDS = {
+  ask: 'Type the code the computer shows',
+  label: 'Room code',
+  join: 'Be the pad',
+  showCode: 'Show a code here instead',
+};

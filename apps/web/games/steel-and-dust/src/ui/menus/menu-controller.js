@@ -9,7 +9,10 @@ const MENUS_FOR_MODE = {
   pause: ['pause'],
   over: ['over'],
   clear: ['clear', 'credits'],
+  padMenu: ['padmenu'],
 };
+
+const BACK_TO_MODE = { pause: 'play', padmenu: 'pad' };
 
 // one base menu per mode; Settings and How to play stack on top of it
 export class MenuController {
@@ -98,8 +101,8 @@ export class MenuController {
       this.state.stack.pop();
       this.show();
       this.audio.sfx('uiBack');
-    } else if (this.state.stack[0] === 'pause') {
-      this.game.mode = 'play';
+    } else if (BACK_TO_MODE[this.state.stack[0]]) {
+      this.game.mode = BACK_TO_MODE[this.state.stack[0]];
       this.audio.sfx('uiBack');
     }
   }

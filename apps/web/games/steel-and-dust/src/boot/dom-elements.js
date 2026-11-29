@@ -18,6 +18,7 @@ export function findElements(document) {
     postPanel: byId('postPanel'),
     credits: byId('m-credits'),
     phonePair: byId('phonePair'),
+    padKeys: [...document.querySelectorAll('[data-pad-key]')],
     heroStage: byId('heroStage'),
     heroList: byId('heroList'),
   };

@@ -94,6 +94,16 @@ function panelActions(menus) {
   };
 }
 
+function padActions({ game, exits }) {
+  return {
+    padMenu: () => (game.mode = 'padMenu'),
+    padResume: () => (game.mode = 'pad'),
+    // the page's address still holds the room's code, so a reload joins the same room
+    padAgain: () => exits.reload(),
+    padLeave: () => exits.leavePad(),
+  };
+}
+
 export function createMenuActions(services) {
   const { game, audio, ui, fullscreen, menus, leaveForArcade } = services;
   const begin = () => {
@@ -121,6 +131,7 @@ export function createMenuActions(services) {
     },
 
     arcade: leaveForArcade,
+    ...padActions(services),
   };
 
   return function act(name) {

@@ -37,6 +37,9 @@ function createSender(relay) {
   return sender;
 }
 
+// a phone opened by a game's QR code finds the room's code in its address
+export const padCodeOf = (location) => new URL(location.href).searchParams.get('code') ?? '';
+
 // a phone joins a game's room by its code and sends the buttons held on it: `onChange` hears its
 // slot, the way its presses go (the relay or a direct link) and, once closed, the word why
 export function startPhonePad({ liveUrl, game, code, WebSocket, RTCPeerConnection, onChange }) {

@@ -78,12 +78,9 @@ describe('Steel & Dust bundled by the build', () => {
     const files = await readdir(gameRoot, { recursive: true });
     const { files: kept } = await offlineListOf(gameRoot);
 
-    // the phone pad page (pad/) runs from bundles of its own, which a phone opens only online
-    const loose = files.filter((file) => file.endsWith('.js') && !/^(pad\/)?build\//.test(file));
-
-    expect(loose).toEqual([]);
+    expect(files.filter((file) => file.endsWith('.js') && !file.startsWith('build'))).toEqual([]);
     expect(kept).toEqual(expect.arrayContaining(scripts));
-    expect(kept.filter((file) => file.startsWith('src/') || file.startsWith('pad/'))).toEqual([]);
+    expect(kept.filter((file) => file.startsWith('src/'))).toEqual([]);
   });
 
   it('keeps every other file its page names', async () => {

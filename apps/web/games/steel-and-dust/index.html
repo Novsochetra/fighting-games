@@ -67,6 +67,7 @@
     <link rel="stylesheet" href="styles/panels.css" />
     <link rel="stylesheet" href="styles/settings.css" />
     <link rel="stylesheet" href="styles/phone-pair.css" />
+    <link rel="stylesheet" href="styles/phone-pad.css" />
     <link rel="stylesheet" href="styles/help.css" />
     <link rel="stylesheet" href="styles/leaderboard.css" />
     <link rel="stylesheet" href="styles/post.css" />
@@ -131,6 +132,15 @@
           tabindex="0"
           aria-label="Steel and Dust game screen"
         ></canvas>
+        <div class="pad-screen" id="padScreen" hidden>
+          <p class="pad-screen-title">Phone pad</p>
+          <p class="pad-screen-status" id="padScreenStatus" role="status"></p>
+          <div class="pad-screen-keys">
+            <button class="pad-key stone-btn" data-pad-key="select" type="button">Select</button>
+            <button class="pad-key stone-btn" data-pad-key="start" type="button">Start</button>
+          </div>
+          <button class="pad-screen-menu stone-btn" id="padMenuBtn" type="button">Menu</button>
+        </div>
       </div>
 
       <div class="touch live" id="touch" aria-hidden="true">
@@ -159,6 +169,18 @@
           </div>
           <p class="mnote" id="titleNote"></p>
           <p class="rotate" id="rotateHint">↻ turn your phone sideways for a bigger view</p>
+        </section>
+
+        <section class="menu" id="m-padmenu" aria-label="Phone pad">
+          <h2 class="mtitle">Phone pad</h2>
+          <p class="mnote pad-menu-status" id="padMenuStatus" role="status"></p>
+          <div class="mlist">
+            <button class="mbtn primary" data-act="padResume">Back to the pad</button>
+            <button class="mbtn" data-act="padAgain" id="padAgain" hidden>Join again</button>
+            <button class="mbtn" data-act="skins">Skin and layout</button>
+            <button class="mbtn" data-act="settings">Settings</button>
+            <button class="mbtn" data-act="padLeave">Play Steel &amp; Dust here</button>
+          </div>
         </section>
 
         <section class="menu" id="m-pause" aria-label="Paused">

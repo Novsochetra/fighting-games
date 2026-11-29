@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
+import { padCodeOf } from '../../src/pad-phone.js';
 import { createPhoneHost, liveUrlFor } from '../../src/phone-host.js';
-import { codeOf } from '../../src/phone-page.js';
 
 const PRODUCTION = 'https://arcadelive-production.up.railway.app';
 
@@ -61,8 +61,8 @@ describe('the live service a page talks to', () => {
 
 describe('the code a pad page joins with', () => {
   it('is in its address, or none', () => {
-    expect(codeOf(new URL('https://a.test/pad/?code=ABCDEF'))).toBe('ABCDEF');
-    expect(codeOf(new URL('https://a.test/pad/'))).toBe('');
+    expect(padCodeOf(new URL('https://a.test/pad/?code=ABCDEF'))).toBe('ABCDEF');
+    expect(padCodeOf(new URL('https://a.test/pad/'))).toBe('');
   });
 });
 

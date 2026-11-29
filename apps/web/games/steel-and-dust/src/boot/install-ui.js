@@ -12,6 +12,7 @@ import { MenuController } from '../ui/menus/menu-controller.js';
 import { installMenuEvents } from '../ui/menus/menu-events.js';
 import { createNavigator, handleMenuKey } from '../ui/menus/menu-navigation.js';
 import { installPostEvents } from '../ui/post/post-events.js';
+import { createPadExits } from '../pad/pad-exits.js';
 import { createPhonePanel } from '../ui/phone/phone-panel.js';
 import { createPostPanel } from '../ui/post/post-panel.js';
 import { createFullscreen, installFullscreen } from '../ui/screen/fullscreen.js';
@@ -57,6 +58,15 @@ function createPanels({ elements, game, audio, layout, ui, window, supporters, o
   return panels;
 }
 
+function createExits(window) {
+  const { location, history, document } = window;
+
+  return {
+    leaveForArcade: createArcadeExit({ location, history, referrer: document.referrer }),
+    ...createPadExits(location),
+  };
+}
+
 // keys, the d-pad and clicks reach the menus here
 function installMenuInput({ document, elements, menus, act, ui, panels, audio }) {
   const navigate = createNavigator({ menus, audio, act });
@@ -80,7 +90,8 @@ export function installUi({ window, elements, game, audio, ui, pad, online, phon
   const fullscreen = createFullscreen({ document, screen: window.screen, ui });
   const supporters = createSupportersFeed((address) => window.fetch(address));
   const panels = createPanels({ elements, game, audio, layout, ui, window, supporters, online });
-  panels.phone = createPhonePanel({ root: elements.phonePair, phones });
+  const exits = createExits(window);
+  panels.phone = createPhonePanel({ root: elements.phonePair, phones, game, exits });
   const share = createShare({ window, document });
   const context = () => ({
     ui,
@@ -93,12 +104,8 @@ export function installUi({ window, elements, game, audio, ui, pad, online, phon
   const menus = new MenuController({ document, game, audio, ui, context, panels });
   panels.skins.select = (item) => menus.select(item);
   online.onChange = () => ['leaderboard', 'post'].forEach((id) => menus.redraw(id));
-  const leaveForArcade = createArcadeExit({
-    location: window.location,
-    history: window.history,
-    referrer: document.referrer,
-  });
-  const actions = { game, audio, ui, fullscreen, menus, leaveForArcade, online, share };
+  const { leaveForArcade } = exits;
+  const actions = { game, audio, ui, fullscreen, menus, leaveForArcade, online, share, exits };
   const act = createMenuActions(actions);
   installMenuInput({ document, elements, menus, act, ui, panels, audio });
   installFullscreen({ window, document, fullscreen, layout });

@@ -4,6 +4,7 @@
   "description": "A side-scrolling pixel-art brawler.",
   "start_url": "../",
   "scope": "../",
+  "launch_handler": { "client_mode": ["navigate-existing", "auto"] },
   "display": "fullscreen",
   "orientation": "landscape",
   "background_color": "#0c0910",

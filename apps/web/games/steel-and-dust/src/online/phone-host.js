@@ -3,4 +3,4 @@ import { GAME_ID } from './board-api.js';
 import { LIVE_SERVICE_URL } from './live-service.js';
 
 export const createPhones = (window) =>
-  createPhoneHost({ window, game: GAME_ID, padPage: 'pad/', productionUrl: LIVE_SERVICE_URL });
+  createPhoneHost({ window, game: GAME_ID, padPage: './', productionUrl: LIVE_SERVICE_URL });

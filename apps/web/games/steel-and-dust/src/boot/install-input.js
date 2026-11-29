@@ -2,6 +2,8 @@ import { installAudioUnlock } from '../audio/index.js';
 import { createGamepadReader } from '../input/gamepad.js';
 import { installKeyboard } from '../input/keyboard.js';
 import { installGameTouchPad, installPauseButton } from '../input/touch-actions.js';
+import { createPadTouchActions, installPadKeys } from '../pad/pad-touch.js';
+import { installPadWatch } from '../pad/pad-watch.js';
 import { pause } from '../sim/stage/flow.js';
 
 function installPointerTracking(window, { game, audio, ui, layout }) {
@@ -20,7 +22,23 @@ function installPointerTracking(window, { game, audio, ui, layout }) {
   );
 }
 
-export function installInput({ window, elements, game, audio, ui, layout, menus, phones }) {
+function installTouchControls({ window, elements, game, audio, layout, padMode }) {
+  if (!padMode) {
+    installPauseButton(elements.pauseButton, { game, audio });
+
+    return installGameTouchPad({ elements, game, audio, layout });
+  }
+
+  installPadKeys(elements.padKeys, { pad: padMode.pad, audio });
+  installPadWatch(window, padMode);
+  const handler = createPadTouchActions({ pad: padMode.pad, game, audio });
+
+  return installGameTouchPad({ elements, game, audio, layout, handler });
+}
+
+export function installInput(context) {
+  const { window, elements, game, audio, ui, layout, menus, phones } = context;
+
   installAudioUnlock(window, audio);
   installKeyboard(window, { game, audio, menus, ui });
   installPointerTracking(window, { game, audio, ui, layout });
@@ -32,8 +50,7 @@ export function installInput({ window, elements, game, audio, ui, layout, menus,
   elements.canvas.addEventListener('pointerdown', () =>
     elements.canvas.focus({ preventScroll: true }),
   );
-  const touchPad = installGameTouchPad({ elements, game, audio, layout });
-  installPauseButton(elements.pauseButton, { game, audio });
+  const touchPad = installTouchControls(context);
   const gamepad = createGamepadReader({ navigator: phones.navigator, game, menus, ui });
 
   return { touchPad, gamepad };

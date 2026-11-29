@@ -130,8 +130,8 @@ A trailer is an `.mp4` (H.264 and AAC) in `assets/trailer/` or at an `https:` ad
 by `game.json`'s `trailer`, with `trailerSmall` a lighter copy for phones; the details sheet plays it
 in place of the game's art, and no offline save keeps it.
 A game hosted on its own site keeps only `game.json` (with an `https:` `url`) and `assets/` here.
-A game may keep `pad/`, its phone pad page (a phone as its pad, `packages/phone-pad/`), which the
-build bundles beside itself and keeps out of the game's offline download.
+A phone joins a game as its pad (`packages/phone-pad/`) by opening the game itself with the room's
+`?code=`: the game's pad mode, its own skins and layout, no fight of its own.
 
 ## Shared packages
 

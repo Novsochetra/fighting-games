@@ -4,6 +4,8 @@ import { createSession } from './boot/create-session.js';
 import { findElements } from './boot/dom-elements.js';
 import { installInput } from './boot/install-input.js';
 import { installUi } from './boot/install-ui.js';
+import { installPadScreen } from './pad/pad-screen.js';
+import { isPadMode, startPadMode } from './pad/pad-mode.js';
 import { TICK_MS } from './config.js';
 import { createView } from './render/create-view.js';
 import { drawChangedFrame } from './render/draw-changed-frame.js';
@@ -23,6 +25,7 @@ function createCanvas(width, height) {
 
 const elements = findElements(document);
 const { game, audio, ui, online, phones } = createSession({ window });
+const padMode = startPadMode({ window, game });
 const pad = { connected: false };
 const { layout, fullscreen, menus, act, supporters } = installUi({
   window,
@@ -43,16 +46,22 @@ const { touchPad, gamepad } = installInput({
   layout,
   menus,
   phones,
+  padMode,
 });
 layout.onFit = () => touchPad.restStick();
+if (padMode) {
+  installPadScreen({ document, padMode, act });
+}
+
 const titleScene = installTitleScene(window);
 let view = null;
 let clock = null;
 
 function syncDom() {
   if (menus.sync()) {
-    elements.touch.classList.toggle('live', game.mode === 'play');
-    if (game.mode === 'play') {
+    const live = game.mode === 'play' || game.mode === 'pad';
+    elements.touch.classList.toggle('live', live);
+    if (live) {
       touchPad.restStick();
     }
   }
@@ -81,16 +90,17 @@ function runTicks(count) {
 }
 
 // the menus' painting is opaque, so the game screen under it is not drawn at all; drawing it there
-// kept the phone's GPU busy for nothing on the title and the hero select
+// kept the phone's GPU busy for nothing on the title and the hero select. A phone that is another
+// game's pad shows no fight at all
 function screenCovered() {
-  return elements.menus.dataset.scene === 'on';
+  return elements.menus.dataset.scene === 'on' || isPadMode(game);
 }
 
 // nothing moves behind the loading screen; the clock still keeps time there, so play does not
 // rush to catch up once the road and the Shade are in
 function frame(now) {
   const due = ticksDue(clock, now, TICK_MS);
-  if (sceneLoaded(view, game)) {
+  if (sceneLoaded(view, game) && !isPadMode(game)) {
     runTicks(due);
   }
 

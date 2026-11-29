@@ -51,6 +51,20 @@ describe('a phone as the pad, on the real page', () => {
     expect(openMenu().id).toBe('m-pause');
   });
 
+  it('asks a phone for the code of a room to join, or shows a code of its own', () => {
+    page.game.device.coarsePointer = true;
+    page.act('phone');
+    const input = document.querySelector('.phone-join-code');
+
+    expect(input).not.toBeNull();
+    expect(page.phones.opened).toBe(0);
+
+    document.querySelector('.phone-join-instead').click();
+
+    expect(page.phones.opened).toBe(1);
+    expect(pairText()).toContain('Opening a room');
+  });
+
   it('plays a phone’s presses through the game’s own gamepad reader', () => {
     const { game, menus, ui, phones } = page;
     const reader = createGamepadReader({ navigator: phones.navigator, game, menus, ui });

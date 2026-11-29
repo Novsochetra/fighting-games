@@ -4,6 +4,7 @@
   "description": "Pick a game and play it in your browser.",
   "start_url": "../",
   "scope": "../",
+  "launch_handler": { "client_mode": ["navigate-existing", "auto"] },
   "display": "standalone",
   "background_color": "#000000",
   "theme_color": "#000000",
