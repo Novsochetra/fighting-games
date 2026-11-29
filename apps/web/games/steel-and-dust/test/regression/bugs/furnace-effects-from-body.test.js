@@ -13,31 +13,32 @@ import { buildTerrain, useTerrain } from '../../support/terrain-game.js';
 // than the furnace it left (now, his chest standing over a hero's head, it dives from it to run
 // level at a hero's waist); and the flame in the furnace's mouth on the firing frame was cut off
 // square where the drawn beam had been trimmed away. And his Slag Pot appeared high above his head,
-// where his hands are a frame earlier, while the throwing frame thrusts his fist forward
+// where his hands are a frame earlier, while the throwing frame thrusts his fist forward. Later the
+// flame still looked cut off: its white-hot core ran right out to its front edge, with no tip of
+// orange and red burning out ahead of it, and it ended in a stub as tall as the core
 const originalRandom = Math.random;
 const GAME = new URL('../../../', import.meta.url);
+const TIP = 4;
 
 function firingFrameFlame() {
   const { file, frameWidth, frameHeight, strips } = ENEMY_SPRITES.furnace;
   const sheet = readPngAlpha(new URL(`assets/sprites/enemies/${file}`, GAME));
   const top = strips.meltdown.row * frameHeight;
   const left = 4 * frameWidth;
-  const isFlame = (x, y) => {
-    const [red, green] = sheet.rgb(left + x, top + y);
-
-    return sheet.alpha(left + x, top + y) > 0 && red > 200 && green > 100;
-  };
   const columns = [];
   for (let x = 0; x < frameWidth; x++) {
-    let rows = 0;
+    const column = { burning: 0, whiteHot: 0 };
     for (let y = 0; y < frameHeight; y++) {
-      rows += isFlame(x, y) ? 1 : 0;
+      const [red, green] = sheet.rgb(left + x, top + y);
+      const redHot = sheet.alpha(left + x, top + y) > 0 && red > 200;
+      column.burning += redHot && green > 100 ? 1 : 0;
+      column.whiteHot += redHot && red > 240 && green > 200 ? 1 : 0;
     }
 
-    columns.push(rows);
+    columns.push(column);
   }
 
-  return columns.slice(0, columns.findLastIndex((rows) => rows > 0) + 1);
+  return columns.slice(0, columns.findLastIndex(({ burning }) => burning > 0) + 1);
 }
 
 describe('the Furnace Knight’s effects', () => {
@@ -100,7 +101,15 @@ describe('the Furnace Knight’s effects', () => {
 
   it('leave the firing frame a flame that ends in a point, not cut off square', () => {
     const flame = firingFrameFlame();
-    expect(flame.at(-1)).toBeLessThanOrEqual(3);
-    expect(flame.at(-2)).toBeLessThanOrEqual(3);
+    expect(flame.at(-1).burning).toBeLessThanOrEqual(3);
+    expect(flame.at(-2).burning).toBeLessThanOrEqual(3);
+  });
+
+  it('burn the firing frame’s flame out to a tip of orange and red ahead of its white-hot core', () => {
+    const tip = firingFrameFlame().slice(-TIP);
+    expect(tip.map(({ whiteHot }) => whiteHot)).toEqual([0, 0, 0, 0]);
+    for (let i = 1; i < TIP; i++) {
+      expect(tip[i].burning).toBeLessThanOrEqual(tip[i - 1].burning);
+    }
   });
 });
