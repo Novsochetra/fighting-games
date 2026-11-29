@@ -56,13 +56,14 @@ const linkOf = (peer, handle, channelNow) => ({
   close: () => peer.close(),
 });
 
-export function offerDirectLink({ RTCPeerConnection, signal, onOpen, onClose }) {
+export function offerDirectLink({ RTCPeerConnection, signal, onMessage, onOpen, onClose }) {
   const { peer, handle } = createPeer({
     RTCPeerConnection,
     signal,
     onDescription: (from, description) => from.setRemoteDescription(description),
   });
   const channel = peer.createDataChannel(CHANNEL, UNRELIABLE);
+  channel.addEventListener('message', (message) => onMessage(message.data));
   watchChannel(peer, channel, { onOpen, onClose });
 
   peer

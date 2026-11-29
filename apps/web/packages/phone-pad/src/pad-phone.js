@@ -1,5 +1,6 @@
 import { withButton } from './buttons.js';
 import { offerDirectLink } from './direct-link.js';
+import { readTime } from './pad-message.js';
 import { openRelay, padSocketUrl } from './relay.js';
 
 // a direct link drops a message now and then rather than be late, so the phone says what it holds
@@ -37,6 +38,14 @@ function createSender(relay) {
   return sender;
 }
 
+// the game times the direct link by a ping, which goes straight back as it came
+function echoPing(sender, text) {
+  const ping = readTime(text, 'ping');
+  if (ping !== null) {
+    sender.link?.send(JSON.stringify({ pong: ping }));
+  }
+}
+
 // a phone opened by a game's QR code finds the room's code in its address
 export const padCodeOf = (location) => new URL(location.href).searchParams.get('code') ?? '';
 
@@ -67,6 +76,7 @@ export function startPhonePad({ liveUrl, game, code, WebSocket, RTCPeerConnectio
     return offerDirectLink({
       RTCPeerConnection,
       signal: (data) => relay.send({ type: 'signal', data }),
+      onMessage: (text) => echoPing(sender, text),
       onOpen: goes('direct'),
       onClose: goes('relay'),
     });

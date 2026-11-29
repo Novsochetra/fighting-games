@@ -11,7 +11,9 @@ export const closedWords = (reason) => CLOSED[reason] ?? 'Lost the game. Check y
 
 const WAY_WORDS = { direct: 'on Wi-Fi, direct', relay: 'over the internet' };
 
-export const phoneWords = (slot, way) => `Phone ${slot} · ${WAY_WORDS[way]}`;
+const lagWords = (lag) => (lag ? ` · ${lag.usual} ms, up to ${lag.worst} ms` : '');
+
+export const phoneWords = (slot, way, lag) => `Phone ${slot} · ${WAY_WORDS[way]}${lagWords(lag)}`;
 
 export function phoneStatusWords(state) {
   if (state.status === 'closed') {

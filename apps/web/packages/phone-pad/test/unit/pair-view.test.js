@@ -8,7 +8,7 @@ const WORDS = {
   qrAlt: 'QR code',
   typeCode: 'Code',
   none: 'No phone',
-  phone: (slot, way) => `Phone ${slot} ${way}`,
+  phone: (slot, way, lag) => `Phone ${slot} ${way}${lag ? ` ${lag.usual} ms` : ''}`,
   closed: (reason) => `Closed: ${reason}`,
 };
 const ROOM = {
@@ -31,6 +31,25 @@ describe('the view that brings phones in', () => {
     expect(root.querySelector('.phone-pair-qr').getAttribute('src')).toBe(ROOM.qr);
     expect(root.querySelector('.phone-pair-letters').textContent).toBe('ABCDEF');
     expect(root.querySelector('.phone-pair-phone.is-direct').textContent).toBe('Phone 1 direct');
+  });
+
+  it('shows each phone’s lag, and keeps the QR code as it is while only the phones change', () => {
+    const root = render({ status: 'open', room: ROOM, phones: [] });
+    const qr = root.querySelector('.phone-pair-qr');
+    const lag = { usual: 4, worst: 9 };
+    renderPairView(
+      root,
+      { status: 'open', room: ROOM, phones: [{ slot: 1, way: 'direct', lag }] },
+      WORDS,
+    );
+
+    expect(root.querySelector('.phone-pair-qr')).toBe(qr);
+    expect(root.querySelector('.phone-pair-phone').textContent).toBe('Phone 1 direct 4 ms');
+
+    const next = { ...ROOM, code: 'GHIJKL' };
+    renderPairView(root, { status: 'open', room: next, phones: [] }, WORDS);
+
+    expect(root.querySelector('.phone-pair-letters').textContent).toBe('GHIJKL');
   });
 
   it('puts what the service sends in as text, never as markup', () => {

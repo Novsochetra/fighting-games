@@ -26,16 +26,14 @@ function driveMenus(state, { game, menus, directions, presses, input }) {
     menus.navigate(...step);
   }
 
-  if (presses[0]) {
+  // START picks too, as a phone pad's START is the key its player finds first; the pause menu opens
+  // on Resume, so START twice still pauses and resumes
+  if (presses[0] || presses[9]) {
     menus.navigate('ok');
   }
 
   if (presses[1] || presses[8]) {
     menus.navigate('back');
-  }
-
-  if (presses[9]) {
-    menus.navigate('start');
   }
 
   releaseDirections(state, input.held);
