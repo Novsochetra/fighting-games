@@ -11,6 +11,7 @@ import { diveToward } from './shot-aim.js';
 import { hitArea } from './shot-hits.js';
 import { leaveTrail } from './shot-trails.js';
 import { SHOT_RULES } from './shot-rules.js';
+import { heroNear } from '../coop/heroes.js';
 
 const DEFAULT_SPEED = 4.6;
 const KNIFE_SPEED = 3.1;
@@ -26,7 +27,7 @@ export function spawnSlashWave(game, fighter, move) {
     damage: move.waveDamage,
     speed: move.waveSpeed,
     hitTargets: new Set(),
-    color: trailColorOf(game, fighter.weapon.id),
+    color: trailColorOf(game, fighter),
   });
 }
 
@@ -36,7 +37,7 @@ export function tossKnife(game, fighter) {
     kind: 'knife',
     x,
     y: fighter.y - 24 * fighter.scale,
-    vy: diveToward(fighter, game.player, { x, speed: KNIFE_SPEED }),
+    vy: diveToward(fighter, heroNear(game, fighter.x), { x, speed: KNIFE_SPEED }),
     direction: fighter.facing,
     side: fighter.side,
     time: 0,

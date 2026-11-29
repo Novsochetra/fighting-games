@@ -12,6 +12,7 @@ import { runPoundingLion } from './pounding-lion.js';
 import { runStampede } from './stampede.js';
 import { runSwarmNova } from './swarm-nova.js';
 import { runThornwood } from './thornwood.js';
+import { heroIdOf } from '../coop/heroes.js';
 
 const RUN_BY_HERO = {
   moss: runThornwood,
@@ -28,16 +29,16 @@ export function startUlt(game, player) {
   player.trail.length = 0;
   Object.assign(player, { vx: 0, vy: 0, invincible: 999, ultFrame: ['ult', 0] });
   spendUlt(game);
-  game.ultFreeze = ultimateOf(game.settings.hero).intro;
+  game.ultFreeze = ultimateOf(heroIdOf(game, player)).intro;
   game.io.sfx('ult');
   buzz(game, 'ultimate');
   shake(game, 2, 12);
-  const color = themeOf(game).ult.edge;
+  const color = themeOf(game, player).ult.edge;
   addSparks(game, { x: player.x, y: player.y - 24, count: 16, color, speed: 3.4 });
 }
 
 // each hero runs its own ultimate; the world stands still while its cut-in plays
 export function updateUlt(game, player) {
   const time = ++player.stateTime;
-  RUN_BY_HERO[heroById(game.settings.hero).id](game, player, time);
+  RUN_BY_HERO[heroById(heroIdOf(game, player)).id](game, player, time);
 }

@@ -7,6 +7,7 @@ import { showBanner } from '../fx/effects.js';
 import { refreshPose } from '../pose/refresh-pose.js';
 import { isFinalBoss, isMissionBoss } from './mission.js';
 import { groundAt, waterBetween } from './terrain.js';
+import { heroNear } from '../coop/heroes.js';
 
 // a raider walks in from this far outside the screen to this far inside it (arena-bounds.js)
 const ENTRY_OUTSIDE = 18;
@@ -29,7 +30,7 @@ function growBossHp(game, boss) {
 export function spawnRaiderAt(game, kind, { x, y }) {
   const raider = createFighter('enemy', kind, x, y);
 
-  raider.facing = game.player.x >= x ? 1 : -1;
+  raider.facing = heroNear(game, x).x >= x ? 1 : -1;
   refreshPose(raider);
   game.fighters.push(raider);
 

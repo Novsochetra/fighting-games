@@ -20,7 +20,7 @@ function releaseDirections(state, held) {
   }
 }
 
-function driveMenus(state, { game, menus, directions, presses }) {
+function driveMenus(state, { game, menus, directions, presses, input }) {
   const step = menuStep(state, directions, game.tickCount);
   if (step) {
     menus.navigate(...step);
@@ -38,12 +38,12 @@ function driveMenus(state, { game, menus, directions, presses }) {
     menus.navigate('start');
   }
 
-  releaseDirections(state, game.input.held);
+  releaseDirections(state, input.held);
 }
 
 // up is a jump on the keyboard, so on the pad only the A button jumps
-function driveFighter(state, { game, pad, directions, presses }) {
-  const { held, pressed } = game.input;
+function driveFighter(state, { pad, directions, presses, input }) {
+  const { held, pressed } = input;
   for (const [key, down] of Object.entries(directions)) {
     if (down !== state.directions[key]) {
       state.directions[key] = down;
@@ -71,43 +71,67 @@ function driveFighter(state, { game, pad, directions, presses }) {
   }
 }
 
-function lostPad(state, game) {
+function lostPad(state, input) {
   if (state.connected) {
     state.connected = false;
-    releaseDirections(state, game.input.held);
+    releaseDirections(state, input.held);
   }
 }
 
-// standard mapping: stick or d-pad moves, A jump, X light, Y heavy, B dash, RB/RT ultimate, Start pause
-export function createGamepadReader({ navigator, game, menus, ui }) {
+function readPad(state, context) {
+  const { pad, ui, menus } = context;
+  state.connected = true;
+  const directions = readDirections(pad);
+  const presses = newPresses(pad, state.previous, WATCHED_BUTTONS);
+  if (Object.values(presses).some(Boolean) || Object.values(directions).some(Boolean)) {
+    ui.noteInput('pad');
+  }
+
+  const read = { ...context, directions, presses };
+  if (menus.isOpen()) {
+    driveMenus(state, read);
+  } else {
+    driveFighter(state, read);
+  }
+
+  rememberButtons(pad, state, WATCHED_BUTTONS);
+}
+
+// the second player's pad drives the second hero and leaves the first pad free for the player;
+// the START that took the seat is spent on it
+function pollPartner(state, { game, pad, menus, ui, joined }) {
+  const input = game.coop?.input;
+  if (pad && joined) {
+    rememberButtons(pad, state, WATCHED_BUTTONS);
+  } else if (pad && input) {
+    readPad(state, { game, menus, ui, pad, input });
+  } else if (input) {
+    lostPad(state, input);
+  }
+}
+
+// standard mapping: stick or d-pad moves, A jump, X light, Y heavy, B dash, RB/RT ultimate, Start
+// pause. Every pad is read once a tick, as a phone pad hands over its taps once a read
+export function createGamepadReader({ navigator, game, menus, ui, seat }) {
   const state = createPadState();
+  const partnerState = createPadState();
 
   return {
     state,
 
     poll() {
-      const pads = navigator.getGamepads ? navigator.getGamepads() : null;
-      const pad = pads && firstStandardPad(pads);
+      const pads = navigator.getGamepads ? [...navigator.getGamepads()] : [];
+      const joined = seat.watch(pads);
+      const partnerPad = seat.padOf(pads);
+      pollPartner(partnerState, { game, pad: partnerPad, menus, ui, joined });
+
+      const pad = firstStandardPad(pads.filter((one) => one !== partnerPad));
       if (!pad) {
-        lostPad(state, game);
+        lostPad(state, game.input);
         return;
       }
 
-      state.connected = true;
-      const directions = readDirections(pad);
-      const presses = newPresses(pad, state.previous, WATCHED_BUTTONS);
-      if (Object.values(presses).some(Boolean) || Object.values(directions).some(Boolean)) {
-        ui.noteInput('pad');
-      }
-
-      const context = { game, menus, pad, directions, presses };
-      if (menus.isOpen()) {
-        driveMenus(state, context);
-      } else {
-        driveFighter(state, context);
-      }
-
-      rememberButtons(pad, state, WATCHED_BUTTONS);
+      readPad(state, { game, menus, ui, pad, input: game.input });
     },
   };
 }

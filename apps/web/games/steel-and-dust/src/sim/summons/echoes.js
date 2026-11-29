@@ -14,10 +14,10 @@ const ECHO_LIFE = 600;
 
 // a gold echo of the hero left where a blow landed, holding the blow; it strikes the same raider
 // again `echoDelay` ticks later, then waits for the ultimate to wake it
-export function leaveEcho(game, { x, y, facing, sprite, target }) {
+export function leaveEcho(game, { x, y, facing, sprite, target, hero }) {
   game.summons.push({
     kind: 'echo',
-    hero: game.settings.hero,
+    hero,
     x,
     y,
     direction: facing,

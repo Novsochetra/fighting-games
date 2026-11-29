@@ -3,6 +3,7 @@ import { createCreditsPanel, installCreditsEnd } from '../ui/credits/credits-pan
 import { createSupportersFeed } from '../ui/credits/supporters-feed.js';
 import { createHelpPanel } from '../ui/help/help-panel.js';
 import { installCarouselEvents } from '../ui/heroes/carousel-events.js';
+import { createJoinPanel } from '../ui/coop/join-panel.js';
 import { createHeroPanel } from '../ui/heroes/hero-panel.js';
 import { installBoardEvents } from '../ui/leaderboard/board-events.js';
 import { createLeaderboardPanel } from '../ui/leaderboard/leaderboard-panel.js';
@@ -33,7 +34,8 @@ function isIos(navigator) {
   );
 }
 
-function createPanels({ elements, game, audio, layout, ui, window, supporters, online }) {
+function createPanels(context) {
+  const { elements, game, audio, layout, ui, window, supporters, online, seat } = context;
   const panels = {
     ...createSettingsPanels({ elements, game, audio, layout, ui, canVibrate: canVibrate(window) }),
     help: createHelpPanel({
@@ -43,7 +45,8 @@ function createPanels({ elements, game, audio, layout, ui, window, supporters, o
       ui,
       layout,
     }),
-    heroes: createHeroPanel({ list: elements.heroList, game }),
+    heroes: createHeroPanel({ list: elements.heroList, game, seat }),
+    join: createJoinPanel({ seat }),
     leaderboard: createLeaderboardPanel({
       list: elements.leaderboardList,
       game,
@@ -81,7 +84,7 @@ function installMenuInput({ document, elements, menus, act, ui, panels, audio })
   installCreditsEnd({ root: elements.credits, menus });
 }
 
-export function installUi({ window, elements, game, audio, ui, pad, online, phones }) {
+export function installUi({ window, elements, game, audio, ui, pad, online, phones, seat }) {
   const { document } = window;
   const layout = createScreenFit({ document, window, elements, game, ui });
   ui.onTouchShownChange = () => layout.applyTouchSettings();
@@ -89,7 +92,8 @@ export function installUi({ window, elements, game, audio, ui, pad, online, phon
   installScreenFit(window, layout);
   const fullscreen = createFullscreen({ document, screen: window.screen, ui });
   const supporters = createSupportersFeed((address) => window.fetch(address));
-  const panels = createPanels({ elements, game, audio, layout, ui, window, supporters, online });
+  const parts = { elements, game, audio, layout, ui, window, supporters, online, seat };
+  const panels = createPanels(parts);
   const exits = createExits(window);
   panels.phone = createPhonePanel({ root: elements.phonePair, phones, game, exits });
   const share = createShare({ window, document });
@@ -104,9 +108,8 @@ export function installUi({ window, elements, game, audio, ui, pad, online, phon
   const menus = new MenuController({ document, game, audio, ui, context, panels });
   panels.skins.select = (item) => menus.select(item);
   online.onChange = () => ['leaderboard', 'post'].forEach((id) => menus.redraw(id));
-  const { leaveForArcade } = exits;
-  const actions = { game, audio, ui, fullscreen, menus, leaveForArcade, online, share, exits };
-  const act = createMenuActions(actions);
+  const services = { game, audio, ui, fullscreen, menus, online, share, exits, seat };
+  const act = createMenuActions({ ...services, leaveForArcade: exits.leaveForArcade });
   installMenuInput({ document, elements, menus, act, ui, panels, audio });
   installFullscreen({ window, document, fullscreen, layout });
   installGestureGuards({

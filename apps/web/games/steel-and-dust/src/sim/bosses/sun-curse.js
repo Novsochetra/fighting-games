@@ -12,6 +12,7 @@ import { raiseJar, unbrokenJars } from '../hazards/canopic-jars.js';
 import { CURSE_OVER_HEAD, markCurse } from '../hazards/curse-marks.js';
 import { hazardAttacker } from '../hazards/hazard-attacker.js';
 import { addBurst } from '../summons/bursts.js';
+import { heroNear } from '../coop/heroes.js';
 
 const JAR_EDGE = 28;
 const HERO_GAP = 40;
@@ -45,8 +46,9 @@ export function castCurse(game, boss, move) {
     raiseJar(game, boss, x);
   }
 
-  markCurse(game, boss);
-  const { player } = game;
+  const player = heroNear(game, boss.x);
+  boss.ai.cursed = player;
+  markCurse(game, boss, player);
   const color = BOSS_ULT_COLORS[boss.kind].title;
   addFloatText(game, { x: player.x, y: player.y - 64, text: 'Break the jars!', color });
   game.io.sfx('curse', false, { x: boss.x });
@@ -100,7 +102,7 @@ export function releaseCurse(game, boss) {
     return;
   }
 
-  const { player } = game;
+  const player = boss.ai.cursed ?? game.player;
   const orb = {
     x: boss.x + boss.facing * POINTED_ORB.ahead * boss.scale,
     y: boss.y - POINTED_ORB.up * boss.scale,

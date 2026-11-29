@@ -1,0 +1,33 @@
+/* Player 2's way into a run for two (src/ui/coop/): START on a pad, a phone linked as a pad, or the
+   arrow-key half of the keyboard */
+.join-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+}
+
+.join-panel p {
+  margin: 0;
+}
+
+/* the call waits for a press, so it breathes like the title's "press start" */
+.join-call {
+  font-family: var(--font-display);
+  font-size: var(--font-size-md);
+  color: var(--color-gold);
+  animation: join-breathe var(--duration-breathe) var(--easing-standard) infinite;
+}
+
+@keyframes join-breathe {
+  50% {
+    opacity: 0.45;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .join-call {
+    animation: none;
+  }
+}

@@ -16,8 +16,14 @@ function runEntry(game, cleared) {
 }
 
 // a run ends at its last fall or with the last boss: nothing is left to continue, and its score
-// goes on the leaderboard; training tools can fill the ULT bar at will, so their runs stay off it
+// goes on the leaderboard; training tools can fill the ULT bar at will, so their runs stay off it.
+// The board is for one hero, so a run for two stays off it too, and keeps the saved run for one
 export function endRun(game, cleared) {
+  if (game.coop) {
+    game.lastRun = null;
+    return;
+  }
+
   game.checkpoint = null;
   game.io.saveRun(null);
   game.lastRun = null;

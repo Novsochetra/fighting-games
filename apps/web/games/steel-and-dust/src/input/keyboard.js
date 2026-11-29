@@ -1,6 +1,6 @@
 import { releaseAll } from '../sim/input/create-input.js';
 import { pressAction, releaseAction } from '../../../../packages/input/src/actions.js';
-import { actionForKey } from './key-actions.js';
+import { keyTarget } from './key-actions.js';
 
 function hasModifier(event) {
   return event.metaKey || event.ctrlKey || event.altKey;
@@ -17,7 +17,7 @@ function handleTyping(event, menus) {
 
 const isTyping = (event) => !!event.target?.matches?.('input, textarea');
 
-export function handleKeyDown(event, { game, menus, ui }) {
+export function handleKeyDown(event, { game, menus, ui, seat }) {
   ui.noteInput('key');
   if (isTyping(event)) {
     handleTyping(event, menus);
@@ -34,8 +34,8 @@ export function handleKeyDown(event, { game, menus, ui }) {
     return;
   }
 
-  const action = actionForKey(event.code);
-  if (!action) {
+  const target = keyTarget(event.code, { game, seat });
+  if (!target) {
     return;
   }
 
@@ -43,19 +43,24 @@ export function handleKeyDown(event, { game, menus, ui }) {
     event.preventDefault();
   }
 
-  pressAction(game.input, action, event.repeat);
+  pressAction(target.input, target.action, event.repeat);
 }
 
-export function installKeyboard(target, { game, audio, menus, ui }) {
+export function installKeyboard(target, { game, audio, menus, ui, seat }) {
   target.addEventListener('keydown', (event) => {
     audio.unlock();
-    handleKeyDown(event, { game, menus, ui });
+    handleKeyDown(event, { game, menus, ui, seat });
   });
   target.addEventListener('keyup', (event) => {
-    const action = actionForKey(event.code);
-    if (action) {
-      releaseAction(game.input, action);
+    const key = keyTarget(event.code, { game, seat });
+    if (key) {
+      releaseAction(key.input, key.action);
     }
   });
-  target.addEventListener('blur', () => releaseAll(game.input));
+  target.addEventListener('blur', () => {
+    releaseAll(game.input);
+    if (game.coop) {
+      releaseAll(game.coop.input);
+    }
+  });
 }

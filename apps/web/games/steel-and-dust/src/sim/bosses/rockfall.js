@@ -1,6 +1,7 @@
 import { randomBetween } from '../../lib/math.js';
 import { screenEdges } from '../fighters/arena-bounds.js';
 import { dropBoulder } from '../hazards/boulders.js';
+import { heroNear } from '../coop/heroes.js';
 
 // which boulder of the rockfall drops on this tick of the move, or -1
 export function rockfallIndex(move, time) {
@@ -14,6 +15,6 @@ export function rockfallIndex(move, time) {
 // every other boulder falls on the spot the hero stands on, the rest anywhere on the screen
 export function dropRockfall(game, boss, index) {
   const { left, right } = screenEdges(game);
-  const x = index % 2 === 0 ? game.player.x : randomBetween(left + 16, right - 16);
+  const x = index % 2 === 0 ? heroNear(game, boss.x).x : randomBetween(left + 16, right - 16);
   dropBoulder(game, { x, side: boss.side });
 }

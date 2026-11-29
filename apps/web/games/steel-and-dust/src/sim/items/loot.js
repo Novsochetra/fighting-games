@@ -4,6 +4,7 @@ import { collectPiece } from './loot-collect.js';
 import { updateChests } from './loot-chest.js';
 import { updateLootFx } from './loot-fx.js';
 import { fallAndBounce } from './loot-motion.js';
+import { heroesOf } from '../coop/heroes.js';
 
 // a piece's y is its foot, so its box stands on it
 function touches(body, piece) {
@@ -29,11 +30,13 @@ function bounceAbout(game, piece) {
   }
 }
 
-function updatePiece(game, piece, body) {
+// in a run for two the piece goes to whichever hero touches it first, the player before the partner
+function updatePiece(game, piece, takers) {
   piece.time++;
   bounceAbout(game, piece);
-  if (isTaken(body, piece)) {
-    collectPiece(game, piece);
+  const taker = takers.find(({ body }) => isTaken(body, piece));
+  if (taker) {
+    collectPiece(game, piece, taker.hero);
   }
 }
 
@@ -59,9 +62,9 @@ function countDown(game) {
 export function updateLoot(game) {
   updateChests(game);
   // a knocked-out hero has no body to take anything with
-  const body = hurtBox(game.player);
+  const takers = heroesOf(game).map((hero) => ({ hero, body: hurtBox(hero) }));
   for (const piece of game.loot) {
-    updatePiece(game, piece, body);
+    updatePiece(game, piece, takers);
   }
 
   game.loot = game.loot.filter((piece) => !piece.taken && !isExpired(piece));

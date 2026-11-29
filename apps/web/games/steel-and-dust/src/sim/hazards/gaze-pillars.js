@@ -3,6 +3,7 @@ import { bodyPoint } from '../fighters/body-point.js';
 import { shake } from '../fx/camera-fx.js';
 import { addSparks } from '../fx/particles.js';
 import { groundAt } from '../stage/terrain.js';
+import { heroNear } from '../coop/heroes.js';
 
 const PILLAR_DAMAGE = 10;
 // the middle of his front eye as the gaze strip draws it flaring (frames 3-4), in his own units
@@ -17,7 +18,7 @@ export function markPillars(game, boss, move) {
   const { lockAt, spots } = move.gaze;
   const eyes = bodyPoint(boss, GAZE_EYES);
   for (const offset of spots) {
-    const x = game.player.x + offset * boss.facing;
+    const x = heroNear(game, boss.x).x + offset * boss.facing;
     game.projectiles.push({
       kind: 'gazePillar',
       x,

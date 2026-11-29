@@ -1,6 +1,7 @@
 import { ULT_FULL, ULT_MAX } from '../../config.js';
 import { difficultyOf } from '../../data/difficulty.js';
 import { isHeavyMove } from '../../data/moves/heavy-moves.js';
+import { isHero } from '../coop/heroes.js';
 
 const LIGHT_SHARE = 0.8;
 
@@ -32,9 +33,9 @@ export function spendUlt(game) {
 // ultimates, or the summons and shots they leave (those strike through a stand-in attacker);
 // a blow the hero takes charges it too
 export function meterForHit(game, { attacker, target, move }, damage) {
-  if (attacker === game.player) {
+  if (isHero(game, attacker)) {
     return move.ultimate || isHeavyMove(move) ? 0 : damage * LIGHT_SHARE;
   }
 
-  return target === game.player ? damage : 0;
+  return isHero(game, target) ? damage : 0;
 }

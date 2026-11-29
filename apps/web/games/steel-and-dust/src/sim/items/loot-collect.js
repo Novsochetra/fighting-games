@@ -33,8 +33,7 @@ function takeGem(game, piece) {
   buzz(game, 'gem');
 }
 
-function eatApple(game, piece) {
-  const { player } = game;
+function eatApple(game, piece, player) {
   player.hp = Math.min(player.maxHp, player.hp + APPLE_HEAL);
   addFloatText(game, {
     x: piece.x,
@@ -48,10 +47,10 @@ function eatApple(game, piece) {
 
 const TAKE = { coin: takeCoin, gem: takeGem, apple: eatApple };
 
-export function collectPiece(game, piece) {
+export function collectPiece(game, piece, hero) {
   piece.taken = true;
   addToPurse(game, piece.kind);
-  TAKE[piece.kind](game, piece);
+  TAKE[piece.kind](game, piece, hero);
   addSparkle(game, { x: piece.x, y: piece.y - 4 });
   if (piece.kind !== 'apple') {
     game.purseBump = PURSE_BUMP;

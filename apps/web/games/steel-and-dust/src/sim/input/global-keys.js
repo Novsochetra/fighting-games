@@ -45,9 +45,10 @@ function trainingKeys(game, pressed) {
   }
 }
 
+// either player may pause a run for two; the rest stays the keyboard's
 export function handleGlobalKeys(game) {
   const pressed = game.input.pressed;
-  if (pressed.pause) {
+  if (pressed.pause || game.partner?.input.pressed.pause) {
     pause(game);
   }
 

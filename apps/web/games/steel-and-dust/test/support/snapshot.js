@@ -104,6 +104,7 @@ export function snapshotGame(game) {
     hint: game.hint ? game.hint.id : null,
     boss: game.boss ? game.boss.hp : null,
     player: fighterSnapshot(game.player),
+    ...(game.partner && { partner: fighterSnapshot(game.partner), lives: game.lives }),
     enemies: game.fighters.filter((fighter) => fighter.side === 'enemy').map(fighterSnapshot),
     world: worldSnapshot(game),
   };

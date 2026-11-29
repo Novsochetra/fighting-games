@@ -1,5 +1,6 @@
 import { pullHero } from './quicksand-hero.js';
 import { sinkRaider } from './quicksand-raiders.js';
+import { isPlayer } from '../fighters/loadout.js';
 
 export function createQuicksand(patches) {
   return patches.map(({ x, y }) => ({ x, y }));
@@ -17,7 +18,7 @@ export function updateQuicksand(game) {
       continue;
     }
 
-    if (fighter === game.player) {
+    if (isPlayer(fighter)) {
       pullHero(game, fighter);
     } else {
       sinkRaider(game, fighter);

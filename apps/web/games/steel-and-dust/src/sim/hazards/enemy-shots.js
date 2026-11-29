@@ -8,6 +8,7 @@ import { addDust, addSparks } from '../fx/particles.js';
 import { floorBelow } from '../stage/terrain.js';
 import { diveToward } from './shot-aim.js';
 import { hitArea } from './shot-hits.js';
+import { heroNear } from '../coop/heroes.js';
 
 const BOMB_GRAVITY = 0.16;
 const BOMB_LIFT = -3.4;
@@ -22,11 +23,11 @@ const SHOTS = {
 
 // a fire pot is aimed to come down where the hero stands now
 function bombSpeed(game, fighter, startY) {
-  const drop = floorUnder(game.terrain, game.player) - startY;
+  const drop = floorUnder(game.terrain, heroNear(game, fighter.x)) - startY;
   const flight =
     (-BOMB_LIFT + Math.sqrt(BOMB_LIFT * BOMB_LIFT + 2 * BOMB_GRAVITY * drop)) / BOMB_GRAVITY;
 
-  return clamp(Math.abs(game.player.x - fighter.x) / flight, 0.8, 3.2);
+  return clamp(Math.abs(heroNear(game, fighter.x).x - fighter.x) / flight, 0.8, 3.2);
 }
 
 export function fireEnemyShot(game, fighter, kind) {
@@ -38,7 +39,7 @@ export function fireEnemyShot(game, fighter, kind) {
     kind,
     x,
     y,
-    vy: kind === 'bomb' ? BOMB_LIFT : diveToward(fighter, game.player, { x, speed }),
+    vy: kind === 'bomb' ? BOMB_LIFT : diveToward(fighter, heroNear(game, fighter.x), { x, speed }),
     direction: fighter.facing,
     side: fighter.side,
     time: 0,

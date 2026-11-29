@@ -67,6 +67,7 @@
     <link rel="stylesheet" href="styles/panels.css" />
     <link rel="stylesheet" href="styles/settings.css" />
     <link rel="stylesheet" href="styles/phone-pair.css" />
+    <link rel="stylesheet" href="styles/join.css" />
     <link rel="stylesheet" href="styles/phone-pad.css" />
     <link rel="stylesheet" href="styles/help.css" />
     <link rel="stylesheet" href="styles/leaderboard.css" />
@@ -159,6 +160,7 @@
               Continue
             </button>
             <button class="mbtn primary" data-act="play" id="playBtn">Play</button>
+            <button class="mbtn" data-act="twoPlayers">2 Players</button>
             <button class="mbtn" data-act="leaderboard">Leaderboard</button>
             <button class="mbtn" data-act="help">How to play</button>
             <button class="mbtn" data-act="settings">Settings</button>
@@ -267,6 +269,28 @@
               <button class="hero-step" data-step="-1" aria-label="Previous hero"></button>
               <div class="hero-carousel" id="heroList"></div>
               <button class="hero-step" data-step="1" aria-label="Next hero"></button>
+            </div>
+          </div>
+        </section>
+
+        <section class="menu sub" id="m-join" aria-label="Player 2">
+          <div class="box stone-panel">
+            <header>
+              <h2>Player 2</h2>
+              <button class="xbtn stone-btn" data-act="back">Back</button>
+            </header>
+            <div class="scroll join-panel">
+              <p class="join-call">Player 2, press START on your pad</p>
+              <p class="mnote">A phone linked as a pad joins the same way, with its START.</p>
+              <div class="mlist">
+                <button class="mbtn" data-act="phone">Link a phone as pad</button>
+                <button class="mbtn" data-act="shareKeys">Share this keyboard</button>
+              </div>
+              <p class="mnote">
+                Sharing a keyboard, Player 2 moves with the arrows: <kbd>,</kbd> attack,
+                <kbd>.</kbd> heavy, <kbd>/</kbd> ULT, <kbd>Enter</kbd> jump and right
+                <kbd>Shift</kbd> dash (or the number pad: 1, 2, 3, 0 and .).
+              </p>
             </div>
           </div>
         </section>

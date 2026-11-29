@@ -8,6 +8,7 @@ import { createCrates } from './items/crates.js';
 import { refreshPose } from './pose/refresh-pose.js';
 import { attachScarf } from './pose/scarf.js';
 import { groundAt } from './stage/terrain.js';
+import { createPartner, partnerStart } from './coop/partner.js';
 
 const START_X = 70;
 
@@ -22,11 +23,18 @@ function freshPlayer(terrain) {
   return player;
 }
 
+// a run for two sets its partner on the road a step behind the player
+function partnerFor(game, terrain) {
+  return game.coop ? createPartner(game, terrain, partnerStart(START_X)) : null;
+}
+
 function resetWorld(game, player, missionIndex) {
   const mission = missionAt(missionIndex);
+  const partner = partnerFor(game, mission.terrain);
   Object.assign(game, {
-    fighters: [player],
+    fighters: partner ? [player, partner] : [player],
     player,
+    partner,
     boss: null,
     particles: [],
     effects: [],
@@ -97,4 +105,8 @@ export function resetRun(game, missionIndex = 0) {
   resetScore(game);
   takeOwnWeapon(game, player);
   refreshPose(player);
+  if (game.partner) {
+    takeOwnWeapon(game, game.partner);
+    refreshPose(game.partner);
+  }
 }

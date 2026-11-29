@@ -41,7 +41,7 @@ function throwDebris(game) {
 export function splitGround(game, player) {
   const targets = ultTargets(game);
   hitEveryTarget(game, player, split);
-  const theme = themeOf(game);
+  const theme = themeOf(game, player);
   const x = player.x + player.facing * BLADE_REACH;
   const y = groundAt(game.terrain, x);
   addFissure(game, { x, color: theme.blade, run: fissureRun, duration: fissureTicks });

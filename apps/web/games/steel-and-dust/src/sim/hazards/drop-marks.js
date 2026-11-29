@@ -9,6 +9,7 @@ import { spawnEnemy, spawnRaiderAt } from '../stage/spawn-enemy.js';
 import { floorBelow } from '../stage/terrain.js';
 import { dropStyle } from './drop-styles.js';
 import { perchX } from './drop-perches.js';
+import { heroNear } from '../coop/heroes.js';
 
 const MARGIN = 18;
 // a raider knocked about in the air never lands its slam
@@ -76,7 +77,7 @@ function waitTurn(game, mark) {
   mark.delay--;
   followPerch(game, mark);
   if (!mark.delay && onScreen(game, mark.x, MARGIN) !== mark.x) {
-    spawnEnemy(game, mark.raiderKind, mark.x < game.player.x ? -1 : 1);
+    spawnEnemy(game, mark.raiderKind, mark.x < heroNear(game, mark.x).x ? -1 : 1);
     mark.dead = true;
   }
 }

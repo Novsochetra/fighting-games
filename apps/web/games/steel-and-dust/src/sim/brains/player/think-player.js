@@ -1,3 +1,4 @@
+import { inputOf } from '../../coop/heroes.js';
 import { COLORS } from '../../../art/colors.js';
 import { ULT_FULL } from '../../../config.js';
 import { ULT_START_STATES } from '../../../data/ultimates/index.js';
@@ -37,7 +38,7 @@ function idleBetweenFights(game, player) {
 }
 
 function tryUltimate(game, player) {
-  consumeBuffer(game);
+  consumeBuffer(game, player);
   // with the boss down no one is left to strike, and the bar carries into the next mission
   if (game.lootTime > 0) {
     return false;
@@ -60,19 +61,29 @@ function tryUltimate(game, player) {
   return false;
 }
 
-export function thinkPlayer(game, player) {
-  const direction = heldDirection(game.input.held);
-  if (game.gateRun) {
+// the way between two roads is the player's to run; a partner steps off the road meanwhile
+function outOfTheFight(game, player) {
+  if (game.gateRun && player === game.player) {
     thinkGateRun(game, player);
-    return;
+    return true;
   }
 
-  if (game.mode !== 'play' || game.clearTime > 0) {
+  if (game.gateRun || game.mode !== 'play' || game.clearTime > 0) {
     idleBetweenFights(game, player);
+    return true;
+  }
+
+  return false;
+}
+
+export function thinkPlayer(game, player) {
+  const input = inputOf(game, player);
+  const direction = heldDirection(input.held);
+  if (outOfTheFight(game, player)) {
     return;
   }
 
-  let buffer = game.input.buffer.action ? game.input.buffer : null;
+  let buffer = input.buffer.action ? input.buffer : null;
   if (buffer?.action === 'ult') {
     if (tryUltimate(game, player)) {
       return;

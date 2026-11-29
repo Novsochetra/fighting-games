@@ -1,3 +1,4 @@
+import { inputOf } from '../../coop/heroes.js';
 import { DASH_TICKS, RUN_SPEED } from '../../../config.js';
 import { dash, jump, startRun } from '../../fighters/actions.js';
 import { dropThrough, floorUnder } from '../../fighters/terrain-motion.js';
@@ -34,7 +35,7 @@ export function runsOnFromDash(player, { buffer, direction }) {
 }
 
 function leap(game, player, buffer) {
-  if ((buffer.down || game.input.held.down) && dropThrough(game, player)) {
+  if ((buffer.down || inputOf(game, player).held.down) && dropThrough(game, player)) {
     return;
   }
 
@@ -55,7 +56,7 @@ function act(game, player, intent) {
     dash(game, player, dashDirection(buffer, direction, player));
   }
 
-  consumeBuffer(game);
+  consumeBuffer(game, player);
 }
 
 // letting go skids to a stop; holding the other way skids and runs back

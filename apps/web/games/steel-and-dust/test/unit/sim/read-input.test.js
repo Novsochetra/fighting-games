@@ -3,7 +3,7 @@ import { createInput } from '../../../src/sim/input/create-input.js';
 import { ageBuffer, expireBuffer, readInput } from '../../../src/sim/input/read-input.js';
 
 function gameAt(tickCount) {
-  return { tickCount, input: createInput() };
+  return { tickCount, input: createInput(), player: { hitstop: 0 } };
 }
 
 describe('readInput', () => {

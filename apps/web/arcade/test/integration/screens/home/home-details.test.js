@@ -24,7 +24,7 @@ describe('the details sheet', () => {
     click(byId('details-open'));
     expect(dialog().open).toBe(true);
     expect(byId('details-title').textContent).toBe('Steel & Dust');
-    expect(byId('details-description').textContent).toMatch(/^A side-scrolling .* mission\.$/);
+    expect(byId('details-description').textContent).toMatch(/^A side-scrolling .* one screen\.$/);
     const chips = [...byId('details-controls').children].map((chip) => chip.textContent);
     expect(chips).toEqual(['Keyboard', 'Gamepad', 'Touch']);
     expect(byId('details-art').getAttribute('src')).toBe(

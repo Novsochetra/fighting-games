@@ -3,6 +3,7 @@ import { createBoardApi } from '../online/board-api.js';
 import { createOnlineBoard } from '../online/online-board.js';
 import { createPhones } from '../online/phone-host.js';
 import { createRunTicket } from '../online/run-ticket.js';
+import { createPartnerSeat } from '../input/partner-seat.js';
 import { createHaptics } from '../platform/haptics.js';
 import { persistencePorts, loadSaved } from '../platform/persistence.js';
 import { createGame } from '../sim/create-game.js';
@@ -43,5 +44,5 @@ export function createSession({ window }) {
   placeOnTitle(game);
   const phones = createPhones(window);
 
-  return { game, audio: ports.audio, ui, online, phones };
+  return { game, audio: ports.audio, ui, online, phones, seat: createPartnerSeat() };
 }

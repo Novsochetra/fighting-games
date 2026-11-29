@@ -5,6 +5,7 @@ import { shake } from '../fx/camera-fx.js';
 import { addSparks } from '../fx/particles.js';
 import { addBurst } from '../summons/bursts.js';
 import { groundAt } from '../stage/terrain.js';
+import { heroNear } from '../coop/heroes.js';
 
 const SWEEP_SPEED = 4.6;
 const SWEEP_DAMAGE = 14;
@@ -55,7 +56,7 @@ export const isSweeping = (spirit) => spirit.time >= SWEEP_WARN;
 
 // the spot under the hero is marked; `warn` ticks later a serpent of water bursts up out of it
 export function markSerpent(game, boss) {
-  const x = game.player.x;
+  const x = heroNear(game, boss.x).x;
   game.projectiles.push({
     kind: 'serpentRise',
     x,

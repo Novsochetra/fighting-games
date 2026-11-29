@@ -1,3 +1,4 @@
+import { inputOf } from '../../coop/heroes.js';
 import { dash, startSquat } from '../../fighters/actions.js';
 import { dropThrough } from '../../fighters/terrain-motion.js';
 import { consumeBuffer, dashDirection } from './controls.js';
@@ -8,7 +9,7 @@ import { setOff } from './run.js';
 
 // down and jump on a platform drops through it; anywhere else it is a jump
 function jumpOrDrop(game, player, { buffer, direction }) {
-  const down = buffer.down || game.input.held.down;
+  const down = buffer.down || inputOf(game, player).held.down;
   if (!(down && dropThrough(game, player))) {
     startSquat(player, direction);
   }
@@ -27,7 +28,7 @@ function act(game, player, intent) {
     dash(game, player, dashDirection(buffer, direction, player));
   }
 
-  consumeBuffer(game);
+  consumeBuffer(game, player);
 }
 
 export function thinkGrounded(game, player, { buffer, direction }) {
@@ -54,6 +55,6 @@ export function thinkSquat(game, player, { buffer, direction }) {
     }
 
     startHeroMove(game, player, id);
-    consumeBuffer(game);
+    consumeBuffer(game, player);
   }
 }

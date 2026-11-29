@@ -2,12 +2,12 @@ import { bootLoading } from './boot/boot-loading.js';
 import { createClock, ticksDue } from './boot/fixed-step.js';
 import { createSession } from './boot/create-session.js';
 import { findElements } from './boot/dom-elements.js';
+import { createGameView } from './boot/game-view.js';
 import { installInput } from './boot/install-input.js';
 import { installUi } from './boot/install-ui.js';
 import { installPadScreen } from './pad/pad-screen.js';
 import { isPadMode, startPadMode } from './pad/pad-mode.js';
 import { TICK_MS } from './config.js';
-import { createView } from './render/create-view.js';
 import { drawChangedFrame } from './render/draw-changed-frame.js';
 import { missionWait, sceneLoaded } from './render/scene-loaded.js';
 import { canAffordHeavy, ultReady } from './sim/combat/ult-bar.js';
@@ -15,16 +15,8 @@ import { isFightOver } from './sim/stage/loot-time.js';
 import { beginTick, runTick } from './sim/tick.js';
 import { installTitleScene } from './ui/screen/title-scene.js';
 
-function createCanvas(width, height) {
-  const canvas = document.createElement('canvas');
-  canvas.width = width;
-  canvas.height = height;
-
-  return canvas;
-}
-
 const elements = findElements(document);
-const { game, audio, ui, online, phones } = createSession({ window });
+const { game, audio, ui, online, phones, seat } = createSession({ window });
 const padMode = startPadMode({ window, game });
 const pad = { connected: false };
 const { layout, fullscreen, menus, act, supporters } = installUi({
@@ -36,6 +28,7 @@ const { layout, fullscreen, menus, act, supporters } = installUi({
   pad,
   online,
   phones,
+  seat,
 });
 const { touchPad, gamepad } = installInput({
   window,
@@ -47,6 +40,7 @@ const { touchPad, gamepad } = installInput({
   menus,
   phones,
   padMode,
+  seat,
 });
 layout.onFit = () => touchPad.restStick();
 if (padMode) {
@@ -120,12 +114,7 @@ fullscreen.refreshLabels();
 syncDom();
 // the fighters, raiders and effects (about 8 MB) wait for the menu art, so the title comes up first
 bootLoading.spritesMayStart.then(() => {
-  view = createView({
-    context: elements.canvas.getContext('2d'),
-    createCanvas,
-    createImage: () => new Image(),
-    baseUrl: '',
-  });
+  view = createGameView({ window, canvas: elements.canvas });
   clock = createClock(performance.now());
   bootLoading.appReady();
   // the supporters the credits name wait until the game is up, so they never hold its loading

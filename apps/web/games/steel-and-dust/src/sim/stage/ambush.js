@@ -5,6 +5,7 @@ import { burrowAt } from '../hazards/mounds.js';
 import { findPerch, perchesOf, perchX } from '../hazards/drop-perches.js';
 import { nextTurn, perchesTaken } from '../hazards/perch-turns.js';
 import { spawnEnemy } from './spawn-enemy.js';
+import { leadHero } from '../coop/heroes.js';
 
 const DROP_MARGIN = 18;
 // in gaps from the hero: beside them on either side, then right on top of them (dodge it), then
@@ -15,7 +16,7 @@ const DROP_SPOTS = [-1, 1, 0, -2, 2];
 export function dropSpot(game, slot) {
   const gaps = DROP_SPOTS[slot % DROP_SPOTS.length];
 
-  return onScreen(game, game.player.x + gaps * DROP.gap, DROP_MARGIN);
+  return onScreen(game, leadHero(game).x + gaps * DROP.gap, DROP_MARGIN);
 }
 
 // where the `slot`-th raider of a wave digs in, at the screen's edges in turn

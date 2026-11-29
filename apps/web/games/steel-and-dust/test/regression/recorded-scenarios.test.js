@@ -15,7 +15,7 @@ const originalMath = { random: Math.random, sin: Math.sin, cos: Math.cos };
 
 function play(scenario) {
   Object.assign(Math, { random: seededRandom(scenario.seed), sin: portableSin, cos: portableCos });
-  const game = createScenarioGame(scenario.hero, scenario.mission);
+  const game = createScenarioGame(scenario.hero, scenario.mission, scenario.partner);
   const result = runScenario(createGameDriver(game, createRecordedRenderer()), scenario);
 
   return `${JSON.stringify(result, null, 1)}\n`;

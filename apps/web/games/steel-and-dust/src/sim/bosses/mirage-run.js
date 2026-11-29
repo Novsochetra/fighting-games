@@ -3,6 +3,7 @@ import { arenaBounds } from '../fighters/arena-bounds.js';
 import { fireMirageBolt } from '../hazards/mirage-bolts.js';
 import { groundAt } from '../stage/terrain.js';
 import { FIRE_EVERY, isLive, popMirage } from './mirage.js';
+import { heroNear } from '../coop/heroes.js';
 
 const MIRAGE_LIFE = 600;
 // a copy that fires thrusts its staff for this long, the bolt leaving its orb at FIRE_AT
@@ -26,7 +27,7 @@ function runMirage(game, boss, mirage, shift) {
   const { min, max } = arenaBounds(game, boss);
   mirage.x = clamp(mirage.x + shift, min, max);
   mirage.y = groundAt(game.terrain, mirage.x);
-  mirage.facing = game.player.x >= mirage.x ? 1 : -1;
+  mirage.facing = heroNear(game, boss.x).x >= mirage.x ? 1 : -1;
   mirage.time++;
   if (mirage.cast >= 0) {
     castBolt(game, boss, mirage);

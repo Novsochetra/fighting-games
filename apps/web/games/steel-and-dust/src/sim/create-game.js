@@ -44,6 +44,7 @@ export function createGame({ settings, device, records, hintsSeen, checkpoint, l
     fadeIn: 0,
     input: createInput(),
     camera: createCamera(),
+    coop: null,
   };
   resetRun(game);
 

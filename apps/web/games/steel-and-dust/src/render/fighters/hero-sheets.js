@@ -16,21 +16,25 @@ export function heroSheetFor(view, id) {
   return view.heroSheets[hero.id];
 }
 
-// only the picked Shade's strips are kept: when the pick changes, every other Shade's are let go
-export function keepPickedHero(view, id) {
-  const picked = heroById(id).id;
-  if (view.heroKept === picked) {
+// only the picked Shades' strips are kept, the player's and a partner's: when a pick changes,
+// every other Shade's are let go
+export function keepPickedHeroes(view, ids) {
+  const picked = ids.map((id) => heroById(id).id);
+  const kept = picked.join(',');
+  if (view.heroKept === kept) {
     return;
   }
 
-  view.heroKept = picked;
+  view.heroKept = kept;
   for (const other of Object.keys(view.heroSheets)) {
-    if (other !== picked) {
+    if (!picked.includes(other)) {
       delete view.heroSheets[other];
     }
   }
 
-  heroSheetFor(view, picked);
+  for (const id of picked) {
+    heroSheetFor(view, id);
+  }
 }
 
 export function createHeroSheets(view) {

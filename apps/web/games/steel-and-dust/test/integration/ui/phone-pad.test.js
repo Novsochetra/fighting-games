@@ -3,6 +3,7 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { withButton } from '../../../../../packages/phone-pad/src/buttons.js';
 import { createGamepadReader } from '../../../src/input/gamepad.js';
 import { openMenu, openPage } from '../../support/menu-page.js';
+import { createPartnerSeat } from '../../../src/input/partner-seat.js';
 
 const ROOM = {
   code: 'ABCDEF',
@@ -67,7 +68,13 @@ describe('a phone as the pad, on the real page', () => {
 
   it('plays a phone’s presses through the game’s own gamepad reader', () => {
     const { game, menus, ui, phones } = page;
-    const reader = createGamepadReader({ navigator: phones.navigator, game, menus, ui });
+    const reader = createGamepadReader({
+      navigator: phones.navigator,
+      game,
+      menus,
+      ui,
+      seat: createPartnerSeat(),
+    });
     page.act('hero-moss');
     menus.sync();
 

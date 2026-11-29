@@ -6,6 +6,10 @@ import { WEAPONS } from '../../data/weapons/index.js';
 import { heroSheetFor } from '../fighters/hero-sheets.js';
 import { drawHeroFrame } from '../fighters/hero-sprites.js';
 import { drawText } from '../text/draw-text.js';
+import { heroIdOf, ultCaster } from '../../sim/coop/heroes.js';
+
+// the Shade whose ultimate it is: in a run for two it may be the partner's
+const castBy = (game) => heroIdOf(game, ultCaster(game));
 
 const BAND_Y = 52;
 const BAND_HEIGHT = 46;
@@ -33,7 +37,7 @@ export function portraitRow(heroId) {
 
 // the Shade at twice its size, glowing in its ultimate's color, cropped to the band
 function drawPortrait(painter, { view, game, colors, slide }) {
-  const sheet = heroSheetFor(view, game.settings.hero);
+  const sheet = heroSheetFor(view, castBy(game));
   if (!sheet.ready) {
     return;
   }
@@ -45,7 +49,7 @@ function drawPortrait(painter, { view, game, colors, slide }) {
   context.clip();
   context.translate(Math.round(70 - slide * 140), BAND_Y + BAND_HEIGHT + 22);
   context.scale(2, 2);
-  const row = portraitRow(game.settings.hero);
+  const row = portraitRow(castBy(game));
   const at = (dx, dy, tint) => ({ frame: ['idle', 0], x: dx, y: dy, facing: 1, tint, row });
   painter.alpha(0.8);
   for (const [dx, dy] of GLOW) {
@@ -76,7 +80,7 @@ function drawTitle(painter, { hero, ult, colors, slide }) {
 
 // the cut-in that plays while the world stands still: band, portrait and the ultimate's name
 export function drawUltCutIn(painter, { game, view }) {
-  const hero = heroById(game.settings.hero);
+  const hero = heroById(castBy(game));
   const ult = ultimateOf(hero.id);
   const colors = HERO_THEMES[hero.id].ult;
   const slide = Math.max(0, 1 - (ult.intro - game.ultFreeze) / 8);

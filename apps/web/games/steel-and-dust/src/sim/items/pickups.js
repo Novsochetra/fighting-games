@@ -6,6 +6,7 @@ import { addFloatText, addRing } from '../fx/effects.js';
 import { buzz } from '../fx/haptics.js';
 import { addSparks } from '../fx/particles.js';
 import { floorBelow } from '../stage/terrain.js';
+import { heroesOf } from '../coop/heroes.js';
 
 // a pickup's middle floats this far above the floor it rests on
 const REST_HEIGHT = 6;
@@ -58,12 +59,12 @@ function takeWeapon(game, player, pickup) {
   buzz(game, 'weapon');
 }
 
-function collect(game, pickup) {
+function collect(game, pickup, hero) {
   pickup.taken = true;
   if (pickup.item === 'ration') {
-    eatRation(game, game.player, pickup);
+    eatRation(game, hero, pickup);
   } else {
-    takeWeapon(game, game.player, pickup);
+    takeWeapon(game, hero, pickup);
   }
 
   addSparks(game, { x: pickup.x, y: pickup.y, count: 10, color: COLORS.butter, speed: 2.2 });
@@ -73,8 +74,9 @@ export function updatePickups(game) {
   for (const pickup of game.pickups) {
     pickup.time++;
     fall(pickup, game.terrain);
-    if (canCollect(game.player, pickup)) {
-      collect(game, pickup);
+    const hero = heroesOf(game).find((one) => !one.away && canCollect(one, pickup));
+    if (hero) {
+      collect(game, pickup, hero);
     }
   }
 

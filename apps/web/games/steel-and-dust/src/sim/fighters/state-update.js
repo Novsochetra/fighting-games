@@ -10,6 +10,7 @@ import { updateUlt } from '../ultimates/index.js';
 import { jump } from './actions.js';
 import { themeOf } from './hero-colors.js';
 import { updateAttack } from './attack-state.js';
+import { heroFell } from '../coop/falls.js';
 
 // a hurt slide can carry a fighter off a ledge, and it must not stand idle in the air
 function updateHurt(_game, fighter) {
@@ -45,6 +46,19 @@ function updateGetup(_game, fighter) {
   }
 }
 
+// a run for two has no menu for a fall: the other player fights on meanwhile
+function heroLostTheFall(game, hero) {
+  if (game.partner) {
+    heroFell(game, hero);
+    return;
+  }
+
+  game.mode = 'over';
+  loseLife(game);
+  commitScore(game);
+  saveFall(game);
+}
+
 function updateKnockedOut(game, fighter) {
   if (fighter.airborne) {
     return;
@@ -55,11 +69,9 @@ function updateKnockedOut(game, fighter) {
     fighter.removed = true;
   }
 
-  if (fighter.side === 'player' && fighter.stateTime > 80 && game.mode === 'play') {
-    game.mode = 'over';
-    loseLife(game);
-    commitScore(game);
-    saveFall(game);
+  const heroStillIn = fighter.side === 'player' && !fighter.out;
+  if (heroStillIn && fighter.stateTime > 80 && game.mode === 'play') {
+    heroLostTheFall(game, fighter);
   }
 }
 
@@ -83,12 +95,12 @@ function updateSquat(game, fighter) {
   }
 }
 
-function chargeColor(game, time) {
+function chargeColor(game, fighter, time) {
   if (time >= CHARGE_MAX) {
     return COLORS.gold;
   }
 
-  const theme = themeOf(game);
+  const theme = themeOf(game, fighter);
 
   return time >= CHARGE_LEVEL1 ? theme.glow : theme.glowDim;
 }
@@ -115,7 +127,7 @@ function updateCharge(game, fighter) {
       vy: -randomBetween(0.6, 1.4),
       life: 22,
       maxLife: 22,
-      color: chargeColor(game, time),
+      color: chargeColor(game, fighter, time),
     });
   }
 }

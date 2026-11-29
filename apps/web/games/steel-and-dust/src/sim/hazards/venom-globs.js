@@ -3,6 +3,7 @@ import { clamp } from '../../lib/math.js';
 import { bodyPoint } from '../fighters/body-point.js';
 import { addSparks } from '../fx/particles.js';
 import { floorBelow } from '../stage/terrain.js';
+import { heroNear } from '../coop/heroes.js';
 
 const GRAVITY = 0.16;
 const GLOB_LIFT = -3;
@@ -20,7 +21,7 @@ function landingTime(drop) {
 // the globs spread round the spot the hero stands on, so stepping aside from one walks into another
 export function spitVenom(game, fighter, { count, gap, puddle }) {
   const { x, y } = bodyPoint(fighter, MOUTH);
-  const reach = (game.player.x - x) * fighter.facing;
+  const reach = (heroNear(game, fighter.x).x - x) * fighter.facing;
   for (let i = 0; i < count; i++) {
     const distance = Math.max(20, reach + (i - (count - 1) / 2) * gap);
     const target = x + fighter.facing * distance;

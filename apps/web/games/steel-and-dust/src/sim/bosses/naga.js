@@ -3,6 +3,7 @@ import { floorUnder } from '../fighters/terrain-motion.js';
 import { markSerpent, sendSpirit } from '../hazards/spirit-nagas.js';
 import { COIL_FRONT } from '../hazards/tides.js';
 import { addBurst } from '../summons/bursts.js';
+import { heroNear } from '../coop/heroes.js';
 
 // her coil crashes at the strike, and again for every wave it sends rolling
 export const crashesAt = (move, time) =>
@@ -30,5 +31,5 @@ export const serpentRisesAt = (move, time) => time === move.rainbow?.riseAt;
 
 export function callSerpent(game, boss) {
   markSerpent(game, boss);
-  game.io.sfx('nagaHiss', false, { vol: 1, x: game.player.x });
+  game.io.sfx('nagaHiss', false, { vol: 1, x: heroNear(game, boss.x).x });
 }

@@ -5,6 +5,7 @@ import { bodyPoint, bodySize } from '../fighters/body-point.js';
 import { shake } from '../fx/camera-fx.js';
 import { addFloatText } from '../fx/effects.js';
 import { addBurst } from '../summons/bursts.js';
+import { isHero } from '../coop/heroes.js';
 
 // the hammer's head as he sets his guard (frame 2), and the glint's size there, in his own units
 export const GUARD_GLINT = { ahead: 19, up: 27 };
@@ -44,7 +45,7 @@ function stagger(hero, boss) {
 // too: they strike through a stand-in on the hero's side that is not a fighter and cannot reel
 export function parryHit(game, { attacker, target, x, y }) {
   addBurst(game, { sprite: 'parry', x, y, scale: PARRY_SIZE });
-  const byHero = attacker === game.player;
+  const byHero = isHero(game, attacker);
   const over = byHero ? { x: attacker.x, y: attacker.y - ABOVE_HERO } : { x, y: y - ABOVE_SHOT };
   addFloatText(game, { ...over, text: 'parry!', color: COLORS.gold });
   target.hitstop = PARRY_FREEZE;

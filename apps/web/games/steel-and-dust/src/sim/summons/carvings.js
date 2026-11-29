@@ -8,10 +8,10 @@ const CARVING_LIFE = 600;
 
 // the hero's own shape carved in sandstone where he stopped after a cut, holding the follow-through
 // of `sprite` ([strip, strike frame, row]) until the ultimate calls on it to swing
-export function leaveCarving(game, { x, y, facing, sprite }) {
+export function leaveCarving(game, { x, y, facing, sprite, hero }) {
   game.summons.push({
     kind: 'carving',
-    hero: game.settings.hero,
+    hero,
     x,
     y,
     direction: facing,

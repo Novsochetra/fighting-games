@@ -3,6 +3,7 @@ import { clamp, randomBetween } from '../../lib/math.js';
 import { screenEdges } from '../fighters/arena-bounds.js';
 import { nudge } from '../fighters/terrain-motion.js';
 import { groundAt } from '../stage/terrain.js';
+import { heroNear } from '../coop/heroes.js';
 
 // frames 0-2 of its strip grow it, 3-5 spin while it lives, 6-7 blow it away
 export const DEVIL_GROW = 18;
@@ -40,7 +41,7 @@ export function raiseDustDevils(game, boss, move) {
   raiseDevil(game, boss, boss.x + boss.facing * PUSHED_OUT * boss.scale);
   if (move.devils > 1) {
     const { left, right } = screenEdges(game);
-    const x = game.player.x + boss.facing * BEHIND_HERO;
+    const x = heroNear(game, boss.x).x + boss.facing * BEHIND_HERO;
     raiseDevil(game, boss, clamp(x, left + MARGIN, right - MARGIN));
   }
 
@@ -54,7 +55,7 @@ function canBePulled(hero) {
 }
 
 function pullHero(game, devil) {
-  const hero = game.player;
+  const hero = heroNear(game, devil.x);
   const dx = devil.x - hero.x;
   if (canBePulled(hero) && Math.abs(dx) < PULL_REACH && Math.abs(dx) > 4) {
     nudge(game.terrain, hero, Math.sign(dx) * PULL);
@@ -62,7 +63,7 @@ function pullHero(game, devil) {
 }
 
 function driftAfterHero(game, devil) {
-  const target = Math.sign(game.player.x - devil.x) * TOP_SPEED;
+  const target = Math.sign(heroNear(game, devil.x).x - devil.x) * TOP_SPEED;
   devil.vx += clamp(target - devil.vx, -STEER, STEER);
   const { left, right } = screenEdges(game);
   devil.x = clamp(devil.x + devil.vx, left + MARGIN, right - MARGIN);

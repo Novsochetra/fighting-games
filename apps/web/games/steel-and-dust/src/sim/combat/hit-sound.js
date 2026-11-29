@@ -1,12 +1,13 @@
 import { isPlayer } from '../fighters/loadout.js';
 import { attackerWeapon } from './hit-feedback.js';
+import { ultCaster } from '../coop/heroes.js';
 
 const ENEMY_HIT_SOUND = { hammer: 'heavy', knife: 'blade' };
 
 // every blow on the hero's side while the ultimate runs, the hero's and its summons', bursts the
 // same way whatever the weapon
 function hitSoundKey(game, attacker) {
-  if (isPlayer(attacker) && game.player?.state === 'ult') {
+  if (isPlayer(attacker) && ultCaster(game)) {
     return 'ultHit';
   }
 

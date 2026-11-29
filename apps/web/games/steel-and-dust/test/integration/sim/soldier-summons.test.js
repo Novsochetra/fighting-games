@@ -32,7 +32,7 @@ describe('the relief soldiers in a running fight', () => {
 
   it('thrusts once at the raider in front of it, then crumbles and is gone', () => {
     const { game, raider } = gameWithRaider();
-    raiseSoldier(game, { x: raider.x - 20, direction: 1, hit: HIT });
+    raiseSoldier(game, { x: raider.x - 20, direction: 1, hit: HIT, hero: 'angkor' });
     expect(soldiersOf(game)[0].hero).toBe('angkor');
     runTicks(game, SOLDIER_TIMING.strike - 1);
     expect(raider.hp).toBe(raider.maxHp);
@@ -45,7 +45,7 @@ describe('the relief soldiers in a running fight', () => {
 
   it('leaves a raider at its back alone', () => {
     const { game, raider } = gameWithRaider();
-    raiseSoldier(game, { x: raider.x + 20, direction: 1, hit: HIT });
+    raiseSoldier(game, { x: raider.x + 20, direction: 1, hit: HIT, hero: 'angkor' });
     runTicks(game, SOLDIER_TIMING.end + 1);
     expect(raider.hp).toBe(raider.maxHp);
   });

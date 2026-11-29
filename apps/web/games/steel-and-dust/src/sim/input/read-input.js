@@ -1,7 +1,8 @@
 import { BUFFER_TICKS, DOUBLE_TAP_TICKS, FRESH_DIRECTION_TICKS } from '../../config.js';
+import { heroesOf, inputOf } from '../coop/heroes.js';
 
-function bufferAction(game, action) {
-  const { input, tickCount } = game;
+function bufferAction(game, input, action) {
+  const { tickCount } = game;
   Object.assign(input.buffer, {
     action,
     ttl: BUFFER_TICKS,
@@ -13,8 +14,8 @@ function bufferAction(game, action) {
   });
 }
 
-function trackDirectionPresses(game) {
-  const { input, tickCount } = game;
+function trackDirectionPresses(game, input) {
+  const { tickCount } = game;
   if (input.held.up && !input.upWasHeld) {
     input.upPressedAt = tickCount;
   }
@@ -27,11 +28,11 @@ function trackDirectionPresses(game) {
   input.downWasHeld = !!input.held.down;
 }
 
-function checkDoubleTap(game, direction) {
-  const { input, tickCount } = game;
+function checkDoubleTap(game, input, direction) {
+  const { tickCount } = game;
   const tap = input.lastTap;
   if (tap.direction === direction && tickCount - tap.time <= DOUBLE_TAP_TICKS) {
-    bufferAction(game, 'dash');
+    bufferAction(game, input, 'dash');
     input.buffer.direction = direction;
     tap.time = -99;
   } else {
@@ -41,29 +42,35 @@ function checkDoubleTap(game, direction) {
 }
 
 // later presses win, so up and heavy pressed together is a launcher, not a jump
-export function readInput(game) {
-  const pressed = game.input.pressed;
-  trackDirectionPresses(game);
+function readHeroInput(game, input) {
+  const { pressed } = input;
+  trackDirectionPresses(game, input);
   if (pressed.up || pressed.jump) {
-    bufferAction(game, 'jump');
+    bufferAction(game, input, 'jump');
   }
 
   if (pressed.dash) {
-    bufferAction(game, 'dash');
+    bufferAction(game, input, 'dash');
   }
 
   if (pressed.left) {
-    checkDoubleTap(game, -1);
+    checkDoubleTap(game, input, -1);
   }
 
   if (pressed.right) {
-    checkDoubleTap(game, 1);
+    checkDoubleTap(game, input, 1);
   }
 
   for (const action of ['light', 'heavy', 'ult']) {
     if (pressed[action]) {
-      bufferAction(game, action);
+      bufferAction(game, input, action);
     }
+  }
+}
+
+export function readInput(game) {
+  for (const hero of heroesOf(game)) {
+    readHeroInput(game, inputOf(game, hero));
   }
 }
 
@@ -89,9 +96,9 @@ export function expireBuffer(buffer) {
 // the hero cannot act in a hit's freeze, so a press made on impact waits it out; aging it there let
 // the freeze eat the buffer and dropped the next move of a string
 export function ageBuffer(game) {
-  if (game.player.hitstop > 0) {
-    return;
+  for (const hero of heroesOf(game)) {
+    if (hero.hitstop <= 0) {
+      expireBuffer(inputOf(game, hero).buffer);
+    }
   }
-
-  expireBuffer(game.input.buffer);
 }

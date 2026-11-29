@@ -8,6 +8,7 @@ import { groundAt } from '../stage/terrain.js';
 import { addBurst } from '../summons/bursts.js';
 import { crushArea, rollOn } from './boulder-roll.js';
 import { hazardAttacker } from './hazard-attacker.js';
+import { heroNear } from '../coop/heroes.js';
 
 const { direction, margin, speed, warn } = TEMPLE_BOULDER;
 // however the camera moves, it is gone once it has rolled this far
@@ -34,7 +35,7 @@ export function createTempleBoulders(spots) {
 // it breaks loose once the hero is past its spot; one he left a screen behind stays put, so two
 // never roll at once
 function mayBreakLoose(game, boulder) {
-  const { x } = game.player;
+  const { x } = heroNear(game, boulder.x);
 
   return x >= boulder.spot && x < boulder.spot + VIEW_WIDTH;
 }
@@ -42,7 +43,7 @@ function mayBreakLoose(game, boulder) {
 function breakLoose(game, boulder) {
   Object.assign(boulder, { state: 'loose', time: 0 });
   shake(game, 2, QUAKE_EVERY - 1);
-  game.io.sfx('faceRise', false, { x: game.player.x });
+  game.io.sfx('faceRise', false, { x: heroNear(game, boulder.x).x });
 }
 
 // it rolls in from just past the edge of the screen it comes from

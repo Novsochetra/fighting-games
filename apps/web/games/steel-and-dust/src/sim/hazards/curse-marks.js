@@ -4,11 +4,12 @@ import { isCursing } from './canopic-jars.js';
 export const CURSE_OVER_HEAD = 46;
 
 // the sun's eye hangs over the cursed hero's head, counting down till the curse burns
-export function markCurse(game, boss) {
+export function markCurse(game, boss, hero) {
   game.projectiles.push({
     kind: 'curseMark',
-    x: game.player.x,
-    y: game.player.y,
+    hero,
+    x: hero.x,
+    y: hero.y,
     direction: 1,
     speed: 0,
     side: boss.side,
@@ -21,9 +22,8 @@ export function markCurse(game, boss) {
 }
 
 export function followHero(game, mark) {
-  const { player } = game;
-  const { owner } = mark;
-  Object.assign(mark, { x: player.x, y: player.y });
+  const { owner, hero } = mark;
+  Object.assign(mark, { x: hero.x, y: hero.y });
   mark.dead = !isCursing(owner);
   mark.left = mark.dead ? 0 : owner.move.curse.releaseAt - owner.moveTime;
 }

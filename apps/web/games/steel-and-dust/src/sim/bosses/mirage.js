@@ -5,6 +5,7 @@ import { arenaBounds } from '../fighters/arena-bounds.js';
 import { placeOnGround } from '../fighters/terrain-motion.js';
 import { addDust, addSparks } from '../fx/particles.js';
 import { groundAt } from '../stage/terrain.js';
+import { heroNear } from '../coop/heroes.js';
 
 const EDGE = 30;
 const HERO_GAP = 56;
@@ -22,7 +23,7 @@ function shuffle(places) {
 // three spots across the arena, each kept a step from the hero
 function spots(game, boss) {
   const { min, max } = arenaBounds(game, boss);
-  const hero = game.player.x;
+  const hero = heroNear(game, boss.x).x;
 
   return [min + EDGE, (min + max) / 2, max - EDGE].map((x) =>
     Math.abs(x - hero) < HERO_GAP ? clamp(hero + (x >= hero ? 1 : -1) * HERO_GAP, min, max) : x,
@@ -38,7 +39,7 @@ function sandPuff(game, x) {
 function stepOut(game, boss, x) {
   boss.x = x;
   placeOnGround(game.terrain, boss);
-  boss.facing = game.player.x >= x ? 1 : -1;
+  boss.facing = heroNear(game, boss.x).x >= x ? 1 : -1;
   boss.vx = 0;
   boss.mirageAnchor = x;
   sandPuff(game, x);
@@ -66,7 +67,7 @@ export function castMirages(game, boss, move) {
 // copies step out at the other spots
 export function blinkEndToEnd(game, boss) {
   const { min, max } = arenaBounds(game, boss);
-  const far = game.player.x < (min + max) / 2 ? max - EDGE : min + EDGE;
+  const far = heroNear(game, boss.x).x < (min + max) / 2 ? max - EDGE : min + EDGE;
   stepOut(game, boss, far);
   const others = spots(game, boss).filter((x) => Math.abs(x - far) > EDGE);
   liveMirages(boss).forEach((mirage, i) => {

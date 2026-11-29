@@ -30,6 +30,8 @@ import { BANNER_FOREVER, CLEAR_TICKS } from './stage/stage-clear.js';
 import { cueSummary } from './stage/summary-cues.js';
 import { holdForWayOut } from './stage/way-out.js';
 import { updateZones } from './stage/zones.js';
+import { ultCaster } from './coop/heroes.js';
+import { keepPartnerOnRoad } from './coop/partner.js';
 
 function updateWorld(game) {
   for (const fighter of game.fighters) {
@@ -144,12 +146,12 @@ function puffSmoke(game, { x, y }) {
   });
 }
 
-// during the ultimate's freeze only the hero moves
+// during the ultimate's freeze only the hero who cast it moves
 export function simulateStep(game) {
   ageBuffer(game);
   if (game.ultFreeze > 0) {
     game.ultFreeze--;
-    updateFighter(game, game.player);
+    updateFighter(game, ultCaster(game) ?? game.player);
     updateEffects(game);
     return;
   }
@@ -160,6 +162,7 @@ export function simulateStep(game) {
   }
 
   updateZones(game);
+  keepPartnerOnRoad(game);
   updateWorld(game);
   updateCamera(game);
   updateHints(game);

@@ -7,6 +7,7 @@ import { isFightOver } from './loot-time.js';
 import { currentZone } from './mission.js';
 import { callReinforcements } from './reinforcements.js';
 import { spawnEnemy } from './spawn-enemy.js';
+import { leadHero } from '../coop/heroes.js';
 
 const WAVE_PAUSE = 45;
 
@@ -46,7 +47,7 @@ function releaseWave(game, wave) {
 
 function enterZone(game) {
   const zone = currentZone(game);
-  if (!zone || game.player.x < zone.at) {
+  if (!zone || leadHero(game).x < zone.at) {
     return;
   }
 
@@ -91,7 +92,7 @@ function leaveZone(game) {
 function nextWaveReady(game, zone, standing) {
   const wave = zone.waves[game.stage.waveIndex + 1];
 
-  return wave && game.player.x >= wave.at && standing <= (zone.screens > 1 ? 1 : 0);
+  return wave && leadHero(game).x >= wave.at && standing <= (zone.screens > 1 ? 1 : 0);
 }
 
 function advanceWaves(game, zone) {

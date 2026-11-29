@@ -5,6 +5,7 @@ import { knockOut } from '../combat/knock-out.js';
 import { screenEdges } from '../fighters/arena-bounds.js';
 import { showBanner } from '../fx/effects.js';
 import { stageClear } from './stage-clear.js';
+import { heroNear } from '../coop/heroes.js';
 
 // once the mission's boss is down nothing fights on: the hero first fetches the loot (lootTime),
 // then the clear card and the summary of the loot play (clearTime)
@@ -19,7 +20,7 @@ export function startLootTime(game, boss) {
   game.stage.spawnQueue = [];
   for (const enemy of game.fighters) {
     if (enemy.side === 'enemy' && enemy.state !== 'ko') {
-      knockOut(game, enemy, enemy.x < game.player.x ? -1 : 1);
+      knockOut(game, enemy, enemy.x < heroNear(game, enemy.x).x ? -1 : 1);
     }
   }
 

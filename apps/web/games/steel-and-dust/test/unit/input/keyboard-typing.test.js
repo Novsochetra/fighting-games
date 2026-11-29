@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import { handleKeyDown } from '../../../src/input/keyboard.js';
+import { createPartnerSeat } from '../../../src/input/partner-seat.js';
 
 function setup() {
   const menus = { isOpen: () => true, handleKey: vi.fn() };
@@ -17,7 +18,7 @@ describe('typing a name', () => {
     const { menus, game, ui, field } = setup();
     for (const code of ['KeyS', 'KeyK', 'Backspace', 'KeyM', 'Space', 'Enter', 'ArrowDown']) {
       const event = keyDown(code, field);
-      handleKeyDown(event, { game, menus, ui });
+      handleKeyDown(event, { game, menus, ui, seat: createPartnerSeat() });
       expect(event.preventDefault).not.toHaveBeenCalled();
     }
 
@@ -28,7 +29,7 @@ describe('typing a name', () => {
   it('still backs out of the panel with Escape', () => {
     const { menus, game, ui, field } = setup();
     const event = keyDown('Escape', field);
-    handleKeyDown(event, { game, menus, ui });
+    handleKeyDown(event, { game, menus, ui, seat: createPartnerSeat() });
     expect(field.blur).toHaveBeenCalled();
     expect(menus.handleKey).toHaveBeenCalledWith(event);
   });
@@ -36,7 +37,7 @@ describe('typing a name', () => {
   it('hands every other key to the menus as before', () => {
     const { menus, game, ui } = setup();
     const event = keyDown('KeyK', { matches: () => false });
-    handleKeyDown(event, { game, menus, ui });
+    handleKeyDown(event, { game, menus, ui, seat: createPartnerSeat() });
     expect(menus.handleKey).toHaveBeenCalledWith(event);
   });
 });

@@ -2,6 +2,7 @@ import { BOSS_ULT_COLORS } from '../../art/boss-colors.js';
 import { bodyPoint, bodySize } from '../fighters/body-point.js';
 import { addFloatText } from '../fx/effects.js';
 import { addBurst } from '../summons/bursts.js';
+import { heroNear } from '../coop/heroes.js';
 
 // her eyes and the flash's size, in her own units (body-point.js)
 const EYES = { ahead: 5, up: 42 };
@@ -25,7 +26,7 @@ export function meetsGaze(boss, hero, reach) {
 }
 
 export function warnOfGaze(game, boss) {
-  const hero = game.player;
+  const hero = heroNear(game, boss.x);
   const color = BOSS_ULT_COLORS[boss.kind].title;
   addFloatText(game, { x: hero.x, y: hero.y - 48, text: 'Look away!', color });
 }
@@ -35,7 +36,8 @@ export function flashGaze(game, boss, move) {
   const { stun, reach } = move.gaze;
   addBurst(game, { sprite: 'hypnosis', ...eyesOf(boss), scale: bodySize(boss, FLASH_SIZE) });
   game.io.sfx('hypnosis', false, { x: boss.x });
-  const hero = game.player;
+  const hero = heroNear(game, boss.x);
+  boss.ai.gazeHeld = hero;
   boss.ai.heldByGaze = meetsGaze(boss, hero, reach);
   if (!boss.ai.heldByGaze) {
     return;
@@ -55,7 +57,7 @@ export const whileHeld = (move, time) =>
   (time - move.gaze.flashAt) % STARS_EVERY === 0;
 
 export function circleHeldHero(game, boss) {
-  const hero = game.player;
+  const hero = boss.ai.gazeHeld;
   if (boss.ai.heldByGaze && hero.state === 'hurt') {
     addBurst(game, { sprite: 'stars', x: hero.x, y: hero.y - 38, scale: 1 });
   }

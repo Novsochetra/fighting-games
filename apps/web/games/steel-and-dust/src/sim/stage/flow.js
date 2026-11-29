@@ -3,11 +3,8 @@ import { HERO_THEMES } from '../../art/hero-themes.js';
 import { heroById } from '../../data/heroes.js';
 import { WEAPON_IDS, WEAPONS } from '../../data/weapons/index.js';
 import { holdsOwnWeapon, setWeapon, takeOwnWeapon } from '../fighters/loadout.js';
-import { floorUnder, placeOnGround } from '../fighters/terrain-motion.js';
-import { releaseToken } from '../fighters/tokens.js';
-import { shake } from '../fx/camera-fx.js';
+import { placeOnGround } from '../fighters/terrain-motion.js';
 import { addFloatText, showBanner } from '../fx/effects.js';
-import { addSparks } from '../fx/particles.js';
 import { refreshPose } from '../pose/refresh-pose.js';
 import { resetRun } from '../reset-run.js';
 import { saveCheckpoint } from './checkpoint.js';
@@ -15,6 +12,8 @@ import { hasLivesLeft } from './lives.js';
 import { missionOf } from './mission.js';
 import { REVEAL_FRAMES } from './stage-clear.js';
 import { startWayIn } from './way-in.js';
+import { reviveHero } from './revive.js';
+import { heroesOf } from '../coop/heroes.js';
 
 function announceMission(game) {
   const mission = missionOf(game);
@@ -31,13 +30,16 @@ function announceMission(game) {
 }
 
 // the road is set up before the hero is picked, so the hero takes up its own weapon only now; a
-// run that starts from nothing asks for its ticket to the online board, which a saved run has
+// run for one that starts from nothing asks for its ticket to the online board, which a saved run has
 export function startPlay(game) {
-  takeOwnWeapon(game, game.player);
+  for (const hero of heroesOf(game)) {
+    takeOwnWeapon(game, hero);
+  }
+
   game.mode = 'play';
   game.hint = null;
 
-  if (game.playTime === 0 && !game.settings.training) {
+  if (game.playTime === 0 && !game.settings.training && !game.coop) {
     game.io.runStarted();
   }
 
@@ -100,34 +102,14 @@ export function quitToTitle(game) {
   game.mode = 'title';
 }
 
-function knockBackNearby(game, player) {
-  for (const enemy of game.fighters) {
-    if (enemy.side !== 'enemy' || enemy.state === 'ko' || Math.abs(enemy.x - player.x) >= 90) {
-      continue;
-    }
-
-    const side = enemy.x < player.x ? -1 : 1;
-    Object.assign(enemy, { move: null, state: 'juggle', airborne: true, vy: -3 });
-    enemy.vx = side * 3;
-    releaseToken(game, enemy);
-  }
-}
-
 export function continueRun(game) {
   if (!hasLivesLeft(game)) {
     return;
   }
 
-  const player = game.player;
-  Object.assign(player, { hp: player.maxHp, hpLag: player.maxHp, state: 'getup', stateTime: 0 });
-  const y = floorUnder(game.terrain, player);
-  Object.assign(player, { airborne: false, y, vy: 0, invincible: 150 });
   game.continues++;
   game.mode = 'play';
-  game.io.sfx('go');
-  shake(game, 3, 10);
-  knockBackNearby(game, player);
-  addSparks(game, { x: player.x, y: player.y - 20, count: 20, color: COLORS.butter, speed: 3.5 });
+  reviveHero(game, game.player);
 }
 
 // a fallen hero may come back as another Shade: the run, a weapon picked up and the ULT bar stay,

@@ -2,6 +2,7 @@ import { BOSS_KITS } from '../../../data/enemies/boss-kits/index.js';
 import { startMove } from '../../fighters/actions.js';
 import { thinkKitBoss } from './boss-kit.js';
 import { standStill, walk } from './movement.js';
+import { heroNear } from '../../coop/heroes.js';
 
 function chooseAttack(game, boss, distance) {
   if (distance < 46) {
@@ -33,7 +34,7 @@ export function thinkBoss(game, boss, distance) {
     return;
   }
 
-  const player = game.player;
+  const player = heroNear(game, boss.x);
   if (player.state === 'down' || player.state === 'getup') {
     standStill(boss);
     return;

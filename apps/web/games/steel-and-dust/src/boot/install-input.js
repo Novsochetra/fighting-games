@@ -37,10 +37,10 @@ function installTouchControls({ window, elements, game, audio, layout, padMode }
 }
 
 export function installInput(context) {
-  const { window, elements, game, audio, ui, layout, menus, phones } = context;
+  const { window, elements, game, audio, ui, layout, menus, phones, seat } = context;
 
   installAudioUnlock(window, audio);
-  installKeyboard(window, { game, audio, menus, ui });
+  installKeyboard(window, { game, audio, menus, ui, seat });
   installPointerTracking(window, { game, audio, ui, layout });
   window.document.addEventListener('visibilitychange', () => {
     if (window.document.hidden) {
@@ -51,7 +51,7 @@ export function installInput(context) {
     elements.canvas.focus({ preventScroll: true }),
   );
   const touchPad = installTouchControls(context);
-  const gamepad = createGamepadReader({ navigator: phones.navigator, game, menus, ui });
+  const gamepad = createGamepadReader({ navigator: phones.navigator, game, menus, ui, seat });
 
   return { touchPad, gamepad };
 }

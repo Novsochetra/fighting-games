@@ -5,6 +5,7 @@ import { floorUnder } from '../fighters/terrain-motion.js';
 import { shake } from '../fx/camera-fx.js';
 import { addDust } from '../fx/particles.js';
 import { addBurst } from '../summons/bursts.js';
+import { heroNear } from '../coop/heroes.js';
 
 const TUNNEL_SPEED = 2.2;
 const CLOSE_ENOUGH = 3;
@@ -28,7 +29,7 @@ export function digIn(game, boss) {
 
 // the mound runs at the spot the hero stands on, throwing up sand, and waits there
 export function tunnelAfterHero(game, boss, _move, time) {
-  const gap = game.player.x - boss.x;
+  const gap = heroNear(game, boss.x).x - boss.x;
   boss.vx = Math.abs(gap) < CLOSE_ENOUGH ? 0 : Math.sign(gap) * TUNNEL_SPEED;
   if (time % 8 === 0) {
     kickSand(game, boss, 2);
@@ -49,7 +50,7 @@ export const surfacesNow = (move, time) => Boolean(move.then) && time === moveLe
 
 // she comes up facing the hero, in the move her burrow names
 export function surface(game, boss, move) {
-  boss.facing = game.player.x >= boss.x ? 1 : -1;
+  boss.facing = heroNear(game, boss.x).x >= boss.x ? 1 : -1;
   startMove(game, boss, move.then);
 }
 

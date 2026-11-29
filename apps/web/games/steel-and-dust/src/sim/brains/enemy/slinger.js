@@ -2,6 +2,7 @@ import { startMove } from '../../fighters/actions.js';
 import { arenaBounds } from '../../fighters/arena-bounds.js';
 import { standStill, walk } from './movement.js';
 import { thinkPerch } from './perch.js';
+import { heroNear } from '../../coop/heroes.js';
 
 const DEFAULT_KEEP_AWAY = [64, 125];
 
@@ -12,7 +13,7 @@ function canThrow(game, slinger, { distance, playerDown }) {
     !playerDown &&
     distance > 30 &&
     distance < slinger.def.range + 40 &&
-    Math.abs(game.player.y - slinger.y) < 50
+    Math.abs(heroNear(game, slinger.x).y - slinger.y) < 50
   );
 }
 

@@ -1,3 +1,4 @@
+import { inputOf } from '../../coop/heroes.js';
 import { CHARGE_LEVEL1, CHARGE_MAX } from '../../../config.js';
 import { dash, startMove, startSquat } from '../../fighters/actions.js';
 import { autoFace } from '../../fighters/aim.js';
@@ -29,14 +30,14 @@ function cancelCharge(game, player, { buffer, direction }) {
     return false;
   }
 
-  consumeBuffer(game);
+  consumeBuffer(game, player);
 
   return true;
 }
 
 // heavy is held; letting go picks the move by how long it was held
 export function thinkCharge(game, player, intent) {
-  const held = game.input.held;
+  const held = inputOf(game, player).held;
   if (intent.direction) {
     player.facing = intent.direction;
     player.vx = intent.direction * CHARGE_CREEP;

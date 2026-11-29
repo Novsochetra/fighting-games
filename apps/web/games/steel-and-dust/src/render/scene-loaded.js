@@ -1,19 +1,23 @@
 import { missionAt } from '../data/missions/index.js';
 import { keepMissionEnemies, missionEnemiesSettled } from './fighters/enemy-sheets.js';
-import { heroSheetFor, keepPickedHero } from './fighters/hero-sheets.js';
+import { heroSheetFor, keepPickedHeroes } from './fighters/hero-sheets.js';
 import { backdropFor, backdropPieces, missionRoadLoaded } from './scene/backdrop.js';
 
+const pickedHeroes = (game) =>
+  game.coop?.heroId ? [game.settings.hero, game.coop.heroId] : [game.settings.hero];
+
 // the clock holds and the loading screen stays up until the mission's road, its enemies' sheets and
-// the picked Shade's strips are in, so neither the hero nor a raider shows as the bare body drawn
+// the picked Shades' strips are in, so neither a hero nor a raider shows as the bare body drawn
 // for fighters without a sprite; a Shade picked to go on as loads then
 export function sceneLoaded(view, game) {
-  keepPickedHero(view, game.settings.hero);
+  const picked = pickedHeroes(game);
+  keepPickedHeroes(view, picked);
   const enemies = missionEnemiesSettled(view.enemySheets, game.missionIndex);
 
   return (
     missionRoadLoaded(view, game.missionIndex) &&
     enemies &&
-    heroSheetFor(view, game.settings.hero).settled
+    picked.every((id) => heroSheetFor(view, id).settled)
   );
 }
 

@@ -13,20 +13,27 @@ function playingAs(hero) {
   return createPlayingGame({ settings: { hero } });
 }
 
+function holding(game, id) {
+  game.player.weapon = { id, durability: Infinity };
+
+  return game.player;
+}
+
 describe("each Shade's glow", () => {
   it('colors the sword by the Shade and leaves the other weapons alone', () => {
     const game = playingAs('firefly');
-    expect(trailColorOf(game, 'sword')).toBe(HERO_THEMES.firefly.blade);
-    expect(sparkColorOf(game, 'sword')).toBe(HERO_THEMES.firefly.spark);
-    expect(trailColorOf(game, 'axe')).toBe(WEAPON_COLORS.axe.trail);
+    expect(trailColorOf(game, holding(game, 'sword'))).toBe(HERO_THEMES.firefly.blade);
+    expect(sparkColorOf(game, holding(game, 'sword'))).toBe(HERO_THEMES.firefly.spark);
+    expect(trailColorOf(game, holding(game, 'axe'))).toBe(WEAPON_COLORS.axe.trail);
   });
 
   it("lets the Ember Shade's spear burn with its sword's fire, and only its own", () => {
     const ember = playingAs('ember');
-    expect(trailColorOf(ember, 'spear')).toBe(HERO_THEMES.ember.blade);
-    expect(sparkColorOf(ember, 'spear')).toBe(HERO_THEMES.ember.spark);
-    expect(trailColorOf(ember, 'fists')).toBe(WEAPON_COLORS.fists.trail);
-    expect(trailColorOf(playingAs('moss'), 'spear')).toBe(WEAPON_COLORS.spear.trail);
+    expect(trailColorOf(ember, holding(ember, 'spear'))).toBe(HERO_THEMES.ember.blade);
+    expect(sparkColorOf(ember, holding(ember, 'spear'))).toBe(HERO_THEMES.ember.spark);
+    expect(trailColorOf(ember, holding(ember, 'fists'))).toBe(WEAPON_COLORS.fists.trail);
+    const moss = playingAs('moss');
+    expect(trailColorOf(moss, holding(moss, 'spear'))).toBe(WEAPON_COLORS.spear.trail);
   });
 
   it('sheds motes of its own color, the Firefly Shade far more often than the Moss Shade', () => {

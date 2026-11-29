@@ -3,6 +3,7 @@ import { hasMirages } from '../../bosses/mirage.js';
 import { isMissionBoss } from '../../stage/mission.js';
 import { BOSS_MOVEMENT } from './boss-movement.js';
 import { standStill } from './movement.js';
+import { heroNear } from '../../coop/heroes.js';
 
 const CALM = { pace: 1, cooldown: 1 };
 
@@ -36,7 +37,7 @@ function canUse(game, skill, { boss, state, distance }) {
     distance <= far &&
     (!skill.alone || standsAlone(game)) &&
     (!skill.noMirages || !hasMirages(boss)) &&
-    (!skill.airborne || game.player.airborne)
+    (!skill.airborne || heroNear(game, boss.x).airborne)
   );
 }
 
@@ -112,7 +113,7 @@ function attackOrMove(game, boss, context) {
 export function thinkKitBoss(game, boss, { kit, distance }) {
   const state = kitState(boss);
   const phase = phaseOf(boss, kit);
-  const player = game.player;
+  const player = heroNear(game, boss.x);
   if (tryOpener(game, boss, { kit, state })) {
     return;
   }

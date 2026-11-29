@@ -57,7 +57,7 @@ export function leapLift(time) {
 
 // gold rises off him while the dav's blade blazes
 function blaze(game, player) {
-  const theme = themeOf(game);
+  const theme = themeOf(game, player);
   game.particles.push({
     kind: 'mote',
     x: player.x + randomBetween(-16, 16),
@@ -84,7 +84,7 @@ function release(game, player) {
   }
 
   const x = game.camera.x + VIEW_WIDTH / 2;
-  const color = themeOf(game).blade;
+  const color = themeOf(game, player).blade;
   addScreenCut(game, { x, y: player.y - SCREEN_CUT_HEIGHT, angle: SCREEN_CUT_ANGLE, color });
   game.flashTime = 6;
   shake(game, 4, 14);
@@ -104,7 +104,7 @@ function leap(game, player, time) {
       y: player.y,
       facing: player.facing,
       sprite: player.ultFrame,
-      color: themeOf(game).blade,
+      color: themeOf(game, player).blade,
       life: 10,
     });
   }

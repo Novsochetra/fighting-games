@@ -2,6 +2,7 @@ import { FX_COLORS } from '../../art/fx-colors.js';
 import { shake } from '../fx/camera-fx.js';
 import { addDust } from '../fx/particles.js';
 import { groundAt, isWall } from '../stage/terrain.js';
+import { heroNear } from '../coop/heroes.js';
 
 const ROOT_DAMAGE = 12;
 // the first root bursts just past his fists, in his own units (body-point.js)
@@ -53,7 +54,7 @@ export function burstRoots(game, boss, move) {
     rootLine(game, boss, roots, direction);
   }
 
-  plantRoot(game, boss, { x: game.player.x, delay: roots.underHero, marked: true });
+  plantRoot(game, boss, { x: heroNear(game, boss.x).x, delay: roots.underHero, marked: true });
   shake(game, 3, 12);
   game.io.sfx('roots', false, { x: boss.x });
 }

@@ -45,7 +45,7 @@ function loseSavedRun(page) {
 describe('a run saved on an earlier visit', () => {
   it('is offered first on the title, with a new game under it', () => {
     openPage({ checkpoint: SAVED });
-    expect(visibleButtons().slice(0, 3)).toEqual(['Continue mission 5', 'New game', 'Leaderboard']);
+    expect(visibleButtons().slice(0, 3)).toEqual(['Continue mission 5', 'New game', '2 Players']);
     expect(document.querySelectorAll('#m-title .mbtn.primary:not([hidden])')).toHaveLength(1);
   });
 
@@ -92,7 +92,7 @@ describe('a run saved on an earlier visit', () => {
     ]);
     page.act('quit');
     page.menus.sync();
-    expect(visibleButtons().slice(0, 2)).toEqual(['Play', 'Leaderboard']);
+    expect(visibleButtons().slice(0, 2)).toEqual(['Play', '2 Players']);
   });
 });
 

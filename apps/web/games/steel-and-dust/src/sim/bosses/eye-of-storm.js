@@ -1,5 +1,6 @@
 import { screenEdges } from '../fighters/arena-bounds.js';
 import { markStrike } from '../hazards/storm-strikes.js';
+import { heroNear } from '../coop/heroes.js';
 
 const EDGE = 8;
 
@@ -12,7 +13,7 @@ export function stormWaveAt(move, time) {
 export function callStormWave(game, boss, [, offsets]) {
   const { left, right } = screenEdges(game);
   for (const offset of offsets) {
-    const x = game.player.x + offset;
+    const x = heroNear(game, boss.x).x + offset;
     if (x > left + EDGE && x < right - EDGE) {
       markStrike(game, boss, { x });
     }
@@ -23,6 +24,6 @@ export function callStormWave(game, boss, [, offsets]) {
 
 // the last and greatest strike, on the hero
 export function callGreatStrike(game, boss) {
-  markStrike(game, boss, { x: game.player.x, great: true });
+  markStrike(game, boss, { x: heroNear(game, boss.x).x, great: true });
   game.io.sfx('zap', false, { x: boss.x });
 }

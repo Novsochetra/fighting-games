@@ -5,6 +5,7 @@ import { bodyPoint } from '../fighters/body-point.js';
 import { groundAt } from '../stage/terrain.js';
 import { FIST_ON_FRAME, fistOf } from './chain-fist.js';
 import { dragIn, grab, holdHero, letGo } from './chain-pull.js';
+import { heroNear } from '../coop/heroes.js';
 
 // it flies at a hero's waist, in pixels off the ground, low enough to jump as it comes
 const AIM = 12;
@@ -18,7 +19,7 @@ export const hookArea = (hook) => ({ x: hook.x - 5, y: hook.y - 5, width: 10, he
 // the hook leaves his fist for the hero's waist where the hero stands as he throws
 export function throwHook(game, boss, move) {
   const fist = bodyPoint(boss, FIST_ON_FRAME[3]);
-  const hero = game.player;
+  const hero = heroNear(game, boss.x);
   const dx = Math.max(24, Math.abs(hero.x - fist.x));
   const dy = hero.y - AIM - fist.y;
   const length = Math.hypot(dx, dy);
@@ -31,6 +32,7 @@ export function throwHook(game, boss, move) {
     direction: boss.facing,
     speed: 0,
     owner: boss,
+    hero,
     chop: move.hook.chop,
     state: 'out',
     side: boss.side,
@@ -52,8 +54,8 @@ function stepToward(hook, to, speed) {
   return gap <= speed;
 }
 
-function catches(game, hook) {
-  const hero = game.player;
+function catches(_game, hook) {
+  const { hero } = hook;
   const body = hurtBox(hero);
 
   return Boolean(body) && canBeHit(hero, {}) && overlaps(hookArea(hook), body);

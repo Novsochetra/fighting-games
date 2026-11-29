@@ -25,7 +25,7 @@ function leaveAfterimage(game, player) {
     y: player.y,
     facing: player.facing,
     sprite: player.ultFrame,
-    color: themeOf(game).blade,
+    color: themeOf(game, player).blade,
     life: 14,
   });
 }
@@ -48,7 +48,13 @@ function iaiCut(game, player, strike) {
   player.ultFrame = ULT_SPRITES[strike % ULT_SPRITES.length];
   if (!targets.length) {
     const x = player.x + player.facing * 14;
-    addSparks(game, { x, y: player.y - 22, count: 6, color: themeOf(game).spark, speed: 2.4 });
+    addSparks(game, {
+      x,
+      y: player.y - 22,
+      count: 6,
+      color: themeOf(game, player).spark,
+      speed: 2.4,
+    });
     return;
   }
 
@@ -56,7 +62,7 @@ function iaiCut(game, player, strike) {
   blinkTo(game, player, target, strike % 2 ? 1 : -1);
   const y = target.y - 18 * target.scale;
   applyHit(game, { attacker: player, target, move: ABSOLUTE_ZERO.cut, x: target.x, y });
-  addCutLine(game, { x: target.x, y, angle: strike * 1.3, color: themeOf(game).blade });
+  addCutLine(game, { x: target.x, y, angle: strike * 1.3, color: themeOf(game, player).blade });
   freezeTarget(game, target, { duration: HELD, shatter: ABSOLUTE_ZERO.shatter });
 }
 

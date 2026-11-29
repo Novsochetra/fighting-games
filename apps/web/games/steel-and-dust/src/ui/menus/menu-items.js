@@ -17,6 +17,7 @@ const ITEMS_BEFORE_BACK = {
   settings: '.setlink',
   section: '.setrow',
   heroes: '.hero-card',
+  join: '.mbtn',
   leaderboard: '.tabs button, .board-row',
   help: '.tabs button',
 };

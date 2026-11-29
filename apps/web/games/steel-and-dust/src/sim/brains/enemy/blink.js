@@ -5,6 +5,7 @@ import { bodySize } from '../../fighters/body-point.js';
 import { floorUnder, placeOnGround } from '../../fighters/terrain-motion.js';
 import { addDust, addSparks } from '../../fx/particles.js';
 import { addBurst } from '../../summons/bursts.js';
+import { heroNear } from '../../coop/heroes.js';
 
 const BLINK_COOLDOWN = 150;
 const AMBUSH_GAP = 26;
@@ -29,7 +30,7 @@ function whirl(game, fighter) {
 }
 
 function escapeX(game, fighter) {
-  const player = game.player;
+  const player = heroNear(game, fighter.x);
   const bounds = arenaBounds(game, fighter);
   const roomRight = bounds.max - player.x > player.x - bounds.min;
 
@@ -38,7 +39,7 @@ function escapeX(game, fighter) {
 
 // casters slip away from a hero who closes in; assassins reappear behind the hero instead
 function landingX(game, fighter) {
-  const player = game.player;
+  const player = heroNear(game, fighter.x);
   const toPlayer = Math.sign(player.x - fighter.x) || 1;
 
   return fighter.def.ranged ? escapeX(game, fighter) : player.x + toPlayer * AMBUSH_GAP;
@@ -49,7 +50,7 @@ function blinkTo(game, fighter, { x, puff }) {
   puff(game, fighter);
   fighter.x = clamp(x, bounds.min, bounds.max);
   placeOnGround(game.terrain, fighter);
-  fighter.facing = game.player.x >= fighter.x ? 1 : -1;
+  fighter.facing = heroNear(game, fighter.x).x >= fighter.x ? 1 : -1;
   fighter.vx = 0;
   puff(game, fighter);
   game.io.sfx('warp', false, { vol: 0.6, x: fighter.x });

@@ -1,12 +1,11 @@
 import { randomBetween } from '../../lib/math.js';
 import { themeOf } from '../fighters/hero-colors.js';
+import { heroesOf } from '../coop/heroes.js';
 
 const QUIET_STATES = new Set(['ko', 'down', 'ult']);
 
-// each Shade sheds motes of its own glow; the Firefly Shade trails a whole swarm
-export function shedHeroAura(game) {
-  const player = game.player;
-  const { aura } = themeOf(game);
+function shedAura(game, player) {
+  const { aura } = themeOf(game, player);
   if (game.mode !== 'play' || QUIET_STATES.has(player.state) || game.tickCount % aura.every) {
     return;
   }
@@ -21,4 +20,13 @@ export function shedHeroAura(game) {
     maxLife: 28,
     color: aura.color,
   });
+}
+
+// each Shade sheds motes of its own glow; the Firefly Shade trails a whole swarm
+export function shedHeroAura(game) {
+  for (const hero of heroesOf(game)) {
+    if (!hero.away) {
+      shedAura(game, hero);
+    }
+  }
 }

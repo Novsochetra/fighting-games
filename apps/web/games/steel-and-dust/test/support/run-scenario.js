@@ -11,6 +11,10 @@ export function runScenario(driver, scenario) {
     }
 
     bot.step(tick);
+    if (scenario.partner) {
+      driver.steerPartner(tick);
+    }
+
     driver.tick();
     driver.afterTick();
     if (tick % scenario.sampleEvery === 0) {

@@ -5,6 +5,7 @@ import { addDust } from '../fx/particles.js';
 import { spawnRaiderAt } from '../stage/spawn-enemy.js';
 import { groundAt } from '../stage/terrain.js';
 import { addBurst } from '../summons/bursts.js';
+import { heroNear } from '../coop/heroes.js';
 
 const MARGIN = 12;
 // the earth bursting up round a raider is drawn smaller than round the Scorpion Queen
@@ -33,7 +34,7 @@ export function burrowAt(game, { kind, x }) {
 }
 
 function crawl(game, mound) {
-  const gap = game.player.x - mound.x;
+  const gap = heroNear(game, mound.x).x - mound.x;
 
   if (Math.abs(gap) <= BURROW.speed || mound.time >= BURROW.track) {
     mound.haltAt = mound.time;

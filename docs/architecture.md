@@ -1143,6 +1143,11 @@ The boxes that change only now and then (the weapon, the lives, the score and th
 drawn once into a stamp of what they show (`src/render/hud/box-stamp.js`) and laid down with one
 `drawImage` a frame; drawn part by part they took most of the HUD's time.
 
+Chrome lets go of a drawn sprite's decoded pixels when it likes and decodes them again on its next
+draw, which held a busy fight's frame for 50 to 80 ms. So each sprite the game loads is also made
+into a bitmap that stays decoded, and the canvases the game draws on are handed that bitmap in
+the image's place (`src/boot/decoded-images.js`, wired by `createGameView` in `src/boot/game-view.js`).
+
 The touch controls are drawn by the touch pad (see Touch pad and skins) from a skin in
 `src/data/skins/`: `classic` is the controls as they always stood, placing nothing, so
 `styles/touch-buttons.css` places the buttons and the screen fit rests the stick
@@ -1234,6 +1239,40 @@ standard gamepad's `vibrationActuator` (Chrome, Edge and Safari on a Mac), or th
 time, so each rumble of a cue starts when the last one ends, and a new cue cuts off the rest of the
 one playing. Safari on iPhone and iPad can do neither, so Settings shows Vibration only where one of
 them exists (`canVibrate`); turning it on plays a blow's cue as a taste.
+
+### Two players
+
+A run for two (2 Players on the title) puts a second hero, the partner, on the road beside the
+player, on one screen of one game: both heroes run in the same 60 Hz simulation on one device, so
+there is no network between the two players and nothing to wait for or to make up. Player 2 joins on
+the Player 2 panel (`src/ui/coop/`) with START on a second pad or on a phone linked as a pad, or
+takes the arrow-key half of the keyboard (`PARTNER_KEY_ACTIONS` in `src/input/key-actions.js`); then
+each player picks a Shade on the hero list, Player 1 first. Who plays the partner and with what is
+the seat (`src/input/partner-seat.js`), kept out of the simulation. Every pad is read once a tick by
+one reader (`src/input/gamepad.js`), as a phone pad hands over its taps once a read: the seat's pad
+drives the partner, and the player takes the first other pad.
+
+`src/sim/coop/` holds what a run for two adds to the simulation: `game.coop` (the partner's Shade
+and input), `game.partner` (a second fighter on the player's side, with its own `heroId` and
+`input`) and the helpers every system asks instead of `game.player` (`heroes.js`). Each helper gives
+the player alone when there is no partner, so a run for one plays and draws exactly as before and
+the behavior lock holds unchanged.
+
+- **Targets:** raiders, bosses and what they throw go for the nearest hero still fighting
+  (`heroNear`); a hook, a gaze or a curse keeps the hero it was aimed at. The hero furthest along
+  opens zones and calls waves (`leadHero`).
+- **Screen:** the camera keeps the two heroes' middle in the centre, and the screen's edges hold each
+  one in. The two heroes pass through each other (`separate.js`), so neither blocks the other. Between two roads the run is the player's: the partner steps off as it starts and back
+  on beside the player after (`keepPartnerOnRoad`).
+- **Shared:** the score, the purse, the combo, the ULT bar and the lives. A hero who falls with a
+  life left gets straight back up on it, with no menu to stop the other's fight; with none left
+  they stay down till the fight is won, and the run ends once no hero is standing
+  (`coop/falls.js`). Loot and pickups go to whichever hero touches them.
+- **Off the record:** a run for two is played in one sitting. It saves no run, asks for no online
+  ticket and stays off the leaderboard, and leaves a saved run for one as it was.
+- **Drawn:** each hero from their own Shade's strips (`draw-fighters.js`), both kept loaded
+  (`keepPickedHeroes`), with P1 or P2 over their head in their Shade's spark and the partner's
+  health in a small box under the player's (`partner-panel.js`).
 
 ### Online leaderboard
 

@@ -3,6 +3,7 @@ import { clamp } from '../../lib/math.js';
 import { shake } from '../fx/camera-fx.js';
 import { addSparks } from '../fx/particles.js';
 import { floorBelow } from '../stage/terrain.js';
+import { heroNear } from '../coop/heroes.js';
 
 const GRAVITY = 0.18;
 const LIFT = -4.2;
@@ -21,7 +22,7 @@ function landingTime(drop) {
 export function lobSlagPot(game, boss) {
   const x = boss.x + boss.facing * THROWING_FIST.ahead * boss.scale;
   const y = boss.y - THROWING_FIST.up * boss.scale;
-  const distance = Math.max(30, (game.player.x - x) * boss.facing);
+  const distance = Math.max(30, (heroNear(game, boss.x).x - x) * boss.facing);
   const target = x + boss.facing * distance;
   const landing = { x: target, floor: floorBelow(game.terrain, target, y) };
   game.projectiles.push({

@@ -4,6 +4,7 @@ import { shake } from '../fx/camera-fx.js';
 import { addDust } from '../fx/particles.js';
 import { groundAt } from '../stage/terrain.js';
 import { strikeArea } from './strike.js';
+import { heroIdOf } from '../coop/heroes.js';
 
 // a relief soldier's life in ticks: it steps out of the stone, thrusts, holds the lunge, crumbles
 export const SOLDIER_TIMING = { rise: 8, strike: 14, crumble: 26, end: 36 };
@@ -19,10 +20,10 @@ const COMBO_SOLDIER = {
 
 // a soldier carved on the Bayon's walls stepping out of the ground ahead of the hero in his own
 // shape, and thrusting once
-export function raiseSoldier(game, { x, direction, hit, delay = 0 }) {
+export function raiseSoldier(game, { x, direction, hit, hero, delay = 0 }) {
   game.summons.push({
     kind: 'soldier',
-    hero: game.settings.hero,
+    hero,
     x,
     y: groundAt(game.terrain, x),
     direction,
@@ -87,6 +88,7 @@ export function raiseComboSoldiers(game, fighter, count) {
       x: fighter.x + fighter.facing * (18 + i * 26),
       direction: fighter.facing,
       hit: COMBO_SOLDIER,
+      hero: heroIdOf(game, fighter),
       delay: i * 5,
     });
   }

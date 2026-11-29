@@ -197,6 +197,7 @@
   --duration-slow: 450ms;
   --duration-logo: 600ms;
   --duration-pulse: 800ms;
+  --duration-breathe: 1600ms;
   --duration-sprite-idle: 900ms;
   --duration-sprite-win: 600ms;
   --duration-loader-follow: 700ms;

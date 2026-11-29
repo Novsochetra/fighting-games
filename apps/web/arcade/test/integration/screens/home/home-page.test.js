@@ -47,7 +47,7 @@ describe('home page with the real catalog', () => {
   it('puts the first game in the spotlight, with its art behind the carousel', async () => {
     await bootWithSteelAndDust();
     expect(spotlightTitle()).toBe('Steel & Dust');
-    expect(byId('spotlight-meta').textContent).toBe("Beat 'em up · 1 player · 2026");
+    expect(byId('spotlight-meta').textContent).toBe("Beat 'em up · 1-2 players · 2026");
     expect(byId('spotlight-summary').textContent).toBe('A side-scrolling pixel-art brawler.');
     expect(byId('play').getAttribute('href')).toBe(onPage('games/steel-and-dust/'));
     expect(byId('play').getAttribute('aria-label')).toBe('Play Steel & Dust');

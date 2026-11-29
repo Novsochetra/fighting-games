@@ -30,6 +30,8 @@ describe('game menus on the real page', () => {
 
   it('moves the highlight with the arrow keys and opens How to play with Enter', () => {
     key('ArrowDown');
+    expect(selected().textContent).toBe('2 Players');
+    key('ArrowDown');
     expect(selected().textContent).toBe('Leaderboard');
     key('ArrowDown');
     expect(selected().textContent).toBe('How to play');
@@ -41,6 +43,7 @@ describe('game menus on the real page', () => {
   });
 
   it('opens each section of Settings on a screen of its own, and changes a setting with the keys', () => {
+    key('ArrowDown');
     key('ArrowDown');
     key('ArrowDown');
     key('ArrowDown');

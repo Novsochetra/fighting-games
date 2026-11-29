@@ -23,7 +23,7 @@ function redash(game, player, { buffer, direction }) {
   }
 
   dash(game, player, next);
-  consumeBuffer(game);
+  consumeBuffer(game, player);
 
   return true;
 }
@@ -66,6 +66,6 @@ export function thinkDash(game, player, intent) {
     startDashAttack(game, player, intent);
   } else if (buffer.action === 'jump' && !player.airborne) {
     jump(game, player, { vy: -5.8, vx: player.facing * 2.2 });
-    consumeBuffer(game);
+    consumeBuffer(game, player);
   }
 }

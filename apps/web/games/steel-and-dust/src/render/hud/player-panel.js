@@ -1,8 +1,9 @@
-import { COLORS } from '../../art/colors.js';
 import { drawBar } from './bar.js';
 import { drawBoxStamped } from './box-stamp.js';
+import { healthColor } from './health-color.js';
 import { drawPlaque } from './hud-frames.js';
 import { drawLives, LIVES_WIDTH } from './lives.js';
+import { drawPartnerPanel } from './partner-panel.js';
 import { LIVES_BOX, ROW_ONE, ROW_TWO, VITALS_BOX } from './top-bar.js';
 import { drawUltGauge } from './ult-gauge.js';
 import { drawWeaponBox } from './weapon-box.js';
@@ -10,18 +11,6 @@ import { drawWeaponBox } from './weapon-box.js';
 const BAR_INSET = 6;
 const BAR_X = VITALS_BOX.x + BAR_INSET;
 const BAR_WIDTH = VITALS_BOX.width - BAR_INSET * 2;
-
-function healthColor(fraction, tickCount) {
-  if (fraction > 0.5) {
-    return COLORS.mint;
-  }
-
-  if (fraction > 0.25) {
-    return COLORS.amber;
-  }
-
-  return (tickCount >> 3) & 1 ? COLORS.red : COLORS.salmon;
-}
 
 function drawHealth(painter, player, tickCount) {
   const fraction = player.hp / player.maxHp;
@@ -60,4 +49,5 @@ export function drawPlayerPanel(painter, game, view) {
   drawHealth(painter, game.player, game.tickCount);
   drawUltGauge(painter, game, { x: BAR_X, y: ROW_TWO, width: BAR_WIDTH });
   drawLivesBox(painter, game, view);
+  drawPartnerPanel(painter, game, view);
 }

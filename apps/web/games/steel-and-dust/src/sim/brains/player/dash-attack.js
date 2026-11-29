@@ -1,3 +1,4 @@
+import { inputOf } from '../../coop/heroes.js';
 import { consumeBuffer } from './controls.js';
 import { startHeroMove } from './heavy-gate.js';
 import { pickAirMove } from './pick-move.js';
@@ -11,7 +12,7 @@ function dashAttackId(game, player, buffer) {
     return player.airborne ? 'AL' : 'DA';
   }
 
-  return player.airborne ? pickAirMove(buffer, game.input.held, null) : 'UK';
+  return player.airborne ? pickAirMove(buffer, inputOf(game, player).held, null) : 'UK';
 }
 
 // dash attacks go the way you hold
@@ -21,5 +22,5 @@ export function startDashAttack(game, player, { buffer, direction }) {
   }
 
   startHeroMove(game, player, dashAttackId(game, player, buffer));
-  consumeBuffer(game);
+  consumeBuffer(game, player);
 }

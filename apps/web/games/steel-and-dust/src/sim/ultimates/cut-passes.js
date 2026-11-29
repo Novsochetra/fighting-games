@@ -10,6 +10,7 @@ import { hangCut } from '../summons/hanging-cuts.js';
 import { strikeTarget } from '../summons/strike.js';
 import { ultTargets } from './common.js';
 import { passAt, passFrame, PASSES, SWORD_ROW } from './cut-timing.js';
+import { heroIdOf } from '../coop/heroes.js';
 
 const { beyond, crossTicks, cut: CUT } = THOUSAND_CUTS;
 // with no raider on screen he cuts through the air, this far either side of where he stood
@@ -102,7 +103,7 @@ function cutThrough(game, player, index) {
     { x: player.x, direction: player.facing, side: 'player' },
     { target, move: CUT },
   );
-  const color = themeOf(game).blade;
+  const color = themeOf(game, player).blade;
   const offset = [randomBetween(-4, 4), (count % 3) * 6 - 6];
   hangCut(game, { target, angle, bow: player.facing, color, offset });
 }
@@ -116,7 +117,13 @@ export function runPass(game, player, time) {
   if (time === pass.start) {
     if (index > 0) {
       const sprite = [...PASSES[index - 1].sprite, SWORD_ROW];
-      leaveCarving(game, { x: player.x, y: player.y, facing: player.facing, sprite });
+      leaveCarving(game, {
+        x: player.x,
+        y: player.y,
+        facing: player.facing,
+        sprite,
+        hero: heroIdOf(game, player),
+      });
     }
 
     startPass(game, player, index);

@@ -4,6 +4,7 @@ import { isPlayer } from '../fighters/loadout.js';
 import { addImpact } from '../fx/effects.js';
 import { addSparks } from '../fx/particles.js';
 import { showHint } from '../hints.js';
+import { isHero } from '../coop/heroes.js';
 
 // whether the blow connected: a block does, so the striker's follow-up plays; the hero's parried
 // blow does not, the hero already reeling (guard-counter.js), but a parried shot or summon is
@@ -12,7 +13,7 @@ export function blockHit(game, hit) {
   const { attacker, target } = hit;
   if (isParrying(target)) {
     parryHit(game, hit);
-    return attacker !== game.player;
+    return !isHero(game, attacker);
   }
 
   const x = target.x + target.facing * 9 * target.scale;

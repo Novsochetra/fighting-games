@@ -31,7 +31,7 @@ function pinHook(hook, hero) {
 }
 
 export function grab(game, hook) {
-  const hero = game.player;
+  const { hero } = hook;
   hero.move = null;
   hero.hitboxActive = false;
   hero.trail.length = 0;
@@ -45,7 +45,7 @@ export function grab(game, hook) {
 // the hero is dragged along the ground to the spot his chop lands on
 export function dragIn(game, hook) {
   const { owner: boss, chop } = hook;
-  const hero = game.player;
+  const { hero } = hook;
   const gap = boss.x + boss.facing * HOLD_AT * boss.scale - hero.x;
   hero.x += Math.sign(gap) * Math.min(PULL_SPEED, Math.abs(gap));
   hero.vx = 0;
@@ -59,14 +59,14 @@ export function dragIn(game, hook) {
 
 export function letGo(game, hook) {
   hook.dead = true;
-  const hero = game.player;
+  const { hero } = hook;
   if (hook.state === 'pull' || hook.state === 'held') {
     hero.stateTime = Math.min(hero.stateTime, LET_GO_STUN);
   }
 }
 
 export function holdHero(game, hook) {
-  const hero = game.player;
+  const { hero } = hook;
   hero.vx = 0;
   pinHook(hook, hero);
   if (hook.owner.moveTime >= hook.owner.move.letGoAt) {

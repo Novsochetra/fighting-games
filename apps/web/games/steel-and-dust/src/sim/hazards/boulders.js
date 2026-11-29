@@ -6,6 +6,7 @@ import { addDust } from '../fx/particles.js';
 import { floorBelow } from '../stage/terrain.js';
 import { addBurst } from '../summons/bursts.js';
 import { hitArea } from './shot-hits.js';
+import { heroNear } from '../coop/heroes.js';
 
 const GRAVITY = 0.18;
 const LOB_LIFT = -4.2;
@@ -34,9 +35,9 @@ function addBoulder(game, fields) {
 // the boulder leaves his fist and comes down where the hero stands now
 export function lobBoulder(game, fighter) {
   const { x, y } = bodyPoint(fighter, RELEASE);
-  const drop = floorUnder(game.terrain, game.player) - y;
+  const drop = floorUnder(game.terrain, heroNear(game, fighter.x)) - y;
   const flight = (-LOB_LIFT + Math.sqrt(LOB_LIFT * LOB_LIFT + 2 * GRAVITY * drop)) / GRAVITY;
-  const speed = clamp(Math.abs(game.player.x - x) / flight, 0.6, 3.6);
+  const speed = clamp(Math.abs(heroNear(game, fighter.x).x - x) / flight, 0.6, 3.6);
   const direction = fighter.facing;
   const size = bodySize(fighter, BOULDER_SIZE);
   addBoulder(game, {

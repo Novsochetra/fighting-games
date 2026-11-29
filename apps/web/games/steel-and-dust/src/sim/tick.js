@@ -4,6 +4,7 @@ import { handleGlobalKeys } from './input/global-keys.js';
 import { clearPressed } from './input/create-input.js';
 import { readInput, repeatHeldAttack } from './input/read-input.js';
 import { simulateStep } from './step.js';
+import { heroesOf, inputOf } from './coop/heroes.js';
 
 const RUNNING_MODES = new Set(['play', 'over', 'clear']);
 
@@ -49,7 +50,9 @@ export function runTick(game) {
     runWorld(game);
   }
 
-  clearPressed(game.input);
+  for (const hero of heroesOf(game)) {
+    clearPressed(inputOf(game, hero));
+  }
 }
 
 export function tick(game) {

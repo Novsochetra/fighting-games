@@ -55,10 +55,20 @@ const PAD_ROWS = [
   ['Pause', 'Start'],
 ];
 
+const TWO_PLAYER_ROWS = [
+  ['Join', '2 Players on the title, then START on a second pad or a phone linked as a pad'],
+  [
+    'One keyboard',
+    `Player 2 runs with ${key('←')} ${key('→')}, jumps with ${key('↑')} or ${key('Enter')}, attacks with ${key(',')} ${key('.')} ${key('/')} and dashes with right ${key('Shift')}`,
+  ],
+  ['Lives', 'shared: a fallen hero gets straight back up while a life is left'],
+];
+
 export function controlsHtml({ touch, stick, dpad = false }) {
   const touchTable = table('Touch', touchRows(stick, dpad));
   const keys = table('Keyboard', KEY_ROWS);
   const pad = table('Gamepad', PAD_ROWS);
+  const twoPlayers = table('Two players', TWO_PLAYER_ROWS);
 
-  return touch ? touchTable + keys + pad : keys + pad + touchTable;
+  return (touch ? touchTable + keys + pad : keys + pad + touchTable) + twoPlayers;
 }

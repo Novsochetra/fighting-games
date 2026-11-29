@@ -1,3 +1,5 @@
+import { COOP_SCENARIO } from './coop-scenario.js';
+
 export const SCENARIOS = {
   campaign: {
     seed: 1234,
@@ -283,4 +285,5 @@ export const SCENARIOS = {
     renderEvery: 240,
     scheduled: { 600: ['fill'], 1200: ['w4'], 2400: ['w2'], 3000: ['fill'], 3600: ['w3'] },
   },
+  coop: COOP_SCENARIO,
 };

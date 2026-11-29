@@ -8,6 +8,7 @@ import { tryLeap } from './leap.js';
 import { thinkMelee } from './melee.js';
 import { standStill, walk } from './movement.js';
 import { thinkSlinger } from './slinger.js';
+import { allHeroesDown, heroNear } from '../../coop/heroes.js';
 
 function arenaMiddle(game) {
   const { left, right } = screenEdges(game);
@@ -25,7 +26,7 @@ function walkIntoArena(game, fighter) {
 }
 
 function fightIsOff(game) {
-  return game.player.state === 'ko' || game.mode !== 'play' || isFightOver(game);
+  return allHeroesDown(game) || game.mode !== 'play' || isFightOver(game);
 }
 
 function isPlayerDown(player) {
@@ -33,7 +34,7 @@ function isPlayerDown(player) {
 }
 
 function faceThePlayer(game, fighter) {
-  const dx = game.player.x - fighter.x;
+  const dx = heroNear(game, fighter.x).x - fighter.x;
   fighter.facing = dx >= 0 ? 1 : -1;
   if (fighter.ai.cooldown > 0) {
     fighter.ai.cooldown--;
@@ -69,7 +70,7 @@ export function thinkEnemy(game, fighter) {
     return;
   }
 
-  const playerDown = isPlayerDown(game.player);
+  const playerDown = isPlayerDown(heroNear(game, fighter.x));
   maybeTakeToken(game, fighter, playerDown);
   if (fighter.def.blink && tryBlink(game, fighter, distance)) {
     return;

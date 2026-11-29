@@ -7,6 +7,8 @@ import { spawnEnemy } from '../../src/sim/stage/spawn-enemy.js';
 import { isWall, waterAt } from '../../src/sim/stage/terrain.js';
 import { tick } from '../../src/sim/tick.js';
 import { snapshotGame } from './snapshot.js';
+import { startCoop } from '../../src/sim/coop/partner.js';
+import { steerPartner } from './partner-bot.js';
 
 const ACTION_FOR_KEY = {
   L: 'light',
@@ -33,7 +35,8 @@ function wallAhead(game) {
   return isWall(terrain, aheadX, player.y) || waterAt(terrain, aheadX) !== null;
 }
 
-export function createScenarioGame(hero, mission = 0) {
+// a `partner` Shade makes it a run for two
+export function createScenarioGame(hero, mission = 0, partner = null) {
   const game = createGame({
     settings: { ...defaultSettings(false), training: true, aim: true, ...(hero && { hero }) },
     device: { coarsePointer: false, touchUsed: false },
@@ -41,6 +44,10 @@ export function createScenarioGame(hero, mission = 0) {
     hintsSeen: {},
     io: {},
   });
+  if (partner) {
+    startCoop(game, partner);
+  }
+
   selectMission(game, mission);
 
   return game;
@@ -68,6 +75,7 @@ export function createGameDriver(game, renderFrame) {
 
     act: (name) => MENU_ACTIONS[name](game),
     spawn: (kind, side) => spawnEnemy(game, kind, side),
+    steerPartner: (at) => steerPartner(game.coop.input, at),
     tick: () => tick(game),
 
     afterTick() {

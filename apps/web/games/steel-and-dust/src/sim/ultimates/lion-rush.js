@@ -10,6 +10,7 @@ import { addBurst } from '../summons/bursts.js';
 import { leaveEcho } from '../summons/echoes.js';
 import { ultTargets } from './common.js';
 import { blowAt, FISTS_ROW, RUSH_BLOWS, RUSH_END, rushFrame } from './rush-timing.js';
+import { heroIdOf } from '../coop/heroes.js';
 
 const { zipTicks, blow: BLOW, drop: DROP } = POUNDING_LION;
 // px from a raider he strikes it from, coming in from alternate sides
@@ -110,6 +111,7 @@ function strike(game, player, index) {
     facing: player.facing,
     sprite: player.ultFrame,
     target,
+    hero: heroIdOf(game, player),
   });
 }
 

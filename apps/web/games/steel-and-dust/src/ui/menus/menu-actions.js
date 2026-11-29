@@ -1,4 +1,5 @@
 import { HEROES } from '../../data/heroes.js';
+import { coopActions, pickCoopHero, playAlone } from '../coop/coop-actions.js';
 import {
   continueAs,
   cycleWeapon,
@@ -24,15 +25,22 @@ const QUIET_ACTIONS = new Set([
   'play',
   'continue',
   'continueSaved',
+  'twoPlayers',
 ]);
 
-// the same Shade list starts a run from the title and brings a fallen hero back as any Shade
-function heroActions(game, begin) {
+// the same Shade list starts a run from the title, picks both Shades of a run for two and brings a
+// fallen hero back as any Shade
+function heroActions({ game, menus, seat }, begin) {
   const actions = {};
   for (const hero of HEROES) {
     actions[`hero-${hero.id}`] = () => {
       if (game.mode === 'over') {
         continueAs(game, hero.id);
+        return;
+      }
+
+      if (seat.picking) {
+        pickCoopHero(game, { menus, seat, begin }, hero.id);
         return;
       }
 
@@ -47,16 +55,18 @@ function heroActions(game, begin) {
 
 // a new run starts at the first mission and a saved one where it was saved: its road is set up
 // behind the menu, then the Shade is chosen
-function playAction(game, menus) {
+function playAction({ game, menus, seat }) {
   return () => {
+    playAlone(game, seat);
     selectMission(game, 0);
     menus.open('heroes');
   };
 }
 
-function continueSavedAction(game, menus) {
+function continueSavedAction({ game, menus, seat }) {
   return () => {
     if (game.checkpoint) {
+      playAlone(game, seat);
       resumeCheckpoint(game);
       menus.open('heroes');
     }
@@ -114,9 +124,10 @@ export function createMenuActions(services) {
     startPlay(game);
   };
   const actions = {
-    ...heroActions(game, begin),
-    play: playAction(game, menus),
-    continueSaved: continueSavedAction(game, menus),
+    ...heroActions(services, begin),
+    play: playAction(services),
+    continueSaved: continueSavedAction(services),
+    ...coopActions(services),
     ...onlineActions(services),
     ...panelActions(menus),
     again: () => playFromStart(game),

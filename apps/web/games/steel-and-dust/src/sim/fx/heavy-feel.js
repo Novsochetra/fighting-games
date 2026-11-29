@@ -6,13 +6,14 @@ import { isHeavyMove } from '../../data/moves/heavy-moves.js';
 import { WEAPONS } from '../../data/weapons/index.js';
 import { heroAnimation } from '../hero-animation.js';
 import { HEAVY_KITS } from './heavy/index.js';
+import { heroIdOf, isHero } from '../coop/heroes.js';
 
 // the afterimage trail runs from just before the strike to a little after the blow
 const TRAIL_LEAD = 2;
 const TRAIL_TAIL = 4;
 
-function shadeOf(game) {
-  return heroById(game.settings.hero).id;
+function shadeOf(game, hero) {
+  return heroById(heroIdOf(game, hero)).id;
 }
 
 // a move that rushes, dives or lunges on its own keeps its own way of moving
@@ -60,11 +61,11 @@ function strike(game, fighter, { move, kit, feel }) {
 
 // every tick of a hero's heavy: the Shade's own power gathers, strikes and trails (heavy/<shade>.js)
 export function updateHeavyFeel(game, fighter, move, time) {
-  if (fighter !== game.player || !isHeavyMove(move)) {
+  if (!isHero(game, fighter) || !isHeavyMove(move)) {
     return;
   }
 
-  const shade = shadeOf(game);
+  const shade = shadeOf(game, fighter);
   const parts = { move, kit: HEAVY_KITS[shade], feel: HEAVY_FEEL[shade], art: HEAVY_ART[shade] };
   if (time === 0) {
     windUp(game, fighter, parts);
@@ -89,7 +90,7 @@ export function updateHeavyFeel(game, fighter, move, time) {
 
 // each blow of a hero's heavy that lands
 export function heavyImpact(game, hit) {
-  if (hit.attacker === game.player && isHeavyMove(hit.move)) {
-    HEAVY_KITS[shadeOf(game)].impact(game, hit);
+  if (isHero(game, hit.attacker) && isHeavyMove(hit.move)) {
+    HEAVY_KITS[shadeOf(game, hit.attacker)].impact(game, hit);
   }
 }

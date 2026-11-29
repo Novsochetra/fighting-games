@@ -35,7 +35,7 @@ export function attackerWeapon(attacker) {
 
 export function showImpact(game, hit, { direction, hitstop }) {
   const weapon = attackerWeapon(hit.attacker);
-  const color = weapon ? sparkColorOf(game, hit.attacker.weapon.id) : COLORS.gold;
+  const color = weapon ? sparkColorOf(game, hit.attacker) : COLORS.gold;
   const heavy = hitstop >= 9;
   shake(game, shakeAmount(hitstop), hitstop + 2);
   addImpact(game, {

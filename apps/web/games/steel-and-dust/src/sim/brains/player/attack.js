@@ -1,3 +1,4 @@
+import { inputOf } from '../../coop/heroes.js';
 import { activeEnd } from '../../../data/moves/define-move.js';
 import { clamp } from '../../../lib/math.js';
 import { dash, jump } from '../../fighters/actions.js';
@@ -11,14 +12,14 @@ const GROUND_STEP = 0.25;
 // a launcher that connects jumps after the enemy while up is held or jump is pressed
 function jumpCancel(game, player, buffer) {
   const move = player.move;
-  const wantsJump = game.input.held.up || buffer?.action === 'jump';
+  const wantsJump = inputOf(game, player).held.up || buffer?.action === 'jump';
   if (!move.jumpCancel || !player.hitConfirmed || player.moveTime < activeEnd(move) || !wantsJump) {
     return false;
   }
 
   jump(game, player, { vy: -6.6 });
   if (buffer?.action === 'jump') {
-    consumeBuffer(game);
+    consumeBuffer(game, player);
   }
 
   return true;
@@ -43,12 +44,12 @@ function chainAttack(game, player, { buffer, direction }) {
     return false;
   }
 
-  const held = game.input.held;
+  const held = inputOf(game, player).held;
   const id = player.airborne ? pickAirMove(buffer, held, move) : pickGroundMove(buffer, held, move);
   if (id) {
     faceForFollowUp(game, player, direction);
     startHeroMove(game, player, id);
-    consumeBuffer(game);
+    consumeBuffer(game, player);
     return true;
   }
 
@@ -59,7 +60,7 @@ function chainAttack(game, player, { buffer, direction }) {
     }
 
     tryCharge(game, player);
-    consumeBuffer(game);
+    consumeBuffer(game, player);
     return true;
   }
 
@@ -72,7 +73,7 @@ function dashCancel(game, player, { buffer, direction }) {
   const ready = player.moveTime >= activeEnd(move) + (player.hitConfirmed ? 0 : 5);
   if (buffer.action === 'dash' && !move.dive && !(player.airborne && player.airDashUsed) && ready) {
     dash(game, player, buffer.direction || direction);
-    consumeBuffer(game);
+    consumeBuffer(game, player);
   }
 }
 

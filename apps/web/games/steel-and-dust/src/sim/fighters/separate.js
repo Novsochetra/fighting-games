@@ -40,11 +40,18 @@ function pushApart(terrain, first, second) {
   nudge(terrain, second, push * side);
 }
 
+// two heroes of a run for two pass through each other, so neither blocks the other's way
+const bothHeroes = (first, second) => first.side === 'player' && second.side === 'player';
+
 export function separateFighters(fighters, terrain) {
   for (let i = 0; i < fighters.length; i++) {
     for (let j = i + 1; j < fighters.length; j++) {
       const first = fighters[i];
       const second = fighters[j];
+      if (bothHeroes(first, second)) {
+        continue;
+      }
+
       // a raider down on the road does not shove the hero standing on the bank above it
       if (isSolid(first) && isSolid(second) && onOneLevel(terrain, first, second)) {
         pushApart(terrain, first, second);

@@ -9,6 +9,7 @@ import { addFloatText } from '../fx/effects.js';
 import { markPounce } from '../hazards/pounce-mark.js';
 import { floorBelow } from '../stage/terrain.js';
 import { addBurst } from '../summons/bursts.js';
+import { heroNear } from '../coop/heroes.js';
 
 // his throat and his eyes, and how big the effects round him are, in his own units (body-point.js)
 const MOUTH = { ahead: 12, up: 52 };
@@ -38,7 +39,7 @@ export function howl(game, boss, move, time) {
 // he springs at the spot the hero stands on as he leaves the ground, marked there till he lands
 export function leap(game, boss, move) {
   const bounds = arenaBounds(game, boss);
-  const target = Math.min(bounds.max, Math.max(bounds.min, game.player.x));
+  const target = Math.min(bounds.max, Math.max(bounds.min, heroNear(game, boss.x).x));
   const flight = move.startup - move.leapAt;
   boss.facing = target >= boss.x ? 1 : -1;
   Object.assign(boss, {
