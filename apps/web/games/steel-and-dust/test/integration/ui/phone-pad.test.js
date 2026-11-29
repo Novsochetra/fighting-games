@@ -31,6 +31,14 @@ describe('a phone as the pad, on the real page', () => {
     expect(pairText()).toContain('ABCDEF');
     expect(pairText()).toContain('Phone 1 · on Wi-Fi, direct');
 
+    page.phones.tell({
+      status: 'open',
+      room: ROOM,
+      phones: [{ slot: 1, way: 'direct', lag: { usual: 4, worst: 31 } }],
+    });
+
+    expect(pairText()).toContain('Phone 1 · on Wi-Fi, direct · 4 ms, up to 31 ms');
+
     page.phones.tell({ status: 'closed', reason: 'lost' });
 
     expect(pairText()).toContain('Check your connection');

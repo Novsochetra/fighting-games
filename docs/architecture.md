@@ -227,6 +227,11 @@ mode, below. A phone presses buttons of the standard pad by name (`a`, `b`, `x`,
 - **No lost taps:** a direct link drops a late message rather than wait, so the phone sends what it
   holds again every 100 ms while it is open; a press let go before the game's next read still reads
   as down once (`createPhonePads`).
+- **Lag:** twice a second the game sends each phone on a direct link a ping with its own clock,
+  which the phone sends straight back; half the trip of the last ten (`createLagMeter`, `lag.js`)
+  shows by the phone in the game's Phone as pad panel, as the usual and the worst ("4 ms, up to
+  31 ms"). The relay passes no ping, so a phone on it shows no lag. The panel puts in only the list
+  of phones again as they change, as a QR code put in again would flicker.
 - **Put away:** a phone hidden lets go of everything, so the game never sees a button stuck down,
   and it asks the screen to stay lit while it is the pad.
 - **Addresses:** the game names its page and the live service's address on Railway; a page on

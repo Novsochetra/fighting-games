@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { isButtonName, isHeld, withButton } from '../../src/buttons.js';
-import { readPadMessage } from '../../src/pad-message.js';
+import { readPadMessage, readTime } from '../../src/pad-message.js';
 import { padSocketUrl } from '../../src/relay.js';
 
 describe('pad buttons', () => {
@@ -24,6 +24,20 @@ describe('a pad message on the direct link', () => {
     expect(readPadMessage('{"held":-1,"seq":4}')).toBeNull();
     expect(readPadMessage('{"held":1}')).toBeNull();
     expect(readPadMessage('nope')).toBeNull();
+  });
+});
+
+describe('a ping on the direct link', () => {
+  it('reads the game’s clock in a ping or its answer', () => {
+    expect(readTime('{"ping":1234.5}', 'ping')).toBe(1234.5);
+    expect(readTime('{"pong":8}', 'pong')).toBe(8);
+  });
+
+  it('drops a time that is not one, and a pad message', () => {
+    expect(readTime('{"ping":"soon"}', 'ping')).toBeNull();
+    expect(readTime('{"ping":-1}', 'ping')).toBeNull();
+    expect(readTime('{"held":3,"seq":4}', 'pong')).toBeNull();
+    expect(readTime('nope', 'ping')).toBeNull();
   });
 });
 

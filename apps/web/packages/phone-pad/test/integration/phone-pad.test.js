@@ -45,7 +45,7 @@ async function until(check) {
   throw new Error('waited too long');
 }
 
-async function playTogether({ RTCPeerConnection } = {}) {
+async function playTogether({ RTCPeerConnection, pingMs } = {}) {
   const liveUrl = await startLive();
   const seen = { host: null, phone: null };
   const host = startPadHost({
@@ -54,6 +54,7 @@ async function playTogether({ RTCPeerConnection } = {}) {
     padPath: '/games/steel-and-dust/pad/',
     WebSocket: PageSocket,
     RTCPeerConnection,
+    pingMs,
     onChange: (state) => (seen.host = state),
   });
   await until(() => seen.host?.room);
@@ -93,7 +94,7 @@ describe('a phone as a game’s pad', () => {
     await until(() => !isDown(navigator, 'a'));
 
     expect(seen.phone.slot).toBe(1);
-    expect(seen.host.phones).toEqual([{ slot: 1, way: 'relay' }]);
+    expect(seen.host.phones).toEqual([{ slot: 1, way: 'relay', lag: null }]);
   });
 
   it('moves to a direct link on one network, and the presses go on it', async () => {
@@ -103,7 +104,17 @@ describe('a phone as a game’s pad', () => {
     phone.set('start', true);
     await until(() => isDown(navigator, 'start'));
 
-    expect(seen.host.phones).toEqual([{ slot: 1, way: 'direct' }]);
+    expect(seen.host.phones[0]).toMatchObject({ slot: 1, way: 'direct' });
+  });
+
+  it('times the direct link by a ping the phone sends straight back', async () => {
+    const { seen } = await playTogether({ RTCPeerConnection: fakeRtc(), pingMs: 10 });
+    await until(() => seen.host.phones[0]?.lag);
+
+    const { usual, worst } = seen.host.phones[0].lag;
+
+    expect(usual).toBeGreaterThanOrEqual(0);
+    expect(worst).toBeGreaterThanOrEqual(usual);
   });
 
   it('stays on the relay when the phone and the game are on two networks', async () => {

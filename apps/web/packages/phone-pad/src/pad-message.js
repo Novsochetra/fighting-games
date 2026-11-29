@@ -17,3 +17,10 @@ export function readPadMessage(text) {
 
   return fits ? { held: message.held, seq: message.seq } : null;
 }
+
+// a game's ping on a direct link and the phone's answer carry the game's own clock, as it went out
+export function readTime(text, key) {
+  const time = readJson(text)?.[key];
+
+  return Number.isFinite(time) && time >= 0 ? time : null;
+}
