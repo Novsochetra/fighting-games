@@ -1,0 +1,98 @@
+[
+  {
+    "name": "mid-layer",
+    "ratio": "21:9 (Ultrawide)",
+    "seed": 1803,
+    "magenta": true,
+    "text": "pixel art side-scrolling game middle background layer, straight side view, a long row of Cambodian floating village stilt houses on tall wooden poles over water at night, thatched and tin roofs, small warm lamp lit windows, bamboo fish traps, wooden ladders down to the water, a few moored long wooden boats, the houses spaced along the full width, flat solid magenta sky above the roofs, cut off flat at the waterline at the bottom, muted dark blue night colors"
+  },
+  {
+    "name": "front-layer",
+    "ratio": "21:9 (Ultrawide)",
+    "seed": 1804,
+    "magenta": true,
+    "text": "pixel art side-scrolling game foreground layer, straight side view, dark near-black silhouettes of tall reeds and grass clumps, thin wooden mooring poles leaning out of the water, a clump of water hyacinth leaves, spaced apart along the full width with big gaps between them, very dark navy colors with a faint blue moonlight edge, flat magenta background"
+  },
+  {
+    "name": "obstacles",
+    "ratio": "16:9 (Widescreen)",
+    "seed": 1805,
+    "magenta": true,
+    "text": "pixel art sheet of separate game obstacle sprites, straight side view, at night with moonlight: a long floating wooden log with broken branches, a short fence of bamboo fish trap stakes standing out of the water, a long flat wooden cargo barge with crates on it, a low horizontal wooden beam of a stilt house walkway held up by two tall poles, dark outlines"
+  },
+  {
+    "name": "docks",
+    "ratio": "16:9 (Widescreen)",
+    "seed": 1806,
+    "magenta": true,
+    "text": "pixel art sheet of separate game sprites, straight side view, at night: the end of a long wooden boardwalk pier on stilts over water with a short ladder going down to the water and a hanging lamp on a post, and a small wooden landing jetty with steps up and a rope coiled on a post, flat plank tops to walk on, dark outlines"
+  },
+  {
+    "name": "back-flash",
+    "ratio": "21:9 (Ultrawide)",
+    "seed": 1807,
+    "init": "tonle-sap/back2.png",
+    "denoise": 0.6,
+    "text": "pixel art wide side-scrolling game background, Tonle Sap lake at night during a storm, a bright lightning flash lights up the heavy clouds from inside in pale blue and white, the lake water reflects the bright flash, a distant floating village on the right, a hill with a small temple on the left, no characters"
+  },
+  {
+    "name": "village-near",
+    "ratio": "21:9 (Ultrawide)",
+    "seed": 1901,
+    "magenta": true,
+    "text": "pixel art side-scrolling game near background layer, straight side view, close up fronts of Cambodian stilt houses of a floating village at night, wooden plank walls, thatched roofs, open shutters with warm orange lamp light inside, hanging laundry, clay jars and baskets on the porches, tall stilts going down, the houses touch each other along the full width, flat solid magenta sky above the roofs, cut off flat at the bottom, muted dark blue night colors with warm lamp light"
+  },
+  {
+    "name": "market-mid",
+    "ratio": "21:9 (Ultrawide)",
+    "seed": 1902,
+    "magenta": true,
+    "text": "pixel art side-scrolling game middle background layer, straight side view, a Cambodian floating market at night, a long row of moored market rafts and wooden boats with cloth awnings, piles of fruit and fish baskets, paper lamps strung between poles, the stalls spaced along the full width, flat solid magenta sky above, cut off flat at the waterline at the bottom, muted dark blue night colors with warm lamp light"
+  },
+  {
+    "name": "market-ground",
+    "ratio": "16:9 (Widescreen)",
+    "seed": 1903,
+    "text": "pixel art game terrain tile, straight side view cross-section close up, a wide flat bamboo raft deck tied with rope floating on dark lake water at night, the raft runs across the full width at the top third, bamboo poles seen from their round ends along the edge, dark water with small ripples below, the pattern repeats evenly from left edge to right edge, no sky, no buildings, no characters"
+  },
+  {
+    "name": "forest-back",
+    "ratio": "21:9 (Ultrawide)",
+    "seed": 1904,
+    "text": "pixel art wide side-scrolling game background, a flooded forest of the Tonle Sap at night, tall thin trees standing in still dark water, low mist between the trunks, a pale moon behind thin clouds, faint blue moonlight, deep layers of tree silhouettes going far back, no rain, no lightning, no characters"
+  },
+  {
+    "name": "forest-mid",
+    "ratio": "21:9 (Ultrawide)",
+    "seed": 1905,
+    "magenta": true,
+    "text": "pixel art side-scrolling game middle layer, straight side view, a row of thick twisted tree trunks of a flooded forest rising out of the water at night, big tangled roots at the waterline, hanging moss, the trunks spaced apart along the full width with magenta gaps between them, flat solid magenta background, cut off flat at the waterline at the bottom and at the top edge, muted dark green and blue night colors"
+  },
+  {
+    "name": "forest-canopy",
+    "ratio": "21:9 (Ultrawide)",
+    "seed": 1906,
+    "magenta": true,
+    "text": "pixel art side-scrolling game overhead foreground layer, straight side view, dark leafy tree branches and hanging vines coming down from the top edge, a ragged canopy across the full width with long vines hanging at different lengths, very dark green with faint blue moonlight on the edges, flat solid magenta below the leaves"
+  },
+  {
+    "name": "forest-platforms",
+    "ratio": "16:9 (Widescreen)",
+    "seed": 1907,
+    "magenta": true,
+    "text": "pixel art sheet of separate game platform sprites, straight side view, at night, each with a flat walkable top: a fallen tree trunk bridge lying flat, a big arched tree root, the top of a sunken stone Khmer shrine roof with a naga carving, a wooden plank walkway on two poles tied to a tree, dark outlines"
+  },
+  {
+    "name": "pool-back",
+    "ratio": "21:9 (Ultrawide)",
+    "seed": 1908,
+    "text": "pixel art wide side-scrolling game boss arena background, a wide round pool of deep dark water in a flooded forest at night, half sunken old Khmer stone temple ruins and broken naga statues around the pool, huge old trees with roots over the stones, a big full moon low in the sky, eerie green and blue light, a few bubbles on the water, no characters, no crocodile"
+  },
+  {
+    "name": "pool-raft",
+    "ratio": "21:9 (Ultrawide)",
+    "seed": 1909,
+    "magenta": true,
+    "text": "pixel art game sprite, straight side view, one very wide flat wooden raft made of thick logs and planks tied with rope, a long flat walkable top across the full width, two small lamps on poles at the ends, old scratches and claw marks, sitting low, the bottom edge cut flat, flat magenta background, dark outlines"
+  }
+]

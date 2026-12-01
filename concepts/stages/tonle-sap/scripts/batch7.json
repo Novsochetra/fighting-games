@@ -1,0 +1,23 @@
+[
+  {
+    "name": "netter-poses2",
+    "ratio": "21:9 (Ultrawide)",
+    "seed": 1701,
+    "magenta": true,
+    "text": "pixel art character pose sheet, detailed like a modern 16-bit fighting game, 4 frames in one row, the same character in every frame with the same clothes and colors, side view facing right: frame 1 standing ready holding a heavy rolled bundle of fishing net in both hands, frame 2 twisting back and swinging the net bundle behind his hip, frame 3 throwing the fishing net forward so it opens wide in front of him, frame 4 hit and falling backward with arms out; a stocky river pirate raider, shaved head, thick beard, a brown checkered sarong tied up to the knees, bare chest with dark tattoos, bare feet"
+  },
+  {
+    "name": "boss-poses2",
+    "ratio": "21:9 (Ultrawide)",
+    "seed": 1702,
+    "magenta": true,
+    "text": "pixel art character pose sheet, detailed like a modern 16-bit fighting game, 2 frames in one row, the same huge crocodile king in both frames with the same colors, straight side view facing right, on four strong legs, low long armored body: frame 1 lunging forward with jaws wide open snapping, frame 2 whipping its long thick tail forward over its back in a sweep; olive green scales with lighter yellow belly, bony back ridges, a golden pointed Khmer crown fixed firmly on top of its head with a red jewel, gold bands on its front legs, glowing amber eyes, strong rim light, full body of each frame in view"
+  },
+  {
+    "name": "fx-net",
+    "ratio": "1:1 (Square)",
+    "seed": 1703,
+    "magenta": true,
+    "text": "pixel art game effect sprite, a round fishing cast net flying open in the air, seen from the side, a wide bell shape of brown rope mesh spread out, small round lead weights all along its bottom edge, a thin rope trailing behind to the left, thick dark outline, solid rope lines, full object in frame"
+  }
+]

@@ -1,0 +1,290 @@
+# Mission 13: Tonle Sap (draft)
+
+The Python scripts this plan names (`scripts/*.py`: queueing ComfyUI, cutting, building strips)
+stay on the artist's Mac in the main checkout; the repository keeps their batch prompts
+(`scripts/*.json`), the cut-outs in `game-size/` and the sheets.
+
+Steel & Dust, the next mission after the Bayon. From Angkor the road goes south to the great lake.
+It is the rainy season. A floating village sits on stilts over the water, and river raiders hold it.
+The hero fights over boardwalks, rafts and boat decks in a storm at night, and meets the Crocodile
+King (Kropeu, ក្រពើ) at the end.
+
+The mission is new for the game in four ways, and each one tests the local Krea-2 workflow
+(`krea2_pixel_art` in ComfyUI) where it has not been tested yet:
+
+- water under the road (reflections, waves),
+- night with storm light (lightning, lamps),
+- rain over the whole screen,
+- a beast boss that is long and low (a crocodile), not a standing person.
+
+## Zones
+
+| Zone            | Screens | Ground                                       | New in the game                       |
+| --------------- | ------- | -------------------------------------------- | ------------------------------------- |
+| Stilt Village   | 2       | boardwalk on stilts, gaps over water         | water under the road, lamp light      |
+| Floating Market | 3       | rafts and moored boats, ropes between them   | rafts that bob (platform kind `raft`) |
+| Boat Chase      | 4       | no road: Khmer boats that move by themselves | the hero rides and jumps boat to boat |
+| Flooded Forest  | 2       | half-sunk trees, roots, a sunken shrine roof | rain gets heavy, lightning flashes    |
+| Croc's Pool     | boss    | a wide raft over deep water                  | the boss comes up out of the water    |
+
+## Boat Chase
+
+The road stops at the end of the market, and the hero jumps onto a long Khmer boat. The boat moves
+on by itself (the screen scrolls with it). More boats come beside it, and the hero jumps from one to
+the next. Falling in the water costs health and puts the hero back on the last boat.
+
+- Engine boats of the raiders come fast from the left and from the right. They come beside the
+  hero's boat and raiders jump on board, or a raider on the boat throws or swings from it. A boat
+  that takes enough hits sinks.
+- A flying machine of the raiders (a gyrocopter) comes over the top and drops bombs. The hero hits
+  it when it comes low, or hits the bombs back.
+- Engine sound, wake spray and a bomb shadow on the deck warn the player before each attack.
+
+New assets for it:
+
+| Asset         | Size (game)    | Use                                                         |
+| ------------- | -------------- | ----------------------------------------------------------- |
+| `khmer-boat`  | about 200 wide | the long boat the hero rides (naga head on the prow)        |
+| `khmer-ferry` | about 120 wide | a short boat to jump to                                     |
+| `speedboat`   | about 140 wide | the raiders' engine boat, faces right, flipped for the left |
+| `gyro`        | about 96 wide  | the flying machine, with its pilot                          |
+| `water`       | 216 tall strip | the water the boats sit in, tiles sideways                  |
+| `fx-water`    | 16–64 px       | wake spray, splashes, bomb, explosion                       |
+
+## Enemies
+
+Old raiders come back (`assassin`, `slinger`, `scavenger`). Three new ones and one boss:
+
+| Id       | Name           | Size    | What it does                                                                                    |
+| -------- | -------------- | ------- | ----------------------------------------------------------------------------------------------- |
+| `oarman` | River Raider   | 64×64   | swings a long oar, slow, wide reach                                                             |
+| `netter` | Net Thrower    | 64×64   | throws a net that holds the hero for a short time                                               |
+| `eel`    | Lake Eel       | 64×64   | comes up from a gap in the boardwalk and bites                                                  |
+| `kropeu` | Crocodile King | 256×112 | boss: tail sweep, death roll, dives and comes up under the hero; no crown (gold leg bands only) |
+
+## Assets and what each one tests
+
+Sizes follow the other roads (`apps/web/games/steel-and-dust/assets/backdrops/README.md`): the view
+is 384×216, every road layer is 216 rows tall. Krea makes a clean painting at 1024px, and
+`tools/painting_layers.py` turns it into pixel art at the road's own size, as for Angkor Wat.
+
+| #   | Asset                                                           | Final size              | Test of the workflow                                              | Risk      |
+| --- | --------------------------------------------------------------- | ----------------------- | ----------------------------------------------------------------- | --------- |
+| 1   | `back.png`: lake, storm sky, far village                        | 384–553 × 216           | wide plate (3:1), night light, a sky that joins end to end        | low       |
+| 2   | `horizon.png`: Phnom Krom hill and temple                       | about 384 × 216         | one far shape, cut out of the sky                                 | low       |
+| 3   | `near.png`: stilt houses, boats, fish traps, nets, lamps        | 1152 × 216              | a sheet of props on flat magenta, then keyed out                  | medium    |
+| 4   | `ground.png`: boardwalk over water, cross-section               | about 128 × 96          | a strip that tiles sideways with no seam                          | medium    |
+| 5   | `cliff.png`: stilt posts                                        | 12 wide                 | small, from `ground.png`'s colours                                | low       |
+| 6   | Platforms: raft, boat deck, plank                               | 80 wide                 | side view, flat top, on magenta                                   | low       |
+| 7   | Props: village gate (end wall) and its broken twin              | like `temple-door*.png` | two images of the same thing, one broken                          | high      |
+| 8   | Enemy concepts: 3 raiders                                       | 64×64                   | side view, facing right, full body, same style as the old raiders | medium    |
+| 9   | Enemy animation strips (idle 4, walk 8, attack 9, hurt 4, ko 9) | 128×80 frames           | the same character in many poses                                  | very high |
+| 10  | Boss concept and kit rows                                       | 256×112 frames          | a long animal, side view, poses that stay the same animal         | very high |
+| 11  | FX: rain, splash, lightning, net                                | 16–64 px                | tiny sprites that stay readable                                   | high      |
+| 12  | Loot: fish ration, oar weapon                                   | about 24 px             | tiny icons                                                        | high      |
+| 13  | Mission card and summary art                                    | like the others         | a picture to look at, not a game layer                            | low       |
+
+## Test order
+
+One image takes about 6 minutes on this Mac. Run the tests from low risk to high risk, one image
+each, and stop to look after each group:
+
+1. Backdrops (1, 2, 13): the easy part, already shown to work with the Khmer temple test.
+2. Magenta sheets and tiling (3, 4, 6, 7): can Krea paint a flat magenta ground, and a strip whose
+   ends meet?
+3. Characters (8, 10 concept only): a clean side view of one character at a time.
+4. Animation (9, 10 rows): the same character in a new pose, from text only. This workflow has no
+   image input, so this is the most likely to fail. If it fails, the offline choices are: add an
+   image-to-image or edit model to ComfyUI (a new download), or draw the frames by hand from the
+   concept with the pixel tools.
+5. Tiny art (11, 12): may be faster to draw by hand.
+
+## Test results (2026-11-30)
+
+The raw Krea paintings are in `krea/`, the cut-out, game-size copies in `game-size/` (made with
+`tools/painting_layers.py`: `plate` for the backdrop, card and water, `key` for magenta sheets,
+`tile` for the ground). `mock-boat-chase.png` puts them together in one 384×216 screen, and
+`sheet-all.png` shows every sprite.
+
+| Asset                     | Result | Note                                                                                     |
+| ------------------------- | ------ | ---------------------------------------------------------------------------------------- |
+| Backdrop (`back2`)        | pass   | the first try had rain and lightning painted in; ask for none                            |
+| Mission card              | pass   |                                                                                          |
+| Props (3 sheets)          | pass   | the market's longtail boat came out odd; nets keep pink in their holes                   |
+| Ground (`ground2`)        | pass   | the first try was too far away; ask for a close-up                                       |
+| Water strip               | pass   | plain; waves repeat evenly, so it tiles                                                  |
+| Platforms                 | pass   | two of the four came twice                                                               |
+| Gate                      | weak   | nets again; an edit at denoise 0.5 changed nothing                                       |
+| Broken gate (edit, 0.7)   | pass   | same shape kept, nets gone, doors cracked, not torn off                                  |
+| River Raider, Net Thrower | pass   | the first net thrower was blocky; "detailed like a modern 16-bit fighting game" fixed it |
+| Eel                       | pass   | drew six eels in one image                                                               |
+| Crocodile King            | pass   | the first try was dark with a floating crown                                             |
+| Khmer boat, ferry         | pass   |                                                                                          |
+| Engine boat, gyrocopter   | pass   | the gyrocopter is too big at this scale; shrink it to about 80 wide                      |
+| Water FX, bomb, explosion | pass   | the wake trail has a piece of boat on it to cut off                                      |
+| Icons                     | pass   |                                                                                          |
+| Walk cycle (4 frames)     | fail   | the same raider in every frame, but the legs do not move                                 |
+| Pose sheet (4 frames)     | pass   | stand, wind-up, strike, fall: same raider, real poses                                    |
+
+What it means for animation: Krea draws key poses of one character in one image, but not the small
+steps between them (a walk loop, 8 frames). Key poses can carry `attack`, `hurt` and `ko`; `walk`
+and `idle` loops still need another tool or hand work.
+
+Every sprite still has thousands of colours after `key`. It needs the boss-sheet palette fold
+(`assets/sprites/enemies/README.md`) before it goes in the game.
+
+## Second round (2026-12-01): match the hero, more assets
+
+Every sprite is checked beside the Moss Shade (`assets/sprites/hero/hero_idle.png`, 60 px tall, a
+black 1 px outline, dark colours). What the old sprites share and the Krea ones did not:
+
+- a near-black outline (`#040000`) on almost every edge pixel,
+- raiders 53–61 px tall (Krea's came out 66–68),
+- night colours: the raiders looked lit by day.
+
+`mock-hero.png` puts the hero on the Khmer boat with every sprite run through one filter
+(`match.py` in the session scratchpad, to move into `tools/painting_layers.py` as a command): cut to
+the paint, scale to 60 px for a raider, a cool night tint (×0.74 red, ×0.80 green, ×0.96 blue, a small
+blue lift), 32 colours, and a 1 px `#040000` outline round the outside.
+
+Krea paints the pink behind a sheet a little off magenta (for example `#CE2087`); `key` misses it, so
+those pixels are set to `#FF00FF` first.
+
+| Asset                               | Result | Note                                                                    |
+| ----------------------------------- | ------ | ----------------------------------------------------------------------- |
+| Night water (`water3`)              | pass   | navy and teal with silver crests, replaces the green water              |
+| Front water (`water-front`)         | pass   | a thin wave band drawn in front of the boats                            |
+| Wake FX (`wake-fx`)                 | pass   | bow splash, foam trail, ripple, tall splash, spray                      |
+| Gyrocopter (`gyro2`)                | pass   | dark rusty, masked pilot, bomb bag; 75 wide                             |
+| Gate (`gate2`)                      | pass   | solid doors, no nets, two lamps                                         |
+| Net Thrower poses (`netter-poses2`) | pass   | same man as `netter2`: ready, swing, throw (net opens), fall            |
+| Eel poses                           | pass   | peek, rise, curl, lunge; no clear bite or hurt                          |
+| Boss poses (`boss-poses2`)          | pass   | same crocodile on four legs: snap, tail up; crown painted out           |
+| Wrecked engine boat                 | pass   | edit of `speedboat` at 0.7: broken hull, smoke, fire                    |
+| Storm FX (`fx-storm`)               | pass   | lightning, rain streaks, lamp, smoke puff, bomb; the net is a hand net  |
+| Thrown net (`fx-net`)               | fail   | twice a hand net on a stick; cut the net from the throw pose            |
+| Rain (`rain.png`)                   | code   | a 128×128 tile of see-through streaks, drawn by a script                |
+| Middle layer (village)              | pass   | stilt houses, ladders, boats, lamps                                     |
+| Front layer                         | pass   | dark reeds, poles, water plants                                         |
+| Obstacles, docks                    | weak   | painted almost black; made again with lamp-lit brown wood               |
+| `obstacles2`, `docks2`              | pass   | log, stake fence, beam with lamp, barge; pier end, jetty                |
+| Lightning sky (`back-flash`)        | pass   | edit of `back2` at 0.6: same layout, horizon a little lower             |
+| Village house fronts                | pass   |                                                                         |
+| Market stalls, raft ground          | pass   |                                                                         |
+| Forest back, trunks, branches       | pass   |                                                                         |
+| Forest platforms                    | weak   | very dark; made again                                                   |
+| `forest-platforms2`                 | pass   | bark, moss, stone shrine roof; the moonlit tops look a little like snow |
+| Boss pool (`pool-back`)             | pass   | ruins, naga statues, moon, round pool                                   |
+| Boss raft (`pool-raft`)             | weak   | pink wood from the magenta, holes after the key; made again             |
+| `pool-raft2`                        | weak   | brown and clean, but its planks stand up like a fence wall              |
+
+`mock-hero.png` is the boat chase put together at 384×216: the back plate, the middle village layer
+at about half size, night water, the Khmer boat with the hero and the River Raider, the engine boat
+with the Net Thrower, the gyrocopter and a bomb, the front water band, front reeds and rain.
+`sheet-new.png` shows every new piece at game size. The scripts that made them are in `scripts/`
+(`gen.py` queues a batch of `batch*.json` jobs; `purekey.py`, `match.py`, `mock2.py`).
+
+Still to do: palette fold to the game's sheets, `pieces` to cut each sheet (it also drops the specks
+left at the edge of `obstacles2`), and walk and idle loops.
+
+## What counts as a pass
+
+- The style sits beside the old missions after `painting_layers.py` (palette folded to about 48
+  colours).
+- Side view, facing right, feet on one line, the full body in the frame.
+- Magenta ground is one flat colour that keys out clean.
+- A tiled strip shows no seam at 1× and at 3×.
+- For animation: the same face, clothes and colours in every frame.
+
+## Boss kit (2026-12-01)
+
+Four more Krea images for the Crocodile King's skills (`scripts/batch13.json`), cut with `purekey`
+and `key`. None has a crown. `mock-boss.png` shows the boss coming up out of the pool next to the
+hero (`scripts/mock-boss.py`); `sheet-boss.png` shows every boss piece at game size.
+
+| Asset                        | Result | Notes                                                                                  |
+| ---------------------------- | ------ | -------------------------------------------------------------------------------------- |
+| Tail sweep (`boss-poses3` 1) | pass   | body curled with the tail swung round to the front; a brown ground shadow to paint out |
+| Death roll (`boss-poses3` 2) | weak   | on its back, belly up; reads as a roll only when it spins in the game                  |
+| Hurt (`boss-poses4`)         | fail   | Krea drew it lying calm; use a white hit flash on the stand pose                       |
+| Lie low (`boss-poses4`)      | pass   | three low poses, jaws shut: swim, dive, and defeated                                   |
+| Rise (`boss-rise`)           | pass   | bursts up out of the water, jaws up; the tail goes under the waterline                 |
+| Boss FX (`fx-boss`)          | pass   | bubbles, under-water shadow, tail swoosh, death-roll spray ring, bite flash            |
+
+Skill to art: tail sweep = `boss-poses3` 1 + swoosh; death roll = `boss-poses3` 2 spun + ring;
+dive and come up = lie low, shadow and bubbles under the hero, then `boss-rise` + two tall splashes;
+bite = `boss-poses2` 1 + bite flash.
+
+## Third round (2026-12-01): obstacles and effects from the play-test
+
+Fable 5.2 played the mission in the game and listed obstacles in the style of Metal Slug's boat
+stages. Seven more Krea images (`scripts/batch14.json`), cut with `purekey` and `key`; every piece
+at game size is in `sheet-round3.png`, and `mock-obstacles.png` (`scripts/mock-obstacles.py`) puts
+them on the boat chase with the game's own lake, boats and hero.
+
+| Asset                           | Result | Notes                                                                                                                        |
+| ------------------------------- | ------ | ---------------------------------------------------------------------------------------------------------------------------- |
+| Breakables (`breakables`)       | weak   | jar, mango crate, fish basket, barrel pass; only the basket and barrel break, jar and crate drew whole twice: use the shards |
+| Falling planks (`planks-break`) | pass   | whole, cracked and sagging, snapped: the three states, 64 wide                                                               |
+| Stake fence (`fence-break`)     | pass   | whole, half broken, stumps                                                                                                   |
+| Bomb blast (`fx-blast`)         | pass   | five frames: flash, fireball, burst with sparks, smoke, puff                                                                 |
+| Fire (`fx-fire`)                | pass   | four flicker frames, 26 wide; the frames differ only a little                                                                |
+| Sinking boat (`sink-poses`)     | weak   | one frame, not three: a burning wreck tilted bow up; sink it in code by lowering it under the swell                          |
+| Water FX (`splash-fx`)          | pass   | three rain rings, deck splash, bow spray, wake foam; the lamp glow is soft, so draw it in code                               |
+
+Still unused from earlier rounds and wanted by the play-test: `market-mid`, `market-ground` and
+`props-market` for the Floating Market, `mid-layer` (the far lit village) for the open lake,
+`pool-back` for Croc's Pool, `front-layer` reeds in front, `docks2` for a pier at each end of the
+lake, `obstacles2` (log, beam, barge), `gyro2`, `eel-poses`, `back-flash`.
+
+## RunPod (2026-12-01)
+
+The user's RunPod pod runs the same `krea2_pixel_art` setup on an A40: about 13 s an image against
+about 6 min on the Mac. `scripts/gen.py` takes `COMFY_URL=https://<pod>-8188.proxy.runpod.net`
+(the pod has no prompt-helper node, so the script drops it; its proxy turns away Python's own user
+agent), and `scripts/fetch.py <batch>` downloads the paintings into `~/ComfyUI-Shared/output/`.
+The pod's ComfyUI can stop answering ("Waiting for service to respond", 502); restart it in RunPod.
+
+| Asset                                | Result | Notes                                                         |
+| ------------------------------------ | ------ | ------------------------------------------------------------- |
+| Jar and crate smashed (`pod-shards`) | pass   | jar whole, cracked, broken; crate broken with mangoes rolling |
+| Gyrocopter (`pod-gyro`)              | pass   | three rotor frames of one machine; faces right, so flip it    |
+| Hanging props (`pod-lanterns`)       | pass   | lantern string, net, dried fish, fish trap, rope float        |
+| Rocking raft (`pod-raft`)            | fail   | drawn from above                                              |
+| Rocking raft (`pod-raft2/3`)         | weak   | edge-on strips that barely tilt; tilt it in code instead      |
+| Sinking boat (`pod-sink2`)           | fail   | the boat never sinks; sink it in code under the swell         |
+
+## Fourth round (2026-12-01): one scene per zone, on RunPod
+
+Fable 5.2 wrote 35 prompts for a richer stage (`scripts/batch17.json`, the art direction and the
+cut for each in `prompts-round4.md`); all 35 were made on the pod in about 8 minutes.
+`scripts/cut_round4.py` cuts them into `game-size/r4/` and folds each to a small palette that keeps
+the warm lamp, lantern and fire colours apart (a plain median cut greyed them out). Review sheets
+are in `sheets-round4/`, and `mock-round4.png` (`scripts/mock_round4.py`) shows the Stilt Village,
+the Floating Market, the open lake and Croc's Pool with the game's own hero, boats and lake.
+
+| Asset                                        | Result | Notes                                                                             |
+| -------------------------------------------- | ------ | --------------------------------------------------------------------------------- |
+| Lake skies (`lake-back`, `-b`)               | pass   | horizon, moon, far lamps, Phnom Krom; `-b` has a rose dusk band                   |
+| Way in (`wayin-bayon`, `-b`)                 | pass   | face gate, naga, steps down to a jetty with a lamp                                |
+| Village houses (`village-houses`, `-b`)      | pass   | five different lit stilt houses; the two seeds are nearly the same                |
+| Village set pieces, front, life              | pass   | pagoda, watchtower, longhouse; lantern post, naga prow, reeds; people and animals |
+| Market stalls (`market-stalls`, `-b`)        | pass   | fruit, noodle, shop, fish stalls; the two seeds are nearly the same               |
+| Market boats, gateway, hanging               | pass   | the nets show the sky through the mesh, as they should                            |
+| Far village strip (`lake-far-village`)       | weak   | its pale sky came back opaque; cut the sky off or skip it                         |
+| Lake props, front, piers                     | pass   | hut, fence, pole, egret tree, fisherman, wreck; dark front posts; both piers      |
+| Far forest (`forest-far`)                    | fail   | daylight colours and a speckled edge                                              |
+| Forest shrine                                | pass   | strangler fig over a lit shrine                                                   |
+| Pool rafts (`pool-raft`, `-b`)               | pass   | truly edge-on; deck on row 88 at full size                                        |
+| Pool props and front                         | pass   | the lotus front sits higher than asked, so draw it lower                          |
+| Lamp posts, lantern swing, flag, egret, fish | pass   | three to four frames each                                                         |
+| Glow, mist, bolts (on black)                 | pass   | additive light: halo, ring, deck pool, cone, streaks; soft mist; four bolts       |
+
+## In the game: one scene per zone (2026-12-01)
+
+Each zone of the Tonle Sap now draws its own scene (`src/data/backdrops/tonle-sap-scenes.js`,
+`src/render/scene/zone-scenes.js`): a near layer behind the fight and a front layer before it, laid
+across its zone only, lined up so two zones' scenes meet at the road between them. The lamps in
+them glow with an additive halo that flickers (`scene-lights.js`); their spots are found by
+`scripts/export_scenes.py`, which also builds the strips from the round 4 cut-outs and writes the
+new lake sky as `back.png`. `in-game-zones.png` shows all four zones in the running game.

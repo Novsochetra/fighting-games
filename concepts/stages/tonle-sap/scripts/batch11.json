@@ -1,0 +1,16 @@
+[
+  {
+    "name": "obstacles2",
+    "ratio": "16:9 (Widescreen)",
+    "seed": 2101,
+    "magenta": true,
+    "text": "pixel art sheet of separate game obstacle sprites, straight side view, clear readable details, warm brown wood with pale blue moonlight highlights on the top edges: a long floating wooden log with broken branch stubs and bark texture, a short fence of bamboo fish trap stakes tied with rope, a long flat wooden cargo barge with crates and sacks on it, a low horizontal wooden beam of a stilt house walkway held up by two tall poles with a hanging lamp, dark outlines"
+  },
+  {
+    "name": "docks2",
+    "ratio": "16:9 (Widescreen)",
+    "seed": 2102,
+    "magenta": true,
+    "text": "pixel art sheet of 2 separate game sprites, straight side view, clear readable details, warm brown wood planks lit by orange lamp light with pale blue moonlight on the edges: the end of a long wooden boardwalk pier on thick stilts with a short ladder down to the water and a hanging lamp on a post, and a small wooden landing jetty with three steps up and a rope coiled on a post, flat plank tops to walk on, dark outlines"
+  }
+]

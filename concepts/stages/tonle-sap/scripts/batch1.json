@@ -1,0 +1,83 @@
+[
+  {
+    "name": "back2",
+    "ratio": "21:9 (Ultrawide)",
+    "seed": 1311,
+    "text": "pixel art, wide side-scrolling game background, Tonle Sap lake in Cambodia at night after a monsoon storm, heavy dark clouds with soft moonlight glowing through a gap, calm dark water with long reflections, far away on the right a small floating village of wooden stilt houses with warm lamp light, on the left a low distant hill with a small temple on top, wide open water in the middle, no rain, no lightning, no foreground, no characters, no boats in front"
+  },
+  {
+    "name": "props-forest",
+    "ratio": "16:9 (Widescreen)",
+    "seed": 1312,
+    "magenta": true,
+    "text": "pixel art sheet of separate game props, side view: a half-sunken dead tree trunk with twisted roots, a broken stone Khmer shrine roof with a naga head ornament half under water, a small wooden spirit house on a pole, a clump of floating water hyacinth with purple flowers, a tall flooded tree with leafy canopy"
+  },
+  {
+    "name": "props-market",
+    "ratio": "16:9 (Widescreen)",
+    "seed": 1313,
+    "magenta": true,
+    "text": "pixel art sheet of separate game props for a Cambodian floating market, side view: a wooden market raft stall with a striped cloth awning and baskets of fish, a moored wooden longtail boat with a curved canopy, a stack of clay water jars, a wooden crate of green mangoes, a tall wooden mooring post with a coiled rope"
+  },
+  {
+    "name": "ground",
+    "ratio": "16:9 (Widescreen)",
+    "seed": 1314,
+    "text": "pixel art game terrain tile, straight side view cross-section of a long wooden boardwalk walkway on stilts over dark lake water at night, flat horizontal plank deck across the full width at the top third, thick wooden posts going down into the water at even spacing, dark water with small ripples below, the pattern repeats evenly from left edge to right edge, no sky, no buildings, no characters"
+  },
+  {
+    "name": "platforms",
+    "ratio": "16:9 (Widescreen)",
+    "seed": 1315,
+    "magenta": true,
+    "text": "pixel art sheet of separate platform sprites for a side-scrolling game, straight side view, each with a flat walkable top: a bamboo raft tied with rope, a small wooden boat deck, a single wooden plank on two short posts"
+  },
+  {
+    "name": "gate",
+    "ratio": "1:1 (Square)",
+    "seed": 1316,
+    "magenta": true,
+    "text": "pixel art game prop, front view, a tall wooden gate of a Cambodian fishing village standing on stilts, closed heavy double doors with iron bands, a thatched roof on top, carved wooden posts, fishing nets hanging on the sides, full object in frame"
+  },
+  {
+    "name": "netter",
+    "ratio": "1:1 (Square)",
+    "seed": 1317,
+    "magenta": true,
+    "text": "pixel art game character sprite, full body, side view facing right, standing ready pose, a stocky river raider who throws fishing nets, bald head, brown sarong tied up to the knees, bare chest with tattoos, a rolled fishing net over one shoulder and a weighted net in his hand, bare feet, no ground, no shadow"
+  },
+  {
+    "name": "eel",
+    "ratio": "1:1 (Square)",
+    "seed": 1318,
+    "magenta": true,
+    "text": "pixel art game enemy sprite, side view facing right, a giant dark green lake eel rising up in an S curve, open jaws with sharp teeth, yellow eyes, slimy skin with spots, full body in frame, no water, no ground, no shadow"
+  },
+  {
+    "name": "boss",
+    "ratio": "21:9 (Ultrawide)",
+    "seed": 1319,
+    "magenta": true,
+    "text": "pixel art game boss sprite, full body, straight side view facing right, a huge ancient crocodile king standing on four legs, long body and long tail, dark olive scales with scars, bony back ridges, a golden Khmer crown ornament on its head, glowing amber eyes, open jaws with big teeth, full body in frame from nose to tail tip, no water, no ground, no shadow"
+  },
+  {
+    "name": "raider-walk",
+    "ratio": "21:9 (Ultrawide)",
+    "seed": 1303,
+    "magenta": true,
+    "text": "pixel art sprite sheet, walk cycle animation, 4 frames in one row, the same character in every frame, side view facing right, a river pirate raider from a Cambodian floating village, wiry man in a torn sleeveless white shirt, red checkered krama scarf on his head, rolled up brown trousers, bare feet, holding a long wooden boat oar, legs in different walking steps in each frame, same size in every frame, feet on one line"
+  },
+  {
+    "name": "icons",
+    "ratio": "16:9 (Widescreen)",
+    "seed": 1320,
+    "magenta": true,
+    "text": "pixel art sheet of separate small game item icons, simple bold shapes, thick dark outline: a dried fish on a stick, a wooden boat oar, a blue water splash, a yellow lightning bolt, a round bundle of fishing net, a red krama scarf"
+  },
+  {
+    "name": "card",
+    "ratio": "16:9 (Widescreen)",
+    "seed": 1321,
+    "text": "pixel art key art for a mission title card, a lone warrior with a sword fighting three river pirates on a wooden boardwalk of a Cambodian floating village at night in a monsoon storm, rain, a lightning flash behind, stilt houses with lamp light, dark lake water, a giant crocodile shape under the water, dramatic composition, side view, cinematic"
+  }
+]

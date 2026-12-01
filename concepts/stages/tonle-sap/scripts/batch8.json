@@ -1,0 +1,52 @@
+[
+  {
+    "name": "water-front",
+    "ratio": "21:9 (Ultrawide)",
+    "seed": 1801,
+    "magenta": true,
+    "text": "pixel art game foreground strip, straight side view, one long thin horizontal band of choppy dark navy and teal lake water waves at night, white foam on the wave crests, the band runs across the full width from the left edge to the right edge, flat magenta above and below the band, the waves repeat evenly, no boats, no land, dark outlines"
+  },
+  {
+    "name": "wake-fx",
+    "ratio": "16:9 (Widescreen)",
+    "seed": 1802,
+    "magenta": true,
+    "text": "pixel art sheet of separate water effect sprites, side view, at night with pale moonlight: a white bow wave splash spraying up and forward, a long flat white foam wake trail, a small round water ripple ring, a big tall water splash column from something falling in, a row of small spray droplets, dark navy outlines"
+  },
+  {
+    "name": "mid-layer",
+    "ratio": "21:9 (Ultrawide)",
+    "seed": 1803,
+    "magenta": true,
+    "text": "pixel art side-scrolling game middle background layer, straight side view, a long row of Cambodian floating village stilt houses on tall wooden poles over water at night, thatched and tin roofs, small warm lamp lit windows, bamboo fish traps, wooden ladders down to the water, a few moored long wooden boats, the houses spaced along the full width, flat solid magenta sky above the roofs, cut off flat at the waterline at the bottom, muted dark blue night colors"
+  },
+  {
+    "name": "front-layer",
+    "ratio": "21:9 (Ultrawide)",
+    "seed": 1804,
+    "magenta": true,
+    "text": "pixel art side-scrolling game foreground layer, straight side view, dark near-black silhouettes of tall reeds and grass clumps, thin wooden mooring poles leaning out of the water, a clump of water hyacinth leaves, spaced apart along the full width with big gaps between them, very dark navy colors with a faint blue moonlight edge, flat magenta background"
+  },
+  {
+    "name": "obstacles",
+    "ratio": "16:9 (Widescreen)",
+    "seed": 1805,
+    "magenta": true,
+    "text": "pixel art sheet of separate game obstacle sprites, straight side view, at night with moonlight: a long floating wooden log with broken branches, a short fence of bamboo fish trap stakes standing out of the water, a long flat wooden cargo barge with crates on it, a low horizontal wooden beam of a stilt house walkway held up by two tall poles, dark outlines"
+  },
+  {
+    "name": "docks",
+    "ratio": "16:9 (Widescreen)",
+    "seed": 1806,
+    "magenta": true,
+    "text": "pixel art sheet of separate game sprites, straight side view, at night: the end of a long wooden boardwalk pier on stilts over water with a short ladder going down to the water and a hanging lamp on a post, and a small wooden landing jetty with steps up and a rope coiled on a post, flat plank tops to walk on, dark outlines"
+  },
+  {
+    "name": "back-flash",
+    "ratio": "21:9 (Ultrawide)",
+    "seed": 1807,
+    "init": "tonle-sap/back2.png",
+    "denoise": 0.6,
+    "text": "pixel art wide side-scrolling game background, Tonle Sap lake at night during a storm, a bright lightning flash lights up the heavy clouds from inside in pale blue and white, the lake water reflects the bright flash, a distant floating village on the right, a hill with a small temple on the left, no characters"
+  }
+]

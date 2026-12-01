@@ -1,0 +1,27 @@
+[
+  {
+    "name": "gate-clean",
+    "ratio": "1:1 (Square)",
+    "seed": 1341,
+    "magenta": true,
+    "init": "tonle-sap/gate.png",
+    "denoise": 0.5,
+    "text": "pixel art game prop, front view, a tall wooden gate of a Cambodian fishing village standing on stilts, closed heavy double doors with iron bands, a thatched roof on top, carved wooden posts, solid wooden side walls made of planks, no nets, full object in frame"
+  },
+  {
+    "name": "gate-broken",
+    "ratio": "1:1 (Square)",
+    "seed": 1342,
+    "magenta": true,
+    "init": "tonle-sap/gate.png",
+    "denoise": 0.7,
+    "text": "pixel art game prop, front view, the same tall wooden gate of a Cambodian fishing village standing on stilts, its double doors smashed open and broken, splintered planks hanging, one door torn off and fallen, a dark hole through the middle, the thatched roof torn, no nets, full object in frame"
+  },
+  {
+    "name": "netter2",
+    "ratio": "1:1 (Square)",
+    "seed": 1343,
+    "magenta": true,
+    "text": "pixel art game character sprite, detailed like a modern 16-bit fighting game, full body, side view facing right, standing ready pose, a stocky river pirate raider from a Cambodian floating village, shaved head, thick beard, a brown checkered sarong tied up to the knees, bare chest with dark tattoos, a heavy rolled-up bundle of fishing net with lead weights held in both hands ready to throw, bare feet, no ground, no shadow"
+  }
+]

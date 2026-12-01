@@ -1,0 +1,30 @@
+[
+  {
+    "name": "pod-shards",
+    "ratio": "16:9 (Widescreen)",
+    "seed": 2301,
+    "magenta": true,
+    "text": "pixel art sheet of separate game sprites, straight side view, two rows: top row a tall brown clay water jar and a wooden crate of green mangoes, bottom row the same jar smashed into curved terracotta shards with water splashing out and the same crate smashed into broken planks with mangoes rolling out; warm brown wood and terracotta with pale blue moonlight on the top edges, clear readable details, dark outlines"
+  },
+  {
+    "name": "pod-gyro",
+    "ratio": "21:9 (Ultrawide)",
+    "seed": 2302,
+    "magenta": true,
+    "text": "pixel art sprite sheet, 3 frames in one row, the same small rickety pirate gyrocopter flying in every frame, side view facing left, a raider pilot in a red krama scarf in an open wooden seat, a patched canvas tail, a rope net of bombs hanging under it, frame 1 rotor blades spread wide, frame 2 rotor blades turned, frame 3 rotor blades blurred, rusty metal and dark wood, same size cells, dark outlines"
+  },
+  {
+    "name": "pod-raft",
+    "ratio": "21:9 (Ultrawide)",
+    "seed": 2303,
+    "magenta": true,
+    "text": "pixel art sprite sheet, 3 frames in one row, the same small bamboo raft floating on its own in every frame, straight side view, flat bamboo poles tied with rope, frame 1 level, frame 2 tipped down on the left end, frame 3 tipped down on the right end, warm brown and green bamboo with pale blue moonlight on the top edge, same size cells, dark outlines"
+  },
+  {
+    "name": "pod-lanterns",
+    "ratio": "21:9 (Ultrawide)",
+    "seed": 2304,
+    "magenta": true,
+    "text": "pixel art sheet of separate foreground props hanging from the top, straight side view: a long sagging rope with five glowing orange paper lanterns, a wet fishing net hanging in folds from a pole, a bundle of dried fish on strings, a hanging woven bamboo fish trap, a frayed rope with a wooden float; warm lamp light, dark wet wood, clear readable details, dark outlines"
+  }
+]

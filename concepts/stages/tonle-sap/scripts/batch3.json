@@ -1,0 +1,43 @@
+[
+  {
+    "name": "khmer-boat",
+    "ratio": "21:9 (Ultrawide)",
+    "seed": 1331,
+    "magenta": true,
+    "text": "pixel art game platform sprite, one long traditional Khmer wooden boat, straight side view facing right, a long flat wooden deck to stand on, a carved naga serpent head on the high curved prow, red and gold painted stripes along the dark wooden hull, small round shields on the side, no people, no water, full boat in frame from bow to stern"
+  },
+  {
+    "name": "khmer-ferry",
+    "ratio": "16:9 (Widescreen)",
+    "seed": 1332,
+    "magenta": true,
+    "text": "pixel art game platform sprite, one short wide wooden Khmer ferry boat, straight side view facing right, a flat plank deck to stand on, a small curved woven bamboo roof at the back, an oil lamp on a pole at the front, no people, no water, full boat in frame"
+  },
+  {
+    "name": "speedboat",
+    "ratio": "21:9 (Ultrawide)",
+    "seed": 1333,
+    "magenta": true,
+    "text": "pixel art game vehicle sprite, one fast river pirate longtail engine boat, straight side view facing right, narrow pointed wooden hull with rusty iron plates bolted on, a loud iron engine at the back on a long pole with a propeller, exhaust smoke pipe, a torn black flag on a short mast, flat deck where raiders can stand, no people, no water, full boat in frame"
+  },
+  {
+    "name": "gyro",
+    "ratio": "1:1 (Square)",
+    "seed": 1334,
+    "magenta": true,
+    "text": "pixel art game enemy vehicle sprite, a small pirate flying machine, straight side view facing right, a bamboo and canvas gyrocopter with a big rotor on top and a propeller at the back, a rusty iron engine with a smoke pipe, a raider pilot with goggles and a red krama scarf sitting inside, a basket of round black bombs hanging under it, full machine in frame, no clouds, no shadow"
+  },
+  {
+    "name": "water",
+    "ratio": "21:9 (Ultrawide)",
+    "seed": 1335,
+    "text": "pixel art game terrain strip, straight side view of a lake water surface at night, rolling waves with small white foam crests along the top, dark green water getting darker toward the bottom, the surface line is in the top quarter of the image, seamless repeating pattern from left edge to right edge, no sky, no land, no boats, no characters"
+  },
+  {
+    "name": "fx-water",
+    "ratio": "16:9 (Widescreen)",
+    "seed": 1336,
+    "magenta": true,
+    "text": "pixel art sheet of separate game effect sprites: a long white water wake spray trail behind a boat, a big water splash burst, a small water splash, a round black iron bomb with a lit fuse, an orange fire explosion burst with smoke"
+  }
+]

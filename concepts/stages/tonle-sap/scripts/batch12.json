@@ -1,0 +1,16 @@
+[
+  {
+    "name": "pool-raft2",
+    "ratio": "21:9 (Ultrawide)",
+    "seed": 2201,
+    "magenta": true,
+    "text": "pixel art game sprite, straight side view, one very wide flat raft made of thick round dark brown logs tied together with tan rope, flat wooden planks on top making a long walkable deck across the full width, two small lamps on poles at the ends with warm orange light, old claw marks on the planks, natural brown and grey wood colors, pale blue moonlight on the top edge, the bottom edge cut flat, dark outlines"
+  },
+  {
+    "name": "forest-platforms2",
+    "ratio": "16:9 (Widescreen)",
+    "seed": 2202,
+    "magenta": true,
+    "text": "pixel art sheet of separate game platform sprites, straight side view, clear readable details, natural brown bark and grey stone colors with pale blue moonlight on the top edges, each with a flat walkable top: a fallen tree trunk bridge lying flat, a big arched mossy tree root, the top of a sunken grey stone Khmer shrine roof with a naga carving, a wooden plank walkway on two poles tied to a tree, dark outlines"
+  }
+]

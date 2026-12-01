@@ -1,0 +1,53 @@
+[
+  {
+    "name": "breakables",
+    "ratio": "16:9 (Widescreen)",
+    "seed": 2201,
+    "magenta": true,
+    "text": "pixel art sheet of separate breakable game props for a Cambodian floating market, straight side view, two rows: top row whole, bottom row the same props smashed into broken pieces: a tall brown clay water jar, a wooden crate of green mangoes, a woven bamboo fish basket, a small wooden barrel; warm brown wood and terracotta with pale blue moonlight on the top edges, clear readable details, dark outlines"
+  },
+  {
+    "name": "planks-break",
+    "ratio": "16:9 (Widescreen)",
+    "seed": 2202,
+    "magenta": true,
+    "text": "pixel art sheet of separate game sprites, straight side view, the same short section of an old wooden boardwalk on two thin stilts in three states from left to right: whole and level, cracked and sagging in the middle with splinters, snapped in two with the planks falling; warm brown wet wood with pale blue moonlight on the top edges, clear readable details, dark outlines"
+  },
+  {
+    "name": "fence-break",
+    "ratio": "16:9 (Widescreen)",
+    "seed": 2203,
+    "magenta": true,
+    "text": "pixel art sheet of separate game sprites, straight side view, the same fence of sharpened bamboo fishing stakes tied with rope standing in water in three states from left to right: whole and upright, half broken with stakes leaning and rope snapped, smashed to a few short stumps with flying splinters; warm brown bamboo with pale blue moonlight on the tips, clear readable details, dark outlines"
+  },
+  {
+    "name": "fx-blast",
+    "ratio": "21:9 (Ultrawide)",
+    "seed": 2204,
+    "magenta": true,
+    "text": "pixel art sprite sheet, 5 frames in one row, the same bomb explosion growing and fading in every frame, side view: frame 1 a small white flash, frame 2 a round orange fireball, frame 3 a big fireball with black smoke and flying sparks, frame 4 dark smoke cloud with embers, frame 5 a thin fading smoke puff; bright orange yellow and white fire, dark grey smoke, same size cells, dark outlines"
+  },
+  {
+    "name": "fx-fire",
+    "ratio": "21:9 (Ultrawide)",
+    "seed": 2205,
+    "magenta": true,
+    "text": "pixel art sprite sheet, 4 frames in one row, the same small burning fire flickering in every frame, side view, flames licking up from a flat base with sparks and a little black smoke, the flame shape changing each frame, bright orange yellow and red, same size cells, flat bottom on one line, dark outlines"
+  },
+  {
+    "name": "sink-poses",
+    "ratio": "21:9 (Ultrawide)",
+    "seed": 2206,
+    "magenta": true,
+    "init": "tonle-sap/speedboat.png",
+    "denoise": 0.72,
+    "text": "pixel art sprite sheet, 3 frames in one row, the same wrecked pirate engine boat sinking, straight side view: frame 1 tilted back with the bow up and the engine on fire, frame 2 half under with only the front half showing at an angle, frame 3 only the tip of the bow and a black flag left above the cut line; splintered planks, smoke, bottom of every frame cut flat on one line, dark outlines"
+  },
+  {
+    "name": "splash-fx",
+    "ratio": "16:9 (Widescreen)",
+    "seed": 2207,
+    "magenta": true,
+    "text": "pixel art sheet of separate small water effect sprites at night, side view: three small rain ripple rings flat on the water from tiny to wide, a small splash of droplets jumping off a wooden deck, a soft round warm orange lamp glow halo, a curling white bow spray wave, a flat white wake foam trail, pale blue and white water with dark navy outlines"
+  }
+]

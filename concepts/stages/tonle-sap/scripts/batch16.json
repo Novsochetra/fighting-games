@@ -1,0 +1,30 @@
+[
+  {
+    "name": "pod-raft2",
+    "ratio": "21:9 (Ultrawide)",
+    "seed": 2311,
+    "magenta": true,
+    "text": "pixel art sprite sheet, 3 frames in one row, straight side view from water level like a side-scrolling platform game, the same long thin bamboo raft seen edge-on as a flat horizontal strip of bamboo poles with round pole ends, frame 1 perfectly level, frame 2 tilted with the left end lower, frame 3 tilted with the right end lower, warm green and brown bamboo, pale blue moonlight on the top edge, same size cells, dark outlines"
+  },
+  {
+    "name": "pod-raft3",
+    "ratio": "21:9 (Ultrawide)",
+    "seed": 2312,
+    "magenta": true,
+    "text": "pixel art sprite sheet, 3 frames in one row, straight side view from water level like a side-scrolling platform game, the same long thin bamboo raft seen edge-on as a flat horizontal strip of bamboo poles with round pole ends, frame 1 perfectly level, frame 2 tilted with the left end lower, frame 3 tilted with the right end lower, warm green and brown bamboo, pale blue moonlight on the top edge, same size cells, dark outlines"
+  },
+  {
+    "name": "pod-sink2",
+    "ratio": "21:9 (Ultrawide)",
+    "seed": 2313,
+    "magenta": true,
+    "text": "pixel art sprite sheet, 3 frames in one row, straight side view, the same small wooden pirate engine boat with a black flag in every frame, sinking step by step: frame 1 whole and level with the engine smoking, frame 2 tilted back with the stern under the cut line and the bow raised, frame 3 almost gone with only the raised bow tip and the black flag above the cut line; every frame cut off flat along the same bottom line, dark wood, rusty engine, dark outlines"
+  },
+  {
+    "name": "pod-sink3",
+    "ratio": "21:9 (Ultrawide)",
+    "seed": 2314,
+    "magenta": true,
+    "text": "pixel art sprite sheet, 3 frames in one row, straight side view, the same small wooden pirate engine boat with a black flag in every frame, sinking step by step: frame 1 whole and level with the engine smoking, frame 2 tilted back with the stern under the cut line and the bow raised, frame 3 almost gone with only the raised bow tip and the black flag above the cut line; every frame cut off flat along the same bottom line, dark wood, rusty engine, dark outlines"
+  }
+]

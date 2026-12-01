@@ -1,0 +1,59 @@
+[
+  {
+    "name": "water3",
+    "ratio": "21:9 (Ultrawide)",
+    "seed": 1601,
+    "text": "pixel art game terrain strip, straight side view of dark lake water at night, deep navy blue and dark teal water, small rolling waves along a flat top waterline, thin pale silver moonlight glints on the wave crests, darker deeper water toward the bottom, the pattern repeats evenly from left edge to right edge, no sky, no boats, no land, no characters"
+  },
+  {
+    "name": "gyro2",
+    "ratio": "4:3 (Standard)",
+    "seed": 1602,
+    "magenta": true,
+    "text": "pixel art game enemy vehicle sprite, straight side view facing right, a small rusty pirate gyrocopter, one open seat with a masked river raider pilot, a dark iron frame, a two blade rotor on top, a small tail rotor, a hanging net bag of round black bombs under it, dark rusted metal and dark wood, a small red lamp, moonlit at night with dark outlines, muted colors, full object in frame"
+  },
+  {
+    "name": "gate2",
+    "ratio": "1:1 (Square)",
+    "seed": 1603,
+    "magenta": true,
+    "text": "pixel art game prop, front view, a tall closed wooden gate of a Cambodian fishing village, two heavy solid plank doors with iron bands and big iron rings, two thick carved wooden posts, a small thatched roof on top, two hanging paper lamps with warm light, standing on a short wooden boardwalk, solid shapes with no holes and no nets, full object in frame"
+  },
+  {
+    "name": "netter-poses",
+    "ratio": "21:9 (Ultrawide)",
+    "seed": 1604,
+    "magenta": true,
+    "text": "pixel art sprite sheet, 4 frames in one row, the same character in every frame, side view facing right, a stocky bald river raider with a bare tattooed chest and a brown checkered sarong, holding a round weighted fishing net, frame 1 standing ready, frame 2 swinging the net back behind his head, frame 3 throwing the net forward with arms out, frame 4 falling backward hurt, same size in every frame, feet on one line, detailed like a modern 16-bit fighting game, night moonlight with dark outlines"
+  },
+  {
+    "name": "eel-poses",
+    "ratio": "21:9 (Ultrawide)",
+    "seed": 1605,
+    "magenta": true,
+    "text": "pixel art sprite sheet, 4 frames in one row, the same giant dark green lake eel in every frame, side view facing right, frame 1 only the head peeking up, frame 2 rising high in an S curve, frame 3 lunging forward with jaws wide open biting, frame 4 recoiling back hurt with eyes shut, same size in every frame, bottom of the body cut flat on one line, no water, dark outlines"
+  },
+  {
+    "name": "boss-poses",
+    "ratio": "21:9 (Ultrawide)",
+    "seed": 1606,
+    "magenta": true,
+    "text": "pixel art sprite sheet, 2 frames in one row, the same huge crocodile king in both frames, straight side view facing right, dark olive scales with bony back ridges, a golden Khmer crown fixed firmly on its head, glowing amber eyes, frame 1 rearing up on its back legs with jaws wide open roaring, frame 2 swinging its long tail forward in a sweep, full body of each frame in view, feet on one line, gold rim light, dark outlines"
+  },
+  {
+    "name": "speedboat-wreck",
+    "ratio": "16:9 (Widescreen)",
+    "seed": 1607,
+    "magenta": true,
+    "init": "tonle-sap/speedboat.png",
+    "denoise": 0.7,
+    "text": "pixel art game sprite, straight side view, a wrecked pirate engine boat sinking, the hull broken and tilted with the bow up, the engine smoking with black smoke and small flames, splintered planks, full object in frame"
+  },
+  {
+    "name": "fx-storm",
+    "ratio": "16:9 (Widescreen)",
+    "seed": 1608,
+    "magenta": true,
+    "text": "pixel art sheet of separate small game effect sprites, simple bold shapes: a jagged white and pale blue lightning bolt, three thin slanted pale blue rain streaks, a round thrown fishing net spread open with lead weights, a glowing orange paper lamp, a dark oval bomb shadow, a white muzzle puff of smoke, dark outlines"
+  }
+]

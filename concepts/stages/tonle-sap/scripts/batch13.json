@@ -1,0 +1,30 @@
+[
+  {
+    "name": "boss-poses3",
+    "ratio": "21:9 (Ultrawide)",
+    "seed": 1901,
+    "magenta": true,
+    "text": "pixel art character pose sheet, detailed like a modern 16-bit fighting game, 2 frames in one row, the same huge old crocodile in both frames with the same colors, straight side view facing right: frame 1 on four strong legs with its body bent in a curve and its long thick tail swinging low and fast along the ground in a wide sweep, frame 2 rolled over on its side in a spinning death roll with its pale yellow belly showing and legs in the air and jaws clamped shut; olive green scales with lighter yellow belly, bony back ridges, old scars, a bare scaly head with no crown and no hat, gold bands on its front legs, glowing amber eyes, strong rim light, full body of each frame in view"
+  },
+  {
+    "name": "boss-poses4",
+    "ratio": "21:9 (Ultrawide)",
+    "seed": 1902,
+    "magenta": true,
+    "text": "pixel art character pose sheet, detailed like a modern 16-bit fighting game, 2 frames in one row, the same huge old crocodile in both frames with the same colors, straight side view facing right: frame 1 hurt, flinching back with its head thrown up, eyes shut tight and jaws open in pain, frame 2 defeated, lying flat on its belly with legs spread out, jaws closed and eyes closed; olive green scales with lighter yellow belly, bony back ridges, old scars, a bare scaly head with no crown and no hat, gold bands on its front legs, strong rim light, full body of each frame in view"
+  },
+  {
+    "name": "boss-rise",
+    "ratio": "1:1 (Square)",
+    "seed": 1903,
+    "magenta": true,
+    "text": "pixel art game boss sprite, detailed like a modern 16-bit fighting game, side view facing right, a huge old crocodile bursting straight up out of the water to attack from below, body almost vertical, jaws wide open pointing up with big teeth, front legs with claws reaching out, tail hanging down, water pouring off its scales, olive green scales with lighter yellow belly, bony back ridges, a bare scaly head with no crown and no hat, gold bands on its front legs, glowing amber eyes, strong rim light, full body in frame, no lake, no ground, no shadow"
+  },
+  {
+    "name": "fx-boss",
+    "ratio": "16:9 (Widescreen)",
+    "seed": 1904,
+    "magenta": true,
+    "text": "pixel art sheet of separate game effect sprites, side view, at night with pale moonlight: a cluster of round white and pale blue air bubbles rising, a long dark teal crocodile shaped shadow seen through water, a wide white curved swoosh arc of a tail strike, a round spinning ring of white water spray like a whirlpool, a big white and yellow bite impact flash with sharp spikes, dark navy outlines"
+  }
+]
