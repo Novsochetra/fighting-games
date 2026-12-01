@@ -58,6 +58,7 @@ export const TONLE_SAP = {
       screens: 4,
       // open water from bank to bank, crossed on the village's boats; every raider comes by boat
       lake: [60, 1476],
+      piers: ['pierMarket', 'pierForest'],
       boats: ['longboat', 'ferry', 'longboat', 'ferry'],
       waves: [
         boatIn(['knife', 'assassin']),
@@ -66,6 +67,6 @@ export const TONLE_SAP = {
         boatIn(['shield', 'sling', 'assassin', 'scrapper']),
       ],
     },
-    { boss: 'naga', label: "Croc's Pool", scene: 'pool' },
+    { boss: 'naga', label: "Croc's Pool", scene: 'pool', raft: 'poolRaft' },
   ],
 };

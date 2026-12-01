@@ -1,6 +1,7 @@
 import { VIEW_WIDTH } from '../../config.js';
 import { lastOf } from '../../lib/lists.js';
 import { layoutRoadProps } from './hazards-layout.js';
+import { layoutLandings } from './landings.js';
 import { layoutBoats } from './lakes.js';
 import { waterAt } from './moats.js';
 import { layoutProps, layoutWayIn, layoutWayOut } from './props-layout.js';
@@ -91,6 +92,7 @@ export function layoutMission(spec, index) {
     crates: layoutCrates(zones, spec.crates, terrain),
     ...layoutRoadProps(spec.zones, zones, terrain),
     boats: layoutBoats(spec.zones, zones),
+    landings: layoutLandings(spec.zones, zones),
     props,
     wayIn: layoutWayIn(spec, props),
     wayOut: layoutWayOut(lastOf(props)),

@@ -10,6 +10,7 @@ import { drawBoats } from './scene/boats.js';
 import { drawCrates } from './scene/crate.js';
 import { drawGround, floorUnderSky } from './scene/ground.js';
 import { drawLake, drawLakeFront } from './scene/lake.js';
+import { drawLandings } from './scene/landings.js';
 import { drawMoats } from './scene/moats.js';
 import { drawNestTrees } from './scene/nest-trees.js';
 import { drawPlatforms } from './scene/platforms.js';
@@ -47,28 +48,24 @@ function drawWater(painter, { game, view, palette, waterScene }) {
   });
 }
 
-export function drawWorld(painter, { game, view, cameraX }) {
-  const mission = missionOf(game);
-  const palette = scenePalette(mission.theme);
-  const colors = palette.ground;
-  const backdrop = view.backdrops[mission.theme];
-  const { terrain, tickCount: tick } = game;
-  const waterScene = { water: terrain.water, lake: backdrop?.lake, cameraX, tick };
-  drawWater(painter, { game, view, palette, waterScene });
-  drawGround(painter, { cameraX, colors, tick, terrain, backdrop });
+function drawStanding(painter, { game, view, mission, backdrop, cameraX }) {
+  const tick = game.tickCount;
+  drawLandings(painter, {
+    landings: mission.landings,
+    cameraX,
+    sheets: view.lakeSheets,
+    tick,
+    halo: backdrop?.zoneScenes?.halo,
+  });
   const props = propsShown(mission, game.wallSmashed);
   drawProps(painter, { cameraX, props, sheets: view.propSheets });
   drawTrees(painter, view.fxSheets, { trees: game.trees, cameraX });
   drawNestTrees(painter, view.fxSheets, { nests: game.nests, backdrop, cameraX });
   drawPlatforms(painter, { cameraX, terrain: game.terrain, sheets: view.platformSheets });
   drawBoats(painter, { boats: game.boats, cameraX, sheets: view.boatSheets, tick });
-  drawCrates(painter, game.crates, cameraX);
-  drawRoadProps(painter, { game, view, cameraX });
-  drawPickups(painter, game.pickups);
-  drawHazardsOnRoad(painter, { game, view, backdrop, cameraX });
-  drawFighters(painter, { game, view, cameraX });
-  drawLakeFront(painter, waterScene);
-  drawOverheadProps(painter, { game, view, cameraX });
+}
+
+function drawInFront(painter, { game, view }) {
   drawSummons(painter, game.summons, view.fxSheets);
   drawShockwaves(painter, game.shockwaves);
   drawProjectiles(painter, game.projectiles, view.fxSheets);
@@ -80,4 +77,24 @@ export function drawWorld(painter, { game, view, cameraX }) {
   if (game.settings.hitboxes) {
     drawDebugBoxes(painter, game);
   }
+}
+
+export function drawWorld(painter, { game, view, cameraX }) {
+  const mission = missionOf(game);
+  const palette = scenePalette(mission.theme);
+  const backdrop = view.backdrops[mission.theme];
+  const { terrain, tickCount: tick } = game;
+  const waterScene = { water: terrain.water, lake: backdrop?.lake, cameraX, tick };
+
+  drawWater(painter, { game, view, palette, waterScene });
+  drawGround(painter, { cameraX, colors: palette.ground, tick, terrain, backdrop });
+  drawStanding(painter, { game, view, mission, backdrop, cameraX });
+  drawCrates(painter, game.crates, cameraX);
+  drawRoadProps(painter, { game, view, cameraX });
+  drawPickups(painter, game.pickups);
+  drawHazardsOnRoad(painter, { game, view, backdrop, cameraX });
+  drawFighters(painter, { game, view, cameraX });
+  drawLakeFront(painter, waterScene);
+  drawOverheadProps(painter, { game, view, cameraX });
+  drawInFront(painter, { game, view });
 }

@@ -1,0 +1,28 @@
+# Lake sprites
+
+The Tonle Sap's pieces on the play plane and its bomb and water effects, every one drawn one pixel
+to one world pixel like the boats (unlike the strips in `../fx/`, drawn at the fighters' density). `src/data/lake-sprites.js` gives each strip's
+frame size, frame count and anchor, the pixel that sits on the piece's spot.
+
+All of them are cut from the Krea cut-outs in `concepts/stages/tonle-sap/game-size/` by
+`tools/tonle_sap_sprites.py`: each piece is cut from its sheet, scaled with hard edges, tinted
+toward the stage's night (×0.74 red, ×0.80 green, ×0.96 blue, a small blue lift, at the strength
+the tool names) while lamp, lantern and fire colours keep their own light, and folded to a small
+palette of its own. Run it again after changing a cut-out.
+
+| Sprite            | Frames      | Use                                                                   | From                                                    |
+| ----------------- | ----------- | --------------------------------------------------------------------- | ------------------------------------------------------- |
+| `pier-market.png` | 1 × 274×154 | the pier the hero boards from, its deck end on the lake's near bank   | `r4/r4-pier-market.png`                                 |
+| `pier-forest.png` | 1 × 274×154 | the pier where the lake ends; the fig the painting was sliced on is cut away | `r4/r4-pier-forest.png`                          |
+| `pool-raft.png`   | 1 × 353×151 | the floor of Croc's Pool, its lanterns turned warm                    | `r4/r4-pool-raft.png` at 0.9                            |
+| `log.png`         | 1 × 90×23   | the log drifting toward the convoy                                    | `obstacles2.png`, the log                               |
+| `fence.png`       | 3 × 40×42   | the stake fence: whole, half broken, stumps                           | `fence-break.png`                                       |
+| `breakables.png`  | 8 × 48×30   | jar, mango crate, fish basket, barrel, each whole then broken         | `pod-shards.png` (jar, crate), `breakables.png` (basket, barrel; their shards settled into a pile) |
+| `planks.png`      | 3 × 66×87   | the boardwalk planks that give way: whole, cracked, snapped           | `planks-break.png`                                      |
+| `gyro.png`        | 3 × 72×62   | the raiders' gyrocopter, three rotor frames, facing right, outlined   | `pod-gyro.png` at 1.6                                   |
+| `bomb.png`        | 1 × 15×17   | its bomb, a rim light and a lit fuse added                            | `fx-storm.png`, the bomb                                |
+| `blast.png`       | 5 × 56×52   | the bomb's blast: flash, fireball, burst, smoke, ember                | `fx-blast.png`                                          |
+| `fire.png`        | 4 × 30×32   | fire left burning on a deck                                           | `fx-fire.png`                                           |
+| `rings.png`       | 3 × 58×20   | rings spreading on the water                                          | `splash-fx.png`                                         |
+| `spray.png`       | 1 × 58×22   | the spray at a sailing boat's bow                                     | `splash-fx.png`                                         |
+| `wake.png`        | 1 × 121×17  | the foam a sailing boat leaves behind                                 | `splash-fx.png`                                         |

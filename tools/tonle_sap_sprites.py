@@ -1,0 +1,339 @@
+"""Build the Tonle Sap's play-plane sprites from the concept cut-outs.
+
+    python3 tools/tonle_sap_sprites.py [<concepts> [<out>]]
+
+reads the keyed game-size cut-outs in concepts/stages/tonle-sap/game-size/ and writes
+apps/web/games/steel-and-dust/assets/sprites/lake/: the two piers, the boss raft, the drifting
+log, the stake fence, the breakables, the collapsing planks, the gyrocopter and its bomb, and the
+blast, fire, ring and spray strips. Each piece is cut from its sheet, scaled with hard edges,
+tinted toward the stage's night (warm lamp and fire colours keep their own light), folded to a
+small palette of its own, and the gyrocopter gets the 1 px near-black outline every fighter has.
+Each strip is one row of frames of one size; src/data/lake-sprites.js holds the sizes.
+"""
+import sys
+from pathlib import Path
+from PIL import Image
+
+ROOT = Path(__file__).resolve().parent.parent
+CONCEPTS = ROOT / 'concepts/stages/tonle-sap/game-size'
+OUT = ROOT / 'apps/web/games/steel-and-dust/assets/sprites/lake'
+OUTLINE = (4, 0, 0, 255)
+# the stage's night: what the raiders and boats were tinted with
+NIGHT_MUL = (0.74, 0.80, 0.96)
+NIGHT_ADD = (2, 4, 12)
+# the round 4 forest pier ends on a strangler fig sliced off by the edge of the painting: these
+# boxes keep only the pier, and inside the seams only the brown wood and pale skulls, not the bark
+FOREST_PIER = [(0, 28, 160, 96), (160, 28, 207, 96), (0, 96, 192, 104), (0, 104, 176, 118), (0, 118, 166, 154)]
+FOREST_SEAMS = [(207, 28, 213, 72), (207, 72, 215, 96)]
+# the raft's lanterns were painted with cold glass; they burn warm like every lamp on the lake
+LANTERN = [(255, 214, 120), (246, 168, 72), (214, 118, 46)]
+RAFT_LANTERNS = [(8, 40, 44, 80), (348, 40, 384, 80)]
+
+
+def is_warm(red, green, blue):
+    # a lamp, a lantern or a flame: bright and far redder than blue; lit wood stays below this
+    return max(red, green) >= 200 and red - blue >= 90 and red >= green
+
+
+def night(colour, strength):
+    channels = colour[:3]
+    tinted = [channel * multiplier + lift for channel, multiplier, lift in zip(channels, NIGHT_MUL, NIGHT_ADD)]
+    mixed = [round(channel + (target - channel) * strength) for channel, target in zip(channels, tinted)]
+
+    return tuple(max(0, min(255, channel)) for channel in mixed)
+
+
+def premultiplied(image):
+    out = Image.new('RGBA', image.size)
+    for x in range(image.width):
+        for y in range(image.height):
+            red, green, blue, alpha = image.getpixel((x, y))
+            out.putpixel((x, y), (red * alpha // 255, green * alpha // 255, blue * alpha // 255, alpha))
+
+    return out
+
+
+def scaled(image, factor):
+    if factor == 1:
+        return image
+
+    size = (max(1, round(image.width * factor)), max(1, round(image.height * factor)))
+    smooth = Image.Resampling.LANCZOS if factor > 1 else Image.Resampling.BOX
+    small = premultiplied(image).resize(size, smooth)
+
+    out = Image.new('RGBA', size)
+    for x in range(size[0]):
+        for y in range(size[1]):
+            red, green, blue, alpha = small.getpixel((x, y))
+            if alpha >= 128:
+                out.putpixel((x, y), tuple(min(255, channel * 255 // alpha) for channel in (red, green, blue)) + (255,))
+
+    return out
+
+
+def solid(image):
+    # pixel art has no half-painted pixels: the key's soft edge would turn into a halo once tinted
+    out = Image.new('RGBA', image.size)
+    for x in range(image.width):
+        for y in range(image.height):
+            red, green, blue, alpha = image.getpixel((x, y))
+            if alpha >= 128:
+                out.putpixel((x, y), (red, green, blue, 255))
+
+    return out
+
+
+def flattened(image, spots, count, strength):
+    row = Image.new('RGB', (len(spots), 1))
+    for i, spot in enumerate(spots):
+        row.putpixel((i, 0), night(image.getpixel(spot), strength))
+
+    return row.quantize(colors=count, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE).convert('RGB')
+
+
+def fold(image, colours, warm_colours, strength):
+    # the warm accents and the rest are folded apart, so a lamp never greys into the wood round it
+    cold, warm = [], []
+    for x in range(image.width):
+        for y in range(image.height):
+            pixel = image.getpixel((x, y))
+            if pixel[3]:
+                (warm if is_warm(*pixel[:3]) else cold).append((x, y))
+
+    out = Image.new('RGBA', image.size)
+    for spots, count, tint in ((cold, colours, strength), (warm, warm_colours, 0)):
+        if spots:
+            flat = flattened(image, spots, count, tint)
+            for i, spot in enumerate(spots):
+                out.putpixel(spot, flat.getpixel((i, 0)) + (255,))
+
+    return out
+
+
+def touches_paint(image, x, y):
+    for near_x, near_y in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
+        inside = 0 <= near_x < image.width and 0 <= near_y < image.height
+        if inside and image.getpixel((near_x, near_y))[3] == 255 and image.getpixel((near_x, near_y)) != OUTLINE:
+            return True
+
+    return False
+
+
+def outlined(image):
+    out = Image.new('RGBA', (image.width + 2, image.height + 2))
+    out.alpha_composite(image, (1, 1))
+
+    for x in range(out.width):
+        for y in range(out.height):
+            if not out.getpixel((x, y))[3] and touches_paint(out, x, y):
+                out.putpixel((x, y), OUTLINE)
+
+    return out
+
+
+def warm_lanterns(image, boxes):
+    for x0, y0, x1, y1 in boxes:
+        for x in range(x0, x1):
+            for y in range(y0, y1):
+                red, green, blue, alpha = image.getpixel((x, y))
+                if alpha and blue > red and (red + green + blue) / 3 > 150:
+                    level = 0 if red > 215 else 1 if red > 170 else 2
+                    image.putpixel((x, y), LANTERN[level] + (255,))
+
+    return image
+
+
+def neighbours(image, x, y):
+    for near_x in (x - 1, x, x + 1):
+        for near_y in (y - 1, y, y + 1):
+            if 0 <= near_x < image.width and 0 <= near_y < image.height and image.getpixel((near_x, near_y))[3]:
+                yield near_x, near_y
+
+
+def part_from(image, start, seen):
+    stack, part = [start], []
+    seen.add(start)
+    while stack:
+        spot = stack.pop()
+        part.append(spot)
+        for near in neighbours(image, *spot):
+            if near not in seen:
+                seen.add(near)
+                stack.append(near)
+
+    return part
+
+
+def connected_parts(image):
+    seen = set()
+    parts = []
+    for x in range(image.width):
+        for y in range(image.height):
+            if (x, y) not in seen and image.getpixel((x, y))[3]:
+                parts.append(part_from(image, (x, y), seen))
+
+    return parts
+
+
+def settled(image):
+    # loose shards fall to the bottom row, each where it lay sideways, as a pile on the ground
+    out = Image.new('RGBA', image.size)
+    for part in connected_parts(image):
+        drop = image.height - 1 - max(y for _, y in part)
+        for x, y in part:
+            out.putpixel((x, y + drop), image.getpixel((x, y)))
+
+    return out
+
+
+def without_specks(image, smallest=4):
+    out = image.copy()
+    for part in connected_parts(image):
+        if len(part) < smallest:
+            for spot in part:
+                out.putpixel(spot, (0, 0, 0, 0))
+
+    return out
+
+
+def without_tree(image, keep, seams):
+    out = Image.new('RGBA', image.size)
+    for x0, y0, x1, y1 in keep:
+        out.alpha_composite(image.crop((x0, y0, x1, y1)), (x0, y0))
+
+    for x0, y0, x1, y1 in seams:
+        for x in range(x0, x1):
+            for y in range(y0, y1):
+                red, green, blue, alpha = image.getpixel((x, y))
+                if alpha and (red >= blue or red + green + blue > 450):
+                    out.putpixel((x, y), (red, green, blue, alpha))
+
+    return without_specks(out)
+
+
+def lit_bomb(image):
+    # a bomb painted as one dark shape is lost against the night: a cold rim light on its upper
+    # left and its fuse burning at the tip
+    body = [(x, y) for x in range(image.width) for y in range(image.height)
+            if image.getpixel((x, y))[3] and image.getpixel((x, y)) != OUTLINE]
+    left = min(x for x, _ in body)
+    top, bottom = min(y for _, y in body), max(y for _, y in body)
+
+    for x, y in body:
+        if y > top + 3 and (x - left) + (y - (top + bottom) // 2) <= 3:
+            image.putpixel((x, y), (96, 112, 150, 255))
+
+    tip = min(body, key=lambda spot: (spot[1], -spot[0]))
+    image.putpixel(tip, (255, 214, 110, 255))
+
+    return image
+
+
+def piece(sheet, box, factor=1):
+    return scaled(solid(sheet.crop(box)), factor)
+
+
+def trimmed(image):
+    box = image.getbbox()
+
+    return image.crop(box) if box else image
+
+
+def strip(frames, width, height, place='bottom'):
+    out = Image.new('RGBA', (width * len(frames), height))
+    for i, frame in enumerate(frames):
+        x = i * width + (width - frame.width) // 2
+        y = height - frame.height if place == 'bottom' else (height - frame.height) // 2
+        out.alpha_composite(frame, (x, max(0, y)))
+
+    return out
+
+
+def save(image, name, colours, warm=6, strength=0.5):
+    out = fold(image, colours, warm, strength)
+    out.save(OUT / name)
+    print(name, out.size, len(out.getcolors(1 << 16) or []), 'colours')
+
+    return out
+
+
+def build_landings(sheet):
+    save(solid(sheet('r4/r4-pier-market.png')), 'pier-market.png', 28, 6, 0.45)
+
+    forest = without_tree(solid(sheet('r4/r4-pier-forest.png')), FOREST_PIER, FOREST_SEAMS)
+    save(forest, 'pier-forest.png', 28, 6, 0.45)
+
+    raft = warm_lanterns(solid(sheet('r4/r4-pool-raft.png')), RAFT_LANTERNS)
+    save(scaled(raft, 0.9), 'pool-raft.png', 24, 6, 0.4)
+
+
+def build_breakables(sheet):
+    jars, goods = sheet('pod-shards.png'), sheet('breakables.png')
+    frames = [
+        piece(jars, (5, 1, 25, 29)),
+        piece(jars, (32, 38, 53, 60)),
+        piece(jars, (59, 3, 94, 29)),
+        piece(jars, (59, 39, 106, 60)),
+        piece(goods, (53, 4, 86, 28)),
+        settled(piece(goods, (53, 32, 87, 60))),
+        piece(goods, (89, 6, 107, 28)),
+        settled(piece(goods, (87, 32, 108, 60))),
+    ]
+    save(strip([trimmed(frame) for frame in frames], 48, 30), 'breakables.png', 24, 6, 0.5)
+
+
+def build_obstacles(sheet):
+    save(trimmed(piece(sheet('obstacles2.png'), (17, 8, 159, 45), 90 / 142)), 'log.png', 16, 4, 0.5)
+
+    fence = sheet('fence-break.png')
+    frames = [trimmed(piece(fence, box)) for box in ((6, 16, 43, 57), (49, 16, 86, 56), (93, 38, 125, 57))]
+    save(strip(frames, 40, 42), 'fence.png', 16, 4, 0.5)
+
+    build_breakables(sheet)
+
+    planks = sheet('planks-break.png')
+    frames = [piece(planks, (x, 30, x + 66, 117)) for x in (9, 85, 161)]
+    save(strip(frames, 66, 87), 'planks.png', 20, 4, 0.5)
+
+
+def build_raid(sheet):
+    gyro = sheet('pod-gyro.png')
+    frames = [outlined(trimmed(piece(gyro, (x, 10, x + 44, 48), 1.6))) for x in (2, 48, 93)]
+    save(strip(frames, 72, 62, 'middle'), 'gyro.png', 24, 6, 0.5)
+
+    bomb = outlined(trimmed(piece(sheet('fx-storm.png'), (154, 66, 190, 106), 0.42)))
+    save(lit_bomb(bomb), 'bomb.png', 8, 2, 0)
+
+    blast = sheet('fx-blast.png')
+    boxes = ((22, 50, 39, 68), (51, 38, 83, 71), (87, 26, 141, 77), (143, 33, 183, 73), (191, 38, 213, 71))
+    save(strip([trimmed(piece(blast, box)) for box in boxes], 56, 52, 'middle'), 'blast.png', 16, 10, 0)
+
+    fire = sheet('fx-fire.png')
+    frames = [trimmed(piece(fire, (x, 16, x + 30, 48))) for x in (7, 44, 82, 119)]
+    save(strip(frames, 30, 32), 'fire.png', 8, 10, 0)
+
+
+def build_water(sheet):
+    splash = sheet('splash-fx.png')
+    boxes = ((11, 10, 33, 21), (39, 10, 72, 23), (77, 6, 133, 25))
+    save(strip([trimmed(piece(splash, box)) for box in boxes], 58, 20, 'middle'), 'rings.png', 10, 2, 0.3)
+
+    save(trimmed(piece(splash, (74, 29, 136, 55))), 'spray.png', 10, 2, 0.3)
+    save(trimmed(piece(splash, (9, 57, 134, 78))), 'wake.png', 10, 2, 0.3)
+
+
+def build(concepts):
+    def sheet(name):
+        return Image.open(concepts / name).convert('RGBA')
+
+    build_landings(sheet)
+    build_obstacles(sheet)
+    build_raid(sheet)
+    build_water(sheet)
+
+
+if __name__ == '__main__':
+    concepts = Path(sys.argv[1]) if len(sys.argv) > 1 else CONCEPTS
+    OUT = Path(sys.argv[2]) if len(sys.argv) > 2 else OUT
+    OUT.mkdir(parents=True, exist_ok=True)
+    build(concepts)
