@@ -1,0 +1,181 @@
+[
+  {
+    "name": "r5-croc-poses-a",
+    "ratio": "21:9 (Ultrawide)",
+    "seed": 2501,
+    "magenta": true,
+    "text": "pixel art boss sprite sheet, 4 frames in one row of same size cells, the same huge Cambodian crocodile king in every frame, olive-green and dark bronze armoured scales, pale cream belly, gold bands on its front legs, no crown, long and low, straight side view facing right, the whole body in every frame: frame 1 standing still with its jaws shut, frame 2 crawling with its left front leg forward, frame 3 crawling with its right front leg forward, frame 4 jaws wide open in a bite with teeth showing, the feet on one line along the bottom of every frame, detailed like a modern 16-bit fighting game, warm lamp-lit colours with pale blue moonlight on the top edges, rich colours, dark outlines"
+  },
+  {
+    "name": "r5-croc-poses-b",
+    "ratio": "21:9 (Ultrawide)",
+    "seed": 2502,
+    "magenta": true,
+    "text": "pixel art boss sprite sheet, 4 frames in one row of same size cells, the same huge Cambodian crocodile king in every frame, olive-green and dark bronze armoured scales, pale cream belly, gold bands on its front legs, no crown, long and low, straight side view facing right, the whole body in every frame: frame 1 tail raised and pulled back ready to swing, frame 2 tail swung right round to the front in a sweep, frame 3 hurt, head thrown back and jaws open, frame 4 knocked out lying flat on its side with its legs out, the feet on one line along the bottom of every frame, detailed like a modern 16-bit fighting game, warm lamp-lit colours with pale blue moonlight on the top edges, rich colours, dark outlines"
+  },
+  {
+    "name": "r5-croc-poses-c",
+    "ratio": "21:9 (Ultrawide)",
+    "seed": 2503,
+    "magenta": true,
+    "text": "pixel art boss sprite sheet, 4 frames in one row of same size cells, the same huge Cambodian crocodile king in every frame, olive-green and dark bronze armoured scales, pale cream belly, gold bands on its front legs, no crown, long and low, straight side view facing right, the whole body in every frame: frame 1 diving nose first down at a steep slant, frame 2 bursting straight up with jaws open to the sky, frame 3 rolled over on its back with its belly up in a death roll, frame 4 swimming flat and low with only its back and eyes high, each frame cut off flat along the bottom where the water line would be, warm lamp-lit colours with pale blue moonlight on the top edges, rich colours, dark outlines"
+  },
+  {
+    "name": "r5-croc-fx",
+    "ratio": "16:9 (Widescreen)",
+    "seed": 2504,
+    "magenta": true,
+    "text": "pixel art effect sprite sheet, separate effects in rows of same size cells: a row of six frames of rising air bubbles growing then popping, a row of two frames of a long dark crocodile-shaped shadow under green water, a row of six frames of a tall white water eruption rising and falling, a row of five frames of a curved white motion swoosh of a swinging tail, a row of six frames of a flat ring of white spray spreading outward, a row of three frames of a white and gold bite flash star, clean shapes, white and pale cyan water with dark blue outlines"
+  },
+  {
+    "name": "r5-croc-glints",
+    "ratio": "21:9 (Ultrawide)",
+    "seed": 2505,
+    "text": "pixel art effect frames on a pure black background, two frames in one row: a pair of small glowing yellow-green reptile eyes with slit pupils just above dark water, first frame open, second frame half shut, soft glow round them, nothing else in the picture"
+  },
+  {
+    "name": "r5-pool-water",
+    "ratio": "21:9 (Ultrawide)",
+    "seed": 2506,
+    "magenta": true,
+    "text": "pixel art side-scrolling game foreground water strip, a straight side view of the near edge of a dark jungle pool, a low band of rippling teal and deep blue water with round green lily pads and two white lotus flowers floating on it and small silver highlights on the ripples, the strip runs the full width and its left and right ends match so it repeats sideways, the top edge is the water line, cut off flat along the bottom edge, pale blue moonlight on the ripple tops"
+  },
+  {
+    "name": "r5-lake-chop",
+    "ratio": "21:9 (Ultrawide)",
+    "seed": 2507,
+    "magenta": true,
+    "text": "pixel art side-scrolling game foreground water strip, a straight side view of a wide lake whipped up by a storm, a low band of choppy dark teal and navy waves with short sharp white foam crests breaking along the top, the waves the same size all along so the strip repeats sideways, its left and right ends match, cut off flat along the bottom edge, pale blue moonlight on the crests"
+  },
+  {
+    "name": "r5-bow-spray",
+    "ratio": "21:9 (Ultrawide)",
+    "seed": 2508,
+    "magenta": true,
+    "text": "pixel art effect sprite sheet, 4 frames in one row of same size cells, white and pale cyan water spray thrown up and forward by the bow of a fast wooden boat, the spray curls forward to the right and falls in droplets, each frame a little different like a looping splash, no boat drawn, dark blue outlines"
+  },
+  {
+    "name": "r5-wake-trail",
+    "ratio": "21:9 (Ultrawide)",
+    "seed": 2509,
+    "magenta": true,
+    "text": "pixel art effect sprite sheet, 3 frames in one row of long flat same size cells, a long trail of white foam and bubbles left behind a moving boat on dark water, thick at the right end and thinning out to the left, each frame shifted a little so it loops, no boat drawn, flat and low, dark blue outlines"
+  },
+  {
+    "name": "r5-bomb-spin",
+    "ratio": "21:9 (Ultrawide)",
+    "seed": 2510,
+    "magenta": true,
+    "text": "pixel art game sprite sheet, 4 frames in one row of same size cells, the same small round black iron bomb with a short burning fuse tumbling through the air, turned a quarter more in each frame, a bright yellow spark on the fuse in every frame, a pale grey-blue rim of light on one side of the iron, dark outlines, simple and readable at small size"
+  },
+  {
+    "name": "r5-bomb-mark",
+    "ratio": "21:9 (Ultrawide)",
+    "seed": 2511,
+    "text": "pixel art effect frames on a pure black background, three frames in one row: a flat red and orange target ellipse seen almost edge-on as if lying on a wooden deck, in the first frame wide and faint, in the second smaller and brighter, in the third small, bright and closed with a white centre, glowing, nothing else in the picture"
+  },
+  {
+    "name": "r5-blast-smoke",
+    "ratio": "21:9 (Ultrawide)",
+    "seed": 2512,
+    "magenta": true,
+    "text": "pixel art effect sprite sheet, 2 frames in one row of same size cells, the dark grey smoke cloud left after a small explosion thinning out and drifting apart, first frame a full puffy cloud with a few dying orange embers, second frame thin wisps breaking apart, dark outlines"
+  },
+  {
+    "name": "r5-water-blast",
+    "ratio": "21:9 (Ultrawide)",
+    "seed": 2513,
+    "magenta": true,
+    "text": "pixel art effect sprite sheet, 6 frames in one row of same size cells, a bomb exploding just under the surface of a lake: a white flash, then a tall column of white water and spray shooting up, then falling back down in drops, then spreading rings, each frame bigger then smaller, white and pale cyan water with dark blue outlines"
+  },
+  {
+    "name": "r5-deck-fire",
+    "ratio": "21:9 (Ultrawide)",
+    "seed": 2514,
+    "magenta": true,
+    "text": "pixel art effect sprite sheet, 6 frames in one row of same size cells, a small fire burning on wooden boat planks, orange and yellow flames that lick and flicker clearly differently in each frame, a little dark smoke and sparks above, the base of the fire on one flat line along the bottom of every frame, bright warm colours, dark outlines"
+  },
+  {
+    "name": "r5-scorch",
+    "ratio": "21:9 (Ultrawide)",
+    "seed": 2515,
+    "magenta": true,
+    "text": "pixel art game sprite, one long flat black and dark brown scorch mark burnt into wooden deck planks seen from the side, very low and wide, a few glowing orange embers in it, cut off flat along the bottom edge"
+  },
+  {
+    "name": "r5-gyro-rotor",
+    "ratio": "21:9 (Ultrawide)",
+    "seed": 2516,
+    "magenta": true,
+    "text": "pixel art game sprite sheet, 3 frames in one row of long flat same size cells, only the spinning two-blade rotor of a small rusty raider gyrocopter seen from the side, a blur of motion lines, the hub in the middle of every frame in the same place, grey and rust brown with motion streaks, no body drawn, dark outlines"
+  },
+  {
+    "name": "r5-gyro-hit",
+    "ratio": "21:9 (Ultrawide)",
+    "seed": 2517,
+    "magenta": true,
+    "text": "pixel art game sprite sheet, 2 frames in one row of same size cells, the same small rusty raider gyrocopter with a masked pilot and a bomb bag, straight side view facing right, badly damaged, black smoke pouring out of its engine and small flames, tilted nose down, the rotor bent, first and second frame differ only in the smoke and flames, warm firelight with pale blue moonlight on the top edges, dark outlines"
+  },
+  {
+    "name": "r5-breakables-broken",
+    "ratio": "21:9 (Ultrawide)",
+    "seed": 2518,
+    "magenta": true,
+    "text": "pixel art game sprite sheet, 3 objects in one row of same size cells, straight side view, standing on one flat line along the bottom: a wooden barrel smashed into loose staves with its iron hoops lying on top, a round woven fish basket split open with a few silver fish spilling out, the same wooden barrel cracked and leaning but still standing, warm lamp-lit wood with pale blue moonlight on the top edges, dark outlines"
+  },
+  {
+    "name": "r5-speedboat-sink",
+    "ratio": "21:9 (Ultrawide)",
+    "seed": 2519,
+    "magenta": true,
+    "text": "pixel art game sprite sheet, 3 frames in one row of same size cells, the same small rusty raiders speedboat with an outboard engine sinking, straight side view facing right: frame 1 holed and smoking with its bow rising, frame 2 bow up steeply with the stern under, frame 3 only the bow pointing out above the water line, each frame cut off flat along the bottom at the water line, warm firelight and pale blue moonlight, dark outlines"
+  },
+  {
+    "name": "r5-market-raft-ground",
+    "ratio": "21:9 (Ultrawide)",
+    "seed": 2520,
+    "magenta": true,
+    "text": "pixel art side-scrolling game ground strip, straight side view close up, a floating walkway of bamboo poles lashed side by side with rope over dark water, the top is a straight level line of bamboo, under it the round bamboo ends and rope lashings, then dark water at the bottom, the strip repeats sideways and its left and right ends match, cut off flat along the bottom edge, warm lamp-lit bamboo with pale blue moonlight on the top edge"
+  },
+  {
+    "name": "r5-rope-bridge",
+    "ratio": "21:9 (Ultrawide)",
+    "seed": 2521,
+    "magenta": true,
+    "text": "pixel art game sprite, one short sagging rope bridge of planks and rope seen straight from the side, spanning a gap between two posts, rope hand lines above, warm lamp-lit wood and rope with pale blue moonlight on the top edges, dark outlines"
+  },
+  {
+    "name": "r5-lake-gate",
+    "ratio": "16:9 (Widescreen)",
+    "seed": 2522,
+    "magenta": true,
+    "text": "pixel art game prop sprite sheet, 2 objects side by side in same size cells, straight side view: on the left a tall village gate of dark wood and bamboo with a thatched roof, two paper lanterns hanging from it and a pair of closed plank doors, on the right the same gate smashed open, its doors broken and hanging, the thatch torn, one lantern fallen, both standing on one flat line along the bottom, warm lantern light with pale blue moonlight on the top edges, dark outlines"
+  },
+  {
+    "name": "r5-front-low",
+    "ratio": "21:9 (Ultrawide)",
+    "seed": 2523,
+    "magenta": true,
+    "text": "pixel art side-scrolling game foreground strip, very low dark silhouettes along the bottom edge only: tufts of reeds, lotus leaves with two buds, short stubs of old mooring posts, a floating coconut, all very dark navy and black with thin pale blue rim light on their tops, nothing taller than a fifth of the image height, wide empty gaps between them, cut off flat along the bottom edge"
+  },
+  {
+    "name": "r5-torch-flame",
+    "ratio": "21:9 (Ultrawide)",
+    "seed": 2524,
+    "text": "pixel art effect frames on a pure black background, four frames in one row of same size cells: the small bright flame of a torch, orange with a yellow-white core, flickering differently in each frame, the base of the flame in the same place in every frame, nothing else in the picture"
+  },
+  {
+    "name": "r5-rain-splash",
+    "ratio": "21:9 (Ultrawide)",
+    "seed": 2525,
+    "magenta": true,
+    "text": "pixel art effect sprite sheet, 3 frames in one row of tiny same size cells, a single raindrop splashing on a wooden plank: a small crown of droplets rising, then spreading, then two tiny droplets, pale white-blue, very small and simple, dark outlines"
+  },
+  {
+    "name": "r5-log-variants",
+    "ratio": "16:9 (Widescreen)",
+    "seed": 2526,
+    "magenta": true,
+    "text": "pixel art game sprite sheet, straight side view, floating driftwood in rows of same size cells: a short thick log, a long thin broken beam with a nail, and a row of four frames of the same round log rolling, turned a quarter more in each frame, all lying on one flat line along the bottom like the water line, warm lamp-lit wood with pale blue moonlight on the top edges, dark outlines"
+  }
+]

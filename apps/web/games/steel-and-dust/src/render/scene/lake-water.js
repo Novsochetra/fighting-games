@@ -11,7 +11,11 @@ import { drawLakeFrame } from './lake-sprites.js';
 const FIRE_FADE = 20;
 // foam and spray are thin water over the hulls: they must not read as solid white
 const WAKE_ALPHA = 0.4;
-const SPRAY_ALPHA = 0.55;
+const SPRAY_ALPHA = 0.8;
+// the spray's crest curls ahead of the stem: it is drawn turned round, this far back from it
+const SPRAY_BACK = 30;
+// the log's own painted width, wider than the reach it strikes with
+const LOG_HALF = 45;
 const WARN_ROWS = 40;
 
 const onScreen = (x, cameraX, margin) => x > cameraX - margin && x < cameraX + VIEW_WIDTH + margin;
@@ -22,12 +26,10 @@ function drawLogs(context, sheets, { raid, cameraX, tick }) {
       const y = log.y + 6 + logBob(log);
       drawLakeFrame(context, sheets, { name: 'log', x: log.x, y });
 
-      const spray = {
-        name: 'spray',
-        x: log.x - DRIFT_LOG.halfWidth + ((tick >> 3) & 1),
-        y: LAKE.swell + 3,
-      };
-      drawLakeFrame(context, sheets, { ...spray, facing: -1 });
+      const lead = log.x - LOG_HALF + SPRAY_BACK + ((tick >> 3) & 1);
+      context.globalAlpha = SPRAY_ALPHA;
+      drawLakeFrame(context, sheets, { name: 'spray', x: lead, y: LAKE.swell + 3 });
+      context.globalAlpha = 1;
     }
   }
 }
@@ -45,7 +47,8 @@ function drawWakes(context, sheets, { boats, cameraX, tick }) {
       context.globalAlpha = WAKE_ALPHA;
       drawLakeFrame(context, sheets, { name: 'wake', x: stern, y: waterline + flicker, facing });
       context.globalAlpha = SPRAY_ALPHA;
-      drawLakeFrame(context, sheets, { name: 'spray', x: bow + flicker, y: waterline - 2, facing });
+      const spray = { name: 'spray', x: bow - SPRAY_BACK * facing + flicker, y: waterline - 2 };
+      drawLakeFrame(context, sheets, { ...spray, facing: -facing });
       context.globalAlpha = 1;
     }
   }

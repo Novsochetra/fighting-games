@@ -1,9 +1,9 @@
 export const DRIFT_LOG = {
-  speed: -0.7,
+  speed: -1.3,
   first: 300,
   every: 520,
   // it strikes feet on a deck: whoever has jumped clear of its top lets it pass under
-  halfWidth: 38,
+  halfWidth: 26,
   height: 14,
   bob: 1.5,
   bobRate: 0.09,
@@ -14,7 +14,7 @@ export const DRIFT_LOG = {
     hitstop: 6,
     hitstun: 22,
   },
-  sweepBonus: 150,
+  sweepBonus: 50,
 };
 
 export const FENCE = {
@@ -39,7 +39,7 @@ export const BREAKABLE = { cooldown: 10, shake: 8, score: 50 };
 
 export const FALLING_PLANKS = {
   width: 64,
-  shake: 40,
+  shake: 50,
   fall: 0.25,
   gone: 60,
   fallBonus: 200,
@@ -66,7 +66,7 @@ export const BOMB = {
   gravity: 0.11,
   halfSize: 7,
   batSpeed: [3.2, -4.6],
-  reach: 30,
+  reach: 24,
   rise: 44,
   fireTicks: 54,
   hero: {

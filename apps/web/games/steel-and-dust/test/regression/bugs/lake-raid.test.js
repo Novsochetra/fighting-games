@@ -5,7 +5,8 @@ import { GYRO } from '../../../src/data/lake-hazards.js';
 import { LAKE_SPRITES } from '../../../src/data/lake-sprites.js';
 import { MISSIONS } from '../../../src/data/missions/index.js';
 import { createFences, strikeFence, updateFences } from '../../../src/sim/hazards/fences.js';
-import { dropBomb, updateBombs } from '../../../src/sim/hazards/gyro-bombs.js';
+import { batBomb, dropBomb, updateBombs } from '../../../src/sim/hazards/gyro-bombs.js';
+import { launchGyro, updateGyro } from '../../../src/sim/hazards/gyro.js';
 import { createChaseGame } from '../../support/lake-game.js';
 import { createLootGame } from '../../support/loot-game.js';
 import { readPngAlpha } from '../../support/png-alpha.js';
@@ -68,5 +69,61 @@ describe('the lake raid, as first built', () => {
     updateFences(game);
 
     expect(game.player.x).toBe(900);
+  });
+
+  // the three rotor frames were three slightly different machines, and the body boiled
+  it('keeps one gyrocopter body under all three rotor frames', () => {
+    const art = readPngAlpha(join(LAKE_ART, LAKE_SPRITES.gyro.file));
+    const { frameWidth, frameHeight } = LAKE_SPRITES.gyro;
+    for (let frame = 1; frame < 3; frame++) {
+      for (let y = 22; y < frameHeight; y++) {
+        for (let x = 0; x < frameWidth; x++) {
+          const first = art.colorKey(x, y) * (art.alpha(x, y) > 0);
+          const other =
+            art.colorKey(frame * frameWidth + x, y) * (art.alpha(frame * frameWidth + x, y) > 0);
+          expect(other, `frame ${frame} at ${x},${y}`).toBe(first);
+        }
+      }
+    }
+  });
+
+  // the first aim led the gyrocopter by a pixel a tick, slower than it flies, and the bomb only
+  // clipped its trailing edge
+  it('sends a bomb hit back into the middle of the gyrocopter, where it will be by then', () => {
+    for (const ahead of [0, 30]) {
+      const { game } = createChaseGame();
+      launchGyro(game);
+      const gyro = Object.assign(game.lakeRaid.gyro, { x: game.player.x + ahead, bombs: 0 });
+      dropBomb(game, { x: game.player.x, y: 170 });
+      const [bomb] = game.lakeRaid.bombs;
+      batBomb(game, bomb, 1);
+
+      let gap = Infinity;
+      while (game.lakeRaid.bombs.length && gyro.state === 'flying') {
+        updateGyro(game);
+        gap = bomb.x + bomb.vx - gyro.x;
+        updateBombs(game);
+      }
+
+      expect(gyro.state, `${ahead} ahead`).toBe('downed');
+      expect(Math.abs(gap), `${ahead} ahead`).toBeLessThan(8);
+    }
+  });
+
+  // the painting faces left, and the gyrocopter flew tail first
+  it('faces the gyrocopter the way it flies: its pale tail fin behind the anchor', () => {
+    const art = readPngAlpha(join(LAKE_ART, LAKE_SPRITES.gyro.file));
+    const { frameWidth, frameHeight, anchorX } = LAKE_SPRITES.gyro;
+    const fin = [];
+    for (let x = 0; x < frameWidth; x++) {
+      for (let y = 22; y < frameHeight; y++) {
+        const [red, green, blue] = art.rgb(x, y);
+        if (art.alpha(x, y) > 0 && (red + green + blue) / 3 > 150) {
+          fin.push(x);
+        }
+      }
+    }
+
+    expect(fin.reduce((sum, x) => sum + x, 0) / fin.length).toBeLessThan(anchorX - 10);
   });
 });

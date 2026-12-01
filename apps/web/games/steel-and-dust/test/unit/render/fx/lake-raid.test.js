@@ -38,12 +38,18 @@ describe('the raid over the fighters', () => {
     expect(log).toContain('scale(-1,1)');
   });
 
-  it('plays a blast through its frames and holds on the smoke', () => {
-    const seen = [0, 4, 8, 12, 15].map(
+  it('plays a blast through its frames, the flash quick and the smoke held', () => {
+    const seen = [0, 3, 7, 13, 23].map(
       (time) => frames(record({ blasts: [{ x: 50, y: 184, time }] }), 'blast')[0],
     );
 
     expect(seen).toEqual([0, 1, 2, 3, 3]);
+  });
+
+  it("lights each bomb's fuse with a spark, so it shows against the night", () => {
+    const log = record({ bombs: [{ x: 10, y: 100, vx: 0.5 }] });
+
+    expect(log.filter((call) => call.startsWith('fillRect('))).toHaveLength(2);
   });
 
   it('draws every bomb in the air', () => {

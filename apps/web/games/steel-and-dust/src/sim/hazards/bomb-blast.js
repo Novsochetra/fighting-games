@@ -8,7 +8,7 @@ import { downGyro } from './gyro-down.js';
 import { hazardAttacker } from './hazard-attacker.js';
 import { isRaider, throwOverboard } from './overboard.js';
 
-const BLAST_TICKS = 16;
+const BLAST_TICKS = 24;
 
 function blastArea({ x, y }) {
   return { x: x - BOMB.reach, y: y - BOMB.rise, width: BOMB.reach * 2, height: BOMB.rise + 8 };

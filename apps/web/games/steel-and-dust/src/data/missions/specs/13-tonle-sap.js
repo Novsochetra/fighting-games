@@ -23,9 +23,9 @@ export const TONLE_SAP = {
       moats: [[300, 344]],
       fallingPlanks: [322],
       breakables: [
-        [196, 'jar'],
+        [250, 'jar'],
         [520, 'basket'],
-        [660, 'barrel'],
+        [700, 'barrel'],
       ],
       platforms: [
         { at: 150, width: 80, rise: 28, kind: 'planks-night' },
@@ -47,9 +47,9 @@ export const TONLE_SAP = {
         [640, 676],
       ],
       // stakes across the deck's end before the second gap: break them to jump it
-      fences: [632],
+      fences: [612],
       breakables: [
-        [176, 'crate'],
+        [96, 'crate'],
         [384, 'jar'],
         [560, 'barrel'],
         [772, 'basket'],

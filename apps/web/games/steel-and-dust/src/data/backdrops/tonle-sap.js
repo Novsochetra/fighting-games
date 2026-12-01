@@ -16,8 +16,11 @@ export const TONLE_SAP = {
     { kind: 'lightning', plane: 'back', period: 420, top: 0, bottom: 150, strength: 0.08 },
     { kind: 'glints', plane: 'back', count: 12, top: 124, bottom: 150, drift: 0.06 },
     { kind: 'mist', plane: 'back', y: 160, height: 20, drift: 0.3 },
-    { kind: 'rain', plane: 'back', count: 40, speed: 2.4, length: 6, drift: 0.2 },
+    { kind: 'rain', plane: 'back', count: 60, speed: 2.4, length: 6, drift: 0.2 },
     { kind: 'glints', plane: 'front', count: 10, top: 200, bottom: 212, drift: 1 },
-    { kind: 'rain', plane: 'front', count: 24, speed: 4, length: 9, drift: 1.1 },
+    { kind: 'rain', plane: 'front', count: 32, speed: 4, length: 9, drift: 1.1 },
+    // the same period strikes on the same tick, so the flash lights the houses, decks and
+    // fighters along with the clouds
+    { kind: 'lightning', plane: 'front', period: 420, top: 0, bottom: 216, strength: 0.05 },
   ],
 };

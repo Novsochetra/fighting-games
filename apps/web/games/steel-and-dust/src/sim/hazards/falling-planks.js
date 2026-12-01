@@ -18,8 +18,11 @@ export function createFallingPlanks(planks = []) {
 
 export const plankPlatforms = (planks) => planks.map((plank) => plank.platform);
 
+// only the hero sets them off: a raider walking over them first would drop them before the hero
+// ever saw them shake
 function standsOn(plank, fighter) {
   return (
+    fighter.side === 'player' &&
     !fighter.airborne &&
     !fighter.removed &&
     fighter.state !== 'ult' &&

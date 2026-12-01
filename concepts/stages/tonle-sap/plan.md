@@ -330,3 +330,35 @@ after that script), and `tools/tonle_sap_sprites.py` the market pier:
 The lamps the mirrored stalls and the new house carry glow like the rest
 (`src/data/backdrops/tonle-sap-scenes.js`), and `test/regression/bugs/sliced-scene-art.test.js`
 fails on every one of the old cuts.
+
+## Fable 5.2 review (2026-12-01)
+
+Fable played and read the whole mission at high effort. Fixed from it:
+
+- the pool front's roots rolled so its copies meet in open water, out of the boss arena; the fig's
+  canopy over the pool cut flat along one row now ends raggedly; specks left by the cut cleared in
+  the market, pool and lake strips; the second village watchtower (the same one on the same screen)
+  taken out; the market gateway's lit floor, which read as a plank across the gap, darkened
+- the front layers out of the fight: the village's post, lantern and prow sit 46 rows lower in the
+  water, the pool's lilies 16 lower, and the lake's drifting mooring post is gone (its reeds stay,
+  low); every zone's back layers are drawn farthest first, so the lake's hut no longer stands in the
+  market's last stall
+- the decks on the road's line (the road's boards start one row over the feet): both piers, the
+  raft and the planks were 2 rows high; the raft moved left so the end gate no longer hides its
+  lantern; the market pier's paper lanterns lit (their cores were grey)
+- the gyrocopter faced its tail forward and its body boiled between rotor frames: it now faces its
+  way with one body under three rotors; the bomb is iron grey with a pale rim and a spark on its
+  fuse; the bow spray curls ahead of the stem, stronger
+- lightning now flashes the houses, decks and fighters with the clouds; heavier rain
+- the raid stops once the convoy is moored at the far bank (logs had slid across the forest pier)
+- tuning: the log narrower and faster (jumpable from standing), a smaller sweep bonus; the planks
+  set off by the hero only (raiders dropped them first) and shake 50 ticks; the fence moved back so
+  even its stumps stand on the boards; the blast holds its smoke; breakables out from under the
+  platforms; a bomb hit back leads the gyrocopter by its real speed
+
+Left for later (Fable's bigger list): a stronger sense of chase (faster convoy, crests, more lake
+props), rim light so fighters read on dark decks, raiders that jump logs, more gyrocopter (low
+passes, a damaged state, four bombs later on), deck fire that matters, raider boats that sink, a
+market that floats and bobs, water and rocking in Croc's Pool, the night gates, life (people,
+egrets, fish), and the Crocodile King himself. The art for these is round 5:
+`prompts-round5.md` and `scripts/batch18.json`.

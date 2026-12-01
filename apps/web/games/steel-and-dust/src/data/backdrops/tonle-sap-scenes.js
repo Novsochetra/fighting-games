@@ -21,9 +21,6 @@ export const TONLE_SAP_SCENES = {
           [431, 143],
           [447, 144],
           [495, 125],
-          [534, 89],
-          [544, 122],
-          [568, 89],
         ],
       },
     ],
@@ -31,6 +28,8 @@ export const TONLE_SAP_SCENES = {
       {
         name: 'village-front',
         parallax: 1.2,
+        // the post, lantern and prow stand in the water before the boardwalk, under the fight
+        offsetY: 46,
         lights: [
           [48, 174],
           [50, 149],
@@ -93,10 +92,21 @@ export const TONLE_SAP_SCENES = {
         ],
       },
     ],
-    fronts: [{ name: 'lake-posts', parallax: 1.5, lights: [[63, 183]] }],
+    // only the reeds, low in the water: the mooring post that drifted over the decks hid the fight
+    fronts: [{ name: 'lake-posts', parallax: 1.5, offsetY: 36, lights: [] }],
   },
   pool: {
-    layers: [{ name: 'pool-near', parallax: 0.45, lights: [] }],
-    fronts: [{ name: 'pool-front', parallax: 1.15, lights: [] }],
+    layers: [
+      {
+        name: 'pool-near',
+        parallax: 0.45,
+        lights: [
+          [125, 164],
+          [142, 167],
+        ],
+      },
+    ],
+    // the lilies and the root arch sit low, clear of the boss, who is long and low
+    fronts: [{ name: 'pool-front', parallax: 1.15, offsetY: 16, lights: [] }],
   },
 };

@@ -14,7 +14,9 @@ export function createLakeRaid() {
 
 function raidingZone(game) {
   const zone = game.arena ? currentZone(game) : null;
-  const sailing = game.boats.some((boat) => isConvoy(boat) && boat.sailing);
+  const sailing = game.boats.some(
+    (boat) => isConvoy(boat) && boat.sailing && boat.x < boat.mooring,
+  );
 
   return zone?.lake && sailing ? zone : null;
 }

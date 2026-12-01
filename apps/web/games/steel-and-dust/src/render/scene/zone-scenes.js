@@ -76,15 +76,30 @@ export function layerTiles(layer, span, cameraX) {
   );
 }
 
-function drawLayers(context, layers, { span, cameraX, tick, halo }) {
-  for (const layer of layers) {
-    if (layer.ready && layer.image.width > 0) {
-      for (const x of layerTiles(layer, span, cameraX)) {
-        context.drawImage(layer.image, x, 0);
-        drawLights(context, { halo, lights: layer.lights, x, tick });
-      }
-    }
+function drawLayer(context, { layer, span }, { cameraX, tick, halo }) {
+  const offsetY = layer.offsetY ?? 0;
+  const lights = (layer.lights ?? []).map(([x, y]) => [x, y + offsetY]);
+  for (const x of layerTiles(layer, span, cameraX)) {
+    context.drawImage(layer.image, x, offsetY);
+    drawLights(context, { halo, lights, x, tick });
   }
+}
+
+// every zone's layers of one plane, the farthest first: near where two zones meet, a slow layer
+// of the next zone already shows, and it must stay behind this zone's nearer one
+function layersOfPlane(mission, zoneScenes, plane) {
+  const placed = mission.zones.flatMap((zone, index) => {
+    const scene = zoneScenes.byName[zone.scene];
+    if (!scene) {
+      return [];
+    }
+
+    const layers = plane === 'back' ? scene.layers : scene.fronts;
+
+    return layers.map((layer) => ({ layer, span: sceneSpan(mission, index) }));
+  });
+
+  return placed.sort((first, second) => first.layer.parallax - second.layer.parallax);
 }
 
 export function drawZoneScenes(painter, setLayer, { game, backdrop, cameraX, mission }, plane) {
@@ -94,17 +109,10 @@ export function drawZoneScenes(painter, setLayer, { game, backdrop, cameraX, mis
   }
 
   setLayer(0, true);
-  mission.zones.forEach((zone, index) => {
-    const scene = zoneScenes.byName[zone.scene];
-    if (scene) {
-      const layers = plane === 'back' ? scene.layers : scene.fronts;
-      const span = sceneSpan(mission, index);
-      drawLayers(painter.context, layers, {
-        span,
-        cameraX,
-        tick: game.tickCount,
-        halo: zoneScenes.halo,
-      });
+  const look = { cameraX, tick: game.tickCount, halo: zoneScenes.halo };
+  for (const placed of layersOfPlane(mission, zoneScenes, plane)) {
+    if (placed.layer.ready && placed.layer.image.width > 0) {
+      drawLayer(painter.context, placed, look);
     }
-  });
+  }
 }

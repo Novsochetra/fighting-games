@@ -6,7 +6,7 @@ export const LAKE_SPRITES = {
     frameWidth: 280,
     frameHeight: 154,
     anchorX: 248,
-    anchorY: 74,
+    anchorY: 72,
     lights: [
       [81, 39],
       [101, 39],
@@ -20,7 +20,7 @@ export const LAKE_SPRITES = {
     frameWidth: 274,
     frameHeight: 154,
     anchorX: 59,
-    anchorY: 98,
+    anchorY: 96,
     lights: [
       [156, 48],
       [184, 60],
@@ -30,8 +30,8 @@ export const LAKE_SPRITES = {
     file: 'pool-raft.png',
     frameWidth: 353,
     frameHeight: 151,
-    anchorX: 176,
-    anchorY: 81,
+    anchorX: 190,
+    anchorY: 79,
     lights: [
       [21, 58],
       [331, 58],
@@ -60,7 +60,7 @@ export const LAKE_SPRITES = {
     frameHeight: 87,
     frames: 3,
     anchorX: 33,
-    anchorY: 10,
+    anchorY: 8,
   },
   gyro: { file: 'gyro.png', frameWidth: 72, frameHeight: 62, frames: 3, anchorX: 36, anchorY: 31 },
   bomb: { file: 'bomb.png', frameWidth: 15, frameHeight: 17, anchorX: 7, anchorY: 9 },

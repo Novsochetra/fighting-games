@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { BOAT_DECK_Y, LAKE } from '../../../src/data/boats.js';
 import { BOMB } from '../../../src/data/lake-hazards.js';
 import { launchGyro } from '../../../src/sim/hazards/gyro.js';
-import { batBomb, dropBomb, updateBombs } from '../../../src/sim/hazards/gyro-bombs.js';
+import { batBomb, climbTicks, dropBomb, updateBombs } from '../../../src/sim/hazards/gyro-bombs.js';
 import { createChaseGame, raiderOn } from '../../support/lake-game.js';
 
 function fall(game, ticks = 200) {
@@ -66,5 +66,40 @@ describe("the gyrocopter's bomb", () => {
 
     expect(gyro.state).toBe('downed');
     expect(game.player.hp).toBe(hp);
+  });
+});
+
+describe('the climb of a bomb hit back', () => {
+  const [, rise] = BOMB.batSpeed;
+  const gravity = BOMB.gravity * 0.2;
+
+  // a batted bomb's own steps: it rises by its speed, and its light gravity slows it
+  function stepsToClimb(height) {
+    let y = 0;
+    let vy = rise;
+    let ticks = 0;
+    while (-y < height && vy < 0) {
+      y += vy;
+      vy += gravity;
+      ticks++;
+    }
+
+    return ticks;
+  }
+
+  it('takes no time to climb nothing', () => {
+    expect(climbTicks(0, rise)).toBe(0);
+  });
+
+  it('reaches a height in the ticks the bomb itself takes, within one', () => {
+    for (const height of [20, 60, 100, 140]) {
+      expect(Math.abs(climbTicks(height, rise) - stepsToClimb(height)), `${height}`).toBeLessThan(
+        1,
+      );
+    }
+  });
+
+  it('gives the tick the climb stops for a height out of reach', () => {
+    expect(climbTicks(10000, rise)).toBeCloseTo(-rise / gravity);
   });
 });

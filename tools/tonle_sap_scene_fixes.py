@@ -13,8 +13,15 @@ mirrored round its pole or middle, or takes out what cannot be completed:
 - village-front: a scrap of a post, sliced on every side, is taken out
 - market-front: the awning cut through its stripes at both ends gets a dark hem down each
 - pool-front: the root at the strip's right end is the left one mirrored, so where two copies of
-  the strip meet the roots run on into each other instead of ending on two different cuts
+  the strip meet the roots run on into each other instead of ending on two different cuts; the
+  strip is then rolled so that meeting falls in open water, not in the boss arena
+- village-near: the second watchtower, which stood beside the first on one screen, is taken out
+- pool-near: the fig's canopy, cut flat along its top, gets a ragged edge
+- lake-posts: the mooring post that hid the fight on the decks is taken out; the reeds stay
+- market-near: the gateway's lit floor, read as a plank across the gap below it, is darkened
+- the specks the cut left in market-near, pool-near and lake-near are cleared
 """
+import math
 import sys
 from pathlib import Path
 from PIL import Image
@@ -181,15 +188,79 @@ def mirrored_lights(lights, spans):
     return kept
 
 
+# the specks the cut left, each the part under one of these points (found by the Fable review)
+SPECKS = {
+    'market-near': [(476, 104), (475, 130), (477, 155), (423, 119), (109, 129)],
+    'pool-near': [(184, 76), (183, 78), (231, 99), (244, 113), (225, 156), (235, 166), (76, 172)],
+    'lake-near': [(216, 105), (418, 158)],
+}
+# the gateway's lit floor sits at the road's height behind the second gap and read as a plank
+# across it
+GATEWAY_FLOOR = (352, 179, 463, 185)
+# the pool strip's two copies met in the boss arena: rolled, they meet in its empty water instead
+POOL_FRONT_ROLL = 306
+# the fig's canopy was cut flat along this row, from the first column to the last
+CANOPY = (42, 130, 308)
+
+
+def without_parts_at(image, points):
+    out = image.copy()
+    parts = connected_parts(image)
+    for point in points:
+        for spot in next((part for part in parts if point in part), []):
+            out.putpixel(spot, (0, 0, 0, 0))
+
+    return out
+
+
+def darkened(image, box, factor):
+    out = image.copy()
+    x0, y0, x1, y1 = box
+    for x in range(x0, x1):
+        for y in range(y0, y1):
+            red, green, blue, alpha = image.getpixel((x, y))
+            out.putpixel((x, y), (round(red * factor), round(green * factor), round(blue * factor), alpha))
+
+    return out
+
+
+def rolled(image, columns):
+    out = Image.new('RGBA', image.size)
+    out.alpha_composite(image.crop((columns, 0, image.width, image.height)), (0, 0))
+    out.alpha_composite(image.crop((0, 0, columns, image.height)), (image.width - columns, 0))
+
+    return out
+
+
+def ragged_top(image, top, left, right):
+    # a few rows bitten from the top of each column, in clumps, so the leaves end unevenly
+    out = image.copy()
+    for x in range(left, right):
+        bite = round(2.5 + 2.5 * math.sin(x * 0.45) * math.cos(x * 0.17 + 0.6))
+        for y in range(top, top + bite):
+            out.putpixel((x, y), (0, 0, 0, 0))
+
+    return out
+
+
 def mend(backdrops, concepts, out):
     def strip(name):
         return Image.open(backdrops / f'{name}.png').convert('RGBA')
 
-    mend_village_near(strip('village-near'), concepts).save(out / 'village-near.png')
-    mend_market_near(strip('market-near')).save(out / 'market-near.png')
+    village = without_part(mend_village_near(strip('village-near'), concepts), 531)
+    village.save(out / 'village-near.png')
+
+    market = without_parts_at(mend_market_near(strip('market-near')), SPECKS['market-near'])
+    darkened(market, GATEWAY_FLOOR, 0.35).save(out / 'market-near.png')
+
     without_part(strip('village-front'), 562).save(out / 'village-front.png')
-    mend_pool_front(strip('pool-front')).save(out / 'pool-front.png')
+    rolled(mend_pool_front(strip('pool-front')), POOL_FRONT_ROLL).save(out / 'pool-front.png')
     hemmed(strip('market-front'), 40, 276).save(out / 'market-front.png')
+
+    pool = without_parts_at(strip('pool-near'), SPECKS['pool-near'])
+    ragged_top(pool, *CANOPY).save(out / 'pool-near.png')
+    without_parts_at(strip('lake-near'), SPECKS['lake-near']).save(out / 'lake-near.png')
+    without_part(strip('lake-posts'), 18).save(out / 'lake-posts.png')
 
 
 if __name__ == '__main__':

@@ -50,9 +50,9 @@ describe('the landings on the lake', () => {
 });
 
 describe('the landing sprites', () => {
-  // a fighter's feet sink three rows into the road's paving, and as far into a landing's deck;
-  // a post or a lamp may stand up over the boards
-  it("have a landing's deck boards start three rows over its anchor beside the anchor", () => {
+  // the road's boards start one row over the line a fighter's feet stand on, and so does a
+  // landing's deck; a post or a lamp may stand up over the boards
+  it("have a landing's deck boards start one row over its anchor beside the anchor", () => {
     const decks = { pierMarket: [-40, -1], pierForest: [1, 120], poolRaft: [-150, 150] };
     const solidShare = (image, y, [from, to], anchorX) => {
       let solid = 0;
@@ -66,9 +66,9 @@ describe('the landing sprites', () => {
       const { anchorX, anchorY } = LAKE_SPRITES[name];
       const image = art(name);
 
-      expect(solidShare(image, anchorY - 3, span, anchorX), name).toBeGreaterThan(0.75);
-      expect(solidShare(image, anchorY - 2, span, anchorX), name).toBeGreaterThan(0.95);
-      expect(solidShare(image, anchorY - 4, span, anchorX), name).toBeLessThan(0.5);
+      expect(solidShare(image, anchorY - 1, span, anchorX), name).toBeGreaterThan(0.75);
+      expect(solidShare(image, anchorY, span, anchorX), name).toBeGreaterThan(0.95);
+      expect(solidShare(image, anchorY - 2, span, anchorX), name).toBeLessThan(0.5);
     }
   });
 

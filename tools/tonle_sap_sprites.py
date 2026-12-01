@@ -28,6 +28,13 @@ FOREST_SEAMS = [(207, 28, 213, 72), (207, 72, 215, 96)]
 # the raft's lanterns were painted with cold glass; they burn warm like every lamp on the lake
 LANTERN = [(255, 214, 120), (246, 168, 72), (214, 118, 46)]
 MARKET_HUT = {'room': 6, 'middle': 24, 'right': 44, 'post': 9}
+ROTOR_ROWS = 22
+# fixes after the fold, found by the Fable review: the market pier's paper lanterns had grey cores,
+# a pale dash of the fig's bark floated by the forest pier's skulls, and the planks' tops read as
+# frost beside the road's grey boards
+MARKET_LANTERN_CORES = ({(97, 82, 103): (255, 214, 140)}, (79, 30, 148, 50))
+FOREST_DASH = ({(171, 192, 203): None, (105, 105, 111): None}, (210, 92, 216, 97))
+PLANK_FROST = ({(173, 194, 240): (168, 160, 150), (137, 162, 216): (140, 134, 128), (134, 142, 174): (122, 116, 110)}, (0, 0, 198, 16))
 RAFT_LANTERNS = [(8, 40, 44, 80), (348, 40, 384, 80)]
 
 
@@ -234,17 +241,32 @@ def with_whole_hut(image, room, middle, right, post):
     return out
 
 
+def steady_body(sheet, width, rotor_rows):
+    # Krea drew the three rotor frames as three slightly different machines, so swapping them
+    # made the body boil: every frame keeps the first one's body under its own rotor. The
+    # painting faces left, and the game's sprites face right
+    first = sheet.crop((0, rotor_rows, width, sheet.height))
+    out = Image.new('RGBA', sheet.size)
+    for i in range(sheet.width // width):
+        frame = Image.new('RGBA', (width, sheet.height))
+        frame.alpha_composite(sheet.crop((i * width, 0, (i + 1) * width, rotor_rows)))
+        frame.alpha_composite(first, (0, rotor_rows))
+        out.alpha_composite(frame.transpose(Image.Transpose.FLIP_LEFT_RIGHT), (i * width, 0))
+
+    return out
+
+
 def lit_bomb(image):
-    # a bomb painted as one dark shape is lost against the night: a cold rim light on its upper
-    # left and its fuse burning at the tip
+    # a bomb painted near black is lost against the night: iron grey, a cold rim light on its
+    # upper left and its fuse burning at the tip
     body = [(x, y) for x in range(image.width) for y in range(image.height)
             if image.getpixel((x, y))[3] and image.getpixel((x, y)) != OUTLINE]
     left = min(x for x, _ in body)
     top, bottom = min(y for _, y in body), max(y for _, y in body)
 
     for x, y in body:
-        if y > top + 3 and (x - left) + (y - (top + bottom) // 2) <= 3:
-            image.putpixel((x, y), (96, 112, 150, 255))
+        rim = y > top + 3 and (x - left) + (y - (top + bottom) // 2) <= 3
+        image.putpixel((x, y), (150, 170, 214, 255) if rim else (58, 66, 92, 255))
 
     tip = min(body, key=lambda spot: (spot[1], -spot[0]))
     image.putpixel(tip, (255, 214, 110, 255))
@@ -272,8 +294,22 @@ def strip(frames, width, height, place='bottom'):
     return out
 
 
-def save(image, name, colours, warm=6, strength=0.5):
+def recoloured(image, swaps, box=None):
+    out = image.copy()
+    x0, y0, x1, y1 = box or (0, 0, image.width, image.height)
+    for x in range(x0, x1):
+        for y in range(y0, y1):
+            pixel = image.getpixel((x, y))
+            if pixel[3] and pixel[:3] in swaps:
+                swap = swaps[pixel[:3]]
+                out.putpixel((x, y), swap + (255,) if swap else (0, 0, 0, 0))
+
+    return out
+
+
+def save(image, name, colours, warm=6, strength=0.5, after=None):
     out = fold(image, colours, warm, strength)
+    out = after(out) if after else out
     out.save(OUT / name)
     print(name, out.size, len(out.getcolors(1 << 16) or []), 'colours')
 
@@ -282,10 +318,10 @@ def save(image, name, colours, warm=6, strength=0.5):
 
 def build_landings(sheet):
     market = with_whole_hut(solid(sheet('r4/r4-pier-market.png')), **MARKET_HUT)
-    save(market, 'pier-market.png', 28, 6, 0.45)
+    save(market, 'pier-market.png', 28, 6, 0.45, lambda out: recoloured(out, *MARKET_LANTERN_CORES))
 
     forest = without_tree(solid(sheet('r4/r4-pier-forest.png')), FOREST_PIER, FOREST_SEAMS)
-    save(forest, 'pier-forest.png', 28, 6, 0.45)
+    save(forest, 'pier-forest.png', 28, 6, 0.45, lambda out: recoloured(out, *FOREST_DASH))
 
     raft = warm_lanterns(solid(sheet('r4/r4-pool-raft.png')), RAFT_LANTERNS)
     save(scaled(raft, 0.9), 'pool-raft.png', 24, 6, 0.4)
@@ -317,13 +353,13 @@ def build_obstacles(sheet):
 
     planks = sheet('planks-break.png')
     frames = [piece(planks, (x, 30, x + 66, 117)) for x in (9, 85, 161)]
-    save(strip(frames, 66, 87), 'planks.png', 20, 4, 0.5)
+    save(strip(frames, 66, 87), 'planks.png', 20, 4, 0.5, lambda out: recoloured(out, *PLANK_FROST))
 
 
 def build_raid(sheet):
     gyro = sheet('pod-gyro.png')
     frames = [outlined(trimmed(piece(gyro, (x, 10, x + 44, 48), 1.6))) for x in (2, 48, 93)]
-    save(strip(frames, 72, 62, 'middle'), 'gyro.png', 24, 6, 0.5)
+    save(steady_body(strip(frames, 72, 62, 'middle'), 72, ROTOR_ROWS), 'gyro.png', 24, 6, 0.5)
 
     bomb = outlined(trimmed(piece(sheet('fx-storm.png'), (154, 66, 190, 106), 0.42)))
     save(lit_bomb(bomb), 'bomb.png', 8, 2, 0)

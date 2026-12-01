@@ -33,13 +33,17 @@ describe("the Tonle Sap's obstacles", () => {
     }
   });
 
-  it('stand the fence at the end of the deck, right before a gap', () => {
+  // even its stumps and a blow's lunge stay on the boards, clear of the gap ahead of it
+  it('stand the fence near the end of the deck, on the boards, a short way before a gap', () => {
     const [fence] = TONLE_SAP.fences;
-    const gap = waterAt(terrain, fence.x + FENCE.halfWidth + 1);
+    const gap = TONLE_SAP.terrain.water.find((span) => span.from > fence.x);
 
     expect(zoneOf(fence.x).label).toBe('Floating Market');
-    expect(waterAt(terrain, fence.x)).toBe(null);
-    expect(gap).not.toBe(null);
+    for (let x = fence.x - FENCE.halfWidth - 12; x <= fence.x + FENCE.halfWidth + 12; x++) {
+      expect(waterAt(terrain, x), `${x}`).toBe(null);
+    }
+
+    expect(gap.from - fence.x).toBeLessThan(40);
     expect(gap.lake).toBeFalsy();
   });
 

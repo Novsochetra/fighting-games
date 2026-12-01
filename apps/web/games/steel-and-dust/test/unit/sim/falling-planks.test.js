@@ -6,7 +6,7 @@ import {
   plankPlatforms,
   updateFallingPlanks,
 } from '../../../src/sim/hazards/falling-planks.js';
-import { createLootGame, soundKeys } from '../../support/loot-game.js';
+import { createLootGame, soundKeys, spawnEnemy } from '../../support/loot-game.js';
 
 const AT = 300;
 
@@ -84,6 +84,17 @@ describe('the planks over a gap', () => {
     Object.assign(game.player, { x: AT, airborne: true });
 
     run(game, 5);
+    expect(plank.state).toBe('whole');
+  });
+});
+
+describe('the planks and the raiders', () => {
+  it('are never set off by a raider alone, who would drop them before the hero came', () => {
+    const { game, plank } = bridgeGame();
+    game.player.x = AT - 200;
+    spawnEnemy(game, 'grunt', AT);
+
+    run(game, 100);
     expect(plank.state).toBe('whole');
   });
 });

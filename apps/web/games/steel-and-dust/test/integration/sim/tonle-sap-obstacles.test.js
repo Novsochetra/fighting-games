@@ -110,6 +110,17 @@ describe('the Tonle Sap obstacles in play', () => {
     expect(game.lakeRaid.gyro).toBe(null);
   });
 
+  it('stop the raid once the convoy is moored at the far bank', () => {
+    const { game } = createChaseGame();
+    for (const boat of game.boats) {
+      boat.x = boat.mooring;
+    }
+
+    holdAlive(game, GYRO.first + 10);
+    expect(game.lakeRaid.clock).toBe(0);
+    expect(game.lakeRaid.logs).toEqual([]);
+  });
+
   it('let a hero smash a jar in the market for its coins', () => {
     const { game } = createLakeGame();
     const jar = game.breakables.find(

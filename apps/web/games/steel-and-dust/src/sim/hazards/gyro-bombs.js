@@ -1,6 +1,6 @@
 import { COLORS } from '../../art/colors.js';
 import { BOAT } from '../../data/boats.js';
-import { BOMB } from '../../data/lake-hazards.js';
+import { BOMB, GYRO } from '../../data/lake-hazards.js';
 import { overlaps, hurtBox } from '../combat/boxes.js';
 import { addFloatText, addRing } from '../fx/effects.js';
 import { addSparks } from '../fx/particles.js';
@@ -23,15 +23,30 @@ export function bombBox(bomb) {
   };
 }
 
-// the hero's blow sends it back up: at the gyrocopter if it is still over the decks
+const BATTED_GRAVITY = BOMB.gravity * 0.2;
+
+export function climbTicks(height, rise) {
+  const speed = -rise;
+  const left = speed * speed - 2 * BATTED_GRAVITY * height;
+
+  // out of reach, it aims for the tick its climb stops
+  return left > 0 ? (speed - Math.sqrt(left)) / BATTED_GRAVITY : speed / BATTED_GRAVITY;
+}
+
+// the hero's blow sends it back up: at the gyrocopter if it is still over the decks, aimed to
+// meet its belly, the first of it the bomb reaches, where it will be by then
+function aimAt(gyro, bomb, rise) {
+  const belly = gyro.y + GYRO.halfHeight / 2;
+  const ticks = Math.max(8, climbTicks(bomb.y - belly, rise));
+  const lead = (gyro.direction * GYRO.speed + BOAT.speed) * ticks;
+
+  return (gyro.x + lead - bomb.x) / ticks;
+}
+
 export function batBomb(game, bomb, direction) {
   const gyro = game.lakeRaid.gyro;
   const [speed, rise] = BOMB.batSpeed;
-  let vx = direction * speed;
-  if (gyro?.state === 'flying') {
-    const ticks = Math.max(8, (bomb.y - gyro.y) / -rise);
-    vx = (gyro.x + gyro.direction * ticks - bomb.x) / ticks;
-  }
+  const vx = gyro?.state === 'flying' ? aimAt(gyro, bomb, rise) : direction * speed;
 
   Object.assign(bomb, { batted: true, vx, vy: rise, time: 0 });
   addSparks(game, { x: bomb.x, y: bomb.y, count: 8, color: COLORS.gold, speed: 2.6 });
@@ -79,7 +94,7 @@ function struckRaider(game, bomb) {
 function flyBack(game, bomb) {
   bomb.x += bomb.vx;
   bomb.y += bomb.vy;
-  bomb.vy += BOMB.gravity * 0.2;
+  bomb.vy += BATTED_GRAVITY;
 
   const gyro = game.lakeRaid.gyro;
   const hitGyro = gyro?.state === 'flying' && overlaps(bombBox(bomb), gyroBox(gyro));

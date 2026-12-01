@@ -25,7 +25,6 @@ function solidBehind(image, x, y, side) {
   return !painted(image, x + side, y);
 }
 
-// the longest straight edge facing `side` (-1 left, 1 right) down column x
 function longestEdge(image, x, side) {
   let longest = 0;
   let run = 0;
@@ -65,11 +64,22 @@ describe('the Tonle Sap scenes, mended where their paintings were sliced', () =>
     }
   });
 
-  it('meet the pool roots in one piece where two copies of the strip join', () => {
+  it('end the pool front on open water at both sides, its roots whole in one arch', () => {
     const front = strip('pool-front');
     for (let y = 0; y < front.height; y++) {
-      expect(front.alpha(front.width - 1, y) > 0, `row ${y}`).toBe(front.alpha(0, y) > 0);
+      expect(front.alpha(0, y), `left, row ${y}`).toBe(0);
+      expect(front.alpha(front.width - 1, y), `right, row ${y}`).toBe(0);
     }
+  });
+
+  it('end the fig canopy over the pool unevenly, never on one straight row', () => {
+    const near = strip('pool-near');
+    let top = 0;
+    for (let x = 130; x < 308; x++) {
+      top += near.alpha(x, 42) > 0 ? 1 : 0;
+    }
+
+    expect(top).toBeLessThan(178 * 0.6);
   });
 
   it("complete the market pier's hut, never sliced by the painting's edge", () => {
