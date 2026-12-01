@@ -1,0 +1,63 @@
+import { describe, expect, it } from 'vitest';
+import { GROUND_Y } from '../../../src/config.js';
+import { BREAKABLE_KINDS, FALLING_PLANKS, FENCE } from '../../../src/data/lake-hazards.js';
+import { MISSIONS } from '../../../src/data/missions/index.js';
+import { groundAt, waterAt } from '../../../src/sim/stage/terrain.js';
+import { TONLE_SAP } from '../../support/lake-game.js';
+
+const { terrain } = TONLE_SAP;
+const others = MISSIONS.filter((mission) => mission !== TONLE_SAP);
+const zoneOf = (x) => TONLE_SAP.zones.find((zone) => x >= zone.left && x < zone.right);
+
+describe("the Tonle Sap's obstacles", () => {
+  it('lie on the Tonle Sap alone', () => {
+    for (const mission of others) {
+      expect(mission.breakables, mission.name).toEqual([]);
+      expect(mission.fences, mission.name).toEqual([]);
+      expect(mission.fallingPlanks, mission.name).toEqual([]);
+      expect(
+        mission.zones.some((zone) => zone.drift || zone.gyro),
+        mission.name,
+      ).toBe(false);
+    }
+  });
+
+  it('stand every breakable on the boardwalk of the village or the market, clear of the water', () => {
+    expect(TONLE_SAP.breakables.length).toBeGreaterThanOrEqual(6);
+    for (const { x, y, kind } of TONLE_SAP.breakables) {
+      const { halfWidth } = BREAKABLE_KINDS[kind];
+
+      expect(['Stilt Village', 'Floating Market']).toContain(zoneOf(x).label);
+      expect(y).toBe(groundAt(terrain, x));
+      expect(waterAt(terrain, x - halfWidth) ?? waterAt(terrain, x + halfWidth)).toBe(null);
+    }
+  });
+
+  it('stand the fence at the end of the deck, right before a gap', () => {
+    const [fence] = TONLE_SAP.fences;
+    const gap = waterAt(terrain, fence.x + FENCE.halfWidth + 1);
+
+    expect(zoneOf(fence.x).label).toBe('Floating Market');
+    expect(waterAt(terrain, fence.x)).toBe(null);
+    expect(gap).not.toBe(null);
+    expect(gap.lake).toBeFalsy();
+  });
+
+  it('bridge a village gap with the planks, flush with the road and over both banks', () => {
+    const [plank] = TONLE_SAP.fallingPlanks;
+    const half = FALLING_PLANKS.width / 2;
+    const gap = waterAt(terrain, plank.x);
+
+    expect(zoneOf(plank.x).label).toBe('Stilt Village');
+    expect(plank.y).toBe(GROUND_Y);
+    expect(gap.from).toBeGreaterThan(plank.x - half);
+    expect(gap.to).toBeLessThan(plank.x + half);
+  });
+
+  it('send logs and the gyrocopter at the boat chase only', () => {
+    const raided = TONLE_SAP.zones.filter((zone) => zone.drift || zone.gyro);
+
+    expect(raided.map((zone) => zone.label)).toEqual(['Boat Chase']);
+    expect(raided[0]).toMatchObject({ lake: true, drift: true, gyro: true });
+  });
+});

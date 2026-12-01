@@ -138,7 +138,7 @@ function resolveAttacker(game, attacker) {
   }
 
   hitCrates(game, attacker, area);
-  strikeRoad(game, area, attacker.facing);
+  strikeRoad(game, area, attacker.facing, attacker.hitTargets);
   strikePharaohSpells(game, attacker, area);
   deflectKnives(game, attacker, area);
   if (connected) {

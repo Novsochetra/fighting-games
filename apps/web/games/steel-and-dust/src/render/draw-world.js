@@ -11,6 +11,9 @@ import { drawCrates } from './scene/crate.js';
 import { drawGround, floorUnderSky } from './scene/ground.js';
 import { drawLake, drawLakeFront } from './scene/lake.js';
 import { drawLandings } from './scene/landings.js';
+import { drawLakeProps } from './scene/lake-props.js';
+import { drawLakeWater } from './scene/lake-water.js';
+import { drawLakeRaid } from './fx/lake-raid.js';
 import { drawMoats } from './scene/moats.js';
 import { drawNestTrees } from './scene/nest-trees.js';
 import { drawPlatforms } from './scene/platforms.js';
@@ -63,9 +66,12 @@ function drawStanding(painter, { game, view, mission, backdrop, cameraX }) {
   drawNestTrees(painter, view.fxSheets, { nests: game.nests, backdrop, cameraX });
   drawPlatforms(painter, { cameraX, terrain: game.terrain, sheets: view.platformSheets });
   drawBoats(painter, { boats: game.boats, cameraX, sheets: view.boatSheets, tick });
+  drawLakeWater(painter, { game, sheets: view.lakeSheets, cameraX });
+  drawLakeProps(painter, { game, sheets: view.lakeSheets, cameraX });
 }
 
 function drawInFront(painter, { game, view }) {
+  drawLakeRaid(painter, { game, sheets: view.lakeSheets });
   drawSummons(painter, game.summons, view.fxSheets);
   drawShockwaves(painter, game.shockwaves);
   drawProjectiles(painter, game.projectiles, view.fxSheets);

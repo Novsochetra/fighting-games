@@ -1,0 +1,57 @@
+import { describe, expect, it } from 'vitest';
+import { LAKE_SPRITES } from '../../../../src/data/lake-sprites.js';
+import { drawLakeRaid } from '../../../../src/render/fx/lake-raid.js';
+import { createPainter } from '../../../../src/render/painter.js';
+import { loadLakeSprites } from '../../../../src/render/scene/lake-sprites.js';
+import { createLakeRaid } from '../../../../src/sim/hazards/lake-raid.js';
+import { FakeImage } from '../../../support/fake-image.js';
+import { createRecordingContext } from '../../../support/recording-canvas.js';
+
+const sheets = loadLakeSprites({ createImage: () => new FakeImage(), baseUrl: '' });
+
+function record(raid) {
+  const { context, log } = createRecordingContext(null);
+  drawLakeRaid(createPainter(context), {
+    game: { lakeRaid: { ...createLakeRaid(), ...raid } },
+    sheets,
+  });
+
+  return log;
+}
+
+const frames = (log, name) =>
+  log
+    .filter((line) => line.startsWith(`drawImage(img(${LAKE_SPRITES[name].file})`))
+    .map((line) => Number(line.split(',')[1]) / LAKE_SPRITES[name].frameWidth);
+
+describe('the raid over the fighters', () => {
+  it('spins the rotor through its three frames', () => {
+    const gyro = { x: 100, y: 70, direction: 1, state: 'flying' };
+    const seen = [0, 2, 4, 6].map((time) => frames(record({ gyro: { ...gyro, time } }), 'gyro')[0]);
+
+    expect(seen).toEqual([0, 1, 2, 0]);
+  });
+
+  it('turns the gyrocopter round when it flies to the left', () => {
+    const log = record({ gyro: { x: 100, y: 70, direction: -1, state: 'flying', time: 0 } });
+
+    expect(log).toContain('scale(-1,1)');
+  });
+
+  it('plays a blast through its frames and holds on the smoke', () => {
+    const seen = [0, 4, 8, 12, 15].map(
+      (time) => frames(record({ blasts: [{ x: 50, y: 184, time }] }), 'blast')[0],
+    );
+
+    expect(seen).toEqual([0, 1, 2, 3, 3]);
+  });
+
+  it('draws every bomb in the air', () => {
+    const bombs = [
+      { x: 10, y: 100, vx: 0.5 },
+      { x: 60, y: 140, vx: -3 },
+    ];
+
+    expect(frames(record({ bombs }), 'bomb')).toHaveLength(2);
+  });
+});

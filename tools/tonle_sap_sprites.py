@@ -305,7 +305,8 @@ def build_raid(sheet):
     save(lit_bomb(bomb), 'bomb.png', 8, 2, 0)
 
     blast = sheet('fx-blast.png')
-    boxes = ((22, 50, 39, 68), (51, 38, 83, 71), (87, 26, 141, 77), (143, 33, 183, 73), (191, 38, 213, 71))
+    # the painting's last frame, a dark puff round an ember, reads as a bomb left lying on the deck
+    boxes = ((22, 50, 39, 68), (51, 38, 83, 71), (87, 26, 141, 77), (143, 33, 183, 73))
     save(strip([trimmed(piece(blast, box)) for box in boxes], 56, 52, 'middle'), 'blast.png', 16, 10, 0)
 
     fire = sheet('fx-fire.png')

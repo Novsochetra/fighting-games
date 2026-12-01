@@ -68,7 +68,7 @@ export const LAKE_SPRITES = {
     file: 'blast.png',
     frameWidth: 56,
     frameHeight: 52,
-    frames: 5,
+    frames: 4,
     anchorX: 28,
     anchorY: 30,
   },

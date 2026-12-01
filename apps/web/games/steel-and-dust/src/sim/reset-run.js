@@ -3,6 +3,7 @@ import { START_LIVES } from '../data/player.js';
 import { missionAt } from '../data/missions/index.js';
 import { createFighter } from './fighters/create-fighter.js';
 import { takeOwnWeapon } from './fighters/loadout.js';
+import { plankPlatforms } from './hazards/falling-planks.js';
 import { createRoadHazards } from './hazards/road-hazards.js';
 import { createCrates } from './items/crates.js';
 import { refreshPose } from './pose/refresh-pose.js';
@@ -28,13 +29,15 @@ function partnerFor(game, terrain) {
   return game.coop ? createPartner(game, terrain, partnerStart(START_X)) : null;
 }
 
-// a road with boats on it gets its own set of platforms for the run, as its boats move
-function terrainFor(mission, boats) {
-  if (!boats.length) {
+// a road with boats or planks that give way gets its own set of platforms for the run, as its
+// boats move and its planks fall
+function terrainFor(mission, { boats, fallingPlanks }) {
+  const runOwn = [...boats, ...plankPlatforms(fallingPlanks)];
+  if (!runOwn.length) {
     return mission.terrain;
   }
 
-  return { ...mission.terrain, platforms: [...mission.terrain.platforms, ...boats] };
+  return { ...mission.terrain, platforms: [...mission.terrain.platforms, ...runOwn] };
 }
 
 function resetWorld(game, player, missionIndex) {
@@ -59,7 +62,7 @@ function resetWorld(game, player, missionIndex) {
     lootSeed: lootSeedFor(missionIndex),
     crates: createCrates(mission.crates),
     ...hazards,
-    terrain: terrainFor(mission, hazards.boats),
+    terrain: terrainFor(mission, hazards),
     arena: null,
     missionIndex,
   });

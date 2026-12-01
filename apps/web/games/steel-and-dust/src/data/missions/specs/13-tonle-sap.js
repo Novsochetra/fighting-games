@@ -21,6 +21,12 @@ export const TONLE_SAP = {
       // a gap in the boardwalk down to the lake: a raider knocked into it is out at once. The gaps
       // stay clear of the screen each zone's last wave locks
       moats: [[300, 344]],
+      fallingPlanks: [322],
+      breakables: [
+        [196, 'jar'],
+        [520, 'basket'],
+        [660, 'barrel'],
+      ],
       platforms: [
         { at: 150, width: 80, rise: 28, kind: 'planks-night' },
         { at: 420, width: 80, rise: 30, kind: 'planks-night' },
@@ -39,6 +45,15 @@ export const TONLE_SAP = {
       moats: [
         [260, 300],
         [640, 676],
+      ],
+      // stakes across the deck's end before the second gap: break them to jump it
+      fences: [632],
+      breakables: [
+        [176, 'crate'],
+        [384, 'jar'],
+        [560, 'barrel'],
+        [772, 'basket'],
+        [1000, 'crate'],
       ],
       platforms: [
         { at: 120, width: 80, rise: 26, kind: 'planks-night' },
@@ -59,6 +74,9 @@ export const TONLE_SAP = {
       // open water from bank to bank, crossed on the village's boats; every raider comes by boat
       lake: [60, 1476],
       piers: ['pierMarket', 'pierForest'],
+      // logs drift down on the convoy and a gyrocopter bombs its decks
+      drift: true,
+      gyro: true,
       boats: ['longboat', 'ferry', 'longboat', 'ferry'],
       waves: [
         boatIn(['knife', 'assassin']),

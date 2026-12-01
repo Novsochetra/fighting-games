@@ -21,7 +21,7 @@ palette of its own. Run it again after changing a cut-out.
 | `planks.png`      | 3 × 66×87   | the boardwalk planks that give way: whole, cracked, snapped           | `planks-break.png`                                      |
 | `gyro.png`        | 3 × 72×62   | the raiders' gyrocopter, three rotor frames, facing right, outlined   | `pod-gyro.png` at 1.6                                   |
 | `bomb.png`        | 1 × 15×17   | its bomb, a rim light and a lit fuse added                            | `fx-storm.png`, the bomb                                |
-| `blast.png`       | 5 × 56×52   | the bomb's blast: flash, fireball, burst, smoke, ember                | `fx-blast.png`                                          |
+| `blast.png`       | 4 × 56×52   | the bomb's blast: flash, fireball, burst, smoke (the ember is left out: it read as a bomb) | `fx-blast.png`                                          |
 | `fire.png`        | 4 × 30×32   | fire left burning on a deck                                           | `fx-fire.png`                                           |
 | `rings.png`       | 3 × 58×20   | rings spreading on the water                                          | `splash-fx.png`                                         |
 | `spray.png`       | 1 × 58×22   | the spray at a sailing boat's bow                                     | `splash-fx.png`                                         |

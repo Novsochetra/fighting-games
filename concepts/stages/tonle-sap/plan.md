@@ -288,3 +288,25 @@ across its zone only, lined up so two zones' scenes meet at the road between the
 them glow with an additive halo that flickers (`scene-lights.js`); their spots are found by
 `scripts/export_scenes.py`, which also builds the strips from the round 4 cut-outs and writes the
 new lake sky as `back.png`. `in-game-zones.png` shows all four zones in the running game.
+
+## In the game: piers, the raft and the obstacles (2026-12-01)
+
+`tools/tonle_sap_sprites.py` cuts every play-plane piece from `game-size/` into
+`assets/sprites/lake/` (its README lists them): scaled with hard edges, night-tinted with the lamps
+and fire kept warm, folded to a palette of its own, the gyrocopter outlined.
+
+- Piers: the market pier's deck ends on the lake's near bank where the hero boards, its mooring
+  post in the water; the forest pier stands where the lake ends, cut free of the fig the painting
+  was sliced on. Their lanterns, torch and shrine glow with the zone scenes' halo.
+- Croc's Pool is fought on the log raft (`r4-pool-raft` at 0.9), its cold lantern glass turned warm.
+- Stilt Village: the planks over the gap shake and give way 40 ticks after anyone stands on them;
+  whoever is on them drops into the water. Jars, mango crates, fish baskets and barrels on the
+  boardwalk of the village and the market smash for coins, apples and a gem (a barrel takes two
+  blows).
+- Floating Market: a stake fence at the deck's end before the second gap holds everyone on their
+  side until three blows break it.
+- Boat Chase: logs drift down on the convoy at deck height (jump them; raiders in the way are
+  swept overboard), and a gyrocopter makes bombing runs from alternate sides: a red mark on the
+  deck grows under each bomb, the blast throws the hero down, sends raiders overboard and leaves
+  the deck burning a moment; a bomb hit back flies up into the gyrocopter and brings it down.
+  Boats under way throw spray at the bow and leave foam behind.

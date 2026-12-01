@@ -45,6 +45,8 @@ function layoutZone(spec, { left, label }) {
     label: spec.label ?? label,
     boss: spec.boss ?? null,
     lake: Boolean(spec.lake),
+    drift: Boolean(spec.drift),
+    gyro: Boolean(spec.gyro),
     scene: spec.scene ?? null,
     waves: spreadWaves(waves, at, lastAt),
   };
