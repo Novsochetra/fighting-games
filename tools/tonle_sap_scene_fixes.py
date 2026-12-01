@@ -1,0 +1,200 @@
+"""Mend the Tonle Sap scene strips where a piece was sliced off by the edge of its painting.
+
+    python3 tools/tonle_sap_scene_fixes.py [<backdrops> [<concepts>]]
+
+Run it once, on the strips as scripts/export_scenes.py wrote them. The round 4 paintings ran their end props off the canvas, and the strips built from them kept those
+pieces with a straight cut down one side. Each fix here completes a piece from its own whole half,
+mirrored round its pole or middle, or takes out what cannot be completed:
+
+- village-near: the grey stilt house sliced in half is replaced by the whole one from the second
+  seed of the same painting, mirrored, in the strip's own colours, behind its neighbours
+- market-near: the fruit stall, the two fish-rack boats and the shop each mirror their whole half
+  over the sliced one; the strip grows to hold the last fish rack
+- village-front: a scrap of a post, sliced on every side, is taken out
+- market-front: the awning cut through its stripes at both ends gets a dark hem down each
+- pool-front: the root at the strip's right end is the left one mirrored, so where two copies of
+  the strip meet the roots run on into each other instead of ending on two different cuts
+"""
+import sys
+from pathlib import Path
+from PIL import Image
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from tonle_sap_sprites import connected_parts, scaled, solid  # noqa: E402
+
+ROOT = Path(__file__).resolve().parent.parent
+BACKDROPS = ROOT / 'apps/web/games/steel-and-dust/assets/backdrops/tonle-sap'
+CONCEPTS = ROOT / 'concepts/stages/tonle-sap/game-size/r4'
+
+
+def part_starting_at(image, left):
+    return next(part for part in connected_parts(image) if min(x for x, _ in part) == left)
+
+
+def without_part(image, left):
+    out = image.copy()
+    for spot in part_starting_at(image, left):
+        out.putpixel(spot, (0, 0, 0, 0))
+
+    return out
+
+
+def nearest_in(palette, colour):
+    return min(palette, key=lambda candidate: (candidate[0] - colour[0]) ** 2 * 3 + (candidate[1] - colour[1]) ** 2 * 4 + (candidate[2] - colour[2]) ** 2 * 2)
+
+
+def in_palette(image, palette):
+    out = image.copy()
+    for x in range(out.width):
+        for y in range(out.height):
+            pixel = out.getpixel((x, y))
+            if pixel[3]:
+                out.putpixel((x, y), nearest_in(palette, pixel[:3]) + (255,))
+
+    return out
+
+
+def palette_of(image):
+    return sorted({image.getpixel((x, y))[:3] for x in range(image.width) for y in range(image.height) if image.getpixel((x, y))[3]})
+
+
+def mirrored(image, spans):
+    out = image.copy()
+    for top, bottom, middle, start in spans:
+        for y in range(top, bottom):
+            for x in range(min(start, middle), max(start, middle)):
+                target = 2 * middle - x - 1
+                if 0 <= target < out.width:
+                    out.putpixel((target, y), image.getpixel((x, y)))
+
+    return out
+
+
+def widened(image, width):
+    out = Image.new('RGBA', (width, image.height))
+    out.alpha_composite(image)
+
+    return out
+
+
+def mend_village_near(strip, concepts):
+    source = Image.open(concepts / 'r4-village-houses-b.png').convert('RGBA')
+    house = Image.new('RGBA', source.size)
+    for spot in part_starting_at(source, 182):
+        house.putpixel(spot, source.getpixel(spot))
+
+    house = solid(house.crop((182, 82, 319, 216)))
+    house = scaled(house, 83 / house.height).transpose(Image.Transpose.FLIP_LEFT_RIGHT)
+    house = in_palette(house, palette_of(strip))
+
+    out = Image.new('RGBA', strip.size)
+    out.alpha_composite(house, (390, 192 - house.height))
+    out.alpha_composite(without_part(strip, 415))
+
+    return out
+
+
+# (top, bottom, middle, from) for each sliced stall; the hull rows start further from the cut,
+# clear of the neighbouring boat's bow
+MARKET_STALLS = [
+    (88, 194, 41, 79),
+    (100, 172, 298, 257),
+    (172, 194, 298, 261),
+    (80, 160, 525, 575),
+    (160, 188, 525, 566),
+    (80, 160, 612, 572),
+    (160, 188, 612, 578),
+]
+
+
+# the market's near layer's lamps as src/data/backdrops/tonle-sap-scenes.js had them before the
+# mend, so the mirrored stalls' lanterns get theirs
+MARKET_NEAR_LIGHTS = [
+    [30, 102], [41, 160], [65, 111], [69, 135], [117, 162], [151, 136], [175, 124],
+    [269, 128], [362, 138], [391, 111], [424, 112], [497, 122], [567, 122], [591, 123],
+]
+
+
+def mend_market_near(strip):
+    return mirrored(widened(strip, 653), MARKET_STALLS)
+
+
+def mend_pool_front(strip):
+    out = without_part(strip, 439)
+    root = strip.crop((0, 0, 64, strip.height))
+    for x in range(64):
+        for y in range(strip.height):
+            pixel = root.getpixel((x, y))
+            if pixel[3]:
+                out.putpixel((strip.width - 1 - x, y), pixel)
+
+    return out
+
+
+def is_cloth(pixel):
+    red, green, blue, alpha = pixel
+
+    return alpha and red > green + 20 and red > blue + 20
+
+
+def darkest_cloth(image):
+    cloth = [image.getpixel((x, y)) for x in range(image.width) for y in range(30) if is_cloth(image.getpixel((x, y)))]
+
+    return min(cloth, key=lambda pixel: sum(pixel[:3]))
+
+
+def hemmed(strip, left, right, rows=24):
+    # the awning's two ends were cut through its stripes: a dark hem down each makes them the
+    # cloth's own edge
+    out = strip.copy()
+    hem = darkest_cloth(strip)
+    for y in range(rows):
+        cloth = [x for x in range(left, right) if is_cloth(strip.getpixel((x, y)))]
+        for x in (cloth[0], cloth[-1]) if cloth else ():
+            out.putpixel((x, y), hem)
+
+    return out
+
+
+def mirrored_lights(lights, spans):
+    out = []
+    for x, y in lights:
+        moved = False
+        for top, bottom, middle, start in spans:
+            low, high = min(start, middle), max(start, middle)
+            if top <= y < bottom and low <= x < high:
+                out.append([2 * middle - x - 1, y])
+
+            far_low, far_high = 2 * middle - high, 2 * middle - low
+            if top <= y < bottom and far_low <= x < far_high:
+                moved = True
+
+        if not moved:
+            out.append([x, y])
+
+    # a light on a mirror's own middle comes back on itself, a pixel off
+    kept = []
+    for light in sorted(out):
+        if not any(abs(light[0] - x) <= 2 and light[1] == y for x, y in kept):
+            kept.append(light)
+
+    return kept
+
+
+def mend(backdrops, concepts, out):
+    def strip(name):
+        return Image.open(backdrops / f'{name}.png').convert('RGBA')
+
+    mend_village_near(strip('village-near'), concepts).save(out / 'village-near.png')
+    mend_market_near(strip('market-near')).save(out / 'market-near.png')
+    without_part(strip('village-front'), 562).save(out / 'village-front.png')
+    mend_pool_front(strip('pool-front')).save(out / 'pool-front.png')
+    hemmed(strip('market-front'), 40, 276).save(out / 'market-front.png')
+
+
+if __name__ == '__main__':
+    backdrops = Path(sys.argv[1]) if len(sys.argv) > 1 else BACKDROPS
+    concepts = Path(sys.argv[2]) if len(sys.argv) > 2 else CONCEPTS
+    out = Path(sys.argv[3]) if len(sys.argv) > 3 else backdrops
+    mend(backdrops, concepts, out)
+    print('market-near lights moved to', mirrored_lights(MARKET_NEAR_LIGHTS, MARKET_STALLS))

@@ -41,7 +41,7 @@ describe('the stake fence', () => {
     const raider = spawnEnemy(game, 'grunt', AT + 30);
     updateFences(game);
 
-    raider.x = AT - 30;
+    raider.x = AT - 6;
     updateFences(game);
 
     expect(raider.x).toBe(AT + FENCE.halfWidth);

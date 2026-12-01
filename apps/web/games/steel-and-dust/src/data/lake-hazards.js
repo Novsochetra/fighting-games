@@ -19,6 +19,8 @@ export const DRIFT_LOG = {
 
 export const FENCE = {
   halfWidth: 8,
+  // further past the stakes than any step, dash or knockback carries a fighter in one tick
+  reach: 24,
   hits: 3,
   // a blow is counted once, however long its swing lasts
   cooldown: 10,

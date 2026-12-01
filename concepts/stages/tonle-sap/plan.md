@@ -310,3 +310,23 @@ and fire kept warm, folded to a palette of its own, the gyrocopter outlined.
   deck grows under each bomb, the blast throws the hero down, sends raiders overboard and leaves
   the deck burning a moment; a bomb hit back flies up into the gyrocopter and brings it down.
   Boats under way throw spray at the bow and leave foam behind.
+
+## Cut-offs mended (2026-12-01)
+
+The play-test found props sliced down one side where the round 4 paintings ran them off the canvas.
+`tools/tonle_sap_scene_fixes.py` mends the strips `scripts/export_scenes.py` wrote (run it once,
+after that script), and `tools/tonle_sap_sprites.py` the market pier:
+
+- village-near: the grey stilt house cut in half is the whole one from `r4-village-houses-b`,
+  mirrored, in the strip's own colours, behind its neighbours
+- market-near: the fruit stall, both fish-rack boats and the shop are completed from their whole
+  half, mirrored round the pole or middle; the strip is 653 wide to hold the last rack
+- market-front: a dark hem down both ends of the awning, cut through its stripes
+- village-front: a scrap of a post left by the gap is gone
+- pool-front: its right-hand root is the left one mirrored, so two copies meet in one root
+- the market pier's hut is completed the same way and its beams end at a post; the forest pier was
+  cut free of its fig before
+
+The lamps the mirrored stalls and the new house carry glow like the rest
+(`src/data/backdrops/tonle-sap-scenes.js`), and `test/regression/bugs/sliced-scene-art.test.js`
+fails on every one of the old cuts.

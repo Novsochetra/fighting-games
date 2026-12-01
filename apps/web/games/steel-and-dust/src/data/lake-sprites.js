@@ -3,16 +3,16 @@
 export const LAKE_SPRITES = {
   pierMarket: {
     file: 'pier-market.png',
-    frameWidth: 274,
+    frameWidth: 280,
     frameHeight: 154,
-    anchorX: 243,
+    anchorX: 248,
     anchorY: 74,
     lights: [
-      [75, 39],
-      [95, 39],
-      [118, 39],
-      [139, 39],
-      [163, 49],
+      [81, 39],
+      [101, 39],
+      [124, 39],
+      [145, 39],
+      [169, 49],
     ],
   },
   pierForest: {

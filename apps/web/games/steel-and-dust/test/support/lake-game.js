@@ -7,7 +7,6 @@ export const TONLE_SAP = MISSIONS.find((mission) => mission.theme === 'tonleSap'
 export const zoneNamed = (label) => TONLE_SAP.zones.find((zone) => zone.label === label);
 export const CHASE = TONLE_SAP.zones.findIndex((zone) => zone.lake);
 
-// the Tonle Sap in play with only the hero on the road, every sound it asks for noted in `sounds`
 export function createLakeGame() {
   const sounds = [];
   const game = createTestGame({ io: { sfx: (key) => sounds.push(key) } });
@@ -21,7 +20,6 @@ export function createLakeGame() {
 
 export const convoyOf = (game) => game.boats.filter((boat) => !boat.raiders);
 
-// the convoy under way with the hero on its second boat, the fight out on the water
 export function createChaseGame() {
   const { game, sounds } = createLakeGame();
   const zone = TONLE_SAP.zones[CHASE];
@@ -42,7 +40,7 @@ export function raiderOn(game, kind, { x, y }) {
   return raider;
 }
 
-// runs the game with no raiders called in and the zone held where it is
+// no raiders are called in and the zone never moves on, whatever the fight does
 export function hold(game, ticks) {
   for (let i = 0; i < ticks; i++) {
     Object.assign(game.stage, { spawnQueue: [], waveDelay: 0 });
@@ -50,7 +48,6 @@ export function hold(game, ticks) {
   }
 }
 
-// the same, with the hero kept alive
 export function holdAlive(game, ticks) {
   for (let i = 0; i < ticks; i++) {
     game.player.hp = game.player.maxHp;

@@ -12,7 +12,7 @@ palette of its own. Run it again after changing a cut-out.
 
 | Sprite            | Frames      | Use                                                                   | From                                                    |
 | ----------------- | ----------- | --------------------------------------------------------------------- | ------------------------------------------------------- |
-| `pier-market.png` | 1 × 274×154 | the pier the hero boards from, its deck end on the lake's near bank   | `r4/r4-pier-market.png`                                 |
+| `pier-market.png` | 1 × 280×154 | the pier the hero boards from, its deck end on the lake's near bank; its hut, sliced by the painting's edge, completed from its own right half | `r4/r4-pier-market.png`                                 |
 | `pier-forest.png` | 1 × 274×154 | the pier where the lake ends; the fig the painting was sliced on is cut away | `r4/r4-pier-forest.png`                          |
 | `pool-raft.png`   | 1 × 353×151 | the floor of Croc's Pool, its lanterns turned warm                    | `r4/r4-pool-raft.png` at 0.9                            |
 | `log.png`         | 1 × 90×23   | the log drifting toward the convoy                                    | `obstacles2.png`, the log                               |

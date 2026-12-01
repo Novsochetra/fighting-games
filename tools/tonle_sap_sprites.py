@@ -27,6 +27,7 @@ FOREST_PIER = [(0, 28, 160, 96), (160, 28, 207, 96), (0, 96, 192, 104), (0, 104,
 FOREST_SEAMS = [(207, 28, 213, 72), (207, 72, 215, 96)]
 # the raft's lanterns were painted with cold glass; they burn warm like every lamp on the lake
 LANTERN = [(255, 214, 120), (246, 168, 72), (214, 118, 46)]
+MARKET_HUT = {'room': 6, 'middle': 24, 'right': 44, 'post': 9}
 RAFT_LANTERNS = [(8, 40, 44, 80), (348, 40, 384, 80)]
 
 
@@ -211,6 +212,28 @@ def without_tree(image, keep, seams):
     return without_specks(out)
 
 
+def with_whole_hut(image, room, middle, right, post):
+    # the market pier's painting sliced its shop hut and its beams down the left edge: the hut is
+    # completed from its own right half, mirrored round its middle, and the beams end at the first
+    # post, all moved `room` columns right to make space
+    out = Image.new('RGBA', (image.width + room, image.height))
+    out.alpha_composite(image, (room, 0))
+
+    left = 2 * middle - right
+    for y in range(15, 85):
+        for x in range(room + left):
+            out.putpixel((x, y), (0, 0, 0, 0))
+
+        for x in range(middle, right):
+            out.putpixel((room + 2 * middle - x - 1, y), image.getpixel((x, y)))
+
+    for y in range(85, image.height):
+        for x in range(room + post):
+            out.putpixel((x, y), (0, 0, 0, 0))
+
+    return out
+
+
 def lit_bomb(image):
     # a bomb painted as one dark shape is lost against the night: a cold rim light on its upper
     # left and its fuse burning at the tip
@@ -258,7 +281,8 @@ def save(image, name, colours, warm=6, strength=0.5):
 
 
 def build_landings(sheet):
-    save(solid(sheet('r4/r4-pier-market.png')), 'pier-market.png', 28, 6, 0.45)
+    market = with_whole_hut(solid(sheet('r4/r4-pier-market.png')), **MARKET_HUT)
+    save(market, 'pier-market.png', 28, 6, 0.45)
 
     forest = without_tree(solid(sheet('r4/r4-pier-forest.png')), FOREST_PIER, FOREST_SEAMS)
     save(forest, 'pier-forest.png', 28, 6, 0.45)

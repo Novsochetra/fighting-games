@@ -47,9 +47,12 @@ export function fencesIn(game, area) {
   return game.fences.filter((fence) => !isBroken(fence) && overlaps(area, fenceBox(fence)));
 }
 
-// a fighter stays on the side of the stakes it was on, in the air or not, until they are broken
+// a fighter stays on the side of the stakes it was on, in the air or not, until they are broken;
+// one set down well past them (a respawn, an ultimate, a partner rejoining) takes its new side
 function holdBack(fence, fighter) {
-  const side = fence.sides.get(fighter) ?? (Math.sign(fighter.x - fence.x) || -1);
+  const sideNow = Math.sign(fighter.x - fence.x) || -1;
+  const heldSide = fence.sides.get(fighter) ?? sideNow;
+  const side = Math.abs(fighter.x - fence.x) > FENCE.reach ? sideNow : heldSide;
   const limit = fence.x + side * FENCE.halfWidth;
 
   if (side < 0 ? fighter.x > limit : fighter.x < limit) {

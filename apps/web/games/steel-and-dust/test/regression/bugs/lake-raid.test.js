@@ -1,3 +1,4 @@
+import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { LAKE } from '../../../src/data/boats.js';
 import { GYRO } from '../../../src/data/lake-hazards.js';
@@ -7,6 +8,9 @@ import { createFences, strikeFence, updateFences } from '../../../src/sim/hazard
 import { dropBomb, updateBombs } from '../../../src/sim/hazards/gyro-bombs.js';
 import { createChaseGame } from '../../support/lake-game.js';
 import { createLootGame } from '../../support/loot-game.js';
+import { readPngAlpha } from '../../support/png-alpha.js';
+
+const LAKE_ART = join(import.meta.dirname, '../../../assets/sprites/lake');
 
 // the HUD's boxes run down to row 36 of the view
 const HUD_BOTTOM = 36;
@@ -35,8 +39,11 @@ describe('the lake raid, as first built', () => {
     const tonleSap = MISSIONS.find((mission) => mission.theme === 'tonleSap');
     const lake = tonleSap.terrain.water.find((span) => span.lake);
     const pier = tonleSap.landings.find((landing) => landing.kind === 'pierMarket');
+    const { anchorX, anchorY } = LAKE_SPRITES.pierMarket;
+    const art = readPngAlpha(join(LAKE_ART, LAKE_SPRITES.pierMarket.file));
 
-    expect(LAKE_SPRITES.pierMarket.anchorX).toBe(243);
+    expect(art.alpha(anchorX, anchorY - 2)).toBe(255);
+    expect(art.alpha(anchorX + 2, anchorY - 2)).toBe(0);
     expect(pier.x).toBe(lake.from);
   });
 
@@ -49,5 +56,17 @@ describe('the lake raid, as first built', () => {
     }
 
     expect(game.fences[0].hits).toBe(1);
+  });
+
+  it('lets a hero set down far past the fence stay there, never pulling it back across the road', () => {
+    const { game } = createLootGame();
+    game.fences = createFences([{ x: 200, y: 184 }]);
+    game.player.x = 120;
+    updateFences(game);
+
+    game.player.x = 900;
+    updateFences(game);
+
+    expect(game.player.x).toBe(900);
   });
 });
