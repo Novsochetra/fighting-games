@@ -15,6 +15,7 @@ import { drawCanopyRustle } from './scene/canopy-rustle.js';
 import { drawCrownCover } from './scene/crown-cover.js';
 import { drawForeground } from './scene/foreground/index.js';
 import { drawPaintedBackdrop, drawPaintedFronts } from './scene/painted-backdrop.js';
+import { drawZoneScenes } from './scene/zone-scenes.js';
 import { scenePalette } from './scene/scene-palette.js';
 
 // the title has no run to show, and once the last mission clears the run is over: the credits and
@@ -39,9 +40,11 @@ export function renderFrame(game, view) {
 
   const cameraX = Math.round(game.camera.x);
   const setLayer = createCameraTransform(context, game);
-  const { theme } = missionOf(game);
-  const scene = { game, backdrop: backdropFor(view, theme), theme, cameraX };
+  const mission = missionOf(game);
+  const { theme } = mission;
+  const scene = { game, backdrop: backdropFor(view, theme), theme, cameraX, mission };
   drawPaintedBackdrop(painter, setLayer, scene);
+  drawZoneScenes(painter, setLayer, scene, 'back');
   drawCanopyRustle(painter, setLayer, scene);
   drawAir(painter, setLayer, scene, 'back');
   setLayer(-cameraX, true);
@@ -49,6 +52,7 @@ export function renderFrame(game, view) {
   drawCrownCover(painter, setLayer, scene);
   drawAir(painter, setLayer, scene, 'front');
   drawPaintedFronts(painter, setLayer, scene);
+  drawZoneScenes(painter, setLayer, scene, 'front');
   setLayer(0, true);
   drawForeground(painter, cameraX, scenePalette(theme).rubble, game.tickCount);
   context.setTransform(RENDER_SCALE, 0, 0, RENDER_SCALE, 0, 0);

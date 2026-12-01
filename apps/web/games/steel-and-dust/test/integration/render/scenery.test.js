@@ -57,8 +57,9 @@ describe('the scenery of each mission', () => {
     for (const mission of MISSIONS) {
       const { log } = renderMission(mission.index);
       const { folder } = PAINTED_BACKDROPS[mission.theme];
+      // a road of zone scenes has a near layer of each zone's own, named for it
       const layerCalls = log.filter(
-        (call) => call.includes('img(back.png)') || call.includes('img(near.png)'),
+        (call) => call.includes('img(back.png)') || /img\([\w-]*near\.png\)/.test(call),
       );
       expect(layerCalls.length, mission.name).toBeGreaterThanOrEqual(2);
       expect(layerCalls[0], `${mission.name} in ${folder}`).toContain('img(back.png)');

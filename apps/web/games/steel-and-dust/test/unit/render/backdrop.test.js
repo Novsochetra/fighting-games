@@ -22,6 +22,23 @@ describe('backdrop loading', () => {
     expect(backdropSettled({ ...settled, ground: piece(false) })).toBe(false);
   });
 
+  it("waits for a lake's two strips and every layer and halo of its zone scenes too", () => {
+    const settled = { layers: [piece(true)], fronts: [], ground: piece(true), cliff: null };
+    const lake = { water: piece(true), front: piece(true) };
+    const zoneScenes = {
+      byName: { village: { layers: [piece(true)], fronts: [piece(true)] } },
+      halo: piece(true),
+    };
+    expect(backdropSettled({ ...settled, lake, zoneScenes })).toBe(true);
+    expect(backdropSettled({ ...settled, lake: { ...lake, front: piece(false) } })).toBe(false);
+    const unlit = { ...zoneScenes, halo: piece(false) };
+    expect(backdropSettled({ ...settled, zoneScenes: unlit })).toBe(false);
+    const village = { layers: [piece(true)], fronts: [piece(false)] };
+    expect(
+      backdropSettled({ ...settled, zoneScenes: { ...zoneScenes, byName: { village } } }),
+    ).toBe(false);
+  });
+
   it("holds a mission until its own road is in, and only then loads the next mission's", () => {
     const { view, images } = createLateView();
     expect(missionRoadLoaded(view, 0)).toBe(false);

@@ -49,10 +49,10 @@ function drawsOf(log, name) {
 }
 
 describe('the temple roads', () => {
-  it("walk on from Warden's Fortress, Angkor Wat at dawn and then the Bayon at dusk", () => {
+  it("walk on from Warden's Fortress, Angkor Wat at dawn and then the Bayon at dusk, on to the lake", () => {
     expect([angkor.number, bayon.number]).toEqual([11, 12]);
     expect(MISSIONS[angkor.index - 1].theme).toBe('wardenFortress');
-    expect(bayon).toBe(MISSIONS.at(-1));
+    expect(MISSIONS[bayon.index + 1].theme).toBe('tonleSap');
   });
 
   for (const temple of [angkor, bayon]) {

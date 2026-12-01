@@ -243,17 +243,18 @@ describe('a fight, with every system running', () => {
     expect(game.terrain).toBe(MISSIONS[10].terrain);
   });
 
-  it('clears the whole game when the Bayon Guardian falls in the last mission', () => {
+  it("clears the whole game when the last mission's boss falls", () => {
+    const lastIndex = MISSIONS.length - 1;
     const game = createPlayingGame();
-    selectMission(game, 11);
+    selectMission(game, lastIndex);
     startPlay(game);
-    const boss = felledBoss(game, 'guardian');
+    const boss = felledBoss(game, MISSIONS.at(-1).boss);
     expect(boss.state).toBe('ko');
     expect(game.lootTime).toBeGreaterThan(0);
     runTicks(game, TO_NEXT_MISSION);
     expect(game.banner.text).toBe('All clear');
     expect(game.mode).toBe('clear');
-    expect(game.missionIndex).toBe(11);
+    expect(game.missionIndex).toBe(lastIndex);
     expect(game.records).toMatchObject({ bestScore: game.score });
   });
 });

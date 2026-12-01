@@ -11,6 +11,7 @@ import { MIRAGE_TEMPLE } from './specs/09-mirage-temple.js';
 import { WARDEN_FORTRESS } from './specs/10-warden-fortress.js';
 import { ANGKOR_WAT } from './specs/11-angkor-wat.js';
 import { BAYON } from './specs/12-bayon.js';
+import { TONLE_SAP } from './specs/13-tonle-sap.js';
 
 export const MISSIONS = [
   PINE_RIDGE,
@@ -25,6 +26,7 @@ export const MISSIONS = [
   WARDEN_FORTRESS,
   ANGKOR_WAT,
   BAYON,
+  TONLE_SAP,
 ].map(layoutMission);
 
 export function missionAt(index) {

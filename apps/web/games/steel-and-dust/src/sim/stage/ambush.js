@@ -1,6 +1,7 @@
 import { BURROW, DROP } from '../../data/ambush.js';
 import { onScreen, screenEdges } from '../fighters/arena-bounds.js';
 import { markDrop } from '../hazards/drop-marks.js';
+import { launchRaiderBoat } from '../hazards/raider-boats.js';
 import { burrowAt } from '../hazards/mounds.js';
 import { findPerch, perchesOf, perchX } from '../hazards/drop-perches.js';
 import { nextTurn, perchesTaken } from '../hazards/perch-turns.js';
@@ -46,9 +47,11 @@ function dropIn(game, { kind, slot }) {
   }
 }
 
-export function startAmbush(game, { kind, ambush, slot }) {
+export function startAmbush(game, { kind, ambush, slot, side }) {
   if (ambush === 'drop') {
     dropIn(game, { kind, slot });
+  } else if (ambush === 'boat') {
+    launchRaiderBoat(game, { kind, side });
   } else {
     burrowAt(game, { kind, x: burrowSpot(game, slot) });
   }

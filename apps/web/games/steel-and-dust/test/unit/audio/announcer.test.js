@@ -71,9 +71,10 @@ describe('the announcer', () => {
   it('looks for no mission past the last one', async () => {
     const fetch = serveClips();
     await loadedAnnouncer(runningAudio(), MISSIONS.length - 1);
+    const number = String(MISSIONS.length).padStart(2, '0');
     expect(fetched(fetch)).toEqual([
-      'assets/audio/announcer/mission-12-start.mp3',
-      'assets/audio/announcer/mission-12-complete.mp3',
+      `assets/audio/announcer/mission-${number}-start.mp3`,
+      `assets/audio/announcer/mission-${number}-complete.mp3`,
     ]);
   });
 

@@ -75,8 +75,9 @@ describe('the sounds of the hand-off between two missions', () => {
 
   it('calls the whole game clear on the last mission, with no wipe to a next one', () => {
     const last = clearAndWalkOn(MISSIONS.length - 1);
+    const number = String(MISSIONS.length).padStart(2, '0');
     expect(last.filter((sound) => sound.call).map((sound) => sound.call)).toEqual([
-      'mission-12-complete',
+      `mission-${number}-complete`,
     ]);
     expect(last.some((sound) => sound.key === 'wipe')).toBe(false);
     expect(stampTicks(last)).toHaveLength('ALLCLEAR'.length);

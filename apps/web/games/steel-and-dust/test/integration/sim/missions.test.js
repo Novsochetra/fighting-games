@@ -119,7 +119,7 @@ describe('missions and their zones', () => {
     expect(game.banner).toMatchObject({ text: 'Mission 4', sub: 'Raider Camp' });
   });
 
-  it('names a returning boss a mid-boss, the mission boss a boss and the Bayon Guardian the final boss', () => {
+  it("names a returning boss a mid-boss, the mission boss a boss and the last mission's boss the final boss", () => {
     const hollow = playMission(5);
     spawnEnemy(hollow, 'khan', 1);
     expect(hollow.banner.sub).toBe('Mid-boss');
@@ -132,7 +132,11 @@ describe('missions and their zones', () => {
     spawnEnemy(bayon, 'brute', 1);
     expect(bayon.banner).toMatchObject({ text: 'Warden Ox', sub: 'Mid-boss' });
     spawnEnemy(bayon, 'guardian', 1);
-    expect(bayon.banner).toMatchObject({ text: 'Bayon Guardian', sub: 'Final boss' });
+    expect(bayon.banner).toMatchObject({ text: 'Bayon Guardian', sub: 'Boss' });
+
+    const last = playMission(MISSIONS.length - 1);
+    spawnEnemy(last, MISSIONS.at(-1).boss, 1);
+    expect(last.banner.sub).toBe('Final boss');
   });
 
   it('climbs the Bakan to a sanctuary above the road, where the Naga Raja fights', () => {

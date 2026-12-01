@@ -96,7 +96,7 @@ describe('drawAmbient', () => {
   it('draws nothing without effects, for an unknown kind or for a forest without the color', () => {
     const pineRidge = PAINTED_THEMES.pineRidge.ambient;
     expect(recordAmbient(undefined, BUSY).log).toEqual([]);
-    expect(recordAmbient([{ kind: 'rain', plane: 'back' }], BUSY).log).toEqual([]);
+    expect(recordAmbient([{ kind: 'snow', plane: 'back' }], BUSY).log).toEqual([]);
     expect(recordEffect(leaves, { ...BUSY, colors: pineRidge }).log).toEqual([]);
   });
 });
@@ -116,7 +116,7 @@ describe('drawAmbientEffect', () => {
   });
 
   it('skips an unknown kind and a kind without its color', () => {
-    expect(drawOne({ kind: 'rain' })).toEqual([]);
+    expect(drawOne({ kind: 'snow' })).toEqual([]);
     expect(drawOne(mist, {})).toEqual([]);
   });
 });

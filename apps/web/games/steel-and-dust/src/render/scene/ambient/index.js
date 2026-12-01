@@ -28,6 +28,7 @@ import { drawTrickle } from './trickle.js';
 import { drawTumbleweeds } from './tumbleweeds.js';
 import { drawVeil } from './veil.js';
 import { drawVultures } from './vultures.js';
+import { drawRain } from './rain.js';
 
 export { wrapX } from './motion.js';
 
@@ -62,6 +63,7 @@ const AMBIENT_EFFECTS = {
   sandDrift: { draw: drawSandDrift, color: 'sandDrift' },
   glints: { draw: drawGlints, color: 'glints' },
   butterflies: { draw: drawButterflies, color: 'butterflies' },
+  rain: { draw: drawRain, color: 'rain' },
 };
 
 // an unknown kind or a forest without the effect's color is skipped rather than breaking the frame

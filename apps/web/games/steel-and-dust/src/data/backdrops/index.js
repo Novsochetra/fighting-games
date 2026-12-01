@@ -9,6 +9,7 @@ import { OLD_GROVE } from './old-grove.js';
 import { PINE_RIDGE } from './pine-ridge.js';
 import { RAIDER_CAMP } from './raider-camp.js';
 import { SANDSTORM_PASS } from './sandstorm-pass.js';
+import { TONLE_SAP } from './tonle-sap.js';
 import { WARDEN_FORTRESS } from './warden-fortress.js';
 
 // the painted forests: the layers in assets/backdrops/<folder>/, how fast each one scrolls with
@@ -33,4 +34,5 @@ export const PAINTED_BACKDROPS = {
   mirageTemple: MIRAGE_TEMPLE,
   angkorWat: ANGKOR_WAT,
   bayon: BAYON,
+  tonleSap: TONLE_SAP,
 };

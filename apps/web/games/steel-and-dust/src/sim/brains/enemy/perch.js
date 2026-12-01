@@ -42,7 +42,7 @@ export function choosePerch(terrain, raider, hero, [near, far]) {
   const view = { terrain, raider, hero, near, far };
   let best = null;
   let bestGap = Infinity;
-  for (const platform of terrain.platforms) {
+  for (const platform of terrain.platforms.filter(({ afloat }) => !afloat)) {
     const spot = perchSpot(platform, raider.x);
     const gap = Math.abs(spot - raider.x);
     if (gap < bestGap && canReach(view, platform, spot) && keepsHeroInRange(view, platform, spot)) {

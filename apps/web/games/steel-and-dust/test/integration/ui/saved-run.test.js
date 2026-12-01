@@ -1,5 +1,6 @@
 // @vitest-environment happy-dom
 import { describe, expect, it } from 'vitest';
+import { MISSIONS } from '../../../src/data/missions/index.js';
 import { CLEAR_TICKS } from '../../../src/sim/stage/stage-clear.js';
 import { tick } from '../../../src/sim/tick.js';
 import { openMenu, openPage, selected } from '../../support/menu-page.js';
@@ -131,7 +132,7 @@ describe('the leaderboard', () => {
   });
 
   it('places a run that clears the last mission', () => {
-    const page = openPage({ checkpoint: { ...SAVED, mission: 11 } });
+    const page = openPage({ checkpoint: { ...SAVED, mission: MISSIONS.length - 1 } });
     page.act('continueSaved');
     page.act('hero-moss');
     page.game.clearTime = CLEAR_TICKS;
@@ -141,7 +142,11 @@ describe('the leaderboard', () => {
     page.key('Escape');
     expect(openMenu().id).toBe('m-clear');
     expect(page.game.checkpoint).toBeNull();
-    expect(page.game.leaderboard[0]).toMatchObject({ score: 6200, mission: 12, cleared: true });
+    expect(page.game.leaderboard[0]).toMatchObject({
+      score: 6200,
+      mission: MISSIONS.length,
+      cleared: true,
+    });
     expect(document.getElementById('clearStats').textContent).toContain('Leaderboard#1');
     page.act('leaderboard');
     expect(document.querySelector('.board-row.latest').textContent).toContain('All clear');

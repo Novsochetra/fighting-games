@@ -12,11 +12,13 @@ const ENTRY_INSIDE = 10;
 const BANK = MOAT.bankIn + 8;
 
 const moatsOf = (mission) =>
-  mission.terrain.water.map((span) => ({
-    span,
-    zone: mission.zones.find((zone) => span.from >= zone.left && span.to <= zone.right),
-    label: `${mission.name} moat at ${span.from}`,
-  }));
+  mission.terrain.water
+    .filter((span) => !span.lake)
+    .map((span) => ({
+      span,
+      zone: mission.zones.find((zone) => span.from >= zone.left && span.to <= zone.right),
+      label: `${mission.name} moat at ${span.from}`,
+    }));
 const level = (mission, from, to) =>
   new Set(Array.from({ length: to - from }, (_, i) => groundAt(mission.terrain, from + i))).size;
 
@@ -48,8 +50,8 @@ describe('the moats of every mission', () => {
     }
   });
 
-  it('are on the Angkor causeway', () => {
+  it('are on the Angkor causeway and between the boardwalks and rafts of the Tonle Sap', () => {
     const moats = MISSIONS.flatMap(moatsOf).map(({ label }) => label.replace(/ at .*/, ''));
-    expect(moats).toEqual(['Angkor Wat moat']);
+    expect(moats).toEqual(['Angkor Wat moat', ...Array(3).fill('Tonle Sap moat')]);
   });
 });

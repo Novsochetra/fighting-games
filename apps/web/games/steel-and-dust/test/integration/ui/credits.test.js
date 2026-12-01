@@ -1,6 +1,7 @@
 // @vitest-environment happy-dom
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { LOOT_TIME } from '../../../src/data/loot.js';
+import { MISSIONS } from '../../../src/data/missions/index.js';
 import { knockOut } from '../../../src/sim/combat/knock-out.js';
 import { selectMission } from '../../../src/sim/stage/flow.js';
 import { CLEAR_TICKS } from '../../../src/sim/stage/stage-clear.js';
@@ -42,12 +43,12 @@ function frame(page) {
   page.menus.sync();
 }
 
-// the last mission played until the Bayon Guardian falls
+// the last mission played until its boss falls
 function fellLastBoss(page) {
-  selectMission(page.game, 11);
+  selectMission(page.game, MISSIONS.length - 1);
   page.act('hero-angkor');
   page.game.fighters = [page.game.player];
-  page.game.boss = spawnEnemy(page.game, 'guardian', page.game.player.x + 90);
+  page.game.boss = spawnEnemy(page.game, MISSIONS.at(-1).boss, page.game.player.x + 90);
   knockOut(page.game, page.game.boss, 1);
 }
 

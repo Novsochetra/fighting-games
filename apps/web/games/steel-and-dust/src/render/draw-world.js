@@ -6,8 +6,10 @@ import { drawFloaters } from './fx/floaters.js';
 import { drawGroundHazards, drawProjectiles, drawShockwaves } from './fx/hazards.js';
 import { drawParticles } from './fx/particles.js';
 import { drawSummons } from './fx/summons.js';
+import { drawBoats } from './scene/boats.js';
 import { drawCrates } from './scene/crate.js';
 import { drawGround, floorUnderSky } from './scene/ground.js';
+import { drawLake, drawLakeFront } from './scene/lake.js';
 import { drawMoats } from './scene/moats.js';
 import { drawNestTrees } from './scene/nest-trees.js';
 import { drawPlatforms } from './scene/platforms.js';
@@ -31,33 +33,41 @@ function drawHazardsOnRoad(painter, { game, view, backdrop, cameraX }) {
   });
 }
 
+// the lake behind the boats, then the water a moat shows: the water lies behind the road, so each
+// bank's rock face stands over its edge and runs on down into it
+function drawWater(painter, { game, view, palette, waterScene }) {
+  drawLake(painter, waterScene);
+  drawMoats(painter, {
+    water: waterScene.water,
+    cameraX: waterScene.cameraX,
+    tick: waterScene.tick,
+    glints: palette.ambient.glints,
+    summons: game.summons,
+    sheets: view.fxSheets,
+  });
+}
+
 export function drawWorld(painter, { game, view, cameraX }) {
   const mission = missionOf(game);
   const palette = scenePalette(mission.theme);
   const colors = palette.ground;
   const backdrop = view.backdrops[mission.theme];
   const { terrain, tickCount: tick } = game;
-  // the water lies behind the road, so each bank's rock face stands over its edge and runs on
-  // down into it
-  drawMoats(painter, {
-    water: terrain.water,
-    cameraX,
-    tick,
-    glints: palette.ambient.glints,
-    summons: game.summons,
-    sheets: view.fxSheets,
-  });
+  const waterScene = { water: terrain.water, lake: backdrop?.lake, cameraX, tick };
+  drawWater(painter, { game, view, palette, waterScene });
   drawGround(painter, { cameraX, colors, tick, terrain, backdrop });
   const props = propsShown(mission, game.wallSmashed);
   drawProps(painter, { cameraX, props, sheets: view.propSheets });
   drawTrees(painter, view.fxSheets, { trees: game.trees, cameraX });
   drawNestTrees(painter, view.fxSheets, { nests: game.nests, backdrop, cameraX });
   drawPlatforms(painter, { cameraX, terrain: game.terrain, sheets: view.platformSheets });
+  drawBoats(painter, { boats: game.boats, cameraX, sheets: view.boatSheets, tick });
   drawCrates(painter, game.crates, cameraX);
   drawRoadProps(painter, { game, view, cameraX });
   drawPickups(painter, game.pickups);
   drawHazardsOnRoad(painter, { game, view, backdrop, cameraX });
   drawFighters(painter, { game, view, cameraX });
+  drawLakeFront(painter, waterScene);
   drawOverheadProps(painter, { game, view, cameraX });
   drawSummons(painter, game.summons, view.fxSheets);
   drawShockwaves(painter, game.shockwaves);

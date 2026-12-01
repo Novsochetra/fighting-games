@@ -1,4 +1,12 @@
-import { STEP_UP, floorBelow, groundAt, isWall, platformUnder, waterAt } from '../stage/terrain.js';
+import {
+  STEP_UP,
+  floorBelow,
+  footingNear,
+  groundAt,
+  isWall,
+  platformUnder,
+  waterAt,
+} from '../stage/terrain.js';
 
 // a flat road keeps the old arithmetic exactly, so every helper here leaves it alone
 export function isFlat(terrain) {
@@ -14,11 +22,19 @@ export function floorUnder(terrain, fighter) {
   return floorBelow(terrain, fighter.x, fighter.y);
 }
 
-// a teleport lands on the ground of the spot it reaches
+// a teleport lands on the ground of the spot it reaches; over a lake, on the nearest deck
 export function placeOnGround(terrain, fighter) {
-  if (!isFlat(terrain)) {
-    fighter.y = groundAt(terrain, fighter.x);
+  if (isFlat(terrain)) {
+    return;
   }
+
+  if (waterAt(terrain, fighter.x)?.lake) {
+    fighter.x = footingNear(terrain, fighter.x);
+    fighter.y = floorBelow(terrain, fighter.x, -Infinity);
+    return;
+  }
+
+  fighter.y = groundAt(terrain, fighter.x);
 }
 
 const ON_FOOT = new Set(['idle', 'walk', 'run']);
@@ -51,9 +67,15 @@ export function followFloor(terrain, fighter) {
   }
 }
 
-// feet on the road stop at the edge of a moat; only a body in the air can come down in it
+// feet on the road or a deck stop at the edge of the water; only a body in the air can come down
+// in it. A deck over the water is floor like the road, and a boat moored against another or the
+// bank is walked onto
 function wadesIn(terrain, fighter, toX) {
-  return !fighter.airborne && waterAt(terrain, toX) !== null;
+  if (fighter.airborne || waterAt(terrain, toX) === null) {
+    return false;
+  }
+
+  return floorBelow(terrain, toX, fighter.y) - fighter.y > STEP_UP;
 }
 
 // a rise taller than a step, measured from where the feet were, or the edge of a moat sends the
@@ -87,7 +109,8 @@ export function nudge(terrain, fighter, distance) {
   }
 }
 
-// stepping off the top of a platform: one pixel below it, the floor under it takes over
+// stepping off the top of a platform: one pixel below it, the floor under it takes over. A boat's
+// deck is no platform to step off: under it is the lake
 export function dropThrough(game, fighter) {
   const { terrain } = game;
   if (!terrain.platforms.length || fighter.airborne) {
@@ -95,7 +118,7 @@ export function dropThrough(game, fighter) {
   }
 
   const platform = platformUnder(terrain, fighter.x, fighter.y);
-  if (!platform) {
+  if (!platform || platform.afloat) {
     return false;
   }
 

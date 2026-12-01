@@ -8,6 +8,7 @@ import { addFloatText } from '../fx/effects.js';
 import { addSparks } from '../fx/particles.js';
 import { groundAt, waterAt } from '../stage/terrain.js';
 import { addSplash } from '../summons/splashes.js';
+import { nearestConvoyBoat } from './boat-motion.js';
 
 // the water bursts up out of the breach, not out of a bank's rock face, however near an edge the
 // body went in: as near where it fell as the splash's width allows, or mid-breach if it is wider
@@ -34,10 +35,22 @@ function bankBeside(game, water, x) {
   return { x: bankX, y: groundAt(game.terrain, bankX), side };
 }
 
+// on the lake the hero is hauled back up onto the deck of the nearest boat
+function shoreFor(game, water, x) {
+  const boat = water.lake ? nearestConvoyBoat(game, x) : null;
+  if (!boat) {
+    return bankBeside(game, water, x);
+  }
+
+  const middle = boat.x + boat.width / 2;
+
+  return { x: middle, y: boat.y, side: Math.sign(x - middle) || 1 };
+}
+
 // the hero or a boss hauls out onto the nearer bank, and only the hero pays for the fall; a
 // knocked-out body is laid there and stays down
 function climbOut(game, fighter, water) {
-  const { x, y } = bankBeside(game, water, fighter.x);
+  const { x, y } = shoreFor(game, water, fighter.x);
 
   Object.assign(fighter, { x, y, vx: 0, vy: 0, airborne: false, airDashUsed: false, pogoCount: 0 });
   if (fighter.state === 'ko') {
@@ -69,7 +82,7 @@ function ringOut(game, raider, water) {
     const spilled = game.loot.length;
 
     knockOut(game, raider, Math.sign(raider.vx) || raider.facing);
-    washAshore(game.loot.slice(spilled), bankBeside(game, water, raider.x));
+    washAshore(game.loot.slice(spilled), shoreFor(game, water, raider.x));
     game.score += MOAT.ringOutBonus;
     const y = raider.y - height;
     addFloatText(game, { x: raider.x, y, text: 'Ring out!', color: COLORS.gold });

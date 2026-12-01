@@ -16,16 +16,18 @@ const ambushesIn = (mission) =>
     .map((wave) => [mission.name, wave.ambush]);
 const bossTypes = Object.entries(ENEMY_TYPES).filter(([, type]) => type.boss);
 
-describe('the twelve missions', () => {
-  it('are twelve, each with its own name and a scene theme that exists', () => {
-    expect(MISSIONS).toHaveLength(12);
-    expect(new Set(MISSIONS.map((mission) => mission.name)).size).toBe(12);
+const BAYON = MISSIONS.findIndex((mission) => mission.theme === 'bayon');
+
+describe('the thirteen missions', () => {
+  it('are thirteen, each with its own name and a scene theme that exists', () => {
+    expect(MISSIONS).toHaveLength(13);
+    expect(new Set(MISSIONS.map((mission) => mission.name)).size).toBe(13);
     for (const mission of MISSIONS) {
       expect(PAINTED_THEMES[mission.theme], mission.name).toBeDefined();
     }
   });
 
-  it('walk through the six forests from sunrise to night, out into the desert, then to the temples', () => {
+  it('walk through the six forests from sunrise to night, out into the desert, to the temples and on to the lake', () => {
     expect(MISSIONS.slice(0, 6).map((mission) => mission.theme)).toEqual([
       'pineRidge',
       'oldGrove',
@@ -41,11 +43,15 @@ describe('the twelve missions', () => {
       expect(desertThemes.has(theme), theme).toBe(false);
     }
 
-    expect(MISSIONS.slice(10).map((mission) => mission.theme)).toEqual(['angkorWat', 'bayon']);
+    expect(MISSIONS.slice(10).map((mission) => mission.theme)).toEqual([
+      'angkorWat',
+      'bayon',
+      'tonleSap',
+    ]);
   });
 
   it('close the temple roads with a temple gate and raise sandstone lintels along them', () => {
-    for (const mission of MISSIONS.slice(10)) {
+    for (const mission of MISSIONS.slice(10, 12)) {
       expect(mission.endWall, mission.name).toBe('templeGate');
       expect(mission.terrain.platforms.length, mission.name).toBeGreaterThan(0);
       for (const platform of mission.terrain.platforms) {
@@ -54,7 +60,7 @@ describe('the twelve missions', () => {
     }
   });
 
-  it('ambush from overhead on every road with trees or towers to wait on, out of the sand on the desert ones', () => {
+  it('ambush from overhead on every road with trees or towers to wait on, out of the sand on the desert ones and by boat on the lake', () => {
     expect(MISSIONS.flatMap(ambushesIn)).toEqual([
       ['Pine Ridge', 'drop'],
       ['Old Grove', 'drop'],
@@ -68,6 +74,10 @@ describe('the twelve missions', () => {
       ["Warden's Fortress", 'drop'],
       ['Angkor Wat', 'drop'],
       ['Bayon', 'drop'],
+      ['Tonle Sap', 'boat'],
+      ['Tonle Sap', 'boat'],
+      ['Tonle Sap', 'boat'],
+      ['Tonle Sap', 'boat'],
     ]);
   });
 
@@ -80,15 +90,17 @@ describe('the twelve missions', () => {
     }
   });
 
-  it('never ambush with a boss, nor with the wave that locks a zone', () => {
+  it('never ambush with a boss, nor with the wave that locks a zone, and bring every raider on a lake by boat', () => {
     for (const mission of MISSIONS) {
       for (const zone of mission.zones) {
         const ambushes = zone.waves.filter((wave) => wave.ambush);
+        const byBoat = zone.waves.filter((wave) => wave.ambush === 'boat');
         expect(zone.boss && ambushes.length, mission.name).toBeFalsy();
         expect(
-          ambushes.some((wave) => wave.lock),
+          ambushes.some((wave) => wave.lock && wave.ambush !== 'boat'),
           mission.name,
         ).toBe(false);
+        expect(byBoat.length, mission.name).toBe(zone.lake ? zone.waves.length : 0);
       }
     }
   });
@@ -115,19 +127,22 @@ describe('the twelve missions', () => {
     expect([...allKinds].sort()).toEqual(Object.keys(ENEMY_TYPES).sort());
   });
 
-  it('each end on their own boss, a different one every mission, the Bayon Guardian last', () => {
+  // the Tonle Sap's own boss, the Crocodile King, is not drawn yet: the Naga stands in for him
+  it('each end on their own boss, a different one every temple and forest, the Bayon Guardian at the Bayon', () => {
     for (const mission of MISSIONS) {
       expect(mission.zones.at(-1).boss, mission.name).toBe(mission.boss);
       expect(ENEMY_TYPES[mission.boss].boss, mission.name).toBe(true);
     }
 
-    expect(new Set(MISSIONS.map((mission) => mission.boss)).size).toBe(bossTypes.length);
-    expect(MISSIONS.at(-1).boss).toBe('guardian');
+    const ownBosses = MISSIONS.slice(0, BAYON + 1).map((mission) => mission.boss);
+    expect(new Set(ownBosses).size).toBe(bossTypes.length);
+    expect(MISSIONS[BAYON].boss).toBe('guardian');
+    expect(MISSIONS.at(-1).boss).toBe('naga');
   });
 
-  it('bring the Warden Ox back to guard the road of the finale', () => {
-    const finale = MISSIONS.at(-1);
-    expect(finale.zones.slice(0, -1).map((zone) => zone.boss)).toContain('brute');
+  it('bring the Warden Ox back to guard the road of the Bayon', () => {
+    const bayon = MISSIONS[BAYON];
+    expect(bayon.zones.slice(0, -1).map((zone) => zone.boss)).toContain('brute');
   });
 
   it('bring back earlier bosses only as mid-bosses, never their own boss twice', () => {
@@ -160,7 +175,7 @@ describe('the twelve missions', () => {
     }
   });
 
-  it('get longer zones as they go, with wide zones in every mission and the finale longest', () => {
+  it('get longer zones as they go, with wide zones in every mission and the Bayon longest', () => {
     for (const mission of MISSIONS) {
       expect(
         mission.zones.some((zone) => zone.screens >= 2),
@@ -169,7 +184,7 @@ describe('the twelve missions', () => {
     }
 
     expect(MISSIONS.at(-1).length).toBeGreaterThan(MISSIONS[0].length);
-    expect(MISSIONS.at(-1).length).toBe(Math.max(...MISSIONS.map((mission) => mission.length)));
+    expect(MISSIONS[BAYON].length).toBe(Math.max(...MISSIONS.map((mission) => mission.length)));
   });
 
   it('fill their crates with rations only, while weapon crates are off', () => {

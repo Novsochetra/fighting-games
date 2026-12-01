@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { LOOT_TIME } from '../../../src/data/loot.js';
+import { MISSIONS } from '../../../src/data/missions/index.js';
 import { createView } from '../../../src/render/create-view.js';
 import { renderFrame } from '../../../src/render/render-frame.js';
 import { knockOut } from '../../../src/sim/combat/knock-out.js';
@@ -17,10 +18,10 @@ import { createTestGame, runTicks } from '../../support/test-game.js';
 // the last boss felled, then on through its slow fall, the loot time and the clear until `reached`
 function afterLastBoss(reached) {
   const game = createTestGame();
-  selectMission(game, 11);
+  selectMission(game, MISSIONS.length - 1);
   startPlay(game);
   game.fighters = [game.player];
-  const boss = spawnEnemy(game, 'guardian', game.player.x + 90);
+  const boss = spawnEnemy(game, MISSIONS.at(-1).boss, game.player.x + 90);
   game.boss = boss;
   knockOut(game, boss, 1);
   for (let i = 0; i < 60 + LOOT_TIME.limit + CLEAR_TICKS && !reached(game); i++) {

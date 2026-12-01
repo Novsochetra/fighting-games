@@ -6,7 +6,7 @@ import { boardPlace } from './menu-text.js';
 
 const counted = (count, one, many) => `${count} ${count === 1 ? one : many}`;
 
-// every run that clears has crossed all twelve missions, which the title already says, so the
+// every run that clears has crossed every mission, which the title already says, so the
 // tiles keep to what differs from one clear to the next
 const STAT_TILES = [
   ['Time', (game) => formatClock(game.playTime)],

@@ -1,3 +1,4 @@
+import { createBoats, updateBoats } from './boats.js';
 import { createCampfires, updateCampfires } from './campfires.js';
 import { createConveyors, updateConveyors } from './conveyors.js';
 import { createHammers, updateHammers } from './hammers.js';
@@ -26,6 +27,7 @@ export function createRoadHazards(mission) {
     slabs: createSlabs(mission.slabs),
     towers: createTowers(mission.towers),
     nests: createNests(mission.nests),
+    boats: createBoats(mission.boats),
   };
 }
 
@@ -43,4 +45,5 @@ export function updateRoadHazards(game) {
   updateSlabs(game);
   updateTowers(game);
   updateNests(game);
+  updateBoats(game);
 }

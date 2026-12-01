@@ -52,9 +52,10 @@ describe('the terrain of every mission', () => {
     }
   });
 
+  // a zone on a lake locks no screen: the boats carry the fight on down it
   it('keeps the screen a zone locks on gentle: low hills and no walls', () => {
     for (const mission of MISSIONS) {
-      for (const zone of mission.zones) {
+      for (const zone of mission.zones.filter(({ lake }) => !lake)) {
         const [from, to] = lockScreen(zone);
         const heights = heightsBetween(mission, from, to);
         const label = `${mission.name} ${zone.label}`;

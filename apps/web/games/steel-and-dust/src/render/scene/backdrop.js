@@ -1,6 +1,7 @@
 import { PAINTED_BACKDROPS } from '../../data/backdrops/index.js';
 import { MISSIONS, missionAt } from '../../data/missions/index.js';
 import { loadPaintedBackdrop } from './painted-backdrop.js';
+import { zoneScenePieces } from './zone-scenes.js';
 
 // each mission's painted layers are loaded once: ahead of time while the mission before it is
 // fought, or the first time the mission is drawn
@@ -10,8 +11,19 @@ export function backdropFor(view, themeId) {
   return view.backdrops[themeId];
 }
 
-export function backdropPieces({ layers, fronts, ground, cliff, deep }) {
-  return [...layers, ...fronts, ground, cliff, deep, deep?.face, deep?.breach].filter(Boolean);
+export function backdropPieces({ layers, fronts, ground, cliff, deep, lake, zoneScenes }) {
+  return [
+    ...layers,
+    ...fronts,
+    ground,
+    cliff,
+    deep,
+    deep?.face,
+    deep?.breach,
+    lake?.water,
+    lake?.front,
+    ...zoneScenePieces(zoneScenes),
+  ].filter(Boolean);
 }
 
 export function backdropSettled(backdrop) {

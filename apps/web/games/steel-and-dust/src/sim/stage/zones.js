@@ -20,9 +20,10 @@ function standingEnemies(game) {
   return standing + pendingAmbushes(game);
 }
 
-// a lock wave pins the camera to the screen the hero is on until the wave is beaten
+// a lock wave pins the camera to the screen the hero is on until the wave is beaten; on a lake the
+// boats carry the fight on down the zone, so the screen goes with them
 function lockScreen(game) {
-  if (game.arena.right - game.arena.left <= VIEW_WIDTH) {
+  if (game.arena.right - game.arena.left <= VIEW_WIDTH || currentZone(game).lake) {
     return;
   }
 

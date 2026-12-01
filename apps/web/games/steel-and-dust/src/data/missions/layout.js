@@ -1,6 +1,8 @@
 import { VIEW_WIDTH } from '../../config.js';
 import { lastOf } from '../../lib/lists.js';
 import { layoutRoadProps } from './hazards-layout.js';
+import { layoutBoats } from './lakes.js';
+import { waterAt } from './moats.js';
 import { layoutProps, layoutWayIn, layoutWayOut } from './props-layout.js';
 import { groundAt, layoutTerrain } from './terrain.js';
 
@@ -41,6 +43,8 @@ function layoutZone(spec, { left, label }) {
     screens,
     label: spec.label ?? label,
     boss: spec.boss ?? null,
+    lake: Boolean(spec.lake),
+    scene: spec.scene ?? null,
     waves: spreadWaves(waves, at, lastAt),
   };
 }
@@ -58,7 +62,7 @@ function layoutZones(spec, number) {
   });
 }
 
-// a crate on the road before every zone and one more inside the wide ones
+// a crate on the road before every zone and one more inside the wide ones, never out on the water
 function layoutCrates(zones, items, terrain) {
   const spots = zones.flatMap((zone) =>
     zone.screens > 1 ? [zone.left - 120, zone.left + VIEW_WIDTH + 60] : [zone.left - 120],
@@ -66,7 +70,8 @@ function layoutCrates(zones, items, terrain) {
 
   return spots
     .map((x, i) => ({ x, y: groundAt(terrain, x), item: items[i % items.length] }))
-    .filter((crate) => WEAPON_CRATES || crate.item === 'ration');
+    .filter((crate) => WEAPON_CRATES || crate.item === 'ration')
+    .filter((crate) => !waterAt(terrain, crate.x));
 }
 
 // turns a mission's list of zones into places on the road
@@ -85,6 +90,7 @@ export function layoutMission(spec, index) {
     terrain,
     crates: layoutCrates(zones, spec.crates, terrain),
     ...layoutRoadProps(spec.zones, zones, terrain),
+    boats: layoutBoats(spec.zones, zones),
     props,
     wayIn: layoutWayIn(spec, props),
     wayOut: layoutWayOut(lastOf(props)),

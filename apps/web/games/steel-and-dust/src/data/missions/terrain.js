@@ -1,4 +1,5 @@
 import { GROUND_Y } from '../../config.js';
+import { carveLakes } from './lakes.js';
 import { carveMoats } from './moats.js';
 
 // a flat road has no height table at all, so every flat mission keeps the old arithmetic exactly
@@ -61,12 +62,15 @@ function layoutPlatforms(zoneSpecs, zones, heights) {
 }
 
 export function layoutTerrain(zoneSpecs, zones, length) {
-  if (!zoneSpecs.some((spec) => spec.ground || spec.platforms || spec.moats)) {
+  if (!zoneSpecs.some((spec) => spec.ground || spec.platforms || spec.moats || spec.lake)) {
     return FLAT_TERRAIN;
   }
 
   const heights = layoutHeights(zoneSpecs, zones, length);
-  const water = carveMoats(zoneSpecs, zones, heights);
+  const water = [
+    ...carveMoats(zoneSpecs, zones, heights),
+    ...carveLakes(zoneSpecs, zones, heights),
+  ];
 
   return { heights, platforms: layoutPlatforms(zoneSpecs, zones, heights), water };
 }

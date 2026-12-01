@@ -1,4 +1,5 @@
 import { VIEW_WIDTH } from '../../config.js';
+import { loadZoneScenes } from './zone-scenes.js';
 
 const DIRECTORY = 'assets/backdrops/';
 
@@ -50,6 +51,15 @@ function loadDeep(loaders, folder, { from, faces = false }) {
   });
 }
 
+// a road over a lake paints its water from two strips: the surface behind the boats and the swell
+// in front of them
+function loadLake(loaders, folder) {
+  return {
+    water: loadLayer(loaders, folder, { name: 'lake', parallax: 1 }),
+    front: loadLayer(loaders, folder, { name: 'lake-front', parallax: 1 }),
+  };
+}
+
 export function loadPaintedBackdrop(loaders, spec) {
   // the image marks this same object ready when it loads, so the surface row goes onto it too
   const ground = Object.assign(loadLayer(loaders, spec.folder, { name: 'ground', parallax: 1 }), {
@@ -63,6 +73,8 @@ export function loadPaintedBackdrop(loaders, spec) {
     cliff: spec.cliff ? loadCliff(loaders, spec.folder) : null,
     canopy: spec.canopy ?? null,
     deep: spec.deep ? loadDeep(loaders, spec.folder, spec.deep) : null,
+    lake: spec.lake ? loadLake(loaders, spec.folder) : null,
+    zoneScenes: loadZoneScenes(loaders, spec),
     ambient: spec.ambient,
     nestTree: spec.nestTree,
   };

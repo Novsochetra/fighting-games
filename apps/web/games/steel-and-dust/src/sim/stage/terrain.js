@@ -26,6 +26,25 @@ export function platformUnder(terrain, x, y) {
   return terrain.platforms.find((platform) => platform.y === y && spans(platform, x)) ?? null;
 }
 
+const DECK_SEARCH = 160;
+
+// a body set down over a lake stands on the nearest deck rather than sinking
+export function footingNear(terrain, x) {
+  if (!waterAt(terrain, x)?.lake) {
+    return x;
+  }
+
+  for (let step = 0; step <= DECK_SEARCH; step++) {
+    for (const spot of [x + step, x - step]) {
+      if (floorBelow(terrain, spot, -Infinity) < groundAt(terrain, spot)) {
+        return spot;
+      }
+    }
+  }
+
+  return x;
+}
+
 // a fighter on the ground cannot walk into a rise taller than a step
 export function isWall(terrain, toX, feetY) {
   return groundAt(terrain, toX) < feetY - STEP_UP;

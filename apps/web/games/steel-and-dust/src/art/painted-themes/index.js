@@ -9,6 +9,7 @@ import { OLD_GROVE } from './old-grove.js';
 import { PINE_RIDGE } from './pine-ridge.js';
 import { RAIDER_CAMP } from './raider-camp.js';
 import { SANDSTORM_PASS } from './sandstorm-pass.js';
+import { TONLE_SAP } from './tonle-sap.js';
 import { WARDEN_FORTRESS } from './warden-fortress.js';
 
 // the colors drawn on top of each painted road (the paintings are in assets/backdrops/): the
@@ -26,4 +27,5 @@ export const PAINTED_THEMES = {
   mirageTemple: MIRAGE_TEMPLE,
   angkorWat: ANGKOR_WAT,
   bayon: BAYON,
+  tonleSap: TONLE_SAP,
 };

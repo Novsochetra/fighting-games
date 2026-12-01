@@ -16,7 +16,7 @@ const fire = ({ x, y, size }) => ({
 const sparks = FIRE_BOWLS.map(({ x, y }) => ({ x, y: y - 4 }));
 const smoke = FIRE_BOWLS.map(({ x, y, size }) => ({ x, y: y - size - 2 }));
 
-// the finale at dusk: the road comes on from Angkor Wat, whose naga balustrade, sugar palm and
+// the temple at dusk: the road comes on from Angkor Wat, whose naga balustrade, sugar palm and
 // frangipani stand at the start; bats cross the bright band of the sky, the fire bowls burn through
 // the ground mist, and fig roots hang over the fight from a canopy layer in front of it
 export const BAYON = {

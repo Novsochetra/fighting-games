@@ -20,7 +20,7 @@ from kokoro_onnx import Kokoro
 
 OUT = Path(__file__).parent.parent / 'apps/web/games/steel-and-dust/assets/audio/announcer'
 RATE = 44100
-NUMBERS = 'one two three four five six seven eight nine ten eleven twelve'.split()
+NUMBERS = 'one two three four five six seven eight nine ten eleven twelve thirteen'.split()
 # a word's name, then a beat, then the call: the beat is what makes it an announcer
 GAP = 0.2
 HALL_WET = 0.32

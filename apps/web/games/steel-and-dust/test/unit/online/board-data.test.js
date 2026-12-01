@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { MISSIONS } from '../../../src/data/missions/index.js';
 import { cleanName, nameProblem, readStoredName } from '../../../src/online/player-name.js';
 import { readBoard } from '../../../src/online/read-board.js';
 import { rankText, scoreBody } from '../../../src/online/score-body.js';
@@ -38,7 +39,7 @@ describe('readBoard', () => {
     ['a name as a number', { name: 42 }],
     ['a control character in the name', { name: 'Sok\u0007' }],
     ['a hero the game lacks', { hero: '<b>ninja</b>' }],
-    ['a mission past the last', { mission: 13 }],
+    ['a mission past the last', { mission: MISSIONS.length + 1 }],
     ['a difficulty the game lacks', { difficulty: 3 }],
     ['a score as text', { score: '9000' }],
     ['no score', { score: 0 }],

@@ -28,9 +28,19 @@ function partnerFor(game, terrain) {
   return game.coop ? createPartner(game, terrain, partnerStart(START_X)) : null;
 }
 
+// a road with boats on it gets its own set of platforms for the run, as its boats move
+function terrainFor(mission, boats) {
+  if (!boats.length) {
+    return mission.terrain;
+  }
+
+  return { ...mission.terrain, platforms: [...mission.terrain.platforms, ...boats] };
+}
+
 function resetWorld(game, player, missionIndex) {
   const mission = missionAt(missionIndex);
   const partner = partnerFor(game, mission.terrain);
+  const hazards = createRoadHazards(mission);
   Object.assign(game, {
     fighters: partner ? [player, partner] : [player],
     player,
@@ -48,8 +58,8 @@ function resetWorld(game, player, missionIndex) {
     lootFx: [],
     lootSeed: lootSeedFor(missionIndex),
     crates: createCrates(mission.crates),
-    ...createRoadHazards(mission),
-    terrain: mission.terrain,
+    ...hazards,
+    terrain: terrainFor(mission, hazards.boats),
     arena: null,
     missionIndex,
   });
