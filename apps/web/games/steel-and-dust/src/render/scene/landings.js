@@ -12,7 +12,7 @@ function drawLandingLights(context, { landing, halo, tick }) {
   drawLights(context, { halo, lights: placed, x, tick });
 }
 
-// the painted torches are still: a flame burns on each, each flickering out of step
+// the painted torches are still
 function drawLandingFlames(context, { landing, sheets, tick }) {
   const { flames, anchorX, anchorY } = LAKE_SPRITES[landing.kind];
   const x = Math.round(landing.x) - anchorX;

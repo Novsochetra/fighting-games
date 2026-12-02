@@ -101,7 +101,7 @@ export const LAKE_SPRITES = {
     anchorX: 24,
     anchorY: 62,
   },
-  // light painted on black: drawn adding it, squashed flat onto the deck
+  // light painted on black
   bombRing: {
     file: 'bomb-ring.png',
     frameWidth: 34,

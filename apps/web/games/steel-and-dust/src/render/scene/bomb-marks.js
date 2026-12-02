@@ -35,8 +35,7 @@ function drawRing(context, sheets, { bomb, floor, closeness }) {
   context.restore();
 }
 
-// the decks are dark wood at night, so the bomb's mark is a red glow round its shadow, growing
-// as the bomb falls and blinking once it is close
+// the decks are dark wood at night: a dark shadow alone would not show on them
 function drawShadow(painter, { bomb, floor, closeness, tick }) {
   const half = Math.round(4 + 10 * closeness);
   const blink = floor - bomb.y < WARN_ROWS && (tick >> 2) & 1;
