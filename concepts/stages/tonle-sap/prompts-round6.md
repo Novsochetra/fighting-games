@@ -9,7 +9,8 @@ the real one. Run them on the RunPod pod as round 5 was:
 crocodile standing on two seeds and his first crawl step, show whether the whole animal fits and is
 round 5's, before the other twenty-four are spent.
 
-None of this round is painted yet. Every "pass" below says what to look for, not what came out.
+Painted on the pod on 2026-12-02; what came out is in "Results" at the end, and the keepers are cut by
+`tools/tonle_sap_round6.py` into `game-size/r6/`. Every "pass" below says what was looked for.
 
 The rules of rounds 4 and 5 hold: paint it lit and tint it in code (no keyed job says "night"), one
 thing in every frame, and Krea's pink set to the key colour before `painting_layers.py key`. No job
@@ -119,21 +120,27 @@ crocodile jobs are built on that.
 2. **The same words in every job.** The design (round 5's phrase, then the measured features), the
    framing and the style are one block, identical in all 17; only the pose clause differs.
    `batch19.json` was generated from one copy of each block.
-3. **The same seed for the twelve singles (2601).** With the noise and four fifths of the words
+3. **The same seed for the twelve singles (2602).** With the noise and four fifths of the words
    shared, a change of pose should move the animal and little else. `r6-croc-stand-b` is the master
-   on seed 2602: run the two masters first and compare them (see "Before running").
-4. **Poses, not steps.** Each frame is named by where the legs, head, jaws and tail are, and each
+   on seed 2601: run the two masters first and compare them (see "Before running").
+4. **Tested on the pod (2026-12-02).** The first test ran on 2601 for the singles: seed 2601 drew
+   the crocodile too big, his tail off the picture's left edge in `stand` and `crawl-a`, and 2602
+   ran his tail tip against the edge. Asked to keep him to two thirds of the picture's width with a
+   wide margin each side, all three came back whole, on both seeds, and `stand` and `crawl-a` on
+   2602 the same size and design. So 2602 is the shared seed and every single carries that framing
+   clause. The crawl on 2602 moves its legs only a little: the code-built crawl matters.
+5. **Poses, not steps.** Each frame is named by where the legs, head, jaws and tail are, and each
    differs from the next by something that reads at 192 px. Nothing is asked "a little further".
-5. **Two frames in one painting where they should be nearly the same picture.** Krea copies a pose
+6. **Two frames in one painting where they should be nearly the same picture.** Krea copies a pose
    across cells: that ruined round 5's crawl and is what the bite wants (the lunge with jaws open,
    the same lunge with jaws shut). The crawl, the tail and the knock-out get a pair too, as their
    second take.
-6. **The cut makes them one size and one palette.** One scale for all the singles, taken from the
+7. **The cut makes them one size and one palette.** One scale for all the singles, taken from the
    master (360 px long at ×2). Every other sheet is scaled until its head is the master's length.
    Every frame is folded to the master's 32 colours, set with its feet on row 150 of a 384×160 cell,
    and outlined. Within one action take both frames from one take, the singles or the pair, not one
    of each.
-7. **One gamble.** `r6-croc-parts` asks for him in six loose parts. If it comes, legs, jaw and tail
+8. **One gamble.** `r6-croc-parts` asks for him in six loose parts. If it comes, legs, jaw and tail
    are turned in code and nothing can drift.
 
 If the keys still do not hold: the heroes' runs were animated from one frame with PixelLab's
@@ -160,13 +167,13 @@ For each: what it is for, the painting, the size in the game and the cut, what a
 wording to try if it drifts, and the prompt as it stands in `batch19.json` (the runner adds the
 magenta ground's words to a job marked `"magenta": true`).
 
-### The Crocodile King: one animal a painting (seed 2601)
+### The Crocodile King: one animal a painting (seed 2602)
 
 #### `r6-croc-stand`
 
 - **For:** the master. Idle (breathing made in code), the middle frame of the crawl, hurt (flash and
   recoil in code), the palette and the scale every other crocodile frame is folded and sized to.
-- **Painting:** `21:9`, seed 2601, background flat magenta (`"magenta": true`)
+- **Painting:** `21:9`, seed 2602, background flat magenta (`"magenta": true`)
 - **Game size and cut:** 192×80 frame at ×2 (384×160 cell), the animal 180 px long in the game;
   `key` at the one scale that makes `r6-croc-stand` 360 px from snout tip to tail tip (about 0.26;
   the same number for all twelve singles), feet on row 150 of a 384×160 cell, fold to the master's
@@ -181,30 +188,30 @@ magenta ground's words to a job marked `"magenta": true`).
   thick legs".
 
 ```text
-pixel art boss sprite, one huge Cambodian crocodile king alone in the picture, olive-green and dark bronze armoured scales, pale cream belly, gold bands on its front legs, no crown, long and low, straight side view facing right, standing still on all four legs with its jaws shut, its legs straight down under its shoulders and hips, its belly just clear of the ground, its long thick tail held straight out behind it low and level, a dark khaki-olive head and flanks, dark bronze-brown armour plates with one row of big pointed scutes from its neck to its tail tip, a pale cream lower jaw and throat, a broad bright gold band round its near wrist and a dull copper one round the far wrist, a small golden-amber eye with a black slit pupil, ivory teeth and claws, the head a quarter of its whole length, short thick legs, the whole animal from snout tip to tail tip inside the picture with empty background on every side, its feet on one flat level line, no ground, no shadow, no water, detailed like a modern 16-bit fighting game, warm lamp-lit colours with pale blue moonlight on the top edges, rich colours, dark outlines
+pixel art boss sprite, one huge Cambodian crocodile king alone in the picture, olive-green and dark bronze armoured scales, pale cream belly, gold bands on its front legs, no crown, long and low, straight side view facing right, standing still on all four legs with its jaws shut, its legs straight down under its shoulders and hips, its belly just clear of the ground, its long thick tail held straight out behind it low and level, a dark khaki-olive head and flanks, dark bronze-brown armour plates with one row of big pointed scutes from its neck to its tail tip, a pale cream lower jaw and throat, a broad bright gold band round its near wrist and a dull copper one round the far wrist, a small golden-amber eye with a black slit pupil, ivory teeth and claws, the head a quarter of its whole length, short thick legs, the whole animal from snout tip to tail tip inside the picture, small in the middle of the picture and only two thirds of its width, a wide empty margin to the left of its tail tip and to the right of its snout, its feet on one flat level line, no ground, no shadow, no water, detailed like a modern 16-bit fighting game, warm lamp-lit colours with pale blue moonlight on the top edges, rich colours, dark outlines
 ```
 
 #### `r6-croc-stand-b`
 
 - **For:** the same prompt on another seed: a spare master, and the test of how much the seed
   matters. Run it with `r6-croc-stand` before the rest.
-- **Painting:** `21:9`, seed 2602, background flat magenta (`"magenta": true`)
+- **Painting:** `21:9`, seed 2601, background flat magenta (`"magenta": true`)
 - **Game size and cut:** 192×80 frame at ×2 (384×160 cell), the animal 180 px long in the game; as
   `r6-croc-stand`
 - **Pass:** as `r6-croc-stand`. If the two are nearly one picture, the words carry the design and
   the singles will match on any seed; if they differ, the seed matters and the singles' shared seed
   is doing real work.
-- **If it drifts:** if this one is the better master, change `2601` to `2602` in every other single
+- **If it drifts:** if this one is the better master, change `2602` to `2601` in every other single
   before running them.
 
 ```text
-pixel art boss sprite, one huge Cambodian crocodile king alone in the picture, olive-green and dark bronze armoured scales, pale cream belly, gold bands on its front legs, no crown, long and low, straight side view facing right, standing still on all four legs with its jaws shut, its legs straight down under its shoulders and hips, its belly just clear of the ground, its long thick tail held straight out behind it low and level, a dark khaki-olive head and flanks, dark bronze-brown armour plates with one row of big pointed scutes from its neck to its tail tip, a pale cream lower jaw and throat, a broad bright gold band round its near wrist and a dull copper one round the far wrist, a small golden-amber eye with a black slit pupil, ivory teeth and claws, the head a quarter of its whole length, short thick legs, the whole animal from snout tip to tail tip inside the picture with empty background on every side, its feet on one flat level line, no ground, no shadow, no water, detailed like a modern 16-bit fighting game, warm lamp-lit colours with pale blue moonlight on the top edges, rich colours, dark outlines
+pixel art boss sprite, one huge Cambodian crocodile king alone in the picture, olive-green and dark bronze armoured scales, pale cream belly, gold bands on its front legs, no crown, long and low, straight side view facing right, standing still on all four legs with its jaws shut, its legs straight down under its shoulders and hips, its belly just clear of the ground, its long thick tail held straight out behind it low and level, a dark khaki-olive head and flanks, dark bronze-brown armour plates with one row of big pointed scutes from its neck to its tail tip, a pale cream lower jaw and throat, a broad bright gold band round its near wrist and a dull copper one round the far wrist, a small golden-amber eye with a black slit pupil, ivory teeth and claws, the head a quarter of its whole length, short thick legs, the whole animal from snout tip to tail tip inside the picture, small in the middle of the picture and only two thirds of its width, a wide empty margin to the left of its tail tip and to the right of its snout, its feet on one flat level line, no ground, no shadow, no water, detailed like a modern 16-bit fighting game, warm lamp-lit colours with pale blue moonlight on the top edges, rich colours, dark outlines
 ```
 
 #### `r6-croc-crawl-a`
 
 - **For:** crawl, key 1: the wide stride.
-- **Painting:** `21:9`, seed 2601, background flat magenta (`"magenta": true`)
+- **Painting:** `21:9`, seed 2602, background flat magenta (`"magenta": true`)
 - **Game size and cut:** 192×80 frame at ×2 (384×160 cell), the animal 180 px long in the game;
   `key` at the one scale that makes `r6-croc-stand` 360 px from snout tip to tail tip (about 0.26;
   the same number for all twelve singles), feet on row 150 of a 384×160 cell, fold to the master's
@@ -217,13 +224,13 @@ pixel art boss sprite, one huge Cambodian crocodile king alone in the picture, o
   legs turned in code.
 
 ```text
-pixel art boss sprite, one huge Cambodian crocodile king alone in the picture, olive-green and dark bronze armoured scales, pale cream belly, gold bands on its front legs, no crown, long and low, straight side view facing right, crawling in a wide stride with its jaws shut, its near front leg reached far forward and its near hind leg stretched far back behind its hip, its belly just clear of the ground, its long thick tail held straight out behind it low and level, a dark khaki-olive head and flanks, dark bronze-brown armour plates with one row of big pointed scutes from its neck to its tail tip, a pale cream lower jaw and throat, a broad bright gold band round its near wrist and a dull copper one round the far wrist, a small golden-amber eye with a black slit pupil, ivory teeth and claws, the head a quarter of its whole length, short thick legs, the whole animal from snout tip to tail tip inside the picture with empty background on every side, its feet on one flat level line, no ground, no shadow, no water, detailed like a modern 16-bit fighting game, warm lamp-lit colours with pale blue moonlight on the top edges, rich colours, dark outlines
+pixel art boss sprite, one huge Cambodian crocodile king alone in the picture, olive-green and dark bronze armoured scales, pale cream belly, gold bands on its front legs, no crown, long and low, straight side view facing right, crawling in a wide stride with its jaws shut, its near front leg reached far forward and its near hind leg stretched far back behind its hip, its belly just clear of the ground, its long thick tail held straight out behind it low and level, a dark khaki-olive head and flanks, dark bronze-brown armour plates with one row of big pointed scutes from its neck to its tail tip, a pale cream lower jaw and throat, a broad bright gold band round its near wrist and a dull copper one round the far wrist, a small golden-amber eye with a black slit pupil, ivory teeth and claws, the head a quarter of its whole length, short thick legs, the whole animal from snout tip to tail tip inside the picture, small in the middle of the picture and only two thirds of its width, a wide empty margin to the left of its tail tip and to the right of its snout, its feet on one flat level line, no ground, no shadow, no water, detailed like a modern 16-bit fighting game, warm lamp-lit colours with pale blue moonlight on the top edges, rich colours, dark outlines
 ```
 
 #### `r6-croc-crawl-b`
 
 - **For:** crawl, key 2: the legs gathered.
-- **Painting:** `21:9`, seed 2601, background flat magenta (`"magenta": true`)
+- **Painting:** `21:9`, seed 2602, background flat magenta (`"magenta": true`)
 - **Game size and cut:** 192×80 frame at ×2 (384×160 cell), the animal 180 px long in the game;
   `key` at the one scale that makes `r6-croc-stand` 360 px from snout tip to tail tip (about 0.26;
   the same number for all twelve singles), feet on row 150 of a 384×160 cell, fold to the master's
@@ -234,13 +241,13 @@ pixel art boss sprite, one huge Cambodian crocodile king alone in the picture, o
   under the belly".
 
 ```text
-pixel art boss sprite, one huge Cambodian crocodile king alone in the picture, olive-green and dark bronze armoured scales, pale cream belly, gold bands on its front legs, no crown, long and low, straight side view facing right, crawling with its legs gathered and its jaws shut, its near front leg pushed far back under its chest and its near hind leg stepped far forward under its belly so the two near feet almost touch, its belly just clear of the ground, its long thick tail held straight out behind it low and level, a dark khaki-olive head and flanks, dark bronze-brown armour plates with one row of big pointed scutes from its neck to its tail tip, a pale cream lower jaw and throat, a broad bright gold band round its near wrist and a dull copper one round the far wrist, a small golden-amber eye with a black slit pupil, ivory teeth and claws, the head a quarter of its whole length, short thick legs, the whole animal from snout tip to tail tip inside the picture with empty background on every side, its feet on one flat level line, no ground, no shadow, no water, detailed like a modern 16-bit fighting game, warm lamp-lit colours with pale blue moonlight on the top edges, rich colours, dark outlines
+pixel art boss sprite, one huge Cambodian crocodile king alone in the picture, olive-green and dark bronze armoured scales, pale cream belly, gold bands on its front legs, no crown, long and low, straight side view facing right, crawling with its legs gathered and its jaws shut, its near front leg pushed far back under its chest and its near hind leg stepped far forward under its belly so the two near feet almost touch, its belly just clear of the ground, its long thick tail held straight out behind it low and level, a dark khaki-olive head and flanks, dark bronze-brown armour plates with one row of big pointed scutes from its neck to its tail tip, a pale cream lower jaw and throat, a broad bright gold band round its near wrist and a dull copper one round the far wrist, a small golden-amber eye with a black slit pupil, ivory teeth and claws, the head a quarter of its whole length, short thick legs, the whole animal from snout tip to tail tip inside the picture, small in the middle of the picture and only two thirds of its width, a wide empty margin to the left of its tail tip and to the right of its snout, its feet on one flat level line, no ground, no shadow, no water, detailed like a modern 16-bit fighting game, warm lamp-lit colours with pale blue moonlight on the top edges, rich colours, dark outlines
 ```
 
 #### `r6-croc-bite-1`
 
 - **For:** bite, wind-up: the tell before the lunge, held 20–30 ticks.
-- **Painting:** `21:9`, seed 2601, background flat magenta (`"magenta": true`)
+- **Painting:** `21:9`, seed 2602, background flat magenta (`"magenta": true`)
 - **Game size and cut:** 192×80 frame at ×2 (384×160 cell), the animal 180 px long in the game;
   `key` at the one scale that makes `r6-croc-stand` 360 px from snout tip to tail tip (about 0.26;
   the same number for all twelve singles), feet on row 150 of a 384×160 cell, fold to the master's
@@ -251,13 +258,13 @@ pixel art boss sprite, one huge Cambodian crocodile king alone in the picture, o
   ground, front feet lifted, about to strike down".
 
 ```text
-pixel art boss sprite, one huge Cambodian crocodile king alone in the picture, olive-green and dark bronze armoured scales, pale cream belly, gold bands on its front legs, no crown, long and low, straight side view facing right, coiled to strike, its body pulled back and crouched low over bent hind legs, its head lifted high and drawn back above its shoulders, its jaws opened a little so the front teeth show, its long thick tail held straight out behind it low and level, a dark khaki-olive head and flanks, dark bronze-brown armour plates with one row of big pointed scutes from its neck to its tail tip, a pale cream lower jaw and throat, a broad bright gold band round its near wrist and a dull copper one round the far wrist, a small golden-amber eye with a black slit pupil, ivory teeth and claws, the head a quarter of its whole length, short thick legs, the whole animal from snout tip to tail tip inside the picture with empty background on every side, its feet on one flat level line, no ground, no shadow, no water, detailed like a modern 16-bit fighting game, warm lamp-lit colours with pale blue moonlight on the top edges, rich colours, dark outlines
+pixel art boss sprite, one huge Cambodian crocodile king alone in the picture, olive-green and dark bronze armoured scales, pale cream belly, gold bands on its front legs, no crown, long and low, straight side view facing right, coiled to strike, its body pulled back and crouched low over bent hind legs, its head lifted high and drawn back above its shoulders, its jaws opened a little so the front teeth show, its long thick tail held straight out behind it low and level, a dark khaki-olive head and flanks, dark bronze-brown armour plates with one row of big pointed scutes from its neck to its tail tip, a pale cream lower jaw and throat, a broad bright gold band round its near wrist and a dull copper one round the far wrist, a small golden-amber eye with a black slit pupil, ivory teeth and claws, the head a quarter of its whole length, short thick legs, the whole animal from snout tip to tail tip inside the picture, small in the middle of the picture and only two thirds of its width, a wide empty margin to the left of its tail tip and to the right of its snout, its feet on one flat level line, no ground, no shadow, no water, detailed like a modern 16-bit fighting game, warm lamp-lit colours with pale blue moonlight on the top edges, rich colours, dark outlines
 ```
 
 #### `r6-croc-bite-2`
 
 - **For:** bite, the lunge with the jaws wide: the hit frame. Code moves it forward as it shows.
-- **Painting:** `21:9`, seed 2601, background flat magenta (`"magenta": true`)
+- **Painting:** `21:9`, seed 2602, background flat magenta (`"magenta": true`)
 - **Game size and cut:** 192×80 frame at ×2 (384×160 cell), the animal 180 px long in the game;
   `key` at the one scale that makes `r6-croc-stand` 360 px from snout tip to tail tip (about 0.26;
   the same number for all twelve singles), feet on row 150 of a 384×160 cell, fold to the master's
@@ -270,13 +277,13 @@ pixel art boss sprite, one huge Cambodian crocodile king alone in the picture, o
   out: its red was painted pink, so say "deep crimson mouth".
 
 ```text
-pixel art boss sprite, one huge Cambodian crocodile king alone in the picture, olive-green and dark bronze armoured scales, pale cream belly, gold bands on its front legs, no crown, long and low, straight side view facing right, lunging forward in a bite, its whole body stretched out long, low and level, both front feet thrown forward off the ground, its head thrust far forward with the jaws gaping wide open like scissors, rows of ivory teeth and a dark red mouth, its long thick tail straight out behind it, a dark khaki-olive head and flanks, dark bronze-brown armour plates with one row of big pointed scutes from its neck to its tail tip, a pale cream lower jaw and throat, a broad bright gold band round its near wrist and a dull copper one round the far wrist, a small golden-amber eye with a black slit pupil, ivory teeth and claws, the head a quarter of its whole length, short thick legs, the whole animal from snout tip to tail tip inside the picture with empty background on every side, its feet on one flat level line, no ground, no shadow, no water, detailed like a modern 16-bit fighting game, warm lamp-lit colours with pale blue moonlight on the top edges, rich colours, dark outlines
+pixel art boss sprite, one huge Cambodian crocodile king alone in the picture, olive-green and dark bronze armoured scales, pale cream belly, gold bands on its front legs, no crown, long and low, straight side view facing right, lunging forward in a bite, its whole body stretched out long, low and level, both front feet thrown forward off the ground, its head thrust far forward with the jaws gaping wide open like scissors, rows of ivory teeth and a dark red mouth, its long thick tail straight out behind it, a dark khaki-olive head and flanks, dark bronze-brown armour plates with one row of big pointed scutes from its neck to its tail tip, a pale cream lower jaw and throat, a broad bright gold band round its near wrist and a dull copper one round the far wrist, a small golden-amber eye with a black slit pupil, ivory teeth and claws, the head a quarter of its whole length, short thick legs, the whole animal from snout tip to tail tip inside the picture, small in the middle of the picture and only two thirds of its width, a wide empty margin to the left of its tail tip and to the right of its snout, its feet on one flat level line, no ground, no shadow, no water, detailed like a modern 16-bit fighting game, warm lamp-lit colours with pale blue moonlight on the top edges, rich colours, dark outlines
 ```
 
 #### `r6-croc-bite-3`
 
 - **For:** bite, the snap: jaws shut at the end of the lunge, then back to the master.
-- **Painting:** `21:9`, seed 2601, background flat magenta (`"magenta": true`)
+- **Painting:** `21:9`, seed 2602, background flat magenta (`"magenta": true`)
 - **Game size and cut:** 192×80 frame at ×2 (384×160 cell), the animal 180 px long in the game;
   `key` at the one scale that makes `r6-croc-stand` 360 px from snout tip to tail tip (about 0.26;
   the same number for all twelve singles), feet on row 150 of a 384×160 cell, fold to the master's
@@ -286,14 +293,14 @@ pixel art boss sprite, one huge Cambodian crocodile king alone in the picture, o
   only the jaws changed.
 
 ```text
-pixel art boss sprite, one huge Cambodian crocodile king alone in the picture, olive-green and dark bronze armoured scales, pale cream belly, gold bands on its front legs, no crown, long and low, straight side view facing right, at the end of a bite lunge, its whole body stretched out long and flat with its chest and chin down on the ground, its front legs stretched forward, its jaws clamped tight shut, its long thick tail straight out behind it, a dark khaki-olive head and flanks, dark bronze-brown armour plates with one row of big pointed scutes from its neck to its tail tip, a pale cream lower jaw and throat, a broad bright gold band round its near wrist and a dull copper one round the far wrist, a small golden-amber eye with a black slit pupil, ivory teeth and claws, the head a quarter of its whole length, short thick legs, the whole animal from snout tip to tail tip inside the picture with empty background on every side, its feet on one flat level line, no ground, no shadow, no water, detailed like a modern 16-bit fighting game, warm lamp-lit colours with pale blue moonlight on the top edges, rich colours, dark outlines
+pixel art boss sprite, one huge Cambodian crocodile king alone in the picture, olive-green and dark bronze armoured scales, pale cream belly, gold bands on its front legs, no crown, long and low, straight side view facing right, at the end of a bite lunge, its whole body stretched out long and flat with its chest and chin down on the ground, its front legs stretched forward, its jaws clamped tight shut, its long thick tail straight out behind it, a dark khaki-olive head and flanks, dark bronze-brown armour plates with one row of big pointed scutes from its neck to its tail tip, a pale cream lower jaw and throat, a broad bright gold band round its near wrist and a dull copper one round the far wrist, a small golden-amber eye with a black slit pupil, ivory teeth and claws, the head a quarter of its whole length, short thick legs, the whole animal from snout tip to tail tip inside the picture, small in the middle of the picture and only two thirds of its width, a wide empty margin to the left of its tail tip and to the right of its snout, its feet on one flat level line, no ground, no shadow, no water, detailed like a modern 16-bit fighting game, warm lamp-lit colours with pale blue moonlight on the top edges, rich colours, dark outlines
 ```
 
 #### `r6-croc-tail-1`
 
 - **For:** tail sweep, wind-up: the tail raised. Round 5 drew this once by chance
   (`r5-croc-poses-b`, top left).
-- **Painting:** `21:9`, seed 2601, background flat magenta (`"magenta": true`)
+- **Painting:** `21:9`, seed 2602, background flat magenta (`"magenta": true`)
 - **Game size and cut:** 192×80 frame at ×2 (384×160 cell), the animal 180 px long in the game, up
   to 150 px tall at ×2 with the tail up; `key` at the one scale that makes `r6-croc-stand` 360 px
   from snout tip to tail tip (about 0.26; the same number for all twelve singles), feet on row 150
@@ -303,14 +310,14 @@ pixel art boss sprite, one huge Cambodian crocodile king alone in the picture, o
   5 one (it is whole) at the master's head length.
 
 ```text
-pixel art boss sprite, one huge Cambodian crocodile king alone in the picture, olive-green and dark bronze armoured scales, pale cream belly, gold bands on its front legs, no crown, long and low, straight side view facing right, winding up a tail strike, braced on all four legs with its head held low and its jaws shut, its long thick tail lifted high behind it and curled up and back in an S, the tail tip higher than its back, a dark khaki-olive head and flanks, dark bronze-brown armour plates with one row of big pointed scutes from its neck to its tail tip, a pale cream lower jaw and throat, a broad bright gold band round its near wrist and a dull copper one round the far wrist, a small golden-amber eye with a black slit pupil, ivory teeth and claws, the head a quarter of its whole length, short thick legs, the whole animal from snout tip to tail tip inside the picture with empty background on every side, its feet on one flat level line, no ground, no shadow, no water, detailed like a modern 16-bit fighting game, warm lamp-lit colours with pale blue moonlight on the top edges, rich colours, dark outlines
+pixel art boss sprite, one huge Cambodian crocodile king alone in the picture, olive-green and dark bronze armoured scales, pale cream belly, gold bands on its front legs, no crown, long and low, straight side view facing right, winding up a tail strike, braced on all four legs with its head held low and its jaws shut, its long thick tail lifted high behind it and curled up and back in an S, the tail tip higher than its back, a dark khaki-olive head and flanks, dark bronze-brown armour plates with one row of big pointed scutes from its neck to its tail tip, a pale cream lower jaw and throat, a broad bright gold band round its near wrist and a dull copper one round the far wrist, a small golden-amber eye with a black slit pupil, ivory teeth and claws, the head a quarter of its whole length, short thick legs, the whole animal from snout tip to tail tip inside the picture, small in the middle of the picture and only two thirds of its width, a wide empty margin to the left of its tail tip and to the right of its snout, its feet on one flat level line, no ground, no shadow, no water, detailed like a modern 16-bit fighting game, warm lamp-lit colours with pale blue moonlight on the top edges, rich colours, dark outlines
 ```
 
 #### `r6-croc-tail-2`
 
 - **For:** tail sweep, the strike: the tail swung round to the front, under the swoosh already in
   `r5-croc-fx`.
-- **Painting:** `21:9`, seed 2601, background flat magenta (`"magenta": true`)
+- **Painting:** `21:9`, seed 2602, background flat magenta (`"magenta": true`)
 - **Game size and cut:** 192×80 frame at ×2 (384×160 cell), the animal 180 px long in the game;
   `key` at the one scale that makes `r6-croc-stand` 360 px from snout tip to tail tip (about 0.26;
   the same number for all twelve singles), feet on row 150 of a 384×160 cell, fold to the master's
@@ -321,14 +328,14 @@ pixel art boss sprite, one huge Cambodian crocodile king alone in the picture, o
   The sweep is then `tail-1`, the master turned to face away, and the swoosh.
 
 ```text
-pixel art boss sprite, one huge Cambodian crocodile king alone in the picture, olive-green and dark bronze armoured scales, pale cream belly, gold bands on its front legs, no crown, long and low, straight side view facing right, striking with its tail, its body bent round in a tight curve and its long thick tail swung forward low along the ground, the tail lying in front of its front feet with its tip pointing right past its snout, its head low and its jaws shut, a dark khaki-olive head and flanks, dark bronze-brown armour plates with one row of big pointed scutes from its neck to its tail tip, a pale cream lower jaw and throat, a broad bright gold band round its near wrist and a dull copper one round the far wrist, a small golden-amber eye with a black slit pupil, ivory teeth and claws, the head a quarter of its whole length, short thick legs, the whole animal from snout tip to tail tip inside the picture with empty background on every side, its feet on one flat level line, no ground, no shadow, no water, detailed like a modern 16-bit fighting game, warm lamp-lit colours with pale blue moonlight on the top edges, rich colours, dark outlines
+pixel art boss sprite, one huge Cambodian crocodile king alone in the picture, olive-green and dark bronze armoured scales, pale cream belly, gold bands on its front legs, no crown, long and low, straight side view facing right, striking with its tail, its body bent round in a tight curve and its long thick tail swung forward low along the ground, the tail lying in front of its front feet with its tip pointing right past its snout, its head low and its jaws shut, a dark khaki-olive head and flanks, dark bronze-brown armour plates with one row of big pointed scutes from its neck to its tail tip, a pale cream lower jaw and throat, a broad bright gold band round its near wrist and a dull copper one round the far wrist, a small golden-amber eye with a black slit pupil, ivory teeth and claws, the head a quarter of its whole length, short thick legs, the whole animal from snout tip to tail tip inside the picture, small in the middle of the picture and only two thirds of its width, a wide empty margin to the left of its tail tip and to the right of its snout, its feet on one flat level line, no ground, no shadow, no water, detailed like a modern 16-bit fighting game, warm lamp-lit colours with pale blue moonlight on the top edges, rich colours, dark outlines
 ```
 
 #### `r6-croc-hurt`
 
 - **For:** hurt, a real flinch. Optional: code makes hurt from the master (see the table), and Krea
   failed this pose twice (`boss-poses4`, `r5-croc-poses-b`).
-- **Painting:** `21:9`, seed 2601, background flat magenta (`"magenta": true`)
+- **Painting:** `21:9`, seed 2602, background flat magenta (`"magenta": true`)
 - **Game size and cut:** 192×80 frame at ×2 (384×160 cell), the animal 180 px long in the game;
   `key` at the one scale that makes `r6-croc-stand` 360 px from snout tip to tail tip (about 0.26;
   the same number for all twelve singles), feet on row 150 of a 384×160 cell, fold to the master's
@@ -338,13 +345,13 @@ pixel art boss sprite, one huge Cambodian crocodile king alone in the picture, o
 - **If it drifts:** none: keep the code hurt.
 
 ```text
-pixel art boss sprite, one huge Cambodian crocodile king alone in the picture, olive-green and dark bronze armoured scales, pale cream belly, gold bands on its front legs, no crown, long and low, straight side view facing right, flinching from a heavy blow, its head and neck thrown up and back, its jaws open wide in a roar of pain, its eye squeezed shut, both front feet lifted off the ground, its weight rocked back onto its hind legs, its long thick tail held straight out behind it low and level, a dark khaki-olive head and flanks, dark bronze-brown armour plates with one row of big pointed scutes from its neck to its tail tip, a pale cream lower jaw and throat, a broad bright gold band round its near wrist and a dull copper one round the far wrist, a small golden-amber eye with a black slit pupil, ivory teeth and claws, the head a quarter of its whole length, short thick legs, the whole animal from snout tip to tail tip inside the picture with empty background on every side, its feet on one flat level line, no ground, no shadow, no water, detailed like a modern 16-bit fighting game, warm lamp-lit colours with pale blue moonlight on the top edges, rich colours, dark outlines
+pixel art boss sprite, one huge Cambodian crocodile king alone in the picture, olive-green and dark bronze armoured scales, pale cream belly, gold bands on its front legs, no crown, long and low, straight side view facing right, flinching from a heavy blow, its head and neck thrown up and back, its jaws open wide in a roar of pain, its eye squeezed shut, both front feet lifted off the ground, its weight rocked back onto its hind legs, its long thick tail held straight out behind it low and level, a dark khaki-olive head and flanks, dark bronze-brown armour plates with one row of big pointed scutes from its neck to its tail tip, a pale cream lower jaw and throat, a broad bright gold band round its near wrist and a dull copper one round the far wrist, a small golden-amber eye with a black slit pupil, ivory teeth and claws, the head a quarter of its whole length, short thick legs, the whole animal from snout tip to tail tip inside the picture, small in the middle of the picture and only two thirds of its width, a wide empty margin to the left of its tail tip and to the right of its snout, its feet on one flat level line, no ground, no shadow, no water, detailed like a modern 16-bit fighting game, warm lamp-lit colours with pale blue moonlight on the top edges, rich colours, dark outlines
 ```
 
 #### `r6-croc-ko-1`
 
 - **For:** knocked out, frame 1: going over.
-- **Painting:** `21:9`, seed 2601, background flat magenta (`"magenta": true`)
+- **Painting:** `21:9`, seed 2602, background flat magenta (`"magenta": true`)
 - **Game size and cut:** 192×80 frame at ×2 (384×160 cell), the animal 180 px long in the game;
   `key` at the one scale that makes `r6-croc-stand` 360 px from snout tip to tail tip (about 0.26;
   the same number for all twelve singles), feet on row 150 of a 384×160 cell, fold to the master's
@@ -354,13 +361,13 @@ pixel art boss sprite, one huge Cambodian crocodile king alone in the picture, o
   straight to `ko-2`, turning the master 20° in code for one frame.
 
 ```text
-pixel art boss sprite, one huge Cambodian crocodile king alone in the picture, olive-green and dark bronze armoured scales, pale cream belly, gold bands on its front legs, no crown, long and low, straight side view facing right, knocked out and toppling over, rolled half onto its side with its pale cream belly turned toward the viewer, its two near legs lifted and hanging limp, its head dropped flat on the ground with the jaws hanging open and the eye shut, its long thick tail limp on the ground behind it, a dark khaki-olive head and flanks, dark bronze-brown armour plates with one row of big pointed scutes from its neck to its tail tip, a pale cream lower jaw and throat, a broad bright gold band round its near wrist and a dull copper one round the far wrist, a small golden-amber eye with a black slit pupil, ivory teeth and claws, the head a quarter of its whole length, short thick legs, the whole animal from snout tip to tail tip inside the picture with empty background on every side, lying on one flat level line, no ground, no shadow, no water, detailed like a modern 16-bit fighting game, warm lamp-lit colours with pale blue moonlight on the top edges, rich colours, dark outlines
+pixel art boss sprite, one huge Cambodian crocodile king alone in the picture, olive-green and dark bronze armoured scales, pale cream belly, gold bands on its front legs, no crown, long and low, straight side view facing right, knocked out and toppling over, rolled half onto its side with its pale cream belly turned toward the viewer, its two near legs lifted and hanging limp, its head dropped flat on the ground with the jaws hanging open and the eye shut, its long thick tail limp on the ground behind it, a dark khaki-olive head and flanks, dark bronze-brown armour plates with one row of big pointed scutes from its neck to its tail tip, a pale cream lower jaw and throat, a broad bright gold band round its near wrist and a dull copper one round the far wrist, a small golden-amber eye with a black slit pupil, ivory teeth and claws, the head a quarter of its whole length, short thick legs, the whole animal from snout tip to tail tip inside the picture, small in the middle of the picture and only two thirds of its width, a wide empty margin to the left of its tail tip and to the right of its snout, lying on one flat level line, no ground, no shadow, no water, detailed like a modern 16-bit fighting game, warm lamp-lit colours with pale blue moonlight on the top edges, rich colours, dark outlines
 ```
 
 #### `r6-croc-ko-2`
 
 - **For:** knocked out, frame 2: belly up. Frame 3 is this one settled 2 px lower in code.
-- **Painting:** `21:9`, seed 2601, background flat magenta (`"magenta": true`)
+- **Painting:** `21:9`, seed 2602, background flat magenta (`"magenta": true`)
 - **Game size and cut:** 192×80 frame at ×2 (384×160 cell), the animal 180 px long in the game;
   `key` at the one scale that makes `r6-croc-stand` 360 px from snout tip to tail tip (about 0.26;
   the same number for all twelve singles), feet on row 150 of a 384×160 cell, fold to the master's
@@ -372,7 +379,7 @@ pixel art boss sprite, one huge Cambodian crocodile king alone in the picture, o
   on the raft.
 
 ```text
-pixel art boss sprite, one huge Cambodian crocodile king alone in the picture, olive-green and dark bronze armoured scales, pale cream belly, gold bands on its front legs, no crown, long and low, straight side view facing right, knocked out flat on its back, its pale cream belly plates on top, all four short legs sticking up in the air with the feet curled, its head upside down on the ground with the jaws hanging open and the eye shut, its long thick tail lying limp and straight on the ground behind it, a dark khaki-olive head and flanks, dark bronze-brown armour plates with one row of big pointed scutes from its neck to its tail tip, a pale cream lower jaw and throat, a broad bright gold band round its near wrist and a dull copper one round the far wrist, a small golden-amber eye with a black slit pupil, ivory teeth and claws, the head a quarter of its whole length, short thick legs, the whole animal from snout tip to tail tip inside the picture with empty background on every side, lying on one flat level line, no ground, no shadow, no water, detailed like a modern 16-bit fighting game, warm lamp-lit colours with pale blue moonlight on the top edges, rich colours, dark outlines
+pixel art boss sprite, one huge Cambodian crocodile king alone in the picture, olive-green and dark bronze armoured scales, pale cream belly, gold bands on its front legs, no crown, long and low, straight side view facing right, knocked out flat on its back, its pale cream belly plates on top, all four short legs sticking up in the air with the feet curled, its head upside down on the ground with the jaws hanging open and the eye shut, its long thick tail lying limp and straight on the ground behind it, a dark khaki-olive head and flanks, dark bronze-brown armour plates with one row of big pointed scutes from its neck to its tail tip, a pale cream lower jaw and throat, a broad bright gold band round its near wrist and a dull copper one round the far wrist, a small golden-amber eye with a black slit pupil, ivory teeth and claws, the head a quarter of its whole length, short thick legs, the whole animal from snout tip to tail tip inside the picture, small in the middle of the picture and only two thirds of its width, a wide empty margin to the left of its tail tip and to the right of its snout, lying on one flat level line, no ground, no shadow, no water, detailed like a modern 16-bit fighting game, warm lamp-lit colours with pale blue moonlight on the top edges, rich colours, dark outlines
 ```
 
 ### The Crocodile King: two frames a painting (the second take of each action)
@@ -673,7 +680,7 @@ are starts: the measure in the last column sets the real number.
   block of all 17. If the two masters are nearly one picture, the seed matters little and any seed
   will do; if they differ, pick the better master and give its seed to all twelve singles. If
   `crawl-a` is the master with its legs moved, the family will hold.
-- **Twelve jobs share seed 2601 on purpose**, and two reuse old seeds on purpose: `r6-gyro-hurt` is
+- **Eleven jobs share seed 2602 on purpose**, and two reuse old seeds on purpose: `r6-gyro-hurt` is
   `pod-gyro`'s 2302 and `r6-speedboat-wreck` is the speedboat's 1333. The first was painted on the
   pod and should redraw its machine in frame 1. The second was painted on the Mac with the prompt
   helper on, so the pod may draw another boat.
@@ -699,3 +706,29 @@ are starts: the measure in the last column sets the real number.
 - A crown with gaps shows magenta through the leaves, as the market's nets did.
 - The red of the mouth and the krama can fall under the key if Krea paints them pink: check both
   after the key.
+
+## Results (2026-12-02)
+
+Kept, in `game-size/r6/`:
+
+- **The crocodile, from the long prompts on seed 2602:** `stand` (the master), `crawl-a`, `crawl-b`
+  and `tail-1` (the tail raised): one animal, one size, whole with a margin each side.
+- **The crocodile, from short prompts that lead with the pose** (`scripts/batch19b.json`; the long shared block held him in
+  the standing pose on every seed, jaws shut and belly down): `bite-open-m-s2641` (jaws wide, the
+  red mouth), `bite-shut-m-s2641` (the snap) and `ko-back-s2633` (on his back, legs up). Their
+  prompt is the pose first, then "olive-green crocodile with dark bronze armoured back scales, pale
+  cream jaw and belly, a bright gold band on its front wrist, golden eye, ivory teeth, pixel art game
+  sprite, strict side view facing right", then this round's framing clause. They are a brighter
+  green than the master and are folded to his palette when the sheet is built.
+- **`fig-crown`:** a broad dark crown on a short trunk stub, to set on the pool's trunk.
+- **The three boardwalk tiles:** all three came out with upright plank gaps and even pilings, no
+  vanishing point.
+- **`speedboat-wreck`:** the sailing boat itself (chestnut hull, grey rail, caged engine, black
+  flag) burning, the flag torn and the hull holed.
+- **`gyro-hurt`:** the real gyrocopter in all three cells, the third scorched; the first cell's
+  rotor touches the painting's edge.
+
+Missed: `bite-1` to `bite-3`, `hurt`, `ko-1`, `ko-2` and `tail-2` (all drew the standing pose);
+`crawl-pair` and `bite-pair` (too big, front halves only); `tail-pair` (the tail curled toward the
+viewer); `ko-pair` (lying belly down); `gyro-hurt-b` (another machine); `speedboat-pair` (two whole
+boats). `stand-b`, `parts`, `fig-crown-b` and `speedboat-wreck-down` are spares.
