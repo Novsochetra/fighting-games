@@ -47,7 +47,7 @@ function buildPalette(theme) {
   return {
     ground: groundColors(theme.ground),
     rubble: foregroundColors(theme),
-    gully: { rock: theme.ground.rock, deep: shade(theme.ground.rock, -0.4) },
+    gully: { earth: theme.ground.rock, shade: shade(theme.ground.rock, -0.4) },
     ambient: theme.ambient,
   };
 }

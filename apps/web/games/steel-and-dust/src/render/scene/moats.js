@@ -9,8 +9,11 @@ import { drawMoatSplashes } from './moat-splashes.js';
 const RIPPLES = { count: 5, top: GROUND_Y + 6, depth: 4, seed: 900 };
 // a glint flashing as a star reaches this far above and below its row
 const STAR_ARM = 2;
-// a dry gully's earth turns to its deep shade this far under the road
-const GULLY_SHADE = 8;
+// a dry gully's earth and walls are the road's own, darkened more the deeper they lie, in bands
+// of this many rows from this much at the brim, with a dark lip under the road's edge
+const GULLY_SHADES = [0.45, 0.6, 0.75, 0.9];
+const GULLY_BAND = 8;
+const GULLY_LIP = 2;
 
 // the moat painted on the back plate shows through the breach, so all that is drawn in it is the
 // light on its ripples, cut off at its banks
@@ -34,12 +37,64 @@ function drawMoat(painter, { from, to }, { cameraX, tick, glints }) {
   context.restore();
 }
 
-// a road whose back plate paints no water under its breach (a gully in the jungle) fills it with
-// its own dark earth, so the far scenery never shows through a hole in the road
-function drawGully(painter, { from, to }, colors) {
-  const width = to - from;
-  painter.use(colors.rock).rect(from, GROUND_Y, width, GULLY_SHADE);
-  painter.use(colors.deep).rect(from, GROUND_Y + GULLY_SHADE, width, VIEW_HEIGHT - GROUND_Y);
+// the road's body under its paving, from its cross-section's row `from` down, laid along the gully
+// in the world's columns so it runs on from the banks' own
+function drawEarth(context, deep, { from, width, height }) {
+  const tile = deep.image.width;
+  for (let x = from; x < from + width;) {
+    const sourceX = ((x % tile) + tile) % tile;
+    const run = Math.min(tile - sourceX, from + width - x);
+    context.drawImage(deep.image, sourceX, deep.from, run, height, x, GROUND_Y, run, height);
+    x += run;
+  }
+}
+
+// each bank's rock face runs down into the gully: the left bank's as painted, the right's mirrored
+function drawWalls(context, cliff, { from, to, height }) {
+  const { image, mirrored } = cliff;
+  const rise = Math.min(height, image.height);
+  context.drawImage(image, 0, 0, image.width, rise, from, GROUND_Y, image.width, rise);
+  context.drawImage(
+    mirrored,
+    0,
+    0,
+    image.width,
+    rise,
+    to - image.width,
+    GROUND_Y,
+    image.width,
+    rise,
+  );
+}
+
+// a road whose back plate paints no water under its breach (a gully in the jungle) shows its own
+// painting of the ravine there, drawn as wide as the breach; if that fails to load, the road's own
+// earth between its banks' rock faces, darker the deeper it goes, so the far scenery never shows
+// through a hole in the road
+function drawGully(painter, { from, to }, { colors, deep, cliff, picture }) {
+  const gully = { from, to, width: to - from, height: VIEW_HEIGHT - GROUND_Y };
+  if (picture?.ready) {
+    painter.context.drawImage(picture.image, from, GROUND_Y, gully.width, picture.image.height);
+
+    return;
+  }
+
+  painter.use(colors.earth).rect(from, GROUND_Y, gully.width, gully.height);
+  if (deep?.ready) {
+    drawEarth(painter.context, deep, gully);
+  }
+
+  if (cliff?.ready) {
+    drawWalls(painter.context, cliff, gully);
+  }
+
+  GULLY_SHADES.forEach((shade, i) => {
+    painter
+      .alpha(shade)
+      .use(colors.shade)
+      .rect(from, GROUND_Y + i * GULLY_BAND, gully.width, GULLY_BAND);
+  });
+  painter.alpha(1).use(colors.shade).rect(from, GROUND_Y, gully.width, GULLY_LIP);
 }
 
 export function drawMoats(painter, { water, cameraX, tick, glints, gully, summons, sheets }) {

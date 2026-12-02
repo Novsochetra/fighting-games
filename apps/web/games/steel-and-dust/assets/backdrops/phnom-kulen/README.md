@@ -15,21 +15,23 @@ python3 concepts/stages/phnom-kulen/scripts/export_game.py apps/web/games/steel-
 | `ground.png`          | 208×72  | the trail's grass and earth (`k2-ground-trail`), tiles; `groundTop` 4  |
 | `deep.png`            | 208×216 | the earth under the road (`tools/road_body.py earth`), `deep: { from: 32 }` |
 | `cliff.png`           | 12×64   | the ground's cut face (`tools/painting_layers.py face`)                |
-| `trail-near.png`      | 948×216 | three spans of jungle trees, spirit houses, boulders, bamboo; `offsetY` -8 |
+| `gully.png` | 40×52 | the trail's gully under its grass lips (`k4-gully`), drawn as wide as the breach |
+| `trail-near.png` | 1053×216 | three and a third spans of jungle trees, spirit houses, boulders, bamboo; `offsetY` -8 |
 | `trail-front.png`     | 640×216 | leaves, fern, boulder and post; `offsetY` 12                           |
-| `river-near.png`      | 630×216 | the riverbed carvings: the reclining god and the lotus stones          |
+| `river-near.png` | 636×216 | the reclining god and the lotus stones, the raiders' logging works before the far trees, a boulder heap at the end |
 | `river-front.png`     | 640×216 | boulders, driftwood, a crate; `offsetY` 12                             |
-| `climb-near.png`      | 384×216 | the cliff and the falls (`climb-back`), one screen                     |
-| `climb-front.png`     | 384×216 | fern, roots, moss and lianas at the sides; `offsetY` -8                |
-| `summit-near.png`     | 640×216 | the brick ruins, elephant and lion, frangipani                         |
+| `climb-near.png` | 640×216 | a clump of jungle trees (`k4-tree-clump-b`), the cliff and the falls (`climb-back`), the rim the climb ends at (`k4-climb-rim-b`) |
+| `climb-front.png` | 384×216 | leaves and a boulder low in the corners; `offsetY` 12 |
+| `summit-near.png` | 780×216 | the brick ruins, elephant, lion, frangipani, then the raiders' camp and the broken cage |
 | `summit-front.png`    | 640×216 | a fallen column, bricks, dry grass, a jar; `offsetY` 12                |
-| `pool-near.png`       | 504×216 | the pool under the falls (`k2-pool-back`), opaque but its left end     |
-| `pool-front.png`      | 504×216 | fern, boulders, a stone arch, reeds; `offsetY` 12                      |
+| `pool-near.png` | 574×216 | the pool under the falls (`k2-pool-back`), bones and the cage door, its edge behind a fig tree (`k4-end-tree-b`); `offsetY` -8 |
+| `pool-front.png`      | 504×216 | fern, boulders and reeds; `offsetY` 12                                 |
 | `glow-halo.png`       |         | a copy of the Tonle Sap's                                              |
 
 Near layers carry 48 colours and lean toward the dawn haze, more near the road, so the hero never
 stands against a dark mass; front layers carry 40. The front pieces' feet run off the painting's
 bottom: they stand on row 215 and `offsetY` 12 keeps the cut below the screen. A near layer's ends
-thin out in an ordered dither over its last 28 to 48 columns, so no layer stops on a straight line
-where the road leaves its zone. The trail's canopy and the climb's hanging pieces run off the top:
-they are drawn 8 rows higher (`offsetY` -8), so a screen shake never shows the sky over them.
+thin out in an ordered dither over its last 16 to 40 columns, so no layer stops on a straight line
+where the road leaves its zone. The trail's canopy and the pool's plate run off the top: each is
+laid 8 rows lower than it is drawn (`offsetY` -8), over 8 rows that repeat its paint upside down,
+so a screen shake never shows the sky over it.

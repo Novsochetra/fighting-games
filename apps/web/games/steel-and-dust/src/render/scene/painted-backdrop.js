@@ -75,6 +75,10 @@ export function loadPaintedBackdrop(loaders, spec) {
     deep: spec.deep ? loadDeep(loaders, spec.folder, spec.deep) : null,
     lake: spec.lake ? loadLake(loaders, spec.folder) : null,
     moat: spec.moat ?? 'water',
+    gully:
+      spec.moat === 'gully'
+        ? loadLayer(loaders, spec.folder, { name: 'gully', parallax: 1 })
+        : null,
     zoneScenes: loadZoneScenes(loaders, spec),
     ambient: spec.ambient,
     nestTree: spec.nestTree,

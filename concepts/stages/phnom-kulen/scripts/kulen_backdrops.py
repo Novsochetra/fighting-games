@@ -11,17 +11,33 @@ from PIL import Image
 from scipy import ndimage
 
 from kulen_cut import (
-    array, best_period, cut, dissolved_ends, unmixed, without_edge_specks, fold, hazed, keyed_band, lit, mirrored_end, picture, resized,
-    strip, tapered, trimmed,
+    HAZE,
+    array, best_period, cut, dissolved_ends, hemmed, stepped_end, unmixed, without_edge_specks, fold, hazed, keyed_band, lit, mirrored_end, picture, resized,
+    strip, trimmed,
 )
 
 BASE = 189
 FRONT_BASE = 215
+# the lower slit of k4-gully's ravine, and the breach it is drawn across, in world pixels
+GULLY_BOX = (565, 455, 805, 768)
+GULLY_WIDTH = 40
 # the trail's canopy runs off the layer's top: it is laid this many rows lower and drawn as many
 # higher (offsetY), so a screen shake never shows the sky over it
 TRAIL_LIFT = 8
 # a near layer's ends thin out over this many columns
 NEAR_END = 40
+# the climb's near layer: treetops far below, the falls, and the rim the climb ends at
+CLIMB_WIDTH = 640
+# the rim's rock runs on under the road
+RIM_BASE = 200
+SUMMIT_WIDTH = 780
+# the pool's plate stands this far in from the layer's left end, behind a fig tree that hides its
+# edge, and is laid this many rows lower than it is drawn (offsetY), as the trail's canopy is
+POOL_EDGE = 70
+POOL_LIFT = 8
+
+# the gap after the tree band's first trunk, where the trail's last part-span ends
+TRAIL_GAP = 105
 # the trail ground: a close-up cross-section 1368 x 768, cut to 72 rows; its deep earth repeats the
 # band of red laterite and stones under raised ground
 GROUND_SCALE = 0.166
@@ -32,12 +48,22 @@ DEEP_BAND = 36
 SHADE = (0.78, 0.8, 0.86)
 # the first row of the falls' lip and the rock beside it in climb-back scaled to 307 x 547
 CLIMB_LIP = 42
+# the grey an axe's and a saw's steel lean to
+STEEL = (120, 128, 136)
+# the shade under a clump of jungle trees
+UNDER_TREES = (38, 52, 44, 255)
 # the dark of the trail soil under the grass blades
 SOIL_DARK = (58, 42, 34)
 # the river's carved bank: the band of k2-river-mid kept
 RIVER_BOX = (0, 120, 1568, 645)
 # the round left end of the god's boulder: its centre and radii
 RIVER_GOD = (382, 332, 76, 112)
+# the first layer row of the carved bank's strip of water and pebbles, under every boulder's foot
+RIVER_BANK_ROW = 176
+# the far bank's trees and sandstone in k2-river-far, short of its edges
+RIVER_FAR_BOX = (40, 0, 1530, 600)
+# the small boulder at the god's foot: its centre and radii
+RIVER_SMALL = (365, 470, 62, 52)
 # the lotus boulder's centre and radii
 RIVER_LOTUS = (1237, 400, 106, 114)
 
@@ -46,6 +72,15 @@ def back(painting):
     # round 1's plate without its near tree (columns 1236 on) and its near-black foot (rows 460
     # on), the lower rows lifted toward the air so they read as far jungle behind the zone layers
     band = painting.crop((0, 0, 1236, 460)).resize((580, 216), Image.Resampling.LANCZOS).convert('RGBA')
+
+    # the far falls would be the brightest thing on every screen: their water, and only their
+    # water, leans a third into the air, through a soft mask so no box shows round it
+    values = array(band)
+    box = values[105:175, 340:400]
+    water = (box[..., :3].mean(axis=2) > 150) & (box[..., 2] >= box[..., 0] - 10)
+    mask = ndimage.gaussian_filter(ndimage.binary_dilation(water).astype(float), 2.5)
+    box[..., :3] += (np.array(HAZE) - box[..., :3]) * (0.35 * mask)[..., None]
+    band = picture(values)
 
     return fold(hazed(band, 0.0, ground=0.3, from_row=110, to_row=216), 48).convert('RGB')
 
@@ -95,10 +130,12 @@ def trail_near(painting):
     skull = cut(props, (1140, 360, 1298, 614), scale)
     mound = cut(props, (1296, 195, 1562, 614), scale, main=True)
 
-    width = trees.width * 3
+    # three spans and the first trunk of a fourth, so the layer's end stays out of the trail's last
+    # screen and the river's first
+    width = trees.width * 3 + TRAIL_GAP
     laid = strip(width, [
         (spirit, 44, base), (boulder, 128, base), (skull, 236, base), (bamboo, 330, base), (stone, 448, base),
-        (mound, 540, base), (stone, 680, base), (spirit, 760, base), (boulder, 830, base),
+        (mound, 540, base), (skull, 690, base), (spirit, 760, base), (boulder, 830, base),
     ])
 
     layer = Image.new('RGBA', (width, 216))
@@ -106,7 +143,8 @@ def trail_near(painting):
         layer.alpha_composite(trees, (x, base + 3 - trees.height))
     layer.alpha_composite(hazed(laid, 0.12, ground=0.15, **haze_rows))
 
-    return fold(dissolved_ends(layer, NEAR_END), 48)
+    # a short fade, so it ends off the trail's last screen
+    return fold(hemmed(dissolved_ends(layer, 24), TRAIL_LIFT), 48)
 
 
 def river_near(painting):
@@ -117,9 +155,13 @@ def river_near(painting):
     ys, xs = np.indices(keyed.shape[:2])
     xs, ys = xs + RIVER_BOX[0], ys + RIVER_BOX[1]
     god_x, god_y, god_rx, god_ry = RIVER_GOD
-    # the foot of the boulder stack left of the small boulder (painted x 320) goes too
+    # under it, the boulders beyond the small one in front of its foot go too, round its left side
+    small_x, small_y, small_rx, small_ry = RIVER_SMALL
+    small_outside = ((xs - small_x) / small_rx) ** 2 + ((ys - small_y) / small_ry) ** 2 > 1
+    # and the bank and its water start in a rounded end under it
+    bank_outside = ((xs - small_x - 60) / 90) ** 2 + ((ys - RIVER_BOX[3]) / 133) ** 2 > 1
     beyond_left = ((xs < god_x) & (ys < 430) & (((xs - god_x) / god_rx) ** 2 + ((ys - god_y) / god_ry) ** 2 > 1)) | (
-        (xs < 322) & (ys < 512)
+        (xs < small_x) & (ys >= 430) & small_outside & ((ys < 512) | bank_outside)
     )
     lotus_x, lotus_y, radius_x, radius_y = RIVER_LOTUS
     outside = ((xs - lotus_x) / radius_x) ** 2 + ((ys - lotus_y) / radius_y) ** 2 > 1
@@ -132,15 +174,142 @@ def river_near(painting):
     left, right = best_period(shelf, range(86, 96), range(398, 412), 300)
     tile = without_edge_specks(shelf.crop((left, 0, right, shelf.height)))
     tile = hazed(tile, 0.18, ground=0.15, top=BASE + 1 - shelf.height)
-    layer = Image.new('RGBA', (tile.width * 2, 216))
-    for x in (0, tile.width):
-        layer.alpha_composite(tile, (x, BASE + 1 - tile.height))
 
-    # only the bank and its water run on to the layer's ends, and they thin out there
-    return fold(dissolved_ends(layer, 28, from_row=140), 48)
+    # the far trees start behind the lotus boulder, so their left end steps down out of sight
+    layer = Image.new('RGBA', (tile.width * 2, 216))
+    trees = far_trees(painting, RIVER_FAR_BOX, 0.2)
+    trees = stepped_end(stepped_end(trees, 'left', depth=48), 'right')
+    trees_top = RIVER_BANK_ROW + 3 - trees.height
+    layer.alpha_composite(hazed(trees, 0.18, ground=0.15, top=trees_top), (tile.width - 50, trees_top))
+
+    # the carvings once, so no carved stone shows twice on one screen
+    top = BASE + 1 - tile.height
+    layer.alpha_composite(tile, (0, top))
+
+    # the bank and its water run on, taken from past the bank's rounded start and laid twice to
+    # reach the layer's end
+    strip_part = tile.crop((40, RIVER_BANK_ROW - top, tile.width, tile.height))
+    for x in (tile.width, tile.width + strip_part.width):
+        layer.alpha_composite(strip_part, (x, RIVER_BANK_ROW))
+
+    # the raiders' logging works stand on it
+    layer.alpha_composite(logging_works(painting, tile.width))
+
+    return fold(bank_end(painting, layer), 48)
+
+
+def bank_end(painting, layer):
+    # the bank and its water end under a heap of boulders sloping down to the water at the layer's
+    # right end, its tall side rounded off
+    heap = hazed(rounded_heap(cut(painting('k4-bank-ends'), (55, 130, 760, 595), 0.09, main=True)), 0.18, ground=0.15)
+    left = layer.width - heap.width - 4
+    values = np.asarray(layer).copy()
+    values[140:, left + heap.width // 2:] = 0
+
+    ended = Image.fromarray(values, 'RGBA')
+    ended.alpha_composite(heap, (left, BASE + 1 - heap.height))
+
+    return ended
+
+
+def steel(piece):
+    # the axe and saw on the sledge are near white at this size: they are turned to dull steel
+    values = array(piece)
+    bright = values[..., :3].mean(axis=2) > 190
+    values[bright, :3] = values[bright, :3] * 0.62 + np.array(STEEL) * 0.38 - 40
+
+    return picture(values)
+
+
+def rounded_heap(heap):
+    # the painting's card cuts the heap's tall left side straight: its rock is rounded into a dome
+    # that rises from its foot, and the leaves of the tree on top are left whole
+    values = np.asarray(heap).copy()
+    height, width = values.shape[:2]
+    ys, xs = np.indices((height, width))
+    outside = ((xs - width * 0.62) / (width * 0.62)) ** 2 + ((ys - height) / height) ** 2 > 1
+    leaves = values[..., 1].astype(int) > values[..., 0].astype(int) + 10
+    values[outside & (xs < width * 0.62) & ~leaves] = 0
+
+    # fern and moss the rounding cut loose from the heap go
+    solid = values[..., 3] > 0
+    labels, count = ndimage.label(solid)
+    sizes = ndimage.sum(solid, labels, range(1, count + 1))
+    values[labels != int(np.argmax(sizes)) + 1] = 0
+
+    return trimmed(Image.fromarray(values, 'RGBA'))
+
+
+def logging_works(painting, left):
+    # a water wheel with its winch, a log chute on trestles and a sledge of chained logs
+    # in front of the river's far trees and sandstone, so the bank is never bare behind them
+    works = painting('k2-river-near')
+    scale = 0.15
+    wheel = cut(works, (26, 121, 421, 630), scale, main=True)
+    chute = cut(works, (436, 125, 941, 631), scale, main=True)
+    sledge = steel(cut(works, (940, 418, 1351, 631), scale, main=True))
+    laid = strip(left * 2, [(wheel, left + 18, BASE), (chute, left + 96, BASE), (sledge, left + 200, BASE)])
+
+    return hazed(laid, 0.18, ground=0.15)
+
+
+def far_trees(painting, box, scale):
+    # the far bank's trees and sandstone: the sky's half-keyed haze and the pale blue-grey sky band
+    # over the treeline go (each column down to its first leaf), and of what is left only the
+    # trees' own solid mass is kept
+    values = np.asarray(cut(painting('k2-river-far'), box, scale)).copy()
+    values[values[..., 3] < 200] = 0
+
+    red, blue = values[..., 0].astype(int), values[..., 2].astype(int)
+    leaf = (values[..., 3] > 0) & (blue < red - 35)
+    for x in range(values.shape[1]):
+        first = np.argmax(leaf[:, x]) if leaf[:, x].any() else values.shape[0]
+        values[:first, x] = 0
+
+    solid = values[..., 3] > 0
+    labels, count = ndimage.label(solid)
+    sizes = ndimage.sum(solid, labels, range(1, count + 1))
+    values[labels != int(np.argmax(sizes)) + 1] = 0
+
+    return trimmed(Image.fromarray(values, 'RGBA'))
 
 
 def climb_near(painting):
+    # the jungle at the foot of the climb, the great falls, and on its right the cliff's rim the
+    # climb ends at: a raiders' crane over the edge and a brick tower's base in fig roots
+    rim = cut(painting('k4-climb-rim-b'), (65, 24, 1504, 669), 0.16, main=True)
+    cliff = falls_cliff(painting)
+    # a clump of whole jungle trees, its right end behind the cliff
+    jungle = closed(cut(painting('k4-tree-clump-b'), (189, 8, 1181, 750), 0.18, main=True))
+
+    layer = Image.new('RGBA', (CLIMB_WIDTH, 216))
+    jungle_top = BASE + 1 - jungle.height
+    layer.alpha_composite(hazed(jungle, 0.3, ground=0.15, top=jungle_top), (30, jungle_top))
+    layer.alpha_composite(hazed(cliff, 0.15, ground=0.15), (150, 0))
+    rim_top = RIM_BASE + 1 - rim.height
+    layer.alpha_composite(hazed(rim, 0.15, ground=0.15, top=rim_top), (360, rim_top))
+
+    # the jungle's own crowns end the layer on the left
+    return fold(dissolved_ends(layer, NEAR_END, sides=('right',)), 48)
+
+
+def closed(clump):
+    # the gaps between a clump's trunks, closed in by its crowns and its ferns, are filled with the
+    # shade under the trees, so the far plate never shows through them; only between its first
+    # trunk and its last, so its sides keep their own outline
+    values = np.asarray(clump).copy()
+    solid = values[..., 3] > 0
+    height = solid.shape[0]
+    trunks = np.nonzero(solid[int(height * 0.55):int(height * 0.8)].mean(axis=0) > 0.95)[0]
+    holes = ndimage.binary_fill_holes(solid) & ~solid
+    holes[:, :trunks[0]] = False
+    holes[:, trunks[-1] + 1:] = False
+    values[holes] = UNDER_TREES
+
+    return Image.fromarray(values, 'RGBA')
+
+
+def falls_cliff(painting):
     # the great falls from round 1's tall plate: its upper half, the rock and water kept as one
     # smooth shape, the dark jungle down both sides and the sky over the lip made clear
     plate = painting('climb-back').resize((307, 547), Image.Resampling.LANCZOS)
@@ -171,11 +340,7 @@ def climb_near(painting):
 
     shape = ndimage.binary_fill_holes(largest(shape & ~sky))
 
-    cliff = picture(np.dstack([values, np.where(shape, 255, 0)])).crop((0, 0, 307, 216))
-    layer = Image.new('RGBA', (384, 216))
-    layer.alpha_composite(hazed(cliff, 0.15, ground=0.15), ((384 - cliff.width) // 2, 0))
-
-    return fold(layer, 48)
+    return picture(np.dstack([values, np.where(shape, 255, 0)])).crop((0, 0, 307, 216))
 
 
 def largest(mask):
@@ -186,34 +351,14 @@ def largest(mask):
 
 
 def climb_front(painting):
-    # lianas, a knotted rope and fig roots hang into the top of the screen at both sides, clear of
-    # the middle where the fighters climb; the fern's bright green is turned to the olive the
-    # jungle keeps (the bright green is the hero's)
-    dressing = painting('k2-cliff-dressing')
-    fern = olive(cut(dressing, (86, 74, 330, 356), 0.26, main=True))
-    roots = cut(dressing, (446, 70, 624, 360), 0.3, main=True)
-    moss = olive(cut(dressing, (736, 96, 956, 332), 0.2, main=True))
-    liana = tapered(cut(painting('k2-vines-b'), (18, 0, 222, 800), 0.13, main=True), 12)
-    rope = cut(painting('k2-vines'), (626, 400, 748, 1192), 0.11, main=True)
+    # leaves and a mossy boulder low in the two corners, as on the other roads, the middle left
+    # clear for the fighters on the ledges
+    sheet = painting('k2-trail-front')
+    leaves = cut(sheet, (28, 284, 700, 672), 0.11, drop=[(640, 560, 700, 672)])
+    boulder = cut(sheet, (1022, 452, 1318, 672), 0.14, main=True)
+    laid = strip(384, [(leaves, 4, FRONT_BASE), (boulder, 330, FRONT_BASE)])
 
-    layer = Image.new('RGBA', (384, 216))
-    right = 384 - moss.width - 2
-    for piece, x in ((liana, 20), (fern, 2), (rope, right - 30), (roots, right - 14), (moss, right)):
-        layer.alpha_composite(lit(piece, SHADE), (x, 0))
-
-    return fold(layer, 40)
-
-
-def olive(piece):
-    # leaves greener than the jungle's olive lean to it
-    values = array(piece)
-    red, green, blue = values[..., 0], values[..., 1], values[..., 2]
-    bright = green > red + 30
-    values[bright, 0] = values[bright, 0] * 0.5 + green[bright] * 0.42
-    values[bright, 1] = green[bright] * 0.82
-    values[bright, 2] = blue[bright] * 0.8
-
-    return picture(values)
+    return fold(lit(laid, SHADE), 40)
 
 
 def summit_near(painting):
@@ -233,10 +378,16 @@ def summit_near(painting):
     elephant = cut(statues, (12, 195, 302, 580), small, main=True)
     lion = cut(statues, (302, 395, 408, 580), small, main=True)
     frangipani = cut(statues, (1246, 240, 1546, 580), 0.19, drop=[(1246, 470, 1336, 580)], main=True)
-    heap = cut(statues, (836, 370, 1104, 580), small, main=True)
-    laid = strip(640, [
+    # the raiders' camp on the last screen before the pool: a tent, the beast cage the tiger broke
+    # open from inside, and their weapons rack
+    camp = painting('k2-camp-setpieces')
+    tent = cut(camp, (25, 33, 675, 361), 0.12, main=True)
+    cage = cut(camp, (699, 17, 1345, 362), 0.12, main=True)
+    rack = cut(camp, (709, 371, 1286, 748), 0.12, main=True)
+    laid = strip(SUMMIT_WIDTH, [
         (tower, 10, BASE), (lion, 86, BASE), (split, 116, BASE), (frangipani, 202, BASE),
-        (wall, 262, BASE), (elephant, 350, BASE), (pyramid, 418, BASE), (heap, 520, BASE),
+        (wall, 262, BASE), (elephant, 350, BASE), (pyramid, 418, BASE),
+        (tent, 500, BASE), (cage, 582, BASE), (rack, 666, BASE),
     ])
 
     return fold(hazed(laid, 0.15, ground=0.2), 48)
@@ -244,10 +395,22 @@ def summit_near(painting):
 
 def pool_near(painting):
     # the arena's own plate, the pool at the top of the falls, the tower in its fig and the sun
-    # behind the trees: opaque, it covers the sky of the zones before it
+    # behind the trees: opaque, it covers the sky of the zones before it. By the pool lie the
+    # bones of the raiders the tiger caught, their spears still in them, and the door of its cage
     plate = painting('k2-pool-back').resize((504, 216), Image.Resampling.LANCZOS).convert('RGBA')
+    props = painting('k2-pool-props')
+    bones = cut(props, (42, 397, 415, 737), 0.12, main=True)
+    door = cut(props, (1023, 455, 1320, 738), 0.12, main=True)
+    plate.alpha_composite(hazed(strip(504, [(bones, 150, BASE), (door, 250, BASE)]), 0.1, ground=0.1))
 
-    return fold(dissolved_ends(darkened_foot(plate), 48, sides=('left',)), 48)
+    # its left edge stands behind a whole old fig tree, cooled toward the pool's shade
+    tree = lit(cut(painting('k4-end-tree-b'), (3, 75, 765, 1286), 0.165, main=True), (0.72, 0.8, 0.86))
+
+    layer = Image.new('RGBA', (POOL_EDGE + plate.width, 216))
+    layer.alpha_composite(darkened_foot(plate), (POOL_EDGE, POOL_LIFT))
+    layer.alpha_composite(tree, (POOL_EDGE - tree.width // 2, BASE + POOL_LIFT + 3 - tree.height))
+
+    return fold(hemmed(layer, POOL_LIFT), 48)
 
 
 def darkened_foot(plate):
@@ -313,19 +476,29 @@ def summit_front(painting):
 
 
 def pool_front(painting):
-    # Krea's own pool front drew plain blobs: ferns, boulders and a root arch from the other fronts,
+    # Krea's own pool front drew plain blobs: ferns, boulders and reeds from the other fronts,
     # low in the two corners and the middle left clear for the tiger
     trail = painting('k2-trail-front')
     river = painting('k2-river-front')
     fern = cut(trail, (300, 440, 700, 672), 0.11, drop=[(640, 560, 700, 672)], main=True)
     boulders = round_left_boulder(cut(river, (0, 300, 440, 672), 0.11, drop=[(400, 300, 440, 672)]))
-    arch = cut(river, (1156, 560, 1560, 672), 0.12, main=True)
     reeds = cut(river, (400, 300, 562, 672), 0.1, main=True)
     laid = strip(504, [
-        (boulders, 6, FRONT_BASE), (fern, 40, FRONT_BASE), (arch, 400, FRONT_BASE), (reeds, 472, FRONT_BASE),
+        (boulders, 6, FRONT_BASE), (fern, 40, FRONT_BASE), (reeds, 472, FRONT_BASE),
     ])
 
     return fold(lit(laid, SHADE), 40)
+
+
+def gully(painting):
+    # the trail's gully seen from the side: the painted ravine's lower slit, its rock walls with
+    # roots and vines falling to a dark cleft and a trickle of water; the game draws it across the
+    # breach, so it is cut as wide as the breach
+    ravine = painting('k4-gully').crop(GULLY_BOX).convert('RGBA')
+    width = GULLY_WIDTH
+    height = round(ravine.height * width / ravine.width)
+
+    return fold(ravine.resize((width, height), Image.Resampling.LANCZOS), 32)
 
 
 def layers(painting):
@@ -339,9 +512,9 @@ def layers(painting):
         'river-near': (river_near(painting), near, None),
         'river-front': (river_front(painting), front, 12),
         'climb-near': (climb_near(painting), ('top', 'bottom'), None),
-        'climb-front': (climb_front(painting), ('top',), -8),
+        'climb-front': (climb_front(painting), ('bottom',), 12),
         'summit-near': (summit_near(painting), near, None),
         'summit-front': (summit_front(painting), front, 12),
-        'pool-near': (pool_near(painting), ('right', 'top', 'bottom'), None),
+        'pool-near': (pool_near(painting), ('right', 'top', 'bottom'), -POOL_LIFT),
         'pool-front': (pool_front(painting), front, 12),
     }

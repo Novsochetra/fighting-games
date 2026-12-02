@@ -16,6 +16,11 @@ GATE_BOXES = ((40, 20, 652, 746), (706, 20, 1318, 746))
 # the painted x of the post each gate stands on: the whole one's right post, the smashed one's left
 GATE_POSTS = (557, 815)
 PLATFORM_WIDTH = 160
+# the log deck's stumps, stretched down to the ground: their bark and its dark edge
+BARK = (93, 49, 51, 255)
+BARK_EDGE = (34, 30, 44, 255)
+# the log deck's stumps: their last rows of bark, run on once more below them
+STUMP_ROWS = 12
 # the barricade's red flag on its pole, painted over the sandbags
 FLAG = (696, 180, 846, 300)
 # the rope bridge, three spans of k3-bridge-break-b, each 454 painted pixels between its posts' outer
@@ -147,14 +152,24 @@ def platforms(painting):
 
 
 def plain_legs(deck):
-    # the log deck's stumps are ringed bark: stretched down to the ground their last row would draw
-    # streaks, so it is laid in the one bark colour at each stump's middle
-    values = np.asarray(deck).copy()
-    last = values[-1]
-    for left, right in leg_runs(last[:, 3] > 0):
-        last[left:right] = last[(left + right) // 2]
+    # the log deck's stumps are ringed bark: they run on once more with their own last rows of bark,
+    # so the game stretches little of them, and their last row, which it stretches, is laid as a
+    # bark post with a dark edge either side, as a stretched ring of bark would draw streaks
+    values = np.asarray(deck)
+    height = values.shape[0]
+    legs = leg_runs(values[-1, :, 3] > 0)
+    out = np.zeros((height + STUMP_ROWS, values.shape[1], 4), np.uint8)
+    out[:height] = values
+    for left, right in legs:
+        out[height:, left:right] = values[height - 1 - STUMP_ROWS:height - 1, left:right]
 
-    return Image.fromarray(values, 'RGBA')
+    last = out[-1]
+    for left, right in legs:
+        last[left:right] = BARK
+        last[left:left + 2] = BARK_EDGE
+        last[right - 2:right] = BARK_EDGE
+
+    return Image.fromarray(out, 'RGBA')
 
 
 def gates(painting):

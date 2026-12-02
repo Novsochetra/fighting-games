@@ -266,6 +266,9 @@ def best_period(image, lefts, rights, min_width=1):
     return min(pairs, key=lambda pair: seam_cost(values, *pair) + 0.5 * seam_cost(values, pair[0] - 1, pair[1] - 1))
 
 
+# a treetop crown's width, and how much lower each crown stands than the one before it
+CROWN_WIDTH = 14
+CROWN_DROP = 12
 # an ordered dither: a 4 x 4 cell keeps fewer of its pixels the lower the threshold
 BAYER = np.array([[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]]) / 16
 
@@ -287,3 +290,32 @@ def dissolved_ends(image, columns, sides=('left', 'right'), from_row=0):
     values[gone, 3] = 0
 
     return Image.fromarray(values, 'RGBA')
+
+
+def stepped_end(piece, side, depth=None):
+    # a band of treetops comes down at one end in a run of rounded crowns, each a step lower than
+    # the last, over `depth` rows (to its foot when None), instead of stopping on a straight edge
+    values = np.asarray(piece).copy()
+    height, width = values.shape[:2]
+    top = int(np.argmax((values[..., 3] > 0).any(axis=1)))
+    depth = height - top if depth is None else depth
+    crowns = int(np.ceil(depth / CROWN_DROP))
+
+    for distance in range(crowns * CROWN_WIDTH):
+        x = distance if side == 'left' else width - 1 - distance
+        step = crowns - distance // CROWN_WIDTH
+        middle = abs((distance % CROWN_WIDTH) / CROWN_WIDTH - 0.5) * 2
+        ceiling = top + step * CROWN_DROP + 6 * middle ** 2
+        values[:int(min(ceiling, height)), x] = 0
+
+    return Image.fromarray(values, 'RGBA')
+
+
+def hemmed(image, rows):
+    # the first `rows` rows repeat the next ones upside down, so a layer drawn that much higher
+    # than its paint shows paint, not sky, when a screen shake drops it
+    values = np.asarray(image).copy()
+    values[:rows] = values[rows:2 * rows][::-1]
+
+    return Image.fromarray(values, 'RGBA')
+

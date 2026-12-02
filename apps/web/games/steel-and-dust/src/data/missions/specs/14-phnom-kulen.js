@@ -95,7 +95,7 @@ export const PHNOM_KULEN = {
         { at: 80, width: 80, rise: 30, kind: 'bamboo' },
         { at: 200, width: 80, rise: 28, kind: 'logdeck' },
         { at: 300, width: 80, rise: 40, kind: 'bamboo' },
-        { at: 420, width: 80, rise: 30, kind: 'logdeck' },
+        { at: 420, width: 80, rise: 30, kind: 'bamboo' },
       ],
       waves: [
         ['knife', 'sling', 'assassin'],

@@ -11,7 +11,7 @@ export function backdropFor(view, themeId) {
   return view.backdrops[themeId];
 }
 
-export function backdropPieces({ layers, fronts, ground, cliff, deep, lake, zoneScenes }) {
+export function backdropPieces({ layers, fronts, ground, cliff, deep, lake, gully, zoneScenes }) {
   return [
     ...layers,
     ...fronts,
@@ -22,6 +22,7 @@ export function backdropPieces({ layers, fronts, ground, cliff, deep, lake, zone
     deep?.breach,
     lake?.water,
     lake?.front,
+    gully,
     ...zoneScenePieces(zoneScenes),
   ].filter(Boolean);
 }

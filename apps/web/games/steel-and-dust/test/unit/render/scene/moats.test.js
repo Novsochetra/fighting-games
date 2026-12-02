@@ -3,9 +3,21 @@ import { GROUND_Y, VIEW_HEIGHT } from '../../../../src/config.js';
 import { createPainter } from '../../../../src/render/painter.js';
 import { drawMoats } from '../../../../src/render/scene/moats.js';
 import { scenePalette } from '../../../../src/render/scene/scene-palette.js';
+import { FakeImage } from '../../../support/fake-image.js';
 import { createRecordingContext } from '../../../support/recording-canvas.js';
 
 const SPAN = { from: 200, to: 240, level: GROUND_Y + 20 };
+const { gully: colors } = scenePalette('phnomKulen');
+
+function loaded(file) {
+  const image = new FakeImage();
+  image.src = `assets/backdrops/phnom-kulen/${file}`;
+
+  return image;
+}
+
+const deep = { ready: true, image: loaded('deep.png'), from: 32 };
+const cliff = { ready: true, image: loaded('cliff.png'), mirrored: loaded('cliff.png') };
 
 function drawn(gully) {
   const { context, log } = createRecordingContext(null);
@@ -36,26 +48,70 @@ function fills(log) {
   });
 }
 
+const images = (log, file) => log.filter((call) => call.startsWith(`drawImage(img(${file})`));
+
 describe('a breach in the road', () => {
-  it("fills a dry gully with its road's dark earth, from the road down off the screen", () => {
-    const { gully } = scenePalette('phnomKulen');
-    const laid = fills(drawn(gully));
+  it("fills a dry gully with its road's earth, darker band by band down off the screen", () => {
+    const log = drawn({ colors, deep: null, cliff: null });
+    const [earth, ...shades] = fills(log);
+    const alphas = log
+      .filter((call) => call.startsWith('globalAlpha='))
+      .map((call) => Number(call.split('=')[1]));
 
-    expect(laid.map(({ color }) => color)).toEqual([gully.rock, gully.deep]);
+    expect(earth).toEqual({
+      color: colors.earth,
+      box: [SPAN.from, GROUND_Y, SPAN.to - SPAN.from, VIEW_HEIGHT - GROUND_Y],
+    });
+    expect(shades.every(({ color }) => color === colors.shade)).toBe(true);
+    expect(Math.max(...shades.map(({ box }) => box[1] + box[3]))).toBeGreaterThanOrEqual(
+      VIEW_HEIGHT,
+    );
+    expect(alphas.slice(0, -1)).toEqual(
+      [...alphas.slice(0, -1)].sort((lower, higher) => lower - higher),
+    );
+  });
 
-    const [top, deep] = laid.map(({ box }) => box);
-    expect(top[0]).toBe(SPAN.from);
-    expect(top[1]).toBe(GROUND_Y);
-    expect(top[2]).toBe(SPAN.to - SPAN.from);
-    expect(deep[1]).toBe(top[1] + top[3]);
-    expect(deep[1] + deep[3]).toBeGreaterThanOrEqual(VIEW_HEIGHT);
+  it("lays the road's own body in the gully, from its cross-section's earth, under the shade", () => {
+    const log = drawn({ colors, deep, cliff: null });
+    const [earth] = images(log, 'deep.png');
+    const shade = log.findIndex((call) => call === `fillStyle=${colors.shade}`);
+
+    expect(earth.split(',')[2]).toBe(String(deep.from));
+    expect(log.indexOf(earth)).toBeLessThan(shade);
+  });
+
+  it("stands each bank's rock face down the gully's sides, under the shade", () => {
+    const log = drawn({ colors, deep, cliff });
+    const walls = images(log, 'cliff.png');
+    const shade = log.findIndex((call) => call === `fillStyle=${colors.shade}`);
+
+    expect(walls).toHaveLength(2);
+    expect(log.indexOf(walls[1])).toBeLessThan(shade);
+    expect(walls.map((call) => Number(call.split(',')[5]))).toEqual([
+      SPAN.from,
+      SPAN.to - cliff.image.width,
+    ]);
+  });
+
+  it('draws the painted ravine across the whole breach once it has loaded, in place of the earth', () => {
+    const picture = { ready: true, image: loaded('gully.png') };
+    const log = drawn({ colors, deep, cliff, picture });
+    const [ravine] = images(log, 'gully.png');
+
+    expect(
+      ravine
+        .split(',')
+        .slice(1)
+        .map((value) => Number.parseFloat(value)),
+    ).toEqual([SPAN.from, GROUND_Y, SPAN.to - SPAN.from, picture.image.height]);
+    expect(picture.image.height).toBeGreaterThanOrEqual(VIEW_HEIGHT - GROUND_Y);
+    expect(images(log, 'deep.png')).toEqual([]);
   });
 
   it('leaves a moat to the water painted behind it, drawing no earth in it', () => {
-    const { gully } = scenePalette('phnomKulen');
-    const colors = fills(drawn(null)).map(({ color }) => color);
+    const log = drawn(null);
 
-    expect(colors).not.toContain(gully.rock);
-    expect(colors).not.toContain(gully.deep);
+    expect(fills(log).map(({ color }) => color)).not.toContain(colors.earth);
+    expect(images(log, 'deep.png')).toEqual([]);
   });
 });
