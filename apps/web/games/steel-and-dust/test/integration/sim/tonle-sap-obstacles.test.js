@@ -1,6 +1,10 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { FALLING_PLANKS, FENCE, GYRO } from '../../../src/data/lake-hazards.js';
 import { isBroken } from '../../../src/sim/hazards/fences.js';
+import { dropBomb } from '../../../src/sim/hazards/gyro-bombs.js';
+import { launchGyro } from '../../../src/sim/hazards/gyro.js';
+import { updateLakeRaid } from '../../../src/sim/hazards/lake-raid.js';
+import { launchRaiderBoat } from '../../../src/sim/hazards/raider-boats.js';
 import { waterAt } from '../../../src/sim/stage/terrain.js';
 import {
   createChaseGame,
@@ -119,6 +123,78 @@ describe('the Tonle Sap obstacles in play', () => {
     holdAlive(game, GYRO.first + 10);
     expect(game.lakeRaid.clock).toBe(0);
     expect(game.lakeRaid.logs).toEqual([]);
+  });
+
+  it("let the hero sink a raiders' engine boat alongside with three swings at its hull", () => {
+    const { game } = createChaseGame();
+    launchRaiderBoat(game, { kind: 'grunt', side: 1 });
+    const boat = game.boats.at(-1);
+    for (let i = 0; i < 300 && boat.state !== 'docked'; i++) {
+      holdAlive(game, 1);
+    }
+
+    game.fighters = [game.player];
+    boat.wait = -1000;
+    expect(boat.state).toBe('docked');
+
+    for (let i = 0; i < 8 && boat.state !== 'sinking'; i++) {
+      Object.assign(game.player, { x: boat.x - 16, y: boat.target.y, facing: 1, airborne: false });
+      tap(game, 'light');
+      holdAlive(game, 24);
+    }
+
+    expect(boat.state === 'sinking' || boat.gone).toBe(true);
+  });
+
+  it('let the hero bring down a low pass of the gyrocopter with two jumping blows', () => {
+    const { game } = createChaseGame();
+    game.lakeRaid.passes = 1;
+    launchGyro(game);
+    const gyro = Object.assign(game.lakeRaid.gyro, { bombs: 0 });
+    expect(gyro.y).toBe(GYRO.lowY);
+
+    for (let jumpNo = 0; jumpNo < 4 && gyro.state === 'flying'; jumpNo++) {
+      tap(game, 'jump');
+      for (let i = 0; i < 40; i++) {
+        gyro.x = game.player.x + 18;
+        if (i === 9) {
+          tap(game, 'light');
+        } else {
+          holdAlive(game, 1);
+        }
+      }
+
+      gyro.cooldown = 0;
+    }
+
+    expect(gyro.state).not.toBe('flying');
+  });
+
+  it('leave a bomb burning on the deck it hits, setting a raider in the flames alight', () => {
+    const { game, deck } = createChaseGame();
+    const raider = raiderOn(game, 'grunt', { x: deck.x + 70, y: deck.y });
+    raider.hp = 9999;
+    dropBomb(game, { x: deck.x + 70, y: 176 });
+    game.lakeRaid.bombs[0].vx = 0;
+
+    for (let i = 0; i < 12; i++) {
+      game.stage.spawnQueue = [];
+      updateLakeRaid(game);
+    }
+
+    expect(game.lakeRaid.fires).toHaveLength(1);
+    Object.assign(raider, {
+      x: deck.x + 70,
+      y: deck.y,
+      airborne: false,
+      state: 'idle',
+      removed: false,
+    });
+    updateLakeRaid(game);
+    const burning = game.summons.some(
+      (summon) => summon.kind === 'burn' && summon.target === raider,
+    );
+    expect(burning).toBe(true);
   });
 
   it('let a hero smash a jar in the market for its coins', () => {

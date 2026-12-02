@@ -3,6 +3,7 @@ import { leadHero } from '../coop/heroes.js';
 import { screenEdges } from '../fighters/arena-bounds.js';
 import { spawnEnemy, spawnRaiderAt } from '../stage/spawn-enemy.js';
 import { waterAt } from '../stage/terrain.js';
+import { sinkAway } from './boat-wreck.js';
 import { nearestConvoyBoat, ridesBoat, sail } from './boat-motion.js';
 
 // it comes alongside in its lane half over the deck's end, its raiders stepping down onto it; a
@@ -59,9 +60,10 @@ function raceAway(game, boat) {
   }
 }
 
-const STATES = { racing: raceIn, docked: waitAlongside, leaving: raceAway };
+const STATES = { racing: raceIn, docked: waitAlongside, leaving: raceAway, sinking: sinkAway };
 
 export function updateRaiderBoat(game, boat) {
+  boat.cooldown = Math.max(0, (boat.cooldown ?? 0) - 1);
   STATES[boat.state](game, boat);
 }
 

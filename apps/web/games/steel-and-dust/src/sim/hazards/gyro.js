@@ -14,16 +14,20 @@ export function launchGyro(game) {
       ? game.camera.x - GYRO.halfWidth * 2
       : game.camera.x + VIEW_WIDTH + GYRO.halfWidth * 2;
 
+  const low = raid.passes % 2 === 1;
+  const bombs = raid.passes >= GYRO.laterFrom ? GYRO.laterBombs : GYRO.bombs;
   raid.passes++;
   raid.gyro = {
     x,
-    y: GYRO.y,
+    y: low ? GYRO.lowY : GYRO.y,
     direction,
     state: 'flying',
-    bombs: GYRO.bombs,
+    bombs,
     wait: 0,
     time: 0,
     vy: 0,
+    hits: 0,
+    cooldown: 0,
   };
 }
 
@@ -36,6 +40,11 @@ function overDecks(game, gyro) {
 function fly(game, gyro) {
   gyro.x += gyro.direction * GYRO.speed + BOAT.speed;
   gyro.wait = Math.max(0, gyro.wait - 1);
+  gyro.cooldown = Math.max(0, gyro.cooldown - 1);
+  if (gyro.hits > 0 && gyro.time % GYRO.smokeEvery === 0) {
+    addSparks(game, { x: gyro.x, y: gyro.y, count: 1, color: LAKE_COLORS.smoke, speed: 0.5 });
+  }
+
   if (gyro.bombs > 0 && gyro.wait === 0 && overDecks(game, gyro)) {
     dropBomb(game, { x: gyro.x, y: gyro.y + GYRO.halfHeight / 2 });
     Object.assign(gyro, { bombs: gyro.bombs - 1, wait: GYRO.bombEvery });

@@ -26,3 +26,9 @@ palette of its own. Run it again after changing a cut-out.
 | `rings.png`       | 3 × 58×20   | rings spreading on the water                                          | `splash-fx.png`                                         |
 | `spray.png`       | 1 × 58×22   | the spray at a sailing boat's bow                                     | `splash-fx.png`                                         |
 | `wake.png`        | 1 × 121×17  | the foam a sailing boat leaves behind                                 | `splash-fx.png`                                         |
+| `egret.png` | 4 × 23×22 | an egret flapping, a flock crossing the lake's sky | `r4/r4-life-egret.png`, cut at fixed columns (its frames touch) |
+| `fish.png` | 4 × 26×27 | a fish leaping from a ring of water and diving back, between the hulls | `r4/r4-life-fish.png` |
+
+The tool also cuts `../boats/speedboat-wreck.png` from `speedboat-wreck.png`: the raiders' engine
+boat holed and burning, in a frame the size of `speedboat.png` with its hull on the same row, drawn
+where a boat lies as it sinks.

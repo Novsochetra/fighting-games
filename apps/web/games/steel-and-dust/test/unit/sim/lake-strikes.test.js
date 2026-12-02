@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { createBreakables } from '../../../src/sim/hazards/breakables.js';
 import { createFences } from '../../../src/sim/hazards/fences.js';
 import { dropBomb } from '../../../src/sim/hazards/gyro-bombs.js';
+import { launchGyro } from '../../../src/sim/hazards/gyro.js';
 import { strikeLakeProps } from '../../../src/sim/hazards/lake-strikes.js';
 import { createLootGame } from '../../support/loot-game.js';
 
@@ -34,5 +35,21 @@ describe("the hero's blows on the lake's props", () => {
 
     strikeLakeProps(game, AREA, { direction: -1, struck: null });
     expect(game.lakeRaid.bombs[0].batted).toBe(true);
+  });
+
+  it('reach a gyrocopter in a swing, once a swing, and bring it down at the second', () => {
+    const game = propsGame();
+    launchGyro(game);
+    const gyro = Object.assign(game.lakeRaid.gyro, { x: 200, y: 160 });
+
+    const first = new Set();
+    for (let i = 0; i < 10; i++) {
+      strikeLakeProps(game, AREA, { direction: 1, struck: first });
+    }
+
+    expect(gyro.hits).toBe(1);
+    gyro.cooldown = 0;
+    strikeLakeProps(game, AREA, { direction: 1, struck: new Set() });
+    expect(gyro.state).toBe('downed');
   });
 });

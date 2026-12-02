@@ -2,6 +2,7 @@ import { VIEW_WIDTH } from '../../config.js';
 import { BOAT_DECK_Y } from '../../data/boats.js';
 import { DRIFT_LOG } from '../../data/lake-hazards.js';
 import { applyHit } from '../combat/apply-hit.js';
+import { jump } from '../fighters/actions.js';
 import { hazardAttacker } from './hazard-attacker.js';
 import { isRaider, throwOverboard } from './overboard.js';
 
@@ -45,6 +46,22 @@ function strike(game, log, fighter) {
   }
 }
 
+const ON_FOOT = new Set(['idle', 'walk', 'run']);
+
+function seesItComing(log, raider) {
+  const ahead = raider.x - (log.x - DRIFT_LOG.halfWidth);
+
+  return (
+    isRaider(raider) &&
+    ON_FOOT.has(raider.state) &&
+    !raider.airborne &&
+    !raider.entering &&
+    Math.abs(raider.y - log.y) <= 8 &&
+    ahead <= 0 &&
+    ahead >= -DRIFT_LOG.hopAhead
+  );
+}
+
 function drift(game, log) {
   log.x += DRIFT_LOG.speed;
   log.time++;
@@ -52,6 +69,9 @@ function drift(game, log) {
   for (const fighter of game.fighters) {
     if (!log.struck.includes(fighter) && inItsWay(log, fighter)) {
       strike(game, log, fighter);
+    } else if (seesItComing(log, fighter)) {
+      const vx = -Math.sign(DRIFT_LOG.speed) * DRIFT_LOG.hopSpeed;
+      jump(game, fighter, { vy: DRIFT_LOG.hopVy, vx });
     }
   }
 }

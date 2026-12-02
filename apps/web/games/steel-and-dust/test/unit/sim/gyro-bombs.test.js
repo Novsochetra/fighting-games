@@ -28,7 +28,8 @@ describe("the gyrocopter's bomb", () => {
   it('throws the raiders it catches overboard', () => {
     const { game, deck } = createChaseGame();
     const raider = raiderOn(game, 'grunt', { x: deck.x + 90, y: deck.y });
-    dropBomb(game, { x: raider.x, y: 80 });
+    // the boats stand still here, and a bomb drifts on with the convoy as it falls
+    dropBomb(game, { x: raider.x, y: 150 });
 
     fall(game);
     expect(raider.state).toBe('ko');

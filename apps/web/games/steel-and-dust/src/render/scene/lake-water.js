@@ -36,7 +36,9 @@ function drawLogs(context, sheets, { raid, cameraX, tick }) {
 
 function drawWakes(context, sheets, { boats, cameraX, tick }) {
   for (const boat of boats) {
-    const moving = isConvoy(boat) ? boat.sailing && boat.x < boat.mooring : boat.state !== 'docked';
+    const moving = isConvoy(boat)
+      ? boat.sailing && boat.x < boat.mooring
+      : !['docked', 'sinking'].includes(boat.state);
     if (moving && onScreen(boat.x + boat.width / 2, cameraX, boat.width)) {
       const facing = boat.side > 0 ? -1 : 1;
       const bow = facing > 0 ? boat.x + boat.width + 14 : boat.x - 14;

@@ -1,6 +1,7 @@
 import { DRIFT_LOG, GYRO } from '../../data/lake-hazards.js';
 import { isConvoy } from './boat-motion.js';
 import { updateBlasts } from './bomb-blast.js';
+import { updateDeckFires } from './deck-fires.js';
 import { launchDriftLog, updateDriftLogs } from './drift-logs.js';
 import { launchGyro, updateGyro } from './gyro.js';
 import { updateBombs } from './gyro-bombs.js';
@@ -45,4 +46,5 @@ export function updateLakeRaid(game) {
   updateGyro(game);
   updateBombs(game);
   updateBlasts(game);
+  updateDeckFires(game);
 }

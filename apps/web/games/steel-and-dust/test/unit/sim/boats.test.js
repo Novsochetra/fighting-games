@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { BOAT } from '../../../src/data/boats.js';
 import {
   nearestConvoyBoat,
   paceOf,
@@ -26,8 +27,8 @@ describe('the boats on a lake', () => {
   it('sail on a swell of their own, never stopping or racing', () => {
     const paces = Array.from({ length: 600 }, (_, tickCount) => paceOf({ tickCount }, deck(0, 80)));
 
-    expect(Math.min(...paces)).toBeGreaterThan(0.4);
-    expect(Math.max(...paces)).toBeLessThan(0.6);
+    expect(Math.min(...paces)).toBeGreaterThan(BOAT.speed * 0.8);
+    expect(Math.max(...paces)).toBeLessThan(BOAT.speed * 1.2);
   });
 
   it("come alongside the convoy's deck nearest the hero, never a raider's", () => {

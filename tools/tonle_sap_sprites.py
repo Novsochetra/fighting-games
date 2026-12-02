@@ -310,7 +310,7 @@ def recoloured(image, swaps, box=None):
 def save(image, name, colours, warm=6, strength=0.5, after=None):
     out = fold(image, colours, warm, strength)
     out = after(out) if after else out
-    out.save(OUT / name)
+    out.save(name if isinstance(name, Path) else OUT / name)
     print(name, out.size, len(out.getcolors(1 << 16) or []), 'colours')
 
     return out
@@ -374,6 +374,15 @@ def build_raid(sheet):
     save(strip(frames, 30, 32), 'fire.png', 8, 10, 0)
 
 
+def build_wreck(sheet):
+    # the raiders' engine boat burning and holed, in a frame the size of `speedboat.png` with its
+    # hull on the same bottom row, so the game swaps one for the other where the boat lies
+    wreck = trimmed(solid(sheet('speedboat-wreck.png')))
+    frame = Image.new('RGBA', (140, 56))
+    frame.alpha_composite(wreck, ((140 - wreck.width) // 2, 56 - wreck.height))
+    save(frame, OUT.parent / 'boats' / 'speedboat-wreck.png', 28, 6, 0.5)
+
+
 def build_water(sheet):
     splash = sheet('splash-fx.png')
     boxes = ((11, 10, 33, 21), (39, 10, 72, 23), (77, 6, 133, 25))
@@ -383,6 +392,18 @@ def build_water(sheet):
     save(trimmed(piece(splash, (9, 57, 134, 78))), 'wake.png', 10, 2, 0.3)
 
 
+def build_life(sheet):
+    # the round 4 life sheets: an egret flapping (its frames touch beak to tail, so they are cut
+    # at fixed columns) and a fish leaping from a ring of water and diving back
+    egret = sheet('r4/r4-life-egret.png')
+    frames = [piece(egret, (x, 5, x + 23, 27)) for x in (1, 24, 47, 70)]
+    save(strip(frames, 23, 22), 'egret.png', 12, 2, 0.35)
+
+    fish = sheet('r4/r4-life-fish.png')
+    frames = [piece(fish, (x, 10, x + 26, 37)) for x in (2, 28, 55, 81)]
+    save(strip(frames, 26, 27), 'fish.png', 12, 2, 0.35)
+
+
 def build(concepts):
     def sheet(name):
         return Image.open(concepts / name).convert('RGBA')
@@ -390,7 +411,9 @@ def build(concepts):
     build_landings(sheet)
     build_obstacles(sheet)
     build_raid(sheet)
+    build_wreck(sheet)
     build_water(sheet)
+    build_life(sheet)
 
 
 if __name__ == '__main__':

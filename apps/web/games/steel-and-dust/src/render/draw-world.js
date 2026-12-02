@@ -10,7 +10,9 @@ import { drawBoats } from './scene/boats.js';
 import { drawCrates } from './scene/crate.js';
 import { drawGround, floorUnderSky } from './scene/ground.js';
 import { drawLake, drawLakeFront } from './scene/lake.js';
+import { drawFighterLight } from './scene/fighter-light.js';
 import { drawLandings } from './scene/landings.js';
+import { drawLakeLife } from './scene/lake-life.js';
 import { drawLakeProps } from './scene/lake-props.js';
 import { drawLakeWater } from './scene/lake-water.js';
 import { drawLakeRaid } from './fx/lake-raid.js';
@@ -65,6 +67,7 @@ function drawStanding(painter, { game, view, mission, backdrop, cameraX }) {
   drawTrees(painter, view.fxSheets, { trees: game.trees, cameraX });
   drawNestTrees(painter, view.fxSheets, { nests: game.nests, backdrop, cameraX });
   drawPlatforms(painter, { cameraX, terrain: game.terrain, sheets: view.platformSheets });
+  drawLakeLife(painter, { game, sheets: view.lakeSheets, cameraX });
   drawBoats(painter, { boats: game.boats, cameraX, sheets: view.boatSheets, tick });
   drawLakeWater(painter, { game, sheets: view.lakeSheets, cameraX });
   drawLakeProps(painter, { game, sheets: view.lakeSheets, cameraX });
@@ -99,6 +102,7 @@ export function drawWorld(painter, { game, view, cameraX }) {
   drawRoadProps(painter, { game, view, cameraX });
   drawPickups(painter, game.pickups);
   drawHazardsOnRoad(painter, { game, view, backdrop, cameraX });
+  drawFighterLight(painter, { game, backdrop, cameraX });
   drawFighters(painter, { game, view, cameraX });
   drawLakeFront(painter, waterScene);
   drawOverheadProps(painter, { game, view, cameraX });

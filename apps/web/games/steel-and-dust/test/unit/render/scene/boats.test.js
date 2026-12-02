@@ -61,4 +61,14 @@ describe('the boats on the lake', () => {
   it('draw nothing for boats off screen', () => {
     expect(record([convoyBoat], 2000)).toEqual([]);
   });
+
+  it('draw a sinking engine boat as its wreck, lowered and cut off at the waterline', () => {
+    const sinking = { ...raiderBoat, state: 'sinking', sink: 12 };
+    const log = record([sinking]);
+    const wreck = log.findIndex((call) => call.startsWith('drawImage(img(speedboat-wreck.png)'));
+
+    expect(wreck).toBeGreaterThan(-1);
+    expect(log.slice(0, wreck)).toContain('clip()');
+    expect(log.some((call) => call.startsWith('drawImage(img(speedboat.png)'))).toBe(false);
+  });
 });

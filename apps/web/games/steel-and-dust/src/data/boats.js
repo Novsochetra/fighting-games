@@ -18,11 +18,12 @@ export const BOAT_KINDS = {
   longboat: { file: 'longboat.png', width: 168, deckLeft: 16, topY: 40 },
   ferry: { file: 'ferry.png', width: 112, deckLeft: 4, topY: 20 },
   speedboat: { file: 'speedboat.png', width: 88, deckLeft: 44, topY: 37 },
+  speedboatWreck: { file: 'speedboat-wreck.png', width: 88, deckLeft: 44, topY: 37 },
 };
 
 export const BOAT = {
   // world px a tick, a walk; a boat that has reached its mooring stays there
-  speed: 0.5,
+  speed: 0.65,
   // each boat pulls ahead and drops back on a swell of its own, so the gaps between them open and
   // close: the most its pace changes, and how fast it swells
   surge: 0.18,

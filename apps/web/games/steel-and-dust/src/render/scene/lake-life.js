@@ -1,0 +1,52 @@
+import { VIEW_WIDTH } from '../../config.js';
+import { LAKE } from '../../data/boats.js';
+import { LAKE_LIFE } from '../../data/lake-life.js';
+import { trait } from './ambient/motion.js';
+import { drawLakeFrame } from './lake-sprites.js';
+
+const FLOCK_SALT = 5100;
+const LEAP_SALT = 5300;
+const FISH_FRAMES = 4;
+
+const lakeOnScreen = (water, cameraX) =>
+  (water ?? []).find((span) => span.lake && span.to > cameraX && span.from < cameraX + VIEW_WIDTH);
+
+function drawFlock(context, sheets, { tick, cameraX }) {
+  const period = Math.floor(tick / LAKE_LIFE.flockEvery);
+  const age = tick - period * LAKE_LIFE.flockEvery;
+  const [top, bottom] = LAKE_LIFE.flockY;
+  const lead = VIEW_WIDTH + 20 - age * LAKE_LIFE.flockSpeed;
+  const height = top + trait(period + FLOCK_SALT, 0) * (bottom - top);
+
+  for (let i = 0; i < LAKE_LIFE.flockSize; i++) {
+    const x = cameraX + lead + i * 18;
+    const y = height - i * 6;
+    const frame = Math.floor(age / LAKE_LIFE.flapTicks + i * 1.5) % 4;
+    drawLakeFrame(context, sheets, { name: 'egret', frame, x, y });
+  }
+}
+
+function drawLeap(context, sheets, { tick, cameraX, span }) {
+  const period = Math.floor(tick / LAKE_LIFE.leapEvery);
+  const frame = Math.floor((tick - period * LAKE_LIFE.leapEvery) / LAKE_LIFE.leapTicks);
+  if (frame >= FISH_FRAMES) {
+    return;
+  }
+
+  const x = cameraX + 30 + trait(period + LEAP_SALT, 0) * (VIEW_WIDTH - 60);
+  if (x > span.from && x < span.to) {
+    const facing = trait(period + LEAP_SALT, 1) < 0.5 ? -1 : 1;
+    drawLakeFrame(context, sheets, { name: 'fish', frame, x, y: LAKE.surface + 6, facing });
+  }
+}
+
+export function drawLakeLife(painter, { game, sheets, cameraX }) {
+  const span = lakeOnScreen(game.terrain.water, cameraX);
+  if (!span) {
+    return;
+  }
+
+  const tick = game.tickCount;
+  drawLeap(painter.context, sheets, { tick, cameraX, span });
+  drawFlock(painter.context, sheets, { tick, cameraX });
+}

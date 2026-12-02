@@ -15,6 +15,12 @@ export const DRIFT_LOG = {
     hitstun: 22,
   },
   sweepBonus: 50,
+  // a raider on its feet sees the log coming and hops it this far ahead of its leading end, so
+  // only one the hero has stunned is swept off; it hops a little against the log to clear it
+  // sooner, but not so far that it lands off its deck
+  hopAhead: 14,
+  hopVy: -5.8,
+  hopSpeed: 0.9,
 };
 
 export const FENCE = {
@@ -60,7 +66,27 @@ export const GYRO = {
   halfHeight: 20,
   downBonus: 500,
   sinkSpeed: 1.6,
+  // every second pass comes in low, in reach of a jumping blow; two blows bring it down
+  lowY: 112,
+  toughness: 2,
+  // from the third pass on it carries one bomb more
+  laterBombs: 4,
+  laterFrom: 2,
+  smokeEvery: 5,
 };
+
+export const BOAT_WRECK = {
+  hits: 3,
+  cooldown: 12,
+  // the hull a blow can reach, from this far over the deck down past the waterline
+  hullTop: 16,
+  sinkSpeed: 0.4,
+  under: 48,
+  bonus: 300,
+};
+
+// the fire a bomb leaves on a deck: it burns a fighter standing in it, so its flames mean something
+export const DECK_FIRE = { halfWidth: 9, height: 22 };
 
 export const BOMB = {
   gravity: 0.11,
@@ -68,7 +94,7 @@ export const BOMB = {
   batSpeed: [3.2, -4.6],
   reach: 24,
   rise: 44,
-  fireTicks: 54,
+  fireTicks: 120,
   hero: {
     damage: 16,
     knockback: [2.8, -4],

@@ -4,6 +4,7 @@ import { hurtBox, overlaps } from '../combat/boxes.js';
 import { shake } from '../fx/camera-fx.js';
 import { addSplash } from '../summons/splashes.js';
 import { platformUnder } from '../stage/terrain.js';
+import { hullBox, sinkRaiderBoat } from './boat-wreck.js';
 import { downGyro } from './gyro-down.js';
 import { hazardAttacker } from './hazard-attacker.js';
 import { isRaider, throwOverboard } from './overboard.js';
@@ -32,7 +33,7 @@ function strike(game, bomb, target) {
 function setAlight(game, bomb) {
   const deck = platformUnder(game.terrain, bomb.x, bomb.y);
   if (deck) {
-    game.lakeRaid.fires.push({ deck, dx: bomb.x - deck.x, time: 0 });
+    game.lakeRaid.fires.push({ deck, dx: bomb.x - deck.x, time: 0, singe: 0 });
   }
 }
 
@@ -47,6 +48,10 @@ export function explode(game, bomb, gyro = null) {
 
   if (gyro) {
     downGyro(game, gyro);
+  }
+
+  for (const boat of game.boats.filter((one) => one.raiders && overlaps(area, hullBox(one)))) {
+    sinkRaiderBoat(game, boat);
   }
 
   game.lakeRaid.blasts.push({ x: bomb.x, y: bomb.y, time: 0 });

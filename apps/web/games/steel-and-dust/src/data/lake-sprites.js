@@ -83,4 +83,13 @@ export const LAKE_SPRITES = {
   },
   spray: { file: 'spray.png', frameWidth: 58, frameHeight: 22, anchorX: 52, anchorY: 18 },
   wake: { file: 'wake.png', frameWidth: 121, frameHeight: 17, anchorX: 119, anchorY: 12 },
+  egret: {
+    file: 'egret.png',
+    frameWidth: 23,
+    frameHeight: 22,
+    frames: 4,
+    anchorX: 11,
+    anchorY: 11,
+  },
+  fish: { file: 'fish.png', frameWidth: 26, frameHeight: 27, frames: 4, anchorX: 13, anchorY: 25 },
 };

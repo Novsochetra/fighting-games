@@ -1,0 +1,12 @@
+// life on the open lake, all of it timed from the tick count so a replay draws the same frames: a
+// flock of egrets crossing the sky now and then, and fish leaping between the hulls
+export const LAKE_LIFE = {
+  flockEvery: 960,
+  flockSize: 3,
+  flockSpeed: 0.8,
+  flockY: [62, 96],
+  flapTicks: 7,
+  leapEvery: 150,
+  leapTicks: 6,
+  leapSpots: 3,
+};

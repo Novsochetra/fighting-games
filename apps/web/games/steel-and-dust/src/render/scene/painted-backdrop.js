@@ -77,6 +77,7 @@ export function loadPaintedBackdrop(loaders, spec) {
     zoneScenes: loadZoneScenes(loaders, spec),
     ambient: spec.ambient,
     nestTree: spec.nestTree,
+    fighterLight: spec.fighterLight ?? false,
   };
 }
 

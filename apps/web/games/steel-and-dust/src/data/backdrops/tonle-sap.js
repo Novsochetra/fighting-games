@@ -9,6 +9,8 @@ export const TONLE_SAP = {
   groundTop: 3,
   cliff: true,
   lake: true,
+  // the fighters are dark on dark decks at night: a faint glow behind each (fighter-light.js)
+  fighterLight: true,
   // the plate is slow enough that its 536 columns last the whole road and never wrap at a seam
   layers: [{ name: 'back', parallax: 0.03 }],
   scenes: TONLE_SAP_SCENES,

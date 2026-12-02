@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { VIEW_WIDTH } from '../../../src/config.js';
 import { GYRO } from '../../../src/data/lake-hazards.js';
+import { strikeGyro } from '../../../src/sim/hazards/gyro-down.js';
 import { launchGyro, updateGyro } from '../../../src/sim/hazards/gyro.js';
 import { createChaseGame } from '../../support/lake-game.js';
 
@@ -42,5 +43,50 @@ describe('the gyrocopter', () => {
     }
 
     expect(game.lakeRaid.gyro).toBe(null);
+  });
+
+  it('comes in low on every second pass, in reach of a jumping blow', () => {
+    const { game } = createChaseGame();
+    const heights = [];
+    for (let i = 0; i < 4; i++) {
+      launchGyro(game);
+      heights.push(game.lakeRaid.gyro.y);
+      game.lakeRaid.gyro = null;
+    }
+
+    expect(heights).toEqual([GYRO.y, GYRO.lowY, GYRO.y, GYRO.lowY]);
+  });
+
+  it('carries one bomb more from its third pass on', () => {
+    const { game } = createChaseGame();
+    const bombs = [];
+    for (let i = 0; i < 4; i++) {
+      launchGyro(game);
+      bombs.push(game.lakeRaid.gyro.bombs);
+      game.lakeRaid.gyro = null;
+    }
+
+    expect(bombs).toEqual([GYRO.bombs, GYRO.bombs, GYRO.laterBombs, GYRO.laterBombs]);
+  });
+
+  it('is knocked about by one blow, smoking after it, and comes down at the second', () => {
+    const { game } = createChaseGame();
+    launchGyro(game);
+    const gyro = game.lakeRaid.gyro;
+
+    strikeGyro(game, gyro);
+    expect(gyro.state).toBe('flying');
+    expect(gyro.hits).toBe(1);
+    strikeGyro(game, gyro);
+    expect(gyro.hits).toBe(1);
+    const particles = game.particles.length;
+    gyro.time = GYRO.smokeEvery - 1;
+    updateGyro(game);
+    expect(game.particles.length).toBeGreaterThan(particles);
+
+    gyro.cooldown = 0;
+    strikeGyro(game, gyro);
+    expect(gyro.state).toBe('downed');
+    expect(game.score).toBe(GYRO.downBonus);
   });
 });

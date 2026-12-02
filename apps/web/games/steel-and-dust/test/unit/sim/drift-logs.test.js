@@ -66,4 +66,28 @@ describe('a log drifting down on the convoy', () => {
     updateDriftLogs(game);
     expect(game.lakeRaid.logs).toEqual([]);
   });
+
+  it('is hopped by a raider on its feet who sees it coming', () => {
+    const { game, deck } = createChaseGame();
+    const raider = raiderOn(game, 'grunt', { x: deck.x + 80, y: deck.y });
+    Object.assign(raider, { state: 'idle', ai: { ...raider.ai, cooldown: 99 } });
+    logAt(game, raider.x + DRIFT_LOG.halfWidth + 10);
+
+    updateDriftLogs(game);
+    expect(raider.airborne).toBe(true);
+    expect(raider.vy).toBe(DRIFT_LOG.hopVy);
+  });
+
+  it('sweeps off a raider the hero has stunned, who cannot hop it', () => {
+    const { game, deck } = createChaseGame();
+    const raider = raiderOn(game, 'grunt', { x: deck.x + 80, y: deck.y });
+    raider.state = 'hurt';
+    logAt(game, raider.x + DRIFT_LOG.halfWidth + 10);
+
+    for (let i = 0; i < 30; i++) {
+      updateDriftLogs(game);
+    }
+
+    expect(raider.state).toBe('ko');
+  });
 });

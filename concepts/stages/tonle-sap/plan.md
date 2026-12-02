@@ -362,3 +362,18 @@ passes, a damaged state, four bombs later on), deck fire that matters, raider bo
 market that floats and bobs, water and rocking in Croc's Pool, the night gates, life (people,
 egrets, fish), and the Crocodile King himself. The art for these is round 5:
 `prompts-round5.md` and `scripts/batch18.json`.
+
+## Fable's bigger list, first part (2026-12-02)
+
+- the convoy sails faster (0.65 a tick against 0.5), for more of a chase
+- raiders on their feet hop a drifting log they see coming; only one the hero has stunned is
+  swept overboard
+- the gyrocopter comes in low on every second pass, in reach of a jumping blow: one blow sets it
+  smoking, the second brings it down; from its third pass it carries four bombs
+- a bomb's fire on a deck burns: a raider in it catches alight, the hero is singed and pushed out
+- the raiders' engine boats sink: three blows on the hull, or a bomb, and the boat burns (the
+  unused `speedboat-wreck` painting, cut by `tools/tonle_sap_sprites.py`), throws whoever is aboard
+  into the lake and settles under the swell
+- a faint lamp glow behind every fighter on the Tonle Sap keeps them readable on the dark decks
+- life on the open lake from the round 4 sheets: a flock of egrets crosses the sky now and then
+  and fish leap between the hulls, timed from the tick count
