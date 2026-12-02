@@ -28,7 +28,14 @@ FOREST_SEAMS = [(207, 28, 213, 72), (207, 72, 215, 96)]
 # the raft's lanterns were painted with cold glass; they burn warm like every lamp on the lake
 LANTERN = [(255, 214, 120), (246, 168, 72), (214, 118, 46)]
 MARKET_HUT = {'room': 6, 'middle': 24, 'right': 44, 'post': 9}
-ROTOR_ROWS = 22
+# round 6's gyrocopter sheet: the whole machine in the first cell, scorched in the third, each
+# GYRO_CELL wide from GYRO_TOP; its rotor is one tilted blade, its hub over the mast's top, and below
+# the hub down to GYRO_BLADE_BOTTOM only what lies left of the mast is blade
+GYRO_CELL, GYRO_TOP, GYRO_BLADE_BOTTOM = 75, 16, 21
+GYRO_CELLS = {
+    'gyro.png': {'left': 0, 'hub': (36, 13), 'mast': 29, 'mend': True},
+    'gyro-hit.png': {'left': 152, 'hub': (33, 13), 'mast': 27, 'mend': False},
+}
 # fixes after the fold, found by the Fable review: the market pier's paper lanterns had grey cores,
 # a pale dash of the fig's bark floated by the forest pier's skulls, and the planks' tops read as
 # frost beside the road's grey boards
@@ -247,19 +254,54 @@ def with_whole_hut(image, room, middle, right, post):
     return out
 
 
-def steady_body(sheet, width, rotor_rows):
-    # Krea drew the three rotor frames as three slightly different machines, so swapping them
-    # made the body boil: every frame keeps the first one's body under its own rotor. The
-    # painting faces left, and the game's sprites face right
-    first = sheet.crop((0, rotor_rows, width, sheet.height))
-    out = Image.new('RGBA', sheet.size)
-    for i in range(sheet.width // width):
-        frame = Image.new('RGBA', (width, sheet.height))
-        frame.alpha_composite(sheet.crop((i * width, 0, (i + 1) * width, rotor_rows)))
-        frame.alpha_composite(first, (0, rotor_rows))
-        out.alpha_composite(frame.transpose(Image.Transpose.FLIP_LEFT_RIGHT), (i * width, 0))
+def is_blade(spec, x, y):
+    return y < spec['hub'][1] or (y <= GYRO_BLADE_BOTTOM and x < spec['mast'])
 
-    return out
+
+def whole_blade(cell, spec):
+    # the painting's edge cut the first cell's blade off at one tip: there the blade is its whole
+    # half turned round the hub
+    hub_x, hub_y = spec['hub']
+    blade = Image.new('RGBA', cell.size)
+    for x in range(cell.width):
+        for y in range(cell.height):
+            pixel = cell.getpixel((x, y))
+            if not (pixel[3] and is_blade(spec, x, y)) or (spec['mend'] and x < hub_x):
+                continue
+
+            blade.putpixel((x, y), pixel)
+            turned = (2 * hub_x - x, 2 * hub_y - y)
+            if spec['mend'] and turned[0] >= 0 and 0 <= turned[1] < cell.height:
+                blade.putpixel(turned, pixel)
+
+    return blade
+
+
+def rotor_spun(cell, spec, squash):
+    # a rotor seen side-on spins by growing short and long: the blade is squashed toward its hub,
+    # the body left as it is
+    body = Image.new('RGBA', cell.size)
+    for x in range(cell.width):
+        for y in range(cell.height):
+            pixel = cell.getpixel((x, y))
+            if pixel[3] and not is_blade(spec, x, y):
+                body.putpixel((x, y), pixel)
+
+    hub_x = spec['hub'][0]
+    blade = whole_blade(cell, spec)
+    small = blade.resize((max(1, round(cell.width * squash)), cell.height), Image.Resampling.NEAREST)
+    body.alpha_composite(small, (round(hub_x - hub_x * squash), 0))
+
+    return body
+
+
+def gyro_frames(sheet, spec):
+    # the painting faces left, and the game's sprites face right
+    left = spec['left']
+    cell = sheet.crop((left, GYRO_TOP, left + GYRO_CELL, GYRO_TOP + 70))
+    frames = [rotor_spun(cell, spec, squash) for squash in (1, 0.55, 0.2)]
+
+    return [outlined(frame.transpose(Image.Transpose.FLIP_LEFT_RIGHT)) for frame in frames]
 
 
 def lit_bomb(image):
@@ -369,9 +411,9 @@ def build_obstacles(sheet):
 
 
 def build_raid(sheet):
-    gyro = sheet('pod-gyro.png')
-    frames = [outlined(trimmed(piece(gyro, (x, 10, x + 44, 48), 1.6))) for x in (2, 48, 93)]
-    save(steady_body(strip(frames, 72, 62, 'middle'), 72, ROTOR_ROWS), 'gyro.png', 24, 6, 0.5)
+    gyros = sheet('r6/r6-gyro-hurt.png')
+    for name, spec in GYRO_CELLS.items():
+        save(strip(gyro_frames(gyros, spec), GYRO_CELL + 2, 72), name, 24, 6, 0.5)
 
     bomb = outlined(trimmed(piece(sheet('fx-storm.png'), (154, 66, 190, 106), 0.42)))
     save(lit_bomb(bomb), 'bomb.png', 8, 2, 0)
@@ -438,12 +480,11 @@ def build_round5_effects(sheet):
 
 
 def build_wreck(sheet):
-    # the raiders' engine boat burning and holed, in a frame the size of `speedboat.png` with its
-    # hull on the same bottom row, so the game swaps one for the other where the boat lies
-    wreck = trimmed(solid(sheet('speedboat-wreck.png')))
-    frame = Image.new('RGBA', (140, 56))
-    frame.alpha_composite(wreck, ((140 - wreck.width) // 2, 56 - wreck.height))
-    save(frame, OUT.parent / 'boats' / 'speedboat-wreck.png', 28, 6, 0.5)
+    # round 6's painting of the raiders' own engine boat burning and holed, as long as
+    # `speedboat.png` from propeller to bow and with its hull on the same bottom row, so the game
+    # swaps one for the other where the boat lies; its smoke stands taller than the sailing boat
+    wreck = trimmed(solid(sheet('r6/r6-speedboat-wreck.png')))
+    save(scaled(wreck, 140 / wreck.width), OUT.parent / 'boats' / 'speedboat-wreck.png', 28, 6, 0.5)
 
 
 def build_water(sheet):

@@ -1,6 +1,7 @@
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { VIEW_HEIGHT } from '../../../src/config.js';
+import { BOAT_KINDS } from '../../../src/data/boats.js';
 import { TONLE_SAP } from '../../../src/data/backdrops/tonle-sap.js';
 import { LAKE_SPRITES } from '../../../src/data/lake-sprites.js';
 import { readPngAlpha } from '../../support/png-alpha.js';
@@ -120,6 +121,35 @@ describe('the Tonle Sap art, as the Fable review found it', () => {
         expect(pier.alpha(px, py), `${px},${py}`).toBe(0);
       }
     }
+  });
+
+  it('lays the boardwalk with upright planks and evenly spaced pilings, even across its seam', () => {
+    const ground = strip('ground');
+    const repeatsEvery = (period, [top, bottom]) => {
+      for (let y = top; y < bottom; y++) {
+        for (let x = 0; x < ground.width; x++) {
+          const next = (x + period) % ground.width;
+          if (ground.colorKey(x, y) !== ground.colorKey(next, y)) {
+            return false;
+          }
+        }
+      }
+
+      return true;
+    };
+
+    expect(repeatsEvery(11, [0, 18])).toBe(true);
+    expect(repeatsEvery(33, [18, ground.height])).toBe(true);
+  });
+
+  it("sinks the raiders' own engine boat, as long as it sails and with its hull on the same row", () => {
+    const boat = (kind) => readPngAlpha(join(GAME, 'assets/sprites/boats', BOAT_KINDS[kind].file));
+    const [sailing, wreck] = [boat('speedboat'), boat('speedboatWreck')];
+
+    expect(wreck.width).toBe(sailing.width);
+    expect(wreck.height - BOAT_KINDS.speedboatWreck.topY).toBe(
+      sailing.height - BOAT_KINDS.speedboat.topY,
+    );
   });
 
   it("lights the market pier's paper lanterns along their pole, never its brass bell", () => {

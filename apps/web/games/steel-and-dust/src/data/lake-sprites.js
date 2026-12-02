@@ -63,7 +63,15 @@ export const LAKE_SPRITES = {
     anchorX: 33,
     anchorY: 8,
   },
-  gyro: { file: 'gyro.png', frameWidth: 72, frameHeight: 62, frames: 3, anchorX: 36, anchorY: 31 },
+  gyro: { file: 'gyro.png', frameWidth: 77, frameHeight: 72, frames: 3, anchorX: 38, anchorY: 34 },
+  gyroHit: {
+    file: 'gyro-hit.png',
+    frameWidth: 77,
+    frameHeight: 72,
+    frames: 3,
+    anchorX: 38,
+    anchorY: 34,
+  },
   bomb: { file: 'bomb.png', frameWidth: 15, frameHeight: 17, anchorX: 7, anchorY: 9 },
   blast: {
     file: 'blast.png',

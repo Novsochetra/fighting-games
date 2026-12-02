@@ -16,6 +16,25 @@ const LAKE_ART = join(import.meta.dirname, '../../../assets/sprites/lake');
 // the HUD's boxes run down to row 36 of the view
 const HUD_BOTTOM = 36;
 
+// the rotor's blade, spun by squashing it toward its hub, reaches down to row 28; under it every
+// frame must show the first one's body, or swapping them makes the body boil
+function bodyChanges(name) {
+  const art = readPngAlpha(join(LAKE_ART, LAKE_SPRITES[name].file));
+  const { frameWidth, frameHeight } = LAKE_SPRITES[name];
+  const shown = (x, y) => art.colorKey(x, y) * (art.alpha(x, y) > 0);
+  const changes = [];
+  for (let frame = 1; frame < 3; frame++) {
+    for (let y = 29; y < frameHeight; y++) {
+      const row = Array.from({ length: frameWidth }, (_, x) => x);
+      row
+        .filter((x) => shown(frame * frameWidth + x, y) !== shown(x, y))
+        .forEach((x) => changes.push(`frame ${frame} at ${x},${y}`));
+    }
+  }
+
+  return changes;
+}
+
 describe('the lake raid, as first built', () => {
   it('splashes a bomb into the lake at the surface, not down at its bed out of sight', () => {
     const { game, deck } = createChaseGame();
@@ -86,19 +105,9 @@ describe('the lake raid, as first built', () => {
   });
 
   // the three rotor frames were three slightly different machines, and the body boiled
-  it('keeps one gyrocopter body under all three rotor frames', () => {
-    const art = readPngAlpha(join(LAKE_ART, LAKE_SPRITES.gyro.file));
-    const { frameWidth, frameHeight } = LAKE_SPRITES.gyro;
-    for (let frame = 1; frame < 3; frame++) {
-      for (let y = 22; y < frameHeight; y++) {
-        for (let x = 0; x < frameWidth; x++) {
-          const first = art.colorKey(x, y) * (art.alpha(x, y) > 0);
-          const other =
-            art.colorKey(frame * frameWidth + x, y) * (art.alpha(frame * frameWidth + x, y) > 0);
-          expect(other, `frame ${frame} at ${x},${y}`).toBe(first);
-        }
-      }
-    }
+  it('keeps one gyrocopter body under all three rotor frames, whole and scorched', () => {
+    expect(bodyChanges('gyro')).toEqual([]);
+    expect(bodyChanges('gyroHit')).toEqual([]);
   });
 
   // the first aim led the gyrocopter by a pixel a tick, slower than it flies, and the bomb only

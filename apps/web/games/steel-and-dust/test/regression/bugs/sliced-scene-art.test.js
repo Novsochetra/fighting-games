@@ -74,14 +74,25 @@ describe('the Tonle Sap scenes, mended where their paintings were sliced', () =>
     }
   });
 
-  it('end the fig canopy over the pool unevenly, never on one straight row', () => {
+  // the painting cut the fig's canopy flat along one row, a thin band over a huge trunk; its crown
+  // is now round 6's whole dome, standing high over the trunk at column 224
+  it('crown the fig over the pool high and round, never a band cut on one straight row', () => {
     const near = strip('pool-near');
-    let top = 0;
+    const tops = [];
     for (let x = 130; x < 308; x++) {
-      top += near.alpha(x, 42) > 0 ? 1 : 0;
+      let y = 0;
+      while (y < near.height && near.alpha(x, y) === 0) {
+        y++;
+      }
+
+      tops.push(y);
     }
 
-    expect(top).toBeLessThan(178 * 0.6);
+    const flattest = Math.max(...tops.map((top) => tops.filter((other) => other === top).length));
+    expect(Math.min(...tops)).toBeGreaterThan(0);
+    expect(tops[224 - 130]).toBeLessThan(20);
+    expect(Math.max(...tops) - Math.min(...tops)).toBeGreaterThan(20);
+    expect(flattest).toBeLessThan(178 * 0.3);
   });
 
   it("complete the market pier's hut, never sliced by the painting's edge", () => {

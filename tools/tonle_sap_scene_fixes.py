@@ -17,10 +17,13 @@ mirrored round its pole or middle, or takes out what cannot be completed:
   the strip meet the roots run on into each other instead of ending on two different cuts; the
   strip is then rolled so that meeting falls in open water, not in the boss arena
 - village-near: the second watchtower, which stood beside the first on one screen, is taken out
-- pool-near: the fig's canopy, cut flat along its top, gets a ragged edge
+- pool-near: the fig's canopy, cut flat along its top, gets a ragged edge, and round 6's whole
+  crown over it
 - lake-posts: the mooring post that hid the fight on the decks is taken out; the reeds stay
 - market-near: the gateway's lit floor, read as a plank across the gap below it, is darkened, and
   the last fish-rack boat, which slid behind the market pier's hut, is taken out
+- ground: the boardwalk is laid again from its one upright plank and one piling, so it repeats
+  with no fan of planks and no pair of pilings at its seam
 - the specks the cut left in market-near, pool-near and lake-near are cleared, with the pool's
   right skull pole, which rose out of the closing gate's roof, and a lantern alone in the village's sky
 """
@@ -30,7 +33,7 @@ from pathlib import Path
 from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from tonle_sap_sprites import connected_parts, scaled, solid  # noqa: E402
+from tonle_sap_sprites import connected_parts, scaled, solid, trimmed  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 BACKDROPS = ROOT / 'apps/web/games/steel-and-dust/assets/backdrops/tonle-sap'
@@ -206,6 +209,14 @@ GATEWAY_FLOOR = (352, 179, 463, 185)
 # the market's last fish-rack boat slid behind the market pier's hut, its umbrella standing on the
 # hut's roof: it is taken out, clear of the shop beside it, whose mirrored hull ends at 566
 LAST_STALL = [(571, 0, 653, 160), (567, 160, 653, 216)]
+# the fig's crown over the pool was a thin band of leaves: round 6 painted it whole, set over the
+# band at this width, its middle and its top row, its trunk stub and red twigs left out
+CROWN = {'painting': ROOT / 'concepts/stages/tonle-sap/game-size/r6/r6-fig-crown.png', 'width': 196, 'middle': 224, 'top': 2}
+# the boardwalk tile was one painting's whole width, so its planks fanned from a vanishing point
+# that came round every 137 px and its pilings paired up at the seam: it is laid again from the
+# upright plank round column 68 above the shadow row, and from one piling's slice under it, each
+# repeated, so the planks stand straight and the pilings stand evenly across every seam
+BOARDWALK = {'deck': (63, 74), 'piling': (30, 63), 'split': 18, 'planks': 12}
 # the village front's lantern hung 11 rows under the screen's bottom: it and its arm are lifted,
 # still hooked to the post; the arm's root is lifted alone, above the rope bound round the post
 VILLAGE_LANTERN = ([(52, 115, 54, 133), (54, 115, 87, 193)], 11)
@@ -266,6 +277,41 @@ def raised(image, boxes, rows):
     return out
 
 
+def crowned(strip):
+    painted = Image.open(CROWN['painting']).convert('RGBA')
+    leaves = painted.copy()
+    for x in range(painted.width):
+        for y in range(painted.height):
+            red, _, blue, alpha = painted.getpixel((x, y))
+            if alpha and red > blue + 30 and red > 90:
+                leaves.putpixel((x, y), (0, 0, 0, 0))
+
+    leaves = trimmed(leaves)
+    leaves = in_palette(scaled(leaves, CROWN['width'] / leaves.width), palette_of(strip))
+
+    out = strip.copy()
+    out.alpha_composite(leaves, (CROWN['middle'] - leaves.width // 2, CROWN['top']))
+
+    return out
+
+
+def level_boardwalk(strip):
+    deck_left, deck_right = BOARDWALK['deck']
+
+    split = BOARDWALK['split']
+    width = (deck_right - deck_left) * BOARDWALK['planks']
+    out = Image.new('RGBA', (width, strip.height))
+
+    for x in range(0, width, deck_right - deck_left):
+        out.alpha_composite(strip.crop((deck_left, 0, deck_right, split)), (x, 0))
+
+    pile_left, pile_right = BOARDWALK['piling']
+    for x in range(0, width, pile_right - pile_left):
+        out.alpha_composite(strip.crop((pile_left, split, pile_right, strip.height)), (x, split))
+
+    return out
+
+
 def mend(backdrops, concepts, out):
     def strip(name):
         return Image.open(backdrops / f'{name}.png').convert('RGBA')
@@ -287,9 +333,10 @@ def mend(backdrops, concepts, out):
     hemmed(strip('market-front'), 40, 276).save(out / 'market-front.png')
 
     pool = without_parts_at(strip('pool-near'), SPECKS['pool-near'])
-    ragged_top(pool, *CANOPY).save(out / 'pool-near.png')
+    crowned(ragged_top(pool, *CANOPY)).save(out / 'pool-near.png')
     without_parts_at(strip('lake-near'), SPECKS['lake-near']).save(out / 'lake-near.png')
     without_part(strip('lake-posts'), 18).save(out / 'lake-posts.png')
+    level_boardwalk(strip('ground')).save(out / 'ground.png')
 
 
 if __name__ == '__main__':

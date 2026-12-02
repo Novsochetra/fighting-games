@@ -35,7 +35,7 @@ function drawGyro(context, sheets, gyro) {
   const bob = gyro.state === 'flying' ? Math.round(Math.sin(gyro.time * 0.08) * 2) : 0;
 
   drawLakeFrame(context, sheets, {
-    name: 'gyro',
+    name: gyro.hits > 0 || gyro.state !== 'flying' ? 'gyroHit' : 'gyro',
     frame,
     x: gyro.x,
     y: gyro.y + bob,

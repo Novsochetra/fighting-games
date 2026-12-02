@@ -19,7 +19,8 @@ palette of its own. Run it again after changing a cut-out.
 | `fence.png`       | 3 × 40×42   | the stake fence: whole, half broken, stumps                           | `fence-break.png`                                       |
 | `breakables.png`  | 8 × 48×30   | jar, mango crate, fish basket, barrel, each whole then broken         | `pod-shards.png` (jar, crate), `breakables.png` (basket, barrel; their shards settled into a pile) |
 | `planks.png`      | 3 × 66×87   | the boardwalk planks that give way: whole, cracked, snapped           | `planks-break.png`                                      |
-| `gyro.png`        | 3 × 72×62   | the raiders' gyrocopter, three rotor frames, facing right, outlined   | `pod-gyro.png` at 1.6                                   |
+| `gyro.png`        | 3 × 77×72   | the raiders' gyrocopter, facing right, outlined: its rotor, one tilted blade, squashed toward its hub frame by frame so it spins; the painting cut one tip off, so the blade is its whole half turned round the hub | `r6/r6-gyro-hurt.png`, the first cell |
+| `gyro-hit.png` | 3 × 77×72 | the same machine scorched, shown once a blow has landed on it or it is going down | `r6/r6-gyro-hurt.png`, the third cell |
 | `bomb.png`        | 1 × 15×17   | its bomb, a rim light and a lit fuse added                            | `fx-storm.png`, the bomb                                |
 | `blast.png`       | 6 × 56×52   | the bomb's blast: flash, fireball, burst, smoke, then two frames of smoke drifting off (the ember is left out: it read as a bomb) | `fx-blast.png`, `r5/r5-blast-smoke.png` |
 | `fire.png`        | 4 × 30×32   | fire left burning on a deck                                           | `fx-fire.png`                                           |
