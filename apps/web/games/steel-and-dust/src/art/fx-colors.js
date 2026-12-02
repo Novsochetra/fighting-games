@@ -25,6 +25,10 @@ export const FX_COLORS = {
   rock: '#a4562a',
   rockDark: '#5a2a14',
   rockLight: '#d88a4c',
+  // the Boulder Thrower's grey stone
+  greyStone: '#7e8286',
+  greyStoneDark: '#3a3c42',
+  greyStoneLight: '#c2c6ca',
   crack: '#2a140a',
   boltShaft: '#8a5a2c',
   boltFletch: '#e0533d',

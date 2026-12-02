@@ -3,8 +3,9 @@ import { drawnSurface, drawTerrainGround } from './terrain-ground.js';
 import { clipInside, clipOutside, zoneGroundStretches } from './zone-grounds.js';
 
 // the road follows the terrain's hills and steps, laid from the backdrop's painted cross-section,
-// and a zone with a ground of its own laid from its own over its stretch; a zone's ground is
-// paving or rock, so no grass sways on it
+// and a zone with a ground of its own laid from its own over its stretch, its steps faced with its
+// own rock and its whole strip shown under them; a zone's ground is paving or rock, so no grass
+// sways on it
 export function drawGround(painter, { cameraX, colors, tick, terrain, backdrop, mission }) {
   const surfaceAt = (x) => groundAt(terrain, x);
   const { ground: texture, cliff, deep, zoneGrounds } = backdrop ?? {};
@@ -29,6 +30,8 @@ export function drawGround(painter, { cameraX, colors, tick, terrain, backdrop, 
       ...road,
       colors: { ...colors, grass: null },
       texture: stretch.texture,
+      cliff: stretch.texture.cliff,
+      deep: null,
     });
     context.restore();
   }

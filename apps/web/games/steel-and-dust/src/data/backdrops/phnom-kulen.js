@@ -12,8 +12,8 @@ export const PHNOM_KULEN = {
   moat: 'gully',
   // the carved river's wet sandstone, the summit's paving over its brick and the pool's rock shelf
   zoneGrounds: {
-    river: { name: 'ground-river', top: 0 },
-    summit: { name: 'ground-summit', top: 0 },
+    river: { name: 'ground-river', top: 0, cliff: 'cliff-river' },
+    summit: { name: 'ground-summit', top: 0, cliff: 'cliff-summit' },
     pool: { name: 'ground-pool', top: 0 },
   },
   layers: [{ name: 'back', parallax: 0.03 }],

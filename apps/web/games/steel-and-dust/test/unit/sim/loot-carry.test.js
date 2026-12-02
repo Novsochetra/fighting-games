@@ -52,7 +52,7 @@ describe('the Thief Monkey and the loot it steals', () => {
     const coin = piece({ landed: true, carrier: thief });
     thief.ai.loot = coin;
     carryPiece(coin);
-    expect({ x: coin.x, y: coin.y }).toEqual({ x: thief.x, y: thief.y - 11 });
+    expect({ x: coin.x, y: coin.y }).toEqual({ x: thief.x, y: thief.y - 5 });
     thief.state = 'hurt';
     carryPiece(coin);
     expect(coin.carrier).toBeNull();

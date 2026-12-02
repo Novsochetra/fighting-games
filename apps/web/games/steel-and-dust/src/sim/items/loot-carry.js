@@ -7,7 +7,7 @@ import { addFloatText } from '../fx/effects.js';
 // screen's edge; a blow that lands on it makes it drop the piece, which bounces off as if spilled
 const LOOKS = 200;
 const SNATCH = 8;
-const HELD_UP = 11;
+const HELD_UP = 5;
 const DROP_LIFT = -2.4;
 const DROP_SPEED = 0.8;
 const ESCAPE = 9;

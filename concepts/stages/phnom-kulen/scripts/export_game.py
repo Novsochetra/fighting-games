@@ -90,13 +90,22 @@ def write_sprites():
 
 
 def write_extras():
+    painting_layers = ROOT / 'tools/painting_layers.py'
     for scene, (tile, top) in kulen_extras.zone_grounds(painting).items():
         save(tile, BACKDROP / f'ground-{scene}.png', allow=('left', 'right', 'bottom', 'top'))
         note(f'ground-{scene}.png {tile.size} top {top}')
+        if scene in kulen_extras.ZONE_FACES:
+            face = [BACKDROP / f'ground-{scene}.png', BACKDROP / f'cliff-{scene}.png', str(top), '40']
+            subprocess.run([sys.executable, painting_layers, 'face', *face], check=True)
+            note(f'cliff-{scene}.png {Image.open(BACKDROP / f"cliff-{scene}.png").size}')
 
     sprite, feet = kulen_extras.dam(painting)
     save(sprite, SPRITES / 'props/kulen-dam.png', allow=('left', 'right', 'bottom', 'top'))
     note(f'props/kulen-dam.png {sprite.size} {feet}')
+
+    for name in ('boulder', 'shards'):
+        brown = Image.open(GAME / f'assets/sprites/fx/{name}.png')
+        save(kulen_extras.stone(brown), GAME / f'assets/sprites/fx/stone{name.capitalize()}.png', ('left', 'right', 'top', 'bottom'))
 
     frames, place = kulen_extras.falls_frames(painting)
     save(frames, BACKDROP / 'climb-falls.png', allow=('left', 'right', 'bottom', 'top'))

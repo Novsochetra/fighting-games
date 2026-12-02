@@ -7,6 +7,7 @@ import { floorBelow } from '../stage/terrain.js';
 import { addBurst } from '../summons/bursts.js';
 import { hitArea } from './shot-hits.js';
 import { heroNear } from '../coop/heroes.js';
+import { sheetOf } from '../../data/fx-sprites.js';
 
 const GRAVITY = 0.18;
 const LOB_LIFT = -4.2;
@@ -53,6 +54,7 @@ export function lobBoulder(game, fighter, lob = COLOSSUS_LOB) {
     shards: true,
     size,
     damage: lob.damage,
+    look: lob.look ?? null,
   });
   game.io.sfx('swingAxeBig', false, { x: fighter.x, dir: direction });
 }
@@ -71,6 +73,7 @@ function scatterShards(game, rock) {
       direction,
       speed: SHARD_SPEED,
       side: rock.side,
+      look: rock.look,
       time: 0,
       damage: 6,
       hitTargets: new Set(),
@@ -80,7 +83,7 @@ function scatterShards(game, rock) {
 
 function shatter(game, rock) {
   rock.dead = true;
-  addBurst(game, { sprite: 'shards', x: rock.x, y: rock.floor, scale: rock.size });
+  addBurst(game, { sprite: sheetOf(rock, 'shards'), x: rock.x, y: rock.floor, scale: rock.size });
   addDust(game, { x: rock.x, y: rock.floor, count: 8 });
   shake(game, 3, 10);
   game.io.sfx('break', false, { x: rock.x });

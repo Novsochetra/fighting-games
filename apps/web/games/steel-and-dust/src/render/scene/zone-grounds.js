@@ -1,5 +1,5 @@
 import { VIEW_HEIGHT, VIEW_WIDTH } from '../../config.js';
-import { loadBackdropImage } from './backdrop-image.js';
+import { loadBackdropImage, loadCliff } from './backdrop-image.js';
 import { sceneSpan } from './zone-scenes.js';
 
 // how far a zone's ground reaches past the edge of its stretch, and the rows between the edge's
@@ -8,12 +8,15 @@ const RAGGED = 11;
 const RAGGED_STEP = 3;
 
 // a zone can pave its stretch of road with a strip of its own (`zoneGrounds`, by scene name), its
-// surface row `top` as the road's own strip has
+// surface row `top` as the road's own strip has, and give its steps a face cut from that strip
 export function loadZoneGrounds(loaders, folder, grounds = {}) {
   return Object.fromEntries(
-    Object.entries(grounds).map(([scene, { name, top }]) => [
+    Object.entries(grounds).map(([scene, { name, top, cliff }]) => [
       scene,
-      Object.assign(loadBackdropImage(loaders, `${folder}/${name}.png`), { top }),
+      Object.assign(loadBackdropImage(loaders, `${folder}/${name}.png`), {
+        top,
+        cliff: cliff ? loadCliff(loaders, folder, cliff) : null,
+      }),
     ]),
   );
 }

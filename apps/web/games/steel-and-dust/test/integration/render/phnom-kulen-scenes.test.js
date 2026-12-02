@@ -107,4 +107,10 @@ describe('Phnom Kulen, zone by zone', () => {
     expect(drawn(renderAt(river.left + 627), 'kulen-dam.png')).toBe(true);
     expect(drawn(renderAt(zoneMiddle(climb)), 'climb-falls.png')).toBe(true);
   });
+
+  it("faces the river's carved steps with its own wet sandstone, not the trail's earth", () => {
+    const river = mission.zones.find((zone) => zone.scene === 'river');
+
+    expect(drawn(renderAt(river.left + 360), 'cliff-river.png')).toBe(true);
+  });
 });

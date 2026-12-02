@@ -19,6 +19,9 @@ export const FX_SPRITES = {
   crescent: { frameWidth: 96, frameHeight: 64, frames: 6, ticks: 3, anchorX: 88, anchorY: 62 },
   boulder: { frameWidth: 56, frameHeight: 56, frames: 4, ticks: 4, anchorX: 28, anchorY: 28 },
   shards: { frameWidth: 64, frameHeight: 64, frames: 6, ticks: 4, anchorX: 32, anchorY: 63 },
+  // the Colossus's boulder and its burst, turned to the Boulder Thrower's grey stone
+  stoneBoulder: { frameWidth: 56, frameHeight: 56, frames: 4, ticks: 4, anchorX: 28, anchorY: 28 },
+  stoneShards: { frameWidth: 64, frameHeight: 64, frames: 6, ticks: 4, anchorX: 32, anchorY: 63 },
   spike: { frameWidth: 64, frameHeight: 96, frames: 8, ticks: 4, anchorX: 32, anchorY: 95 },
   bamboo: { frameWidth: 160, frameHeight: 168, frames: 4, ticks: 6, anchorX: 40, anchorY: 166 },
   stars: { frameWidth: 56, frameHeight: 32, frames: 4, ticks: 4, anchorX: 28, anchorY: 16 },
@@ -101,4 +104,9 @@ export function fxLength(name) {
   const sprite = FX_SPRITES[name];
 
   return sprite.frames * sprite.ticks;
+}
+
+// a rock of another look (the Boulder Thrower's grey stone) has sheets of its own, named for it
+export function sheetOf(rock, name) {
+  return rock.look ? `${rock.look}${name[0].toUpperCase()}${name.slice(1)}` : name;
 }

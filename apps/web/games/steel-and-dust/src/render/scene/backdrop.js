@@ -25,7 +25,7 @@ export function backdropPieces(backdrop) {
     lake?.water,
     lake?.front,
     gully,
-    ...Object.values(zoneGrounds ?? {}),
+    ...Object.values(zoneGrounds ?? {}).flatMap((strip) => [strip, strip.cliff]),
     ...zoneScenePieces(zoneScenes),
   ].filter(Boolean);
 }

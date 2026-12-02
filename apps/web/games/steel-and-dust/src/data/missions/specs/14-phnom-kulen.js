@@ -10,6 +10,8 @@ export const PHNOM_KULEN = {
   name: 'Phnom Kulen',
   theme: 'phnomKulen',
   boss: 'khla',
+  // the Vine Raider drops on a rope from the trees, so he fights only where boughs hang over the
+  // road: the trail and the tiger's pool
   reinforcements: ['knife', 'vineman', 'roller'],
   crates: ['sword', 'ration', 'spear', 'ration', 'axe', 'ration'],
   props: [],
@@ -39,7 +41,7 @@ export const PHNOM_KULEN = {
       fences: [420],
       breakables: [
         [226, 'crate'],
-        [520, 'jar'],
+        [610, 'jar'],
         [660, 'basket'],
       ],
       platforms: [
@@ -80,7 +82,7 @@ export const PHNOM_KULEN = {
       waves: [
         ['sling', 'knife', 'monk'],
         ['roller', 'scrapper', 'macaque'],
-        ['assassin', 'vineman', 'knife', 'jackal'],
+        ['assassin', 'scrapper', 'knife', 'jackal'],
         ['shield', 'scrapper', 'roller', 'macaque'],
       ],
     },
@@ -90,7 +92,7 @@ export const PHNOM_KULEN = {
       screens: 3,
       ground: FALLS_CLIMB,
       breakables: [
-        [130, 'jar'],
+        [170, 'jar'],
         [500, 'crate'],
       ],
       platforms: [
@@ -100,7 +102,7 @@ export const PHNOM_KULEN = {
         { at: 420, width: 80, rise: 30, kind: 'bamboo' },
       ],
       waves: [
-        ['vineman', 'knife', 'vineman'],
+        ['knife', 'scrapper', 'sling'],
         ['scrapper', 'roller', 'knife'],
         ['shield', 'sling', 'macaque', 'jackal'],
       ],
@@ -133,8 +135,8 @@ export const PHNOM_KULEN = {
       ],
       waves: [
         ['monk', 'sling', 'assassin', 'tombguard'],
-        ['shield', 'roller', 'vineman', 'macaque'],
-        ['juggernaut', 'sentry', 'assassin', 'vineman'],
+        ['shield', 'roller', 'knife', 'macaque'],
+        ['juggernaut', 'sentry', 'assassin', 'scrapper'],
       ],
     },
     { boss: 'khla', label: "Tiger's Pool", scene: 'pool' },

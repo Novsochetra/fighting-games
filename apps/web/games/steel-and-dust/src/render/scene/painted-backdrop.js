@@ -1,4 +1,5 @@
 import { VIEW_WIDTH } from '../../config.js';
+import { loadCliff } from './backdrop-image.js';
 import { loadZoneGrounds } from './zone-grounds.js';
 import { loadZoneScenes } from './zone-scenes.js';
 
@@ -22,22 +23,6 @@ function loadLayer({ createImage, baseUrl }, folder, { name, parallax, once = fa
   layer.image.src = `${baseUrl}${DIRECTORY}${folder}/${name}.png`;
 
   return layer;
-}
-
-// the face of a step whose high ground is on the left; its mirror image is made once, on load,
-// for the faces that look the other way
-function loadCliff({ createImage, createCanvas, baseUrl }, folder, name = 'cliff') {
-  const cliff = { image: createImage(), mirrored: null, ready: false, settled: false };
-  watchLoad(cliff, () => {
-    const { width, height } = cliff.image;
-    cliff.mirrored = createCanvas(width, height);
-    const context = cliff.mirrored.getContext('2d');
-    context.setTransform(-1, 0, 0, 1, width, 0);
-    context.drawImage(cliff.image, 0, 0);
-  });
-  cliff.image.src = `${baseUrl}${DIRECTORY}${folder}/${name}.png`;
-
-  return cliff;
 }
 
 // the road's body under its paving, laid level along the world's rows from the cross-section's row

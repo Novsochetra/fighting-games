@@ -19,7 +19,9 @@ python3 concepts/stages/phnom-kulen/scripts/export_game.py apps/web/games/steel-
 | `ground-river.png` | 129×72 | the River of Lingas' wet carved sandstone (`k3-ground-river`), its own ground |
 | `ground-summit.png` | 216×72 | the Summit Ruins' paving over brick (`k2-ground-ruins`), its own ground |
 | `ground-pool.png` | 159×72 | the Tiger's Pool's rock shelf with small pools (`k2-ground-pool`), its own ground |
-| `climb-falls.png` | 264×160 | six frames of the great falls pouring, laid over `climb-near.png` at 282, 53 |
+| `climb-falls.png` | 528×160 | twelve frames of the great falls pouring 5 rows a frame, laid over `climb-near.png` at 282, 53 |
+| `cliff-river.png` | 12×64 | the river's step face, cut from `ground-river.png` (`tools/painting_layers.py face`) |
+| `cliff-summit.png` | 12×64 | the summit's step face, cut from `ground-summit.png` |
 | `trail-near.png` | 1053×216 | three and a third spans of jungle trees, spirit houses, boulders, bamboo; `offsetY` -8 |
 | `trail-front.png`     | 640×216 | leaves, fern, boulder and post; `offsetY` 12                           |
 | `river-near.png` | 636×216 | the reclining god and the lotus stones, the raiders' logging works before the far trees, a boulder heap at the end |

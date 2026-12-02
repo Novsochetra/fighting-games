@@ -4,7 +4,7 @@ import { KHLA_CUES } from './khla.js';
 
 // the Boulder Thrower's rock leaves his hands at the top of the throw (roller.png attack 8), in his
 // own units (body-point.js), a little more than half a boulder of the Rust Colossus
-export const ROCK = { release: { ahead: 19, up: 23 }, size: 0.55, damage: 8 };
+export const ROCK = { release: { ahead: 19, up: 23 }, size: 0.55, damage: 8, look: 'stone' };
 
 const atStrike = (field) => (move, time) => Boolean(move[field]) && time === move.startup;
 

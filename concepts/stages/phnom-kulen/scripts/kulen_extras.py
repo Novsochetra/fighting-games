@@ -10,18 +10,25 @@ from scipy import ndimage
 from kulen_backdrops import GROUND_ROWS, GROUND_SCALE, falls_cliff
 from kulen_cut import best_period, cut, fold, hazed, resized, unmixed
 
-# each zone's ground strip and the painting it is cut from
+# each zone's ground strip and the painting it is cut from; the zones with steps get a face cut
+# from their own strip, as the trail's is from its
 ZONE_GROUNDS = {'river': 'k3-ground-river', 'summit': 'k2-ground-ruins', 'pool': 'k2-ground-pool'}
+ZONE_FACES = ('river', 'summit')
 # the dam's walkway: its middle frame in k2-dam-break, the painted row of its plank deck and the
 # deck's middle column; the deck is drawn as wide as the dam's walkway on the road (86 world px)
 DAM_BOX = (473, 115, 872, 657)
 DAM_DECK = (310, 670)
 DAM_SCALE = 86 * 2 / 380
 # the great falls in the climb's near layer: where its cliff is laid, how many frames the water
-# takes to pour one length of its texture, and the share of the texture in each frame
+# takes to pour one length of its texture, the rows it falls each frame (a short step, so the eye
+# follows it down) and the share of the texture in each frame
 CLIFF_AT = 150
-FALLS_FRAMES = 6
+FALLS_FRAMES = 12
+FALLS_STEP = 5
 FALLS_FLOW = 0.6
+# the brown boulder's middle light lifted to the thrower's rock's, and that rock's cool grey
+STONE_GAIN = 2.0
+STONE_TINT = (0.97, 1.0, 1.03)
 # the rows of k2-fall-water left out at its top and its bottom
 TEXTURE_EDGE = 60
 
@@ -32,6 +39,13 @@ def zone_ground(painting):
     small = resized(strip, GROUND_SCALE)
     left, right = best_period(small, range(1, 60), range(130, small.width), 128)
     tile = fold(small.crop((left, 0, right, small.height)), 32)
+
+    # with no body of its own under it, its last row runs on down under a raised step, so that row
+    # is laid in its one most common colour
+    last = np.asarray(tile)[-1]
+    plain = max(map(tuple, last), key=lambda colour: (last == colour).all(axis=1).sum())
+    tile.paste(Image.new('RGBA', (tile.width, 1), plain), (0, tile.height - 1))
+
     alpha = np.asarray(tile.getchannel('A'))
 
     return tile, next(y for y in range(tile.height) if alpha[y].all())
@@ -68,10 +82,9 @@ def falls_frames(painting):
     mask = water[top:bottom, left:right]
 
     texture = flowing_texture(painting('k2-fall-water'), right - left, bottom - top)
-    step = texture.shape[0] // FALLS_FRAMES
     frames = Image.new('RGBA', ((right - left) * FALLS_FRAMES, bottom - top))
     for frame_index in range(FALLS_FRAMES):
-        rolled = np.roll(texture, frame_index * step, axis=0)[:bottom - top]
+        rolled = np.roll(texture, frame_index * FALLS_STEP, axis=0)[:bottom - top]
         values = cliff[top:bottom, left:right].copy()
         values[..., :3] = values[..., :3] * (1 - FALLS_FLOW) + rolled * FALLS_FLOW
         values[..., 3] = np.where(mask, 255, 0)
@@ -84,19 +97,28 @@ def falls_frames(painting):
 
 
 def flowing_texture(painting, width, height):
-    # the falling water's texture as wide as the falls, tiled down to cover them, each copy below
-    # the last turned upside down so no seam row shows, and a whole number of frame steps long so it
-    # pours round with no jump
-    # the painting's own first and last rows are lighter than its water, so they are left out
+    # the falling water's texture as wide as the falls, a copy and its upside-down twin making one
+    # length the water pours in exactly its frames' steps, tiled down to cover the falls, so it
+    # pours round with no jump and no seam row
     body = painting.crop((0, TEXTURE_EDGE, painting.width, painting.height - TEXTURE_EDGE))
-    scaled = np.asarray(body.resize((width, round(body.height * width / body.width)), Image.Resampling.LANCZOS)).astype(float)
+    length = FALLS_FRAMES * FALLS_STEP
+    scaled = np.asarray(body.resize((width, length // 2), Image.Resampling.LANCZOS)).astype(float)
     pair = np.concatenate([scaled, scaled[::-1]], axis=0)
-    repeats = int(np.ceil(height / pair.shape[0])) + 1
-    tiled = np.concatenate([pair] * repeats, axis=0)
-    length = (tiled.shape[0] // FALLS_FRAMES) * FALLS_FRAMES
+    repeats = int(np.ceil(height / length)) + 1
 
-    return tiled[:length, :, :3]
+    return np.concatenate([pair] * repeats, axis=0)[:, :, :3]
 
 
 def zone_grounds(painting):
     return {scene: zone_ground(painting(name)) for scene, name in ZONE_GROUNDS.items()}
+
+
+def stone(sheet):
+    # the Colossus's rust-brown boulder and shards, turned to the grey of the rock the Boulder
+    # Thrower lifts, so his rock keeps its colour when it leaves his hands
+    values = np.asarray(sheet.convert('RGBA')).astype(float)
+    light = values[..., 0] * 0.3 + values[..., 1] * 0.59 + values[..., 2] * 0.11
+    values[..., :3] = np.clip(light[..., None] * STONE_GAIN * np.array(STONE_TINT), 0, 255)
+
+    return Image.fromarray(values.astype(np.uint8), 'RGBA')
+
