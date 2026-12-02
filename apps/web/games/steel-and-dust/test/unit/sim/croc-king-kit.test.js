@@ -49,6 +49,13 @@ describe("the Crocodile King's kit", () => {
     expect(standing.croc.move?.id).not.toBe('tailWhip');
   });
 
+  it('rushes a hero standing off just past his bite, never leaving him unthreatened', () => {
+    const { game, croc } = crocAt(70);
+    think(game, croc);
+
+    expect(croc.move.id).toBe('jawsRush');
+  });
+
   it('rushes a hero with the length of the raft between them', () => {
     const { game, croc } = crocAt(150);
     think(game, croc);

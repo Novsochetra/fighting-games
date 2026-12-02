@@ -122,7 +122,7 @@ describe('the water and the decks under the raid', () => {
     const lake = game.terrain.water.find((span) => span.lake);
     const log = recordWakes(game);
 
-    expect(log).toContain(`rect(${lake.from},0,${lake.to - lake.from},216)`);
+    expect(log).toContain(`rect(${lake.from + 20},0,${lake.to - lake.from - 40},216)`);
     expect(log.indexOf('clip()')).toBeLessThan(log.findIndex((line) => line.includes('wake.png')));
   });
 

@@ -79,10 +79,7 @@ export const TONLE_SAP_SCENES = {
       {
         name: 'lake-near',
         parallax: 0.25,
-        lights: [
-          [65, 121],
-          [376, 136],
-        ],
+        lights: [[249, 136]],
       },
     ],
     // only the reeds, low in the water: the mooring post that drifted over the decks hid the fight
@@ -103,7 +100,7 @@ export const TONLE_SAP_SCENES = {
     fronts: [
       // water before the raft, still with the play plane, so the raft floats in it
       { name: 'pool-water', parallax: 1, lights: [] },
-      { name: 'pool-front', parallax: 1.15, offsetY: 20, lights: [] },
+      { name: 'pool-front', parallax: 1.15, offsetY: 23, lights: [] },
     ],
   },
 };

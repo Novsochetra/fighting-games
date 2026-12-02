@@ -467,5 +467,16 @@ Fixed:
 The hero's longboat ends on its naga's snout and its stern's curl again, run on past the cut its
 painting left them with (`tools/longboat_ends.py`).
 
+Fable 5.2's check of these fixes found three that moved their problem rather than ending it, now
+put right: the lake's near strip drifts at a quarter of the camera's pace, so each of its pieces
+stays in sight longer than the open water lasts between the piers, and only one stretch of it
+(columns 178-280) never passes behind the market pier, the forest pier's spirit house or the pool's
+skull pole: the fisherman keeps it, and the stilt hut and the sail boat are taken out. The Crocodile
+King's knocked-out bounce rises on a frame of him on his back, so he no longer flips upright on it,
+and his rush starts from just past his bite, so a hero standing off a little is never left alone.
+The wake's clip starts past the market pier's end, a stub of the gateway's floor and the red hut's
+dark ridge lumps are gone, the root arch clears the raft's rim, and the gyrocopter's rotor tip
+clears its frame.
+
 Left, needing new art: the Crocodile King's bite and tail poses lack his hind anklet and pale back
 scutes, and his rush, whip, hurt and daze are one pose moved.

@@ -179,6 +179,15 @@ describe('the Tonle Sap art, as the Fable review found it', () => {
     }
   });
 
+  it("clears the dark lumps the pale rim left on the red hut's ridge", () => {
+    const ridge = strip('village-near');
+    for (let x = 600; x < 678; x++) {
+      for (let y = 100; y < 127; y++) {
+        expect(ridge.alpha(x, y), `${x},${y}`).toBe(0);
+      }
+    }
+  });
+
   it("opens the market gateway's gap, leaves no sliver on the awning and no speck round the crown", () => {
     const clear = (art, [left, top, right, bottom]) => {
       for (let x = left; x < right; x++) {
@@ -188,7 +197,7 @@ describe('the Tonle Sap art, as the Fable review found it', () => {
       }
     };
 
-    clear(strip('market-near'), [382, 176, 433, 190]);
+    clear(strip('market-near'), [382, 176, 435, 190]);
     clear(strip('market-front'), [264, 0, 272, 41]);
     const crown = strip('pool-near');
     for (const [x, y] of [

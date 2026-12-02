@@ -8,7 +8,8 @@ export const CROC_KING_KIT = {
   close: { range: 56, moves: ['swipe', 'slam'] },
   skills: [
     { move: 'tailWhip', range: [0, 90], chance: 0.6, cooldown: 90, airborne: true },
-    { move: 'jawsRush', range: [100, 400], chance: 0.05, cooldown: 300 },
+    // from just past his bite's reach: a hero standing off a little is never left unthreatened
+    { move: 'jawsRush', range: [57, 400], chance: 0.05, cooldown: 300 },
   ],
   ultimate: { move: 'deathRoll', below: 0.4, every: 1500 },
   phaseTwo: { below: 0.5, pace: 1.2, cooldown: 0.7, chains: { jawsRush: 2 } },

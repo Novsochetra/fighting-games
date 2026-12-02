@@ -434,7 +434,8 @@ def build_obstacles(sheet):
 def build_raid(sheet):
     gyros = sheet('r6/r6-gyro-hurt.png')
     for name, spec in GYRO_CELLS.items():
-        save(strip(gyro_frames(gyros, spec), GYRO_CELL + 2, 72), name, 24, 6, 0.5)
+        # a pixel clear of each side, past the outline, so no rotor tip touches the frame's edge
+        save(strip(gyro_frames(gyros, spec), GYRO_CELL + 4, 72), name, 24, 6, 0.5)
 
     bomb = outlined(trimmed(piece(sheet('fx-storm.png'), (154, 66, 190, 106), 0.42)))
     save(lit_bomb(bomb), 'bomb.png', 8, 2, 0)

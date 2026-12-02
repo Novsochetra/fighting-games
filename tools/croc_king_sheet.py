@@ -97,8 +97,9 @@ def strips(poses):
         [frame(stand), frame(stand), frame(jaws_open, back=2), frame(jaws_open, back=3), frame(jaws_open),
          *snap, frame(stand), frame(stand)],
         [frame(stand, back=3, flat=0.92), frame(stand, back=2), frame(stand, back=1), frame(stand)],
-        # thrown and falling he stays whole: he only turns over onto his back as he lands
-        [frame(stand), frame(stand, back=3), frame(stand, up=2), frame(on_back, up=2), frame(on_back),
+        # thrown and falling he stays whole, turning over onto his back as he rises; frame 2 is the
+        # one a knocked-out bounce rises on, so it is his back too, or he would flip upright mid-bounce
+        [frame(stand), frame(stand, back=3), frame(on_back, up=2), frame(on_back, up=2), frame(on_back),
          frame(on_back), frame(on_back), frame(on_back, up=-1), frame(on_back, up=-1)],
         [frame(stand), frame(step_a), frame(step_a, back=3), frame(jaws_open, back=3), frame(jaws_open, back=2),
          frame(stand, back=-6), frame(stand, back=-3), frame(stand), frame(stand)],

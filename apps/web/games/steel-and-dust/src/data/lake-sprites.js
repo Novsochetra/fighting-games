@@ -63,15 +63,15 @@ export const LAKE_SPRITES = {
     anchorX: 33,
     anchorY: 8,
   },
-  gyro: { file: 'gyro.png', frameWidth: 77, frameHeight: 72, frames: 3, anchorX: 38, anchorY: 34 },
+  gyro: { file: 'gyro.png', frameWidth: 79, frameHeight: 72, frames: 3, anchorX: 39, anchorY: 34 },
   // its body was painted 3 px further along its cell than the whole one's: anchored by its body,
   // the machine stays put when the first blow lands
   gyroHit: {
     file: 'gyro-hit.png',
-    frameWidth: 77,
+    frameWidth: 79,
     frameHeight: 72,
     frames: 3,
-    anchorX: 41,
+    anchorX: 42,
     anchorY: 34,
   },
   bomb: { file: 'bomb.png', frameWidth: 15, frameHeight: 17, anchorX: 7, anchorY: 9 },

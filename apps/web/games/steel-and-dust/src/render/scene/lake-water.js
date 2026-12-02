@@ -156,12 +156,15 @@ export function drawWakes(painter, { game, sheets, cameraX }) {
   context.restore();
 }
 
-// a boat casting off from a pier trails its wake on the water, never across the pier's deck
+// a boat casting off from a pier trails its wake on the water, never across the pier's deck, whose
+// end runs this far out over the lake
+const PIER_END = 20;
+
 function clipToLake(context, water) {
   const lake = (water ?? []).find((span) => span.lake);
   if (lake) {
     context.beginPath();
-    context.rect(lake.from, 0, lake.to - lake.from, VIEW_HEIGHT);
+    context.rect(lake.from + PIER_END, 0, lake.to - lake.from - 2 * PIER_END, VIEW_HEIGHT);
     context.clip();
   }
 }

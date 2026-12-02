@@ -40,6 +40,21 @@ describe('the Tonle Sap, as the last Fable review found it', () => {
     expect(Math.abs(pilot('gyroHit') - pilot('gyro'))).toBeLessThanOrEqual(1);
   });
 
+  it("keeps every gyrocopter frame's rotor tips off its sides", () => {
+    for (const name of ['gyro', 'gyroHit']) {
+      const { frameWidth, frameHeight, frames } = LAKE_SPRITES[name];
+      const sprite = lakeSprite(name);
+      for (let frame = 0; frame < frames; frame++) {
+        const left = frame * frameWidth;
+        const sides = [
+          ...paintedIn(sprite, [left, 0, left + 1, frameHeight]),
+          ...paintedIn(sprite, [left + frameWidth - 1, 0, left + frameWidth, frameHeight]),
+        ];
+        expect(sides, `${name} ${frame}`).toEqual([]);
+      }
+    }
+  });
+
   it('spins the rotor along its own tilt, never standing it on end', () => {
     const { frameWidth } = LAKE_SPRITES.gyro;
     const blade = paintedIn(lakeSprite('gyro'), [2 * frameWidth, 0, 3 * frameWidth, 12]);
@@ -59,16 +74,19 @@ describe('the Tonle Sap, as the last Fable review found it', () => {
     const strip = art('backdrops/tonle-sap/pool-front.png');
     const top = Math.min(...paintedIn(strip, [0, 0, strip.width, strip.height]).map(([, y]) => y));
 
-    expect(top + front.offsetY).toBeGreaterThanOrEqual(GROUND_Y);
+    // the raft's pale rim runs along the three rows under the deck line
+    expect(top + front.offsetY).toBeGreaterThanOrEqual(GROUND_Y + 3);
   });
 
-  it("sails the lake's fisherman clear of the pool's skull pole, and stands its stilt hut low", () => {
+  // a strip point shows at screen x + 814 - camera / 4, so a piece on the strip stays in sight for
+  // longer than the open water lasts between the piers: only columns 178-280 never pass behind the
+  // market pier, the forest pier's spirit house or the pool's skull pole
+  it("keeps the lake's near strip to the one stretch that never passes behind a pier or the pole", () => {
     const lake = art('backdrops/tonle-sap/lake-near.png');
+    const columns = paintedIn(lake, [0, 0, lake.width, lake.height]).map(([x]) => x);
 
-    expect(paintedIn(lake, [412, 100, 438, 170])).toEqual([]);
-    expect(Math.max(...paintedIn(lake, [12, 0, 70, 216]).map(([, y]) => y))).toBeGreaterThanOrEqual(
-      167,
-    );
+    expect(Math.min(...columns)).toBeGreaterThanOrEqual(178);
+    expect(Math.max(...columns)).toBeLessThanOrEqual(280);
   });
 
   it("leaves no gold on the Crocodile King's tail, and falls him whole", () => {
@@ -98,6 +116,11 @@ describe('the Tonle Sap, as the last Fable review found it', () => {
     for (const frame of [1, 2, 3]) {
       expect(height('ko', frame), `ko ${frame}`).toBeGreaterThan(0.9 * height('idle', 0));
     }
+
+    // a knocked-out bounce rises on frame 2: on his back like the frames round it, he never flips
+    const cell = (frame) =>
+      paintedIn(sheet, box('ko', frame)).map(([x, y]) => [x - frame * frameWidth, y]);
+    expect(cell(2)).toEqual(cell(3));
   });
 
   it("ends the hero's longboat on its naga's snout and its stern's curl, not on a straight cut", () => {

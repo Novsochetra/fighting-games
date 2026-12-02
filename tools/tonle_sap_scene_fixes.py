@@ -19,7 +19,8 @@ mirrored round its pole or middle, or takes out what cannot be completed:
 - village-near: the second watchtower, which stood beside the first on one screen, is taken out
 - pool-near: the fig's canopy, cut flat along its top, gets a ragged edge, and round 6's whole
   crown over it
-- lake-near: the fisherman's boat is moved out from behind the pool's skull pole
+- lake-near: the fisherman's boat is moved to the one stretch of the strip that never passes behind
+  a pier or the pool's skull pole; the stilt hut and the sail boat are taken out
 - lake-posts: the mooring post that hid the fight on the decks is taken out; the reeds stay
 - market-near: the gateway's lit floor, read as a plank across the gap below it, is darkened, and
   the last fish-rack boat, which slid behind the market pier's hut, is taken out
@@ -221,18 +222,21 @@ CROWN = {'painting': ROOT / 'concepts/stages/tonle-sap/game-size/r6/r6-fig-crown
 # above `deckTop` the slice is the far water, which keeps one shade
 BOARDWALK = {'deck': (63, 74), 'pilings': [(30, 63), (69, 102)], 'split': 18, 'planks': 12,
              'shades': [1.0, 0.9, 1.06, 0.95], 'deckTop': 2}
-# the lake's fisherman showed at the edge of Croc's Pool with his lantern behind its skull pole: his
-# boat is moved this far along the lake's strip, out from behind it
-FISHERMAN = ((366, 122, 426, 160), -40)
-# the lake's stilt hut stood exactly as high as the market pier's lantern rail, so as the pier
-# passed in front it seemed to stand on the rail: lower, the rail hides the foot of its stilts
-STILT_HUT = ((12, 90, 70, 160), 0, 8)
+# the lake's near strip drifts at a quarter of the camera's pace, so a piece on it stays in sight for
+# longer than the open water lasts between the market pier and the forest pier: its stilt hut sat
+# on the market pier's rail, and its fisherman behind the forest pier's spirit house or the pool's
+# skull pole wherever he was moved. Only strip columns 178-280 meet none of them, room for one
+# piece: the fisherman keeps it, the hut and the sail boat go
+FISHERMAN = ((366, 122, 426, 160), -167)
+LAKE_NEAR_DROPPED = [(12, 90, 70, 160), (180, 98, 246, 160)]
 # found by the last Fable review: the market gateway's floor still bridged the gap under it between
 # its pillars; the village front's prow and the red hut in the village carried a pale-blue rim, a
 # keying halo no other piece has; and a cut sliver of cloth hung off the market awning's end
-GATEWAY_GAP = (382, 176, 433, 190)
+GATEWAY_GAP = (382, 176, 435, 190)
 PALE_RIMS = {'village-front': (116, 136, 143, 216), 'village-near': (600, 100, 678, 200)}
 AWNING_SLIVER = (264, 0, 272, 41)
+# the red hut's rim stood as spikes above its roof's top row; turned dark, they stood there as lumps
+RED_HUT_RIDGE = (600, 100, 678, 127)
 # the village front's lantern hung 11 rows under the screen's bottom: it and its arm are lifted,
 # still hooked to the post; the arm's root is lifted alone, above the rope bound round the post
 VILLAGE_LANTERN = ([(52, 115, 54, 133), (54, 115, 87, 193)], 11)
@@ -408,6 +412,7 @@ def mend(backdrops, concepts, out):
 
     village = without_part(mend_village_near(strip('village-near'), concepts), 531)
     village = without_pale_rim(without_parts_at(village, SPECKS['village-near']), PALE_RIMS['village-near'])
+    village = cleared(village, RED_HUT_RIDGE)
     village.save(out / 'village-near.png')
 
     market = mend_market_near(strip('market-near'))
@@ -425,7 +430,10 @@ def mend(backdrops, concepts, out):
     pool = without_parts_at(strip('pool-near'), SPECKS['pool-near'])
     crowned(ragged_top(pool, *CANOPY)).save(out / 'pool-near.png')
     lake = without_parts_at(strip('lake-near'), SPECKS['lake-near'])
-    moved(moved(lake, *FISHERMAN), *STILT_HUT).save(out / 'lake-near.png')
+    for box in LAKE_NEAR_DROPPED:
+        lake = cleared(lake, box)
+
+    moved(lake, *FISHERMAN).save(out / 'lake-near.png')
     without_part(strip('lake-posts'), 18).save(out / 'lake-posts.png')
     level_boardwalk(strip('ground')).save(out / 'ground.png')
 
