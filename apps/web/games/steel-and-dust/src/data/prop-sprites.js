@@ -15,6 +15,7 @@ const DOORWAYS = {
   templeDoorBroken: { opening: [42, 52, 62, 116], dark: true },
   wardenGateBroken: { opening: [82, 48, 110, 180], dark: true },
   templeGateBroken: { opening: [48, 0, 74, 112] },
+  kulenGateBroken: { opening: [58, 83, 96, 187] },
 };
 
 const SPRITES = {
@@ -71,6 +72,14 @@ const SPRITES = {
     paintedRight: 82,
     feetX: 16,
     feetY: 110,
+  },
+  kulenGate: { file: 'kulen-gate.png', width: 168, paintedRight: 167, feetX: 141, feetY: 187 },
+  kulenGateBroken: {
+    file: 'kulen-gate-broken.png',
+    width: 168,
+    paintedRight: 167,
+    feetX: 30,
+    feetY: 187,
   },
 };
 

@@ -1,0 +1,86 @@
+import { join } from 'node:path';
+import { describe, expect, it } from 'vitest';
+import { VIEW_WIDTH } from '../../../src/config.js';
+import { PAINTED_BACKDROPS } from '../../../src/data/backdrops/index.js';
+import { MISSIONS } from '../../../src/data/missions/index.js';
+import { createView } from '../../../src/render/create-view.js';
+import { renderFrame } from '../../../src/render/render-frame.js';
+import { selectMission, startPlay } from '../../../src/sim/stage/flow.js';
+import { FakeImage } from '../../support/fake-image.js';
+import { pngSize } from '../../support/png-size.js';
+import { RecordingCanvas } from '../../support/recording-canvas.js';
+import { createTestGame, runTicks } from '../../support/test-game.js';
+
+const mission = MISSIONS.find((one) => one.theme === 'phnomKulen');
+const { scenes } = PAINTED_BACKDROPS[mission.theme];
+
+function createCanvas(width, height) {
+  return Object.assign(new RecordingCanvas(), { width, height });
+}
+
+// the road drawn with the screen's middle at road x `middle`
+function renderAt(middle) {
+  const screen = createCanvas(768, 432);
+  const view = createView({
+    context: screen.getContext('2d'),
+    createCanvas,
+    createImage: () => new FakeImage(),
+    baseUrl: '',
+  });
+
+  const game = createTestGame();
+  selectMission(game, mission.index);
+  startPlay(game);
+  runTicks(game, 2);
+
+  game.camera.x = Math.min(middle, mission.length) - VIEW_WIDTH / 2;
+  screen.recording.log.length = 0;
+  renderFrame(game, view);
+
+  return screen.recording.log;
+}
+
+const zoneMiddle = (zone) => (zone.left + zone.right) / 2;
+const drawsOf = (log, file) =>
+  log
+    .filter((call) => call.startsWith(`drawImage(img(${file})`))
+    .map((call) => Number(call.split(',')[1]));
+const drawn = (log, file) => drawsOf(log, file).length > 0;
+const widthOf = (name) =>
+  pngSize(join(import.meta.dirname, `../../../assets/backdrops/phnom-kulen/${name}.png`)).width;
+
+describe('Phnom Kulen, zone by zone', () => {
+  mission.zones.forEach((zone) => {
+    it(`shows ${zone.label} its own scene, and no other zone's across the middle`, () => {
+      const log = renderAt(zoneMiddle(zone));
+      const own = scenes[zone.scene];
+
+      for (const layer of [...own.layers, ...own.fronts]) {
+        expect(drawn(log, `${layer.name}.png`), layer.name).toBe(true);
+      }
+
+      for (const [name, scene] of Object.entries(scenes).filter(([key]) => key !== zone.scene)) {
+        const near = scene.layers[0].name;
+        for (const x of drawsOf(log, `${near}.png`)) {
+          expect(x > VIEW_WIDTH / 2 || x + widthOf(near) < VIEW_WIDTH / 2, name).toBe(true);
+        }
+      }
+    });
+  });
+
+  it('draws the trail gully, its stakes, crate and bamboo deck from the Kulen sheets', () => {
+    const [trail] = mission.zones;
+    const log = renderAt(trail.left + 250);
+
+    for (const file of ['kulen-planks.png', 'kulen-fence.png', 'kulen-breakables.png']) {
+      expect(drawn(log, file), file).toBe(true);
+    }
+
+    expect(drawn(log, 'bamboo.png')).toBe(true);
+    expect(drawn(log, 'breakables.png') || drawn(log, 'fence.png')).toBe(false);
+  });
+
+  it('closes the road with the Kulen gate behind the tiger', () => {
+    expect(drawn(renderAt(mission.length - VIEW_WIDTH / 2), 'kulen-gate.png')).toBe(true);
+  });
+});

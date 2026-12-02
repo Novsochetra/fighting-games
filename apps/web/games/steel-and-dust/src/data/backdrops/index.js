@@ -6,6 +6,7 @@ import { FIREFLY_HOLLOW } from './firefly-hollow.js';
 import { IRON_WORKS } from './iron-works.js';
 import { MIRAGE_TEMPLE } from './mirage-temple.js';
 import { OLD_GROVE } from './old-grove.js';
+import { PHNOM_KULEN } from './phnom-kulen.js';
 import { PINE_RIDGE } from './pine-ridge.js';
 import { RAIDER_CAMP } from './raider-camp.js';
 import { SANDSTORM_PASS } from './sandstorm-pass.js';
@@ -35,4 +36,5 @@ export const PAINTED_BACKDROPS = {
   angkorWat: ANGKOR_WAT,
   bayon: BAYON,
   tonleSap: TONLE_SAP,
+  phnomKulen: PHNOM_KULEN,
 };

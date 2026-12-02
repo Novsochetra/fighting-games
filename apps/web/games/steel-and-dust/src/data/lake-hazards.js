@@ -39,6 +39,8 @@ export const BREAKABLE_KINDS = {
   crate: { frame: 2, hits: 1, halfWidth: 15, height: 24, loot: ['apple', 'coin', 'coin'] },
   basket: { frame: 4, hits: 1, halfWidth: 15, height: 22, loot: ['coin', 'coin', 'apple'] },
   barrel: { frame: 6, hits: 2, halfWidth: 9, height: 22, loot: ['coin', 'coin', 'coin', 'gem'] },
+  // the rice sack sits where a road's own sheet has the barrel
+  sack: { frame: 6, hits: 1, halfWidth: 12, height: 18, loot: ['apple', 'coin', 'coin'] },
 };
 
 export const BREAKABLE = { cooldown: 10, shake: 8, score: 50 };

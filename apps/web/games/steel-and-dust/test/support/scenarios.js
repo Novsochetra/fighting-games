@@ -1,4 +1,5 @@
 import { COOP_SCENARIO } from './coop-scenario.js';
+import { KULEN_SCENARIO } from './kulen-scenario.js';
 import { TONLE_SAP_SCENARIO } from './tonle-sap-scenario.js';
 
 export const SCENARIOS = {
@@ -287,5 +288,6 @@ export const SCENARIOS = {
     scheduled: { 600: ['fill'], 1200: ['w4'], 2400: ['w2'], 3000: ['fill'], 3600: ['w3'] },
   },
   tonleSap: TONLE_SAP_SCENARIO,
+  phnomKulen: KULEN_SCENARIO,
   coop: COOP_SCENARIO,
 };

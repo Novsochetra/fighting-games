@@ -1,0 +1,94 @@
+"""Cut the Phnom Kulen Krea paintings to Steel & Dust's sizes.
+
+    python3 export_game.py <game folder> [<paintings folder>]
+
+reads round 1 (`back`, `climb-back`), batch 2 (`k2-…`) and the retries (`k3-…`) from the paintings
+folder (default ~/ComfyUI-Shared/output/phnom-kulen; they stay off the repository) and writes, under
+the game folder: assets/backdrops/phnom-kulen/ (the dawn plate, the trail ground with its cliff and
+deep earth, a near and a front layer for each zone and the glow halo), assets/sprites/lake/ (the
+breakables, the stake barricade and the bridge planks, one world pixel a pixel),
+assets/sprites/platforms/ (bamboo, logdeck, brickslab) and assets/sprites/props/ (the stockade gate
+whole and smashed). It is dawn, so nothing is tinted toward night; the hero's green is his alone.
+Every layer is checked for a piece sliced by its edge, and the numbers the game's data needs are
+printed at the end.
+"""
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+from PIL import Image
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from kulen_cut import ROOT, colour_count, sliced_edges  # noqa: E402
+import kulen_backdrops  # noqa: E402
+import kulen_sprites  # noqa: E402
+
+GAME = Path(sys.argv[1]).resolve()
+PAINTINGS = Path(sys.argv[2]) if len(sys.argv) > 2 else Path.home() / 'ComfyUI-Shared/output/phnom-kulen'
+BACKDROP = GAME / 'assets/backdrops/phnom-kulen'
+SPRITES = GAME / 'assets/sprites'
+NOTES = []
+
+
+def painting(name):
+    return Image.open(PAINTINGS / f'{name}_00001_.png').convert('RGB')
+
+
+def save(image, path, allow=()):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    image.save(path)
+    sliced = sliced_edges(image, allow) if image.mode == 'RGBA' else []
+    print(f'{path.relative_to(GAME)} {image.size} {colour_count(image)} colours', 'SLICED' if sliced else '')
+    for box, sides in sliced:
+        print('   touches', sides, 'at', box)
+
+
+def note(text):
+    NOTES.append(text)
+
+
+def write_ground():
+    ground, top = kulen_backdrops.ground(painting('k2-ground-trail'))
+    save(ground, BACKDROP / 'ground.png', allow=('left', 'right', 'bottom', 'top'))
+
+    road_body = ROOT / 'tools/road_body.py'
+    deep_from = kulen_backdrops.DEEP_FROM
+    subprocess.run(
+        [sys.executable, road_body, 'earth', BACKDROP / 'ground.png', BACKDROP / 'deep.png', str(top), str(deep_from), str(kulen_backdrops.DEEP_BAND)],
+        check=True,
+    )
+
+    painting_layers = ROOT / 'tools/painting_layers.py'
+    subprocess.run([sys.executable, painting_layers, 'face', BACKDROP / 'ground.png', BACKDROP / 'cliff.png', str(top), '40'], check=True)
+
+    for name in ('deep', 'cliff'):
+        image = Image.open(BACKDROP / f'{name}.png')
+        print(f'{name}.png {image.size} {colour_count(image)} colours')
+
+    note(f'ground.png groundTop {top}, deep from {deep_from}')
+
+
+def write_layers():
+    back = kulen_backdrops.back(painting('back'))
+    save(back, BACKDROP / 'back.png')
+
+    for name, (image, allow, offset) in kulen_backdrops.layers(painting).items():
+        save(image, BACKDROP / f'{name}.png', allow)
+        note(f'{name}.png {image.size}' + (f' offsetY {offset}' if offset is not None else ''))
+
+    shutil.copy(GAME / 'assets/backdrops/tonle-sap/glow-halo.png', BACKDROP / 'glow-halo.png')
+
+
+def write_sprites():
+    for path, image, numbers in kulen_sprites.sprites(painting):
+        save(image, SPRITES / path, allow=('left', 'right', 'top', 'bottom'))
+        if numbers:
+            note(f'{path} {image.size} {numbers}')
+
+
+if __name__ == '__main__':
+    write_layers()
+    write_ground()
+    write_sprites()
+    print('\n'.join(['', *NOTES]))

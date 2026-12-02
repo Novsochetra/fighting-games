@@ -13,8 +13,8 @@ const layersOf = (scene) => [
 ];
 
 describe('the zone scenes of a road', () => {
-  it('give the Tonle Sap a scene of its own in every zone', () => {
-    expect(withScenes.map((mission) => mission.theme)).toEqual(['tonleSap']);
+  it('give the Tonle Sap and Phnom Kulen a scene of their own in every zone', () => {
+    expect(withScenes.map((mission) => mission.theme)).toEqual(['tonleSap', 'phnomKulen']);
     for (const mission of withScenes) {
       const { scenes } = PAINTED_BACKDROPS[mission.theme];
       for (const zone of mission.zones) {
@@ -55,7 +55,7 @@ describe('the zone scenes of a road', () => {
       const { folder, scenes } = PAINTED_BACKDROPS[mission.theme];
       for (const layer of Object.values(scenes).flatMap(layersOf)) {
         const { width, height } = pngSize(join(BACKDROPS, folder, `${layer.name}.png`));
-        for (const [x, y] of layer.lights) {
+        for (const [x, y] of layer.lights ?? []) {
           expect(x >= 0 && x < width && y >= 0 && y < height, `${layer.name} ${x},${y}`).toBe(true);
         }
       }

@@ -10,6 +10,7 @@ const SHARD_COLORS = {
   crate: [LAKE_COLORS.plank, LAKE_COLORS.stakeDark],
   basket: [LAKE_COLORS.wicker, LAKE_COLORS.stakeDark],
   barrel: [LAKE_COLORS.stake, LAKE_COLORS.stakeDark],
+  sack: [LAKE_COLORS.wicker, LAKE_COLORS.plank],
 };
 
 export function createBreakables(breakables = []) {

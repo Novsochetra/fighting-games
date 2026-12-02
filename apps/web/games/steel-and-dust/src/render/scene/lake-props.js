@@ -2,6 +2,8 @@ import { COLORS } from '../../art/colors.js';
 import { FX_COLORS } from '../../art/fx-colors.js';
 import { VIEW_WIDTH } from '../../config.js';
 import { BREAKABLE_KINDS, FALLING_PLANKS, FENCE } from '../../data/lake-hazards.js';
+import { LAKE_PROP_SETS } from '../../data/lake-sprites.js';
+import { missionOf } from '../../sim/stage/mission.js';
 import { plankDrop } from '../../sim/hazards/falling-planks.js';
 import { drawLakeFrame, lakeSpriteOnScreen } from './lake-sprites.js';
 
@@ -23,21 +25,23 @@ function fenceFrame(fence) {
   return fence.hits > 0 ? 1 : 0;
 }
 
-function drawBreakables(context, sheets, { game, cameraX }) {
+function drawBreakables(context, sheets, { game, cameraX, names }) {
+  const name = names.breakables;
   for (const thing of game.breakables) {
-    if (lakeSpriteOnScreen('breakables', thing.x, cameraX, VIEW_WIDTH)) {
+    if (lakeSpriteOnScreen(name, thing.x, cameraX, VIEW_WIDTH)) {
       const frame = BREAKABLE_KINDS[thing.kind].frame + (thing.broken ? 1 : 0);
       const x = thing.x + jolt(thing, game.tickCount);
-      drawLakeFrame(context, sheets, { name: 'breakables', frame, x, y: thing.y });
+      drawLakeFrame(context, sheets, { name, frame, x, y: thing.y });
     }
   }
 }
 
-function drawFences(context, sheets, { game, cameraX }) {
+function drawFences(context, sheets, { game, cameraX, names }) {
+  const name = names.fence;
   for (const fence of game.fences) {
-    if (lakeSpriteOnScreen('fence', fence.x, cameraX, VIEW_WIDTH)) {
+    if (lakeSpriteOnScreen(name, fence.x, cameraX, VIEW_WIDTH)) {
       const x = fence.x + jolt(fence, game.tickCount);
-      drawLakeFrame(context, sheets, { name: 'fence', frame: fenceFrame(fence), x, y: fence.y });
+      drawLakeFrame(context, sheets, { name, frame: fenceFrame(fence), x, y: fence.y });
     }
   }
 }
@@ -53,13 +57,13 @@ function drawPlankWarning(painter, plank, tick) {
   painter.alpha(1);
 }
 
-function drawPlank(painter, sheets, { plank, tick }) {
+function drawPlank(painter, sheets, { plank, tick, name }) {
   const shaking = plank.state === 'shaking';
   const x = plank.x + (shaking ? ((tick >> 1) & 1) * 2 - 1 : 0);
   const y = plank.y + plankDrop(plank);
 
   drawLakeFrame(painter.context, sheets, {
-    name: 'planks',
+    name,
     frame: PLANK_FRAMES[plank.state],
     x,
     y,
@@ -71,12 +75,13 @@ function drawPlank(painter, sheets, { plank, tick }) {
 
 export function drawLakeProps(painter, { game, sheets, cameraX }) {
   const tick = game.tickCount;
+  const names = LAKE_PROP_SETS[missionOf(game).lakeProps ?? 'lake'];
   for (const plank of game.fallingPlanks ?? []) {
-    if (plank.state !== 'gone' && lakeSpriteOnScreen('planks', plank.x, cameraX, VIEW_WIDTH)) {
-      drawPlank(painter, sheets, { plank, tick });
+    if (plank.state !== 'gone' && lakeSpriteOnScreen(names.planks, plank.x, cameraX, VIEW_WIDTH)) {
+      drawPlank(painter, sheets, { plank, tick, name: names.planks });
     }
   }
 
-  drawFences(painter.context, sheets, { game, cameraX });
-  drawBreakables(painter.context, sheets, { game, cameraX });
+  drawFences(painter.context, sheets, { game, cameraX, names });
+  drawBreakables(painter.context, sheets, { game, cameraX, names });
 }

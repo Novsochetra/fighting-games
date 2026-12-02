@@ -1,0 +1,140 @@
+import { bank, dais, mound, stairs } from '../ground-shapes.js';
+import { FALLS_CLIMB, LOG_DAM } from './14-phnom-kulen-outlines.js';
+
+// north from the lake to the holy mountain at golden dawn: up a jungle trail over roots and a
+// gully, along the carved river to the raiders' log dam, up beside the great falls ledge by ledge,
+// and through the brick ruins on top to the pool where the tiger the raiders caged has broken
+// loose. The Gnoll stands in for the Kulen Tiger until the tiger is drawn
+export const PHNOM_KULEN = {
+  name: 'Phnom Kulen',
+  theme: 'phnomKulen',
+  boss: 'gnoll',
+  reinforcements: ['knife', 'sling', 'assassin'],
+  crates: ['sword', 'ration', 'spear', 'ration', 'axe', 'ration'],
+  props: [],
+  lakeProps: 'kulen',
+  entry: 'templeGateBroken',
+  endWall: 'kulenGate',
+  zones: [
+    {
+      label: 'Kulen Trail',
+      scene: 'trail',
+      screens: 2,
+      ground: [
+        ...mound(60, 140, 10, 30),
+        ...dais(170, [
+          [14, 8],
+          [14, 16],
+          [70, 24],
+        ]),
+        ...mound(470, 600, 12, 40),
+        ...mound(620, 700, 8, 24),
+      ],
+      // a gully with a rope bridge over it that gives way under the first one on it
+      moats: [[320, 360]],
+      fallingPlanks: [340],
+      fences: [420],
+      breakables: [
+        [226, 'crate'],
+        [520, 'jar'],
+        [660, 'basket'],
+      ],
+      platforms: [
+        { at: 214, width: 80, rise: 30, kind: 'bamboo' },
+        { at: 490, width: 80, rise: 30, kind: 'logdeck' },
+      ],
+      waves: [
+        ['knife', 'sling', 'grunt'],
+        ['scrapper', 'hound', 'knife', 'assassin'],
+        ['shield', 'sling', 'jackal', 'scrapper'],
+      ],
+    },
+    {
+      label: 'River of Lingas',
+      scene: 'river',
+      screens: 3,
+      ground: [
+        ...bank(120, 190, 16),
+        ...stairs(300, [
+          [56, 8],
+          [56, 16],
+          [84, 24],
+        ]),
+        ...LOG_DAM,
+        ...mound(820, 960, 12, 40),
+        ...mound(1000, 1080, 8, 30),
+      ],
+      fences: [520],
+      breakables: [
+        [70, 'sack'],
+        [900, 'basket'],
+        [1040, 'jar'],
+      ],
+      platforms: [
+        { at: 60, width: 80, rise: 30, kind: 'bamboo' },
+        { at: 400, width: 80, rise: 32, kind: 'bamboo' },
+        { at: 600, width: 80, rise: 30, kind: 'logdeck' },
+      ],
+      waves: [
+        ['sling', 'knife', 'monk'],
+        ['shield', 'bomber', 'scrapper'],
+        ['assassin', 'sling', 'knife', 'jackal'],
+        ['shield', 'scrapper', 'bomber', 'assassin'],
+      ],
+    },
+    {
+      label: 'Waterfall Climb',
+      scene: 'climb',
+      screens: 3,
+      ground: FALLS_CLIMB,
+      breakables: [
+        [130, 'jar'],
+        [500, 'crate'],
+      ],
+      platforms: [
+        { at: 80, width: 80, rise: 30, kind: 'bamboo' },
+        { at: 200, width: 80, rise: 28, kind: 'logdeck' },
+        { at: 300, width: 80, rise: 40, kind: 'bamboo' },
+        { at: 420, width: 80, rise: 30, kind: 'logdeck' },
+      ],
+      waves: [
+        ['knife', 'sling', 'assassin'],
+        ['scrapper', 'bomber', 'knife'],
+        ['shield', 'sling', 'assassin', 'jackal'],
+      ],
+    },
+    {
+      label: 'Summit Ruins',
+      scene: 'summit',
+      screens: 2,
+      ground: [
+        ...dais(60, [
+          [14, 8],
+          [14, 16],
+          [14, 24],
+          [90, 32],
+        ]),
+        ...dais(250, [
+          [16, 12],
+          [60, 24],
+        ]),
+        ...mound(470, 580, 12, 36),
+        ...mound(610, 700, 8, 24),
+      ],
+      platforms: [
+        { at: 110, width: 80, rise: 30, kind: 'brickslab' },
+        { at: 480, width: 80, rise: 30, kind: 'brickslab' },
+      ],
+      breakables: [
+        [300, 'sack'],
+        [655, 'crate'],
+      ],
+      waves: [
+        ['monk', 'sling', 'assassin', 'tombguard'],
+        ['shield', 'witch', 'knife', 'scrapper'],
+        ['juggernaut', 'sentry', 'assassin', 'jackal'],
+      ],
+    },
+    { boss: 'gnoll', label: "Tiger's Pool", scene: 'pool' },
+  ],
+};

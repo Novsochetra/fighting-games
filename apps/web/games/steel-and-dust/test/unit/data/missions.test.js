@@ -18,16 +18,16 @@ const bossTypes = Object.entries(ENEMY_TYPES).filter(([, type]) => type.boss);
 
 const BAYON = MISSIONS.findIndex((mission) => mission.theme === 'bayon');
 
-describe('the thirteen missions', () => {
-  it('are thirteen, each with its own name and a scene theme that exists', () => {
-    expect(MISSIONS).toHaveLength(13);
-    expect(new Set(MISSIONS.map((mission) => mission.name)).size).toBe(13);
+describe('the fourteen missions', () => {
+  it('are fourteen, each with its own name and a scene theme that exists', () => {
+    expect(MISSIONS).toHaveLength(14);
+    expect(new Set(MISSIONS.map((mission) => mission.name)).size).toBe(14);
     for (const mission of MISSIONS) {
       expect(PAINTED_THEMES[mission.theme], mission.name).toBeDefined();
     }
   });
 
-  it('walk through the six forests from sunrise to night, out into the desert, to the temples and on to the lake', () => {
+  it('walk through the six forests from sunrise to night, out into the desert, to the temples, across the lake and up the holy mountain', () => {
     expect(MISSIONS.slice(0, 6).map((mission) => mission.theme)).toEqual([
       'pineRidge',
       'oldGrove',
@@ -47,6 +47,7 @@ describe('the thirteen missions', () => {
       'angkorWat',
       'bayon',
       'tonleSap',
+      'phnomKulen',
     ]);
   });
 
@@ -127,7 +128,8 @@ describe('the thirteen missions', () => {
     expect([...allKinds].sort()).toEqual(Object.keys(ENEMY_TYPES).sort());
   });
 
-  // the Tonle Sap's own boss, the Crocodile King, is not drawn yet: the Naga stands in for him
+  // the Tonle Sap's own boss, the Crocodile King, and Phnom Kulen's, the Kulen Tiger, are not drawn
+  // yet: the Naga and the Gnoll stand in for them
   it('each end on their own boss, a different one every temple and forest, the Bayon Guardian at the Bayon', () => {
     for (const mission of MISSIONS) {
       expect(mission.zones.at(-1).boss, mission.name).toBe(mission.boss);
@@ -137,7 +139,8 @@ describe('the thirteen missions', () => {
     const ownBosses = MISSIONS.slice(0, BAYON + 1).map((mission) => mission.boss);
     expect(new Set(ownBosses).size).toBe(bossTypes.length);
     expect(MISSIONS[BAYON].boss).toBe('guardian');
-    expect(MISSIONS.at(-1).boss).toBe('naga');
+    expect(MISSIONS.at(-2).boss).toBe('naga');
+    expect(MISSIONS.at(-1).boss).toBe('gnoll');
   });
 
   it('bring the Warden Ox back to guard the road of the Bayon', () => {
