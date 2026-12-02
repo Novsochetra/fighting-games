@@ -37,6 +37,13 @@ export const BOSS_BODIES = {
     hurtShape: [10, 41, 21, 41],
     reach: { swipe: [5, -39, 26, 39], slam: [0, -24, 18, 24] },
   },
+  // long and low over his four feet, his snout and tail far out to either side: the screen's edge
+  // keeps all of him in sight
+  crocKing: {
+    halfWidth: 60,
+    hurtShape: [50, 24, 100, 24],
+    reach: { swipe: [34, -18, 23, 18], slam: [36, -18, 22, 18] },
+  },
   // her humanoid body stands over her feet and her scorpion's body runs back from them
   queen: {
     hurtShape: [12, 42, 31, 42],

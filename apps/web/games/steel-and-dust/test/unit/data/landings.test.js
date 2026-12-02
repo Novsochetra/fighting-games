@@ -18,7 +18,7 @@ describe('the landings on the lake', () => {
     ];
     const specs = [
       { lake: [60, 1476], piers: ['pierMarket', 'pierForest'] },
-      { boss: 'naga', raft: 'poolRaft' },
+      { boss: 'crocKing', raft: 'poolRaft' },
     ];
 
     expect(layoutLandings(specs, zones)).toEqual([

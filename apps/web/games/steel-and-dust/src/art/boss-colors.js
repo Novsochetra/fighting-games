@@ -12,4 +12,5 @@ export const BOSS_ULT_COLORS = {
   brute: { dim: '#120404', title: '#ff4a3a', ring: '#ffb09a' },
   guardian: { dim: '#0d0818', title: '#ffd85a', ring: '#fff3c0' },
   naga: { dim: '#02101a', title: '#7ff0ff', ring: '#e6fbff' },
+  crocKing: { dim: '#040e08', title: '#e4c25a', ring: '#f0e2b0' },
 };

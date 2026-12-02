@@ -426,3 +426,16 @@ Then the smaller ones: the village front's lantern, which hung 11 rows under the
 is lifted on its arm; the market's last fish-rack boat, which slid behind the market pier's hut,
 is taken out, so the market ends on its shop; and the forest pier's torch burns the game's own
 flame, as tall as the still one painted on it, which is taken off.
+
+## Round 6 in the game (2026-12-02)
+
+- the Crocodile King fights in Croc's Pool, the Naga no longer standing in: his sheet is built by
+  `tools/croc_king_sheet.py` from seven round 6 poses of one crocodile. He fights like a bull
+  (Ironhorn's movement): he bites and slams up close, gapes and rushes the raft with his jaws wide
+  and is left dazed at its edge if he misses, swats a hero who jumps him with his tail, and below
+  40% death-rolls along the raft three times, each faster, then lies dazed. Below half health his
+  rushes come two at a time. The raft's edge is no wall: he skids round there, nothing smashed. A
+  boss's body can say how wide it is (`halfWidth`), so his long one stays whole on the screen
+- a raider boat that sinks is its own engine boat, burning; the gyrocopter is round 6's, its rotor
+  spinning, and scorched once hit; the fig over the pool has its whole crown; the boardwalk is laid
+  from its one upright plank and one piling, so it repeats with no fan of planks

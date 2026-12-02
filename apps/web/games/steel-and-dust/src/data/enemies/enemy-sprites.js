@@ -103,6 +103,11 @@ export const ENEMY_SPRITES = {
     'idle 4, walk 8, attack 9/4, hurt 4, ko 9, slam 9/5, charge 8, tidalCoil 9/5, sevenHeads 8/4, rainbowNaga 12/3',
     HUGE_BOSS,
   ),
+  crocKing: sheet(
+    'croc-king.png',
+    `${bossStrips(5, 5)}, jawsRush 10/4, tailWhip 8/4, dazed 6, deathRoll 12`,
+    WIDE_BOSS,
+  ),
   guardian: sheet(
     'guardian.png',
     `${bossStrips(3, 4)}, stoneGaze 8/4, figRoots 8/3, fourFaces 12/5, crumble 8`,

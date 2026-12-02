@@ -21,6 +21,7 @@ const BOSS_EFFECTS = {
   ox: ['hook', 'chain', 'parry', 'axeWhirl'],
   guardian: ['gazePillar', 'figRoot', 'rockBurst', 'stoneFace'],
   naga: ['tide', 'splash', 'serpentRise', 'spiritNaga', 'rainbowOrb', 'nagaBolt'],
+  crocKing: [],
 };
 const MOST_SHEET_COLORS = 100;
 const MOST_EFFECT_COLORS = 32;

@@ -1,6 +1,7 @@
 import { normalizeMoves } from '../moves/define-move.js';
 import { COBRA_MOVES } from './moves/cobra-moves.js';
 import { COLOSSUS_MOVES } from './moves/colossus-moves.js';
+import { CROC_KING_MOVES } from './moves/croc-king-moves.js';
 import { DJINN_MOVES } from './moves/djinn-moves.js';
 import { FURNACE_MOVES } from './moves/furnace-moves.js';
 import { GNOLL_MOVES } from './moves/gnoll-moves.js';
@@ -31,4 +32,5 @@ export const ENEMY_MOVES = normalizeMoves({
   ...OX_MOVES,
   ...GUARDIAN_MOVES,
   ...NAGA_MOVES,
+  ...CROC_KING_MOVES,
 });

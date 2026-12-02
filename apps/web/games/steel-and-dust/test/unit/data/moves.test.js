@@ -135,6 +135,11 @@ describe('move tables', () => {
       'sevenHeads',
       'rainbowNaga',
       'nagaSpent',
+      'jawsRush',
+      'tailWhip',
+      'deathRoll',
+      'deathRollBack',
+      'deathRollLast',
     ]);
   });
 

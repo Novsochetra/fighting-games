@@ -4,6 +4,7 @@ import { PIECES as bomber } from './bomber.js';
 import { PIECES as bulwark } from './bulwark.js';
 import { PIECES as cobra } from './cobra.js';
 import { PIECES as colossus } from './colossus.js';
+import { PIECES as crocKing } from './crocKing.js';
 import { PIECES as cutter } from './cutter.js';
 import { PIECES as djinn } from './djinn.js';
 import { PIECES as furnace } from './furnace.js';
@@ -37,6 +38,7 @@ export const ENEMY_ATLAS = {
   bulwark,
   cobra,
   colossus,
+  crocKing,
   cutter,
   djinn,
   furnace,

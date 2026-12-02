@@ -61,7 +61,9 @@ export function arenaBounds(game, fighter) {
     return FREE;
   }
 
-  const margin = fighter.def?.boss ? BOSS_HALF_WIDTH * fighter.scale : MARGIN;
+  const margin = fighter.def?.boss
+    ? (fighter.def.halfWidth ?? BOSS_HALF_WIDTH) * fighter.scale
+    : MARGIN;
   if (onLake(game, fighter)) {
     return { min: game.arena.left + margin, max: game.arena.right - margin };
   }
