@@ -22,6 +22,7 @@ from PIL import Image
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from kulen_cut import ROOT, colour_count, sliced_edges  # noqa: E402
 import kulen_backdrops  # noqa: E402
+import kulen_extras  # noqa: E402
 import kulen_sprites  # noqa: E402
 
 GAME = Path(sys.argv[1]).resolve()
@@ -88,8 +89,23 @@ def write_sprites():
             note(f'{path} {image.size} {numbers}')
 
 
+def write_extras():
+    for scene, (tile, top) in kulen_extras.zone_grounds(painting).items():
+        save(tile, BACKDROP / f'ground-{scene}.png', allow=('left', 'right', 'bottom', 'top'))
+        note(f'ground-{scene}.png {tile.size} top {top}')
+
+    sprite, feet = kulen_extras.dam(painting)
+    save(sprite, SPRITES / 'props/kulen-dam.png', allow=('left', 'right', 'bottom', 'top'))
+    note(f'props/kulen-dam.png {sprite.size} {feet}')
+
+    frames, place = kulen_extras.falls_frames(painting)
+    save(frames, BACKDROP / 'climb-falls.png', allow=('left', 'right', 'bottom', 'top'))
+    note(f'climb-falls.png {frames.size} {place}')
+
+
 if __name__ == '__main__':
     write_layers()
+    write_extras()
     write_ground()
     write_sprites()
     print('\n'.join(['', *NOTES]))

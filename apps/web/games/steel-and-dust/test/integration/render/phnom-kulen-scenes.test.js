@@ -83,4 +83,28 @@ describe('Phnom Kulen, zone by zone', () => {
   it('closes the road with the Kulen gate behind the tiger', () => {
     expect(drawn(renderAt(mission.length - VIEW_WIDTH / 2), 'kulen-gate.png')).toBe(true);
   });
+
+  // the road's own ground is drawn too, clipped to what the zone's own leaves uncovered
+  it('paves the river, the summit and the pool with their own ground, and not the trail', () => {
+    const groundOf = (label) => {
+      const zone = mission.zones.find((one) => one.label === label);
+      const log = renderAt(zoneMiddle(zone));
+
+      return ['ground-river', 'ground-summit', 'ground-pool'].filter((name) =>
+        drawn(log, `${name}.png`),
+      );
+    };
+
+    expect(groundOf('Kulen Trail')).toEqual([]);
+    expect(groundOf('River of Lingas')).toEqual(['ground-river']);
+    expect(groundOf('Summit Ruins')).toEqual(['ground-summit']);
+    expect(groundOf("Tiger's Pool")).toEqual(['ground-pool']);
+  });
+
+  it('stands the log dam on the river and pours the great falls down the climb', () => {
+    const [, river, climb] = mission.zones;
+
+    expect(drawn(renderAt(river.left + 627), 'kulen-dam.png')).toBe(true);
+    expect(drawn(renderAt(zoneMiddle(climb)), 'climb-falls.png')).toBe(true);
+  });
 });

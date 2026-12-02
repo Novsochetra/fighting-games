@@ -111,7 +111,7 @@ export function drawWorld(painter, { game, view, cameraX }) {
   };
 
   drawWater(painter, { game, view, palette, waterScene });
-  drawGround(painter, { cameraX, colors: palette.ground, tick, terrain, backdrop });
+  drawGround(painter, { cameraX, colors: palette.ground, tick, terrain, backdrop, mission });
   drawStanding(painter, { game, view, mission, backdrop, cameraX });
   drawCrates(painter, game.crates, cameraX);
   drawRoadProps(painter, { game, view, cameraX });

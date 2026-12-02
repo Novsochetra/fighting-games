@@ -17,10 +17,19 @@ function endWall(spec, { length, terrain }) {
   return { kind: spec.endWall, x, y: groundAt(terrain, x) };
 }
 
+// a set piece stands at `at` in its zone (by index), its feet on the road there
+function pieces(spec, { terrain, zones }) {
+  return (spec.pieces ?? []).map(({ kind, zone, at }) => {
+    const x = zones[zone].left + at;
+
+    return { kind, x, y: groundAt(terrain, x) };
+  });
+}
+
 // the painted layers dress the road, so the only pieces set on it are the way in from the last
-// mission and the wall that closes this one
+// mission, the mission's own set pieces and the wall that closes it
 export function layoutProps(spec, road) {
-  return [...entry(spec, road), endWall(spec, road)];
+  return [...entry(spec, road), ...pieces(spec, road), endWall(spec, road)];
 }
 
 const leftOf = ({ kind, x }) => x - PROP_SPRITES[kind].feetX / RENDER_SCALE;

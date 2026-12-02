@@ -12,6 +12,8 @@ export const PHNOM_KULEN = {
   reinforcements: ['knife', 'sling', 'assassin'],
   crates: ['sword', 'ration', 'spear', 'ration', 'axe', 'ration'],
   props: [],
+  // the raiders' log dam across the river, its deck on the dam's walkway
+  pieces: [{ kind: 'kulenDam', zone: 1, at: 627 }],
   lakeProps: 'kulen',
   entry: 'templeGateBroken',
   endWall: 'kulenGate',
@@ -73,7 +75,6 @@ export const PHNOM_KULEN = {
       platforms: [
         { at: 60, width: 80, rise: 30, kind: 'bamboo' },
         { at: 400, width: 80, rise: 32, kind: 'bamboo' },
-        { at: 600, width: 80, rise: 30, kind: 'logdeck' },
       ],
       waves: [
         ['sling', 'knife', 'monk'],

@@ -82,7 +82,7 @@ export function layoutMission(spec, index) {
   const zones = layoutZones(spec, index + 1);
   const length = lastOf(zones).right;
   const terrain = layoutTerrain(spec.zones, zones, length);
-  const props = layoutProps(spec, { length, terrain });
+  const props = layoutProps(spec, { length, terrain, zones });
 
   return {
     ...spec,

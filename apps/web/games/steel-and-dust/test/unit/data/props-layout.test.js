@@ -1,7 +1,7 @@
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
-import { RENDER_SCALE, VIEW_WIDTH } from '../../../src/config.js';
+import { GROUND_Y, RENDER_SCALE, VIEW_WIDTH } from '../../../src/config.js';
 import { WALL_DEBRIS } from '../../../src/art/wall-debris.js';
 import { MISSIONS } from '../../../src/data/missions/index.js';
 import { doorwayOf, propsShown } from '../../../src/data/missions/props-layout.js';
@@ -83,5 +83,15 @@ describe("a road's way out and way in", () => {
     const mission = MISSIONS[7];
     expect(propsShown(mission, false)).toBe(mission.props);
     expect(propsShown(mission, true)).toEqual([mission.props[0], mission.wayOut.broken]);
+  });
+
+  it("stands Phnom Kulen's log dam with its deck on the dam's walkway, between the way in and the wall", () => {
+    const kulen = MISSIONS.find((mission) => mission.theme === 'phnomKulen');
+    const dam = kulen.props.find((prop) => prop.kind === 'kulenDam');
+
+    expect(dam.x).toBe(kulen.zones[1].left + 627);
+    expect(dam.y).toBe(GROUND_Y - 24);
+    expect(kulen.props[0].kind).toBe(kulen.entry);
+    expect(kulen.props.at(-1).kind).toBe(kulen.endWall);
   });
 });

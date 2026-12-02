@@ -73,6 +73,9 @@ const SPRITES = {
     feetX: 16,
     feetY: 110,
   },
+  // the raiders' log dam on the river of Lingas: its feet are the middle of its plank deck, which
+  // the dam's walkway on the road runs along
+  kulenDam: { file: 'kulen-dam.png', width: 182, paintedRight: 181, feetX: 89, feetY: 88 },
   kulenGate: { file: 'kulen-gate.png', width: 168, paintedRight: 167, feetX: 141, feetY: 187 },
   kulenGateBroken: {
     file: 'kulen-gate-broken.png',

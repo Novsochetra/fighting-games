@@ -16,6 +16,10 @@ python3 concepts/stages/phnom-kulen/scripts/export_game.py apps/web/games/steel-
 | `deep.png`            | 208×216 | the earth under the road (`tools/road_body.py earth`), `deep: { from: 32 }` |
 | `cliff.png`           | 12×64   | the ground's cut face (`tools/painting_layers.py face`)                |
 | `gully.png` | 40×52 | the trail's gully under its grass lips (`k4-gully`), drawn as wide as the breach |
+| `ground-river.png` | 129×72 | the River of Lingas' wet carved sandstone (`k3-ground-river`), its own ground |
+| `ground-summit.png` | 216×72 | the Summit Ruins' paving over brick (`k2-ground-ruins`), its own ground |
+| `ground-pool.png` | 159×72 | the Tiger's Pool's rock shelf with small pools (`k2-ground-pool`), its own ground |
+| `climb-falls.png` | 264×160 | six frames of the great falls pouring, laid over `climb-near.png` at 282, 53 |
 | `trail-near.png` | 1053×216 | three and a third spans of jungle trees, spirit houses, boulders, bamboo; `offsetY` -8 |
 | `trail-front.png`     | 640×216 | leaves, fern, boulder and post; `offsetY` 12                           |
 | `river-near.png` | 636×216 | the reclining god and the lotus stones, the raiders' logging works before the far trees, a boulder heap at the end |

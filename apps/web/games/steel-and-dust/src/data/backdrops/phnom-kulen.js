@@ -10,6 +10,12 @@ export const PHNOM_KULEN = {
   deep: { from: 32 },
   // the back plate has jungle, not water, under the trail's gully, so the road fills it with earth
   moat: 'gully',
+  // the carved river's wet sandstone, the summit's paving over its brick and the pool's rock shelf
+  zoneGrounds: {
+    river: { name: 'ground-river', top: 0 },
+    summit: { name: 'ground-summit', top: 0 },
+    pool: { name: 'ground-pool', top: 0 },
+  },
   layers: [{ name: 'back', parallax: 0.03 }],
   scenes: PHNOM_KULEN_SCENES,
   ambient: [

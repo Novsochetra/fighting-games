@@ -1,26 +1,19 @@
 import { VIEW_WIDTH } from '../../config.js';
+import { loadBackdropImage as loadImage } from './backdrop-image.js';
+import { drawFlow, loadFlow } from './layer-flows.js';
 import { drawLights } from './scene-lights.js';
 
-const DIRECTORY = 'assets/backdrops/';
 // a layer lines up with the road where the screen's middle is, so the scenes of two zones meet
 // at the road between them whatever their drift
 const MIDDLE = VIEW_WIDTH / 2;
 
-function loadImage({ createImage, baseUrl }, path) {
-  const piece = { image: createImage(), ready: false, settled: false };
-  piece.image.onload = () => Object.assign(piece, { ready: true, settled: true });
-  piece.image.onerror = () => {
-    piece.settled = true;
-  };
-  piece.image.src = `${baseUrl}${DIRECTORY}${path}`;
-
-  return piece;
-}
-
-// the loaded image marks this same object ready, so the layer's own fields go onto it
+// the loaded image marks this same object ready, so the layer's own fields go onto it, and the
+// water that pours over it is loaded beside it
 function loadLayers(loaders, folder, layers = []) {
   return layers.map((layer) =>
-    Object.assign(loadImage(loaders, `${folder}/${layer.name}.png`), layer),
+    Object.assign(loadImage(loaders, `${folder}/${layer.name}.png`), layer, {
+      flow: layer.flow ? loadFlow(loaders, folder, layer.flow) : null,
+    }),
   );
 }
 
@@ -49,8 +42,10 @@ export function zoneScenePieces(zoneScenes) {
   }
 
   const scenes = Object.values(zoneScenes.byName);
+  const layers = scenes.flatMap((scene) => [...scene.layers, ...scene.fronts]);
+  const flows = layers.map((layer) => layer.flow).filter(Boolean);
 
-  return [...scenes.flatMap((scene) => [...scene.layers, ...scene.fronts]), zoneScenes.halo];
+  return [...layers, ...flows, zoneScenes.halo];
 }
 
 export function sceneSpan(mission, index) {
@@ -81,6 +76,7 @@ function drawLayer(context, { layer, span }, { cameraX, tick, halo }) {
   const lights = (layer.lights ?? []).map(([x, y]) => [x, y + offsetY]);
   for (const x of layerTiles(layer, span, cameraX)) {
     context.drawImage(layer.image, x, offsetY);
+    drawFlow(context, layer.flow, { x, y: offsetY, tick });
     drawLights(context, { halo, lights, x, tick });
   }
 }

@@ -15,7 +15,14 @@ export const PHNOM_KULEN_SCENES = {
     fronts: [{ name: 'river-front', parallax: 1.2, offsetY: 12 }],
   },
   climb: {
-    layers: [{ name: 'climb-near', parallax: 0.45 }],
+    layers: [
+      {
+        name: 'climb-near',
+        parallax: 0.45,
+        // the great falls pour down the cliff, a frame every tenth of a second
+        flow: { name: 'climb-falls', x: 282, y: 53, frames: 6, period: 6 },
+      },
+    ],
     fronts: [{ name: 'climb-front', parallax: 1.15, offsetY: 12 }],
   },
   summit: {

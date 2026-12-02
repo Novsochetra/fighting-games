@@ -1,4 +1,5 @@
 import { VIEW_WIDTH } from '../../config.js';
+import { loadZoneGrounds } from './zone-grounds.js';
 import { loadZoneScenes } from './zone-scenes.js';
 
 const DIRECTORY = 'assets/backdrops/';
@@ -80,6 +81,7 @@ export function loadPaintedBackdrop(loaders, spec) {
         ? loadLayer(loaders, spec.folder, { name: 'gully', parallax: 1 })
         : null,
     zoneScenes: loadZoneScenes(loaders, spec),
+    zoneGrounds: loadZoneGrounds(loaders, spec.folder, spec.zoneGrounds),
     ambient: spec.ambient,
     nestTree: spec.nestTree,
     fighterLight: spec.fighterLight ?? false,
