@@ -464,8 +464,9 @@ Fixed:
   hut and the awning's sliver are gone; the root arch stays under the deck line; the torch flame
   clears its frame
 
-The hero's longboat ends on its naga's snout and its stern's curl again, run on past the cut its
-painting left them with (`tools/longboat_ends.py`).
+The hero's longboat ends on its naga's snout and its stern's curl again, and the raiders' engine
+boat (and so its wreck) on its bow cap, each run on past the cut its painting left it with
+(`tools/boat_ends.py`). The ferry's lamp flames touch its frame's top only with their own tips.
 
 Fable 5.2's check of these fixes found three that moved their problem rather than ending it, now
 put right: the lake's near strip drifts at a quarter of the camera's pace, so each of its pieces

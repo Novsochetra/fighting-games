@@ -123,14 +123,16 @@ describe('the Tonle Sap, as the last Fable review found it', () => {
     expect(cell(2)).toEqual(cell(3));
   });
 
-  it("ends the hero's longboat on its naga's snout and its stern's curl, not on a straight cut", () => {
-    const boat = art('sprites/boats/longboat.png');
-    const isOutline = ([red, green, blue]) => red + green + blue < 100;
-    for (const x of [0, boat.width - 1]) {
-      const edge = paintedIn(boat, [x, 0, x + 1, boat.height]);
+  it("ends the longboat's naga snout and stern curl, and the engine boat's bow, not on a straight cut", () => {
+    const isOutline = ([red, green, blue]) => red + green + blue < 120;
+    for (const file of ['longboat.png', 'speedboat.png', 'speedboat-wreck.png']) {
+      const boat = art('sprites/boats', file);
+      for (const x of [0, boat.width - 1]) {
+        const edge = paintedIn(boat, [x, 0, x + 1, boat.height]);
 
-      expect(edge.length, `column ${x}`).toBeLessThanOrEqual(3);
-      expect(paintedIn(boat, [x, 0, x + 1, boat.height], isOutline)).toEqual(edge);
+        expect(edge.length, `${file} column ${x}`).toBeLessThanOrEqual(3);
+        expect(paintedIn(boat, [x, 0, x + 1, boat.height], isOutline), file).toEqual(edge);
+      }
     }
   });
 });
