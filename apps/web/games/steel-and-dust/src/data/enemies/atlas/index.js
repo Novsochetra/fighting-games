@@ -15,12 +15,15 @@ import { PIECES as ironhorn } from './ironhorn.js';
 import { PIECES as jackal } from './jackal.js';
 import { PIECES as juggernaut } from './juggernaut.js';
 import { PIECES as khan } from './khan.js';
+import { PIECES as khla } from './khla.js';
+import { PIECES as macaque } from './macaque.js';
 import { PIECES as monk } from './monk.js';
 import { PIECES as naga } from './naga.js';
 import { PIECES as ox } from './ox.js';
 import { PIECES as pharaoh } from './pharaoh.js';
 import { PIECES as queen } from './queen.js';
 import { PIECES as raider } from './raider.js';
+import { PIECES as roller } from './roller.js';
 import { PIECES as scavenger } from './scavenger.js';
 import { PIECES as scorpion } from './scorpion.js';
 import { PIECES as sentry } from './sentry.js';
@@ -28,6 +31,7 @@ import { PIECES as slinger } from './slinger.js';
 import { PIECES as spitter } from './spitter.js';
 import { PIECES as stoker } from './stoker.js';
 import { PIECES as tombguard } from './tombguard.js';
+import { PIECES as vineman } from './vineman.js';
 import { PIECES as vulture } from './vulture.js';
 import { PIECES as witch } from './witch.js';
 
@@ -48,12 +52,15 @@ export const ENEMY_ATLAS = {
   jackal,
   juggernaut,
   khan,
+  khla,
+  macaque,
   monk,
   naga,
   ox,
   pharaoh,
   queen,
   raider,
+  roller,
   scavenger,
   scorpion,
   sentry,
@@ -61,6 +68,7 @@ export const ENEMY_ATLAS = {
   spitter,
   stoker,
   tombguard,
+  vineman,
   vulture,
   witch,
 };

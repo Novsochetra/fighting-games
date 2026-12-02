@@ -19,6 +19,7 @@ import { releaseWasp, slamPincers, waspAt } from '../hazards/wasps.js';
 import { addBurst } from '../summons/bursts.js';
 import { announceBossUltimate } from './announce.js';
 import { BAYON_CUES } from './bayon-cues.js';
+import { KULEN_CUES } from './kulen-cues.js';
 import {
   digIn,
   erupt,
@@ -74,7 +75,7 @@ const CUES = [
   [whileDazed, circleStars],
   [atStrike('horn'), (game, fighter, move) => blowWarHorn(game, fighter, move.horn)],
   [(move, time) => move.crescents?.includes(time), spawnCrescent],
-  [atStrike('boulder'), lobBoulder],
+  [atStrike('boulder'), (game, fighter) => lobBoulder(game, fighter)],
   [atStrike('spikes'), (game, fighter, move) => raiseSpikes(game, fighter, move.spikes)],
   [(move, time) => move.quakes?.includes(time), quake],
   [atStrike('globs'), (game, fighter, move) => spitVenom(game, fighter, move.globs)],
@@ -139,6 +140,7 @@ const CUES = [
   [whooshesAt, whoosh],
   [atStrike('cleave'), cleave],
   ...BAYON_CUES,
+  ...KULEN_CUES,
 ];
 
 export function playMoveCues(game, fighter, move, time) {

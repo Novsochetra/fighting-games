@@ -1,5 +1,6 @@
 import { LOOT_BLINK, LOOT_LIFETIME, LOOT_MOTION as MOTION } from '../../data/loot.js';
 import { hurtBox } from '../combat/boxes.js';
+import { carryPiece } from './loot-carry.js';
 import { collectPiece } from './loot-collect.js';
 import { updateChests } from './loot-chest.js';
 import { updateLootFx } from './loot-fx.js';
@@ -32,6 +33,11 @@ function bounceAbout(game, piece) {
 
 // in a run for two the piece goes to whichever hero touches it first, the player before the partner
 function updatePiece(game, piece, takers) {
+  if (piece.carrier) {
+    carryPiece(piece);
+    return;
+  }
+
   piece.time++;
   bounceAbout(game, piece);
   const taker = takers.find(({ body }) => isTaken(body, piece));

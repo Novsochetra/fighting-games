@@ -1,5 +1,6 @@
 import { COLORS } from '../../art/colors.js';
 import { VIEW_WIDTH } from '../../config.js';
+import { ENEMY_TYPES } from '../../data/enemies/enemy-types.js';
 import { showBanner } from '../fx/effects.js';
 import { pendingAmbushes, startAmbush } from './ambush.js';
 import { cameraTarget } from './camera.js';
@@ -72,8 +73,9 @@ function spawnFromQueue(game) {
   if (queue[0].delay <= 0) {
     const next = queue.shift();
 
-    if (next.ambush) {
-      startAmbush(game, next);
+    // a raider that comes down on a rope always drops in, on any road (the Vine Raider)
+    if (next.ambush || ENEMY_TYPES[next.kind].dropsIn) {
+      startAmbush(game, { slot: 0, ...next, ambush: next.ambush ?? 'drop' });
     } else {
       spawnEnemy(game, next.kind, next.side);
     }

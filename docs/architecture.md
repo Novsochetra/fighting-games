@@ -1361,7 +1361,10 @@ length.
   A drop waits overhead for `warn` ticks while its shadow gathers on the road, then falls with its
   weapon raised (the first frame of its attack strip) and lands striking, in a `dropSlam` that
   knocks a hero still on the spot away (`src/sim/hazards/drop-marks.js`), the soil puffing up in
-  the road's own color. What it waits on is the road's own painting:
+  the road's own color. A raider whose type `dropsIn` (Phnom Kulen's Vine Raider) always comes this
+  way, from any wave or call on any road (`spawnFromQueue` in `src/sim/stage/zones.js`), hanging from
+  a rope drawn down from the top of the screen to its hand (`src/render/fighters/drop-rope.js`) on
+  the strip its `dropStrip` names. What it waits on is the road's own painting:
   - Under a `canopy` (Old Grove, Bamboo Pass, Firefly Hollow: the painted trees overhead, their
     `trunks` and `stalks` held to the painting by `test/unit/data/canopy-trees.test.js`) it waits
     above the screen anywhere round the hero, and the trees round the spot sway: the boughs and all
@@ -1577,8 +1580,8 @@ An enemy's grid sheet (a row per strip, a cell per frame) is the source its art 
 cell is as big as the enemy's widest move and a browser keeps every pixel of a sheet it draws, so
 the game loads each sheet packed: `tools/pack_enemy_sheets.py` cuts every frame to its paint with a
 clear pixel round it, packs the pieces into `assets/sprites/enemies/packed/` in the sheet's own
-palette and writes where each piece sat in its cell to `src/data/enemies/atlas/` (the 31 sheets
-take 40 MB unpacked instead of 251 MB). `drawEnemyFrame` lands each piece on the screen pixels its
+palette and writes where each piece sat in its cell to `src/data/enemies/atlas/` (the 35 sheets
+take 47 MB unpacked instead of 291 MB). `drawEnemyFrame` lands each piece on the screen pixels its
 cell put it on, its edges drawn in to whole screen pixels and a centre exactly between two sheet
 pixels taking the first (`TIE_BREAK`). Run the tool again after changing a grid sheet:
 `test/unit/data/enemy-atlas.test.js` checks every packed piece against its cell, and
@@ -1702,7 +1705,8 @@ glides at the middle distance and, crowded, steps out of the sand at the far end
 `glider` glides in bursts at the middle distance and glides back from a hero who crowds her; the
 Bayon Guardian's `colossus` stomps in, never steps back, and shakes the road at each footfall,
 `src/sim/bosses/stomp.js`; the Warden Ox's `warden` comes on in measured strides and never gives
-ground), swings its
+ground; the Kulen Tiger's `stalker`, `stalker.js`, paces to and fro at the edge of its pounce and
+stops to watch), swings its
 `close` moves in reach, picks its `skills` by range, chance and cooldown, and on its own road (never as
 a mid-boss) looses its `ultimate` below a share of its health, again every so often. Below half
 health its `phaseTwo` moves quicker, shortens the cooldowns, may chain a skill and may `swap` one for
@@ -1778,7 +1782,14 @@ would, but a parry: the striker reels and he answers with `guardStrike`; his Exe
 spins him with a red `whirl` that follows his body (a burst with `follow`, `src/sim/summons/bursts.js`)
 and ends in a `cleave` (`src/sim/bosses/executioner.js`) whose crack runs off both ways at a steady
 pace, each running end a `rift` read from the same reach as the drawn fissure (`rifts.js`; rules in
-`warden-rules.js`). They are all projectiles,
+`warden-rules.js`). The Kulen Tiger's beats are in `src/sim/bosses/khla.js` (gathered with Phnom
+Kulen's raiders' in `kulen-cues.js`): its pounce is the Gnoll's `leapAt`; its roar rings out of its
+jaws and holds a hero standing on the ground within its reach `hurt` for a while, stars round their
+head (a hero in the air or far off goes free, and a "Jump!" warns of it); its Ledge Ambush springs
+it straight up off the screen's top, holds it there out of reach (`ledge`, `vanish`), marks the
+spot under the hero and drops it onto the mark along a line from above the side of the arena with
+more room (`skyDive`), three
+times through `then`, the last leaving it crouched and spent. They are all projectiles,
 drawn from the `fx/` strips (`src/render/fx/rock-hazards.js`, `venom-hazards.js`,
 `wasp-hazards.js`, `storm-hazards.js`, `forge-hazards.js`, `temple-hazards.js`, `moat-hazards.js`,
 `bayon-hazards.js`, `stone-face-draw.js`, `warden-hazards.js`, gathered in
@@ -1829,7 +1840,10 @@ rolls on along the floor, slowing until it rests, and drops off the end of a dec
 (`loot-motion.js`). The hero takes a piece only by touching it with their body (their hurt
 box), once it has been out a moment: nothing is pulled in from afar, so a piece jumped clear over
 stays where it lies (`loot.js`); one no one takes, a raider's or the boss's, blinks out after five
-seconds. A coin is one
+seconds. Phnom Kulen's Thief Monkey (`thief`, `src/sim/brains/enemy/thief.js`) runs for a piece lying
+on the road before it fights, snatches it (`snatchLoot`, `src/sim/items/loot-carry.js`), carries it
+on its back, its time held, and runs away from the hero to the screen's edge, where it gets away with it;
+a blow that lands on it on the way drops the piece, which bounces off as if spilled. A coin is one
 coin in the purse and 10 points, a gem ten coins and 100, an apple a bite of health
 (`loot-collect.js`); coins taken in a quick run climb a major scale through the coin sound's playback
 rate. A chest pops up out of the boss, lands, rattles, bursts open in a column of gold light and

@@ -4,12 +4,13 @@ import { FALLS_CLIMB, LOG_DAM } from './14-phnom-kulen-outlines.js';
 // north from the lake to the holy mountain at golden dawn: up a jungle trail over roots and a
 // gully, along the carved river to the raiders' log dam, up beside the great falls ledge by ledge,
 // and through the brick ruins on top to the pool where the tiger the raiders caged has broken
-// loose. The Gnoll stands in for the Kulen Tiger until the tiger is drawn
+// loose. Its raiders drop in on ropes out of the trees, heave rocks from afar, and send a monkey
+// after the loot a fallen raider spills
 export const PHNOM_KULEN = {
   name: 'Phnom Kulen',
   theme: 'phnomKulen',
-  boss: 'gnoll',
-  reinforcements: ['knife', 'sling', 'assassin'],
+  boss: 'khla',
+  reinforcements: ['knife', 'vineman', 'roller'],
   crates: ['sword', 'ration', 'spear', 'ration', 'axe', 'ration'],
   props: [],
   // the raiders' log dam across the river, its deck on the dam's walkway
@@ -47,8 +48,8 @@ export const PHNOM_KULEN = {
       ],
       waves: [
         ['knife', 'sling', 'grunt'],
-        ['scrapper', 'hound', 'knife', 'assassin'],
-        ['shield', 'sling', 'jackal', 'scrapper'],
+        ['vineman', 'knife', 'vineman'],
+        ['shield', 'roller', 'jackal', 'macaque'],
       ],
     },
     {
@@ -78,9 +79,9 @@ export const PHNOM_KULEN = {
       ],
       waves: [
         ['sling', 'knife', 'monk'],
-        ['shield', 'bomber', 'scrapper'],
-        ['assassin', 'sling', 'knife', 'jackal'],
-        ['shield', 'scrapper', 'bomber', 'assassin'],
+        ['roller', 'scrapper', 'macaque'],
+        ['assassin', 'vineman', 'knife', 'jackal'],
+        ['shield', 'scrapper', 'roller', 'macaque'],
       ],
     },
     {
@@ -99,9 +100,9 @@ export const PHNOM_KULEN = {
         { at: 420, width: 80, rise: 30, kind: 'bamboo' },
       ],
       waves: [
-        ['knife', 'sling', 'assassin'],
-        ['scrapper', 'bomber', 'knife'],
-        ['shield', 'sling', 'assassin', 'jackal'],
+        ['vineman', 'knife', 'vineman'],
+        ['scrapper', 'roller', 'knife'],
+        ['shield', 'sling', 'macaque', 'jackal'],
       ],
     },
     {
@@ -132,10 +133,10 @@ export const PHNOM_KULEN = {
       ],
       waves: [
         ['monk', 'sling', 'assassin', 'tombguard'],
-        ['shield', 'witch', 'knife', 'scrapper'],
-        ['juggernaut', 'sentry', 'assassin', 'jackal'],
+        ['shield', 'roller', 'vineman', 'macaque'],
+        ['juggernaut', 'sentry', 'assassin', 'vineman'],
       ],
     },
-    { boss: 'gnoll', label: "Tiger's Pool", scene: 'pool' },
+    { boss: 'khla', label: "Tiger's Pool", scene: 'pool' },
   ],
 };

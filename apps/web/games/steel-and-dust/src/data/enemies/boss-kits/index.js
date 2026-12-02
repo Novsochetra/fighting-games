@@ -6,6 +6,7 @@ import { GNOLL_KIT } from './gnoll.js';
 import { GUARDIAN_KIT } from './guardian.js';
 import { IRONHORN_KIT } from './ironhorn.js';
 import { KHAN_KIT } from './khan.js';
+import { KHLA_KIT } from './khla.js';
 import { OX_KIT } from './ox.js';
 import { NAGA_KIT } from './naga.js';
 import { PHARAOH_KIT } from './pharaoh.js';
@@ -25,4 +26,5 @@ export const BOSS_KITS = {
   brute: OX_KIT,
   guardian: GUARDIAN_KIT,
   naga: NAGA_KIT,
+  khla: KHLA_KIT,
 };

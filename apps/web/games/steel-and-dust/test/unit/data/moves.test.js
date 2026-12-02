@@ -135,6 +135,19 @@ describe('move tables', () => {
       'sevenHeads',
       'rainbowNaga',
       'nagaSpent',
+      'clawSwipe',
+      'pawSlam',
+      'tigerPounce',
+      'tigerRoar',
+      'ledgeLeap',
+      'ledgeDive',
+      'ledgeRise',
+      'ledgeDive2',
+      'ledgeRise2',
+      'ledgeDive3',
+      'chop',
+      'heave',
+      'steal',
     ]);
   });
 

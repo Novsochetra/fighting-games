@@ -8,6 +8,7 @@ import { tryLeap } from './leap.js';
 import { thinkMelee } from './melee.js';
 import { standStill, walk } from './movement.js';
 import { thinkSlinger } from './slinger.js';
+import { thinkThief } from './thief.js';
 import { allHeroesDown, heroNear } from '../../coop/heroes.js';
 
 function arenaMiddle(game) {
@@ -49,6 +50,15 @@ function maybeTakeToken(game, fighter, playerDown) {
   }
 }
 
+function thinkRaider(game, fighter, situation) {
+  if (fighter.def.thief && thinkThief(game, fighter)) {
+    return;
+  }
+
+  const think = fighter.def.ranged ? thinkSlinger : thinkMelee;
+  think(game, fighter, situation);
+}
+
 export function thinkEnemy(game, fighter) {
   if (fighter.state !== 'idle' && fighter.state !== 'walk') {
     return;
@@ -80,6 +90,5 @@ export function thinkEnemy(game, fighter) {
     return;
   }
 
-  const think = fighter.def.ranged ? thinkSlinger : thinkMelee;
-  think(game, fighter, { distance, playerDown });
+  thinkRaider(game, fighter, { distance, playerDown });
 }
