@@ -13,6 +13,6 @@ export const PLATFORM_SPRITES = {
   slab: { file: 'slab.png', width: 80, topY: 2, legs: [37, 43] },
   lintel: { file: 'lintel.png', width: 80, topY: 3, legs: [12, 67] },
   bamboo: { file: 'bamboo.png', width: 80, topY: 2, legs: [16, 64] },
-  logdeck: { file: 'logdeck.png', width: 80, topY: 25, legs: [19, 61] },
+  logdeck: { file: 'logdeck.png', width: 80, topY: 24, legs: [20, 60] },
   brickslab: { file: 'brickslab.png', width: 80, topY: 2, legs: [17, 63] },
 };

@@ -264,3 +264,26 @@ def best_period(image, lefts, rights, min_width=1):
     pairs = [(left, right) for left in lefts for right in rights if right - left >= min_width]
 
     return min(pairs, key=lambda pair: seam_cost(values, *pair) + 0.5 * seam_cost(values, pair[0] - 1, pair[1] - 1))
+
+
+# an ordered dither: a 4 x 4 cell keeps fewer of its pixels the lower the threshold
+BAYER = np.array([[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]]) / 16
+
+
+def dissolved_ends(image, columns, sides=('left', 'right'), from_row=0):
+    # a layer's end thins out over `columns` columns in an ordered dither, so it never stops on a
+    # straight line where the road leaves its zone and the next zone's scene takes over
+    values = np.asarray(image).copy()
+    height, width = values.shape[:2]
+    ys, xs = np.indices((height, width))
+
+    distance = np.full((height, width), float(columns))
+    if 'left' in sides:
+        distance = np.minimum(distance, xs)
+    if 'right' in sides:
+        distance = np.minimum(distance, width - 1 - xs)
+
+    gone = (BAYER[ys % 4, xs % 4] >= distance / columns) & (ys >= from_row)
+    values[gone, 3] = 0
+
+    return Image.fromarray(values, 'RGBA')

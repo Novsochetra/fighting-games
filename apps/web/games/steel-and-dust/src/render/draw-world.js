@@ -48,6 +48,7 @@ function drawWater(painter, { game, view, palette, waterScene }) {
     cameraX: waterScene.cameraX,
     tick: waterScene.tick,
     glints: palette.ambient.glints,
+    gully: waterScene.gully ? palette.gully : null,
     summons: game.summons,
     sheets: view.fxSheets,
   });
@@ -93,7 +94,13 @@ export function drawWorld(painter, { game, view, cameraX }) {
   const palette = scenePalette(mission.theme);
   const backdrop = view.backdrops[mission.theme];
   const { terrain, tickCount: tick } = game;
-  const waterScene = { water: terrain.water, lake: backdrop?.lake, cameraX, tick };
+  const waterScene = {
+    water: terrain.water,
+    lake: backdrop?.lake,
+    gully: backdrop?.moat === 'gully',
+    cameraX,
+    tick,
+  };
 
   drawWater(painter, { game, view, palette, waterScene });
   drawGround(painter, { cameraX, colors: palette.ground, tick, terrain, backdrop });

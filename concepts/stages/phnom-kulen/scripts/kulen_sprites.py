@@ -9,13 +9,15 @@ from kulen_cut import cut, fold, frames, keyed_band, resized, settled
 
 # the breakables share one scale, so a jar stands as tall beside a crate as it would
 GOODS_SCALE = 0.072
-FENCE_SCALE = 0.093
+FENCE_SCALE = 0.09
 GATE_SCALE = 0.273
 # the stockade gate and its smashed twin are painted side by side, 666 pixels apart
 GATE_BOXES = ((40, 20, 652, 746), (706, 20, 1318, 746))
 # the painted x of the post each gate stands on: the whole one's right post, the smashed one's left
 GATE_POSTS = (557, 815)
 PLATFORM_WIDTH = 160
+# the barricade's red flag on its pole, painted over the sandbags
+FLAG = (696, 180, 846, 300)
 # the rope bridge, three spans of k3-bridge-break-b, each 454 painted pixels between its posts' outer
 # edges, scaled to the 66 columns of the Tonle Sap's planks; its planks hang from the rope on row 24
 BRIDGE_SCALE = 0.145
@@ -39,10 +41,17 @@ def breakables(painting):
 
 
 def fence(painting):
+    # whole, hit once and wrecked: the barricade, the same with its flag shot away, then its stub;
+    # the plain stakes the sheet paints first would grow into the barricade at the first blow
     sheet = painting('k2-barricade-break')
-    boxes = ((62, 318, 422, 554), (478, 190, 900, 554), (946, 404, 1324, 554))
+    barricade = (478, 190, 900, 554)
+    pieces = [
+        cut(sheet, barricade, FENCE_SCALE, main=True),
+        cut(sheet, barricade, FENCE_SCALE, drop=[FLAG], main=True),
+        cut(sheet, (946, 404, 1324, 554), FENCE_SCALE, main=True),
+    ]
 
-    return fold(frames([cut(sheet, box, FENCE_SCALE, main=True) for box in boxes], 40, 42), 24)
+    return fold(frames(pieces, 40, 42), 24)
 
 
 def lifted_reds(image, gain=1.7):
@@ -98,15 +107,18 @@ def leg_runs(row_alpha):
     return sorted(sorted(runs, key=lambda run: run[0] - run[1])[:2])
 
 
-def platform(painting, box, drop=(), leg_row=None):
-    # a deck 160 wide; its last row is redrawn as the clean cross-section of its two legs (the row
-    # `leg_row` from the bottom, legs only), which the game stretches down to the ground
+def platform(painting, box, drop=(), margin=0):
+    # a deck 160 wide, `margin` clear columns at each side; its last row is redrawn as the clean
+    # cross-section of its two legs, which the game stretches down to the ground
     sheet = painting('k2-platforms')
     full = cut(sheet, box, 1, drop=drop)
-    deck = resized(full, size=(PLATFORM_WIDTH, round(full.height * PLATFORM_WIDTH / full.width)))
+    width = PLATFORM_WIDTH - 2 * margin
+    painted = resized(full, size=(width, round(full.height * width / full.width)))
+    deck = Image.new('RGBA', (PLATFORM_WIDTH, painted.height))
+    deck.alpha_composite(painted, (margin, 0))
 
     values = np.asarray(deck).copy()
-    source = values[-1 - (leg_row or 0)].copy()
+    source = values[-1].copy()
     legs = leg_runs(source[:, 3] > 0)
     clean = np.zeros_like(source)
     for left, right in legs:
@@ -115,19 +127,34 @@ def platform(painting, box, drop=(), leg_row=None):
 
     deck = fold(Image.fromarray(values, 'RGBA'), 32)
     alpha = np.asarray(deck.getchannel('A')) > 0
-    # a fighter stands two rows into the deck's first full row, as on the other decks
-    top = next(y for y in range(deck.height) if alpha[y].sum() >= 0.55 * deck.width) + 2
+    # a fighter stands two rows into the deck's first full row, as on the other decks, and on a row
+    # that runs nearly the whole width of it
+    full_row = next(y for y in range(deck.height) if alpha[y].sum() >= 0.55 * deck.width) + 2
+    top = max(full_row, next(y for y in range(deck.height) if alpha[y].sum() >= 0.9 * deck.width))
     centres = [round((left + right) / 4) for left, right in legs]
 
     return deck, {'topY': top, 'legs': centres}
 
 
 def platforms(painting):
+    log, numbers = platform(painting, (696, 40, 1320, 318), margin=2)
+
     return {
         'bamboo': platform(painting, (62, 64, 626, 252), drop=[(206, 145, 484, 360)]),
-        'logdeck': platform(painting, (696, 40, 1320, 318)),
+        'logdeck': (plain_legs(log), numbers),
         'brickslab': platform(painting, (52, 436, 640, 662)),
     }
+
+
+def plain_legs(deck):
+    # the log deck's stumps are ringed bark: stretched down to the ground their last row would draw
+    # streaks, so it is laid in the one bark colour at each stump's middle
+    values = np.asarray(deck).copy()
+    last = values[-1]
+    for left, right in leg_runs(last[:, 3] > 0):
+        last[left:right] = last[(left + right) // 2]
+
+    return Image.fromarray(values, 'RGBA')
 
 
 def gates(painting):

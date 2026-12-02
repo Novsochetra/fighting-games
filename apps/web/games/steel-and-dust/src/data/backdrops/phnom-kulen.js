@@ -8,6 +8,8 @@ export const PHNOM_KULEN = {
   groundTop: 4,
   cliff: true,
   deep: { from: 32 },
+  // the back plate has jungle, not water, under the trail's gully, so the road fills it with earth
+  moat: 'gully',
   layers: [{ name: 'back', parallax: 0.03 }],
   scenes: PHNOM_KULEN_SCENES,
   ambient: [
@@ -23,7 +25,7 @@ export const PHNOM_KULEN = {
       drift: 0.03,
     },
     { kind: 'birds', plane: 'back', period: 1300, y: 40 },
-    { kind: 'mist', plane: 'back', y: 150, height: 22, drift: 0.2 },
+    { kind: 'mist', plane: 'back', y: 150, height: 34, drift: 0.2 },
     { kind: 'motes', plane: 'back', count: 12, drift: 0.3, top: 50, bottom: 170 },
     { kind: 'butterflies', plane: 'back', count: 4, top: 120, bottom: 176, drift: 0.45 },
     { kind: 'leaves', plane: 'front', count: 5, drift: 1.1, wind: 0.15 },

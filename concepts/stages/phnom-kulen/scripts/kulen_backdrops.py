@@ -11,11 +11,17 @@ from PIL import Image
 from scipy import ndimage
 
 from kulen_cut import (
-    array, best_period, cut, unmixed, without_edge_specks, fold, hazed, keyed_band, lit, mirrored_end, picture, resized, strip, tapered, trimmed,
+    array, best_period, cut, dissolved_ends, unmixed, without_edge_specks, fold, hazed, keyed_band, lit, mirrored_end, picture, resized,
+    strip, tapered, trimmed,
 )
 
 BASE = 189
 FRONT_BASE = 215
+# the trail's canopy runs off the layer's top: it is laid this many rows lower and drawn as many
+# higher (offsetY), so a screen shake never shows the sky over it
+TRAIL_LIFT = 8
+# a near layer's ends thin out over this many columns
+NEAR_END = 40
 # the trail ground: a close-up cross-section 1368 x 768, cut to 72 rows; its deep earth repeats the
 # band of red laterite and stones under raised ground
 GROUND_SCALE = 0.166
@@ -26,6 +32,8 @@ DEEP_BAND = 36
 SHADE = (0.78, 0.8, 0.86)
 # the first row of the falls' lip and the rock beside it in climb-back scaled to 307 x 547
 CLIMB_LIP = 42
+# the dark of the trail soil under the grass blades
+SOIL_DARK = (58, 42, 34)
 # the river's carved bank: the band of k2-river-mid kept
 RIVER_BOX = (0, 120, 1568, 645)
 # the round left end of the god's boulder: its centre and radii
@@ -72,7 +80,11 @@ def tree_band(painting):
 
 
 def trail_near(painting):
-    trees = hazed(tree_band(painting('k2-trail-mid')), 0.25, ground=0.2, top=BASE + 3 - 192)
+    # three spans of the tree band, so its ends stay out of the trail's lock screens and the
+    # river's (it drifts at 0.6); the props stand clear of the ends
+    base = BASE + TRAIL_LIFT
+    haze_rows = {'from_row': 100 + TRAIL_LIFT, 'to_row': 190 + TRAIL_LIFT}
+    trees = hazed(tree_band(painting('k2-trail-mid')), 0.25, ground=0.2, top=base + 3 - 192, **haze_rows)
 
     props = painting('k2-trail-near')
     scale = 0.17
@@ -83,18 +95,18 @@ def trail_near(painting):
     skull = cut(props, (1140, 360, 1298, 614), scale)
     mound = cut(props, (1296, 195, 1562, 614), scale, main=True)
 
-    width = trees.width * 2
+    width = trees.width * 3
     laid = strip(width, [
-        (spirit, 20, BASE), (boulder, 128, BASE), (skull, 236, BASE),
-        (bamboo, 330, BASE), (stone, 448, BASE), (mound, 540, BASE),
+        (spirit, 44, base), (boulder, 128, base), (skull, 236, base), (bamboo, 330, base), (stone, 448, base),
+        (mound, 540, base), (stone, 680, base), (spirit, 760, base), (boulder, 830, base),
     ])
 
     layer = Image.new('RGBA', (width, 216))
-    layer.alpha_composite(trees, (0, BASE + 3 - trees.height))
-    layer.alpha_composite(trees, (trees.width, BASE + 3 - trees.height))
-    layer.alpha_composite(hazed(laid, 0.12, ground=0.15))
+    for x in range(0, width, trees.width):
+        layer.alpha_composite(trees, (x, base + 3 - trees.height))
+    layer.alpha_composite(hazed(laid, 0.12, ground=0.15, **haze_rows))
 
-    return fold(layer, 48)
+    return fold(dissolved_ends(layer, NEAR_END), 48)
 
 
 def river_near(painting):
@@ -105,10 +117,15 @@ def river_near(painting):
     ys, xs = np.indices(keyed.shape[:2])
     xs, ys = xs + RIVER_BOX[0], ys + RIVER_BOX[1]
     god_x, god_y, god_rx, god_ry = RIVER_GOD
-    beyond_left = (xs < god_x) & (ys < 430) & (((xs - god_x) / god_rx) ** 2 + ((ys - god_y) / god_ry) ** 2 > 1)
+    # the foot of the boulder stack left of the small boulder (painted x 320) goes too
+    beyond_left = ((xs < god_x) & (ys < 430) & (((xs - god_x) / god_rx) ** 2 + ((ys - god_y) / god_ry) ** 2 > 1)) | (
+        (xs < 322) & (ys < 512)
+    )
     lotus_x, lotus_y, radius_x, radius_y = RIVER_LOTUS
     outside = ((xs - lotus_x) / radius_x) ** 2 + ((ys - lotus_y) / radius_y) ** 2 > 1
-    beyond_right = (xs > lotus_x) & outside & (ys < 515)
+    # the tree crown over the lotus boulder reaches to painted x 1272, down to row 272: it stays
+    crown = (xs < 1272) & (ys < 272)
+    beyond_right = (xs > lotus_x) & outside & (ys < 515) & ~crown
     keyed[beyond_left | beyond_right] = 0
     shelf = resized(Image.fromarray(keyed, 'RGBA'), 0.3)
 
@@ -119,7 +136,8 @@ def river_near(painting):
     for x in (0, tile.width):
         layer.alpha_composite(tile, (x, BASE + 1 - tile.height))
 
-    return fold(layer, 48)
+    # only the bank and its water run on to the layer's ends, and they thin out there
+    return fold(dissolved_ends(layer, 28, from_row=140), 48)
 
 
 def climb_near(painting):
@@ -229,7 +247,18 @@ def pool_near(painting):
     # behind the trees: opaque, it covers the sky of the zones before it
     plate = painting('k2-pool-back').resize((504, 216), Image.Resampling.LANCZOS).convert('RGBA')
 
-    return fold(plate, 48)
+    return fold(dissolved_ends(darkened_foot(plate), 48, sides=('left',)), 48)
+
+
+def darkened_foot(plate):
+    # the plate's pale rock slab under the road would show as a comb between the grass blades: from
+    # row 176 down it is shaded toward the dark of the road's soil
+    values = np.asarray(plate).astype(float)
+    rows = np.arange(values.shape[0])[:, None]
+    amount = np.clip((rows - 176) / 16, 0, 0.85)[..., None]
+    values[..., :3] = values[..., :3] * (1 - amount) + np.array(SOIL_DARK) * amount
+
+    return Image.fromarray(values.astype(np.uint8), 'RGBA')
 
 
 def trail_front(painting):
@@ -305,14 +334,14 @@ def layers(painting):
     front = ('bottom',)
 
     return {
-        'trail-near': (trail_near(painting), near, None),
+        'trail-near': (trail_near(painting), near, -TRAIL_LIFT),
         'trail-front': (trail_front(painting), front, 12),
         'river-near': (river_near(painting), near, None),
         'river-front': (river_front(painting), front, 12),
         'climb-near': (climb_near(painting), ('top', 'bottom'), None),
-        'climb-front': (climb_front(painting), ('top',), 0),
+        'climb-front': (climb_front(painting), ('top',), -8),
         'summit-near': (summit_near(painting), near, None),
         'summit-front': (summit_front(painting), front, 12),
-        'pool-near': (pool_near(painting), ('left', 'right', 'top', 'bottom'), None),
+        'pool-near': (pool_near(painting), ('right', 'top', 'bottom'), None),
         'pool-front': (pool_front(painting), front, 12),
     }
