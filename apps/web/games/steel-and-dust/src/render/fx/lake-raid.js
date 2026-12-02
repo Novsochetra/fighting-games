@@ -4,7 +4,7 @@ import { GYRO } from '../../data/lake-hazards.js';
 import { drawLakeFrame } from '../scene/lake-sprites.js';
 
 // the flash is quick and the smoke hangs: the tick each frame ends on
-const BLAST_FRAME_ENDS = [3, 7, 13, 24];
+const BLAST_FRAME_ENDS = [3, 7, 13, 20, 27, 34];
 
 export function blastFrame(time) {
   const frame = BLAST_FRAME_ENDS.findIndex((end) => time < end);

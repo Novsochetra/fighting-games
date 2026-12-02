@@ -12,7 +12,7 @@ export const TONLE_SAP = {
   crates: ['sword', 'ration', 'spear', 'ration', 'axe', 'ration'],
   props: [],
   entry: 'templeGateBroken',
-  endWall: 'templeGate',
+  endWall: 'lakeGate',
   zones: [
     {
       label: 'Stilt Village',

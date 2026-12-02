@@ -39,11 +39,11 @@ describe('the raid over the fighters', () => {
   });
 
   it('plays a blast through its frames, the flash quick and the smoke held', () => {
-    const seen = [0, 3, 7, 13, 23].map(
+    const seen = [0, 3, 7, 13, 20, 27, 33].map(
       (time) => frames(record({ blasts: [{ x: 50, y: 184, time }] }), 'blast')[0],
     );
 
-    expect(seen).toEqual([0, 1, 2, 3, 3]);
+    expect(seen).toEqual([0, 1, 2, 3, 4, 5, 5]);
   });
 
   it("lights each bomb's fuse with a spark, so it shows against the night", () => {

@@ -377,3 +377,21 @@ egrets, fish), and the Crocodile King himself. The art for these is round 5:
 - a faint lamp glow behind every fighter on the Tonle Sap keeps them readable on the dark decks
 - life on the open lake from the round 4 sheets: a flock of egrets crosses the sky now and then
   and fish leap between the hulls, timed from the tick count
+
+## Round 5 art in the game (2026-12-02)
+
+- the pool closes with a night village gate (`lakeGate`, from `r5-lake-gate`), its broken twin
+  the way out; the next mission still opens through the Bayon's broken temple gate
+- the lake's near swell is the new `r5-lake-chop`, cut seamless and see-through, and the pool
+  has its own still water (`pool-water`) in front of the raft, under the low root arch
+- a bomb that misses every deck throws up a spout (`water-blast`, six frames) as well as its
+  rings; one on a deck ends in two frames of smoke drifting off (`r5-blast-smoke`)
+- a falling bomb lays a warning ring on the deck (`bomb-ring`, light on black, added on and
+  squashed flat), wide and faint high up, small and bright as it lands
+- the forest pier's painted torch burns (`torch`, four frames), and a deck fire turns now and
+  then so its flames lick
+- left out: `r5-gyro-hit-match` came out a different machine (another pilot and paint) from
+  `gyro.png`, so the damaged gyrocopter is still shown by its smoke
+- the Crocodile King still waits on animation: Krea's dive, rise, roll and swim are usable, but
+  there is no idle loop, the crawl barely moves and the bite shows only his front half; the Naga
+  stands in

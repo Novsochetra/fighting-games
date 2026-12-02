@@ -28,6 +28,50 @@ describe('the water and the decks under the raid', () => {
     expect(record(game)).toContain(`fillStyle=${FX_COLORS.telegraph}`);
   });
 
+  it('lay the warning ring flat under a falling bomb, added onto the deck, closing in as it drops', () => {
+    const { game } = createChaseGame();
+    const ringFrame = (y) => {
+      game.lakeRaid.bombs = [{ x: game.player.x, y, vx: 0, vy: 1, batted: false }];
+      const log = record(game);
+      const ring = log.find((line) => line.startsWith('drawImage(img(bomb-ring.png)'));
+
+      return { frame: Number(ring.split(',')[1]) / LAKE_SPRITES.bombRing.frameWidth, ring, log };
+    };
+
+    const high = ringFrame(80);
+    const low = ringFrame(170);
+    expect(high.log).toContain('globalCompositeOperation=lighter');
+    expect(high.ring.endsWith(`,${LAKE_SPRITES.bombRing.frameWidth},10)`)).toBe(true);
+    expect(low.frame).toBeGreaterThan(high.frame);
+  });
+
+  it('play the spout where a bomb fell in through its frames', () => {
+    const { game } = createChaseGame();
+    const spoutFrame = (time) => {
+      game.lakeRaid.spouts = [{ x: 200, y: LAKE.level, time }];
+      const log = record(game);
+      const spout = log.find((line) => line.startsWith('drawImage(img(water-blast.png)'));
+
+      return Number(spout.split(',')[1]) / LAKE_SPRITES.waterBlast.frameWidth;
+    };
+
+    expect([0, 6, 18, 35].map(spoutFrame)).toEqual([0, 1, 3, 5]);
+  });
+
+  it('turn a deck fire now and then, so its flames lick', () => {
+    const { game, deck } = createChaseGame();
+    game.lakeRaid.fires = [{ deck, dx: 0, time: 0, singe: 0 }];
+    const turned = [0, 7].map((tick) => {
+      game.tickCount = tick;
+      const log = record(game);
+      const fire = log.findIndex((line) => line.startsWith('drawImage(img(fire.png)'));
+
+      return log[fire - 1] === 'scale(-1,1)';
+    });
+
+    expect(turned).toEqual([false, true]);
+  });
+
   it('mark nothing under a bomb over open water', () => {
     const { game, deck } = createChaseGame();
     game.lakeRaid.bombs.push({ x: deck.x - 13, y: 120, vx: 0, vy: 1, batted: false });

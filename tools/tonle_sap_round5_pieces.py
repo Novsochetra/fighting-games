@@ -1,0 +1,87 @@
+"""Build the Tonle Sap pieces round 5 paints outside the lake sprites.
+
+    python3 tools/tonle_sap_round5_pieces.py [<concepts>]
+
+reads the keyed game-size cut-outs in concepts/stages/tonle-sap/game-size/r5/ and writes the
+night village gate that closes the stage, whole and smashed (assets/sprites/props/), and two
+front layers of the stage's scenes (assets/backdrops/tonle-sap/): the lake's near swell, see-through
+over the hulls' waterline, and the still water of Croc's Pool. Each is folded and tinted like the
+lake sprites, by `tonle_sap_sprites.py`'s own steps.
+"""
+import sys
+from pathlib import Path
+from PIL import Image
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from painting_layers import column_cost  # noqa: E402
+from tonle_sap_sprites import CONCEPTS, fold, save, scaled  # noqa: E402
+
+GAME = Path(__file__).resolve().parent.parent / 'apps/web/games/steel-and-dust/assets'
+PROPS = GAME / 'sprites/props'
+BACKDROPS = GAME / 'backdrops/tonle-sap'
+# the first row of the chop painting's crests, at the scale tonle_sap_round5.py cut it
+CHOP_TOP = 124
+POOL_WATER_TOP = 127
+
+
+def build_gate(sheet):
+    gates = sheet('r5/r5-lake-gate.png')
+    for box, name in (((18, 22, 133, 142), 'lake-gate.png'), ((145, 22, 259, 142), 'lake-gate-broken.png')):
+        # a wall and its broken twin share one even width, so the smashed one stands on the
+        # columns the whole one stood on
+        gate = scaled(gates.crop(box), 112 / 120)
+        cell = Image.new('RGBA', (108, 112))
+        cell.alpha_composite(gate, ((108 - gate.width) // 2, 0))
+        save(cell, PROPS / name, 28, 6, 0.5)
+
+
+def seamless(image, min_width):
+    pixels_of = image.load()
+    pairs = ((a, b) for a in range(1, image.width - min_width) for b in range(a + min_width, image.width))
+    left, right = min(pairs, key=lambda pair: column_cost(pixels_of, image.height, *pair))
+
+    return image.crop((left, 0, right, image.height))
+
+
+def see_through(image, water, crest):
+    # the swell lies over the hulls' waterline: its water lets them show a little, its crests not
+    out = image.copy()
+    for x in range(image.width):
+        for y in range(image.height):
+            red, green, blue, alpha = image.getpixel((x, y))
+            if alpha:
+                out.putpixel((x, y), (red, green, blue, crest if red + green + blue > 360 else water))
+
+    return out
+
+
+def build_lake_front(sheet):
+    chop = sheet('r5/r5-lake-chop.png')
+    band = seamless(chop.crop((0, CHOP_TOP, chop.width, CHOP_TOP + 20)), 400)
+    out = fold(band, 20, 2, 0.3)
+    see_through(out, 200, 215).save(BACKDROPS / 'lake-front.png')
+    print('lake-front.png', out.size)
+
+
+def build_pool_water(sheet):
+    # round 5's lily water as a front layer in Croc's Pool, 216 rows like every scene layer: its
+    # surface lies under the fighters' feet and over the raft's lower logs, so the raft floats
+    water = sheet('r5/r5-pool-water.png')
+    band = seamless(water.crop((0, POOL_WATER_TOP, water.width, POOL_WATER_TOP + 24)), 380)
+    layer = Image.new('RGBA', (band.width, 216))
+    layer.alpha_composite(see_through(fold(band, 24, 2, 0.3), 235, 255), (0, 216 - band.height))
+    layer.save(BACKDROPS / 'pool-water.png')
+    print('pool-water.png', layer.size)
+
+
+def build(concepts):
+    def sheet(name):
+        return Image.open(concepts / name).convert('RGBA')
+
+    build_gate(sheet)
+    build_lake_front(sheet)
+    build_pool_water(sheet)
+
+
+if __name__ == '__main__':
+    build(Path(sys.argv[1]) if len(sys.argv) > 1 else CONCEPTS)

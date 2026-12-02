@@ -10,7 +10,17 @@ import { currentZone } from '../stage/mission.js';
 // what comes at the convoy across the open lake: logs drifting down on it and a gyrocopter's
 // bombing runs. Their clock runs only while the fight is out on the water and the boats sail
 export function createLakeRaid() {
-  return { clock: 0, logs: [], gyro: null, bombs: [], blasts: [], fires: [], rings: [], passes: 0 };
+  return {
+    clock: 0,
+    logs: [],
+    gyro: null,
+    bombs: [],
+    blasts: [],
+    fires: [],
+    rings: [],
+    spouts: [],
+    passes: 0,
+  };
 }
 
 function raidingZone(game) {

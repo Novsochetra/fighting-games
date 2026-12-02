@@ -35,6 +35,17 @@ describe('the landings drawn on the road', () => {
     expect(log).toContain('globalCompositeOperation=lighter');
   });
 
+  it("burn a flame on the forest pier's painted torch, at the spot the sprite gives", () => {
+    const log = record([{ kind: 'pierForest', x: 400, y: GROUND_Y }]);
+    const { anchorX, anchorY, flames } = LAKE_SPRITES.pierForest;
+    const torch = LAKE_SPRITES.torch;
+    const [flameX, flameY] = flames[0];
+
+    expect(log).toContain(
+      `drawImage(img(torch.png),0,0,${torch.frameWidth},${torch.frameHeight},${400 - anchorX + flameX - torch.anchorX},${GROUND_Y - anchorY + flameY - torch.anchorY},${torch.frameWidth},${torch.frameHeight})`,
+    );
+  });
+
   it('skip a landing out of sight', () => {
     expect(record([{ kind: 'pierForest', x: 2000, y: GROUND_Y }], 0)).toEqual([]);
   });

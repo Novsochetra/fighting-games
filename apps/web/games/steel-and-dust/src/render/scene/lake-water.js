@@ -1,11 +1,9 @@
-import { LAKE_COLORS } from '../../art/lake-colors.js';
-import { FX_COLORS } from '../../art/fx-colors.js';
 import { VIEW_WIDTH } from '../../config.js';
 import { BOAT_DECK_Y, LAKE } from '../../data/boats.js';
-import { BOMB, DRIFT_LOG, GYRO } from '../../data/lake-hazards.js';
+import { BOMB, DRIFT_LOG } from '../../data/lake-hazards.js';
 import { isConvoy } from '../../sim/hazards/boat-motion.js';
 import { logBob } from '../../sim/hazards/drift-logs.js';
-import { floorUnderBomb } from '../../sim/hazards/gyro-bombs.js';
+import { drawBombMarks } from './bomb-marks.js';
 import { drawLakeFrame } from './lake-sprites.js';
 
 const FIRE_FADE = 20;
@@ -16,7 +14,6 @@ const SPRAY_ALPHA = 0.8;
 const SPRAY_BACK = 30;
 // the log's own painted width, wider than the reach it strikes with
 const LOG_HALF = 45;
-const WARN_ROWS = 40;
 
 const onScreen = (x, cameraX, margin) => x > cameraX - margin && x < cameraX + VIEW_WIDTH + margin;
 
@@ -65,38 +62,24 @@ function drawFires(context, sheets, { raid, tick }) {
     const left = BOMB.fireTicks - fire.time;
     context.globalAlpha = Math.min(1, left / FIRE_FADE);
     const frame = Math.floor((tick + fire.dx) / 5) % 4;
+    // the painted frames barely move: turning it now and then makes the flames lick
+    const facing = Math.floor((tick + fire.dx) / 7) % 2 ? -1 : 1;
     drawLakeFrame(context, sheets, {
       name: 'fire',
       frame,
       x: fire.deck.x + fire.dx,
       y: fire.deck.y,
+      facing,
     });
   }
 
   context.globalAlpha = 1;
 }
 
-// the decks are dark wood at night, so the bomb's mark is a red glow round its shadow, growing
-// as the bomb falls and blinking once it is close
-function drawShadow(painter, { bomb, floor, tick }) {
-  const closeness = Math.min(1, Math.max(0, 1 - (floor - bomb.y) / (floor - GYRO.y)));
-  const half = Math.round(4 + 10 * closeness);
-  const blink = floor - bomb.y < WARN_ROWS && (tick >> 2) & 1;
-
-  painter.alpha(blink ? 0.85 : 0.3 + 0.4 * closeness);
-  painter.use(FX_COLORS.telegraph).rect(bomb.x - half, floor - 2, half * 2, 3);
-  painter.use(FX_COLORS.dangerLight).rect(bomb.x - half + 2, floor - 3, half * 2 - 4, 1);
-  painter.alpha(0.6);
-  painter.use(LAKE_COLORS.bombShadow).rect(bomb.x - half / 2, floor - 2, half, 2);
-  painter.alpha(1);
-}
-
-function drawShadows(painter, { game, raid }) {
-  for (const bomb of raid.bombs) {
-    const floor = floorUnderBomb(game, bomb);
-    if (!bomb.batted && floor < LAKE.level) {
-      drawShadow(painter, { bomb, floor, tick: game.tickCount });
-    }
+function drawSpouts(context, sheets, raid) {
+  for (const spout of raid.spouts ?? []) {
+    const frame = Math.min(5, Math.floor(spout.time / 6));
+    drawLakeFrame(context, sheets, { name: 'waterBlast', frame, x: spout.x, y: LAKE.swell + 4 });
   }
 }
 
@@ -130,5 +113,6 @@ export function drawLakeWater(painter, { game, sheets, cameraX }) {
   drawRings(painter.context, sheets, raid);
   drawLogs(painter.context, sheets, { raid, cameraX, tick });
   drawFires(painter.context, sheets, { raid, tick });
-  drawShadows(painter, { game, raid });
+  drawBombMarks(painter, { game, raid, sheets });
+  drawSpouts(painter.context, sheets, raid);
 }

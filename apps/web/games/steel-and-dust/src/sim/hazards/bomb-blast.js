@@ -9,7 +9,8 @@ import { downGyro } from './gyro-down.js';
 import { hazardAttacker } from './hazard-attacker.js';
 import { isRaider, throwOverboard } from './overboard.js';
 
-const BLAST_TICKS = 24;
+const BLAST_TICKS = 34;
+const SPOUT_TICKS = 36;
 
 function blastArea({ x, y }) {
   return { x: x - BOMB.reach, y: y - BOMB.rise, width: BOMB.reach * 2, height: BOMB.rise + 8 };
@@ -64,16 +65,18 @@ export function explode(game, bomb, gyro = null) {
 export function splashDown(game, bomb) {
   addSplash(game, { x: bomb.x, y: bomb.y });
   game.lakeRaid.rings.push({ x: bomb.x, y: bomb.y, time: 0 });
+  game.lakeRaid.spouts.push({ x: bomb.x, y: bomb.y, time: 0 });
   game.io.sfx('splash', false, { x: bomb.x });
 }
 
 export function updateBlasts(game) {
   const raid = game.lakeRaid;
-  for (const effect of [...raid.blasts, ...raid.fires, ...raid.rings]) {
+  for (const effect of [...raid.blasts, ...raid.fires, ...raid.rings, ...raid.spouts]) {
     effect.time++;
   }
 
   raid.blasts = raid.blasts.filter((blast) => blast.time < BLAST_TICKS);
   raid.rings = raid.rings.filter((ring) => ring.time < BLAST_TICKS * 2);
+  raid.spouts = raid.spouts.filter((spout) => spout.time < SPOUT_TICKS);
   raid.fires = raid.fires.filter((fire) => fire.time < BOMB.fireTicks && fire.deck.afloat);
 }

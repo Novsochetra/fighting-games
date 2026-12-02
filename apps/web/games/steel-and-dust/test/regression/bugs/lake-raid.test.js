@@ -28,8 +28,22 @@ describe('the lake raid, as first built', () => {
     expect(game.lakeRaid.rings[0].y).toBe(LAKE.level);
   });
 
-  it("never plays the blast painting's last frame, a dark puff that read as a bomb on the deck", () => {
-    expect(LAKE_SPRITES.blast.frames).toBe(4);
+  it('ends the blast in smoke drifting off, never a dark round puff that reads as a bomb', () => {
+    const { file, frames, frameWidth, frameHeight } = LAKE_SPRITES.blast;
+    const art = readPngAlpha(join(LAKE_ART, file));
+    const left = (frames - 1) * frameWidth;
+    const columns = new Set();
+    const rows = new Set();
+    for (let y = 0; y < frameHeight; y++) {
+      for (let x = left; x < left + frameWidth; x++) {
+        if (art.alpha(x, y) > 0) {
+          columns.add(x);
+          rows.add(y);
+        }
+      }
+    }
+
+    expect(columns.size).toBeGreaterThan(rows.size * 1.5);
   });
 
   it('flies the gyrocopter below the HUD', () => {

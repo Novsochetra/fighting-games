@@ -5,7 +5,7 @@
 reads the keyed game-size cut-outs in concepts/stages/tonle-sap/game-size/ and writes
 apps/web/games/steel-and-dust/assets/sprites/lake/: the two piers, the boss raft, the drifting
 log, the stake fence, the breakables, the collapsing planks, the gyrocopter and its bomb, and the
-blast, fire, ring and spray strips. Each piece is cut from its sheet, scaled with hard edges,
+blast, water blast, fire, ring, warning ring, torch and spray strips. Each piece is cut from its sheet, scaled with hard edges,
 tinted toward the stage's night (warm lamp and fire colours keep their own light), folded to a
 small palette of its own, and the gyrocopter gets the 1 px near-black outline every fighter has.
 Each strip is one row of frames of one size; src/data/lake-sprites.js holds the sizes.
@@ -367,11 +367,56 @@ def build_raid(sheet):
     blast = sheet('fx-blast.png')
     # the painting's last frame, a dark puff round an ember, reads as a bomb left lying on the deck
     boxes = ((22, 50, 39, 68), (51, 38, 83, 71), (87, 26, 141, 77), (143, 33, 183, 73))
-    save(strip([trimmed(piece(blast, box)) for box in boxes], 56, 52, 'middle'), 'blast.png', 16, 10, 0)
+    frames = [trimmed(piece(blast, box)) for box in boxes]
+    # round 5's smoke, its cloud then its wisps, thins the blast out instead of it popping away
+    smoke = sheet('r5/r5-blast-smoke.png')
+    frames += [trimmed(piece(smoke, box, 0.33)) for box in ((4, 8, 156, 117), (156, 20, 273, 103))]
+    save(strip(frames, 56, 52, 'middle'), 'blast.png', 16, 10, 0)
 
     fire = sheet('fx-fire.png')
     frames = [trimmed(piece(fire, (x, 16, x + 30, 48))) for x in (7, 44, 82, 119)]
     save(strip(frames, 30, 32), 'fire.png', 8, 10, 0)
+
+
+def lit_box(image, threshold=60):
+    lit = [(x, y) for x in range(image.width) for y in range(image.height) if sum(image.getpixel((x, y))[:3]) > threshold]
+
+    return min(x for x, _ in lit), min(y for _, y in lit), max(x for x, _ in lit) + 1, max(y for _, y in lit) + 1
+
+
+def flames_on_black(image, box):
+    # the torch flames came inside painted frames: only the flame's own fire is kept
+    out = Image.new('RGBA', image.size)
+    x0, y0, x1, y1 = box
+    for x in range(x0, x1):
+        for y in range(y0, y1):
+            red, green, blue = image.getpixel((x, y))[:3]
+            if red > 150 and green > 40 and red > blue + 60:
+                out.putpixel((x, y), (red, green, blue, 255))
+
+    return trimmed(out)
+
+
+def build_round5_effects(sheet):
+    water = sheet('r5/r5-water-blast.png')
+    boxes = ((0, 18, 47, 86), (47, 18, 95, 86), (95, 18, 144, 86), (144, 18, 191, 86), (191, 18, 240, 86), (240, 18, 288, 86))
+    save(strip([trimmed(piece(water, box)) for box in boxes], 48, 64), 'water-blast.png', 12, 2, 0.2)
+
+    rings = Image.open(CONCEPTS / 'r5' / 'r5-bomb-mark-glow.png').convert('RGB')
+    glows = [rings.crop(box).crop(lit_box(rings.crop(box))) for box in ((4, 0, 112, 103), (112, 0, 190, 103), (190, 0, 238, 103))]
+    # one factor for all three, so the ring still closes in from frame to frame
+    factor = 32 / glows[0].width
+    frames = [glow.resize((round(glow.width * factor), round(glow.height * factor)), Image.Resampling.LANCZOS) for glow in glows]
+    ring_strip = Image.new('RGB', (34 * 3, 34))
+    for i, frame in enumerate(frames):
+        ring_strip.paste(frame, (i * 34 + (34 - frame.width) // 2, (34 - frame.height) // 2))
+    ring_strip.convert('RGBA').save(OUT / 'bomb-ring.png')
+    print('bomb-ring.png', ring_strip.size, 'light on black')
+
+    torches = Image.open(CONCEPTS / 'r5' / 'r5-torch-flame-loose.png').convert('RGBA')
+    frames = [flames_on_black(torches, (x, 0, x + 98, torches.height)) for x in (0, 98, 196, 294)]
+    frames = [frame.resize((10, round(10 * frame.height / frame.width)), Image.Resampling.BOX) for frame in frames]
+    save(strip([solid(frame) for frame in frames], 12, 18), 'torch.png', 8, 6, 0)
 
 
 def build_wreck(sheet):
@@ -412,6 +457,7 @@ def build(concepts):
     build_obstacles(sheet)
     build_raid(sheet)
     build_wreck(sheet)
+    build_round5_effects(sheet)
     build_water(sheet)
     build_life(sheet)
 

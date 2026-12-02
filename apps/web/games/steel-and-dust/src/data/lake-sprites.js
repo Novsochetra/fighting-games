@@ -25,6 +25,7 @@ export const LAKE_SPRITES = {
       [156, 48],
       [184, 60],
     ],
+    flames: [[156, 52]],
   },
   poolRaft: {
     file: 'pool-raft.png',
@@ -68,7 +69,7 @@ export const LAKE_SPRITES = {
     file: 'blast.png',
     frameWidth: 56,
     frameHeight: 52,
-    frames: 4,
+    frames: 6,
     anchorX: 28,
     anchorY: 30,
   },
@@ -92,4 +93,22 @@ export const LAKE_SPRITES = {
     anchorY: 11,
   },
   fish: { file: 'fish.png', frameWidth: 26, frameHeight: 27, frames: 4, anchorX: 13, anchorY: 25 },
+  waterBlast: {
+    file: 'water-blast.png',
+    frameWidth: 48,
+    frameHeight: 64,
+    frames: 6,
+    anchorX: 24,
+    anchorY: 62,
+  },
+  // light painted on black: drawn adding it, squashed flat onto the deck
+  bombRing: {
+    file: 'bomb-ring.png',
+    frameWidth: 34,
+    frameHeight: 34,
+    frames: 3,
+    anchorX: 17,
+    anchorY: 17,
+  },
+  torch: { file: 'torch.png', frameWidth: 12, frameHeight: 18, frames: 4, anchorX: 6, anchorY: 17 },
 };

@@ -7,4 +7,5 @@ export const WALL_DEBRIS = {
   templeDoor: ['#cb6c5e', '#f28c6c', '#a24e56'],
   wardenGate: ['#502d27', '#3a2222', '#372f2f'],
   templeGate: ['#ac7a68', '#ca9d69', '#5a393f'],
+  lakeGate: ['#5a3a2a', '#7a5434', '#2e2020'],
 };

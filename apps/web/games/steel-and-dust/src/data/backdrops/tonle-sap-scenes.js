@@ -107,6 +107,10 @@ export const TONLE_SAP_SCENES = {
       },
     ],
     // the lilies and the root arch sit low, clear of the boss, who is long and low
-    fronts: [{ name: 'pool-front', parallax: 1.15, offsetY: 16, lights: [] }],
+    fronts: [
+      // water before the raft, still with the play plane, so the raft floats in it
+      { name: 'pool-water', parallax: 1, lights: [] },
+      { name: 'pool-front', parallax: 1.15, offsetY: 16, lights: [] },
+    ],
   },
 };
