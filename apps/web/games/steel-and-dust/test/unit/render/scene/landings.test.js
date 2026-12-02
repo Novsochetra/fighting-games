@@ -10,9 +10,9 @@ import { createRecordingContext } from '../../../support/recording-canvas.js';
 const sheets = loadLakeSprites({ createImage: () => new FakeImage(), baseUrl: '' });
 const halo = { ready: true, image: { width: 40, height: 40, recordingId: () => 'img(halo)' } };
 
-function record(landings, cameraX = 0) {
+function record(landings, cameraX = 0, tick = 0) {
   const { context, log } = createRecordingContext(null);
-  drawLandings(createPainter(context), { landings, cameraX, sheets, tick: 0, halo });
+  drawLandings(createPainter(context), { landings, cameraX, sheets, tick, halo });
 
   return log;
 }
@@ -44,6 +44,17 @@ describe('the landings drawn on the road', () => {
     expect(log).toContain(
       `drawImage(img(torch.png),0,0,${torch.frameWidth},${torch.frameHeight},${400 - anchorX + flameX - torch.anchorX},${GROUND_Y - anchorY + flameY - torch.anchorY},${torch.frameWidth},${torch.frameHeight})`,
     );
+  });
+
+  it('turn the torch flame now and then, so it licks', () => {
+    const turned = [0, 9].map((tick) => {
+      const log = record([{ kind: 'pierForest', x: 400, y: GROUND_Y }], 0, tick);
+      const torch = log.findIndex((line) => line.startsWith('drawImage(img(torch.png)'));
+
+      return log[torch - 1] === 'scale(-1,1)';
+    });
+
+    expect(turned).toEqual([false, true]);
   });
 
   it('skip a landing out of sight', () => {

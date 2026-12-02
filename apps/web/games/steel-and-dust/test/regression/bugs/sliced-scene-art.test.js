@@ -117,4 +117,13 @@ describe('the Tonle Sap scenes, mended where their paintings were sliced', () =>
     clear(strip('pool-near'), [333, 103, 347, 185]);
     clear(strip('village-near'), [531, 86, 535, 92]);
   });
+
+  it("end the market on its shop, no stall left to slide behind the market pier's hut", () => {
+    const market = strip('market-near');
+    for (let x = 571; x < market.width; x++) {
+      for (let y = 0; y < market.height; y++) {
+        expect(market.alpha(x, y), `${x},${y}`).toBe(0);
+      }
+    }
+  });
 });

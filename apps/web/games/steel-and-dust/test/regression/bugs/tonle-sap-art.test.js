@@ -1,5 +1,6 @@
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { VIEW_HEIGHT } from '../../../src/config.js';
 import { TONLE_SAP } from '../../../src/data/backdrops/tonle-sap.js';
 import { LAKE_SPRITES } from '../../../src/data/lake-sprites.js';
 import { readPngAlpha } from '../../support/png-alpha.js';
@@ -94,6 +95,30 @@ describe('the Tonle Sap art, as the Fable review found it', () => {
       }
 
       expect(warm / 25, `${x},${y}`).toBeGreaterThanOrEqual(0.75);
+    }
+  });
+
+  it("hangs the village front's lantern whole on the screen, not under its bottom", () => {
+    const front = TONLE_SAP.scenes.village.fronts.find((layer) => layer.name === 'village-front');
+    const art = strip('village-front');
+    const [x, y] = front.lights[0];
+    let bottom = y;
+    while (art.alpha(x, bottom + 1) > 0) {
+      bottom++;
+    }
+
+    expect(bottom + front.offsetY).toBeLessThan(VIEW_HEIGHT);
+  });
+
+  it("burns one flame on the forest pier's torch, the game's own, not a still painted one too", () => {
+    const pier = lakeSprite('pierForest');
+    const [x, y] = LAKE_SPRITES.pierForest.flames[0];
+    const { frameWidth, frameHeight, anchorX, anchorY } = LAKE_SPRITES.torch;
+
+    for (let px = x - anchorX; px < x - anchorX + frameWidth; px++) {
+      for (let py = y - anchorY; py < y - anchorY + frameHeight - 1; py++) {
+        expect(pier.alpha(px, py), `${px},${py}`).toBe(0);
+      }
     }
   });
 

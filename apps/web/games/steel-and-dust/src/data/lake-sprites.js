@@ -110,5 +110,5 @@ export const LAKE_SPRITES = {
     anchorX: 17,
     anchorY: 17,
   },
-  torch: { file: 'torch.png', frameWidth: 12, frameHeight: 18, frames: 4, anchorX: 6, anchorY: 17 },
+  torch: { file: 'torch.png', frameWidth: 14, frameHeight: 22, frames: 4, anchorX: 7, anchorY: 21 },
 };

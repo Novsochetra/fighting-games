@@ -30,7 +30,7 @@ export const TONLE_SAP_SCENES = {
         parallax: 1.2,
         // the post, lantern and prow stand in the water before the boardwalk, under the fight
         offsetY: 46,
-        lights: [[72, 161]],
+        lights: [[72, 150]],
       },
     ],
   },
@@ -55,8 +55,6 @@ export const TONLE_SAP_SCENES = {
           [424, 112],
           [482, 122],
           [567, 122],
-          [591, 123],
-          [632, 123],
         ],
       },
     ],

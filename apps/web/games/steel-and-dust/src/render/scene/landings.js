@@ -20,7 +20,15 @@ function drawLandingFlames(context, { landing, sheets, tick }) {
 
   (flames ?? []).forEach(([flameX, flameY], index) => {
     const frame = ((tick >> 2) + index) % LAKE_SPRITES.torch.frames;
-    drawLakeFrame(context, sheets, { name: 'torch', frame, x: x + flameX, y: top + flameY });
+    // the painted frames barely differ: turning the flame now and then makes it lick
+    const facing = Math.floor((tick + index * 5) / 9) % 2 ? -1 : 1;
+    drawLakeFrame(context, sheets, {
+      name: 'torch',
+      frame,
+      x: x + flameX,
+      y: top + flameY,
+      facing,
+    });
   });
 }
 

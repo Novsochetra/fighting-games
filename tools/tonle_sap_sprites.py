@@ -38,6 +38,9 @@ PLANK_FROST = ({(173, 194, 240): (168, 160, 150), (137, 162, 216): (140, 134, 12
 # the planks' warm wood read as a table laid over the gap beside the boardwalk's grey boards: above
 # this row it weathers to their grey, and the lip under it stays warm, the tell that they give way
 PLANK_LIP = 21
+# the forest pier's torch was painted burning, a still flame with a cold core: the game burns its
+# own flame on it instead
+FOREST_TORCH_FLAME = (148, 26, 164, 53)
 RAFT_LANTERNS = [(8, 40, 44, 80), (348, 40, 384, 80)]
 
 
@@ -330,7 +333,7 @@ def build_landings(sheet):
     save(market, 'pier-market.png', 28, 6, 0.45, lambda out: recoloured(out, *MARKET_LANTERN_CORES))
 
     forest = without_tree(solid(sheet('r4/r4-pier-forest.png')), FOREST_PIER, FOREST_SEAMS)
-    save(forest, 'pier-forest.png', 28, 6, 0.45, lambda out: recoloured(out, *FOREST_DASH))
+    save(forest, 'pier-forest.png', 28, 6, 0.45, lambda out: unlit(recoloured(out, *FOREST_DASH)))
 
     raft = warm_lanterns(solid(sheet('r4/r4-pool-raft.png')), RAFT_LANTERNS)
     save(scaled(raft, 0.9), 'pool-raft.png', 24, 6, 0.4)
@@ -400,7 +403,8 @@ def flames_on_black(image, box):
     for x in range(x0, x1):
         for y in range(y0, y1):
             red, green, blue = image.getpixel((x, y))[:3]
-            if red > 150 and green > 40 and red > blue + 60:
+            # the flame's white-hot heart is as much its fire as the orange round it
+            if red > 150 and green > 40 and (red > blue + 60 or blue > 170):
                 out.putpixel((x, y), (red, green, blue, 255))
 
     return trimmed(out)
@@ -426,9 +430,11 @@ def build_round5_effects(sheet):
     print('bomb-ring.png', ring_strip.size, 'light on black')
 
     torches = Image.open(CONCEPTS / 'r5' / 'r5-torch-flame-loose.png').convert('RGBA')
-    frames = [flames_on_black(torches, (x, 0, x + 98, torches.height)) for x in (0, 98, 196, 294)]
-    frames = [frame.resize((10, round(10 * frame.height / frame.width)), Image.Resampling.BOX) for frame in frames]
-    save(strip([solid(frame) for frame in frames], 12, 18), 'torch.png', 8, 6, 0)
+    # inside each painted frame's wooden border, which is as warm as the flame
+    frames = [flames_on_black(torches, (x + 8, 52, x + 78, 124)) for x in (7, 105, 205, 305)]
+    # as tall as the painted flame it replaces on the forest pier's torch
+    frames = [frame.resize((13, round(13 * frame.height / frame.width)), Image.Resampling.BOX) for frame in frames]
+    save(strip([solid(frame) for frame in frames], 14, 22), 'torch.png', 8, 6, 0)
 
 
 def build_wreck(sheet):
@@ -458,6 +464,13 @@ def without_edge_crumbs(image, largest=2):
         if len(part) <= largest and (min(xs) == 0 or max(xs) == image.width - 1):
             for spot in part:
                 out.putpixel(spot, (0, 0, 0, 0))
+
+    return out
+
+
+def unlit(image):
+    out = image.copy()
+    out.paste((0, 0, 0, 0), FOREST_TORCH_FLAME)
 
     return out
 

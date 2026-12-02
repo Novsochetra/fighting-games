@@ -10,7 +10,8 @@ mirrored round its pole or middle, or takes out what cannot be completed:
   seed of the same painting, mirrored, in the strip's own colours, behind its neighbours
 - market-near: the fruit stall, the two fish-rack boats and the shop each mirror their whole half
   over the sliced one; the strip grows to hold the last fish rack
-- village-front: a scrap of a post, sliced on every side, is taken out
+- village-front: a scrap of a post, sliced on every side, is taken out, and the lantern, which hung
+  under the screen's bottom, is lifted on its arm
 - market-front: the awning cut through its stripes at both ends gets a dark hem down each
 - pool-front: the root at the strip's right end is the left one mirrored, so where two copies of
   the strip meet the roots run on into each other instead of ending on two different cuts; the
@@ -18,7 +19,8 @@ mirrored round its pole or middle, or takes out what cannot be completed:
 - village-near: the second watchtower, which stood beside the first on one screen, is taken out
 - pool-near: the fig's canopy, cut flat along its top, gets a ragged edge
 - lake-posts: the mooring post that hid the fight on the decks is taken out; the reeds stay
-- market-near: the gateway's lit floor, read as a plank across the gap below it, is darkened
+- market-near: the gateway's lit floor, read as a plank across the gap below it, is darkened, and
+  the last fish-rack boat, which slid behind the market pier's hut, is taken out
 - the specks the cut left in market-near, pool-near and lake-near are cleared, with the pool's
   right skull pole, which rose out of the closing gate's roof, and a lantern alone in the village's sky
 """
@@ -193,7 +195,7 @@ def mirrored_lights(lights, spans):
 # the pool's right skull pole rose out of the closing gate's roof, and a lantern hung in the
 # village's sky
 SPECKS = {
-    'market-near': [(476, 104), (475, 130), (477, 155), (423, 119), (109, 129)],
+    'market-near': [(476, 104), (475, 130), (477, 155), (423, 119), (109, 129), (566, 164), (570, 159)],
     'pool-near': [(184, 76), (183, 78), (231, 99), (244, 113), (225, 156), (235, 166), (76, 172), (340, 130)],
     'village-near': [(533, 89)],
     'lake-near': [(216, 105), (418, 158)],
@@ -201,6 +203,12 @@ SPECKS = {
 # the gateway's lit floor sits at the road's height behind the second gap and read as a plank
 # across it
 GATEWAY_FLOOR = (352, 179, 463, 185)
+# the market's last fish-rack boat slid behind the market pier's hut, its umbrella standing on the
+# hut's roof: it is taken out, clear of the shop beside it, whose mirrored hull ends at 566
+LAST_STALL = [(571, 0, 653, 160), (567, 160, 653, 216)]
+# the village front's lantern hung 11 rows under the screen's bottom: it and its arm are lifted,
+# still hooked to the post; the arm's root is lifted alone, above the rope bound round the post
+VILLAGE_LANTERN = ([(52, 115, 54, 133), (54, 115, 87, 193)], 11)
 # the pool strip's two copies met in the boss arena: rolled, they meet in its empty water instead
 POOL_FRONT_ROLL = 306
 # the fig's canopy was cut flat along this row, from the first column to the last
@@ -247,6 +255,17 @@ def ragged_top(image, top, left, right):
     return out
 
 
+def raised(image, boxes, rows):
+    out = image.copy()
+    for box in boxes:
+        out.paste((0, 0, 0, 0), box)
+
+    for box in boxes:
+        out.alpha_composite(image.crop(box), (box[0], box[1] - rows))
+
+    return out
+
+
 def mend(backdrops, concepts, out):
     def strip(name):
         return Image.open(backdrops / f'{name}.png').convert('RGBA')
@@ -255,10 +274,15 @@ def mend(backdrops, concepts, out):
     village = without_parts_at(village, SPECKS['village-near'])
     village.save(out / 'village-near.png')
 
-    market = without_parts_at(mend_market_near(strip('market-near')), SPECKS['market-near'])
+    market = mend_market_near(strip('market-near'))
+    for box in LAST_STALL:
+        market.paste((0, 0, 0, 0), box)
+
+    market = without_parts_at(market, SPECKS['market-near'])
     darkened(market, GATEWAY_FLOOR, 0.35).save(out / 'market-near.png')
 
-    without_part(strip('village-front'), 562).save(out / 'village-front.png')
+    front = without_part(strip('village-front'), 562)
+    raised(front, *VILLAGE_LANTERN).save(out / 'village-front.png')
     rolled(mend_pool_front(strip('pool-front')), POOL_FRONT_ROLL).save(out / 'pool-front.png')
     hemmed(strip('market-front'), 40, 276).save(out / 'market-front.png')
 
@@ -273,4 +297,5 @@ if __name__ == '__main__':
     concepts = Path(sys.argv[2]) if len(sys.argv) > 2 else CONCEPTS
     out = Path(sys.argv[3]) if len(sys.argv) > 3 else backdrops
     mend(backdrops, concepts, out)
-    print('market-near lights moved to', mirrored_lights(MARKET_NEAR_LIGHTS, MARKET_STALLS))
+    lights = [light for light in mirrored_lights(MARKET_NEAR_LIGHTS, MARKET_STALLS) if light[0] < LAST_STALL[0][0]]
+    print('market-near lights moved to', lights)

@@ -420,6 +420,9 @@ Fixed:
 
 Left, needing new art: the fig's crown over the pool (a thin band of leaves), the boardwalk tile's
 chevron every 137 px, the sunk raider boat painted as a different boat, the raft side-on against
-the boardwalk's perspective. Left as small: the village front's lantern runs 11 rows under the
-screen's bottom, the last market stall slides behind the pier hut near the market's end, and the
-torch flame is small on its painted torch.
+the boardwalk's perspective.
+
+Then the smaller ones: the village front's lantern, which hung 11 rows under the screen's bottom,
+is lifted on its arm; the market's last fish-rack boat, which slid behind the market pier's hut,
+is taken out, so the market ends on its shop; and the forest pier's torch burns the game's own
+flame, as tall as the still one painted on it, which is taken off.
