@@ -86,6 +86,25 @@ describe('the hero leaving a cleared road', () => {
     });
   }
 
+  it("runs on through the Tonle Sap's open gate, never leaping over its roof", () => {
+    const tonleSap = MISSIONS.find((mission) => mission.theme === 'tonleSap');
+    const { game } = clearedAt(tonleSap.index);
+    // the last road holds its hero in triumph, so its way out is started here as a road after it
+    // would start it
+    game.gateRun = { way: 'out', phase: 'run', free: false, inDoorway: false, alpha: 1 };
+    runUntil(game, smashed);
+    runUntil(game, () => game.gateRun.phase === 'walk');
+    expect(game.gateRun.doorway.open).toBe(true);
+
+    while (game.gateRun.phase === 'walk') {
+      expect(game.player.airborne).toBe(false);
+      runTicks(game, 1);
+    }
+
+    expect(game.gateRun.phase).toBe('gone');
+    expect(game.player.x).toBeGreaterThan(game.camera.x + VIEW_WIDTH);
+  });
+
   it("steps into a door's black hole and fades into the dark a little at a time", () => {
     const { game } = clearedAt(8);
     runUntil(game, () => game.gateRun?.phase === 'enter');

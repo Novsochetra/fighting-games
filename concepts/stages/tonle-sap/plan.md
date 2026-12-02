@@ -395,3 +395,31 @@ egrets, fish), and the Crocodile King himself. The art for these is round 5:
 - the Crocodile King still waits on animation: Krea's dive, rise, roll and swim are usable, but
   there is no idle loop, the crawl barely moves and the bite shows only his front half; the Naga
   stands in
+
+## Fable 5.2 review of the whole stage (2026-12-02)
+
+Fixed:
+
+- forest fern clumps were drawn along the bottom of every Tonle Sap screen (the theme named no
+  foreground of its own): the theme now names `none`
+- the broken lake gate's doors hang open: a hero leaving through it runs on through, not over its
+  roof (the last road never leaves, but a road after it will)
+- the pool's water started on a straight cut through the boardwalk: it is one strip over the
+  pool's whole scene, clear at first and fading in short of the raft
+- the swell ended on a straight cut at both piers: it runs 16 px on under each, thinning out
+- a boat's wake veiled the hull behind it: wakes are drawn under the boats, the bow spray still
+  over them; the drifting log rides lower, the swell over its lower rows
+- the way in is the Bayon's broken gate tinted to the lake's night (`templeGateNightBroken`)
+- taken out of the strips: the pool's right skull pole, which rose out of the gate's roof, and a
+  lantern alone in the village's sky; the raft moved left so its lantern clears the gate's
+- lights only on lamps: the village front post's three halos are one on its lantern, and the
+  market pier's bell no longer glows
+- the falling planks' wood weathers to the boardwalk's grey above a warm lip
+- the water spout's rings were cut at the frame's bottom; the egret's frames lost the neighbours'
+  stray pixels and the gate its loose lantern tassels
+
+Left, needing new art: the fig's crown over the pool (a thin band of leaves), the boardwalk tile's
+chevron every 137 px, the sunk raider boat painted as a different boat, the raft side-on against
+the boardwalk's perspective. Left as small: the village front's lantern runs 11 rows under the
+screen's bottom, the last market stall slides behind the pier hut near the market's end, and the
+torch flame is small on its painted torch.

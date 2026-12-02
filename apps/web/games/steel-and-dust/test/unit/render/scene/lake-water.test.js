@@ -4,7 +4,7 @@ import { LAKE } from '../../../../src/data/boats.js';
 import { LAKE_SPRITES } from '../../../../src/data/lake-sprites.js';
 import { createPainter } from '../../../../src/render/painter.js';
 import { loadLakeSprites } from '../../../../src/render/scene/lake-sprites.js';
-import { drawLakeWater } from '../../../../src/render/scene/lake-water.js';
+import { drawLakeWater, drawWakes } from '../../../../src/render/scene/lake-water.js';
 import { FakeImage } from '../../../support/fake-image.js';
 import { createChaseGame } from '../../../support/lake-game.js';
 import { createRecordingContext } from '../../../support/recording-canvas.js';
@@ -14,6 +14,13 @@ const sheets = loadLakeSprites({ createImage: () => new FakeImage(), baseUrl: ''
 function record(game) {
   const { context, log } = createRecordingContext(null);
   drawLakeWater(createPainter(context), { game, sheets, cameraX: game.camera.x });
+
+  return log;
+}
+
+function recordWakes(game) {
+  const { context, log } = createRecordingContext(null);
+  drawWakes(createPainter(context), { game, sheets, cameraX: game.camera.x });
 
   return log;
 }
@@ -112,10 +119,12 @@ describe('the water and the decks under the raid', () => {
 
   it('throw spray and foam at the boats under way, not at boats still moored', () => {
     const { game } = createChaseGame();
-    expect(draws(record(game), 'wake.png')).toBeGreaterThan(0);
+    expect(draws(record(game), 'spray.png')).toBeGreaterThan(0);
+    expect(draws(recordWakes(game), 'wake.png')).toBeGreaterThan(0);
 
     game.boats.forEach((boat) => Object.assign(boat, { sailing: false }));
-    expect(draws(record(game), 'wake.png')).toBe(0);
+    expect(draws(record(game), 'spray.png')).toBe(0);
+    expect(recordWakes(game)).toEqual([]);
   });
 
   it('draw nothing, not even a reset alpha, on a road with no boats and nothing in the air', () => {

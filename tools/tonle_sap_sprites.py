@@ -35,6 +35,9 @@ ROTOR_ROWS = 22
 MARKET_LANTERN_CORES = ({(97, 82, 103): (255, 214, 140)}, (79, 30, 148, 50))
 FOREST_DASH = ({(171, 192, 203): None, (105, 105, 111): None}, (210, 92, 216, 97))
 PLANK_FROST = ({(173, 194, 240): (168, 160, 150), (137, 162, 216): (140, 134, 128), (134, 142, 174): (122, 116, 110)}, (0, 0, 198, 16))
+# the planks' warm wood read as a table laid over the gap beside the boardwalk's grey boards: above
+# this row it weathers to their grey, and the lip under it stays warm, the tell that they give way
+PLANK_LIP = 21
 RAFT_LANTERNS = [(8, 40, 44, 80), (348, 40, 384, 80)]
 
 
@@ -284,6 +287,12 @@ def trimmed(image):
     return image.crop(box) if box else image
 
 
+def side_trimmed(image):
+    box = image.getbbox()
+
+    return image.crop((box[0], 0, box[2], image.height)) if box else image
+
+
 def strip(frames, width, height, place='bottom'):
     out = Image.new('RGBA', (width * len(frames), height))
     for i, frame in enumerate(frames):
@@ -353,7 +362,7 @@ def build_obstacles(sheet):
 
     planks = sheet('planks-break.png')
     frames = [piece(planks, (x, 30, x + 66, 117)) for x in (9, 85, 161)]
-    save(strip(frames, 66, 87), 'planks.png', 20, 4, 0.5, lambda out: recoloured(out, *PLANK_FROST))
+    save(strip(frames, 66, 87), 'planks.png', 20, 4, 0.5, lambda out: weathered(recoloured(out, *PLANK_FROST), PLANK_LIP))
 
 
 def build_raid(sheet):
@@ -399,8 +408,11 @@ def flames_on_black(image, box):
 
 def build_round5_effects(sheet):
     water = sheet('r5/r5-water-blast.png')
-    boxes = ((0, 18, 47, 86), (47, 18, 95, 86), (95, 18, 144, 86), (144, 18, 191, 86), (191, 18, 240, 86), (240, 18, 288, 86))
-    save(strip([trimmed(piece(water, box)) for box in boxes], 48, 64), 'water-blast.png', 12, 2, 0.2)
+    # every frame keeps the same rows, so the rings spreading lower than the spout's foot stay on
+    # the water they were painted on, not lifted to one bottom row and cut there
+    columns = ((0, 47), (47, 95), (95, 144), (144, 191), (191, 240), (240, 288))
+    frames = [side_trimmed(piece(water, (left, 21, right, 89))) for left, right in columns]
+    save(strip(frames, 48, 68), 'water-blast.png', 12, 2, 0.2)
 
     rings = Image.open(CONCEPTS / 'r5' / 'r5-bomb-mark-glow.png').convert('RGB')
     glows = [rings.crop(box).crop(lit_box(rings.crop(box))) for box in ((4, 0, 112, 103), (112, 0, 190, 103), (190, 0, 238, 103))]
@@ -437,11 +449,36 @@ def build_water(sheet):
     save(trimmed(piece(splash, (9, 57, 134, 78))), 'wake.png', 10, 2, 0.3)
 
 
+def without_edge_crumbs(image, largest=2):
+    # the neighbouring bird's beak or toe, a pixel or two over the fixed column, would flicker at
+    # the frame's edge as the bird flaps
+    out = image.copy()
+    for part in connected_parts(image):
+        xs = [x for x, _ in part]
+        if len(part) <= largest and (min(xs) == 0 or max(xs) == image.width - 1):
+            for spot in part:
+                out.putpixel(spot, (0, 0, 0, 0))
+
+    return out
+
+
+def weathered(image, lip):
+    out = image.copy()
+    for x in range(image.width):
+        for y in range(lip):
+            red, green, blue, alpha = image.getpixel((x, y))
+            if alpha and red > blue + 30:
+                grey = 0.3 * red + 0.59 * green + 0.11 * blue
+                out.putpixel((x, y), (round(grey * 1.04), round(grey * 0.99), round(grey * 0.95), alpha))
+
+    return out
+
+
 def build_life(sheet):
     # the round 4 life sheets: an egret flapping (its frames touch beak to tail, so they are cut
     # at fixed columns) and a fish leaping from a ring of water and diving back
     egret = sheet('r4/r4-life-egret.png')
-    frames = [piece(egret, (x, 5, x + 23, 27)) for x in (1, 24, 47, 70)]
+    frames = [without_edge_crumbs(piece(egret, (x, 5, x + 23, 27))) for x in (1, 24, 47, 70)]
     save(strip(frames, 23, 22), 'egret.png', 12, 2, 0.35)
 
     fish = sheet('r4/r4-life-fish.png')

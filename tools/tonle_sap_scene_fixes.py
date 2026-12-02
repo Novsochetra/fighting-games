@@ -19,7 +19,8 @@ mirrored round its pole or middle, or takes out what cannot be completed:
 - pool-near: the fig's canopy, cut flat along its top, gets a ragged edge
 - lake-posts: the mooring post that hid the fight on the decks is taken out; the reeds stay
 - market-near: the gateway's lit floor, read as a plank across the gap below it, is darkened
-- the specks the cut left in market-near, pool-near and lake-near are cleared
+- the specks the cut left in market-near, pool-near and lake-near are cleared, with the pool's
+  right skull pole, which rose out of the closing gate's roof, and a lantern alone in the village's sky
 """
 import math
 import sys
@@ -188,10 +189,13 @@ def mirrored_lights(lights, spans):
     return kept
 
 
-# the specks the cut left, each the part under one of these points (found by the Fable review)
+# the specks the cut left, each the part under one of these points (found by the Fable reviews);
+# the pool's right skull pole rose out of the closing gate's roof, and a lantern hung in the
+# village's sky
 SPECKS = {
     'market-near': [(476, 104), (475, 130), (477, 155), (423, 119), (109, 129)],
-    'pool-near': [(184, 76), (183, 78), (231, 99), (244, 113), (225, 156), (235, 166), (76, 172)],
+    'pool-near': [(184, 76), (183, 78), (231, 99), (244, 113), (225, 156), (235, 166), (76, 172), (340, 130)],
+    'village-near': [(533, 89)],
     'lake-near': [(216, 105), (418, 158)],
 }
 # the gateway's lit floor sits at the road's height behind the second gap and read as a plank
@@ -248,6 +252,7 @@ def mend(backdrops, concepts, out):
         return Image.open(backdrops / f'{name}.png').convert('RGBA')
 
     village = without_part(mend_village_near(strip('village-near'), concepts), 531)
+    village = without_parts_at(village, SPECKS['village-near'])
     village.save(out / 'village-near.png')
 
     market = without_parts_at(mend_market_near(strip('market-near')), SPECKS['market-near'])

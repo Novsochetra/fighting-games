@@ -24,6 +24,45 @@ function drawStrip(context, layer, span, { cameraX, y, drift }) {
   context.restore();
 }
 
+// the swell runs on under each pier, thinning out, so it laps the posts instead of stopping on a
+// straight cut where the lake ends
+const BANK_REACH = 16;
+const SLICE = 2;
+
+function drawSlice(context, layer, { x, y, drift, alpha }) {
+  const width = layer.image.width;
+  const tiledColumn = (((x - drift) % width) + width) % width;
+  context.globalAlpha = alpha;
+  context.drawImage(
+    layer.image,
+    tiledColumn,
+    0,
+    SLICE,
+    layer.image.height,
+    x,
+    y,
+    SLICE,
+    layer.image.height,
+  );
+}
+
+function drawBanks(context, layer, span, { cameraX, y, drift }) {
+  if (!layer?.ready) {
+    return;
+  }
+
+  for (let step = 0; step < BANK_REACH; step += SLICE) {
+    const alpha = 1 - (step + SLICE) / (BANK_REACH + SLICE);
+    for (const x of [span.from - step - SLICE, span.to + step]) {
+      if (x + SLICE > cameraX && x < cameraX + VIEW_WIDTH) {
+        drawSlice(context, layer, { x, y, drift: drift % layer.image.width, alpha });
+      }
+    }
+  }
+
+  context.globalAlpha = 1;
+}
+
 const lakesOf = (water) => (water ?? []).filter((span) => span.lake);
 
 export function drawLake(painter, { water, lake, cameraX, tick }) {
@@ -38,5 +77,6 @@ export function drawLakeFront(painter, { water, lake, cameraX, tick }) {
   for (const span of lakesOf(water)) {
     const strip = { cameraX, y: LAKE.swell, drift: tick * FRONT_DRIFT };
     drawStrip(painter.context, lake?.front, span, strip);
+    drawBanks(painter.context, lake?.front, span, strip);
   }
 }

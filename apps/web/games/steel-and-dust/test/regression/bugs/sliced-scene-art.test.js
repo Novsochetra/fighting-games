@@ -1,5 +1,7 @@
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { MISSIONS } from '../../../src/data/missions/index.js';
+import { sceneSpan } from '../../../src/render/scene/zone-scenes.js';
 import { readPngAlpha } from '../../support/png-alpha.js';
 
 // the round 4 paintings ran their end props off the canvas, and the strips first built from them
@@ -90,5 +92,29 @@ describe('the Tonle Sap scenes, mended where their paintings were sliced', () =>
     }
 
     expect(longestEdge(pier, 0, -1)).toBeLessThan(RUN);
+  });
+
+  it("open the pool's water clear of the boardwalk, one strip over its whole scene", () => {
+    const tonleSap = MISSIONS.find((mission) => mission.theme === 'tonleSap');
+    const pool = tonleSap.zones.findIndex((zone) => zone.scene === 'pool');
+    const span = sceneSpan(tonleSap, pool);
+    const water = strip('pool-water');
+    const firstColumn = Array.from({ length: water.height }, (_, y) => water.alpha(0, y));
+
+    expect(firstColumn.every((alpha) => alpha === 0)).toBe(true);
+    expect(water.width).toBeGreaterThanOrEqual(span.to - span.from);
+  });
+
+  it("keep the pool's sky clear over the closing gate, and the village's free of a stray lantern", () => {
+    const clear = (image, [left, top, right, bottom]) => {
+      for (let x = left; x <= right; x++) {
+        for (let y = top; y <= bottom; y++) {
+          expect(image.alpha(x, y), `${x},${y}`).toBe(0);
+        }
+      }
+    };
+
+    clear(strip('pool-near'), [333, 103, 347, 185]);
+    clear(strip('village-near'), [531, 86, 535, 92]);
   });
 });

@@ -7,7 +7,8 @@
 // A broken wall's `doorway` is the opening the hero goes through, [left, top, right, bottom] in the
 // sprite's own pixels. A door's is the black hole painted in it (`dark`): the hero steps into the
 // hole in front of the dark and fades into it, the door in front of it all round the hole. A fence's
-// or a breach's is the gap it was broken open at, low enough for the hero to jump over
+// or a breach's is the gap it was broken open at, low enough for the hero to jump over. A gate whose
+// doors hang open (`open`) is too tall to jump: the hero runs on through the bay between its posts
 const DOORWAYS = {
   palisadeBroken: { opening: [22, 0, 60, 112] },
   canyonBarricadeBroken: { opening: [57, 0, 88, 112] },
@@ -15,7 +16,8 @@ const DOORWAYS = {
   templeDoorBroken: { opening: [42, 52, 62, 116], dark: true },
   wardenGateBroken: { opening: [82, 48, 110, 180], dark: true },
   templeGateBroken: { opening: [48, 0, 74, 112] },
-  lakeGateBroken: { opening: [46, 0, 63, 112] },
+  templeGateNightBroken: { opening: [48, 0, 74, 112] },
+  lakeGateBroken: { opening: [28, 40, 80, 112], open: true },
 };
 
 const SPRITES = {
@@ -68,6 +70,13 @@ const SPRITES = {
   templeGate: { file: 'temple-gate.png', width: 82, paintedRight: 82, feetX: 70, feetY: 110 },
   templeGateBroken: {
     file: 'temple-gate-broken.png',
+    width: 82,
+    paintedRight: 82,
+    feetX: 16,
+    feetY: 110,
+  },
+  templeGateNightBroken: {
+    file: 'temple-gate-broken-night.png',
     width: 82,
     paintedRight: 82,
     feetX: 16,

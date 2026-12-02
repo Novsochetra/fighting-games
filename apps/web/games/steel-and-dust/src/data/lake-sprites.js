@@ -12,7 +12,6 @@ export const LAKE_SPRITES = {
       [101, 39],
       [124, 39],
       [145, 39],
-      [169, 49],
     ],
   },
   pierForest: {
@@ -31,7 +30,8 @@ export const LAKE_SPRITES = {
     file: 'pool-raft.png',
     frameWidth: 353,
     frameHeight: 151,
-    anchorX: 190,
+    // its right-hand lantern stands clear of the closing gate's own
+    anchorX: 206,
     anchorY: 79,
     lights: [
       [21, 58],
@@ -96,7 +96,7 @@ export const LAKE_SPRITES = {
   waterBlast: {
     file: 'water-blast.png',
     frameWidth: 48,
-    frameHeight: 64,
+    frameHeight: 68,
     frames: 6,
     anchorX: 24,
     anchorY: 62,
