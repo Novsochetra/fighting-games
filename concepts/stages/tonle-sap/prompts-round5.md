@@ -88,3 +88,42 @@ the sliced props mended, the market pier's lanterns warm, the gyrocopter facing 
 body, the bomb lit with a fuse spark, the bow spray turned to curl ahead, the front layers lowered
 out of the fight, the far layers drawn first, lightning flashing the whole scene, the raid ending at
 the far bank, and the obstacles retuned (`src/data/lake-hazards.js`).
+
+## Made on the pod (2026-12-02)
+
+All 26 jobs ran on the RunPod pod, and 9 were made again with tighter wording
+(`scripts/batch18b.json`, seeds 2527–2535). `tools/tonle_sap_round5.py` keys and scales each to
+`game-size/r5/` in place of `scripts/purekey.py` (Krea's ground drifted from true magenta to a deep
+pink, so every pixel of it is set to the key colour first). The pod's 21:9 paintings came out
+1600×688, not 1568×672, so the scales are a little under those in the tables above (0.96 for 0.98,
+0.315 for 0.3214); `sheets-round5/sheet-round5.png` shows them all.
+
+| Asset                                            | Result | Note                                                                                    |
+| ------------------------------------------------ | ------ | --------------------------------------------------------------------------------------- |
+| `croc-poses-c`                                   | pass   | dive, rise jaws up, belly up for the roll, swimming low                                 |
+| `croc-poses-b`                                   | weak   | seven crocodiles in two rows, not four poses: tail raised and low crouches to pick from |
+| `croc-poses-a`                                   | weak   | four standing crocodiles; the legs barely move, the bite never opens                    |
+| `croc-bite` (again)                              | weak   | jaws open wide with teeth, but only the front half fits each cell: a head over the body |
+| `croc-fx`                                        | pass   | bubbles, a shadow on green to cut off, eruption, swooshes, a spray ring, bite stars     |
+| `croc-glints`, `-loose` (again)                  | weak   | the eyes come inside drawn frames both times; cut the eyes out from inside              |
+| `pool-water`, `lake-chop`                        | pass   | lily pads and lotus; choppy crests                                                      |
+| `bow-spray`                                      | pass   | four curls; a piece of bow under each to trim                                           |
+| `wake-trail`, `blast-smoke`, `water-blast`       | pass   |                                                                                         |
+| `bomb-spin`, `bomb-turn` (again)                 | weak   | the bomb never turns: one still frame, spun in code                                     |
+| `bomb-mark`                                      | fail   | painted on wooden boards                                                                |
+| `bomb-mark-glow` (again)                         | pass   | three red rings on black; drawn squashed into ellipses on the deck                      |
+| `deck-fire`                                      | fail   | each flame in a wooden box                                                              |
+| `deck-fire-loose` (again)                        | pass   | six flames, clean                                                                       |
+| `scorch`                                         | pass   |                                                                                         |
+| `gyro-rotor`                                     | fail   | drawn from above, a cross                                                               |
+| `gyro-rotor-side` (again)                        | pass   | a thin rotor bar, sharp then blurred                                                    |
+| `gyro-hit`                                       | fail   | another machine and a soldier for a pilot                                               |
+| `gyro-hit-match` (again)                         | pass   | the same pale fin and red-scarfed pilot, smoking and burning                            |
+| `breakables-broken`                              | weak   | the barrel and basket are hardly broken                                                 |
+| `speedboat-sink`                                 | pass   | three stages going down; a smaller boat than `speedboat.png`                            |
+| `market-raft-ground`, `rope-bridge`, `lake-gate` | pass   | the gate whole and smashed                                                              |
+| `front-low`                                      | pass   | low reeds, lotus and post stubs                                                         |
+| `torch-flame`, `-loose` (again)                  | weak   | the flames come in drawn frames both times; cut the flame out from inside               |
+| `rain-splash`                                    | fail   | painted on planks                                                                       |
+| `rain-splash-key` (again)                        | pass   | three tiny splashes                                                                     |
+| `log-variants`                                   | pass   | short log, long branch, four rolling logs                                               |

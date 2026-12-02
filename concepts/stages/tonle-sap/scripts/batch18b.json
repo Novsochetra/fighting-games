@@ -1,0 +1,62 @@
+[
+  {
+    "name": "r5-croc-bite",
+    "ratio": "21:9 (Ultrawide)",
+    "seed": 2527,
+    "magenta": true,
+    "text": "pixel art boss sprite sheet, 3 frames in one row of same size cells, the same huge Cambodian crocodile king, olive-green and dark bronze armoured scales, pale cream belly, gold bands on its front legs, no crown, long and low, straight side view facing right: frame 1 jaws starting to open, frame 2 jaws open very wide showing rows of sharp white teeth and a pink mouth, frame 3 jaws snapping shut with a lunge forward, the feet on one line along the bottom, detailed like a modern 16-bit fighting game, warm lamp-lit colours with pale blue moonlight on the top edges, rich colours, dark outlines"
+  },
+  {
+    "name": "r5-gyro-rotor-side",
+    "ratio": "21:9 (Ultrawide)",
+    "seed": 2528,
+    "magenta": true,
+    "text": "pixel art game sprite sheet, 3 frames in one row of long thin same size cells, the long two-blade rotor of a small gyrocopter seen exactly from the side as a thin horizontal bar, a hub in the middle, frame 1 the blades level and sharp, frame 2 a grey motion blur streak, frame 3 a lighter thinner blur, rusty brown and grey, no machine drawn below it, dark outlines"
+  },
+  {
+    "name": "r5-gyro-hit-match",
+    "ratio": "21:9 (Ultrawide)",
+    "seed": 2529,
+    "magenta": true,
+    "text": "pixel art game sprite sheet, 2 frames in one row of same size cells, a small open rusty brown and grey scrap-metal gyrocopter with a round pot belly, a masked raider pilot with a red head scarf, a big pale patched cloth tail fin at the back, straight side view facing right, badly damaged, thick black smoke pouring from its engine and small orange flames, tilted nose down, the rotor on top bent, the two frames differ only in the smoke and flames, warm firelight with pale blue moonlight on the top edges, dark outlines"
+  },
+  {
+    "name": "r5-bomb-mark-glow",
+    "ratio": "21:9 (Ultrawide)",
+    "seed": 2530,
+    "text": "pixel art effect frames on a pure black background, three frames in one row: a flat glowing red and orange ring seen almost edge-on like a thin ellipse, first frame wide and faint, second smaller and brighter, third small and bright with a white hot centre, only the glowing rings on black, no boards, no ground, no frames, nothing else in the picture"
+  },
+  {
+    "name": "r5-rain-splash-key",
+    "ratio": "21:9 (Ultrawide)",
+    "seed": 2531,
+    "magenta": true,
+    "text": "pixel art effect sprite sheet, 3 frames in one row of tiny same size cells, a single raindrop splash: a small crown of pale white-blue droplets rising, then spreading wider, then two tiny droplets falling, very small and simple, only the water drawn, no planks, no ground, no frames, dark blue outlines"
+  },
+  {
+    "name": "r5-deck-fire-loose",
+    "ratio": "21:9 (Ultrawide)",
+    "seed": 2532,
+    "magenta": true,
+    "text": "pixel art effect sprite sheet, 6 frames in one row of same size cells, a small campfire-sized fire of orange and yellow flames with a little dark smoke and sparks, the flames lick and flicker clearly differently in each frame, the base of the flames on one flat line along the bottom of every frame, only the flames drawn, no wood, no box, no frame, no ground, bright warm colours, dark outlines"
+  },
+  {
+    "name": "r5-torch-flame-loose",
+    "ratio": "21:9 (Ultrawide)",
+    "seed": 2533,
+    "text": "pixel art effect frames on a pure black background, four frames in one row: the small bright flame of a torch, orange with a yellow-white core, flickering differently in each frame, the base of the flame in the same place in every frame, only the flames, no frames, no borders, no boxes, nothing else in the picture"
+  },
+  {
+    "name": "r5-croc-glints-loose",
+    "ratio": "21:9 (Ultrawide)",
+    "seed": 2534,
+    "text": "pixel art effect frames on a pure black background, two frames in one row: a pair of small glowing yellow-green reptile eyes with slit pupils, first frame open, second frame half shut, a soft glow round them, only the eyes on black, no frames, no borders, no water, nothing else in the picture"
+  },
+  {
+    "name": "r5-bomb-turn",
+    "ratio": "21:9 (Ultrawide)",
+    "seed": 2535,
+    "magenta": true,
+    "text": "pixel art game sprite sheet, 4 frames in one row of same size cells, the same small round black iron bomb with a short burning fuse, tumbling: frame 1 the fuse pointing up, frame 2 the fuse pointing right, frame 3 the fuse pointing down, frame 4 the fuse pointing left, a bright yellow spark on the fuse tip in every frame, a pale grey-blue rim of light, dark outlines"
+  }
+]
