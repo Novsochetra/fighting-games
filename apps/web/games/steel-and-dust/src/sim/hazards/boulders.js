@@ -32,14 +32,17 @@ function addBoulder(game, fields) {
   });
 }
 
-// the boulder leaves his fist and comes down where the hero stands now
-export function lobBoulder(game, fighter) {
-  const { x, y } = bodyPoint(fighter, RELEASE);
+const COLOSSUS_LOB = { release: RELEASE, size: BOULDER_SIZE, damage: BOULDER_DAMAGE };
+
+// the boulder leaves his fist and comes down where the hero stands now; a raider's rock leaves its
+// own hands at its own size (`lob`)
+export function lobBoulder(game, fighter, lob = COLOSSUS_LOB) {
+  const { x, y } = bodyPoint(fighter, lob.release);
   const drop = floorUnder(game.terrain, heroNear(game, fighter.x)) - y;
   const flight = (-LOB_LIFT + Math.sqrt(LOB_LIFT * LOB_LIFT + 2 * GRAVITY * drop)) / GRAVITY;
   const speed = clamp(Math.abs(heroNear(game, fighter.x).x - x) / flight, 0.6, 3.6);
   const direction = fighter.facing;
-  const size = bodySize(fighter, BOULDER_SIZE);
+  const size = bodySize(fighter, lob.size);
   addBoulder(game, {
     x,
     y,
@@ -49,6 +52,7 @@ export function lobBoulder(game, fighter) {
     side: fighter.side,
     shards: true,
     size,
+    damage: lob.damage,
   });
   game.io.sfx('swingAxeBig', false, { x: fighter.x, dir: direction });
 }

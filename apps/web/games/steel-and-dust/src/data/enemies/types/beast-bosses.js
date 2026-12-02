@@ -51,4 +51,20 @@ export const BEAST_BOSSES = {
     boss: true,
     guardPose: GUARD,
   },
+  // the tiger the raiders caged on Phnom Kulen, loose with its broken collar and a length of chain
+  khla: {
+    name: 'Kulen Tiger',
+    sprite: 'khla',
+    ...BOSS_BODIES.khla,
+    hp: 320,
+    speed: 0.8,
+    range: 44,
+    palette: 'brute',
+    weapon: 'none',
+    voicePitch: 0.6,
+    scale: 1.5,
+    armor: true,
+    boss: true,
+    guardPose: GUARD,
+  },
 };

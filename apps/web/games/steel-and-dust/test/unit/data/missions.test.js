@@ -128,19 +128,20 @@ describe('the fourteen missions', () => {
     expect([...allKinds].sort()).toEqual(Object.keys(ENEMY_TYPES).sort());
   });
 
-  // the Tonle Sap's own boss, the Crocodile King, and Phnom Kulen's, the Kulen Tiger, are not drawn
-  // yet: the Naga and the Gnoll stand in for them
+  // the Tonle Sap's own boss, the Crocodile King, is not drawn yet: the Naga stands in for it
   it('each end on their own boss, a different one every temple and forest, the Bayon Guardian at the Bayon', () => {
     for (const mission of MISSIONS) {
       expect(mission.zones.at(-1).boss, mission.name).toBe(mission.boss);
       expect(ENEMY_TYPES[mission.boss].boss, mission.name).toBe(true);
     }
 
-    const ownBosses = MISSIONS.slice(0, BAYON + 1).map((mission) => mission.boss);
+    const ownBosses = [...MISSIONS.slice(0, BAYON + 1), MISSIONS.at(-1)].map(
+      (mission) => mission.boss,
+    );
     expect(new Set(ownBosses).size).toBe(bossTypes.length);
     expect(MISSIONS[BAYON].boss).toBe('guardian');
     expect(MISSIONS.at(-2).boss).toBe('naga');
-    expect(MISSIONS.at(-1).boss).toBe('gnoll');
+    expect(MISSIONS.at(-1).boss).toBe('khla');
   });
 
   it('bring the Warden Ox back to guard the road of the Bayon', () => {

@@ -43,6 +43,7 @@ const MISSION_OF = {
   brute: 9,
   naga: 10,
   guardian: 11,
+  khla: 13,
 };
 const PLAY_TICKS = 260;
 // off the screen-pixel grid on purpose, as fighters and the effects they leave mostly are

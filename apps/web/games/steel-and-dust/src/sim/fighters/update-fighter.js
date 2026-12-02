@@ -22,12 +22,14 @@ function tickTimers(fighter) {
 
 // a move drawn on a timeline of its own strip carries its own smear in the frames, and so does every
 // swing of a boss, whose sheet draws its own arc where the drawn weapon really is
+// a raider's blow leaves a trail; a throw that strikes nothing itself (a heaved rock) does not
 function inSwing(fighter) {
   const move = fighter.move;
 
   return (
     fighter.state === 'attack' &&
     move &&
+    move.hitbox !== null &&
     !move.frameAt &&
     !fighter.def?.boss &&
     fighter.moveTime >= move.startup - 1 &&

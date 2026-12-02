@@ -62,4 +62,9 @@ export const BOSS_BODIES = {
     hurtShape: [12, 45, 26, 45],
     reach: { swipe: [2, -44, 37, 44], slam: [0, -40, 35, 40], charge: [2, -44, 26, 42] },
   },
+  // on all fours, its tail left out: the paw strikes low and far, the slam crashes both paws down
+  khla: {
+    hurtShape: [22, 40, 54, 40],
+    reach: { swipe: [4, -28, 37, 28], slam: [0, -30, 34, 30] },
+  },
 };

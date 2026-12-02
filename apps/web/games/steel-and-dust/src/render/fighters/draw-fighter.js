@@ -10,6 +10,7 @@ import { isPlayer } from '../../sim/fighters/loadout.js';
 import { drawSkeletonAfterimages } from './afterimages.js';
 import { drawBody } from './body.js';
 import { drawDangerZone } from './danger-zone.js';
+import { drawDropRope } from './drop-rope.js';
 import { drawEnemyHealth, drawWindupWarning } from './enemy-markers.js';
 import { drawSpriteEnemy } from './enemy-fighter.js';
 import { enemySheetReady } from './enemy-sheets.js';
@@ -96,16 +97,25 @@ function drawSkeletonFighter(painter, { fighter, shakeX, tickCount, floor }) {
   }
 }
 
+// a raider dropping from overhead has its shadow drawn on the spot it falls on (drop-shadow.js),
+// and one coming down on a rope hangs from it
+function drawUnder(painter, fighter, floor) {
+  if (fighter.dropping && fighter.def.dropStrip) {
+    drawDropRope(painter, fighter);
+  }
+
+  if (!isOutOfReach(fighter) && !fighter.dropping) {
+    drawShadow(painter, fighter, floor);
+  }
+}
+
 // the floor is the surface under the fighter, worked out by the caller from the terrain
 export function drawFighter(painter, { fighter, sheet, enemySheets, tickCount, floor }) {
   if (!fighter.joints || isBlinkedOut(fighter, tickCount)) {
     return;
   }
 
-  // a raider dropping from overhead has its shadow drawn on the spot it falls on (drop-shadow.js)
-  if (!isOutOfReach(fighter) && !fighter.dropping) {
-    drawShadow(painter, fighter, floor);
-  }
+  drawUnder(painter, fighter, floor);
 
   const shakeX = hitShakeOffset(fighter);
   if (isPlayer(fighter) && sheet.ready) {

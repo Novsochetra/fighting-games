@@ -9,6 +9,11 @@ const BIG_BOSS = { frameWidth: 256, frameHeight: 160, feetX: 128, feetY: 156 };
 // the Naga Raja's sheet is drawn half as fine again (`density`: sheet pixels per world pixel at
 // scale 1, over the usual two), so she stays sharp drawn big
 const HUGE_BOSS = { frameWidth: 384, frameHeight: 240, feetX: 192, feetY: 236, density: 1.5 };
+// the Kulen Tiger is long rather than tall, drawn as fine as the Naga Raja, with room ahead for the
+// paw it strikes out and the pounce it stretches into
+const LONG_BOSS = { frameWidth: 320, frameHeight: 192, feetX: 160, feetY: 186, density: 1.5 };
+// the Boulder Thrower heaves his rock high over his head
+const TALL_RAIDER = { frameWidth: 128, frameHeight: 96, feetX: 64, feetY: 92 };
 
 // one PNG per enemy in assets/sprites/enemies/ with a row per strip, in the order listed;
 // "attack 9/4" is a strip of 9 frames whose frame 4 holds while the hitbox is out
@@ -107,5 +112,13 @@ export const ENEMY_SPRITES = {
     'guardian.png',
     `${bossStrips(3, 4)}, stoneGaze 8/4, figRoots 8/3, fourFaces 12/5, crumble 8`,
     BIG_BOSS,
+  ),
+  vineman: sheet('vineman.png', 'idle 4, walk 8, attack 8/3, hurt 4, ko 9, rope 4'),
+  roller: sheet('roller.png', 'idle 4, walk 8, attack 10/8, hurt 4, ko 9', TALL_RAIDER),
+  macaque: sheet('macaque.png', 'idle 4, walk 8, attack 9/4, hurt 4, ko 9, steal 5'),
+  khla: sheet(
+    'khla.png',
+    'idle 4, walk 8, attack 8/3, hurt 4, ko 9, slam 8/5, pounce 13, roar 9, charge 8, leap 9, dive 6',
+    LONG_BOSS,
   ),
 };

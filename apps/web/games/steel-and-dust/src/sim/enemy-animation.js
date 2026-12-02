@@ -37,7 +37,12 @@ function airFrame(fighter, sprite) {
   return ['ko', Math.min(lastFrame(sprite, 'ko'), match ? match[1] : 4)];
 }
 
-function hopFrame(fighter) {
+// a raider that drops in on a rope hangs from it, swaying, all the way down
+function hopFrame(fighter, sprite) {
+  if (fighter.dropping && fighter.def.dropStrip) {
+    return play(fighter, sprite, [fighter.def.dropStrip, 8, true]);
+  }
+
   if (fighter.dropping) {
     return ['attack', DROP_FRAME];
   }

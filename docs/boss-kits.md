@@ -302,3 +302,19 @@ What came back for Khan, and what the cleaning had to fix (worth asking for in t
     in its place; its frames 4-6 were drawn bigger than the rest and are shrunk one by one, and
     its frames 7-8, drawn smaller and turned to the viewer, are left out (frame 6's prayer holds); a redrawn ritual came out about a fifth slimmer than his walk, so the first one
     stays, matching his bulk.
+13. **Kulen Tiger** (ខ្លា, Phnom Kulen, mission 14): done, after the twelve, a beast the raiders caged
+    on the holy mountain, loose with its broken iron collar and a length of chain. A `stalker`, it
+    paces to and fro at the edge of its pounce and stops to watch, and springs back from a hero who
+    closes on it. Up close it strikes out a paw (`clawSwipe`) or rears and crashes both front paws
+    down (`pawSlam`, a shockwave). Its skills: a **Pounce** onto the spot the hero stands on, marked
+    as it leaves the ground (the Gnoll's `leapAt`), and a **Roar** that holds a hero standing on the
+    ground near it stunned, with a "Jump!" a beat before (jump it, or keep away). Its ultimate, the
+    **Ledge Ambush**: it roars, springs straight up out of sight onto a ledge, and drops on the hero
+    three times from above, each spot marked first, then lies crouched and spent. In
+    phase two it pounces twice in a row. Its sheet is its own, 320×192 frames drawn half as fine
+    again (`density` 1.5, at scale 1.5, so a sheet pixel is a screen pixel), made in PixelLab: a
+    side-view tiger converted from the RunPod concept (`image_to_pixelart`), then each strip a
+    PixMiniMax animation of it on a 256×192 canvas, cut by script: the slash arcs, hit sparks, blood
+    and dust the model painted over its body were peeled off, every frame stood on its feet line and
+    every frame off the ground (the pounce, the dive) kept where its body stood, as the leap itself
+    carries it. Its `charge` strip, which only the shared brain would play, is its walk.

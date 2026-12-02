@@ -6,5 +6,18 @@ export const KULEN_SCENARIO = {
   ticks: 4800,
   sampleEvery: 30,
   renderEvery: 240,
-  scheduled: { 600: ['fill'], 1200: ['w3'], 2400: ['w2'], 3000: ['fill'], 3600: ['w4'] },
+  // the bot walks into the trail's stake fence once the raiders round it are down and cannot see
+  // it: it is broken by hand
+  scheduled: {
+    600: ['fill'],
+    1200: ['w3'],
+    1400: ['light'],
+    1430: ['light'],
+    1460: ['light'],
+    1490: ['light'],
+    1520: ['light'],
+    2400: ['w2'],
+    3000: ['fill'],
+    3600: ['w4'],
+  },
 };

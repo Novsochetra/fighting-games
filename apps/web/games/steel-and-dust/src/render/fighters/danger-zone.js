@@ -52,7 +52,8 @@ function slamZone(painter, fighter, floor) {
 }
 
 // boss wind-ups mark the ground they are about to hit, on the floor the boss stands on; a rush or
-// a wave marks the lane it runs down, and a leap only the spot it lands on (pounce-mark.js)
+// a wave marks the lane it runs down, and a leap or a drop from above only the spot it lands on
+// (pounce-mark.js)
 export function drawDangerZone(painter, fighter, tickCount, floor) {
   const move = fighter.move;
   const progress = 1 - (move.startup - fighter.moveTime) / move.startup;
@@ -62,7 +63,7 @@ export function drawDangerZone(painter, fighter, tickCount, floor) {
     if (move.laneBothWays) {
       chargeLane(painter, fighter, { floor, direction: -fighter.facing });
     }
-  } else if (move.hitbox && !move.leapAt) {
+  } else if (move.hitbox && !move.leapAt && !move.skyDive) {
     slamZone(painter, fighter, floor);
   }
 
