@@ -1,10 +1,10 @@
 // The Crocodile King fights like the lake's own: he lies off at the length of a rush, gapes and
-// rushes the raft with his jaws wide, and is left dazed if he misses and meets the wall; a hero who
+// rushes the raft with his jaws wide, and is left dazed at its edge if he misses; a hero who
 // jumps over him is swatted out of the air by his tail. Below 40% he goes into a death roll, three
 // times along the raft, each faster, then lies dazed. Below half health his rushes come two at a
 // time
 export const CROC_KING_KIT = {
-  movement: 'bull',
+  movement: 'lurker',
   close: { range: 56, moves: ['swipe', 'slam'] },
   skills: [
     { move: 'tailWhip', range: [0, 90], chance: 0.6, cooldown: 90, airborne: true },

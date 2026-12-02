@@ -439,3 +439,31 @@ flame, as tall as the still one painted on it, which is taken off.
 - a raider boat that sinks is its own engine boat, burning; the gyrocopter is round 6's, its rotor
   spinning, and scorched once hit; the fig over the pool has its whole crown; the boardwalk is laid
   from its one upright plank and one piling, so it repeats with no fan of planks
+
+## The last Fable 5.2 review (2026-12-02)
+
+Fixed:
+
+- the Crocodile King's sheet is built at the poses' own size, half as fine again as the fighters'
+  (`density` 1.5), so his eye, teeth and scale rows survive; his snap is his standing pose thrown
+  forward (the snapped-shut painting was a smaller crocodile); thrown or falling he stays whole,
+  squashed flat only in the death roll's quick loop; gold dropped on his tail's tip is cleared
+- he crawls in from his own pool, ahead of the hero, and finishes his entrance with all of him in
+  sight; with his tail at the raft's edge he lies still instead of walking on the spot (`lurker`);
+  the dazed stars and the wind-up's warning sit over his head; a slam's shockwaves leave his snout
+  and tail, not his belly
+- a sunk raider boat is built from the sailing one itself: burnt in patches, holed, its flag torn
+  and its engine burning
+- the gyrocopter's rotor shortens along its own tilt as it spins; the scorched one is anchored by
+  its body, so it no longer jumps when first hit; it flies low enough to clear the wave's box
+- the fig's crown loses its stray specks; the boardwalk's planks take four shades and its two
+  pilings stand in turn
+- the lake's fisherman sails clear of the pool's skull pole; its stilt hut stands lower, so the
+  market pier's rail passes in front of its stilts; a wake is drawn on the lake only and thins out
+  at its end; the market gateway's gap is open; the pale rims round the village prow and the red
+  hut and the awning's sliver are gone; the root arch stays under the deck line; the torch flame
+  clears its frame
+
+Left, needing new art: the Crocodile King's bite and tail poses lack his hind anklet and pale back
+scutes, his rush, whip, hurt and daze are one pose moved, and the hero's longboat has its naga prow
+cut by its painting.

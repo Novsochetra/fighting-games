@@ -1,4 +1,4 @@
-import { VIEW_WIDTH } from '../../config.js';
+import { VIEW_HEIGHT, VIEW_WIDTH } from '../../config.js';
 import { BOAT_DECK_Y, LAKE } from '../../data/boats.js';
 import { BOMB, DRIFT_LOG } from '../../data/lake-hazards.js';
 import { isConvoy } from '../../sim/hazards/boat-motion.js';
@@ -145,11 +145,23 @@ export function drawWakes(painter, { game, sheets, cameraX }) {
   }
 
   const { context } = painter;
+  context.save();
+  clipToLake(context, game.terrain.water);
   context.globalAlpha = WAKE_ALPHA;
   for (const boat of boats) {
     const { facing, stern, flicker, waterline } = wakePoints(boat, game.tickCount);
     drawLakeFrame(context, sheets, { name: 'wake', x: stern, y: waterline + flicker, facing });
   }
 
-  context.globalAlpha = 1;
+  context.restore();
+}
+
+// a boat casting off from a pier trails its wake on the water, never across the pier's deck
+function clipToLake(context, water) {
+  const lake = (water ?? []).find((span) => span.lake);
+  if (lake) {
+    context.beginPath();
+    context.rect(lake.from, 0, lake.to - lake.from, VIEW_HEIGHT);
+    context.clip();
+  }
 }

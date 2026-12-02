@@ -3,6 +3,7 @@ import { clamp } from '../../lib/math.js';
 import { waterAt } from '../stage/terrain.js';
 
 const MARGIN = 6;
+const ENTRY_DEPTH = 10;
 // a boss keeps his whole body on the screen: half his width, in his own units (body-point.js)
 const BOSS_HALF_WIDTH = 24;
 const FREE = { min: -999, max: 99999 };
@@ -45,6 +46,18 @@ function onLake(game, fighter) {
   return fighter.side === 'enemy' && Boolean(game.arena) && waterAt(game.terrain, fighter.x)?.lake;
 }
 
+function edgeMargin(fighter) {
+  return fighter.def?.boss ? (fighter.def.halfWidth ?? BOSS_HALF_WIDTH) * fighter.scale : MARGIN;
+}
+
+// a long boss walks in until all of him is inside, or the screen's edge would throw him on
+function endEntranceOnceInside(fighter, { left, right }) {
+  const inside = fighter.def?.halfWidth ? edgeMargin(fighter) : ENTRY_DEPTH;
+  if (fighter.x > left + inside && fighter.x < right - inside) {
+    fighter.entering = false;
+  }
+}
+
 // raiders walking in from off screen are free until they are well inside; checking that here
 // is what ends their entrance
 export function arenaBounds(game, fighter) {
@@ -54,16 +67,11 @@ export function arenaBounds(game, fighter) {
 
   const { left, right } = screenEdges(game);
   if (fighter.side === 'enemy' && fighter.entering) {
-    if (fighter.x > left + 10 && fighter.x < right - 10) {
-      fighter.entering = false;
-    }
-
+    endEntranceOnceInside(fighter, { left, right });
     return FREE;
   }
 
-  const margin = fighter.def?.boss
-    ? (fighter.def.halfWidth ?? BOSS_HALF_WIDTH) * fighter.scale
-    : MARGIN;
+  const margin = edgeMargin(fighter);
   if (onLake(game, fighter)) {
     return { min: game.arena.left + margin, max: game.arena.right - margin };
   }

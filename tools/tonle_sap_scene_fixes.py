@@ -19,6 +19,7 @@ mirrored round its pole or middle, or takes out what cannot be completed:
 - village-near: the second watchtower, which stood beside the first on one screen, is taken out
 - pool-near: the fig's canopy, cut flat along its top, gets a ragged edge, and round 6's whole
   crown over it
+- lake-near: the fisherman's boat is moved out from behind the pool's skull pole
 - lake-posts: the mooring post that hid the fight on the decks is taken out; the reeds stay
 - market-near: the gateway's lit floor, read as a plank across the gap below it, is darkened, and
   the last fish-rack boat, which slid behind the market pier's hut, is taken out
@@ -33,7 +34,7 @@ from pathlib import Path
 from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from tonle_sap_sprites import connected_parts, scaled, solid, trimmed  # noqa: E402
+from tonle_sap_sprites import connected_parts, scaled, solid, trimmed, without_specks  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 BACKDROPS = ROOT / 'apps/web/games/steel-and-dust/assets/backdrops/tonle-sap'
@@ -216,7 +217,22 @@ CROWN = {'painting': ROOT / 'concepts/stages/tonle-sap/game-size/r6/r6-fig-crown
 # that came round every 137 px and its pilings paired up at the seam: it is laid again from the
 # upright plank round column 68 above the shadow row, and from one piling's slice under it, each
 # repeated, so the planks stand straight and the pilings stand evenly across every seam
-BOARDWALK = {'deck': (63, 74), 'piling': (30, 63), 'split': 18, 'planks': 12}
+# each plank a shade of its own and the two pilings in turn, so the repeat reads as boards, not stamps
+# above `deckTop` the slice is the far water, which keeps one shade
+BOARDWALK = {'deck': (63, 74), 'pilings': [(30, 63), (69, 102)], 'split': 18, 'planks': 12,
+             'shades': [1.0, 0.9, 1.06, 0.95], 'deckTop': 2}
+# the lake's fisherman showed at the edge of Croc's Pool with his lantern behind its skull pole: his
+# boat is moved this far along the lake's strip, out from behind it
+FISHERMAN = ((366, 122, 426, 160), -40)
+# the lake's stilt hut stood exactly as high as the market pier's lantern rail, so as the pier
+# passed in front it seemed to stand on the rail: lower, the rail hides the foot of its stilts
+STILT_HUT = ((12, 90, 70, 160), 0, 8)
+# found by the last Fable review: the market gateway's floor still bridged the gap under it between
+# its pillars; the village front's prow and the red hut in the village carried a pale-blue rim, a
+# keying halo no other piece has; and a cut sliver of cloth hung off the market awning's end
+GATEWAY_GAP = (382, 176, 433, 190)
+PALE_RIMS = {'village-front': (116, 136, 143, 216), 'village-near': (600, 100, 678, 200)}
+AWNING_SLIVER = (264, 0, 272, 41)
 # the village front's lantern hung 11 rows under the screen's bottom: it and its arm are lifted,
 # still hooked to the post; the arm's root is lifted alone, above the rope bound round the post
 VILLAGE_LANTERN = ([(52, 115, 54, 133), (54, 115, 87, 193)], 11)
@@ -277,20 +293,38 @@ def raised(image, boxes, rows):
     return out
 
 
+def without_twigs(image):
+    out = image.copy()
+    for x in range(image.width):
+        for y in range(image.height):
+            red, _, blue, alpha = image.getpixel((x, y))
+            if alpha and red > blue + 30 and red > 90:
+                out.putpixel((x, y), (0, 0, 0, 0))
+
+    return out
+
+
 def crowned(strip):
     painted = Image.open(CROWN['painting']).convert('RGBA')
-    leaves = painted.copy()
-    for x in range(painted.width):
-        for y in range(painted.height):
-            red, _, blue, alpha = painted.getpixel((x, y))
-            if alpha and red > blue + 30 and red > 90:
-                leaves.putpixel((x, y), (0, 0, 0, 0))
-
-    leaves = trimmed(leaves)
+    leaves = trimmed(without_twigs(painted))
     leaves = in_palette(scaled(leaves, CROWN['width'] / leaves.width), palette_of(strip))
+    # scaling blends the twigs' last pixels into the leaves' edge: those are cleared again, and any
+    # leaf left loose by them
+    leaves = without_specks(without_twigs(leaves))
 
     out = strip.copy()
     out.alpha_composite(leaves, (CROWN['middle'] - leaves.width // 2, CROWN['top']))
+
+    return out
+
+
+def shaded(image, factor, top):
+    out = image.copy()
+    pixels = out.load()
+    for x in range(out.width):
+        for y in range(top, out.height):
+            red, green, blue, alpha = pixels[x, y]
+            pixels[x, y] = tuple(min(255, round(channel * factor)) for channel in (red, green, blue)) + (alpha,)
 
     return out
 
@@ -299,15 +333,71 @@ def level_boardwalk(strip):
     deck_left, deck_right = BOARDWALK['deck']
 
     split = BOARDWALK['split']
-    width = (deck_right - deck_left) * BOARDWALK['planks']
+    plank = deck_right - deck_left
+    width = plank * BOARDWALK['planks']
     out = Image.new('RGBA', (width, strip.height))
 
-    for x in range(0, width, deck_right - deck_left):
-        out.alpha_composite(strip.crop((deck_left, 0, deck_right, split)), (x, 0))
+    board = strip.crop((deck_left, 0, deck_right, split))
+    shades = BOARDWALK['shades']
+    for i, x in enumerate(range(0, width, plank)):
+        out.alpha_composite(shaded(board, shades[i % len(shades)], BOARDWALK['deckTop']), (x, 0))
 
-    pile_left, pile_right = BOARDWALK['piling']
-    for x in range(0, width, pile_right - pile_left):
-        out.alpha_composite(strip.crop((pile_left, split, pile_right, strip.height)), (x, split))
+    pilings = [strip.crop((left, split, right, strip.height)) for left, right in BOARDWALK['pilings']]
+    for i, x in enumerate(range(0, width, pilings[0].width)):
+        out.alpha_composite(pilings[i % len(pilings)], (x, split))
+
+    return out
+
+
+def moved(image, box, columns, rows=0):
+    out = image.copy()
+    out.paste((0, 0, 0, 0), box)
+    out.alpha_composite(image.crop(box), (box[0] + columns, box[1] + rows))
+
+    return out
+
+
+def is_pale_blue(pixel):
+    red, green, blue, alpha = pixel
+    return alpha and blue > red + 30 and red + green + blue > 360
+
+
+def without_pale_rim(image, box):
+    # inside the piece the rim was painted over its outline: the darkest colour stands in for it
+    out = image.copy()
+    x0, y0, x1, y1 = box
+    inside = [image.getpixel((x, y)) for x in range(x0, x1) for y in range(y0, y1)]
+    dark = min((pixel for pixel in inside if pixel[3] and not is_pale_blue(pixel)), key=lambda pixel: sum(pixel[:3]))
+    for x in range(x0, x1):
+        for y in range(y0, y1):
+            if is_pale_blue(image.getpixel((x, y))):
+                out.putpixel((x, y), (0, 0, 0, 0) if on_edge(image, x, y) else dark)
+
+    # what the rim held on to is left loose: a speck of a pixel or two
+    region = out.crop(box)
+    for part in connected_parts(region):
+        if len(part) <= 2:
+            for spot_x, spot_y in part:
+                out.putpixel((x0 + spot_x, y0 + spot_y), (0, 0, 0, 0))
+
+    return out
+
+
+def on_edge(image, x, y):
+    near = [(x + dx, y + dy) for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))]
+
+    return any(not (0 <= nx < image.width and 0 <= ny < image.height) or image.getpixel((nx, ny))[3] == 0
+               or is_pale_blue(image.getpixel((nx, ny))) and on_rim_tip(image, nx, ny) for nx, ny in near)
+
+
+def on_rim_tip(image, x, y):
+    return any(0 <= x + dx < image.width and 0 <= y + dy < image.height and image.getpixel((x + dx, y + dy))[3] == 0
+               for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)))
+
+
+def cleared(image, box):
+    out = image.copy()
+    out.paste((0, 0, 0, 0), box)
 
     return out
 
@@ -317,7 +407,7 @@ def mend(backdrops, concepts, out):
         return Image.open(backdrops / f'{name}.png').convert('RGBA')
 
     village = without_part(mend_village_near(strip('village-near'), concepts), 531)
-    village = without_parts_at(village, SPECKS['village-near'])
+    village = without_pale_rim(without_parts_at(village, SPECKS['village-near']), PALE_RIMS['village-near'])
     village.save(out / 'village-near.png')
 
     market = mend_market_near(strip('market-near'))
@@ -325,16 +415,17 @@ def mend(backdrops, concepts, out):
         market.paste((0, 0, 0, 0), box)
 
     market = without_parts_at(market, SPECKS['market-near'])
-    darkened(market, GATEWAY_FLOOR, 0.35).save(out / 'market-near.png')
+    cleared(darkened(market, GATEWAY_FLOOR, 0.35), GATEWAY_GAP).save(out / 'market-near.png')
 
-    front = without_part(strip('village-front'), 562)
+    front = without_pale_rim(without_part(strip('village-front'), 562), PALE_RIMS['village-front'])
     raised(front, *VILLAGE_LANTERN).save(out / 'village-front.png')
     rolled(mend_pool_front(strip('pool-front')), POOL_FRONT_ROLL).save(out / 'pool-front.png')
-    hemmed(strip('market-front'), 40, 276).save(out / 'market-front.png')
+    cleared(hemmed(strip('market-front'), 40, 276), AWNING_SLIVER).save(out / 'market-front.png')
 
     pool = without_parts_at(strip('pool-near'), SPECKS['pool-near'])
     crowned(ragged_top(pool, *CANOPY)).save(out / 'pool-near.png')
-    without_parts_at(strip('lake-near'), SPECKS['lake-near']).save(out / 'lake-near.png')
+    lake = without_parts_at(strip('lake-near'), SPECKS['lake-near'])
+    moved(moved(lake, *FISHERMAN), *STILT_HUT).save(out / 'lake-near.png')
     without_part(strip('lake-posts'), 18).save(out / 'lake-posts.png')
     level_boardwalk(strip('ground')).save(out / 'ground.png')
 

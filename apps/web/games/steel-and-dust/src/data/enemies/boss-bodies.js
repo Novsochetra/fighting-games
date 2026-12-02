@@ -41,6 +41,8 @@ export const BOSS_BODIES = {
   // keeps all of him in sight
   crocKing: {
     halfWidth: 60,
+    // his head, far ahead of his feet, where the wind-up's warning belongs
+    head: { ahead: 46, up: 22 },
     hurtShape: [50, 24, 100, 24],
     reach: { swipe: [34, -18, 23, 18], slam: [36, -18, 22, 18] },
   },

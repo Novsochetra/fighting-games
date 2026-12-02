@@ -1,6 +1,7 @@
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { LAKE } from '../../../src/data/boats.js';
+import { HUD_BOTTOM } from '../../../src/render/hud/top-bar.js';
 import { GYRO } from '../../../src/data/lake-hazards.js';
 import { LAKE_SPRITES } from '../../../src/data/lake-sprites.js';
 import { MISSIONS } from '../../../src/data/missions/index.js';
@@ -12,9 +13,6 @@ import { createLootGame } from '../../support/loot-game.js';
 import { readPngAlpha } from '../../support/png-alpha.js';
 
 const LAKE_ART = join(import.meta.dirname, '../../../assets/sprites/lake');
-
-// the HUD's boxes run down to row 36 of the view
-const HUD_BOTTOM = 36;
 
 // the rotor's blade, spun by squashing it toward its hub, reaches down to row 28; under it every
 // frame must show the first one's body, or swapping them makes the body boil

@@ -80,8 +80,8 @@ export const TONLE_SAP_SCENES = {
         name: 'lake-near',
         parallax: 0.25,
         lights: [
-          [65, 113],
-          [416, 136],
+          [65, 121],
+          [376, 136],
         ],
       },
     ],
@@ -103,7 +103,7 @@ export const TONLE_SAP_SCENES = {
     fronts: [
       // water before the raft, still with the play plane, so the raft floats in it
       { name: 'pool-water', parallax: 1, lights: [] },
-      { name: 'pool-front', parallax: 1.15, offsetY: 16, lights: [] },
+      { name: 'pool-front', parallax: 1.15, offsetY: 20, lights: [] },
     ],
   },
 };

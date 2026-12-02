@@ -29,10 +29,11 @@ palette of its own. Run it again after changing a cut-out.
 | `wake.png`        | 1 × 121×17  | the foam a sailing boat leaves behind                                 | `splash-fx.png`                                         |
 | `water-blast.png` | 6 × 48×64 | a bomb that misses every deck: the spout, its fall and the rings it leaves | `r5/r5-water-blast.png` |
 | `bomb-ring.png` | 3 × 34×34 | the warning ring under a falling bomb, wide and faint to small and bright; light on black, drawn adding it and squashed flat | `r5/r5-bomb-mark-glow.png`, one scale for all three |
-| `torch.png` | 4 × 14×22 | the flame burning on the forest pier's torch, in place of the still one painted on it (`pier-forest.png` has it taken off); its fire cut off the black and the wooden frame it was painted in | `r5/r5-torch-flame-loose.png` |
+| `torch.png` | 4 × 16×22 | the flame burning on the forest pier's torch, in place of the still one painted on it (`pier-forest.png` has it taken off); its fire cut off the black and the wooden frame it was painted in | `r5/r5-torch-flame-loose.png` |
 | `egret.png` | 4 × 23×22 | an egret flapping, a flock crossing the lake's sky | `r4/r4-life-egret.png`, cut at fixed columns (its frames touch) |
 | `fish.png` | 4 × 26×27 | a fish leaping from a ring of water and diving back, between the hulls | `r4/r4-life-fish.png` |
 
-The tool also cuts `../boats/speedboat-wreck.png` from `speedboat-wreck.png`: the raiders' engine
-boat holed and burning, in a frame the size of `speedboat.png` with its hull on the same row, drawn
-where a boat lies as it sinks.
+The tool also builds `../boats/speedboat-wreck.png` from `../boats/speedboat.png` itself: the
+raiders' engine boat with its planks burnt in patches, two ragged holes knocked in its side, its
+flag's fly end torn away and the deck fire's flame on its engine, in the same frame, drawn where a
+boat lies as it sinks. Two paintings of a wreck came out as other boats.

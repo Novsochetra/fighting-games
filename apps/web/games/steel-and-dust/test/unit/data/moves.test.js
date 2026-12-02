@@ -135,6 +135,8 @@ describe('move tables', () => {
       'sevenHeads',
       'rainbowNaga',
       'nagaSpent',
+      'crocDazed',
+      'crocDazedLong',
       'jawsRush',
       'tailWhip',
       'deathRoll',

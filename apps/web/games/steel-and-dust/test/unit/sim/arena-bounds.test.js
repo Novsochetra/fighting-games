@@ -20,6 +20,17 @@ describe('the edges a fighter is held inside', () => {
     expect(arenaBounds(lockedScreen(), enemy({ boss: true }, 1.5))).toEqual({ min: 136, max: 448 });
   });
 
+  it('keep a long boss walking in until all of him is inside, so the edge never throws him on', () => {
+    const game = lockedScreen();
+    const long = { ...enemy({ boss: true, halfWidth: 60 }, 1.25), entering: true, x: 120 };
+    arenaBounds(game, long);
+    expect(long.entering).toBe(true);
+
+    long.x = 180;
+    arenaBounds(game, long);
+    expect(long.entering).toBe(false);
+  });
+
   it('hold a long boss by the half width his body gives, so his snout and tail stay in sight', () => {
     const long = enemy({ boss: true, halfWidth: 60 }, 1.25);
 

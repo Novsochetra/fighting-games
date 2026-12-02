@@ -117,6 +117,15 @@ describe('the water and the decks under the raid', () => {
     expect(log[turned + 2]).toMatch(/^drawImage\(img\(spray\.png\)/);
   });
 
+  it('trail a wake on the lake only, never across the pier a boat casts off from', () => {
+    const { game } = createChaseGame();
+    const lake = game.terrain.water.find((span) => span.lake);
+    const log = recordWakes(game);
+
+    expect(log).toContain(`rect(${lake.from},0,${lake.to - lake.from},216)`);
+    expect(log.indexOf('clip()')).toBeLessThan(log.findIndex((line) => line.includes('wake.png')));
+  });
+
   it('throw spray and foam at the boats under way, not at boats still moored', () => {
     const { game } = createChaseGame();
     expect(draws(record(game), 'spray.png')).toBeGreaterThan(0);

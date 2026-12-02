@@ -10,6 +10,7 @@ tinted toward the stage's night (warm lamp and fire colours keep their own light
 small palette of its own, and the gyrocopter gets the 1 px near-black outline every fighter has.
 Each strip is one row of frames of one size; src/data/lake-sprites.js holds the sizes.
 """
+import math
 import sys
 from pathlib import Path
 from PIL import Image
@@ -277,9 +278,19 @@ def whole_blade(cell, spec):
     return blade
 
 
+def blade_axis(blade, hub):
+    hub_x, hub_y = hub
+    spots = [(x - hub_x, y - hub_y) for x in range(hub_x, blade.width) for y in range(blade.height)
+             if blade.getpixel((x, y))[3]]
+    along_x, along_y = sum(x for x, _ in spots), sum(y for _, y in spots)
+    length = math.hypot(along_x, along_y) or 1
+
+    return along_x / length, along_y / length
+
+
 def rotor_spun(cell, spec, squash):
-    # a rotor seen side-on spins by growing short and long: the blade is squashed toward its hub,
-    # the body left as it is
+    # a rotor seen side-on spins by growing short and long: the tilted blade shortens along its own
+    # length toward the hub, as thick as ever, the body left as it is
     body = Image.new('RGBA', cell.size)
     for x in range(cell.width):
         for y in range(cell.height):
@@ -287,10 +298,20 @@ def rotor_spun(cell, spec, squash):
             if pixel[3] and not is_blade(spec, x, y):
                 body.putpixel((x, y), pixel)
 
-    hub_x = spec['hub'][0]
+    hub_x, hub_y = spec['hub']
     blade = whole_blade(cell, spec)
-    small = blade.resize((max(1, round(cell.width * squash)), cell.height), Image.Resampling.NEAREST)
-    body.alpha_composite(small, (round(hub_x - hub_x * squash), 0))
+    axis_x, axis_y = blade_axis(blade, spec['hub'])
+    spun = Image.new('RGBA', cell.size)
+    for x in range(blade.width):
+        for y in range(blade.height):
+            pixel = blade.getpixel((x, y))
+            if pixel[3]:
+                along = (x - hub_x) * axis_x + (y - hub_y) * axis_y
+                to_x = round(x - along * (1 - squash) * axis_x)
+                to_y = round(y - along * (1 - squash) * axis_y)
+                spun.putpixel((to_x, to_y), pixel)
+
+    body.alpha_composite(spun)
 
     return body
 
@@ -476,15 +497,19 @@ def build_round5_effects(sheet):
     frames = [flames_on_black(torches, (x + 8, 52, x + 78, 124)) for x in (7, 105, 205, 305)]
     # as tall as the painted flame it replaces on the forest pier's torch
     frames = [frame.resize((13, round(13 * frame.height / frame.width)), Image.Resampling.BOX) for frame in frames]
-    save(strip([solid(frame) for frame in frames], 14, 22), 'torch.png', 8, 6, 0)
+    save(strip([solid(frame) for frame in frames], 16, 22), 'torch.png', 8, 6, 0)
 
 
-def build_wreck(sheet):
-    # round 6's painting of the raiders' own engine boat burning and holed, as long as
-    # `speedboat.png` from propeller to bow and with its hull on the same bottom row, so the game
-    # swaps one for the other where the boat lies; its smoke stands taller than the sailing boat
-    wreck = trimmed(solid(sheet('r6/r6-speedboat-wreck.png')))
-    save(scaled(wreck, 140 / wreck.width), OUT.parent / 'boats' / 'speedboat-wreck.png', 28, 6, 0.5)
+def thinned_out(image, columns=20):
+    # the wake's far end was cut straight by the painting: it thins out over its last columns, a
+    # pixel kept or not by a fixed pattern, so its edges stay hard
+    out = image.copy()
+    for x in range(min(columns, image.width)):
+        for y in range(image.height):
+            if (x * 7 + y * 13) % columns >= x:
+                out.putpixel((x, y), (0, 0, 0, 0))
+
+    return out
 
 
 def build_water(sheet):
@@ -493,7 +518,7 @@ def build_water(sheet):
     save(strip([trimmed(piece(splash, box)) for box in boxes], 58, 20, 'middle'), 'rings.png', 10, 2, 0.3)
 
     save(trimmed(piece(splash, (74, 29, 136, 55))), 'spray.png', 10, 2, 0.3)
-    save(trimmed(piece(splash, (9, 57, 134, 78))), 'wake.png', 10, 2, 0.3)
+    save(trimmed(piece(splash, (9, 57, 134, 78))), 'wake.png', 10, 2, 0.3, thinned_out)
 
 
 def without_edge_crumbs(image, largest=2):
@@ -547,7 +572,9 @@ def build(concepts):
     build_landings(sheet)
     build_obstacles(sheet)
     build_raid(sheet)
-    build_wreck(sheet)
+    # imported here: the wreck's module builds on this one's own steps
+    from speedboat_wreck import build_wreck
+    build_wreck(OUT)
     build_round5_effects(sheet)
     build_water(sheet)
     build_life(sheet)

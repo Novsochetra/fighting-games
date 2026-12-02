@@ -18,8 +18,7 @@ export const BOAT_KINDS = {
   longboat: { file: 'longboat.png', width: 168, deckLeft: 16, topY: 40 },
   ferry: { file: 'ferry.png', width: 112, deckLeft: 4, topY: 20 },
   speedboat: { file: 'speedboat.png', width: 88, deckLeft: 44, topY: 37 },
-  // its smoke stands two rows over the sailing boat's frame; the hull lies on the same row
-  speedboatWreck: { file: 'speedboat-wreck.png', width: 88, deckLeft: 44, topY: 39 },
+  speedboatWreck: { file: 'speedboat-wreck.png', width: 88, deckLeft: 44, topY: 37 },
 };
 
 export const BOAT = {

@@ -138,8 +138,9 @@ describe('the Tonle Sap art, as the Fable review found it', () => {
       return true;
     };
 
-    expect(repeatsEvery(11, [0, 18])).toBe(true);
-    expect(repeatsEvery(33, [18, ground.height])).toBe(true);
+    expect(repeatsEvery(44, [0, 18])).toBe(true);
+    expect(repeatsEvery(66, [18, ground.height])).toBe(true);
+    expect(repeatsEvery(11, [0, 2])).toBe(true);
   });
 
   it("sinks the raiders' own engine boat, as long as it sails and with its hull on the same row", () => {
@@ -156,5 +157,75 @@ describe('the Tonle Sap art, as the Fable review found it', () => {
     const rows = new Set(LAKE_SPRITES.pierMarket.lights.map(([, y]) => y));
 
     expect(rows.size).toBe(1);
+  });
+
+  it('keeps the pale-blue keying rim off the village prow and the red hut', () => {
+    const paleBlue = (art, x, y) => {
+      const [red, green, blue] = art.rgb(x, y);
+
+      return art.alpha(x, y) > 0 && blue > red + 30 && red + green + blue > 360;
+    };
+    const boxes = [
+      ['village-front', [116, 136, 143, 216]],
+      ['village-near', [600, 100, 678, 200]],
+    ];
+    for (const [name, [left, top, right, bottom]] of boxes) {
+      const art = strip(name);
+      for (let x = left; x < right; x++) {
+        for (let y = top; y < bottom; y++) {
+          expect(paleBlue(art, x, y), `${name} ${x},${y}`).toBe(false);
+        }
+      }
+    }
+  });
+
+  it("opens the market gateway's gap, leaves no sliver on the awning and no speck round the crown", () => {
+    const clear = (art, [left, top, right, bottom]) => {
+      for (let x = left; x < right; x++) {
+        for (let y = top; y < bottom; y++) {
+          expect(art.alpha(x, y), `${x},${y}`).toBe(0);
+        }
+      }
+    };
+
+    clear(strip('market-near'), [382, 176, 433, 190]);
+    clear(strip('market-front'), [264, 0, 272, 41]);
+    const crown = strip('pool-near');
+    for (const [x, y] of [
+      [149, 33],
+      [176, 16],
+      [256, 8],
+      [300, 35],
+      [302, 35],
+      [312, 44],
+    ]) {
+      expect(crown.alpha(x, y), `${x},${y}`).toBe(0);
+    }
+  });
+
+  it('burns the torch flame clear of both sides of its frame', () => {
+    const art = lakeSprite('torch');
+    const { frameWidth, frameHeight, frames } = LAKE_SPRITES.torch;
+    for (let frame = 0; frame < frames; frame++) {
+      for (let y = 0; y < frameHeight; y++) {
+        expect(art.alpha(frame * frameWidth, y), `frame ${frame} row ${y}`).toBe(0);
+        expect(art.alpha((frame + 1) * frameWidth - 1, y), `frame ${frame} row ${y}`).toBe(0);
+      }
+    }
+  });
+
+  it('sinks the very boat that sailed: the wreck keeps its outline', () => {
+    const boat = (kind) => readPngAlpha(join(GAME, 'assets/sprites/boats', BOAT_KINDS[kind].file));
+    const [sailing, wreck] = [boat('speedboat'), boat('speedboatWreck')];
+    let shared = 0;
+    let painted = 0;
+    for (let x = 0; x < sailing.width; x++) {
+      for (let y = 0; y < sailing.height; y++) {
+        painted += sailing.alpha(x, y) > 0 ? 1 : 0;
+        shared += sailing.alpha(x, y) > 0 && wreck.alpha(x, y) > 0 ? 1 : 0;
+      }
+    }
+
+    expect(shared / painted).toBeGreaterThan(0.9);
   });
 });

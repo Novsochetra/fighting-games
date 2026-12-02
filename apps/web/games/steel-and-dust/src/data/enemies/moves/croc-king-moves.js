@@ -6,6 +6,20 @@ const JAWS = [40, -20, 22, 20];
 const ROLLING = [-50, -24, 104, 24];
 const ROLL_LOOP = [6, 9, 3];
 
+// dazed he sags where he lies, the stars circling his head, far ahead of his feet
+const dazed = (ticks) =>
+  defineMove({
+    name: 'Dazed',
+    frames: [0, ticks, 1],
+    damage: 0,
+    hitbox: null,
+    quiet: true,
+    strip: 'dazed',
+    loopFrames: [0, 5, 6],
+    stars: { every: 16, ahead: 46, up: 30 },
+    frameAt: [0, 6, 12, 18, 24, 30],
+  });
+
 // a death roll along the whole raft: it rolls until it meets the arena's edge, and `wallNext`
 // names the move it turns into there; the raft's edge is no wall to smash, so he only skids round
 const roll = ({ startup, forward, wallNext, frameAt }) => ({
@@ -28,6 +42,8 @@ const roll = ({ startup, forward, wallNext, frameAt }) => ({
 // the Crocodile King's own moves, each on the timeline of its strip (frameAt: the tick each frame
 // starts on; loopFrames: the frames a rush or a roll loops through while it lasts)
 export const CROC_KING_MOVES = {
+  crocDazed: dazed(110),
+  crocDazedLong: dazed(150),
   // he gapes and rushes the raft with his jaws wide, and is left dazed at its edge if he missed
   jawsRush: defineMove({
     name: 'Jaws Rush',
@@ -40,7 +56,7 @@ export const CROC_KING_MOVES = {
     forward: 4.4,
     lane: 384,
     loopFrames: [4, 7, 4],
-    wallNext: { move: 'dazed', onlyOnMiss: true, soft: true },
+    wallNext: { move: 'crocDazed', onlyOnMiss: true, soft: true },
     frameAt: [0, 8, 16, 24, 40, 44, 48, 52, 150, 158],
   }),
   // a hero who jumps him is swatted out of the air by the tail he whips up and over his back, from
@@ -79,7 +95,7 @@ export const CROC_KING_MOVES = {
     ...roll({
       startup: 14,
       forward: 6,
-      wallNext: { move: 'dazedLong', soft: true },
+      wallNext: { move: 'crocDazedLong', soft: true },
       frameAt: [0, 0, 0, 0, 0, 0, 14, 17, 20, 23, 134, 142],
     }),
   }),

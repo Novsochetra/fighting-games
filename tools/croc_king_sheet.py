@@ -7,7 +7,8 @@ apps/web/games/steel-and-dust/assets/sprites/enemies/croc-king.png, one row per 
 order src/data/enemies/enemy-sprites.js lists them; tools/pack_enemy_sheets.py then packs it.
 
 Krea painted seven poses of one crocodile: standing, two crawl steps, the tail raised, the jaws
-wide and snapped shut, and on his back. Every frame is one of them, as painted or moved a little:
+wide and snapped shut, and on his back. The snapped-shut one came out a smaller crocodile, so the
+snap is his standing pose, its jaws shut, thrown forward. Every frame is one of them, as painted or moved a little:
 lifted a pixel for a step, stretched a row for a breath, pushed back for a recoil, or squashed flat
 as he turns over in a roll. The poses painted from short prompts came out a brighter green: they
 take the standing pose's colours.
@@ -18,27 +19,28 @@ from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from tonle_sap_scene_fixes import in_palette, palette_of  # noqa: E402
-from tonle_sap_sprites import outlined, save, scaled, trimmed  # noqa: E402
+from tonle_sap_sprites import outlined, save, trimmed  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 POSES = ROOT / 'concepts/stages/tonle-sap/game-size/r6'
 OUT = ROOT / 'apps/web/games/steel-and-dust/assets/sprites/enemies/croc-king.png'
-# the WIDE_BOSS cell: his feet on row FEET_Y, his body centred on FEET_X
-CELL = (256, 112)
-FEET_X, FEET_Y = 128, 108
-# painted 360 px from snout to tail tip; at the fighters' two sheet pixels a world pixel he is 120
-# long, and the boss scale makes him the length of the raft's middle
-SCALE = 240 / 360
+# his feet on row FEET_Y of the cell, his body centred on FEET_X; the sheet is drawn half as fine
+# again as the fighters' (`density` 1.5 in enemy-sprites.js), so the poses keep the eye, teeth and
+# scale rows they were painted with, 360 px from snout to tail tip, 120 world px at scale 1
+CELL = (384, 168)
+FEET_X, FEET_Y = 192, 162
+DENSITY = 1.5
 POSE_FILES = {
     'stand': 'r6-croc-stand',
     'stepA': 'r6-croc-crawl-a',
     'stepB': 'r6-croc-crawl-b',
     'tail': 'r6-croc-tail-1',
     'jawsOpen': 'r6-croc-bite-open-m-s2641',
-    'jawsShut': 'r6-croc-bite-shut-m-s2641',
     'onBack': 'r6-croc-ko-back-s2633',
 }
-BRIGHTER = {'jawsOpen', 'jawsShut', 'onBack'}
+BRIGHTER = {'jawsOpen', 'onBack'}
+# the anklets' gold, which Krea dropped here and there on the tail's tip as well
+STRAY_GOLD_SHARE = 0.25
 
 
 def load_poses():
@@ -47,12 +49,32 @@ def load_poses():
     for name in BRIGHTER:
         poses[name] = in_palette(poses[name], palette)
 
-    return {name: outlined(scaled(trimmed(pose), SCALE)) for name, pose in poses.items()}
+    return {name: outlined(without_stray_gold(trimmed(pose))) for name, pose in poses.items()}
+
+
+def is_gold(pixel):
+    red, green, blue, alpha = pixel
+    return alpha and red > 170 and green > 110 and blue < 90
+
+
+def without_stray_gold(pose):
+    out = pose.copy()
+    for x in range(round(pose.width * STRAY_GOLD_SHARE)):
+        for y in range(1, pose.height - 1):
+            if is_gold(pose.getpixel((x, y))):
+                near = [pose.getpixel((x + dx, y + dy)) for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))
+                        if 0 <= x + dx < pose.width]
+                plain = [pixel for pixel in near if pixel[3] and not is_gold(pixel)]
+                out.putpixel((x, y), max(set(plain), key=plain.count) if plain else (0, 0, 0, 0))
+
+    return out
 
 
 def frame(pose, back=0, up=0, rows=0, flat=1.0):
     # `back` pushes him toward his tail, `up` lifts him, `rows` stretches him taller by that many
-    # rows and `flat` squashes him to that share of his height, his feet staying on their row
+    # rows, each in the fighters' sheet pixels, and `flat` squashes him to that share of his height,
+    # his feet staying on their row
+    back, up, rows = (round(amount * DENSITY) for amount in (back, up, rows))
     height = max(1, round(pose.height * flat) + rows)
     body = pose if height == pose.height else pose.resize((pose.width, height), Image.Resampling.NEAREST)
     cell = Image.new('RGBA', CELL)
@@ -63,32 +85,35 @@ def frame(pose, back=0, up=0, rows=0, flat=1.0):
 
 def strips(poses):
     stand, step_a, step_b = poses['stand'], poses['stepA'], poses['stepB']
-    jaws_open, jaws_shut, on_back = poses['jawsOpen'], poses['jawsShut'], poses['onBack']
-    tail = poses['tail']
+    jaws_open, on_back, tail = poses['jawsOpen'], poses['onBack'], poses['tail']
     crawl = [frame(step_a), frame(step_a, up=1), frame(stand), frame(stand, up=1),
              frame(step_b), frame(step_b, up=1), frame(stand), frame(stand, up=1)]
+    # the snap: his standing pose has its jaws shut, thrown forward past where he stands
+    snap = [frame(stand, back=-4), frame(stand, back=-2)]
 
     return [
         [frame(stand), frame(stand, rows=1), frame(stand, rows=2), frame(stand, rows=1)],
         crawl,
         [frame(stand), frame(stand), frame(jaws_open, back=2), frame(jaws_open, back=3), frame(jaws_open),
-         frame(jaws_shut, back=-4), frame(jaws_shut, back=-2), frame(stand), frame(stand)],
+         *snap, frame(stand), frame(stand)],
         [frame(stand, back=3, flat=0.92), frame(stand, back=2), frame(stand, back=1), frame(stand)],
-        [frame(stand), frame(stand, flat=0.75), frame(stand, flat=0.5), frame(on_back, flat=0.5),
-         frame(on_back, flat=0.75), frame(on_back), frame(on_back), frame(on_back, up=-1), frame(on_back, up=-1)],
+        # thrown and falling he stays whole: he only turns over onto his back as he lands
+        [frame(stand), frame(stand, back=3), frame(stand, up=2), frame(on_back, up=2), frame(on_back),
+         frame(on_back), frame(on_back), frame(on_back, up=-1), frame(on_back, up=-1)],
         [frame(stand), frame(step_a), frame(step_a, back=3), frame(jaws_open, back=3), frame(jaws_open, back=2),
-         frame(jaws_shut, back=-6), frame(jaws_shut, back=-3), frame(stand), frame(stand)],
+         frame(stand, back=-6), frame(stand, back=-3), frame(stand), frame(stand)],
         crawl,
         [frame(stand), frame(stand, back=2), frame(jaws_open, back=3), frame(jaws_open, back=3),
          frame(jaws_open), frame(jaws_open, up=1), frame(jaws_open), frame(jaws_open, up=1),
-         frame(jaws_shut), frame(stand)],
+         frame(stand, back=-2), frame(stand)],
         [frame(stand), frame(stand, flat=0.94), frame(tail), frame(tail, up=1), frame(tail),
          frame(tail), frame(stand), frame(stand)],
         [frame(stand, flat=0.95), frame(stand), frame(stand, flat=0.95), frame(stand),
          frame(stand, flat=0.95), frame(stand)],
-        [frame(stand), frame(step_a), frame(stand, flat=0.8), frame(stand, flat=0.55),
-         frame(on_back, flat=0.55), frame(on_back), frame(on_back), frame(on_back, flat=0.5), frame(stand),
-         frame(stand, flat=0.5), frame(stand, flat=0.8), frame(stand)],
+        # the wind-up turns him only part way; flat edge-on he shows only in the roll's quick loop
+        [frame(stand), frame(step_a), frame(stand, flat=0.85), frame(stand, flat=0.8),
+         frame(on_back, flat=0.8), frame(on_back), frame(on_back), frame(on_back, flat=0.5), frame(stand),
+         frame(stand, flat=0.5), frame(stand, flat=0.85), frame(stand)],
     ]
 
 
@@ -118,7 +143,7 @@ def build():
         for x, cell in enumerate(row):
             sheet.alpha_composite(cell, (x * width, y * height))
 
-    save(sheet, OUT, 40, 6, 0.45, despeckled)
+    save(sheet, OUT, 48, 6, 0.45, lambda out: despeckled(out, passes=1))
 
 
 if __name__ == '__main__':

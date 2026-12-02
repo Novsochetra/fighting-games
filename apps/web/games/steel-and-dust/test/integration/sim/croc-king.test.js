@@ -43,13 +43,23 @@ describe('the Crocodile King in a fight', () => {
     Math.random = originalRandom;
   });
 
+  it('crawls in out of his pool, ahead of the hero', () => {
+    const game = createPlayingGame();
+    game.arena = { left: 0, right: 384 };
+    game.player.x = 100;
+    spawnEnemy(game, 'crocKing', -1);
+
+    expect(game.boss.x).toBeGreaterThan(game.player.x);
+    expect(game.boss.facing).toBe(-1);
+  });
+
   it('is left dazed at the edge of the raft when his rush misses, with nothing knocked loose', () => {
     const { game, croc } = poolArena();
     game.player.invincible = 9999;
     startMove(game, croc, 'jawsRush');
     const moves = watch(game, croc, 220);
 
-    expect(moves.slice(0, 2)).toEqual(['jawsRush', 'dazed']);
+    expect(moves.slice(0, 2)).toEqual(['jawsRush', 'crocDazed']);
     expect(game.projectiles.filter((shot) => shot.kind === 'bamboo')).toEqual([]);
   });
 
@@ -57,7 +67,7 @@ describe('the Crocodile King in a fight', () => {
     const { game, croc } = poolArena();
     startMove(game, croc, 'jawsRush');
 
-    expect(watch(game, croc, 220)).not.toContain('dazed');
+    expect(watch(game, croc, 220)).not.toContain('crocDazed');
   });
 
   it('rolls along the raft there, back and there again, each faster, then lies dazed', () => {
@@ -69,8 +79,18 @@ describe('the Crocodile King in a fight', () => {
       'deathRoll',
       'deathRollBack',
       'deathRollLast',
-      'dazedLong',
+      'crocDazedLong',
     ]);
+  });
+
+  it('circles the stars of a daze over his head, not over his back', () => {
+    const { game, croc } = poolArena({ gap: 60 });
+    startMove(game, croc, 'crocDazed');
+    runTicks(game, 2);
+    const stars = game.summons.find((summon) => summon.sprite === 'stars');
+    const head = croc.x + croc.facing * croc.def.head.ahead * croc.scale;
+
+    expect(Math.abs(stars.x - head)).toBeLessThan(4);
   });
 
   it('swats a hero who jumps him out of the air with his tail', () => {
@@ -121,6 +141,6 @@ describe('the Crocodile King in a fight', () => {
       used.add(croc.move?.id);
     }
 
-    expect([...used]).toEqual(expect.arrayContaining(['jawsRush', 'deathRoll', 'dazedLong']));
+    expect([...used]).toEqual(expect.arrayContaining(['jawsRush', 'deathRoll', 'crocDazedLong']));
   });
 });
