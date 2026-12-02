@@ -464,6 +464,8 @@ Fixed:
   hut and the awning's sliver are gone; the root arch stays under the deck line; the torch flame
   clears its frame
 
+The hero's longboat ends on its naga's snout and its stern's curl again, run on past the cut its
+painting left them with (`tools/longboat_ends.py`).
+
 Left, needing new art: the Crocodile King's bite and tail poses lack his hind anklet and pale back
-scutes, his rush, whip, hurt and daze are one pose moved, and the hero's longboat has its naga prow
-cut by its painting.
+scutes, and his rush, whip, hurt and daze are one pose moved.

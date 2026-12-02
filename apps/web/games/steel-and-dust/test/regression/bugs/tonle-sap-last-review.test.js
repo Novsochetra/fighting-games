@@ -99,4 +99,15 @@ describe('the Tonle Sap, as the last Fable review found it', () => {
       expect(height('ko', frame), `ko ${frame}`).toBeGreaterThan(0.9 * height('idle', 0));
     }
   });
+
+  it("ends the hero's longboat on its naga's snout and its stern's curl, not on a straight cut", () => {
+    const boat = art('sprites/boats/longboat.png');
+    const isOutline = ([red, green, blue]) => red + green + blue < 100;
+    for (const x of [0, boat.width - 1]) {
+      const edge = paintedIn(boat, [x, 0, x + 1, boat.height]);
+
+      expect(edge.length, `column ${x}`).toBeLessThanOrEqual(3);
+      expect(paintedIn(boat, [x, 0, x + 1, boat.height], isOutline)).toEqual(edge);
+    }
+  });
 });
