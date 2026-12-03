@@ -78,7 +78,6 @@ function goIn(_game, player, run) {
   }
 }
 
-// over a fence the hero jumps, and on off the screen once down
 function runOn(game, player, run) {
   if (runOffScreen(game, player)) {
     stopGone(player, run);
