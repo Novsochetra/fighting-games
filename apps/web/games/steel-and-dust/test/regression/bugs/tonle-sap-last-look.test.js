@@ -113,7 +113,6 @@ describe('the Tonle Sap stage, as the last Fable review found it', () => {
   });
 });
 
-// the column of every gold pixel in a frame of his jaws rush
 function goldColumns(frame) {
   const { file, frameWidth, frameHeight, strips } = ENEMY_SPRITES.crocKing;
   const sheet = readPngAlpha(join(import.meta.dirname, '../../../assets/sprites/enemies', file));
