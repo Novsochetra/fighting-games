@@ -35,12 +35,12 @@ const topOf = ({ kind, y }) => y - PROP_SPRITES[kind].feetY / RENDER_SCALE;
 // a broken wall's doorway on the road: the opening the hero goes through, and whether it is a
 // door's black hole
 export function doorwayOf(wall) {
-  const { opening, dark = false, open = false } = PROP_SPRITES[wall.kind].doorway;
+  const { opening, dark = false } = PROP_SPRITES[wall.kind].doorway;
   const [left, top, right, bottom] = opening.map((pixels) => pixels / RENDER_SCALE);
   const x = leftOf(wall) + left;
   const shown = { x, y: topOf(wall) + top, width: right - left, height: bottom - top };
 
-  return { wall, dark, open, left: x, right: x + shown.width, opening: shown };
+  return { wall, dark, left: x, right: x + shown.width, opening: shown };
 }
 
 // a wall and its broken sprite are one picture, whole and smashed, each set on the road by its own
@@ -55,8 +55,9 @@ function brokenOpen({ kind, x, y }) {
 // the hero leaves a cleared road by smashing its closing wall open and going in at its doorway
 export function layoutWayOut(wall) {
   const broken = brokenOpen(wall);
+  const face = leftOf(wall) + (PROP_SPRITES[wall.kind].face ?? 0) / RENDER_SCALE;
 
-  return { face: leftOf(wall), broken, doorway: doorwayOf(broken) };
+  return { face, broken, doorway: doorwayOf(broken) };
 }
 
 // and comes onto the next road out of the doorway of that wall, standing at its start

@@ -7601,7 +7601,7 @@
    "world": {
     "particles": "e8461598c840181c",
     "effects": "d6fdf488586f1b54",
-    "floaters": "033850d5914c75ef",
+    "floaters": "593bbcdb01f0036f",
     "shockwaves": "da39a3ee5e6b4b0d",
     "projectiles": "da39a3ee5e6b4b0d",
     "summons": "011c30c1950b54ff",
@@ -15502,203 +15502,203 @@
    "tick": 120,
    "frame": {
     "calls": 1488,
-    "digest": "061e39d52703b829"
+    "digest": "cb91e8b0dfb95346"
    }
   },
   {
    "tick": 240,
    "frame": {
     "calls": 1473,
-    "digest": "0abc50c2c01d080b"
+    "digest": "a12b3614396f251c"
    }
   },
   {
    "tick": 360,
    "frame": {
     "calls": 1549,
-    "digest": "e859d40a10b2ba70"
+    "digest": "eddd1383e99ec8e6"
    }
   },
   {
    "tick": 480,
    "frame": {
     "calls": 2840,
-    "digest": "a2d9183a87be1094"
+    "digest": "e2489d7cbb49298b"
    }
   },
   {
    "tick": 600,
    "frame": {
     "calls": 1605,
-    "digest": "fedd098a80c0aebe"
+    "digest": "62aa70b7ad5f1450"
    }
   },
   {
    "tick": 720,
    "frame": {
     "calls": 1869,
-    "digest": "5dca5efc672da4db"
+    "digest": "85591e246bb3c936"
    }
   },
   {
    "tick": 840,
    "frame": {
     "calls": 1979,
-    "digest": "a148745747900148"
+    "digest": "22ed12e084b8cbd0"
    }
   },
   {
    "tick": 960,
    "frame": {
     "calls": 1727,
-    "digest": "7375a390fc229f41"
+    "digest": "fa63960573f627a6"
    }
   },
   {
    "tick": 1080,
    "frame": {
     "calls": 1571,
-    "digest": "3c3a828ff08ad871"
+    "digest": "4916836136f58deb"
    }
   },
   {
    "tick": 1200,
    "frame": {
     "calls": 1902,
-    "digest": "8e60664bf193b44b"
+    "digest": "8d1435099baae093"
    }
   },
   {
    "tick": 1320,
    "frame": {
     "calls": 1559,
-    "digest": "6f5d7cfda920a911"
+    "digest": "361e684e23bc1783"
    }
   },
   {
    "tick": 1440,
    "frame": {
     "calls": 1685,
-    "digest": "5c5592adea64698d"
+    "digest": "7d99934b6823e87d"
    }
   },
   {
    "tick": 1560,
    "frame": {
     "calls": 2097,
-    "digest": "6590544def15e022"
+    "digest": "cd869a27be88f997"
    }
   },
   {
    "tick": 1680,
    "frame": {
     "calls": 1535,
-    "digest": "4a091b975cb7f968"
+    "digest": "3f5904bc83585ad6"
    }
   },
   {
    "tick": 1800,
    "frame": {
     "calls": 2185,
-    "digest": "9c0e13058b92ff9f"
+    "digest": "a2f423d77b7cb064"
    }
   },
   {
    "tick": 1920,
    "frame": {
     "calls": 1610,
-    "digest": "06236cf235cfbbad"
+    "digest": "ef731c4f958fac64"
    }
   },
   {
    "tick": 2040,
    "frame": {
     "calls": 1631,
-    "digest": "1af0c8c443d45a2b"
+    "digest": "6e99f0c30d2e646f"
    }
   },
   {
    "tick": 2160,
    "frame": {
     "calls": 3555,
-    "digest": "e2cc6f88d13b0ba7"
+    "digest": "3eecd14c02499a56"
    }
   },
   {
    "tick": 2280,
    "frame": {
     "calls": 2396,
-    "digest": "95e3f652115f0cbe"
+    "digest": "ab06ab192a24a864"
    }
   },
   {
    "tick": 2400,
    "frame": {
     "calls": 1613,
-    "digest": "7a5adf17dd8db2c2"
+    "digest": "118a9157d6442cf2"
    }
   },
   {
    "tick": 2520,
    "frame": {
     "calls": 1817,
-    "digest": "98858116d0098e74"
+    "digest": "4f4ec856aa5add04"
    }
   },
   {
    "tick": 2640,
    "frame": {
     "calls": 1845,
-    "digest": "f438b6e120bb27b6"
+    "digest": "fa1b02ab28cf6c02"
    }
   },
   {
    "tick": 2760,
    "frame": {
     "calls": 1288,
-    "digest": "856f32d01a271b9a"
+    "digest": "1744188b12af7553"
    }
   },
   {
    "tick": 2880,
    "frame": {
     "calls": 1410,
-    "digest": "793737fa5d383407"
+    "digest": "0b8e72d209e7a549"
    }
   },
   {
    "tick": 3000,
    "frame": {
     "calls": 2486,
-    "digest": "35d1a5db0031d39f"
+    "digest": "652e28fd8bd7024f"
    }
   },
   {
    "tick": 3120,
    "frame": {
     "calls": 1590,
-    "digest": "747b64e3c381afaa"
+    "digest": "24358f396b94986d"
    }
   },
   {
    "tick": 3240,
    "frame": {
     "calls": 1327,
-    "digest": "cc32edb5c78429b8"
+    "digest": "0c13069874eefdc5"
    }
   },
   {
    "tick": 3360,
    "frame": {
     "calls": 1161,
-    "digest": "130cfacfd2e14c5c"
+    "digest": "60d574fadcba1ad9"
    }
   },
   {
    "tick": 3480,
    "frame": {
     "calls": 1460,
-    "digest": "32950ea1484a1571"
+    "digest": "5899b9fdcb9b71a1"
    }
   }
  ]

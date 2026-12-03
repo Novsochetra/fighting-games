@@ -3,11 +3,10 @@
     python3 tools/tonle_sap_round5_pieces.py [<concepts>]
 
 reads the keyed game-size cut-outs in concepts/stages/tonle-sap/game-size/r5/ and writes the
-night village gate that closes the stage, whole and smashed, and the Bayon's broken gate the stage
-is entered by, at night (assets/sprites/props/), and two front layers of the stage's scenes
-(assets/backdrops/tonle-sap/): the lake's near swell, see-through over the hulls' waterline, and
-the still water of Croc's Pool. Each is folded and tinted like the lake sprites, by
-`tonle_sap_sprites.py`'s own steps.
+Bayon's broken gate the stage is entered by, at night (assets/sprites/props/), and two front
+layers of the stage's scenes (assets/backdrops/tonle-sap/): the lake's near swell, see-through
+over the hulls' waterline, and the still water of Croc's Pool. Each is folded and tinted like the
+lake sprites, by `tonle_sap_sprites.py`'s own steps.
 """
 import sys
 from pathlib import Path
@@ -15,7 +14,7 @@ from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from painting_layers import column_cost  # noqa: E402
-from tonle_sap_sprites import CONCEPTS, fold, night, save, scaled, without_specks  # noqa: E402
+from tonle_sap_sprites import CONCEPTS, fold, night, save  # noqa: E402
 
 GAME = Path(__file__).resolve().parent.parent / 'apps/web/games/steel-and-dust/assets'
 PROPS = GAME / 'sprites/props'
@@ -29,18 +28,6 @@ POOL_WATER_TOP = 127
 POOL_SPAN = 918
 POOL_CLEAR = 92
 POOL_FADE = 40
-
-
-def build_gate(sheet):
-    gates = sheet('r5/r5-lake-gate.png')
-    for box, name in (((18, 22, 133, 142), 'lake-gate.png'), ((145, 22, 259, 142), 'lake-gate-broken.png')):
-        # a wall and its broken twin share one even width, so the smashed one stands on the
-        # columns the whole one stood on
-        gate = scaled(gates.crop(box), 112 / 120)
-        cell = Image.new('RGBA', (108, 112))
-        cell.alpha_composite(gate, ((108 - gate.width) // 2, 0))
-        # the lanterns' tassels came out as loose orange specks hanging under them
-        save(cell, PROPS / name, 28, 6, 0.5, without_specks)
 
 
 def build_night_entry():
@@ -114,7 +101,6 @@ def build(concepts):
     def sheet(name):
         return Image.open(concepts / name).convert('RGBA')
 
-    build_gate(sheet)
     build_night_entry()
     build_lake_front(sheet)
     build_pool_water(sheet)

@@ -26,8 +26,8 @@ describe("a road's way out and way in", () => {
     it(`smashes ${mission.name}'s ${wall.kind} open over the same columns it stood on`, () => {
       const { broken, face } = mission.wayOut;
       expect(broken.kind).toBe(`${wall.kind}Broken`);
-      expect(face).toBe(leftEdge(wall));
-      expect(leftEdge(broken)).toBe(face);
+      expect(face).toBe(leftEdge(wall) + (PROP_SPRITES[wall.kind].face ?? 0) / RENDER_SCALE);
+      expect(leftEdge(broken)).toBe(leftEdge(wall));
       expect(broken.y).toBe(wall.y);
       const whole = pngSize(join(PROPS, PROP_SPRITES[wall.kind].file));
       expect(pngSize(join(PROPS, PROP_SPRITES[broken.kind].file)).width).toBe(whole.width);

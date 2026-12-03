@@ -48,6 +48,34 @@ describe('life on the open lake', () => {
     expect(leaps([{ x: 480, width: 440 }])).toBe(0);
   });
 
+  it('leaps from the open water left between the hulls, as often as from an empty lake', () => {
+    const convoy = [
+      { x: 560, width: 168 },
+      { x: 754, width: 112 },
+    ];
+    const periods = Array.from({ length: 20 }, (_, period) => LAKE_LIFE.leapEvery * period);
+    // where the fish leaps, read back from its frame's left edge, or for a fish turned round from
+    // the edge it is turned about (its anchor is 13 of 26 columns in)
+    const fishX = (log, i) =>
+      log[i - 1] === 'scale(-1,1)'
+        ? Number(log[i - 2].slice('translate('.length).split(',')[0]) - 14
+        : Number(log[i].split(',')[5]) + 13;
+    const fishAt = (boats) =>
+      periods.flatMap((tick) => {
+        const log = record(tick, lake, 500, boats);
+
+        return log.flatMap((call, i) => (call.includes('fish.png') ? [fishX(log, i)] : []));
+      });
+
+    expect(fishAt(convoy)).toHaveLength(fishAt([]).length);
+    for (const x of fishAt(convoy)) {
+      expect(
+        convoy.every((boat) => x < boat.x - 12 || x > boat.x + boat.width + 12),
+        `${x}`,
+      ).toBe(true);
+    }
+  });
+
   it('draws the same frame for the same tick, so a replay draws it again', () => {
     expect(record(4321)).toEqual(record(4321));
   });

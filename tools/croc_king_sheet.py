@@ -1,18 +1,18 @@
-"""Build the Crocodile King's grid sheet from the round 6 and round 7 poses.
+"""Build the Crocodile King's grid sheet from the round 6, 7 and 8 poses.
 
     python3 tools/croc_king_sheet.py
 
-reads the keyed poses in concepts/stages/tonle-sap/game-size/r6/ and r7/ and writes
+reads the keyed poses in concepts/stages/tonle-sap/game-size/r6/, r7/ and r8/ and writes
 apps/web/games/steel-and-dust/assets/sprites/enemies/croc-king.png, one row per strip in the
 order src/data/enemies/enemy-sprites.js lists them; tools/pack_enemy_sheets.py then packs it.
 
-Round 6 gave his standing pose, two crawl steps and him on his back; round 7 painted the moves
-themselves: his bite with his bands and the pale rim on his scutes, four strides of the jaws rush,
-the tail whip's four beats, two flinches and three dazes. Every frame is one of them, as painted or
-moved a little: lifted a pixel for a step, stretched a row for a breath, pushed back for a recoil, or
-squashed flat as he turns over in a roll; the snap is his standing pose, its jaws shut, thrown
-forward. The poses painted from short prompts came out a brighter green: they take the standing
-pose's colours.
+Round 6 gave him on his back; round 7 painted the moves themselves: his bite with his bands and the
+pale rim on his scutes, the jaws rush's strides, the tail whip's beats, two flinches and three
+dazes; round 8 painted his standing pose, two crawl steps, the rush's first stride and the whip's
+first beat again without the anklet the others never wore. Every frame is one of them, as painted
+or moved a little: lifted a pixel for a step, stretched a row for a breath, pushed back for a
+recoil, or squashed flat as he turns over in a roll; the snap is his standing pose, its jaws shut,
+thrown forward.
 """
 import sys
 from pathlib import Path
@@ -35,13 +35,14 @@ FEET_X, FEET_Y = 202, 162
 DENSITY = 1.5
 CELL_MARGIN = 2
 POSE_FILES = {
-    'stand': 'r6/r6-croc-stand',
-    'stepA': 'r6/r6-croc-crawl-a',
-    'stepB': 'r6/r6-croc-crawl-b',
+    'stand': 'r8/r8-croc-stand',
+    'stepA': 'r8/r8-croc-crawl-a',
+    'stepB': 'r8/r8-croc-crawl-b',
     'onBack': 'r6/r6-croc-ko-back-s2633',
     'jawsOpen': 'r7/r7-croc-bite-open',
-    **{f'rush{beat}': f'r7/r7-croc-rush-{beat.lower()}' for beat in 'ABCD'},
-    'whipA': 'r7/r7-croc-whip-a',
+    'rushA': 'r8/r8b-croc-rush-a-s2633',
+    **{f'rush{beat}': f'r7/r7-croc-rush-{beat.lower()}' for beat in 'BCD'},
+    'whipA': 'r8/r8-croc-whip-a',
     'whipB': 'r7/r7-croc-whip-b',
     'whipC': 'r7/r7-croc-whip-c-sting',
     'whipD': 'r7/r7-croc-whip-d',
@@ -49,7 +50,10 @@ POSE_FILES = {
     'hurtB': 'r7/r7-croc-hurt-b',
     **{f'dazed{beat}': f'r7/r7-croc-dazed-{beat.lower()}' for beat in 'ABC'},
 }
-BRIGHTER = {name for name in POSE_FILES if name != 'stand' and not name.startswith('step')}
+# round 6's standing pose, which the game showed first, keeps the sheet's colours: every pose, its
+# own standing pose too, is folded to them, as the rounds after it each painted him a little
+# greener or browner
+PALETTE = 'r6/r6-croc-stand'
 # a raised tail or a thrown-back head changes his outline but not where he stands: these are set by
 # the gold band on his near front wrist, as the standing pose's is, not by their outline's middle
 BY_FRONT_BAND = {name for name in POSE_FILES if name[:4] in ('whip', 'hurt', 'daze')}
@@ -57,13 +61,13 @@ BY_FRONT_BAND = {name for name in POSE_FILES if name[:4] in ('whip', 'hurt', 'da
 STRAY_GOLD_SHARE = 0.25
 # columns of gold this close together are one band
 GOLD_GAP = 4
+GOLD_SATURATION = 130
 
 
 def load_poses():
     poses = {name: Image.open(POSES / f'{file}.png').convert('RGBA') for name, file in POSE_FILES.items()}
-    palette = palette_of(poses['stand'])
-    for name in BRIGHTER:
-        poses[name] = in_palette(poses[name], palette)
+    palette = palette_of(Image.open(POSES / f'{PALETTE}.png').convert('RGBA'))
+    poses = {name: in_palette(pose, palette) for name, pose in poses.items()}
 
     poses = {name: outlined(without_stray_gold(trimmed(pose))) for name, pose in poses.items()}
 
@@ -97,8 +101,9 @@ def front_band(pose):
 
 
 def is_gold(pixel):
+    # his bands are a saturated gold; the tan of his belly and lit scales is as bright but far greyer
     red, green, blue, alpha = pixel
-    return alpha and red > 170 and green > 110 and blue < 90
+    return alpha and red > 170 and green > 110 and red - blue > GOLD_SATURATION
 
 
 def without_stray_gold(pose):

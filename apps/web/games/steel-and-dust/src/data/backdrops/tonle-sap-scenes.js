@@ -28,7 +28,7 @@ export const TONLE_SAP_SCENES = {
       {
         name: 'village-front',
         parallax: 1.2,
-        // the post, lantern and prow stand in the water before the boardwalk, under the fight
+        // the post and its lantern stand in the water before the boardwalk, under the fight
         offsetY: 46,
         lights: [[72, 150]],
       },

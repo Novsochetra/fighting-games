@@ -7,8 +7,7 @@
 // A broken wall's `doorway` is the opening the hero goes through, [left, top, right, bottom] in the
 // sprite's own pixels. A door's is the black hole painted in it (`dark`): the hero steps into the
 // hole in front of the dark and fades into it, the door in front of it all round the hole. A fence's
-// or a breach's is the gap it was broken open at, low enough for the hero to jump over. A gate whose
-// doors hang open (`open`) is too tall to jump: the hero runs on through the bay between its posts
+// or a breach's is the gap it was broken open at, low enough for the hero to jump over
 const DOORWAYS = {
   palisadeBroken: { opening: [22, 0, 60, 112] },
   canyonBarricadeBroken: { opening: [57, 0, 88, 112] },
@@ -17,9 +16,11 @@ const DOORWAYS = {
   wardenGateBroken: { opening: [82, 48, 110, 180], dark: true },
   templeGateBroken: { opening: [48, 0, 74, 112] },
   templeGateNightBroken: { opening: [48, 0, 74, 112] },
-  lakeGateBroken: { opening: [28, 40, 80, 112], open: true },
+  poolDoorBroken: { opening: [64, 240, 89, 364], dark: true },
 };
 
+// a wall whose door stands back from its left edge (the pool's tower, its door in a porch over a
+// low step) is struck at its door's jamb, `face` pixels in, not at that edge
 const SPRITES = {
   palisade: { file: 'palisade.png', width: 82, paintedRight: 82, feetX: 16, feetY: 110 },
   palisadeBroken: {
@@ -82,13 +83,20 @@ const SPRITES = {
     feetX: 16,
     feetY: 110,
   },
-  lakeGate: { file: 'lake-gate.png', width: 108, paintedRight: 107, feetX: 90, feetY: 110 },
-  lakeGateBroken: {
-    file: 'lake-gate-broken.png',
-    width: 108,
-    paintedRight: 107,
+  poolDoor: {
+    file: 'pool-door.png',
+    width: 218,
+    paintedRight: 218,
     feetX: 20,
-    feetY: 110,
+    feetY: 383,
+    face: 56,
+  },
+  poolDoorBroken: {
+    file: 'pool-door-broken.png',
+    width: 218,
+    paintedRight: 218,
+    feetX: 20,
+    feetY: 383,
   },
 };
 

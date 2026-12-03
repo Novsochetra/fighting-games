@@ -14,7 +14,7 @@ export const TONLE_SAP = {
   entry: 'templeGateBroken',
   // the Bayon's gate stands behind the hero in the lake's night, not the temple's daylight
   entryAtNight: true,
-  endWall: 'lakeGate',
+  endWall: 'poolDoor',
   zones: [
     {
       label: 'Stilt Village',

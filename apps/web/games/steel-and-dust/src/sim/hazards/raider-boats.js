@@ -14,11 +14,25 @@ function alongside({ target, side, width, berth }) {
   return side < 0 ? target.x - out : target.x + target.width + out - width;
 }
 
-function openWater(game, boat) {
-  const x = alongside(boat);
+function offScreenStart(game, { side, width }) {
+  const { left, right } = screenEdges(game);
+
+  return side < 0 ? left - width - BOAT.offScreen : right + BOAT.offScreen;
+}
+
+function overLake(game, x, width) {
   const water = waterAt(game.terrain, x);
 
-  return water !== null && Boolean(water.lake) && x + boat.width <= water.to;
+  return water !== null && Boolean(water.lake) && x + width <= water.to;
+}
+
+// a side is open when the boat both starts and comes alongside over the lake: with a pier still on
+// screen behind the convoy, it would race in across the pier's deck
+function openWater(game, boat) {
+  return (
+    overLake(game, alongside(boat), boat.width) &&
+    overLake(game, offScreenStart(game, boat), boat.width)
+  );
 }
 
 // the engine boat races in and slows as it comes alongside the deck it makes for, which has already
@@ -71,7 +85,8 @@ function berthsTaken(game, target, side) {
   return game.boats.filter((boat) => boat.target === target && boat.side === side).length;
 }
 
-// a boat due alongside a deck by the bank comes in on the deck's open-water side instead
+// a boat due alongside a deck by the bank, or in from a side where a pier is, comes in on the
+// other side instead
 function planRaiderBoat(game, target, side) {
   const { width } = BOAT_KINDS.speedboat;
   const y = BOAT_DECK_Y - RAIDER_LANE;
@@ -93,8 +108,7 @@ export function launchRaiderBoat(game, { kind, side }) {
   }
 
   const boat = planRaiderBoat(game, target, side);
-  const { left, right } = screenEdges(game);
-  boat.x = boat.side < 0 ? left - boat.width - BOAT.offScreen : right + BOAT.offScreen;
+  boat.x = offScreenStart(game, boat);
 
   const raider = spawnRaiderAt(game, kind, { x: boat.x + boat.width / 2, y: boat.y });
   boat.raiders = [raider];

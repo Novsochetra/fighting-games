@@ -9,7 +9,6 @@ import { readPngAlpha } from '../../support/png-alpha.js';
 const GAME = join(import.meta.dirname, '../../..');
 const lakeSprite = (name) =>
   readPngAlpha(join(GAME, 'assets/sprites/lake', LAKE_SPRITES[name].file));
-const prop = (file) => readPngAlpha(join(GAME, 'assets/sprites/props', file));
 const strip = (name) => readPngAlpha(join(GAME, 'assets/backdrops/tonle-sap', `${name}.png`));
 
 const NEIGHBOURS = [-1, 0, 1].flatMap((dx) => [-1, 0, 1].map((dy) => [dx, dy]));
@@ -73,13 +72,6 @@ describe('the Tonle Sap art, as the Fable review found it', () => {
         const atEdge = Math.min(...xs) === left || Math.max(...xs) === left + frameWidth - 1;
         expect(atEdge && part.length <= 2, `frame ${frame}`).toBe(false);
       }
-    }
-  });
-
-  it("hangs no loose specks under the lake gate's lanterns", () => {
-    for (const file of ['lake-gate.png', 'lake-gate-broken.png']) {
-      const sizes = touchingParts(prop(file)).map((part) => part.length);
-      expect(Math.min(...sizes), file).toBeGreaterThanOrEqual(4);
     }
   });
 

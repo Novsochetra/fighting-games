@@ -62,11 +62,6 @@ function runToDoorway(game, player, run) {
     return;
   }
 
-  if (doorway.open) {
-    Object.assign(run, { phase: 'walk', doorway });
-    return;
-  }
-
   leapOver(game, player);
   Object.assign(run, { phase: 'leap', doorway });
 }
@@ -83,7 +78,7 @@ function goIn(_game, player, run) {
   }
 }
 
-// over a fence the hero jumps, or through an open gate it runs, and on off the screen once down
+// over a fence the hero jumps, and on off the screen once down
 function runOn(game, player, run) {
   if (runOffScreen(game, player)) {
     stopGone(player, run);
@@ -96,7 +91,6 @@ const WAY_OUT = {
   through: runToDoorway,
   enter: goIn,
   leap: runOn,
-  walk: runOn,
   gone: () => {},
 };
 

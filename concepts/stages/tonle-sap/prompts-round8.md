@@ -25,7 +25,7 @@ There is no test file: fourteen paintings are about three minutes on the pod. Th
 three jobs are one whole take, on round 7's own seed, so look at those three first ("What to check
 in the results"). The two moves come after the three takes, and the door's three paintings last.
 
-Written on 2026-12-03 and not painted yet: every "pass" below says what to look for, and nothing
+Written on 2026-12-03 before it was painted: every "pass" below says what to look for, and nothing
 here has been seen to work. Nothing in the game changes until the paintings are cut and
 `tools/croc_king_sheet.py` builds his sheet from them ("Into the sheet").
 
@@ -751,4 +751,29 @@ decide before or with the cut, and none is made here:
 
 ## Results
 
-Not painted yet.
+Painted on 2026-12-03 on the RunPod pod, `scripts/batch21.json`, then four more rush strides and six
+more doors in `scripts/batch22.json`. `tools/tonle_sap_round8.py` cuts the kept ones to
+`game-size/r8/`.
+
+| Job                                                                              | Kept                           | Why                                                                                                                                                        |
+| -------------------------------------------------------------------------------- | ------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `r8-croc-stand`, `crawl-a`, `crawl-b` (2641)                                     | yes: `stand`, `stepA`, `stepB` | whole, 24 to 31 px of ground at each end, the hind legs bare; one animal across the three                                                                  |
+| the 2602 and 2633 takes                                                          | no                             | bare and whole too, but 2602's stride left a dark shadow under the belly, and 2633's three differ in height by 12 px, which would bob the walk             |
+| `r8-croc-whip-a` (2602)                                                          | yes: `whipA`                   | round 7's slant without the anklet, whole with 12 px behind the tail                                                                                       |
+| `r8-croc-rush-a` (2641)                                                          | no                             | its tail on the painting's left edge                                                                                                                       |
+| `r8b-croc-rush-a-bare` (2641, "its hind legs plain and bare")                    | no                             | the anklet came back with the words that named the legs, and the tail on the edge again                                                                    |
+| `r8b-croc-rush-a-s2633`                                                          | yes: `rushA`                   | jaws wide, bare hind leg, copper on the far wrist, whole with 14 and 26 px at the ends; its hind foot hangs, as round 7's did                              |
+| `r8b-croc-rush-a-s2602`, `-s2650`                                                | no                             | 2650's tail on the edge; 2602 whole and bare too, but its far wrist's copper hides behind the near leg, where 2633 shows it as the loop's other strides do |
+| `r8-door-side`, `-s2802`, `-s2803`                                               | no                             | each tower runs off the painting's top                                                                                                                     |
+| `r8b-door-side-s2804` to `-s2809` ("small in the picture, only half its height") | `s2808`                        | the words did not shrink it: every take runs off the top. `s2808` has its door nearest the left, three steps down to the left and a thin course under them |
+
+The crawl's legs barely move on every seed, as round 6's did: the walk keeps its bob and loses the
+anklet. The anklet came on no pose asked without its phrase.
+
+The door is the one Krea gave, not the one asked for: its doorway is a porch turned to the
+camera on the tower's left side, as in the user's reference picture, not a doorway in a wall turned
+to the left. Its top runs off the painting on every take, so it is cut tall, 192 screen pixels above
+the road at 0.44, and its cut top rises past the screen's top. It is cut above the plinth's first
+step, leaving a sill 10 px above the road as the temple door's, so the hero shows in the doorway
+from the hips up. `tools/pool_door.py` folds it and bursts its leaves in for the broken twin, and
+the hero now runs into it at the end of the last road too.

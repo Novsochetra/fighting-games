@@ -86,23 +86,21 @@ describe('the hero leaving a cleared road', () => {
     });
   }
 
-  it("runs on through the Tonle Sap's open gate, never leaping over its roof", () => {
-    const tonleSap = MISSIONS.find((mission) => mission.theme === 'tonleSap');
+  it("goes up the step into the Tonle Sap's tower door at the end of the last road", () => {
+    const tonleSap = MISSIONS.at(-1);
     const { game } = clearedAt(tonleSap.index);
-    // the last road holds its hero in triumph, so its way out is started here as a road after it
-    // would start it
-    game.gateRun = { way: 'out', phase: 'run', free: false, inDoorway: false, alpha: 1 };
+
+    const { doorway, face } = tonleSap.wayOut;
     runUntil(game, smashed);
-    runUntil(game, () => game.gateRun.phase === 'walk');
-    expect(game.gateRun.doorway.open).toBe(true);
+    expect(game.player.x).toBeLessThan(face);
+    expect(face).toBeLessThan(doorway.left);
 
-    while (game.gateRun.phase === 'walk') {
-      expect(game.player.airborne).toBe(false);
-      runTicks(game, 1);
-    }
+    runUntil(game, gone);
+    expect(doorway.dark).toBe(true);
+    expect(game.gateRun.alpha).toBe(0);
+    expect(game.player.x).toBeGreaterThan(doorway.left);
 
-    expect(game.gateRun.phase).toBe('gone');
-    expect(game.player.x).toBeGreaterThan(game.camera.x + VIEW_WIDTH);
+    runUntil(game, () => game.mode === 'clear');
   });
 
   it("steps into a door's black hole and fades into the dark a little at a time", () => {
@@ -165,14 +163,6 @@ describe('the hero leaving a cleared road', () => {
     game.arena = null;
     runUntil(game, () => game.missionIndex === 5);
     expect(game.wallSmashed).toBe(false);
-  });
-
-  it('keeps the hero in triumph at the end of the last road, with no next one to run to', () => {
-    const { game } = clearedAt(MISSIONS.length - 1);
-    runUntil(game, () => game.mode === 'clear');
-    expect(game.gateRun).toBeNull();
-    expect(game.wallSmashed).toBe(false);
-    expect(game.player.state).toBe('win');
   });
 });
 

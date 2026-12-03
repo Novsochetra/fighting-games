@@ -25,7 +25,8 @@ function cellSpots(strip, frame, keep = () => true) {
   return spots;
 }
 
-const isGold = ([red, green, blue]) => red > 170 && green > 110 && blue < 90;
+// his bands are a saturated gold; the tan of his belly and lit scales is as bright but far greyer
+const isGold = ([red, green, blue]) => red > 170 && green > 110 && red - blue > 130;
 // columns of gold this close together are one band
 const GOLD_GAP = 4;
 
@@ -66,8 +67,7 @@ describe('the Crocodile King, as the last Fable review found him', () => {
   it('keeps his feet still through the whip, the flinch and the daze', () => {
     const standing = frontBand('idle', 0);
     for (const [strip, moving] of [
-      // at the strike (4 and 5) he draws that leg back under him, his body staying where it stands
-      ['tailWhip', [1, 2, 3, 6]],
+      ['tailWhip', frames('tailWhip')],
       ['hurt', [0, 1, 2]],
       ['dazed', frames('dazed')],
     ]) {
@@ -92,6 +92,15 @@ describe('the Crocodile King, as the last Fable review found him', () => {
       const highest = Math.min(...jaws.map(([, y]) => y));
 
       expect((highest - feetY) / perWorldPixel, `jawsRush ${frame}`).toBeGreaterThanOrEqual(top);
+    }
+  });
+
+  it("strikes with the whole of his raised tail, its top inside the whip's box", () => {
+    const [, top] = CROC_KING_MOVES.tailWhip.hitbox;
+    for (const frame of [4, 5]) {
+      const highest = Math.min(...cellSpots('tailWhip', frame).map(([, y]) => y));
+
+      expect((highest - feetY) / perWorldPixel, `tailWhip ${frame}`).toBeGreaterThanOrEqual(top);
     }
   });
 

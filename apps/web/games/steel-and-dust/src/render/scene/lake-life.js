@@ -11,10 +11,35 @@ const FISH_FRAMES = 4;
 // drawn behind the boats, a fish leaping where a hull lies would spring out of its deck
 const FISH_HALF_WIDTH = LAKE_SPRITES.fish.frameWidth / 2;
 
-const overHull = (boats, x) =>
-  (boats ?? []).some(
-    (boat) => x > boat.x - FISH_HALF_WIDTH && x < boat.x + boat.width + FISH_HALF_WIDTH,
-  );
+function openStretchesBetweenHulls({ cameraX, span, boats }) {
+  let stretches = [
+    [Math.max(span.from, cameraX + 30), Math.min(span.to, cameraX + VIEW_WIDTH - 30)],
+  ];
+  for (const boat of boats ?? []) {
+    const [hullFrom, hullTo] = [boat.x - FISH_HALF_WIDTH, boat.x + boat.width + FISH_HALF_WIDTH];
+    stretches = stretches.flatMap(([from, to]) =>
+      [
+        [from, Math.min(to, hullFrom)],
+        [Math.max(from, hullTo), to],
+      ].filter(([left, right]) => right > left),
+    );
+  }
+
+  return stretches;
+}
+
+function pointAlongOpenWater(stretches, share) {
+  let remaining = share * stretches.reduce((sum, [from, to]) => sum + to - from, 0);
+  for (const [from, to] of stretches) {
+    if (remaining < to - from) {
+      return from + remaining;
+    }
+
+    remaining -= to - from;
+  }
+
+  return null;
+}
 
 const lakeOnScreen = (water, cameraX) =>
   (water ?? []).find((span) => span.lake && span.to > cameraX && span.from < cameraX + VIEW_WIDTH);
@@ -41,8 +66,11 @@ function drawLeap(context, sheets, { tick, cameraX, span, boats }) {
     return;
   }
 
-  const x = cameraX + 30 + trait(period + LEAP_SALT, 0) * (VIEW_WIDTH - 60);
-  if (x > span.from && x < span.to && !overHull(boats, x)) {
+  const x = pointAlongOpenWater(
+    openStretchesBetweenHulls({ cameraX, span, boats }),
+    trait(period + LEAP_SALT, 0),
+  );
+  if (x !== null) {
     const facing = trait(period + LEAP_SALT, 1) < 0.5 ? -1 : 1;
     drawLakeFrame(context, sheets, { name: 'fish', frame, x, y: LAKE.surface + 6, facing });
   }

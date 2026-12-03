@@ -502,3 +502,17 @@ Left, needing new art: the hind anklet. Round 6's standing and crawling poses an
 `rush-a` and `whip-a` wear it, the other round 7 poses do not, so it comes and goes as he moves
 between them. Painting it out leaves a smear: round 8 (`prompts-round8.md`, `scripts/batch21.json`)
 paints those five poses again in round 7's design, without it.
+
+## Round 8 art in the game (2026-12-03)
+
+- his standing pose, crawl steps, the rush's first stride and the whip's first beat are painted
+  again without the hind anklet (`prompts-round8.md`, Results), so it no longer blinks as he moves;
+  every pose is folded to round 6's standing pose's colours
+- his front band is found by its saturated gold, which his tan belly passed for before: the whip's
+  strike frames now stand on his wrist
+- the pool closes with a Khmer gate tower seen from the side (`poolDoor`), its door in a porch
+  turned to the hero; he smashes it and goes in at the end of the last road too, and the lake gate
+  is gone
+- from the second Fable review: no raider boat starts over a pier, a raider's spray lies under the
+  convoy's decks, spray fades out near a pier instead of being cut off, and fish leap from the open
+  water between hulls

@@ -2,7 +2,9 @@ import { defineMove } from '../../moves/define-move.js';
 
 // his jaws on the head he thrusts at the hero, at the snout's reach, as high as his rush lifts
 // them open
-const JAWS = [40, -38, 22, 38];
+const JAWS = [40, -39, 22, 39];
+// the whip sweeps the whole arc his raised tail strikes through, as high as it stands at the strike
+const TAIL = [-62, -51, 124, 51];
 // his whole body rolling over: it strikes all along him, from his tail to his snout
 const ROLLING = [-50, -24, 104, 24];
 const ROLL_LOOP = [6, 9, 3];
@@ -66,7 +68,7 @@ export const CROC_KING_MOVES = {
     name: 'Tail Whip',
     frames: [20, 6, 22],
     damage: 13,
-    hitbox: [-62, -42, 124, 42],
+    hitbox: TAIL,
     knockback: [1.6, -6],
     launch: true,
     frameAt: [0, 5, 10, 16, 20, 26, 36, 44],

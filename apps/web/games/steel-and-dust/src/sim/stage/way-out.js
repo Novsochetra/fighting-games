@@ -1,7 +1,6 @@
 import { WALL_DEBRIS } from '../../art/wall-debris.js';
 import { VIEW_WIDTH } from '../../config.js';
 import { SUMMARY } from '../../data/mission-summary.js';
-import { isLastMission } from '../../data/missions/index.js';
 import { lastOf } from '../../lib/lists.js';
 import { randomBetween } from '../../lib/math.js';
 import { shake } from '../fx/camera-fx.js';
@@ -11,7 +10,8 @@ import { missionOf } from './mission.js';
 
 // the clear holds on the tick before its summary opens, its card down, while the hero runs off the
 // road through its closing wall; nothing is cued on this tick, so holding it sounds nothing twice.
-// The last road has no next one to run to, and its hero stays in triumph
+// The last road's hero goes in at its door too, though no road lies behind it: the summary and the
+// credits open over the road he has left
 export const WAY_OUT_AT = SUMMARY.openAt - 1;
 
 const DEBRIS_COUNT = 22;
@@ -24,7 +24,7 @@ function wallOnScreen(game) {
 
 // starts the hero's way out once the clear reaches it, and holds the clear till the hero is gone
 export function holdForWayOut(game) {
-  if (game.clearTime !== WAY_OUT_AT || isLastMission(game.missionIndex)) {
+  if (game.clearTime !== WAY_OUT_AT) {
     return false;
   }
 
