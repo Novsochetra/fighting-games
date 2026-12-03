@@ -9,10 +9,10 @@ import { createRecordingContext } from '../../../support/recording-canvas.js';
 const sheets = loadLakeSprites({ createImage: () => new FakeImage(), baseUrl: '' });
 const lake = [{ from: 0, to: 2000, level: 196, lake: true }];
 
-function record(tickCount, water = lake, cameraX = 500) {
+function record(tickCount, water = lake, cameraX = 500, boats = []) {
   const { context, log } = createRecordingContext(null);
   drawLakeLife(createPainter(context), {
-    game: { tickCount, terrain: { water } },
+    game: { tickCount, terrain: { water }, boats },
     sheets,
     cameraX,
   });
@@ -35,6 +35,17 @@ describe('life on the open lake', () => {
 
     expect(leaping[0] + leaping[1]).toBeGreaterThan(0);
     expect(leaping[2]).toBe(0);
+  });
+
+  it("leaps a fish from open water only, never out of a boat's deck", () => {
+    const leaps = (boats) =>
+      Array.from({ length: 20 }, (_, period) => LAKE_LIFE.leapEvery * period).reduce(
+        (sum, tick) => sum + draws(record(tick, lake, 500, boats), 'fish.png'),
+        0,
+      );
+
+    expect(leaps([])).toBeGreaterThan(0);
+    expect(leaps([{ x: 480, width: 440 }])).toBe(0);
   });
 
   it('draws the same frame for the same tick, so a replay draws it again', () => {

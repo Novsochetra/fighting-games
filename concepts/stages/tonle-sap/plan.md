@@ -480,10 +480,24 @@ dark ridge lumps are gone, the root arch clears the raft's rim, and the gyrocopt
 clears its frame.
 
 Round 7 (`prompts-round7.md`) painted the Crocodile King's moves themselves, each pose leading a
-short prompt: his bite with the hind anklet and the pale rim on his back scutes, four strides of
+short prompt: his bite with the pale rim on his back scutes, four strides of
 the jaws rush, the tail whip's four beats (up, high, over his back, down), two flinches and three
 dazes. `tools/tonle_sap_round7.py` cuts the fourteen kept into `game-size/r7/` at round 6's scale,
 and his sheet takes them in place of the standing pose moved.
 
-Left, needing new art: only his on-back pose (`r6-croc-ko-back-s2633`) lacks the hind band, which
-shows little as he lies on his scutes.
+Fable 5.2's last review, at high effort, found what is now put right:
+
+- the pool's left skull pole slid behind the forest pier's torch and spirit house: it is gone;
+- the knocked-out bounce flipped him upright for two ticks: he is on his back from the throw on;
+- the jaws rush struck under his chin: its box rises to his open jaws;
+- his feet slid in the whip, flinch and daze, which the cell's edge pushed off their front band:
+  the cell is wide enough now;
+- his tail tip left the screen at the arena's edge: `halfWidth` holds all of him;
+- spray washed over the forest pier, and a fish leapt out of a deck;
+- only the crest of the village front's naga prow showed: the prow is gone;
+- the raft's left lantern stood on the screen's edge: it is moved along the deck;
+- a hole in the market hut's window and three specks are cleared.
+
+Left, needing new art: the gold hind anklet. Round 6's standing and crawling poses wear it and
+round 7's do not, so it comes and goes as he moves between them. Painting it out leaves a smear, so
+it waits on a round that paints the anklet on round 7's poses, or round 6's poses without it.

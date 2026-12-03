@@ -12,9 +12,9 @@ palette of its own. Run it again after changing a cut-out.
 
 | Sprite            | Frames      | Use                                                                   | From                                                    |
 | ----------------- | ----------- | --------------------------------------------------------------------- | ------------------------------------------------------- |
-| `pier-market.png` | 1 × 280×154 | the pier the hero boards from, its deck end on the lake's near bank; its hut, sliced by the painting's edge, completed from its own right half | `r4/r4-pier-market.png`                                 |
-| `pier-forest.png` | 1 × 274×154 | the pier where the lake ends; the fig the painting was sliced on is cut away | `r4/r4-pier-forest.png`                          |
-| `pool-raft.png`   | 1 × 353×151 | the floor of Croc's Pool, its lanterns turned warm                    | `r4/r4-pool-raft.png` at 0.9                            |
+| `pier-market.png` | 1 × 280×154 | the pier the hero boards from, its deck end on the lake's near bank; its hut, sliced by the painting's edge, completed from its own right half, and the hole the key left in its window filled | `r4/r4-pier-market.png`                                 |
+| `pier-forest.png` | 1 × 274×154 | the pier where the lake ends; the fig the painting was sliced on is cut away, and a crumb under a piling's foot | `r4/r4-pier-forest.png`                          |
+| `pool-raft.png`   | 1 × 353×151 | the floor of Croc's Pool, its lanterns turned warm, the left one moved along the deck into the arena, where its glow shows whole | `r4/r4-pool-raft.png` at 0.9                            |
 | `log.png`         | 1 × 90×23   | the log drifting toward the convoy                                    | `obstacles2.png`, the log                               |
 | `fence.png`       | 3 × 40×42   | the stake fence: whole, half broken, stumps                           | `fence-break.png`                                       |
 | `breakables.png`  | 8 × 48×30   | jar, mango crate, fish basket, barrel, each whole then broken         | `pod-shards.png` (jar, crate), `breakables.png` (basket, barrel; their shards settled into a pile) |
@@ -22,7 +22,7 @@ palette of its own. Run it again after changing a cut-out.
 | `gyro.png`        | 3 × 79×72   | the raiders' gyrocopter, facing right, outlined: its rotor, one tilted blade, squashed toward its hub frame by frame so it spins; the painting cut one tip off, so the blade is its whole half turned round the hub | `r6/r6-gyro-hurt.png`, the first cell |
 | `gyro-hit.png` | 3 × 79×72 | the same machine scorched, shown once a blow has landed on it or it is going down | `r6/r6-gyro-hurt.png`, the third cell |
 | `bomb.png`        | 1 × 15×17   | its bomb, a rim light and a lit fuse added                            | `fx-storm.png`, the bomb                                |
-| `blast.png`       | 6 × 56×52   | the bomb's blast: flash, fireball, burst, smoke, then two frames of smoke drifting off (the ember is left out: it read as a bomb) | `fx-blast.png`, `r5/r5-blast-smoke.png` |
+| `blast.png`       | 6 × 56×52   | the bomb's blast: flash, fireball, burst, smoke, then two frames of smoke drifting off (the ember is left out: it read as a bomb); lone specks cleared | `fx-blast.png`, `r5/r5-blast-smoke.png` |
 | `fire.png`        | 4 × 30×32   | fire left burning on a deck                                           | `fx-fire.png`                                           |
 | `rings.png`       | 3 × 58×20   | rings spreading on the water                                          | `splash-fx.png`                                         |
 | `spray.png`       | 1 × 58×22   | the spray at a sailing boat's bow                                     | `splash-fx.png`                                         |

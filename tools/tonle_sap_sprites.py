@@ -50,6 +50,13 @@ PLANK_LIP = 21
 # own flame on it instead
 FOREST_TORCH_FLAME = (148, 26, 164, 53)
 RAFT_LANTERNS = [(8, 40, 44, 80), (348, 40, 384, 80)]
+# the raft runs off the boss arena's left edge, and its left lantern stood on that edge, its glow
+# cut in half: it is moved along the deck, whose top is row 78, into the arena
+RAFT_LEFT_LANTERN = ((10, 36, 32, 78), 18)
+# the key took a few pixels out of the market hut's dark window, and the water line left a crumb
+# under a forest piling's foot; the gaps in the pier's bracing are water seen through, kept open
+MARKET_WINDOW = (14, 34, 46, 54)
+FOREST_CRUMB = (58, 147)
 
 
 def is_warm(red, green, blue):
@@ -153,6 +160,15 @@ def outlined(image):
     return out
 
 
+def shifted(image, box, columns):
+    out = image.copy()
+    piece = image.crop(box)
+    out.paste((0, 0, 0, 0), box)
+    out.alpha_composite(piece, (box[0] + columns, box[1]))
+
+    return out
+
+
 def warm_lanterns(image, boxes):
     for x0, y0, x1, y1 in boxes:
         for x in range(x0, x1):
@@ -214,6 +230,58 @@ def without_specks(image, smallest=4):
         if len(part) < smallest:
             for spot in part:
                 out.putpixel(spot, (0, 0, 0, 0))
+
+    return out
+
+
+def without_part_at(image, point):
+    out = image.copy()
+    for spot in next((part for part in connected_parts(image) if point in part), []):
+        out.putpixel(spot, (0, 0, 0, 0))
+
+    return out
+
+
+def clear_regions(image):
+    seen, regions = set(), []
+    for start in ((x, y) for x in range(image.width) for y in range(image.height)):
+        if start in seen or image.getpixel(start)[3]:
+            continue
+
+        seen.add(start)
+        region, open_spots = [], [start]
+        while open_spots:
+            spot = open_spots.pop()
+            region.append(spot)
+            for near in side_by_side(image, spot):
+                if near not in seen and not image.getpixel(near)[3]:
+                    seen.add(near)
+                    open_spots.append(near)
+
+        regions.append(region)
+
+    return regions
+
+
+def side_by_side(image, spot):
+    x, y = spot
+    near = ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1))
+
+    return [(near_x, near_y) for near_x, near_y in near if 0 <= near_x < image.width and 0 <= near_y < image.height]
+
+
+def without_holes(image, box):
+    # clear pixels walled in by the window's paint are a slip of the key
+    out = image.copy()
+    left_x, top, right_x, bottom = box
+    inside = lambda region: all(left_x <= x < right_x and top <= y < bottom for x, y in region)
+    for hole in filter(inside, clear_regions(image)):
+        unfilled = set(hole)
+        while unfilled:
+            for spot in [spot for spot in unfilled if any(near not in unfilled for near in side_by_side(out, spot))]:
+                painted = [out.getpixel(near) for near in side_by_side(out, spot) if near not in unfilled]
+                out.putpixel(spot, max(set(painted), key=painted.count))
+                unfilled.discard(spot)
 
     return out
 
@@ -393,13 +461,15 @@ def save(image, name, colours, warm=6, strength=0.5, after=None):
 
 def build_landings(sheet):
     market = with_whole_hut(solid(sheet('r4/r4-pier-market.png')), **MARKET_HUT)
-    save(market, 'pier-market.png', 28, 6, 0.45, lambda out: recoloured(out, *MARKET_LANTERN_CORES))
+    save(market, 'pier-market.png', 28, 6, 0.45,
+         lambda out: without_holes(recoloured(out, *MARKET_LANTERN_CORES), MARKET_WINDOW))
 
     forest = without_tree(solid(sheet('r4/r4-pier-forest.png')), FOREST_PIER, FOREST_SEAMS)
-    save(forest, 'pier-forest.png', 28, 6, 0.45, lambda out: unlit(recoloured(out, *FOREST_DASH)))
+    save(forest, 'pier-forest.png', 28, 6, 0.45,
+         lambda out: without_part_at(unlit(recoloured(out, *FOREST_DASH)), FOREST_CRUMB))
 
     raft = warm_lanterns(solid(sheet('r4/r4-pool-raft.png')), RAFT_LANTERNS)
-    save(scaled(raft, 0.9), 'pool-raft.png', 24, 6, 0.4)
+    save(scaled(raft, 0.9), 'pool-raft.png', 24, 6, 0.4, lambda out: shifted(out, *RAFT_LEFT_LANTERN))
 
 
 def build_breakables(sheet):
@@ -447,7 +517,7 @@ def build_raid(sheet):
     # round 5's smoke, its cloud then its wisps, thins the blast out instead of it popping away
     smoke = sheet('r5/r5-blast-smoke.png')
     frames += [trimmed(piece(smoke, box, 0.33)) for box in ((4, 8, 156, 117), (156, 20, 273, 103))]
-    save(strip(frames, 56, 52, 'middle'), 'blast.png', 16, 10, 0)
+    save(strip(frames, 56, 52, 'middle'), 'blast.png', 16, 10, 0, without_specks)
 
     fire = sheet('fx-fire.png')
     frames = [trimmed(piece(fire, (x, 16, x + 30, 48))) for x in (7, 44, 82, 119)]

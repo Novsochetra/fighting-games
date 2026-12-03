@@ -17,6 +17,7 @@ mirrored round its pole or middle, or takes out what cannot be completed:
   the strip meet the roots run on into each other instead of ending on two different cuts; the
   strip is then rolled so that meeting falls in open water, not in the boss arena
 - village-near: the second watchtower, which stood beside the first on one screen, is taken out
+- village-front: the naga prow, whose crest alone showed at the screen's bottom, is taken out
 - pool-near: the fig's canopy, cut flat along its top, gets a ragged edge, and round 6's whole
   crown over it
 - lake-near: the fisherman's boat is moved to the one stretch of the strip that never passes behind
@@ -26,8 +27,9 @@ mirrored round its pole or middle, or takes out what cannot be completed:
   the last fish-rack boat, which slid behind the market pier's hut, is taken out
 - ground: the boardwalk is laid again from its one upright plank and one piling, so it repeats
   with no fan of planks and no pair of pilings at its seam
-- the specks the cut left in market-near, pool-near and lake-near are cleared, with the pool's
-  right skull pole, which rose out of the closing gate's roof, and a lantern alone in the village's sky
+- the specks the cut left in market-near, pool-near, lake-near and lake-posts are cleared, with
+  the pool's two skull poles, one rising out of the closing gate's roof and one sliding behind the
+  forest pier, and a lantern alone in the village's sky
 """
 import math
 import sys
@@ -197,11 +199,13 @@ def mirrored_lights(lights, spans):
 
 
 # the specks the cut left, each the part under one of these points (found by the Fable reviews);
-# the pool's right skull pole rose out of the closing gate's roof, and a lantern hung in the
+# the pool's right skull pole rose out of the closing gate's roof, its left one slid behind the
+# forest pier's torch and spirit house as the lake gave onto the pool, and a lantern hung in the
 # village's sky
 SPECKS = {
     'market-near': [(476, 104), (475, 130), (477, 155), (423, 119), (109, 129), (566, 164), (570, 159)],
-    'pool-near': [(184, 76), (183, 78), (231, 99), (244, 113), (225, 156), (235, 166), (76, 172), (340, 130)],
+    'pool-near': [(184, 76), (183, 78), (231, 99), (244, 113), (225, 156), (235, 166), (76, 172), (340, 130), (24, 175)],
+    'lake-posts': [(597, 192)],
     'village-near': [(533, 89)],
     'lake-near': [(216, 105), (418, 158)],
 }
@@ -230,16 +234,19 @@ BOARDWALK = {'deck': (63, 74), 'pilings': [(30, 63), (69, 102)], 'split': 18, 'p
 FISHERMAN = ((366, 122, 426, 160), -167)
 LAKE_NEAR_DROPPED = [(12, 90, 70, 160), (180, 98, 246, 160)]
 # found by the last Fable review: the market gateway's floor still bridged the gap under it between
-# its pillars; the village front's prow and the red hut in the village carried a pale-blue rim, a
-# keying halo no other piece has; and a cut sliver of cloth hung off the market awning's end
+# its pillars; the red hut in the village carried a pale-blue rim, a keying halo no other piece
+# has; and a cut sliver of cloth hung off the market awning's end
 GATEWAY_GAP = (382, 176, 435, 190)
-PALE_RIMS = {'village-front': (116, 136, 143, 216), 'village-near': (600, 100, 678, 200)}
+PALE_RIMS = {'village-near': (600, 100, 678, 200)}
 AWNING_SLIVER = (264, 0, 272, 41)
 # the red hut's rim stood as spikes above its roof's top row; turned dark, they stood there as lumps
 RED_HUT_RIDGE = (600, 100, 678, 127)
 # the village front's lantern hung 11 rows under the screen's bottom: it and its arm are lifted,
 # still hooked to the post; the arm's root is lifted alone, above the rope bound round the post
 VILLAGE_LANTERN = ([(52, 115, 54, 133), (54, 115, 87, 193)], 11)
+# the naga prow beside the lantern stood so low in the front layer that only its crest showed, a dark
+# lump on the screen's bottom edge
+VILLAGE_PROW = (88, 120, 144, 216)
 # the pool strip's two copies met in the boss arena: rolled, they meet in its empty water instead
 POOL_FRONT_ROLL = 306
 # the fig's canopy was cut flat along this row, from the first column to the last
@@ -422,8 +429,8 @@ def mend(backdrops, concepts, out):
     market = without_parts_at(market, SPECKS['market-near'])
     cleared(darkened(market, GATEWAY_FLOOR, 0.35), GATEWAY_GAP).save(out / 'market-near.png')
 
-    front = without_pale_rim(without_part(strip('village-front'), 562), PALE_RIMS['village-front'])
-    raised(front, *VILLAGE_LANTERN).save(out / 'village-front.png')
+    front = without_part(strip('village-front'), 562)
+    cleared(raised(front, *VILLAGE_LANTERN), VILLAGE_PROW).save(out / 'village-front.png')
     rolled(mend_pool_front(strip('pool-front')), POOL_FRONT_ROLL).save(out / 'pool-front.png')
     cleared(hemmed(strip('market-front'), 40, 276), AWNING_SLIVER).save(out / 'market-front.png')
 
@@ -434,7 +441,8 @@ def mend(backdrops, concepts, out):
         lake = cleared(lake, box)
 
     moved(lake, *FISHERMAN).save(out / 'lake-near.png')
-    without_part(strip('lake-posts'), 18).save(out / 'lake-posts.png')
+    posts = without_part(strip('lake-posts'), 18)
+    without_parts_at(posts, SPECKS['lake-posts']).save(out / 'lake-posts.png')
     level_boardwalk(strip('ground')).save(out / 'ground.png')
 
 

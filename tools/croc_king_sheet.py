@@ -27,9 +27,11 @@ POSES = ROOT / 'concepts/stages/tonle-sap/game-size'
 OUT = ROOT / 'apps/web/games/steel-and-dust/assets/sprites/enemies/croc-king.png'
 # his feet on row FEET_Y of the cell, his body centred on FEET_X; the sheet is drawn half as fine
 # again as the fighters' (`density` 1.5 in enemy-sprites.js), so the poses keep the eye, teeth and
-# scale rows they were painted with, 360 px from snout to tail tip, 120 world px at scale 1
-CELL = (384, 168)
-FEET_X, FEET_Y = 192, 162
+# scale rows they were painted with, 360 px from snout to tail tip, 120 world px at scale 1; a
+# cell is wide enough for the whip's tail and the flinch's, set back by his front band, to keep
+# clear of its edge
+CELL = (404, 168)
+FEET_X, FEET_Y = 202, 162
 DENSITY = 1.5
 CELL_MARGIN = 2
 POSE_FILES = {
@@ -53,6 +55,8 @@ BRIGHTER = {name for name in POSE_FILES if name != 'stand' and not name.startswi
 BY_FRONT_BAND = {name for name in POSE_FILES if name[:4] in ('whip', 'hurt', 'daze')}
 # the anklets' gold, which Krea dropped here and there on the tail's tip as well
 STRAY_GOLD_SHARE = 0.25
+# columns of gold this close together are one band
+GOLD_GAP = 4
 
 
 def load_poses():
@@ -77,10 +81,19 @@ def anchored_by_front_band(poses):
 
 
 def front_band(pose):
-    # the gold of the near front wrist: the band furthest toward his snout
-    xs = [x for x in range(pose.width // 2, pose.width) for y in range(pose.height) if is_gold(pose.getpixel((x, y)))]
+    # the gold on his near front wrist is the biggest patch of gold he wears: the hind anklet and
+    # the glints on his claws are smaller, and would pull a plain mean of his gold off the wrist
+    xs = sorted(x for x in range(pose.width) for y in range(pose.height) if is_gold(pose.getpixel((x, y))))
+    patches = []
+    for x in xs:
+        if patches and x - patches[-1][-1] <= GOLD_GAP:
+            patches[-1].append(x)
+        else:
+            patches.append([x])
 
-    return round(sum(xs) / len(xs)) if xs else None
+    band = max(patches, key=len, default=None)
+
+    return round(sum(band) / len(band)) if band else None
 
 
 def is_gold(pixel):
@@ -135,9 +148,10 @@ def strips(poses):
         [frame(stand), frame(stand), frame(jaws_open, back=2), frame(jaws_open, back=3), frame(jaws_open),
          *snap, frame(stand), frame(stand)],
         [hurt_a, hurt_a, hurt_b, frame(stand)],
-        # thrown and falling he stays whole, turning over onto his back as he rises; frame 2 is the
-        # one a knocked-out bounce rises on, so it is his back too, or he would flip upright mid-bounce
-        [frame(stand), frame(stand, back=3), frame(on_back, up=2), frame(on_back, up=2), frame(on_back),
+        # thrown and falling he stays whole, on his back from the moment he leaves the deck: frames
+        # 1 to 3 are the ones a knocked-out bounce rises and falls on too, and on any other pose he
+        # would flip upright mid-bounce
+        [frame(stand), frame(on_back, up=2), frame(on_back, up=2), frame(on_back, up=2), frame(on_back),
          frame(on_back), frame(on_back), frame(on_back, up=-1), frame(on_back, up=-1)],
         [frame(stand), frame(step_a), frame(step_a, back=3), frame(jaws_open, back=3), frame(jaws_open, back=2),
          frame(stand, back=-6), frame(stand, back=-3), frame(stand), frame(stand)],

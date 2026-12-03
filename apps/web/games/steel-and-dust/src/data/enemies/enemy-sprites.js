@@ -10,7 +10,7 @@ const BIG_BOSS = { frameWidth: 256, frameHeight: 160, feetX: 128, feetY: 156 };
 // scale 1, over the usual two), so she stays sharp drawn big
 const HUGE_BOSS = { frameWidth: 384, frameHeight: 240, feetX: 192, feetY: 236, density: 1.5 };
 // the Crocodile King's sheet too, so his eye, teeth and scale rows survive: long and low
-const LONG_BOSS = { frameWidth: 384, frameHeight: 168, feetX: 192, feetY: 162, density: 1.5 };
+const LONG_BOSS = { frameWidth: 404, frameHeight: 168, feetX: 202, feetY: 162, density: 1.5 };
 
 // one PNG per enemy in assets/sprites/enemies/ with a row per strip, in the order listed;
 // "attack 9/4" is a strip of 9 frames whose frame 4 holds while the hitbox is out

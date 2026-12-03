@@ -57,12 +57,14 @@ function boatsUnderWay({ boats, cameraX }) {
   );
 }
 
-function drawBowSprays(context, sheets, { boats, cameraX, tick }) {
-  const underWay = boatsUnderWay({ boats, cameraX });
+function drawBowSprays(context, sheets, { game, cameraX, tick }) {
+  const underWay = boatsUnderWay({ boats: game.boats, cameraX });
   if (!underWay.length) {
     return;
   }
 
+  context.save();
+  clipToLake(context, game.terrain.water);
   context.globalAlpha = SPRAY_ALPHA;
   for (const boat of underWay) {
     const { facing, bow, flicker, waterline } = wakePoints(boat, tick);
@@ -70,7 +72,7 @@ function drawBowSprays(context, sheets, { boats, cameraX, tick }) {
     drawLakeFrame(context, sheets, { name: 'spray', x, y: waterline - 2, facing: -facing });
   }
 
-  context.globalAlpha = 1;
+  context.restore();
 }
 
 function drawFires(context, sheets, { raid, tick }) {
@@ -129,7 +131,7 @@ export function drawLakeWater(painter, { game, sheets, cameraX }) {
   }
 
   const tick = game.tickCount;
-  drawBowSprays(painter.context, sheets, { boats: game.boats, cameraX, tick });
+  drawBowSprays(painter.context, sheets, { game, cameraX, tick });
   drawRings(painter.context, sheets, raid);
   drawLogs(painter.context, sheets, { raid, cameraX, tick });
   drawFires(painter.context, sheets, { raid, tick });
@@ -156,8 +158,8 @@ export function drawWakes(painter, { game, sheets, cameraX }) {
   context.restore();
 }
 
-// a boat casting off from a pier trails its wake on the water, never across the pier's deck, whose
-// end runs this far out over the lake
+// a boat casting off from a pier, or coming in to one, throws its wake and spray on the water,
+// never across the pier's deck, whose end runs this far out over the lake
 const PIER_END = 20;
 
 function clipToLake(context, water) {

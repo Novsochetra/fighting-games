@@ -1,12 +1,20 @@
 import { VIEW_WIDTH } from '../../config.js';
 import { LAKE } from '../../data/boats.js';
 import { LAKE_LIFE } from '../../data/lake-life.js';
+import { LAKE_SPRITES } from '../../data/lake-sprites.js';
 import { trait } from './ambient/motion.js';
 import { drawLakeFrame } from './lake-sprites.js';
 
 const FLOCK_SALT = 5100;
 const LEAP_SALT = 5300;
 const FISH_FRAMES = 4;
+// drawn behind the boats, a fish leaping where a hull lies would spring out of its deck
+const FISH_HALF_WIDTH = LAKE_SPRITES.fish.frameWidth / 2;
+
+const overHull = (boats, x) =>
+  (boats ?? []).some(
+    (boat) => x > boat.x - FISH_HALF_WIDTH && x < boat.x + boat.width + FISH_HALF_WIDTH,
+  );
 
 const lakeOnScreen = (water, cameraX) =>
   (water ?? []).find((span) => span.lake && span.to > cameraX && span.from < cameraX + VIEW_WIDTH);
@@ -26,7 +34,7 @@ function drawFlock(context, sheets, { tick, cameraX }) {
   }
 }
 
-function drawLeap(context, sheets, { tick, cameraX, span }) {
+function drawLeap(context, sheets, { tick, cameraX, span, boats }) {
   const period = Math.floor(tick / LAKE_LIFE.leapEvery);
   const frame = Math.floor((tick - period * LAKE_LIFE.leapEvery) / LAKE_LIFE.leapTicks);
   if (frame >= FISH_FRAMES) {
@@ -34,7 +42,7 @@ function drawLeap(context, sheets, { tick, cameraX, span }) {
   }
 
   const x = cameraX + 30 + trait(period + LEAP_SALT, 0) * (VIEW_WIDTH - 60);
-  if (x > span.from && x < span.to) {
+  if (x > span.from && x < span.to && !overHull(boats, x)) {
     const facing = trait(period + LEAP_SALT, 1) < 0.5 ? -1 : 1;
     drawLakeFrame(context, sheets, { name: 'fish', frame, x, y: LAKE.surface + 6, facing });
   }
@@ -47,6 +55,6 @@ export function drawLakeLife(painter, { game, sheets, cameraX }) {
   }
 
   const tick = game.tickCount;
-  drawLeap(painter.context, sheets, { tick, cameraX, span });
+  drawLeap(painter.context, sheets, { tick, cameraX, span, boats: game.boats });
   drawFlock(painter.context, sheets, { tick, cameraX });
 }

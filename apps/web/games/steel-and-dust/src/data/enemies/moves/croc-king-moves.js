@@ -1,7 +1,8 @@
 import { defineMove } from '../../moves/define-move.js';
 
-// his jaws on the head he thrusts at the hero, at the snout's reach
-const JAWS = [40, -20, 22, 20];
+// his jaws on the head he thrusts at the hero, at the snout's reach, as high as his rush lifts
+// them open
+const JAWS = [40, -38, 22, 38];
 // his whole body rolling over: it strikes all along him, from his tail to his snout
 const ROLLING = [-50, -24, 104, 24];
 const ROLL_LOOP = [6, 9, 3];
