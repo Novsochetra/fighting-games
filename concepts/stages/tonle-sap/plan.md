@@ -498,6 +498,7 @@ Fable 5.2's last review, at high effort, found what is now put right:
 - the raft's left lantern stood on the screen's edge: it is moved along the deck;
 - a hole in the market hut's window and three specks are cleared.
 
-Left, needing new art: the gold hind anklet. Round 6's standing and crawling poses wear it and
-round 7's do not, so it comes and goes as he moves between them. Painting it out leaves a smear, so
-it waits on a round that paints the anklet on round 7's poses, or round 6's poses without it.
+Left, needing new art: the hind anklet. Round 6's standing and crawling poses and round 7's
+`rush-a` and `whip-a` wear it, the other round 7 poses do not, so it comes and goes as he moves
+between them. Painting it out leaves a smear: round 8 (`prompts-round8.md`, `scripts/batch21.json`)
+paints those five poses again in round 7's design, without it.

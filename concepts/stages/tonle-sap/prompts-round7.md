@@ -778,7 +778,8 @@ For whoever cuts the paintings (a `tools/tonle_sap_round7.py` like round 6's) an
 ## Results
 
 All 28 jobs ran on the pod. One crocodile throughout, the pale rim on the scutes held wherever the
-back shows, and the gold band stayed on his near front wrist; the hind band did not come. `tools/tonle_sap_round7.py` cuts
+back shows, and the gold band stayed on his near front wrist; the hind band came only on `rush-a` and
+`whip-a`. `tools/tonle_sap_round7.py` cuts
 the fourteen kept into `game-size/r7/` at round 6's scale.
 
 | Move | Kept                                         | Not kept                                                                              |
@@ -791,5 +792,6 @@ the fourteen kept into `game-size/r7/` at round 6's scale.
 
 The legs move, no mouth was keyed out, and the tail over the back came from the side on
 `whip-c-sting`, its second take; hurt, led by its pose, held at last. One risk came true: the third
-band came copper on his far front wrist, not on the near hind leg, so no pose of this round has the
-hind anklet that round 6's standing and crawling poses wear.
+band came copper on his far front wrist, not on the near hind leg, in all but `rush-a` and `whip-a`,
+so only those two poses of this round have the hind anklet that round 6's standing and crawling
+poses wear.
