@@ -32,6 +32,16 @@ describe('the raid over the fighters', () => {
     expect(seen).toEqual([0, 1, 2, 0]);
   });
 
+  it('shows the gyrocopter scorched once a blow has landed, and going down', () => {
+    const gyro = { x: 100, y: 70, direction: 1, state: 'flying', time: 0 };
+
+    expect(frames(record({ gyro: { ...gyro, hits: 0 } }), 'gyroHit')).toEqual([]);
+    expect(frames(record({ gyro: { ...gyro, hits: 1 } }), 'gyroHit')).toHaveLength(1);
+    expect(frames(record({ gyro: { ...gyro, hits: 0, state: 'downed' } }), 'gyroHit')).toHaveLength(
+      1,
+    );
+  });
+
   it('turns the gyrocopter round when it flies to the left', () => {
     const log = record({ gyro: { x: 100, y: 70, direction: -1, state: 'flying', time: 0 } });
 
@@ -39,11 +49,11 @@ describe('the raid over the fighters', () => {
   });
 
   it('plays a blast through its frames, the flash quick and the smoke held', () => {
-    const seen = [0, 3, 7, 13, 23].map(
+    const seen = [0, 3, 7, 13, 20, 27, 33].map(
       (time) => frames(record({ blasts: [{ x: 50, y: 184, time }] }), 'blast')[0],
     );
 
-    expect(seen).toEqual([0, 1, 2, 3, 3]);
+    expect(seen).toEqual([0, 1, 2, 3, 4, 5, 5]);
   });
 
   it("lights each bomb's fuse with a spark, so it shows against the night", () => {

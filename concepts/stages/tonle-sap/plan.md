@@ -377,3 +377,107 @@ egrets, fish), and the Crocodile King himself. The art for these is round 5:
 - a faint lamp glow behind every fighter on the Tonle Sap keeps them readable on the dark decks
 - life on the open lake from the round 4 sheets: a flock of egrets crosses the sky now and then
   and fish leap between the hulls, timed from the tick count
+
+## Round 5 art in the game (2026-12-02)
+
+- the pool closes with a night village gate (`lakeGate`, from `r5-lake-gate`), its broken twin
+  the way out; the next mission still opens through the Bayon's broken temple gate
+- the lake's near swell is the new `r5-lake-chop`, cut seamless and see-through, and the pool
+  has its own still water (`pool-water`) in front of the raft, under the low root arch
+- a bomb that misses every deck throws up a spout (`water-blast`, six frames) as well as its
+  rings; one on a deck ends in two frames of smoke drifting off (`r5-blast-smoke`)
+- a falling bomb lays a warning ring on the deck (`bomb-ring`, light on black, added on and
+  squashed flat), wide and faint high up, small and bright as it lands
+- the forest pier's painted torch burns (`torch`, four frames), and a deck fire turns now and
+  then so its flames lick
+- left out: `r5-gyro-hit-match` came out a different machine (another pilot and paint) from
+  `gyro.png`, so the damaged gyrocopter is still shown by its smoke
+- the Crocodile King still waits on animation: Krea's dive, rise, roll and swim are usable, but
+  there is no idle loop, the crawl barely moves and the bite shows only his front half; the Naga
+  stands in
+
+## Fable 5.2 review of the whole stage (2026-12-02)
+
+Fixed:
+
+- forest fern clumps were drawn along the bottom of every Tonle Sap screen (the theme named no
+  foreground of its own): the theme now names `none`
+- the broken lake gate's doors hang open: a hero leaving through it runs on through, not over its
+  roof (the last road never leaves, but a road after it will)
+- the pool's water started on a straight cut through the boardwalk: it is one strip over the
+  pool's whole scene, clear at first and fading in short of the raft
+- the swell ended on a straight cut at both piers: it runs 16 px on under each, thinning out
+- a boat's wake veiled the hull behind it: wakes are drawn under the boats, the bow spray still
+  over them; the drifting log rides lower, the swell over its lower rows
+- the way in is the Bayon's broken gate tinted to the lake's night (`templeGateNightBroken`)
+- taken out of the strips: the pool's right skull pole, which rose out of the gate's roof, and a
+  lantern alone in the village's sky; the raft moved left so its lantern clears the gate's
+- lights only on lamps: the village front post's three halos are one on its lantern, and the
+  market pier's bell no longer glows
+- the falling planks' wood weathers to the boardwalk's grey above a warm lip
+- the water spout's rings were cut at the frame's bottom; the egret's frames lost the neighbours'
+  stray pixels and the gate its loose lantern tassels
+
+Left, needing new art: the fig's crown over the pool (a thin band of leaves), the boardwalk tile's
+chevron every 137 px, the sunk raider boat painted as a different boat, the raft side-on against
+the boardwalk's perspective.
+
+Then the smaller ones: the village front's lantern, which hung 11 rows under the screen's bottom,
+is lifted on its arm; the market's last fish-rack boat, which slid behind the market pier's hut,
+is taken out, so the market ends on its shop; and the forest pier's torch burns the game's own
+flame, as tall as the still one painted on it, which is taken off.
+
+## Round 6 in the game (2026-12-02)
+
+- the Crocodile King fights in Croc's Pool, the Naga no longer standing in: his sheet is built by
+  `tools/croc_king_sheet.py` from seven round 6 poses of one crocodile. He fights like a bull
+  (Ironhorn's movement): he bites and slams up close, gapes and rushes the raft with his jaws wide
+  and is left dazed at its edge if he misses, swats a hero who jumps him with his tail, and below
+  40% death-rolls along the raft three times, each faster, then lies dazed. Below half health his
+  rushes come two at a time. The raft's edge is no wall: he skids round there, nothing smashed. A
+  boss's body can say how wide it is (`halfWidth`), so his long one stays whole on the screen
+- a raider boat that sinks is its own engine boat, burning; the gyrocopter is round 6's, its rotor
+  spinning, and scorched once hit; the fig over the pool has its whole crown; the boardwalk is laid
+  from its one upright plank and one piling, so it repeats with no fan of planks
+
+## The last Fable 5.2 review (2026-12-02)
+
+Fixed:
+
+- the Crocodile King's sheet is built at the poses' own size, half as fine again as the fighters'
+  (`density` 1.5), so his eye, teeth and scale rows survive; his snap is his standing pose thrown
+  forward (the snapped-shut painting was a smaller crocodile); thrown or falling he stays whole,
+  squashed flat only in the death roll's quick loop; gold dropped on his tail's tip is cleared
+- he crawls in from his own pool, ahead of the hero, and finishes his entrance with all of him in
+  sight; with his tail at the raft's edge he lies still instead of walking on the spot (`lurker`);
+  the dazed stars and the wind-up's warning sit over his head; a slam's shockwaves leave his snout
+  and tail, not his belly
+- a sunk raider boat is built from the sailing one itself: burnt in patches, holed, its flag torn
+  and its engine burning
+- the gyrocopter's rotor shortens along its own tilt as it spins; the scorched one is anchored by
+  its body, so it no longer jumps when first hit; it flies low enough to clear the wave's box
+- the fig's crown loses its stray specks; the boardwalk's planks take four shades and its two
+  pilings stand in turn
+- the lake's fisherman sails clear of the pool's skull pole; its stilt hut stands lower, so the
+  market pier's rail passes in front of its stilts; a wake is drawn on the lake only and thins out
+  at its end; the market gateway's gap is open; the pale rims round the village prow and the red
+  hut and the awning's sliver are gone; the root arch stays under the deck line; the torch flame
+  clears its frame
+
+The hero's longboat ends on its naga's snout and its stern's curl again, and the raiders' engine
+boat (and so its wreck) on its bow cap, each run on past the cut its painting left it with
+(`tools/boat_ends.py`). The ferry's lamp flames touch its frame's top only with their own tips.
+
+Fable 5.2's check of these fixes found three that moved their problem rather than ending it, now
+put right: the lake's near strip drifts at a quarter of the camera's pace, so each of its pieces
+stays in sight longer than the open water lasts between the piers, and only one stretch of it
+(columns 178-280) never passes behind the market pier, the forest pier's spirit house or the pool's
+skull pole: the fisherman keeps it, and the stilt hut and the sail boat are taken out. The Crocodile
+King's knocked-out bounce rises on a frame of him on his back, so he no longer flips upright on it,
+and his rush starts from just past his bite, so a hero standing off a little is never left alone.
+The wake's clip starts past the market pier's end, a stub of the gateway's floor and the red hut's
+dark ridge lumps are gone, the root arch clears the raft's rim, and the gyrocopter's rotor tip
+clears its frame.
+
+Left, needing new art: the Crocodile King's bite and tail poses lack his hind anklet and pale back
+scutes, and his rush, whip, hurt and daze are one pose moved.

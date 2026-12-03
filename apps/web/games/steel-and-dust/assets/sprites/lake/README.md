@@ -19,16 +19,21 @@ palette of its own. Run it again after changing a cut-out.
 | `fence.png`       | 3 × 40×42   | the stake fence: whole, half broken, stumps                           | `fence-break.png`                                       |
 | `breakables.png`  | 8 × 48×30   | jar, mango crate, fish basket, barrel, each whole then broken         | `pod-shards.png` (jar, crate), `breakables.png` (basket, barrel; their shards settled into a pile) |
 | `planks.png`      | 3 × 66×87   | the boardwalk planks that give way: whole, cracked, snapped           | `planks-break.png`                                      |
-| `gyro.png`        | 3 × 72×62   | the raiders' gyrocopter, three rotor frames, facing right, outlined   | `pod-gyro.png` at 1.6                                   |
+| `gyro.png`        | 3 × 79×72   | the raiders' gyrocopter, facing right, outlined: its rotor, one tilted blade, squashed toward its hub frame by frame so it spins; the painting cut one tip off, so the blade is its whole half turned round the hub | `r6/r6-gyro-hurt.png`, the first cell |
+| `gyro-hit.png` | 3 × 79×72 | the same machine scorched, shown once a blow has landed on it or it is going down | `r6/r6-gyro-hurt.png`, the third cell |
 | `bomb.png`        | 1 × 15×17   | its bomb, a rim light and a lit fuse added                            | `fx-storm.png`, the bomb                                |
-| `blast.png`       | 4 × 56×52   | the bomb's blast: flash, fireball, burst, smoke (the ember is left out: it read as a bomb) | `fx-blast.png`                                          |
+| `blast.png`       | 6 × 56×52   | the bomb's blast: flash, fireball, burst, smoke, then two frames of smoke drifting off (the ember is left out: it read as a bomb) | `fx-blast.png`, `r5/r5-blast-smoke.png` |
 | `fire.png`        | 4 × 30×32   | fire left burning on a deck                                           | `fx-fire.png`                                           |
 | `rings.png`       | 3 × 58×20   | rings spreading on the water                                          | `splash-fx.png`                                         |
 | `spray.png`       | 1 × 58×22   | the spray at a sailing boat's bow                                     | `splash-fx.png`                                         |
 | `wake.png`        | 1 × 121×17  | the foam a sailing boat leaves behind                                 | `splash-fx.png`                                         |
+| `water-blast.png` | 6 × 48×64 | a bomb that misses every deck: the spout, its fall and the rings it leaves | `r5/r5-water-blast.png` |
+| `bomb-ring.png` | 3 × 34×34 | the warning ring under a falling bomb, wide and faint to small and bright; light on black, drawn adding it and squashed flat | `r5/r5-bomb-mark-glow.png`, one scale for all three |
+| `torch.png` | 4 × 16×22 | the flame burning on the forest pier's torch, in place of the still one painted on it (`pier-forest.png` has it taken off); its fire cut off the black and the wooden frame it was painted in | `r5/r5-torch-flame-loose.png` |
 | `egret.png` | 4 × 23×22 | an egret flapping, a flock crossing the lake's sky | `r4/r4-life-egret.png`, cut at fixed columns (its frames touch) |
 | `fish.png` | 4 × 26×27 | a fish leaping from a ring of water and diving back, between the hulls | `r4/r4-life-fish.png` |
 
-The tool also cuts `../boats/speedboat-wreck.png` from `speedboat-wreck.png`: the raiders' engine
-boat holed and burning, in a frame the size of `speedboat.png` with its hull on the same row, drawn
-where a boat lies as it sinks.
+The tool also builds `../boats/speedboat-wreck.png` from `../boats/speedboat.png` itself: the
+raiders' engine boat with its planks burnt in patches, two ragged holes knocked in its side, its
+flag's fly end torn away and the deck fire's flame on its engine, in the same frame, drawn where a
+boat lies as it sinks. Two paintings of a wreck came out as other boats.

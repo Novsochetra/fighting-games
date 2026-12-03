@@ -103,6 +103,14 @@ describe('what lies in front of the fighters', () => {
     expect(at(0).join('|')).not.toBe(at(80).join('|'));
   });
 
+  it('is nothing on the Tonle Sap, whose scenes dress the boardwalk and the lake themselves', () => {
+    const lake = scenePalette('tonleSap');
+
+    for (const cameraX of [0, 700, 1400, 2100, 2800]) {
+      expect(record((painter) => drawForeground(painter, cameraX, lake.rubble, 0))).toEqual([]);
+    }
+  });
+
   it('is dry scrub shivering in the wind and bleached bones in the canyon', () => {
     const at = (tick) => record((painter) => drawForeground(painter, 900, canyon.rubble, tick));
     const colors = new Set();

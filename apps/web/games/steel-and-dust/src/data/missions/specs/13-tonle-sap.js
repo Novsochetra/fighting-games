@@ -2,17 +2,19 @@ import { boatIn } from '../ambushes.js';
 
 // south from the Bayon to the great lake in the rainy season: a floating village on its stilts and
 // its market on moored rafts, then a chase across the open water on the village's own boats, the
-// raiders racing in on engine boats from both sides. The Naga stands in for the lake's Crocodile
-// King until he is drawn
+// raiders racing in on engine boats from both sides, and the Crocodile King waiting in his pool at
+// the lake's end
 export const TONLE_SAP = {
   name: 'Tonle Sap',
   theme: 'tonleSap',
-  boss: 'naga',
+  boss: 'crocKing',
   reinforcements: ['assassin', 'sling', 'knife'],
   crates: ['sword', 'ration', 'spear', 'ration', 'axe', 'ration'],
   props: [],
   entry: 'templeGateBroken',
-  endWall: 'templeGate',
+  // the Bayon's gate stands behind the hero in the lake's night, not the temple's daylight
+  entryAtNight: true,
+  endWall: 'lakeGate',
   zones: [
     {
       label: 'Stilt Village',
@@ -85,6 +87,6 @@ export const TONLE_SAP = {
         boatIn(['shield', 'sling', 'assassin', 'scrapper']),
       ],
     },
-    { boss: 'naga', label: "Croc's Pool", scene: 'pool', raft: 'poolRaft' },
+    { boss: 'crocKing', label: "Croc's Pool", scene: 'pool', raft: 'poolRaft' },
   ],
 };

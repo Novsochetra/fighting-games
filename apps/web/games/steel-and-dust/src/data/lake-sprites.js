@@ -12,7 +12,6 @@ export const LAKE_SPRITES = {
       [101, 39],
       [124, 39],
       [145, 39],
-      [169, 49],
     ],
   },
   pierForest: {
@@ -25,12 +24,14 @@ export const LAKE_SPRITES = {
       [156, 48],
       [184, 60],
     ],
+    flames: [[156, 52]],
   },
   poolRaft: {
     file: 'pool-raft.png',
     frameWidth: 353,
     frameHeight: 151,
-    anchorX: 190,
+    // its right-hand lantern stands clear of the closing gate's own
+    anchorX: 206,
     anchorY: 79,
     lights: [
       [21, 58],
@@ -86,13 +87,23 @@ export const LAKE_SPRITES = {
     anchorX: 33,
     anchorY: 8,
   },
-  gyro: { file: 'gyro.png', frameWidth: 72, frameHeight: 62, frames: 3, anchorX: 36, anchorY: 31 },
+  gyro: { file: 'gyro.png', frameWidth: 79, frameHeight: 72, frames: 3, anchorX: 39, anchorY: 34 },
+  // its body was painted 3 px further along its cell than the whole one's: anchored by its body,
+  // the machine stays put when the first blow lands
+  gyroHit: {
+    file: 'gyro-hit.png',
+    frameWidth: 79,
+    frameHeight: 72,
+    frames: 3,
+    anchorX: 42,
+    anchorY: 34,
+  },
   bomb: { file: 'bomb.png', frameWidth: 15, frameHeight: 17, anchorX: 7, anchorY: 9 },
   blast: {
     file: 'blast.png',
     frameWidth: 56,
     frameHeight: 52,
-    frames: 4,
+    frames: 6,
     anchorX: 28,
     anchorY: 30,
   },
@@ -116,6 +127,24 @@ export const LAKE_SPRITES = {
     anchorY: 11,
   },
   fish: { file: 'fish.png', frameWidth: 26, frameHeight: 27, frames: 4, anchorX: 13, anchorY: 25 },
+  waterBlast: {
+    file: 'water-blast.png',
+    frameWidth: 48,
+    frameHeight: 68,
+    frames: 6,
+    anchorX: 24,
+    anchorY: 62,
+  },
+  // light painted on black
+  bombRing: {
+    file: 'bomb-ring.png',
+    frameWidth: 34,
+    frameHeight: 34,
+    frames: 3,
+    anchorX: 17,
+    anchorY: 17,
+  },
+  torch: { file: 'torch.png', frameWidth: 16, frameHeight: 22, frames: 4, anchorX: 8, anchorY: 21 },
 };
 
 // the sheets a road's jars, stakes and planks are drawn from: the lake's, or a road's own in the

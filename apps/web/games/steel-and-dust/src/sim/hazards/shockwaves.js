@@ -14,7 +14,8 @@ const SHOCK_HIT = { knockback: [2.5, -3.5], knockdown: true, hitstop: 5, hitstun
 
 export function spawnShockwave(game, fighter) {
   for (const direction of [-1, 1]) {
-    const x = fighter.x + direction * 12 * fighter.scale;
+    // a long body sends its waves out from its ends, not up through its own belly
+    const x = fighter.x + direction * (fighter.def?.halfWidth ?? 12) * fighter.scale;
     game.shockwaves.push({
       x,
       y: floorBelow(game.terrain, x, fighter.y),

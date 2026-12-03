@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { BOAT_DECK_Y, LAKE } from '../../../src/data/boats.js';
 import { BOMB } from '../../../src/data/lake-hazards.js';
+import { updateBlasts } from '../../../src/sim/hazards/bomb-blast.js';
 import { launchGyro } from '../../../src/sim/hazards/gyro.js';
 import { batBomb, climbTicks, dropBomb, updateBombs } from '../../../src/sim/hazards/gyro-bombs.js';
 import { createChaseGame, raiderOn } from '../../support/lake-game.js';
@@ -46,6 +47,22 @@ describe("the gyrocopter's bomb", () => {
     expect(game.lakeRaid.rings).toHaveLength(1);
     expect(game.lakeRaid.rings[0].y).toBe(LAKE.level);
     expect(sounds).toContain('splash');
+  });
+
+  it('throws up a spout of water where it falls in, which falls back and is gone', () => {
+    const { game, deck } = createChaseGame();
+    dropBomb(game, { x: deck.x - 14, y: 176 });
+
+    fall(game);
+    expect(game.lakeRaid.spouts).toEqual([
+      expect.objectContaining({ x: game.lakeRaid.rings[0].x, time: 0 }),
+    ]);
+
+    for (let i = 0; i < 60; i++) {
+      updateBlasts(game);
+    }
+
+    expect(game.lakeRaid.spouts).toEqual([]);
   });
 
   it('hit back, flies up into the gyrocopter and brings it down', () => {

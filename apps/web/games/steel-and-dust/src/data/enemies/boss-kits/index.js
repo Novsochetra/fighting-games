@@ -1,5 +1,6 @@
 import { COBRA_KIT } from './cobra.js';
 import { COLOSSUS_KIT } from './colossus.js';
+import { CROC_KING_KIT } from './croc-king.js';
 import { DJINN_KIT } from './djinn.js';
 import { FURNACE_KIT } from './furnace.js';
 import { GNOLL_KIT } from './gnoll.js';
@@ -27,4 +28,5 @@ export const BOSS_KITS = {
   guardian: GUARDIAN_KIT,
   naga: NAGA_KIT,
   khla: KHLA_KIT,
+  crocKing: CROC_KING_KIT,
 };

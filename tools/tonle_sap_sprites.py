@@ -5,11 +5,12 @@
 reads the keyed game-size cut-outs in concepts/stages/tonle-sap/game-size/ and writes
 apps/web/games/steel-and-dust/assets/sprites/lake/: the two piers, the boss raft, the drifting
 log, the stake fence, the breakables, the collapsing planks, the gyrocopter and its bomb, and the
-blast, fire, ring and spray strips. Each piece is cut from its sheet, scaled with hard edges,
+blast, water blast, fire, ring, warning ring, torch and spray strips. Each piece is cut from its sheet, scaled with hard edges,
 tinted toward the stage's night (warm lamp and fire colours keep their own light), folded to a
 small palette of its own, and the gyrocopter gets the 1 px near-black outline every fighter has.
 Each strip is one row of frames of one size; src/data/lake-sprites.js holds the sizes.
 """
+import math
 import sys
 from pathlib import Path
 from PIL import Image
@@ -28,13 +29,26 @@ FOREST_SEAMS = [(207, 28, 213, 72), (207, 72, 215, 96)]
 # the raft's lanterns were painted with cold glass; they burn warm like every lamp on the lake
 LANTERN = [(255, 214, 120), (246, 168, 72), (214, 118, 46)]
 MARKET_HUT = {'room': 6, 'middle': 24, 'right': 44, 'post': 9}
-ROTOR_ROWS = 22
+# round 6's gyrocopter sheet: the whole machine in the first cell, scorched in the third, each
+# GYRO_CELL wide from GYRO_TOP; its rotor is one tilted blade, its hub over the mast's top, and below
+# the hub down to GYRO_BLADE_BOTTOM only what lies left of the mast is blade
+GYRO_CELL, GYRO_TOP, GYRO_BLADE_BOTTOM = 75, 16, 21
+GYRO_CELLS = {
+    'gyro.png': {'left': 0, 'hub': (36, 13), 'mast': 29, 'mend': True},
+    'gyro-hit.png': {'left': 152, 'hub': (33, 13), 'mast': 27, 'mend': False},
+}
 # fixes after the fold, found by the Fable review: the market pier's paper lanterns had grey cores,
 # a pale dash of the fig's bark floated by the forest pier's skulls, and the planks' tops read as
 # frost beside the road's grey boards
 MARKET_LANTERN_CORES = ({(97, 82, 103): (255, 214, 140)}, (79, 30, 148, 50))
 FOREST_DASH = ({(171, 192, 203): None, (105, 105, 111): None}, (210, 92, 216, 97))
 PLANK_FROST = ({(173, 194, 240): (168, 160, 150), (137, 162, 216): (140, 134, 128), (134, 142, 174): (122, 116, 110)}, (0, 0, 198, 16))
+# the planks' warm wood read as a table laid over the gap beside the boardwalk's grey boards: above
+# this row it weathers to their grey, and the lip under it stays warm, the tell that they give way
+PLANK_LIP = 21
+# the forest pier's torch was painted burning, a still flame with a cold core: the game burns its
+# own flame on it instead
+FOREST_TORCH_FLAME = (148, 26, 164, 53)
 RAFT_LANTERNS = [(8, 40, 44, 80), (348, 40, 384, 80)]
 
 
@@ -241,19 +255,74 @@ def with_whole_hut(image, room, middle, right, post):
     return out
 
 
-def steady_body(sheet, width, rotor_rows):
-    # Krea drew the three rotor frames as three slightly different machines, so swapping them
-    # made the body boil: every frame keeps the first one's body under its own rotor. The
-    # painting faces left, and the game's sprites face right
-    first = sheet.crop((0, rotor_rows, width, sheet.height))
-    out = Image.new('RGBA', sheet.size)
-    for i in range(sheet.width // width):
-        frame = Image.new('RGBA', (width, sheet.height))
-        frame.alpha_composite(sheet.crop((i * width, 0, (i + 1) * width, rotor_rows)))
-        frame.alpha_composite(first, (0, rotor_rows))
-        out.alpha_composite(frame.transpose(Image.Transpose.FLIP_LEFT_RIGHT), (i * width, 0))
+def is_blade(spec, x, y):
+    return y < spec['hub'][1] or (y <= GYRO_BLADE_BOTTOM and x < spec['mast'])
 
-    return out
+
+def whole_blade(cell, spec):
+    # the painting's edge cut the first cell's blade off at one tip: there the blade is its whole
+    # half turned round the hub
+    hub_x, hub_y = spec['hub']
+    blade = Image.new('RGBA', cell.size)
+    for x in range(cell.width):
+        for y in range(cell.height):
+            pixel = cell.getpixel((x, y))
+            if not (pixel[3] and is_blade(spec, x, y)) or (spec['mend'] and x < hub_x):
+                continue
+
+            blade.putpixel((x, y), pixel)
+            turned = (2 * hub_x - x, 2 * hub_y - y)
+            if spec['mend'] and turned[0] >= 0 and 0 <= turned[1] < cell.height:
+                blade.putpixel(turned, pixel)
+
+    return blade
+
+
+def blade_axis(blade, hub):
+    hub_x, hub_y = hub
+    spots = [(x - hub_x, y - hub_y) for x in range(hub_x, blade.width) for y in range(blade.height)
+             if blade.getpixel((x, y))[3]]
+    along_x, along_y = sum(x for x, _ in spots), sum(y for _, y in spots)
+    length = math.hypot(along_x, along_y) or 1
+
+    return along_x / length, along_y / length
+
+
+def rotor_spun(cell, spec, squash):
+    # a rotor seen side-on spins by growing short and long: the tilted blade shortens along its own
+    # length toward the hub, as thick as ever, the body left as it is
+    body = Image.new('RGBA', cell.size)
+    for x in range(cell.width):
+        for y in range(cell.height):
+            pixel = cell.getpixel((x, y))
+            if pixel[3] and not is_blade(spec, x, y):
+                body.putpixel((x, y), pixel)
+
+    hub_x, hub_y = spec['hub']
+    blade = whole_blade(cell, spec)
+    axis_x, axis_y = blade_axis(blade, spec['hub'])
+    spun = Image.new('RGBA', cell.size)
+    for x in range(blade.width):
+        for y in range(blade.height):
+            pixel = blade.getpixel((x, y))
+            if pixel[3]:
+                along = (x - hub_x) * axis_x + (y - hub_y) * axis_y
+                to_x = round(x - along * (1 - squash) * axis_x)
+                to_y = round(y - along * (1 - squash) * axis_y)
+                spun.putpixel((to_x, to_y), pixel)
+
+    body.alpha_composite(spun)
+
+    return body
+
+
+def gyro_frames(sheet, spec):
+    # the painting faces left, and the game's sprites face right
+    left = spec['left']
+    cell = sheet.crop((left, GYRO_TOP, left + GYRO_CELL, GYRO_TOP + 70))
+    frames = [rotor_spun(cell, spec, squash) for squash in (1, 0.55, 0.2)]
+
+    return [outlined(frame.transpose(Image.Transpose.FLIP_LEFT_RIGHT)) for frame in frames]
 
 
 def lit_bomb(image):
@@ -282,6 +351,12 @@ def trimmed(image):
     box = image.getbbox()
 
     return image.crop(box) if box else image
+
+
+def side_trimmed(image):
+    box = image.getbbox()
+
+    return image.crop((box[0], 0, box[2], image.height)) if box else image
 
 
 def strip(frames, width, height, place='bottom'):
@@ -321,7 +396,7 @@ def build_landings(sheet):
     save(market, 'pier-market.png', 28, 6, 0.45, lambda out: recoloured(out, *MARKET_LANTERN_CORES))
 
     forest = without_tree(solid(sheet('r4/r4-pier-forest.png')), FOREST_PIER, FOREST_SEAMS)
-    save(forest, 'pier-forest.png', 28, 6, 0.45, lambda out: recoloured(out, *FOREST_DASH))
+    save(forest, 'pier-forest.png', 28, 6, 0.45, lambda out: unlit(recoloured(out, *FOREST_DASH)))
 
     raft = warm_lanterns(solid(sheet('r4/r4-pool-raft.png')), RAFT_LANTERNS)
     save(scaled(raft, 0.9), 'pool-raft.png', 24, 6, 0.4)
@@ -353,13 +428,14 @@ def build_obstacles(sheet):
 
     planks = sheet('planks-break.png')
     frames = [piece(planks, (x, 30, x + 66, 117)) for x in (9, 85, 161)]
-    save(strip(frames, 66, 87), 'planks.png', 20, 4, 0.5, lambda out: recoloured(out, *PLANK_FROST))
+    save(strip(frames, 66, 87), 'planks.png', 20, 4, 0.5, lambda out: weathered(recoloured(out, *PLANK_FROST), PLANK_LIP))
 
 
 def build_raid(sheet):
-    gyro = sheet('pod-gyro.png')
-    frames = [outlined(trimmed(piece(gyro, (x, 10, x + 44, 48), 1.6))) for x in (2, 48, 93)]
-    save(steady_body(strip(frames, 72, 62, 'middle'), 72, ROTOR_ROWS), 'gyro.png', 24, 6, 0.5)
+    gyros = sheet('r6/r6-gyro-hurt.png')
+    for name, spec in GYRO_CELLS.items():
+        # a pixel clear of each side, past the outline, so no rotor tip touches the frame's edge
+        save(strip(gyro_frames(gyros, spec), GYRO_CELL + 4, 72), name, 24, 6, 0.5)
 
     bomb = outlined(trimmed(piece(sheet('fx-storm.png'), (154, 66, 190, 106), 0.42)))
     save(lit_bomb(bomb), 'bomb.png', 8, 2, 0)
@@ -367,20 +443,74 @@ def build_raid(sheet):
     blast = sheet('fx-blast.png')
     # the painting's last frame, a dark puff round an ember, reads as a bomb left lying on the deck
     boxes = ((22, 50, 39, 68), (51, 38, 83, 71), (87, 26, 141, 77), (143, 33, 183, 73))
-    save(strip([trimmed(piece(blast, box)) for box in boxes], 56, 52, 'middle'), 'blast.png', 16, 10, 0)
+    frames = [trimmed(piece(blast, box)) for box in boxes]
+    # round 5's smoke, its cloud then its wisps, thins the blast out instead of it popping away
+    smoke = sheet('r5/r5-blast-smoke.png')
+    frames += [trimmed(piece(smoke, box, 0.33)) for box in ((4, 8, 156, 117), (156, 20, 273, 103))]
+    save(strip(frames, 56, 52, 'middle'), 'blast.png', 16, 10, 0)
 
     fire = sheet('fx-fire.png')
     frames = [trimmed(piece(fire, (x, 16, x + 30, 48))) for x in (7, 44, 82, 119)]
     save(strip(frames, 30, 32), 'fire.png', 8, 10, 0)
 
 
-def build_wreck(sheet):
-    # the raiders' engine boat burning and holed, in a frame the size of `speedboat.png` with its
-    # hull on the same bottom row, so the game swaps one for the other where the boat lies
-    wreck = trimmed(solid(sheet('speedboat-wreck.png')))
-    frame = Image.new('RGBA', (140, 56))
-    frame.alpha_composite(wreck, ((140 - wreck.width) // 2, 56 - wreck.height))
-    save(frame, OUT.parent / 'boats' / 'speedboat-wreck.png', 28, 6, 0.5)
+def lit_box(image, threshold=60):
+    lit = [(x, y) for x in range(image.width) for y in range(image.height) if sum(image.getpixel((x, y))[:3]) > threshold]
+
+    return min(x for x, _ in lit), min(y for _, y in lit), max(x for x, _ in lit) + 1, max(y for _, y in lit) + 1
+
+
+def flames_on_black(image, box):
+    # the torch flames came inside painted frames: only the flame's own fire is kept
+    out = Image.new('RGBA', image.size)
+    x0, y0, x1, y1 = box
+    for x in range(x0, x1):
+        for y in range(y0, y1):
+            red, green, blue = image.getpixel((x, y))[:3]
+            # the flame's white-hot heart is as much its fire as the orange round it
+            if red > 150 and green > 40 and (red > blue + 60 or blue > 170):
+                out.putpixel((x, y), (red, green, blue, 255))
+
+    return trimmed(out)
+
+
+def build_round5_effects(sheet):
+    water = sheet('r5/r5-water-blast.png')
+    # every frame keeps the same rows, so the rings spreading lower than the spout's foot stay on
+    # the water they were painted on, not lifted to one bottom row and cut there
+    columns = ((0, 47), (47, 95), (95, 144), (144, 191), (191, 240), (240, 288))
+    frames = [side_trimmed(piece(water, (left, 21, right, 89))) for left, right in columns]
+    save(strip(frames, 48, 68), 'water-blast.png', 12, 2, 0.2)
+
+    rings = Image.open(CONCEPTS / 'r5' / 'r5-bomb-mark-glow.png').convert('RGB')
+    glows = [rings.crop(box).crop(lit_box(rings.crop(box))) for box in ((4, 0, 112, 103), (112, 0, 190, 103), (190, 0, 238, 103))]
+    # one factor for all three, so the ring still closes in from frame to frame
+    factor = 32 / glows[0].width
+    frames = [glow.resize((round(glow.width * factor), round(glow.height * factor)), Image.Resampling.LANCZOS) for glow in glows]
+    ring_strip = Image.new('RGB', (34 * 3, 34))
+    for i, frame in enumerate(frames):
+        ring_strip.paste(frame, (i * 34 + (34 - frame.width) // 2, (34 - frame.height) // 2))
+    ring_strip.convert('RGBA').save(OUT / 'bomb-ring.png')
+    print('bomb-ring.png', ring_strip.size, 'light on black')
+
+    torches = Image.open(CONCEPTS / 'r5' / 'r5-torch-flame-loose.png').convert('RGBA')
+    # inside each painted frame's wooden border, which is as warm as the flame
+    frames = [flames_on_black(torches, (x + 8, 52, x + 78, 124)) for x in (7, 105, 205, 305)]
+    # as tall as the painted flame it replaces on the forest pier's torch
+    frames = [frame.resize((13, round(13 * frame.height / frame.width)), Image.Resampling.BOX) for frame in frames]
+    save(strip([solid(frame) for frame in frames], 16, 22), 'torch.png', 8, 6, 0)
+
+
+def thinned_out(image, columns=20):
+    # the wake's far end was cut straight by the painting: it thins out over its last columns, a
+    # pixel kept or not by a fixed pattern, so its edges stay hard
+    out = image.copy()
+    for x in range(min(columns, image.width)):
+        for y in range(image.height):
+            if (x * 7 + y * 13) % columns >= x:
+                out.putpixel((x, y), (0, 0, 0, 0))
+
+    return out
 
 
 def build_water(sheet):
@@ -389,14 +519,46 @@ def build_water(sheet):
     save(strip([trimmed(piece(splash, box)) for box in boxes], 58, 20, 'middle'), 'rings.png', 10, 2, 0.3)
 
     save(trimmed(piece(splash, (74, 29, 136, 55))), 'spray.png', 10, 2, 0.3)
-    save(trimmed(piece(splash, (9, 57, 134, 78))), 'wake.png', 10, 2, 0.3)
+    save(trimmed(piece(splash, (9, 57, 134, 78))), 'wake.png', 10, 2, 0.3, thinned_out)
+
+
+def without_edge_crumbs(image, largest=2):
+    # the neighbouring bird's beak or toe, a pixel or two over the fixed column, would flicker at
+    # the frame's edge as the bird flaps
+    out = image.copy()
+    for part in connected_parts(image):
+        xs = [x for x, _ in part]
+        if len(part) <= largest and (min(xs) == 0 or max(xs) == image.width - 1):
+            for spot in part:
+                out.putpixel(spot, (0, 0, 0, 0))
+
+    return out
+
+
+def unlit(image):
+    out = image.copy()
+    out.paste((0, 0, 0, 0), FOREST_TORCH_FLAME)
+
+    return out
+
+
+def weathered(image, lip):
+    out = image.copy()
+    for x in range(image.width):
+        for y in range(lip):
+            red, green, blue, alpha = image.getpixel((x, y))
+            if alpha and red > blue + 30:
+                grey = 0.3 * red + 0.59 * green + 0.11 * blue
+                out.putpixel((x, y), (round(grey * 1.04), round(grey * 0.99), round(grey * 0.95), alpha))
+
+    return out
 
 
 def build_life(sheet):
     # the round 4 life sheets: an egret flapping (its frames touch beak to tail, so they are cut
     # at fixed columns) and a fish leaping from a ring of water and diving back
     egret = sheet('r4/r4-life-egret.png')
-    frames = [piece(egret, (x, 5, x + 23, 27)) for x in (1, 24, 47, 70)]
+    frames = [without_edge_crumbs(piece(egret, (x, 5, x + 23, 27))) for x in (1, 24, 47, 70)]
     save(strip(frames, 23, 22), 'egret.png', 12, 2, 0.35)
 
     fish = sheet('r4/r4-life-fish.png')
@@ -411,7 +573,10 @@ def build(concepts):
     build_landings(sheet)
     build_obstacles(sheet)
     build_raid(sheet)
-    build_wreck(sheet)
+    # imported here: the wreck's module builds on this one's own steps
+    from speedboat_wreck import build_wreck
+    build_wreck(OUT)
+    build_round5_effects(sheet)
     build_water(sheet)
     build_life(sheet)
 

@@ -115,4 +115,10 @@ describe('laying out a mission', () => {
     expect(entered.props.slice(1)).toEqual(mission.props);
     expect(mission.props.some((prop) => prop.kind === 'palisadeBroken')).toBe(false);
   });
+
+  it("stands the way in in the new road's night where the road is entered at night", () => {
+    const entered = layoutMission({ ...SPEC, entry: 'templeGateBroken', entryAtNight: true }, 6);
+    expect(entered.props[0].kind).toBe('templeGateNightBroken');
+    expect(entered.wayIn.wall).toBe(entered.props[0]);
+  });
 });

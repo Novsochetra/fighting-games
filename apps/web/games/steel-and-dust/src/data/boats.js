@@ -15,7 +15,8 @@ export const LAKE = {
 // its row `topY`. A sprite is drawn one pixel to one world pixel, like the road's paintings
 // (assets/sprites/boats/), its prow to the right; the raiders' boat from the right is turned round
 export const BOAT_KINDS = {
-  longboat: { file: 'longboat.png', width: 168, deckLeft: 16, topY: 40 },
+  // its frame runs 3 px further left than its painting, for the stern curl the painting cut off
+  longboat: { file: 'longboat.png', width: 168, deckLeft: 19, topY: 40 },
   ferry: { file: 'ferry.png', width: 112, deckLeft: 4, topY: 20 },
   speedboat: { file: 'speedboat.png', width: 88, deckLeft: 44, topY: 37 },
   speedboatWreck: { file: 'speedboat-wreck.png', width: 88, deckLeft: 44, topY: 37 },

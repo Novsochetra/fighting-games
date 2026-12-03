@@ -1,5 +1,6 @@
 import { COLORS } from '../../art/colors.js';
 import { bossHpOn } from '../../data/boss-toughness.js';
+import { ENEMY_TYPES } from '../../data/enemies/enemy-types.js';
 import { createFighter } from '../fighters/create-fighter.js';
 import { screenEdges } from '../fighters/arena-bounds.js';
 import { shake } from '../fx/camera-fx.js';
@@ -53,7 +54,7 @@ function entrySide(game, side) {
 }
 
 export function spawnEnemy(game, kind, side) {
-  const from = entrySide(game, side);
+  const from = entrySide(game, ENEMY_TYPES[kind].entersFrom ?? side);
   const x = entryX(game, from);
   const enemy = createFighter('enemy', kind, x, groundAt(game.terrain, x));
   enemy.facing = from < 0 ? 1 : -1;

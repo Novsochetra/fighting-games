@@ -55,7 +55,10 @@ describe('the hero leaving a cleared road', () => {
     expect(game.player.facing).toBe(1);
   });
 
-  for (const mission of MISSIONS.slice(0, -1)) {
+  // a road closing on an open gate, the Tonle Sap's, is walked through, as its own case below says
+  const walledIn = MISSIONS.slice(0, -1).filter((mission) => !mission.wayOut.doorway.open);
+
+  for (const mission of walledIn) {
     const through = mission.wayOut.doorway.dark ? 'steps into its door' : 'jumps over its fence';
 
     it(`smashes ${mission.name}'s closing wall open and ${through}`, () => {
@@ -85,6 +88,22 @@ describe('the hero leaving a cleared road', () => {
       }
     });
   }
+
+  it("runs on through the Tonle Sap's open gate, never leaping over its roof", () => {
+    const tonleSap = MISSIONS.find((mission) => mission.theme === 'tonleSap');
+    const { game } = clearedAt(tonleSap.index);
+    runUntil(game, smashed);
+    runUntil(game, () => game.gateRun.phase === 'walk');
+    expect(game.gateRun.doorway.open).toBe(true);
+
+    while (game.gateRun.phase === 'walk') {
+      expect(game.player.airborne).toBe(false);
+      runTicks(game, 1);
+    }
+
+    expect(game.gateRun.phase).toBe('gone');
+    expect(game.player.x).toBeGreaterThan(game.camera.x + VIEW_WIDTH);
+  });
 
   it("steps into a door's black hole and fades into the dark a little at a time", () => {
     const { game } = clearedAt(8);

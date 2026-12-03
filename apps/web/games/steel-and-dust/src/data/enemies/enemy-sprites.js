@@ -11,9 +11,11 @@ const BIG_BOSS = { frameWidth: 256, frameHeight: 160, feetX: 128, feetY: 156 };
 const HUGE_BOSS = { frameWidth: 384, frameHeight: 240, feetX: 192, feetY: 236, density: 1.5 };
 // the Kulen Tiger is long rather than tall, drawn as fine as the Naga Raja, with room ahead for the
 // paw it strikes out and the pounce it stretches into
-const LONG_BOSS = { frameWidth: 320, frameHeight: 192, feetX: 160, feetY: 186, density: 1.5 };
+const TIGER_BOSS = { frameWidth: 320, frameHeight: 192, feetX: 160, feetY: 186, density: 1.5 };
 // the Boulder Thrower heaves his rock high over his head
 const TALL_RAIDER = { frameWidth: 128, frameHeight: 96, feetX: 64, feetY: 92 };
+// the Crocodile King's sheet too, so his eye, teeth and scale rows survive: long and low
+const LONG_BOSS = { frameWidth: 384, frameHeight: 168, feetX: 192, feetY: 162, density: 1.5 };
 
 // one PNG per enemy in assets/sprites/enemies/ with a row per strip, in the order listed;
 // "attack 9/4" is a strip of 9 frames whose frame 4 holds while the hitbox is out
@@ -108,6 +110,11 @@ export const ENEMY_SPRITES = {
     'idle 4, walk 8, attack 9/4, hurt 4, ko 9, slam 9/5, charge 8, tidalCoil 9/5, sevenHeads 8/4, rainbowNaga 12/3',
     HUGE_BOSS,
   ),
+  crocKing: sheet(
+    'croc-king.png',
+    `${bossStrips(5, 5)}, jawsRush 10/4, tailWhip 8/4, dazed 6, deathRoll 12`,
+    LONG_BOSS,
+  ),
   guardian: sheet(
     'guardian.png',
     `${bossStrips(3, 4)}, stoneGaze 8/4, figRoots 8/3, fourFaces 12/5, crumble 8`,
@@ -119,6 +126,6 @@ export const ENEMY_SPRITES = {
   khla: sheet(
     'khla.png',
     'idle 4, walk 8, attack 8/3, hurt 4, ko 9, slam 8/5, pounce 13, roar 9, charge 8, leap 9, dive 6',
-    LONG_BOSS,
+    TIGER_BOSS,
   ),
 };

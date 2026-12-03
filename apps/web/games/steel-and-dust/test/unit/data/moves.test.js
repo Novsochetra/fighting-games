@@ -148,6 +148,13 @@ describe('move tables', () => {
       'chop',
       'heave',
       'steal',
+      'crocDazed',
+      'crocDazedLong',
+      'jawsRush',
+      'tailWhip',
+      'deathRoll',
+      'deathRollBack',
+      'deathRollLast',
     ]);
   });
 

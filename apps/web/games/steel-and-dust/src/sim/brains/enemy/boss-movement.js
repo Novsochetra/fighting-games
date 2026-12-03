@@ -3,6 +3,7 @@ import { stomp } from '../../bosses/stomp.js';
 import { slipAway } from './blink.js';
 import { glider } from './glider.js';
 import { illusionist } from './illusionist.js';
+import { lurker } from './lurker.js';
 import { standStill, walk } from './movement.js';
 import { stalker } from './stalker.js';
 import { warden } from './warden.js';
@@ -139,6 +140,7 @@ export const BOSS_MOVEMENT = {
   duelist,
   bulldozer,
   bull,
+  lurker,
   slither,
   scuttle,
   packHunter,

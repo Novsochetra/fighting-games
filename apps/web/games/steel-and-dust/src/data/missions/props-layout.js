@@ -6,7 +6,13 @@ import { groundAt } from './terrain.js';
 const ENTRY_X = 10;
 
 function entry(spec, { terrain }) {
-  return spec.entry ? [{ kind: spec.entry, x: ENTRY_X, y: groundAt(terrain, ENTRY_X) }] : [];
+  if (!spec.entry) {
+    return [];
+  }
+
+  const kind = spec.entryAtNight ? spec.entry.replace(/Broken$/, 'NightBroken') : spec.entry;
+
+  return [{ kind, x: ENTRY_X, y: groundAt(terrain, ENTRY_X) }];
 }
 
 function endWall(spec, { length, terrain }) {
@@ -38,12 +44,12 @@ const topOf = ({ kind, y }) => y - PROP_SPRITES[kind].feetY / RENDER_SCALE;
 // a broken wall's doorway on the road: the opening the hero goes through, and whether it is a
 // door's black hole
 export function doorwayOf(wall) {
-  const { opening, dark = false } = PROP_SPRITES[wall.kind].doorway;
+  const { opening, dark = false, open = false } = PROP_SPRITES[wall.kind].doorway;
   const [left, top, right, bottom] = opening.map((pixels) => pixels / RENDER_SCALE);
   const x = leftOf(wall) + left;
   const shown = { x, y: topOf(wall) + top, width: right - left, height: bottom - top };
 
-  return { wall, dark, left: x, right: x + shown.width, opening: shown };
+  return { wall, dark, open, left: x, right: x + shown.width, opening: shown };
 }
 
 // a wall and its broken sprite are one picture, whole and smashed, each set on the road by its own

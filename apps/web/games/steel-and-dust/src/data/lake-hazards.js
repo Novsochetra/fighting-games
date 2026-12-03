@@ -54,8 +54,8 @@ export const FALLING_PLANKS = {
 };
 
 export const GYRO = {
-  // clear of the HUD along the top
-  y: 70,
+  // its rotor clear of the HUD along the top, the wave's box under the clock too
+  y: 82,
   speed: 1.3,
   first: 700,
   every: 900,

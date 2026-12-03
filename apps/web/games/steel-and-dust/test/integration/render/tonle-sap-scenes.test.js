@@ -19,7 +19,7 @@ function createCanvas(width, height) {
 }
 
 // the road drawn with the camera parked over the middle of one zone
-function renderZone(index) {
+function renderZone(index, prepare = () => {}) {
   const screen = createCanvas(768, 432);
   const view = createView({
     context: screen.getContext('2d'),
@@ -33,6 +33,7 @@ function renderZone(index) {
   runTicks(game, 2);
   const zone = mission.zones[index];
   game.camera.x = Math.min((zone.left + zone.right) / 2, mission.length) - VIEW_WIDTH / 2;
+  prepare(game);
   screen.recording.log.length = 0;
   renderFrame(game, view);
 
@@ -74,6 +75,17 @@ describe('the Tonle Sap, zone by zone', () => {
     expect(first('lake.png')).toBeGreaterThan(-1);
     expect(first('longboat.png')).toBeGreaterThan(first('lake.png'));
     expect(first('lake-front.png')).toBeGreaterThan(first('longboat.png'));
+  });
+
+  it("trails each boat's wake under the hulls, so it never veils the boat behind it", () => {
+    const lake = mission.zones.findIndex((zone) => zone.lake);
+    const log = renderZone(lake, (game) => {
+      game.boats.forEach((boat) => Object.assign(boat, { sailing: true }));
+    });
+    const first = (name) => log.findIndex((call) => call.startsWith(`drawImage(img(${name})`));
+
+    expect(first('wake.png')).toBeGreaterThan(-1);
+    expect(first('wake.png')).toBeLessThan(first('longboat.png'));
   });
 
   it('lights the lamps of a lit scene with a glow added onto the paint', () => {

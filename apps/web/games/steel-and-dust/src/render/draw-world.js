@@ -14,7 +14,7 @@ import { drawFighterLight } from './scene/fighter-light.js';
 import { drawLandings } from './scene/landings.js';
 import { drawLakeLife } from './scene/lake-life.js';
 import { drawLakeProps } from './scene/lake-props.js';
-import { drawLakeWater } from './scene/lake-water.js';
+import { drawLakeWater, drawWakes } from './scene/lake-water.js';
 import { drawLakeRaid } from './fx/lake-raid.js';
 import { drawMoats } from './scene/moats.js';
 import { drawNestTrees } from './scene/nest-trees.js';
@@ -69,6 +69,7 @@ function drawStanding(painter, { game, view, mission, backdrop, cameraX }) {
   drawNestTrees(painter, view.fxSheets, { nests: game.nests, backdrop, cameraX });
   drawPlatforms(painter, { cameraX, terrain: game.terrain, sheets: view.platformSheets });
   drawLakeLife(painter, { game, sheets: view.lakeSheets, cameraX });
+  drawWakes(painter, { game, sheets: view.lakeSheets, cameraX });
   drawBoats(painter, { boats: game.boats, cameraX, sheets: view.boatSheets, tick });
   drawLakeWater(painter, { game, sheets: view.lakeSheets, cameraX });
   drawLakeProps(painter, { game, sheets: view.lakeSheets, cameraX });

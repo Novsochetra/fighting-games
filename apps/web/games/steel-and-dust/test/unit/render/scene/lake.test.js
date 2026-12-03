@@ -41,6 +41,21 @@ describe('the lake', () => {
     expect(draws.every(([, y]) => y === LAKE.swell)).toBe(true);
   });
 
+  it('runs its swell on past each bank, thinning out, never ending on a straight cut', () => {
+    const log = record(drawLakeFront, { water: [OPEN], cameraX: 100 });
+    const slices = drawsOf(log, 'lake-front.png').filter((args) => args.length === 8);
+    const alphas = log
+      .filter((call) => call.startsWith('globalAlpha='))
+      .map((call) => Number(call.split('=')[1]));
+    const fading = alphas.filter((alpha) => alpha < 1);
+
+    expect(slices.map(([, , , , x]) => x).sort((left, right) => right - left)).toEqual([
+      198, 196, 194, 192, 190, 188, 186, 184,
+    ]);
+    expect(fading).toEqual([...fading].sort((left, right) => right - left));
+    expect(log.at(-1)).toBe('globalAlpha=1');
+  });
+
   it('paints nothing over a moat, off screen, or before its strips load', () => {
     const moat = { from: 300, to: 344, level: 224 };
     const unloaded = { water: { ...LAKE_STRIPS.water, ready: false }, front: LAKE_STRIPS.front };

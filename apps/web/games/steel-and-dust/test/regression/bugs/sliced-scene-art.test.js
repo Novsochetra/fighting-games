@@ -1,5 +1,7 @@
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { MISSIONS } from '../../../src/data/missions/index.js';
+import { sceneSpan } from '../../../src/render/scene/zone-scenes.js';
 import { readPngAlpha } from '../../support/png-alpha.js';
 
 // the round 4 paintings ran their end props off the canvas, and the strips first built from them
@@ -72,14 +74,25 @@ describe('the Tonle Sap scenes, mended where their paintings were sliced', () =>
     }
   });
 
-  it('end the fig canopy over the pool unevenly, never on one straight row', () => {
+  // the painting cut the fig's canopy flat along one row, a thin band over a huge trunk; its crown
+  // is now round 6's whole dome, standing high over the trunk at column 224
+  it('crown the fig over the pool high and round, never a band cut on one straight row', () => {
     const near = strip('pool-near');
-    let top = 0;
+    const tops = [];
     for (let x = 130; x < 308; x++) {
-      top += near.alpha(x, 42) > 0 ? 1 : 0;
+      let y = 0;
+      while (y < near.height && near.alpha(x, y) === 0) {
+        y++;
+      }
+
+      tops.push(y);
     }
 
-    expect(top).toBeLessThan(178 * 0.6);
+    const flattest = Math.max(...tops.map((top) => tops.filter((other) => other === top).length));
+    expect(Math.min(...tops)).toBeGreaterThan(0);
+    expect(tops[224 - 130]).toBeLessThan(20);
+    expect(Math.max(...tops) - Math.min(...tops)).toBeGreaterThan(20);
+    expect(flattest).toBeLessThan(178 * 0.3);
   });
 
   it("complete the market pier's hut, never sliced by the painting's edge", () => {
@@ -90,5 +103,38 @@ describe('the Tonle Sap scenes, mended where their paintings were sliced', () =>
     }
 
     expect(longestEdge(pier, 0, -1)).toBeLessThan(RUN);
+  });
+
+  it("open the pool's water clear of the boardwalk, one strip over its whole scene", () => {
+    const tonleSap = MISSIONS.find((mission) => mission.theme === 'tonleSap');
+    const pool = tonleSap.zones.findIndex((zone) => zone.scene === 'pool');
+    const span = sceneSpan(tonleSap, pool);
+    const water = strip('pool-water');
+    const firstColumn = Array.from({ length: water.height }, (_, y) => water.alpha(0, y));
+
+    expect(firstColumn.every((alpha) => alpha === 0)).toBe(true);
+    expect(water.width).toBeGreaterThanOrEqual(span.to - span.from);
+  });
+
+  it("keep the pool's sky clear over the closing gate, and the village's free of a stray lantern", () => {
+    const clear = (image, [left, top, right, bottom]) => {
+      for (let x = left; x <= right; x++) {
+        for (let y = top; y <= bottom; y++) {
+          expect(image.alpha(x, y), `${x},${y}`).toBe(0);
+        }
+      }
+    };
+
+    clear(strip('pool-near'), [333, 103, 347, 185]);
+    clear(strip('village-near'), [531, 86, 535, 92]);
+  });
+
+  it("end the market on its shop, no stall left to slide behind the market pier's hut", () => {
+    const market = strip('market-near');
+    for (let x = 571; x < market.width; x++) {
+      for (let y = 0; y < market.height; y++) {
+        expect(market.alpha(x, y), `${x},${y}`).toBe(0);
+      }
+    }
   });
 });

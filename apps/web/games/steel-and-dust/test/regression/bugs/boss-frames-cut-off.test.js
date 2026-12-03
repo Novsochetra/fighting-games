@@ -19,6 +19,7 @@ const CHECKED = [
   'pharaoh',
   'ox',
   'khla',
+  'crocKing',
 ];
 
 function edgePixels(sheet, { left, top, width, height }) {

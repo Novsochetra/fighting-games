@@ -18,7 +18,7 @@ export const PHNOM_KULEN = {
   // the raiders' log dam across the river, its deck on the dam's walkway
   pieces: [{ kind: 'kulenDam', zone: 1, at: 627 }],
   lakeProps: 'kulen',
-  entry: 'templeGateBroken',
+  entry: 'lakeGateBroken',
   endWall: 'kulenGate',
   zones: [
     {

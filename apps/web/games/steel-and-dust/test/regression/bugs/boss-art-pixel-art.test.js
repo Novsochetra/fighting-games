@@ -22,6 +22,7 @@ const BOSS_EFFECTS = {
   guardian: ['gazePillar', 'figRoot', 'rockBurst', 'stoneFace'],
   naga: ['tide', 'splash', 'serpentRise', 'spiritNaga', 'rainbowOrb', 'nagaBolt'],
   khla: ['howl', 'stars'],
+  crocKing: [],
 };
 const MOST_SHEET_COLORS = 100;
 const MOST_EFFECT_COLORS = 32;
