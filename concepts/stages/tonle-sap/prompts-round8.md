@@ -1,8 +1,12 @@
 # Tonle Sap, round 8: the Crocodile King's standing pose and crawl steps, in round 7's design
 
-Eleven Krea jobs in `scripts/batch21.json` (names `r8-croc-…`), all of them the Crocodile King:
-his standing pose and his two crawl steps painted again, three takes of each, and the two frames of
-his moves that wear an anklet painted again without it. His sheet
+Fourteen Krea jobs in `scripts/batch21.json`. The first eleven (names `r8-croc-…`) are the
+Crocodile King, and all of this file down to "Not in this round" is his. The last three
+(`r8-door-side…`) are a new end door for Croc's Pool, seen from the side: see "The end door of
+Croc's Pool, seen from the side".
+
+The Crocodile King's eleven are his standing pose and his two crawl steps painted again, three takes
+of each, and the two frames of his moves that wear an anklet painted again without it. His sheet
 (`tools/croc_king_sheet.py`) takes those three poses from round 6 and his moves from round 7, and
 the two rounds dressed him differently. Round 6's three wear a copper anklet on the near hind leg;
 his moves, but for two frames, do not. So the anklet comes and goes each time he passes from his
@@ -17,9 +21,9 @@ COMFY_URL=https://<pod>-8188.proxy.runpod.net python3 scripts/gen.py scripts/bat
 python3 scripts/fetch.py batch21
 ```
 
-There is no test file: eleven paintings are two and a half minutes on the pod. The file's first
+There is no test file: fourteen paintings are about three minutes on the pod. The file's first
 three jobs are one whole take, on round 7's own seed, so look at those three first ("What to check
-in the results"). The two moves come last.
+in the results"). The two moves come after the three takes, and the door's three paintings last.
 
 Written on 2026-12-03 and not painted yet: every "pass" below says what to look for, and nothing
 here has been seen to work. Nothing in the game changes until the paintings are cut and
@@ -155,7 +159,7 @@ pose in round 7. The two moves' are round 7's less the phrase's eight words: 151
 ### The blocks
 
 `batch21.json` was generated from one copy of each. The design clause is letter for letter the
-same in all eleven jobs, and the framing clause and the ending in the nine of the three poses and
+same in all eleven of his jobs, and the framing clause and the ending in the nine of the three poses and
 in `r8-croc-rush-a`. `r8-croc-whip-a` keeps the framing clause and the ending of round 7's tail
 jobs, which ask for room above the tail: see its prompt.
 
@@ -432,6 +436,318 @@ For whoever cuts the paintings and changes `tools/croc_king_sheet.py`. None of i
   leg being behind the near one.
 - **The far wrist's copper** shows in ten of round 7's fourteen poses and hides in `hurt-b` and the
   three dazes. Nothing here changes that.
+
+## The end door of Croc's Pool, seen from the side
+
+Three Krea jobs, the last three in `scripts/batch21.json`: `r8-door-side` and two more seeds of it.
+They paint a stone doorway tower for the right edge of Croc's Pool, to stand where the night village
+gate (`lakeGate`) stands now.
+
+Every door that closes a road today faces the camera: `lake-gate.png`, `temple-door.png`,
+`foundry-gate.png` and `warden-gate.png` are flat fronts, and the hero, who runs to the right, has
+to turn into them. This one is seen from the side, like the tower at the right edge of the
+reference picture, a ruined Khmer temple stage in pixel art: a prasat cut by the picture's right
+edge, its doorway in the wall that turns to the left, toward the hero, a carved lintel and pediment
+over a dark opening, and a few steps up to it from the walkway. A hero running right runs straight
+in.
+
+Written on 2026-12-03 with the rest of the round and not painted: nothing below has been seen to
+work. No game code changes with these jobs. "The cut and the broken twin" and "The game side" are
+notes for whoever cuts the painting in.
+
+### What the game does with an end door
+
+Read from `src/data/prop-sprites.js`, `src/data/missions/props-layout.js`,
+`src/sim/brains/player/gate-run.js`, `src/sim/brains/player/doorway-steps.js`,
+`src/sim/stage/way-out.js` and `src/render/fighters/doorway.js`. Sizes "on the screen" are the
+game's own pixels (the screen is 384×216, the road on row 184); a prop's sprite has two pixels to
+each of them.
+
+- **Two sprites of one width,** the wall whole and the wall broken. As the blow lands the broken one
+  is drawn on the columns the whole one stood on.
+- **The wall's `face` is its sprite's left edge.** The hero stops 18 px short of it and strikes, the
+  splinters fly from it, and then he runs on to the doorway.
+- **A `dark` doorway is a box in the broken sprite.** He stops 4.5 px short of the box's middle and
+  walks on slowly for 30 ticks, 9 px across it, fading out. All that time he is drawn only in the
+  box's columns, and the broken sprite is drawn again over him everywhere but the box.
+- **He does not climb.** His feet stay on the road's row. What the sprite paints under the box (a
+  sill, steps, rubble) hides his legs: the temple door's sill is 11.5 px above the road, and the
+  hero shows in its hole from the hips up.
+- **Sizes.** The hero is 30 px tall and 21 wide on the screen (60×42 in his sprite). The lake gate
+  is 54×56 (108×112), its left edge on column 330 of the arena's screen. The doors' holes are 10×32
+  (temple door), 11×37 (foundry) and 14×66 (warden).
+- **The last road never leaves.** `holdForWayOut` starts no run on the last mission, and Tonle Sap
+  is the thirteenth of thirteen: when the Crocodile King falls the hero stays in triumph and the
+  wall stands whole. So with the game as it is, this door is seen shut, all through the fight, and
+  nobody runs into it. See "The game side".
+
+### The design
+
+A Khmer gate tower of the pool's own ruined temple (the shrine under the fig in `pool-near.png`),
+standing at the raft's right end and cut by the screen's right edge.
+
+- **Two walls show.** A narrow one on the left, turned toward the hero, which carries the doorway;
+  and a wide flat one toward the camera, which runs off the right edge. The corner between them is
+  an upright line just right of the doorway.
+- **The doorway** is tall and narrow, shut by old wooden plank doors with a bar across them, under a
+  carved lintel and a pointed pediment.
+- **Three low steps** come down from the doors to the left, onto the walkway. They are low because
+  the hero does not climb: the higher the sill, the less of him shows in the doorway.
+- **The wide wall** is big blocks with one carved dancer. It is given something to show so that Krea
+  does not put a door in it.
+- **Stepped tiers** above, with moss and the fig's pale roots, as on the pool's shrine.
+- **One level line** under everything: the foot of the steps and the base of both walls. Under that
+  line a low course of blocks, cut off flat, which goes down into the pool's water (`pool-water`
+  begins 8 px under the road).
+- **Stone** in the grey-greens of the pool's shrine (`#6c745c`, `#595d54`, `#777c74` in
+  `pool-near.png`), not the pink-tan of the Bayon's gate. Painted lit, as every keyed piece since
+  round 4: warm fire light on the door side, pale blue moonlight on the top edges, and the night
+  comes from the tint in the cut.
+- **Not in the prop:** the reference's gallery wall with its windows, the banyan roots and the misty
+  forest are scenery. The pool has its own behind the fight (`pool-near.png`), and a gallery wall
+  there would be a job for that layer, in another round.
+
+The sizes to cut it to. The brief's "110 to 170 game px tall" is read as the height on the screen,
+so 220 to 340 px in the sprite. Read as the sprite's own height it would make a doorway 18 to 28 px
+tall on the screen, and the hero is 30.
+
+| Part                                    | On the screen | In the sprite | In a 1048 px painting |
+| --------------------------------------- | ------------- | ------------- | --------------------- |
+| The tower above the level line          | 124           | 248           | 730                   |
+| The course of blocks under the line     | 12            | 24            | 70                    |
+| The whole height                        | 136           | 272           | 800, three quarters   |
+| The doors, and the dark box once broken | 13 × 38       | 26 × 76       | 76 × 224              |
+| The sill above the level line           | 10            | 20            | 59, a step about 20   |
+| The steps' run, left of the door wall   | 18            | 36            | 106                   |
+| The door wall, with both jambs          | 18            | 36            | 106                   |
+| The wide wall kept, to the cut          | 38            | 76            | 224                   |
+| The whole width, steps to the cut       | 74            | 148           | 435                   |
+
+That is a cut of about 0.34: one pixel of the sprite is 3 px of the painting, so a carving thinner
+than that is lost and the doors' planks are two or three sprite pixels each. The doors set the real
+number ("The cut and the broken twin").
+
+### Whole and broken: one painting, and the broken one from code
+
+The game needs the tower shut and the same tower broken open. Krea paints only the shut one. The
+broken one is made from the shut one's own pixels by a tools step, as `tools/speedboat_wreck.py`
+makes the engine boat's wreck from the sailing boat.
+
+- **Krea does not paint a thing twice.** Round 6's two paintings of the wreck "came out as other
+  boats", `r6-speedboat-pair` drew two whole boats, and `r5-gyro-hit` another machine. Where a pair
+  did pass, `r5-lake-gate`, the two gates are two drawings: no painted pixel of the roof is the
+  same in `lake-gate.png` and `lake-gate-broken.png`, laid over each other or shifted by up to
+  4 px.
+- **Here the stone must not move.** The broken sprite goes over the whole one on one tick, and is
+  drawn again over the hero in the doorway. A tower 136 px tall whose every block shifts as the
+  doors break would jump. From code, all but the doorway stays pixel for pixel.
+- **A pair cannot be cut by the edge.** Only one of two towers side by side can run off the
+  painting's right edge, and each would get half the pixels.
+- **What breaks is small.** The doors are about 26×76 of a 148×272 sprite. The dark behind them is
+  what `dark: true` wants in any case: one flat near-black, which code paints better than Krea,
+  whose dark doorways come with a lamp inside (the pool's shrine has one).
+- **The wood stays painted.** The splinters are the doors' own planks, kept at the hinges and thrown
+  on the steps, so their colours and grain are the doors'.
+- **Not the other way round.** Painting the doorway open and drawing the doors in code would make
+  the doors, which the player looks at all through the fight and the hero strikes, the one thing in
+  the scene that is not painted.
+
+If the code's splinters look poor, the way the temple gates were broken is the second choice
+(`assets/sprites/props/README.md`): a PixelLab edit of the finished sprite, smashed open, from which
+only the doorway's columns are taken and the rest kept from the whole one.
+
+### `r8-door-side`, `-s2802`, `-s2803`
+
+- **For:** the closing wall of Croc's Pool, whole: `pool-door.png`. Its broken twin,
+  `pool-door-broken.png`, is built from it.
+- **Painting:** `1:1`, seeds 2801, 2802 and 2803, flat magenta (`"magenta": true`), 245 words. The
+  three takes share the prompt. No square has been painted since the pod's sizes changed in round
+  6: at the megapixels of its `21:9` and `16:9` a square is about 1048 px a side, and the numbers
+  below take that. Measure the painting first and scale them if it is another size.
+- **Seeds:** three new ones. A seed's picture does not carry from one shape of painting to another,
+  so no seed of the earlier rounds is a better bet here.
+- **Words:** 245, at the top of what has kept its framing clause (round 6's long prompts, 228 to
+  246 words, came whole with a margin; its pairs, about 280, did not).
+- **Pass:** the measures in "What to check in the door's paintings". In short: the doors are in the
+  tower's left wall and shut, the steps come down to the left only, one level line runs under the
+  steps and both walls, and only the tower's right side meets an edge of the painting.
+- **If it drifts:**
+  - The doors face the camera, in the middle of a flat front, on all three: this is the likeliest
+    miss ("The door's risks"). First change "straight side view like a side-scrolling platform game"
+    to "three-quarter view, the tower turned a little so its left wall shows" and keep the level
+    line's clause. If that slants the ground, ask for the porch alone in profile: "a stone porch
+    sticking out to the left of the tower, seen exactly from the side, its roof on two round
+    columns, wooden bars between the columns", which the game can use as a dark bay under the porch
+    roof.
+  - The tower is whole inside the painting, not cut: a pass. The cut takes its right side off.
+  - It fills the painting and its top or its base is on an edge, as the crocodile filled his: say
+    "small in the picture, only half its height".
+  - The ground line slants, or the steps come toward the camera in wider and wider bands: add "flat
+    like a paper cut-out, no perspective on the ground".
+  - The doorway is painted open and dark: say "the doors closed tight, no gap between them". Do not
+    keep an open take as the broken twin: its tower is another drawing.
+  - Grass, a path or a floor runs off to the left: crop it at the foot of the steps if it is level,
+    else add "nothing on the ground to the left of the steps".
+  - The stone is the Bayon's warm pink, or near black: say "cold grey-green stone", or take out
+    "warm orange fire light on its left side" and let the tint do the light.
+
+```text
+pixel art game prop sprite, straight side view like a side-scrolling platform game, one Khmer stone temple gate tower at the right edge of the picture, its doorway in its LEFT wall, FACING LEFT, two walls of the tower show: on the left a narrow wall turned toward the left with a tall narrow doorway SHUT by old dark red-brown wooden plank doors and a heavy wooden bar, a carved lintel and a pointed flame-shaped stone pediment over the doors, on the right a wide flat wall of big stone blocks with a carved dancer relief, running off the right edge, three low wide stone steps coming down from the doors to the left, stepped stone tiers rising above the walls, moss and pale fig roots on them, the foot of the steps and the base of both walls on one perfectly straight level line, a low course of stone blocks under that line cut off flat along the bottom, weathered grey-green sandstone with warm orange fire light on its left side and pale blue moonlight on the top edges, detailed like a modern 16-bit fighting game, the tower from its base to its highest point inside the picture and only three quarters of the picture's height, a wide empty margin above it, under its base and to the left of its steps, only its right side cut off by the right edge of the picture, empty flat background, no people, dark outlines, rich colours
+```
+
+### What to check in the door's paintings
+
+Each take, at full size and then at the cut beside the hero's standing frame
+(`assets/sprites/hero/hero_idle.png`, 42×60) and the lake gate. In this order: the first three throw
+a painting out whatever else it has.
+
+1. **The doorway faces left.** Four signs, and a take should show the first three:
+   - the doors stand in the left third of the tower's painted width, and to their right is an
+     upright corner and then a wall at least twice as wide as the door wall;
+   - the steps lie to the left of the doors only: the lowest step's left end is the leftmost painted
+     thing above the level line, and no step shows right of the doors;
+   - nothing in the wide wall is a second doorway: no dark opening and no wooden door in it;
+   - the doors are drawn at a slant: the two ends of the lintel's underside are 6 px or more apart
+     in height, or the pediment is lopsided. A front view has a level lintel and a pediment the same
+     on both sides.
+
+   Then stand the hero at the foot of the steps, facing right: he should be looking at the doors.
+
+2. **Whole, but for the right side.** Nothing but magenta in the outer 16 px of the left, top and
+   bottom edges. The highest point of the tiers is inside, with 16 px or more above it. On the right
+   the wide wall and the tiers run off the edge: paint in the last column from the base up.
+3. **One level line.** Take the row where the lowest step meets the ground and the row of the wide
+   wall's base at the right edge: within 6 px of each other in the painting, which is 2 at the cut.
+   The course of blocks under the line is cut off flat, no more than 100 px deep.
+4. **Shut.** Wood from jamb to jamb and from sill to lintel, the bar across it, no dark gap wider
+   than a few pixels.
+5. **The sizes hold together.** The doors are a quarter to a third of the tower's height above the
+   level line, and at least a third as wide as they are tall. The steps rise no more than a third of
+   the doors' height, and run no farther left than the door wall is wide, more or less.
+6. **The pool's stone, lit.** Grey-green blocks with moss, pale blue on the tops of the tiers and
+   the pediment, a little warmth on the door side. Not night: the darkest stone still shows its
+   blocks.
+7. **After the key.** One piece: `pieces` finds one part, with no loose leaves, roots or sparks
+   (`without_specks` takes the last few). No hole in the tower where a pink shadow was keyed out,
+   most of all in the pediment's flame tips and between the roots. No cast shadow left as a dark
+   blob under the steps.
+8. **It reads at the game's size.** At the cut, beside the hero: the doors read as doors, the steps
+   as steps, and the doorway is taller than he is.
+
+Then choose one take. A take that passes 1 to 4 with a plain tower beats a rich one that fails
+either.
+
+### The cut and the broken twin
+
+For whoever cuts the painting. None of it is done here.
+
+- **The cut.** In `tools/tonle_sap_round8.py`, with the crocodile's: Krea's pink set to the key
+  colour, then `key` at the scale that makes the doors 76 px tall from sill to lintel, about 0.34,
+  into `game-size/r8/r8-door-side.png`.
+- **A new tools step, `tools/pool_door.py`,** in the manner of `build_gate` in
+  `tools/tonle_sap_round5_pieces.py` and of `tools/speedboat_wreck.py`. It reads that cut-out and
+  writes `pool-door.png` and `pool-door-broken.png` to `assets/sprites/props/`.
+- **The frame.** Crop the left at the foot of the lowest step and the right in the wide wall, about
+  76 px right of the corner, on a joint between blocks; the painting's own right edge need not be
+  the sprite's. Crop the bottom 24 px under the level line. An even width, the last column painted
+  from the base up.
+- **The whole sprite.** `save` it as `build_gate` saves the lake gate, which took 28 colours, 6 of
+  them warm, a night tint of 0.5 and `without_specks`. Start this one at 32 colours, for its size,
+  and a tint of 0.4: the pool's shrine, behind the fight, has none. Judge the tint in the game,
+  beside both.
+- **The broken twin, from the saved whole sprite,** so the two share every pixel outside the
+  doorway:
+  1. The doors' four corners, measured by hand from the sprite, as the wreck's holes are.
+  2. The dark: fill the doors with `#0f0a13`, the darkest of the pool's shrine, and shade a column
+     or two at the far jamb with `#171a27` for the wall's thickness. Make the dark an upright box,
+     not the doors' slanted shape: `opening` is a box, and the hero is drawn over whatever of the
+     sprite lies inside it.
+  3. The splinters at the hinges: keep the doors' own pixels in a ragged strip 2 to 6 px wide down
+     each jamb, a stub of the bar at each end and a broken plank hanging from the lintel, their
+     broken ends in the doors' lightest wood.
+  4. The wood on the steps: three to five short pieces cut from the doors' planks, turned and laid
+     on the sill and the treads, outside the box. They are drawn over the hero, as the temple door's
+     rubble is, and hide his feet.
+  5. Nothing else changes, and the frame is the whole sprite's.
+- **Measure** `feetY`, the box and the sprite's size from the two files, and write them into the
+  game.
+
+### The game side
+
+For whoever cuts it in. The numbers are the design's and are measured again from the sprites.
+
+- **`src/data/prop-sprites.js`:**
+  - `poolDoor: { file: 'pool-door.png', width: 148, paintedRight: 148, feetX: 130, feetY: 248 }`
+  - `poolDoorBroken`: the same with `file: 'pool-door-broken.png'` and `feetX: 20`
+  - `DOORWAYS.poolDoorBroken: { opening: [44, 152, 70, 228], dark: true }`
+- **`feetY`** is the level line's row, 24 above the sprite's bottom: the foot of the steps is on the
+  road and the course of blocks goes down into the water.
+- **`feetX`** follows the other walls. The closing wall's paint always ends on the road's end
+  (`paintedRight`), wherever its feet are, and the ground is read under `feetX`: 18 short of the
+  right edge, as the lake gate's. The broken twin's 20 is a way in's, and `brokenOpen` shifts it
+  onto the whole one's columns.
+- **The box** is the dark only: 13×38 on the screen, its bottom the sill, 10 px above the road. The
+  hero's top 20 px show in it and the steps hide the rest, much as in the temple door.
+- **`src/art/wall-debris.js`:** a `poolDoor` line of three colours from the doors' wood. A test
+  asks for it.
+- **`src/data/missions/specs/13-tonle-sap.js`:** `endWall: 'poolDoor'`.
+- **The lake gate** then closes no road. Take it out whole (its two entries, its two PNGs, its
+  `WALL_DEBRIS` line, and "hangs no loose specks under the lake gate's lanterns" in
+  `test/regression/bugs/tonle-sap-art.test.js`) or keep it for another road.
+- **On the screen** the sprite's left edge is on column 310 and its top on row 60. The raft's right
+  lantern is on column 317 (`poolRaft` in `src/data/lake-sprites.js`, moved once already to clear
+  the gate): it would stand in the steps. Move the raft left again, or cut the steps shorter. Look
+  at the tower against the fig and the shrine of `pool-near.png` and the right root of
+  `pool-front.png` too.
+- **What holds it:** `test/unit/data/props-layout.test.js` (one width for the two sprites, the box
+  inside the sprite, the paint to the road's end, a `WALL_DEBRIS` line),
+  `test/unit/render/prop-sprites.test.js`, and the recorded runs
+  (`npm run test:regression -- -u`, then read the diff). A row in `assets/sprites/props/README.md`,
+  a line in `plan.md`, and `npm run check`. A door redrawn is a patch version.
+
+Four things the game does not do for a door seen from the side. Each is a change to game code, to
+decide before or with the cut, and none is made here:
+
+1. **Nobody runs into it yet.** Tonle Sap is the last road, and the last road's hero stays in
+   triumph. The run through this door shows only when a road follows it, or when the last road is
+   let run out through its door too.
+2. **A road after it cannot open on its broken twin.** A way in stands at the road's start and the
+   hero comes out of its hole going right. This doorway faces left, and its tower would stand in his
+   way. The next road needs a way in of its own, such as the tower's far side, which is another
+   painting, and `props-layout.test.js` asks today for the wall before, broken.
+3. **He does not climb the steps.** He runs to the hole on the road's row, in front of the steps,
+   and they cover his legs only once he is in the doorway. Lifting him a step at a time as he
+   crosses them would make the run read as going up and in. Without it, keep the steps low.
+4. **He strikes the lowest step.** The `face` is the sprite's left edge, so the blow and the
+   splinters land 22 px left of the doors. Short steps make that small. A `face` at the doors would
+   need the sprite to say where its doors are, and the test that holds `face` to the left edge to
+   change.
+
+### The door's risks
+
+- **Krea turns the doorway to face the camera.** This is the main one. A door in a side-scrolling
+  picture faces the viewer nearly always, and `r5-lake-gate`, asked in "straight side view", came
+  with its doors toward us. The prompt says which wall carries the doorway in four ways (the LEFT
+  wall, FACING LEFT, two walls with the narrow one turned to the left, steps to the left) and gives
+  the wall toward the camera a carving of its own, but three seeds of one wording are one bet. If
+  all three face the camera, change the words ("If it drifts"), not the seed.
+- **It turns too far.** Asked for two walls, Krea may draw the tower from a corner, with the ground
+  line slanting and the steps coming forward. That is no use on a flat walkway.
+- **Nothing is tested,** and no prompt in these rounds has asked for a building cut by the
+  painting's edge. Krea may center a whole tower instead, which the cut can still use, or let it run
+  off the top as well, which it cannot.
+- **The size.** The crocodile filled his painting whatever the framing clause said. A tower that
+  touches the top or the bottom edge is cut off there.
+- **The prompt is long.** If the ground comes back not flat, or with no margin, the prompt was
+  clipped: drop the tiers' and the roots' phrase first.
+- **The key.** Moss, roots and the pediment's tips are thin: pink holes and loose specks. Fire light
+  painted pink on the stone falls under the key.
+- **The doors at the game's size** are 26 px wide in the sprite. A bar, studs and planks all at once
+  may fold to a brown smear: the fold's 32 colours and a look beside the hero decide.
+- **The broken twin is code.** Splinters drawn from the doors' own pixels can look like a cut-out.
+  The PixelLab edit is the way out ("Whole and broken").
+- **The game side is the larger piece of work.** With the game as it is, the new door is a better
+  picture of a wall nobody goes through ("The game side", 1 to 4).
 
 ## Results
 
