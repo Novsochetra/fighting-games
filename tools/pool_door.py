@@ -19,6 +19,9 @@ PROPS = Path(__file__).resolve().parent.parent / 'apps/web/games/steel-and-dust/
 CUT_OUT = 'r8/r8b-door-side-s2808.png'
 # a wall and its broken twin are drawn on even columns of the screen, two sprite pixels to each
 WIDTH = 218
+# the stage ends at the tower's right edge, and the smash's shake throws the world up to 3 screen
+# pixels left, which would bare the sky beside it: the wall runs on past the edge, mirrored
+BLEED = 8
 # the door leaves between their jambs, from the lintel to the sill, in the sprite's own pixels
 LEAVES = (64, 240, 89, 364)
 # how far the burst leaves still hang from each jamb, row by row down the door, as splintered ends
@@ -29,8 +32,11 @@ SPLINTERS = ((50, 367, 5), (59, 371, 4), (93, 366, 6), (101, 371, 4), (71, 374, 
 
 def whole(concepts):
     cut_out = Image.open(concepts / CUT_OUT).convert('RGBA')
-    cell = Image.new('RGBA', (WIDTH, cut_out.height))
+    cell = Image.new('RGBA', (WIDTH + BLEED, cut_out.height))
     cell.alpha_composite(cut_out, (WIDTH - cut_out.width, 0))
+
+    edge = cell.crop((WIDTH - BLEED, 0, WIDTH, cell.height)).transpose(Image.Transpose.FLIP_LEFT_RIGHT)
+    cell.alpha_composite(edge, (WIDTH, 0))
 
     return cell
 

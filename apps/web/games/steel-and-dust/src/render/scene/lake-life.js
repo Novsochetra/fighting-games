@@ -2,6 +2,7 @@ import { VIEW_WIDTH } from '../../config.js';
 import { LAKE } from '../../data/boats.js';
 import { LAKE_LIFE } from '../../data/lake-life.js';
 import { LAKE_SPRITES } from '../../data/lake-sprites.js';
+import { isConvoy } from '../../sim/hazards/boat-motion.js';
 import { trait } from './ambient/motion.js';
 import { drawLakeFrame } from './lake-sprites.js';
 
@@ -83,6 +84,8 @@ export function drawLakeLife(painter, { game, sheets, cameraX }) {
   }
 
   const tick = game.tickCount;
-  drawLeap(painter.context, sheets, { tick, cameraX, span, boats: game.boats });
+  // the convoy sails with the camera, so the open water between its hulls stays put for a leap; a
+  // raiders' boat racing in would move it, and the fish with it, mid-air. It passes over the fish
+  drawLeap(painter.context, sheets, { tick, cameraX, span, boats: game.boats.filter(isConvoy) });
   drawFlock(painter.context, sheets, { tick, cameraX });
 }

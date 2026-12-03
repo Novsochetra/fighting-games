@@ -62,6 +62,12 @@ STRAY_GOLD_SHARE = 0.25
 # columns of gold this close together are one band
 GOLD_GAP = 4
 GOLD_SATURATION = 130
+# Krea lit the inside of some open mouths a pale salmon, which the sheet's fold to its 48 colours
+# turned gold, so his jaws flashed gold as he rushed: in the head, the front quarter of a pose, it is
+# shaded with the dark reds round 8's rush lines its mouth with, the lighter salmon the lighter red
+MOUTH_REDS = ((95, 26, 11, 255), (122, 28, 0, 255), (137, 44, 25, 255), (149, 70, 36, 255))
+HEAD_SHARE = 0.75
+SALMON = {'red': 170, 'warmth': 50, 'blue': 50}
 
 
 def load_poses():
@@ -69,7 +75,7 @@ def load_poses():
     palette = palette_of(Image.open(POSES / f'{PALETTE}.png').convert('RGBA'))
     poses = {name: in_palette(pose, palette) for name, pose in poses.items()}
 
-    poses = {name: outlined(without_stray_gold(trimmed(pose))) for name, pose in poses.items()}
+    poses = {name: outlined(without_stray_gold(mouth_lined(trimmed(pose)))) for name, pose in poses.items()}
 
     return anchored_by_front_band(poses)
 
@@ -104,6 +110,24 @@ def is_gold(pixel):
     # his bands are a saturated gold; the tan of his belly and lit scales is as bright but far greyer
     red, green, blue, alpha = pixel
     return alpha and red > 170 and green > 110 and red - blue > GOLD_SATURATION
+
+
+def is_salmon(pixel):
+    red, green, blue, alpha = pixel
+    return alpha and red > SALMON['red'] and red - green > SALMON['warmth'] and blue >= SALMON['blue']
+
+
+def mouth_lined(pose):
+    out = pose.copy()
+    lightest, darkest = 240 * 3, 190 * 3
+    for x in range(round(pose.width * HEAD_SHARE), pose.width):
+        for y in range(pose.height):
+            pixel = pose.getpixel((x, y))
+            if is_salmon(pixel):
+                share = min(max((sum(pixel[:3]) - darkest) / (lightest - darkest), 0), 1)
+                out.putpixel((x, y), MOUTH_REDS[min(len(MOUTH_REDS) - 1, int(share * len(MOUTH_REDS)))])
+
+    return out
 
 
 def without_stray_gold(pose):

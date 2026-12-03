@@ -7,7 +7,8 @@
 // A broken wall's `doorway` is the opening the hero goes through, [left, top, right, bottom] in the
 // sprite's own pixels. A door's is the black hole painted in it (`dark`): the hero steps into the
 // hole in front of the dark and fades into it, the door in front of it all round the hole. A fence's
-// or a breach's is the gap it was broken open at, low enough for the hero to jump over
+// or a breach's is the gap it was broken open at, low enough for the hero to jump over. A door seen
+// from the side (`side`) is up its sill's step from the road, and the hero goes in behind its far jamb
 const DOORWAYS = {
   palisadeBroken: { opening: [22, 0, 60, 112] },
   canyonBarricadeBroken: { opening: [57, 0, 88, 112] },
@@ -16,11 +17,13 @@ const DOORWAYS = {
   wardenGateBroken: { opening: [82, 48, 110, 180], dark: true },
   templeGateBroken: { opening: [48, 0, 74, 112] },
   templeGateNightBroken: { opening: [48, 0, 74, 112] },
-  poolDoorBroken: { opening: [64, 240, 89, 364], dark: true },
+  poolDoorBroken: { opening: [64, 240, 89, 364], dark: true, side: true },
 };
 
 // a wall whose door stands back from its left edge (the pool's tower, its door in a porch over a
-// low step) is struck at its door's jamb, `face` pixels in, not at that edge
+// low step) is struck at its door's jamb, `face` pixels in, not at that edge. A wall that must not
+// end in a straight cut at the stage's end runs on past it by its `bleed`, so a shake never bares
+// the sky beside it
 const SPRITES = {
   palisade: { file: 'palisade.png', width: 82, paintedRight: 82, feetX: 16, feetY: 110 },
   palisadeBroken: {
@@ -85,16 +88,18 @@ const SPRITES = {
   },
   poolDoor: {
     file: 'pool-door.png',
-    width: 218,
+    width: 226,
     paintedRight: 218,
+    bleed: 8,
     feetX: 20,
     feetY: 383,
     face: 56,
   },
   poolDoorBroken: {
     file: 'pool-door-broken.png',
-    width: 218,
+    width: 226,
     paintedRight: 218,
+    bleed: 8,
     feetX: 20,
     feetY: 383,
   },

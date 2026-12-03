@@ -20,6 +20,15 @@ function record(tickCount, water = lake, cameraX = 500, boats = []) {
   return log;
 }
 
+// where a fish leaps, read back from its frame's left edge, or for a fish turned round from the edge
+// it is turned about (its anchor is 13 of 26 columns in)
+const fishX = (log, i) =>
+  log[i - 1] === 'scale(-1,1)'
+    ? Number(log[i - 2].slice('translate('.length).split(',')[0]) - 14
+    : Number(log[i].split(',')[5]) + 13;
+const fishLeaps = (log) =>
+  log.flatMap((call, i) => (call.includes('fish.png') ? [fishX(log, i)] : []));
+
 const draws = (log, file) => log.filter((call) => call.startsWith(`drawImage(img(${file})`)).length;
 
 describe('life on the open lake', () => {
@@ -54,18 +63,7 @@ describe('life on the open lake', () => {
       { x: 754, width: 112 },
     ];
     const periods = Array.from({ length: 20 }, (_, period) => LAKE_LIFE.leapEvery * period);
-    // where the fish leaps, read back from its frame's left edge, or for a fish turned round from
-    // the edge it is turned about (its anchor is 13 of 26 columns in)
-    const fishX = (log, i) =>
-      log[i - 1] === 'scale(-1,1)'
-        ? Number(log[i - 2].slice('translate('.length).split(',')[0]) - 14
-        : Number(log[i].split(',')[5]) + 13;
-    const fishAt = (boats) =>
-      periods.flatMap((tick) => {
-        const log = record(tick, lake, 500, boats);
-
-        return log.flatMap((call, i) => (call.includes('fish.png') ? [fishX(log, i)] : []));
-      });
+    const fishAt = (boats) => periods.flatMap((tick) => fishLeaps(record(tick, lake, 500, boats)));
 
     expect(fishAt(convoy)).toHaveLength(fishAt([]).length);
     for (const x of fishAt(convoy)) {
@@ -74,6 +72,18 @@ describe('life on the open lake', () => {
         `${x}`,
       ).toBe(true);
     }
+  });
+
+  it("keeps a leaping fish where it sprang while a raiders' boat races in over the water", () => {
+    const start = LAKE_LIFE.leapEvery * 7;
+    const ages = Array.from({ length: LAKE_LIFE.leapTicks * 4 }, (_, age) => age);
+    const raidersAt = (age) => ({ x: 900 - age * 12, width: 120, raiders: [] });
+    const spots = ages.flatMap((age) =>
+      fishLeaps(record(start + age, lake, 500, [raidersAt(age)])),
+    );
+
+    expect(spots).toHaveLength(ages.length);
+    expect(new Set(spots).size).toBe(1);
   });
 
   it('draws the same frame for the same tick, so a replay draws it again', () => {

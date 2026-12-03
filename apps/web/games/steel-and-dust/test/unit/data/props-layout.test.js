@@ -51,10 +51,9 @@ describe("a road's way out and way in", () => {
       const png = readPngAlpha(join(PROPS, sprite.file));
       const painted = (x) => Array.from({ length: png.height }, (_, y) => png.alpha(x, y) > 40);
       expect(png.width).toBe(sprite.width);
-      expect(painted(sprite.paintedRight - 1).some(Boolean)).toBe(true);
-      expect(sprite.paintedRight === png.width || !painted(sprite.paintedRight).some(Boolean)).toBe(
-        true,
-      );
+      const paintEnds = sprite.paintedRight + (sprite.bleed ?? 0);
+      expect(painted(paintEnds - 1).some(Boolean)).toBe(true);
+      expect(paintEnds === png.width || !painted(paintEnds).some(Boolean)).toBe(true);
 
       if (!kind.endsWith('Broken')) {
         expect(sprite.doorway).toBeUndefined();
@@ -71,6 +70,17 @@ describe("a road's way out and way in", () => {
     const door = doorwayOf({ kind: 'templeDoorBroken', x: 100, y: 180 });
     const opening = { x: 113, y: 180 - 139 / 2 + 26, width: 10, height: 32 };
     expect(door).toMatchObject({ dark: true, left: 113, right: 123, opening });
+  });
+
+  it("sets the pool tower's door, seen from the side, up its sill's step from the road", () => {
+    const { feetY, doorway } = PROP_SPRITES.poolDoorBroken;
+    const door = doorwayOf({ kind: 'poolDoorBroken', x: 100, y: 180 });
+
+    expect(door).toMatchObject({ side: true, rise: (feetY - doorway.opening[3]) / RENDER_SCALE });
+    expect(doorwayOf({ kind: 'templeDoorBroken', x: 100, y: 180 })).toMatchObject({
+      side: false,
+      rise: 0,
+    });
   });
 
   it("sets a fence's opening on the road where the fence stands", () => {

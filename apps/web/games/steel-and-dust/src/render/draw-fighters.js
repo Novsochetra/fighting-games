@@ -8,6 +8,7 @@ import { drawInDoorway, drawWallOverHero } from './fighters/doorway.js';
 import { drawFighter } from './fighters/draw-fighter.js';
 import { heroSheetFor } from './fighters/hero-sheets.js';
 import { drawSinking } from './fighters/sinking.js';
+import { drawSurfacing } from './fighters/surfacing.js';
 import { drawTrail } from './fighters/trail.js';
 import { drawCarvings } from './fx/carvings.js';
 import { drawEchoes } from './fx/echoes.js';
@@ -54,13 +55,15 @@ function drawOne(painter, { game, view, fighter, cameraX }) {
   const sheet = heroSheetFor(view, heroIdOf(game, fighter.side === 'player' ? fighter : null));
   drawInDoorway(painter, { game, fighter }, () => {
     drawSinking(painter, fighter, () =>
-      drawFighter(painter, {
-        fighter,
-        sheet,
-        enemySheets: view.enemySheets,
-        tickCount: game.tickCount,
-        floor: floorBelow(game.terrain, fighter.x, fighter.y),
-      }),
+      drawSurfacing(painter, fighter, () =>
+        drawFighter(painter, {
+          fighter,
+          sheet,
+          enemySheets: view.enemySheets,
+          tickCount: game.tickCount,
+          floor: floorBelow(game.terrain, fighter.x, fighter.y),
+        }),
+      ),
     );
     drawTrail(painter, { fighter, sheet });
   });

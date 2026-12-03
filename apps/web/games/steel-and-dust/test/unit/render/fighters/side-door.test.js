@@ -1,0 +1,60 @@
+import { describe, expect, it } from 'vitest';
+import { MISSIONS } from '../../../../src/data/missions/index.js';
+import { clipAtFarJamb, sideDoorway, stepRise } from '../../../../src/render/fighters/side-door.js';
+
+const LAST = MISSIONS.length - 1;
+const doorway = { left: 100, right: 112, rise: 9.5 };
+
+function goingOut(phase, missionIndex = LAST) {
+  const player = { side: 'player' };
+
+  return { game: { player, missionIndex, gateRun: { way: 'out', phase } }, player };
+}
+
+describe("a door seen from the side, on the hero's way in", () => {
+  it("is the last road's tower door while the hero runs up to its hole and steps in", () => {
+    for (const phase of ['through', 'enter']) {
+      const { game, player } = goingOut(phase);
+
+      expect(sideDoorway(game, player)).toBe(MISSIONS[LAST].wayOut.doorway);
+    }
+  });
+
+  it('is none for anyone else, at any other step, on the way in, or at a door seen front-on', () => {
+    const { game, player } = goingOut('enter');
+
+    expect(sideDoorway(game, { side: 'enemy' })).toBeNull();
+    expect(sideDoorway(goingOut('smash').game, player)).toBeNull();
+    expect(sideDoorway({ ...game, gateRun: { way: 'in', phase: 'enter' } }, player)).toBeNull();
+    expect(sideDoorway({ ...game, gateRun: null }, player)).toBeNull();
+
+    const frontOn = goingOut(
+      'enter',
+      MISSIONS.findIndex((mission) => mission.wayOut?.doorway.dark),
+    );
+    expect(sideDoorway(frontOn.game, frontOn.player)).toBeNull();
+  });
+
+  it("lifts the hero up its sill's step over the last of the run, and no higher", () => {
+    expect(stepRise(doorway, 50)).toBe(0);
+    expect(stepRise(doorway, 96)).toBeCloseTo(4.75);
+    expect(stepRise(doorway, 100)).toBe(9.5);
+    expect(stepRise(doorway, 140)).toBe(9.5);
+  });
+
+  it('keeps the hero on the near side of the far jamb, and the wall on its far side', () => {
+    const calls = [];
+    const context = {
+      beginPath: () => calls.push(['beginPath']),
+      rect: (...args) => calls.push(['rect', ...args]),
+      clip: () => calls.push(['clip']),
+    };
+
+    clipAtFarJamb(context, doorway, { heroSide: true });
+    clipAtFarJamb(context, doorway, { heroSide: false });
+
+    const [hero, wall] = calls.filter(([name]) => name === 'rect');
+    expect(hero[1] + hero[3]).toBe(doorway.right);
+    expect(wall[1]).toBe(doorway.right);
+  });
+});

@@ -516,3 +516,14 @@ paints those five poses again in round 7's design, without it.
 - from the second Fable review: no raider boat starts over a pier, a raider's spray lies under the
   convoy's decks, spray fades out near a pier instead of being cut off, and fish leap from the open
   water between hulls
+- from the last Fable review: the hero goes into the tower's door whole, up its sill's step and in
+  behind its far jamb, where a front-on door's clip had cut him to a scrap; the Crocodile King
+  rises out of his pool behind the raft instead of crawling out of the tower's stone; his jaws no
+  longer flash gold mid-rush (Krea's salmon mouth lining, which the sheet's colour fold turned gold,
+  is shaded with round 8's mouth reds); the tower stands on its own plinth down to the water, so no
+  seam of raft and planks shows under its step; it runs on past the stage's end, so the smash's
+  shake bares no sky; and a leaping fish keeps its spot when a raiders' boat races in
+- kept as they are: the KO's pop onto his back (frames 1 to 3 are the bounce's, and he must not flip
+  mid-bounce), the entry gate's purple night (it is the Bayon's gate the last road closed with), the
+  awning's straight side (a cloth panel's hem, outlined), and the tower's warm stone (the pool's
+  lanterns and shrine candles are warm too)

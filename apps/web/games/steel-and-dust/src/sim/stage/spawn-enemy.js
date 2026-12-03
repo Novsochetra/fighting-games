@@ -7,6 +7,7 @@ import { shake } from '../fx/camera-fx.js';
 import { showBanner } from '../fx/effects.js';
 import { refreshPose } from '../pose/refresh-pose.js';
 import { isFinalBoss, isMissionBoss } from './mission.js';
+import { startSurfacing, surfaceSpot } from './surfacing.js';
 import { groundAt, waterBetween } from './terrain.js';
 import { heroNear } from '../coop/heroes.js';
 
@@ -53,25 +54,34 @@ function entrySide(game, side) {
   return waterBetween(game.terrain, from, to) ? -side : side;
 }
 
+function announceBoss(game, boss) {
+  showBanner(game, {
+    text: boss.def.name,
+    color: COLORS.red,
+    time: 140,
+    sub: bossTitle(game, boss),
+  });
+  game.io.sfx('boom');
+  shake(game, 3, 20);
+}
+
 export function spawnEnemy(game, kind, side) {
-  const from = entrySide(game, ENEMY_TYPES[kind].entersFrom ?? side);
-  const x = entryX(game, from);
+  const type = ENEMY_TYPES[kind];
+  const from = entrySide(game, side);
+  const x = type.surfaces ? surfaceSpot(game, type) : entryX(game, from);
   const enemy = createFighter('enemy', kind, x, groundAt(game.terrain, x));
-  enemy.facing = from < 0 ? 1 : -1;
-  enemy.entering = true;
-  enemy.state = 'walk';
+  Object.assign(enemy, { facing: from < 0 ? 1 : -1, entering: true, state: 'walk' });
+
+  if (type.surfaces) {
+    startSurfacing(game, enemy);
+  }
+
   refreshPose(enemy);
   game.fighters.push(enemy);
+
   if (enemy.def.boss) {
     growBossHp(game, enemy);
     game.boss = enemy;
-    showBanner(game, {
-      text: enemy.def.name,
-      color: COLORS.red,
-      time: 140,
-      sub: bossTitle(game, enemy),
-    });
-    game.io.sfx('boom');
-    shake(game, 3, 20);
+    announceBoss(game, enemy);
   }
 }

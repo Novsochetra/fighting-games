@@ -52,6 +52,10 @@ function edgeMargin(fighter) {
 
 // a long boss walks in until all of him is inside, or the screen's edge would throw him on
 function endEntranceOnceInside(fighter, { left, right }) {
+  if (fighter.surfacing > 0) {
+    return;
+  }
+
   const inside = fighter.def?.halfWidth ? edgeMargin(fighter) : ENTRY_DEPTH;
   if (fighter.x > left + inside && fighter.x < right - inside) {
     fighter.entering = false;

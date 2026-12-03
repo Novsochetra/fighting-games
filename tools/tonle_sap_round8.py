@@ -31,10 +31,11 @@ KEPT = {
     'r8-croc-whip-a': None,
 }
 DOOR = 'r8b-door-side-s2808'
-# the door's painting cut above its plinth's first step, whose top is the sill's one low step: the
-# hero's feet stay on the road, and a higher sill would hide him in the doorway. Its top runs off
-# the painting, so it is cut tall enough to rise past the screen's top
-DOOR_BASE = 874
+# the door's painting cut through its plinth's top course, as deep below the step the hero runs on
+# as the road's deck runs down to the water: the tower stands on its own stone there, not half on
+# the raft's logs and half on the boardwalk's planks. Its top runs off the painting, so it is cut
+# tall enough to rise past the screen's top
+DOOR_BASE = 920
 DOOR_SCALE = 0.44
 # the painting's left edge is the foot of that step, the right one the painting's own: his tower
 # runs off it, as it runs off the screen

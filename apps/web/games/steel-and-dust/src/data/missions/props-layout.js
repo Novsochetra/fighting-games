@@ -35,12 +35,13 @@ const topOf = ({ kind, y }) => y - PROP_SPRITES[kind].feetY / RENDER_SCALE;
 // a broken wall's doorway on the road: the opening the hero goes through, and whether it is a
 // door's black hole
 export function doorwayOf(wall) {
-  const { opening, dark = false } = PROP_SPRITES[wall.kind].doorway;
+  const { opening, dark = false, side = false } = PROP_SPRITES[wall.kind].doorway;
   const [left, top, right, bottom] = opening.map((pixels) => pixels / RENDER_SCALE);
   const x = leftOf(wall) + left;
   const shown = { x, y: topOf(wall) + top, width: right - left, height: bottom - top };
+  const rise = side ? PROP_SPRITES[wall.kind].feetY / RENDER_SCALE - bottom : 0;
 
-  return { wall, dark, left: x, right: x + shown.width, opening: shown };
+  return { wall, dark, side, rise, left: x, right: x + shown.width, opening: shown };
 }
 
 // a wall and its broken sprite are one picture, whole and smashed, each set on the road by its own

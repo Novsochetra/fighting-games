@@ -1,4 +1,5 @@
 import { drawPropSprite } from '../scene/props/prop-sprites.js';
+import { clipAtFarJamb, sideDoorway, stepRise } from './side-door.js';
 
 // reaches past anything on the road, so a cut along a doorway's sides holds all of the hero below it
 const FAR = 2000;
@@ -25,7 +26,26 @@ function drawFaded(painter, shown, draw) {
   }
 }
 
+// the run up to the hole is in the open, so the hero fades only once in it
+function drawUpSideDoor(painter, { game, fighter, doorway }, draw) {
+  const { context } = painter;
+  const { phase, alpha } = game.gateRun;
+
+  context.save();
+  context.translate(0, -stepRise(doorway, fighter.x));
+  clipAtFarJamb(context, doorway, { heroSide: true });
+  drawFaded(painter, phase === 'enter' ? alpha : 1, draw);
+  context.restore();
+}
+
 export function drawInDoorway(painter, { game, fighter }, draw) {
+  const doorway = sideDoorway(game, fighter);
+
+  if (doorway) {
+    drawUpSideDoor(painter, { game, fighter, doorway }, draw);
+    return;
+  }
+
   const run = game.gateRun;
 
   if (fighter !== game.player || !run?.inDoorway) {
@@ -53,6 +73,16 @@ export function drawInDoorway(painter, { game, fighter }, draw) {
 // a hero in a door's hole is in the door, so the door is drawn again over it, all but its painted
 // black hole, in front of which the hero fades
 export function drawWallOverHero(painter, { game, sheets }) {
+  const sideDoor = sideDoorway(game, game.player);
+
+  if (sideDoor) {
+    painter.context.save();
+    clipAtFarJamb(painter.context, sideDoor, { heroSide: false });
+    drawPropSprite(painter, sheets, sideDoor.wall);
+    painter.context.restore();
+    return;
+  }
+
   const run = game.gateRun;
 
   if (!run?.inDoorway || !run.doorway.dark) {

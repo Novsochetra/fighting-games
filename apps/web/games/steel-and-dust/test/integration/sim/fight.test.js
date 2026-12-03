@@ -205,7 +205,7 @@ describe('a fight, with every system running', () => {
   function felledBoss(game, kind) {
     spawnEnemy(game, kind, 1);
     const boss = game.boss;
-    Object.assign(boss, { entering: false, x: 200, hp: 1 });
+    Object.assign(boss, { entering: false, surfacing: 0, x: 200, hp: 1 });
     game.player.x = boss.x - 20;
     game.player.facing = 1;
     game.ultMeter = ULT_MAX;
