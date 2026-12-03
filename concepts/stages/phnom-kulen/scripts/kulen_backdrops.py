@@ -24,6 +24,8 @@ GULLY_WIDTH = 40
 GULLY_HEIGHT = 52
 GULLY_LEAN = 0.24
 GULLY_LEAN_ROWS = 30
+# the morning mist pools in the gully's mouth and thins into its dark over these many rows
+GULLY_FOG_ROWS = 24
 # the trail's canopy runs off the layer's top: it is laid this many rows lower and drawn as many
 # higher (offsetY), so a screen shake never shows the sky over it
 TRAIL_LIFT = 8
@@ -493,10 +495,11 @@ def pool_front(painting):
     return fold(lit(laid, SHADE), 40)
 
 
-def gully(ground, top):
+def gully(ground, top, mist):
     # the shade the game lays over the trail's own earth across the gully, so the ravine is cut from
-    # the road it breaks and never looks pasted on: its walls lean in as it falls away, darker the
-    # deeper it goes, the earth still faintly seen through; the sunlit wall catches a rim of light
+    # the road it breaks and never looks pasted on: its walls lean in as it falls away, its mouth
+    # hazed in the mist that lies over the road and darker the deeper it goes, the earth still
+    # faintly seen through; the sunlit wall catches a rim of light
     earth = np.asarray(ground.convert('RGBA')).astype(float)[top:].reshape(-1, 4)
     rgb = earth[earth[:, 3] > 200][:, :3]
     light = rgb.mean(axis=1)
@@ -511,9 +514,11 @@ def gully(ground, top):
         left = round(3 + lean + wobble[y])
         right = round(GULLY_WIDTH - 3 - lean + wobble[(y + 7) % GULLY_HEIGHT])
         depth = round((0.5 + 0.42 * min(1, y / 22)) * 20) / 20
+        fog = round(max(0, 1 - y / GULLY_FOG_ROWS) ** 1.5 * 10) / 10
+        haze = np.array(mist) * fog + dark * (1 - fog)
 
-        shade[y, left:right] = [*dark, 255 * depth]
-        shade[y, [left, right - 1]] = [*dark, 255 * 0.95]
+        shade[y, left:right] = [*haze, 255 * depth]
+        shade[y, [left, right - 1]] = [*(haze * 0.7), 255 * 0.95]
         if y > 0:
             shade[y, left - 1] = [*sun, 255 * 0.3]
             shade[y, right] = [*dark, 255 * 0.5]

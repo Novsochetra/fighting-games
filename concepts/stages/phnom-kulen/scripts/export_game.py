@@ -12,6 +12,7 @@ whole and smashed). It is dawn, so nothing is tinted toward night; the hero's gr
 Every layer is checked for a piece sliced by its edge, and the numbers the game's data needs are
 printed at the end.
 """
+import re
 import shutil
 import subprocess
 import sys
@@ -34,6 +35,14 @@ NOTES = []
 
 def painting(name):
     return Image.open(PAINTINGS / f'{name}_00001_.png').convert('RGB')
+
+
+def theme_colour(name):
+    # a colour of the mission's own theme, read from the game so the art and the game never differ
+    theme = (GAME / 'src/art/painted-themes/phnom-kulen.js').read_text()
+    hex_colour = re.search(rf"{name}: '#([0-9a-f]{{6}})'", theme).group(1)
+
+    return tuple(int(hex_colour[i:i + 2], 16) for i in (0, 2, 4))
 
 
 def save(image, path, allow=()):
@@ -68,7 +77,7 @@ def write_ground():
         print(f'{name}.png {image.size} {colour_count(image)} colours')
 
     note(f'ground.png groundTop {top}, deep from {deep_from}')
-    gully = kulen_backdrops.gully(Image.open(BACKDROP / 'ground.png'), top)
+    gully = kulen_backdrops.gully(Image.open(BACKDROP / 'ground.png'), top, theme_colour('mist'))
     save(gully, BACKDROP / 'gully.png', ('left', 'right', 'top', 'bottom'))
 
 
