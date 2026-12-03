@@ -3,8 +3,12 @@ import { groundAt } from '../../src/sim/stage/terrain.js';
 import { createPlayingGame } from './test-game.js';
 
 // one zone that starts at x = 0, so ground points, platform spots and moats are world x
-export function buildTerrain({ length = 1200, ground = [], platforms = [], moats } = {}) {
-  return layoutTerrain([{ ground, platforms, moats }], [{ left: 0, right: length }], length);
+export function buildTerrain({ length = 1200, ground = [], platforms = [], moats, gullies } = {}) {
+  return layoutTerrain(
+    [{ ground, platforms, moats, gullies }],
+    [{ left: 0, right: length }],
+    length,
+  );
 }
 
 // a mission's own zones, each with a bank before it (a sheer face up, a slope down), a hill

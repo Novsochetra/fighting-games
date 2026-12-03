@@ -8,18 +8,23 @@ export const MOAT_LEVEL = VIEW_HEIGHT + 8;
 // ever lands on it
 const MOAT_BED = MOAT_LEVEL + 120;
 
-// a zone's `moats` are [from, to] offsets from its left wall, cut through the road to the water
+// a zone's `moats` are [from, to] offsets from its left wall, cut through the road to the water;
+// its `gullies` are cut the same way, but the hero can walk off their edge (`gully`)
 export function carveMoats(zoneSpecs, zones, heights) {
-  return zoneSpecs.flatMap((spec, index) =>
-    (spec.moats ?? []).map(([from, to]) => {
-      const left = zones[index].left;
-      const span = { from: left + from, to: left + to, level: MOAT_LEVEL };
+  return zoneSpecs.flatMap((spec, index) => {
+    const carve =
+      (gully) =>
+      ([from, to]) => {
+        const left = zones[index].left;
+        const span = { from: left + from, to: left + to, level: MOAT_LEVEL, gully };
 
-      heights.fill(MOAT_BED, span.from, span.to);
+        heights.fill(MOAT_BED, span.from, span.to);
 
-      return span;
-    }),
-  );
+        return span;
+      };
+
+    return [...(spec.moats ?? []).map(carve(false)), ...(spec.gullies ?? []).map(carve(true))];
+  });
 }
 
 // a terrain built by hand, as in a test, has no water at all

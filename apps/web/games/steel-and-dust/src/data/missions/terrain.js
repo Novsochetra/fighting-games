@@ -62,7 +62,11 @@ function layoutPlatforms(zoneSpecs, zones, heights) {
 }
 
 export function layoutTerrain(zoneSpecs, zones, length) {
-  if (!zoneSpecs.some((spec) => spec.ground || spec.platforms || spec.moats || spec.lake)) {
+  if (
+    !zoneSpecs.some(
+      (spec) => spec.ground || spec.platforms || spec.moats || spec.gullies || spec.lake,
+    )
+  ) {
     return FLAT_TERRAIN;
   }
 

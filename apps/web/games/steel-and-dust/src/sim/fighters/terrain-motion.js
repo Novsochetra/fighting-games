@@ -69,9 +69,10 @@ export function followFloor(terrain, fighter) {
 
 // feet on the road or a deck stop at the edge of the water; only a body in the air can come down
 // in it. A deck over the water is floor like the road, and a boat moored against another or the
-// bank is walked onto
+// bank is walked onto. The hero can walk off a gully's edge and fall in: it has no water to warn him
 function wadesIn(terrain, fighter, toX) {
-  if (fighter.airborne || waterAt(terrain, toX) === null) {
+  const water = waterAt(terrain, toX);
+  if (fighter.airborne || water === null || (water.gully && fighter.side === 'player')) {
     return false;
   }
 

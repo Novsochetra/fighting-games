@@ -27,19 +27,22 @@ function splash(game, x, water) {
   game.io.sfx('splash', false, { x: at });
 }
 
-// the bank on the side nearer `x`, and the way from the water onto it
-function bankBeside(game, water, x) {
-  const side = x < (water.from + water.to) / 2 ? -1 : 1;
+// the bank on the side nearer `x`, and the way from the water onto it; out of a gully a body
+// climbs on the side it faces, so a fall costs the hero health but never the road ahead
+function bankBeside(game, water, { x, facing }) {
+  const nearer = x < (water.from + water.to) / 2 ? -1 : 1;
+  const side = water.gully && facing ? facing : nearer;
   const bankX = side < 0 ? water.from - MOAT.bankIn : water.to + MOAT.bankIn;
 
   return { x: bankX, y: groundAt(game.terrain, bankX), side };
 }
 
 // on the lake the hero is hauled back up onto the deck of the nearest boat
-function shoreFor(game, water, x) {
+function shoreFor(game, water, body) {
+  const { x } = body;
   const boat = water.lake ? nearestConvoyBoat(game, x) : null;
   if (!boat) {
-    return bankBeside(game, water, x);
+    return bankBeside(game, water, body);
   }
 
   const middle = boat.x + boat.width / 2;
@@ -50,7 +53,7 @@ function shoreFor(game, water, x) {
 // the hero or a boss hauls out onto the nearer bank, and only the hero pays for the fall; a
 // knocked-out body is laid there and stays down
 function climbOut(game, fighter, water) {
-  const { x, y } = shoreFor(game, water, fighter.x);
+  const { x, y } = shoreFor(game, water, fighter);
 
   Object.assign(fighter, { x, y, vx: 0, vy: 0, airborne: false, airDashUsed: false, pogoCount: 0 });
   if (fighter.state === 'ko') {
@@ -82,7 +85,7 @@ function ringOut(game, raider, water) {
     const spilled = game.loot.length;
 
     knockOut(game, raider, Math.sign(raider.vx) || raider.facing);
-    washAshore(game.loot.slice(spilled), shoreFor(game, water, raider.x));
+    washAshore(game.loot.slice(spilled), shoreFor(game, water, { x: raider.x }));
     game.score += MOAT.ringOutBonus;
     const y = raider.y - height;
     addFloatText(game, { x: raider.x, y, text: 'Ring out!', color: COLORS.gold });

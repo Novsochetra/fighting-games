@@ -35,8 +35,9 @@ export const PHNOM_KULEN = {
         ...mound(470, 600, 12, 40),
         ...mound(620, 700, 8, 24),
       ],
-      // a gully with a rope bridge over it that gives way under the first one on it
-      moats: [[320, 360]],
+      // a gully with a rope bridge over it that gives way under the hero; with the bridge gone he
+      // can still walk off the edge, fall in and climb out on the far side, a little hurt
+      gullies: [[320, 360]],
       fallingPlanks: [340],
       fences: [420],
       breakables: [
