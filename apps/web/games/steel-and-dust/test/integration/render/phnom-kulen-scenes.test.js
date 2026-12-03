@@ -1,6 +1,6 @@
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { VIEW_WIDTH } from '../../../src/config.js';
+import { GROUND_Y, VIEW_WIDTH } from '../../../src/config.js';
 import { PAINTED_BACKDROPS } from '../../../src/data/backdrops/index.js';
 import { MISSIONS } from '../../../src/data/missions/index.js';
 import { createView } from '../../../src/render/create-view.js';
@@ -78,6 +78,39 @@ describe('Phnom Kulen, zone by zone', () => {
 
     expect(drawn(log, 'bamboo.png')).toBe(true);
     expect(drawn(log, 'breakables.png') || drawn(log, 'fence.png')).toBe(false);
+  });
+
+  it("cuts the trail gully from the road's own paving, under its shade, not from the earth below", () => {
+    const [gully] = mission.terrain.water;
+    const log = renderAt((gully.from + gully.to) / 2);
+    const args = (call) =>
+      call
+        .slice(call.indexOf(')') + 2, -1)
+        .split(',')
+        .map(Number);
+    // a draw of the whole image names only where it goes; a draw of a part, the part first
+    const destX = (call) => args(call).at(args(call).length > 4 ? 4 : 0);
+    const inBreach = (file) =>
+      log.filter(
+        (call) =>
+          call.startsWith(`drawImage(img(${file})`) &&
+          destX(call) >= gully.from &&
+          destX(call) < gully.to,
+      );
+    const [shade] = inBreach('gully.png');
+    // the paving runs as deep as the shade, from the screen's road line; the banks' grass tufts over
+    // the edge and the road's own run far down at the breach's bed are drawn from it too
+    const paving = inBreach('ground.png').filter(
+      (call) => args(call)[5] === GROUND_Y && args(call)[3] === args(shade)[3],
+    );
+
+    expect(paving.length).toBeGreaterThan(0);
+    expect(paving.every((call) => args(call)[1] === PAINTED_BACKDROPS.phnomKulen.groundTop)).toBe(
+      true,
+    );
+    expect(log.indexOf(shade)).toBeGreaterThan(log.indexOf(paving.at(-1)));
+    expect(args(shade).slice(0, 3)).toEqual([gully.from, GROUND_Y, gully.to - gully.from]);
+    expect(inBreach('deep.png')).toEqual([]);
   });
 
   it('closes the road with the Kulen gate behind the tiger', () => {

@@ -15,7 +15,7 @@ python3 concepts/stages/phnom-kulen/scripts/export_game.py apps/web/games/steel-
 | `ground.png`          | 208×72  | the trail's grass and earth (`k2-ground-trail`), tiles; `groundTop` 4  |
 | `deep.png`            | 208×216 | the earth under the road (`tools/road_body.py earth`), `deep: { from: 32 }` |
 | `cliff.png`           | 12×64   | the ground's cut face (`tools/painting_layers.py face`)                |
-| `gully.png` | 40×52 | the trail's gully under its grass lips (`k4-gully`), drawn as wide as the breach |
+| `gully.png` | 40×52 | the shade of the trail's gully, laid over the road's own paving across the breach (`ground.png`) |
 | `ground-river.png` | 129×72 | the River of Lingas' wet carved sandstone (`k3-ground-river`), its own ground |
 | `ground-summit.png` | 216×72 | the Summit Ruins' paving over brick (`k2-ground-ruins`), its own ground |
 | `ground-pool.png` | 159×72 | the Tiger's Pool's rock shelf with small pools (`k2-ground-pool`), its own ground |

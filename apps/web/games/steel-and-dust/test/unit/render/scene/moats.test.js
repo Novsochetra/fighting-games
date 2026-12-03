@@ -17,6 +17,7 @@ function loaded(file) {
 }
 
 const deep = { ready: true, image: loaded('deep.png'), from: 32 };
+const ground = { ready: true, image: loaded('ground.png'), top: 4 };
 const cliff = { ready: true, image: loaded('cliff.png'), mirrored: loaded('cliff.png') };
 
 function drawn(gully) {
@@ -93,17 +94,26 @@ describe('a breach in the road', () => {
     ]);
   });
 
-  it('draws the painted ravine across the whole breach once it has loaded, in place of the earth', () => {
+  it("cuts the ravine from the road's own paving, its shade over it across the whole breach", () => {
     const picture = { ready: true, image: loaded('gully.png') };
-    const log = drawn({ colors, deep, cliff, picture });
+    const log = drawn({ colors, ground, deep, cliff, picture });
+    const paving = images(log, 'ground.png');
     const [ravine] = images(log, 'gully.png');
-
-    expect(
-      ravine
+    const numbers = (call) =>
+      call
         .split(',')
         .slice(1)
-        .map((value) => Number.parseFloat(value)),
-    ).toEqual([SPAN.from, GROUND_Y, SPAN.to - SPAN.from, picture.image.height]);
+        .map((value) => Number.parseFloat(value));
+
+    expect(paving.length).toBeGreaterThan(0);
+    expect(paving.every((call) => numbers(call)[1] === ground.top)).toBe(true);
+    expect(log.indexOf(paving.at(-1))).toBeLessThan(log.indexOf(ravine));
+    expect(numbers(ravine)).toEqual([
+      SPAN.from,
+      GROUND_Y,
+      SPAN.to - SPAN.from,
+      picture.image.height,
+    ]);
     expect(picture.image.height).toBeGreaterThanOrEqual(VIEW_HEIGHT - GROUND_Y);
     expect(images(log, 'deep.png')).toEqual([]);
   });

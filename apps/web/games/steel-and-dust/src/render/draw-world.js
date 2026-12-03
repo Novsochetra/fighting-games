@@ -102,6 +102,7 @@ export function drawWorld(painter, { game, view, cameraX }) {
       backdrop?.moat === 'gully'
         ? {
             colors: palette.gully,
+            ground: backdrop.ground,
             deep: backdrop.deep,
             cliff: backdrop.cliff,
             picture: backdrop.gully,

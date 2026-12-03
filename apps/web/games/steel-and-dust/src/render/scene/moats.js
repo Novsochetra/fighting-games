@@ -37,14 +37,14 @@ function drawMoat(painter, { from, to }, { cameraX, tick, glints }) {
   context.restore();
 }
 
-// the road's body under its paving, from its cross-section's row `from` down, laid along the gully
-// in the world's columns so it runs on from the banks' own
-function drawEarth(context, deep, { from, width, height }) {
-  const tile = deep.image.width;
+// a cross-section of the road from its row `row` down, laid along the gully in the world's columns
+// so it runs on from the banks' own
+function drawEarth(context, { image, row }, { from, width, height }) {
+  const tile = image.width;
   for (let x = from; x < from + width;) {
     const sourceX = ((x % tile) + tile) % tile;
     const run = Math.min(tile - sourceX, from + width - x);
-    context.drawImage(deep.image, sourceX, deep.from, run, height, x, GROUND_Y, run, height);
+    context.drawImage(image, sourceX, row, run, height, x, GROUND_Y, run, height);
     x += run;
   }
 }
@@ -67,21 +67,23 @@ function drawWalls(context, cliff, { from, to, height }) {
   );
 }
 
-// a road whose back plate paints no water under its breach (a gully in the jungle) shows its own
-// painting of the ravine there, drawn as wide as the breach; if that fails to load, the road's own
-// earth between its banks' rock faces, darker the deeper it goes, so the far scenery never shows
-// through a hole in the road
-function drawGully(painter, { from, to }, { colors, deep, cliff, picture }) {
+// a road whose back plate paints no water under its breach (a gully in the jungle) cuts it from its
+// own paving, under the shade of a ravine drawn as wide as the breach, so it never looks pasted on;
+// if either fails to load, the road's body between its banks' rock faces, darker the deeper it
+// goes, so the far scenery never shows through a hole in the road
+function drawGully(painter, { from, to }, { colors, ground, deep, cliff, picture }) {
   const gully = { from, to, width: to - from, height: VIEW_HEIGHT - GROUND_Y };
-  if (picture?.ready) {
-    painter.context.drawImage(picture.image, from, GROUND_Y, gully.width, picture.image.height);
+  if (picture?.ready && ground?.ready) {
+    const ravine = { ...gully, height: picture.image.height };
+    drawEarth(painter.context, { image: ground.image, row: ground.top }, ravine);
+    painter.context.drawImage(picture.image, from, GROUND_Y, gully.width, ravine.height);
 
     return;
   }
 
   painter.use(colors.earth).rect(from, GROUND_Y, gully.width, gully.height);
   if (deep?.ready) {
-    drawEarth(painter.context, deep, gully);
+    drawEarth(painter.context, { image: deep.image, row: deep.from }, gully);
   }
 
   if (cliff?.ready) {

@@ -18,9 +18,12 @@ from kulen_cut import (
 
 BASE = 189
 FRONT_BASE = 215
-# the lower slit of k4-gully's ravine, and the breach it is drawn across, in world pixels
-GULLY_BOX = (565, 455, 805, 768)
+# the trail's gully, in world pixels: the breach it is drawn across, how deep it is drawn, how far
+# each wall leans in a row and how deep the walls go on leaning
 GULLY_WIDTH = 40
+GULLY_HEIGHT = 52
+GULLY_LEAN = 0.24
+GULLY_LEAN_ROWS = 30
 # the trail's canopy runs off the layer's top: it is laid this many rows lower and drawn as many
 # higher (offsetY), so a screen shake never shows the sky over it
 TRAIL_LIFT = 8
@@ -490,15 +493,34 @@ def pool_front(painting):
     return fold(lit(laid, SHADE), 40)
 
 
-def gully(painting):
-    # the trail's gully seen from the side: the painted ravine's lower slit, its rock walls with
-    # roots and vines falling to a dark cleft and a trickle of water; the game draws it across the
-    # breach, so it is cut as wide as the breach
-    ravine = painting('k4-gully').crop(GULLY_BOX).convert('RGBA')
-    width = GULLY_WIDTH
-    height = round(ravine.height * width / ravine.width)
+def gully(ground, top):
+    # the shade the game lays over the trail's own earth across the gully, so the ravine is cut from
+    # the road it breaks and never looks pasted on: its walls lean in as it falls away, darker the
+    # deeper it goes, the earth still faintly seen through; the sunlit wall catches a rim of light
+    earth = np.asarray(ground.convert('RGBA')).astype(float)[top:].reshape(-1, 4)
+    rgb = earth[earth[:, 3] > 200][:, :3]
+    light = rgb.mean(axis=1)
+    dark = rgb[light <= np.percentile(light, 5)].mean(axis=0) * 0.6
 
-    return fold(ravine.resize((width, height), Image.Resampling.LANCZOS), 32)
+    sun = np.array([255, 214, 150])
+    rng = np.random.default_rng(14)
+    wobble = np.concatenate([[0], np.cumsum(rng.integers(-1, 2, GULLY_HEIGHT - 1))]).clip(-1, 1)
+    shade = np.zeros((GULLY_HEIGHT, GULLY_WIDTH, 4))
+    for y in range(GULLY_HEIGHT):
+        lean = min(y, GULLY_LEAN_ROWS) * GULLY_LEAN + (2 if y < 2 else 0)
+        left = round(3 + lean + wobble[y])
+        right = round(GULLY_WIDTH - 3 - lean + wobble[(y + 7) % GULLY_HEIGHT])
+        depth = round((0.5 + 0.42 * min(1, y / 22)) * 20) / 20
+
+        shade[y, left:right] = [*dark, 255 * depth]
+        shade[y, [left, right - 1]] = [*dark, 255 * 0.95]
+        if y > 0:
+            shade[y, left - 1] = [*sun, 255 * 0.3]
+            shade[y, right] = [*dark, 255 * 0.5]
+        if y > 1:
+            shade[y, right + 1] = [*dark, 255 * 0.25]
+
+    return Image.fromarray(shade.astype(np.uint8), 'RGBA')
 
 
 def layers(painting):

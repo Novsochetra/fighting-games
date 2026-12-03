@@ -68,6 +68,8 @@ def write_ground():
         print(f'{name}.png {image.size} {colour_count(image)} colours')
 
     note(f'ground.png groundTop {top}, deep from {deep_from}')
+    gully = kulen_backdrops.gully(Image.open(BACKDROP / 'ground.png'), top)
+    save(gully, BACKDROP / 'gully.png', ('left', 'right', 'top', 'bottom'))
 
 
 def write_layers():
@@ -78,7 +80,6 @@ def write_layers():
         save(image, BACKDROP / f'{name}.png', allow)
         note(f'{name}.png {image.size}' + (f' offsetY {offset}' if offset is not None else ''))
 
-    save(kulen_backdrops.gully(painting), BACKDROP / 'gully.png', ('left', 'right', 'top', 'bottom'))
     shutil.copy(GAME / 'assets/backdrops/tonle-sap/glow-halo.png', BACKDROP / 'glow-halo.png')
 
 
