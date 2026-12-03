@@ -479,5 +479,11 @@ The wake's clip starts past the market pier's end, a stub of the gateway's floor
 dark ridge lumps are gone, the root arch clears the raft's rim, and the gyrocopter's rotor tip
 clears its frame.
 
-Left, needing new art: the Crocodile King's bite and tail poses lack his hind anklet and pale back
-scutes, and his rush, whip, hurt and daze are one pose moved.
+Round 7 (`prompts-round7.md`) painted the Crocodile King's moves themselves, each pose leading a
+short prompt: his bite with the hind anklet and the pale rim on his back scutes, four strides of
+the jaws rush, the tail whip's four beats (up, high, over his back, down), two flinches and three
+dazes. `tools/tonle_sap_round7.py` cuts the fourteen kept into `game-size/r7/` at round 6's scale,
+and his sheet takes them in place of the standing pose moved.
+
+Left, needing new art: only his on-back pose (`r6-croc-ko-back-s2633`) lacks the hind band, which
+shows little as he lies on his scutes.

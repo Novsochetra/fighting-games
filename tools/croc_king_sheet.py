@@ -1,17 +1,18 @@
-"""Build the Crocodile King's grid sheet from the round 6 poses.
+"""Build the Crocodile King's grid sheet from the round 6 and round 7 poses.
 
     python3 tools/croc_king_sheet.py
 
-reads the keyed poses in concepts/stages/tonle-sap/game-size/r6/ and writes
+reads the keyed poses in concepts/stages/tonle-sap/game-size/r6/ and r7/ and writes
 apps/web/games/steel-and-dust/assets/sprites/enemies/croc-king.png, one row per strip in the
 order src/data/enemies/enemy-sprites.js lists them; tools/pack_enemy_sheets.py then packs it.
 
-Krea painted seven poses of one crocodile: standing, two crawl steps, the tail raised, the jaws
-wide and snapped shut, and on his back. The snapped-shut one came out a smaller crocodile, so the
-snap is his standing pose, its jaws shut, thrown forward. Every frame is one of them, as painted or moved a little:
-lifted a pixel for a step, stretched a row for a breath, pushed back for a recoil, or squashed flat
-as he turns over in a roll. The poses painted from short prompts came out a brighter green: they
-take the standing pose's colours.
+Round 6 gave his standing pose, two crawl steps and him on his back; round 7 painted the moves
+themselves: his bite with his bands and the pale rim on his scutes, four strides of the jaws rush,
+the tail whip's four beats, two flinches and three dazes. Every frame is one of them, as painted or
+moved a little: lifted a pixel for a step, stretched a row for a breath, pushed back for a recoil, or
+squashed flat as he turns over in a roll; the snap is his standing pose, its jaws shut, thrown
+forward. The poses painted from short prompts came out a brighter green: they take the standing
+pose's colours.
 """
 import sys
 from pathlib import Path
@@ -22,7 +23,7 @@ from tonle_sap_scene_fixes import in_palette, palette_of  # noqa: E402
 from tonle_sap_sprites import outlined, save, trimmed  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
-POSES = ROOT / 'concepts/stages/tonle-sap/game-size/r6'
+POSES = ROOT / 'concepts/stages/tonle-sap/game-size'
 OUT = ROOT / 'apps/web/games/steel-and-dust/assets/sprites/enemies/croc-king.png'
 # his feet on row FEET_Y of the cell, his body centred on FEET_X; the sheet is drawn half as fine
 # again as the fighters' (`density` 1.5 in enemy-sprites.js), so the poses keep the eye, teeth and
@@ -30,15 +31,26 @@ OUT = ROOT / 'apps/web/games/steel-and-dust/assets/sprites/enemies/croc-king.png
 CELL = (384, 168)
 FEET_X, FEET_Y = 192, 162
 DENSITY = 1.5
+CELL_MARGIN = 2
 POSE_FILES = {
-    'stand': 'r6-croc-stand',
-    'stepA': 'r6-croc-crawl-a',
-    'stepB': 'r6-croc-crawl-b',
-    'tail': 'r6-croc-tail-1',
-    'jawsOpen': 'r6-croc-bite-open-m-s2641',
-    'onBack': 'r6-croc-ko-back-s2633',
+    'stand': 'r6/r6-croc-stand',
+    'stepA': 'r6/r6-croc-crawl-a',
+    'stepB': 'r6/r6-croc-crawl-b',
+    'onBack': 'r6/r6-croc-ko-back-s2633',
+    'jawsOpen': 'r7/r7-croc-bite-open',
+    **{f'rush{beat}': f'r7/r7-croc-rush-{beat.lower()}' for beat in 'ABCD'},
+    'whipA': 'r7/r7-croc-whip-a',
+    'whipB': 'r7/r7-croc-whip-b',
+    'whipC': 'r7/r7-croc-whip-c-sting',
+    'whipD': 'r7/r7-croc-whip-d',
+    'hurtA': 'r7/r7-croc-hurt-a',
+    'hurtB': 'r7/r7-croc-hurt-b',
+    **{f'dazed{beat}': f'r7/r7-croc-dazed-{beat.lower()}' for beat in 'ABC'},
 }
-BRIGHTER = {'jawsOpen', 'onBack'}
+BRIGHTER = {name for name in POSE_FILES if name != 'stand' and not name.startswith('step')}
+# a raised tail or a thrown-back head changes his outline but not where he stands: these are set by
+# the gold band on his near front wrist, as the standing pose's is, not by their outline's middle
+BY_FRONT_BAND = {name for name in POSE_FILES if name[:4] in ('whip', 'hurt', 'daze')}
 # the anklets' gold, which Krea dropped here and there on the tail's tip as well
 STRAY_GOLD_SHARE = 0.25
 
@@ -49,7 +61,26 @@ def load_poses():
     for name in BRIGHTER:
         poses[name] = in_palette(poses[name], palette)
 
-    return {name: outlined(without_stray_gold(trimmed(pose))) for name, pose in poses.items()}
+    poses = {name: outlined(without_stray_gold(trimmed(pose))) for name, pose in poses.items()}
+
+    return anchored_by_front_band(poses)
+
+
+def anchored_by_front_band(poses):
+    stand = poses['stand']
+    stand_band = front_band(stand)
+    for name, pose in poses.items():
+        band = front_band(pose) if name in BY_FRONT_BAND else None
+        pose.info['anchor'] = pose.width // 2 if band is None else band - stand_band + stand.width // 2
+
+    return poses
+
+
+def front_band(pose):
+    # the gold of the near front wrist: the band furthest toward his snout
+    xs = [x for x in range(pose.width // 2, pose.width) for y in range(pose.height) if is_gold(pose.getpixel((x, y)))]
+
+    return round(sum(xs) / len(xs)) if xs else None
 
 
 def is_gold(pixel):
@@ -78,14 +109,21 @@ def frame(pose, back=0, up=0, rows=0, flat=1.0):
     height = max(1, round(pose.height * flat) + rows)
     body = pose if height == pose.height else pose.resize((pose.width, height), Image.Resampling.NEAREST)
     cell = Image.new('RGBA', CELL)
-    cell.alpha_composite(body, (FEET_X - body.width // 2 - back, FEET_Y + 1 - body.height - up))
+    # set by its band, a short pose (his head thrown up) would run his tail off the cell: it keeps a
+    # margin inside instead
+    left = min(max(CELL_MARGIN, FEET_X - pose.info['anchor'] - back), CELL[0] - CELL_MARGIN - body.width)
+    cell.alpha_composite(body, (left, FEET_Y + 1 - body.height - up))
 
     return cell
 
 
 def strips(poses):
     stand, step_a, step_b = poses['stand'], poses['stepA'], poses['stepB']
-    jaws_open, on_back, tail = poses['jawsOpen'], poses['onBack'], poses['tail']
+    jaws_open, on_back = poses['jawsOpen'], poses['onBack']
+    rush = [frame(poses[f'rush{beat}']) for beat in 'ABCD']
+    whip_a, whip_b, whip_c, whip_d = (frame(poses[f'whip{beat}']) for beat in 'ABCD')
+    hurt_a, hurt_b = frame(poses['hurtA']), frame(poses['hurtB'])
+    dazed_a, dazed_b, dazed_c = (frame(poses[f'dazed{beat}']) for beat in 'ABC')
     crawl = [frame(step_a), frame(step_a, up=1), frame(stand), frame(stand, up=1),
              frame(step_b), frame(step_b, up=1), frame(stand), frame(stand, up=1)]
     # the snap: his standing pose has its jaws shut, thrown forward past where he stands
@@ -96,7 +134,7 @@ def strips(poses):
         crawl,
         [frame(stand), frame(stand), frame(jaws_open, back=2), frame(jaws_open, back=3), frame(jaws_open),
          *snap, frame(stand), frame(stand)],
-        [frame(stand, back=3, flat=0.92), frame(stand, back=2), frame(stand, back=1), frame(stand)],
+        [hurt_a, hurt_a, hurt_b, frame(stand)],
         # thrown and falling he stays whole, turning over onto his back as he rises; frame 2 is the
         # one a knocked-out bounce rises on, so it is his back too, or he would flip upright mid-bounce
         [frame(stand), frame(stand, back=3), frame(on_back, up=2), frame(on_back, up=2), frame(on_back),
@@ -104,13 +142,12 @@ def strips(poses):
         [frame(stand), frame(step_a), frame(step_a, back=3), frame(jaws_open, back=3), frame(jaws_open, back=2),
          frame(stand, back=-6), frame(stand, back=-3), frame(stand), frame(stand)],
         crawl,
+        # he gapes, then strides with his jaws wide (4-7, the loop), and snaps
         [frame(stand), frame(stand, back=2), frame(jaws_open, back=3), frame(jaws_open, back=3),
-         frame(jaws_open), frame(jaws_open, up=1), frame(jaws_open), frame(jaws_open, up=1),
-         frame(stand, back=-2), frame(stand)],
-        [frame(stand), frame(stand, flat=0.94), frame(tail), frame(tail, up=1), frame(tail),
-         frame(tail), frame(stand), frame(stand)],
-        [frame(stand, flat=0.95), frame(stand), frame(stand, flat=0.95), frame(stand),
-         frame(stand, flat=0.95), frame(stand)],
+         *rush, frame(stand, back=-2), frame(stand)],
+        # the tail swings up, high, over his back (4, the strike) and down
+        [frame(stand), whip_a, whip_b, whip_b, whip_c, whip_c, whip_d, frame(stand)],
+        [dazed_a, dazed_c, dazed_b, dazed_b, dazed_c, dazed_a],
         # the wind-up turns him only part way; flat edge-on he shows only in the roll's quick loop
         [frame(stand), frame(step_a), frame(stand, flat=0.85), frame(stand, flat=0.8),
          frame(on_back, flat=0.8), frame(on_back), frame(on_back), frame(on_back, flat=0.5), frame(stand),
