@@ -29,10 +29,10 @@ function drawFaded(painter, shown, draw) {
 // the run up to the hole is in the open, so the hero fades only once in it
 function drawUpSideDoor(painter, { game, fighter, doorway }, draw) {
   const { context } = painter;
-  const { phase, alpha } = game.gateRun;
+  const { phase, alpha, runUpFrom } = game.gateRun;
 
   context.save();
-  context.translate(0, -stepRise(doorway, fighter.x));
+  context.translate(0, -stepRise(doorway, { x: fighter.x, runUpFrom }));
   clipAtFarJamb(context, doorway, { heroSide: true });
   drawFaded(painter, phase === 'enter' ? alpha : 1, draw);
   context.restore();

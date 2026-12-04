@@ -12,11 +12,24 @@ const FISH_FRAMES = 4;
 // drawn behind the boats, a fish leaping where a hull lies would spring out of its deck
 const FISH_HALF_WIDTH = LAKE_SPRITES.fish.frameWidth / 2;
 
-function openStretchesBetweenHulls({ cameraX, span, boats }) {
-  let stretches = [
-    [Math.max(span.from, cameraX + 30), Math.min(span.to, cameraX + VIEW_WIDTH - 30)],
-  ];
-  for (const boat of boats ?? []) {
+// the open water a fish leaps from is measured from the convoy's hulls, not from the screen's edges,
+// so it keeps its spot as the camera pans: between them, and this far out past the first and last
+const CONVOY_REACH = 60;
+
+function waterAround({ cameraX, span, boats }) {
+  if (!boats.length) {
+    return [Math.max(span.from, cameraX + 30), Math.min(span.to, cameraX + VIEW_WIDTH - 30)];
+  }
+
+  const from = Math.min(...boats.map((boat) => boat.x)) - CONVOY_REACH;
+  const to = Math.max(...boats.map((boat) => boat.x + boat.width)) + CONVOY_REACH;
+
+  return [Math.max(span.from, from), Math.min(span.to, to)];
+}
+
+function openStretchesBetweenHulls(water, boats) {
+  let stretches = [water];
+  for (const boat of boats) {
     const [hullFrom, hullTo] = [boat.x - FISH_HALF_WIDTH, boat.x + boat.width + FISH_HALF_WIDTH];
     stretches = stretches.flatMap(([from, to]) =>
       [
@@ -29,17 +42,16 @@ function openStretchesBetweenHulls({ cameraX, span, boats }) {
   return stretches;
 }
 
-function pointAlongOpenWater(stretches, share) {
-  let remaining = share * stretches.reduce((sum, [from, to]) => sum + to - from, 0);
-  for (const [from, to] of stretches) {
-    if (remaining < to - from) {
-      return from + remaining;
-    }
-
-    remaining -= to - from;
+// a leap keeps to one stretch, so a hull's swell elsewhere in the convoy never shifts it
+function pointInOneStretch(stretches, share) {
+  if (!stretches.length) {
+    return null;
   }
 
-  return null;
+  const spot = share * stretches.length;
+  const [from, to] = stretches[Math.floor(spot)];
+
+  return from + (spot % 1) * (to - from);
 }
 
 const lakeOnScreen = (water, cameraX) =>
@@ -67,8 +79,9 @@ function drawLeap(context, sheets, { tick, cameraX, span, boats }) {
     return;
   }
 
-  const x = pointAlongOpenWater(
-    openStretchesBetweenHulls({ cameraX, span, boats }),
+  const water = waterAround({ cameraX, span, boats });
+  const x = pointInOneStretch(
+    openStretchesBetweenHulls(water, boats),
     trait(period + LEAP_SALT, 0),
   );
   if (x !== null) {
@@ -84,8 +97,8 @@ export function drawLakeLife(painter, { game, sheets, cameraX }) {
   }
 
   const tick = game.tickCount;
-  // the convoy sails with the camera, so the open water between its hulls stays put for a leap; a
-  // raiders' boat racing in would move it, and the fish with it, mid-air. It passes over the fish
+  // a raiders' boat racing in would move the open water, and the fish with it, mid-air: it passes
+  // over the fish
   drawLeap(painter.context, sheets, { tick, cameraX, span, boats: game.boats.filter(isConvoy) });
   drawFlock(painter.context, sheets, { tick, cameraX });
 }

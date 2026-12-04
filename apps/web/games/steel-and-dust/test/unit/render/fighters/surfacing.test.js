@@ -35,7 +35,7 @@ describe('a boss coming up out of the water', () => {
     expect(surfacingDrop({ surfacing: 0 })).toBe(0);
   });
 
-  it('is drawn lower by how far he has still to rise, cut off at the deck', () => {
+  it('is drawn lower by how far he has still to rise, cut off at the water line', () => {
     const { painter, calls, draw } = recordingPainter();
     const boss = { x: 100, y: 184, surfacing: SURFACE_TICKS };
 
@@ -43,7 +43,7 @@ describe('a boss coming up out of the water', () => {
 
     const [, left, top, width, height] = calls.find(([name]) => name === 'rect');
     expect(left < boss.x && boss.x < left + width).toBe(true);
-    expect(top + height).toBe(boss.y + 2);
+    expect(top + height).toBe(boss.y + 11);
     expect(calls).toContainEqual(['translate', 0, surfacingDrop(boss)]);
     expect(calls.map(([name]) => name)).toEqual([
       'save',

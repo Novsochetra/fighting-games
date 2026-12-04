@@ -47,14 +47,14 @@ describe('life on the open lake', () => {
   });
 
   it("leaps a fish from open water only, never out of a boat's deck", () => {
-    const leaps = (boats) =>
-      Array.from({ length: 20 }, (_, period) => LAKE_LIFE.leapEvery * period).reduce(
-        (sum, tick) => sum + draws(record(tick, lake, 500, boats), 'fish.png'),
-        0,
-      );
+    const hull = { x: 480, width: 440 };
+    const periods = Array.from({ length: 20 }, (_, period) => LAKE_LIFE.leapEvery * period);
+    const fishAt = (boats) => periods.flatMap((tick) => fishLeaps(record(tick, lake, 500, boats)));
 
-    expect(leaps([])).toBeGreaterThan(0);
-    expect(leaps([{ x: 480, width: 440 }])).toBe(0);
+    expect(fishAt([]).length).toBeGreaterThan(0);
+    for (const x of fishAt([hull])) {
+      expect(x < hull.x - 12 || x > hull.x + hull.width + 12, `${x}`).toBe(true);
+    }
   });
 
   it('leaps from the open water left between the hulls, as often as from an empty lake', () => {
@@ -80,6 +80,21 @@ describe('life on the open lake', () => {
     const raidersAt = (age) => ({ x: 900 - age * 12, width: 120, raiders: [] });
     const spots = ages.flatMap((age) =>
       fishLeaps(record(start + age, lake, 500, [raidersAt(age)])),
+    );
+
+    expect(spots).toHaveLength(ages.length);
+    expect(new Set(spots).size).toBe(1);
+  });
+
+  it('keeps a leaping fish where it sprang beside the convoy while the camera pans', () => {
+    const start = LAKE_LIFE.leapEvery * 7;
+    const convoy = [
+      { x: 560, width: 168 },
+      { x: 760, width: 112 },
+    ];
+    const ages = Array.from({ length: LAKE_LIFE.leapTicks * 4 }, (_, age) => age);
+    const spots = ages.flatMap((age) =>
+      fishLeaps(record(start + age, lake, 500 + age * 2, convoy)),
     );
 
     expect(spots).toHaveLength(ages.length);

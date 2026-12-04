@@ -28,6 +28,10 @@ LEAVES = (64, 240, 89, 364)
 HINGE_STUBS = (5, 3, 6, 2, 4, 6, 1, 3, 5, 2)
 # plank ends thrown onto the sill's step, two rows thick: where each lands and how long it is
 SPLINTERS = ((50, 367, 5), (59, 371, 4), (93, 366, 6), (101, 371, 4), (71, 374, 3), (82, 376, 5))
+# the plinth tools/tonle_sap_round8.py runs down to the water starts this far down; its left end is
+# a straight cut through the stone, which takes the painting's own outline
+PLINTH_TOP = 382
+OUTLINE = (8, 6, 22, 255)
 
 
 def whole(concepts):
@@ -39,6 +43,16 @@ def whole(concepts):
     cell.alpha_composite(edge, (WIDTH, 0))
 
     return cell
+
+
+def with_plinth_outlined(door):
+    out = door.copy()
+    for y in range(PLINTH_TOP, door.height):
+        drawn = [x for x in range(door.width) if door.getpixel((x, y))[3]]
+        if drawn:
+            out.putpixel((drawn[0], y), OUTLINE)
+
+    return out
 
 
 def colours_in(image, box):
@@ -72,7 +86,8 @@ def burst(door):
 
 
 def build(concepts):
-    door = save(whole(concepts), PROPS / 'pool-door.png', 40, 6, 0.5, without_specks)
+    door = save(whole(concepts), PROPS / 'pool-door.png', 40, 6, 0.5,
+                lambda out: with_plinth_outlined(without_specks(out)))
     broken = burst(door)
     broken.save(PROPS / 'pool-door-broken.png')
     print('pool-door-broken.png', broken.size)

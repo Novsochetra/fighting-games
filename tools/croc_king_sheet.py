@@ -64,18 +64,23 @@ GOLD_GAP = 4
 GOLD_SATURATION = 130
 # Krea lit the inside of some open mouths a pale salmon, which the sheet's fold to its 48 colours
 # turned gold, so his jaws flashed gold as he rushed: in the head, the front quarter of a pose, it is
-# shaded with the dark reds round 8's rush lines its mouth with, the lighter salmon the lighter red
+# shaded with the dark reds round 8's rush lines its mouth with, the lighter salmon the lighter red.
+# They are put in after the fold, each as the folded colour nearest it: lined before it, the mouths
+# pulled the fold's 48 colours, and with them the rest of him, off the ones he was drawn in
 MOUTH_REDS = ((95, 26, 11, 255), (122, 28, 0, 255), (137, 44, 25, 255), (149, 70, 36, 255))
 HEAD_SHARE = 0.75
+MOUTH_RIM = 2
 SALMON = {'red': 170, 'warmth': 50, 'blue': 50}
 
 
-def load_poses():
+def load_poses(lined):
     poses = {name: Image.open(POSES / f'{file}.png').convert('RGBA') for name, file in POSE_FILES.items()}
     palette = palette_of(Image.open(POSES / f'{PALETTE}.png').convert('RGBA'))
     poses = {name: in_palette(pose, palette) for name, pose in poses.items()}
 
-    poses = {name: outlined(without_stray_gold(mouth_lined(trimmed(pose)))) for name, pose in poses.items()}
+    poses = {name: trimmed(pose) for name, pose in poses.items()}
+    poses = {name: mouth_lined(pose) if lined else pose for name, pose in poses.items()}
+    poses = {name: outlined(without_stray_gold(pose)) for name, pose in poses.items()}
 
     return anchored_by_front_band(poses)
 
@@ -216,15 +221,45 @@ def despeckled(sheet, passes=2):
     return out
 
 
-def build():
-    rows = strips(load_poses())
+def sheet_of(poses):
+    rows = strips(poses)
     width, height = CELL
     sheet = Image.new('RGBA', (width * max(len(row) for row in rows), height * len(rows)))
     for y, row in enumerate(rows):
         for x, cell in enumerate(row):
             sheet.alpha_composite(cell, (x * width, y * height))
 
-    save(sheet, OUT, 48, 6, 0.45, lambda out: despeckled(out, passes=1))
+    return sheet
+
+
+def with_mouths(folded, plain, lined):
+    out = folded.copy()
+    palette = [colour for _, colour in folded.getcolors(1 << 16) if colour[3]]
+    mouth = {(x, y): lined.getpixel((x, y)) for x in range(plain.width) for y in range(plain.height)
+             if lined.getpixel((x, y)) != plain.getpixel((x, y)) and lined.getpixel((x, y))[3]}
+    for spot, red in mouth.items():
+        out.putpixel(spot, min(palette, key=lambda colour: sum((a - b) ** 2 for a, b in zip(colour, red))))
+
+    for spot, near in mouth_rim(mouth, folded):
+        out.putpixel(spot, out.getpixel(near))
+
+    return out
+
+
+def mouth_rim(mouth, folded):
+    # the salmon's paler rim, too grey to pass for salmon, folds to gold as well
+    for x, y in mouth:
+        around = ((x + dx, y + dy) for dx in range(-MOUTH_RIM, MOUTH_RIM + 1) for dy in range(-MOUTH_RIM, MOUTH_RIM + 1))
+        for spot in around:
+            if spot not in mouth and 0 <= spot[0] < folded.width and 0 <= spot[1] < folded.height \
+                    and is_gold(folded.getpixel(spot)):
+                yield spot, (x, y)
+
+
+def build():
+    plain, lined = sheet_of(load_poses(lined=False)), sheet_of(load_poses(lined=True))
+
+    save(plain, OUT, 48, 6, 0.45, lambda out: with_mouths(despeckled(out, passes=1), plain, lined))
 
 
 if __name__ == '__main__':

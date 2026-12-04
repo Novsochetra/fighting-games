@@ -523,7 +523,13 @@ paints those five poses again in round 7's design, without it.
   is shaded with round 8's mouth reds); the tower stands on its own plinth down to the water, so no
   seam of raft and planks shows under its step; it runs on past the stage's end, so the smash's
   shake bares no sky; and a leaping fish keeps its spot when a raiders' boat races in
+- from Fable's check of those: the Crocodile King comes up out of the water in front of the deck,
+  where he had risen half out of the tower's stone; a spear's lunge no longer pops the hero up the
+  sill's step at once; his mouths are lined after the sheet's colour fold, in its own colours, so
+  the rest of him keeps the colours he had; a leaping fish keeps its spot as the camera pans; and
+  the plinth's left end is outlined
 - kept as they are: the KO's pop onto his back (frames 1 to 3 are the bounce's, and he must not flip
   mid-bounce), the entry gate's purple night (it is the Bayon's gate the last road closed with), the
   awning's straight side (a cloth panel's hem, outlined), and the tower's warm stone (the pool's
-  lanterns and shrine candles are warm too)
+  lanterns and shrine candles are warm too), and his tail lying over the porch's step when he backs
+  up to the tower (he stands on the step, in front of the tower's face)

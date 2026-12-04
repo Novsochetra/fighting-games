@@ -25,7 +25,8 @@ function runToWall(game, player, run) {
   run.phase = 'smash';
 }
 
-// the wall breaks as the blow lands, and the hero runs on once it is over
+// the wall breaks as the blow lands, and the hero runs on once it is over, from wherever the blow
+// carried it: a spear's lunge ends a stride further on than a fist's
 function smash(game, player, run) {
   if (player.hitboxActive && !game.wallSmashed) {
     smashWall(game);
@@ -39,7 +40,7 @@ function smash(game, player, run) {
     smashWall(game);
   }
 
-  Object.assign(run, { phase: 'through', free: true });
+  Object.assign(run, { phase: 'through', free: true, runUpFrom: player.x });
 }
 
 // the stride that would carry the hero to the doorway ends where its way through starts: a few

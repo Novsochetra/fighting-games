@@ -36,10 +36,20 @@ describe("a door seen from the side, on the hero's way in", () => {
   });
 
   it("lifts the hero up its sill's step over the last of the run, and no higher", () => {
-    expect(stepRise(doorway, 50)).toBe(0);
-    expect(stepRise(doorway, 96)).toBeCloseTo(4.75);
-    expect(stepRise(doorway, 100)).toBe(9.5);
-    expect(stepRise(doorway, 140)).toBe(9.5);
+    const runUpFrom = 50;
+
+    expect(stepRise(doorway, { x: 50, runUpFrom })).toBe(0);
+    expect(stepRise(doorway, { x: 96, runUpFrom })).toBeCloseTo(4.75);
+    expect(stepRise(doorway, { x: 100, runUpFrom })).toBe(9.5);
+    expect(stepRise(doorway, { x: 140, runUpFrom })).toBe(9.5);
+  });
+
+  it('climbs the step from where a lunge left the hero, already within a stride of it', () => {
+    const runUpFrom = 96;
+
+    expect(stepRise(doorway, { x: 96, runUpFrom })).toBe(0);
+    expect(stepRise(doorway, { x: 98, runUpFrom })).toBeCloseTo(4.75);
+    expect(stepRise(doorway, { x: 100, runUpFrom })).toBe(9.5);
   });
 
   it('keeps the hero on the near side of the far jamb, and the wall on its far side', () => {
