@@ -532,7 +532,9 @@ paints those five poses again in round 7's design, without it.
   lunge from the door's right too; a fish's leap is placed once, as it starts, beside the convoy's
   lead or rear hull and rides with it, where one measured along the open water could jump mid-leap
   as a gap between hulls opened or closed; and the egrets fly on over the piers and the pool
-  instead of blinking out where the lake leaves the screen
+  instead of blinking out where the lake leaves the screen; a leap stays clear of the piers' posts,
+  which overhang the lake's ends, and of the raiders' engine boats, and leaps clear of the lead
+  boat's bow wave
 - kept as they are: the KO's pop onto his back (frames 1 to 3 are the bounce's, and he must not flip
   mid-bounce), the entry gate's purple night (it is the Bayon's gate the last road closed with), the
   awning's straight side (a cloth panel's hem, outlined), and the tower's warm stone (the pool's

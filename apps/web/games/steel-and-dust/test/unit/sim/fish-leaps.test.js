@@ -77,6 +77,23 @@ describe('a fish leaping by the convoy', () => {
     expect(periodsOf(moored, 20).some((leap) => leap.open)).toBe(false);
   });
 
+  it("leaps nowhere near the pier's posts, even as the lead hull sails on toward it", () => {
+    const justShort = lakeGame({ water: [{ from: 0, to: 1005, lake: true }] });
+
+    expect(periodsOf(justShort, 30).some((leap) => leap.lead)).toBe(false);
+  });
+
+  it("closes an end where a raiders' boat lies alongside it or could race over the fish", () => {
+    const docked = lakeGame();
+    docked.boats.push({ x: 880, width: 88, raiders: [] });
+    const racing = lakeGame();
+    racing.boats.push({ x: 1040, width: 88, raiders: [] });
+
+    for (const game of [docked, racing]) {
+      expect(periodsOf(game, 30).every((leap) => leap.open && !leap.lead)).toBe(true);
+    }
+  });
+
   it('has no leap on a road without a convoy', () => {
     const game = lakeGame({ boats: [] });
     updateFishLeap(game);

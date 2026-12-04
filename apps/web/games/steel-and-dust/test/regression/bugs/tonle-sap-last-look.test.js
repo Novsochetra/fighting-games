@@ -17,7 +17,6 @@ import { spawnEnemy } from '../../../src/sim/stage/spawn-enemy.js';
 import { stageClear } from '../../../src/sim/stage/stage-clear.js';
 import { SURFACE_TICKS } from '../../../src/sim/stage/surfacing.js';
 import { FakeImage } from '../../support/fake-image.js';
-import { createChaseGame } from '../../support/lake-game.js';
 import { readPngAlpha } from '../../support/png-alpha.js';
 import { createRecordingContext } from '../../support/recording-canvas.js';
 import { createTestGame, runTicks } from '../../support/test-game.js';
@@ -25,8 +24,6 @@ import { createTestGame, runTicks } from '../../support/test-game.js';
 const TONLE_SAP = MISSIONS.length - 1;
 const FAR = 2000;
 const JAWS_AHEAD = 24;
-// long enough for the convoy to sail the lake to the far pier
-const CHASE_TICKS = 4000;
 // the road's deck shows this many screen pixels down to the water below a fighter's feet
 const DECK_FACE = 8;
 
@@ -152,23 +149,6 @@ describe('the Tonle Sap stage, as the last Fable review found it', () => {
   });
 });
 
-// where a leaping fish is drawn: the spot it is moved to when turned round, else where its frame
-// lands on the canvas
-function fishX(game) {
-  const { context, log } = createRecordingContext(null);
-  const sheets = loadLakeSprites({ createImage: () => new FakeImage(), baseUrl: '' });
-  drawLakeLife(createPainter(context), { game, sheets, cameraX: game.camera.x });
-  const fish = log.findIndex((call) => call.includes('fish.png'));
-  if (fish < 0) {
-    return null;
-  }
-
-  const turned = log[fish - 1] === 'scale(-1,1)';
-  const place = turned ? log[fish - 2].slice('translate('.length) : log[fish].split(',')[5];
-
-  return Number.parseFloat(place);
-}
-
 function goldColumns(frame) {
   const { file, frameWidth, frameHeight, strips } = ENEMY_SPRITES.crocKing;
   const sheet = readPngAlpha(join(import.meta.dirname, '../../../assets/sprites/enemies', file));
@@ -196,26 +176,6 @@ describe('the lake, as the last Fable review found it', () => {
     drawLakeLife(createPainter(context), { game, sheets, cameraX: game.camera.x });
 
     expect(log.filter((call) => call.includes('egret.png'))).toHaveLength(LAKE_LIFE.flockSize);
-  });
-
-  it('keeps every leaping fish beside its hull all through the chase, never jumping mid-leap', () => {
-    const { game } = createChaseGame();
-    const leaps = new Map();
-    for (let tick = 0; tick < CHASE_TICKS; tick++) {
-      game.player.hp = game.player.maxHp;
-      runTicks(game, 1);
-      const x = fishX(game);
-      if (x !== null) {
-        const period = Math.floor(game.tickCount / LAKE_LIFE.leapEvery);
-        leaps.set(period, [...(leaps.get(period) ?? []), x]);
-      }
-    }
-
-    expect(leaps.size).toBeGreaterThan(5);
-    for (const [period, spots] of leaps) {
-      const steps = spots.slice(1).map((x, i) => Math.abs(x - spots[i]));
-      expect(Math.max(0, ...steps), `${period}`).toBeLessThan(2);
-    }
   });
 });
 

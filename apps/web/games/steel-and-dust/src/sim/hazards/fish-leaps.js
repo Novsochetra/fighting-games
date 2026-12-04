@@ -1,3 +1,4 @@
+import { BOAT } from '../../data/boats.js';
 import { LAKE_LIFE } from '../../data/lake-life.js';
 import { LAKE_SPRITES } from '../../data/lake-sprites.js';
 import { hashInt } from '../../lib/math.js';
@@ -5,19 +6,35 @@ import { isConvoy } from './boat-motion.js';
 
 const LEAP_SALT = 5300;
 const FISH_HALF_WIDTH = LAKE_SPRITES.fish.frameWidth / 2;
+const LEAP_TICKS = LAKE_LIFE.leapTicks * 4;
 // a fish leaps beside the convoy's lead or rear hull, its middle this far out from the hull's end:
 // the gaps between the hulls, at most 44 px, leave a fish no room clear of both, and one whose gap
-// closed mid-leap would spring out of a deck
-const NEAREST = FISH_HALF_WIDTH + 3;
-const FURTHEST = 60;
+// closed mid-leap would spring out of a deck. Ahead of the lead hull it leaps clear of the bow wave
+const REACH = { lead: [56, 84], rear: [FISH_HALF_WIDTH + 3, 60] };
+// a spot is judged only as the leap starts, while the convoy sails on and a raiders' engine boat
+// races in this far before the fish is back in the water
+const CONVOY_DRIFT = Math.ceil((BOAT.speed + BOAT.surge) * LEAP_TICKS);
+const RAIDER_DRIFT = BOAT.raceSpeed * LEAP_TICKS;
+// the piers' art reaches this far out over the lake's ends, where a fish would leap through posts
+const PIER_OVERHANG = 20;
 
 const leapTrait = (period, slot) => hashInt(hashInt(period + LEAP_SALT) + slot) / 4294967296;
 
-function overLake(game, x) {
+function overOpenLake(game, x) {
+  const [from, to] = [x - FISH_HALF_WIDTH - PIER_OVERHANG, x + FISH_HALF_WIDTH + PIER_OVERHANG];
+
   return (game.terrain.water ?? []).some(
-    (span) => span.lake && span.from <= x - FISH_HALF_WIDTH && x + FISH_HALF_WIDTH <= span.to,
+    (span) => span.lake && span.from <= from && to + CONVOY_DRIFT <= span.to,
   );
 }
+
+const raidersNear = (game, x) =>
+  game.boats.some(
+    (boat) =>
+      !isConvoy(boat) &&
+      boat.x - RAIDER_DRIFT < x + FISH_HALF_WIDTH &&
+      x - FISH_HALF_WIDTH < boat.x + boat.width + RAIDER_DRIFT,
+  );
 
 export function fishLeapX(game, { lead, reach }) {
   const convoy = game.boats.filter(isConvoy);
@@ -26,20 +43,33 @@ export function fishLeapX(game, { lead, reach }) {
   return lead ? hull.x + hull.width + reach : hull.x - reach;
 }
 
-// a period with no open lake by either end, as the convoy lies moored at a pier, has no leap
+function spotBy(lead, along) {
+  const [nearest, furthest] = lead ? REACH.lead : REACH.rear;
+
+  return { lead, reach: nearest + along * (furthest - nearest) };
+}
+
+// a leap is open where the fish stays over open lake and clear of every raiders' boat until it is
+// back in the water; a period with neither end open, as the convoy lies moored at a pier or a raid
+// comes alongside both ends, has no leap
 function leapAt(game, period) {
   if (!game.boats.some(isConvoy)) {
     return { period, open: false };
   }
 
   const share = leapTrait(period, 0);
-  const reach = NEAREST + ((share * 2) % 1) * (FURTHEST - NEAREST);
   const ends = share < 0.5 ? [false, true] : [true, false];
-  const lead = ends.find((end) => overLake(game, fishLeapX(game, { lead: end, reach })));
+  const spot = ends
+    .map((lead) => spotBy(lead, (share * 2) % 1))
+    .find((one) => {
+      const x = fishLeapX(game, one);
+
+      return overOpenLake(game, x) && !raidersNear(game, x);
+    });
 
   const facing = leapTrait(period, 1) < 0.5 ? -1 : 1;
 
-  return { period, open: lead !== undefined, lead, reach, facing };
+  return spot ? { period, open: true, ...spot, facing } : { period, open: false };
 }
 
 // each leap is placed as it starts and pinned to its hull, so the fish rides with that hull to the
