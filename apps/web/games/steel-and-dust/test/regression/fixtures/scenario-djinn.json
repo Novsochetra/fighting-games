@@ -19651,7 +19651,7 @@
    "boss": null,
    "player": {
     "kind": "player",
-    "x": 90,
+    "x": 20,
     "y": 184,
     "vx": 0,
     "vy": 0,
@@ -19725,7 +19725,7 @@
    "boss": null,
    "player": {
     "kind": "player",
-    "x": 90,
+    "x": 20,
     "y": 184,
     "vx": 0,
     "vy": 0,
@@ -19748,7 +19748,7 @@
    },
    "enemies": [],
    "world": {
-    "particles": "35f8d838777d2adc",
+    "particles": "0303f6884e0ca79d",
     "effects": "da39a3ee5e6b4b0d",
     "floaters": "da39a3ee5e6b4b0d",
     "shockwaves": "da39a3ee5e6b4b0d",
@@ -19799,7 +19799,7 @@
    "boss": null,
    "player": {
     "kind": "player",
-    "x": 97.49999999999993,
+    "x": 27.500000000000018,
     "y": 184,
     "vx": 0.3,
     "vy": 0,
@@ -19822,7 +19822,7 @@
    },
    "enemies": [],
    "world": {
-    "particles": "1f9e47d0055c1e6a",
+    "particles": "3a0ff0abf2338f05",
     "effects": "da39a3ee5e6b4b0d",
     "floaters": "da39a3ee5e6b4b0d",
     "shockwaves": "da39a3ee5e6b4b0d",
@@ -19873,7 +19873,7 @@
    "boss": null,
    "player": {
     "kind": "player",
-    "x": 149.2477326961574,
+    "x": 79.24773269615753,
     "y": 184,
     "vx": 2.4621648183251423,
     "vy": 0,
@@ -19896,7 +19896,7 @@
    },
    "enemies": [],
    "world": {
-    "particles": "5b6bc4a908185fca",
+    "particles": "560106692c909eec",
     "effects": "da39a3ee5e6b4b0d",
     "floaters": "da39a3ee5e6b4b0d",
     "shockwaves": "da39a3ee5e6b4b0d",
@@ -19918,7 +19918,7 @@
     0,
     0
    ],
-   "camX": 3.7111832352464265,
+   "camX": 0,
    "meter": 0,
    "tokens": 2,
    "timers": [
@@ -19947,7 +19947,7 @@
    "boss": null,
    "player": {
     "kind": "player",
-    "x": 171.58144539975768,
+    "x": 101.58144539975783,
     "y": 184,
     "vx": 0,
     "vy": 0,
@@ -19992,7 +19992,7 @@
     0,
     0
    ],
-   "camX": 6.349295758516726,
+   "camX": 0,
    "meter": 0,
    "tokens": 2,
    "timers": [
@@ -20021,7 +20021,7 @@
    "boss": null,
    "player": {
     "kind": "player",
-    "x": 171.58144539975768,
+    "x": 101.58144539975783,
     "y": 184,
     "vx": 0,
     "vy": 0,
@@ -20044,12 +20044,12 @@
    },
    "enemies": [],
    "world": {
-    "particles": "07c75694a7c70add",
+    "particles": "42cd4666f293d6c3",
     "effects": "da39a3ee5e6b4b0d",
     "floaters": "da39a3ee5e6b4b0d",
     "shockwaves": "da39a3ee5e6b4b0d",
     "projectiles": "da39a3ee5e6b4b0d",
-    "summons": "49773d88ed4e5080",
+    "summons": "6c016c2e7d09281b",
     "pickups": "da39a3ee5e6b4b0d",
     "crates": "b533ee19254a5515"
    }
@@ -20066,7 +20066,7 @@
     0,
     0
    ],
-   "camX": 10.301445399757682,
+   "camX": 0,
    "meter": 0,
    "tokens": 2,
    "timers": [
@@ -20095,7 +20095,7 @@
    "boss": null,
    "player": {
     "kind": "player",
-    "x": 171.58144539975768,
+    "x": 101.58144539975783,
     "y": 184,
     "vx": 0,
     "vy": 0,
@@ -20118,12 +20118,12 @@
    },
    "enemies": [],
    "world": {
-    "particles": "d0bd33753b53d8b0",
+    "particles": "86f3b73d814ee5d2",
     "effects": "da39a3ee5e6b4b0d",
     "floaters": "da39a3ee5e6b4b0d",
     "shockwaves": "da39a3ee5e6b4b0d",
     "projectiles": "da39a3ee5e6b4b0d",
-    "summons": "e7bdfab1d94f2ce9",
+    "summons": "02c005f4570c2015",
     "pickups": "da39a3ee5e6b4b0d",
     "crates": "b533ee19254a5515"
    }
@@ -20140,7 +20140,7 @@
     0,
     0
    ],
-   "camX": 10.301445399757682,
+   "camX": 0,
    "meter": 0,
    "tokens": 2,
    "timers": [
@@ -20169,7 +20169,7 @@
    "boss": null,
    "player": {
     "kind": "player",
-    "x": 171.58144539975768,
+    "x": 101.58144539975783,
     "y": 184,
     "vx": 0,
     "vy": 0,
@@ -20197,7 +20197,7 @@
     "floaters": "da39a3ee5e6b4b0d",
     "shockwaves": "da39a3ee5e6b4b0d",
     "projectiles": "da39a3ee5e6b4b0d",
-    "summons": "2368c584b31a8f46",
+    "summons": "0e7a48499f34a12a",
     "pickups": "da39a3ee5e6b4b0d",
     "crates": "b533ee19254a5515"
    }
@@ -20214,7 +20214,7 @@
     0,
     0
    ],
-   "camX": 10.301445399757682,
+   "camX": 0,
    "meter": 0,
    "tokens": 2,
    "timers": [
@@ -20243,7 +20243,7 @@
    "boss": null,
    "player": {
     "kind": "player",
-    "x": 171.58144539975768,
+    "x": 101.58144539975783,
     "y": 184,
     "vx": 0,
     "vy": 0,
@@ -20266,7 +20266,7 @@
    },
    "enemies": [],
    "world": {
-    "particles": "e328094804698065",
+    "particles": "a9c5d0a5179abe9e",
     "effects": "da39a3ee5e6b4b0d",
     "floaters": "da39a3ee5e6b4b0d",
     "shockwaves": "da39a3ee5e6b4b0d",
@@ -20282,210 +20282,210 @@
    "tick": 0,
    "frame": {
     "calls": 1471,
-    "digest": "7c501a2c6977fe38"
+    "digest": "4ab64d4aa2d24f69"
    }
   },
   {
    "tick": 120,
    "frame": {
     "calls": 1679,
-    "digest": "ab0bcf685f9a75bf"
+    "digest": "7c86315a54a2d376"
    }
   },
   {
    "tick": 240,
    "frame": {
     "calls": 1612,
-    "digest": "3bb416f9c4b67750"
+    "digest": "1769d09abb6ac2b9"
    }
   },
   {
    "tick": 360,
    "frame": {
     "calls": 2075,
-    "digest": "527b86dca28c074a"
+    "digest": "f8cb3958f50589dc"
    }
   },
   {
    "tick": 480,
    "frame": {
     "calls": 1917,
-    "digest": "528b536e19e11cbe"
+    "digest": "2312655616e7a566"
    }
   },
   {
    "tick": 600,
    "frame": {
     "calls": 2063,
-    "digest": "1653ce940b6908b4"
+    "digest": "d4fd244a71ddcef5"
    }
   },
   {
    "tick": 720,
    "frame": {
     "calls": 2633,
-    "digest": "7668fa3a0720c059"
+    "digest": "28e0524cc57ca2f7"
    }
   },
   {
    "tick": 840,
    "frame": {
     "calls": 2055,
-    "digest": "aeb8aa1e21d3362b"
+    "digest": "648622d6d130afd5"
    }
   },
   {
    "tick": 960,
    "frame": {
     "calls": 2360,
-    "digest": "bacca5738d3519f9"
+    "digest": "924c802e27a711b7"
    }
   },
   {
    "tick": 1080,
    "frame": {
     "calls": 1625,
-    "digest": "b6092d362be75378"
+    "digest": "f3616c5bd1f85731"
    }
   },
   {
    "tick": 1200,
    "frame": {
     "calls": 2030,
-    "digest": "9edd9c76ece74285"
+    "digest": "2b4be9212464db17"
    }
   },
   {
    "tick": 1320,
    "frame": {
     "calls": 1820,
-    "digest": "2f00dff2d915b77e"
+    "digest": "34f26ff56421d9c0"
    }
   },
   {
    "tick": 1440,
    "frame": {
     "calls": 1795,
-    "digest": "090db78f1e718a19"
+    "digest": "194e87430c0d4398"
    }
   },
   {
    "tick": 1560,
    "frame": {
     "calls": 1736,
-    "digest": "f64e546f7f647791"
+    "digest": "7dc88c9db6f06c4f"
    }
   },
   {
    "tick": 1680,
    "frame": {
     "calls": 2252,
-    "digest": "af62df83dbae9832"
+    "digest": "7f7c203cea5890f0"
    }
   },
   {
    "tick": 1800,
    "frame": {
     "calls": 1725,
-    "digest": "347add5ba7706feb"
+    "digest": "45d4923d68954106"
    }
   },
   {
    "tick": 1920,
    "frame": {
     "calls": 1803,
-    "digest": "9399c771f5449eec"
+    "digest": "e40ffa1c92d02aa9"
    }
   },
   {
    "tick": 2040,
    "frame": {
     "calls": 1589,
-    "digest": "2d3f524012256acb"
+    "digest": "f15321ffa38f76da"
    }
   },
   {
    "tick": 2160,
    "frame": {
     "calls": 1889,
-    "digest": "ac3abafb7d3b28c8"
+    "digest": "36be11c87992f793"
    }
   },
   {
    "tick": 2280,
    "frame": {
     "calls": 1689,
-    "digest": "f9cb482e9d00cfbf"
+    "digest": "d5eb9872d6f2a1ed"
    }
   },
   {
    "tick": 2400,
    "frame": {
     "calls": 2056,
-    "digest": "070b01b821bd929a"
+    "digest": "84d5ddbb6aa59b7e"
    }
   },
   {
    "tick": 2520,
    "frame": {
     "calls": 1726,
-    "digest": "85501da9a3b41f97"
+    "digest": "153c140153f75f06"
    }
   },
   {
    "tick": 2640,
    "frame": {
     "calls": 1743,
-    "digest": "464f1f3a0e07727d"
+    "digest": "adeb68ca7f5448ec"
    }
   },
   {
    "tick": 2760,
    "frame": {
     "calls": 1789,
-    "digest": "c7171eeff8a75eab"
+    "digest": "8f15f864d5526ab0"
    }
   },
   {
    "tick": 2880,
    "frame": {
     "calls": 1576,
-    "digest": "235db17ca486c6c2"
+    "digest": "586d587118003572"
    }
   },
   {
    "tick": 3000,
    "frame": {
     "calls": 1718,
-    "digest": "07cc3dd4117a5a33"
+    "digest": "2a296fe7ab598419"
    }
   },
   {
    "tick": 3120,
    "frame": {
     "calls": 1465,
-    "digest": "dc37dfff5bbc2fb6"
+    "digest": "9ade2aab57e425aa"
    }
   },
   {
    "tick": 3240,
    "frame": {
     "calls": 1675,
-    "digest": "9fa155cbd184f78d"
+    "digest": "643d638941e5e496"
    }
   },
   {
    "tick": 3360,
    "frame": {
     "calls": 2675,
-    "digest": "fa7e2ca2784a1ae6"
+    "digest": "db0a290f6c909b90"
    }
   },
   {
    "tick": 3480,
    "frame": {
     "calls": 1495,
-    "digest": "9edca1a96c814f31"
+    "digest": "ca38f8a97ad89554"
    }
   },
   {
@@ -20548,14 +20548,14 @@
    "tick": 4560,
    "frame": {
     "calls": 1010,
-    "digest": "e9139f77c40132a5"
+    "digest": "693c7841a04a9e45"
    }
   },
   {
    "tick": 4680,
    "frame": {
-    "calls": 1433,
-    "digest": "dd1738f30b4aea97"
+    "calls": 1417,
+    "digest": "0f5f416a4d1f1864"
    }
   }
  ]

@@ -72,12 +72,12 @@ describe("the Warden's Fortress road", () => {
     expect(keep.y).toBe(GROUND_Y - 16);
   });
 
-  it('shows the whole keep on the last screen, its feet on the hall floor', () => {
+  it("shows the keep on the last screen, cut by the road's end, its feet on the hall floor", () => {
     const lastCamera = fortress.length - VIEW_WIDTH;
-    const [[x, y, width, height]] = drawsOf(renderAt(lastCamera), 'warden-fortress.png');
-    const { feetY } = PROP_SPRITES.wardenFortressDoor;
+    const [[x, y, , height]] = drawsOf(renderAt(lastCamera), 'warden-fortress.png');
+    const { feetY, screenEdge } = PROP_SPRITES.wardenFortressDoor;
     expect(x).toBeGreaterThanOrEqual(lastCamera);
-    expect(x + width).toBeLessThanOrEqual(fortress.length + 4);
+    expect(Math.abs(x + screenEdge / 2 - fortress.length)).toBeLessThanOrEqual(0.5);
     expect(y + height).toBeGreaterThan(GROUND_Y - 16);
     expect(Math.abs(y + feetY / 2 - (GROUND_Y - 16))).toBeLessThanOrEqual(0.5);
   });

@@ -10,9 +10,9 @@ function entry(spec, { terrain }) {
 }
 
 function endWall(spec, { length, terrain }) {
-  // the closing wall's paint ends where the road does, so no road shows past it on the last screen
-  const { paintedRight, feetX } = PROP_SPRITES[spec.endWall];
-  const x = length - (paintedRight - feetX) / RENDER_SCALE;
+  // the road ends where the screen's edge cuts the closing wall, so its doorway stands at the edge
+  const { screenEdge, feetX } = PROP_SPRITES[spec.endWall];
+  const x = length - (screenEdge - feetX) / RENDER_SCALE;
 
   return { kind: spec.endWall, x, y: groundAt(terrain, x) };
 }

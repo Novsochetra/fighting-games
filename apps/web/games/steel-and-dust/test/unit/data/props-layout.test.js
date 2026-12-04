@@ -40,22 +40,24 @@ describe("a road's way out and way in", () => {
 
   for (const mission of MISSIONS.slice(0, -1)) {
     it(`turns ${mission.name}'s door round for the next road, its steps coming down on the right`, () => {
-      const { wayIn } = MISSIONS[mission.index + 1];
+      const { wayIn, entry } = MISSIONS[mission.index + 1];
       const { foot, head, rise } = wayIn.steps;
+      const { feetY, doorway } = PROP_SPRITES[entry];
       expect(head).toBeLessThan(foot);
       expect(wayIn.right).toBeLessThanOrEqual(head);
-      expect(rise).toBe(mission.wayOut.doorway.steps.rise);
+      expect(wayIn.left).toBeGreaterThan(0);
+      expect(rise).toBe((feetY - doorway.opening[3]) / RENDER_SCALE);
     });
   }
 
   for (const mission of MISSIONS) {
     const wall = mission.props.at(-1);
 
-    it(`stands ${mission.name}'s closing wall whole on its last screen, its paint to the edge`, () => {
-      const { width, paintedRight, feetX } = PROP_SPRITES[wall.kind];
+    it(`stands ${mission.name}'s closing wall on its last screen, cut by the road's end`, () => {
+      const { screenEdge, feetX } = PROP_SPRITES[wall.kind];
       expect(leftEdge(wall)).toBeGreaterThan(mission.length - VIEW_WIDTH);
-      expect(wall.x + (paintedRight - feetX) / RENDER_SCALE).toBe(mission.length);
-      expect(wall.x + (width - feetX) / RENDER_SCALE).toBeLessThanOrEqual(mission.length + 6);
+      expect(wall.x + (screenEdge - feetX) / RENDER_SCALE).toBe(mission.length);
+      expect(mission.wayOut.doorway.right).toBeLessThan(mission.length);
     });
   }
 
@@ -64,10 +66,7 @@ describe("a road's way out and way in", () => {
       const png = readPngAlpha(join(PROPS, sprite.file));
       const painted = (x) => Array.from({ length: png.height }, (_, y) => png.alpha(x, y) > 40);
       expect(png.width).toBe(sprite.width);
-      expect(painted(sprite.paintedRight - 1).some(Boolean)).toBe(true);
-      expect(sprite.paintedRight === png.width || !painted(sprite.paintedRight).some(Boolean)).toBe(
-        true,
-      );
+      expect(painted(sprite.screenEdge - 1).some(Boolean)).toBe(true);
 
       const [left, top, right, bottom] = sprite.doorway.opening;
       expect(0 < left && left < right && right < sprite.width).toBe(true);

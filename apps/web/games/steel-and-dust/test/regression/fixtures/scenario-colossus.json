@@ -12285,7 +12285,7 @@
    "boss": null,
    "player": {
     "kind": "player",
-    "x": 69,
+    "x": 20,
     "y": 184,
     "vx": 0,
     "vy": 0,
@@ -12308,7 +12308,7 @@
    },
    "enemies": [],
    "world": {
-    "particles": "a38f25390b6b146b",
+    "particles": "e12bb5ced8810e1b",
     "effects": "da39a3ee5e6b4b0d",
     "floaters": "da39a3ee5e6b4b0d",
     "shockwaves": "da39a3ee5e6b4b0d",
@@ -12359,7 +12359,7 @@
    "boss": null,
    "player": {
     "kind": "player",
-    "x": 72.59999999999997,
+    "x": 23.60000000000001,
     "y": 184,
     "vx": 0.3,
     "vy": 0,
@@ -12382,7 +12382,7 @@
    },
    "enemies": [],
    "world": {
-    "particles": "be485b97d7590f89",
+    "particles": "484cb447438e2c1c",
     "effects": "da39a3ee5e6b4b0d",
     "floaters": "da39a3ee5e6b4b0d",
     "shockwaves": "da39a3ee5e6b4b0d",
@@ -12433,7 +12433,7 @@
    "boss": null,
    "player": {
     "kind": "player",
-    "x": 97.30661390563084,
+    "x": 48.30661390563096,
     "y": 184,
     "vx": 2.187068134300421,
     "vy": 0,
@@ -12456,7 +12456,7 @@
    },
    "enemies": [],
    "world": {
-    "particles": "c60151962b33aa25",
+    "particles": "1d46e79978c50a47",
     "effects": "da39a3ee5e6b4b0d",
     "floaters": "da39a3ee5e6b4b0d",
     "shockwaves": "da39a3ee5e6b4b0d",
@@ -12478,7 +12478,7 @@
     0,
     0
    ],
-   "camX": 1.9144606218945932,
+   "camX": 0,
    "meter": 34.8,
    "tokens": 2,
    "timers": [
@@ -12489,7 +12489,7 @@
     0,
     0,
     0,
-    2039,
+    2051,
     0,
     0,
     0,
@@ -12507,9 +12507,9 @@
    "boss": null,
    "player": {
     "kind": "player",
-    "x": 168.9514159559835,
+    "x": 118.43726311746921,
     "y": 184,
-    "vx": 2.190293449800191,
+    "vx": 2.4536788402495655,
     "vy": 0,
     "state": "run",
     "stateTime": 0,
@@ -12530,7 +12530,7 @@
    },
    "enemies": [],
    "world": {
-    "particles": "667ae65f00d1d675",
+    "particles": "18bad37ac54e06dc",
     "effects": "da39a3ee5e6b4b0d",
     "floaters": "da39a3ee5e6b4b0d",
     "shockwaves": "da39a3ee5e6b4b0d",
@@ -12552,7 +12552,7 @@
     0,
     0
    ],
-   "camX": 62.97601798857046,
+   "camX": 17.159683605446254,
    "meter": 34.8,
    "tokens": 2,
    "timers": [
@@ -12563,7 +12563,7 @@
     0,
     0,
     0,
-    2069,
+    2081,
     0,
     0,
     0,
@@ -12581,9 +12581,9 @@
    "boss": null,
    "player": {
     "kind": "player",
-    "x": 242.2098041834851,
+    "x": 193.17677951747729,
     "y": 184,
-    "vx": 2.4976367037704943,
+    "vx": 2.4996465343657928,
     "vy": 0,
     "state": "run",
     "stateTime": 0,
@@ -12604,7 +12604,7 @@
    },
    "enemies": [],
    "world": {
-    "particles": "85637f3b6d8bd4d5",
+    "particles": "c4fa345e154e1b0b",
     "effects": "da39a3ee5e6b4b0d",
     "floaters": "da39a3ee5e6b4b0d",
     "shockwaves": "da39a3ee5e6b4b0d",
@@ -12626,7 +12626,7 @@
     0,
     0
    ],
-   "camX": 137.59220295906476,
+   "camX": 88.63926507276209,
    "meter": 34.8,
    "tokens": 2,
    "timers": [
@@ -12637,7 +12637,7 @@
     0,
     0,
     0,
-    2099,
+    2111,
     0,
     0,
     0,
@@ -12655,9 +12655,9 @@
    "boss": null,
    "player": {
     "kind": "player",
-    "x": 317.1965143627417,
+    "x": 268.17479182974733,
     "y": 184,
-    "vx": 2.499981966254621,
+    "vx": 2.4999973027887203,
     "vy": 0,
     "state": "run",
     "stateTime": 0,
@@ -12678,7 +12678,7 @@
    },
    "enemies": [],
    "world": {
-    "particles": "fd3f302431cbc99b",
+    "particles": "0f93af4a2d11ee87",
     "effects": "da39a3ee5e6b4b0d",
     "floaters": "da39a3ee5e6b4b0d",
     "shockwaves": "da39a3ee5e6b4b0d",
@@ -12700,7 +12700,7 @@
     0,
     0
    ],
-   "camX": 212.5832807852535,
+   "camX": 163.56312499263902,
    "meter": 34.8,
    "tokens": 2,
    "timers": [
@@ -12711,7 +12711,7 @@
     0,
     0,
     0,
-    2129,
+    2141,
     0,
     0,
     0,
@@ -12729,9 +12729,9 @@
    "boss": null,
    "player": {
     "kind": "player",
-    "x": 392.1964129513146,
-    "y": 176,
-    "vx": 2.499999862388824,
+    "x": 343.1747766621801,
+    "y": 184,
+    "vx": 2.4999999794182295,
     "vy": 0,
     "state": "run",
     "stateTime": 0,
@@ -12752,7 +12752,7 @@
    },
    "enemies": [],
    "world": {
-    "particles": "acc6760b4f672aac",
+    "particles": "ce0f6a71703acdf8",
     "effects": "da39a3ee5e6b4b0d",
     "floaters": "da39a3ee5e6b4b0d",
     "shockwaves": "da39a3ee5e6b4b0d",
@@ -12777,7 +12777,7 @@
     0,
     0
    ],
-   "camX": 296.69853506511794,
+   "camX": 253.0203401625903,
    "meter": 34.8,
    "tokens": 2,
    "timers": [
@@ -12788,7 +12788,7 @@
     0,
     0,
     0,
-    2159,
+    2171,
     0,
     0,
     0,
@@ -12806,14 +12806,14 @@
    "boss": null,
    "player": {
     "kind": "player",
-    "x": 463.79641217851855,
-    "y": 160,
-    "vx": -0.9,
+    "x": 418.1747765464399,
+    "y": 168,
+    "vx": 2.4999999998429456,
     "vy": 0,
     "state": "run",
     "stateTime": 0,
     "hp": 100,
-    "facing": -1,
+    "facing": 1,
     "weapon": "sword",
     "durability": null,
     "airborne": false,
@@ -12827,32 +12827,9 @@
     "cooldown": 56,
     "spacing": 67.42014126153663
    },
-   "enemies": [
-    {
-     "kind": "hound",
-     "x": 284.6,
-     "y": 184,
-     "vx": 1.3,
-     "vy": 0,
-     "state": "walk",
-     "stateTime": 0,
-     "hp": 26,
-     "facing": 1,
-     "weapon": "none",
-     "airborne": false,
-     "move": null,
-     "moveTime": 0,
-     "juggle": 0,
-     "invincible": 0,
-     "hitstop": 0,
-     "token": false,
-     "entering": true,
-     "cooldown": 33,
-     "spacing": 66.99550201417878
-    }
-   ],
+   "enemies": [],
    "world": {
-    "particles": "a68319c411b69366",
+    "particles": "b9ea39119721819c",
     "effects": "da39a3ee5e6b4b0d",
     "floaters": "da39a3ee5e6b4b0d",
     "shockwaves": "da39a3ee5e6b4b0d",
@@ -12877,7 +12854,7 @@
     0,
     0
    ],
-   "camX": 300,
+   "camX": 299.0634715494489,
    "meter": 34.8,
    "tokens": 2,
    "timers": [
@@ -12888,7 +12865,7 @@
     0,
     0,
     0,
-    2189,
+    2201,
     0,
     0,
     0,
@@ -12906,9 +12883,9 @@
    "boss": null,
    "player": {
     "kind": "player",
-    "x": 397.79389329152576,
-    "y": 176,
-    "vx": -2.487790784648337,
+    "x": 442.3241978028119,
+    "y": 168,
+    "vx": -2.2322508100966174,
     "vy": 0,
     "state": "run",
     "stateTime": 0,
@@ -12930,7 +12907,7 @@
    "enemies": [
     {
      "kind": "hound",
-     "x": 323.60000000000036,
+     "x": 298.90000000000015,
      "y": 184,
      "vx": 1.3,
      "vy": 0,
@@ -12946,35 +12923,13 @@
      "invincible": 0,
      "hitstop": 0,
      "token": false,
-     "entering": false,
-     "cooldown": 23,
-     "spacing": 66.99550201417878
-    },
-    {
-     "kind": "grunt",
-     "x": 699,
-     "y": 184,
-     "vx": -0.75,
-     "vy": 0,
-     "state": "walk",
-     "stateTime": 0,
-     "hp": 36,
-     "facing": -1,
-     "weapon": "none",
-     "airborne": false,
-     "move": null,
-     "moveTime": 0,
-     "juggle": 0,
-     "invincible": 0,
-     "hitstop": 0,
-     "token": false,
      "entering": true,
-     "cooldown": 43,
-     "spacing": 55.25293335830793
+     "cooldown": 60,
+     "spacing": 60.82456477591768
     }
    ],
    "world": {
-    "particles": "0511da4a6fdb045d",
+    "particles": "14787889d7755e67",
     "effects": "da39a3ee5e6b4b0d",
     "floaters": "da39a3ee5e6b4b0d",
     "shockwaves": "da39a3ee5e6b4b0d",
@@ -13010,7 +12965,7 @@
     0,
     0,
     0,
-    2219,
+    2231,
     0,
     0,
     0,
@@ -13023,24 +12978,24 @@
     0
    ],
    "continues": 0,
-   "banner": null,
+   "banner": "Zone 3-1",
    "hint": null,
    "boss": null,
    "player": {
     "kind": "player",
-    "x": 324.2625893450108,
-    "y": 184,
-    "vx": -1.2799223272450382,
+    "x": 368.82986547729865,
+    "y": 176,
+    "vx": -2.497956870300148,
     "vy": 0,
-    "state": "attack",
+    "state": "run",
     "stateTime": 0,
     "hp": 100,
     "facing": -1,
     "weapon": "sword",
     "durability": null,
     "airborne": false,
-    "move": "Slash",
-    "moveTime": 2,
+    "move": null,
+    "moveTime": 0,
     "juggle": 0,
     "invincible": 0,
     "hitstop": 0,
@@ -13052,9 +13007,9 @@
    "enemies": [
     {
      "kind": "hound",
-     "x": 306,
+     "x": 321.81177940480023,
      "y": 184,
-     "vx": 0,
+     "vx": -0.9099999999999999,
      "vy": 0,
      "state": "walk",
      "stateTime": 0,
@@ -13069,12 +13024,12 @@
      "hitstop": 0,
      "token": false,
      "entering": false,
-     "cooldown": 0,
-     "spacing": 66.99550201417878
+     "cooldown": 39,
+     "spacing": 60.82456477591768
     },
     {
      "kind": "grunt",
-     "x": 676.5,
+     "x": 690.75,
      "y": 184,
      "vx": -0.75,
      "vy": 0,
@@ -13091,34 +13046,12 @@
      "hitstop": 0,
      "token": false,
      "entering": true,
-     "cooldown": 43,
-     "spacing": 55.25293335830793
-    },
-    {
-     "kind": "hound",
-     "x": 289.80000000000007,
-     "y": 184,
-     "vx": 1.3,
-     "vy": 0,
-     "state": "walk",
-     "stateTime": 0,
-     "hp": 26,
-     "facing": 1,
-     "weapon": "none",
-     "airborne": false,
-     "move": null,
-     "moveTime": 0,
-     "juggle": 0,
-     "invincible": 0,
-     "hitstop": 0,
-     "token": false,
-     "entering": true,
-     "cooldown": 64,
-     "spacing": 59.99355036532506
+     "cooldown": 35,
+     "spacing": 51.092791181989014
     }
    ],
    "world": {
-    "particles": "b85aef99768719c5",
+    "particles": "b8594f779f1487bb",
     "effects": "da39a3ee5e6b4b0d",
     "floaters": "da39a3ee5e6b4b0d",
     "shockwaves": "da39a3ee5e6b4b0d",
@@ -13137,14 +13070,14 @@
     300,
     1068
    ],
-   "score": 15767,
+   "score": 15608,
    "combo": [
-    4,
-    28,
-    100
+    2,
+    14,
+    101
    ],
    "camX": 300,
-   "meter": 57.2,
+   "meter": 46,
    "tokens": 2,
    "timers": [
     0,
@@ -13154,7 +13087,7 @@
     0,
     0,
     0,
-    2249,
+    2261,
     0,
     0,
     0,
@@ -13162,7 +13095,7 @@
     33
    ],
    "camera": [
-    -0.056313514709472656,
+    -0.07508468627929688,
     0,
     0
    ],
@@ -13172,9 +13105,9 @@
    "boss": null,
    "player": {
     "kind": "player",
-    "x": 319.5830480516388,
+    "x": 322.5225230597359,
     "y": 184,
-    "vx": -0.40960000000000013,
+    "vx": -0.5120000000000001,
     "vy": 0,
     "state": "attack",
     "stateTime": 0,
@@ -13183,8 +13116,8 @@
     "weapon": "sword",
     "durability": null,
     "airborne": false,
-    "move": "Return Cut",
-    "moveTime": 9,
+    "move": "Slash",
+    "moveTime": 8,
     "juggle": 0,
     "invincible": 0,
     "hitstop": 0,
@@ -13201,8 +13134,8 @@
      "vx": 0,
      "vy": 0,
      "state": "hurt",
-     "stateTime": 17,
-     "hp": 12,
+     "stateTime": 18,
+     "hp": 19,
      "facing": 1,
      "weapon": "none",
      "airborne": false,
@@ -13213,12 +13146,12 @@
      "hitstop": 0,
      "token": false,
      "entering": false,
-     "cooldown": 0,
-     "spacing": 66.99550201417878
+     "cooldown": 17,
+     "spacing": 60.82456477591768
     },
     {
      "kind": "grunt",
-     "x": 654,
+     "x": 668.25,
      "y": 184,
      "vx": -0.75,
      "vy": 0,
@@ -13235,18 +13168,18 @@
      "hitstop": 0,
      "token": false,
      "entering": false,
-     "cooldown": 17,
-     "spacing": 55.25293335830793
+     "cooldown": 28,
+     "spacing": 51.092791181989014
     },
     {
      "kind": "hound",
-     "x": 288.15241523200007,
+     "x": 292.4000000000001,
      "y": 184,
-     "vx": -0.8959999999999999,
+     "vx": -1.04,
      "vy": 0,
      "state": "hurt",
-     "stateTime": 17,
-     "hp": 12,
+     "stateTime": 18,
+     "hp": 19,
      "facing": 1,
      "weapon": "none",
      "airborne": false,
@@ -13257,14 +13190,14 @@
      "hitstop": 0,
      "token": false,
      "entering": true,
-     "cooldown": 64,
-     "spacing": 59.99355036532506
+     "cooldown": 59,
+     "spacing": 77.52205059537664
     }
    ],
    "world": {
-    "particles": "58483e5d8564132a",
+    "particles": "5d803dce3f4509ee",
     "effects": "da39a3ee5e6b4b0d",
-    "floaters": "5ababc67fd337fba",
+    "floaters": "c81c16ab4d3199a5",
     "shockwaves": "da39a3ee5e6b4b0d",
     "projectiles": "da39a3ee5e6b4b0d",
     "summons": "da39a3ee5e6b4b0d",
@@ -13285,7 +13218,7 @@
    "combo": [
     6,
     48,
-    88
+    105
    ],
    "camX": 300,
    "meter": 47.2,
@@ -13298,17 +13231,17 @@
     0,
     0,
     0,
-    2279,
-    0,
-    0,
+    2291,
+    2,
+    6,
     0,
     0,
     33
    ],
    "camera": [
+    -0.5695312499999999,
     0,
-    0,
-    0
+    3
    ],
    "continues": 0,
    "banner": null,
@@ -13316,9 +13249,9 @@
    "boss": null,
    "player": {
     "kind": "player",
-    "x": 314.2163589752246,
+    "x": 318.686508058719,
     "y": 184,
-    "vx": -0.06597069766656005,
+    "vx": -0.96,
     "vy": 0,
     "state": "attack",
     "stateTime": 0,
@@ -13328,10 +13261,10 @@
     "durability": null,
     "airborne": false,
     "move": "Rising Dragon",
-    "moveTime": 21,
+    "moveTime": 9,
     "juggle": 0,
     "invincible": 0,
-    "hitstop": 0,
+    "hitstop": 5,
     "token": false,
     "entering": false,
     "cooldown": 56,
@@ -13341,9 +13274,9 @@
     {
      "kind": "hound",
      "x": 306,
-     "y": 133.48,
-     "vx": 0,
-     "vy": -2.780000000000003,
+     "y": 184,
+     "vx": -0.3,
+     "vy": -5.9,
      "state": "juggle",
      "stateTime": 8,
      "hp": 2,
@@ -13354,15 +13287,15 @@
      "moveTime": 0,
      "juggle": 1,
      "invincible": 0,
-     "hitstop": 0,
+     "hitstop": 5,
      "token": false,
      "entering": false,
-     "cooldown": 0,
-     "spacing": 66.99550201417878
+     "cooldown": 17,
+     "spacing": 60.82456477591768
     },
     {
      "kind": "grunt",
-     "x": 631.5,
+     "x": 645.75,
      "y": 184,
      "vx": -0.75,
      "vy": 0,
@@ -13380,14 +13313,14 @@
      "token": false,
      "entering": false,
      "cooldown": 0,
-     "spacing": 55.25293335830793
+     "spacing": 51.092791181989014
     },
     {
      "kind": "hound",
-     "x": 281.00611042975527,
-     "y": 133.48,
-     "vx": -0.2502395905022631,
-     "vy": -2.780000000000003,
+     "x": 281.67371065344,
+     "y": 184,
+     "vx": -0.3,
+     "vy": -5.9,
      "state": "juggle",
      "stateTime": 8,
      "hp": 2,
@@ -13398,17 +13331,17 @@
      "moveTime": 0,
      "juggle": 1,
      "invincible": 0,
-     "hitstop": 0,
+     "hitstop": 5,
      "token": false,
      "entering": true,
-     "cooldown": 64,
-     "spacing": 59.99355036532506
+     "cooldown": 59,
+     "spacing": 77.52205059537664
     }
    ],
    "world": {
-    "particles": "eabb08d9936ce8dc",
-    "effects": "da39a3ee5e6b4b0d",
-    "floaters": "04678be92ee4474c",
+    "particles": "bdba3379baee7d87",
+    "effects": "bd776cad5cf4d5cb",
+    "floaters": "224540eda040b8a6",
     "shockwaves": "da39a3ee5e6b4b0d",
     "projectiles": "da39a3ee5e6b4b0d",
     "summons": "da39a3ee5e6b4b0d",
@@ -13429,7 +13362,7 @@
    "combo": [
     6,
     48,
-    58
+    75
    ],
    "camX": 300,
    "meter": 47.2,
@@ -13442,7 +13375,7 @@
     0,
     0,
     0,
-    2309,
+    2321,
     0,
     0,
     0,
@@ -13460,7 +13393,7 @@
    "boss": null,
    "player": {
     "kind": "player",
-    "x": 314.0976117194248,
+    "x": 314.0976142912521,
     "y": 184,
     "vx": 0,
     "vy": 0,
@@ -13485,9 +13418,9 @@
     {
      "kind": "hound",
      "x": 306,
-     "y": 170.9799999999999,
+     "y": 120.99999999999996,
      "vx": 0,
-     "vy": 5.019999999999994,
+     "vy": 0.5999999999999965,
      "state": "juggle",
      "stateTime": 8,
      "hp": 2,
@@ -13501,13 +13434,13 @@
      "hitstop": 0,
      "token": false,
      "entering": false,
-     "cooldown": 0,
-     "spacing": 66.99550201417878
+     "cooldown": 17,
+     "spacing": 60.82456477591768
     },
     {
      "kind": "grunt",
-     "x": 609,
-     "y": 176,
+     "x": 623.25,
+     "y": 184,
      "vx": -0.75,
      "vy": 0,
      "state": "walk",
@@ -13524,14 +13457,14 @@
      "token": true,
      "entering": false,
      "cooldown": 0,
-     "spacing": 55.25293335830793
+     "spacing": 51.092791181989014
     },
     {
      "kind": "hound",
-     "x": 275.01581207429643,
-     "y": 170.9799999999999,
-     "vx": -0.1590167729064419,
-     "vy": 5.019999999999994,
+     "x": 275.4748987738723,
+     "y": 120.99999999999996,
+     "vx": -0.20560184954973063,
+     "vy": 0.5999999999999965,
      "state": "juggle",
      "stateTime": 8,
      "hp": 2,
@@ -13545,14 +13478,14 @@
      "hitstop": 0,
      "token": false,
      "entering": true,
-     "cooldown": 64,
-     "spacing": 59.99355036532506
+     "cooldown": 59,
+     "spacing": 77.52205059537664
     }
    ],
    "world": {
-    "particles": "af38ccf272a1a495",
+    "particles": "4581266eff8c89c4",
     "effects": "da39a3ee5e6b4b0d",
-    "floaters": "da39a3ee5e6b4b0d",
+    "floaters": "4850f7f7066c0493",
     "shockwaves": "da39a3ee5e6b4b0d",
     "projectiles": "da39a3ee5e6b4b0d",
     "summons": "da39a3ee5e6b4b0d",
@@ -13573,10 +13506,10 @@
    "combo": [
     6,
     48,
-    28
+    45
    ],
    "camX": 300,
-   "meter": 37.2,
+   "meter": 47.2,
    "tokens": 1,
    "timers": [
     0,
@@ -13586,7 +13519,7 @@
     0,
     0,
     0,
-    2339,
+    2351,
     0,
     0,
     0,
@@ -13608,17 +13541,17 @@
     "y": 184,
     "vx": 0,
     "vy": 0,
-    "state": "attack",
+    "state": "dash",
     "stateTime": 2,
     "hp": 100,
     "facing": -1,
     "weapon": "sword",
     "durability": null,
     "airborne": false,
-    "move": "Sky Cut",
-    "moveTime": 7,
+    "move": null,
+    "moveTime": 31,
     "juggle": 0,
-    "invincible": 1,
+    "invincible": 13,
     "hitstop": 0,
     "token": false,
     "entering": false,
@@ -13633,7 +13566,7 @@
      "vx": 0,
      "vy": 0,
      "state": "down",
-     "stateTime": 27,
+     "stateTime": 10,
      "hp": 2,
      "facing": 1,
      "weapon": "none",
@@ -13645,12 +13578,12 @@
      "hitstop": 0,
      "token": false,
      "entering": false,
-     "cooldown": 0,
-     "spacing": 66.99550201417878
+     "cooldown": 17,
+     "spacing": 60.82456477591768
     },
     {
      "kind": "grunt",
-     "x": 586.5,
+     "x": 600.75,
      "y": 176,
      "vx": -0.75,
      "vy": 0,
@@ -13668,16 +13601,16 @@
      "token": true,
      "entering": false,
      "cooldown": 0,
-     "spacing": 55.25293335830793
+     "spacing": 51.092791181989014
     },
     {
      "kind": "hound",
-     "x": 274.4921435596184,
+     "x": 271.8921435596184,
      "y": 184,
      "vx": 0,
      "vy": 0,
      "state": "down",
-     "stateTime": 27,
+     "stateTime": 10,
      "hp": 2,
      "facing": 1,
      "weapon": "none",
@@ -13689,12 +13622,12 @@
      "hitstop": 0,
      "token": false,
      "entering": true,
-     "cooldown": 64,
-     "spacing": 59.99355036532506
+     "cooldown": 59,
+     "spacing": 77.52205059537664
     }
    ],
    "world": {
-    "particles": "75ed7f395fcd820f",
+    "particles": "aa3209e10c5ac4a3",
     "effects": "da39a3ee5e6b4b0d",
     "floaters": "da39a3ee5e6b4b0d",
     "shockwaves": "da39a3ee5e6b4b0d",
@@ -13715,9 +13648,9 @@
    ],
    "score": 16011,
    "combo": [
-    0,
-    0,
-    0
+    6,
+    48,
+    15
    ],
    "camX": 300,
    "meter": 37.2,
@@ -13730,7 +13663,7 @@
     0,
     0,
     0,
-    2369,
+    2381,
     0,
     0,
     0,
@@ -13753,7 +13686,7 @@
     "vx": 0,
     "vy": 0,
     "state": "charge",
-    "stateTime": 24,
+    "stateTime": 7,
     "hp": 100,
     "facing": -1,
     "weapon": "sword",
@@ -13776,8 +13709,8 @@
      "y": 184,
      "vx": 0,
      "vy": 0,
-     "state": "getup",
-     "stateTime": 13,
+     "state": "down",
+     "stateTime": 40,
      "hp": 2,
      "facing": 1,
      "weapon": "none",
@@ -13789,12 +13722,12 @@
      "hitstop": 0,
      "token": false,
      "entering": false,
-     "cooldown": 0,
-     "spacing": 66.99550201417878
+     "cooldown": 17,
+     "spacing": 60.82456477591768
     },
     {
      "kind": "grunt",
-     "x": 564,
+     "x": 578.25,
      "y": 168,
      "vx": -0.75,
      "vy": 0,
@@ -13812,16 +13745,16 @@
      "token": true,
      "entering": false,
      "cooldown": 0,
-     "spacing": 55.25293335830793
+     "spacing": 51.092791181989014
     },
     {
      "kind": "hound",
-     "x": 274.4921435596184,
+     "x": 271.8921435596184,
      "y": 184,
      "vx": 0,
      "vy": 0,
-     "state": "getup",
-     "stateTime": 13,
+     "state": "down",
+     "stateTime": 40,
      "hp": 2,
      "facing": 1,
      "weapon": "none",
@@ -13833,12 +13766,12 @@
      "hitstop": 0,
      "token": false,
      "entering": true,
-     "cooldown": 64,
-     "spacing": 59.99355036532506
+     "cooldown": 59,
+     "spacing": 77.52205059537664
     }
    ],
    "world": {
-    "particles": "215f726111a06d3c",
+    "particles": "e7566b7bd93a7d70",
     "effects": "da39a3ee5e6b4b0d",
     "floaters": "da39a3ee5e6b4b0d",
     "shockwaves": "da39a3ee5e6b4b0d",
@@ -13857,14 +13790,14 @@
     300,
     1068
    ],
-   "score": 16972,
+   "score": 16011,
    "combo": [
-    2,
-    34,
-    101
+    0,
+    0,
+    0
    ],
    "camX": 300,
-   "meter": 27.200000000000003,
+   "meter": 37.2,
    "tokens": 1,
    "timers": [
     0,
@@ -13874,17 +13807,17 @@
     0,
     0,
     0,
-    2399,
-    1,
-    4,
+    2411,
+    0,
+    0,
     0,
     0,
     32
    ],
    "camera": [
-    -0.600677490234375,
     0,
-    3
+    0,
+    0
    ],
    "continues": 0,
    "banner": null,
@@ -13892,22 +13825,22 @@
    "boss": null,
    "player": {
     "kind": "player",
-    "x": 314.79609375,
+    "x": 318.99999999999994,
     "y": 184,
-    "vx": -4.16,
+    "vx": 0,
     "vy": 0,
-    "state": "attack",
-    "stateTime": 40,
+    "state": "charge",
+    "stateTime": 37,
     "hp": 100,
     "facing": -1,
     "weapon": "sword",
     "durability": null,
     "airborne": false,
-    "move": "Iai Rush",
-    "moveTime": 6,
+    "move": null,
+    "moveTime": 13,
     "juggle": 0,
     "invincible": 0,
-    "hitstop": 3,
+    "hitstop": 0,
     "token": false,
     "entering": false,
     "cooldown": 56,
@@ -13918,27 +13851,27 @@
      "kind": "hound",
      "x": 306,
      "y": 184,
-     "vx": -2.4,
-     "vy": -3.6,
-     "state": "ko",
-     "stateTime": 0,
-     "hp": 0,
+     "vx": 0,
+     "vy": 0,
+     "state": "walk",
+     "stateTime": 16,
+     "hp": 2,
      "facing": 1,
      "weapon": "none",
-     "airborne": true,
+     "airborne": false,
      "move": null,
      "moveTime": 0,
      "juggle": 0,
      "invincible": 0,
-     "hitstop": 3,
+     "hitstop": 0,
      "token": false,
      "entering": false,
-     "cooldown": 11,
-     "spacing": 66.99550201417878
+     "cooldown": 20,
+     "spacing": 60.82456477591768
     },
     {
      "kind": "grunt",
-     "x": 541.5,
+     "x": 555.75,
      "y": 168,
      "vx": -0.75,
      "vy": 0,
@@ -13956,35 +13889,35 @@
      "token": true,
      "entering": false,
      "cooldown": 0,
-     "spacing": 55.25293335830793
+     "spacing": 51.092791181989014
     },
     {
      "kind": "hound",
-     "x": 299.1921435596186,
+     "x": 284.8921435596185,
      "y": 184,
-     "vx": -2.4,
-     "vy": -3.6,
-     "state": "ko",
-     "stateTime": 0,
-     "hp": 0,
+     "vx": 1.3,
+     "vy": 0,
+     "state": "walk",
+     "stateTime": 16,
+     "hp": 2,
      "facing": 1,
      "weapon": "none",
-     "airborne": true,
+     "airborne": false,
      "move": null,
      "moveTime": 0,
      "juggle": 0,
      "invincible": 0,
-     "hitstop": 3,
+     "hitstop": 0,
      "token": false,
      "entering": true,
-     "cooldown": 64,
-     "spacing": 59.99355036532506
+     "cooldown": 59,
+     "spacing": 77.52205059537664
     }
    ],
    "world": {
-    "particles": "a627b9de4c80c518",
-    "effects": "a0df3346861bd1c8",
-    "floaters": "062c653fe37a070b",
+    "particles": "999bfa0a948c44b6",
+    "effects": "da39a3ee5e6b4b0d",
+    "floaters": "da39a3ee5e6b4b0d",
     "shockwaves": "da39a3ee5e6b4b0d",
     "projectiles": "da39a3ee5e6b4b0d",
     "summons": "da39a3ee5e6b4b0d",
@@ -14005,7 +13938,7 @@
    "combo": [
     2,
     34,
-    71
+    88
    ],
    "camX": 300,
    "meter": 27.200000000000003,
@@ -14018,7 +13951,7 @@
     0,
     0,
     0,
-    2429,
+    2441,
     0,
     0,
     0,
@@ -14040,15 +13973,15 @@
     "y": 184,
     "vx": 0,
     "vy": 0,
-    "state": "idle",
+    "state": "attack",
     "stateTime": 40,
     "hp": 100,
     "facing": -1,
     "weapon": "sword",
     "durability": null,
     "airborne": false,
-    "move": null,
-    "moveTime": 33,
+    "move": "Iai Rush",
+    "moveTime": 16,
     "juggle": 0,
     "invincible": 0,
     "hitstop": 0,
@@ -14061,9 +13994,9 @@
     {
      "kind": "hound",
      "x": 306,
-     "y": 183,
+     "y": 162.29999999999998,
      "vx": 0,
-     "vy": -1.8,
+     "vy": -1.0000000000000009,
      "state": "ko",
      "stateTime": 0,
      "hp": 0,
@@ -14078,11 +14011,11 @@
      "token": false,
      "entering": false,
      "cooldown": 11,
-     "spacing": 66.99550201417878
+     "spacing": 60.82456477591768
     },
     {
      "kind": "grunt",
-     "x": 519,
+     "x": 533.25,
      "y": 160,
      "vx": -0.75,
      "vy": 0,
@@ -14100,14 +14033,14 @@
      "token": true,
      "entering": false,
      "cooldown": 0,
-     "spacing": 55.25293335830793
+     "spacing": 51.092791181989014
     },
     {
      "kind": "hound",
-     "x": 234.39214355961894,
-     "y": 183,
+     "x": 272.5921435596188,
+     "y": 162.29999999999998,
      "vx": -2.4,
-     "vy": -1.8,
+     "vy": -1.0000000000000009,
      "state": "ko",
      "stateTime": 0,
      "hp": 0,
@@ -14121,14 +14054,14 @@
      "hitstop": 0,
      "token": false,
      "entering": true,
-     "cooldown": 64,
-     "spacing": 59.99355036532506
+     "cooldown": 59,
+     "spacing": 77.52205059537664
     }
    ],
    "world": {
-    "particles": "69cc887bba913726",
+    "particles": "9be1b13d50c99667",
     "effects": "da39a3ee5e6b4b0d",
-    "floaters": "f7eb685bdd8f8916",
+    "floaters": "87f5903b41b135a5",
     "shockwaves": "da39a3ee5e6b4b0d",
     "projectiles": "da39a3ee5e6b4b0d",
     "summons": "da39a3ee5e6b4b0d",
@@ -14149,7 +14082,7 @@
    "combo": [
     2,
     34,
-    41
+    58
    ],
    "camX": 300,
    "meter": 27.200000000000003,
@@ -14162,7 +14095,7 @@
     0,
     0,
     0,
-    2459,
+    2471,
     0,
     0,
     0,
@@ -14180,9 +14113,9 @@
    "boss": null,
    "player": {
     "kind": "player",
-    "x": 374.7149948107668,
-    "y": 176,
-    "vx": 2.491471503982294,
+    "x": 332.93240145924966,
+    "y": 184,
+    "vx": 2.3648703307206365,
     "vy": 0,
     "state": "run",
     "stateTime": 0,
@@ -14205,15 +14138,15 @@
     {
      "kind": "hound",
      "x": 306,
-     "y": 184,
+     "y": 183.26000000000002,
      "vx": 0,
-     "vy": 0,
+     "vy": 1.58,
      "state": "ko",
-     "stateTime": 16,
+     "stateTime": 0,
      "hp": 0,
      "facing": 1,
      "weapon": "none",
-     "airborne": false,
+     "airborne": true,
      "move": null,
      "moveTime": 0,
      "juggle": 0,
@@ -14222,11 +14155,11 @@
      "token": false,
      "entering": false,
      "cooldown": 11,
-     "spacing": 66.99550201417878
+     "spacing": 60.82456477591768
     },
     {
      "kind": "grunt",
-     "x": 496.5,
+     "x": 510.75,
      "y": 160,
      "vx": -0.75,
      "vy": 0,
@@ -14244,20 +14177,20 @@
      "token": true,
      "entering": false,
      "cooldown": 0,
-     "spacing": 55.25293335830793
+     "spacing": 51.092791181989014
     },
     {
      "kind": "hound",
-     "x": 200.79214355961886,
-     "y": 184,
-     "vx": 0,
-     "vy": 0,
+     "x": 200.59214355961882,
+     "y": 183.26000000000002,
+     "vx": -2.4,
+     "vy": 1.58,
      "state": "ko",
-     "stateTime": 16,
+     "stateTime": 0,
      "hp": 0,
      "facing": 1,
      "weapon": "none",
-     "airborne": false,
+     "airborne": true,
      "move": null,
      "moveTime": 0,
      "juggle": 0,
@@ -14265,14 +14198,14 @@
      "hitstop": 0,
      "token": false,
      "entering": true,
-     "cooldown": 64,
-     "spacing": 59.99355036532506
+     "cooldown": 59,
+     "spacing": 77.52205059537664
     }
    ],
    "world": {
-    "particles": "a2c1953ae04d2c34",
+    "particles": "2a1241d96db8530b",
     "effects": "da39a3ee5e6b4b0d",
-    "floaters": "a101dca6b0662c2a",
+    "floaters": "b6e795f498e050da",
     "shockwaves": "da39a3ee5e6b4b0d",
     "projectiles": "da39a3ee5e6b4b0d",
     "summons": "da39a3ee5e6b4b0d",
@@ -14293,7 +14226,7 @@
    "combo": [
     2,
     34,
-    11
+    28
    ],
    "camX": 300,
    "meter": 27.200000000000003,
@@ -14306,7 +14239,7 @@
     0,
     0,
     0,
-    2489,
+    2501,
     0,
     0,
     0,
@@ -14324,9 +14257,9 @@
    "boss": null,
    "player": {
     "kind": "player",
-    "x": 449.6670354471157,
-    "y": 168,
-    "vx": 2.4999349210971835,
+    "x": 407.17250980478207,
+    "y": 176,
+    "vx": 2.4989688579796057,
     "vy": 0,
     "state": "run",
     "stateTime": 0,
@@ -14353,7 +14286,7 @@
      "vx": 0,
      "vy": 0,
      "state": "ko",
-     "stateTime": 46,
+     "stateTime": 29,
      "hp": 0,
      "facing": 1,
      "weapon": "none",
@@ -14366,11 +14299,11 @@
      "token": false,
      "entering": false,
      "cooldown": 11,
-     "spacing": 66.99550201417878
+     "spacing": 60.82456477591768
     },
     {
      "kind": "grunt",
-     "x": 474,
+     "x": 488.25,
      "y": 160,
      "vx": -0.75,
      "vy": 0,
@@ -14388,16 +14321,16 @@
      "token": true,
      "entering": false,
      "cooldown": 0,
-     "spacing": 55.25293335830793
+     "spacing": 51.092791181989014
     },
     {
      "kind": "hound",
-     "x": 200.79214355961886,
+     "x": 198.1921435596188,
      "y": 184,
      "vx": 0,
      "vy": 0,
      "state": "ko",
-     "stateTime": 46,
+     "stateTime": 29,
      "hp": 0,
      "facing": 1,
      "weapon": "none",
@@ -14409,14 +14342,14 @@
      "hitstop": 0,
      "token": false,
      "entering": true,
-     "cooldown": 64,
-     "spacing": 59.99355036532506
+     "cooldown": 59,
+     "spacing": 77.52205059537664
     }
    ],
    "world": {
-    "particles": "c3180690f5753d7d",
+    "particles": "96168820e22dadf0",
     "effects": "da39a3ee5e6b4b0d",
-    "floaters": "da39a3ee5e6b4b0d",
+    "floaters": "5a2bf9b79e7b6105",
     "shockwaves": "da39a3ee5e6b4b0d",
     "projectiles": "da39a3ee5e6b4b0d",
     "summons": "da39a3ee5e6b4b0d",
@@ -14433,15 +14366,15 @@
     300,
     1068
    ],
-   "score": 17278,
+   "score": 17122,
    "combo": [
-    1,
-    15,
-    95
+    0,
+    0,
+    0
    ],
-   "camX": 300.9146805014737,
+   "camX": 300,
    "meter": 17.200000000000003,
-   "tokens": 2,
+   "tokens": 1,
    "timers": [
     0,
     0,
@@ -14450,7 +14383,7 @@
     0,
     0,
     0,
-    2519,
+    2531,
     0,
     0,
     0,
@@ -14468,9 +14401,9 @@
    "boss": null,
    "player": {
     "kind": "player",
-    "x": 465.4667376402503,
-    "y": 160,
-    "vx": 1.0649600000000001,
+    "x": 459.717845802101,
+    "y": 168,
+    "vx": 0.13743537572148157,
     "vy": 0,
     "state": "attack",
     "stateTime": 2,
@@ -14480,7 +14413,7 @@
     "durability": null,
     "airborne": false,
     "move": "Cleave",
-    "moveTime": 16,
+    "moveTime": 10,
     "juggle": 0,
     "invincible": 0,
     "hitstop": 0,
@@ -14491,32 +14424,76 @@
    },
    "enemies": [
     {
-     "kind": "grunt",
-     "x": 482.6875376402503,
-     "y": 160,
-     "vx": 1.7408000000000001,
+     "kind": "hound",
+     "x": 306,
+     "y": 184,
+     "vx": 0,
      "vy": 0,
-     "state": "hurt",
-     "stateTime": 24,
-     "hp": 21,
-     "facing": -1,
+     "state": "ko",
+     "stateTime": 59,
+     "hp": 0,
+     "facing": 1,
      "weapon": "none",
      "airborne": false,
      "move": null,
-     "moveTime": 16,
+     "moveTime": 0,
      "juggle": 0,
      "invincible": 0,
      "hitstop": 0,
      "token": false,
      "entering": false,
+     "cooldown": 11,
+     "spacing": 60.82456477591768
+    },
+    {
+     "kind": "grunt",
+     "x": 473.717845802101,
+     "y": 160,
+     "vx": 0,
+     "vy": 0,
+     "state": "attack",
+     "stateTime": 0,
+     "hp": 36,
+     "facing": -1,
+     "weapon": "none",
+     "airborne": false,
+     "move": "Punch",
+     "moveTime": 13,
+     "juggle": 0,
+     "invincible": 0,
+     "hitstop": 0,
+     "token": true,
+     "entering": false,
      "cooldown": 0,
-     "spacing": 55.25293335830793
+     "spacing": 51.092791181989014
+    },
+    {
+     "kind": "hound",
+     "x": 198.1921435596188,
+     "y": 184,
+     "vx": 0,
+     "vy": 0,
+     "state": "ko",
+     "stateTime": 59,
+     "hp": 0,
+     "facing": 1,
+     "weapon": "none",
+     "airborne": false,
+     "move": null,
+     "moveTime": 0,
+     "juggle": 0,
+     "invincible": 0,
+     "hitstop": 0,
+     "token": false,
+     "entering": true,
+     "cooldown": 59,
+     "spacing": 77.52205059537664
     }
    ],
    "world": {
-    "particles": "ccc792bccde21a7d",
+    "particles": "ab9863b8f632943f",
     "effects": "da39a3ee5e6b4b0d",
-    "floaters": "88608311a1e12dc4",
+    "floaters": "da39a3ee5e6b4b0d",
     "shockwaves": "da39a3ee5e6b4b0d",
     "projectiles": "da39a3ee5e6b4b0d",
     "summons": "da39a3ee5e6b4b0d",
@@ -14533,13 +14510,13 @@
     300,
     1068
    ],
-   "score": 17454,
+   "score": 17364,
    "combo": [
-    3,
-    31,
-    101
+    2,
+    23,
+    106
    ],
-   "camX": 313.4114198414987,
+   "camX": 308.18892243793,
    "meter": 7.200000000000003,
    "tokens": 2,
    "timers": [
@@ -14550,17 +14527,17 @@
     0,
     0,
     0,
-    2549,
+    2561,
     0,
-    0,
+    5,
     0,
     0,
     31
    ],
    "camera": [
-    0.09010162353515624,
+    0.158203125,
     0,
-    0
+    2
    ],
    "continues": 0,
    "banner": null,
@@ -14568,9 +14545,9 @@
    "boss": null,
    "player": {
     "kind": "player",
-    "x": 476.3991334821959,
+    "x": 472.4268550821959,
     "y": 160,
-    "vx": 0.3355443200000002,
+    "vx": 1.2800000000000002,
     "vy": 0,
     "state": "attack",
     "stateTime": 2,
@@ -14580,10 +14557,10 @@
     "durability": null,
     "airborne": false,
     "move": "Crossing Cleave",
-    "moveTime": 16,
+    "moveTime": 10,
     "juggle": 0,
     "invincible": 0,
-    "hitstop": 0,
+    "hitstop": 4,
     "token": false,
     "entering": false,
     "cooldown": 56,
@@ -14592,31 +14569,31 @@
    "enemies": [
     {
      "kind": "grunt",
-     "x": 501.9081527566407,
-     "y": 157.26,
-     "vx": 4.728,
-     "vy": -2.74,
-     "state": "juggle",
-     "stateTime": 15,
-     "hp": 5,
+     "x": 491.20695275664065,
+     "y": 160,
+     "vx": 2,
+     "vy": 0,
+     "state": "hurt",
+     "stateTime": 20,
+     "hp": 13,
      "facing": -1,
      "weapon": "none",
-     "airborne": true,
+     "airborne": false,
      "move": null,
      "moveTime": 16,
-     "juggle": 1,
+     "juggle": 0,
      "invincible": 0,
-     "hitstop": 0,
+     "hitstop": 4,
      "token": false,
      "entering": false,
      "cooldown": 0,
-     "spacing": 55.25293335830793
+     "spacing": 51.092791181989014
     }
    ],
    "world": {
-    "particles": "181f3e08390b4fb9",
-    "effects": "8769881aa3e8d082",
-    "floaters": "0bafd6cf99989383",
+    "particles": "fc88e627c5d56b88",
+    "effects": "2659c994ecd2ff44",
+    "floaters": "3a881a7d8270106e",
     "shockwaves": "da39a3ee5e6b4b0d",
     "projectiles": "da39a3ee5e6b4b0d",
     "summons": "da39a3ee5e6b4b0d",
@@ -14637,9 +14614,9 @@
    "combo": [
     3,
     31,
-    71
+    88
    ],
-   "camX": 326.334451222941,
+   "camX": 316.5920435471604,
    "meter": 200,
    "tokens": 2,
    "timers": [
@@ -14650,7 +14627,7 @@
     0,
     0,
     0,
-    2579,
+    2591,
     0,
     0,
     0,
@@ -14668,9 +14645,9 @@
    "boss": null,
    "player": {
     "kind": "player",
-    "x": 493.46535591945883,
+    "x": 478.6016751008274,
     "y": 160,
-    "vx": 0.8772638362737051,
+    "vx": 0,
     "vy": 0,
     "state": "attack",
     "stateTime": 2,
@@ -14680,7 +14657,7 @@
     "durability": null,
     "airborne": false,
     "move": "Bramble Wall",
-    "moveTime": 27,
+    "moveTime": 10,
     "juggle": 0,
     "invincible": 0,
     "hitstop": 0,
@@ -14692,16 +14669,16 @@
    "enemies": [
     {
      "kind": "grunt",
-     "x": 606.5618456235658,
-     "y": 176,
-     "vx": 0.5229249940144455,
-     "vy": 0,
-     "state": "down",
-     "stateTime": 4,
+     "x": 558.0401515890328,
+     "y": 145.3,
+     "vx": 3.8846193071209307,
+     "vy": 0.6399999999999995,
+     "state": "juggle",
+     "stateTime": 15,
      "hp": 5,
      "facing": -1,
      "weapon": "none",
-     "airborne": false,
+     "airborne": true,
      "move": null,
      "moveTime": 16,
      "juggle": 1,
@@ -14710,16 +14687,16 @@
      "token": false,
      "entering": false,
      "cooldown": 0,
-     "spacing": 55.25293335830793
+     "spacing": 51.092791181989014
     }
    ],
    "world": {
-    "particles": "e6dae2a3c4632fb3",
+    "particles": "13330e732feae4ab",
     "effects": "da39a3ee5e6b4b0d",
-    "floaters": "8f12fa6a6e21401d",
+    "floaters": "20f989709cea51e8",
     "shockwaves": "da39a3ee5e6b4b0d",
     "projectiles": "da39a3ee5e6b4b0d",
-    "summons": "fd85bff9daafc271",
+    "summons": "da39a3ee5e6b4b0d",
     "pickups": "da39a3ee5e6b4b0d",
     "crates": "b533ee19254a5515"
    }
@@ -14737,20 +14714,20 @@
    "combo": [
     3,
     31,
-    70
+    78
    ],
-   "camX": 327.0365597865232,
+   "camX": 322.24772846287703,
    "meter": 100,
    "tokens": 2,
    "timers": [
-    17,
+    26,
     0,
     0,
     0,
     0,
     0,
     0,
-    2580,
+    2601,
     0,
     0,
     0,
@@ -14768,21 +14745,21 @@
    "boss": null,
    "player": {
     "kind": "player",
-    "x": 493.46535591945883,
+    "x": 487.2594978208274,
     "y": 160,
     "vx": 0,
     "vy": 0,
     "state": "ult",
-    "stateTime": 30,
+    "stateTime": 21,
     "hp": 100,
     "facing": 1,
     "weapon": "sword",
     "durability": null,
     "airborne": false,
     "move": null,
-    "moveTime": 27,
+    "moveTime": 19,
     "juggle": 0,
-    "invincible": 970,
+    "invincible": 979,
     "hitstop": 0,
     "token": false,
     "entering": false,
@@ -14792,16 +14769,16 @@
    "enemies": [
     {
      "kind": "grunt",
-     "x": 607.0847706175803,
-     "y": 176,
-     "vx": 0.4183399952115564,
-     "vy": 0,
-     "state": "down",
-     "stateTime": 5,
+     "x": 593.8215132369279,
+     "y": 166,
+     "vx": 3.3397254749194825,
+     "vy": 3.2399999999999984,
+     "state": "juggle",
+     "stateTime": 15,
      "hp": 5,
      "facing": -1,
      "weapon": "none",
-     "airborne": false,
+     "airborne": true,
      "move": null,
      "moveTime": 16,
      "juggle": 1,
@@ -14810,16 +14787,16 @@
      "token": false,
      "entering": false,
      "cooldown": 0,
-     "spacing": 55.25293335830793
+     "spacing": 51.092791181989014
     }
    ],
    "world": {
-    "particles": "8caa584e5432a6cc",
+    "particles": "00617c658f9a3541",
     "effects": "da39a3ee5e6b4b0d",
-    "floaters": "eb44a7fa7aceb91e",
+    "floaters": "35f8cee159c4488e",
     "shockwaves": "da39a3ee5e6b4b0d",
     "projectiles": "da39a3ee5e6b4b0d",
-    "summons": "bdc8bbf2aeeb0f54",
+    "summons": "955797a75c94e4b6",
     "pickups": "da39a3ee5e6b4b0d",
     "crates": "b533ee19254a5515"
    }
@@ -14837,9 +14814,9 @@
    "combo": [
     3,
     31,
-    57
+    74
    ],
-   "camX": 331.2081627239481,
+   "camX": 323.7415730522744,
    "meter": 100,
    "tokens": 2,
    "timers": [
@@ -14850,9 +14827,9 @@
     0,
     0,
     0,
-    2593,
+    2605,
     0,
-    0,
+    4,
     0,
     0,
     30
@@ -14860,7 +14837,7 @@
    "camera": [
     0,
     0,
-    0
+    3
    ],
    "continues": 0,
    "banner": null,
@@ -14868,21 +14845,21 @@
    "boss": null,
    "player": {
     "kind": "player",
-    "x": 493.46535591945883,
+    "x": 487.2594978208274,
     "y": 160,
     "vx": 0,
     "vy": 0,
     "state": "ult",
-    "stateTime": 60,
+    "stateTime": 51,
     "hp": 100,
     "facing": 1,
     "weapon": "sword",
     "durability": null,
     "airborne": false,
     "move": null,
-    "moveTime": 27,
+    "moveTime": 19,
     "juggle": 0,
-    "invincible": 940,
+    "invincible": 949,
     "hitstop": 0,
     "token": false,
     "entering": false,
@@ -14892,12 +14869,12 @@
    "enemies": [
     {
      "kind": "grunt",
-     "x": 608.9518760188827,
+     "x": 604.8197811989656,
      "y": 176,
-     "vx": 0,
+     "vx": 1.0213378789344636,
      "vy": 0,
      "state": "down",
-     "stateTime": 18,
+     "stateTime": 1,
      "hp": 5,
      "facing": -1,
      "weapon": "none",
@@ -14910,16 +14887,16 @@
      "token": false,
      "entering": false,
      "cooldown": 0,
-     "spacing": 55.25293335830793
+     "spacing": 51.092791181989014
     }
    ],
    "world": {
-    "particles": "e19f7d95bd8fd951",
+    "particles": "ff326e5e5bd9f791",
     "effects": "da39a3ee5e6b4b0d",
-    "floaters": "46bb301af1eb0f5d",
+    "floaters": "c10eac2b7c7f7547",
     "shockwaves": "da39a3ee5e6b4b0d",
     "projectiles": "da39a3ee5e6b4b0d",
-    "summons": "8b96c1c7ca382113",
+    "summons": "9d841a8318a486db",
     "pickups": "da39a3ee5e6b4b0d",
     "crates": "b533ee19254a5515"
    }
@@ -14937,28 +14914,28 @@
    "combo": [
     4,
     39,
-    101
+    104
    ],
-   "camX": 332.18535591945886,
+   "camX": 325.9794978208274,
    "meter": 100,
    "tokens": 2,
    "timers": [
     0,
     0,
     0,
-    18,
+    27,
     0,
     0,
     0,
-    2607,
-    0,
-    1,
+    2625,
+    3,
+    4,
     0,
     0,
     30
    ],
    "camera": [
-    0.24027099609375002,
+    0.56953125,
     0,
     2
    ],
@@ -14968,21 +14945,21 @@
    "boss": null,
    "player": {
     "kind": "player",
-    "x": 493.46535591945883,
+    "x": 487.2594978208274,
     "y": 160,
     "vx": 0,
     "vy": 0,
     "state": "ult",
-    "stateTime": 74,
+    "stateTime": 71,
     "hp": 100,
     "facing": 1,
     "weapon": "sword",
     "durability": null,
     "airborne": false,
     "move": null,
-    "moveTime": 27,
+    "moveTime": 19,
     "juggle": 0,
-    "invincible": 926,
+    "invincible": 929,
     "hitstop": 0,
     "token": false,
     "entering": false,
@@ -14992,10 +14969,10 @@
    "enemies": [
     {
      "kind": "grunt",
-     "x": 618.5518760188826,
-     "y": 164.2,
+     "x": 612.1018760188826,
+     "y": 172.66,
      "vx": 2.4,
-     "vy": -2.5600000000000005,
+     "vy": -3.34,
      "state": "ko",
      "stateTime": 0,
      "hp": 0,
@@ -15010,16 +14987,16 @@
      "token": false,
      "entering": false,
      "cooldown": 0,
-     "spacing": 55.25293335830793
+     "spacing": 51.092791181989014
     }
    ],
    "world": {
-    "particles": "20452a8b1ca82b8c",
-    "effects": "2a8724c4dfd856b9",
-    "floaters": "b56e725512c6389a",
+    "particles": "e88a4cd0075722f4",
+    "effects": "da8211081a54cb7c",
+    "floaters": "737680d12d7df411",
     "shockwaves": "da39a3ee5e6b4b0d",
     "projectiles": "da39a3ee5e6b4b0d",
-    "summons": "b56464d51ff56dec",
+    "summons": "13ec676cc0325033",
     "pickups": "da39a3ee5e6b4b0d",
     "crates": "b533ee19254a5515"
    }
@@ -15037,9 +15014,9 @@
    "combo": [
     4,
     39,
-    83
+    92
    ],
-   "camX": 332.18535591945886,
+   "camX": 325.9794978208274,
    "meter": 100,
    "tokens": 2,
    "timers": [
@@ -15050,9 +15027,9 @@
     0,
     0,
     0,
-    2625,
+    2637,
     0,
-    0,
+    1,
     0,
     0,
     30
@@ -15060,7 +15037,7 @@
    "camera": [
     0,
     0,
-    0
+    1
    ],
    "continues": 0,
    "banner": null,
@@ -15068,21 +15045,21 @@
    "boss": null,
    "player": {
     "kind": "player",
-    "x": 493.46535591945883,
+    "x": 487.2594978208274,
     "y": 160,
     "vx": 0,
     "vy": 0,
     "state": "ult",
-    "stateTime": 92,
+    "stateTime": 83,
     "hp": 100,
     "facing": 1,
     "weapon": "sword",
     "durability": null,
     "airborne": false,
     "move": null,
-    "moveTime": 27,
+    "moveTime": 19,
     "juggle": 0,
-    "invincible": 908,
+    "invincible": 917,
     "hitstop": 0,
     "token": false,
     "entering": false,
@@ -15092,10 +15069,10 @@
    "enemies": [
     {
      "kind": "grunt",
-     "x": 661.7518760188822,
-     "y": 147.9,
+     "x": 640.9018760188824,
+     "y": 152.85999999999999,
      "vx": 2.4,
-     "vy": -0.5,
+     "vy": -0.22000000000000086,
      "state": "ko",
      "stateTime": 0,
      "hp": 0,
@@ -15110,16 +15087,16 @@
      "token": false,
      "entering": false,
      "cooldown": 0,
-     "spacing": 55.25293335830793
+     "spacing": 51.092791181989014
     }
    ],
    "world": {
-    "particles": "f72340ffc99df20a",
+    "particles": "6aba9e75f3f8ce2f",
     "effects": "da39a3ee5e6b4b0d",
-    "floaters": "cd7cd7a852180ab4",
+    "floaters": "71d8f92672234df3",
     "shockwaves": "da39a3ee5e6b4b0d",
     "projectiles": "da39a3ee5e6b4b0d",
-    "summons": "f1865bafc2434748",
+    "summons": "7a42ab3b7fc8750a",
     "pickups": "da39a3ee5e6b4b0d",
     "crates": "b533ee19254a5515"
    }
@@ -15137,9 +15114,9 @@
    "combo": [
     4,
     39,
-    53
+    62
    ],
-   "camX": 332.18535591945886,
+   "camX": 325.9794978208274,
    "meter": 100,
    "tokens": 2,
    "timers": [
@@ -15150,7 +15127,7 @@
     0,
     0,
     0,
-    2655,
+    2667,
     0,
     0,
     0,
@@ -15168,21 +15145,21 @@
    "boss": null,
    "player": {
     "kind": "player",
-    "x": 493.46535591945883,
+    "x": 487.2594978208274,
     "y": 160,
     "vx": 0,
     "vy": 0,
     "state": "ult",
-    "stateTime": 122,
+    "stateTime": 113,
     "hp": 100,
     "facing": 1,
     "weapon": "sword",
     "durability": null,
     "airborne": false,
     "move": null,
-    "moveTime": 27,
+    "moveTime": 19,
     "juggle": 0,
-    "invincible": 878,
+    "invincible": 887,
     "hitstop": 0,
     "token": false,
     "entering": false,
@@ -15192,12 +15169,12 @@
    "enemies": [
     {
      "kind": "grunt",
-     "x": 683.351876018882,
+     "x": 684.101876018882,
      "y": 154,
      "vx": 0,
      "vy": 0,
      "state": "ko",
-     "stateTime": 21,
+     "stateTime": 12,
      "hp": 0,
      "facing": -1,
      "weapon": "none",
@@ -15210,16 +15187,16 @@
      "token": false,
      "entering": false,
      "cooldown": 0,
-     "spacing": 55.25293335830793
+     "spacing": 51.092791181989014
     }
    ],
    "world": {
-    "particles": "144489bf68f4e58a",
+    "particles": "da39a3ee5e6b4b0d",
     "effects": "da39a3ee5e6b4b0d",
-    "floaters": "42da0f4bdc519b3e",
+    "floaters": "fd7f0f769001a24a",
     "shockwaves": "da39a3ee5e6b4b0d",
     "projectiles": "da39a3ee5e6b4b0d",
-    "summons": "da39a3ee5e6b4b0d",
+    "summons": "ed5bb9ca2277e598",
     "pickups": "da39a3ee5e6b4b0d",
     "crates": "b533ee19254a5515"
    }
@@ -15237,22 +15214,22 @@
    "combo": [
     4,
     39,
-    42
+    45
    ],
-   "camX": 332.18535591945886,
+   "camX": 325.9794978208274,
    "meter": 100,
    "tokens": 2,
    "timers": [
     0,
     0,
     0,
-    8,
+    17,
     0,
     0,
     0,
-    2666,
+    2684,
     0,
-    14,
+    17,
     0,
     0,
     29
@@ -15268,21 +15245,21 @@
    "boss": null,
    "player": {
     "kind": "player",
-    "x": 493.46535591945883,
+    "x": 487.2594978208274,
     "y": 160,
     "vx": 0,
     "vy": 0,
     "state": "ult",
-    "stateTime": 133,
+    "stateTime": 130,
     "hp": 100,
     "facing": 1,
     "weapon": "sword",
     "durability": null,
     "airborne": false,
     "move": null,
-    "moveTime": 27,
+    "moveTime": 19,
     "juggle": 0,
-    "invincible": 867,
+    "invincible": 870,
     "hitstop": 0,
     "token": false,
     "entering": false,
@@ -15292,12 +15269,12 @@
    "enemies": [
     {
      "kind": "grunt",
-     "x": 683.351876018882,
+     "x": 684.101876018882,
      "y": 154,
      "vx": 0,
      "vy": 0,
      "state": "ko",
-     "stateTime": 32,
+     "stateTime": 29,
      "hp": 0,
      "facing": -1,
      "weapon": "none",
@@ -15310,13 +15287,13 @@
      "token": false,
      "entering": false,
      "cooldown": 0,
-     "spacing": 55.25293335830793
+     "spacing": 51.092791181989014
     }
    ],
    "world": {
-    "particles": "96c3f3b8d05d9b49",
+    "particles": "c58647a1be7c45bc",
     "effects": "da39a3ee5e6b4b0d",
-    "floaters": "62d6e6925b4f4e67",
+    "floaters": "1db3334f639332fe",
     "shockwaves": "da39a3ee5e6b4b0d",
     "projectiles": "da39a3ee5e6b4b0d",
     "summons": "da39a3ee5e6b4b0d",
@@ -15337,9 +15314,9 @@
    "combo": [
     4,
     39,
-    17
+    26
    ],
-   "camX": 332.18535591945886,
+   "camX": 325.9794978208274,
    "meter": 100,
    "tokens": 2,
    "timers": [
@@ -15350,7 +15327,7 @@
     0,
     0,
     0,
-    2691,
+    2703,
     0,
     0,
     0,
@@ -15368,21 +15345,21 @@
    "boss": null,
    "player": {
     "kind": "player",
-    "x": 493.46535591945883,
+    "x": 487.2594978208274,
     "y": 160,
     "vx": 0,
     "vy": 0,
     "state": "ult",
-    "stateTime": 158,
+    "stateTime": 149,
     "hp": 100,
     "facing": 1,
     "weapon": "sword",
     "durability": null,
     "airborne": false,
     "move": null,
-    "moveTime": 27,
+    "moveTime": 19,
     "juggle": 0,
-    "invincible": 842,
+    "invincible": 851,
     "hitstop": 0,
     "token": false,
     "entering": false,
@@ -15392,12 +15369,12 @@
    "enemies": [
     {
      "kind": "grunt",
-     "x": 683.351876018882,
+     "x": 684.101876018882,
      "y": 154,
      "vx": 0,
      "vy": 0,
      "state": "ko",
-     "stateTime": 57,
+     "stateTime": 48,
      "hp": 0,
      "facing": -1,
      "weapon": "none",
@@ -15410,11 +15387,11 @@
      "token": false,
      "entering": false,
      "cooldown": 0,
-     "spacing": 55.25293335830793
+     "spacing": 51.092791181989014
     }
    ],
    "world": {
-    "particles": "4f03021afc76a4a8",
+    "particles": "b96945c9514f53b2",
     "effects": "da39a3ee5e6b4b0d",
     "floaters": "da39a3ee5e6b4b0d",
     "shockwaves": "da39a3ee5e6b4b0d",
@@ -15439,18 +15416,18 @@
     39,
     14
    ],
-   "camX": 332.18535591945886,
+   "camX": 325.9794978208274,
    "meter": 0,
    "tokens": 2,
    "timers": [
-    19,
+    28,
     0,
     0,
     0,
     0,
     0,
     0,
-    2694,
+    2715,
     0,
     0,
     0,
@@ -15468,21 +15445,21 @@
    "boss": null,
    "player": {
     "kind": "player",
-    "x": 493.46535591945883,
+    "x": 487.2594978208274,
     "y": 160,
     "vx": 0,
     "vy": 0,
     "state": "ult",
-    "stateTime": 28,
+    "stateTime": 19,
     "hp": 100,
     "facing": 1,
     "weapon": "sword",
     "durability": null,
     "airborne": false,
     "move": null,
-    "moveTime": 27,
+    "moveTime": 19,
     "juggle": 0,
-    "invincible": 972,
+    "invincible": 981,
     "hitstop": 0,
     "token": false,
     "entering": false,
@@ -15492,7 +15469,7 @@
    "enemies": [
     {
      "kind": "grunt",
-     "x": 683.351876018882,
+     "x": 684.101876018882,
      "y": 154,
      "vx": 0,
      "vy": 0,
@@ -15510,7 +15487,7 @@
      "token": false,
      "entering": false,
      "cooldown": 0,
-     "spacing": 55.25293335830793
+     "spacing": 51.092791181989014
     }
    ],
    "world": {
@@ -15537,9 +15514,9 @@
    "combo": [
     4,
     39,
-    3
+    12
    ],
-   "camX": 332.18535591945886,
+   "camX": 325.9794978208274,
    "meter": 0,
    "tokens": 2,
    "timers": [
@@ -15550,9 +15527,9 @@
     0,
     0,
     0,
-    2705,
+    2717,
     0,
-    2,
+    6,
     0,
     0,
     28
@@ -15568,35 +15545,58 @@
    "boss": null,
    "player": {
     "kind": "player",
-    "x": 493.46535591945883,
+    "x": 487.2594978208274,
     "y": 160,
     "vx": 0,
     "vy": 0,
     "state": "ult",
-    "stateTime": 58,
+    "stateTime": 49,
     "hp": 100,
     "facing": 1,
     "weapon": "sword",
     "durability": null,
     "airborne": false,
     "move": null,
-    "moveTime": 27,
+    "moveTime": 19,
     "juggle": 0,
-    "invincible": 942,
+    "invincible": 951,
     "hitstop": 0,
     "token": false,
     "entering": false,
     "cooldown": 56,
     "spacing": 67.42014126153663
    },
-   "enemies": [],
+   "enemies": [
+    {
+     "kind": "grunt",
+     "x": 684.101876018882,
+     "y": 154,
+     "vx": 0,
+     "vy": 0,
+     "state": "ko",
+     "stateTime": 62,
+     "hp": 0,
+     "facing": -1,
+     "weapon": "none",
+     "airborne": false,
+     "move": null,
+     "moveTime": 16,
+     "juggle": 1,
+     "invincible": 0,
+     "hitstop": 0,
+     "token": false,
+     "entering": false,
+     "cooldown": 0,
+     "spacing": 51.092791181989014
+    }
+   ],
    "world": {
-    "particles": "f0b8e89faf6bd7c0",
+    "particles": "5672de2c3f7125f0",
     "effects": "da39a3ee5e6b4b0d",
     "floaters": "da39a3ee5e6b4b0d",
     "shockwaves": "da39a3ee5e6b4b0d",
     "projectiles": "da39a3ee5e6b4b0d",
-    "summons": "16fd4aaf72733d36",
+    "summons": "92bd83f6fb356c48",
     "pickups": "da39a3ee5e6b4b0d",
     "crates": "b533ee19254a5515"
    }
@@ -15616,7 +15616,7 @@
     0,
     0
    ],
-   "camX": 332.18535591945886,
+   "camX": 325.9794978208274,
    "meter": 0,
    "tokens": 2,
    "timers": [
@@ -15627,9 +15627,9 @@
     0,
     0,
     0,
-    2735,
+    2747,
     0,
-    0,
+    1,
     0,
     0,
     28
@@ -15637,7 +15637,7 @@
    "camera": [
     0,
     0,
-    0
+    2
    ],
    "continues": 0,
    "banner": null,
@@ -15645,21 +15645,21 @@
    "boss": null,
    "player": {
     "kind": "player",
-    "x": 493.46535591945883,
+    "x": 487.2594978208274,
     "y": 160,
     "vx": 0,
     "vy": 0,
     "state": "ult",
-    "stateTime": 88,
+    "stateTime": 79,
     "hp": 100,
     "facing": 1,
     "weapon": "sword",
     "durability": null,
     "airborne": false,
     "move": null,
-    "moveTime": 27,
+    "moveTime": 19,
     "juggle": 0,
-    "invincible": 912,
+    "invincible": 921,
     "hitstop": 0,
     "token": false,
     "entering": false,
@@ -15668,12 +15668,12 @@
    },
    "enemies": [],
    "world": {
-    "particles": "ce7e8523af0ac446",
+    "particles": "f0363ff536286de3",
     "effects": "da39a3ee5e6b4b0d",
     "floaters": "da39a3ee5e6b4b0d",
     "shockwaves": "da39a3ee5e6b4b0d",
     "projectiles": "da39a3ee5e6b4b0d",
-    "summons": "0dee1a5f7e8ccd3c",
+    "summons": "25b13f410fd58da9",
     "pickups": "da39a3ee5e6b4b0d",
     "crates": "b533ee19254a5515"
    }
@@ -15693,7 +15693,7 @@
     0,
     0
    ],
-   "camX": 332.18535591945886,
+   "camX": 325.9794978208274,
    "meter": 0,
    "tokens": 2,
    "timers": [
@@ -15704,7 +15704,7 @@
     0,
     0,
     0,
-    2765,
+    2777,
     0,
     0,
     0,
@@ -15722,21 +15722,21 @@
    "boss": null,
    "player": {
     "kind": "player",
-    "x": 493.46535591945883,
+    "x": 487.2594978208274,
     "y": 160,
     "vx": 0,
     "vy": 0,
     "state": "ult",
-    "stateTime": 118,
+    "stateTime": 109,
     "hp": 100,
     "facing": 1,
     "weapon": "sword",
     "durability": null,
     "airborne": false,
     "move": null,
-    "moveTime": 27,
+    "moveTime": 19,
     "juggle": 0,
-    "invincible": 882,
+    "invincible": 891,
     "hitstop": 0,
     "token": false,
     "entering": false,
@@ -15745,12 +15745,12 @@
    },
    "enemies": [],
    "world": {
-    "particles": "fa2367418ce78d0b",
+    "particles": "09b25f2a6388782c",
     "effects": "da39a3ee5e6b4b0d",
     "floaters": "da39a3ee5e6b4b0d",
     "shockwaves": "da39a3ee5e6b4b0d",
     "projectiles": "da39a3ee5e6b4b0d",
-    "summons": "da39a3ee5e6b4b0d",
+    "summons": "a9fc53d3b52e0ff9",
     "pickups": "da39a3ee5e6b4b0d",
     "crates": "b533ee19254a5515"
    }
@@ -15770,20 +15770,20 @@
     0,
     0
    ],
-   "camX": 332.18535591945886,
+   "camX": 325.9794978208274,
    "meter": 0,
    "tokens": 2,
    "timers": [
     0,
     0,
     0,
-    12,
+    21,
     0,
     0,
     0,
-    2779,
+    2797,
     0,
-    15,
+    18,
     0,
     0,
     28
@@ -15799,21 +15799,21 @@
    "boss": null,
    "player": {
     "kind": "player",
-    "x": 493.46535591945883,
+    "x": 487.2594978208274,
     "y": 160,
     "vx": 0,
     "vy": 0,
     "state": "ult",
-    "stateTime": 132,
+    "stateTime": 129,
     "hp": 100,
     "facing": 1,
     "weapon": "sword",
     "durability": null,
     "airborne": false,
     "move": null,
-    "moveTime": 27,
+    "moveTime": 19,
     "juggle": 0,
-    "invincible": 868,
+    "invincible": 871,
     "hitstop": 0,
     "token": false,
     "entering": false,
@@ -15822,7 +15822,7 @@
    },
    "enemies": [],
    "world": {
-    "particles": "401b1285ce5f0f45",
+    "particles": "b3c6e54e001138bc",
     "effects": "da39a3ee5e6b4b0d",
     "floaters": "da39a3ee5e6b4b0d",
     "shockwaves": "da39a3ee5e6b4b0d",
@@ -15847,7 +15847,7 @@
     0,
     0
    ],
-   "camX": 332.18535591945886,
+   "camX": 325.9794978208274,
    "meter": 0,
    "tokens": 2,
    "timers": [
@@ -15858,9 +15858,9 @@
     0,
     0,
     0,
-    2801,
+    2813,
     0,
-    0,
+    2,
     0,
     0,
     27
@@ -15868,7 +15868,7 @@
    "camera": [
     0,
     0,
-    0
+    6
    ],
    "continues": 0,
    "banner": null,
@@ -15876,21 +15876,21 @@
    "boss": null,
    "player": {
     "kind": "player",
-    "x": 493.46535591945883,
+    "x": 487.2594978208274,
     "y": 160,
     "vx": 0,
     "vy": 0,
     "state": "ult",
-    "stateTime": 154,
+    "stateTime": 145,
     "hp": 100,
     "facing": 1,
     "weapon": "sword",
     "durability": null,
     "airborne": false,
     "move": null,
-    "moveTime": 27,
+    "moveTime": 19,
     "juggle": 0,
-    "invincible": 846,
+    "invincible": 855,
     "hitstop": 0,
     "token": false,
     "entering": false,
@@ -15899,7 +15899,7 @@
    },
    "enemies": [],
    "world": {
-    "particles": "65cb2ab4551ad325",
+    "particles": "a77cd71b9a78e60f",
     "effects": "da39a3ee5e6b4b0d",
     "floaters": "da39a3ee5e6b4b0d",
     "shockwaves": "da39a3ee5e6b4b0d",
@@ -15924,7 +15924,7 @@
     0,
     0
    ],
-   "camX": 369.2319603955529,
+   "camX": 343.72199568636563,
    "meter": 0,
    "tokens": 2,
    "timers": [
@@ -15935,7 +15935,7 @@
     0,
     0,
     0,
-    2831,
+    2843,
     0,
     0,
     0,
@@ -15953,9 +15953,9 @@
    "boss": null,
    "player": {
     "kind": "player",
-    "x": 547.2601631301226,
-    "y": 168,
-    "vx": 2.4773869628240863,
+    "x": 518.9794078751354,
+    "y": 160,
+    "vx": 2.40236881394566,
     "vy": 0,
     "state": "run",
     "stateTime": 0,
@@ -15965,9 +15965,9 @@
     "durability": null,
     "airborne": false,
     "move": null,
-    "moveTime": 27,
+    "moveTime": 19,
     "juggle": 0,
-    "invincible": 16,
+    "invincible": 25,
     "hitstop": 0,
     "token": false,
     "entering": false,
@@ -15976,7 +15976,7 @@
    },
    "enemies": [],
    "world": {
-    "particles": "f0f7cfade09c9144",
+    "particles": "0e1a8ca7ca73830c",
     "effects": "da39a3ee5e6b4b0d",
     "floaters": "da39a3ee5e6b4b0d",
     "shockwaves": "da39a3ee5e6b4b0d",
@@ -16001,7 +16001,7 @@
     0,
     0
    ],
-   "camX": 442.56178482123545,
+   "camX": 413.94515455414466,
    "meter": 0,
    "tokens": 2,
    "timers": [
@@ -16012,7 +16012,7 @@
     0,
     0,
     0,
-    2861,
+    2873,
     0,
     0,
     0,
@@ -16030,9 +16030,9 @@
    "boss": null,
    "player": {
     "kind": "player",
-    "x": 622.1330003958113,
-    "y": 184,
-    "vx": 2.4998274453496028,
+    "x": 593.4303861547827,
+    "y": 176,
+    "vx": 2.499254999890265,
     "vy": 0,
     "state": "run",
     "stateTime": 0,
@@ -16042,7 +16042,7 @@
     "durability": null,
     "airborne": false,
     "move": null,
-    "moveTime": 27,
+    "moveTime": 19,
     "juggle": 0,
     "invincible": 0,
     "hitstop": 0,
@@ -16053,7 +16053,7 @@
    },
    "enemies": [],
    "world": {
-    "particles": "34d8d771537512a1",
+    "particles": "8b28a1d963f69a14",
     "effects": "da39a3ee5e6b4b0d",
     "floaters": "da39a3ee5e6b4b0d",
     "shockwaves": "da39a3ee5e6b4b0d",
@@ -16078,7 +16078,7 @@
     0,
     0
    ],
-   "camX": 517.5196666195336,
+   "camX": 488.8158900421446,
    "meter": 0,
    "tokens": 2,
    "timers": [
@@ -16089,7 +16089,7 @@
     0,
     0,
     0,
-    2891,
+    2903,
     0,
     0,
     0,
@@ -16107,9 +16107,9 @@
    "boss": null,
    "player": {
     "kind": "player",
-    "x": 697.1320300475567,
+    "x": 668.4261967020225,
     "y": 184,
-    "vx": 2.4999986832769463,
+    "vx": 2.4999943150832644,
     "vy": 0,
     "state": "run",
     "stateTime": 0,
@@ -16119,7 +16119,7 @@
     "durability": null,
     "airborne": false,
     "move": null,
-    "moveTime": 27,
+    "moveTime": 19,
     "juggle": 0,
     "invincible": 0,
     "hitstop": 0,
@@ -16130,7 +16130,7 @@
    },
    "enemies": [],
    "world": {
-    "particles": "d25739ea436221da",
+    "particles": "be843d17d6843545",
     "effects": "da39a3ee5e6b4b0d",
     "floaters": "da39a3ee5e6b4b0d",
     "shockwaves": "da39a3ee5e6b4b0d",
@@ -16155,7 +16155,7 @@
     0,
     0
    ],
-   "camX": 592.5187107196151,
+   "camX": 563.8128987603465,
    "meter": 0,
    "tokens": 2,
    "timers": [
@@ -16166,7 +16166,7 @@
     0,
     0,
     0,
-    2921,
+    2933,
     0,
     0,
     0,
@@ -16184,9 +16184,9 @@
    "boss": null,
    "player": {
     "kind": "player",
-    "x": 772.1320226430621,
+    "x": 743.4261647333155,
     "y": 184,
-    "vx": 2.4999999899524026,
+    "vx": 2.499999956619767,
     "vy": 0,
     "state": "run",
     "stateTime": 0,
@@ -16196,7 +16196,7 @@
     "durability": null,
     "airborne": false,
     "move": null,
-    "moveTime": 27,
+    "moveTime": 19,
     "juggle": 0,
     "invincible": 0,
     "hitstop": 0,
@@ -16207,7 +16207,7 @@
    },
    "enemies": [],
    "world": {
-    "particles": "d2e04079082b4964",
+    "particles": "934cbb00b3548eb4",
     "effects": "da39a3ee5e6b4b0d",
     "floaters": "da39a3ee5e6b4b0d",
     "shockwaves": "da39a3ee5e6b4b0d",
@@ -16232,7 +16232,7 @@
     0,
     0
    ],
-   "camX": 605.3407106057701,
+   "camX": 620.0034627668209,
    "meter": 0,
    "tokens": 2,
    "timers": [
@@ -16243,7 +16243,7 @@
     0,
     0,
     0,
-    2951,
+    2963,
     0,
     0,
     0,
@@ -16261,9 +16261,9 @@
    "boss": null,
    "player": {
     "kind": "player",
-    "x": 752.4472695174801,
+    "x": 776.9928375173878,
     "y": 184,
-    "vx": -2.4379847502647767,
+    "vx": -2.1294128859468753,
     "vy": 0,
     "state": "run",
     "stateTime": 0,
@@ -16273,7 +16273,7 @@
     "durability": null,
     "airborne": false,
     "move": null,
-    "moveTime": 27,
+    "moveTime": 19,
     "juggle": 0,
     "invincible": 0,
     "hitstop": 0,
@@ -16285,7 +16285,7 @@
    "enemies": [
     {
      "kind": "bomber",
-     "x": 607.7186969898731,
+     "x": 599.9128371484938,
      "y": 176,
      "vx": 0.6,
      "vy": 0,
@@ -16302,12 +16302,12 @@
      "hitstop": 0,
      "token": false,
      "entering": true,
-     "cooldown": 42,
-     "spacing": 51.2902620495297
+     "cooldown": 41,
+     "spacing": 59.321997604332864
     }
    ],
    "world": {
-    "particles": "35ff010cd76873a5",
+    "particles": "10f556631840c30d",
     "effects": "da39a3ee5e6b4b0d",
     "floaters": "da39a3ee5e6b4b0d",
     "shockwaves": "da39a3ee5e6b4b0d",
@@ -16332,7 +16332,7 @@
     0,
     0
    ],
-   "camX": 534.737879936295,
+   "camX": 560.6977114777667,
    "meter": 0,
    "tokens": 2,
    "timers": [
@@ -16343,7 +16343,7 @@
     0,
     0,
     0,
-    2981,
+    2993,
     0,
     0,
     0,
@@ -16361,9 +16361,9 @@
    "boss": null,
    "player": {
     "kind": "player",
-    "x": 677.796007666362,
+    "x": 704.0768066170231,
     "y": 184,
-    "vx": -2.4995267765380595,
+    "vx": -2.497172138823734,
     "vy": 0,
     "state": "run",
     "stateTime": 0,
@@ -16373,7 +16373,7 @@
     "durability": null,
     "airborne": false,
     "move": null,
-    "moveTime": 27,
+    "moveTime": 19,
     "juggle": 0,
     "invincible": 0,
     "hitstop": 0,
@@ -16385,11 +16385,11 @@
    "enemies": [
     {
      "kind": "bomber",
-     "x": 613.7742541098734,
+     "x": 614.3683942684944,
      "y": 176,
-     "vx": -0.6,
+     "vx": 0,
      "vy": 0,
-     "state": "walk",
+     "state": "idle",
      "stateTime": 0,
      "hp": 40,
      "facing": 1,
@@ -16402,12 +16402,12 @@
      "hitstop": 0,
      "token": false,
      "entering": false,
-     "cooldown": 16,
-     "spacing": 51.2902620495297
+     "cooldown": 26,
+     "spacing": 59.321997604332864
     },
     {
      "kind": "grunt",
-     "x": 976.6526967426169,
+     "x": 983.6968385918152,
      "y": 184,
      "vx": -0.75,
      "vy": 0,
@@ -16424,12 +16424,12 @@
      "hitstop": 0,
      "token": false,
      "entering": true,
-     "cooldown": 37,
-     "spacing": 50.58255081670359
+     "cooldown": 33,
+     "spacing": 57.0778437089175
     }
    ],
    "world": {
-    "particles": "1025d5b1edcedf2c",
+    "particles": "ee0cee5fd3acddb7",
     "effects": "da39a3ee5e6b4b0d",
     "floaters": "da39a3ee5e6b4b0d",
     "shockwaves": "da39a3ee5e6b4b0d",
@@ -16448,14 +16448,14 @@
     300,
     1068
    ],
-   "score": 17920,
+   "score": 17847,
    "combo": [
-    1,
-    7,
-    108
+    0,
+    0,
+    0
    ],
-   "camX": 464.058422177038,
-   "meter": 5.6000000000000005,
+   "camX": 486.13571615855096,
+   "meter": 0,
    "tokens": 2,
    "timers": [
     0,
@@ -16465,17 +16465,17 @@
     0,
     0,
     0,
-    3011,
-    5,
-    7,
+    3023,
+    0,
+    0,
     0,
     0,
     26
    ],
    "camera": [
-    -0.6749999999999999,
     0,
-    2
+    0,
+    0
    ],
    "continues": 0,
    "banner": null,
@@ -16483,22 +16483,22 @@
    "boss": null,
    "player": {
     "kind": "player",
-    "x": 614.8958177938556,
-    "y": 176,
-    "vx": -0.4194277843260674,
+    "x": 629.0927088842254,
+    "y": 184,
+    "vx": -2.499978421271196,
     "vy": 0,
-    "state": "attack",
+    "state": "run",
     "stateTime": 0,
     "hp": 100,
     "facing": -1,
     "weapon": "sword",
     "durability": null,
     "airborne": false,
-    "move": "Low Reap",
-    "moveTime": 7,
+    "move": null,
+    "moveTime": 19,
     "juggle": 0,
     "invincible": 0,
-    "hitstop": 6,
+    "hitstop": 0,
     "token": false,
     "entering": false,
     "cooldown": 56,
@@ -16507,29 +16507,29 @@
    "enemies": [
     {
      "kind": "bomber",
-     "x": 596.3742541098727,
+     "x": 600.5683942684939,
      "y": 176,
-     "vx": -1.2,
-     "vy": -3.4,
-     "state": "juggle",
+     "vx": -0.6,
+     "vy": 0,
+     "state": "walk",
      "stateTime": 0,
-     "hp": 33,
+     "hp": 40,
      "facing": 1,
      "weapon": "none",
-     "airborne": true,
+     "airborne": false,
      "move": null,
      "moveTime": 0,
-     "juggle": 1,
+     "juggle": 0,
      "invincible": 0,
-     "hitstop": 6,
+     "hitstop": 0,
      "token": false,
      "entering": false,
      "cooldown": 0,
-     "spacing": 51.2902620495297
+     "spacing": 59.321997604332864
     },
     {
      "kind": "grunt",
-     "x": 954.1526967426169,
+     "x": 961.1968385918152,
      "y": 184,
      "vx": -0.75,
      "vy": 0,
@@ -16546,12 +16546,12 @@
      "hitstop": 0,
      "token": false,
      "entering": true,
-     "cooldown": 37,
-     "spacing": 50.58255081670359
+     "cooldown": 33,
+     "spacing": 57.0778437089175
     },
     {
      "kind": "knife",
-     "x": 531.4828634482258,
+     "x": 519.8270053445813,
      "y": 160,
      "vx": 0.95,
      "vy": 0,
@@ -16568,14 +16568,14 @@
      "hitstop": 0,
      "token": false,
      "entering": false,
-     "cooldown": 37,
-     "spacing": 52.04204588243738
+     "cooldown": 59,
+     "spacing": 78.71338383015245
     }
    ],
    "world": {
-    "particles": "07ec8bbdb1024548",
-    "effects": "422525e7fd57a527",
-    "floaters": "8782117dca7df607",
+    "particles": "02106e114306a743",
+    "effects": "da39a3ee5e6b4b0d",
+    "floaters": "da39a3ee5e6b4b0d",
     "shockwaves": "da39a3ee5e6b4b0d",
     "projectiles": "da39a3ee5e6b4b0d",
     "summons": "da39a3ee5e6b4b0d",
@@ -16596,9 +16596,9 @@
    "combo": [
     2,
     14,
-    94
+    105
    ],
-   "camX": 449.07568282414576,
+   "camX": 451.6744005893061,
    "meter": 11.200000000000001,
    "tokens": 2,
    "timers": [
@@ -16609,17 +16609,17 @@
     0,
     0,
     0,
-    3041,
+    3053,
     0,
-    0,
+    4,
     0,
     0,
     25
    ],
    "camera": [
+    -0.11865234375,
     0,
-    0,
-    0
+    2
    ],
    "continues": 0,
    "banner": null,
@@ -16627,9 +16627,9 @@
    "boss": null,
    "player": {
     "kind": "player",
-    "x": 605.8766713109272,
+    "x": 611.1446622966359,
     "y": 176,
-    "vx": -0.8452301824000004,
+    "vx": -0.6400000000000001,
     "vy": 0,
     "state": "attack",
     "stateTime": 0,
@@ -16638,11 +16638,11 @@
     "weapon": "sword",
     "durability": null,
     "airborne": false,
-    "move": "Spin Slash",
-    "moveTime": 6,
+    "move": "Return Cut",
+    "moveTime": 7,
     "juggle": 0,
     "invincible": 0,
-    "hitstop": 0,
+    "hitstop": 3,
     "token": false,
     "entering": false,
     "cooldown": 56,
@@ -16651,10 +16651,10 @@
    "enemies": [
     {
      "kind": "bomber",
-     "x": 580.0707653956923,
-     "y": 146.90800000000002,
-     "vx": -0.7443361812957612,
-     "vy": -0.3640000000000001,
+     "x": 584.5468296492251,
+     "y": 157.1,
+     "vx": -0.84,
+     "vy": -2.444,
      "state": "juggle",
      "stateTime": 0,
      "hp": 26,
@@ -16665,15 +16665,15 @@
      "moveTime": 0,
      "juggle": 2,
      "invincible": 0,
-     "hitstop": 0,
+     "hitstop": 3,
      "token": false,
      "entering": false,
      "cooldown": 0,
-     "spacing": 51.2902620495297
+     "spacing": 59.321997604332864
     },
     {
      "kind": "grunt",
-     "x": 931.6526967426169,
+     "x": 938.6968385918152,
      "y": 184,
      "vx": -0.75,
      "vy": 0,
@@ -16690,13 +16690,13 @@
      "hitstop": 0,
      "token": false,
      "entering": true,
-     "cooldown": 37,
-     "spacing": 50.58255081670359
+     "cooldown": 33,
+     "spacing": 57.0778437089175
     },
     {
      "kind": "knife",
-     "x": 554.4010868594269,
-     "y": 168,
+     "x": 530.3952287557818,
+     "y": 160,
      "vx": 0,
      "vy": 0,
      "state": "idle",
@@ -16712,14 +16712,14 @@
      "hitstop": 0,
      "token": false,
      "entering": false,
-     "cooldown": 7,
-     "spacing": 52.04204588243738
+     "cooldown": 29,
+     "spacing": 78.71338383015245
     }
    ],
    "world": {
-    "particles": "a3528a06fb2dd096",
-    "effects": "da39a3ee5e6b4b0d",
-    "floaters": "bdb92ee4116fa41a",
+    "particles": "b20033a918572109",
+    "effects": "f6cdd003408dd901",
+    "floaters": "6f624bedcf0ad235",
     "shockwaves": "da39a3ee5e6b4b0d",
     "projectiles": "da39a3ee5e6b4b0d",
     "summons": "da39a3ee5e6b4b0d",
@@ -16740,11 +16740,11 @@
    "combo": [
     4,
     31,
-    98
+    109
    ],
-   "camX": 437.38784459712576,
+   "camX": 437.92992066403275,
    "meter": 24.800000000000004,
-   "tokens": 1,
+   "tokens": 2,
    "timers": [
     0,
     0,
@@ -16753,17 +16753,17 @@
     0,
     0,
     0,
-    3071,
-    0,
-    0,
+    3083,
+    6,
+    8,
     0,
     0,
     25
    ],
    "camera": [
+    -0.8999999999999999,
     0,
-    0,
-    0
+    2
    ],
    "continues": 0,
    "banner": null,
@@ -16771,10 +16771,10 @@
    "boss": null,
    "player": {
     "kind": "player",
-    "x": 597.5055808379672,
-    "y": 161.4,
+    "x": 596.2010181571163,
+    "y": 176,
     "vx": -0.15032385536000004,
-    "vy": -3.200000000000001,
+    "vy": -4.4,
     "state": "attack",
     "stateTime": 0,
     "hp": 100,
@@ -16782,11 +16782,11 @@
     "weapon": "sword",
     "durability": null,
     "airborne": true,
-    "move": "Air Slash",
-    "moveTime": 4,
+    "move": "Moon Rise",
+    "moveTime": 9,
     "juggle": 0,
     "invincible": 0,
-    "hitstop": 0,
+    "hitstop": 7,
     "token": false,
     "entering": false,
     "cooldown": 56,
@@ -16795,10 +16795,10 @@
    "enemies": [
     {
      "kind": "bomber",
-     "x": 567.3437782901012,
-     "y": 127.30800000000002,
-     "vx": -0.37653462025,
-     "vy": -2.404000000000001,
+     "x": 567.0788117189722,
+     "y": 138.484,
+     "vx": -0.4,
+     "vy": -3.4440000000000004,
      "state": "juggle",
      "stateTime": 0,
      "hp": 9,
@@ -16809,15 +16809,15 @@
      "moveTime": 0,
      "juggle": 4,
      "invincible": 0,
-     "hitstop": 0,
+     "hitstop": 7,
      "token": false,
      "entering": false,
      "cooldown": 0,
-     "spacing": 51.2902620495297
+     "spacing": 59.321997604332864
     },
     {
      "kind": "grunt",
-     "x": 909.1526967426169,
+     "x": 916.1968385918152,
      "y": 184,
      "vx": -0.75,
      "vy": 0,
@@ -16834,12 +16834,156 @@
      "hitstop": 0,
      "token": false,
      "entering": true,
-     "cooldown": 37,
-     "spacing": 50.58255081670359
+     "cooldown": 33,
+     "spacing": 57.0778437089175
     },
     {
      "kind": "knife",
-     "x": 572.4510868594277,
+     "x": 523.0012033477823,
+     "y": 160,
+     "vx": -0.07354368000000001,
+     "vy": 0,
+     "state": "idle",
+     "stateTime": 0,
+     "hp": 32,
+     "facing": 1,
+     "weapon": "knife",
+     "airborne": false,
+     "move": null,
+     "moveTime": 0,
+     "juggle": 0,
+     "invincible": 0,
+     "hitstop": 0,
+     "token": false,
+     "entering": false,
+     "cooldown": 0,
+     "spacing": 78.71338383015245
+    }
+   ],
+   "world": {
+    "particles": "5f3d3b370f8194ea",
+    "effects": "fe7b895d84a43095",
+    "floaters": "836a85bea82d078f",
+    "shockwaves": "da39a3ee5e6b4b0d",
+    "projectiles": "da39a3ee5e6b4b0d",
+    "summons": "da39a3ee5e6b4b0d",
+    "pickups": "da39a3ee5e6b4b0d",
+    "crates": "b533ee19254a5515"
+   }
+  },
+  {
+   "tick": 4290,
+   "mode": "play",
+   "zone": 0,
+   "wave": 1,
+   "arena": [
+    300,
+    1068
+   ],
+   "score": 18238,
+   "combo": [
+    5,
+    35,
+    108
+   ],
+   "camX": 432.59071144164096,
+   "meter": 28.000000000000004,
+   "tokens": 1,
+   "timers": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    3113,
+    0,
+    5,
+    0,
+    0,
+    25
+   ],
+   "camera": [
+    -0.28125,
+    0,
+    1
+   ],
+   "continues": 0,
+   "banner": null,
+   "hint": null,
+   "boss": null,
+   "player": {
+    "kind": "player",
+    "x": 592.8938933391951,
+    "y": 153.66000000000003,
+    "vx": -0.15032385536000004,
+    "vy": -1.4,
+    "state": "attack",
+    "stateTime": 0,
+    "hp": 100,
+    "facing": -1,
+    "weapon": "sword",
+    "durability": null,
+    "airborne": true,
+    "move": "Air Whirl",
+    "moveTime": 6,
+    "juggle": 0,
+    "invincible": 0,
+    "hitstop": 4,
+    "token": false,
+    "entering": false,
+    "cooldown": 56,
+    "spacing": 67.42014126153663
+   },
+   "enemies": [
+    {
+     "kind": "bomber",
+     "x": 559.6487241550661,
+     "y": 128.496,
+     "vx": -0.6,
+     "vy": -1.9760000000000002,
+     "state": "juggle",
+     "stateTime": 0,
+     "hp": 5,
+     "facing": 1,
+     "weapon": "none",
+     "airborne": true,
+     "move": null,
+     "moveTime": 0,
+     "juggle": 5,
+     "invincible": 0,
+     "hitstop": 4,
+     "token": false,
+     "entering": false,
+     "cooldown": 0,
+     "spacing": 59.321997604332864
+    },
+    {
+     "kind": "grunt",
+     "x": 893.6968385918152,
+     "y": 184,
+     "vx": -0.75,
+     "vy": 0,
+     "state": "walk",
+     "stateTime": 0,
+     "hp": 36,
+     "facing": -1,
+     "weapon": "none",
+     "airborne": false,
+     "move": null,
+     "moveTime": 0,
+     "juggle": 0,
+     "invincible": 0,
+     "hitstop": 0,
+     "token": false,
+     "entering": true,
+     "cooldown": 33,
+     "spacing": 57.0778437089175
+    },
+    {
+     "kind": "knife",
+     "x": 543.8570771397833,
      "y": 168,
      "vx": 0.95,
      "vy": 0,
@@ -16857,160 +17001,16 @@
      "token": true,
      "entering": false,
      "cooldown": 0,
-     "spacing": 52.04204588243738
+     "spacing": 78.71338383015245
     }
    ],
    "world": {
-    "particles": "1f02208dacb4c951",
-    "effects": "da39a3ee5e6b4b0d",
-    "floaters": "5b261ca32ec5db23",
+    "particles": "e61b9607ddb05563",
+    "effects": "030803f91228f986",
+    "floaters": "f2d8012717f57570",
     "shockwaves": "da39a3ee5e6b4b0d",
     "projectiles": "da39a3ee5e6b4b0d",
     "summons": "da39a3ee5e6b4b0d",
-    "pickups": "da39a3ee5e6b4b0d",
-    "crates": "b533ee19254a5515"
-   }
-  },
-  {
-   "tick": 4290,
-   "mode": "play",
-   "zone": 0,
-   "wave": 1,
-   "arena": [
-    300,
-    1068
-   ],
-   "score": 18274,
-   "combo": [
-    5,
-    38,
-    81
-   ],
-   "camX": 431.69148893140095,
-   "meter": 10.400000000000006,
-   "tokens": 2,
-   "timers": [
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    3101,
-    0,
-    4,
-    0,
-    0,
-    25
-   ],
-   "camera": [
-    0,
-    0,
-    1
-   ],
-   "continues": 0,
-   "banner": null,
-   "hint": null,
-   "boss": null,
-   "player": {
-    "kind": "player",
-    "x": 589.4397514414865,
-    "y": 176,
-    "vx": 0,
-    "vy": 0,
-    "state": "attack",
-    "stateTime": 0,
-    "hp": 100,
-    "facing": -1,
-    "weapon": "sword",
-    "durability": null,
-    "airborne": false,
-    "move": "Sky Cut",
-    "moveTime": 1,
-    "juggle": 0,
-    "invincible": 0,
-    "hitstop": 0,
-    "token": false,
-    "entering": false,
-    "cooldown": 56,
-    "spacing": 67.42014126153663
-   },
-   "enemies": [
-    {
-     "kind": "bomber",
-     "x": 558.4723033862143,
-     "y": 168,
-     "vx": -0.07773302631679606,
-     "vy": 0,
-     "state": "down",
-     "stateTime": 1,
-     "hp": 9,
-     "facing": 1,
-     "weapon": "none",
-     "airborne": false,
-     "move": null,
-     "moveTime": 0,
-     "juggle": 4,
-     "invincible": 0,
-     "hitstop": 0,
-     "token": false,
-     "entering": false,
-     "cooldown": 0,
-     "spacing": 51.2902620495297
-    },
-    {
-     "kind": "grunt",
-     "x": 886.6526967426169,
-     "y": 184,
-     "vx": -0.75,
-     "vy": 0,
-     "state": "walk",
-     "stateTime": 0,
-     "hp": 36,
-     "facing": -1,
-     "weapon": "none",
-     "airborne": false,
-     "move": null,
-     "moveTime": 0,
-     "juggle": 0,
-     "invincible": 0,
-     "hitstop": 0,
-     "token": false,
-     "entering": true,
-     "cooldown": 37,
-     "spacing": 50.58255081670359
-    },
-    {
-     "kind": "knife",
-     "x": 567.8609891849833,
-     "y": 168,
-     "vx": -0.6649999999999999,
-     "vy": 0,
-     "state": "walk",
-     "stateTime": 0,
-     "hp": 25,
-     "facing": 1,
-     "weapon": "knife",
-     "airborne": false,
-     "move": null,
-     "moveTime": 0,
-     "juggle": 0,
-     "invincible": 0,
-     "hitstop": 0,
-     "token": false,
-     "entering": false,
-     "cooldown": 0,
-     "spacing": 52.04204588243738
-    }
-   ],
-   "world": {
-    "particles": "5c2e65df1d699573",
-    "effects": "da39a3ee5e6b4b0d",
-    "floaters": "c23f46c7f9e646aa",
-    "shockwaves": "da39a3ee5e6b4b0d",
-    "projectiles": "da39a3ee5e6b4b0d",
-    "summons": "812dee72025a6a2f",
     "pickups": "da39a3ee5e6b4b0d",
     "crates": "b533ee19254a5515"
    }
@@ -17024,14 +17024,14 @@
     300,
     1068
    ],
-   "score": 18936,
+   "score": 18339,
    "combo": [
-    9,
-    65,
-    87
+    7,
+    43,
+    93
    ],
-   "camX": 424.8241390729912,
-   "meter": 10.400000000000006,
+   "camX": 424.7508461921691,
+   "meter": 34.400000000000006,
    "tokens": 2,
    "timers": [
     0,
@@ -17041,7 +17041,7 @@
     0,
     0,
     0,
-    3131,
+    3143,
     0,
     0,
     0,
@@ -17059,19 +17059,19 @@
    "boss": null,
    "player": {
     "kind": "player",
-    "x": 585.187141557736,
-    "y": 176,
-    "vx": 0,
-    "vy": 0,
+    "x": 579.6087116534351,
+    "y": 153.76000000000002,
+    "vx": -1.4303238553600002,
+    "vy": 1.9000000000000004,
     "state": "attack",
     "stateTime": 0,
     "hp": 100,
     "facing": -1,
     "weapon": "sword",
     "durability": null,
-    "airborne": false,
-    "move": "Sky Cut",
-    "moveTime": 24,
+    "airborne": true,
+    "move": "Air Whirl",
+    "moveTime": 22,
     "juggle": 0,
     "invincible": 0,
     "hitstop": 0,
@@ -17083,29 +17083,29 @@
    "enemies": [
     {
      "kind": "bomber",
-     "x": 606.3945703598971,
-     "y": 150.6,
-     "vx": 2.4,
-     "vy": 1.5999999999999992,
-     "state": "ko",
+     "x": 548.5178789048214,
+     "y": 135.82800000000003,
+     "vx": -0.4570917673820617,
+     "vy": 2.8599999999999994,
+     "state": "juggle",
      "stateTime": 0,
-     "hp": 0,
+     "hp": 1,
      "facing": 1,
      "weapon": "none",
      "airborne": true,
      "move": null,
      "moveTime": 0,
-     "juggle": 5,
+     "juggle": 6,
      "invincible": 0,
      "hitstop": 0,
      "token": false,
      "entering": false,
      "cooldown": 0,
-     "spacing": 51.2902620495297
+     "spacing": 59.321997604332864
     },
     {
      "kind": "grunt",
-     "x": 864.1526967426169,
+     "x": 871.1968385918152,
      "y": 184,
      "vx": -0.75,
      "vy": 0,
@@ -17122,39 +17122,39 @@
      "hitstop": 0,
      "token": false,
      "entering": true,
-     "cooldown": 37,
-     "spacing": 50.58255081670359
+     "cooldown": 33,
+     "spacing": 57.0778437089175
     },
     {
      "kind": "knife",
-     "x": 564.3731023818642,
-     "y": 106.57999999999997,
-     "vx": -0.23914687609463228,
-     "vy": -1.7400000000000027,
-     "state": "juggle",
-     "stateTime": 0,
-     "hp": 10,
+     "x": 552.5865738693841,
+     "y": 168,
+     "vx": -0.08589934592000005,
+     "vy": 0,
+     "state": "hurt",
+     "stateTime": 5,
+     "hp": 28,
      "facing": 1,
      "weapon": "knife",
-     "airborne": true,
+     "airborne": false,
      "move": null,
      "moveTime": 0,
-     "juggle": 2,
+     "juggle": 0,
      "invincible": 0,
      "hitstop": 0,
      "token": false,
      "entering": false,
      "cooldown": 0,
-     "spacing": 52.04204588243738
+     "spacing": 78.71338383015245
     }
    ],
    "world": {
-    "particles": "bdac017b592eb379",
+    "particles": "09d084cd72822e9e",
     "effects": "da39a3ee5e6b4b0d",
-    "floaters": "9f7fed843c3a72c5",
+    "floaters": "93ba2ef0ccdf09c2",
     "shockwaves": "da39a3ee5e6b4b0d",
     "projectiles": "da39a3ee5e6b4b0d",
-    "summons": "b19dbbf33876594a",
+    "summons": "da39a3ee5e6b4b0d",
     "pickups": "da39a3ee5e6b4b0d",
     "crates": "b533ee19254a5515"
    }
@@ -17168,14 +17168,14 @@
     300,
     1068
    ],
-   "score": 19034,
+   "score": 18880,
    "combo": [
-    10,
-    72,
-    106
+    9,
+    61,
+    94
    ],
-   "camX": 414.66459755829044,
-   "meter": 6.000000000000006,
+   "camX": 407.42135423280536,
+   "meter": 14.400000000000006,
    "tokens": 2,
    "timers": [
     0,
@@ -17185,17 +17185,17 @@
     0,
     0,
     0,
-    3161,
-    3,
-    5,
+    3173,
+    0,
+    0,
     0,
     0,
     24
    ],
    "camera": [
-    -0.37968749999999996,
     0,
-    2
+    0,
+    0
    ],
    "continues": 0,
    "banner": null,
@@ -17203,22 +17203,22 @@
    "boss": null,
    "player": {
     "kind": "player",
-    "x": 573.0804947553039,
+    "x": 566.6507482972754,
     "y": 168,
-    "vx": -0.17867063951360007,
+    "vx": -0.12079595520000007,
     "vy": 0,
     "state": "attack",
-    "stateTime": 2,
+    "stateTime": 0,
     "hp": 100,
     "facing": -1,
     "weapon": "sword",
     "durability": null,
     "airborne": false,
-    "move": "Low Reap",
-    "moveTime": 8,
+    "move": "Sky Cut",
+    "moveTime": 17,
     "juggle": 0,
     "invincible": 0,
-    "hitstop": 4,
+    "hitstop": 0,
     "token": false,
     "entering": false,
     "cooldown": 56,
@@ -17227,29 +17227,29 @@
    "enemies": [
     {
      "kind": "bomber",
-     "x": 666.3945703598965,
-     "y": 184,
-     "vx": 0,
-     "vy": 0,
+     "x": 525.3018108176104,
+     "y": 153.66,
+     "vx": -2.4,
+     "vy": -0.24,
      "state": "ko",
-     "stateTime": 5,
+     "stateTime": 0,
      "hp": 0,
      "facing": 1,
      "weapon": "none",
-     "airborne": false,
+     "airborne": true,
      "move": null,
      "moveTime": 0,
-     "juggle": 5,
+     "juggle": 6,
      "invincible": 0,
      "hitstop": 0,
      "token": false,
      "entering": false,
      "cooldown": 0,
-     "spacing": 51.2902620495297
+     "spacing": 59.321997604332864
     },
     {
      "kind": "grunt",
-     "x": 841.6526967426169,
+     "x": 848.6968385918152,
      "y": 184,
      "vx": -0.75,
      "vy": 0,
@@ -17266,36 +17266,36 @@
      "hitstop": 0,
      "token": false,
      "entering": true,
-     "cooldown": 37,
-     "spacing": 50.58255081670359
+     "cooldown": 33,
+     "spacing": 57.0778437089175
     },
     {
      "kind": "knife",
-     "x": 559.1112256058396,
-     "y": 157.87999999999988,
-     "vx": -1.2,
-     "vy": -2.992,
+     "x": 543.4834351457284,
+     "y": 129.36,
+     "vx": -0.2658343504627719,
+     "vy": -3.9200000000000017,
      "state": "juggle",
      "stateTime": 0,
-     "hp": 3,
+     "hp": 19,
      "facing": 1,
      "weapon": "knife",
      "airborne": true,
      "move": null,
      "moveTime": 0,
-     "juggle": 3,
+     "juggle": 1,
      "invincible": 0,
-     "hitstop": 4,
+     "hitstop": 0,
      "token": false,
      "entering": false,
      "cooldown": 0,
-     "spacing": 52.04204588243738
+     "spacing": 78.71338383015245
     }
    ],
    "world": {
-    "particles": "54198b01d377ac1c",
-    "effects": "532c1e8626fc1b2b",
-    "floaters": "1fef07037dc3ca19",
+    "particles": "eee6cc7a1e6c409d",
+    "effects": "da39a3ee5e6b4b0d",
+    "floaters": "ced9304e25cfb2bd",
     "shockwaves": "da39a3ee5e6b4b0d",
     "projectiles": "da39a3ee5e6b4b0d",
     "summons": "da39a3ee5e6b4b0d",
@@ -17312,14 +17312,14 @@
     300,
     1068
    ],
-   "score": 19435,
+   "score": 19100,
    "combo": [
-    11,
-    79,
-    91
+    10,
+    76,
+    108
    ],
-   "camX": 410.7741699010758,
-   "meter": 11.600000000000007,
+   "camX": 401.4993872038156,
+   "meter": 4.400000000000006,
    "tokens": 2,
    "timers": [
     0,
@@ -17329,17 +17329,17 @@
     0,
     0,
     0,
-    3191,
-    0,
-    0,
+    3203,
+    8,
+    11,
     0,
     0,
     24
    ],
    "camera": [
+    -1.125,
     0,
-    0,
-    0
+    3
    ],
    "continues": 0,
    "banner": null,
@@ -17347,22 +17347,22 @@
    "boss": null,
    "player": {
     "kind": "player",
-    "x": 574.9635021220395,
+    "x": 559.3132379079246,
     "y": 168,
-    "vx": 1.1199999999999999,
+    "vx": -2.08,
     "vy": 0,
     "state": "attack",
     "stateTime": 2,
     "hp": 100,
-    "facing": 1,
+    "facing": -1,
     "weapon": "sword",
     "durability": null,
     "airborne": false,
-    "move": "Spin Slash",
-    "moveTime": 9,
+    "move": "Cleave",
+    "moveTime": 13,
     "juggle": 0,
     "invincible": 0,
-    "hitstop": 0,
+    "hitstop": 10,
     "token": false,
     "entering": false,
     "cooldown": 56,
@@ -17371,29 +17371,29 @@
    "enemies": [
     {
      "kind": "bomber",
-     "x": 666.3945703598965,
-     "y": 184,
+     "x": 506.1018108176106,
+     "y": 160,
      "vx": 0,
      "vy": 0,
      "state": "ko",
-     "stateTime": 35,
+     "stateTime": 22,
      "hp": 0,
      "facing": 1,
      "weapon": "none",
      "airborne": false,
      "move": null,
      "moveTime": 0,
-     "juggle": 5,
+     "juggle": 6,
      "invincible": 0,
      "hitstop": 0,
      "token": false,
      "entering": false,
      "cooldown": 0,
-     "spacing": 51.2902620495297
+     "spacing": 59.321997604332864
     },
     {
      "kind": "grunt",
-     "x": 819.1526967426169,
+     "x": 826.1968385918152,
      "y": 184,
      "vx": -0.75,
      "vy": 0,
@@ -17410,36 +17410,36 @@
      "hitstop": 0,
      "token": false,
      "entering": true,
-     "cooldown": 37,
-     "spacing": 50.58255081670359
+     "cooldown": 33,
+     "spacing": 57.0778437089175
     },
     {
      "kind": "knife",
-     "x": 523.7370483273946,
-     "y": 120.86399999999986,
-     "vx": -2.4,
-     "vy": -0.7400000000000009,
-     "state": "ko",
+     "x": 537.2887520871764,
+     "y": 128.77999999999992,
+     "vx": -2.04,
+     "vy": -2.444,
+     "state": "juggle",
      "stateTime": 0,
-     "hp": 0,
+     "hp": 4,
      "facing": 1,
      "weapon": "knife",
      "airborne": true,
      "move": null,
      "moveTime": 0,
-     "juggle": 3,
+     "juggle": 2,
      "invincible": 0,
-     "hitstop": 0,
+     "hitstop": 10,
      "token": false,
      "entering": false,
      "cooldown": 0,
-     "spacing": 52.04204588243738
+     "spacing": 78.71338383015245
     }
    ],
    "world": {
-    "particles": "fa9ce241461aa7e2",
-    "effects": "da39a3ee5e6b4b0d",
-    "floaters": "9714e97fc561eedd",
+    "particles": "2ab2dff9e7f07da5",
+    "effects": "e721570316396679",
+    "floaters": "7adbfb691fd5f4eb",
     "shockwaves": "da39a3ee5e6b4b0d",
     "projectiles": "da39a3ee5e6b4b0d",
     "summons": "da39a3ee5e6b4b0d",
@@ -17456,14 +17456,14 @@
     300,
     1068
    ],
-   "score": 19445,
+   "score": 19100,
    "combo": [
-    11,
-    79,
-    61
+    10,
+    76,
+    78
    ],
-   "camX": 449.521107908507,
-   "meter": 11.600000000000007,
+   "camX": 388.23795462639004,
+   "meter": 4.400000000000006,
    "tokens": 2,
    "timers": [
     0,
@@ -17473,7 +17473,7 @@
     0,
     0,
     0,
-    3221,
+    3233,
     0,
     0,
     0,
@@ -17491,19 +17491,19 @@
    "boss": null,
    "player": {
     "kind": "player",
-    "x": 626.0123015530946,
-    "y": 184,
-    "vx": 2.40236881394566,
+    "x": 545.3625876524233,
+    "y": 168,
+    "vx": -0.7120000000000002,
     "vy": 0,
-    "state": "run",
-    "stateTime": 0,
+    "state": "attack",
+    "stateTime": 2,
     "hp": 100,
-    "facing": 1,
+    "facing": -1,
     "weapon": "sword",
     "durability": null,
     "airborne": false,
-    "move": null,
-    "moveTime": 24,
+    "move": "Return Cut",
+    "moveTime": 8,
     "juggle": 0,
     "invincible": 0,
     "hitstop": 0,
@@ -17515,29 +17515,29 @@
    "enemies": [
     {
      "kind": "bomber",
-     "x": 666.3945703598965,
-     "y": 184,
+     "x": 506.1018108176106,
+     "y": 160,
      "vx": 0,
      "vy": 0,
      "state": "ko",
-     "stateTime": 65,
+     "stateTime": 52,
      "hp": 0,
      "facing": 1,
      "weapon": "none",
      "airborne": false,
      "move": null,
      "moveTime": 0,
-     "juggle": 5,
+     "juggle": 6,
      "invincible": 0,
      "hitstop": 0,
      "token": false,
      "entering": false,
      "cooldown": 0,
-     "spacing": 51.2902620495297
+     "spacing": 59.321997604332864
     },
     {
      "kind": "grunt",
-     "x": 796.6526967426169,
+     "x": 803.6968385918152,
      "y": 184,
      "vx": -0.75,
      "vy": 0,
@@ -17553,37 +17553,37 @@
      "invincible": 0,
      "hitstop": 0,
      "token": false,
-     "entering": false,
-     "cooldown": 28,
-     "spacing": 50.58255081670359
+     "entering": true,
+     "cooldown": 33,
+     "spacing": 57.0778437089175
     },
     {
      "kind": "knife",
-     "x": 453.4468542296996,
-     "y": 155.3,
-     "vx": 0,
-     "vy": 0.8,
-     "state": "ko",
+     "x": 502.34346869835395,
+     "y": 134.49999999999991,
+     "vx": -1.5078383240280868,
+     "vy": 2.7559999999999993,
+     "state": "juggle",
      "stateTime": 0,
-     "hp": 0,
+     "hp": 4,
      "facing": 1,
      "weapon": "knife",
      "airborne": true,
      "move": null,
      "moveTime": 0,
-     "juggle": 3,
+     "juggle": 2,
      "invincible": 0,
      "hitstop": 0,
      "token": false,
      "entering": false,
      "cooldown": 0,
-     "spacing": 52.04204588243738
+     "spacing": 78.71338383015245
     }
    ],
    "world": {
-    "particles": "d524d2f596d46bbf",
+    "particles": "b2cc525d5f3a726f",
     "effects": "da39a3ee5e6b4b0d",
-    "floaters": "c347cbe61f2a5910",
+    "floaters": "960df7165f8cfdcf",
     "shockwaves": "da39a3ee5e6b4b0d",
     "projectiles": "da39a3ee5e6b4b0d",
     "summons": "da39a3ee5e6b4b0d",
@@ -17600,14 +17600,14 @@
     300,
     1068
    ],
-   "score": 19445,
+   "score": 19100,
    "combo": [
-    11,
-    79,
-    31
+    10,
+    76,
+    48
    ],
-   "camX": 520.9513969318023,
-   "meter": 11.600000000000007,
+   "camX": 343.02245409800526,
+   "meter": 4.400000000000006,
    "tokens": 2,
    "timers": [
     0,
@@ -17617,7 +17617,7 @@
     0,
     0,
     0,
-    3251,
+    3263,
     0,
     0,
     0,
@@ -17635,21 +17635,21 @@
    "boss": null,
    "player": {
     "kind": "player",
-    "x": 700.4632798327419,
-    "y": 184,
-    "vx": 2.499254999890265,
+    "x": 485.1190301859781,
+    "y": 160,
+    "vx": -1.4627964013840833,
     "vy": 0,
-    "state": "run",
-    "stateTime": 0,
+    "state": "attack",
+    "stateTime": 4,
     "hp": 100,
-    "facing": 1,
+    "facing": -1,
     "weapon": "sword",
     "durability": null,
     "airborne": false,
-    "move": null,
-    "moveTime": 24,
+    "move": "Dash Slash",
+    "moveTime": 4,
     "juggle": 0,
-    "invincible": 0,
+    "invincible": 7,
     "hitstop": 0,
     "token": false,
     "entering": false,
@@ -17659,7 +17659,7 @@
    "enemies": [
     {
      "kind": "grunt",
-     "x": 774.1526967426169,
+     "x": 781.1968385918152,
      "y": 184,
      "vx": -0.75,
      "vy": 0,
@@ -17675,35 +17675,35 @@
      "invincible": 0,
      "hitstop": 0,
      "token": false,
-     "entering": false,
-     "cooldown": 0,
-     "spacing": 50.58255081670359
+     "entering": true,
+     "cooldown": 33,
+     "spacing": 57.0778437089175
     },
     {
      "kind": "knife",
-     "x": 524.4652310816741,
+     "x": 489.92335581082506,
      "y": 160,
      "vx": 0,
      "vy": 0,
-     "state": "ko",
-     "stateTime": 26,
-     "hp": 0,
+     "state": "down",
+     "stateTime": 23,
+     "hp": 4,
      "facing": 1,
      "weapon": "knife",
      "airborne": false,
      "move": null,
      "moveTime": 0,
-     "juggle": 3,
+     "juggle": 2,
      "invincible": 0,
      "hitstop": 0,
      "token": false,
      "entering": false,
      "cooldown": 0,
-     "spacing": 52.04204588243738
+     "spacing": 78.71338383015245
     }
    ],
    "world": {
-    "particles": "fc533006d58d4c13",
+    "particles": "c4a0a89f605dbceb",
     "effects": "da39a3ee5e6b4b0d",
     "floaters": "da39a3ee5e6b4b0d",
     "shockwaves": "da39a3ee5e6b4b0d",
@@ -17722,15 +17722,15 @@
     300,
     1068
    ],
-   "score": 19445,
+   "score": 19100,
    "combo": [
-    11,
-    79,
-    1
+    10,
+    76,
+    18
    ],
-   "camX": 598.166634135474,
-   "meter": 1.6000000000000068,
-   "tokens": 1,
+   "camX": 311.69414832521727,
+   "meter": 4.400000000000006,
+   "tokens": 2,
    "timers": [
     0,
     0,
@@ -17739,7 +17739,7 @@
     0,
     0,
     0,
-    3281,
+    3293,
     0,
     0,
     0,
@@ -17757,9 +17757,9 @@
    "boss": null,
    "player": {
     "kind": "player",
-    "x": 775.1318827464326,
-    "y": 184,
-    "vx": 1.1702371211072666,
+    "x": 473.5797009652173,
+    "y": 160,
+    "vx": 0.2621440000000001,
     "vy": 0,
     "state": "attack",
     "stateTime": 4,
@@ -17768,10 +17768,10 @@
     "weapon": "sword",
     "durability": null,
     "airborne": false,
-    "move": "Sky Cut",
-    "moveTime": 5,
+    "move": "Return Cut",
+    "moveTime": 2,
     "juggle": 0,
-    "invincible": 6,
+    "invincible": 0,
     "hitstop": 0,
     "token": false,
     "entering": false,
@@ -17781,51 +17781,51 @@
    "enemies": [
     {
      "kind": "grunt",
-     "x": 786.5032503426165,
+     "x": 758.6968385918152,
      "y": 184,
-     "vx": 0.33599999999999997,
+     "vx": -0.75,
      "vy": 0,
-     "state": "attack",
+     "state": "walk",
      "stateTime": 0,
      "hp": 36,
      "facing": -1,
      "weapon": "none",
      "airborne": false,
-     "move": "Punch",
-     "moveTime": 2,
+     "move": null,
+     "moveTime": 0,
      "juggle": 0,
      "invincible": 0,
      "hitstop": 0,
-     "token": true,
-     "entering": false,
-     "cooldown": 0,
-     "spacing": 50.58255081670359
+     "token": false,
+     "entering": true,
+     "cooldown": 33,
+     "spacing": 57.0778437089175
     },
     {
      "kind": "knife",
-     "x": 602.027736597616,
-     "y": 176,
+     "x": 489.92335581082506,
+     "y": 160,
      "vx": 0,
      "vy": 0,
-     "state": "ko",
-     "stateTime": 56,
-     "hp": 0,
+     "state": "getup",
+     "stateTime": 9,
+     "hp": 4,
      "facing": 1,
      "weapon": "knife",
      "airborne": false,
      "move": null,
      "moveTime": 0,
-     "juggle": 3,
+     "juggle": 2,
      "invincible": 0,
      "hitstop": 0,
      "token": false,
      "entering": false,
      "cooldown": 0,
-     "spacing": 52.04204588243738
+     "spacing": 78.71338383015245
     }
    ],
    "world": {
-    "particles": "89d5b194e18451d0",
+    "particles": "62db477386e537e8",
     "effects": "da39a3ee5e6b4b0d",
     "floaters": "da39a3ee5e6b4b0d",
     "shockwaves": "da39a3ee5e6b4b0d",
@@ -17844,14 +17844,14 @@
     300,
     1068
    ],
-   "score": 19539,
+   "score": 19501,
    "combo": [
-    1,
-    9,
-    83
+    11,
+    83,
+    86
    ],
-   "camX": 617.7702491369805,
-   "meter": 1.6000000000000068,
+   "camX": 322.22534122824726,
+   "meter": 10.000000000000007,
    "tokens": 2,
    "timers": [
     0,
@@ -17861,7 +17861,7 @@
     0,
     0,
     0,
-    3311,
+    3323,
     0,
     0,
     0,
@@ -17879,9 +17879,9 @@
    "boss": null,
    "player": {
     "kind": "player",
-    "x": 779.9077857160258,
-    "y": 184,
-    "vx": 0,
+    "x": 490.68212354953727,
+    "y": 160,
+    "vx": 1.0251658240000001,
     "vy": 0,
     "state": "attack",
     "stateTime": 4,
@@ -17890,8 +17890,8 @@
     "weapon": "sword",
     "durability": null,
     "airborne": false,
-    "move": "Sky Cut",
-    "moveTime": 28,
+    "move": "Spin Slash",
+    "moveTime": 16,
     "juggle": 0,
     "invincible": 0,
     "hitstop": 0,
@@ -17903,31 +17903,53 @@
    "enemies": [
     {
      "kind": "grunt",
-     "x": 794.7444791653332,
-     "y": 119.39999999999998,
-     "vx": 0.22511769543566537,
-     "vy": -1.0600000000000032,
-     "state": "juggle",
+     "x": 736.1968385918152,
+     "y": 184,
+     "vx": -0.75,
+     "vy": 0,
+     "state": "walk",
      "stateTime": 0,
-     "hp": 27,
+     "hp": 36,
      "facing": -1,
      "weapon": "none",
+     "airborne": false,
+     "move": null,
+     "moveTime": 0,
+     "juggle": 0,
+     "invincible": 0,
+     "hitstop": 0,
+     "token": false,
+     "entering": true,
+     "cooldown": 33,
+     "spacing": 57.0778437089175
+    },
+    {
+     "kind": "knife",
+     "x": 528.3233558108248,
+     "y": 137.76,
+     "vx": 2.4,
+     "vy": 0.5599999999999992,
+     "state": "ko",
+     "stateTime": 0,
+     "hp": 0,
+     "facing": 1,
+     "weapon": "knife",
      "airborne": true,
      "move": null,
-     "moveTime": 6,
-     "juggle": 1,
+     "moveTime": 0,
+     "juggle": 0,
      "invincible": 0,
      "hitstop": 0,
      "token": false,
      "entering": false,
-     "cooldown": 0,
-     "spacing": 50.58255081670359
+     "cooldown": 30,
+     "spacing": 78.71338383015245
     }
    ],
    "world": {
-    "particles": "309de06c9715b540",
+    "particles": "bf0ba14e9b35b127",
     "effects": "da39a3ee5e6b4b0d",
-    "floaters": "5ecab250eed388e3",
+    "floaters": "def2d1286bd34526",
     "shockwaves": "da39a3ee5e6b4b0d",
     "projectiles": "da39a3ee5e6b4b0d",
     "summons": "da39a3ee5e6b4b0d",
@@ -17944,14 +17966,14 @@
     300,
     1068
    ],
-   "score": 19615,
+   "score": 19511,
    "combo": [
-    2,
-    16,
-    98
+    11,
+    83,
+    56
    ],
-   "camX": 623.3589318010887,
-   "meter": 7.200000000000007,
+   "camX": 371.5013483790895,
+   "meter": 10.000000000000007,
    "tokens": 2,
    "timers": [
     0,
@@ -17961,7 +17983,7 @@
     0,
     0,
     0,
-    3341,
+    3353,
     0,
     0,
     0,
@@ -17979,19 +18001,19 @@
    "boss": null,
    "player": {
     "kind": "player",
-    "x": 786.3223388040255,
-    "y": 184,
-    "vx": 0.2097152000000001,
+    "x": 549.6308658672717,
+    "y": 168,
+    "vx": 2.468701678649255,
     "vy": 0,
-    "state": "attack",
-    "stateTime": 4,
+    "state": "run",
+    "stateTime": 0,
     "hp": 100,
     "facing": 1,
     "weapon": "sword",
     "durability": null,
     "airborne": false,
-    "move": "Low Reap",
-    "moveTime": 3,
+    "move": null,
+    "moveTime": 24,
     "juggle": 0,
     "invincible": 0,
     "hitstop": 0,
@@ -18003,31 +18025,53 @@
    "enemies": [
     {
      "kind": "grunt",
-     "x": 801.6702376672912,
-     "y": 141.48399999999992,
-     "vx": 0.7907227025249998,
-     "vy": -1.4040000000000001,
-     "state": "juggle",
+     "x": 713.6968385918152,
+     "y": 184,
+     "vx": -0.75,
+     "vy": 0,
+     "state": "walk",
      "stateTime": 0,
-     "hp": 20,
+     "hp": 36,
      "facing": -1,
      "weapon": "none",
-     "airborne": true,
+     "airborne": false,
      "move": null,
-     "moveTime": 6,
-     "juggle": 2,
+     "moveTime": 0,
+     "juggle": 0,
      "invincible": 0,
      "hitstop": 0,
      "token": false,
      "entering": false,
-     "cooldown": 0,
-     "spacing": 50.58255081670359
+     "cooldown": 23,
+     "spacing": 57.0778437089175
+    },
+    {
+     "kind": "knife",
+     "x": 600.3233558108241,
+     "y": 176,
+     "vx": 0,
+     "vy": 0,
+     "state": "ko",
+     "stateTime": 0,
+     "hp": 0,
+     "facing": 1,
+     "weapon": "knife",
+     "airborne": false,
+     "move": null,
+     "moveTime": 0,
+     "juggle": 0,
+     "invincible": 0,
+     "hitstop": 0,
+     "token": false,
+     "entering": false,
+     "cooldown": 30,
+     "spacing": 78.71338383015245
     }
    ],
    "world": {
-    "particles": "bf4e1c2592bd3c35",
+    "particles": "a16c78f4e6f680ac",
     "effects": "da39a3ee5e6b4b0d",
-    "floaters": "73535fd734bd6346",
+    "floaters": "4683d7e967920ea1",
     "shockwaves": "da39a3ee5e6b4b0d",
     "projectiles": "da39a3ee5e6b4b0d",
     "summons": "da39a3ee5e6b4b0d",
@@ -18044,14 +18088,14 @@
     300,
     1068
    ],
-   "score": 19786,
+   "score": 19511,
    "combo": [
-    4,
-    31,
-    107
+    11,
+    83,
+    26
    ],
-   "camX": 628.2527983119473,
-   "meter": 19.20000000000001,
+   "camX": 444.8844833430069,
+   "meter": 10.000000000000007,
    "tokens": 2,
    "timers": [
     0,
@@ -18061,17 +18105,17 @@
     0,
     0,
     0,
-    3371,
-    4,
-    6,
+    3383,
+    0,
+    0,
     0,
     0,
     23
    ],
    "camera": [
-    0.50625,
     0,
-    2
+    0,
+    0
    ],
    "continues": 0,
    "banner": null,
@@ -18079,22 +18123,22 @@
    "boss": null,
    "player": {
     "kind": "player",
-    "x": 790.6141415664702,
+    "x": 624.4548620827578,
     "y": 184,
-    "vx": 0.10737418240000006,
-    "vy": -4.4,
-    "state": "attack",
-    "stateTime": 4,
+    "vx": 2.499761170034052,
+    "vy": 0,
+    "state": "run",
+    "stateTime": 0,
     "hp": 100,
     "facing": 1,
     "weapon": "sword",
     "durability": null,
-    "airborne": true,
-    "move": "Moon Rise",
-    "moveTime": 9,
+    "airborne": false,
+    "move": null,
+    "moveTime": 24,
     "juggle": 0,
     "invincible": 0,
-    "hitstop": 5,
+    "hitstop": 0,
     "token": false,
     "entering": false,
     "cooldown": 56,
@@ -18103,31 +18147,53 @@
    "enemies": [
     {
      "kind": "grunt",
-     "x": 817.1099798987249,
-     "y": 140.3919999999999,
-     "vx": 0.4,
-     "vy": -3.4440000000000004,
-     "state": "juggle",
+     "x": 691.1968385918152,
+     "y": 184,
+     "vx": -0.75,
+     "vy": 0,
+     "state": "walk",
      "stateTime": 0,
-     "hp": 5,
+     "hp": 36,
      "facing": -1,
      "weapon": "none",
-     "airborne": true,
+     "airborne": false,
      "move": null,
-     "moveTime": 6,
-     "juggle": 4,
+     "moveTime": 0,
+     "juggle": 0,
      "invincible": 0,
-     "hitstop": 5,
+     "hitstop": 0,
      "token": false,
      "entering": false,
      "cooldown": 0,
-     "spacing": 50.58255081670359
+     "spacing": 57.0778437089175
+    },
+    {
+     "kind": "knife",
+     "x": 600.3233558108241,
+     "y": 176,
+     "vx": 0,
+     "vy": 0,
+     "state": "ko",
+     "stateTime": 30,
+     "hp": 0,
+     "facing": 1,
+     "weapon": "knife",
+     "airborne": false,
+     "move": null,
+     "moveTime": 0,
+     "juggle": 0,
+     "invincible": 0,
+     "hitstop": 0,
+     "token": false,
+     "entering": false,
+     "cooldown": 30,
+     "spacing": 78.71338383015245
     }
    ],
    "world": {
-    "particles": "28618949bd09855a",
-    "effects": "f48f7ba33c5d5f00",
-    "floaters": "3e0c04e42e31dc89",
+    "particles": "3554deb164b44d05",
+    "effects": "da39a3ee5e6b4b0d",
+    "floaters": "da39a3ee5e6b4b0d",
     "shockwaves": "da39a3ee5e6b4b0d",
     "projectiles": "da39a3ee5e6b4b0d",
     "summons": "da39a3ee5e6b4b0d",
@@ -18144,32 +18210,32 @@
     300,
     1068
    ],
-   "score": 20170,
+   "score": 19584,
    "combo": [
-    5,
-    38,
-    107
+    1,
+    7,
+    106
    ],
-   "camX": 630.779274626026,
-   "meter": 24.80000000000001,
+   "camX": 513.0990065484767,
+   "meter": 15.600000000000009,
    "tokens": 2,
    "timers": [
     0,
     0,
     0,
-    36,
     0,
     0,
     0,
-    3397,
-    6,
-    6,
+    0,
+    3413,
+    0,
+    5,
     0,
     0,
     22
    ],
    "camera": [
-    1.0546875,
+    0.158203125,
     0,
     2
    ],
@@ -18179,22 +18245,22 @@
    "boss": null,
    "player": {
     "kind": "player",
-    "x": 792.6542510320703,
-    "y": 157.4,
-    "vx": 0.10737418240000006,
-    "vy": -1.4,
+    "x": 682.6320873928263,
+    "y": 184,
+    "vx": 0.6400000000000001,
+    "vy": 0,
     "state": "attack",
-    "stateTime": 4,
+    "stateTime": 0,
     "hp": 100,
     "facing": 1,
     "weapon": "sword",
     "durability": null,
-    "airborne": true,
-    "move": "Air Rising Cut",
-    "moveTime": 6,
+    "airborne": false,
+    "move": "Slash",
+    "moveTime": 7,
     "juggle": 0,
     "invincible": 0,
-    "hitstop": 5,
+    "hitstop": 4,
     "token": false,
     "entering": false,
     "cooldown": 56,
@@ -18203,31 +18269,53 @@
    "enemies": [
     {
      "kind": "grunt",
-     "x": 823.6663416761356,
-     "y": 124.35599999999991,
-     "vx": 2.4,
-     "vy": -3.6,
-     "state": "ko",
-     "stateTime": 0,
-     "hp": 0,
+     "x": 701.1773921918146,
+     "y": 184,
+     "vx": 1.3,
+     "vy": 0,
+     "state": "hurt",
+     "stateTime": 19,
+     "hp": 29,
      "facing": -1,
      "weapon": "none",
-     "airborne": true,
+     "airborne": false,
      "move": null,
-     "moveTime": 6,
-     "juggle": 4,
+     "moveTime": 0,
+     "juggle": 0,
      "invincible": 0,
-     "hitstop": 5,
+     "hitstop": 4,
      "token": false,
      "entering": false,
      "cooldown": 0,
-     "spacing": 50.58255081670359
+     "spacing": 82.55330141820014
+    },
+    {
+     "kind": "knife",
+     "x": 600.3233558108241,
+     "y": 176,
+     "vx": 0,
+     "vy": 0,
+     "state": "ko",
+     "stateTime": 60,
+     "hp": 0,
+     "facing": 1,
+     "weapon": "knife",
+     "airborne": false,
+     "move": null,
+     "moveTime": 0,
+     "juggle": 0,
+     "invincible": 0,
+     "hitstop": 0,
+     "token": false,
+     "entering": false,
+     "cooldown": 30,
+     "spacing": 78.71338383015245
     }
    ],
    "world": {
-    "particles": "d1c5ffbf963a8a5c",
-    "effects": "9822f36021628817",
-    "floaters": "a6225a9cf19fbfb5",
+    "particles": "48650757e975505b",
+    "effects": "26a41156300252dd",
+    "floaters": "47bcfe6dc8fd97ec",
     "shockwaves": "da39a3ee5e6b4b0d",
     "projectiles": "da39a3ee5e6b4b0d",
     "summons": "da39a3ee5e6b4b0d",
@@ -18244,24 +18332,24 @@
     300,
     1068
    ],
-   "score": 20170,
+   "score": 19660,
    "combo": [
-    5,
-    38,
-    97
+    2,
+    14,
+    92
    ],
-   "camX": 631.6720204150876,
-   "meter": 14.800000000000011,
+   "camX": 526.0731969467499,
+   "meter": 11.20000000000001,
    "tokens": 2,
    "timers": [
     0,
     0,
     0,
-    6,
     0,
     0,
     0,
-    3407,
+    0,
+    3443,
     0,
     0,
     0,
@@ -18269,7 +18357,7 @@
     22
    ],
    "camera": [
-    0.05939316004514694,
+    0,
     0,
     0
    ],
@@ -18279,19 +18367,19 @@
    "boss": null,
    "player": {
     "kind": "player",
-    "x": 794.3911219440703,
-    "y": 154.9,
-    "vx": 0.5073741824000001,
-    "vy": 0.10000000000000014,
+    "x": 688.951619097146,
+    "y": 184,
+    "vx": 0.06871947673600004,
+    "vy": 0,
     "state": "attack",
-    "stateTime": 4,
+    "stateTime": 0,
     "hp": 100,
     "facing": 1,
     "weapon": "sword",
     "durability": null,
-    "airborne": true,
-    "move": "Meteor Slash",
-    "moveTime": 3,
+    "airborne": false,
+    "move": "Rising Dragon",
+    "moveTime": 8,
     "juggle": 0,
     "invincible": 0,
     "hitstop": 0,
@@ -18303,31 +18391,31 @@
    "enemies": [
     {
      "kind": "grunt",
-     "x": 835.6663416761355,
-     "y": 110.2559999999999,
-     "vx": 2.4,
-     "vy": -2.3000000000000007,
-     "state": "ko",
-     "stateTime": 0,
-     "hp": 0,
+     "x": 713.0533576830144,
+     "y": 184,
+     "vx": 0.15032385536000004,
+     "vy": 0,
+     "state": "hurt",
+     "stateTime": 9,
+     "hp": 22,
      "facing": -1,
      "weapon": "none",
-     "airborne": true,
+     "airborne": false,
      "move": null,
-     "moveTime": 6,
-     "juggle": 4,
+     "moveTime": 0,
+     "juggle": 0,
      "invincible": 0,
      "hitstop": 0,
      "token": false,
      "entering": false,
      "cooldown": 0,
-     "spacing": 50.58255081670359
+     "spacing": 82.55330141820014
     }
    ],
    "world": {
-    "particles": "c8391d2ed4f4029c",
-    "effects": "a1c2d52ad2eada8c",
-    "floaters": "1688aa6034175c22",
+    "particles": "ab16a1712faa9e98",
+    "effects": "da39a3ee5e6b4b0d",
+    "floaters": "bc3ad72f27017ac7",
     "shockwaves": "da39a3ee5e6b4b0d",
     "projectiles": "da39a3ee5e6b4b0d",
     "summons": "da39a3ee5e6b4b0d",
@@ -18344,14 +18432,14 @@
     300,
     1068
    ],
-   "score": 20170,
+   "score": 19772,
    "combo": [
-    5,
-    38,
-    71
+    3,
+    24,
+    80
    ],
-   "camX": 659.4058059175698,
-   "meter": 14.800000000000011,
+   "camX": 532.7966850826682,
+   "meter": 11.20000000000001,
    "tokens": 2,
    "timers": [
     0,
@@ -18361,7 +18449,7 @@
     0,
     0,
     0,
-    3433,
+    3473,
     0,
     0,
     0,
@@ -18379,19 +18467,19 @@
    "boss": null,
    "player": {
     "kind": "player",
-    "x": 834.9043472444556,
+    "x": 694.7405128646133,
     "y": 184,
-    "vx": 2.353971965155514,
+    "vx": 0,
     "vy": 0,
-    "state": "run",
+    "state": "attack",
     "stateTime": 0,
     "hp": 100,
     "facing": 1,
     "weapon": "sword",
     "durability": null,
     "airborne": false,
-    "move": null,
-    "moveTime": 17,
+    "move": "Return Cut",
+    "moveTime": 4,
     "juggle": 0,
     "invincible": 0,
     "hitstop": 0,
@@ -18403,31 +18491,31 @@
    "enemies": [
     {
      "kind": "grunt",
-     "x": 898.0663416761349,
-     "y": 141.71599999999987,
-     "vx": 2.4,
-     "vy": 4.459999999999997,
-     "state": "ko",
-     "stateTime": 0,
-     "hp": 0,
+     "x": 718.3426938014364,
+     "y": 120.59999999999997,
+     "vx": 0.2217409300041304,
+     "vy": -0.7000000000000035,
+     "state": "juggle",
+     "stateTime": 8,
+     "hp": 12,
      "facing": -1,
      "weapon": "none",
      "airborne": true,
      "move": null,
-     "moveTime": 6,
-     "juggle": 4,
+     "moveTime": 0,
+     "juggle": 1,
      "invincible": 0,
      "hitstop": 0,
      "token": false,
      "entering": false,
      "cooldown": 0,
-     "spacing": 50.58255081670359
+     "spacing": 82.55330141820014
     }
    ],
    "world": {
-    "particles": "c25036fc70660ba9",
+    "particles": "d87be76382ecf8af",
     "effects": "da39a3ee5e6b4b0d",
-    "floaters": "8b38382274784b6f",
+    "floaters": "8b9edc9525eb3df0",
     "shockwaves": "da39a3ee5e6b4b0d",
     "projectiles": "da39a3ee5e6b4b0d",
     "summons": "da39a3ee5e6b4b0d",
@@ -18444,14 +18532,14 @@
     300,
     1068
    ],
-   "score": 20170,
+   "score": 19865,
    "combo": [
-    5,
-    38,
-    41
+    4,
+    32,
+    102
    ],
-   "camX": 683.4109197596047,
-   "meter": 14.800000000000011,
+   "camX": 542.1145184266924,
+   "meter": 17.60000000000001,
    "tokens": 2,
    "timers": [
     0,
@@ -18461,17 +18549,17 @@
     0,
     0,
     0,
-    3463,
+    3503,
     0,
-    0,
+    1,
     0,
     0,
     22
    ],
    "camera": [
+    0.12013549804687498,
     0,
-    0,
-    0
+    2
    ],
    "continues": 0,
    "banner": null,
@@ -18479,19 +18567,19 @@
    "boss": null,
    "player": {
     "kind": "player",
-    "x": 909.0831694410288,
+    "x": 704.6452962041329,
     "y": 184,
-    "vx": 2.498885695172002,
-    "vy": 0,
-    "state": "run",
+    "vx": 0.15032385536000004,
+    "vy": -4.4,
+    "state": "attack",
     "stateTime": 0,
     "hp": 100,
     "facing": 1,
     "weapon": "sword",
     "durability": null,
-    "airborne": false,
-    "move": null,
-    "moveTime": 17,
+    "airborne": true,
+    "move": "Moon Rise",
+    "moveTime": 9,
     "juggle": 0,
     "invincible": 0,
     "hitstop": 0,
@@ -18503,31 +18591,31 @@
    "enemies": [
     {
      "kind": "grunt",
-     "x": 950.8663416761344,
-     "y": 184,
-     "vx": 0,
-     "vy": 0,
-     "state": "ko",
+     "x": 722.618211638831,
+     "y": 176.2599999999999,
+     "vx": 0.4,
+     "vy": -3.948,
+     "state": "juggle",
      "stateTime": 8,
-     "hp": 0,
+     "hp": 4,
      "facing": -1,
      "weapon": "none",
-     "airborne": false,
+     "airborne": true,
      "move": null,
-     "moveTime": 6,
-     "juggle": 4,
+     "moveTime": 0,
+     "juggle": 2,
      "invincible": 0,
      "hitstop": 0,
      "token": false,
      "entering": false,
      "cooldown": 0,
-     "spacing": 50.58255081670359
+     "spacing": 82.55330141820014
     }
    ],
    "world": {
-    "particles": "efc24827db797b2b",
-    "effects": "da39a3ee5e6b4b0d",
-    "floaters": "8791ddda759f88e0",
+    "particles": "318d5bef49d305ae",
+    "effects": "8589f937ef8090a4",
+    "floaters": "2b891ea613e0644f",
     "shockwaves": "da39a3ee5e6b4b0d",
     "projectiles": "da39a3ee5e6b4b0d",
     "summons": "da39a3ee5e6b4b0d",
@@ -18539,39 +18627,39 @@
    "tick": 4710,
    "mode": "play",
    "zone": 0,
-   "wave": 2,
+   "wave": 1,
    "arena": [
-    684,
+    300,
     1068
    ],
-   "score": 20170,
+   "score": 20249,
    "combo": [
     5,
-    38,
-    11
+    39,
+    103
    ],
-   "camX": 684,
-   "meter": 14.800000000000011,
+   "camX": 544.4900204866994,
+   "meter": 23.20000000000001,
    "tokens": 2,
    "timers": [
     0,
     0,
     0,
+    23,
     0,
     0,
     0,
-    0,
-    3493,
-    0,
-    0,
+    3520,
+    2,
+    2,
     0,
     0,
     21
    ],
    "camera": [
+    0.333709716796875,
     0,
-    0,
-    0
+    2
    ],
    "continues": 0,
    "banner": null,
@@ -18579,22 +18667,22 @@
    "boss": null,
    "player": {
     "kind": "player",
-    "x": 984.0769032306264,
-    "y": 184,
-    "vx": 2.4999914970077426,
-    "vy": 0,
-    "state": "run",
+    "x": 706.2988586130936,
+    "y": 155.4,
+    "vx": 0.15032385536000004,
+    "vy": -1.4,
+    "state": "attack",
     "stateTime": 0,
     "hp": 100,
     "facing": 1,
     "weapon": "sword",
     "durability": null,
-    "airborne": false,
-    "move": null,
-    "moveTime": 17,
+    "airborne": true,
+    "move": "Air Slash",
+    "moveTime": 6,
     "juggle": 0,
     "invincible": 0,
-    "hitstop": 0,
+    "hitstop": 1,
     "token": false,
     "entering": false,
     "cooldown": 56,
@@ -18603,31 +18691,31 @@
    "enemies": [
     {
      "kind": "grunt",
-     "x": 950.8663416761344,
-     "y": 184,
-     "vx": 0,
-     "vy": 0,
+     "x": 726.641359149741,
+     "y": 149.9919999999999,
+     "vx": 2.4,
+     "vy": -3.6,
      "state": "ko",
-     "stateTime": 38,
+     "stateTime": 0,
      "hp": 0,
      "facing": -1,
      "weapon": "none",
-     "airborne": false,
+     "airborne": true,
      "move": null,
-     "moveTime": 6,
-     "juggle": 4,
+     "moveTime": 0,
+     "juggle": 2,
      "invincible": 0,
-     "hitstop": 0,
+     "hitstop": 1,
      "token": false,
      "entering": false,
      "cooldown": 0,
-     "spacing": 50.58255081670359
+     "spacing": 82.55330141820014
     }
    ],
    "world": {
-    "particles": "dc9fa41b8fcbb49d",
-    "effects": "da39a3ee5e6b4b0d",
-    "floaters": "af2aa0e8a9dccce0",
+    "particles": "96a6190e33efb09e",
+    "effects": "4de122f74b224a24",
+    "floaters": "1e642264c9916f7d",
     "shockwaves": "da39a3ee5e6b4b0d",
     "projectiles": "da39a3ee5e6b4b0d",
     "summons": "da39a3ee5e6b4b0d",
@@ -18639,19 +18727,19 @@
    "tick": 4740,
    "mode": "play",
    "zone": 0,
-   "wave": 2,
+   "wave": 1,
    "arena": [
-    684,
+    300,
     1068
    ],
-   "score": 20170,
+   "score": 20249,
    "combo": [
-    0,
-    0,
-    0
+    5,
+    39,
+    88
    ],
-   "camX": 684,
-   "meter": 14.800000000000011,
+   "camX": 552.1104280283878,
+   "meter": 13.20000000000001,
    "tokens": 2,
    "timers": [
     0,
@@ -18661,7 +18749,7 @@
     0,
     0,
     0,
-    3523,
+    3535,
     0,
     0,
     0,
@@ -18679,19 +18767,19 @@
    "boss": null,
    "player": {
     "kind": "player",
-    "x": 974.2571356613033,
-    "y": 184,
-    "vx": -2.4141657443111098,
-    "vy": 0,
-    "state": "run",
+    "x": 722.5464058662385,
+    "y": 154.3,
+    "vx": 1.9,
+    "vy": 0.3,
+    "state": "air",
     "stateTime": 0,
     "hp": 100,
-    "facing": -1,
+    "facing": 1,
     "weapon": "sword",
     "durability": null,
-    "airborne": false,
+    "airborne": true,
     "move": null,
-    "moveTime": 17,
+    "moveTime": 5,
     "juggle": 0,
     "invincible": 0,
     "hitstop": 0,
@@ -18703,53 +18791,31 @@
    "enemies": [
     {
      "kind": "grunt",
-     "x": 950.8663416761344,
-     "y": 184,
-     "vx": 0,
-     "vy": 0,
+     "x": 760.2413591497407,
+     "y": 126.89199999999988,
+     "vx": 2.4,
+     "vy": 0.03999999999999915,
      "state": "ko",
-     "stateTime": 68,
+     "stateTime": 0,
      "hp": 0,
      "facing": -1,
      "weapon": "none",
-     "airborne": false,
+     "airborne": true,
      "move": null,
-     "moveTime": 6,
-     "juggle": 4,
+     "moveTime": 0,
+     "juggle": 2,
      "invincible": 0,
      "hitstop": 0,
      "token": false,
      "entering": false,
      "cooldown": 0,
-     "spacing": 50.58255081670359
-    },
-    {
-     "kind": "hound",
-     "x": 691.9999999999991,
-     "y": 184,
-     "vx": 1.3,
-     "vy": 0,
-     "state": "walk",
-     "stateTime": 0,
-     "hp": 26,
-     "facing": 1,
-     "weapon": "none",
-     "airborne": false,
-     "move": null,
-     "moveTime": 0,
-     "juggle": 0,
-     "invincible": 0,
-     "hitstop": 0,
-     "token": false,
-     "entering": true,
-     "cooldown": 59,
-     "spacing": 73.97720242012292
+     "spacing": 82.55330141820014
     }
    ],
    "world": {
-    "particles": "9ec4c5de7f1abdd2",
+    "particles": "a96e31e71f8e3156",
     "effects": "da39a3ee5e6b4b0d",
-    "floaters": "da39a3ee5e6b4b0d",
+    "floaters": "b13b8f5af3dd48d8",
     "shockwaves": "da39a3ee5e6b4b0d",
     "projectiles": "da39a3ee5e6b4b0d",
     "summons": "da39a3ee5e6b4b0d",
@@ -18761,19 +18827,19 @@
    "tick": 4770,
    "mode": "play",
    "zone": 0,
-   "wave": 2,
+   "wave": 1,
    "arena": [
-    684,
+    300,
     1068
    ],
-   "score": 20170,
+   "score": 20249,
    "combo": [
-    0,
-    0,
-    0
+    5,
+    39,
+    58
    ],
-   "camX": 684,
-   "meter": 14.800000000000011,
+   "camX": 607.8818912850005,
+   "meter": 13.20000000000001,
    "tokens": 2,
    "timers": [
     0,
@@ -18783,7 +18849,7 @@
     0,
     0,
     0,
-    3553,
+    3565,
     0,
     0,
     0,
@@ -18801,9 +18867,9 @@
    "boss": null,
    "player": {
     "kind": "player",
-    "x": 994.3156257389684,
+    "x": 785.998859559441,
     "y": 184,
-    "vx": 2.4379847502647767,
+    "vx": 2.455449348258362,
     "vy": 0,
     "state": "run",
     "stateTime": 0,
@@ -18813,7 +18879,7 @@
     "durability": null,
     "airborne": false,
     "move": null,
-    "moveTime": 17,
+    "moveTime": 5,
     "juggle": 0,
     "invincible": 0,
     "hitstop": 0,
@@ -18824,54 +18890,32 @@
    },
    "enemies": [
     {
-     "kind": "hound",
-     "x": 730.9999999999977,
-     "y": 184,
-     "vx": 1.3,
-     "vy": 0,
-     "state": "walk",
+     "kind": "grunt",
+     "x": 832.24135914974,
+     "y": 178.5,
+     "vx": 2.4,
+     "vy": 0.54,
+     "state": "ko",
      "stateTime": 0,
-     "hp": 26,
-     "facing": 1,
+     "hp": 0,
+     "facing": -1,
      "weapon": "none",
-     "airborne": false,
+     "airborne": true,
      "move": null,
      "moveTime": 0,
-     "juggle": 0,
+     "juggle": 2,
      "invincible": 0,
      "hitstop": 0,
      "token": false,
      "entering": false,
-     "cooldown": 31,
-     "spacing": 73.97720242012292
-    },
-    {
-     "kind": "bomber",
-     "x": 1072.800000000002,
-     "y": 184,
-     "vx": -0.6,
-     "vy": 0,
-     "state": "walk",
-     "stateTime": 0,
-     "hp": 40,
-     "facing": -1,
-     "weapon": "none",
-     "airborne": false,
-     "move": null,
-     "moveTime": 0,
-     "juggle": 0,
-     "invincible": 0,
-     "hitstop": 0,
-     "token": false,
-     "entering": true,
-     "cooldown": 69,
-     "spacing": 47.300126819871366
+     "cooldown": 0,
+     "spacing": 82.55330141820014
     }
    ],
    "world": {
-    "particles": "edf0ebde73936051",
+    "particles": "99518cff2aa815d1",
     "effects": "da39a3ee5e6b4b0d",
-    "floaters": "da39a3ee5e6b4b0d",
+    "floaters": "cf9ecfca88c32c94",
     "shockwaves": "da39a3ee5e6b4b0d",
     "projectiles": "da39a3ee5e6b4b0d",
     "summons": "da39a3ee5e6b4b0d",
@@ -18885,280 +18929,280 @@
    "tick": 0,
    "frame": {
     "calls": 1451,
-    "digest": "a895c9422635755f"
+    "digest": "c5f6bf68937d19bf"
    }
   },
   {
    "tick": 120,
    "frame": {
     "calls": 1787,
-    "digest": "fd0b69ff5eae6bd6"
+    "digest": "353138bcfff5ed65"
    }
   },
   {
    "tick": 240,
    "frame": {
     "calls": 1776,
-    "digest": "71d47c768b1cddde"
+    "digest": "62182e45eb57ded4"
    }
   },
   {
    "tick": 360,
    "frame": {
     "calls": 1938,
-    "digest": "56ee12486cd2e8a7"
+    "digest": "29d8927e2e853f69"
    }
   },
   {
    "tick": 480,
    "frame": {
     "calls": 1943,
-    "digest": "f37aff1febab485f"
+    "digest": "73c5b4bdbf685510"
    }
   },
   {
    "tick": 600,
    "frame": {
     "calls": 2214,
-    "digest": "4e416dc6f8e95851"
+    "digest": "cbe566a1c7fbdf1b"
    }
   },
   {
    "tick": 720,
    "frame": {
     "calls": 2343,
-    "digest": "01fae2c422395a09"
+    "digest": "f0b3204b111638e0"
    }
   },
   {
    "tick": 840,
    "frame": {
     "calls": 2044,
-    "digest": "ddc480050db208aa"
+    "digest": "fbd10e6a57242de8"
    }
   },
   {
    "tick": 960,
    "frame": {
     "calls": 2731,
-    "digest": "98016829fdc7260b"
+    "digest": "ccc47bebce4e1abb"
    }
   },
   {
    "tick": 1080,
    "frame": {
     "calls": 1976,
-    "digest": "75906821427f28fe"
+    "digest": "4db371059608f668"
    }
   },
   {
    "tick": 1200,
    "frame": {
     "calls": 1872,
-    "digest": "39cd5a22ad86730e"
+    "digest": "e5effbc917165890"
    }
   },
   {
    "tick": 1320,
    "frame": {
     "calls": 2006,
-    "digest": "fc8d635a93e2e3a7"
+    "digest": "d7c328fb9c323694"
    }
   },
   {
    "tick": 1440,
    "frame": {
     "calls": 1925,
-    "digest": "3ac7fed1154fb86e"
+    "digest": "72f20f667f29ed73"
    }
   },
   {
    "tick": 1560,
    "frame": {
     "calls": 1949,
-    "digest": "abb2f8380b6e09e4"
+    "digest": "e63921c24ed4a161"
    }
   },
   {
    "tick": 1680,
    "frame": {
     "calls": 1889,
-    "digest": "24e3e2ba74fbb452"
+    "digest": "21d107651b219806"
    }
   },
   {
    "tick": 1800,
    "frame": {
     "calls": 1930,
-    "digest": "51e0e96cb97e646e"
+    "digest": "9f905cfc31fd19a4"
    }
   },
   {
    "tick": 1920,
    "frame": {
     "calls": 1827,
-    "digest": "833866876c1c42f5"
+    "digest": "88e6d380b5bdcf2b"
    }
   },
   {
    "tick": 2040,
    "frame": {
     "calls": 1825,
-    "digest": "dad9d8cc19e11210"
+    "digest": "0f4f65036d0f082e"
    }
   },
   {
    "tick": 2160,
    "frame": {
     "calls": 2271,
-    "digest": "1b4a874bc88de93c"
+    "digest": "9d061e8d60263560"
    }
   },
   {
    "tick": 2280,
    "frame": {
     "calls": 1781,
-    "digest": "78c68103da44b807"
+    "digest": "2b53729780b8f083"
    }
   },
   {
    "tick": 2400,
    "frame": {
     "calls": 1513,
-    "digest": "fdf80860374e521e"
+    "digest": "dff1706fecb73a30"
    }
   },
   {
    "tick": 2520,
    "frame": {
     "calls": 1409,
-    "digest": "c9461283b33f8a42"
+    "digest": "dffdd735f79440da"
    }
   },
   {
    "tick": 2640,
    "frame": {
     "calls": 1358,
-    "digest": "864113dfbd495f53"
+    "digest": "74a4ad76ef37bef4"
    }
   },
   {
    "tick": 2760,
    "frame": {
     "calls": 1897,
-    "digest": "44356178e9704750"
+    "digest": "cfffa511bdfcd959"
    }
   },
   {
    "tick": 2880,
    "frame": {
     "calls": 1859,
-    "digest": "fd0c5163f49f162e"
+    "digest": "f442b686461ac04d"
    }
   },
   {
    "tick": 3000,
    "frame": {
     "calls": 1557,
-    "digest": "68a2b7b5d5782678"
+    "digest": "4ef9cc8f0d7bc3c9"
    }
   },
   {
    "tick": 3120,
    "frame": {
-    "calls": 1285,
-    "digest": "5d7b118a17e6a8ed"
+    "calls": 1290,
+    "digest": "e7652782be5a85f9"
    }
   },
   {
    "tick": 3240,
    "frame": {
-    "calls": 1449,
-    "digest": "e9f194c969470fe5"
+    "calls": 1412,
+    "digest": "b478a8c134824e26"
    }
   },
   {
    "tick": 3360,
    "frame": {
-    "calls": 1878,
-    "digest": "68a61cd8eb47a412"
+    "calls": 1657,
+    "digest": "1e03a1913bd38239"
    }
   },
   {
    "tick": 3480,
    "frame": {
-    "calls": 1421,
-    "digest": "0964b08d1822aa6a"
+    "calls": 1609,
+    "digest": "63a85abeb2e03b27"
    }
   },
   {
    "tick": 3600,
    "frame": {
-    "calls": 1677,
-    "digest": "1f8deb8da2fce4d5"
+    "calls": 1419,
+    "digest": "bf192e1d1517087f"
    }
   },
   {
    "tick": 3720,
    "frame": {
-    "calls": 1685,
-    "digest": "f151c1790642e8f4"
+    "calls": 1745,
+    "digest": "7a86c9f5d9188d82"
    }
   },
   {
    "tick": 3840,
    "frame": {
-    "calls": 1443,
-    "digest": "d5e9e13a05f8880d"
+    "calls": 1440,
+    "digest": "654994d831e1d6f5"
    }
   },
   {
    "tick": 3960,
    "frame": {
-    "calls": 1535,
-    "digest": "d9b6248f2723d8e4"
+    "calls": 1529,
+    "digest": "e1eaa7ae29928114"
    }
   },
   {
    "tick": 4080,
    "frame": {
-    "calls": 1386,
-    "digest": "316eddbd342e96cb"
+    "calls": 1371,
+    "digest": "2de1009deb63277e"
    }
   },
   {
    "tick": 4200,
    "frame": {
-    "calls": 1628,
-    "digest": "2f0a43acb706fb67"
+    "calls": 1424,
+    "digest": "20cd50a71ac5359f"
    }
   },
   {
    "tick": 4320,
    "frame": {
-    "calls": 1518,
-    "digest": "d2e6fbe3cbb89d67"
+    "calls": 1420,
+    "digest": "1b0eb5b45c7802b5"
    }
   },
   {
    "tick": 4440,
    "frame": {
-    "calls": 1425,
-    "digest": "ef6372d98257d361"
+    "calls": 1553,
+    "digest": "f1e5c9039bd05f09"
    }
   },
   {
    "tick": 4560,
    "frame": {
-    "calls": 1539,
-    "digest": "5ef012f725760863"
+    "calls": 1441,
+    "digest": "0a79b53392f5faea"
    }
   },
   {
    "tick": 4680,
    "frame": {
-    "calls": 1390,
-    "digest": "b65bbf9785136d5a"
+    "calls": 1535,
+    "digest": "4a112976510bd0b5"
    }
   }
  ]

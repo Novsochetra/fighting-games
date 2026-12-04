@@ -83,7 +83,7 @@ describe('laying out a mission', () => {
       [camp.left - 120, 'ration'],
     ]);
     expect(mission.props).toEqual([
-      { kind: 'pineRidgeDoor', x: mission.length - 104.5, y: GROUND_Y },
+      { kind: 'pineRidgeDoor', x: mission.length - 25.5, y: GROUND_Y },
     ]);
   });
 
