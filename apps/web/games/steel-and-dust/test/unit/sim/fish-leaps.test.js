@@ -94,6 +94,21 @@ describe('a fish leaping by the convoy', () => {
     }
   });
 
+  it("leaps clear of the rear longboat's stern, which curls out behind its deck", () => {
+    const game = lakeGame({
+      boats: [
+        { kind: 'longboat', x: 600, width: 168 },
+        { kind: 'ferry', x: 790, width: 112 },
+      ],
+    });
+    const rear = periodsOf(game, 40).filter((leap) => !leap.lead);
+
+    expect(rear.length).toBeGreaterThan(0);
+    for (const leap of rear) {
+      expect(fishLeapX(game, leap) + FISH_HALF_WIDTH, `${leap.reach}`).toBeLessThan(600 - 19);
+    }
+  });
+
   it('has no leap on a road without a convoy', () => {
     const game = lakeGame({ boats: [] });
     updateFishLeap(game);

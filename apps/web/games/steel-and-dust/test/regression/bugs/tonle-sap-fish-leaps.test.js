@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { BOAT_KINDS } from '../../../src/data/boats.js';
 import { LAKE_LIFE } from '../../../src/data/lake-life.js';
 import { createPainter } from '../../../src/render/painter.js';
 import { drawLakeLife } from '../../../src/render/scene/lake-life.js';
@@ -42,14 +43,20 @@ function sailTheChase(game, eachTick) {
   }
 }
 
+// a raiders' boat launched once a fish is in the air races past in front of it, as every boat is
+// drawn over the lake beyond it: a leap can only keep clear of the boats on the water as it starts
 function fishClearOf(game, x) {
   const lake = game.terrain.water.find((span) => span.lake && span.from <= x && x <= span.to);
   const [left, right] = [x - FISH_HALF_WIDTH, x + FISH_HALF_WIDTH];
-  const underRaiders = game.boats.some(
-    (boat) => boat.raiders && boat.x < right && left < boat.x + boat.width,
-  );
+  const leapStart = game.fishLeap.period * LAKE_LIFE.leapEvery;
+  const afloat = game.boats.filter((boat) => !(boat.launchedAt >= leapStart));
+  const underBoat = afloat.some((boat) => {
+    const stern = boat.raiders ? 0 : BOAT_KINDS[boat.kind].deckLeft;
 
-  return left - PIER_OVERHANG >= lake.from && right + PIER_OVERHANG <= lake.to && !underRaiders;
+    return boat.x - stern < right && left < boat.x + boat.width;
+  });
+
+  return left - PIER_OVERHANG >= lake.from && right + PIER_OVERHANG <= lake.to && !underBoat;
 }
 
 describe("the lake's leaping fish, as the last Fable reviews found them", () => {
@@ -71,12 +78,16 @@ describe("the lake's leaping fish, as the last Fable reviews found them", () => 
     }
   });
 
-  it("leaps every fish clear of the piers' posts and of every raiders' boat in a raided chase", () => {
+  it("leaps every fish clear of the piers' posts, the sterns and every raiders' boat in a raided chase", () => {
     const { game } = createChaseGame();
     const spots = [];
     sailTheChase(game, (tick) => {
       if (tick % RAID_EVERY === 0) {
+        const afloat = new Set(game.boats);
         launchRaiderBoat(game, { kind: 'knife', side: tick % (RAID_EVERY * 2) ? 1 : -1 });
+        game.boats
+          .filter((boat) => !afloat.has(boat))
+          .forEach((boat) => Object.assign(boat, { launchedAt: game.tickCount }));
       }
 
       if (fishX(game) !== null) {
