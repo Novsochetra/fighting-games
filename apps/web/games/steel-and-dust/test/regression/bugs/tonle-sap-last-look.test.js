@@ -25,10 +25,12 @@ import { createTestGame, runTicks } from '../../support/test-game.js';
 const TONLE_SAP = MISSIONS.length - 1;
 const FAR = 2000;
 const JAWS_AHEAD = 24;
+// long enough for the convoy to sail the lake to the far pier
+const CHASE_TICKS = 4000;
 // the road's deck shows this many screen pixels down to the water below a fighter's feet
 const DECK_FACE = 8;
 
-function inThePool() {
+function inThePool(heroFromPool = 200) {
   const game = createTestGame();
   selectMission(game, TONLE_SAP);
   startPlay(game);
@@ -38,7 +40,7 @@ function inThePool() {
   Object.assign(game, { arena: { left: pool.left, right: pool.right }, fighters: [game.player] });
   Object.assign(game.stage, { zoneIndex: zones.length - 1, waveIndex: 99, spawnQueue: [] });
   game.camera.x = pool.left;
-  game.player.x = pool.left + 200;
+  game.player.x = pool.left + heroFromPool;
   followFloor(game.terrain, game.player);
 
   return game;
@@ -58,8 +60,8 @@ function recordingPainter() {
   return { painter: { context, alpha: record('alpha') }, calls, draw: record('draw') };
 }
 
-function goingIn(phase = 'enter', weapon = null) {
-  const game = inThePool();
+function goingIn(phase = 'enter', { weapon = null, heroFromPool } = {}) {
+  const game = inThePool(heroFromPool);
   if (weapon) {
     equipWeapon(game, weapon);
   }
@@ -94,18 +96,19 @@ describe('the Tonle Sap stage, as the last Fable review found it', () => {
     expect(calls).toContainEqual(['draw']);
   });
 
-  it("starts up the sill's step from where a spear's lunge left the hero, with no pop", () => {
-    const game = goingIn('through', 'spear');
-    const lifts = [liftOf(game)];
-    while (game.gateRun.phase === 'through') {
-      runTicks(game, 1);
-      lifts.push(liftOf(game));
-    }
+  it("climbs the sill's step from where a spear's lunge left the hero, from either side, with no pop", () => {
+    for (const heroFromPool of [200, 372]) {
+      const game = goingIn('through', { weapon: 'spear', heroFromPool });
+      const lifts = [];
+      while (game.gateRun.phase !== 'gone') {
+        lifts.push(liftOf(game));
+        runTicks(game, 1);
+      }
 
-    expect(lifts[0]).toBe(0);
-    expect(lifts.at(-1)).toBe(MISSIONS[TONLE_SAP].wayOut.doorway.rise);
-    for (let i = 1; i < lifts.length; i++) {
-      expect(lifts[i] - lifts[i - 1], `${i}`).toBeLessThan(5);
+      expect(lifts[0], `${heroFromPool}`).toBe(0);
+      expect(Math.max(...lifts), `${heroFromPool}`).toBe(MISSIONS[TONLE_SAP].wayOut.doorway.rise);
+      const steps = lifts.slice(1).map((lift, i) => lift - lifts[i]);
+      expect(Math.max(...steps), `${heroFromPool}`).toBeLessThan(5);
     }
   });
 
@@ -149,20 +152,21 @@ describe('the Tonle Sap stage, as the last Fable review found it', () => {
   });
 });
 
-// where a leaping fish is drawn, its frame left out: the move to its spot, whether it is turned,
-// and where on the canvas its frame lands
-function fishPlace(game, cameraX) {
+// where a leaping fish is drawn: the spot it is moved to when turned round, else where its frame
+// lands on the canvas
+function fishX(game) {
   const { context, log } = createRecordingContext(null);
   const sheets = loadLakeSprites({ createImage: () => new FakeImage(), baseUrl: '' });
-  drawLakeLife(createPainter(context), { game, sheets, cameraX });
+  drawLakeLife(createPainter(context), { game, sheets, cameraX: game.camera.x });
   const fish = log.findIndex((call) => call.includes('fish.png'));
   if (fish < 0) {
     return null;
   }
 
-  const lands = log[fish].split(',').slice(5);
+  const turned = log[fish - 1] === 'scale(-1,1)';
+  const place = turned ? log[fish - 2].slice('translate('.length) : log[fish].split(',')[5];
 
-  return [...log.slice(fish - 2, fish), ...lands].join(' ');
+  return Number.parseFloat(place);
 }
 
 function goldColumns(frame) {
@@ -183,18 +187,35 @@ function goldColumns(frame) {
 }
 
 describe('the lake, as the last Fable review found it', () => {
-  it('keeps a leaping fish where it sprang beside the convoy while the camera pans', () => {
+  it('keeps the egrets flying over the pool, past the lake, rather than blinking out mid-sky', () => {
+    const game = inThePool();
+    game.tickCount = LAKE_LIFE.flockEvery * 4 + 200;
+    const { context, log } = createRecordingContext(null);
+    const sheets = loadLakeSprites({ createImage: () => new FakeImage(), baseUrl: '' });
+
+    drawLakeLife(createPainter(context), { game, sheets, cameraX: game.camera.x });
+
+    expect(log.filter((call) => call.includes('egret.png'))).toHaveLength(LAKE_LIFE.flockSize);
+  });
+
+  it('keeps every leaping fish beside its hull all through the chase, never jumping mid-leap', () => {
     const { game } = createChaseGame();
-    const start = LAKE_LIFE.leapEvery * 20;
-    const ages = Array.from({ length: LAKE_LIFE.leapTicks * 4 }, (_, age) => age);
-    const leaps = ages.map((age) => {
-      game.tickCount = start + age;
+    const leaps = new Map();
+    for (let tick = 0; tick < CHASE_TICKS; tick++) {
+      game.player.hp = game.player.maxHp;
+      runTicks(game, 1);
+      const x = fishX(game);
+      if (x !== null) {
+        const period = Math.floor(game.tickCount / LAKE_LIFE.leapEvery);
+        leaps.set(period, [...(leaps.get(period) ?? []), x]);
+      }
+    }
 
-      return fishPlace(game, game.camera.x + age * 2);
-    });
-
-    expect(leaps[0]).not.toBeNull();
-    expect(new Set(leaps).size).toBe(1);
+    expect(leaps.size).toBeGreaterThan(5);
+    for (const [period, spots] of leaps) {
+      const steps = spots.slice(1).map((x, i) => Math.abs(x - spots[i]));
+      expect(Math.max(0, ...steps), `${period}`).toBeLessThan(2);
+    }
   });
 });
 

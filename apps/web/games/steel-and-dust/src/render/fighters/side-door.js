@@ -2,8 +2,9 @@ import { missionOf } from '../../sim/stage/mission.js';
 
 // reaches past anything on the road, so a cut at a jamb holds all of the hero on its side of it
 const FAR = 2000;
-// the sill's step is climbed over the last of the run up to the hole, or over all of it when a
-// spear's lunge has already carried the hero that close, so it never pops up a step at once
+// the sill's step is climbed over a stride of the run, the last one up to the hole, or the first
+// after a spear's lunge that carried the hero that close or into the hole itself, so it never pops
+// up a step at once
 const STEP_RUN = 8;
 const GOING_IN = new Set(['through', 'enter']);
 
@@ -22,8 +23,8 @@ export function sideDoorway(game, fighter) {
 }
 
 export function stepRise(doorway, { x, runUpFrom }) {
-  const start = Math.min(Math.max(runUpFrom, doorway.left - STEP_RUN), doorway.left - 1);
-  const climbed = (x - start) / (doorway.left - start);
+  const start = Math.max(runUpFrom, doorway.left - STEP_RUN);
+  const climbed = (x - start) / (Math.max(doorway.left, start + STEP_RUN) - start);
 
   return doorway.rise * Math.min(1, Math.max(0, climbed));
 }

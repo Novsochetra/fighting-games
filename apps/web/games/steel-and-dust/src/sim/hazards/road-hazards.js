@@ -4,6 +4,7 @@ import { createCampfires, updateCampfires } from './campfires.js';
 import { createConveyors, updateConveyors } from './conveyors.js';
 import { createFallingPlanks, updateFallingPlanks } from './falling-planks.js';
 import { createFences, updateFences } from './fences.js';
+import { updateFishLeap } from './fish-leaps.js';
 import { createHammers, updateHammers } from './hammers.js';
 import { createKegs, updateKegs } from './kegs.js';
 import { createLakeRaid, updateLakeRaid } from './lake-raid.js';
@@ -32,6 +33,7 @@ export function createRoadHazards(mission) {
     towers: createTowers(mission.towers),
     nests: createNests(mission.nests),
     boats: createBoats(mission.boats),
+    fishLeap: null,
     breakables: createBreakables(mission.breakables),
     fences: createFences(mission.fences),
     fallingPlanks: createFallingPlanks(mission.fallingPlanks),
@@ -54,6 +56,7 @@ export function updateRoadHazards(game) {
   updateTowers(game);
   updateNests(game);
   updateBoats(game);
+  updateFishLeap(game);
   updateBreakables(game);
   updateFences(game);
   updateFallingPlanks(game);

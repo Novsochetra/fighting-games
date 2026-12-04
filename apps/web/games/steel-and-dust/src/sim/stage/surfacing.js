@@ -1,6 +1,6 @@
 import { screenEdges } from '../fighters/arena-bounds.js';
 
-// a boss who lives in the water rises out of it behind the deck, well inside the screen, rather
+// a boss who lives in the water rises out of it in front of the deck, well inside the screen, rather
 // than crawling in over the wall that closes the road at the screen's edge; nothing can strike him
 // until he is up
 export const SURFACE_TICKS = 36;

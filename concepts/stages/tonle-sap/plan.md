@@ -528,6 +528,11 @@ paints those five poses again in round 7's design, without it.
   sill's step at once; his mouths are lined after the sheet's colour fold, in its own colours, so
   the rest of him keeps the colours he had; a leaping fish keeps its spot as the camera pans; and
   the plinth's left end is outlined
+- from Fable's last check: the hero climbs the sill's step over a whole stride after a spear's
+  lunge from the door's right too; a fish's leap is placed once, as it starts, beside the convoy's
+  lead or rear hull and rides with it, where one measured along the open water could jump mid-leap
+  as a gap between hulls opened or closed; and the egrets fly on over the piers and the pool
+  instead of blinking out where the lake leaves the screen
 - kept as they are: the KO's pop onto his back (frames 1 to 3 are the bounce's, and he must not flip
   mid-bounce), the entry gate's purple night (it is the Bayon's gate the last road closed with), the
   awning's straight side (a cloth panel's hem, outlined), and the tower's warm stone (the pool's
