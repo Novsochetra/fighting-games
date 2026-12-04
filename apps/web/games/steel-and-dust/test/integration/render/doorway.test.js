@@ -44,7 +44,7 @@ function drawnWhen(missionIndex, done) {
 }
 
 const lastDraw = (log, file) =>
-  log.findLastIndex((call) => call.startsWith(`drawImage(img(${file})`));
+  log.findLastIndex((call) => call.startsWith(`drawImage(img(${file.split('/').at(-1)})`));
 const heroDraws = (log) => log.filter((call) => call.includes('img(hero_'));
 const halfIn = (game) => game.gateRun?.phase === 'enter' && game.gateRun.alpha < 0.6;
 
@@ -83,14 +83,15 @@ describe('the hero in a doorway', () => {
     expect(heroClip(log).area).toBe(`rect(${x},${y},${width},2000)`);
   });
 
-  it('jumps over a broken fence in front of it, whole, with nothing drawn over it', () => {
-    const overTheFence = (game) => game.gateRun?.phase === 'leap' && game.player.airborne;
-    const { game, log } = drawnWhen(0, overTheFence);
-    const fence = lastDraw(log, 'palisadeBroken.png');
+  it("climbs a door's steps in front of it, drawn as high as the climb has lifted it", () => {
+    const onTheSteps = (game) => game.gateRun?.phase === 'through' && game.gateRun.lift >= 4;
+    const { game, log } = drawnWhen(0, onTheSteps);
+    const door = lastDraw(log, PROP_SPRITES.pineRidgeDoor.file);
     const hero = log.findLastIndex((call) => call.includes('img(hero_'));
-    expect(game.gateRun.doorway.wall.kind).toBe('palisadeBroken');
-    expect(hero).toBeGreaterThan(fence);
-    expect(log.slice(fence, hero).filter((call) => call.startsWith('clip('))).toEqual([]);
+    const lifted = log.lastIndexOf(`translate(0,${-Math.round(game.gateRun.lift)})`, hero);
+    expect(hero).toBeGreaterThan(door);
+    expect(lifted).toBeGreaterThan(door);
+    expect(log.slice(door, hero).filter((call) => call.startsWith('clip('))).toEqual([]);
   });
 
   it('is not drawn at all once it has gone in', () => {

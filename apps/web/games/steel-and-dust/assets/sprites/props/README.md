@@ -1,17 +1,19 @@
 # Prop sprites
 
-The walls set on a painted road, one PNG per kind in `src/data/prop-sprites.js`, drawn at half
-scale like the fighters; `feetX`, `feetY` is the pixel set on the road. A road's closing wall stands
-whole on screen at its end until the hero smashes it open to leave the road, and its way in, the last
-road's wall broken open, stands at its start with its left edge on the road's edge. A wall and its
-broken sprite must stay the same width, as the broken one is drawn over the same columns when the
-wall is smashed. Each broken sprite's `doorway` in `src/data/prop-sprites.js` marks, in its pixels,
-where the hero goes through: a door's black hole, which the hero steps into and fades into, or a
-fence's broken gap, which the hero jumps over; measure it again when a sprite is redrawn. These are
-the temple roads' pieces and how they were made.
+The pieces set on a painted road, one PNG per kind in `src/data/prop-sprites.js`, drawn at half
+scale like the fighters; `feetX`, `feetY` is the pixel set on the road.
 
-| Sprite | Where | `feetX`, `feetY` | Made with |
-| --- | --- | --- | --- |
-| `temple-gate.png` | closes Angkor Wat and the Bayon | 70, 110 | Create Image (Pro) with `palisade.png` as the style image (job `d77cda6b`, first of four candidates): a weathered sandstone wall with an apsara relief and a many-headed stone naga rearing at its left end; it stands whole on screen at the end of the road |
-| `warden-gate-broken.png` | Angkor Wat's way in | 20, 202 | Edit (Pro Flash) of `warden-gate.png`, smashed open (job `54db7833`). The towers were kept from the gate and only columns 44-152 (doors, battlements, rubble) taken from the edit; then snapped to the gate's palette, the door planks set back to its red-brown wood, and a little dawn light added from the right (a warm rim on right- and top-facing edges, a wash growing to the right). It stands at the start of the road, whole on screen to the right of its feet |
-| `temple-gate-broken.png` | the Bayon's way in | 16, 110 | Edit (Pro) of `temple-gate.png`, smashed open (job `31061809`): the naga, the cornice and the left of the relief wall still stand, the rest lies in blocks at its foot and the breach is see-through. Given a little dusk light (x0.92/0.87/0.96, 0.12 toward `#6a5288`, a warm `#ca7d56` rim on the edges facing the sun to its right). It stands at the start of the road, whole on screen to the right of its feet |
+Every road but the Tonle Sap's ends at a door in `doors/` (`src/data/door-sprites.js`): a building
+seen three-quarters on from the left, steps rising from the road to a black doorway in its left
+wall, which faces them and stands open, and its long wall turning away to the right with no door in
+it. The hero climbs the steps and runs straight into the doorway, fading into the dark, and
+the next road starts on the same building turned round (`<name>-out.png`), which the hero comes out
+of and down. Each door's `opening` marks its doorway in its pixels, its sill on the porch, and
+`steps` the columns its steps climb, from the road to the porch; measure them again when a door is
+redrawn. `tools/side_doors.py` cuts them from Krea paintings (`concepts/stages/side-doors/`) and
+prints those numbers; the Bayon's twin is also drawn in the Tonle Sap's night.
+
+The Tonle Sap closes on its lake gate, which stands whole on screen at its end until the hero
+smashes it open and walks through its bay; the Kulen road starts on it broken open, its left edge on
+the road's edge. A gate and its broken sprite must stay the same width, as the broken one is drawn
+over the same columns when the gate is smashed.

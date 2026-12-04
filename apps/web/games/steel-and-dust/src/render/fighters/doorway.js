@@ -25,11 +25,37 @@ function drawFaded(painter, shown, draw) {
   }
 }
 
+// a hero on a door's steps or its porch is drawn that much higher than the road it stands on
+function drawLifted(painter, lift, draw) {
+  const rise = Math.round(lift ?? 0);
+
+  if (!rise) {
+    draw();
+    return;
+  }
+
+  const { context } = painter;
+
+  context.save();
+  context.translate(0, -rise);
+
+  try {
+    draw();
+  } finally {
+    context.restore();
+  }
+}
+
 export function drawInDoorway(painter, { game, fighter }, draw) {
   const run = game.gateRun;
 
-  if (fighter !== game.player || !run?.inDoorway) {
+  if (fighter !== game.player || !run) {
     draw();
+    return;
+  }
+
+  if (!run.inDoorway) {
+    drawLifted(painter, run.lift, draw);
     return;
   }
 
@@ -46,7 +72,7 @@ export function drawInDoorway(painter, { game, fighter }, draw) {
   context.beginPath();
   context.rect(x, y, width, FAR);
   context.clip();
-  drawFaded(painter, run.alpha, draw);
+  drawFaded(painter, run.alpha, () => drawLifted(painter, run.lift, draw));
   context.restore();
 }
 

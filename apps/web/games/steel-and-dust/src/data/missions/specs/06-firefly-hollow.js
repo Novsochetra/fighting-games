@@ -7,8 +7,8 @@ export const FIREFLY_HOLLOW = {
   boss: 'gnoll',
   reinforcements: ['hound', 'monk', 'vulture'],
   crates: ['ration', 'sword', 'spear', 'ration', 'axe', 'ration'],
-  entry: 'palisadeBroken',
-  endWall: 'palisade',
+  entry: 'emberWoodsDoorOut',
+  endWall: 'fireflyHollowDoor',
   zones: [
     {
       screens: 2,

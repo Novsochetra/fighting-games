@@ -19,7 +19,7 @@ export const PHNOM_KULEN = {
   pieces: [{ kind: 'kulenDam', zone: 1, at: 627 }],
   lakeProps: 'kulen',
   entry: 'lakeGateBroken',
-  endWall: 'kulenGate',
+  endWall: 'phnomKulenDoor',
   zones: [
     {
       label: 'Kulen Trail',

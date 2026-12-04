@@ -11,8 +11,8 @@ export const TONLE_SAP = {
   reinforcements: ['assassin', 'sling', 'knife'],
   crates: ['sword', 'ration', 'spear', 'ration', 'axe', 'ration'],
   props: [],
-  entry: 'templeGateBroken',
-  // the Bayon's gate stands behind the hero in the lake's night, not the temple's daylight
+  entry: 'bayonDoorOut',
+  // the Bayon's door stands behind the hero in the lake's night, not the temple's daylight
   entryAtNight: true,
   endWall: 'lakeGate',
   zones: [

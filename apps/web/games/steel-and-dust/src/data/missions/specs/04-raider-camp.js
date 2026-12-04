@@ -7,8 +7,8 @@ export const RAIDER_CAMP = {
   boss: 'cobra',
   reinforcements: ['spitter', 'knife', 'shield'],
   crates: ['sword', 'ration', 'spear', 'axe', 'ration'],
-  entry: 'palisadeBroken',
-  endWall: 'palisade',
+  entry: 'bambooPassDoorOut',
+  endWall: 'raiderCampDoor',
   zones: [
     {
       screens: 2,

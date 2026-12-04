@@ -22,6 +22,16 @@ function wallOnScreen(game) {
   return missionOf(game).wayOut.face < game.camera.x + VIEW_WIDTH;
 }
 
+// a door stands open, so the hero runs straight for it; a wall is smashed first
+const setOff = ({ standsOpen }) => ({
+  way: 'out',
+  phase: standsOpen ? 'through' : 'run',
+  free: standsOpen,
+  inDoorway: false,
+  alpha: 1,
+  lift: 0,
+});
+
 // starts the hero's way out once the clear reaches it, and holds the clear till the hero is gone
 export function holdForWayOut(game) {
   if (game.clearTime !== WAY_OUT_AT || isLastMission(game.missionIndex)) {
@@ -29,7 +39,7 @@ export function holdForWayOut(game) {
   }
 
   if (!game.gateRun && wallOnScreen(game)) {
-    game.gateRun = { way: 'out', phase: 'run', free: false, inDoorway: false, alpha: 1 };
+    game.gateRun = setOff(missionOf(game).wayOut);
   }
 
   return Boolean(game.gateRun) && game.gateRun.phase !== 'gone';

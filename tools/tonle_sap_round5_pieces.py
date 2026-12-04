@@ -3,11 +3,10 @@
     python3 tools/tonle_sap_round5_pieces.py [<concepts>]
 
 reads the keyed game-size cut-outs in concepts/stages/tonle-sap/game-size/r5/ and writes the
-night village gate that closes the stage, whole and smashed, and the Bayon's broken gate the stage
-is entered by, at night (assets/sprites/props/), and two front layers of the stage's scenes
-(assets/backdrops/tonle-sap/): the lake's near swell, see-through over the hulls' waterline, and
-the still water of Croc's Pool. Each is folded and tinted like the lake sprites, by
-`tonle_sap_sprites.py`'s own steps.
+night village gate that closes the stage, whole and smashed (assets/sprites/props/), and two front
+layers of the stage's scenes (assets/backdrops/tonle-sap/): the lake's near swell, see-through
+over the hulls' waterline, and the still water of Croc's Pool. Each is folded and tinted like the
+lake sprites, by `tonle_sap_sprites.py`'s own steps.
 """
 import sys
 from pathlib import Path
@@ -15,7 +14,7 @@ from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from painting_layers import column_cost  # noqa: E402
-from tonle_sap_sprites import CONCEPTS, fold, night, save, scaled, without_specks  # noqa: E402
+from tonle_sap_sprites import CONCEPTS, fold, save, scaled, without_specks  # noqa: E402
 
 GAME = Path(__file__).resolve().parent.parent / 'apps/web/games/steel-and-dust/assets'
 PROPS = GAME / 'sprites/props'
@@ -41,20 +40,6 @@ def build_gate(sheet):
         cell.alpha_composite(gate, ((108 - gate.width) // 2, 0))
         # the lanterns' tassels came out as loose orange specks hanging under them
         save(cell, PROPS / name, 28, 6, 0.5, without_specks)
-
-
-def build_night_entry():
-    # the Bayon's broken gate is the way in, as the last road left it, but in the lake's night
-    gate = Image.open(PROPS / 'temple-gate-broken.png').convert('RGBA')
-    out = gate.copy()
-    for x in range(gate.width):
-        for y in range(gate.height):
-            red, green, blue, alpha = gate.getpixel((x, y))
-            if alpha:
-                out.putpixel((x, y), (*night((red, green, blue), 1), alpha))
-
-    out.save(PROPS / 'temple-gate-broken-night.png')
-    print('temple-gate-broken-night.png', out.size)
 
 
 def seamless(image, min_width):
@@ -115,7 +100,6 @@ def build(concepts):
         return Image.open(concepts / name).convert('RGBA')
 
     build_gate(sheet)
-    build_night_entry()
     build_lake_front(sheet)
     build_pool_water(sheet)
 

@@ -113,8 +113,8 @@ describe('Phnom Kulen, zone by zone', () => {
     expect(inBreach('deep.png')).toEqual([]);
   });
 
-  it('closes the road with the Kulen gate behind the tiger', () => {
-    expect(drawn(renderAt(mission.length - VIEW_WIDTH / 2), 'kulen-gate.png')).toBe(true);
+  it('closes the road with the Kulen prasat behind the tiger', () => {
+    expect(drawn(renderAt(mission.length - VIEW_WIDTH / 2), 'phnom-kulen.png')).toBe(true);
   });
 
   // the road's own ground is drawn too, clipped to what the zone's own leaves uncovered

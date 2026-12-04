@@ -34,9 +34,9 @@ Every layer is 216 rows tall, the height of the view, and tiles sideways.
   (`src/data/backdrops/`).
 
 The forests keep their road clear of loose props: the near strips already dress it, and props drawn
-on their own never sat in the painted light. The palisade that closes each forest road
-(`../sprites/props/palisade.png`) and the plank deck of the platforms (`../sprites/platforms/`) are
-Pro sprites drawn at half scale like the fighters. `ground.png` in each folder is the road's
+on their own never sat in the painted light. The plank deck of the platforms
+(`../sprites/platforms/`) is a Pro sprite drawn at half scale like the fighters; the door that
+closes each road is in `../sprites/props/doors/`. `ground.png` in each folder is the road's
 cross-section (turf, earth, roots), keyed and tiled with `ground` and laid along the hills.
 
 ## Sandstorm Pass
@@ -62,10 +62,7 @@ sand streaks on both planes (`gusts`), dust plumes rolling along the foot of the
 (`tumbleweeds`) and scraps of banner cloth (`leaves`). Dry scrub and bleached bones lie in front
 of the fighters (`foreground/scrub.js`).
 
-The broken palisade that opens the road (`../sprites/props/palisadeBroken.png`) is `palisade.png`
-smashed with Edit. The raider barricade that closes it (`canyonBarricade.png`) is a Pro sprite
-styled on the palisade, and `canyonBarricadeBroken.png`, the way into mission 8, is that sprite
-smashed with Edit and its middle stakes inpainted into a gap. The scaffold decks
+The scaffold decks
 (`../sprites/platforms/scaffold.png`) are a Pro sprite whose crossed braces were carried down into
 the posts, so its last row is only the two posts.
 
@@ -92,10 +89,7 @@ heap spits embers, and ash sifts down behind and in front of the fighters (`ash`
 pipe and hanging chain lie in front of them (`src/render/scene/foreground/scrap.js`).
 
 The iron catwalks (`../sprites/platforms/catwalk.png`, Pro with `planks.png` as the style image)
-stand on two I-beam legs whose last row repeats down to the ground. The foundry gate that closes
-the road (`../sprites/props/foundry-gate.png`, Pro with `palisade.png` as the style image) and its
-blown-open twin (`foundry-gate-broken.png`, an Edit of the gate) are drawn at half scale like the
-fighters; the broken one is for the next road's way in.
+stand on two I-beam legs whose last row repeats down to the ground.
 
 ## Mirage Temple
 
@@ -127,9 +121,8 @@ image of every layer and sprite, so they share one palette.
   sheer faces of steps.
 
 The flames, sparks and sand trickles are drawn in code at the braziers and ledges of `near.png`
-(`src/data/backdrops/mirage-temple.js`). The sealed door that closes the road and its broken-open
-twin (`../sprites/props/temple-door*.png`, the twin a Pro edit of the door) and the slab on a fluted
-column (`../sprites/platforms/slab.png`, its shaft the last row) are Pro sprites.
+(`src/data/backdrops/mirage-temple.js`). The slab on a fluted column
+(`../sprites/platforms/slab.png`, its shaft the last row) is a Pro sprite.
 
 ## Warden's Fortress
 
@@ -150,9 +143,8 @@ the cliff road to the Warden Hall. Every layer is 216 rows tall like the forests
   Outer Gate, the gatehouse at the Inner Keep, and the Warden's statue beside his gate at the end. Its fires (the brazier, the fire
   bowl and the torch) have flames, glow and sparks drawn in code at their painted spots, and the
   pennant on the tall pole is drawn in code so it ripples (`src/data/backdrops/warden-fortress.js`).
-- The road's rampart decks (`../sprites/platforms/rampart.png`) and the Warden Hall's gate
-  (`../sprites/props/warden-gate.png`, the end wall) are Pro Flash sprites at the fighters' density,
-  with the plank deck and the palisade as their style images.
+- The road's rampart decks (`../sprites/platforms/rampart.png`) are a Pro Flash sprite at the
+  fighters' density, with the plank deck as its style image.
 
 ## Second pass: seams, one sun per screen, cliffs
 

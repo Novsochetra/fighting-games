@@ -10,7 +10,7 @@ function entry(spec, { terrain }) {
     return [];
   }
 
-  const kind = spec.entryAtNight ? spec.entry.replace(/Broken$/, 'NightBroken') : spec.entry;
+  const kind = spec.entryAtNight ? spec.entry.replace(/Out$/, 'NightOut') : spec.entry;
 
   return [{ kind, x: ENTRY_X, y: groundAt(terrain, ENTRY_X) }];
 }
@@ -41,15 +41,27 @@ export function layoutProps(spec, road) {
 const leftOf = ({ kind, x }) => x - PROP_SPRITES[kind].feetX / RENDER_SCALE;
 const topOf = ({ kind, y }) => y - PROP_SPRITES[kind].feetY / RENDER_SCALE;
 
-// a broken wall's doorway on the road: the opening the hero goes through, and whether it is a
-// door's black hole
+// a door's steps on the road: they climb from the road at `foot` to its porch at `head`, `rise` up
+function stepsOf(wall, [foot, head], sill) {
+  const left = leftOf(wall);
+
+  return {
+    foot: left + foot / RENDER_SCALE,
+    head: left + head / RENDER_SCALE,
+    rise: wall.y - sill,
+  };
+}
+
+// a doorway on the road: the opening the hero goes through, whether it is a door's black hole, and
+// a door's steps up to it
 export function doorwayOf(wall) {
-  const { opening, dark = false, open = false } = PROP_SPRITES[wall.kind].doorway;
+  const { opening, dark = false, open = false, steps } = PROP_SPRITES[wall.kind].doorway;
   const [left, top, right, bottom] = opening.map((pixels) => pixels / RENDER_SCALE);
   const x = leftOf(wall) + left;
   const shown = { x, y: topOf(wall) + top, width: right - left, height: bottom - top };
+  const doorway = { wall, dark, open, left: x, right: x + shown.width, opening: shown };
 
-  return { wall, dark, open, left: x, right: x + shown.width, opening: shown };
+  return steps ? { ...doorway, steps: stepsOf(wall, steps, shown.y + shown.height) } : doorway;
 }
 
 // a wall and its broken sprite are one picture, whole and smashed, each set on the road by its own
@@ -61,11 +73,16 @@ function brokenOpen({ kind, x, y }) {
   return { kind: broken, x: x - shift, y };
 }
 
-// the hero leaves a cleared road by smashing its closing wall open and going in at its doorway
+// the hero leaves a cleared road by walking into its door, which stands open, or by smashing its
+// closing wall open and going in at its doorway
 export function layoutWayOut(wall) {
+  if (PROP_SPRITES[wall.kind].doorway) {
+    return { face: leftOf(wall), doorway: doorwayOf(wall), standsOpen: true };
+  }
+
   const broken = brokenOpen(wall);
 
-  return { face: leftOf(wall), broken, doorway: doorwayOf(broken) };
+  return { face: leftOf(wall), broken, doorway: doorwayOf(broken), standsOpen: false };
 }
 
 // and comes onto the next road out of the doorway of that wall, standing at its start

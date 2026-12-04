@@ -2,7 +2,15 @@ import { RUN_SPEED } from '../../../config.js';
 import { startMove } from '../../fighters/actions.js';
 import { missionOf } from '../../stage/mission.js';
 import { smashWall } from '../../stage/way-out.js';
-import { comeIn, leapOver, runOffScreen, runToward, startOf, stepInHole } from './doorway-steps.js';
+import {
+  comeIn,
+  leapOver,
+  liftOn,
+  runOffScreen,
+  runToward,
+  startOf,
+  stepInHole,
+} from './doorway-steps.js';
 
 // the hero stops this far short of the closing wall's face, so the heavy blow lands on it
 const SMASH_REACH = 18;
@@ -42,9 +50,8 @@ function smash(game, player, run) {
   Object.assign(run, { phase: 'through', free: true });
 }
 
-// the stride that would carry the hero to the doorway ends where its way through starts: a few
-// steps short of a door's hole's middle, so it steps into a narrow hole there, or a jump short of a
-// fence's gap, where it takes off
+// the stride that would carry the hero to the doorway ends where its way through starts, where it
+// steps into a door's dark, walks on through an open gate or takes off over a fence
 function runToDoorway(game, player, run) {
   const { doorway } = missionOf(game).wayOut;
   const start = startOf(doorway);
@@ -100,10 +107,10 @@ const WAY_OUT = {
   gone: () => {},
 };
 
-// between two roads the hero runs on its own: off the cleared one by smashing its closing wall
-// open and going in at its doorway, and onto the next one out of that doorway; a hero still in the
-// air or mid-blow lands first, and a charge only ends when its button is let go, which no one
-// presses now
+// between two roads the hero runs on its own: off the cleared one up its door's steps and in, or
+// by smashing its closing gate open and going through, and onto the next one out of that doorway;
+// a hero still in the air or mid-blow lands first, and a charge only ends when its button is let
+// go, which no one presses now
 export function thinkGateRun(game, player) {
   const run = game.gateRun;
 
@@ -120,4 +127,7 @@ export function thinkGateRun(game, player) {
   const think = run.way === 'in' ? comeIn : WAY_OUT[run.phase];
 
   think(game, player, run);
+
+  const doorway = run.way === 'in' ? run.doorway : missionOf(game).wayOut.doorway;
+  run.lift = liftOn(doorway, player.x);
 }

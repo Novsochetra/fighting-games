@@ -12,8 +12,8 @@ export const SANDSTORM_PASS = {
   boss: 'djinn',
   reinforcements: ['witch', 'assassin', 'monk'],
   crates: ['axe', 'ration', 'sword', 'ration', 'spear', 'ration'],
-  entry: 'palisadeBroken',
-  endWall: 'canyonBarricade',
+  entry: 'fireflyHollowDoorOut',
+  endWall: 'sandstormPassDoor',
   zones: [
     {
       screens: 2,

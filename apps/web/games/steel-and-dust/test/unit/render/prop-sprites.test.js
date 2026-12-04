@@ -24,7 +24,7 @@ describe('prop sprites', () => {
     for (const [kind, sprite] of Object.entries(PROP_SPRITES)) {
       const image = sheets.images[kind];
       expect(sheets.ready[kind], kind).toBe(true);
-      expect(image.name, kind).toBe(sprite.file);
+      expect(image.name, kind).toBe(sprite.file.split('/').at(-1));
       expect(sprite.feetX, kind).toBeLessThan(image.width);
       expect(sprite.feetY, kind).toBeLessThanOrEqual(image.height);
       expect(image.width % 2, kind).toBe(0);
@@ -32,23 +32,23 @@ describe('prop sprites', () => {
   });
 
   it('tell sprite props from the drawn ones', () => {
-    expect(isSpriteProp('palisade')).toBe(true);
-    expect(isSpriteProp('templeGate')).toBe(true);
+    expect(isSpriteProp('lakeGate')).toBe(true);
+    expect(isSpriteProp('bayonDoor')).toBe(true);
     expect(isSpriteProp('barrel')).toBe(false);
   });
 
   it("draw at the fighters' density with the feet on the road", () => {
     const sheets = loadPropSprites(loaders);
-    for (const [kind, { file, feetX, feetY }] of Object.entries(PROP_SPRITES)) {
-      const { width, height } = sheets.images[kind];
+    for (const [kind, { feetX, feetY }] of Object.entries(PROP_SPRITES)) {
+      const { name, width, height } = sheets.images[kind];
       expect(drawCalls(sheets, { kind, x: 500, y: 184 })).toEqual([
-        `drawImage(img(${file}),${Math.round(500 - feetX / 2)},${Math.round(184 - feetY / 2)},${width / 2},${height / 2})`,
+        `drawImage(img(${name}),${Math.round(500 - feetX / 2)},${Math.round(184 - feetY / 2)},${width / 2},${height / 2})`,
       ]);
     }
   });
 
   it('draw nothing until the sprite has loaded', () => {
-    const sheets = { images: { palisade: new FakeImage() }, ready: {} };
-    expect(drawCalls(sheets, { kind: 'palisade', x: 500, y: 184 })).toEqual([]);
+    const sheets = { images: { lakeGate: new FakeImage() }, ready: {} };
+    expect(drawCalls(sheets, { kind: 'lakeGate', x: 500, y: 184 })).toEqual([]);
   });
 });

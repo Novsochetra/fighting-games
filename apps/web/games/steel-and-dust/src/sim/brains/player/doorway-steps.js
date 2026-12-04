@@ -1,4 +1,5 @@
 import { RUN_SPEED, VIEW_WIDTH } from '../../../config.js';
+import { clamp } from '../../../lib/math.js';
 import { jump, startRun } from '../../fighters/actions.js';
 import { REVEAL_FRAMES } from '../../stage/stage-clear.js';
 
@@ -18,9 +19,26 @@ const LEAP_LEAD = 42;
 const middleOf = ({ left, right }) => (left + right) / 2;
 
 // where the hero's way through a doorway starts, going in or coming out: a few steps short of a
-// door's hole's middle, or a jump short of a fence's gap
+// door's hole's middle, but never short of a narrow hole's edge, or a jump short of a fence's gap
 export const startOf = (doorway) =>
-  doorway.dark ? middleOf(doorway) - FADE_LEAD : doorway.left - LEAP_LEAD;
+  doorway.dark ? Math.max(doorway.left, middleOf(doorway) - FADE_LEAD) : doorway.left - LEAP_LEAD;
+
+// a turned-round door's steps run right to left, and its foot would give a lift of -0
+export function liftOn(doorway, x) {
+  const steps = doorway?.steps;
+
+  if (!steps) {
+    return 0;
+  }
+
+  const { foot, head, rise } = steps;
+  const share = clamp((x - foot) / (head - foot), 0, 1);
+
+  return share > 0 ? rise * share : 0;
+}
+
+// the hero is handed the controls back on the road, so past the foot of the steps it comes down
+export const offSteps = (doorway, x) => (doorway?.steps ? Math.max(x, doorway.steps.foot + 4) : x);
 
 export function runToward(player, direction, pace = RUN_SPEED) {
   player.facing = direction;

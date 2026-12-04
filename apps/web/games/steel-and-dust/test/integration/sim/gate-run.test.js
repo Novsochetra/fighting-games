@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { RUN_SPEED, VIEW_WIDTH } from '../../../src/config.js';
 import { HEROES } from '../../../src/data/heroes.js';
 import { MISSIONS } from '../../../src/data/missions/index.js';
-import { FADE_TICKS, startOf } from '../../../src/sim/brains/player/doorway-steps.js';
+import { FADE_TICKS, liftOn, startOf } from '../../../src/sim/brains/player/doorway-steps.js';
 import { followFloor } from '../../../src/sim/fighters/terrain-motion.js';
 import { selectMission, startPlay } from '../../../src/sim/stage/flow.js';
 import { REVEAL_FRAMES, stageClear } from '../../../src/sim/stage/stage-clear.js';
@@ -43,10 +43,11 @@ function runUntil(game, done, limit = 1500) {
 }
 
 const smashed = (game) => game.wallSmashed;
+const TONLE_SAP = MISSIONS.findIndex((mission) => mission.theme === 'tonleSap');
 const gone = (game) => game.gateRun?.phase === 'gone';
 
 describe('the hero leaving a cleared road', () => {
-  it('stands in triumph while the clear card stamps in, then turns to run for the closing wall', () => {
+  it('stands in triumph while the clear card stamps in, then turns to run for the door', () => {
     const { game } = clearedAt(0);
     runUntil(game, () => game.clearTime === WAY_OUT_AT - 1);
     expect(game.player.state).toBe('win');
@@ -55,44 +56,52 @@ describe('the hero leaving a cleared road', () => {
     expect(game.player.facing).toBe(1);
   });
 
-  // a road closing on an open gate, the Tonle Sap's, is walked through, as its own case below says
-  const walledIn = MISSIONS.slice(0, -1).filter((mission) => !mission.wayOut.doorway.open);
+  // every road but the last two closes on a door; the Tonle Sap's gate has its own case below
+  const doors = MISSIONS.slice(0, -1).filter((mission) => mission.wayOut.standsOpen);
 
-  for (const mission of walledIn) {
-    const through = mission.wayOut.doorway.dark ? 'steps into its door' : 'jumps over its fence';
-
-    it(`smashes ${mission.name}'s closing wall open and ${through}`, () => {
+  for (const mission of doors) {
+    it(`walks up ${mission.name}'s steps and into its door, smashing nothing`, () => {
       const { doorway } = mission.wayOut;
 
       for (const offset of [30, VIEW_WIDTH - 40]) {
-        const { game } = clearedAt(mission.index, { offset });
-        runUntil(game, smashed);
-        expect(game.player.move.id).toBe('K1');
-        expect(game.player.x).toBeLessThan(mission.wayOut.face);
+        const { game, heard } = clearedAt(mission.index, { offset });
+        runUntil(game, () => game.gateRun?.phase === 'enter');
         expect(game.clearTime).toBe(WAY_OUT_AT);
-        runUntil(game, () => ['enter', 'leap'].includes(game.gateRun.phase));
-        expect(game.gateRun.phase).toBe(doorway.dark ? 'enter' : 'leap');
-        expect(game.player.airborne).toBe(!doorway.dark);
-        expect(game.gateRun.doorway.wall).toBe(mission.wayOut.broken);
+        expect(game.gateRun.doorway.wall).toBe(mission.props.at(-1));
+        expect(game.gateRun.lift).toBe(doorway.steps.rise);
+        expect(game.player.airborne).toBe(false);
         runUntil(game, gone);
-
-        if (doorway.dark) {
-          expect(game.gateRun.alpha).toBe(0);
-          expect(game.player.x).toBeGreaterThan(doorway.left);
-          expect(game.player.x).toBeLessThan(doorway.right + RUN_SPEED);
-        } else {
-          expect(game.player.x).toBeGreaterThan(game.camera.x + VIEW_WIDTH);
-        }
-
+        expect(game.gateRun.alpha).toBe(0);
+        expect(game.player.x).toBeGreaterThan(doorway.left);
+        expect(game.player.x).toBeLessThan(doorway.right + RUN_SPEED);
+        expect(game.wallSmashed).toBe(false);
+        expect(heard.some((sound) => sound.key === 'break')).toBe(false);
         runUntil(game, () => game.missionIndex === mission.index + 1);
       }
     });
   }
 
-  it("runs on through the Tonle Sap's open gate, never leaping over its roof", () => {
-    const tonleSap = MISSIONS.find((mission) => mission.theme === 'tonleSap');
-    const { game } = clearedAt(tonleSap.index);
+  it('climbs the steps a little at a time, never higher than the porch', () => {
+    const { game } = clearedAt(0, { offset: 30 });
+    const lifts = [];
+    runUntil(game, () => {
+      lifts.push(game.gateRun?.lift ?? 0);
+
+      return game.gateRun?.phase === 'enter';
+    });
+    const { rise } = MISSIONS[0].wayOut.doorway.steps;
+
+    expect(lifts.every((lift, i) => i === 0 || lift >= lifts[i - 1])).toBe(true);
+    expect(lifts.every((lift, i) => i === 0 || lift - lifts[i - 1] <= RUN_SPEED)).toBe(true);
+    expect(lifts.at(-1)).toBe(rise);
+  });
+
+  it("smashes the Tonle Sap's gate and runs on through it, never leaping over its roof", () => {
+    const { game } = clearedAt(TONLE_SAP);
     runUntil(game, smashed);
+    expect(game.player.move.id).toBe('K1');
+    expect(game.player.x).toBeLessThan(MISSIONS[TONLE_SAP].wayOut.face);
+    expect(game.clearTime).toBe(WAY_OUT_AT);
     runUntil(game, () => game.gateRun.phase === 'walk');
     expect(game.gateRun.doorway.open).toBe(true);
 
@@ -110,7 +119,7 @@ describe('the hero leaving a cleared road', () => {
     runUntil(game, () => game.gateRun?.phase === 'enter');
     const { doorway } = game.gateRun;
     expect(doorway.dark).toBe(true);
-    expect(game.player.x).toBeGreaterThan(doorway.left);
+    expect(game.player.x).toBeGreaterThanOrEqual(doorway.left);
     const shown = [];
 
     while (game.gateRun.phase === 'enter') {
@@ -124,9 +133,9 @@ describe('the hero leaving a cleared road', () => {
     expect(game.player.state).toBe('idle');
   });
 
-  it('lands the heavy blow on the wall with every Shade, whatever their weapon', () => {
+  it('lands the heavy blow on the gate with every Shade, whatever their weapon', () => {
     for (const { id } of HEROES) {
-      const { game } = clearedAt(3, { hero: id });
+      const { game } = clearedAt(TONLE_SAP, { hero: id });
       runUntil(game, smashed);
       expect(game.player.move.id).toBe('K1');
       expect(game.player.hitboxActive).toBe(true);
@@ -134,19 +143,19 @@ describe('the hero leaving a cleared road', () => {
   });
 
   it('holds the summary until the hero is gone, and sounds the smash and the summary once each', () => {
-    const { game, heard } = clearedAt(2, { offset: 30 });
+    const { game, heard } = clearedAt(TONLE_SAP, { offset: 30 });
     runUntil(game, () => game.gateRun?.phase === 'through');
     expect(game.clearTime).toBe(WAY_OUT_AT);
-    runUntil(game, () => game.missionIndex === 3);
+    runUntil(game, () => game.missionIndex === TONLE_SAP + 1);
     const count = (key) => heard.filter((sound) => sound.key === key).length;
     expect([count('break'), count('ko'), count('tallyOpen'), count('wipe')]).toEqual([1, 1, 1, 1]);
   });
 
-  it('lets go of a charge still held as the clear began, to run for the wall', () => {
+  it('lets go of a charge still held as the clear began, to run for the door', () => {
     const { game } = clearedAt(3);
     runUntil(game, () => game.clearTime === WAY_OUT_AT - 1);
     game.player.state = 'charge';
-    runUntil(game, smashed);
+    runUntil(game, () => game.gateRun?.phase === 'enter');
   });
 
   it('takes no orders from the player on the way out', () => {
@@ -155,7 +164,7 @@ describe('the hero leaving a cleared road', () => {
     press(game, 'left');
     press(game, 'jump');
     runUntil(game, gone);
-    expect(game.wallSmashed).toBe(true);
+    expect(game.player.x).toBeGreaterThan(MISSIONS[5].wayOut.doorway.left);
   });
 
   it('goes on with the hero in triumph when the clear comes short of the closing wall', () => {
@@ -184,23 +193,31 @@ describe('the hero coming onto the next road', () => {
     return game;
   }
 
-  it('waits unseen behind the broken fence while the road opens, then jumps in over it', () => {
+  it("waits unseen in the last road's door while the road opens, then comes out and down", () => {
     const game = enteredNext();
     const { wayIn } = MISSIONS[2];
-    expect(wayIn.wall.kind).toBe('palisadeBroken');
-    expect(game.gateRun).toMatchObject({ phase: 'wait', inDoorway: true });
+    expect(wayIn.wall.kind).toBe(`${MISSIONS[1].endWall}Out`);
+    expect(game.gateRun).toMatchObject({ phase: 'wait', inDoorway: true, alpha: 0 });
     expect(game.player.x).toBe(startOf(wayIn));
     runTicks(game, REVEAL_FRAMES - 1);
     expect(game.gateRun.phase).toBe('wait');
-    expect(game.player.x).toBe(startOf(wayIn));
+    expect(game.gateRun.lift).toBe(wayIn.steps.rise);
     runUntil(game, () => game.gateRun.phase === 'run');
-    expect(game.gateRun.inDoorway).toBe(false);
-    expect(game.player.airborne).toBe(true);
-    runUntil(game, () => !game.player.airborne);
-    expect(game.player.x).toBeGreaterThan(wayIn.right);
+    expect(game.gateRun).toMatchObject({ inDoorway: false, alpha: 1 });
+    expect(game.player.airborne).toBe(false);
     runUntil(game, () => !game.gateRun);
-    expect(game.player.x).toBeGreaterThan(wayIn.right + 30);
+    expect(game.player.x).toBeGreaterThan(wayIn.steps.foot);
+    expect(liftOn(wayIn, game.player.x)).toBe(0);
     expect(game.player.state).toBe('idle');
+  });
+
+  it("jumps in over the Kulen road's broken lake gate", () => {
+    const { game } = clearedAt(TONLE_SAP);
+    runUntil(game, () => game.missionIndex === TONLE_SAP + 1);
+    runUntil(game, () => game.gateRun.phase === 'run');
+    expect(game.player.airborne).toBe(true);
+    runUntil(game, () => !game.gateRun);
+    expect(game.player.x).toBeGreaterThan(MISSIONS[TONLE_SAP + 1].wayIn.right);
   });
 
   it('comes out of the doorway of every wall a road starts on', () => {
