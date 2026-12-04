@@ -2,6 +2,7 @@ import { shake } from '../fx/camera-fx.js';
 import { addDust } from '../fx/particles.js';
 import { floorBelow } from '../stage/terrain.js';
 import { arenaBounds } from './arena-bounds.js';
+import { bumpCeiling } from './ceilings.js';
 import { land } from './landing.js';
 import { blockWall, followFloor, leaveGround } from './terrain-motion.js';
 
@@ -99,6 +100,7 @@ export function applyPhysics(game, fighter) {
   applyGravity(fighter, floorBelow(terrain, fighter.x, fighter.y));
   fighter.x += fighter.vx;
   fighter.y += fighter.vy;
+  bumpCeiling(terrain, fighter, from);
   applyFriction(fighter);
   hitTerrainWall(game, fighter, from);
   stayInBounds(game, fighter);

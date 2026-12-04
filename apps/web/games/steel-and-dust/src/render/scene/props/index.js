@@ -1,9 +1,15 @@
 import { VIEW_WIDTH } from '../../../config.js';
+import { PROP_SPRITES } from '../../../data/prop-sprites.js';
 import { drawPropSprite } from './prop-sprites.js';
+
+// a piece is drawn while its spot is within `reach` of the screen: most are narrower than that,
+// and a long one (a fallen trunk) says how far it reaches
+const REACH = 90;
 
 export function drawProps(painter, { cameraX, props, sheets }) {
   for (const prop of props) {
-    if (prop.x > cameraX - 90 && prop.x < cameraX + VIEW_WIDTH + 90) {
+    const reach = PROP_SPRITES[prop.kind]?.reach ?? REACH;
+    if (prop.x > cameraX - reach && prop.x < cameraX + VIEW_WIDTH + reach) {
       drawPropSprite(painter, sheets, prop);
     }
   }

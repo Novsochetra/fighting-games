@@ -10,6 +10,7 @@ import { drawFlames } from './flames.js';
 import { drawGlints } from './glints.js';
 import { drawGlow } from './glow.js';
 import { drawGusts } from './gusts.js';
+import { drawWindCurl } from './wind-curl.js';
 import { drawLeaves } from './leaves.js';
 import { drawLightning } from './lightning.js';
 import { drawMirage } from './mirage.js';
@@ -42,6 +43,7 @@ const AMBIENT_EFFECTS = {
   embers: { draw: drawEmbers, color: 'embers' },
   smoke: { draw: drawSmoke, color: 'smoke' },
   gusts: { draw: drawGusts, color: 'gusts' },
+  windCurl: { draw: drawWindCurl, color: 'windCurl' },
   veil: { draw: drawVeil, color: 'veil' },
   plumes: { draw: drawPlumes, color: 'plume' },
   devil: { draw: drawDevil, color: 'devil' },
@@ -66,11 +68,14 @@ const AMBIENT_EFFECTS = {
   rain: { draw: drawRain, color: 'rain' },
 };
 
-// an unknown kind or a forest without the effect's color is skipped rather than breaking the frame
+// an unknown kind or a forest without the effect's color is skipped rather than breaking the frame;
+// an effect may take another of its road's colors (`color`: falling fluff as leaves)
 export function drawAmbientEffect(painter, air) {
   const ambient = AMBIENT_EFFECTS[air.effect.kind];
-  if (ambient && air.colors?.[ambient.color]) {
-    ambient.draw(painter, air);
+  const own = air.effect.color;
+  const colors = own ? { ...air.colors, [ambient?.color]: air.colors?.[own] } : air.colors;
+  if (ambient && colors?.[ambient.color]) {
+    ambient.draw(painter, { ...air, colors });
   }
 }
 

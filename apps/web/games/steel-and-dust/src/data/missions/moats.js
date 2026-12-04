@@ -8,12 +8,16 @@ export const MOAT_LEVEL = VIEW_HEIGHT + 8;
 // ever lands on it
 const MOAT_BED = MOAT_LEVEL + 120;
 
-// a zone's `moats` are [from, to] offsets from its left wall, cut through the road to the water
+// a zone's `moats` are [from, to] offsets from its left wall, cut through the road to the water,
+// or [from, to, 'air'], a gap with nothing under it but the far scenery
 export function carveMoats(zoneSpecs, zones, heights) {
   return zoneSpecs.flatMap((spec, index) =>
-    (spec.moats ?? []).map(([from, to]) => {
+    (spec.moats ?? []).map(([from, to, look, art]) => {
       const left = zones[index].left;
       const span = { from: left + from, to: left + to, level: MOAT_LEVEL };
+      if (look === 'air') {
+        Object.assign(span, { air: true }, art && { art });
+      }
 
       heights.fill(MOAT_BED, span.from, span.to);
 

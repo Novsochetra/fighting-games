@@ -19,8 +19,9 @@ function leafAt(i, { effect, tick, cameraX }) {
   };
 }
 
-function drawLeaf(painter, leaf, shade) {
-  const [width, height] = leaf.frame ? [1, 2] : [2, 1];
+function drawLeaf(painter, leaf, { shade, fleck }) {
+  const [long, short] = fleck ? [3, 2] : [2, 1];
+  const [width, height] = leaf.frame ? [short, long] : [long, short];
   painter.use(shade.body).rect(leaf.x, leaf.y, width, height);
   painter.use(shade.light).rect(leaf.x, leaf.y, 1, 1);
 }
@@ -30,7 +31,7 @@ export function drawLeaves(painter, { effect, tick, cameraX, colors }) {
   for (let i = 0; i < effect.count; i++) {
     const leaf = leafAt(i, { effect, tick, cameraX });
     if (isOnScreen(leaf.x, leaf.y, 2)) {
-      drawLeaf(painter, leaf, shades[i % shades.length]);
+      drawLeaf(painter, leaf, { shade: shades[i % shades.length], fleck: effect.fleck });
     }
   }
 }

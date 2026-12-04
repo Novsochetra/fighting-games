@@ -2,7 +2,12 @@ import { createBoats, updateBoats } from './boats.js';
 import { createBreakables, updateBreakables } from './breakables.js';
 import { createCampfires, updateCampfires } from './campfires.js';
 import { createConveyors, updateConveyors } from './conveyors.js';
+import { createFallingBlocks, updateFallingBlocks } from './falling-blocks.js';
 import { createFallingPlanks, updateFallingPlanks } from './falling-planks.js';
+import { createRootStrikes, updateRootStrikes } from './root-strikes.js';
+import { createTimberProps } from './timber-props.js';
+import { createCrumbles, updateCrumbles } from './crumbles.js';
+import { updateWind } from '../stage/wind.js';
 import { createFences, updateFences } from './fences.js';
 import { createHammers, updateHammers } from './hammers.js';
 import { createKegs, updateKegs } from './kegs.js';
@@ -35,6 +40,10 @@ export function createRoadHazards(mission) {
     breakables: createBreakables(mission.breakables),
     fences: createFences(mission.fences),
     fallingPlanks: createFallingPlanks(mission.fallingPlanks),
+    fallingBlocks: createFallingBlocks(mission.fallingBlocks),
+    rootStrikes: createRootStrikes(mission.rootStrikes),
+    timberProps: createTimberProps(mission.timberProps),
+    crumbles: createCrumbles(mission.crumbles),
     lakeRaid: createLakeRaid(),
   };
 }
@@ -57,5 +66,9 @@ export function updateRoadHazards(game) {
   updateBreakables(game);
   updateFences(game);
   updateFallingPlanks(game);
+  updateFallingBlocks(game);
+  updateRootStrikes(game);
+  updateWind(game);
+  updateCrumbles(game);
   updateLakeRaid(game);
 }

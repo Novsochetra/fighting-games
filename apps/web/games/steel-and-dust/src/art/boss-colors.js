@@ -13,4 +13,5 @@ export const BOSS_ULT_COLORS = {
   guardian: { dim: '#0d0818', title: '#ffd85a', ring: '#fff3c0' },
   naga: { dim: '#02101a', title: '#7ff0ff', ring: '#e6fbff' },
   khla: { dim: '#0a1206', title: '#ffb43a', ring: '#ffe2a8' },
+  khleng: { dim: '#1c0a08', title: '#ffb050', ring: '#ffe6a8' },
 };

@@ -4,6 +4,7 @@ import { FOOT_SOLDIERS } from './types/foot-soldiers.js';
 import { HEAVIES } from './types/heavies.js';
 import { JUNGLE_RAIDERS } from './types/jungle-raiders.js';
 import { RANGED } from './types/ranged.js';
+import { SKY_BOSSES } from './types/sky-bosses.js';
 import { TEMPLE_BOSSES } from './types/temple-bosses.js';
 import { WARLORD_BOSSES } from './types/warlord-bosses.js';
 
@@ -16,4 +17,5 @@ export const ENEMY_TYPES = {
   ...WARLORD_BOSSES,
   ...TEMPLE_BOSSES,
   ...JUNGLE_RAIDERS,
+  ...SKY_BOSSES,
 };

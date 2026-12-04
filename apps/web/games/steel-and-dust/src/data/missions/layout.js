@@ -1,11 +1,15 @@
 import { VIEW_WIDTH } from '../../config.js';
 import { lastOf } from '../../lib/lists.js';
+import { layoutExits, reachedByRide } from './exits.js';
 import { layoutRoadProps } from './hazards-layout.js';
 import { layoutLandings } from './landings.js';
 import { layoutBoats } from './lakes.js';
 import { waterAt } from './moats.js';
 import { layoutProps, layoutWayIn, layoutWayOut } from './props-layout.js';
 import { groundAt, layoutTerrain } from './terrain.js';
+import { layoutZoneTiles } from './tile-layout.js';
+import { layoutZoneLights } from './zone-lights.js';
+import { layoutWind } from './wind-layout.js';
 
 // weapon crates are off for now so every hero fights with the weapon they start with; the rations
 // stay where they are
@@ -19,15 +23,24 @@ const LEAD_IN = 110;
 // until the zone's final screen is in view
 const FOLLOW_LEAD = Math.round(VIEW_WIDTH * 0.58);
 
-// a spec's wave is its raiders' kinds, or an ambush of them (ambushes.js)
-const waveOf = (spec) => (Array.isArray(spec) ? { kinds: spec, ambush: null } : spec);
+// a spec's wave is its raiders' kinds, or an ambush of them (ambushes.js), or either at a place
+const waveOf = (spec) =>
+  Array.isArray(spec) ? { kinds: spec, ambush: null } : { ambush: null, ...spec };
 
-function spreadWaves(waves, from, to) {
-  return waves.map((spec, i) => ({
-    ...waveOf(spec),
-    at: waves.length > 1 ? Math.round(from + ((to - from) * i) / (waves.length - 1)) : from,
-    lock: i === waves.length - 1,
-  }));
+// a wave may name its own place, `at` from the zone's left wall, so it fights on the run it was
+// drawn for; the others are spread evenly from the zone's start to its last screen
+function spreadWaves(waves, { left, from, to }) {
+  return waves.map((spec, i) => {
+    const wave = waveOf(spec);
+    const spread =
+      waves.length > 1 ? Math.round(from + ((to - from) * i) / (waves.length - 1)) : from;
+
+    return {
+      ...wave,
+      at: wave.at === undefined ? spread : left + wave.at,
+      lock: i === waves.length - 1,
+    };
+  });
 }
 
 function layoutZone(spec, { left, label }) {
@@ -36,8 +49,14 @@ function layoutZone(spec, { left, label }) {
   const at = left + LEAD_IN;
   const waves = spec.boss ? [[spec.boss]] : spec.waves;
   const lastAt = screens > 1 ? right - FOLLOW_LEAD : at;
+  const tiles = spec.tiles ? { tiles: layoutZoneTiles(spec, { left }) } : {};
+  const lights = spec.lights ? { lights: layoutZoneLights(spec.lights, left) } : {};
+  const wind = spec.wind ? { wind: layoutWind(spec.wind, left) } : {};
 
   return {
+    ...tiles,
+    ...lights,
+    ...wind,
     at,
     left,
     right,
@@ -48,7 +67,7 @@ function layoutZone(spec, { left, label }) {
     drift: Boolean(spec.drift),
     gyro: Boolean(spec.gyro),
     scene: spec.scene ?? null,
-    waves: spreadWaves(waves, at, lastAt),
+    waves: spreadWaves(waves, { left, from: at, to: lastAt }),
   };
 }
 
@@ -65,11 +84,14 @@ function layoutZones(spec, number) {
   });
 }
 
-// a crate on the road before every zone and one more inside the wide ones, never out on the water
+// a crate on the road before every zone a hero walks into and one more inside the wide ones,
+// never out on the water
 function layoutCrates(zones, items, terrain) {
-  const spots = zones.flatMap((zone) =>
-    zone.screens > 1 ? [zone.left - 120, zone.left + VIEW_WIDTH + 60] : [zone.left - 120],
-  );
+  const spots = zones.flatMap((zone, index) => {
+    const before = reachedByRide(zones, index) ? [] : [zone.left - 120];
+
+    return zone.screens > 1 ? [...before, zone.left + VIEW_WIDTH + 60] : before;
+  });
 
   return spots
     .map((x, i) => ({ x, y: groundAt(terrain, x), item: items[i % items.length] }))
@@ -79,7 +101,7 @@ function layoutCrates(zones, items, terrain) {
 
 // turns a mission's list of zones into places on the road
 export function layoutMission(spec, index) {
-  const zones = layoutZones(spec, index + 1);
+  const zones = layoutExits(spec.zones, layoutZones(spec, index + 1));
   const length = lastOf(zones).right;
   const terrain = layoutTerrain(spec.zones, zones, length);
   const props = layoutProps(spec, { length, terrain, zones });

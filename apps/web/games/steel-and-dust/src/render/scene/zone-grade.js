@@ -1,0 +1,130 @@
+import { PAINTED_THEMES } from '../../art/painted-themes/index.js';
+import { VIEW_HEIGHT, VIEW_WIDTH } from '../../config.js';
+import { BOSS_KITS } from '../../data/enemies/boss-kits/index.js';
+import { clamp } from '../../lib/math.js';
+import { rideProgress } from '../../sim/stage/ride-motion.js';
+import { sceneSpan } from './zone-scenes.js';
+
+// a zone's grade (`grade` in its scene: `multiply` and `sun`, each [colour name, alpha], the
+// colour from its theme's `grade` palette) lies over the whole picture under the HUD: a wash that
+// darkens it, and the low sun's glow along the screen's right edge, strongest a little above the
+// middle. Walking on along a road the next zone's fades in over its last half screen, and a ride
+// fades from the zone left to the zone ahead. A grade may darken further once the boss of the zone
+// the heroes are in turns (`phaseTwo`, a grade of its own, fading in over a second as the boss
+// falls under its kit's `phaseTwo.below` share of health)
+const FADE = VIEW_WIDTH / 2;
+const TURN_FADE = 60;
+const turnedAt = new WeakMap();
+const SUN_WIDTH = 180;
+const SUN_STEP = 12;
+const SUN_ROWS = [
+  [0, 60, 0.5],
+  [60, 130, 1],
+  [130, VIEW_HEIGHT, 0.5],
+];
+
+function weights(game, mission, cameraX) {
+  const ride = game.stage?.exit?.phase === 'ride' ? game.stage.exit : null;
+  if (ride) {
+    const progress = rideProgress(ride);
+
+    return [
+      [game.stage.zoneIndex, 1 - progress],
+      [game.stage.zoneIndex + 1, progress],
+    ];
+  }
+
+  const middle = cameraX + VIEW_WIDTH / 2;
+  const spans = mission.zones.map((_, index) => sceneSpan(mission, index));
+  const found = spans.findIndex((span) => middle < span.to);
+  const index = found < 0 ? spans.length - 1 : found;
+  const next = clamp((middle - (spans[index].to - FADE)) / FADE, 0, 1);
+
+  return [
+    [index, 1 - next],
+    [index + 1, next],
+  ];
+}
+
+function drawSun(context, { color, alpha }) {
+  context.fillStyle = color;
+  for (let x = 0; x < SUN_WIDTH; x += SUN_STEP) {
+    const share = 1 - x / SUN_WIDTH;
+    for (const [top, bottom, strength] of SUN_ROWS) {
+      context.globalAlpha = alpha * share * share * strength;
+      context.fillRect(VIEW_WIDTH - x - SUN_STEP, top, SUN_STEP, bottom - top);
+    }
+  }
+}
+
+function drawOne(context, { grade, colors, weight }) {
+  const { multiply } = grade;
+  if (multiply && colors[multiply[0]]) {
+    context.globalCompositeOperation = 'multiply';
+    context.globalAlpha = multiply[1] * weight;
+    context.fillStyle = colors[multiply[0]];
+    context.fillRect(0, 0, VIEW_WIDTH, VIEW_HEIGHT);
+  }
+
+  const { sun } = grade;
+  if (sun && colors[sun[0]]) {
+    context.globalCompositeOperation = 'lighter';
+    drawSun(context, { color: colors[sun[0]], alpha: sun[1] * weight });
+  }
+}
+
+function turnShare(game) {
+  const boss = game.boss;
+  const below = boss && BOSS_KITS[boss.kind]?.phaseTwo?.below;
+  if (!below || !game.fighters.includes(boss) || boss.hp / boss.maxHp > below) {
+    turnedAt.delete(boss);
+
+    return 0;
+  }
+
+  if (!turnedAt.has(boss)) {
+    turnedAt.set(boss, game.tickCount);
+  }
+
+  return clamp((game.tickCount - turnedAt.get(boss)) / TURN_FADE, 0, 1);
+}
+
+// the zone the heroes are in shows its phase-two grade as its boss turns, in place of its own
+function withTurn(graded, { game, turn }) {
+  return graded.flatMap((entry) => {
+    const { grade, weight, index } = entry;
+    if (!grade.phaseTwo || index !== game.stage.zoneIndex || turn <= 0) {
+      return [entry];
+    }
+
+    return [
+      { grade, weight: weight * (1 - turn) },
+      { grade: grade.phaseTwo, weight: weight * turn },
+    ];
+  });
+}
+
+export function drawZoneGrade(painter, { game, mission, backdrop, cameraX }) {
+  const colors = PAINTED_THEMES[mission.theme]?.grade;
+  const byName = backdrop?.zoneScenes?.byName;
+  if (!colors || !byName) {
+    return;
+  }
+
+  const graded = weights(game, mission, cameraX)
+    .map(([index, weight]) => ({
+      grade: byName[mission.zones[index]?.scene]?.grade,
+      weight,
+      index,
+    }))
+    .filter(({ grade, weight }) => grade && weight > 0);
+  const turned = withTurn(graded, { game, turn: turnShare(game) });
+
+  const { context } = painter;
+  context.save();
+  turned
+    .filter(({ weight }) => weight > 0)
+    .forEach(({ grade, weight }) => drawOne(context, { grade, colors, weight }));
+
+  context.restore();
+}

@@ -16,6 +16,7 @@ const DOORWAYS = {
   wardenGateBroken: { opening: [82, 48, 110, 180], dark: true },
   templeGateBroken: { opening: [48, 0, 74, 112] },
   kulenGateBroken: { opening: [58, 83, 96, 187] },
+  pvOpenEdgeBroken: { opening: [58, 83, 96, 187] },
 };
 
 const SPRITES = {
@@ -77,6 +78,17 @@ const SPRITES = {
   // the dam's walkway on the road runs along
   kulenDam: { file: 'kulen-dam.png', width: 182, paintedRight: 181, feetX: 89, feetY: 88 },
   kulenGate: { file: 'kulen-gate.png', width: 168, paintedRight: 167, feetX: 141, feetY: 187 },
+  // Preah Vihear ends at the cliff's lip over open air: its closing wall is a clear picture but
+  // for a fleck of slate at its foot, standing in the air below the edge, so no gate of an older
+  // road is ever seen and the scaffold ride carries nothing up into view
+  pvOpenEdge: { file: 'pv-open-edge.png', width: 168, paintedRight: 167, feetX: 141, feetY: 187 },
+  pvOpenEdgeBroken: {
+    file: 'pv-open-edge.png',
+    width: 168,
+    paintedRight: 167,
+    feetX: 141,
+    feetY: 187,
+  },
   kulenGateBroken: {
     file: 'kulen-gate-broken.png',
     width: 168,

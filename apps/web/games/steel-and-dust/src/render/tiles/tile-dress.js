@@ -1,0 +1,47 @@
+import { floorBelow, groundAt } from '../../sim/stage/terrain.js';
+
+// the underside a hanging piece hangs from: the lowest block or ledge over the spot, if any
+function undersideAt(masses, x) {
+  const over = masses.filter((mass) => x >= mass.from && x < mass.to);
+
+  return over.length ? Math.max(...over.map((mass) => mass.bottom)) : null;
+}
+
+// a hanging piece ends well clear of whatever is under it
+const CLEAR = 24;
+
+const FLOORS = {
+  ground: (dress, { terrain }) => groundAt(terrain, dress.x) - dress.raise,
+  top: (dress, { terrain }) => floorBelow(terrain, dress.x, -Infinity),
+  hang: (dress, { masses }) => undersideAt(masses, dress.x),
+  sky: () => 0,
+};
+
+const HANGING = new Set(['hang', 'sky']);
+
+// a piece stands on its floor, centred on its spot or with its left edge there (`anchor:
+// 'left'`), `sink` rows into it; one that hangs hangs from its top centre, swaying, knowing how
+// far it may reach and stay clear of the floor or deck under it (`reach`), and one meant to hang
+// where nothing is overhead is not hung at all
+export function placeDress(dress, art, road) {
+  const { width, height } = art.image;
+  const floor = FLOORS[dress.on](dress, road);
+  if (floor === null) {
+    return null;
+  }
+
+  const left = Math.round(art.anchor === 'left' ? dress.x : dress.x - width / 2);
+  const hanging = HANGING.has(dress.on);
+  const top = hanging ? floor : floor - height + (art.sink ?? 0);
+  const below = hanging ? floorBelow(road.terrain, dress.x, top + 1) : null;
+  const reach = hanging ? Math.min(height, below - CLEAR - top) : height;
+
+  return { art, left, top, reach, behind: dress.behind || Boolean(art.behind), sways: hanging };
+}
+
+// the lamps and flames among the pieces glow in the scene's halo, each breathing on its own beat
+export function dressLights(placed) {
+  return placed.flatMap(({ art, left, top }) =>
+    (art.lit ?? []).map(([x, y]) => [left + x, top + y]),
+  );
+}

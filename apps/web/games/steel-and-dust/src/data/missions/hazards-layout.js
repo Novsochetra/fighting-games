@@ -1,5 +1,11 @@
 import { layoutConveyors } from '../conveyors.js';
 import { FALLING_PLANKS } from '../lake-hazards.js';
+import { layoutCrumbles } from './crumbles-layout.js';
+import {
+  layoutFallingBlocks,
+  layoutRootStrikes,
+  layoutTimberProps,
+} from './root-hazards-layout.js';
 import { groundAt } from './terrain.js';
 
 // a zone's `kegs`, `trees` and the like are offsets from its left wall, like its platforms', each
@@ -14,19 +20,25 @@ export function layoutOnRoad(zoneSpecs, zones, { terrain, key }) {
   );
 }
 
-// a zone's `breakables` are [offset, kind]; its `fallingPlanks` are the middles of gaps they
-// bridge, flush with the bank beside the gap
+function topAt(terrain, x) {
+  const decks = terrain.platforms.filter((deck) => x >= deck.x && x <= deck.x + deck.width);
+
+  return Math.min(groundAt(terrain, x), ...decks.map((deck) => deck.y));
+}
+
+// a zone's `breakables` are [offset, kind], or [offset, kind, 'top'] to stand on the deck over the
+// spot; its `fallingPlanks` are the middles of gaps they bridge, flush with the bank beside the gap
 function layoutLakeProps(zoneSpecs, zones, terrain) {
   const at = (index, offset) => zones[index].left + offset;
   const bankBeside = (x) => groundAt(terrain, x - FALLING_PLANKS.width / 2 - 1);
 
   return {
     breakables: zoneSpecs.flatMap((spec, index) =>
-      (spec.breakables ?? []).map(([offset, kind]) => ({
-        x: at(index, offset),
-        y: groundAt(terrain, at(index, offset)),
-        kind,
-      })),
+      (spec.breakables ?? []).map(([offset, kind, where]) => {
+        const x = at(index, offset);
+
+        return { x, y: where === 'top' ? topAt(terrain, x) : groundAt(terrain, x), kind };
+      }),
     ),
     fences: layoutOnRoad(zoneSpecs, zones, { terrain, key: 'fences' }),
     fallingPlanks: zoneSpecs.flatMap((spec, index) =>
@@ -55,6 +67,10 @@ export function layoutRoadProps(zoneSpecs, zones, terrain) {
     slabs: onRoad('slabs'),
     towers: onRoad('towers'),
     nests: onRoad('nests'),
+    fallingBlocks: layoutFallingBlocks(zoneSpecs, zones, terrain),
+    rootStrikes: layoutRootStrikes(zoneSpecs, zones),
+    timberProps: layoutTimberProps(zoneSpecs, zones, terrain),
+    crumbles: layoutCrumbles(zoneSpecs, zones, terrain),
     ...layoutLakeProps(zoneSpecs, zones, terrain),
   };
 }

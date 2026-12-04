@@ -51,11 +51,13 @@ function traceStretch(context, { from, to }) {
   context.closePath();
 }
 
-// the road's own ground is drawn everywhere but a zone's stretch, and the zone's only there
-export function clipOutside(context, stretches, cameraX) {
+// the road's own ground is drawn everywhere but a zone's stretch, and the zone's only there; a
+// tiled zone's stretch (`cutouts`) ends on a straight edge, as its blocks do
+export function clipOutside(context, stretches, { cameraX, cutouts = [] }) {
   context.beginPath();
   context.rect(cameraX - RAGGED, 0, VIEW_WIDTH + RAGGED * 2, VIEW_HEIGHT);
   stretches.forEach((stretch) => traceStretch(context, stretch));
+  cutouts.forEach(({ from, to }) => context.rect(from, 0, to - from, VIEW_HEIGHT));
   context.clip('evenodd');
 }
 

@@ -1,6 +1,7 @@
 import { overlaps } from '../combat/boxes.js';
 import { breakablesIn, strikeBreakable } from './breakables.js';
 import { fencesIn, strikeFence } from './fences.js';
+import { knockProp, timberPropsIn } from './timber-props.js';
 import { batBomb, bombBox } from './gyro-bombs.js';
 import { gyroBox, strikeGyro } from './gyro-down.js';
 import { hitRaiderBoat, hullBox } from './boat-wreck.js';
@@ -28,6 +29,12 @@ function strikeProps(game, area, struck) {
   for (const fence of fencesIn(game, area)) {
     if (firstTouch(struck, fence)) {
       strikeFence(game, fence);
+    }
+  }
+
+  for (const prop of timberPropsIn(game, area)) {
+    if (firstTouch(struck, prop)) {
+      knockProp(game, prop);
     }
   }
 }

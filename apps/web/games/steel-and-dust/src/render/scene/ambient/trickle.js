@@ -23,6 +23,42 @@ function grainAt(spot, { grain, tick, fall }) {
   };
 }
 
+// water drips (`drops`): one drop at a time, three pixels long, falling with no trail and
+// splashing where it lands
+function drawDrip(painter, spot, { tick, fall, colors }) {
+  const [light, dark] = colors;
+  const age = wrapX(tick + spot.index * 29, FALL_TICKS * 2);
+  if (age < FALL_TICKS) {
+    const progress = age / FALL_TICKS;
+    painter.use(light).alpha(0.9);
+    fillClipped(painter, {
+      x: spot.x,
+      y: spot.y + Math.round(progress * progress * fall),
+      width: 1,
+      height: 3,
+    });
+  } else if (age < FALL_TICKS + 6) {
+    const splash = age - FALL_TICKS;
+    painter.use(light).alpha(1 - splash / 6);
+    fillClipped(painter, {
+      x: spot.x - 1 - (splash >> 1),
+      y: spot.y + fall - 1,
+      width: 1,
+      height: 1,
+    });
+    fillClipped(painter, {
+      x: spot.x + 1 + (splash >> 1),
+      y: spot.y + fall - 1,
+      width: 1,
+      height: 1,
+    });
+    painter.use(dark).alpha(0.4);
+    fillClipped(painter, { x: spot.x - 1, y: spot.y + fall, width: 3, height: 1 });
+  }
+
+  painter.alpha(1);
+}
+
 function drawStream(painter, spot, { tick, fall, colors }) {
   const flow = flowOf(spot, tick);
   if (flow <= 0) {
@@ -46,7 +82,8 @@ function drawStream(painter, spot, { tick, fall, colors }) {
 export function drawTrickle(painter, { effect, tick, cameraX, colors }) {
   for (const spot of emitterSpots(effect, cameraX)) {
     const fall = effect.emitters[spot.index].fall;
-    drawStream(painter, spot, { tick, fall, colors: colors.trickle });
+    const draw = effect.drops ? drawDrip : drawStream;
+    draw(painter, spot, { tick, fall, colors: colors.trickle });
   }
 
   painter.alpha(1);

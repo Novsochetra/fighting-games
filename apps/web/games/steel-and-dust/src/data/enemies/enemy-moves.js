@@ -9,6 +9,7 @@ import { IRONHORN_MOVES } from './moves/ironhorn-moves.js';
 import { JUNGLE_MOVES } from './moves/jungle-moves.js';
 import { KHAN_MOVES } from './moves/khan-moves.js';
 import { KHLA_MOVES } from './moves/khla-moves.js';
+import { KHLENG_MOVES } from './moves/khleng-moves.js';
 import { MELEE_MOVES } from './moves/melee-moves.js';
 import { OX_MOVES } from './moves/ox-moves.js';
 import { NAGA_MOVES } from './moves/naga-moves.js';
@@ -34,5 +35,6 @@ export const ENEMY_MOVES = normalizeMoves({
   ...GUARDIAN_MOVES,
   ...NAGA_MOVES,
   ...KHLA_MOVES,
+  ...KHLENG_MOVES,
   ...JUNGLE_MOVES,
 });

@@ -1,0 +1,107 @@
+import { VIEW_HEIGHT, VIEW_WIDTH } from '../../config.js';
+import { TILE, drawCell, tileHash } from '../tiles/tile-cells.js';
+
+// a zone scrolled past on a ride is cut to its own screen; where that edge meets the shaft its
+// ground runs on as the shaft's own masonry: under a zone, courses of its stone darkening with
+// depth, then a ragged underside hung with roots; over a zone, a
+// ragged course of the same stone. A hole the heroes fell through (`gap`) stays open all the way
+const COURSES = 3;
+const DARKEN = [0.12, 0.28, 0.44];
+const OPENING_FADE = 64;
+
+function columnsOf(cameraX) {
+  const first = Math.floor(cameraX / TILE);
+
+  return Array.from({ length: VIEW_WIDTH / TILE + 2 }, (_, i) => first + i);
+}
+
+const pieceOf = (seed, course) => (course === 0 && seed % 2 ? 'fill' : 'deep');
+
+function drawCourse(painter, kit, { column, x, y, course, shade }) {
+  const seed = tileHash(column, y);
+  drawCell(painter.context, kit, { piece: pieceOf(seed, course), seed, x, y });
+
+  painter.alpha(DARKEN[course]).use(shade).rect(x, y, TILE, TILE);
+  painter.alpha(1);
+}
+
+function drawUnderColumn(painter, kit, { column, x, edge, shade }) {
+  for (let course = 0; course < COURSES; course++) {
+    drawCourse(painter, kit, { column, x, y: edge + course * TILE, course, shade });
+  }
+
+  const y = edge + COURSES * TILE;
+  drawCell(painter.context, kit, { piece: 'under', seed: tileHash(column, y), x, y });
+  if (tileHash(column, y + 1) % 3) {
+    drawCell(painter.context, kit, {
+      piece: 'hang',
+      seed: tileHash(column, y + 2),
+      x,
+      y: y + TILE,
+    });
+  }
+}
+
+const inGap = (gap, x) => Boolean(gap) && x + TILE > gap.from && x < gap.to;
+
+function drawUnder(painter, kit, { cameraX, edge, gap, shade }) {
+  for (const column of columnsOf(cameraX)) {
+    const x = column * TILE - cameraX;
+    if (!inGap(gap, x)) {
+      drawUnderColumn(painter, kit, { column, x, edge, shade });
+    }
+  }
+}
+
+function drawOver(painter, kit, { cameraX, edge }) {
+  for (const column of columnsOf(cameraX)) {
+    const x = column * TILE - cameraX;
+    const ragged = tileHash(column, edge) % 3 === 0 ? TILE / 2 : 0;
+    drawCell(painter.context, kit, {
+      piece: 'deep',
+      seed: tileHash(column, edge),
+      x,
+      y: edge - TILE + ragged,
+    });
+  }
+}
+
+// `edge` is the row of the screen the zone's picture ends on, `below` whether the shaft is under it
+export function drawSeam(painter, { kit, cameraX, edge, below, gap, shade }) {
+  if (!kit || edge < -TILE * (COURSES + 2) || edge > VIEW_HEIGHT + TILE) {
+    return;
+  }
+
+  if (below) {
+    drawUnder(painter, kit, { cameraX, edge, gap, shade });
+  } else {
+    drawOver(painter, kit, { cameraX, edge });
+  }
+}
+
+// a lift comes up through an opening in the zone above, as wide as its deck and a little more:
+// dark down the shaft, the stone's ends on either side of its mouth
+export function drawLiftOpening(painter, { kit, deck, top, bottom, colors }) {
+  if (bottom <= top) {
+    return;
+  }
+
+  const left = deck.x - 8;
+  const width = deck.width + 16;
+  painter.use(colors.shaft).rect(left, top, width, bottom - top);
+
+  painter.use(colors.wash);
+  for (let y = top; y < bottom; y += 2) {
+    painter.alpha(0.5 * Math.max(0, 1 - (y - top) / OPENING_FADE)).rect(left, y, width, 1);
+    for (let x = left + ((y >> 1) % 2); x < left + width; x += 2) {
+      painter.rect(x, y + 1, 1, 1);
+    }
+  }
+
+  painter.alpha(1);
+
+  if (kit) {
+    drawCell(painter.context, kit, { piece: 'capR', seed: 0, x: left - TILE, y: top });
+    drawCell(painter.context, kit, { piece: 'capL', seed: 0, x: left + width, y: top });
+  }
+}

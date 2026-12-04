@@ -26,6 +26,7 @@ function plantRoot(game, boss, { x, delay, marked }) {
     side: boss.side,
     time: -delay,
     marked,
+    glow: boss.def?.rootGlow ?? null,
     damage: ROOT_DAMAGE,
     hitTargets: new Set(),
   });
