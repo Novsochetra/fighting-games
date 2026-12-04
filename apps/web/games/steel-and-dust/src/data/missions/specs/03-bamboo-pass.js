@@ -7,8 +7,8 @@ export const BAMBOO_PASS = {
   boss: 'ironhorn',
   reinforcements: ['hound', 'grunt', 'bomber'],
   crates: ['axe', 'ration', 'sword', 'spear', 'ration'],
-  entry: 'palisadeBroken',
-  endWall: 'palisade',
+  entry: 'oldGroveDoorOut',
+  endWall: 'bambooPassDoor',
   zones: [
     {
       screens: 2,

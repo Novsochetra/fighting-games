@@ -9,8 +9,8 @@ export const IRON_WORKS = {
   boss: 'furnace',
   reinforcements: ['stoker', 'scrapper', 'sentry'],
   crates: ['spear', 'ration', 'axe', 'sword', 'ration', 'axe'],
-  entry: 'canyonBarricadeBroken',
-  endWall: 'foundryGate',
+  entry: 'sandstormPassDoorOut',
+  endWall: 'ironWorksDoor',
   zones: [
     {
       screens: 2,

@@ -63,22 +63,23 @@ describe("the Warden's Fortress road", () => {
     expect(drawsOf(renderAt(fortress.length - VIEW_WIDTH), 'ruins.png')).toEqual([]);
   });
 
-  it("climbs a last flight of stairs to the Warden Hall, closed by the Warden's gate", () => {
+  it("climbs a last flight of stairs to the Warden Hall, closed by the Warden's keep", () => {
     const hall = fortress.zones.at(-1);
     expect(hall.label).toBe('Warden Hall');
     expect(groundAt(fortress.terrain, hall.left)).toBe(GROUND_Y - 16);
-    const gate = fortress.props.at(-1);
-    expect(gate.kind).toBe('wardenGate');
-    expect(gate.y).toBe(GROUND_Y - 16);
+    const keep = fortress.props.at(-1);
+    expect(keep.kind).toBe('wardenFortressDoor');
+    expect(keep.y).toBe(GROUND_Y - 16);
   });
 
-  it('shows the whole gate on the last screen, its feet on the hall floor', () => {
+  it('shows the whole keep on the last screen, its feet on the hall floor', () => {
     const lastCamera = fortress.length - VIEW_WIDTH;
-    const [[x, y, width, height]] = drawsOf(renderAt(lastCamera), 'warden-gate.png');
+    const [[x, y, width, height]] = drawsOf(renderAt(lastCamera), 'warden-fortress.png');
+    const { feetY } = PROP_SPRITES.wardenFortressDoor;
     expect(x).toBeGreaterThanOrEqual(lastCamera);
     expect(x + width).toBeLessThanOrEqual(fortress.length + 4);
     expect(y + height).toBeGreaterThan(GROUND_Y - 16);
-    expect(y + PROP_SPRITES.wardenGate.feetY / 2).toBe(GROUND_Y - 16);
+    expect(Math.abs(y + feetY / 2 - (GROUND_Y - 16))).toBeLessThanOrEqual(0.5);
   });
 
   it('builds its ramparts from their own sprite', () => {

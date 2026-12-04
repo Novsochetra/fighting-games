@@ -47,11 +47,11 @@ const colorsIn = (log) =>
   new Set(log.filter((call) => call.startsWith('fillStyle=')).map((call) => call.slice(10)));
 
 describe('the Iron Works road', () => {
-  it('is the eighth mission, its road dressed by the paintings with only its gates set on it', () => {
+  it('is the eighth mission, its road dressed by the paintings with only its doors set on it', () => {
     expect(mission.number).toBe(8);
     expect(mission.props.map((prop) => prop.kind)).toEqual([
-      'canyonBarricadeBroken',
-      'foundryGate',
+      'sandstormPassDoorOut',
+      'ironWorksDoor',
     ]);
   });
 
@@ -72,10 +72,10 @@ describe('the Iron Works road', () => {
     }
   });
 
-  it('ends at the foundry gate', () => {
+  it('ends at the foundry house', () => {
     const road = createRoad();
     const log = frameAt(road, { cameraX: mission.length - VIEW_WIDTH });
-    expect(imageCalls(log, 'foundry-gate.png')).toHaveLength(1);
+    expect(imageCalls(log, 'iron-works.png')).toHaveLength(1);
   });
 
   it('fills the air with furnace light, sparks, smoke, steam, heat and ash', () => {

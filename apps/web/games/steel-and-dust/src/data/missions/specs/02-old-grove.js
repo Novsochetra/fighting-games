@@ -7,8 +7,8 @@ export const OLD_GROVE = {
   boss: 'colossus',
   reinforcements: ['scrapper', 'jackal', 'sling'],
   crates: ['ration', 'spear', 'sword', 'ration', 'axe'],
-  entry: 'palisadeBroken',
-  endWall: 'palisade',
+  entry: 'pineRidgeDoorOut',
+  endWall: 'oldGroveDoor',
   zones: [
     {
       // a root crown: a slope up to its top, a sheer step down onto its shoulder and off it

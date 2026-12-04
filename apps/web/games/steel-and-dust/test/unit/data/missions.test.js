@@ -44,9 +44,13 @@ describe('the twelve missions', () => {
     expect(MISSIONS.slice(10).map((mission) => mission.theme)).toEqual(['angkorWat', 'bayon']);
   });
 
-  it('close the temple roads with a temple gate and raise sandstone lintels along them', () => {
+  it('close the temple roads at their own temple doors and raise sandstone lintels along them', () => {
+    expect(MISSIONS.slice(10).map((mission) => mission.endWall)).toEqual([
+      'angkorWatDoor',
+      'bayonDoor',
+    ]);
+
     for (const mission of MISSIONS.slice(10)) {
-      expect(mission.endWall, mission.name).toBe('templeGate');
       expect(mission.terrain.platforms.length, mission.name).toBeGreaterThan(0);
       for (const platform of mission.terrain.platforms) {
         expect(platform.kind, mission.name).toBe('lintel');
@@ -93,12 +97,12 @@ describe('the twelve missions', () => {
     }
   });
 
-  it("come in through the last road's wall broken open, every road after the first", () => {
+  it("come in out of the last road's door, turned round, every road after the first", () => {
     const entered = MISSIONS.filter((mission) => mission.entry);
     expect(entered).toEqual(MISSIONS.slice(1));
     for (const mission of entered) {
       const before = MISSIONS[mission.index - 1];
-      expect(mission.entry, mission.name).toBe(`${before.endWall}Broken`);
+      expect(mission.entry, mission.name).toBe(`${before.endWall}Out`);
       expect(PROP_SPRITES[mission.entry], mission.name).toBeDefined();
     }
   });

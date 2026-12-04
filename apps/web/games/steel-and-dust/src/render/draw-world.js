@@ -1,4 +1,3 @@
-import { propsShown } from '../data/missions/props-layout.js';
 import { drawFighters } from './draw-fighters.js';
 import { drawDebugBoxes } from './fx/debug-boxes.js';
 import { drawEffects } from './fx/effects.js';
@@ -48,8 +47,7 @@ export function drawWorld(painter, { game, view, cameraX }) {
     sheets: view.fxSheets,
   });
   drawGround(painter, { cameraX, colors, tick, terrain, backdrop });
-  const props = propsShown(mission, game.wallSmashed);
-  drawProps(painter, { cameraX, props, sheets: view.propSheets });
+  drawProps(painter, { cameraX, props: mission.props, sheets: view.propSheets });
   drawTrees(painter, view.fxSheets, { trees: game.trees, cameraX });
   drawNestTrees(painter, view.fxSheets, { nests: game.nests, backdrop, cameraX });
   drawPlatforms(painter, { cameraX, terrain: game.terrain, sheets: view.platformSheets });

@@ -60,10 +60,10 @@ describe('the temple roads', () => {
     const { folder } = PAINTED_BACKDROPS[temple.theme];
     const wayIn = PAINTED_BACKDROPS[temple.theme].layers.find((layer) => layer.once);
 
-    it(`open ${temple.name} on ${before.name}'s gate broken open and the last of its road`, () => {
-      expect(temple.entry).toBe(`${before.endWall}Broken`);
+    it(`open ${temple.name} on ${before.name}'s door turned round and the last of its road`, () => {
+      expect(temple.entry).toBe(`${before.endWall}Out`);
       const log = renderAt(temple, 0);
-      expect(drawsOf(log, PROP_SPRITES[temple.entry].file)).toHaveLength(1);
+      expect(drawsOf(log, PROP_SPRITES[temple.entry].file.split('/').at(-1))).toHaveLength(1);
       const [[startX]] = drawsOf(log, `${wayIn.name}.png`);
       expect(startX).toBe(0);
       const { width } = pngSize(join(GAME_ROOT, `assets/backdrops/${folder}/${wayIn.name}.png`));
@@ -71,14 +71,15 @@ describe('the temple roads', () => {
       expect(drawsOf(renderAt(temple, gone), `${wayIn.name}.png`)).toEqual([]);
     });
 
-    it(`show ${temple.name}'s whole temple gate on the last screen, its feet on the road`, () => {
+    it(`show ${temple.name}'s whole temple door on the last screen, its feet on the road`, () => {
       const lastCamera = temple.length - VIEW_WIDTH;
-      const gate = temple.props.at(-1);
-      expect(gate.kind).toBe('templeGate');
-      const [[x, y, width]] = drawsOf(renderAt(temple, lastCamera), 'temple-gate.png');
+      const door = temple.props.at(-1);
+      const { file, feetY } = PROP_SPRITES[door.kind];
+      expect(door.kind).toBe(`${temple.theme}Door`);
+      const [[x, y, width]] = drawsOf(renderAt(temple, lastCamera), file.split('/').at(-1));
       expect(x).toBeGreaterThanOrEqual(lastCamera);
       expect(x + width).toBeLessThanOrEqual(temple.length + 4);
-      expect(y + PROP_SPRITES.templeGate.feetY / 2).toBe(gate.y);
+      expect(Math.abs(y + feetY / 2 - door.y)).toBeLessThanOrEqual(0.5);
     });
   }
 

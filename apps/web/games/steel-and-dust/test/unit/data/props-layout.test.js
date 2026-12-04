@@ -2,36 +2,49 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { RENDER_SCALE, VIEW_WIDTH } from '../../../src/config.js';
-import { WALL_DEBRIS } from '../../../src/art/wall-debris.js';
 import { MISSIONS } from '../../../src/data/missions/index.js';
-import { doorwayOf, propsShown } from '../../../src/data/missions/props-layout.js';
+import { doorwayOf } from '../../../src/data/missions/props-layout.js';
 import { PROP_SPRITES } from '../../../src/data/prop-sprites.js';
 import { readPngAlpha } from '../../support/png-alpha.js';
-import { pngSize } from '../../support/png-size.js';
 
 const PROPS = fileURLToPath(new URL('../../../assets/sprites/props/', import.meta.url));
 
 const leftEdge = ({ kind, x }) => x - PROP_SPRITES[kind].feetX / RENDER_SCALE;
 
 describe("a road's way out and way in", () => {
-  it('opens every road after the first on the wall the road before closes with, broken open', () => {
+  it('opens every road after the first on the door the road before closes with, turned round', () => {
     for (const [i, mission] of MISSIONS.entries()) {
-      expect(mission.entry).toBe(i ? `${MISSIONS[i - 1].endWall}Broken` : undefined);
+      const before = MISSIONS[i - 1]?.endWall;
+      expect(mission.entry).toBe(before && `${before}Out`);
     }
   });
 
-  for (const mission of MISSIONS) {
-    const wall = mission.props.at(-1);
+  it('turns no door round after the last road, with no road after it to open', () => {
+    expect(PROP_SPRITES[`${MISSIONS.at(-1).endWall}Out`]).toBeUndefined();
+  });
 
-    it(`smashes ${mission.name}'s ${wall.kind} open over the same columns it stood on`, () => {
-      const { broken, face } = mission.wayOut;
-      expect(broken.kind).toBe(`${wall.kind}Broken`);
-      expect(face).toBe(leftEdge(wall));
-      expect(leftEdge(broken)).toBe(face);
-      expect(broken.y).toBe(wall.y);
-      const whole = pngSize(join(PROPS, PROP_SPRITES[wall.kind].file));
-      expect(pngSize(join(PROPS, PROP_SPRITES[broken.kind].file)).width).toBe(whole.width);
-      expect(WALL_DEBRIS[wall.kind].length).toBeGreaterThan(0);
+  for (const mission of MISSIONS) {
+    const door = mission.props.at(-1);
+
+    it(`sets ${mission.name}'s door with its steps rising to its doorway's sill`, () => {
+      const { doorway } = mission.wayOut;
+      const { foot, head, rise } = doorway.steps;
+      expect(doorway.wall).toBe(door);
+      expect(foot).toBeGreaterThanOrEqual(leftEdge(door));
+      expect(foot).toBeLessThan(head);
+      expect(head).toBeLessThanOrEqual(doorway.left);
+      expect(rise).toBeGreaterThan(0);
+      expect(door.y - rise).toBe(doorway.opening.y + doorway.opening.height);
+    });
+  }
+
+  for (const mission of MISSIONS.slice(0, -1)) {
+    it(`turns ${mission.name}'s door round for the next road, its steps coming down on the right`, () => {
+      const { wayIn } = MISSIONS[mission.index + 1];
+      const { foot, head, rise } = wayIn.steps;
+      expect(head).toBeLessThan(foot);
+      expect(wayIn.right).toBeLessThanOrEqual(head);
+      expect(rise).toBe(mission.wayOut.doorway.steps.rise);
     });
   }
 
@@ -47,7 +60,7 @@ describe("a road's way out and way in", () => {
   }
 
   for (const [kind, sprite] of Object.entries(PROP_SPRITES)) {
-    it(`gives the ${kind} sprite its own width${kind.endsWith('Broken') ? ' and a doorway' : ''}`, () => {
+    it(`gives the ${kind} sprite its own width and a doorway`, () => {
       const png = readPngAlpha(join(PROPS, sprite.file));
       const painted = (x) => Array.from({ length: png.height }, (_, y) => png.alpha(x, y) > 40);
       expect(png.width).toBe(sprite.width);
@@ -56,32 +69,29 @@ describe("a road's way out and way in", () => {
         true,
       );
 
-      if (!kind.endsWith('Broken')) {
-        expect(sprite.doorway).toBeUndefined();
-        return;
-      }
-
       const [left, top, right, bottom] = sprite.doorway.opening;
       expect(0 < left && left < right && right < sprite.width).toBe(true);
       expect(top < bottom && bottom <= sprite.width * 2).toBe(true);
     });
   }
 
-  it("sets a door's black hole on the road where the door stands", () => {
-    const door = doorwayOf({ kind: 'templeDoorBroken', x: 100, y: 180 });
-    const opening = { x: 113, y: 180 - 139 / 2 + 26, width: 10, height: 32 };
-    expect(door).toMatchObject({ dark: true, left: 113, right: 123, opening });
-  });
-
-  it("sets a fence's opening on the road where the fence stands", () => {
-    const fence = doorwayOf({ kind: 'palisadeBroken', x: 10, y: 180 });
-    const opening = { x: 10 - 8 + 11, y: 180 - 55, width: 19, height: 56 };
-    expect(fence).toMatchObject({ dark: false, left: 13, right: 32, opening });
-  });
-
-  it('shows the closing wall whole until it is smashed, and the way in all along', () => {
-    const mission = MISSIONS[7];
-    expect(propsShown(mission, false)).toBe(mission.props);
-    expect(propsShown(mission, true)).toEqual([mission.props[0], mission.wayOut.broken]);
+  it("sets a door's black hole and its steps on the road where the door stands", () => {
+    const { feetX, feetY, doorway } = PROP_SPRITES.bayonDoor;
+    const [left, top, right, bottom] = doorway.opening;
+    const [foot, head] = doorway.steps;
+    const edge = 100 - feetX / 2;
+    const door = doorwayOf({ kind: 'bayonDoor', x: 100, y: 180 });
+    const opening = {
+      x: edge + left / 2,
+      y: 180 - feetY / 2 + top / 2,
+      width: (right - left) / 2,
+      height: (bottom - top) / 2,
+    };
+    expect(door).toMatchObject({ left: opening.x, opening });
+    expect(door.steps).toEqual({
+      foot: edge + foot / 2,
+      head: edge + head / 2,
+      rise: (feetY - bottom) / 2,
+    });
   });
 });

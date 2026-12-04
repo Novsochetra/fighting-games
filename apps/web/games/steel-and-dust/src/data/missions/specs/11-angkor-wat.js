@@ -8,8 +8,8 @@ export const ANGKOR_WAT = {
   reinforcements: ['spitter', 'monk', 'tombguard'],
   crates: ['spear', 'ration', 'sword', 'ration', 'axe', 'ration', 'sword'],
   props: [],
-  entry: 'wardenGateBroken',
-  endWall: 'templeGate',
+  entry: 'wardenFortressDoorOut',
+  endWall: 'angkorWatDoor',
   zones: [
     {
       label: 'Naga Causeway',

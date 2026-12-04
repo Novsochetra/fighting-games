@@ -58,10 +58,10 @@ describe('the Mirage Temple road', () => {
     }
   });
 
-  it('closes the road with the sealed temple door at the Sun Throne', () => {
+  it('closes the road with the cobra shrine at the Sun Throne', () => {
     const door = temple.props.at(-1);
-    expect(door.kind).toBe('templeDoor');
-    expect(images(renderAt(temple.length - 384))).toContain('img(temple-door.png)');
+    expect(door.kind).toBe('mirageTempleDoor');
+    expect(images(renderAt(temple.length - 384))).toContain('img(mirage-temple.png)');
   });
 
   it('rises over dunes and temple steps onto slabs, with flat ground for both bosses', () => {

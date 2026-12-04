@@ -1527,11 +1527,13 @@ length.
   lies the road's own foreground kind (`src/render/scene/foreground/`: ferns, scrub and bones, slag
   and chain, ruins, spikes).
 - A road carries no loose props, since the painted strips dress it: the only pieces set on it
-  (`src/data/missions/props-layout.js`, sprites in `assets/sprites/props/`) are its closing wall
-  (`endWall`: the forests' palisade, the canyon barricade, the foundry gate, the temple door, the
-  Warden's gate, the temples' naga gate) and, from mission 7 on, its `entry`: the last road's wall broken open, standing
-  behind the hero's start. `test/unit/data/missions.test.js` keeps every entry the last road's
-  wall plus `Broken`.
+  (`src/data/missions/props-layout.js`, sprites in `assets/sprites/props/`) are what closes it
+  (`endWall`) and its `entry`, standing behind the hero's start. Every road closes on a door
+  (`src/data/door-sprites.js`): a building seen three-quarters on, steps up to a black doorway in
+  its left wall that stands open, which the hero climbs into with no smash (`liftOn` in
+  `src/sim/brains/player/doorway-steps.js` lifts it up the steps); the next road's entry is the same
+  door turned round (`Out`). `test/unit/data/props-layout.test.js` keeps every entry the last road's
+  door plus `Out`.
 - The roads rise and fall: a zone's spec lists its `ground` as shapes from
   `src/data/missions/ground-shapes.js` (`mound`, `bank`, `ramp`, `terrace`, `ledge`, `stairs`,
   `dais` for temple steps walked up and down, and `contour` for any outline walked leg by leg) and

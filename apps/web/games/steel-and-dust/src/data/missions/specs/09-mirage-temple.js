@@ -7,8 +7,8 @@ export const MIRAGE_TEMPLE = {
   boss: 'pharaoh',
   reinforcements: ['ghoul', 'tombguard', 'witch'],
   crates: ['sword', 'ration', 'axe', 'spear', 'ration', 'sword'],
-  entry: 'foundryGateBroken',
-  endWall: 'templeDoor',
+  entry: 'ironWorksDoorOut',
+  endWall: 'mirageTempleDoor',
   zones: [
     {
       screens: 2,

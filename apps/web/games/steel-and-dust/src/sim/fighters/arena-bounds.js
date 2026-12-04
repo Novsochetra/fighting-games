@@ -36,7 +36,7 @@ export function onScreen(game, x, margin) {
 // raiders walking in from off screen are free until they are well inside; checking that here
 // is what ends their entrance. Between two roads the hero runs off screen and back on
 export function arenaBounds(game, fighter) {
-  if (fighter === game.player && game.gateRun?.free) {
+  if (fighter === game.player && game.gateRun) {
     return FREE;
   }
 

@@ -2,7 +2,7 @@ import { RENDER_SCALE } from '../../config.js';
 import { PROP_SPRITES } from '../prop-sprites.js';
 import { groundAt } from './terrain.js';
 
-// the way in from the last mission (its gate broken open) stands behind the hero's start
+// the way in from the last mission (its door turned round) stands behind the hero's start
 const ENTRY_X = 10;
 
 function entry(spec, { terrain }) {
@@ -26,39 +26,40 @@ export function layoutProps(spec, road) {
 const leftOf = ({ kind, x }) => x - PROP_SPRITES[kind].feetX / RENDER_SCALE;
 const topOf = ({ kind, y }) => y - PROP_SPRITES[kind].feetY / RENDER_SCALE;
 
-// a broken wall's doorway on the road: the opening the hero goes through, and whether it is a
-// door's black hole
+// a door's steps on the road: they climb from the road at `foot` to its porch at `head`, `rise` up
+function stepsOf(wall, [foot, head], sill) {
+  const left = leftOf(wall);
+
+  return {
+    foot: left + foot / RENDER_SCALE,
+    head: left + head / RENDER_SCALE,
+    rise: wall.y - sill,
+  };
+}
+
+// a doorway on the road: the black hole the hero goes through, and the door's steps up to it
 export function doorwayOf(wall) {
-  const { opening, dark = false } = PROP_SPRITES[wall.kind].doorway;
+  const { opening, steps } = PROP_SPRITES[wall.kind].doorway;
   const [left, top, right, bottom] = opening.map((pixels) => pixels / RENDER_SCALE);
   const x = leftOf(wall) + left;
   const shown = { x, y: topOf(wall) + top, width: right - left, height: bottom - top };
+  const sill = shown.y + shown.height;
 
-  return { wall, dark, left: x, right: x + shown.width, opening: shown };
+  return {
+    wall,
+    left: x,
+    right: x + shown.width,
+    opening: shown,
+    steps: stepsOf(wall, steps, sill),
+  };
 }
 
-// a wall and its broken sprite are one picture, whole and smashed, each set on the road by its own
-// feet, so the broken one goes over the same columns the whole one stood on
-function brokenOpen({ kind, x, y }) {
-  const broken = `${kind}Broken`;
-  const shift = (PROP_SPRITES[kind].feetX - PROP_SPRITES[broken].feetX) / RENDER_SCALE;
-
-  return { kind: broken, x: x - shift, y };
-}
-
-// the hero leaves a cleared road by smashing its closing wall open and going in at its doorway
+// the hero leaves a cleared road by walking into its door, which stands open
 export function layoutWayOut(wall) {
-  const broken = brokenOpen(wall);
-
-  return { face: leftOf(wall), broken, doorway: doorwayOf(broken) };
+  return { face: leftOf(wall), doorway: doorwayOf(wall) };
 }
 
-// and comes onto the next road out of the doorway of that wall, standing at its start
+// and comes onto the next road out of that door turned round, standing at its start
 export function layoutWayIn(spec, props) {
   return spec.entry ? doorwayOf(props[0]) : null;
-}
-
-// the closing wall is always the last piece set on the road
-export function propsShown(mission, wallSmashed) {
-  return wallSmashed ? [...mission.props.slice(0, -1), mission.wayOut.broken] : mission.props;
 }

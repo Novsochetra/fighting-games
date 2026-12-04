@@ -10,7 +10,7 @@ const SPEC = {
   boss: 'khan',
   reinforcements: ['grunt'],
   crates: ['ration', 'sword'],
-  endWall: 'palisade',
+  endWall: 'pineRidgeDoor',
   zones: [
     { screens: 1, waves: [['grunt'], ['grunt', 'knife']] },
     { screens: 3, waves: [['grunt'], ['knife'], ['grunt', 'grunt']] },
@@ -82,7 +82,9 @@ describe('laying out a mission', () => {
       [wide.left + VIEW_WIDTH + 60, 'ration'],
       [camp.left - 120, 'ration'],
     ]);
-    expect(mission.props).toEqual([{ kind: 'palisade', x: mission.length - 33, y: GROUND_Y }]);
+    expect(mission.props).toEqual([
+      { kind: 'pineRidgeDoor', x: mission.length - 104.5, y: GROUND_Y },
+    ]);
   });
 
   it('stands every crate and prop on the ground of a hilly road', () => {
@@ -110,9 +112,9 @@ describe('laying out a mission', () => {
   });
 
   it("stands the way in from the last mission behind the hero's start, first of the props", () => {
-    const entered = layoutMission({ ...SPEC, entry: 'palisadeBroken' }, 6);
-    expect(entered.props[0]).toEqual({ kind: 'palisadeBroken', x: 10, y: GROUND_Y });
+    const entered = layoutMission({ ...SPEC, entry: 'pineRidgeDoorOut' }, 6);
+    expect(entered.props[0]).toEqual({ kind: 'pineRidgeDoorOut', x: 10, y: GROUND_Y });
     expect(entered.props.slice(1)).toEqual(mission.props);
-    expect(mission.props.some((prop) => prop.kind === 'palisadeBroken')).toBe(false);
+    expect(mission.props.some((prop) => prop.kind === 'pineRidgeDoorOut')).toBe(false);
   });
 });
