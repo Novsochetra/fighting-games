@@ -1,0 +1,56 @@
+import { GROUND_Y } from '../../config.js';
+
+// [from, to] from the zone's left wall, and the top and bottom as rises above the road
+const rowsOf = (left, [from, to, topRise, bottomRise]) => ({
+  from: left + from,
+  to: left + to,
+  top: GROUND_Y - topRise,
+  bottom: GROUND_Y - bottomRise,
+});
+
+// a block of a zone's tile kit standing free of the ground: an overhang, a cornice or a ceiling
+// (one whose top is above the screen); a `solid` one stops a rising head
+function placeBlock(left, [from, to, topRise, bottomRise, { solid = false } = {}]) {
+  return { ...rowsOf(left, [from, to, topRise, bottomRise]), solid };
+}
+
+// a back wall, with its own painting over its stones if it names one (`texture`), and a broken
+// course along its top where it stands open to the sky (`cap`)
+function placeBack(left, [from, to, topRise, bottomRise, texture = null, { cap = false } = {}]) {
+  return { ...rowsOf(left, [from, to, topRise, bottomRise]), texture, cap };
+}
+
+// a dressing piece set by hand: on the ground under it, raised that many pixels over it (a
+// number), on the highest surface there (`'top'`, a ledge), hanging from the underside there
+// (`'hang'`) or from the top of the screen (`'sky'`), or on the ground behind the other pieces
+// (`'behind'`, in front of the back walls only)
+function placeDress(zone, [offset, name, where]) {
+  const x = zone.left + offset;
+  if (typeof where === 'number') {
+    return { x, name, on: 'ground', raise: where, behind: false };
+  }
+
+  const on = where === 'behind' || where === undefined ? 'ground' : where;
+
+  return { x, name, on, raise: 0, behind: where === 'behind' };
+}
+
+// a zone whose ground is laid from a tile kit (`tiles`, the kit's name) and the blocks, back walls
+// and dressing it sets on it, in the world's own columns and rows
+export function layoutZoneTiles(spec, zone) {
+  return {
+    kit: spec.tiles,
+    blocks: (spec.blocks ?? []).map((block) => placeBlock(zone.left, block)),
+    backs: (spec.backs ?? []).map((back) => placeBack(zone.left, back)),
+    dress: (spec.dress ?? []).map((piece) => placeDress(zone, piece)),
+  };
+}
+
+export function layoutCeilings(zoneSpecs, zones) {
+  return zoneSpecs.flatMap((spec, index) =>
+    (spec.blocks ?? [])
+      .map((block) => placeBlock(zones[index].left, block))
+      .filter((block) => block.solid)
+      .map(({ from, to, bottom }) => ({ from, to, bottom })),
+  );
+}

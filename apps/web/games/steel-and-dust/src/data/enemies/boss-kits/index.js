@@ -25,6 +25,7 @@ export const BOSS_KITS = {
   pharaoh: PHARAOH_KIT,
   brute: OX_KIT,
   guardian: GUARDIAN_KIT,
+  neakta: GUARDIAN_KIT,
   naga: NAGA_KIT,
   khla: KHLA_KIT,
 };

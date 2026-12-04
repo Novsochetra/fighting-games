@@ -1,0 +1,47 @@
+import { loadBackdropImage } from '../scene/backdrop-image.js';
+
+const picture = (loaders, folder, name) =>
+  name ? loadBackdropImage(loaders, `${folder}/${name}.png`) : null;
+
+// the lift that carries the heroes, or the floor that drops them: lit while it waits for them
+function loadCarrier(loaders, folder, carrier) {
+  return {
+    ...carrier,
+    picture: picture(loaders, folder, carrier.name),
+    lit: picture(loaders, folder, carrier.lit),
+  };
+}
+
+function loadShaft(loaders, folder, shaft) {
+  return {
+    height: shaft.height,
+    layers: shaft.layers.map((layer) => ({
+      ...layer,
+      picture: picture(loaders, folder, layer.name),
+    })),
+  };
+}
+
+// a road's rides between its zones, by the name a zone's `exit` gives as its `art`
+export function loadRides(loaders, spec) {
+  const rides = Object.entries(spec.rides ?? {}).map(([name, ride]) => [
+    name,
+    {
+      ...ride,
+      carrier: loadCarrier(loaders, spec.folder, ride.carrier),
+      shaft: loadShaft(loaders, spec.folder, ride.shaft),
+    },
+  ]);
+
+  return Object.fromEntries(rides);
+}
+
+export function ridePieces(rides) {
+  return Object.values(rides ?? {}).flatMap(({ carrier, shaft }) => [
+    carrier.picture,
+    carrier.lit,
+    ...shaft.layers.map((layer) => layer.picture),
+  ]);
+}
+
+export const isDrawable = (piece) => Boolean(piece?.ready && piece.image.width > 0);

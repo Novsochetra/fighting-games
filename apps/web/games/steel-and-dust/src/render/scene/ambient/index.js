@@ -66,11 +66,14 @@ const AMBIENT_EFFECTS = {
   rain: { draw: drawRain, color: 'rain' },
 };
 
-// an unknown kind or a forest without the effect's color is skipped rather than breaking the frame
+// an unknown kind or a forest without the effect's color is skipped rather than breaking the frame;
+// an effect may take another of its road's colors (`color`: falling fluff as leaves)
 export function drawAmbientEffect(painter, air) {
   const ambient = AMBIENT_EFFECTS[air.effect.kind];
-  if (ambient && air.colors?.[ambient.color]) {
-    ambient.draw(painter, air);
+  const own = air.effect.color;
+  const colors = own ? { ...air.colors, [ambient?.color]: air.colors?.[own] } : air.colors;
+  if (ambient && colors?.[ambient.color]) {
+    ambient.draw(painter, { ...air, colors });
   }
 }
 

@@ -2,7 +2,7 @@
   "id": "steel-and-dust",
   "title": "Steel & Dust",
   "tagline": "Pixel brawler",
-  "description": "A side-scrolling pixel-art brawler. Pick one of seven heroes and fight along one long road of fourteen painted missions, from six forests into the desert, on to the temples of Angkor, across the great lake and up the holy mountain of Phnom Kulen, through wide, scrolling battle zones: nineteen kinds of raiders, a boss at the end of every mission. Fight alone or with a friend beside you on one screen.",
+  "description": "A side-scrolling pixel-art brawler. Pick one of seven heroes and fight along one long road of fifteen painted missions, from six forests into the desert, on to the temples of Angkor, across the great lake, up the holy mountain of Phnom Kulen and into the jungle temple of Ta Prohm, through wide, scrolling battle zones: nineteen kinds of raiders, a boss at the end of every mission. Fight alone or with a friend beside you on one screen.",
   "genre": "Beat 'em up",
   "players": "1-2 players",
   "year": 2026,
@@ -23,7 +23,7 @@
       { "id": "bokator", "name": "Bokator" },
       { "id": "angkor", "name": "Angkor Warrior" }
     ],
-    "missions": 14,
+    "missions": 15,
     "difficulties": ["Easy", "Normal", "Hard"],
     "maxPointsPerSecond": 1000
   }

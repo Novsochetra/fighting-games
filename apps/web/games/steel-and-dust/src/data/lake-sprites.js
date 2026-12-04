@@ -78,6 +78,22 @@ export const LAKE_SPRITES = {
     anchorX: 33,
     anchorY: 8,
   },
+  tpPlanks: {
+    file: 'tp-planks.png',
+    frameWidth: 64,
+    frameHeight: 16,
+    frames: 3,
+    anchorX: 32,
+    anchorY: 0,
+  },
+  tpFence: {
+    file: 'tp-fence.png',
+    frameWidth: 36,
+    frameHeight: 53,
+    frames: 3,
+    anchorX: 18,
+    anchorY: 52,
+  },
   planks: {
     file: 'planks.png',
     frameWidth: 66,
@@ -123,4 +139,10 @@ export const LAKE_SPRITES = {
 export const LAKE_PROP_SETS = {
   lake: { breakables: 'breakables', fence: 'fence', planks: 'planks' },
   kulen: { breakables: 'kulenBreakables', fence: 'kulenFence', planks: 'kulenPlanks' },
+  taProhm: {
+    breakables: 'kulenBreakables',
+    fence: 'tpFence',
+    planks: 'tpPlanks',
+    plankWarning: 'dust',
+  },
 };

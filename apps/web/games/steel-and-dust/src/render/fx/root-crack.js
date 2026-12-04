@@ -58,13 +58,20 @@ function drawLines(context, { root, segments, color, widthOf }) {
   }
 }
 
+// a root's crack glows gold, or in the colours its `glow` names (an amber root)
+const GLOWS = {
+  gold: { light: FX_COLORS.gazeGold, ember: FX_COLORS.gazeEmber },
+  amber: { light: FX_COLORS.amberGold, ember: FX_COLORS.amberEmber },
+};
+const glowOf = (root) => GLOWS[root.glow] ?? GLOWS.gold;
+
 // the seam burns white-hot at the crack's heart and at the ends still running out
 function seamColor(root, segment) {
   if (segment.start < 3 || segment.running) {
     return COLORS.white;
   }
 
-  return isBlinking(root.time) ? COLORS.red : FX_COLORS.gazeGold;
+  return isBlinking(root.time) ? COLORS.red : glowOf(root).light;
 }
 
 function drawSeams(context, root, segments) {
@@ -75,10 +82,10 @@ function drawSeams(context, root, segments) {
 }
 
 // a shaft of light, wide and soft at its foot and narrowing up to a white-hot thread
-function drawShaft(context, { x, floor, height }) {
+function drawShaft(context, { x, floor, height, light }) {
   inLight(context, () => {
     context.globalAlpha = 0.45;
-    context.fillStyle = FX_COLORS.gazeGold;
+    context.fillStyle = light;
     const foot = snap(height * 0.45);
     context.fillRect(x - PIXEL * 2, floor - foot, PIXEL * 5, foot);
     context.fillRect(x - PIXEL, floor - height, PIXEL * 3, height);
@@ -93,7 +100,8 @@ function drawShafts(context, root) {
   const rise = 1 - -root.time / SHAFT_TICKS;
   for (const [ahead, tall] of SHAFTS) {
     const height = snap(tall * rise * (0.75 + 0.25 * flicker(ahead, root.time >> 1)));
-    drawShaft(context, { x: snap(root.x + ahead), floor: snap(root.y + 1), height });
+    const light = glowOf(root).light;
+    drawShaft(context, { x: snap(root.x + ahead), floor: snap(root.y + 1), height, light });
   }
 }
 
@@ -114,11 +122,11 @@ function drawGlow(context, root, { open, segments }) {
   inLight(context, () => {
     const hurry = isHurrying(root.time) ? 0.1 : 0;
     context.globalAlpha = steppedLevel(GLOW_LEVELS, Math.round(root.x), root.time >> 2) + hurry;
-    context.fillStyle = FX_COLORS.gazeGold;
+    context.fillStyle = glowOf(root).light;
     fillRows(context, { x: root.x, y: root.y + 1, rows: ellipseRows(open + 3, 2.5) });
     context.globalAlpha = 0.3;
     const widthOf = (segment) => wallWidth(segment) + 2;
-    drawLines(context, { root, segments, color: FX_COLORS.gazeEmber, widthOf });
+    drawLines(context, { root, segments, color: glowOf(root).ember, widthOf });
   });
   context.globalAlpha = 1;
 }

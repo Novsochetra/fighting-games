@@ -1,6 +1,7 @@
 import { GROUND_Y } from '../../config.js';
 import { carveLakes } from './lakes.js';
 import { carveMoats } from './moats.js';
+import { layoutCeilings } from './tile-layout.js';
 
 // a flat road has no height table at all, so every flat mission keeps the old arithmetic exactly
 export const FLAT_TERRAIN = Object.freeze({
@@ -50,13 +51,20 @@ function layoutHeights(zoneSpecs, zones, length) {
   return heights;
 }
 
-// a platform's rise is measured from the ground under its left end
+// a deck no one drops through (`solid`: a bridge, the trunk), which is afloat as a boat's deck
+// is, and one drawn by the block it stands on, not by itself (`bare`)
+function deckExtras({ solid, bare }) {
+  return { ...(solid && { afloat: true }), ...(bare && { bare }) };
+}
+
+// a platform's rise is measured from the ground under its left end, or its `top` from the road
 function layoutPlatforms(zoneSpecs, zones, heights) {
   return zoneSpecs.flatMap((spec, index) =>
-    (spec.platforms ?? []).map(({ at, width, rise, kind }) => {
+    (spec.platforms ?? []).map(({ at, width, rise, kind, ...deck }) => {
       const x = zones[index].left + at;
+      const y = deck.top === undefined ? heights[x] - rise : GROUND_Y - deck.top;
 
-      return { x, y: heights[x] - rise, width, kind };
+      return { x, y, width, kind, ...deckExtras(deck) };
     }),
   );
 }
@@ -72,5 +80,9 @@ export function layoutTerrain(zoneSpecs, zones, length) {
     ...carveLakes(zoneSpecs, zones, heights),
   ];
 
-  return { heights, platforms: layoutPlatforms(zoneSpecs, zones, heights), water };
+  const platforms = layoutPlatforms(zoneSpecs, zones, heights);
+  const ceilings = layoutCeilings(zoneSpecs, zones);
+
+  // a road with no solid blocks over it keeps the terrain it always had
+  return ceilings.length ? { heights, platforms, water, ceilings } : { heights, platforms, water };
 }

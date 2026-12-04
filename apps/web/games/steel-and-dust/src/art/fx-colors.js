@@ -59,6 +59,9 @@ export const FX_COLORS = {
   gazeGold: '#ffd84a',
   gazeWhite: '#fff6c8',
   gazeEmber: '#ff9f2a',
+  // the Root Guardian's roots glow amber, the stage's own glow, not the Bayon's gold
+  amberGold: '#ffb347',
+  amberEmber: '#e07b1a',
   gazeDeep: '#c8561c',
   guardianGlow: '#ffcf4a',
   stoneSkin: '#9c9a88',

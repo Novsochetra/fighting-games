@@ -57,7 +57,19 @@ function drawPlankWarning(painter, plank, tick) {
   painter.alpha(1);
 }
 
-function drawPlank(painter, sheets, { plank, tick, name }) {
+// a road's own planks may warn with dust trickling from their joints instead (`plankWarning`)
+function drawPlankDust(painter, plank, tick) {
+  const x = plank.x - FALLING_PLANKS.width / 2;
+  painter.use(FX_COLORS.rootDust);
+  for (let joint = 8; joint < FALLING_PLANKS.width; joint += 16) {
+    const fall = (tick * 2 + joint * 3) % 18;
+    painter.alpha(1 - fall / 18).rect(x + joint, plank.y + 6 + fall, 1, 2);
+  }
+
+  painter.alpha(1);
+}
+
+function drawPlank(painter, sheets, { plank, tick, name, warn }) {
   const shaking = plank.state === 'shaking';
   const x = plank.x + (shaking ? ((tick >> 1) & 1) * 2 - 1 : 0);
   const y = plank.y + plankDrop(plank);
@@ -68,7 +80,9 @@ function drawPlank(painter, sheets, { plank, tick, name }) {
     x,
     y,
   });
-  if (shaking) {
+  if (shaking && warn === 'dust') {
+    drawPlankDust(painter, plank, tick);
+  } else if (shaking) {
     drawPlankWarning(painter, plank, tick);
   }
 }
@@ -78,7 +92,7 @@ export function drawLakeProps(painter, { game, sheets, cameraX }) {
   const names = LAKE_PROP_SETS[missionOf(game).lakeProps ?? 'lake'];
   for (const plank of game.fallingPlanks ?? []) {
     if (plank.state !== 'gone' && lakeSpriteOnScreen(names.planks, plank.x, cameraX, VIEW_WIDTH)) {
-      drawPlank(painter, sheets, { plank, tick, name: names.planks });
+      drawPlank(painter, sheets, { plank, tick, name: names.planks, warn: names.plankWarning });
     }
   }
 

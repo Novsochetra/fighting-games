@@ -13,6 +13,7 @@ import { ANGKOR_WAT } from './specs/11-angkor-wat.js';
 import { BAYON } from './specs/12-bayon.js';
 import { TONLE_SAP } from './specs/13-tonle-sap.js';
 import { PHNOM_KULEN } from './specs/14-phnom-kulen.js';
+import { TA_PROHM } from './specs/15-ta-prohm.js';
 
 export const MISSIONS = [
   PINE_RIDGE,
@@ -29,6 +30,7 @@ export const MISSIONS = [
   BAYON,
   TONLE_SAP,
   PHNOM_KULEN,
+  TA_PROHM,
 ].map(layoutMission);
 
 export function missionAt(index) {

@@ -6,7 +6,13 @@ import { sceneSpan } from '../../../src/render/scene/zone-scenes.js';
 import { pngSize } from '../../support/png-size.js';
 
 const BACKDROPS = join(import.meta.dirname, '../../../assets/backdrops');
-const withScenes = MISSIONS.filter((mission) => PAINTED_BACKDROPS[mission.theme].scenes);
+// a road laid from tile kits frames its zones with plates, canopies and low fronts of its own
+// sizes (tile-road-scenes.test.js)
+const withScenes = MISSIONS.filter(
+  (mission) =>
+    PAINTED_BACKDROPS[mission.theme].scenes &&
+    PAINTED_BACKDROPS[mission.theme].crossSection !== false,
+);
 const layersOf = (scene) => [
   ...scene.layers.map((layer) => ({ ...layer, plane: 'back' })),
   ...scene.fronts.map((layer) => ({ ...layer, plane: 'front' })),

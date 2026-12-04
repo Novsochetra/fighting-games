@@ -17,6 +17,8 @@ function groundColors(ground) {
   const { sand } = ground;
 
   return {
+    // the warm rim the sun lays along a tiled road's tops, if the road has one
+    rim: ground.rim ?? null,
     sand,
     edge: shade(sand, 0.35),
     lip: shade(sand, 0.15),

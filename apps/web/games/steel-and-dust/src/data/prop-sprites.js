@@ -16,6 +16,7 @@ const DOORWAYS = {
   wardenGateBroken: { opening: [82, 48, 110, 180], dark: true },
   templeGateBroken: { opening: [48, 0, 74, 112] },
   kulenGateBroken: { opening: [58, 83, 96, 187] },
+  tpDoorBroken: { opening: [40, 86, 82, 164] },
 };
 
 const SPRITES = {
@@ -84,6 +85,18 @@ const SPRITES = {
     feetX: 30,
     feetY: 187,
   },
+  // the Great Tree's court is closed by a doorway its roots have sealed, which draw back once the
+  // Root Guardian sleeps; the fallen trunk is the road to the court
+  tpDoor: {
+    file: 'tp-door.png',
+    width: 122,
+    paintedRight: 122,
+    feetX: 0,
+    feetY: 180,
+    opensWithBoss: true,
+  },
+  tpDoorBroken: { file: 'tp-door-broken.png', width: 122, paintedRight: 122, feetX: 0, feetY: 180 },
+  tpTrunk: { file: 'tp-trunk.png', width: 784, paintedRight: 784, feetX: 0, feetY: 80, reach: 400 },
 };
 
 export const PROP_SPRITES = Object.fromEntries(

@@ -3,6 +3,7 @@ import { VIEW_WIDTH } from '../../config.js';
 import { ENEMY_TYPES } from '../../data/enemies/enemy-types.js';
 import { showBanner } from '../fx/effects.js';
 import { pendingAmbushes, startAmbush } from './ambush.js';
+import { openExit, updateExit } from './exits.js';
 import { cameraTarget } from './camera.js';
 import { isFightOver } from './loot-time.js';
 import { currentZone } from './mission.js';
@@ -11,6 +12,8 @@ import { spawnEnemy } from './spawn-enemy.js';
 import { leadHero } from '../coop/heroes.js';
 
 const WAVE_PAUSE = 45;
+// a wave may come in from one edge only (`from`), where the other is closed to it
+const SIDES = { left: -1, right: 1 };
 
 // a raider still in the trees or under the sand stands in the zone as much as one on the road
 function standingEnemies(game) {
@@ -36,7 +39,7 @@ function releaseWave(game, wave) {
   wave.kinds.forEach((kind, i) => {
     game.stage.spawnQueue.push({
       kind,
-      side: i % 2 ? 1 : -1,
+      side: SIDES[wave.from] ?? (i % 2 ? 1 : -1),
       delay: i === 0 ? 20 : 28,
       ambush: wave.ambush,
       slot: i,
@@ -54,8 +57,15 @@ function enterZone(game) {
   }
 
   game.arena = { left: zone.left, right: zone.right };
-  Object.assign(game.stage, { waveIndex: 0, waveDelay: 0 });
-  releaseWave(game, zone.waves[0]);
+  // a first wave placed further in (its own `at`) waits for the hero to walk up to it, as the
+  // later waves do
+  if (zone.waves[0].at > zone.at) {
+    Object.assign(game.stage, { waveIndex: -1, waveDelay: 0 });
+  } else {
+    Object.assign(game.stage, { waveIndex: 0, waveDelay: 0 });
+    releaseWave(game, zone.waves[0]);
+  }
+
   game.goArrowTime = 0;
   if (!zone.boss) {
     showBanner(game, { text: zone.label, color: COLORS.sand, time: 80 });
@@ -82,7 +92,14 @@ function spawnFromQueue(game) {
   }
 }
 
-function leaveZone(game) {
+// a zone that ends in a lift or a floor that gives way holds on to its heroes until it carries
+// them over (exits.js)
+function leaveZone(game, zone) {
+  if (zone.exit) {
+    openExit(game, zone);
+    return;
+  }
+
   game.arena = null;
   game.stage.zoneIndex++;
   game.goArrowTime = 200;
@@ -115,13 +132,18 @@ function advanceWaves(game, zone) {
 
   stage.waveDelay = 0;
   if (cleared) {
-    leaveZone(game);
+    leaveZone(game, zone);
   } else {
     releaseWave(game, zone.waves[++stage.waveIndex]);
   }
 }
 
 export function updateZones(game) {
+  if (game.stage.exit) {
+    updateExit(game, currentZone(game));
+    return;
+  }
+
   if (!game.arena) {
     enterZone(game);
     return;

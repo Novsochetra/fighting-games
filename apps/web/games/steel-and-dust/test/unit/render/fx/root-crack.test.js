@@ -91,3 +91,24 @@ describe("the fig root's crack in the road", () => {
     expect(shafts(-2).length).toBe(3);
   });
 });
+
+describe("a root's glow", () => {
+  const fillsOf = (glow) =>
+    new Set(
+      markTimes.flatMap((time) => {
+        const { context, log } = recordingPainter();
+        drawRootCrack(context, { ...rootAt(time), glow });
+
+        return drawnRects(log).map((rect) => rect.color);
+      }),
+    );
+
+  it('burns amber for a root that names it, and gold for the rest', () => {
+    const amber = fillsOf('amber');
+    const gold = fillsOf(null);
+
+    expect(amber.has(FX_COLORS.amberGold)).toBe(true);
+    expect(amber.has(FX_COLORS.gazeGold)).toBe(false);
+    expect(gold.has(FX_COLORS.gazeGold)).toBe(true);
+  });
+});

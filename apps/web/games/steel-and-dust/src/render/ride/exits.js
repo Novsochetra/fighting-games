@@ -1,0 +1,70 @@
+import { VIEW_HEIGHT, VIEW_WIDTH } from '../../config.js';
+import { groundAt } from '../../sim/stage/terrain.js';
+import { drawCarrier } from './carrier.js';
+import { drawExitCue } from './exit-cue.js';
+import { drawBreakingFloor } from './fall.js';
+import { rideColors } from './ride-colors.js';
+import { drawLiftOpening } from './seams.js';
+
+// where a zone's carrier stands: at its exit until it leaves, and a lift at the top of its ride
+// once it has carried the heroes up; while it rides it is drawn with them, and a floor that gives
+// way is drawn breaking in the zone left behind
+function placeOf(stage, exit, index) {
+  if (stage.zoneIndex !== index) {
+    const arrived = stage.zoneIndex > index && exit.kind === 'lift';
+    if (stage.zoneIndex < index || arrived) {
+      return { x: arrived ? exit.x + exit.shift : exit.x, lit: false, arrived };
+    }
+
+    return null;
+  }
+
+  if (stage.exit?.phase !== 'ride') {
+    return { x: exit.x, lit: stage.exit?.phase === 'wait' };
+  }
+
+  return exit.kind === 'fall' ? { x: exit.x, breaking: stage.exit } : null;
+}
+
+function drawExit(painter, { game, exit, place, art, colors, kit }) {
+  const floor = groundAt(game.terrain, place.x + exit.width / 2);
+  const spot = { x: place.x, width: exit.width, floor };
+  if (place.breaking) {
+    drawBreakingFloor(painter, { spot, ride: place.breaking, kit, colors });
+
+    return;
+  }
+
+  if (place.arrived) {
+    const deck = { x: place.x, width: exit.width };
+    drawLiftOpening(painter, { kit, deck, top: floor, bottom: VIEW_HEIGHT, colors });
+  }
+
+  if (art) {
+    const look = { lit: place.lit, skyY: 0 };
+    drawCarrier(painter, { carrier: art.carrier, spot, look, colors });
+  }
+
+  if (place.lit) {
+    drawExitCue(painter, { ...spot, tick: game.tickCount, colors, style: art?.cue });
+  }
+}
+
+const kitOf = (backdrop, exit) => {
+  const kit = backdrop?.tiles?.kits[exit.kit];
+
+  return kit?.ready ? kit.image : null;
+};
+
+// every zone's lift or floor that gives way, on the road where it stands
+export function drawExits(painter, { game, mission, backdrop, cameraX }) {
+  const colors = rideColors(mission.theme);
+  mission.zones.forEach((zone, index) => {
+    const exit = zone.exit;
+    const place = exit ? placeOf(game.stage, exit, index) : null;
+    if (place && place.x < cameraX + VIEW_WIDTH && place.x + exit.width > cameraX) {
+      const art = backdrop?.rides?.[exit.art] ?? null;
+      drawExit(painter, { game, exit, place, art, colors, kit: kitOf(backdrop, exit) });
+    }
+  });
+}

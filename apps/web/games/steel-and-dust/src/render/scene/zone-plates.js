@@ -1,0 +1,47 @@
+import { VIEW_WIDTH } from '../../config.js';
+import { clamp } from '../../lib/math.js';
+import { sceneSpan } from './zone-scenes.js';
+
+// how far before the end of a zone's stretch the next zone's plate starts to show through
+const FADE = VIEW_WIDTH / 2;
+
+// a zone's far plate (`plate` in its scene) fills the screen behind its layers, its left edge on
+// the screen's left as its stretch starts, drifting at its own `parallax`, `offsetY` rows down
+export function drawPlate(context, plate, { span, cameraX, alpha = 1 }) {
+  if (!plate?.ready || plate.image.width <= 0 || alpha <= 0) {
+    return;
+  }
+
+  context.globalAlpha = alpha;
+  context.drawImage(
+    plate.image,
+    Math.round((span.from - cameraX) * plate.parallax),
+    plate.offsetY ?? 0,
+  );
+  context.globalAlpha = 1;
+}
+
+export const zonePlate = (zoneScenes, zone) => zoneScenes?.byName[zone?.scene]?.plate ?? null;
+
+// the plate of the zone the middle of the screen is in; walking on along the road, the next
+// zone's fades in over the last of the stretch, so the far scenery changes without a seam
+export function drawZonePlates(painter, setLayer, { mission, zoneScenes, cameraX }) {
+  const middle = cameraX + VIEW_WIDTH / 2;
+  const count = mission.zones.length;
+  const spans = mission.zones.map((_, index) => sceneSpan(mission, index));
+  const found = spans.findIndex((span) => middle < span.to);
+  const index = found < 0 ? count - 1 : found;
+  const plate = zonePlate(zoneScenes, mission.zones[index]);
+  if (!plate) {
+    return;
+  }
+
+  setLayer(0, false);
+  drawPlate(painter.context, plate, { span: spans[index], cameraX });
+
+  if (index + 1 < count) {
+    const alpha = clamp((middle - (spans[index].to - FADE)) / FADE, 0, 1);
+    const next = zonePlate(zoneScenes, mission.zones[index + 1]);
+    drawPlate(painter.context, next, { span: spans[index + 1], cameraX, alpha });
+  }
+}

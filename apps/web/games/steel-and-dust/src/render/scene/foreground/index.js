@@ -6,8 +6,10 @@ import { drawScrap } from './scrap.js';
 import { drawScrub } from './scrub.js';
 import { drawSpikes } from './spikes.js';
 
-// a painted theme names its kind; the drawn desert roads have none and lie in rubble
+// a painted theme names its kind; the drawn desert roads have none and lie in rubble, and a road
+// whose own front layers stand before the fighters lays nothing more there (`none`)
 const FOREGROUND_KINDS = {
+  none: () => {},
   ferns: drawFern,
   rubble: drawRubble,
   scrub: drawScrub,

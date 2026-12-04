@@ -1344,7 +1344,7 @@ the run is posted, and one that fails is no loss: the run is on the board either
 
 ### Missions
 
-The game is twelve missions (`src/data/missions/specs/`), each a road of its own with a painted theme,
+The game is fifteen missions (`src/data/missions/specs/`), each a road of its own with a painted theme,
 a boss, the raiders that boss calls in, crate contents, its way in and its closing wall. A spec only lists its zones
 and the raider kinds in each wave; `layoutMission` (`src/data/missions/layout.js`) turns that into
 places on the road: zone walls, where each wave starts, crates, its way in and wall, and the mission's
@@ -1569,6 +1569,44 @@ length.
   `face.png` and `breach.png`, the ends of its courses where a step cuts through it and the two
   broken banks of a cut that runs on down out of sight, drawn at the same world rows.
   `tools/road_body.py` paints them from `ground.png`.
+- A road may be built of tiles instead (Ta Prohm, `crossSection: false`): a zone names its kit
+  (`tiles`), one atlas per kit (`kit-<name>.png`, 8 x 8 cells of 16 px: top, fill, deep, caps, faces,
+  inner corners, under, hang, half treads, ledges, back walls), and `src/render/tiles/` lays the
+  height table block by block from it: a cap where the ground drops beside a top, an inner corner
+  where a taller face rises, faces down every exposed course, a half block for an 8 px tread, two
+  courses of fill and deep below (`tile-ground.js`, a kit's `depthShade` darkening its depths). A
+  zone's `blocks` (overhangs and ceilings, `solid` ones stopping a rising head, `ceilings.js`),
+  `backs` (cave walls, with a painting of their own), `tile` decks and hand-set `dress` (on the
+  ground, raised, on a deck, hanging, from the sky, or behind) are laid with it, and the whole
+  stretch is drawn once into a picture of its own and kept (`tile-stretches.js`); lamps glow in the
+  scene's halo, a face wakes with the zone's boss and monkeys bolt from a hero (`tile-bolting.js`).
+  Decks drawn from a picture (`decks`: a root bridge, hanging stones that sink under a fighter) sit
+  on their walk row (`tile-decks.js`); a deck with `top` stands at a rise of its own and a `solid` one
+  is not dropped through. A gap open to the air (a moat `'air'`) shows the far scenery, or its own
+  picture, and swallows a body without a splash. `test/unit/data/tile-road-rules.test.js` holds a
+  tile road to its grid, its lock waves to level runs and its decks to a jump.
+- A zone's scene may carry its own far plate (`plate`, cross-fading into the next zone's over the
+  last half screen of its stretch, `zone-plates.js`), its own air (`ambient`, drawn over its
+  stretch alone, `scene-air.js`; a shaft may stand on the world, `world`, and glow, `fade`), and
+  layers that stop at its wall (`inZone`) or stand on it (`anchor: 'zone'`). A zone's `lights`
+  (`src/render/lights/`) lay cones of daylight and washes of colour on its world behind the
+  fighters, the dark cut where the cones fall.
+- A zone may end in a ride instead of a road (`exit`, `src/data/missions/exits.js`): a `lift` or a
+  floor that gives way (`fall`). Once the zone is cleared the camera holds its last screen and the
+  exit lights up or starts to crumble (`src/sim/stage/exits.js`, the cue in
+  `src/render/ride/exit-cue.js`); when every hero still fighting stands on it they go over to the next
+  zone at once, where they stood on the screen (or on its `arriveAt` spot, drifting there on the
+  way), and the ride (`ride.js`, `ride-motion.js`) only shows the way between: nothing fights, the
+  clock waits and no one can be hurt. `src/render/ride/draw-ride.js` draws the zone left and the zone
+  ahead each whole, shifted down (or up) the screen and cut to their own screen, the shaft's tall
+  layers between them (`rides` in the backdrop data), the plates cross-fading, and the heroes on
+  their carrier (a lift, or the slabs of the broken floor); `setLayer` takes the ride's offset. After
+  the ride the camera never looks back down the road it skipped (`roadFrom`) and holds still until
+  the heroes walk off the spot they landed on.
+- Roads of tiles have hazards of their own: blocks the roots let go once the lead hero passes their
+  `trigger`, one that `stays` becoming a step (`falling-blocks.js`), timber props one blow knocks out
+  from under their block (`timber-props.js`) and fig roots that strike through the road while a
+  zone's last wave fights (`rootStrikes`, `root-strikes.js`).
 
 Fighters are drawn from PixelLab sprite sheets in `assets/sprites/`: one folder of strips per playable
 Shade (`src/data/heroes.js`; only the picked Shade's are kept, `keepPickedHero` in

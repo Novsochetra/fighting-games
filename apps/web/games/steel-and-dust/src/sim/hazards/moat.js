@@ -27,10 +27,15 @@ function splash(game, x, water) {
   game.io.sfx('splash', false, { x: at });
 }
 
+// a gap open to the air is often on a road where something pushes toward it (the wind), so a body
+// hauled out of one is set well back from its edge
+const AIR_BANK_IN = 40;
+
 // the bank on the side nearer `x`, and the way from the water onto it
 function bankBeside(game, water, x) {
   const side = x < (water.from + water.to) / 2 ? -1 : 1;
-  const bankX = side < 0 ? water.from - MOAT.bankIn : water.to + MOAT.bankIn;
+  const bankIn = water.air ? AIR_BANK_IN : MOAT.bankIn;
+  const bankX = side < 0 ? water.from - bankIn : water.to + bankIn;
 
   return { x: bankX, y: groundAt(game.terrain, bankX), side };
 }
@@ -104,13 +109,18 @@ function sinks(game, piece) {
     return false;
   }
 
-  addSparks(game, { x: piece.x, y: water.level, count: 2, color: FX_COLORS.foam, speed: 1 });
+  if (!water.air) {
+    addSparks(game, { x: piece.x, y: water.level, count: 2, color: FX_COLORS.foam, speed: 1 });
+  }
 
   return true;
 }
 
 function plunge(game, fighter, water) {
-  splash(game, fighter.x, water);
+  if (!water.air) {
+    splash(game, fighter.x, water);
+  }
+
   if (fighter.side === 'player' || fighter.def.boss) {
     climbOut(game, fighter, water);
   } else {

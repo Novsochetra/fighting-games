@@ -18,7 +18,7 @@ function drawBand(painter, { band, effect, tick, cameraX }) {
   const offset = tick * (0.05 + band * 0.04) + cameraX * (effect.drift ?? 0);
   const firstColumn = Math.floor(offset / STEP);
   const shift = offset - firstColumn * STEP;
-  painter.alpha(0.1 + band * 0.04);
+  painter.alpha((0.1 + band * 0.04) * (effect.strength ?? 1));
   if (bottom > top + WAVE) {
     painter.rect(0, top + WAVE, VIEW_WIDTH, bottom - top - WAVE);
   }
