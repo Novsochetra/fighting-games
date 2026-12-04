@@ -1,23 +1,26 @@
-import { VIEW_HEIGHT, VIEW_WIDTH } from '../../config.js';
-import { BOAT_DECK_Y, LAKE } from '../../data/boats.js';
+import { VIEW_HEIGHT } from '../../config.js';
+import { LAKE } from '../../data/boats.js';
 import { BOMB, DRIFT_LOG } from '../../data/lake-hazards.js';
-import { isConvoy } from '../../sim/hazards/boat-motion.js';
 import { logBob } from '../../sim/hazards/drift-logs.js';
 import { drawBombMarks } from './bomb-marks.js';
+import {
+  SPRAY_ALPHA,
+  boatsUnderWay,
+  onScreen,
+  openWaterBetweenPiers,
+  wakePoints,
+} from './boats-under-way.js';
 import { drawLakeFrame } from './lake-sprites.js';
 
 const FIRE_FADE = 20;
-// foam and spray are thin water over the hulls: they must not read as solid white
+// foam is thin water over the hulls: it must not read as solid white
 const WAKE_ALPHA = 0.4;
-const SPRAY_ALPHA = 0.8;
-// the spray's crest curls ahead of the stem: it is drawn turned round, this far back from it
+// the spray's crest curls ahead of the log's end: it is drawn this far back from it
 const SPRAY_BACK = 30;
 // the log's own painted width, wider than the reach it strikes with
 const LOG_HALF = 45;
 // the log rides low, the swell over its lower rows, so it reads as in the water, not on it
 const LOG_DRAUGHT = 10;
-
-const onScreen = (x, cameraX, margin) => x > cameraX - margin && x < cameraX + VIEW_WIDTH + margin;
 
 function drawLogs(context, sheets, { raid, cameraX, tick }) {
   for (const log of raid.logs) {
@@ -31,46 +34,6 @@ function drawLogs(context, sheets, { raid, cameraX, tick }) {
       context.globalAlpha = 1;
     }
   }
-}
-
-function sailing(boat) {
-  return isConvoy(boat)
-    ? boat.sailing && boat.x < boat.mooring
-    : !['docked', 'sinking'].includes(boat.state);
-}
-
-function wakePoints(boat, tick) {
-  const facing = boat.side > 0 ? -1 : 1;
-
-  return {
-    facing,
-    bow: facing > 0 ? boat.x + boat.width + 14 : boat.x - 14,
-    stern: facing > 0 ? boat.x - 6 : boat.x + boat.width + 6,
-    flicker: (tick >> 3) & 1,
-    waterline: LAKE.swell + 1 - (BOAT_DECK_Y - boat.y),
-  };
-}
-
-function boatsUnderWay({ boats, cameraX }) {
-  return boats.filter(
-    (boat) => sailing(boat) && onScreen(boat.x + boat.width / 2, cameraX, boat.width),
-  );
-}
-
-function drawBowSprays(context, sheets, { boats, cameraX, tick }) {
-  const underWay = boatsUnderWay({ boats, cameraX });
-  if (!underWay.length) {
-    return;
-  }
-
-  context.globalAlpha = SPRAY_ALPHA;
-  for (const boat of underWay) {
-    const { facing, bow, flicker, waterline } = wakePoints(boat, tick);
-    const x = bow - SPRAY_BACK * facing + flicker;
-    drawLakeFrame(context, sheets, { name: 'spray', x, y: waterline - 2, facing: -facing });
-  }
-
-  context.globalAlpha = 1;
 }
 
 function drawFires(context, sheets, { raid, tick }) {
@@ -129,7 +92,6 @@ export function drawLakeWater(painter, { game, sheets, cameraX }) {
   }
 
   const tick = game.tickCount;
-  drawBowSprays(painter.context, sheets, { boats: game.boats, cameraX, tick });
   drawRings(painter.context, sheets, raid);
   drawLogs(painter.context, sheets, { raid, cameraX, tick });
   drawFires(painter.context, sheets, { raid, tick });
@@ -156,15 +118,11 @@ export function drawWakes(painter, { game, sheets, cameraX }) {
   context.restore();
 }
 
-// a boat casting off from a pier trails its wake on the water, never across the pier's deck, whose
-// end runs this far out over the lake
-const PIER_END = 20;
-
 function clipToLake(context, water) {
-  const lake = (water ?? []).find((span) => span.lake);
-  if (lake) {
+  const ends = openWaterBetweenPiers(water);
+  if (ends) {
     context.beginPath();
-    context.rect(lake.from + PIER_END, 0, lake.to - lake.from - 2 * PIER_END, VIEW_HEIGHT);
+    context.rect(ends.from, 0, ends.to - ends.from, VIEW_HEIGHT);
     context.clip();
   }
 }

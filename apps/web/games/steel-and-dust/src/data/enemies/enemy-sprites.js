@@ -15,7 +15,7 @@ const TIGER_BOSS = { frameWidth: 320, frameHeight: 192, feetX: 160, feetY: 186, 
 // the Boulder Thrower heaves his rock high over his head
 const TALL_RAIDER = { frameWidth: 128, frameHeight: 96, feetX: 64, feetY: 92 };
 // the Crocodile King's sheet too, so his eye, teeth and scale rows survive: long and low
-const LONG_BOSS = { frameWidth: 384, frameHeight: 168, feetX: 192, feetY: 162, density: 1.5 };
+const LONG_BOSS = { frameWidth: 404, frameHeight: 168, feetX: 202, feetY: 162, density: 1.5 };
 
 // one PNG per enemy in assets/sprites/enemies/ with a row per strip, in the order listed;
 // "attack 9/4" is a strip of 9 frames whose frame 4 holds while the hitbox is out

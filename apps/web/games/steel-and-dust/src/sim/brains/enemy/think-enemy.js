@@ -7,6 +7,7 @@ import { tryClimb } from './climb.js';
 import { tryLeap } from './leap.js';
 import { thinkMelee } from './melee.js';
 import { standStill, walk } from './movement.js';
+import { riseFromWater } from '../../stage/surfacing.js';
 import { thinkSlinger } from './slinger.js';
 import { thinkThief } from './thief.js';
 import { allHeroesDown, heroNear } from '../../coop/heroes.js';
@@ -24,6 +25,19 @@ function walkIntoArena(game, fighter) {
   fighter.facing = middle >= fighter.x ? 1 : -1;
   walk(fighter, 1, 1);
   tryLeap(game, fighter, middle);
+}
+
+function stillComingIn(game, fighter) {
+  if (riseFromWater(fighter)) {
+    return true;
+  }
+
+  if (fighter.entering) {
+    walkIntoArena(game, fighter);
+    return true;
+  }
+
+  return false;
 }
 
 function fightIsOff(game) {
@@ -64,8 +78,7 @@ export function thinkEnemy(game, fighter) {
     return;
   }
 
-  if (fighter.entering) {
-    walkIntoArena(game, fighter);
+  if (stillComingIn(game, fighter)) {
     return;
   }
 

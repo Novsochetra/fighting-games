@@ -34,7 +34,7 @@ export const LAKE_SPRITES = {
     anchorX: 206,
     anchorY: 79,
     lights: [
-      [21, 58],
+      [39, 58],
       [331, 58],
     ],
   },

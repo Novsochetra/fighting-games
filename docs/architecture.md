@@ -1535,8 +1535,9 @@ length.
   closes on a door (`src/data/door-sprites.js`): a building seen three-quarters on, steps up to a
   black doorway in its left wall that stands open, which the hero climbs into with no smash (`liftOn` in
   `src/sim/brains/player/doorway-steps.js` lifts it up the steps); the next road's entry is the same
-  door turned round (`Out`). The Tonle Sap closes on its lake gate, smashed open and walked through,
-  and the Kulen road opens on it broken (`Broken`). `test/unit/data/props-layout.test.js` keeps every
+  door turned round (`Out`). The Tonle Sap closes on its gate tower over Croc's Pool, its door
+  smashed in and gone into up its sill's step (`side`), and the Kulen road opens on it burst in
+  (`Broken`). `test/unit/data/props-layout.test.js` keeps every
   entry the last road's door plus `Out` or its gate plus `Broken`.
 - The roads rise and fall: a zone's spec lists its `ground` as shapes from
   `src/data/missions/ground-shapes.js` (`mound`, `bank`, `ramp`, `terrace`, `ledge`, `stairs`,

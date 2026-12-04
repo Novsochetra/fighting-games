@@ -8,17 +8,27 @@ import { createRecordingContext } from '../../../support/recording-canvas.js';
 
 const sheets = loadLakeSprites({ createImage: () => new FakeImage(), baseUrl: '' });
 const lake = [{ from: 0, to: 2000, level: 196, lake: true }];
+const convoy = [
+  { x: 560, width: 168 },
+  { x: 760, width: 112 },
+];
+const LEAP_START = LAKE_LIFE.leapEvery * 7;
+const leap = { period: 7, open: true, lead: true, reach: 30, facing: 1 };
 
-function record(tickCount, water = lake, cameraX = 500) {
+function record(tickCount, { water = lake, cameraX = 500, fishLeap = leap } = {}) {
   const { context, log } = createRecordingContext(null);
   drawLakeLife(createPainter(context), {
-    game: { tickCount, terrain: { water } },
+    game: { tickCount, terrain: { water }, boats: convoy, fishLeap },
     sheets,
     cameraX,
   });
 
   return log;
 }
+
+// where a fish leaps, read back from its frame's left edge (its anchor is 13 of 26 columns in)
+const fishLeaps = (log) =>
+  log.flatMap((call) => (call.includes('fish.png') ? [Number(call.split(',')[5]) + 13] : []));
 
 const draws = (log, file) => log.filter((call) => call.startsWith(`drawImage(img(${file})`)).length;
 
@@ -27,22 +37,42 @@ describe('life on the open lake', () => {
     expect(draws(record(LAKE_LIFE.flockEvery * 3 + 200), 'egret.png')).toBe(LAKE_LIFE.flockSize);
   });
 
+  it('keeps the egrets in the sky past the lake, at the piers and the pool, so none blinks out', () => {
+    const pastTheLake = record(LAKE_LIFE.flockEvery * 3 + 200, { cameraX: 5000 });
+
+    expect(draws(pastTheLake, 'egret.png')).toBe(LAKE_LIFE.flockSize);
+    expect(draws(pastTheLake, 'fish.png')).toBe(0);
+  });
+
   it('has a fish leap for a moment, then the water is still until the next', () => {
-    const start = LAKE_LIFE.leapEvery * 7;
     const leaping = [0, LAKE_LIFE.leapTicks * 3, LAKE_LIFE.leapTicks * 4].map((age) =>
-      draws(record(start + age), 'fish.png'),
+      draws(record(LEAP_START + age), 'fish.png'),
     );
 
-    expect(leaping[0] + leaping[1]).toBeGreaterThan(0);
-    expect(leaping[2]).toBe(0);
+    expect(leaping).toEqual([1, 1, 0]);
+  });
+
+  it('draws the leap the sim placed beside its hull, the same spot all through it', () => {
+    const ages = Array.from({ length: LAKE_LIFE.leapTicks * 4 }, (_, age) => age);
+    const spots = ages.flatMap((age) =>
+      fishLeaps(record(LEAP_START + age, { cameraX: 500 + age * 2 })),
+    );
+
+    expect(spots).toHaveLength(ages.length);
+    expect(new Set(spots)).toEqual(new Set([760 + 112 + 30]));
+  });
+
+  it('draws no fish for a leap with no open water, or one placed in another period', () => {
+    expect(draws(record(LEAP_START, { fishLeap: { ...leap, open: false } }), 'fish.png')).toBe(0);
+    expect(draws(record(LEAP_START, { fishLeap: { ...leap, period: 6 } }), 'fish.png')).toBe(0);
+    expect(draws(record(LEAP_START, { fishLeap: null }), 'fish.png')).toBe(0);
   });
 
   it('draws the same frame for the same tick, so a replay draws it again', () => {
     expect(record(4321)).toEqual(record(4321));
   });
 
-  it('draws nothing away from the lake', () => {
-    expect(record(200, [])).toEqual([]);
-    expect(record(200, lake, 5000)).toEqual([]);
+  it('draws nothing on a road with no lake', () => {
+    expect(record(200, { water: [] })).toEqual([]);
   });
 });

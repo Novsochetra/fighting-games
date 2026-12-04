@@ -102,21 +102,6 @@ describe('the water and the decks under the raid', () => {
     );
   });
 
-  it("turn a boat's bow spray against its painting and set it back from the stem, so it curls ahead", () => {
-    const { game } = createChaseGame();
-    game.boats = [game.boats[0]];
-    const [boat] = game.boats;
-    const { frameWidth, anchorX } = LAKE_SPRITES.spray;
-    const x = boat.x + boat.width + 14 - 30;
-    const left = x - (frameWidth - 1 - anchorX);
-    const log = record(game);
-    const turned = log.findIndex((call) => call.startsWith(`translate(${left + frameWidth},`));
-
-    expect(turned).toBeGreaterThan(-1);
-    expect(log[turned + 1]).toBe('scale(-1,1)');
-    expect(log[turned + 2]).toMatch(/^drawImage\(img\(spray\.png\)/);
-  });
-
   it('trail a wake on the lake only, never across the pier a boat casts off from', () => {
     const { game } = createChaseGame();
     const lake = game.terrain.water.find((span) => span.lake);
@@ -126,13 +111,11 @@ describe('the water and the decks under the raid', () => {
     expect(log.indexOf('clip()')).toBeLessThan(log.findIndex((line) => line.includes('wake.png')));
   });
 
-  it('throw spray and foam at the boats under way, not at boats still moored', () => {
+  it('trail foam behind the boats under way, not behind boats still moored', () => {
     const { game } = createChaseGame();
-    expect(draws(record(game), 'spray.png')).toBeGreaterThan(0);
     expect(draws(recordWakes(game), 'wake.png')).toBeGreaterThan(0);
 
     game.boats.forEach((boat) => Object.assign(boat, { sailing: false }));
-    expect(draws(record(game), 'spray.png')).toBe(0);
     expect(recordWakes(game)).toEqual([]);
   });
 

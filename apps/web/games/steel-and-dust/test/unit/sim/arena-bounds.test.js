@@ -31,6 +31,17 @@ describe('the edges a fighter is held inside', () => {
     expect(long.entering).toBe(false);
   });
 
+  it('keep a boss rising out of the water coming in until he is up, inside the screen or not', () => {
+    const game = lockedScreen();
+    const rising = { ...enemy({ boss: true, halfWidth: 60 }, 1.25), entering: true, surfacing: 3 };
+    arenaBounds(game, rising);
+    expect(rising.entering).toBe(true);
+
+    rising.surfacing = 0;
+    arenaBounds(game, rising);
+    expect(rising.entering).toBe(false);
+  });
+
   it('hold a long boss by the half width his body gives, so his snout and tail stay in sight', () => {
     const long = enemy({ boss: true, halfWidth: 60 }, 1.25);
 

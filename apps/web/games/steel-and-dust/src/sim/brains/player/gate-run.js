@@ -33,7 +33,8 @@ function runToWall(game, player, run) {
   run.phase = 'smash';
 }
 
-// the wall breaks as the blow lands, and the hero runs on once it is over
+// the wall breaks as the blow lands, and the hero runs on once it is over, from wherever the blow
+// carried it: a spear's lunge ends a stride further on than a fist's
 function smash(game, player, run) {
   if (player.hitboxActive && !game.wallSmashed) {
     smashWall(game);
@@ -47,11 +48,11 @@ function smash(game, player, run) {
     smashWall(game);
   }
 
-  Object.assign(run, { phase: 'through', free: true });
+  Object.assign(run, { phase: 'through', free: true, runUpFrom: player.x });
 }
 
 // the stride that would carry the hero to the doorway ends where its way through starts, where it
-// steps into a door's dark, walks on through an open gate or takes off over a fence
+// steps into a door's dark or takes off over a fence
 function runToDoorway(game, player, run) {
   const { doorway } = missionOf(game).wayOut;
   const start = startOf(doorway);
@@ -66,11 +67,6 @@ function runToDoorway(game, player, run) {
 
   if (doorway.dark) {
     Object.assign(run, { phase: 'enter', inDoorway: true, doorway, time: 0 });
-    return;
-  }
-
-  if (doorway.open) {
-    Object.assign(run, { phase: 'walk', doorway });
     return;
   }
 
@@ -90,7 +86,6 @@ function goIn(_game, player, run) {
   }
 }
 
-// over a fence the hero jumps, or through an open gate it runs, and on off the screen once down
 function runOn(game, player, run) {
   if (runOffScreen(game, player)) {
     stopGone(player, run);
@@ -103,7 +98,6 @@ const WAY_OUT = {
   through: runToDoorway,
   enter: goIn,
   leap: runOn,
-  walk: runOn,
   gone: () => {},
 };
 

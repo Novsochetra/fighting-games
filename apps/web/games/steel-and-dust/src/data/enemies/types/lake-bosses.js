@@ -17,8 +17,9 @@ export const LAKE_BOSSES = {
     voicePitch: 0.7,
     // long and low: at this scale he lies as long as the raft's middle
     scale: 1.25,
-    // out of his own pool, ahead of the hero, not off the boardwalk the hero has just walked
-    entersFrom: 1,
+    // he rises out of his own pool behind the raft, ahead of the hero: not off the boardwalk the
+    // hero has just walked, nor out of the stone of the tower that closes the road
+    surfaces: true,
     armor: true,
     boss: true,
     guardPose: GUARD,

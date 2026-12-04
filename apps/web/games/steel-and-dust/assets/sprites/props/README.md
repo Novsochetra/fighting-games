@@ -13,7 +13,12 @@ of and down. Each door's `opening` marks its doorway in its pixels, its sill on 
 redrawn. `tools/side_doors.py` cuts them from Krea paintings (`concepts/stages/side-doors/`) and
 prints those numbers; the Bayon's twin is also drawn in the Tonle Sap's night.
 
-The Tonle Sap closes on its lake gate, which stands whole on screen at its end until the hero
-smashes it open and walks through its bay; the Kulen road starts on it broken open, its left edge on
-the road's edge. A gate and its broken sprite must stay the same width, as the broken one is drawn
-over the same columns when the gate is smashed.
+The Tonle Sap closes on the gate tower over Croc's Pool, which stands whole on screen at its end
+until the hero smashes its door in, goes up its sill's step and in behind its far jamb; the Kulen
+road starts on it burst in, its left edge on the road's edge. A tower and its broken sprite must stay
+the same width, as the broken one is drawn over the same columns when the door is smashed.
+
+| Sprite | Where | `feetX`, `feetY` | Made with |
+| --- | --- | --- | --- |
+| `pool-door.png` | closes Tonle Sap, at the end of Croc's Pool | 20, 383 | Krea on the RunPod pod, `r8b-door-side-s2808` (`concepts/stages/tonle-sap/scripts/batch22.json`): a Khmer gate tower seen from the side, its door in a porch turned to the hero over one low step, cut by `tools/tonle_sap_round8.py` at 0.44 through the plinth's top course, so it stands on its own stone down to the water, and folded and tinted to the night by `tools/pool_door.py`, which runs its right edge on 8 pixels past the stage's end, mirrored (`bleed`), so a shake never bares the sky beside it. It is 192 screen pixels tall above the road, so its top, which Krea painted off the picture's edge, rises past the screen's top. The hero strikes it at the door's jamb (`face` 56), not at the step's end, and goes up its sill's step and in behind its far jamb (`side`) |
+| `pool-door-broken.png` | the same door burst in | 20, 383 | Built by `tools/pool_door.py` from `pool-door.png`'s own pixels: the leaves between the jambs turned to the doorway's darkest colour, splintered stubs left at each jamb and a few lit plank ends thrown on the step, the stone untouched, so it stands on the same pixels when drawn over the whole one |

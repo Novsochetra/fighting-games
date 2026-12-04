@@ -1,28 +1,42 @@
 import { DOOR_SPRITES } from './door-sprites.js';
 
-// the lake gate that closes the Tonle Sap is a sprite in assets/sprites/props/, drawn at the
-// fighters' density; it hangs from its left end, its feet sunk a little into the road so it looks
-// planted. The next road's way in is that gate broken open, standing at the start with its left
-// edge on the road's edge; the closing gate stands whole on screen at the end of the road, its paint
-// (`paintedRight`) up to the screen's edge, both known before its image loads.
-// A broken gate's `doorway` is the opening the hero goes through, [left, top, right, bottom] in the
-// sprite's own pixels. A gate whose doors hang open (`open`) is too tall to jump: the hero runs on
-// through the bay between its posts. Every other road ends at a door (door-sprites.js)
+// the tower over the pool that closes the Tonle Sap is a sprite in assets/sprites/props/, drawn at
+// the fighters' density; it hangs from its left end, its feet sunk a little into the road so it looks
+// planted. The next road's way in is that tower broken open, standing at the start with its left
+// edge on the road's edge; the closing tower stands whole on screen at the end of the road, its
+// paint (`paintedRight`) up to the screen's edge, both known before its image loads.
+// A broken wall's `doorway` is the opening the hero goes through, [left, top, right, bottom] in the
+// sprite's own pixels, a black hole painted in it (`dark`) the hero steps into and fades in. A door
+// seen from the side (`side`) is up its sill's step from the road, and the hero goes in behind its
+// far jamb. Every other road ends at a door (door-sprites.js)
 const DOORWAYS = {
-  lakeGateBroken: { opening: [28, 40, 80, 112], open: true },
+  poolDoorBroken: { opening: [64, 240, 89, 364], dark: true, side: true },
 };
 
+// a wall whose door stands back from its left edge (the pool's tower, its door in a porch over a
+// low step) is struck at its door's jamb, `face` pixels in, not at that edge. A wall that must not
+// end in a straight cut at the stage's end runs on past it by its `bleed`, so a shake never bares
+// the sky beside it
 const SPRITES = {
   // the raiders' log dam on the river of Lingas: its feet are the middle of its plank deck, which
   // the dam's walkway on the road runs along
   kulenDam: { file: 'kulen-dam.png', width: 182, paintedRight: 181, feetX: 89, feetY: 88 },
-  lakeGate: { file: 'lake-gate.png', width: 108, paintedRight: 107, feetX: 90, feetY: 110 },
-  lakeGateBroken: {
-    file: 'lake-gate-broken.png',
-    width: 108,
-    paintedRight: 107,
+  poolDoor: {
+    file: 'pool-door.png',
+    width: 226,
+    paintedRight: 218,
+    bleed: 8,
     feetX: 20,
-    feetY: 110,
+    feetY: 383,
+    face: 56,
+  },
+  poolDoorBroken: {
+    file: 'pool-door-broken.png',
+    width: 226,
+    paintedRight: 218,
+    bleed: 8,
+    feetX: 20,
+    feetY: 383,
   },
 };
 

@@ -6,7 +6,7 @@ import { drawFloaters } from './fx/floaters.js';
 import { drawGroundHazards, drawProjectiles, drawShockwaves } from './fx/hazards.js';
 import { drawParticles } from './fx/particles.js';
 import { drawSummons } from './fx/summons.js';
-import { drawBoats } from './scene/boats.js';
+import { drawBoatLanes } from './scene/boat-lanes.js';
 import { drawCrates } from './scene/crate.js';
 import { drawGround, floorUnderSky } from './scene/ground.js';
 import { drawLake, drawLakeFront } from './scene/lake.js';
@@ -70,7 +70,12 @@ function drawStanding(painter, { game, view, mission, backdrop, cameraX }) {
   drawPlatforms(painter, { cameraX, terrain: game.terrain, sheets: view.platformSheets });
   drawLakeLife(painter, { game, sheets: view.lakeSheets, cameraX });
   drawWakes(painter, { game, sheets: view.lakeSheets, cameraX });
-  drawBoats(painter, { boats: game.boats, cameraX, sheets: view.boatSheets, tick });
+  drawBoatLanes(painter, {
+    game,
+    cameraX,
+    boatSheets: view.boatSheets,
+    lakeSheets: view.lakeSheets,
+  });
   drawLakeWater(painter, { game, sheets: view.lakeSheets, cameraX });
   drawLakeProps(painter, { game, sheets: view.lakeSheets, cameraX });
 }

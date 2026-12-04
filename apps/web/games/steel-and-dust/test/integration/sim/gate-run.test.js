@@ -96,22 +96,18 @@ describe('the hero leaving a cleared road', () => {
     expect(lifts.at(-1)).toBe(rise);
   });
 
-  it("smashes the Tonle Sap's gate and runs on through it, never leaping over its roof", () => {
+  it("goes up the step into the Tonle Sap's tower door at the end of its road", () => {
     const { game } = clearedAt(TONLE_SAP);
+    const { doorway, face } = MISSIONS[TONLE_SAP].wayOut;
+
     runUntil(game, smashed);
-    expect(game.player.move.id).toBe('K1');
-    expect(game.player.x).toBeLessThan(MISSIONS[TONLE_SAP].wayOut.face);
-    expect(game.clearTime).toBe(WAY_OUT_AT);
-    runUntil(game, () => game.gateRun.phase === 'walk');
-    expect(game.gateRun.doorway.open).toBe(true);
+    expect(game.player.x).toBeLessThan(face);
+    expect(face).toBeLessThan(doorway.left);
 
-    while (game.gateRun.phase === 'walk') {
-      expect(game.player.airborne).toBe(false);
-      runTicks(game, 1);
-    }
-
-    expect(game.gateRun.phase).toBe('gone');
-    expect(game.player.x).toBeGreaterThan(game.camera.x + VIEW_WIDTH);
+    runUntil(game, gone);
+    expect(doorway.dark).toBe(true);
+    expect(game.gateRun.alpha).toBe(0);
+    expect(game.player.x).toBeGreaterThan(doorway.left);
   });
 
   it("steps into a door's black hole and fades into the dark a little at a time", () => {
@@ -211,13 +207,14 @@ describe('the hero coming onto the next road', () => {
     expect(game.player.state).toBe('idle');
   });
 
-  it("jumps in over the Kulen road's broken lake gate", () => {
+  it("comes onto the Kulen road out of the Tonle Sap's tower door, burst in", () => {
     const { game } = clearedAt(TONLE_SAP);
     runUntil(game, () => game.missionIndex === TONLE_SAP + 1);
-    runUntil(game, () => game.gateRun.phase === 'run');
-    expect(game.player.airborne).toBe(true);
+    const { wayIn } = MISSIONS[TONLE_SAP + 1];
+    expect(wayIn.wall.kind).toBe('poolDoorBroken');
+    expect(game.gateRun.doorway).toBe(wayIn);
     runUntil(game, () => !game.gateRun);
-    expect(game.player.x).toBeGreaterThan(MISSIONS[TONLE_SAP + 1].wayIn.right);
+    expect(game.player.x).toBeGreaterThan(wayIn.right);
   });
 
   it('comes out of the doorway of every wall a road starts on', () => {

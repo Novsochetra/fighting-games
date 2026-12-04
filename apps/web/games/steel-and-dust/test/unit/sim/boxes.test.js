@@ -18,6 +18,11 @@ const fighter = (extra) => ({
 });
 
 describe('hit boxes', () => {
+  it('gives a boss still rising out of the water no body to strike', () => {
+    expect(hurtBox(fighter({ surfacing: 5 }))).toBeNull();
+    expect(hurtBox(fighter({ surfacing: 0 }))).not.toBeNull();
+  });
+
   it('mirrors an attack box when facing left', () => {
     expect(attackBox(fighter(), [4, -28, 14, 7])).toEqual({ x: 104, y: 156, width: 14, height: 7 });
     expect(attackBox(fighter({ facing: -1 }), [4, -28, 14, 7])).toEqual({

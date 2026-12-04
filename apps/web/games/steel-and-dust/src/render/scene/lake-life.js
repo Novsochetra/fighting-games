@@ -1,15 +1,15 @@
 import { VIEW_WIDTH } from '../../config.js';
 import { LAKE } from '../../data/boats.js';
 import { LAKE_LIFE } from '../../data/lake-life.js';
+import { fishLeapX } from '../../sim/hazards/fish-leaps.js';
 import { trait } from './ambient/motion.js';
 import { drawLakeFrame } from './lake-sprites.js';
 
 const FLOCK_SALT = 5100;
-const LEAP_SALT = 5300;
 const FISH_FRAMES = 4;
 
 const lakeOnScreen = (water, cameraX) =>
-  (water ?? []).find((span) => span.lake && span.to > cameraX && span.from < cameraX + VIEW_WIDTH);
+  water.some((span) => span.lake && span.to > cameraX && span.from < cameraX + VIEW_WIDTH);
 
 function drawFlock(context, sheets, { tick, cameraX }) {
   const period = Math.floor(tick / LAKE_LIFE.flockEvery);
@@ -26,27 +26,36 @@ function drawFlock(context, sheets, { tick, cameraX }) {
   }
 }
 
-function drawLeap(context, sheets, { tick, cameraX, span }) {
+function drawLeap(context, sheets, { game, tick }) {
+  const leap = game.fishLeap;
   const period = Math.floor(tick / LAKE_LIFE.leapEvery);
   const frame = Math.floor((tick - period * LAKE_LIFE.leapEvery) / LAKE_LIFE.leapTicks);
-  if (frame >= FISH_FRAMES) {
+  if (!leap?.open || leap.period !== period || frame >= FISH_FRAMES) {
     return;
   }
 
-  const x = cameraX + 30 + trait(period + LEAP_SALT, 0) * (VIEW_WIDTH - 60);
-  if (x > span.from && x < span.to) {
-    const facing = trait(period + LEAP_SALT, 1) < 0.5 ? -1 : 1;
-    drawLakeFrame(context, sheets, { name: 'fish', frame, x, y: LAKE.surface + 6, facing });
-  }
+  const x = fishLeapX(game, leap);
+  drawLakeFrame(context, sheets, {
+    name: 'fish',
+    frame,
+    x,
+    y: LAKE.surface + 6,
+    facing: leap.facing,
+  });
 }
 
+// the egrets cross the sky over the whole stage, the piers and the pool too, or they would blink
+// out mid-flight as the lake's last stretch leaves the screen
 export function drawLakeLife(painter, { game, sheets, cameraX }) {
-  const span = lakeOnScreen(game.terrain.water, cameraX);
-  if (!span) {
+  const water = game.terrain.water ?? [];
+  if (!water.some((span) => span.lake)) {
     return;
   }
 
   const tick = game.tickCount;
-  drawLeap(painter.context, sheets, { tick, cameraX, span });
+  if (lakeOnScreen(water, cameraX)) {
+    drawLeap(painter.context, sheets, { game, tick });
+  }
+
   drawFlock(painter.context, sheets, { tick, cameraX });
 }

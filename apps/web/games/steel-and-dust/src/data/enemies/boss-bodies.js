@@ -40,7 +40,7 @@ export const BOSS_BODIES = {
   // long and low over his four feet, his snout and tail far out to either side: the screen's edge
   // keeps all of him in sight
   crocKing: {
-    halfWidth: 60,
+    halfWidth: 67,
     // his head, far ahead of his feet, where the wind-up's warning belongs
     head: { ahead: 46, up: 22 },
     hurtShape: [50, 24, 100, 24],

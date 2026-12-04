@@ -479,5 +479,64 @@ The wake's clip starts past the market pier's end, a stub of the gateway's floor
 dark ridge lumps are gone, the root arch clears the raft's rim, and the gyrocopter's rotor tip
 clears its frame.
 
-Left, needing new art: the Crocodile King's bite and tail poses lack his hind anklet and pale back
-scutes, and his rush, whip, hurt and daze are one pose moved.
+Round 7 (`prompts-round7.md`) painted the Crocodile King's moves themselves, each pose leading a
+short prompt: his bite with the pale rim on his back scutes, four strides of
+the jaws rush, the tail whip's four beats (up, high, over his back, down), two flinches and three
+dazes. `tools/tonle_sap_round7.py` cuts the fourteen kept into `game-size/r7/` at round 6's scale,
+and his sheet takes them in place of the standing pose moved.
+
+Fable 5.2's last review, at high effort, found what is now put right:
+
+- the pool's left skull pole slid behind the forest pier's torch and spirit house: it is gone;
+- the knocked-out bounce flipped him upright for two ticks: he is on his back from the throw on;
+- the jaws rush struck under his chin: its box rises to his open jaws;
+- his feet slid in the whip, flinch and daze, which the cell's edge pushed off their front band:
+  the cell is wide enough now;
+- his tail tip left the screen at the arena's edge: `halfWidth` holds all of him;
+- spray washed over the forest pier, and a fish leapt out of a deck;
+- only the crest of the village front's naga prow showed: the prow is gone;
+- the raft's left lantern stood on the screen's edge: it is moved along the deck;
+- a hole in the market hut's window and three specks are cleared.
+
+Left, needing new art: the hind anklet. Round 6's standing and crawling poses and round 7's
+`rush-a` and `whip-a` wear it, the other round 7 poses do not, so it comes and goes as he moves
+between them. Painting it out leaves a smear: round 8 (`prompts-round8.md`, `scripts/batch21.json`)
+paints those five poses again in round 7's design, without it.
+
+## Round 8 art in the game (2026-12-03)
+
+- his standing pose, crawl steps, the rush's first stride and the whip's first beat are painted
+  again without the hind anklet (`prompts-round8.md`, Results), so it no longer blinks as he moves;
+  every pose is folded to round 6's standing pose's colours
+- his front band is found by its saturated gold, which his tan belly passed for before: the whip's
+  strike frames now stand on his wrist
+- the pool closes with a Khmer gate tower seen from the side (`poolDoor`), its door in a porch
+  turned to the hero; he smashes it and goes in at the end of the last road too, and the lake gate
+  is gone
+- from the second Fable review: no raider boat starts over a pier, a raider's spray lies under the
+  convoy's decks, spray fades out near a pier instead of being cut off, and fish leap from the open
+  water between hulls
+- from the last Fable review: the hero goes into the tower's door whole, up its sill's step and in
+  behind its far jamb, where a front-on door's clip had cut him to a scrap; the Crocodile King
+  rises out of his pool behind the raft instead of crawling out of the tower's stone; his jaws no
+  longer flash gold mid-rush (Krea's salmon mouth lining, which the sheet's colour fold turned gold,
+  is shaded with round 8's mouth reds); the tower stands on its own plinth down to the water, so no
+  seam of raft and planks shows under its step; it runs on past the stage's end, so the smash's
+  shake bares no sky; and a leaping fish keeps its spot when a raiders' boat races in
+- from Fable's check of those: the Crocodile King comes up out of the water in front of the deck,
+  where he had risen half out of the tower's stone; a spear's lunge no longer pops the hero up the
+  sill's step at once; his mouths are lined after the sheet's colour fold, in its own colours, so
+  the rest of him keeps the colours he had; a leaping fish keeps its spot as the camera pans; and
+  the plinth's left end is outlined
+- from Fable's last check: the hero climbs the sill's step over a whole stride after a spear's
+  lunge from the door's right too; a fish's leap is placed once, as it starts, beside the convoy's
+  lead or rear hull and rides with it, where one measured along the open water could jump mid-leap
+  as a gap between hulls opened or closed; and the egrets fly on over the piers and the pool
+  instead of blinking out where the lake leaves the screen; a leap stays clear of the piers' posts,
+  which overhang the lake's ends, of the raiders' engine boats and of the rear longboat's curled
+  stern, and leaps clear of the lead boat's bow wave
+- kept as they are: the KO's pop onto his back (frames 1 to 3 are the bounce's, and he must not flip
+  mid-bounce), the entry gate's purple night (it is the Bayon's gate the last road closed with), the
+  awning's straight side (a cloth panel's hem, outlined), and the tower's warm stone (the pool's
+  lanterns and shrine candles are warm too), and his tail lying over the porch's step when he backs
+  up to the tower (he stands on the step, in front of the tower's face)

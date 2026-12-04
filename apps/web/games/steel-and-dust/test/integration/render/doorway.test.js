@@ -83,6 +83,24 @@ describe('the hero in a doorway', () => {
     expect(heroClip(log).area).toBe(`rect(${x},${y},${width},2000)`);
   });
 
+  it("comes onto the Kulen road out of the Tonle Sap's tower, whole and faint, not cut to its narrow hole", () => {
+    const tonleSap = MISSIONS.findIndex((mission) => mission.theme === 'tonleSap');
+    const comingOut = (game) =>
+      game.missionIndex === tonleSap + 1 &&
+      game.gateRun?.phase === 'emerge' &&
+      game.gateRun.alpha > 0.3 &&
+      game.gateRun.alpha < 0.9;
+    const { game, log } = drawnWhen(tonleSap, comingOut);
+    const { doorway } = game.gateRun;
+    const { x, y, width } = doorway.opening;
+    const faint = log.filter((call) => call.startsWith('globalAlpha='));
+
+    expect(doorway).toMatchObject({ side: true, dark: true });
+    expect(heroDraws(log).length).toBeGreaterThan(0);
+    expect(log).not.toContain(`rect(${x},${y},${width},2000)`);
+    expect(faint.some((call) => Number(call.split('=')[1]) < 0.9)).toBe(true);
+  });
+
   it("climbs a door's steps in front of it, drawn as high as the climb has lifted it", () => {
     const onTheSteps = (game) => game.gateRun?.phase === 'through' && game.gateRun.lift >= 4;
     const { game, log } = drawnWhen(0, onTheSteps);

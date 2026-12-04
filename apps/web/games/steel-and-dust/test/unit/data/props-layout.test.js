@@ -62,8 +62,8 @@ describe("a road's way out and way in", () => {
     it(`smashes ${mission.name}'s ${wall.kind} open over the same columns it stood on`, () => {
       const { broken, face } = mission.wayOut;
       expect(broken.kind).toBe(`${wall.kind}Broken`);
-      expect(face).toBe(leftEdge(wall));
-      expect(leftEdge(broken)).toBe(face);
+      expect(face).toBe(leftEdge(wall) + (PROP_SPRITES[wall.kind].face ?? 0) / RENDER_SCALE);
+      expect(leftEdge(broken)).toBe(leftEdge(wall));
       expect(broken.y).toBe(wall.y);
       const whole = pngSize(join(PROPS, PROP_SPRITES[wall.kind].file));
       expect(pngSize(join(PROPS, PROP_SPRITES[broken.kind].file)).width).toBe(whole.width);
@@ -89,10 +89,9 @@ describe("a road's way out and way in", () => {
       const png = readPngAlpha(join(PROPS, sprite.file));
       const painted = (x) => Array.from({ length: png.height }, (_, y) => png.alpha(x, y) > 40);
       expect(png.width).toBe(sprite.width);
-      expect(painted(sprite.paintedRight - 1).some(Boolean)).toBe(true);
-      expect(sprite.paintedRight === png.width || !painted(sprite.paintedRight).some(Boolean)).toBe(
-        true,
-      );
+      const paintEnds = sprite.paintedRight + (sprite.bleed ?? 0);
+      expect(painted(paintEnds - 1).some(Boolean)).toBe(true);
+      expect(paintEnds === png.width || !painted(paintEnds).some(Boolean)).toBe(true);
 
       if (!hasDoorway(kind)) {
         expect(sprite.doorway).toBeUndefined();
@@ -125,11 +124,15 @@ describe("a road's way out and way in", () => {
     });
   });
 
-  it("sets an open gate's bay on the road where the gate stands", () => {
-    const gate = doorwayOf({ kind: 'lakeGateBroken', x: 10, y: 180 });
-    const opening = { x: 10 - 10 + 14, y: 180 - 55 + 20, width: 26, height: 36 };
-    expect(gate).toMatchObject({ dark: false, open: true, left: 14, right: 40, opening });
-    expect(gate.steps).toBeUndefined();
+  it("sets the pool tower's door, seen from the side, up its sill's step from the road", () => {
+    const { feetY, doorway } = PROP_SPRITES.poolDoorBroken;
+    const door = doorwayOf({ kind: 'poolDoorBroken', x: 100, y: 180 });
+
+    expect(door).toMatchObject({ side: true, rise: (feetY - doorway.opening[3]) / RENDER_SCALE });
+    expect(doorwayOf({ kind: 'pineRidgeDoorOut', x: 100, y: 180 })).toMatchObject({
+      side: false,
+      rise: 0,
+    });
   });
 
   it('shows the closing gate whole until it is smashed, and the way in all along', () => {
