@@ -7,5 +7,6 @@ SPRITE_PROMPT.md
 **/test/**/__snapshots__/
 **/test/**/fixtures/
 **/assets/**
+apps/web/packages/*/src/vendor/
 concepts/naga-eleven/hero-kit/inspector.html
 concepts/naga-eleven/hero-kit/kit.json

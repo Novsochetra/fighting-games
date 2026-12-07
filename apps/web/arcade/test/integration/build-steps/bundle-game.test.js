@@ -83,6 +83,18 @@ describe('Steel & Dust bundled by the build', () => {
     expect(kept.filter((file) => file.startsWith('src/'))).toEqual([]);
   });
 
+  it('loads jsQR in a bundle of its own, kept for offline, with its licence', async () => {
+    const bundles = await readdir(path.join(gameRoot, 'build'));
+    const jsqr = bundles.find((bundle) => bundle.startsWith('jsqr-'));
+    const { files: kept } = await offlineListOf(gameRoot);
+
+    expect(scripts).not.toContain(`build/${jsqr}`);
+    expect(kept).toContain(`build/${jsqr}`);
+    expect(await read(`build/${jsqr}`)).toMatch(
+      /^\/\*! jsQR [\d.]+ \| .* \| Apache License 2\.0 \*\//,
+    );
+  });
+
   it('keeps every other file its page names', async () => {
     const page = await read('index.html');
     const named = [...page.matchAll(/(?:href|src)="([^"]+)"/g)].map((match) => match[1]);
