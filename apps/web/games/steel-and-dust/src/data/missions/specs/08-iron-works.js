@@ -9,7 +9,7 @@ export const IRON_WORKS = {
   boss: 'furnace',
   reinforcements: ['stoker', 'scrapper', 'sentry'],
   crates: ['spear', 'ration', 'axe', 'sword', 'ration', 'axe'],
-  entry: 'sandstormPassDoorOut',
+  entry: 'ironWorksDoorOut',
   endWall: 'ironWorksDoor',
   zones: [
     {

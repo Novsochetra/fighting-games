@@ -72,8 +72,8 @@ apps/
       <name>/             code more than one game uses (input: the gamepad, keys, rumble;
                           touch-pad: the touch controls drawn from a skin; screen: the stage fit,
                           folds, notches, gesture guards, full screen; host: the way back to the
-                          arcade, JSON kept in storage; phone-pad: a phone as a game's pad), which
-                          knows no game;
+                          arcade, JSON kept in storage; phone-pad: a phone as a game's pad;
+                          qr-scan: a QR code read with the camera), which knows no game;
                           src/ and test/{unit,integration}, joined into each game
     games/
       <game-id>/          one self-contained app: it loads nothing from outside its folder but the
@@ -208,6 +208,28 @@ it may take, a gap from the others, whole on the layer and clear of what the gam
 shell's bezel round its screen). A game's tests check each skin it ships (`skinProblems`,
 `skin-check.js`), and `renderPad(layer, layout, { debug: true })` outlines every control and zone.
 
+### QR scan
+
+`packages/qr-scan/` reads a QR code with the phone's camera inside the game, as the camera app would
+open its link in the browser, out of a game added to the home screen. `openQrScan` opens the back
+camera over the page (`scan-view.js`: the camera, a square to aim with, a line of help and Cancel, in
+the game's words and painted by its styles through the `qr-scan-*` classes) and reads about seven
+frames a second (`scan-loop.js`) until the game's `accept` takes what one holds; it then closes,
+lets go of the camera and hands over what was taken. A scan closed any other way says why
+(`cancelled`, `blocked`, `no-camera`, `failed`), and one closed while the camera starts lets go of
+it the moment it comes. `canOpenCamera(navigator)` says whether to offer it at all.
+
+Chrome on Android reads the frames with its own `BarcodeDetector`; Safari has none, so it gets
+jsQR, imported only once a scan starts. jsQR ships only as a UMD bundle, which a browser cannot
+import, so `tools/vendor/vendor-jsqr.js` writes it into `src/vendor/` as an ES module from the
+`jsqr` dev dependency, with its licence; lint and Prettier leave `src/vendor/` alone, and a test
+holds the copy to the installed package. After `npm install` changes jsQR, run the tool again.
+
+Steel & Dust offers **Scan the QR code** first in its Phone as pad panel on a phone with a camera
+(`src/ui/phone/phone-scan.js`). It takes only the room's code from a link to its own page
+(`codeOfScan` in `src/pad/room-code.js`), so another game's QR code or any other leaves the phone
+where it is, and joins the room as a typed code does. Going back from the panel turns the camera off.
+
 ### Phone pad
 
 `packages/phone-pad/` makes a phone a game's pad, through the live service (see Live service).
@@ -240,8 +262,9 @@ mode, below. A phone presses buttons of the standard pad by name (`a`, `b`, `x`,
   (`src/pads/lan-address.js`), which on a phone would be the phone.
 - **Home screen:** on Android, Chrome opens a scanned link in the game or the arcade on the home
   screen, as the link lies in its scope (`launch_handler` in each manifest takes it into one already
-  open). iPhone always opens it in Safari, so on a phone the game's Phone as pad panel asks for the
-  code instead, and the player stays in the game they opened.
+  open). iPhone always opens it in Safari, so on a phone the game's Phone as pad panel scans the QR
+  code itself (`packages/qr-scan/`, below) or asks for the code, and the player stays in the game
+  they opened.
 
 A new game adds `withPhonePads` round the navigator its gamepad reader reads, a panel that shows
 `renderPairView`, and a pad mode: on `?code=`, its touch controls press a phone pad's buttons.

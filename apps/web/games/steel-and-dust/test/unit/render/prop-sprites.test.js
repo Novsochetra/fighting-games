@@ -19,14 +19,14 @@ function drawCalls(sheets, prop) {
 }
 
 describe('prop sprites', () => {
-  it('load one sprite per prop, with its feet inside the sprite', () => {
+  it('load one sprite per prop, with its feet inside the sprite or on a paved lip just under it', () => {
     const sheets = loadPropSprites(loaders);
     for (const [kind, sprite] of Object.entries(PROP_SPRITES)) {
       const image = sheets.images[kind];
       expect(sheets.ready[kind], kind).toBe(true);
       expect(image.name, kind).toBe(sprite.file.split('/').at(-1));
       expect(sprite.feetX, kind).toBeLessThan(image.width);
-      expect(sprite.feetY, kind).toBeLessThanOrEqual(image.height);
+      expect(sprite.feetY, kind).toBeLessThanOrEqual(image.height + 2);
       expect(image.width % 2, kind).toBe(0);
     }
   });

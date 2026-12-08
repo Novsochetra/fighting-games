@@ -7,7 +7,7 @@ export const EMBER_WOODS = {
   boss: 'queen',
   reinforcements: ['scorpion', 'sentry', 'jackal'],
   crates: ['spear', 'ration', 'axe', 'sword', 'ration'],
-  entry: 'raiderCampDoorOut',
+  entry: 'emberWoodsDoorOut',
   endWall: 'emberWoodsDoor',
   zones: [
     {

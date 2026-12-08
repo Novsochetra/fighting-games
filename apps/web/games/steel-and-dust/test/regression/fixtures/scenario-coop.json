@@ -30822,7 +30822,7 @@
    "boss": null,
    "player": {
     "kind": "player",
-    "x": 3783.5000000000027,
+    "x": 3862.5000000000027,
     "y": 184,
     "vx": 0.3,
     "vy": 0,
@@ -30869,7 +30869,7 @@
    "lives": 6,
    "enemies": [],
    "world": {
-    "particles": "a675d48552073eaf",
+    "particles": "07a7f4fa5f8f9fd1",
     "effects": "da39a3ee5e6b4b0d",
     "floaters": "da39a3ee5e6b4b0d",
     "shockwaves": "da39a3ee5e6b4b0d",
@@ -30923,7 +30923,7 @@
    "boss": null,
    "player": {
     "kind": "player",
-    "x": 3787.7000000000053,
+    "x": 3866.7000000000053,
     "y": 184,
     "vx": 0,
     "vy": 0,
@@ -30970,7 +30970,7 @@
    "lives": 6,
    "enemies": [],
    "world": {
-    "particles": "4080b09a231dd527",
+    "particles": "2712f0fd5f809298",
     "effects": "da39a3ee5e6b4b0d",
     "floaters": "da39a3ee5e6b4b0d",
     "shockwaves": "da39a3ee5e6b4b0d",
@@ -31024,7 +31024,7 @@
    "boss": null,
    "player": {
     "kind": "player",
-    "x": 3787.7000000000053,
+    "x": 3866.7000000000053,
     "y": 184,
     "vx": 0,
     "vy": 0,
@@ -31071,7 +31071,7 @@
    "lives": 6,
    "enemies": [],
    "world": {
-    "particles": "ceed0d633882c555",
+    "particles": "ad8f01ea28db6794",
     "effects": "da39a3ee5e6b4b0d",
     "floaters": "da39a3ee5e6b4b0d",
     "shockwaves": "da39a3ee5e6b4b0d",
@@ -31125,7 +31125,7 @@
    "boss": null,
    "player": {
     "kind": "player",
-    "x": 3787.7000000000053,
+    "x": 3866.7000000000053,
     "y": 184,
     "vx": 0,
     "vy": 0,
@@ -31172,7 +31172,7 @@
    "lives": 6,
    "enemies": [],
    "world": {
-    "particles": "881425fe973c29d8",
+    "particles": "90fd008c0f6b22fe",
     "effects": "da39a3ee5e6b4b0d",
     "floaters": "da39a3ee5e6b4b0d",
     "shockwaves": "da39a3ee5e6b4b0d",
@@ -31226,7 +31226,7 @@
    "boss": null,
    "player": {
     "kind": "player",
-    "x": 3787.7000000000053,
+    "x": 3866.7000000000053,
     "y": 184,
     "vx": 0,
     "vy": 0,
@@ -31273,7 +31273,7 @@
    "lives": 6,
    "enemies": [],
    "world": {
-    "particles": "2d0ae8aa0ac98009",
+    "particles": "c1101c36f8c6ae41",
     "effects": "da39a3ee5e6b4b0d",
     "floaters": "da39a3ee5e6b4b0d",
     "shockwaves": "da39a3ee5e6b4b0d",
@@ -31327,7 +31327,7 @@
    "boss": null,
    "player": {
     "kind": "player",
-    "x": 3787.7000000000053,
+    "x": 3866.7000000000053,
     "y": 184,
     "vx": 0,
     "vy": 0,
@@ -31374,7 +31374,7 @@
    "lives": 6,
    "enemies": [],
    "world": {
-    "particles": "79878f9beed3ab8a",
+    "particles": "69c3d265698d3c2e",
     "effects": "da39a3ee5e6b4b0d",
     "floaters": "da39a3ee5e6b4b0d",
     "shockwaves": "da39a3ee5e6b4b0d",
@@ -31428,7 +31428,7 @@
    "boss": null,
    "player": {
     "kind": "player",
-    "x": 3787.7000000000053,
+    "x": 3866.7000000000053,
     "y": 184,
     "vx": 0,
     "vy": 0,
@@ -31475,7 +31475,7 @@
    "lives": 6,
    "enemies": [],
    "world": {
-    "particles": "af2f61af6fe8c586",
+    "particles": "472e8f1d69bd3252",
     "effects": "da39a3ee5e6b4b0d",
     "floaters": "da39a3ee5e6b4b0d",
     "shockwaves": "da39a3ee5e6b4b0d",
@@ -31529,7 +31529,7 @@
    "boss": null,
    "player": {
     "kind": "player",
-    "x": 3787.7000000000053,
+    "x": 3866.7000000000053,
     "y": 184,
     "vx": 0,
     "vy": 0,
@@ -31576,7 +31576,7 @@
    "lives": 6,
    "enemies": [],
    "world": {
-    "particles": "5accafda32839cf6",
+    "particles": "b8cedee073692b0e",
     "effects": "da39a3ee5e6b4b0d",
     "floaters": "da39a3ee5e6b4b0d",
     "shockwaves": "da39a3ee5e6b4b0d",
@@ -31630,7 +31630,7 @@
    "boss": null,
    "player": {
     "kind": "player",
-    "x": 3787.7000000000053,
+    "x": 3866.7000000000053,
     "y": 184,
     "vx": 0,
     "vy": 0,
@@ -31677,7 +31677,7 @@
    "lives": 6,
    "enemies": [],
    "world": {
-    "particles": "13e0a19449714bdd",
+    "particles": "ded329c71c31b585",
     "effects": "da39a3ee5e6b4b0d",
     "floaters": "da39a3ee5e6b4b0d",
     "shockwaves": "da39a3ee5e6b4b0d",
@@ -31728,7 +31728,7 @@
    "boss": null,
    "player": {
     "kind": "player",
-    "x": 100,
+    "x": 20,
     "y": 184,
     "vx": 0,
     "vy": 0,
@@ -31775,7 +31775,7 @@
    "lives": 6,
    "enemies": [],
    "world": {
-    "particles": "f4e7f1c0a7c8e6c0",
+    "particles": "c6bf1d7330c6b4b4",
     "effects": "da39a3ee5e6b4b0d",
     "floaters": "da39a3ee5e6b4b0d",
     "shockwaves": "da39a3ee5e6b4b0d",
@@ -31826,7 +31826,7 @@
    "boss": null,
    "player": {
     "kind": "player",
-    "x": 105.99999999999994,
+    "x": 26.000000000000014,
     "y": 184,
     "vx": 0.3,
     "vy": 0,
@@ -31873,7 +31873,7 @@
    "lives": 6,
    "enemies": [],
    "world": {
-    "particles": "4cb7c69f4df48d4a",
+    "particles": "27268fc7600c424b",
     "effects": "da39a3ee5e6b4b0d",
     "floaters": "da39a3ee5e6b4b0d",
     "shockwaves": "da39a3ee5e6b4b0d",
@@ -31924,7 +31924,7 @@
    "boss": null,
    "player": {
     "kind": "player",
-    "x": 147.0165354875202,
+    "x": 67.01653548752029,
     "y": 184,
     "vx": 2.4147290316140677,
     "vy": 0,
@@ -31971,7 +31971,7 @@
    "lives": 6,
    "enemies": [],
    "world": {
-    "particles": "2dd2c8c36182e059",
+    "particles": "94b8b171365c0f82",
     "effects": "da39a3ee5e6b4b0d",
     "floaters": "da39a3ee5e6b4b0d",
     "shockwaves": "da39a3ee5e6b4b0d",
@@ -31987,13 +31987,13 @@
    "zone": 0,
    "wave": -1,
    "arena": null,
-   "score": 30518,
+   "score": 30468,
    "combo": [
     0,
     0,
     0
    ],
-   "camX": 1.2242246719663685,
+   "camX": 0,
    "meter": 0.8000000000000256,
    "tokens": 2,
    "timers": [
@@ -32004,7 +32004,7 @@
     0,
     0,
     0,
-    5603,
+    5609,
     0,
     0,
     0,
@@ -32022,9 +32022,9 @@
    "boss": null,
    "player": {
     "kind": "player",
-    "x": 218.37339106461093,
+    "x": 138.24630164934806,
     "y": 184,
-    "vx": 2.4677228097224972,
+    "vx": 2.487377922859186,
     "vy": 0,
     "state": "run",
     "stateTime": 0,
@@ -32045,7 +32045,7 @@
    },
    "partner": {
     "kind": "player",
-    "x": 173.2732059570504,
+    "x": 77.57865840280267,
     "y": 184,
     "vx": 0.9613452943360002,
     "vy": 0,
@@ -32056,10 +32056,10 @@
     "weapon": "sword",
     "durability": null,
     "airborne": false,
-    "move": "Return Cut",
+    "move": "Spin Slash",
     "moveTime": 5,
     "juggle": 0,
-    "invincible": 72,
+    "invincible": 66,
     "hitstop": 0,
     "token": false,
     "entering": false,
@@ -32069,14 +32069,14 @@
    "lives": 6,
    "enemies": [],
    "world": {
-    "particles": "e4478a4c8017b38b",
+    "particles": "796936e894de594a",
     "effects": "da39a3ee5e6b4b0d",
     "floaters": "da39a3ee5e6b4b0d",
     "shockwaves": "da39a3ee5e6b4b0d",
     "projectiles": "da39a3ee5e6b4b0d",
     "summons": "da39a3ee5e6b4b0d",
-    "pickups": "a7d550879ed863db",
-    "crates": "d0062d72455d3235"
+    "pickups": "da39a3ee5e6b4b0d",
+    "crates": "b533ee19254a5515"
    }
   },
   {
@@ -32091,7 +32091,7 @@
     0,
     0
    ],
-   "camX": 46.580976813593686,
+   "camX": 0,
    "meter": 0.8000000000000256,
    "tokens": 2,
    "timers": [
@@ -32102,9 +32102,9 @@
     0,
     0,
     0,
-    5633,
+    5639,
     0,
-    0,
+    1,
     0,
     0,
     36
@@ -32112,7 +32112,7 @@
    "camera": [
     0,
     0,
-    0
+    1
    ],
    "continues": 0,
    "banner": null,
@@ -32120,9 +32120,9 @@
    "boss": null,
    "player": {
     "kind": "player",
-    "x": 293.19188268342185,
+    "x": 213.1753223364222,
     "y": 184,
-    "vx": 2.4997537005205968,
+    "vx": 2.499903683963752,
     "vy": 0,
     "state": "run",
     "stateTime": 0,
@@ -32143,9 +32143,9 @@
    },
    "partner": {
     "kind": "player",
-    "x": 215.11206932913353,
+    "x": 160.72312504656594,
     "y": 184,
-    "vx": 1.7987200000000005,
+    "vx": 6,
     "vy": 0,
     "state": "attack",
     "stateTime": 0,
@@ -32154,10 +32154,10 @@
     "weapon": "sword",
     "durability": null,
     "airborne": false,
-    "move": "Piercing Thrust",
-    "moveTime": 13,
+    "move": "Shadow Ascent",
+    "moveTime": 11,
     "juggle": 0,
-    "invincible": 42,
+    "invincible": 36,
     "hitstop": 0,
     "token": false,
     "entering": false,
@@ -32167,13 +32167,13 @@
    "lives": 6,
    "enemies": [],
    "world": {
-    "particles": "a9aba3406630edec",
+    "particles": "33fd456a1faff234",
     "effects": "da39a3ee5e6b4b0d",
-    "floaters": "16245a51449f31bb",
+    "floaters": "da39a3ee5e6b4b0d",
     "shockwaves": "da39a3ee5e6b4b0d",
     "projectiles": "da39a3ee5e6b4b0d",
-    "summons": "14394f259007c8a9",
-    "pickups": "da39a3ee5e6b4b0d",
+    "summons": "7a3f494eb3b812b2",
+    "pickups": "28cd92c79bd45b9f",
     "crates": "d0062d72455d3235"
    }
   },
@@ -32189,7 +32189,7 @@
     0,
     0
    ],
-   "camX": 132.62799550046955,
+   "camX": 44.57771568750976,
    "meter": 0.8000000000000256,
    "tokens": 2,
    "timers": [
@@ -32200,7 +32200,7 @@
     0,
     0,
     0,
-    5663,
+    5669,
     0,
     0,
     0,
@@ -32218,9 +32218,9 @@
    "boss": null,
    "player": {
     "kind": "player",
-    "x": 368.19049763660036,
-    "y": 182,
-    "vx": 2.4999981205478843,
+    "x": 288.17478071034907,
+    "y": 184,
+    "vx": 2.4999992650354823,
     "vy": 0,
     "state": "run",
     "stateTime": 0,
@@ -32241,9 +32241,9 @@
    },
    "partner": {
     "kind": "player",
-    "x": 309.4354061850279,
+    "x": 208.30105405207985,
     "y": 184,
-    "vx": 0.13510798882111505,
+    "vx": 0.8156800000000001,
     "vy": 0,
     "state": "attack",
     "stateTime": 0,
@@ -32252,10 +32252,10 @@
     "weapon": "sword",
     "durability": null,
     "airborne": false,
-    "move": "Shadow Ascent",
-    "moveTime": 30,
+    "move": "Slash",
+    "moveTime": 9,
     "juggle": 0,
-    "invincible": 12,
+    "invincible": 6,
     "hitstop": 0,
     "token": false,
     "entering": false,
@@ -32265,13 +32265,13 @@
    "lives": 6,
    "enemies": [],
    "world": {
-    "particles": "03cc635e6676497c",
+    "particles": "76afdc5c277c15bd",
     "effects": "da39a3ee5e6b4b0d",
-    "floaters": "fb2bf94aff976c51",
+    "floaters": "da39a3ee5e6b4b0d",
     "shockwaves": "da39a3ee5e6b4b0d",
     "projectiles": "da39a3ee5e6b4b0d",
-    "summons": "a1013f614811a850",
-    "pickups": "da39a3ee5e6b4b0d",
+    "summons": "da39a3ee5e6b4b0d",
+    "pickups": "c3523ba7e3aae126",
     "crates": "d0062d72455d3235"
    }
   }
@@ -32280,211 +32280,211 @@
   {
    "tick": 0,
    "frame": {
-    "calls": 1236,
-    "digest": "ea1038df53ff5c9f"
+    "calls": 1237,
+    "digest": "f378c42085254276"
    }
   },
   {
    "tick": 240,
    "frame": {
     "calls": 1474,
-    "digest": "2ff33037d768ef27"
+    "digest": "f769da2694524e0b"
    }
   },
   {
    "tick": 480,
    "frame": {
     "calls": 1452,
-    "digest": "765f2fe100d3a7a7"
+    "digest": "54d88730158b6b65"
    }
   },
   {
    "tick": 720,
    "frame": {
     "calls": 1601,
-    "digest": "c58b8c866f8101e9"
+    "digest": "1fd5a1fa50513223"
    }
   },
   {
    "tick": 960,
    "frame": {
     "calls": 1406,
-    "digest": "7b9c8f81400f1680"
+    "digest": "c91764504a87c5a1"
    }
   },
   {
    "tick": 1200,
    "frame": {
     "calls": 1436,
-    "digest": "6d3a3ba669784940"
+    "digest": "852d6b0b242f7277"
    }
   },
   {
    "tick": 1440,
    "frame": {
     "calls": 1978,
-    "digest": "65f1add0feb55359"
+    "digest": "755bec300b6ac10a"
    }
   },
   {
    "tick": 1680,
    "frame": {
     "calls": 1524,
-    "digest": "ea959e9f626a4cba"
+    "digest": "07f9a080e0cf1ce6"
    }
   },
   {
    "tick": 1920,
    "frame": {
     "calls": 1551,
-    "digest": "12fe7b9abd5a2435"
+    "digest": "9f8fec099ced32c4"
    }
   },
   {
    "tick": 2160,
    "frame": {
     "calls": 1417,
-    "digest": "529afc158e028f3d"
+    "digest": "a9d021f0a87d011f"
    }
   },
   {
    "tick": 2400,
    "frame": {
     "calls": 1919,
-    "digest": "1853a06c50b4f30b"
+    "digest": "805b3a3e0e873c1a"
    }
   },
   {
    "tick": 2640,
    "frame": {
     "calls": 1716,
-    "digest": "b10ee4059e6550a6"
+    "digest": "cfb768faf04fc829"
    }
   },
   {
    "tick": 2880,
    "frame": {
     "calls": 1409,
-    "digest": "a8c663caec6361a4"
+    "digest": "75231056576335b4"
    }
   },
   {
    "tick": 3120,
    "frame": {
     "calls": 2024,
-    "digest": "1da165a2843f1a3a"
+    "digest": "7a6b1a353f122e9f"
    }
   },
   {
    "tick": 3360,
    "frame": {
     "calls": 1511,
-    "digest": "127862f7ac2c7a5e"
+    "digest": "bd23d1c1a0148908"
    }
   },
   {
    "tick": 3600,
    "frame": {
     "calls": 1911,
-    "digest": "11edda15ca76679d"
+    "digest": "fe97b495685ffac7"
    }
   },
   {
    "tick": 3840,
    "frame": {
     "calls": 1377,
-    "digest": "beeaca41d9e83b80"
+    "digest": "2d8cd8b14151c508"
    }
   },
   {
    "tick": 4080,
    "frame": {
     "calls": 2051,
-    "digest": "89cf7e46187b7eec"
+    "digest": "333434356144262f"
    }
   },
   {
    "tick": 4320,
    "frame": {
     "calls": 1375,
-    "digest": "ce802020f375a83b"
+    "digest": "754a8e2aa99f9288"
    }
   },
   {
    "tick": 4560,
    "frame": {
     "calls": 2668,
-    "digest": "e860618edd391682"
+    "digest": "db52f4965009fd3b"
    }
   },
   {
    "tick": 4800,
    "frame": {
     "calls": 1302,
-    "digest": "9dff3e19ef6cf044"
+    "digest": "5dac5dd8605de925"
    }
   },
   {
    "tick": 5040,
    "frame": {
     "calls": 1409,
-    "digest": "975b101442ff4036"
+    "digest": "abfa830d062798ea"
    }
   },
   {
    "tick": 5280,
    "frame": {
     "calls": 1175,
-    "digest": "1999b288d606a427"
+    "digest": "59aecfbc2416d129"
    }
   },
   {
    "tick": 5520,
    "frame": {
     "calls": 1219,
-    "digest": "62de12db3864a0f7"
+    "digest": "5f25f55cf65ec684"
    }
   },
   {
    "tick": 5760,
    "frame": {
     "calls": 1445,
-    "digest": "93cda29729714046"
+    "digest": "6d036c9472cb1156"
    }
   },
   {
    "tick": 6000,
    "frame": {
     "calls": 1152,
-    "digest": "4aed64de4f72d377"
+    "digest": "80edc2e2b37516e0"
    }
   },
   {
    "tick": 6240,
    "frame": {
     "calls": 1223,
-    "digest": "a21e91fbec673ef9"
+    "digest": "480010b8e8a45f7d"
    }
   },
   {
    "tick": 6480,
    "frame": {
     "calls": 1044,
-    "digest": "d5af640b99b6cbe5"
+    "digest": "a4be963da02facc2"
    }
   },
   {
    "tick": 6720,
    "frame": {
     "calls": 1507,
-    "digest": "3c6be3d42c03a0d4"
+    "digest": "ca80df9a24c72dfb"
    }
   },
   {
    "tick": 6960,
    "frame": {
     "calls": 1496,
-    "digest": "a11572241ac7671e"
+    "digest": "f2085bb70a3e05aa"
    }
   }
  ]

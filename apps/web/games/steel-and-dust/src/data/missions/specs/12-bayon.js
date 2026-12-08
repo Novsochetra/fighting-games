@@ -8,7 +8,7 @@ export const BAYON = {
   reinforcements: ['ghoul', 'assassin', 'witch'],
   crates: ['sword', 'ration', 'axe', 'ration', 'spear', 'ration', 'sword', 'axe'],
   props: [],
-  entry: 'angkorWatDoorOut',
+  entry: 'bayonDoorOut',
   endWall: 'bayonDoor',
   zones: [
     {

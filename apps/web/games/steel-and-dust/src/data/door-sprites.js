@@ -1,10 +1,15 @@
 // every road but the Tonle Sap's ends at a building seen three-quarters on from the left, in
 // assets/sprites/props/doors/: steps rise from the road to a black doorway in its left wall, which
 // faces them and stands open, and the hero climbs them and runs straight in, with nothing to smash.
-// The next road opens on the same building turned round, its doorway and steps on the right, which
-// the hero comes out of and down.
+// Each road opens on its own building turned round, its doorway and steps on the right, which the
+// hero comes out of and down, so a road starts and ends at the same door.
 // `opening` is the doorway, [left, top, right, bottom] in the sprite's own pixels, its sill on the
-// porch; `steps` the columns the hero climbs over, [foot, head]; tools/side_doors.py prints both
+// porch; `steps` the columns the hero climbs over, [foot, head]; tools/side_doors.py prints both.
+// `feetY` is the row set on the road: on a road whose paved top shows below the fighters' feet, a
+// row above the base, so the base is laid over that top; on one whose paved lip shows above their
+// feet, a row or two below the sprite, so the base stands on that lip.
+// The screen's edge cuts the building just past its doorway, so the hero runs off the road into
+// it; the rest of it stands on past the road's end, unseen
 const DOORS = {
   pineRidgeDoor: {
     file: 'pine-ridge',
@@ -15,10 +20,10 @@ const DOORS = {
   },
   oldGroveDoor: {
     file: 'old-grove',
-    width: 304,
-    feetY: 341,
-    opening: [150, 140, 166, 220],
-    steps: [0, 121],
+    width: 238,
+    feetY: 232,
+    opening: [92, 89, 109, 169],
+    steps: [0, 63],
   },
   bambooPassDoor: {
     file: 'bamboo-pass',
@@ -36,10 +41,10 @@ const DOORS = {
   },
   emberWoodsDoor: {
     file: 'ember-woods',
-    width: 408,
-    feetY: 312,
-    opening: [139, 139, 159, 219],
-    steps: [0, 93],
+    width: 380,
+    feetY: 267,
+    opening: [143, 122, 159, 202],
+    steps: [0, 65],
   },
   fireflyHollowDoor: {
     file: 'firefly-hollow',
@@ -50,10 +55,10 @@ const DOORS = {
   },
   sandstormPassDoor: {
     file: 'sandstorm-pass',
-    width: 328,
-    feetY: 224,
-    opening: [130, 66, 148, 146],
-    steps: [0, 78],
+    width: 314,
+    feetY: 205,
+    opening: [124, 57, 147, 137],
+    steps: [0, 68],
   },
   ironWorksDoor: {
     file: 'iron-works',
@@ -71,10 +76,10 @@ const DOORS = {
   },
   wardenFortressDoor: {
     file: 'warden-fortress',
-    width: 288,
-    feetY: 222,
-    opening: [118, 92, 134, 172],
-    steps: [0, 50],
+    width: 278,
+    feetY: 216,
+    opening: [109, 92, 140, 172],
+    steps: [0, 41],
   },
   angkorWatDoor: {
     file: 'angkor-wat',
@@ -85,10 +90,10 @@ const DOORS = {
   },
   bayonDoor: {
     file: 'bayon',
-    width: 334,
-    feetY: 348,
-    opening: [123, 173, 137, 253],
-    steps: [0, 95],
+    width: 256,
+    feetY: 200,
+    opening: [95, 58, 115, 138],
+    steps: [0, 62],
   },
   phnomKulenDoor: {
     file: 'phnom-kulen',
@@ -99,8 +104,13 @@ const DOORS = {
   },
 };
 
-// the way in stands at the start of the road, its left edge on the road's edge
+// the way in stands at the start of the road, cut by the road's edge as the way out is by its end
 const WAY_IN_FEET_X = 20;
+// the doorway's far frame and a strip of the wall beyond it stay on screen, so the black hole still
+// reads as a door in a building rather than a gap at the edge
+const SHOWN_PAST_DOORWAY = 40;
+
+const screenEdgeOf = ({ width, opening }) => Math.min(width, opening[2] + SHOWN_PAST_DOORWAY);
 
 function turnedRound({ width, opening: [left, top, right, bottom], steps: [foot, head] }) {
   return {
@@ -115,7 +125,7 @@ function doorPair([kind, door]) {
   const closing = {
     file: `doors/${file}.png`,
     width,
-    paintedRight: width,
+    paintedRight: screenEdgeOf(door),
     feetX: (left + right) / 2,
     feetY,
     doorway: { opening, steps, dark: true },
@@ -123,7 +133,7 @@ function doorPair([kind, door]) {
   const wayIn = {
     ...closing,
     file: `doors/${file}-out.png`,
-    feetX: WAY_IN_FEET_X,
+    feetX: WAY_IN_FEET_X + width - screenEdgeOf(door),
     doorway: { ...turnedRound(door), dark: true },
   };
 

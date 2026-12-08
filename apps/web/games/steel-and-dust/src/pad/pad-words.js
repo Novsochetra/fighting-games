@@ -35,7 +35,22 @@ export const PAIR_WORDS = {
 
 export const JOIN_WORDS = {
   ask: 'Type the code the computer shows',
+  orType: 'Or type the code the computer shows',
   label: 'Room code',
   join: 'Be the pad',
   showCode: 'Show a code here instead',
+};
+
+export const SCAN_WORDS = {
+  open: 'Scan the QR code',
+  title: 'Scan the computer’s QR code',
+  hint: 'Point the camera at the QR code on the computer',
+  notThis: 'That QR code is not a Steel & Dust room. Point at the one on the computer',
+  cancel: 'Cancel',
+  closed: {
+    cancelled: '',
+    blocked: 'The camera is off for this game. Allow it in Settings, or type the code',
+    'no-camera': 'No camera free to use. Type the code instead',
+    failed: 'The camera did not start. Type the code instead',
+  },
 };

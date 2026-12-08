@@ -9,9 +9,9 @@ import { missionOf } from './mission.js';
 // a road with no wall at its start is run onto from off screen
 const WAY_IN_FROM = -24;
 
-// the hero comes onto the next road out of the last road's door and down its steps, or over its
-// gate broken open behind the start, and takes the controls on the spot a road starts on, off the
-// steps
+// the hero comes onto the next road out of its way in, its own door and down its steps, or the last
+// road's gate broken open behind the start, and takes the controls on the spot a road starts on,
+// off the steps
 export function startWayIn(game) {
   const { player } = game;
   const doorway = missionOf(game).wayIn;

@@ -7,6 +7,8 @@ import { ENEMY_TYPES } from '../../../src/data/enemies/enemy-types.js';
 import { MISSIONS } from '../../../src/data/missions/index.js';
 import { PROP_SPRITES } from '../../../src/data/prop-sprites.js';
 
+const FIRST_SEQUEL_ROAD = 12;
+
 const kindsIn = (mission) =>
   mission.zones.flatMap((zone) => zone.waves.flatMap((wave) => wave.kinds));
 const allKinds = new Set(MISSIONS.flatMap(kindsIn));
@@ -112,13 +114,13 @@ describe('the sixteen missions', () => {
     }
   });
 
-  it("come in out of the last road's door, or through its gate broken open, every road after the first", () => {
-    const entered = MISSIONS.filter((mission) => mission.entry);
-    expect(entered).toEqual(MISSIONS.slice(1));
-    for (const mission of entered) {
-      const before = MISSIONS[mission.index - 1];
-      const twin = PROP_SPRITES[before.endWall].doorway ? 'Out' : 'Broken';
-      expect(mission.entry, mission.name).toBe(`${before.endWall}${twin}`);
+  // the Steel & Dust 2 roads go on from where the road before them ended
+  it("start on their own door turned round, the sequel's on the last road's way out", () => {
+    for (const mission of MISSIONS) {
+      const before = MISSIONS[mission.index - 1]?.endWall;
+      const lastWayOut = PROP_SPRITES[before]?.doorway ? `${before}Out` : `${before}Broken`;
+      const sequel = mission.index >= FIRST_SEQUEL_ROAD;
+      expect(mission.entry, mission.name).toBe(sequel ? lastWayOut : `${mission.endWall}Out`);
       expect(PROP_SPRITES[mission.entry], mission.name).toBeDefined();
     }
   });

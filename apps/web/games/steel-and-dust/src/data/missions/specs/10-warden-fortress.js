@@ -33,7 +33,7 @@ export const WARDEN_FORTRESS = {
   boss: 'brute',
   reinforcements: ['grunt', 'knife', 'sling'],
   crates: ['axe', 'ration', 'sword', 'ration', 'spear', 'ration', 'axe'],
-  entry: 'mirageTempleDoorOut',
+  entry: 'wardenFortressDoorOut',
   endWall: 'wardenFortressDoor',
   zones: [
     {

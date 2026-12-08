@@ -2,7 +2,8 @@ import { RENDER_SCALE } from '../../config.js';
 import { PROP_SPRITES } from '../prop-sprites.js';
 import { groundAt } from './terrain.js';
 
-// the way in from the last mission (its gate broken open) stands behind the hero's start
+// the way in stands behind the hero's start: the road's own door turned round, or on a road with
+// no door of its own, the last road's way out
 const ENTRY_X = 10;
 
 function entry(spec, { terrain }) {
@@ -16,7 +17,7 @@ function entry(spec, { terrain }) {
 }
 
 function endWall(spec, { length, terrain }) {
-  // the closing wall's paint ends where the road does, so no road shows past it on the last screen
+  // the road ends where the screen's edge cuts the closing wall, so its doorway stands at the edge
   const { paintedRight, feetX } = PROP_SPRITES[spec.endWall];
   const x = length - (paintedRight - feetX) / RENDER_SCALE;
 
@@ -32,8 +33,8 @@ function pieces(spec, { terrain, zones }) {
   });
 }
 
-// the painted layers dress the road, so the only pieces set on it are the way in from the last
-// mission, the mission's own set pieces and the wall that closes it
+// the painted layers dress the road, so the only pieces set on it are the way in, the mission's own
+// set pieces and the door or wall that closes it
 export function layoutProps(spec, road) {
   return [...entry(spec, road), ...pieces(spec, road), endWall(spec, road)];
 }
@@ -88,7 +89,7 @@ export function layoutWayOut(wall) {
   return { face, broken, doorway: doorwayOf(broken), standsOpen: false };
 }
 
-// and comes onto the next road out of the doorway of that wall, standing at its start
+// and comes onto the next road out of the doorway of its way in, standing at its start
 export function layoutWayIn(spec, props) {
   return spec.entry ? doorwayOf(props[0]) : null;
 }

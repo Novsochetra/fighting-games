@@ -15,11 +15,11 @@ const PROPS = fileURLToPath(new URL('../../../assets/sprites/props/', import.met
 const leftEdge = ({ kind, x }) => x - PROP_SPRITES[kind].feetX / RENDER_SCALE;
 
 describe("a road's way out and way in", () => {
-  it('opens every road after the first on the door the road before closes with, turned round', () => {
+  it("opens every road of the first game on its own door turned round, a sequel's on the last road's way out", () => {
     for (const [i, mission] of MISSIONS.entries()) {
       const before = MISSIONS[i - 1]?.endWall;
-      const twin = before && (PROP_SPRITES[before].doorway ? `${before}Out` : `${before}Broken`);
-      expect(mission.entry).toBe(twin);
+      const lastWayOut = PROP_SPRITES[before]?.doorway ? `${before}Out` : `${before}Broken`;
+      expect(mission.entry, mission.name).toBe(i >= 12 ? lastWayOut : `${mission.endWall}Out`);
     }
   });
 
@@ -45,14 +45,16 @@ describe("a road's way out and way in", () => {
     });
   }
 
-  for (const mission of doors.filter(({ index }) => MISSIONS[index + 1])) {
-    it(`turns ${mission.name}'s door round for the next road, its steps coming down on the right`, () => {
-      const { wayIn } = MISSIONS[mission.index + 1];
+  for (const mission of MISSIONS.filter(({ entry }) => DOOR_SPRITES[entry])) {
+    it(`turns the door ${mission.name} opens on round, its steps coming down on the right`, () => {
+      const { wayIn, entry } = mission;
       const { foot, head, rise } = wayIn.steps;
+      const { feetY, doorway } = PROP_SPRITES[entry];
       expect(wayIn.dark).toBe(true);
       expect(head).toBeLessThan(foot);
       expect(wayIn.right).toBeLessThanOrEqual(head);
-      expect(rise).toBe(mission.wayOut.doorway.steps.rise);
+      expect(wayIn.left).toBeGreaterThan(0);
+      expect(rise).toBe((feetY - doorway.opening[3]) / RENDER_SCALE);
     });
   }
 
@@ -74,11 +76,11 @@ describe("a road's way out and way in", () => {
   for (const mission of MISSIONS) {
     const wall = mission.props.at(-1);
 
-    it(`stands ${mission.name}'s closing wall whole on its last screen, its paint to the edge`, () => {
-      const { width, paintedRight, feetX } = PROP_SPRITES[wall.kind];
+    it(`stands ${mission.name}'s closing wall on its last screen, cut by the road's end`, () => {
+      const { paintedRight, feetX } = PROP_SPRITES[wall.kind];
       expect(leftEdge(wall)).toBeGreaterThan(mission.length - VIEW_WIDTH);
       expect(wall.x + (paintedRight - feetX) / RENDER_SCALE).toBe(mission.length);
-      expect(wall.x + (width - feetX) / RENDER_SCALE).toBeLessThanOrEqual(mission.length + 6);
+      expect(mission.wayOut.doorway.right).toBeLessThan(mission.length);
     });
   }
 
@@ -91,7 +93,10 @@ describe("a road's way out and way in", () => {
       expect(png.width).toBe(sprite.width);
       const paintEnds = sprite.paintedRight + (sprite.bleed ?? 0);
       expect(painted(paintEnds - 1).some(Boolean)).toBe(true);
-      expect(paintEnds === png.width || !painted(paintEnds).some(Boolean)).toBe(true);
+
+      if (!DOOR_SPRITES[kind]) {
+        expect(paintEnds === png.width || !painted(paintEnds).some(Boolean)).toBe(true);
+      }
 
       if (!hasDoorway(kind)) {
         expect(sprite.doorway).toBeUndefined();

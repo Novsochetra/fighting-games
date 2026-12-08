@@ -159,6 +159,7 @@
   --shadow-pixel-md: 4px 4px 0 var(--color-shadow);
   --shadow-pixel-lg: 6px 6px 0 var(--color-shadow);
   --shadow-pixel-button: 3px 3px 0 var(--color-shadow);
+  --shadow-scan-dim: 0 0 0 100vmax var(--color-backdrop);
   --shadow-stage:
     0 0 0 1px var(--color-panel),
     0 18px 60px color-mix(in srgb, var(--color-black) 60%, transparent);

@@ -95,3 +95,14 @@
 .phone-join-code.is-wrong {
   border-color: var(--color-danger);
 }
+
+.phone-join-note {
+  max-width: 34ch;
+  font-size: var(--font-size-xs);
+  text-align: center;
+  color: var(--color-amber-light);
+}
+
+.phone-join-note:empty {
+  display: none;
+}

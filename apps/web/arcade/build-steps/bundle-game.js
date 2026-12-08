@@ -40,7 +40,12 @@ async function buildBundles({ sourceRoot, outDir, entries }) {
         input: Object.fromEntries(
           entries.map((entry) => [nameOf(entry), path.join(sourceRoot, entry)]),
         ),
-        output: { entryFileNames: '[name]-[hash].js', chunkFileNames: '[name]-[hash].js' },
+        output: {
+          entryFileNames: '[name]-[hash].js',
+          chunkFileNames: '[name]-[hash].js',
+          // a library's licence comment (`/*! ... */`) ships with its code, as jsQR's asks
+          comments: { legal: true },
+        },
       },
     },
   });

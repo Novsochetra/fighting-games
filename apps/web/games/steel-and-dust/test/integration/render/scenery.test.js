@@ -79,10 +79,10 @@ describe('the scenery of each mission', () => {
     }
   });
 
-  it("leaves the forest out of Firefly Hollow's chapel and past the last of its trunks", () => {
+  it('leaves the forest out of its own outpost, turned round, and past the last of its trunks', () => {
     const canyon = MISSIONS.find((mission) => mission.theme === 'sandstormPass');
     const { log } = renderMission(canyon.index);
-    for (const image of ['firefly-hollow-out.png', 'edge.png', 'back.png', 'near.png']) {
+    for (const image of ['sandstorm-pass-out.png', 'edge.png', 'back.png', 'near.png']) {
       expect(
         log.some((call) => call.includes(`img(${image})`)),
         image,

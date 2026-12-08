@@ -60,8 +60,8 @@ describe('the temple roads', () => {
     const { folder } = PAINTED_BACKDROPS[temple.theme];
     const wayIn = PAINTED_BACKDROPS[temple.theme].layers.find((layer) => layer.once);
 
-    it(`open ${temple.name} on ${before.name}'s door turned round and the last of its road`, () => {
-      expect(temple.entry).toBe(`${before.endWall}Out`);
+    it(`open ${temple.name} on its own door turned round and the last of ${before.name}'s road`, () => {
+      expect(temple.entry).toBe(`${temple.endWall}Out`);
       const log = renderAt(temple, 0);
       expect(drawsOf(log, PROP_SPRITES[temple.entry].file.split('/').at(-1))).toHaveLength(1);
       const [[startX]] = drawsOf(log, `${wayIn.name}.png`);
@@ -71,14 +71,14 @@ describe('the temple roads', () => {
       expect(drawsOf(renderAt(temple, gone), `${wayIn.name}.png`)).toEqual([]);
     });
 
-    it(`show ${temple.name}'s whole temple door on the last screen, its feet on the road`, () => {
+    it(`show ${temple.name}'s temple door on the last screen, cut by the road's end`, () => {
       const lastCamera = temple.length - VIEW_WIDTH;
       const door = temple.props.at(-1);
-      const { file, feetY } = PROP_SPRITES[door.kind];
+      const { file, feetY, paintedRight } = PROP_SPRITES[door.kind];
       expect(door.kind).toBe(`${temple.theme}Door`);
-      const [[x, y, width]] = drawsOf(renderAt(temple, lastCamera), file.split('/').at(-1));
+      const [[x, y]] = drawsOf(renderAt(temple, lastCamera), file.split('/').at(-1));
       expect(x).toBeGreaterThanOrEqual(lastCamera);
-      expect(x + width).toBeLessThanOrEqual(temple.length + 4);
+      expect(Math.abs(x + paintedRight / 2 - temple.length)).toBeLessThanOrEqual(0.5);
       expect(Math.abs(y + feetY / 2 - door.y)).toBeLessThanOrEqual(0.5);
     });
   }
