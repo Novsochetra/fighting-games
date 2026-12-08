@@ -1,3 +1,4 @@
+import { VIEW_WIDTH } from '../../config.js';
 import { isDrawable } from './ride-art.js';
 
 // a bird sat on a shaft layer (`flies`) takes off once the ride brings its spot to a row of the
@@ -27,4 +28,12 @@ export function layerPicture(layer, { tick, flying }) {
   const frame = layer.flies && !flying ? frames[0] : playing[beat % playing.length];
 
   return isDrawable(frame) ? frame : layer.picture;
+}
+
+export function driftLefts(layer, image, tick) {
+  const { width } = image;
+  const slid = (((Math.round(tick * layer.drift) + (layer.x ?? 0)) % width) + width) % width;
+  const count = Math.ceil(VIEW_WIDTH / width) + 1;
+
+  return Array.from({ length: count }, (_, i) => slid - width + i * width);
 }

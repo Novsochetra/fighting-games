@@ -1,3 +1,4 @@
+import { BOKOR_SCENARIO } from './bokor-scenario.js';
 import { KOH_KER_SCENARIO } from './koh-ker-scenario.js';
 import { KULEN_SCENARIO } from './kulen-scenario.js';
 import { TA_PROHM_SCENARIO } from './ta-prohm-scenario.js';
@@ -8,4 +9,5 @@ export const LATE_SCENARIOS = {
   phnomKulen: KULEN_SCENARIO,
   taProhm: TA_PROHM_SCENARIO,
   kohKer: KOH_KER_SCENARIO,
+  bokor: BOKOR_SCENARIO,
 };

@@ -1,3 +1,4 @@
+import { BOSS_KITS } from '../../../data/enemies/boss-kits/index.js';
 import { startMove } from '../../fighters/actions.js';
 import { hasMirages } from '../../bosses/mirage.js';
 import { isMissionBoss } from '../../stage/mission.js';
@@ -15,6 +16,12 @@ function kitState(boss) {
 
 function healthShare(boss) {
   return boss.hp / boss.maxHp;
+}
+
+export function bossTurned(boss) {
+  const below = boss && BOSS_KITS[boss.kind]?.phaseTwo?.below;
+
+  return Boolean(below) && healthShare(boss) <= below;
 }
 
 // below half health a boss moves quicker, uses its skills more often and may chain them

@@ -80,10 +80,26 @@ export function drawSeam(painter, { kit, cameraX, edge, below, gap, shade }) {
   }
 }
 
+const middleOf = (deck, image) => Math.round(deck.x + deck.width / 2 - image.width / 2);
+
+function drawOpeningPictures(context, { art, deck, top }) {
+  context.drawImage(art.shaft.image, middleOf(deck, art.shaft.image), top);
+  if (art.curb?.ready) {
+    const { image } = art.curb;
+    context.drawImage(image, middleOf(deck, image), top - Math.round(image.height / 2));
+  }
+}
+
 // a lift comes up through an opening in the zone above, as wide as its deck and a little more:
 // dark down the shaft, the stone's ends on either side of its mouth
-export function drawLiftOpening(painter, { kit, deck, top, bottom, colors }) {
+export function drawLiftOpening(painter, { kit, deck, top, bottom, colors, art = null }) {
   if (bottom <= top) {
+    return;
+  }
+
+  if (art?.shaft?.ready) {
+    drawOpeningPictures(painter.context, { art, deck, top });
+
     return;
   }
 
@@ -104,5 +120,19 @@ export function drawLiftOpening(painter, { kit, deck, top, bottom, colors }) {
   if (kit) {
     drawCell(painter.context, kit, { piece: 'capR', seed: 0, x: left - TILE, y: top });
     drawCell(painter.context, kit, { piece: 'capL', seed: 0, x: left + width, y: top });
+  }
+}
+
+// laid over the courses carried under the zone left, so the hole has ragged sides rather than
+// their straight ends
+export function drawHoleShaft(painter, { picture, gap, edge }) {
+  if (!picture?.ready || !gap) {
+    return;
+  }
+
+  const { image } = picture;
+  const left = Math.round((gap.from + gap.to) / 2 - image.width / 2);
+  for (let y = edge; y < edge + (COURSES + 2) * TILE; y += image.height) {
+    painter.context.drawImage(image, left, y);
   }
 }

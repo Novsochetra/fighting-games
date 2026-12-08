@@ -8,15 +8,22 @@ import { TONLE_SAP } from '../../support/lake-game.js';
 const { terrain } = TONLE_SAP;
 // Phnom Kulen sets the same jars, stakes and planks along its trail in its own art, Ta Prohm
 // its jars, its root curtain and its weak roof, Preah Vihear its own on the climb, and Koh Ker
-// its looters' crates, jars and sacks and the palisade in the Red Gate
+// its looters' crates, jars and sacks and the palisade in the Red Gate, and Bokor its own on the climb
 const others = MISSIONS.filter(
   (mission) =>
-    ![TONLE_SAP.name, 'Phnom Kulen', 'Ta Prohm', 'Preah Vihear', 'Koh Ker'].includes(mission.name),
+    ![
+      TONLE_SAP.name,
+      'Phnom Kulen',
+      'Ta Prohm',
+      'Preah Vihear',
+      'Koh Ker',
+      'Bokor Mountain',
+    ].includes(mission.name),
 );
 const zoneOf = (x) => TONLE_SAP.zones.find((zone) => x >= zone.left && x < zone.right);
 
 describe("the Tonle Sap's obstacles", () => {
-  it('lie on the Tonle Sap, Phnom Kulen, Ta Prohm, Preah Vihear and Koh Ker alone, with the logs and gyrocopter on the lake only', () => {
+  it('lie on the Tonle Sap, Phnom Kulen, Ta Prohm, Preah Vihear, Koh Ker and Bokor alone, with the logs and gyrocopter on the lake only', () => {
     for (const mission of MISSIONS.filter((item) => item !== TONLE_SAP)) {
       expect(
         mission.zones.some((zone) => zone.drift || zone.gyro),

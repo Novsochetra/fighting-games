@@ -25,6 +25,12 @@ export function groundAt(terrain, x) {
   return column < heights.length ? heights[column] : heights[heights.length - 1];
 }
 
+export function highestSurfaceAt(terrain, x) {
+  const decks = (terrain.platforms ?? []).filter((deck) => x >= deck.x && x <= deck.x + deck.width);
+
+  return Math.min(groundAt(terrain, x), ...decks.map((deck) => deck.y));
+}
+
 // a zone's `ground` is [offset from its left wall, rise above the road] points joined by straight
 // slopes; the same offset twice is a sheer step whose new height starts on that column. Offsets may
 // be negative to reach back onto the road

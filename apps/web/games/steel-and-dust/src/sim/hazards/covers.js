@@ -100,7 +100,8 @@ const leftAlone = (game, cover) =>
   !game.fighters.some((fighter) => fighter.side === 'enemy' && fighter.state !== 'ko');
 
 // once he has seen a hero come he gathers himself, and goes however far the hero has gone again;
-// left alone in the zone he goes by himself
+// left alone in the zone he goes by himself. A tell that takes fright (`flees`: a bird on the
+// cover) is off the moment he gathers himself, before he leaps
 function wait(game, cover) {
   const { hider } = cover;
 
@@ -108,6 +109,11 @@ function wait(game, cover) {
   hider.alone = leftAlone(game, cover) ? hider.alone + 1 : 0;
   if (hider.ready || heroComes(game, cover)) {
     hider.ready++;
+  }
+
+  if (hider.ready === 1 && hider.tell?.flees) {
+    hider.fled = true;
+    cover.flushed = { tell: hider.tell, tick: game.tickCount };
   }
 
   if (hider.ready >= HIDE.ready || hider.alone >= HIDE.alone) {

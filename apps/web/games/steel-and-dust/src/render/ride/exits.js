@@ -27,18 +27,22 @@ function placeOf(stage, exit, index) {
   return exit.kind === 'fall' ? { x: exit.x, breaking: stage.exit } : null;
 }
 
+const holeOf = (art) =>
+  art?.hole ? { picture: art.hole, rise: art.holeRise ?? 0, alone: Boolean(art.holeAlone) } : null;
+
 function drawExit(painter, { game, exit, place, art, colors, kit }) {
   const floor = floorAt(game.terrain, place.x + exit.width / 2);
   const spot = { x: place.x, width: exit.width, floor };
   if (place.breaking) {
-    drawBreakingFloor(painter, { spot, ride: place.breaking, kit, colors });
+    drawBreakingFloor(painter, { spot, ride: place.breaking, kit, colors, hole: holeOf(art) });
 
     return;
   }
 
   if (place.arrived && exit.opening === true && !art?.openAir) {
     const deck = { x: place.x, width: exit.width };
-    drawLiftOpening(painter, { kit, deck, top: floor, bottom: VIEW_HEIGHT, colors });
+    const opening = { kit, deck, top: floor, bottom: VIEW_HEIGHT, colors, art: art?.opening };
+    drawLiftOpening(painter, opening);
   }
 
   if (art) {

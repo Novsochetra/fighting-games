@@ -1,15 +1,8 @@
 import { VIEW_HEIGHT, VIEW_WIDTH } from '../../config.js';
 import { drawAmbient } from './ambient/index.js';
 import { sceneSpan } from './zone-scenes.js';
-import { BOSS_KITS } from '../../data/enemies/boss-kits/index.js';
+import { bossTurned } from '../../sim/brains/enemy/boss-kit.js';
 import { isFightOver } from '../../sim/stage/loot-time.js';
-
-function bossTurned(game) {
-  const { boss } = game;
-  const below = boss && BOSS_KITS[boss.kind]?.phaseTwo?.below;
-
-  return Boolean(below) && boss.state !== 'ko' && boss.hp / boss.maxHp <= below;
-}
 
 // the air a zone adds as its boss turns (`phaseTwo`, the storm breaking) and once he is down
 // (`afterBoss`)
@@ -19,7 +12,7 @@ function laterAir(game, zone, own) {
   }
 
   const after = isFightOver(game) ? (own?.afterBoss ?? []) : [];
-  const turned = bossTurned(game) ? (own?.phaseTwo ?? []) : [];
+  const turned = bossTurned(game.boss) && game.boss.state !== 'ko' ? (own?.phaseTwo ?? []) : [];
 
   return [...turned, ...after];
 }

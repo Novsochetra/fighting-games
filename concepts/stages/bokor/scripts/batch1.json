@@ -1,0 +1,878 @@
+[
+  {
+    "name": "bk-sky-road",
+    "ratio": "21:9 (Ultrawide)",
+    "seed": 2801,
+    "text": "pixel art, wide side-scrolling game background, fine detailed pixel art, the view from a high mountain road over the sea on an overcast afternoon: far below in the lower left half of the image a wide calm grey-green sea with one pale silver band of light lying on the water, a long low coast with small forested headlands and two small islands fading into pale haze, the deep teal-green forested shoulder of the mountain falling away from the right edge toward the sea, above it all a great layered overcast sky of soft silver-grey and blue-grey cloud with one brighter pale silver break in the upper left where the light comes from, soft silver-white overcast daylight from the upper left with cool blue-green shadows on the undersides of the clouds and the right sides of the ridges, the lowest quarter of the image is soft pale grey-green haze with little detail, no sun disc, no boats, no buildings, no towns, no roads, no big trees in front, no dark foreground, no fog, no mist, no light rays, no rain, no characters, no birds, no flags, no signs, no pink, no purple, no black areas, no text"
+  },
+  {
+    "name": "bk-sky-heath",
+    "ratio": "21:9 (Ultrawide)",
+    "seed": 2802,
+    "text": "pixel art, wide side-scrolling game background, fine detailed pixel art, a mountain top just under the cloud on a grey afternoon: a high even silver-grey sky with heavy soft layers of blue-grey cloud whose ragged lower edges hang low, three far ridge lines of montane forest as flat overlapping shapes, the nearest deep teal and the farthest pale blue-grey, one small glimpse of grey-green sea and a pale coast through a gap low on the left side, the sky brightest pale silver in the upper left, pale grey-silver daylight from the upper left through thin cloud with cool teal-grey shadows on the right sides and undersides of the cloud layers, the lowest third of the image is soft pale blue-grey haze with little detail, no sun disc, no boats, no buildings, no towns, no roads, no big trees in front, no dark foreground, no fog, no mist, no light rays, no rain, no characters, no birds, no flags, no signs, no pink, no purple, no black areas, no text"
+  },
+  {
+    "name": "bk-sky-roof",
+    "ratio": "21:9 (Ultrawide)",
+    "seed": 2803,
+    "text": "pixel art, wide side-scrolling game background, fine detailed pixel art, the blue hour seen from a mountain top above the clouds: a wide clear sky of deep blue-teal at the top going to pale silver-aqua near the horizon, one bright pale full moon in the upper left as a clean disc, a few small sharp stars, far below along the level horizon a dark blue-green sea with one long silver path of moonlight on the water and the thin pale line of a far coast with two small islands, a few long thin bars of silver-edged cloud lying level above the horizon, clear cold moonlit blue-grey light from the upper left with blue-teal shadows on the right sides and undersides of the cloud bars, mid-bright and not dark, the lowest quarter of the image is soft pale blue-grey with little detail, only one moon, no sun, no halo round the moon, no boats, no buildings, no towns, no lights on the coast, no big trees, no dark foreground, no violet, no fog, no mist, no light rays, no rain, no characters, no birds, no flags, no signs, no pink, no purple, no black areas, no text"
+  },
+  {
+    "name": "bk-sky-roof-b",
+    "ratio": "21:9 (Ultrawide)",
+    "seed": 2804,
+    "text": "pixel art, wide side-scrolling game background, fine detailed pixel art, the blue hour seen from a mountain top above the clouds: a wide clear sky of deep blue-teal at the top going to pale silver-aqua near the horizon, one bright pale full moon in the upper left as a clean disc, a few small sharp stars, far below along the level horizon a dark blue-green sea with one long silver path of moonlight on the water and the thin pale line of a far coast with two small islands, a few long thin bars of silver-edged cloud lying level above the horizon, clear cold moonlit blue-grey light from the upper left with blue-teal shadows on the right sides and undersides of the cloud bars, mid-bright and not dark, the lowest quarter of the image is soft pale blue-grey with little detail, only one moon, no sun, no halo round the moon, no boats, no buildings, no towns, no lights on the coast, no big trees, no dark foreground, no violet, no fog, no mist, no light rays, no rain, no characters, no birds, no flags, no signs, no pink, no purple, no black areas, no text"
+  },
+  {
+    "name": "bk-card",
+    "ratio": "16:9 (Widescreen)",
+    "seed": 2805,
+    "text": "pixel art key art for a game mission card, an abandoned old hill station on the top of a high mountain above the sea in drifting fog: a long weathered three-storey grand hotel with an arcade of round arches, rows of empty windows, two end pavilions with steep slate roofs and rust-orange lichen all over its grey-green walls stands on the cliff top at the upper right, a few of its windows lit warm amber, below it a cliff road winds up from the lower left in two switchbacks past a small old stone chapel with a square bell tower, an old open cable car hangs on a cable between the road and the hill top, an abandoned rusted old motor car on the road, tree ferns and wet rock, low banks of pale fog between the buildings, the grey-green sea and a far coast far below on the left under a silver overcast sky, soft silver-white daylight from the upper left with cool blue-green shadows on the right sides, cool blue-green, teal and grey with small warm amber lamp lights, in the lower left corner a lone Khmer warrior with two blades seen from behind, small, looking up the road, cinematic low camera, no flags, no banners, no signs, no pink, no purple, no text, no letters, no logo"
+  },
+  {
+    "name": "bk-card-boss",
+    "ratio": "16:9 (Widescreen)",
+    "seed": 2806,
+    "text": "pixel art key art for a game mission summary picture, on the flat roof terrace of an old abandoned grand hotel on a mountain top at blue hour, a very tall gaunt raider chief in a long patched grey-teal oilskin coat with a high collar, a wide conical straw rain hat and a plain pale wooden half mask stands with his feet apart and holds up a long iron lamp pole with one big brass storm lantern burning warm amber at its hooked tip, a string of small brass lanterns at his belt, thick pale fog rolling over the broken roof balustrade behind him, brick chimney stacks and a rusted water tank as dim shapes in the fog, a full moon and the far sea through a gap in the fog at the upper left, clear cold moonlit blue-grey light from the upper left and the one warm amber lantern lighting his coat and the wet roof tiles round him, cool blue-teal and grey with one warm amber light, cinematic low camera, no flags, no banners, no signs, no pink, no purple, no text, no letters, no logo"
+  },
+  {
+    "name": "bk-road-far",
+    "ratio": "21:9 (Ultrawide)",
+    "seed": 2807,
+    "magenta": true,
+    "text": "pixel art side-scrolling game far background layer, straight side view, the forested shoulder of a high wet mountain seen from far away: three overlapping ridge lines of dense montane forest stepping down from the upper right to the lower left, many small rounded tree crowns, the nearest ridge deep teal-green and the farthest pale blue-grey, three bare grey rock faces showing between the trees, each with one thin pale silver thread of waterfall, a few tall tree ferns standing above the crowns, the uneven top line sits in the upper third of the image, soft shapes with little detail, soft silver-white overcast daylight from the upper left with cool blue-green shadows on the right sides and undersides, no bright emerald green, no pink, no purple, no buildings, no flags, no fog, no mist, no text, flat solid magenta sky above the ridges, cut off flat along the bottom edge"
+  },
+  {
+    "name": "bk-road-mid",
+    "ratio": "21:9 (Ultrawide)",
+    "seed": 2808,
+    "magenta": true,
+    "text": "pixel art side-scrolling game middle background layer, straight side view, a row of five big things beside an old mountain road standing apart with wide gaps of flat magenta between them, every one whole and complete inside the picture: a tall grey cliff outcrop with ferns on its ledges and one thin thread of waterfall down its face; a group of three gnarled mountain trees hung with long beards of grey-green moss; an old stone road bridge of two round arches broken off at its right end; a small derelict stone guard hut with a rusted tin roof, an empty window and an empty doorway showing warm grey-brown shadow; a leaning old iron cable pylon made of four thick straight iron beams with a few wide cross braces and one big grooved wheel on its arm, wide gaps between the beams and no fine lattice; wet grey stone, rust-orange iron and lichen lit by soft silver-white overcast daylight from the upper left with cool blue-green shadows on the right sides and undersides, rich colours, deep teal-green, grey-green and olive leaves and no bright emerald green, no pink, no purple, no black areas, no people, no flags, no signs, no fog, no mist, no text, nothing touching the top or the sides of the picture, flat solid magenta background, the feet cut off flat on one line at the bottom"
+  },
+  {
+    "name": "bk-road-near",
+    "ratio": "21:9 (Ultrawide)",
+    "seed": 2809,
+    "magenta": true,
+    "text": "pixel art side-scrolling game near background layer, straight side view, six separate pieces standing apart on one ground line with clear gaps of flat magenta between them: a length of old mortared stone retaining wall with a rusty drain pipe and ferns growing from its joints; an old iron street lamp post with a square glass lantern, unlit; a small wooden Khmer spirit house on a post with lit candles, incense sticks and an orange marigold garland; a clump of three tall tree ferns with rough dark trunks; a raider handcart loaded with rusted oil drums under a patched grey tarp; a fallen mossy tree trunk with shelf fungus and ferns, wet stone, weathered wood and rust-orange iron lit by soft silver-white overcast daylight from the upper left with cool blue-green shadows on the right sides and undersides, rich colours, deep teal-green, grey-green and olive leaves and no bright emerald green, no pink, no purple, no black areas, no people, no animals, no flags, no signs, no fog, no mist, no glow, no text, flat solid magenta background, the feet cut off flat on one line at the bottom"
+  },
+  {
+    "name": "bk-road-front",
+    "ratio": "21:9 (Ultrawide)",
+    "seed": 2810,
+    "magenta": true,
+    "text": "pixel art side-scrolling game foreground layer, straight side view from ground level, big shapes very close to the camera rising from the bottom edge with very wide gaps of flat magenta between them: a clump of big arching fern fronds, a rounded wet boulder with moss, a bent rusted iron railing post with one broken rail, a broken kerb stone with grass, a spray of tall wet grass, dark teal and slate shapes with a thin pale silver rim of light on their left edges, soft silver daylight from the upper left, simple inner detail, solid shapes with no holes, no bright emerald green, no pink, no purple, no text, no fog, no mist, nothing in the upper two thirds of the image"
+  },
+  {
+    "name": "bk-tile-road-top",
+    "ratio": "21:9 (Ultrawide)",
+    "seed": 2811,
+    "magenta": true,
+    "text": "pixel art tileset sheet for a side-scrolling platform game, straight side view at eye level, flat with no perspective, only the front faces are visible and the top surfaces are not visible, one long top-edge terrain strip that runs perfectly level across the full width from the left edge to the right edge of the picture, as a band across the middle of the picture with flat magenta above it and below it: the walkable top line is one straight level line, on it an old cracked stone-paved road edge with a low mossy kerb lip that hangs a few pixels over the front, with small puddles, wet fallen leaves, short tufts of grey-green grass and tiny ferns on it, and under the lip two courses of old mortared grey stone retaining-wall blocks and wet dark grey-blue mountain rock with fine teal joints, rust-orange lichen patches and thin grey-green moss, every stone block the same size, square blocks on one regular pixel grid, the band is cut off straight and flat along its bottom so more tiles can go under it, the same all along so its left end matches its right end and it tiles sideways with a seamless edge, lit by soft silver-white overcast daylight from the upper left with cool blue-green shadows on the right sides and undersides, nothing standing on it, no plants taller than the grass, deep teal-green, grey-green and olive leaves and no bright emerald green, the shade deep teal and not black, no ladders, no flags, no signs, no symbols, no people, no text, no fog, no mist, no rain, no glow, no pink, no purple, no black areas, clear readable details, dark outlines"
+  },
+  {
+    "name": "bk-tile-road-top-b",
+    "ratio": "21:9 (Ultrawide)",
+    "seed": 2812,
+    "magenta": true,
+    "text": "pixel art tileset sheet for a side-scrolling platform game, straight side view at eye level, flat with no perspective, only the front faces are visible and the top surfaces are not visible, one long top-edge terrain strip that runs perfectly level across the full width from the left edge to the right edge of the picture, as a band across the middle of the picture with flat magenta above it and below it: the walkable top line is one straight level line, on it an old cracked stone-paved road edge with a low mossy kerb lip that hangs a few pixels over the front, with small puddles, wet fallen leaves, short tufts of grey-green grass and tiny ferns on it, and under the lip two courses of old mortared grey stone retaining-wall blocks and wet dark grey-blue mountain rock with fine teal joints, rust-orange lichen patches and thin grey-green moss, every stone block the same size, square blocks on one regular pixel grid, the band is cut off straight and flat along its bottom so more tiles can go under it, the same all along so its left end matches its right end and it tiles sideways with a seamless edge, lit by soft silver-white overcast daylight from the upper left with cool blue-green shadows on the right sides and undersides, nothing standing on it, no plants taller than the grass, deep teal-green, grey-green and olive leaves and no bright emerald green, the shade deep teal and not black, no ladders, no flags, no signs, no symbols, no people, no text, no fog, no mist, no rain, no glow, no pink, no purple, no black areas, clear readable details, dark outlines"
+  },
+  {
+    "name": "bk-tile-road-caps",
+    "ratio": "16:9 (Widescreen)",
+    "seed": 2813,
+    "magenta": true,
+    "text": "pixel art tileset sheet for a side-scrolling platform game, straight side view at eye level, flat with no perspective, only the front faces are visible and the top surfaces are not visible, 2 separate end cap pieces of a raised terrain mass standing apart with a wide gap of flat magenta between them: on the left a left end cap whose outer side is its left side, on the right a right end cap whose outer side is its right side, each three blocks wide and four blocks tall with a straight level walkable top line and on it an old cracked stone-paved road edge with a low mossy kerb lip that hangs a few pixels over the front, with small puddles, wet fallen leaves, short tufts of grey-green grass and tiny ferns on it, each made of old mortared grey stone retaining-wall blocks and wet dark grey-blue mountain rock with fine teal joints, rust-orange lichen patches and thin grey-green moss, every stone block the same size, square blocks on one regular pixel grid, the outer side of each is a broken ragged edge where the road has slid away: blocks missing in steps, a small overhang at the top, a fern and two thin roots hanging from it and two loose stones about to fall, the inner side and the bottom of each are cut off perfectly straight and flat so it joins the next tile, the left cap's outer face is bright and the right cap's outer face is in deep teal shade, lit by soft silver-white overcast daylight from the upper left with cool blue-green shadows on the right sides and undersides, flat magenta open air beyond each outer side, deep teal-green, grey-green and olive leaves and no bright emerald green, the shade deep teal and not black, no ladders, no flags, no signs, no symbols, no people, no text, no fog, no mist, no rain, no glow, no pink, no purple, no black areas, clear readable details, dark outlines"
+  },
+  {
+    "name": "bk-tile-rock-fill",
+    "ratio": "1:1 (Square)",
+    "seed": 2814,
+    "text": "pixel art seamless tileset texture for a side-scrolling platform game, the inside of a wet mountain seen straight on, close-up: dark grey-blue bedrock in big rounded layered blocks with packed dark teal-brown earth, pebbles and a few thin pale roots between them, equal square units, eight across and eight rows, a few seams of rust-orange and thin lines of grey-green moss, fine teal cracks that are not black, soft silver light from the upper left on the top left edge of every block and blue-green on the lower right edges, mid-bright all over with no dark areas, flat and even all over so it tiles up and down and sideways with seamless edges, no bricks, no carvings, no figures, no faces, no sky, no water, no characters, no fog, no pink, no purple, no black, no text"
+  },
+  {
+    "name": "bk-tile-road-under",
+    "ratio": "21:9 (Ultrawide)",
+    "seed": 2815,
+    "magenta": true,
+    "text": "pixel art tileset sheet for a side-scrolling platform game, straight side view at eye level, flat with no perspective, only the front faces are visible and the top surfaces are not visible, one long underside strip of an overhanging terrain mass that runs level across the full width from the left edge to the right edge of the picture, as a band across the upper half of the picture with flat magenta below it: its top is cut off perfectly straight and flat so it joins the next tile because it hangs under other tiles, one course of old mortared grey stone retaining-wall blocks and wet dark grey-blue mountain rock with fine teal joints, rust-orange lichen patches and thin grey-green moss, every stone block the same size, square blocks on one regular pixel grid, and below that a ragged broken underside hanging down: rock teeth and short broken stone drips of different lengths, hanging fern fronds, thin tree roots, beards of grey-green moss and a few loose stones, wet and glistening with small water drops clinging to the tips, the same all along so its left end matches its right end and it tiles sideways with a seamless edge, lit by soft silver-white overcast daylight from the upper left with cool blue-green shadows on the right sides and undersides, the pale light catching the left side of every hanging tooth, the underside itself in deep teal shade, no falling water, no streams, deep teal-green, grey-green and olive leaves and no bright emerald green, the shade deep teal and not black, no ladders, no flags, no signs, no symbols, no people, no text, no fog, no mist, no rain, no glow, no pink, no purple, no black areas, clear readable details, dark outlines"
+  },
+  {
+    "name": "bk-tile-road-steps",
+    "ratio": "16:9 (Widescreen)",
+    "seed": 2816,
+    "magenta": true,
+    "text": "pixel art tileset sheet for a side-scrolling platform game, straight side view at eye level, flat with no perspective, only the front faces are visible and the top surfaces are not visible, 3 separate step pieces standing apart on one foot line with gaps of flat magenta, each rising from left to right: a single block step up, a terrace of two block steps, and one flight of four low worn stone stair steps each half a block tall and one block deep, each with a straight level walkable top and on it an old cracked stone-paved road edge with a low mossy kerb lip that hangs a few pixels over the front, with small puddles, wet fallen leaves, short tufts of grey-green grass and tiny ferns on it, made of old mortared grey stone retaining-wall blocks and wet dark grey-blue mountain rock with fine teal joints, rust-orange lichen patches and thin grey-green moss, every stone block the same size, square blocks on one regular pixel grid, solid masonry underneath down to one flat foot line, the two sides and the bottom of each piece cut off perfectly straight and flat so it joins the next tile, lit by soft silver-white overcast daylight from the upper left with cool blue-green shadows on the right sides and undersides, the risers look left and are bright, deep teal-green, grey-green and olive leaves and no bright emerald green, the shade deep teal and not black, no ladders, no flags, no signs, no symbols, no people, no text, no fog, no mist, no rain, no glow, no pink, no purple, no black areas, clear readable details, dark outlines"
+  },
+  {
+    "name": "bk-tile-road-ledges",
+    "ratio": "16:9 (Widescreen)",
+    "seed": 2817,
+    "magenta": true,
+    "text": "pixel art tileset sheet for a side-scrolling platform game, straight side view at eye level, flat with no perspective, only the front faces are visible and the top surfaces are not visible, 3 separate floating platform pieces standing apart with wide gaps of flat magenta, not touching: one block wide, two blocks wide and three blocks wide, each a shelf of wet dark grey-blue mountain rock jutting free in the air, one block thick, with a straight level walkable top line and on it an old cracked stone-paved road edge with a low mossy kerb lip that hangs a few pixels over the front, with small puddles, wet fallen leaves, short tufts of grey-green grass and tiny ferns on it, and a full ragged underside hanging below it: rock teeth and short broken stone drips of different lengths, hanging fern fronds, thin tree roots, beards of grey-green moss and a few loose stones, wet and glistening with small water drops clinging to the tips, the two ends of each piece broken and rounded, every stone block the same size, square blocks on one regular pixel grid, lit by soft silver-white overcast daylight from the upper left with cool blue-green shadows on the right sides and undersides, flat magenta all around each piece, deep teal-green, grey-green and olive leaves and no bright emerald green, the shade deep teal and not black, no ladders, no flags, no signs, no symbols, no people, no text, no fog, no mist, no rain, no glow, no pink, no purple, no black areas, clear readable details, dark outlines"
+  },
+  {
+    "name": "bk-tile-road-face",
+    "ratio": "16:9 (Widescreen)",
+    "seed": 2818,
+    "magenta": true,
+    "text": "pixel art tileset sheet for a side-scrolling platform game, straight side view at eye level, flat with no perspective, only the front faces are visible and the top surfaces are not visible, 3 separate tall narrow vertical strips side by side with wide gaps of flat magenta between them, all the same height and each as tall as the picture allows without touching its edges: a retaining wall end that looks left, its left side the outer face lit pale silver with a rounded stone coping at the top and its right side cut straight; a retaining wall end that looks right, its right side the outer face in deep teal shade with a rounded stone coping at the top and its left side cut straight; a free-standing square bridge pier two blocks wide with both sides as outer faces and a rusty drain pipe down it; each made of old mortared grey stone retaining-wall blocks and wet dark grey-blue mountain rock with fine teal joints, rust-orange lichen patches and thin grey-green moss, every stone block the same size, square blocks on one regular pixel grid, each strip the same from top to bottom so it tiles up and down with a seamless edge and is cut off flat at its top and at its bottom, lit by soft silver-white overcast daylight from the upper left with cool blue-green shadows on the right sides and undersides, the shade deep teal and not black, no ladders, no flags, no signs, no symbols, no people, no text, no fog, no mist, no rain, no glow, no pink, no purple, no black areas, clear readable details, dark outlines"
+  },
+  {
+    "name": "bk-tile-road-arches",
+    "ratio": "16:9 (Widescreen)",
+    "seed": 2819,
+    "magenta": true,
+    "text": "pixel art tileset sheet for a side-scrolling platform game, straight side view at eye level, flat with no perspective, only the front faces are visible and the top surfaces are not visible, 4 separate stone support pieces that stand under an old mountain road, standing apart on one foot line with gaps of flat magenta: a round stone culvert arch three blocks wide and two blocks tall whose opening is flat magenta; a square stone pier one block wide and three blocks tall with a plain cap; a stone drain block with a rusty iron pipe mouth and a moss stain under it; a long flat stone lintel three blocks long resting on two short piers with the opening under it flat magenta; old mortared grey stone retaining-wall blocks and wet dark grey-blue mountain rock with fine teal joints, rust-orange lichen patches and thin grey-green moss, every stone block the same size, square blocks on one regular pixel grid, the top of each piece flat and level so tiles sit on it, lit by soft silver-white overcast daylight from the upper left with cool blue-green shadows on the right sides and undersides, plain with no figures and no faces, the shade deep teal and not black, no ladders, no flags, no signs, no symbols, no people, no text, no fog, no mist, no rain, no glow, no pink, no purple, no black areas, clear readable details, dark outlines"
+  },
+  {
+    "name": "bk-tile-road-dress",
+    "ratio": "16:9 (Widescreen)",
+    "seed": 2820,
+    "magenta": true,
+    "text": "pixel art sheet of separate small set dressing sprites that sit on the terrain tiles of a wet old mountain road, straight side view, two rows, each on its own flat foot line, each small and whole: a clump of small ferns, a rounded mossy boulder, a fallen kerb stone, a flat dark teal puddle with one pale glint, a fallen branch with moss, a heap of wet brown leaves, a cluster of small tan mushrooms, a small cluster of green and rust pitcher plants, a little heap of landslide stones and earth, a plain blank stone road post leaning with no letters, a rusted tin bucket on its side, a coil of old rusted cable; lit by soft silver-white overcast daylight from the upper left with cool blue-green shadows on the right sides and undersides, deep teal-green, grey-green and olive leaves and no bright emerald green, the shade deep teal and not black, no ladders, no flags, no signs, no symbols, no people, no text, no fog, no mist, no rain, no glow, no pink, no purple, no black areas, clear readable details, dark outlines"
+  },
+  {
+    "name": "bk-cable-stations",
+    "ratio": "16:9 (Widescreen)",
+    "seed": 2821,
+    "magenta": true,
+    "text": "pixel art sheet of 2 separate large game set piece sprites, straight side view, standing apart with a wide gap of flat magenta between them, each whole and complete on its own flat foot line: on the left the lower station of an old cargo cable car, a low loading stage of stone blocks and thick planks one step high, two heavy iron posts holding one big grooved cable wheel under a small roof of rusted tin, a coil of cable, two crates, a rusted oil drum and an unlit iron lantern on a bracket; on the right the upper station of the same cable car, a taller stone platform with a timber gangway running off level to the right, one iron post with a big grooved wheel and a winding drum with a crank, a rain shelter of rusted tin on two posts, a bench and a stack of crates; wet grey stone, weathered grey-brown timber and rust-orange iron with flakes of old teal paint lit by soft cool silver daylight from the upper left with blue-green shadows on the right sides and undersides, no cable car in either, no cables drawn between them, the shade deep teal and not black, no ladders, no flags, no signs, no symbols, no people, no text, no fog, no mist, no rain, no glow, no pink, no purple, no black areas, clear readable details, dark outlines"
+  },
+  {
+    "name": "bk-heath-far",
+    "ratio": "21:9 (Ultrawide)",
+    "seed": 2822,
+    "magenta": true,
+    "text": "pixel art side-scrolling game far background layer, straight side view, the top of a high wet mountain plateau seen from far away: one long low line of heath and dwarf forest, and standing on it the small pale shapes of an abandoned hill station: on the right a long three-storey grand hotel with an arcade and two end pavilions with steep roofs, left of it a tall round water tower on legs, three roofless villa shells with empty windows, and a line of wind-bent trees, everything in three depths of pale blue-grey, the farthest palest, flat soft shapes with little detail, the uneven top line sits in the upper third of the image, pale grey-silver daylight from the upper left through thin cloud with cool teal-grey shadows on the right sides and undersides, no bright emerald green, no pink, no purple, no flags, no signs, no fog, no mist, no text, flat solid magenta sky above the skyline, cut off flat along the bottom edge"
+  },
+  {
+    "name": "bk-heath-mid",
+    "ratio": "21:9 (Ultrawide)",
+    "seed": 2823,
+    "magenta": true,
+    "text": "pixel art side-scrolling game middle background layer, straight side view, a row of five big things on a mountain heath standing apart with wide gaps of flat magenta between them, every one whole and complete inside the picture: a roofless stone villa shell with four empty arched windows showing warm grey-brown shadow and a small tree growing inside it; a tall round concrete water tower on four thick legs with a rusted iron tank on top; a group of four wind-bent dwarf mountain trees hung with beards of moss; a big rounded rock tor with one stunted tree on top; a small derelict stone gate lodge with its tiled roof fallen in, tussock grass and heath scrub at their feet, wet grey stone with rust-orange lichen lit by pale grey-silver daylight from the upper left through thin cloud with cool teal-grey shadows on the right sides and undersides, rich colours, deep teal-green, grey-green and olive leaves and no bright emerald green, no pink, no purple, no black areas, no people, no flags, no signs, no fog, no mist, no text, nothing touching the top or the sides of the picture, flat solid magenta background, the feet cut off flat on one line at the bottom"
+  },
+  {
+    "name": "bk-church",
+    "ratio": "16:9 (Widescreen)",
+    "seed": 2824,
+    "magenta": true,
+    "text": "pixel art side-scrolling game set piece sprite, straight side view, one small old abandoned stone hill chapel, whole and complete inside the picture: a long nave with a steep roof of dark slate with two patches of slates missing and the bare rafters showing, four tall narrow pointed-arch windows with no glass along its side, stone buttresses between the windows, at its left end a short square bell tower with an open belfry arch, an empty bell beam and a low pointed slate cap, a small round window opening in the gable, an arched doorway in the foot of the tower with three stone steps, big grey stone blocks covered in blooms of rust-orange lichen and dark streaks of moss, ferns growing from the gutter, every window and the doorway show the far wall inside in warm shadowed grey-brown and not black, one lit candle on a window sill, lit by pale grey-silver daylight from the upper left through thin cloud with cool teal-grey shadows on the right sides and undersides, standing on one flat foot line, nothing touching the edges of the picture, no statues, no figures, no faces, no graves, deep teal-green, grey-green and olive leaves and no bright emerald green, the shade deep teal and not black, no ladders, no flags, no signs, no symbols, no people, no text, no fog, no mist, no rain, no glow, no pink, no purple, no black areas, clear readable details, dark outlines"
+  },
+  {
+    "name": "bk-church-b",
+    "ratio": "16:9 (Widescreen)",
+    "seed": 2825,
+    "magenta": true,
+    "text": "pixel art side-scrolling game set piece sprite, straight side view, one small old abandoned stone hill chapel, whole and complete inside the picture: a long nave with a steep roof of dark slate with two patches of slates missing and the bare rafters showing, four tall narrow pointed-arch windows with no glass along its side, stone buttresses between the windows, at its left end a short square bell tower with an open belfry arch, an empty bell beam and a low pointed slate cap, a small round window opening in the gable, an arched doorway in the foot of the tower with three stone steps, big grey stone blocks covered in blooms of rust-orange lichen and dark streaks of moss, ferns growing from the gutter, every window and the doorway show the far wall inside in warm shadowed grey-brown and not black, one lit candle on a window sill, lit by pale grey-silver daylight from the upper left through thin cloud with cool teal-grey shadows on the right sides and undersides, standing on one flat foot line, nothing touching the edges of the picture, no statues, no figures, no faces, no graves, deep teal-green, grey-green and olive leaves and no bright emerald green, the shade deep teal and not black, no ladders, no flags, no signs, no symbols, no people, no text, no fog, no mist, no rain, no glow, no pink, no purple, no black areas, clear readable details, dark outlines"
+  },
+  {
+    "name": "bk-pagoda",
+    "ratio": "16:9 (Widescreen)",
+    "seed": 2826,
+    "magenta": true,
+    "text": "pixel art side-scrolling game set piece sprite, straight side view, one old ruined wooden hill pagoda hall, whole and complete inside the picture: a raised floor of dark timber planks on eight stout round wooden posts, tall red-brown wooden columns, a two-tiered steep roof of small clay tiles in faded ochre and grey-green with half of the tiles gone and the bare rafters showing, curled wooden finials at the gable ends, one corner of the roof sagging, a wide wooden stair of five steps at its left end, inside on the floor a plain low wooden altar table with three lit candles and a bowl of incense sticks, wet dark wood with moss and pale lichen, lit by pale grey-silver daylight from the upper left through thin cloud with cool teal-grey shadows on the right sides and undersides, the space under the raised floor between the posts is flat magenta, standing on one flat foot line, nothing touching the edges of the picture, no statues, no figures, no faces, deep teal-green, grey-green and olive leaves and no bright emerald green, the shade deep teal and not black, no ladders, no flags, no signs, no symbols, no people, no text, no fog, no mist, no rain, no glow, no pink, no purple, no black areas, clear readable details, dark outlines"
+  },
+  {
+    "name": "bk-heath-near",
+    "ratio": "21:9 (Ultrawide)",
+    "seed": 2827,
+    "magenta": true,
+    "text": "pixel art side-scrolling game near background layer, straight side view, six separate pieces standing apart on one ground line with clear gaps of flat magenta between them: a length of low dry-stone wall between two square gate posts with stone ball caps; a stone garden bench with one broken arm; a rock with a small candle shrine in a niche, lit candles and an orange marigold garland; a rusted iron garden arch of thick plain bars with dead vines; a clump of heath scrub with green and rust pitcher plants; a leaning wooden telegraph pole with two cross bars and broken insulators and no wires, wet grey stone with rust-orange lichen and weathered wood lit by pale grey-silver daylight from the upper left through thin cloud with cool teal-grey shadows on the right sides and undersides, rich colours, deep teal-green, grey-green and olive leaves and no bright emerald green, no pink, no purple, no black areas, no people, no animals, no flags, no signs, no fog, no mist, no glow, no text, flat solid magenta background, the feet cut off flat on one line at the bottom"
+  },
+  {
+    "name": "bk-heath-front",
+    "ratio": "21:9 (Ultrawide)",
+    "seed": 2828,
+    "magenta": true,
+    "text": "pixel art side-scrolling game foreground layer, straight side view from ground level, big shapes very close to the camera rising from the bottom edge with very wide gaps of flat magenta between them: a big clump of tussock grass, a rounded boulder with lichen, a broken stone baluster lying on its side, a clump of dead bracken, a leaning iron fence post, dark teal and slate shapes with a thin pale silver rim of light on their left edges, pale grey-silver daylight from the upper left, simple inner detail, solid shapes with no holes, no bright emerald green, no pink, no purple, no text, no fog, no mist, nothing in the upper two thirds of the image"
+  },
+  {
+    "name": "bk-tile-heath-top",
+    "ratio": "21:9 (Ultrawide)",
+    "seed": 2829,
+    "magenta": true,
+    "text": "pixel art tileset sheet for a side-scrolling platform game, straight side view at eye level, flat with no perspective, only the front faces are visible and the top surfaces are not visible, one long top-edge terrain strip that runs perfectly level across the full width from the left edge to the right edge of the picture, as a band across the middle of the picture with flat magenta above it and below it: the walkable top line is one straight level line, on it a thick lip of wet tussock grass, low heath scrub and moss that hangs a few pixels over the front, with small puddles, pebbles and wet leaves on it, and under the lip two courses of wet weathered grey-blue hill bedrock in rounded layered slabs with teal cracks, rust-orange and pale grey lichen and cushions of dark moss, built from equal square units on one regular pixel grid so pieces fit together, the band is cut off straight and flat along its bottom so more tiles can go under it, the same all along so its left end matches its right end and it tiles sideways with a seamless edge, lit by pale grey-silver daylight from the upper left through thin cloud with cool teal-grey shadows on the right sides and undersides, nothing standing on it, no plants taller than the grass, deep teal-green, grey-green and olive leaves and no bright emerald green, the shade deep teal and not black, no ladders, no flags, no signs, no symbols, no people, no text, no fog, no mist, no rain, no glow, no pink, no purple, no black areas, clear readable details, dark outlines"
+  },
+  {
+    "name": "bk-tile-heath-caps",
+    "ratio": "16:9 (Widescreen)",
+    "seed": 2830,
+    "magenta": true,
+    "text": "pixel art tileset sheet for a side-scrolling platform game, straight side view at eye level, flat with no perspective, only the front faces are visible and the top surfaces are not visible, 2 separate end cap pieces of a raised terrain mass standing apart with a wide gap of flat magenta between them: on the left a left end cap whose outer side is its left side, on the right a right end cap whose outer side is its right side, each three blocks wide and four blocks tall with a straight level walkable top line and on it a thick lip of wet tussock grass, low heath scrub and moss that hangs a few pixels over the front, with small puddles, pebbles and wet leaves on it, each made of wet weathered grey-blue hill bedrock in rounded layered slabs with teal cracks, rust-orange and pale grey lichen and cushions of dark moss, built from equal square units on one regular pixel grid so pieces fit together, the outer side of each is a natural rounded rock edge: slabs stepping back, a small grassy overhang at the top, trailing grass and one hanging root, the inner side and the bottom of each are cut off perfectly straight and flat so it joins the next tile, the left cap's outer face is bright and the right cap's outer face is in deep teal shade, lit by pale grey-silver daylight from the upper left through thin cloud with cool teal-grey shadows on the right sides and undersides, flat magenta open air beyond each outer side, deep teal-green, grey-green and olive leaves and no bright emerald green, the shade deep teal and not black, no ladders, no flags, no signs, no symbols, no people, no text, no fog, no mist, no rain, no glow, no pink, no purple, no black areas, clear readable details, dark outlines"
+  },
+  {
+    "name": "bk-tile-heath-under",
+    "ratio": "21:9 (Ultrawide)",
+    "seed": 2831,
+    "magenta": true,
+    "text": "pixel art tileset sheet for a side-scrolling platform game, straight side view at eye level, flat with no perspective, only the front faces are visible and the top surfaces are not visible, one long underside strip of an overhanging terrain mass that runs level across the full width from the left edge to the right edge of the picture, as a band across the upper half of the picture with flat magenta below it: its top is cut off perfectly straight and flat so it joins the next tile because it hangs under other tiles, one course of wet weathered grey-blue hill bedrock in rounded layered slabs with teal cracks, rust-orange and pale grey lichen and cushions of dark moss, built from equal square units on one regular pixel grid so pieces fit together, and below that a ragged broken underside hanging down: rock teeth of different lengths, hanging roots, trailing grass, beards of grey-green moss and two small pitcher plants hanging on thin stems, wet with small water drops clinging to the tips, the same all along so its left end matches its right end and it tiles sideways with a seamless edge, lit by pale grey-silver daylight from the upper left through thin cloud with cool teal-grey shadows on the right sides and undersides, the pale light catching the left side of every hanging tooth, the underside itself in deep teal shade, no falling water, no streams, deep teal-green, grey-green and olive leaves and no bright emerald green, the shade deep teal and not black, no ladders, no flags, no signs, no symbols, no people, no text, no fog, no mist, no rain, no glow, no pink, no purple, no black areas, clear readable details, dark outlines"
+  },
+  {
+    "name": "bk-tile-heath-steps",
+    "ratio": "16:9 (Widescreen)",
+    "seed": 2832,
+    "magenta": true,
+    "text": "pixel art tileset sheet for a side-scrolling platform game, straight side view at eye level, flat with no perspective, only the front faces are visible and the top surfaces are not visible, 3 separate step pieces standing apart on one foot line with gaps of flat magenta, each rising from left to right: a single rock step up one block tall, a terrace of two rock steps, a terrace of three rock steps, each step one block tall and two blocks deep with a straight level walkable top and on it a thick lip of wet tussock grass, low heath scrub and moss that hangs a few pixels over the front, with small puddles, pebbles and wet leaves on it, made of wet weathered grey-blue hill bedrock in rounded layered slabs with teal cracks, rust-orange and pale grey lichen and cushions of dark moss, built from equal square units on one regular pixel grid so pieces fit together, solid rock underneath down to one flat foot line, the two sides and the bottom of each piece cut off perfectly straight and flat so it joins the next tile, lit by pale grey-silver daylight from the upper left through thin cloud with cool teal-grey shadows on the right sides and undersides, the risers look left and are bright, deep teal-green, grey-green and olive leaves and no bright emerald green, the shade deep teal and not black, no ladders, no flags, no signs, no symbols, no people, no text, no fog, no mist, no rain, no glow, no pink, no purple, no black areas, clear readable details, dark outlines"
+  },
+  {
+    "name": "bk-tile-heath-ledges",
+    "ratio": "16:9 (Widescreen)",
+    "seed": 2833,
+    "magenta": true,
+    "text": "pixel art tileset sheet for a side-scrolling platform game, straight side view at eye level, flat with no perspective, only the front faces are visible and the top surfaces are not visible, 3 separate floating platform pieces standing apart with wide gaps of flat magenta, not touching: one block wide, two blocks wide and three blocks wide, each a slab of wet weathered grey-blue hill bedrock jutting free in the air, one block thick, with a straight level walkable top line and on it a thick lip of wet tussock grass, low heath scrub and moss that hangs a few pixels over the front, with small puddles, pebbles and wet leaves on it, and a full ragged underside hanging below it: rock teeth of different lengths, hanging roots, trailing grass, beards of grey-green moss and two small pitcher plants hanging on thin stems, wet with small water drops clinging to the tips, the two ends of each piece broken and rounded, built from equal square units on one regular pixel grid so pieces fit together, lit by pale grey-silver daylight from the upper left through thin cloud with cool teal-grey shadows on the right sides and undersides, flat magenta all around each piece, deep teal-green, grey-green and olive leaves and no bright emerald green, the shade deep teal and not black, no ladders, no flags, no signs, no symbols, no people, no text, no fog, no mist, no rain, no glow, no pink, no purple, no black areas, clear readable details, dark outlines"
+  },
+  {
+    "name": "bk-tile-heath-dress",
+    "ratio": "16:9 (Widescreen)",
+    "seed": 2834,
+    "magenta": true,
+    "text": "pixel art sheet of separate small set dressing sprites that sit on the terrain tiles of a wet mountain heath beside an old chapel, straight side view, two rows, each on its own flat foot line, each small and whole: a tussock of wet grass, a clump of low heath scrub, a cluster of green and rust pitcher plants, a flat dark teal puddle with one pale glint, three rounded stones, a mossy tree stump, a small wet fern, a cairn of three flat stones, three candle stubs on a flat rock with one lit, a few broken clay roof tiles, a fallen stone ball cap, a cluster of small tan mushrooms; lit by pale grey-silver daylight from the upper left through thin cloud with cool teal-grey shadows on the right sides and undersides, deep teal-green, grey-green and olive leaves and no bright emerald green, the shade deep teal and not black, no ladders, no flags, no signs, no symbols, no people, no text, no fog, no mist, no rain, no glow, no pink, no purple, no black areas, clear readable details, dark outlines"
+  },
+  {
+    "name": "bk-hotel-facade",
+    "ratio": "21:9 (Ultrawide)",
+    "seed": 2835,
+    "magenta": true,
+    "text": "pixel art side-scrolling game background building, straight front view, flat with no perspective, the long front of an old abandoned grand hill hotel, whole and complete inside the picture: three storeys, the ground floor an arcade of eleven equal round arches on square piers, the two upper floors each a row of tall narrow windows with broken louvred shutters and small iron balconies, a deep moulded cornice and a stone balustrade along the flat roof terrace, at each end a slightly taller end pavilion with a steep dark slate roof and one round attic window, in the middle a wider entrance arch with four stone steps, weathered pale grey-green plaster fallen away in patches to red-brown brick, long dark rain streaks under every sill, blooms of rust-orange lichen all over the walls, moss on the ledges, ferns and one small tree growing from the gutters, the windows have no glass and show rooms inside in warm shadowed grey-brown and not black, five of the windows lit soft warm amber by lamps inside, lit by cool blue-grey rain-washed daylight from the upper left with deep teal shadows on the right sides and undersides, the foot cut off flat on one line at the bottom, nothing touching the top or the sides of the picture, no name, no letters, no crest, no clock, no statues, deep teal-green, grey-green and olive leaves and no bright emerald green, the shade deep teal and not black, no ladders, no flags, no signs, no symbols, no people, no text, no fog, no mist, no rain, no glow, no pink, no purple, no black areas, clear readable details, dark outlines"
+  },
+  {
+    "name": "bk-hotel-facade-b",
+    "ratio": "21:9 (Ultrawide)",
+    "seed": 2836,
+    "magenta": true,
+    "text": "pixel art side-scrolling game background building, straight front view, flat with no perspective, the long front of an old abandoned grand hill hotel, whole and complete inside the picture: three storeys, the ground floor an arcade of eleven equal round arches on square piers, the two upper floors each a row of tall narrow windows with broken louvred shutters and small iron balconies, a deep moulded cornice and a stone balustrade along the flat roof terrace, at each end a slightly taller end pavilion with a steep dark slate roof and one round attic window, in the middle a wider entrance arch with four stone steps, weathered pale grey-green plaster fallen away in patches to red-brown brick, long dark rain streaks under every sill, blooms of rust-orange lichen all over the walls, moss on the ledges, ferns and one small tree growing from the gutters, the windows have no glass and show rooms inside in warm shadowed grey-brown and not black, five of the windows lit soft warm amber by lamps inside, lit by cool blue-grey rain-washed daylight from the upper left with deep teal shadows on the right sides and undersides, the foot cut off flat on one line at the bottom, nothing touching the top or the sides of the picture, no name, no letters, no crest, no clock, no statues, deep teal-green, grey-green and olive leaves and no bright emerald green, the shade deep teal and not black, no ladders, no flags, no signs, no symbols, no people, no text, no fog, no mist, no rain, no glow, no pink, no purple, no black areas, clear readable details, dark outlines"
+  },
+  {
+    "name": "bk-hotel-arcade",
+    "ratio": "21:9 (Ultrawide)",
+    "seed": 2837,
+    "magenta": true,
+    "text": "pixel art tileset sheet for a side-scrolling platform game, straight side view at eye level, flat with no perspective, only the front faces are visible and the top surfaces are not visible, one long ground-floor arcade wall of an old grand hotel that runs level across the full width from the left edge to the right edge of the picture, as a band across the middle of the picture with flat magenta above it and below it: a row of equal round arches on equal square piers with plain moulded caps, behind every arch the shadowed back wall of a loggia in warm grey-brown with one closed panelled double door or one shuttered window, above the arches one moulded string course, weathered pale grey-green plaster over small red-brown bricks of an old grand hotel, the plaster fallen away in patches to show level brick courses, with dark rain streaks, rust-orange lichen blooms and dark teal moss, the band is cut off straight and flat along its top and along its bottom, every arch the same so its left end matches its right end and it tiles sideways with a seamless edge, lit by cool blue-grey rain-washed daylight from the upper left with deep teal shadows on the right sides and undersides, nothing standing in front of it, no name, no letters, no statues, the shade deep teal and not black, no ladders, no flags, no signs, no symbols, no people, no text, no fog, no mist, no rain, no glow, no pink, no purple, no black areas, clear readable details, dark outlines"
+  },
+  {
+    "name": "bk-hotel-front",
+    "ratio": "21:9 (Ultrawide)",
+    "seed": 2838,
+    "magenta": true,
+    "text": "pixel art side-scrolling game foreground layer, straight side view from ground level, big shapes very close to the camera rising from the bottom edge with very wide gaps of flat magenta between them: a short run of stone balustrade with two balusters missing, a stone urn on a pedestal with a dead palm, the foot of an iron lamp standard, a clump of ferns in a cracked planter, a fallen louvred shutter leaning on a stone block, dark teal and slate shapes with a thin pale blue-silver rim of light on their left edges, cool blue-grey rain-washed daylight from the upper left, simple inner detail, solid shapes with no holes, no bright emerald green, no pink, no purple, no text, no fog, no mist, no rain, nothing in the upper two thirds of the image"
+  },
+  {
+    "name": "bk-tile-terrace-top",
+    "ratio": "21:9 (Ultrawide)",
+    "seed": 2839,
+    "magenta": true,
+    "text": "pixel art tileset sheet for a side-scrolling platform game, straight side view at eye level, flat with no perspective, only the front faces are visible and the top surfaces are not visible, one long top-edge terrain strip that runs perfectly level across the full width from the left edge to the right edge of the picture, as a band across the middle of the picture with flat magenta above it and below it: the walkable top line is one straight level line, on it a terrace floor edge of small square slate-teal and pale grey chequer tiles, a few missing, over a moulded pale stone cornice lip that hangs a few pixels over the front, with shallow puddles, wet leaves and small weeds on it, and under the lip two courses of weathered pale grey-green plaster over small red-brown bricks of an old grand hotel, the plaster fallen away in patches to show level brick courses, with dark rain streaks, rust-orange lichen blooms and dark teal moss, every brick course level and every moulding the same size on one regular pixel grid, the band is cut off straight and flat along its bottom so more tiles can go under it, the same all along so its left end matches its right end and it tiles sideways with a seamless edge, lit by cool blue-grey rain-washed daylight from the upper left with deep teal shadows on the right sides and undersides, nothing standing on it, no plants taller than the grass, deep teal-green, grey-green and olive leaves and no bright emerald green, the shade deep teal and not black, no ladders, no flags, no signs, no symbols, no people, no text, no fog, no mist, no rain, no glow, no pink, no purple, no black areas, clear readable details, dark outlines"
+  },
+  {
+    "name": "bk-tile-terrace-top-b",
+    "ratio": "21:9 (Ultrawide)",
+    "seed": 2840,
+    "magenta": true,
+    "text": "pixel art tileset sheet for a side-scrolling platform game, straight side view at eye level, flat with no perspective, only the front faces are visible and the top surfaces are not visible, one long top-edge terrain strip that runs perfectly level across the full width from the left edge to the right edge of the picture, as a band across the middle of the picture with flat magenta above it and below it: the walkable top line is one straight level line, on it a terrace floor edge of small square slate-teal and pale grey chequer tiles, a few missing, over a moulded pale stone cornice lip that hangs a few pixels over the front, with shallow puddles, wet leaves and small weeds on it, and under the lip two courses of weathered pale grey-green plaster over small red-brown bricks of an old grand hotel, the plaster fallen away in patches to show level brick courses, with dark rain streaks, rust-orange lichen blooms and dark teal moss, every brick course level and every moulding the same size on one regular pixel grid, the band is cut off straight and flat along its bottom so more tiles can go under it, the same all along so its left end matches its right end and it tiles sideways with a seamless edge, lit by cool blue-grey rain-washed daylight from the upper left with deep teal shadows on the right sides and undersides, nothing standing on it, no plants taller than the grass, deep teal-green, grey-green and olive leaves and no bright emerald green, the shade deep teal and not black, no ladders, no flags, no signs, no symbols, no people, no text, no fog, no mist, no rain, no glow, no pink, no purple, no black areas, clear readable details, dark outlines"
+  },
+  {
+    "name": "bk-tile-terrace-caps",
+    "ratio": "16:9 (Widescreen)",
+    "seed": 2841,
+    "magenta": true,
+    "text": "pixel art tileset sheet for a side-scrolling platform game, straight side view at eye level, flat with no perspective, only the front faces are visible and the top surfaces are not visible, 2 separate end cap pieces of a raised terrain mass standing apart with a wide gap of flat magenta between them: on the left a left end cap whose outer side is its left side, on the right a right end cap whose outer side is its right side, each three blocks wide and four blocks tall with a straight level walkable top line and on it a terrace floor edge of small square slate-teal and pale grey chequer tiles, a few missing, over a moulded pale stone cornice lip that hangs a few pixels over the front, with shallow puddles, wet leaves and small weeds on it, each made of weathered pale grey-green plaster over small red-brown bricks of an old grand hotel, the plaster fallen away in patches to show level brick courses, with dark rain streaks, rust-orange lichen blooms and dark teal moss, every brick course level and every moulding the same size on one regular pixel grid, the outer side of each is a broken ragged edge where the terrace has collapsed: bricks missing in steps, the cornice snapped off, one rusted iron beam end sticking out, a hanging creeper and two loose bricks about to fall, the inner side and the bottom of each are cut off perfectly straight and flat so it joins the next tile, the left cap's outer face is bright and the right cap's outer face is in deep teal shade, lit by cool blue-grey rain-washed daylight from the upper left with deep teal shadows on the right sides and undersides, flat magenta open air beyond each outer side, deep teal-green, grey-green and olive leaves and no bright emerald green, the shade deep teal and not black, no ladders, no flags, no signs, no symbols, no people, no text, no fog, no mist, no rain, no glow, no pink, no purple, no black areas, clear readable details, dark outlines"
+  },
+  {
+    "name": "bk-tile-terrace-fill",
+    "ratio": "1:1 (Square)",
+    "seed": 2842,
+    "text": "pixel art seamless tileset texture for a side-scrolling platform game, the wall of an old abandoned grand hotel seen straight on, close-up: weathered pale grey-green plaster fallen away in big ragged patches to show small red-brown bricks in level courses, the plaster and the brick each cover about half, thin dark rain streaks running down, a few blooms of rust-orange lichen and thin lines of dark teal moss in the joints, every brick the same size, sixteen bricks across, each row shifted by half a brick, soft cool light from the upper left on the top left edge of every plaster patch and blue-teal on the lower right edges, mid-bright all over with no dark areas, flat and even all over so it tiles up and down and sideways with seamless edges, no windows, no doors, no mouldings, no carvings, no figures, no faces, no letters, no sky, no characters, no fog, no pink, no purple, no black, no text"
+  },
+  {
+    "name": "bk-tile-terrace-under",
+    "ratio": "21:9 (Ultrawide)",
+    "seed": 2843,
+    "magenta": true,
+    "text": "pixel art tileset sheet for a side-scrolling platform game, straight side view at eye level, flat with no perspective, only the front faces are visible and the top surfaces are not visible, one long underside strip of an overhanging terrain mass that runs level across the full width from the left edge to the right edge of the picture, as a band across the upper half of the picture with flat magenta below it: its top is cut off perfectly straight and flat so it joins the next tile because it hangs under other tiles, one course of weathered pale grey-green plaster over small red-brown bricks of an old grand hotel, the plaster fallen away in patches to show level brick courses, with dark rain streaks, rust-orange lichen blooms and dark teal moss, every brick course level and every moulding the same size on one regular pixel grid, and below that a ragged broken underside hanging down: broken plaster and brick teeth of different lengths, two rusted iron beam ends, a bent iron balcony bracket, a trailing creeper and beards of moss, wet with small water drops clinging to the tips, the same all along so its left end matches its right end and it tiles sideways with a seamless edge, lit by cool blue-grey rain-washed daylight from the upper left with deep teal shadows on the right sides and undersides, the pale light catching the left side of every hanging tooth, the underside itself in deep teal shade, no falling water, no streams, deep teal-green, grey-green and olive leaves and no bright emerald green, the shade deep teal and not black, no ladders, no flags, no signs, no symbols, no people, no text, no fog, no mist, no rain, no glow, no pink, no purple, no black areas, clear readable details, dark outlines"
+  },
+  {
+    "name": "bk-tile-terrace-stairs",
+    "ratio": "21:9 (Ultrawide)",
+    "seed": 2844,
+    "magenta": true,
+    "text": "pixel art tileset sheet for a side-scrolling platform game, straight side view at eye level, flat with no perspective, only the front faces are visible and the top surfaces are not visible, one long flight of a grand outdoor stone staircase of an old hotel rising evenly from the lower left corner to the upper right corner of the picture, twelve equal low steps, every step exactly the same height and depth, each step a worn pale stone tread with a rounded nosing and a small puddle or a wet leaf, the staircase is solid underneath: weathered pale grey-green plaster over small red-brown bricks of an old grand hotel, the plaster fallen away in patches to show level brick courses, with dark rain streaks, rust-orange lichen blooms and dark teal moss, every brick course level and every moulding the same size on one regular pixel grid, filling everything under the steps down to one flat foot line, the left end, the right end and the bottom cut off perfectly straight and flat so it joins the next tile and repeats up the slope, lit by cool blue-grey rain-washed daylight from the upper left with deep teal shadows on the right sides and undersides, the risers look left and are bright, no handrail, no balustrade, nothing standing on it, flat magenta above the steps, the shade deep teal and not black, no ladders, no flags, no signs, no symbols, no people, no text, no fog, no mist, no rain, no glow, no pink, no purple, no black areas, clear readable details, dark outlines"
+  },
+  {
+    "name": "bk-tile-terrace-stairs-b",
+    "ratio": "21:9 (Ultrawide)",
+    "seed": 2845,
+    "magenta": true,
+    "text": "pixel art tileset sheet for a side-scrolling platform game, straight side view at eye level, flat with no perspective, only the front faces are visible and the top surfaces are not visible, one long flight of a grand outdoor stone staircase of an old hotel rising evenly from the lower left corner to the upper right corner of the picture, twelve equal low steps, every step exactly the same height and depth, each step a worn pale stone tread with a rounded nosing and a small puddle or a wet leaf, the staircase is solid underneath: weathered pale grey-green plaster over small red-brown bricks of an old grand hotel, the plaster fallen away in patches to show level brick courses, with dark rain streaks, rust-orange lichen blooms and dark teal moss, every brick course level and every moulding the same size on one regular pixel grid, filling everything under the steps down to one flat foot line, the left end, the right end and the bottom cut off perfectly straight and flat so it joins the next tile and repeats up the slope, lit by cool blue-grey rain-washed daylight from the upper left with deep teal shadows on the right sides and undersides, the risers look left and are bright, no handrail, no balustrade, nothing standing on it, flat magenta above the steps, the shade deep teal and not black, no ladders, no flags, no signs, no symbols, no people, no text, no fog, no mist, no rain, no glow, no pink, no purple, no black areas, clear readable details, dark outlines"
+  },
+  {
+    "name": "bk-tile-terrace-ledges",
+    "ratio": "16:9 (Widescreen)",
+    "seed": 2846,
+    "magenta": true,
+    "text": "pixel art tileset sheet for a side-scrolling platform game, straight side view at eye level, flat with no perspective, only the front faces are visible and the top surfaces are not visible, 3 separate floating platform pieces standing apart with wide gaps of flat magenta, not touching: one block wide, two blocks wide and three blocks wide, each a broken hotel balcony floating free in the air: a thick floor slab of plastered brick on two rusted iron brackets, with a low wrought iron railing of thick plain upright bars along its back edge only, with a straight level walkable top line and on it a terrace floor edge of small square slate-teal and pale grey chequer tiles, a few missing, over a moulded pale stone cornice lip that hangs a few pixels over the front, with shallow puddles, wet leaves and small weeds on it, and a ragged broken underside hanging below it: broken plaster and brick teeth of different lengths, two rusted iron beam ends, a bent iron balcony bracket, a trailing creeper and beards of moss, wet with small water drops clinging to the tips, the two ends of each piece broken and rounded, every brick course level and every moulding the same size on one regular pixel grid, lit by cool blue-grey rain-washed daylight from the upper left with deep teal shadows on the right sides and undersides, flat magenta all around each piece, deep teal-green, grey-green and olive leaves and no bright emerald green, the shade deep teal and not black, no ladders, no flags, no signs, no symbols, no people, no text, no fog, no mist, no rain, no glow, no pink, no purple, no black areas, clear readable details, dark outlines"
+  },
+  {
+    "name": "bk-tile-terrace-face",
+    "ratio": "16:9 (Widescreen)",
+    "seed": 2847,
+    "magenta": true,
+    "text": "pixel art tileset sheet for a side-scrolling platform game, straight side view at eye level, flat with no perspective, only the front faces are visible and the top surfaces are not visible, 3 separate tall narrow vertical strips side by side with wide gaps of flat magenta between them, all the same height and each as tall as the picture allows without touching its edges: a hotel wall corner that looks left, its left side the outer face lit pale blue-grey with a flat plaster pilaster and its right side cut straight; a hotel wall corner that looks right, its right side the outer face in deep teal shade with a flat plaster pilaster and a rusty drain pipe, and its left side cut straight; a free-standing square arcade pier two blocks wide with both sides as outer faces; each made of weathered pale grey-green plaster over small red-brown bricks of an old grand hotel, the plaster fallen away in patches to show level brick courses, with dark rain streaks, rust-orange lichen blooms and dark teal moss, every brick course level and every moulding the same size on one regular pixel grid, each strip the same from top to bottom so it tiles up and down with a seamless edge and is cut off flat at its top and at its bottom, lit by cool blue-grey rain-washed daylight from the upper left with deep teal shadows on the right sides and undersides, the shade deep teal and not black, no ladders, no flags, no signs, no symbols, no people, no text, no fog, no mist, no rain, no glow, no pink, no purple, no black areas, clear readable details, dark outlines"
+  },
+  {
+    "name": "bk-tile-terrace-dress",
+    "ratio": "16:9 (Widescreen)",
+    "seed": 2848,
+    "magenta": true,
+    "text": "pixel art sheet of separate small set dressing sprites that sit on the terrain tiles of the rain-wet terrace of an abandoned grand hotel, straight side view, two rows, each on its own flat foot line, each small and whole: a fallen louvred shutter, a small heap of fallen plaster and bricks, a cracked stone urn with a dead palm, a small stack of roof slates, a toppled iron cafe chair, a small round iron cafe table, three empty dark green wine bottles, an old leather suitcase lying open and empty, a candle stub on a saucer, a fallen iron wall lamp, a clump of weeds growing from a crack, a flat dark teal puddle with two wet leaves; lit by cool blue-grey rain-washed daylight from the upper left with deep teal shadows on the right sides and undersides, no labels and no letters on anything, deep teal-green, grey-green and olive leaves and no bright emerald green, the shade deep teal and not black, no ladders, no flags, no signs, no symbols, no people, no text, no fog, no mist, no rain, no glow, no pink, no purple, no black areas, clear readable details, dark outlines"
+  },
+  {
+    "name": "bk-floor-break",
+    "ratio": "16:9 (Widescreen)",
+    "seed": 2849,
+    "magenta": true,
+    "text": "pixel art sheet of separate game sprites, straight side view, the same section of an old hotel ballroom floor seen edge-on in three states from left to right: whole, a level floor of dark wooden parquet blocks on four thick timber joists with a moulded plaster ceiling edge under them; cracked, the same floor sagging in the middle with two joists split and plaster falling; broken, a ragged hole with snapped joist ends at both sides and a few boards hanging down; the same width and the same level top line in all three, wet dark wood and pale grey-green plaster lit by cool blue-grey rain-washed daylight from the upper left with deep teal shadows on the right sides and undersides, the shade deep teal and not black, no ladders, no flags, no signs, no symbols, no people, no text, no fog, no mist, no rain, no glow, no pink, no purple, no black areas, clear readable details, dark outlines"
+  },
+  {
+    "name": "bk-gate-break",
+    "ratio": "16:9 (Widescreen)",
+    "seed": 2850,
+    "magenta": true,
+    "text": "pixel art sheet of separate game sprites, straight side view at eye level, the same old hotel gate in two states from left to right: closed, two square stone gate pillars with moulded caps and a stone ball on each, and between them a tall double gate of thick plain upright iron bars with spear tips and one thick cross bar, chained shut with a raider chain and padlock, an unlit iron lantern on one pillar; broken, the same two pillars with both gate leaves smashed off and lying bent on the ground and the opening clear; wet grey stone with rust-orange lichen and rusted dark teal iron lit by pale grey-silver daylight from the upper left through thin cloud with cool teal-grey shadows on the right sides and undersides, thick bars with wide gaps of flat magenta between them, no fine scrollwork, no crest, no monogram, no name, the same width and the same flat foot line in both, the shade deep teal and not black, no ladders, no flags, no signs, no symbols, no people, no text, no fog, no mist, no rain, no glow, no pink, no purple, no black areas, clear readable details, dark outlines"
+  },
+  {
+    "name": "bk-chandelier",
+    "ratio": "16:9 (Widescreen)",
+    "seed": 2851,
+    "magenta": true,
+    "text": "pixel art sheet of separate game sprites, straight side view, the same old brass hotel chandelier in three states from left to right: hanging, a wide ring of eight curved brass arms with candle cups and rows of amber and bottle-green glass drops on a short thick chain; fallen, the same chandelier lying tilted on the floor with two arms bent and drops scattered; smashed, a low heap of bent brass arms, chain and broken glass drops; tarnished brass with dull green stains lit by cool blue-grey rain-washed daylight from the upper left with deep teal shadows on the right sides and undersides, unlit with no flames, solid shapes, the same width in all three, the shade deep teal and not black, no ladders, no flags, no signs, no symbols, no people, no text, no fog, no mist, no rain, no glow, no pink, no purple, no black areas, clear readable details, dark outlines"
+  },
+  {
+    "name": "bk-cellar-back",
+    "ratio": "21:9 (Ultrawide)",
+    "seed": 2852,
+    "text": "pixel art side-scrolling game background wall, straight front view, flat with no perspective, the back wall of a long vaulted cellar under an old grand hotel, the wall fills the whole picture from edge to edge: a row of five wide low brick arches on short thick stone piers, and in the arch bays from left to right a wall of round wine-rack niches with a few dusty bottles, three big barrels on a cradle, an old iron boiler door with rivets and a gauge, shelves of clay jars and copper pots, a bricked-up archway, old red-brown and grey brick with pale mortar, damp stains, thin dark teal moss in the joints and rusty pipes running level along the top, three small wall candles in iron brackets, each lighting a little of the brick beside it warm amber, cool pale blue-green daylight falling from the upper left with slate-teal shadows on the right sides and undersides, mid-bright all over with no dark areas, the lowest fifth of the image is a plain pale band of worn grey flagstone floor with little detail, the left edge matches the right edge so it tiles sideways, no windows, no doors to the outside, no sky, no cobwebs, no skulls, no bones, no fog, no mist, no light rays, no rain, no characters, no birds, no flags, no signs, no pink, no purple, no black areas, no text"
+  },
+  {
+    "name": "bk-cellar-near",
+    "ratio": "21:9 (Ultrawide)",
+    "seed": 2853,
+    "magenta": true,
+    "text": "pixel art side-scrolling game near background layer, straight side view, six separate pieces of an old hotel cellar standing apart on one ground line with clear gaps of flat magenta between them: a tall wooden wine rack full of dusty dark green bottles; an old cast-iron boiler on brick feet with a round riveted door, a brass gauge and two pipes rising from its top and cut off flat; a long dark iron kitchen range with three copper pots hanging on a rail above it; a round brick cistern head with an iron hand pump; a pyramid of three big oak barrels on a timber cradle; a tall open linen shelf stacked with folded grey-white sheets, old brick, dark iron, copper and oak lit by cool pale blue-green daylight falling from the upper left with slate-teal shadows on the right sides and undersides, rich colours, no pink, no purple, no black areas, no people, no animals, no flags, no signs, no labels, no fog, no mist, no glow, no text, flat solid magenta background, the feet cut off flat on one line at the bottom"
+  },
+  {
+    "name": "bk-cellar-front",
+    "ratio": "21:9 (Ultrawide)",
+    "seed": 2854,
+    "magenta": true,
+    "text": "pixel art side-scrolling game foreground layer, straight side view from ground level, big shapes very close to the camera with very wide gaps of flat magenta between them: from the top edge two thick iron pipes running level with one valve wheel and a hanging chain, and rising from the bottom edge a brick pier at the left end, the top of a big barrel, and a stack of two crates, dark slate-teal shapes with a thin pale blue-green rim of light on their left edges, cool pale blue-green daylight from the upper left, simple inner detail, solid shapes with no holes, no pink, no purple, no text, no fog, no mist, nothing in the middle third of the image"
+  },
+  {
+    "name": "bk-tile-cellar-top",
+    "ratio": "21:9 (Ultrawide)",
+    "seed": 2855,
+    "magenta": true,
+    "text": "pixel art tileset sheet for a side-scrolling platform game, straight side view at eye level, flat with no perspective, only the front faces are visible and the top surfaces are not visible, one long top-edge terrain strip that runs perfectly level across the full width from the left edge to the right edge of the picture, as a band across the middle of the picture with flat magenta above it and below it: the walkable top line is one straight level line, on it a floor edge of big worn grey flagstones with a rounded front lip that hangs a few pixels over the front, with shallow puddles, a thin trickle of water and crumbs of fallen plaster on it, and under the lip two courses of old red-brown and grey cellar brick in level courses with pale grey mortar, damp stains and dark teal moss in the joints, every brick the same size in level courses on one regular pixel grid, the band is cut off straight and flat along its bottom so more tiles can go under it, the same all along so its left end matches its right end and it tiles sideways with a seamless edge, lit by cool pale blue-green daylight falling from the upper left with slate-teal shadows on the right sides and undersides, nothing standing on it, no plants taller than the grass, deep teal-green, grey-green and olive leaves and no bright emerald green, the shade deep teal and not black, no ladders, no flags, no signs, no symbols, no people, no text, no fog, no mist, no rain, no glow, no pink, no purple, no black areas, clear readable details, dark outlines"
+  },
+  {
+    "name": "bk-tile-cellar-caps",
+    "ratio": "16:9 (Widescreen)",
+    "seed": 2856,
+    "magenta": true,
+    "text": "pixel art tileset sheet for a side-scrolling platform game, straight side view at eye level, flat with no perspective, only the front faces are visible and the top surfaces are not visible, 2 separate end cap pieces of a raised terrain mass standing apart with a wide gap of flat magenta between them: on the left a left end cap whose outer side is its left side, on the right a right end cap whose outer side is its right side, each three blocks wide and four blocks tall with a straight level walkable top line and on it a floor edge of big worn grey flagstones with a rounded front lip that hangs a few pixels over the front, with shallow puddles, a thin trickle of water and crumbs of fallen plaster on it, each made of old red-brown and grey cellar brick in level courses with pale grey mortar, damp stains and dark teal moss in the joints, every brick the same size in level courses on one regular pixel grid, the outer side of each is a stepped brick edge: courses stepping back like a low stair, one flagstone hanging over at the top, a rusty pipe end and a thin trickle stain down it, the inner side and the bottom of each are cut off perfectly straight and flat so it joins the next tile, the left cap's outer face is bright and the right cap's outer face is in deep teal shade, lit by cool pale blue-green daylight falling from the upper left with slate-teal shadows on the right sides and undersides, flat magenta open air beyond each outer side, deep teal-green, grey-green and olive leaves and no bright emerald green, the shade deep teal and not black, no ladders, no flags, no signs, no symbols, no people, no text, no fog, no mist, no rain, no glow, no pink, no purple, no black areas, clear readable details, dark outlines"
+  },
+  {
+    "name": "bk-tile-cellar-fill",
+    "ratio": "1:1 (Square)",
+    "seed": 2857,
+    "text": "pixel art seamless tileset texture for a side-scrolling platform game, an old cellar wall seen straight on, close-up: red-brown and grey bricks in level courses with pale grey mortar, every brick the same size, sixteen bricks across, each row shifted by half a brick, a few bricks darker or chipped, damp stains spreading from the top, thin lines of dark teal moss in some joints, soft cool blue-green light from the upper left on the top left edge of every brick and slate-teal on the lower right edges, mid-bright all over with no dark areas, flat and even all over so it tiles up and down and sideways with seamless edges, no arches, no doors, no windows, no pipes, no carvings, no figures, no letters, no sky, no characters, no fog, no pink, no purple, no black, no text"
+  },
+  {
+    "name": "bk-tile-cellar-ceiling",
+    "ratio": "21:9 (Ultrawide)",
+    "seed": 2858,
+    "magenta": true,
+    "text": "pixel art tileset sheet for a side-scrolling platform game, straight side view at eye level, flat with no perspective, only the front faces are visible and the top surfaces are not visible, one long underside strip of an overhanging terrain mass that runs level across the full width from the left edge to the right edge of the picture, as a band across the upper half of the picture with flat magenta below it: its top is cut off perfectly straight and flat so it joins the next tile because it hangs under other tiles, one course of old red-brown and grey cellar brick in level courses with pale grey mortar, damp stains and dark teal moss in the joints, every brick the same size in level courses on one regular pixel grid, and below that a ragged broken underside hanging down: broken brick teeth of different lengths, two rusty pipe ends, thin pale roots, a strand of old cable and beards of moss, wet with small water drops clinging to the tips, two thick rusty iron pipes running level along it on brackets, the same all along so its left end matches its right end and it tiles sideways with a seamless edge, lit by cool pale blue-green daylight falling from the upper left with slate-teal shadows on the right sides and undersides, the pale light catching the left side of every hanging tooth, the underside itself in deep teal shade, no falling water, no streams, deep teal-green, grey-green and olive leaves and no bright emerald green, the shade deep teal and not black, no ladders, no flags, no signs, no symbols, no people, no text, no fog, no mist, no rain, no glow, no pink, no purple, no black areas, clear readable details, dark outlines"
+  },
+  {
+    "name": "bk-tile-cellar-steps",
+    "ratio": "16:9 (Widescreen)",
+    "seed": 2859,
+    "magenta": true,
+    "text": "pixel art tileset sheet for a side-scrolling platform game, straight side view at eye level, flat with no perspective, only the front faces are visible and the top surfaces are not visible, 3 separate step pieces standing apart on one foot line with gaps of flat magenta, each rising from left to right: a single block step up, a terrace of two block steps, a terrace of three block steps, each step one block tall and two blocks deep with a straight level walkable top and on it a floor edge of big worn grey flagstones with a rounded front lip that hangs a few pixels over the front, with shallow puddles, a thin trickle of water and crumbs of fallen plaster on it, made of old red-brown and grey cellar brick in level courses with pale grey mortar, damp stains and dark teal moss in the joints, every brick the same size in level courses on one regular pixel grid, solid brick underneath down to one flat foot line, the two sides and the bottom of each piece cut off perfectly straight and flat so it joins the next tile, lit by cool pale blue-green daylight falling from the upper left with slate-teal shadows on the right sides and undersides, the risers look left and are bright, the shade deep teal and not black, no ladders, no flags, no signs, no symbols, no people, no text, no fog, no mist, no rain, no glow, no pink, no purple, no black areas, clear readable details, dark outlines"
+  },
+  {
+    "name": "bk-tile-cellar-ledges",
+    "ratio": "16:9 (Widescreen)",
+    "seed": 2860,
+    "magenta": true,
+    "text": "pixel art tileset sheet for a side-scrolling platform game, straight side view at eye level, flat with no perspective, only the front faces are visible and the top surfaces are not visible, 3 separate hanging platform pieces standing apart with wide gaps of flat magenta, not touching: one block wide, two blocks wide and three blocks wide, each a flat level iron catwalk seen edge-on, a deck of riveted iron plates on two iron beams, hung from two heavy iron chains that go straight up from its ends and each end in an iron ring at the top of the piece, the widest one with an unlit brass lantern hanging under it and the middle one with a rusty valve wheel on a pipe stub, thick single chains with wide links, solid shapes with no mesh and no grating, rusted dark teal iron with rust-orange stains lit by cool pale blue-green daylight falling from the upper left with slate-teal shadows on the right sides and undersides, the shade deep teal and not black, no ladders, no flags, no signs, no symbols, no people, no text, no fog, no mist, no rain, no glow, no pink, no purple, no black areas, clear readable details, dark outlines"
+  },
+  {
+    "name": "bk-tile-cellar-face",
+    "ratio": "16:9 (Widescreen)",
+    "seed": 2861,
+    "magenta": true,
+    "text": "pixel art tileset sheet for a side-scrolling platform game, straight side view at eye level, flat with no perspective, only the front faces are visible and the top surfaces are not visible, 3 separate tall narrow vertical strips side by side with wide gaps of flat magenta between them, all the same height and each as tall as the picture allows without touching its edges: a brick wall end that looks left, its left side the outer face lit pale blue-green with one stone quoin block every third course and its right side cut straight; a brick wall end that looks right, its right side the outer face in slate-teal shade with a rusty pipe running up it and its left side cut straight; a free-standing square brick vault pier two blocks wide with both sides as outer faces and a stone base; each made of old red-brown and grey cellar brick in level courses with pale grey mortar, damp stains and dark teal moss in the joints, every brick the same size in level courses on one regular pixel grid, each strip the same from top to bottom so it tiles up and down with a seamless edge and is cut off flat at its top and at its bottom, lit by cool pale blue-green daylight falling from the upper left with slate-teal shadows on the right sides and undersides, the shade deep teal and not black, no ladders, no flags, no signs, no symbols, no people, no text, no fog, no mist, no rain, no glow, no pink, no purple, no black areas, clear readable details, dark outlines"
+  },
+  {
+    "name": "bk-tile-cellar-dress",
+    "ratio": "16:9 (Widescreen)",
+    "seed": 2862,
+    "magenta": true,
+    "text": "pixel art sheet of separate small set dressing sprites that sit on the terrain tiles of the damp cellar floor of an abandoned grand hotel, straight side view, two rows, each on its own flat foot line, each small and whole: three dusty dark green wine bottles, a small oak keg on its side, a heap of fallen bricks, a tin bucket catching a drip, a candle stuck in a bottle and lit, a wooden crate of clay jars, a heap of coal with a shovel, a dented copper pot, a mop in a pail, a flat dark teal puddle with one pale glint, a rusty valve wheel, a cluster of small pale tan mushrooms on a damp brick; lit by cool pale blue-green daylight falling from the upper left with slate-teal shadows on the right sides and undersides, no labels and no letters on anything, deep teal-green, grey-green and olive leaves and no bright emerald green, the shade deep teal and not black, no ladders, no flags, no signs, no symbols, no people, no text, no fog, no mist, no rain, no glow, no pink, no purple, no black areas, clear readable details, dark outlines"
+  },
+  {
+    "name": "bk-cellar-water",
+    "ratio": "16:9 (Widescreen)",
+    "seed": 2863,
+    "text": "pixel art seamless game tile texture, a close-up cross-section through still flood water in an old brick cistern, straight side view: the flat water surface is one straight level line across the top edge of the picture with a pale blue-green highlight band and a few small ripple marks, below the surface the water is clear teal-green going to deeper blue-teal toward the bottom, with the faint soft shapes of a brick wall, a sunken barrel and a few bubbles seen through it, cool pale blue-green daylight falling from the upper left with slate-teal shadows on the right sides and undersides, mid-bright with no dark areas, the left edge matches the right edge so it tiles sideways, no shore, no plants, no fish, no sky, no reflections of buildings, no characters, no fog, no pink, no purple, no black, no text"
+  },
+  {
+    "name": "bk-roof-skyline",
+    "ratio": "21:9 (Ultrawide)",
+    "seed": 2864,
+    "magenta": true,
+    "text": "pixel art side-scrolling game near background layer, straight side view, the things that stand on the flat roof of an old grand hotel, in a row standing apart with gaps of flat magenta between them, behind one long level stone roof balustrade of turned balusters that runs across the full width with three sections broken away: a group of three tall brick chimney stacks with clay pots; a big rusted riveted iron water tank on a brick base with one pipe; the steep dark slate roof of an end pavilion with a round attic window and a plain iron lightning rod; an iron skylight frame of thick glazing bars with the glass gone and the gaps flat magenta; a small brick lift head-house with a big spoked iron wheel showing in its open side, wet brick, slate and rust-orange iron with moss, lit by clear cold moonlit blue-grey light from the upper left with a pale silver rim on the left edges and blue-teal shadows on the right sides and undersides, mid-bright and not dark, the foot cut off flat on one line at the bottom, nothing touching the top or the sides of the picture, no people, no animals, deep teal-green, grey-green and olive leaves and no bright emerald green, the shade deep teal and not black, no ladders, no flags, no signs, no symbols, no people, no text, no fog, no mist, no rain, no glow, no pink, no purple, no black areas, clear readable details, dark outlines"
+  },
+  {
+    "name": "bk-roof-props",
+    "ratio": "16:9 (Widescreen)",
+    "seed": 2865,
+    "magenta": true,
+    "text": "pixel art sheet of 8 separate game prop sprites on the roof terrace of an old hotel held by raiders, straight side view, two rows, each on its own flat foot line: a squat square brick chimney stack with two clay pots, as tall as a man's chest; a short rusted iron water tank on a low brick base, as tall as a man's chest; an iron lamp post with a square glass lantern, unlit; the same lamp post with the lantern lit warm amber; a timber rack with six small brass lanterns hanging from it, unlit; a raider lean-to of grey tarp on two poles with a bedroll; a stack of plain oil tins with a funnel; a bronze bell hanging in a small timber frame; wet brick, rusted iron and brass lit by clear cold moonlit blue-grey light from the upper left with a pale silver rim on the left edges and blue-teal shadows on the right sides and undersides, mid-bright and not dark, no labels and no letters on the tins, plain tarp, the shade deep teal and not black, no ladders, no flags, no signs, no symbols, no people, no text, no fog, no mist, no rain, no glow, no pink, no purple, no black areas, clear readable details, dark outlines"
+  },
+  {
+    "name": "bk-roof-front",
+    "ratio": "21:9 (Ultrawide)",
+    "seed": 2866,
+    "magenta": true,
+    "text": "pixel art side-scrolling game foreground layer, straight side view from ground level, a low broken line of things along the very bottom edge of the picture only: three fallen stone balusters, a small stack of roof slates, a fallen clay chimney pot, two tufts of fern, and at the far left end one tall dark brick chimney stack rising from the bottom edge, dark slate-teal shapes with a thin pale silver rim of moonlight on their left edges, clear cold moonlit blue-grey light from the upper left, simple inner detail, solid shapes with no holes, the whole middle and right of the picture above the low line is empty flat magenta, no pink, no purple, no text, no fog, no mist"
+  },
+  {
+    "name": "bk-tile-roof-top",
+    "ratio": "21:9 (Ultrawide)",
+    "seed": 2867,
+    "magenta": true,
+    "text": "pixel art tileset sheet for a side-scrolling platform game, straight side view at eye level, flat with no perspective, only the front faces are visible and the top surfaces are not visible, one long top-edge terrain strip that runs perfectly level across the full width from the left edge to the right edge of the picture, as a band across the middle of the picture with flat magenta above it and below it: the walkable top line is one straight level line, on it a roof terrace floor edge of square red-brown and slate-grey roof tiles, a few cracked, over a deep moulded pale stone cornice that hangs a few pixels over the front, with shallow puddles, moss cushions and a few fallen slates on it, and under the lip two courses of weathered pale grey-green plaster over small red-brown bricks of an old grand hotel, the plaster fallen away in patches to show level brick courses, with dark rain streaks, rust-orange lichen blooms and dark teal moss, every brick course level and every moulding the same size on one regular pixel grid, the band is cut off straight and flat along its bottom so more tiles can go under it, the same all along so its left end matches its right end and it tiles sideways with a seamless edge, lit by clear cold moonlit blue-grey light from the upper left with a pale silver rim on the left edges and blue-teal shadows on the right sides and undersides, mid-bright and not dark, nothing standing on it, no plants taller than the grass, deep teal-green, grey-green and olive leaves and no bright emerald green, the shade deep teal and not black, no ladders, no flags, no signs, no symbols, no people, no text, no fog, no mist, no rain, no glow, no pink, no purple, no black areas, clear readable details, dark outlines"
+  },
+  {
+    "name": "bk-tile-roof-caps",
+    "ratio": "16:9 (Widescreen)",
+    "seed": 2868,
+    "magenta": true,
+    "text": "pixel art tileset sheet for a side-scrolling platform game, straight side view at eye level, flat with no perspective, only the front faces are visible and the top surfaces are not visible, 2 separate end cap pieces of a raised terrain mass standing apart with a wide gap of flat magenta between them: on the left a left end cap whose outer side is its left side, on the right a right end cap whose outer side is its right side, each three blocks wide and four blocks tall with a straight level walkable top line and on it a roof terrace floor edge of square red-brown and slate-grey roof tiles, a few cracked, over a deep moulded pale stone cornice that hangs a few pixels over the front, with shallow puddles, moss cushions and a few fallen slates on it, each made of weathered pale grey-green plaster over small red-brown bricks of an old grand hotel, the plaster fallen away in patches to show level brick courses, with dark rain streaks, rust-orange lichen blooms and dark teal moss, every brick course level and every moulding the same size on one regular pixel grid, the outer side of each is the corner of the roof over open air: the deep cornice wrapping round the corner, a length of broken stone balustrade standing on top of it, a rusted gutter end and a creeper hanging down, the inner side and the bottom of each are cut off perfectly straight and flat so it joins the next tile, the left cap's outer face is bright and the right cap's outer face is in deep teal shade, lit by clear cold moonlit blue-grey light from the upper left with a pale silver rim on the left edges and blue-teal shadows on the right sides and undersides, mid-bright and not dark, flat magenta open air beyond each outer side, deep teal-green, grey-green and olive leaves and no bright emerald green, the shade deep teal and not black, no ladders, no flags, no signs, no symbols, no people, no text, no fog, no mist, no rain, no glow, no pink, no purple, no black areas, clear readable details, dark outlines"
+  },
+  {
+    "name": "bk-tile-roof-dress",
+    "ratio": "16:9 (Widescreen)",
+    "seed": 2869,
+    "magenta": true,
+    "text": "pixel art sheet of separate small set dressing sprites that sit on the terrain tiles of the wet flat roof of an abandoned grand hotel under the moon, straight side view, two rows, each on its own flat foot line, each small and whole: a small stack of roof slates, a fallen clay chimney pot, two moss cushions, a flat dark teal puddle with one pale silver glint, a tin bucket, a coil of rope, a brass storm lantern standing unlit, the same lantern lit warm amber, three weed tufts, a broken stone baluster, a fallen iron weather vane with a plain arrow and no letters, an empty bird nest of twigs; lit by clear cold moonlit blue-grey light from the upper left with a pale silver rim on the left edges and blue-teal shadows on the right sides and undersides, mid-bright and not dark, deep teal-green, grey-green and olive leaves and no bright emerald green, the shade deep teal and not black, no ladders, no flags, no signs, no symbols, no people, no text, no fog, no mist, no rain, no glow, no pink, no purple, no black areas, clear readable details, dark outlines"
+  },
+  {
+    "name": "bk-platforms",
+    "ratio": "16:9 (Widescreen)",
+    "seed": 2870,
+    "magenta": true,
+    "text": "pixel art sheet of 4 separate platform sprites for a side-scrolling game, straight side view at eye level, each one a flat level deck seen edge-on standing on two straight legs with empty space between the legs: a deck of dark wet timber planks on two stout round wooden posts with carved caps; a slab of grey stone on two square stone plinths with lichen; a raider deck of thick planks on two timber trestles lashed with rope; a deck of planks on two stacks of brass-bound travel trunks; every deck the same width with a straight level top line, lit by soft cool silver daylight from the upper left with blue-green shadows on the right sides and undersides, no labels and no letters on the trunks, the shade deep teal and not black, no ladders, no flags, no signs, no symbols, no people, no text, no fog, no mist, no rain, no glow, no pink, no purple, no black areas, clear readable details, dark outlines"
+  },
+  {
+    "name": "bk-bridge-stone",
+    "ratio": "16:9 (Widescreen)",
+    "seed": 2871,
+    "magenta": true,
+    "text": "pixel art tileset sheet for a side-scrolling platform game, straight side view at eye level, flat with no perspective, only the front faces are visible and the top surfaces are not visible, 2 separate old stone footbridge pieces standing apart with a wide gap of flat magenta between them: on the left one whole small stone footbridge of a single round arch, five blocks long, with a straight level walkable top line and a low mossy kerb along it, the opening under the arch flat magenta, both ends cut off perfectly straight so they join the terrain; on the right the same bridge broken in the middle, only its left half standing, ending in a ragged edge of loose stones with one fern, its left end cut off straight; mortared grey stone blocks with rust-orange lichen, moss and small ferns in the joints, every stone block the same size on one regular pixel grid, lit by soft cool silver daylight from the upper left with blue-green shadows on the right sides and undersides, flat magenta under and beside each piece, no handrail, no posts, deep teal-green, grey-green and olive leaves and no bright emerald green, the shade deep teal and not black, no ladders, no flags, no signs, no symbols, no people, no text, no fog, no mist, no rain, no glow, no pink, no purple, no black areas, clear readable details, dark outlines"
+  },
+  {
+    "name": "bk-lamps",
+    "ratio": "16:9 (Widescreen)",
+    "seed": 2872,
+    "magenta": true,
+    "text": "pixel art sheet of separate game sprites of old lamps, straight side view, two rows: top row from left to right an iron wall-bracket lamp with a square glass lantern, unlit, then the same lamp lit warm amber; a brass hurricane lantern standing on the ground, unlit, then the same lantern lit warm amber; a cluster of five candles of different heights on a stone, unlit, then the same cluster with five small flames; bottom row from left to right the same brass storm lantern hanging from an iron hook in three positions, hanging straight, swung to the left and swung to the right; and a brass station bell on an iron bracket in two positions, hanging at rest and swung to one side; rusted iron and brass lit by soft cool silver daylight from the upper left with blue-green shadows on the right sides and undersides, the lit ones show a bright amber glass and no halo painted round them, the shade deep teal and not black, no ladders, no flags, no signs, no symbols, no people, no text, no fog, no mist, no rain, no glow, no pink, no purple, no black areas, clear readable details, dark outlines"
+  },
+  {
+    "name": "bk-dress-raiders",
+    "ratio": "16:9 (Widescreen)",
+    "seed": 2873,
+    "magenta": true,
+    "text": "pixel art sheet of separate small game set dressing sprites of raiders camped in an abandoned hill station, straight side view, two rows, each on its own flat foot line: a supply cache under a patched grey tarp lashed with rope; a cold campfire ring of stones with a dark iron pot and a dropped bowl; a timber rack of four sickles and two spears; a wooden crate of small brass lanterns packed in straw with a stack of plain oil tins; a lookout stool on two crates with an ox horn hanging on a cord; a heap of rope coils and iron grappling hooks; three rolled bedrolls and a rice sack; two grey oilskin rain capes and a straw hat hanging on a pole frame; weathered wood, canvas, brass and rusty iron lit by soft cool silver daylight from the upper left with blue-green shadows on the right sides and undersides, plain cloth, no labels and no letters on anything, the shade deep teal and not black, no ladders, no flags, no signs, no symbols, no people, no text, no fog, no mist, no rain, no glow, no pink, no purple, no black areas, clear readable details, dark outlines"
+  },
+  {
+    "name": "bk-dress-offerings",
+    "ratio": "16:9 (Widescreen)",
+    "seed": 2874,
+    "magenta": true,
+    "text": "pixel art sheet of separate small game set dressing sprites of offerings left at an old hill shrine, straight side view, two rows, each on its own flat foot line: a small wooden Khmer spirit house on a post with incense sticks and an orange marigold garland; a cluster of seven lit candles on a rock ledge with pooled wax; an offering tray with a hand of yellow bananas, a green coconut and three incense sticks; a row of four small clay oil lamps, lit; a tin of sand full of burnt incense sticks; a bowl of water with one cream-white lotus bud; a small cairn of flat stones with a red checkered krama tied round it; a clay pot of orange marigolds; warm wood, clay and wax lit by soft cool silver daylight from the upper left with blue-green shadows on the right sides and undersides, the flames small and bright with no halo painted round them, cream-white and orange flowers only, the shade deep teal and not black, no ladders, no flags, no signs, no symbols, no people, no text, no fog, no mist, no rain, no glow, no pink, no purple, no black areas, clear readable details, dark outlines"
+  },
+  {
+    "name": "bk-breakables-crates",
+    "ratio": "16:9 (Widescreen)",
+    "seed": 2875,
+    "magenta": true,
+    "text": "pixel art sheet of separate game sprites, straight side view, two rows: top row a wooden raider supply crate bound with rope and an old brass-bound leather travel trunk with two straps, bottom row the same crate smashed into broken planks with tins rolling out and the same trunk burst open with folded clothes, a hat and a brass candlestick spilled; warm brown wood, dark leather and brass lit by soft cool silver daylight from the upper left with blue-green shadows on the right sides and undersides, no labels, no stickers and no letters on the trunk, the shade deep teal and not black, no ladders, no flags, no signs, no symbols, no people, no text, no fog, no mist, no rain, no glow, no pink, no purple, no black areas, clear readable details, dark outlines"
+  },
+  {
+    "name": "bk-breakables-urns",
+    "ratio": "16:9 (Widescreen)",
+    "seed": 2876,
+    "magenta": true,
+    "text": "pixel art sheet of separate game sprites, straight side view, two rows: top row a tall clay water jar with a wooden lid and a stone garden urn on a short pedestal holding a dead palm, bottom row the same jar smashed into curved shards with a puddle of water and the same urn broken in two with earth and the palm spilled; warm clay and wet grey stone with rust-orange lichen lit by soft cool silver daylight from the upper left with blue-green shadows on the right sides and undersides, the shade deep teal and not black, no ladders, no flags, no signs, no symbols, no people, no text, no fog, no mist, no rain, no glow, no pink, no purple, no black areas, clear readable details, dark outlines"
+  },
+  {
+    "name": "bk-breakables-furniture",
+    "ratio": "16:9 (Widescreen)",
+    "seed": 2877,
+    "magenta": true,
+    "text": "pixel art sheet of separate game sprites, straight side view, two rows: top row an old carved wooden hotel armchair with a torn grey-green seat and a small wooden side cabinet with one drawer and a brass candlestick on top, bottom row the same armchair smashed into legs, arms and stuffing and the same cabinet smashed open with the drawer out and the candlestick fallen; dark polished wood gone dull, faded grey-green cloth and brass lit by cool blue-grey rain-washed daylight from the upper left with deep teal shadows on the right sides and undersides, the shade deep teal and not black, no ladders, no flags, no signs, no symbols, no people, no text, no fog, no mist, no rain, no glow, no pink, no purple, no black areas, clear readable details, dark outlines"
+  },
+  {
+    "name": "bk-barricade-break",
+    "ratio": "16:9 (Widescreen)",
+    "seed": 2878,
+    "magenta": true,
+    "text": "pixel art sheet of separate game sprites, straight side view, the same raider barricade of hotel furniture in three states from left to right: whole, a long dining table on its side with two chairs, a door and a striped grey mattress stacked against it and three sandbags at its foot, lashed with rope; damaged, the same barricade leaning with the table split, a chair broken and a sandbag burst; broken, a low heap of planks, chair legs, torn mattress and spilled sand; dark wood and faded grey-green cloth lit by cool blue-grey rain-washed daylight from the upper left with deep teal shadows on the right sides and undersides, the same width and the same flat foot line in all three, the shade deep teal and not black, no ladders, no flags, no signs, no symbols, no people, no text, no fog, no mist, no rain, no glow, no pink, no purple, no black areas, clear readable details, dark outlines"
+  },
+  {
+    "name": "bk-hide-car",
+    "ratio": "16:9 (Widescreen)",
+    "seed": 2879,
+    "magenta": true,
+    "text": "pixel art game obstacle sprite, straight side view, one abandoned old motor car of the 1930s standing on a flat foot line, facing right, whole and complete inside the picture: a tall rounded saloon body with a long bonnet, an upright radiator grille of plain bars, two big round headlamps with no glass, separate curved mudguards over spoked wheels, a running board, a spare wheel on the back, the roof dented, all four tyres flat and sunk, one door hanging open, the window openings filled with deep teal shadow and not see-through, flaking faded blue-grey paint over rust-orange metal, moss on the roof, ferns growing from the bonnet and a small sapling growing up through the rear window, the car is as tall as a standing man's chest and three times as long as it is tall, lit by soft silver-white overcast daylight from the upper left with cool blue-green shadows on the right sides and undersides, an invented car of no real make, no badge, no emblem, no number plate, no letters, no numbers, nothing touching the edges of the picture, no driver, deep teal-green, grey-green and olive leaves and no bright emerald green, the shade deep teal and not black, no ladders, no flags, no signs, no symbols, no people, no text, no fog, no mist, no rain, no glow, no pink, no purple, no black areas, clear readable details, dark outlines"
+  },
+  {
+    "name": "bk-hide-car-b",
+    "ratio": "16:9 (Widescreen)",
+    "seed": 2880,
+    "magenta": true,
+    "text": "pixel art game obstacle sprite, straight side view, one abandoned old motor car of the 1930s standing on a flat foot line, facing right, whole and complete inside the picture: a tall rounded saloon body with a long bonnet, an upright radiator grille of plain bars, two big round headlamps with no glass, separate curved mudguards over spoked wheels, a running board, a spare wheel on the back, the roof dented, all four tyres flat and sunk, one door hanging open, the window openings filled with deep teal shadow and not see-through, flaking faded blue-grey paint over rust-orange metal, moss on the roof, ferns growing from the bonnet and a small sapling growing up through the rear window, the car is as tall as a standing man's chest and three times as long as it is tall, lit by soft silver-white overcast daylight from the upper left with cool blue-green shadows on the right sides and undersides, an invented car of no real make, no badge, no emblem, no number plate, no letters, no numbers, nothing touching the edges of the picture, no driver, deep teal-green, grey-green and olive leaves and no bright emerald green, the shade deep teal and not black, no ladders, no flags, no signs, no symbols, no people, no text, no fog, no mist, no rain, no glow, no pink, no purple, no black areas, clear readable details, dark outlines"
+  },
+  {
+    "name": "bk-hide-road",
+    "ratio": "16:9 (Widescreen)",
+    "seed": 2881,
+    "magenta": true,
+    "text": "pixel art sheet of 3 separate large game obstacle sprites beside an old mountain road, straight side view, in one row standing apart, each on its own flat foot line, each one a big solid obstacle as tall as a standing man's chest and wider than it is tall, a thing a man can crouch behind and not be seen, solid with no holes to see through: a big rusted riveted iron water tank fallen on its side off its broken timber stand, a round cylinder with a dented end and a split seam; a landslide heap of four boulders and earth with a fallen iron lamp post lying across it and a torn-up tree stump; a stack of rusted oil drums three high under a patched grey tarp with two crates in front; rust-orange iron, wet grey rock and weathered wood lit by soft silver-white overcast daylight from the upper left with cool blue-green shadows on the right sides and undersides, no labels and no letters on the drums, deep teal-green, grey-green and olive leaves and no bright emerald green, the shade deep teal and not black, no ladders, no flags, no signs, no symbols, no people, no text, no fog, no mist, no rain, no glow, no pink, no purple, no black areas, clear readable details, dark outlines"
+  },
+  {
+    "name": "bk-hide-heath",
+    "ratio": "16:9 (Widescreen)",
+    "seed": 2882,
+    "magenta": true,
+    "text": "pixel art sheet of 4 separate large game obstacle sprites in the grounds of an abandoned hill station, straight side view, in one row standing apart, each on its own flat foot line, each one a big solid obstacle as tall as a standing man's chest and wider than it is tall, a thing a man can crouch behind and not be seen, solid with no holes to see through: a toppled stone fountain, its wide round upper basin fallen from the pedestal and leaning against the lower basin, cracked and mossy; a weathered stone garden statue of a seated lion on a tall square plinth with its head broken off and lying at the foot of the plinth; a fallen section of a tiled pavilion roof lying on the ground like a tent, clay tiles and bare rafters; an old round stone well head with a timber frame, a rope drum and a bucket; wet grey stone with rust-orange lichen and moss, clay tile and wet wood lit by pale grey-silver daylight from the upper left through thin cloud with cool teal-grey shadows on the right sides and undersides, no faces, no human statues, deep teal-green, grey-green and olive leaves and no bright emerald green, the shade deep teal and not black, no ladders, no flags, no signs, no symbols, no people, no text, no fog, no mist, no rain, no glow, no pink, no purple, no black areas, clear readable details, dark outlines"
+  },
+  {
+    "name": "bk-hide-hotel",
+    "ratio": "16:9 (Widescreen)",
+    "seed": 2883,
+    "magenta": true,
+    "text": "pixel art sheet of 3 separate large game obstacle sprites on the terrace of an abandoned grand hotel, straight side view, in one row standing apart, each on its own flat foot line, each one a big solid obstacle as tall as a standing man's chest and wider than it is tall, a thing a man can crouch behind and not be seen, solid with no holes to see through: a stack of hotel furniture under a grey dust sheet, a wardrobe on its side with two tables and four chairs piled on it legs up, the sheet covering half; a brass luggage trolley on four small wheels piled high with five brass-bound trunks and suitcases and a hat box; a grand piano under a grey dust sheet with one leg broken so it leans, the sheet hanging to the floor; dark wood, brass, dark leather and plain grey cloth lit by cool blue-grey rain-washed daylight from the upper left with deep teal shadows on the right sides and undersides, no labels, no stickers and no letters on the luggage, the shade deep teal and not black, no ladders, no flags, no signs, no symbols, no people, no text, no fog, no mist, no rain, no glow, no pink, no purple, no black areas, clear readable details, dark outlines"
+  },
+  {
+    "name": "bk-hide-cellar",
+    "ratio": "16:9 (Widescreen)",
+    "seed": 2884,
+    "magenta": true,
+    "text": "pixel art sheet of 3 separate large game obstacle sprites in the cellar of an old hotel, straight side view, in one row standing apart, each on its own flat foot line, each one a big solid obstacle as tall as a standing man's chest and wider than it is tall, a thing a man can crouch behind and not be seen, solid with no holes to see through: a pyramid of six big oak wine barrels on a timber cradle with one tap dripping; a big round cast-iron boiler lying on brick feet with a riveted door ajar, a brass gauge and a short pipe stub on top; a wheeled laundry cart of solid wooden panels heaped high with grey-white sheets and one sheet trailing to the floor; oak, dark iron with rust-orange and brass, and plain cloth lit by cool pale blue-green daylight falling from the upper left with slate-teal shadows on the right sides and undersides, solid panels with no see-through weaving, no labels and no letters, the shade deep teal and not black, no ladders, no flags, no signs, no symbols, no people, no text, no fog, no mist, no rain, no glow, no pink, no purple, no black areas, clear readable details, dark outlines"
+  },
+  {
+    "name": "bk-fx-debris",
+    "ratio": "16:9 (Widescreen)",
+    "seed": 2885,
+    "magenta": true,
+    "text": "pixel art sheet of separate small game debris sprites for things breaking, side view, two rows: wood splinters, a broken plank with a nail, a chair leg, three chunks of grey-green plaster, three red-brown brick pieces, two dark slate shards, three curved clay shards, three dark green bottle glass shards, a torn scrap of grey dust sheet, a brass handle, two rusty bolts, a few wet brown leaves; warm brown wood, brick red, slate and brass with soft cool silver daylight from the upper left with blue-green shadows on the right sides and undersides on each, no fog, no glow, no pink, no purple, no text, clear readable details, dark outlines"
+  },
+  {
+    "name": "bk-fx-boss",
+    "ratio": "16:9 (Widescreen)",
+    "seed": 2886,
+    "magenta": true,
+    "text": "pixel art sheet of separate game effect sprites for a boss who fights with oil lanterns, side view, two rows, each one whole: top row the same small brass oil lantern thrown through the air in three spin positions, upright, on its side and upside down, and the same lantern smashed on the ground in a splash of oil; bottom row a low pool of burning oil in three sizes, small, wide and dying down, each a flat-bottomed row of orange and gold flame tongues with a red-orange base, and a flat dark teal oval shadow for the ground; brass with soft cool silver daylight from the upper left with blue-green shadows on the right sides and undersides, the flames orange, gold and red-orange with hard pixel edges, no smoke, no fog, no halo, no pink, no purple, no text, dark outlines on the lanterns only"
+  },
+  {
+    "name": "bk-fx-fog-low",
+    "ratio": "21:9 (Ultrawide)",
+    "seed": 2887,
+    "text": "pixel art, wide side-scrolling game background layer, a thick low bank of fog rolling over a perfectly black empty void, the fog fills only the lowest third of the image from the left edge to the right edge, soft rounded billows of different sizes, pale silver-white where the light from the upper left touches it and cool blue-grey in its hollows, a ragged dithered top edge with a few thin curls that fades upward into the black, the left end matches the right end so it tiles sideways, everything above the fog is flat solid pure black #000000, soft silver light from the upper left, only fog, no sky, no land, no water, no buildings, no trees, no pink, no purple, no outlines, no text"
+  },
+  {
+    "name": "bk-fx-fog-low-b",
+    "ratio": "21:9 (Ultrawide)",
+    "seed": 2888,
+    "text": "pixel art, wide side-scrolling game background layer, a thick low bank of fog rolling over a perfectly black empty void, the fog fills only the lowest third of the image from the left edge to the right edge, soft rounded billows of different sizes, pale silver-white where the light from the upper left touches it and cool blue-grey in its hollows, a ragged dithered top edge with a few thin curls that fades upward into the black, the left end matches the right end so it tiles sideways, everything above the fog is flat solid pure black #000000, soft silver light from the upper left, only fog, no sky, no land, no water, no buildings, no trees, no pink, no purple, no outlines, no text"
+  },
+  {
+    "name": "bk-fx-fog-wall",
+    "ratio": "21:9 (Ultrawide)",
+    "seed": 2889,
+    "text": "pixel art, wide side-scrolling game effect layer, the front of a great bank of fog rolling in from the right over a perfectly black empty void: the right half of the image is filled with dense fog from the top edge to the bottom edge, its left side is a tall soft billowing front of rounded curls, and from the foot of that front three long thin tongues of fog reach to the left along the bottom and thin out to nothing, pale silver-white where the light from the upper left touches it and cool blue-grey in its hollows, the fog densest and palest at the right edge, dithered soft edges that fade into the black, the left third of the image is flat solid pure black #000000, soft silver light from the upper left, only fog, no sky, no land, no water, no buildings, no trees, no pink, no purple, no outlines, no text"
+  },
+  {
+    "name": "bk-fx-fog-wall-b",
+    "ratio": "21:9 (Ultrawide)",
+    "seed": 2890,
+    "text": "pixel art, wide side-scrolling game effect layer, the front of a great bank of fog rolling in from the right over a perfectly black empty void: the right half of the image is filled with dense fog from the top edge to the bottom edge, its left side is a tall soft billowing front of rounded curls, and from the foot of that front three long thin tongues of fog reach to the left along the bottom and thin out to nothing, pale silver-white where the light from the upper left touches it and cool blue-grey in its hollows, the fog densest and palest at the right edge, dithered soft edges that fade into the black, the left third of the image is flat solid pure black #000000, soft silver light from the upper left, only fog, no sky, no land, no water, no buildings, no trees, no pink, no purple, no outlines, no text"
+  },
+  {
+    "name": "bk-fx-fog-veil",
+    "ratio": "21:9 (Ultrawide)",
+    "seed": 2891,
+    "text": "pixel art, wide side-scrolling game effect layer, thin drifting mist over a perfectly black empty void: six long level streaks and soft bands of thin mist at different heights across the full width, uneven, some wide and some narrow, with gaps of flat black between them, pale silver-white where the light from the upper left touches it and cool blue-grey in its hollows, dithered soft edges that fade into the black, the left end matches the right end so it tiles sideways, more than half of the image stays flat solid pure black #000000, soft silver light from the upper left, only fog, no sky, no land, no water, no buildings, no trees, no pink, no purple, no outlines, no text"
+  },
+  {
+    "name": "bk-fx-fog-wisps",
+    "ratio": "16:9 (Widescreen)",
+    "seed": 2892,
+    "text": "pixel art sheet of separate game effect sprites of fog and steam on a flat solid pure black #000000 background, evenly spaced, not touching, each one a soft torn piece of mist drawn in a few dithered bands that fade into the black at its edges: two long thin level wisps, a small round puff, a ragged streamer torn to the left, a curl rising like breath, a flat tongue that hugs the ground, a ring-shaped swirl with an empty middle, a narrow upright jet of steam as from a pipe, a round burst of steam, a tiny puff of breath, pale silver-white where the light from the upper left touches it and cool blue-grey in its hollows, soft silver light from the upper left, only fog, no sky, no land, no water, no buildings, no trees, no pink, no purple, no outlines, no text"
+  },
+  {
+    "name": "bk-fx-fog-part",
+    "ratio": "21:9 (Ultrawide)",
+    "seed": 2893,
+    "text": "pixel art sprite sheet on a flat solid pure black #000000 background, evenly spaced, not touching, 4 frames in one row, the same clump of fog parting as something steps out of it, each frame the same size: frame 1 a dense round clump of fog; frame 2 the same clump with a tall narrow black slot opening down its middle; frame 3 the clump torn into two halves that curl away to the left and to the right; frame 4 only a few thin curls fading, pale silver-white where the light from the upper left touches it and cool blue-grey in its hollows, dithered soft edges that fade into the black, soft silver light from the upper left, only fog, no sky, no land, no water, no buildings, no trees, no pink, no purple, no outlines, no text"
+  },
+  {
+    "name": "bk-fx-fog-sea",
+    "ratio": "21:9 (Ultrawide)",
+    "seed": 2894,
+    "text": "pixel art, wide side-scrolling game background layer, a level sea of cloud tops seen from just above them under the moon, over a perfectly black empty void: the cloud fills the lower half of the image from the left edge to the right edge, long soft rolling billows with four taller rounded towers, pale silver-blue on the tops and the left sides where the moonlight from the upper left touches them and deep blue-teal in the hollows, a ragged dithered top edge that fades upward into the black, the left end matches the right end so it tiles sideways, everything above the cloud is flat solid pure black #000000, only fog, no sky, no land, no water, no buildings, no trees, no pink, no purple, no outlines, no text"
+  },
+  {
+    "name": "bk-fx-rain",
+    "ratio": "16:9 (Widescreen)",
+    "seed": 2895,
+    "text": "pixel art sheet of separate game rain effect sprites on a flat solid pure black #000000 background, evenly spaced, not touching: a square sheet of thin light rain streaks all slanting the same way, down and to the right; a square sheet of thick heavy rain streaks at the same slant; a square sheet of fine drizzle dots; a row of four splash crowns from a tiny one to a wide one; three flat oval ripple rings from small to wide; one thin upright stream of water as from a broken gutter with a splash at its foot; pale blue-silver streaks with hard pixel edges, each streak brightest at its lower end, the light from the upper left, only water and no objects, no clouds, no pink, no purple, no outlines, no text"
+  },
+  {
+    "name": "bk-fx-drips",
+    "ratio": "21:9 (Ultrawide)",
+    "seed": 2896,
+    "text": "pixel art sprite sheet on a flat solid pure black #000000 background, evenly spaced, not touching, 6 frames in one row, one drop of water falling from an overhang, each frame the same size with the top of the frame as the overhang: frame 1 a small bead hanging at the top; frame 2 the bead stretched long; frame 3 the drop falling free a third of the way down; frame 4 the drop near the bottom; frame 5 a small splash crown at the bottom; frame 6 a flat ripple ring fading; pale blue-silver with one bright pixel of light on the upper left of the drop, the light from the upper left, only water, no pink, no purple, no outlines, no text"
+  },
+  {
+    "name": "bk-fx-waterfall",
+    "ratio": "21:9 (Ultrawide)",
+    "seed": 2897,
+    "text": "pixel art sprite sheet on a flat solid pure black #000000 background, evenly spaced, not touching, 4 frames in one row, the same thin tall thread of a waterfall in every frame, each frame a straight narrow upright band of falling water from the top of the frame to a small foam foot at the bottom, the streaks inside the band moved down a little in each frame so the four frames loop, the band the same width from top to bottom so it tiles up and down, pale blue-silver and white with hard pixel edges, brightest on its left side as lit from the upper left, only water, no rock, no pink, no purple, no outlines, no text"
+  },
+  {
+    "name": "bk-fx-light",
+    "ratio": "16:9 (Widescreen)",
+    "seed": 2898,
+    "text": "pixel art sheet of separate game light effect sprites on a flat solid pure black #000000 background, evenly spaced, not touching, each one a soft glow drawn in a few dithered bands that fade into the black: a big filled round disc of warm amber lamp glow brightest in its centre; a small round disc of gold candle glow; a tall cone of warm amber light falling from a point at the top and widening downward as under a street lamp; a soft upright rectangle of warm amber light as a lit window; a flat oval pool of warm amber light as it lies on wet ground; a long wide shaft of pale blue-silver daylight slanting down from the upper left to the lower right; a second narrower shaft at the same slant; a round disc of pale silver moon glow; a small sharp four-point sparkle; a long thin level streak of pale silver as it lies along a wet edge, only light and no objects, warm amber and gold, and pale blue-silver only, no pink, no purple, no outlines, no text"
+  },
+  {
+    "name": "bk-fx-flame",
+    "ratio": "21:9 (Ultrawide)",
+    "seed": 2899,
+    "text": "pixel art sprite sheet on a flat solid pure black #000000 background, evenly spaced, not touching, two rows of 4 frames, evenly spaced, not touching: top row the same small candle flame in every frame, each frame a different flicker shape, upright, leaning to the left, tall and thin, low and wide; bottom row the same wider oil lamp flame in every frame, upright, leaning to the right, split in two tongues, low with one spark; a gold core, an orange body and a red-orange tip with hard pixel edges, same size cells, flat bottom on one line, only flame, no candle, no lamp, no smoke, no halo, the flames are the light, no pink, no purple, no outlines, no text"
+  },
+  {
+    "name": "bk-fx-ghost-lights",
+    "ratio": "16:9 (Widescreen)",
+    "seed": 2801,
+    "text": "pixel art sheet of separate game light effect sprites on a flat solid pure black #000000 background, evenly spaced, not touching, pale will-o-the-wisp lights that drift in fog, each a soft round light drawn in a few dithered bands that fade into the black: a small round light; the same light with a short wavering tail; the same light with a long thin wavering tail; a pair of lights close together; a cluster of three small lights; and one light in four brightness steps from very dim to bright; a pale aqua-white core and a blue-teal haze, the lights are the light, only light and no objects, no faces, no eyes, no skulls, aqua, teal and pale blue only, no green, no pink, no purple, no outlines, no text"
+  },
+  {
+    "name": "bk-fx-boss-light",
+    "ratio": "16:9 (Widescreen)",
+    "seed": 2802,
+    "text": "pixel art sheet of separate game light effect sprites on a flat solid pure black #000000 background, evenly spaced, not touching, each one a soft glow drawn in a few dithered bands that fade into the black: a wide crescent arc of warm amber light as a lantern swung on a long pole; a big round disc of hot amber lantern glow with a gold centre; a burst of gold and orange light with eight short spikes as a lantern smashes; a cluster of small orange sparks; an upright pillar of warm amber light; three curved arcs of pale silver sound waves spreading from a point as a bell rings; a wide flat ring of pale silver fog swirling round an empty middle; a flare of pale aqua light, only light and no objects, warm amber, gold and orange, and pale silver and aqua only, no pink, no purple, no outlines, no text"
+  },
+  {
+    "name": "bk-life-crow",
+    "ratio": "21:9 (Ultrawide)",
+    "seed": 2803,
+    "magenta": true,
+    "text": "pixel art sprite sheet, 4 frames in one row, the same large mountain crow in every frame, straight side view facing right: frame 1 perched upright with its wings folded; frame 2 crouched low with its wings half open about to take off; frame 3 flying with its wings raised high; frame 4 flying with its wings pushed low; dark slate-blue feathers with a paler blue-grey sheen on the head and wing edges, not pure black, a grey beak, same size in every frame, soft cool silver daylight from the upper left with blue-green shadows on the right sides and undersides, no fog, no pink, no purple, no text, dark outlines"
+  },
+  {
+    "name": "bk-life-bats",
+    "ratio": "16:9 (Widescreen)",
+    "seed": 2804,
+    "magenta": true,
+    "text": "pixel art sheet of separate small game sprites of bats, straight side view, two rows: top row the same small bat flying in six wing positions from wings high to wings low; bottom row three bats hanging upside down in a row from a short beam, one of them stretching a wing, and one loose swarm of seven tiny bats; dark slate-brown fur with paler brown wing skin, not pure black, soft cool silver daylight from the upper left with blue-green shadows on the right sides and undersides on each, no fog, no pink, no purple, no text, dark outlines"
+  },
+  {
+    "name": "bk-life-small",
+    "ratio": "16:9 (Widescreen)",
+    "seed": 2805,
+    "magenta": true,
+    "text": "pixel art sheet of separate small game sprites of the small animals of a wet abandoned hill station, straight side view, two rows, each whole: a green-brown tree frog sitting; the same frog leaping with its legs stretched; a snail with a striped brown shell; a grey-green gecko flat on a wall; three pale tan moths in different wing positions; a grey cat sitting upright with its tail curled round its feet; the same grey cat walking; a brown rat running; a small brown owl perched with round amber eyes; a land crab with rust-orange claws; soft colours with soft cool silver daylight from the upper left with blue-green shadows on the right sides and undersides on each, no fog, no glow, no pink, no purple, no text, clear readable details, dark outlines"
+  },
+  {
+    "name": "bk-life-curtain",
+    "ratio": "21:9 (Ultrawide)",
+    "seed": 2806,
+    "magenta": true,
+    "text": "pixel art sprite sheet, 4 frames in one row, the same tall narrow empty window of an old hotel in every frame, a plain stone window frame with one broken louvred shutter hanging at its left side, the inside of the window warm shadowed grey-brown, and one long torn curtain of plain faded grey-green cloth hanging in it, only the curtain changes: frame 1 hanging straight down; frame 2 its lower half blown out of the window to the right; frame 3 blown out further and lifted with its torn end fluttering; frame 4 falling back; plain cloth with no pattern, no stripes and no symbols, not a flag, same size cells, soft cool silver daylight from the upper left with blue-green shadows on the right sides and undersides, no fog, no glow, no pink, no purple, no text, dark outlines"
+  },
+  {
+    "name": "bk-loot",
+    "ratio": "16:9 (Widescreen)",
+    "seed": 2807,
+    "magenta": true,
+    "text": "pixel art sheet of separate small game item icons, simple bold shapes, thick dark outline, soft cool light from the upper left on each: a small brass kettle of tea, a crusty baguette sandwich wrapped in plain paper, a bunch of green and red peppercorns on the vine, a whole spiky green-gold durian, a brass room key with a plain oval tag, a small silver service bell, a gold pocket watch on a chain, a small brass hurricane lantern with a warm amber glass; no numbers on the key tag, no letters, no fog, no glow, no pink, no purple, no text"
+  },
+  {
+    "name": "bk-shaft-cliff",
+    "ratio": "9:16 (Portrait Widescreen)",
+    "seed": 2808,
+    "text": "pixel art vertical game background, straight front view of the wet cliff under the top of a high mountain, the cliff fills the whole picture from edge to edge: dark grey-blue rock in rough level layers with long upright cracks, ferns and tufts of grass on every small ledge, beards of grey-green moss, tree roots creeping down from above, two thin threads of water running down the rock, three bigger ledges with a stunted tree on one, a rusted iron pipe running straight up the face on brackets, two old iron cable brackets bolted to the rock, blooms of rust-orange lichen, soft silver-white overcast daylight from the upper left with cool blue-green shadows on the right sides and undersides, mid-bright all over with no dark areas, no sky, no ground, no caves, no buildings, deep teal-green, grey-green and olive leaves and no bright emerald green, no fog, no mist, no light rays, no rain, no characters, no birds, no flags, no signs, no pink, no purple, no black areas, no text"
+  },
+  {
+    "name": "bk-cablecar",
+    "ratio": "1:1 (Square)",
+    "seed": 2809,
+    "magenta": true,
+    "text": "pixel art game sprite, straight side view at eye level, one old open cargo cable car hanging in the air, whole and complete: a wide flat level deck of thick wet planks in a riveted iron frame, along the back of the deck a single low iron rail on three short posts, from each end of the deck one straight iron hanger arm rising and leaning inward so the two arms meet at the top centre in a carriage of two grooved iron wheels side by side, the wheels sit on a short level piece of thick steel cable that is cut off at both ends, a brass hurricane lantern hanging unlit from one arm, a coil of rope and a wooden crate lid on the deck, the deck is four times as wide as the rail is tall so a fighter can stand and fight on it, the open space between the arms, the rail and the deck is flat magenta, rust-orange iron with flakes of old teal paint and grey-brown timber lit by soft cool silver daylight from the upper left with blue-green shadows on the right sides and undersides, solid shapes with no mesh, no cage, no roof, no walls, no cargo, no pylon, no fog, no mist trails, no rain, no glow, no light rays, no symbols, no letters, no text, nothing touching the edges of the picture, no pink, no purple, no black areas, no ground, no shadow, clear readable details, dark outlines"
+  },
+  {
+    "name": "bk-cablecar-b",
+    "ratio": "1:1 (Square)",
+    "seed": 2810,
+    "magenta": true,
+    "text": "pixel art game sprite, straight side view at eye level, one old open cargo cable car hanging in the air, whole and complete: a wide flat level deck of thick wet planks in a riveted iron frame, along the back of the deck a single low iron rail on three short posts, from each end of the deck one straight iron hanger arm rising and leaning inward so the two arms meet at the top centre in a carriage of two grooved iron wheels side by side, the wheels sit on a short level piece of thick steel cable that is cut off at both ends, a brass hurricane lantern hanging unlit from one arm, a coil of rope and a wooden crate lid on the deck, the deck is four times as wide as the rail is tall so a fighter can stand and fight on it, the open space between the arms, the rail and the deck is flat magenta, rust-orange iron with flakes of old teal paint and grey-brown timber lit by soft cool silver daylight from the upper left with blue-green shadows on the right sides and undersides, solid shapes with no mesh, no cage, no roof, no walls, no cargo, no pylon, no fog, no mist trails, no rain, no glow, no light rays, no symbols, no letters, no text, nothing touching the edges of the picture, no pink, no purple, no black areas, no ground, no shadow, clear readable details, dark outlines"
+  },
+  {
+    "name": "bk-shaft-hotel",
+    "ratio": "9:16 (Portrait Widescreen)",
+    "seed": 2811,
+    "text": "pixel art vertical game background, straight front view, flat with no perspective, the back wall of a tall brick lift shaft inside an old abandoned grand hotel, the wall fills the whole picture from edge to edge: level courses of red-brown and grey brick, two rusty pipes and one thick cable running straight up the left side, and at four levels from the bottom to the top a wide arched opening onto a floor of the hotel with a thick riveted iron floor beam under it: at the bottom a kitchen with copper pots on a wall; above it a grand lobby with a dusty brass chandelier and the foot of a wide stair with a carved banister; above it a guest corridor with three closed panelled doors, peeling grey-green wallpaper and one wall lamp lit warm amber; at the top an attic with bare rafters, stacked trunks and one round window, each room seen straight on through its arch in warm shadowed grey-brown and not black, cool pale blue-green daylight falling from the upper left with slate-teal shadows on the right sides and undersides, mid-bright all over with no dark areas, no lift, no cage, no ladder, no numbers, no letters, no sky, no fog, no mist, no light rays, no rain, no characters, no birds, no flags, no signs, no pink, no purple, no black areas, no text"
+  },
+  {
+    "name": "bk-shaft-hotel-b",
+    "ratio": "9:16 (Portrait Widescreen)",
+    "seed": 2812,
+    "text": "pixel art vertical game background, straight front view, flat with no perspective, the back wall of a tall brick lift shaft inside an old abandoned grand hotel, the wall fills the whole picture from edge to edge: level courses of red-brown and grey brick, two rusty pipes and one thick cable running straight up the left side, and at four levels from the bottom to the top a wide arched opening onto a floor of the hotel with a thick riveted iron floor beam under it: at the bottom a kitchen with copper pots on a wall; above it a grand lobby with a dusty brass chandelier and the foot of a wide stair with a carved banister; above it a guest corridor with three closed panelled doors, peeling grey-green wallpaper and one wall lamp lit warm amber; at the top an attic with bare rafters, stacked trunks and one round window, each room seen straight on through its arch in warm shadowed grey-brown and not black, cool pale blue-green daylight falling from the upper left with slate-teal shadows on the right sides and undersides, mid-bright all over with no dark areas, no lift, no cage, no ladder, no numbers, no letters, no sky, no fog, no mist, no light rays, no rain, no characters, no birds, no flags, no signs, no pink, no purple, no black areas, no text"
+  },
+  {
+    "name": "bk-goods-lift",
+    "ratio": "1:1 (Square)",
+    "seed": 2813,
+    "magenta": true,
+    "text": "pixel art game sprite, straight side view at eye level, one old hotel goods lift platform hanging in the air, whole and complete: a wide flat level deck of thick planks in a heavy riveted iron frame, along the back of the deck a single low iron rail of plain bars on three short posts, at each end of the deck one tall upright iron post, the tops of the two posts joined by one straight iron cross-head beam, in the middle of the beam a big spoked pulley wheel with two short thick chains going up from it and cut off, at the left end of the deck a hand lever on a toothed brass quadrant, a brass bell and an unlit brass lantern hanging on the right post, the deck is four times as wide as the rail is tall so a fighter can stand and fight on it, the open space between the posts, the beam and the rail is flat magenta, dark teal-grey iron with rust-orange stains, brass and grey-brown timber lit by soft cool silver daylight from the upper left with blue-green shadows on the right sides and undersides, solid shapes with no mesh, no cage, no roof, no walls, no doors, no cargo, no fog, no mist trails, no rain, no glow, no light rays, no symbols, no letters, no text, nothing touching the edges of the picture, no pink, no purple, no black areas, no ground, no shadow, clear readable details, dark outlines"
+  },
+  {
+    "name": "bk-goods-lift-b",
+    "ratio": "1:1 (Square)",
+    "seed": 2814,
+    "magenta": true,
+    "text": "pixel art game sprite, straight side view at eye level, one old hotel goods lift platform hanging in the air, whole and complete: a wide flat level deck of thick planks in a heavy riveted iron frame, along the back of the deck a single low iron rail of plain bars on three short posts, at each end of the deck one tall upright iron post, the tops of the two posts joined by one straight iron cross-head beam, in the middle of the beam a big spoked pulley wheel with two short thick chains going up from it and cut off, at the left end of the deck a hand lever on a toothed brass quadrant, a brass bell and an unlit brass lantern hanging on the right post, the deck is four times as wide as the rail is tall so a fighter can stand and fight on it, the open space between the posts, the beam and the rail is flat magenta, dark teal-grey iron with rust-orange stains, brass and grey-brown timber lit by soft cool silver daylight from the upper left with blue-green shadows on the right sides and undersides, solid shapes with no mesh, no cage, no roof, no walls, no doors, no cargo, no fog, no mist trails, no rain, no glow, no light rays, no symbols, no letters, no text, nothing touching the edges of the picture, no pink, no purple, no black areas, no ground, no shadow, clear readable details, dark outlines"
+  },
+  {
+    "name": "bk-tile-lift-frame",
+    "ratio": "9:16 (Portrait Widescreen)",
+    "seed": 2815,
+    "magenta": true,
+    "text": "pixel art tileset piece for a side-scrolling platform game, straight side view, flat with no perspective, 2 separate tall narrow strips side by side with a very wide gap of flat magenta between them, each running from the top edge of the picture to the bottom edge: the left guide rail and the right guide rail of an old goods lift shaft, each a heavy riveted iron beam bolted to a narrow strip of brick wall by one iron bracket in every bay, every bay as tall as a standing fighter and every bay the same so each strip tiles up and down with a seamless edge and is cut flat at the top and at the bottom, the left rail has its smooth running face on its right side and the right rail has it on its left side, dark teal-grey iron with rust-orange stains and red-brown brick lit by cool pale blue-green daylight falling from the upper left with slate-teal shadows on the right sides and undersides, no rungs, no landings, no chains, no cables, no platform, no mesh, the shade deep teal and not black, no ladders, no flags, no signs, no symbols, no people, no text, no fog, no mist, no rain, no glow, no pink, no purple, no black areas, clear readable details, dark outlines"
+  },
+  {
+    "name": "bk-lift-gear",
+    "ratio": "16:9 (Widescreen)",
+    "seed": 2816,
+    "magenta": true,
+    "text": "pixel art sheet of separate game sprites of old lift machinery, straight side view, two rows, each whole: a timber and iron head frame holding two big spoked sheave wheels side by side; an old winding engine, a rope drum with a brake lever and a big flywheel on an iron bed plate; a square iron counterweight block on a short chain; three iron cog wheels of three sizes seen exactly face-on as flat round discs with square teeth and a hub hole; one big grooved cable wheel seen exactly face-on with six spokes; an iron pylon arm with two small rollers; dark teal-grey iron with rust-orange stains, brass and oiled timber lit by soft cool silver daylight from the upper left with blue-green shadows on the right sides and undersides, the shade deep teal and not black, no ladders, no flags, no signs, no symbols, no people, no text, no fog, no mist, no rain, no glow, no pink, no purple, no black areas, clear readable details, dark outlines"
+  },
+  {
+    "name": "bk-door-end",
+    "ratio": "1:1 (Square)",
+    "seed": 2817,
+    "magenta": true,
+    "text": "pixel art side-scrolling game prop, a building seen from the side for a side-scrolling platform game, drawn in three-quarter view from the front left, read from left to right: on the far left a short flight of five worn grey stone steps rising from the ground to a low stone porch, then the left side wall of a small old stone beacon house, the sea lamp of an abandoned hill station: one square room of big weathered grey stone blocks under a low slate roof, and rising from the middle of its roof a short round lantern turret with a ring of tall glass panes of solid dull blue-grey that are not see-through, a plain iron gallery rail round it and a pointed copper-green cap, the whole roof and the whole turret shown; that left side wall faces the steps and holds the only entrance, one tall open doorway under a round stone arch seen at an angle, its door frame drawn in perspective and its inside a deep warm dark brown that is almost black, so someone climbing the steps from the left walks straight into it; the front wall turns away to the right and has no door, only one small closed wooden shutter, an iron lantern on a bracket beside the doorway lit warm amber, blooms of rust-orange lichen and dark moss on the stones, the steps and the building stand together on one flat level ground line along the very bottom, nothing under them, no roots, no rocks, no leaf piles, no slope, the bottom edge is a straight horizontal line, clear cold moonlit blue-grey light from the upper left with a pale silver rim on the left edges and blue-teal shadows on the right sides and undersides, mid-bright and not dark, cool blue-grey stone and dark slate, the whole building small in the middle of the picture with wide empty space above its roof and on both sides, nothing touching the edges of the picture, no ground and no ledge under it, no plants at its foot, no people, no flags, no signs, no letters, no text, no fog, no mist, no glow, no light rays, no pink, no purple"
+  },
+  {
+    "name": "bk-door-end-b",
+    "ratio": "1:1 (Square)",
+    "seed": 2818,
+    "magenta": true,
+    "text": "pixel art side-scrolling game prop, a building seen from the side for a side-scrolling platform game, drawn in three-quarter view from the front left, read from left to right: on the far left a short flight of five worn grey stone steps rising from the ground to a low stone porch, then the left side wall of a small old stone beacon house, the sea lamp of an abandoned hill station: one square room of big weathered grey stone blocks under a low slate roof, and rising from the middle of its roof a short round lantern turret with a ring of tall glass panes of solid dull blue-grey that are not see-through, a plain iron gallery rail round it and a pointed copper-green cap, the whole roof and the whole turret shown; that left side wall faces the steps and holds the only entrance, one tall open doorway under a round stone arch seen at an angle, its door frame drawn in perspective and its inside a deep warm dark brown that is almost black, so someone climbing the steps from the left walks straight into it; the front wall turns away to the right and has no door, only one small closed wooden shutter, an iron lantern on a bracket beside the doorway lit warm amber, blooms of rust-orange lichen and dark moss on the stones, the steps and the building stand together on one flat level ground line along the very bottom, nothing under them, no roots, no rocks, no leaf piles, no slope, the bottom edge is a straight horizontal line, clear cold moonlit blue-grey light from the upper left with a pale silver rim on the left edges and blue-teal shadows on the right sides and undersides, mid-bright and not dark, cool blue-grey stone and dark slate, the whole building small in the middle of the picture with wide empty space above its roof and on both sides, nothing touching the edges of the picture, no ground and no ledge under it, no plants at its foot, no people, no flags, no signs, no letters, no text, no fog, no mist, no glow, no light rays, no pink, no purple"
+  },
+  {
+    "name": "bk-door-end-tall",
+    "ratio": "9:16 (Portrait Widescreen)",
+    "seed": 2819,
+    "magenta": true,
+    "text": "pixel art side-scrolling game prop, a building seen from the side for a side-scrolling platform game, drawn in three-quarter view from the front left, read from left to right: on the far left a short flight of five worn grey stone steps rising from the ground to a low stone porch, then the left side wall of a small old stone beacon house, the sea lamp of an abandoned hill station: one square room of big weathered grey stone blocks under a low slate roof, and rising from the middle of its roof a round stone lantern tower twice as tall as the room, with one small window slit, a ring of tall glass panes of solid dull blue-grey that are not see-through at its top, a plain iron gallery rail round the panes and a pointed copper-green cap, the whole roof and the whole turret shown; that left side wall faces the steps and holds the only entrance, one tall open doorway under a round stone arch seen at an angle, its door frame drawn in perspective and its inside a deep warm dark brown that is almost black, so someone climbing the steps from the left walks straight into it; the front wall turns away to the right and has no door, only one small closed wooden shutter, an iron lantern on a bracket beside the doorway lit warm amber, blooms of rust-orange lichen and dark moss on the stones, the steps and the building stand together on one flat level ground line along the very bottom, nothing under them, no roots, no rocks, no leaf piles, no slope, the bottom edge is a straight horizontal line, clear cold moonlit blue-grey light from the upper left with a pale silver rim on the left edges and blue-teal shadows on the right sides and undersides, mid-bright and not dark, cool blue-grey stone and dark slate, the whole building small in the middle of the picture with wide empty space above its roof and on both sides, nothing touching the edges of the picture, no ground and no ledge under it, no plants at its foot, no people, no flags, no signs, no letters, no text, no fog, no mist, no glow, no light rays, no pink, no purple"
+  },
+  {
+    "name": "bk-stalker",
+    "ratio": "1:1 (Square)",
+    "seed": 2820,
+    "magenta": true,
+    "text": "pixel art game character sprite, detailed like a modern 16-bit fighting game, full body, side view facing right, one clean figure whole and complete, crouched ready pose with two short curved sickles held low at his sides, a lean silent mountain raider with sun-browned skin, a long ragged hooded rain cape of grey-teal oilcloth that hangs to his knees with the hood up, a plain pale grey carved wooden half mask over his eyes and nose with two narrow eye slits and no mouth, a faded red checkered krama scarf round his neck, a dark padded vest, cloth wraps on his forearms and shins, bare feet, a coil of rope at his belt, soft cool silver rim light from the upper left and blue-green shade on his right side, the cape hanging still, no fog, no mist trails, no rain, no glow, no light rays, no symbols, no letters, no text, nothing touching the edges of the picture, no pink, no purple, no black areas, no ground, no shadow"
+  },
+  {
+    "name": "bk-lampman",
+    "ratio": "1:1 (Square)",
+    "seed": 2821,
+    "magenta": true,
+    "text": "pixel art game character sprite, detailed like a modern 16-bit fighting game, full body, side view facing right, one clean figure whole and complete, standing ready pose with his right arm drawn back to throw a small brass oil lantern, a wiry stooped mountain raider with sun-browned skin, a wide conical straw rain hat, a short straw rain cape over a rust-brown jacket, a faded red checkered krama sash at his waist, dark trousers tied at the shin, cloth-wrapped feet, a long bamboo carrying pole over his left shoulder with one brass storm lantern hanging from its front end with an unlit amber glass, a leather bandolier of four small clay oil flasks across his chest, soft cool silver rim light from the upper left and blue-green shade on his right side, no flame, no smoke, no fog, no mist trails, no rain, no glow, no light rays, no symbols, no letters, no text, nothing touching the edges of the picture, no pink, no purple, no black areas, no ground, no shadow"
+  },
+  {
+    "name": "bk-porter",
+    "ratio": "1:1 (Square)",
+    "seed": 2822,
+    "magenta": true,
+    "text": "pixel art game character sprite, detailed like a modern 16-bit fighting game, full body, side view facing right, one clean figure whole and complete, standing guard pose braced behind a big old brass-bound leather travel trunk that he holds in front of him like a shield with both forearms through its straps, a huge broad heavy raider with sun-browned skin and a shaved head, a faded red checkered krama tied round his brow, a sleeveless padded brown vest, a long leather apron, thick cloth wraps on his forearms, dark trousers and heavy sandals, a smaller leather case strapped on his back, a short iron-shod club hanging at his belt, soft cool silver rim light from the upper left and blue-green shade on his right side, no labels, no stickers and no letters on the trunk, no fog, no mist trails, no rain, no glow, no light rays, no symbols, no letters, no text, nothing touching the edges of the picture, no pink, no purple, no black areas, no ground, no shadow"
+  },
+  {
+    "name": "bk-boss",
+    "ratio": "1:1 (Square)",
+    "seed": 2823,
+    "magenta": true,
+    "text": "pixel art game boss sprite, detailed like a modern 16-bit fighting game, full body, side three-quarter view facing right, standing idle pose, one clean figure whole and complete, a very tall gaunt raider chief with sun-browned skin and long grey-streaked black hair, a wide conical straw rain hat, a plain pale grey carved wooden half mask over his eyes and nose with two narrow eye slits, a long patched grey-teal oilskin coat with a high collar that hangs to his shins, a faded crimson and cream checkered krama sash at his waist, a leather belt hung with five small brass oil lanterns with unlit amber glass, dark wrapped shins and cloth-wrapped feet, a bronze hand bell at his hip, in his right hand a long iron lamp pole twice his own height held upright with its butt on the ground, its top bent into a hook, and from the hook hangs one big brass storm lantern with an amber glass, calm and still with his feet apart and his left hand resting on the bell, strong cool silver rim light from the upper left and blue-teal shade on his right side, the lantern glass bright amber with no halo and no rays painted round it, the coat hanging still, no flying cloth trails, no banner or flag on his back, no fog, no mist trails, no rain, no glow, no light rays, no symbols, no letters, no text, nothing touching the edges of the picture, no pink, no purple, no black areas, no ground, no shadow"
+  },
+  {
+    "name": "bk-boss-b",
+    "ratio": "1:1 (Square)",
+    "seed": 2824,
+    "magenta": true,
+    "text": "pixel art game boss sprite, detailed like a modern 16-bit fighting game, full body, side three-quarter view facing right, standing idle pose, one clean figure whole and complete, a very tall gaunt raider chief with sun-browned skin and long grey-streaked black hair, a wide conical straw rain hat, a plain pale grey carved wooden half mask over his eyes and nose with two narrow eye slits, a long patched grey-teal oilskin coat with a high collar that hangs to his shins, a faded crimson and cream checkered krama sash at his waist, a leather belt hung with five small brass oil lanterns with unlit amber glass, dark wrapped shins and cloth-wrapped feet, a bronze hand bell at his hip, in his right hand a long iron lamp pole twice his own height held upright with its butt on the ground, its top bent into a hook, and from the hook hangs one big brass storm lantern with an amber glass, calm and still with his feet apart and his left hand resting on the bell, strong cool silver rim light from the upper left and blue-teal shade on his right side, the lantern glass bright amber with no halo and no rays painted round it, the coat hanging still, no flying cloth trails, no banner or flag on his back, no fog, no mist trails, no rain, no glow, no light rays, no symbols, no letters, no text, nothing touching the edges of the picture, no pink, no purple, no black areas, no ground, no shadow"
+  },
+  {
+    "name": "bk-boss-cast",
+    "ratio": "16:9 (Widescreen)",
+    "seed": 2825,
+    "magenta": true,
+    "text": "pixel art game boss sprite, detailed like a modern 16-bit fighting game, full body, side view facing right, a wide attack pose, one clean figure whole and complete, a very tall gaunt raider chief with sun-browned skin and long grey-streaked black hair, a wide conical straw rain hat, a plain pale grey carved wooden half mask over his eyes and nose with two narrow eye slits, a long patched grey-teal oilskin coat with a high collar that hangs to his shins, a faded crimson and cream checkered krama sash at his waist, a leather belt hung with five small brass oil lanterns with unlit amber glass, dark wrapped shins and cloth-wrapped feet, a bronze hand bell at his hip, lunging forward on a bent front leg and sweeping a long iron lamp pole level in front of him with both hands, the pole twice his own height with a hooked tip and one big brass storm lantern with an amber glass swinging from the hook, his coat tails spread behind him, strong cool silver rim light from the upper left and blue-teal shade on his right side, the lantern glass bright amber with no halo and no rays painted round it, no slash arc, no motion lines, no banner or flag on his back, no fog, no mist trails, no rain, no glow, no light rays, no symbols, no letters, no text, nothing touching the edges of the picture, no pink, no purple, no black areas, no ground, no shadow"
+  },
+  {
+    "name": "bk-boss-weapons",
+    "ratio": "16:9 (Widescreen)",
+    "seed": 2826,
+    "magenta": true,
+    "text": "pixel art sheet of separate game sprites, the things of a raider chief who fights with lanterns, each whole and lying level or standing: a long iron lamp pole with a hooked tip; a big brass storm lantern with an amber glass, unlit; the same big lantern lit bright amber; the same big lantern broken and dark with its glass smashed; three small brass oil lanterns; a bronze hand bell with a wooden handle; a plain pale grey carved wooden half mask with two eye slits; a wide conical straw rain hat; iron, brass and bronze lit by soft cool silver daylight from the upper left with blue-green shadows on the right sides and undersides, the lit lantern shows a bright amber glass and no halo painted round it, the shade deep teal and not black, no ladders, no flags, no signs, no symbols, no people, no text, no fog, no mist, no rain, no glow, no pink, no purple, no black areas, clear readable details, dark outlines"
+  },
+  {
+    "name": "bk-mock-road",
+    "ratio": "16:9 (Widescreen)",
+    "seed": 2827,
+    "text": "pixel art mock-up of one full screen of a side-scrolling platform beat em up game, straight side view, flat with no perspective, the ground is built from square block tiles with clear walkable top lines at many different heights, never one flat floor, the play plane reads as a clear shape against a paler background, an old cliff road climbing a wet mountain above the sea on an overcast afternoon: a stone-paved road at the lower left with an abandoned rusted 1930s motor car on it, a flight of low stone steps up to a higher road on a retaining wall of grey stone blocks, a gully cut through the road with a thin thread waterfall falling into it and a plank bridge across, a round stone culvert cave under the road with a candle in it, two block steps up to a third road at the upper right, a rock shelf floating above with ferns and roots dripping under it, a rusted water tank on its side, an iron street lamp lit warm amber, tree ferns and pitcher plants on the lips, at the upper right an open cable car deck hanging from a cable at a small stone station, the grey-green sea and a far coast far below at the left edge under a silver overcast sky, thin low fog lying in the gully, soft silver-white overcast daylight from the upper left with cool blue-green shadows on the right sides and undersides, the road and the light both lead the eye up and to the right, one small lone warrior hero in dark clothes with a green scarf and two short blades, about one eighth of the picture tall, standing on the lower road beside the car, cool blue-green, teal and grey with rust-orange lichen and small warm amber lights, no health bars, no score, no interface, no signs, no ladders, no flags, no banners, no symbols, no letters, no text, no pink, no purple, no black areas"
+  },
+  {
+    "name": "bk-mock-heath",
+    "ratio": "16:9 (Widescreen)",
+    "seed": 2828,
+    "text": "pixel art mock-up of one full screen of a side-scrolling platform beat em up game, straight side view, flat with no perspective, the ground is built from square block tiles with clear walkable top lines at many different heights, never one flat floor, the play plane reads as a clear shape against a paler background, the top of a wet mountain heath inside the cloud: a low grassy rock ground at the left, rock steps up to a wide terrace of rounded grey bedrock with a small old stone chapel with a square bell tower behind it, a toppled stone fountain on the terrace, a stream gully with a single-arch stone footbridge over it and stepping stones below, more rock steps up to a higher knoll with a ruined wooden pagoda with a two-tiered roof, a timber deck on round posts, a floating rock shelf with grass and hanging roots, candles on a rock, an iron lamp post lit warm amber, pitcher plants and tussock grass on every lip, a crow on the fountain, a great bank of pale fog rolling in from the right and hiding the far side of the screen, dim shapes of two raiders inside the fog, pale grey-silver daylight from the upper left through thin cloud with cool teal-grey shadows on the right sides and undersides, one small lone warrior hero in dark clothes with a green scarf and two short blades, about one eighth of the picture tall, standing on the terrace in front of the chapel, cool blue-green, teal and grey with rust-orange lichen and small warm amber lights, no health bars, no score, no interface, no signs, no ladders, no flags, no banners, no symbols, no letters, no text, no pink, no purple, no black areas"
+  },
+  {
+    "name": "bk-mock-terraces",
+    "ratio": "16:9 (Widescreen)",
+    "seed": 2829,
+    "text": "pixel art mock-up of one full screen of a side-scrolling platform beat em up game, straight side view, flat with no perspective, the ground is built from square block tiles with clear walkable top lines at many different heights, never one flat floor, the play plane reads as a clear shape against a paler background, the terraces in front of an old abandoned grand hotel in the rain: the long hotel front with an arcade of round arches, rows of empty windows, a few lit warm amber, and rust-orange lichen on grey-green plaster fills the background, in front of it a grand stone stair rising from the lower left to a lower terrace of chequer tiles, two block steps up to an upper terrace, a section of the upper terrace collapsed into a pit of rubble with one broken balcony slab hanging in the gap, three more broken balconies on iron brackets floating at different heights with creepers dripping under them, a stack of furniture under a dust sheet, a luggage trolley piled with trunks, stone urns and a broken balustrade, a stair down at the right to a loggia with a brass chandelier hanging over it, thin slanted rain and puddles on every floor, cool blue-grey rain-washed daylight from the upper left with deep teal shadows on the right sides and undersides, one small lone warrior hero in dark clothes with a green scarf and two short blades, about one eighth of the picture tall, standing on the lower terrace, cool blue-green, teal and grey with rust-orange lichen and small warm amber lights, no health bars, no score, no interface, no signs, no ladders, no flags, no banners, no symbols, no letters, no text, no pink, no purple, no black areas"
+  },
+  {
+    "name": "bk-mock-cellars",
+    "ratio": "16:9 (Widescreen)",
+    "seed": 2830,
+    "text": "pixel art mock-up of one full screen of a side-scrolling platform beat em up game, straight side view, flat with no perspective, the ground is built from square block tiles with clear walkable top lines at many different heights, never one flat floor, the play plane reads as a clear shape against a paler background, the vaulted brick cellars under an old grand hotel: a brick vault ceiling with pipes along the top of the picture with three holes in it, a slanting shaft of pale blue-green daylight falling through each hole from the upper left, a low flagstone floor at the left with a pyramid of wine barrels, a flooded cistern of still teal water with a broken iron catwalk hanging on chains over it, brick steps up to a higher floor with a big cast-iron boiler and a steam pipe, a low passage where the vault comes down, steps up again to a kitchen floor with a range and copper pots, an iron shelf hanging on chains, and at the far right an open goods lift deck on chains in a brick shaft, wine racks and brick arches on the back wall, candles in bottles and three wall candles lit warm amber, puddles, drips falling from the ceiling, cool pale blue-green daylight falling from the upper left with slate-teal shadows on the right sides and undersides, mid-bright and not dark, one small lone warrior hero in dark clothes with a green scarf and two short blades, about one eighth of the picture tall, standing on the low floor beside the barrels, cool blue-green, teal and grey with rust-orange lichen and small warm amber lights, no health bars, no score, no interface, no signs, no ladders, no flags, no banners, no symbols, no letters, no text, no pink, no purple, no black areas"
+  },
+  {
+    "name": "bk-mock-roof",
+    "ratio": "16:9 (Widescreen)",
+    "seed": 2831,
+    "text": "pixel art mock-up of one full screen of a side-scrolling platform beat em up game, straight side view, flat with no perspective, the ground is built from square block tiles with clear walkable top lines at many different heights, never one flat floor, the play plane reads as a clear shape against a paler background, the flat roof terrace of an old grand hotel on a mountain top at blue hour above a sea of fog: a floor of red-brown and slate roof tiles over a deep stone cornice, two low raised skylight bases one block high near the two ends, a squat brick chimney stack and a rusted water tank standing on the roof as cover, two tall brick chimney stacks with flat tops that stand higher than a man can jump, a broken stone balustrade behind, more chimney stacks and a slate pavilion roof with a lightning rod against the sky, iron lamp posts lit warm amber, at the far right end of the roof a small stone beacon house with stone steps on its left, an arched doorway and a glazed lantern turret, beyond the roof's edge a level sea of pale moonlit fog, a full moon at the upper left and the dark sea with a silver moon path far away, a very tall gaunt raider chief in a long grey-teal coat and a straw rain hat holding up a tall lamp pole with one big amber lantern at the right, clear cold moonlit blue-grey light from the upper left with a pale silver rim on the left edges and blue-teal shadows on the right sides and undersides, mid-bright and not dark, one small lone warrior hero in dark clothes with a green scarf and two short blades, about one eighth of the picture tall, standing at the left facing him, cool blue-green, teal and grey with rust-orange lichen and small warm amber lights, no health bars, no score, no interface, no signs, no ladders, no flags, no banners, no symbols, no letters, no text, no pink, no purple, no black areas"
+  }
+]

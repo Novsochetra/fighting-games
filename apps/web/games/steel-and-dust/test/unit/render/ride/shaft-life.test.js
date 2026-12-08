@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { flightOf, layerPicture } from '../../../../src/render/ride/shaft-life.js';
+import { driftLefts, flightOf, layerPicture } from '../../../../src/render/ride/shaft-life.js';
 
 const frame = (id) => ({ ready: true, image: { width: 8, id } });
 const frames = [frame('sat'), frame('up'), frame('down')];
@@ -25,5 +25,16 @@ describe('a shaft layer that plays frames', () => {
     expect(layerPicture(rope, { tick: 9, flying: false }).image.id).toBe('up');
     expect(layerPicture({ picture: frames[2] }, { tick: 9 }).image.id).toBe('down');
     expect(flightOf(rope, { top: 500, direction: 1 }).flying).toBe(false);
+  });
+});
+
+describe('a shaft layer that drifts sideways', () => {
+  it('slides on by its `drift` a tick, copy after copy across the screen', () => {
+    const cloud = { drift: 0.5 };
+    const image = { width: 200 };
+
+    expect(driftLefts(cloud, image, 0)).toEqual([-200, 0, 200]);
+    expect(driftLefts(cloud, image, 20)).toEqual([-190, 10, 210]);
+    expect(driftLefts({ drift: -1 }, image, 50)).toEqual([-50, 150, 350]);
   });
 });

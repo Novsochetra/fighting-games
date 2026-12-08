@@ -121,4 +121,10 @@ describe('laying out a mission', () => {
     expect(entered.props[0].kind).toBe('bayonDoorNightOut');
     expect(entered.wayIn.wall).toBe(entered.props[0]);
   });
+
+  it("stands the way in in the new road's mist where the road is entered in mist", () => {
+    const entered = layoutMission({ ...SPEC, entry: 'kohKerDoorOut', entryInMist: true }, 6);
+    expect(entered.props[0].kind).toBe('kohKerDoorMistOut');
+    expect(entered.wayIn.wall).toBe(entered.props[0]);
+  });
 });

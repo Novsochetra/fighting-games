@@ -1367,7 +1367,7 @@ the run is posted, and one that fails is no loss: the run is on the board either
 
 ### Missions
 
-The game is sixteen missions (`src/data/missions/specs/`), each a road of its own with a painted theme,
+The game is eighteen missions (`src/data/missions/specs/`), each a road of its own with a painted theme,
 a boss, the raiders that boss calls in, crate contents, its way in and its closing wall. A spec only lists its zones
 and the raider kinds in each wave; `layoutMission` (`src/data/missions/layout.js`) turns that into
 places on the road: zone walls, where each wave starts, crates, its way in and wall, and the mission's
@@ -1459,7 +1459,9 @@ length.
   mission gives: a dressing piece whose frames twitch (`twitch` ticks each) on the cover's top
   each `period`, where the cover's `tuft` puts it, two glints beside it while a hero is within
   `glintRange`, the road's leaves or grit (`burst`) as he goes, and a piece played once as he
-  leaves (`flush`, `flushTicks` a frame, `src/render/scene/cover-tells.js`). A hero within `HIDE.reach` of the cover's middle makes him
+  leaves (`flush`, `flushTicks` a frame, climbing `flushRise`: a bird taking off;
+  `src/render/scene/cover-tells.js`); a tell that takes fright (`flees`) plays it as he gathers
+  himself, before he leaps. A hero within `HIDE.reach` of the cover's middle makes him
   gather himself, the tell shaking, and `HIDE.ready` ticks later he vaults over the top at the hero
   and lands stabbing (`dropSlam`, `src/sim/hazards/cover-leap.js`); a blow, shot or shockwave on
   the cover before that knocks him out tumbling, to lie dazed. Once the rest of his wave is down he
@@ -1564,19 +1566,28 @@ length.
   mirage streaks, blue brazier fire, sand trickles, bats and drifting sand at the temple; torch
   flames, lightning and pennants at the fortress; light shafts from the rising sun, egrets, glints
   on the moat (`glints.js`), butterflies (`butterflies.js`), petals and incense smoke at Angkor Wat;
-  bats, flames in the fire bowls, embers and fireflies at the Bayon. Each is worked out from the tick count and the
+  bats, flames in the fire bowls, embers and fireflies at the Bayon; on Bokor the fog tide
+  (`fog-tide.js`; its beat and billowed front in `fog-tide-shape.js`, its waves in
+  `fog-tide-waves.js`), a bank of fog that rolls in from the screen's right edge over a share of the
+  screen while its zone's listed wave is up and rolls back once its raiders are down; rain over one
+  stretch of a zone only (`rain-span.js`, so it stops under a roof); and still water seen edge-on
+  in front of the fighters (`water-strip.js`). Bokor's ground fog, veil and sea of fog are no effect
+  but plain drifting layers: fog painted on black turned to pale paint whose cover is its
+  brightness (`concepts/stages/bokor/scripts/`). Each is worked out from the tick count and the
   camera alone, never `Math.random()`, so a replay draws the same frames. In front of the fighters
   lies the road's own foreground kind (`src/render/scene/foreground/`: ferns, scrub and bones, slag
   and chain, ruins, spikes).
 - A road carries no loose props, since the painted strips dress it: the only pieces set on it
   (`src/data/missions/props-layout.js`, sprites in `assets/sprites/props/`) are what closes it
   (`endWall`) and its `entry`, standing behind the hero's start. Every road but the Tonle Sap's
-  closes on a door (`src/data/door-sprites.js`): a building seen three-quarters on, steps up to a
+  closes on a door (`src/data/doors.js`, made sprites in `src/data/door-sprites.js`): a building seen three-quarters on, steps up to a
   black doorway in its left wall that stands open, which the hero climbs into with no smash (`liftOn` in
   `src/sim/brains/player/doorway-steps.js` lifts it up the steps); the next road's entry is the same
   door turned round (`Out`). The Tonle Sap closes on its gate tower over Croc's Pool, its door
   smashed in and gone into up its sill's step (`side`), and the Kulen road opens on it burst in
-  (`Broken`). `test/unit/data/props-layout.test.js` keeps every
+  (`Broken`). A road entered in another light lays its way in in its own: the Tonle Sap's at
+  night (`entryAtNight`, `NightOut`), Bokor's in the mountain's mist (`entryInMist`, `MistOut`).
+  `test/unit/data/props-layout.test.js` keeps every
   entry the last road's door plus `Out` or its gate plus `Broken`.
 - The roads rise and fall: a zone's spec lists its `ground` as shapes from
   `src/data/missions/ground-shapes.js` (`mound`, `bank`, `ramp`, `terrace`, `ledge`, `stairs`,
@@ -1644,7 +1655,9 @@ length.
   (`wakes: 'flush'`, `src/render/tiles/tile-live.js`) instead of with the boss. A scene may end on
   a line instead of fading into the next (`cutAt`, `zone-cut.js`): its plate and layers stop there
   and the next zone's start there, whole, behind something standing on the line (a layer drawn
-  `once`, `uncut`). A zone's `lights`
+  `once`, `uncut`). A scene may lay its own light over the raiders standing in its zone
+  (`enemyTint`: a colour of the road's `tints` and its alpha, multiplied over each frame,
+  `src/render/fighters/zone-tint.js`). A zone's `lights`
   (`src/render/lights/`) lay cones of daylight and washes of colour on its world behind the
   fighters, the dark cut where the cones fall.
 - A zone may end in a ride instead of a road (`exit`, `src/data/missions/exits.js`): a `lift` or a
@@ -1661,7 +1674,11 @@ length.
   the heroes walk off the spot they landed on. A lift may set them down over open air, on a deck
   left where it arrived (a deck whose picture is `ride: true` is drawn by the ride, as its carrier).
   Under open sky a ride may lay the arriving zone's kit underside along its cut (`underside`) and
-  carry air of its own (`ambient`, `ride-air.js`).
+  carry air of its own (`ambient`, `ride-air.js`); a fall may name its own picture of the hole it
+  leaves (`hole`, raised `holeRise`, drawn `holeAlone` without the pit, `fall.js`) and of the shaft
+  under it (`holeShaft`, `seams.js`), and leave the hole's daylight off (`holeLight: false`,
+  `ride-life.js`); a lift may name the pictures of its opening (`opening`: `shaft`, `curb`), and a
+  shaft layer may drift sideways (`drift`, pixels a tick, `shaft-life.js`).
 - Roads of tiles have hazards of their own: blocks the roots let go once the lead hero passes their
   `trigger`, one that `stays` becoming a step (`falling-blocks.js`), timber props one blow knocks out
   from under their block (`timber-props.js`), fig roots that strike through the road while a zone's

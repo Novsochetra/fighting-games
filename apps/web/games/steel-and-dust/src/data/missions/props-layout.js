@@ -6,12 +6,16 @@ import { groundAt } from './terrain.js';
 // no door of its own, the last road's way out
 const ENTRY_X = 10;
 
+// a road whose light is far from the last one's lays its way in in its own light
+const ENTRY_LIGHTS = { entryAtNight: 'NightOut', entryInMist: 'MistOut' };
+
 function entry(spec, { terrain }) {
   if (!spec.entry) {
     return [];
   }
 
-  const kind = spec.entryAtNight ? spec.entry.replace(/Out$/, 'NightOut') : spec.entry;
+  const light = Object.keys(ENTRY_LIGHTS).find((key) => spec[key]);
+  const kind = light ? spec.entry.replace(/Out$/, ENTRY_LIGHTS[light]) : spec.entry;
 
   return [{ kind, x: ENTRY_X, y: groundAt(terrain, ENTRY_X) }];
 }

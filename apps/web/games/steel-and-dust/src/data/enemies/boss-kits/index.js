@@ -34,4 +34,6 @@ export const BOSS_KITS = {
   khleng: KHLENG_KIT,
   // Me Thmor fights with the Rust Colossus's kit until his own moves are made
   thmor: COLOSSUS_KIT,
+  // the Lamplighter fights with the Storm Djinn's kit until his own moves are made
+  lamplighter: DJINN_KIT,
 };

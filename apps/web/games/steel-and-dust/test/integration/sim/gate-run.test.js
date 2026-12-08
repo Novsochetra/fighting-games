@@ -13,7 +13,7 @@ import { createTestGame, press, runTicks } from '../../support/test-game.js';
 // every sound the game sends out kept with the tick it went on
 function clearedAt(missionIndex, { offset = 200, hero = 'moss' } = {}) {
   const heard = [];
-  const io = { sfx: (key) => heard.push({ tick: game.tickCount, key }) };
+  const io = { sfx: (key, _, where) => heard.push({ tick: game.tickCount, key, x: where?.x }) };
   const game = createTestGame({ settings: { hero }, io });
   selectMission(game, missionIndex);
   startPlay(game);
@@ -75,7 +75,9 @@ describe('the hero leaving a cleared road', () => {
         expect(game.player.x).toBeGreaterThan(doorway.left);
         expect(game.player.x).toBeLessThan(doorway.right + RUN_SPEED);
         expect(game.wallSmashed).toBe(false);
-        expect(heard.some((sound) => sound.key === 'break')).toBe(false);
+        // blocks on the road behind, which the hero was put past, still fall as he goes
+        const atDoor = (sound) => (sound.x ?? Infinity) >= mission.zones.at(-1).left;
+        expect(heard.some((sound) => sound.key === 'break' && atDoor(sound))).toBe(false);
         runUntil(game, () => game.missionIndex === mission.index + 1);
       }
     });

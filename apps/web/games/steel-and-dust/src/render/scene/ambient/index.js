@@ -34,6 +34,20 @@ import { drawTumbleweeds } from './tumbleweeds.js';
 import { drawVeil } from './veil.js';
 import { drawVultures } from './vultures.js';
 import { drawRain } from './rain.js';
+import { drawFogTide } from './fog-tide.js';
+import { drawRainSpan } from './rain-span.js';
+import { drawRainSplashes } from './rain-splashes.js';
+import { drawLampIntro } from './lamp-intro.js';
+import { drawGhostLights } from './ghost-lights.js';
+import { drawWaterStrip } from './water-strip.js';
+import { drawLightSprites } from './light-sprites.js';
+import { drawSteamPuffs } from './steam-puffs.js';
+import { drawHideTell } from './hide-tell.js';
+import { drawFogDevils } from './fog-devils.js';
+import { drawLanternArcs } from './lantern-arcs.js';
+import { drawConeMotes } from './cone-motes.js';
+import { drawSteamWisps } from './steam-wisps.js';
+import { drawPuddleRings } from './puddle-rings.js';
 
 export { wrapX } from './motion.js';
 
@@ -74,6 +88,20 @@ const AMBIENT_EFFECTS = {
   sheen: { draw: drawSheen, color: 'rain' },
   splashes: { draw: drawSplashes, color: 'rain' },
   cloudFlash: { draw: drawCloudFlash, color: 'strike' },
+  fogTide: { draw: drawFogTide, color: 'fogTide' },
+  rainSpan: { draw: drawRainSpan, color: 'rain' },
+  rainSplashes: { draw: drawRainSplashes, color: 'rain' },
+  lampIntro: { draw: drawLampIntro, color: 'lamps' },
+  ghostLights: { draw: drawGhostLights, color: 'ghostLights' },
+  waterStrip: { draw: drawWaterStrip, color: 'cisternWater' },
+  lightSprites: { draw: drawLightSprites, color: 'shaft' },
+  steamPuffs: { draw: drawSteamPuffs, color: 'steam' },
+  hideTell: { draw: drawHideTell, color: 'bird' },
+  fogDevils: { draw: drawFogDevils, color: 'steam' },
+  lanternArcs: { draw: drawLanternArcs, color: 'lamps' },
+  coneMotes: { draw: drawConeMotes, color: 'mote' },
+  steamWisps: { draw: drawSteamWisps, color: 'steam' },
+  puddleRings: { draw: drawPuddleRings, color: 'glints' },
 };
 
 // an unknown kind or a forest without the effect's color is skipped rather than breaking the frame;

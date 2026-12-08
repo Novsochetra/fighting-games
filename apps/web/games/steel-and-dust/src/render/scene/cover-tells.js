@@ -4,7 +4,7 @@ import { heroesOf, inFight } from '../../sim/coop/heroes.js';
 
 // a tell's frames step every `twitch` ticks; frame 0 is it at rest, the rest its twitch, played
 // from the start of every period. What the raider leaves the cover with plays its frames once,
-// every `flushTicks`
+// every `flushTicks`, climbing `flushRise` a tick (a bird taking off)
 const TWITCH = 6;
 const FLUSH_TICKS = 8;
 const GLINT_TICKS = 4;
@@ -101,7 +101,9 @@ function drawFlush(painter, { cover, tiles, tick }) {
   }
 
   const spot = tellSpot(cover);
-  drawPicture(painter.context, frames[index], { x: spot.x, bottom: spot.top });
+  const bottom = Math.round(spot.top - age * (tell.flushRise ?? 0));
+
+  drawPicture(painter.context, frames[index], { x: spot.x, bottom });
 }
 
 // what gives a hidden raider away over his cover's top, and what he leaves it with; behind the
@@ -111,7 +113,7 @@ export function drawCoverTells(painter, { game, tiles }) {
   const heroes = heroesOf(game);
 
   for (const cover of game.covers ?? []) {
-    if (cover.hider) {
+    if (cover.hider && !cover.hider.fled) {
       drawHiding(painter, { cover, tiles, tick, heroes });
     } else if (cover.flushed) {
       drawFlush(painter, { cover, tiles, tick });

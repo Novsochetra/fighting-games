@@ -1,14 +1,8 @@
-import { groundAt } from './terrain.js';
-
-function topAt(terrain, x) {
-  const decks = terrain.platforms.filter((deck) => x >= deck.x && x <= deck.x + deck.width);
-
-  return Math.min(groundAt(terrain, x), ...decks.map((deck) => deck.y));
-}
+import { groundAt, highestSurfaceAt } from './terrain.js';
 
 function floorOf(terrain, x, where) {
   if (where === 'top') {
-    return topAt(terrain, x);
+    return highestSurfaceAt(terrain, x);
   }
 
   return groundAt(terrain, x) - (typeof where === 'number' ? where : 0);

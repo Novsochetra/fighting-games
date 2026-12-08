@@ -1,6 +1,6 @@
 import { PAINTED_THEMES } from '../../art/painted-themes/index.js';
 import { VIEW_HEIGHT, VIEW_WIDTH } from '../../config.js';
-import { BOSS_KITS } from '../../data/enemies/boss-kits/index.js';
+import { bossTurned } from '../../sim/brains/enemy/boss-kit.js';
 import { clamp } from '../../lib/math.js';
 import { rideProgress } from '../../sim/stage/ride-motion.js';
 import { sceneSpan } from './zone-scenes.js';
@@ -76,8 +76,7 @@ function drawOne(context, { grade, colors, weight }) {
 
 function turnShare(game) {
   const boss = game.boss;
-  const below = boss && BOSS_KITS[boss.kind]?.phaseTwo?.below;
-  if (!below || !game.fighters.includes(boss) || boss.hp / boss.maxHp > below) {
+  if (!bossTurned(boss) || !game.fighters.includes(boss)) {
     turnedAt.delete(boss);
 
     return 0;

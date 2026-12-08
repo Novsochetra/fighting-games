@@ -247,3 +247,31 @@ describe("a cover's box", () => {
     });
   });
 });
+
+describe('a tell that takes fright', () => {
+  beforeEach(() => {
+    Math.random = seededRandom(9);
+  });
+  afterEach(() => {
+    Math.random = originalRandom;
+  });
+
+  it('flies off the moment the raider gathers himself, before he leaps, and only once', () => {
+    const bird = { ...TELL, sprite: 'bird', flush: 'bird-off', flees: true };
+    const { game } = coverGame(300 - HIDE.reach + 4);
+    hideBehind(game, { kind: 'assassin', cover: 300, tell: bird });
+    game.tickCount = 50;
+
+    run(game, 1);
+    const fled = game.covers[0].flushed;
+
+    expect(fled).toEqual({ tell: bird, tick: 50 });
+    expect(game.covers[0].hider).not.toBeNull();
+    expect(raiders(game)).toHaveLength(0);
+
+    run(game, HIDE.ready);
+
+    expect(raiders(game)).toHaveLength(1);
+    expect(game.covers[0].flushed).toBe(fled);
+  });
+});

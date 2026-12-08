@@ -45,6 +45,8 @@ export const ENEMY_ATLAS = {
   crocKing,
   cutter,
   djinn,
+  // the greyed copy keeps the Storm Djinn's frame layout
+  djinnFog: djinn,
   furnace,
   ghoul,
   gnoll,

@@ -7,7 +7,7 @@ import {
   layoutRootStrikes,
   layoutTimberProps,
 } from './root-hazards-layout.js';
-import { groundAt } from './terrain.js';
+import { groundAt, highestSurfaceAt } from './terrain.js';
 
 // a zone's `kegs`, `trees` and the like are offsets from its left wall, like its platforms', each
 // standing on the road
@@ -19,12 +19,6 @@ export function layoutOnRoad(zoneSpecs, zones, { terrain, key }) {
       return { x, y: groundAt(terrain, x) };
     }),
   );
-}
-
-function highestSurfaceAt(terrain, x) {
-  const decks = terrain.platforms.filter((deck) => x >= deck.x && x <= deck.x + deck.width);
-
-  return Math.min(groundAt(terrain, x), ...decks.map((deck) => deck.y));
 }
 
 // a zone's `breakables` are [offset, kind], or [offset, kind, 'top'] to stand on the deck over the

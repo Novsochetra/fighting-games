@@ -37,6 +37,12 @@ export function loadRides(loaders, spec) {
     {
       ...ride,
       carrier: loadCarrier(loaders, spec.folder, ride.carrier),
+      hole: picture(loaders, spec.folder, ride.hole),
+      holeShaft: picture(loaders, spec.folder, ride.holeShaft),
+      opening: ride.opening && {
+        shaft: picture(loaders, spec.folder, ride.opening.shaft),
+        curb: picture(loaders, spec.folder, ride.opening.curb),
+      },
       shaft: loadShaft(loaders, spec.folder, ride.shaft ?? { height: 0, layers: [] }),
     },
   ]);
@@ -45,7 +51,11 @@ export function loadRides(loaders, spec) {
 }
 
 export function ridePieces(rides) {
-  return Object.values(rides ?? {}).flatMap(({ carrier, shaft }) => [
+  return Object.values(rides ?? {}).flatMap(({ carrier, shaft, hole, holeShaft, opening }) => [
+    hole,
+    holeShaft,
+    opening?.shaft,
+    opening?.curb,
     carrier.picture,
     carrier.lit,
     ...carrier.frames.map((frame) => frame.picture),

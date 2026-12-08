@@ -2,6 +2,7 @@ import { BEAST_BOSSES } from './types/beast-bosses.js';
 import { BOSSES } from './types/bosses.js';
 import { FOOT_SOLDIERS } from './types/foot-soldiers.js';
 import { HEAVIES } from './types/heavies.js';
+import { HILL_BOSSES } from './types/hill-bosses.js';
 import { JUNGLE_RAIDERS } from './types/jungle-raiders.js';
 import { LAKE_BOSSES } from './types/lake-bosses.js';
 import { RANGED } from './types/ranged.js';
@@ -22,4 +23,5 @@ export const ENEMY_TYPES = {
   ...LAKE_BOSSES,
   ...SKY_BOSSES,
   ...SUMMIT_BOSSES,
+  ...HILL_BOSSES,
 };

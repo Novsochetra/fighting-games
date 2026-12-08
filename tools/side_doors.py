@@ -7,7 +7,7 @@ reads the Krea paintings of concepts/stages/side-doors/scripts/batch3.json (by d
 stands DOOR_HEIGHT sprite pixels tall, folds it to a palette of its own and writes it and its
 turned-round twin, the next road's way in, to apps/web/games/steel-and-dust/assets/sprites/props/doors/;
 the Bayon's twin also in the Tonle Sap's night. It prints each door's numbers for
-src/data/door-sprites.js: the doorway, the columns its steps climb and its feet.
+src/data/doors.js: the doorway, the columns its steps climb and its feet.
 
     ~/ComfyUI-Installs/ComfyUI/ComfyUI/.venv/bin/python3 tools/side_doors.py --own [<name> ...]
 

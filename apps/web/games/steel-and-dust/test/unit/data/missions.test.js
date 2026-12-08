@@ -20,16 +20,16 @@ const bossTypes = Object.entries(ENEMY_TYPES).filter(([, type]) => type.boss);
 
 const BAYON = MISSIONS.findIndex((mission) => mission.theme === 'bayon');
 
-describe('the seventeen missions', () => {
-  it('are seventeen, each with its own name and a scene theme that exists', () => {
-    expect(MISSIONS).toHaveLength(17);
-    expect(new Set(MISSIONS.map((mission) => mission.name)).size).toBe(17);
+describe('the eighteen missions', () => {
+  it('are eighteen, each with its own name and a scene theme that exists', () => {
+    expect(MISSIONS).toHaveLength(18);
+    expect(new Set(MISSIONS.map((mission) => mission.name)).size).toBe(18);
     for (const mission of MISSIONS) {
       expect(PAINTED_THEMES[mission.theme], mission.name).toBeDefined();
     }
   });
 
-  it('walk through the six forests from sunrise to night, out into the desert, to the temples, across the lake, up the holy mountain, into Ta Prohm, up the cliff to the mountain temple and up the jungle pyramid', () => {
+  it('walk through the six forests from sunrise to night, out into the desert, to the temples, across the lake, up the holy mountain, into Ta Prohm, up the cliff to the mountain temple, up the jungle pyramid and into the fog on Bokor', () => {
     expect(MISSIONS.slice(0, 6).map((mission) => mission.theme)).toEqual([
       'pineRidge',
       'oldGrove',
@@ -53,6 +53,7 @@ describe('the seventeen missions', () => {
       'taProhm',
       'preahVihear',
       'kohKer',
+      'bokor',
     ]);
   });
 
@@ -70,7 +71,7 @@ describe('the seventeen missions', () => {
     }
   });
 
-  it('ambush from overhead on every road with trees or towers to wait on, out of the sand on the desert ones, by boat on the lake and from behind cover on the jungle pyramid', () => {
+  it('ambush from overhead on every road with trees or towers to wait on, out of the sand on the desert ones, by boat on the lake and from behind cover on the jungle pyramid and Bokor', () => {
     expect(MISSIONS.flatMap(ambushesIn)).toEqual([
       ['Pine Ridge', 'drop'],
       ['Old Grove', 'drop'],
@@ -89,6 +90,7 @@ describe('the seventeen missions', () => {
       ['Tonle Sap', 'boat'],
       ['Tonle Sap', 'boat'],
       ...Array(12).fill(['Koh Ker', 'hide']),
+      ...Array(11).fill(['Bokor Mountain', 'hide']),
     ]);
   });
 
@@ -153,11 +155,12 @@ describe('the seventeen missions', () => {
     const ownBosses = MISSIONS.map((mission) => mission.boss);
     expect(new Set(ownBosses).size).toBe(bossTypes.length);
     expect(MISSIONS[BAYON].boss).toBe('guardian');
-    expect(MISSIONS.at(-5).boss).toBe('crocKing');
-    expect(MISSIONS.at(-4).boss).toBe('khla');
-    expect(MISSIONS.at(-3).boss).toBe('neakta');
-    expect(MISSIONS.at(-2).boss).toBe('khleng');
-    expect(MISSIONS.at(-1).boss).toBe('thmor');
+    expect(MISSIONS.at(-6).boss).toBe('crocKing');
+    expect(MISSIONS.at(-5).boss).toBe('khla');
+    expect(MISSIONS.at(-4).boss).toBe('neakta');
+    expect(MISSIONS.at(-3).boss).toBe('khleng');
+    expect(MISSIONS.at(-2).boss).toBe('thmor');
+    expect(MISSIONS.at(-1).boss).toBe('lamplighter');
   });
 
   it('bring the Warden Ox back to guard the road of the Bayon', () => {

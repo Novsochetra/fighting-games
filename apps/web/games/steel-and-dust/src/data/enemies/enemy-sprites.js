@@ -95,6 +95,12 @@ export const ENEMY_SPRITES = {
     `${bossStrips(4, 5)}, thunderFist 8/3, dustDevil 8/4, eyeOfStorm 12/6`,
     TALL_BOSS,
   ),
+  // greyed for Bokor's moonlit roof, where it stands in for the Lamplighter until his own are drawn
+  djinnFog: sheet(
+    'djinn-fog.png',
+    `${bossStrips(4, 5)}, thunderFist 8/3, dustDevil 8/4, eyeOfStorm 12/6`,
+    TALL_BOSS,
+  ),
   furnace: sheet(
     'furnace.png',
     `${bossStrips(5, 5)}, fireFlail 10/6, slagPot 8/4, meltdown 10/4`,

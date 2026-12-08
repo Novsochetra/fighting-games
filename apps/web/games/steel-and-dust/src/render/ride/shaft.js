@@ -1,7 +1,7 @@
 import { VIEW_HEIGHT, VIEW_WIDTH } from '../../config.js';
 import { clamp } from '../../lib/math.js';
 import { isDrawable } from './ride-art.js';
-import { flightOf, layerPicture } from './shaft-life.js';
+import { driftLefts, flightOf, layerPicture } from './shaft-life.js';
 import { drawPlate, zonePlate } from '../scene/zone-plates.js';
 import { sceneSpan } from '../scene/zone-scenes.js';
 
@@ -21,7 +21,11 @@ function layerTops(layer, { image, scroll, direction, shaftHeight }) {
   }).filter((top) => top < VIEW_HEIGHT && top + image.height > 0);
 }
 
-function layerLefts(layer, image) {
+function layerLefts(layer, image, tick) {
+  if (layer.drift) {
+    return driftLefts(layer, image, tick);
+  }
+
   const x = layer.x ?? 0;
   const width = layer.width ?? image.width;
   const count = Math.max(1, Math.ceil(width / image.width));
@@ -59,7 +63,7 @@ function drawLayer(context, { layer, layout }) {
   for (const top of layerTops(layer, { image, ...layout })) {
     const flight = flightOf(layer, { top, direction: layout.direction });
     const piece = layerPicture(layer, { tick: layout.tick ?? 0, flying: flight.flying });
-    layerLefts(layer, image).forEach((left) =>
+    layerLefts(layer, image, layout.tick ?? 0).forEach((left) =>
       context.drawImage(piece.image, left + flight.x, top + flight.y),
     );
   }

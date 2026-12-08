@@ -9,7 +9,7 @@ import { rideColors } from './ride-colors.js';
 import { drawSlabs } from './fall.js';
 import { drawRideLife, drawUnderRiders } from './ride-life.js';
 import { drawOpenSky } from './open-sky.js';
-import { drawLiftOpening, drawSeam } from './seams.js';
+import { drawHoleShaft, drawLiftOpening, drawSeam } from './seams.js';
 import { drawPlates, drawShaft } from './shaft.js';
 import { drawRideAir } from './ride-air.js';
 import { drawArrivingUnderside } from './underside.js';
@@ -33,7 +33,7 @@ const holeOnScreen = (ride) => ({
 
 // where the zones meet the shaft their ground runs on into it, and a lift comes up through an
 // opening in the zone above; under open sky (`openAir`) the shaft's own plates meet them instead
-function drawJoins(painter, { scene, ride, lower, upper }) {
+function drawJoins(painter, { scene, ride, lower, upper, art }) {
   const colors = rideColors(scene.theme);
   const gap = ride.kind === 'fall' ? holeOnScreen(ride) : null;
   const edge = upper.offsetY + VIEW_HEIGHT;
@@ -41,12 +41,14 @@ function drawJoins(painter, { scene, ride, lower, upper }) {
   const shade = colors.wash;
   drawSeam(painter, { kit: upper.kit, cameraX: upper.cameraX, edge, below: true, gap, shade });
   drawSeam(painter, { kit: lower.kit, cameraX: lower.cameraX, edge: lower.offsetY, below: false });
+  drawHoleShaft(painter, { picture: art?.holeShaft, gap, edge });
 
   if (ride.kind === 'lift' && ride.opening !== false) {
     const top = upper.offsetY + ride.to.floor;
     const bottom = Math.min(VIEW_HEIGHT, edge + SEAM_DEPTH);
     const deck = { x: ride.carrier.x - ride.to.cameraX, width: ride.carrier.width };
-    drawLiftOpening(painter, { kit: upper.kit, deck, top, bottom, colors });
+    const opening = { kit: upper.kit, deck, top, bottom, colors, art: art?.opening };
+    drawLiftOpening(painter, opening);
   }
 }
 
@@ -72,7 +74,7 @@ function drawBands(painter, { view, scene, ride, layout, art }) {
 
   if (!openAir) {
     const [lower, upper] = direction > 0 ? zones : [...zones].reverse();
-    drawJoins(painter, { scene, ride, lower, upper });
+    drawJoins(painter, { scene, ride, lower, upper, art });
   }
 
   return zones;
@@ -170,7 +172,7 @@ export function drawRide(painter, { view, scene }) {
     drawArrivingFronts(painter, { scene, ride, zone: zones[1] });
   }
 
-  drawRideLife(painter, { scene, ride, progress, colors: rideColors(scene.theme) });
+  drawRideLife(painter, { scene, ride, art, progress, colors: rideColors(scene.theme) });
 
   drawRideAir(painter, { scene, art, progress });
   drawShaft(painter, { art, layout, plane: 'front' });

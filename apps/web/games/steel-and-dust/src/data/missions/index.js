@@ -16,6 +16,7 @@ import { PHNOM_KULEN } from './specs/14-phnom-kulen.js';
 import { TA_PROHM } from './specs/15-ta-prohm.js';
 import { PREAH_VIHEAR } from './specs/16-preah-vihear.js';
 import { KOH_KER } from './specs/17-koh-ker.js';
+import { BOKOR } from './specs/18-bokor.js';
 
 export const MISSIONS = [
   PINE_RIDGE,
@@ -35,6 +36,7 @@ export const MISSIONS = [
   TA_PROHM,
   PREAH_VIHEAR,
   KOH_KER,
+  BOKOR,
 ].map(layoutMission);
 
 export function missionAt(index) {

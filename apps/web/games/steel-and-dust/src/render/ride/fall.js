@@ -21,19 +21,36 @@ function drawCracks(painter, { x, width, floor, colors }) {
 const BURST_TICKS = 24;
 const PIT_LIGHT = 0.6;
 
-// the hole the floor leaves: a dark pit, the laterite under the paving broken off down its sides
-// and the paving's own end at its lips, and a burst of dust as it goes
-function drawHole(painter, { spot, kit, colors, since }) {
+function drawPit(painter, { spot, colors, hole }) {
   const { x, width, floor } = spot;
-  // the pit is slate dark, not black: the shaft's dark under the wash of the light going
+  if (hole?.ready) {
+    const left = Math.round(x + width / 2 - hole.image.width / 2);
+    painter.context.drawImage(hole.image, left, floor);
+
+    return;
+  }
+
+  // slate dark, not black: the shaft's dark under the wash of the light going
   painter.use(colors.shaft).rect(x, floor, width, VIEW_HEIGHT - floor);
   painter
     .alpha(PIT_LIGHT)
     .use(colors.wash)
     .rect(x, floor, width, VIEW_HEIGHT - floor);
   painter.alpha(1);
+}
+
+function drawHole(painter, { spot, kit, colors, since, hole }) {
+  if (hole?.alone && hole.picture?.ready) {
+    drawOwnHole(painter, { spot, hole });
+    drawBurst(painter, { spot, colors, since });
+
+    return;
+  }
+
+  drawPit(painter, { spot, colors, hole: hole?.picture });
 
   if (kit) {
+    const { x, width, floor } = spot;
     for (let y = floor; y < VIEW_HEIGHT; y += TILE) {
       const seed = tileHash(x, y);
       drawCell(painter.context, kit, { piece: 'faceR', seed, x: x - TILE, y });
@@ -44,12 +61,20 @@ function drawHole(painter, { spot, kit, colors, since }) {
     drawCell(painter.context, kit, { piece: 'capL', seed: 0, x: x + width, y: floor });
   }
 
-  if (since < BURST_TICKS) {
-    drawBurst(painter, { spot, colors, since });
-  }
+  drawBurst(painter, { spot, colors, since });
+}
+
+function drawOwnHole(painter, { spot, hole }) {
+  const { image } = hole.picture;
+  const left = Math.round(spot.x + spot.width / 2 - image.width / 2);
+  painter.context.drawImage(image, left, spot.floor - hole.rise);
 }
 
 function drawBurst(painter, { spot, colors, since }) {
+  if (since >= BURST_TICKS) {
+    return;
+  }
+
   const share = since / BURST_TICKS;
   painter.alpha(0.8 * (1 - share)).use(colors.dust);
   for (let puff = 0; puff < 9; puff++) {
@@ -62,9 +87,9 @@ function drawBurst(painter, { spot, colors, since }) {
 }
 
 // the floor in the zone left, as its heroes go: cracking, sagging, then a hole where it was
-export function drawBreakingFloor(painter, { spot, ride, kit, colors }) {
+export function drawBreakingFloor(painter, { spot, ride, kit, colors, hole = null }) {
   if (ride.time >= ride.brace) {
-    drawHole(painter, { spot, kit, colors, since: ride.time - ride.brace });
+    drawHole(painter, { spot, kit, colors, since: ride.time - ride.brace, hole });
 
     return;
   }

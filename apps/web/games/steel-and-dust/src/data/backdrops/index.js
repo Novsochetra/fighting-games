@@ -1,6 +1,7 @@
 import { ANGKOR_WAT } from './angkor-wat.js';
 import { BAMBOO_PASS } from './bamboo-pass.js';
 import { BAYON } from './bayon.js';
+import { BOKOR } from './bokor.js';
 import { EMBER_WOODS } from './ember-woods.js';
 import { FIREFLY_HOLLOW } from './firefly-hollow.js';
 import { IRON_WORKS } from './iron-works.js';
@@ -43,4 +44,5 @@ export const PAINTED_BACKDROPS = {
   taProhm: TA_PROHM,
   preahVihear: PREAH_VIHEAR,
   kohKer: KOH_KER,
+  bokor: BOKOR,
 };

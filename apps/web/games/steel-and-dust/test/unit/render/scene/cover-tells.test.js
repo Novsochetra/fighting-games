@@ -12,7 +12,7 @@ const TILES = {
     bird: Object.assign(picture('bird-0'), { frames: [picture('bird-0'), picture('bird-1')] }),
   },
 };
-const TELL = { sprite: 'tuft', period: 120, glintRange: 100, flush: 'bird' };
+const TELL = { sprite: 'tuft', period: 120, glintRange: 100, flush: 'bird', flushRise: 0.6 };
 
 function recorder() {
   const drawn = [];
@@ -131,7 +131,7 @@ describe("a hidden raider's tell", () => {
 });
 
 describe('a cover a raider has left', () => {
-  it('lets the bird he startled burst out of it, its frames once', () => {
+  it('lets the bird he startled climb out of it, its frames once', () => {
     const flushed = { tell: TELL, tick: 50 };
     const shown = (tick) => {
       const { painter, drawn } = recorder();
@@ -141,8 +141,18 @@ describe('a cover a raider has left', () => {
     };
 
     expect(shown(50)).toEqual([['bird-0', 235, 144 - 8]]);
-    expect(shown(58)).toEqual([['bird-1', 235, 144 - 8]]);
+    expect(shown(58)[0][0]).toBe('bird-1');
+    expect(shown(58)[0][2]).toBeLessThan(144 - 8);
     expect(shown(66)).toEqual([]);
+  });
+
+  it('shows the bird flying off, not the tell, while a raider whose tell fled still gathers himself', () => {
+    const flushed = { tell: TELL, tick: 50 };
+    const hider = { kind: 'assassin', tell: TELL, ready: 3, fled: true };
+    const { painter, drawn } = recorder();
+    drawCoverTells(painter, { game: gameWith({ hider, flushed }, { tick: 50 }), tiles: TILES });
+
+    expect(drawn).toEqual([['bird-0', 235, 144 - 8]]);
   });
 
   it('lets two dry leaves fall from a tell that sheds, at the start of each twitch only', () => {
@@ -157,6 +167,14 @@ describe('a cover a raider has left', () => {
 
     expect(leaves(0)).toHaveLength(2);
     expect(leaves(60)).toEqual([]);
+  });
+
+  it('holds still where it burst for a tell whose flush does not climb', () => {
+    const { painter, drawn } = recorder();
+    const flushed = { tell: { ...TELL, flushRise: undefined }, tick: 50 };
+    drawCoverTells(painter, { game: gameWith({ flushed }, { tick: 58 }), tiles: TILES });
+
+    expect(drawn).toEqual([['bird-1', 235, 144 - 8]]);
   });
 
   it('shows nothing for a tell with no bird', () => {

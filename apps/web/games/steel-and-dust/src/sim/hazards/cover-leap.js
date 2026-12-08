@@ -51,10 +51,12 @@ export function leapOut(game, cover, { dazed }) {
     dropping: !dazed,
   });
 
+  // a tell that fled as he gathered himself has gone already
+  const fled = cover.hider.fled ? cover.flushed : null;
   Object.assign(cover, {
     hider: null,
     leaper: dazed ? null : raider,
-    flushed: { tell, tick: game.tickCount },
+    flushed: fled ?? { tell, tick: game.tickCount },
   });
 
   burst(game, cover, tell);

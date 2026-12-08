@@ -49,7 +49,17 @@ function drawTelegraph(painter, sheets, at) {
   painter.alpha(1);
 }
 
-export function drawSpriteEnemy(painter, { sheets, fighter, shakeX, tickCount, floor }) {
+function drawZoneTint(painter, sheets, { at, zoneTint }) {
+  const { context } = painter;
+  context.save();
+  context.globalCompositeOperation = 'multiply';
+  painter.alpha(zoneTint.alpha);
+  drawEnemyFrame(painter, sheets, { ...at, tint: zoneTint.color });
+  context.restore();
+}
+
+export function drawSpriteEnemy(painter, options) {
+  const { sheets, fighter, shakeX, tickCount, floor, zoneTint = null } = options;
   if (isBossWindingUp(fighter)) {
     drawDangerZone(painter, fighter, tickCount, floor);
   }
@@ -67,6 +77,10 @@ export function drawSpriteEnemy(painter, { sheets, fighter, shakeX, tickCount, f
   drawMirages(painter, sheets, { fighter, frame: at.frame, tickCount });
   drawGuardianBehind(painter, sheets, { fighter, at, floor, tickCount });
   drawEnemyFrame(painter, sheets, { ...at, tint: hitTint(fighter) });
+  if (zoneTint) {
+    drawZoneTint(painter, sheets, { at, zoneTint });
+  }
+
   drawGuardianOver(painter, { fighter, tickCount });
   if (isTelegraphing(fighter, tickCount)) {
     drawTelegraph(painter, sheets, at);

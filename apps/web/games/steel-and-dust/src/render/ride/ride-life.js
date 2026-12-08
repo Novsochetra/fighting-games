@@ -115,7 +115,7 @@ function drawLeaves(painter, { scene, ride, progress }) {
 
 // falling, dust streaks up past the heroes, and for the first of the way the daylight of the hole
 // they fell through follows them down
-function drawFallLife(painter, { ride, colors, progress }) {
+function drawFallLife(painter, { ride, colors, progress, holeLight }) {
   const left = carrierLeft(ride);
   const feet = riderFloor(ride);
   painter.use(colors.dust);
@@ -126,7 +126,7 @@ function drawFallLife(painter, { ride, colors, progress }) {
   }
 
   const share = 1 - progress / HOLE_LIGHT_UNTIL;
-  if (share > 0) {
+  if (share > 0 && holeLight) {
     const { context } = painter;
     context.save();
     context.globalCompositeOperation = 'lighter';
@@ -140,14 +140,14 @@ function drawFallLife(painter, { ride, colors, progress }) {
   painter.alpha(1);
 }
 
-export function drawRideLife(painter, { scene, ride, progress, colors }) {
+export function drawRideLife(painter, { scene, ride, art = null, progress, colors }) {
   painter.context.setTransform(RENDER_SCALE, 0, 0, RENDER_SCALE, 0, 0);
   if (ride.kind === 'lift') {
     drawTrail(painter, { ride, colors });
     drawLeaves(painter, { scene, ride, progress });
     drawDaylight(painter, { colors, progress });
   } else if (ride.time >= ride.brace) {
-    drawFallLife(painter, { ride, colors, progress });
+    drawFallLife(painter, { ride, colors, progress, holeLight: art?.holeLight !== false });
   }
 }
 

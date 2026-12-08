@@ -28,6 +28,7 @@ export function loadZoneScenes(loaders, spec) {
       afterBoss: scene.afterBoss ?? null,
       phaseTwo: scene.phaseTwo ?? null,
       cutAt: scene.cutAt,
+      enemyTint: scene.enemyTint ?? null,
     },
   ]);
 

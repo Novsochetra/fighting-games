@@ -1,6 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { GROUND_Y } from '../../../src/config.js';
-import { FLAT_TERRAIN, layoutTerrain } from '../../../src/data/missions/terrain.js';
+import {
+  FLAT_TERRAIN,
+  highestSurfaceAt,
+  layoutTerrain,
+} from '../../../src/data/missions/terrain.js';
 
 const zones = [
   { left: 300, right: 684 },
@@ -91,5 +95,18 @@ describe('laying out terrain', () => {
       { x: 340, y: GROUND_Y - 56, width: 64, kind: 'planks' },
       { x: 1084, y: GROUND_Y - 30, width: 48, kind: 'rock' },
     ]);
+  });
+});
+
+describe('the highest surface over a spot', () => {
+  const terrain = { heights: new Array(600).fill(184), platforms: [{ x: 150, y: 120, width: 40 }] };
+
+  it('is a deck over the ground where one stands, else the ground', () => {
+    expect(highestSurfaceAt(terrain, 160)).toBe(120);
+    expect(highestSurfaceAt(terrain, 100)).toBe(184);
+  });
+
+  it('is the ground on a road with no decks', () => {
+    expect(highestSurfaceAt({ heights: [184, 184] }, 1)).toBe(184);
   });
 });
