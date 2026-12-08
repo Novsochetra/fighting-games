@@ -1,0 +1,29 @@
+import { describe, expect, it } from 'vitest';
+import { GROUND_Y } from '../../../src/config.js';
+import { layoutRoadProps } from '../../../src/data/missions/hazards-layout.js';
+import { layoutTerrain } from '../../../src/data/missions/terrain.js';
+
+const ZONE = { left: 300, right: 1068, waves: [{}] };
+
+describe("a zone's breakables", () => {
+  it('stand on the road, or on the deck over their spot when they say so', () => {
+    const spec = {
+      ground: [[0, 0]],
+      platforms: [{ at: 100, width: 64, rise: 48, kind: 'tile' }],
+      breakables: [
+        [120, 'jar', 'top'],
+        [120, 'jar'],
+        [300, 'jar', 'top'],
+      ],
+    };
+    const terrain = layoutTerrain([spec], [ZONE], 1400);
+
+    const { breakables } = layoutRoadProps([spec], [ZONE], terrain);
+
+    expect(breakables).toEqual([
+      { x: 420, y: GROUND_Y - 48, kind: 'jar' },
+      { x: 420, y: GROUND_Y, kind: 'jar' },
+      { x: 600, y: GROUND_Y, kind: 'jar' },
+    ]);
+  });
+});

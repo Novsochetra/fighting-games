@@ -8,9 +8,11 @@ import { DOOR_SPRITES } from './door-sprites.js';
 // A broken wall's `doorway` is the opening the hero goes through, [left, top, right, bottom] in the
 // sprite's own pixels, a black hole painted in it (`dark`) the hero steps into and fades in. A door
 // seen from the side (`side`) is up its sill's step from the road, and the hero goes in behind its
-// far jamb. Every other road ends at a door (door-sprites.js)
+// far jamb. Ta Prohm ends at a doorway its roots sealed, which they open once its boss sleeps;
+// every other road ends at a door (door-sprites.js)
 const DOORWAYS = {
   poolDoorBroken: { opening: [64, 240, 89, 364], dark: true, side: true },
+  tpDoorBroken: { opening: [40, 86, 82, 164] },
 };
 
 // a wall whose door stands back from its left edge (the pool's tower, its door in a porch over a
@@ -38,6 +40,18 @@ const SPRITES = {
     feetX: 20,
     feetY: 383,
   },
+  // the Great Tree's court is closed by a doorway its roots have sealed, which draw back once the
+  // Root Guardian sleeps; the fallen trunk is the road to the court
+  tpDoor: {
+    file: 'tp-door.png',
+    width: 122,
+    paintedRight: 122,
+    feetX: 0,
+    feetY: 180,
+    opensWithBoss: true,
+  },
+  tpDoorBroken: { file: 'tp-door-broken.png', width: 122, paintedRight: 122, feetX: 0, feetY: 180 },
+  tpTrunk: { file: 'tp-trunk.png', width: 784, paintedRight: 784, feetX: 0, feetY: 80, reach: 400 },
 };
 
 export const PROP_SPRITES = {

@@ -10,6 +10,7 @@ import { PHNOM_KULEN } from './phnom-kulen.js';
 import { PINE_RIDGE } from './pine-ridge.js';
 import { RAIDER_CAMP } from './raider-camp.js';
 import { SANDSTORM_PASS } from './sandstorm-pass.js';
+import { TA_PROHM } from './ta-prohm.js';
 import { TONLE_SAP } from './tonle-sap.js';
 import { WARDEN_FORTRESS } from './warden-fortress.js';
 
@@ -30,4 +31,5 @@ export const PAINTED_THEMES = {
   bayon: BAYON,
   tonleSap: TONLE_SAP,
   phnomKulen: PHNOM_KULEN,
+  taProhm: TA_PROHM,
 };

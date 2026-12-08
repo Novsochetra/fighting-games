@@ -26,8 +26,8 @@ describe("a road's way out and way in", () => {
   const doors = MISSIONS.filter((mission) => mission.wayOut.standsOpen);
   const gates = MISSIONS.filter((mission) => !mission.wayOut.standsOpen);
 
-  it('closes every road on a door but the Tonle Sap, which closes on its gate', () => {
-    expect(gates.map((mission) => mission.theme)).toEqual(['tonleSap']);
+  it('closes every road on a door but the Tonle Sap and Ta Prohm, which close on a gate', () => {
+    expect(gates.map((mission) => mission.theme)).toEqual(['tonleSap', 'taProhm']);
   });
 
   for (const mission of doors) {
@@ -45,7 +45,7 @@ describe("a road's way out and way in", () => {
     });
   }
 
-  for (const mission of doors.slice(0, -1)) {
+  for (const mission of doors.filter(({ index }) => MISSIONS[index + 1])) {
     it(`turns ${mission.name}'s door round for the next road, its steps coming down on the right`, () => {
       const { wayIn } = MISSIONS[mission.index + 1];
       const { foot, head, rise } = wayIn.steps;

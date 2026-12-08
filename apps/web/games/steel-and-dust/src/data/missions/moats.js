@@ -8,22 +8,31 @@ export const MOAT_LEVEL = VIEW_HEIGHT + 8;
 // ever lands on it
 const MOAT_BED = MOAT_LEVEL + 120;
 
-// a zone's `moats` are [from, to] offsets from its left wall, cut through the road to the water;
-// its `gullies` are cut the same way, but the hero can walk off their edge (`gully`)
+// a zone's `moats` are [from, to] offsets from its left wall, cut through the road to the water,
+// or [from, to, 'air'], a gap with nothing under it but the far scenery; its `gullies` are cut the
+// same way, but the hero can walk off their edge (`gully`)
+function carveSpan(left, [from, to, look, art], gully) {
+  const span = { from: left + from, to: left + to, level: MOAT_LEVEL, gully };
+  if (look === 'air') {
+    Object.assign(span, { air: true }, art && { art });
+  }
+
+  return span;
+}
+
 export function carveMoats(zoneSpecs, zones, heights) {
   return zoneSpecs.flatMap((spec, index) => {
-    const carve =
-      (gully) =>
-      ([from, to]) => {
-        const left = zones[index].left;
-        const span = { from: left + from, to: left + to, level: MOAT_LEVEL, gully };
+    const left = zones[index].left;
+    const spans = [
+      ...(spec.moats ?? []).map((moat) => carveSpan(left, moat, false)),
+      ...(spec.gullies ?? []).map((gully) => carveSpan(left, gully, true)),
+    ];
 
-        heights.fill(MOAT_BED, span.from, span.to);
+    for (const span of spans) {
+      heights.fill(MOAT_BED, span.from, span.to);
+    }
 
-        return span;
-      };
-
-    return [...(spec.moats ?? []).map(carve(false)), ...(spec.gullies ?? []).map(carve(true))];
+    return spans;
   });
 }
 

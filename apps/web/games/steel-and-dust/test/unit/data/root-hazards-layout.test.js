@@ -1,0 +1,71 @@
+import { describe, expect, it } from 'vitest';
+import { GROUND_Y } from '../../../src/config.js';
+import {
+  layoutFallingBlocks,
+  layoutRootStrikes,
+  layoutTimberProps,
+} from '../../../src/data/missions/root-hazards-layout.js';
+import { layoutTerrain } from '../../../src/data/missions/terrain.js';
+
+const ZONE = { left: 300, right: 1068, waves: [{}, {}, {}] };
+const SPEC = {
+  ground: [
+    [0, 0],
+    [700, 0],
+    [700, 16],
+    [800, 16],
+  ],
+  blocks: [
+    [200, 300, 216, 136],
+    [250, 260, 216, 100],
+  ],
+  fallingBlocks: [
+    { at: 220, trigger: 100, stays: true },
+    { at: 255, trigger: 150 },
+    { at: 400, trigger: 350 },
+  ],
+  timberProps: [{ at: 500 }, { at: 720 }],
+  rootStrikes: [
+    { at: 600, every: 120, first: 30, glow: 'amber' },
+    { at: 640, every: 90, first: 0 },
+  ],
+};
+const terrain = layoutTerrain([SPEC], [ZONE], 1400);
+
+describe('the hazards the roots hold over a tiled zone', () => {
+  it('hangs each falling block from the lowest underside over it, or the top of the view', () => {
+    const blocks = layoutFallingBlocks([SPEC], [ZONE], terrain);
+
+    expect(blocks).toEqual([
+      { x: 520, trigger: 400, stays: true, ceiling: GROUND_Y - 136, floor: GROUND_Y },
+      { x: 555, trigger: 450, stays: false, ceiling: GROUND_Y - 100, floor: GROUND_Y },
+      { x: 700, trigger: 650, stays: false, ceiling: 0, floor: GROUND_Y },
+    ]);
+  });
+
+  it('stands each timber prop on the road under its spot', () => {
+    const props = layoutTimberProps([SPEC], [ZONE], terrain);
+
+    expect(props).toEqual([
+      { x: 800, floor: GROUND_Y },
+      { x: 1020, floor: GROUND_Y - 16 },
+    ]);
+  });
+
+  it("sets each root strike's beat to the zone's last wave, its glow gold unless it names one", () => {
+    const strikes = layoutRootStrikes([SPEC], [ZONE]);
+
+    expect(strikes).toEqual([
+      { x: 900, glow: 'amber', every: 120, first: 30, zone: 0, lastWave: 2 },
+      { x: 940, glow: null, every: 90, first: 0, zone: 0, lastWave: 2 },
+    ]);
+  });
+
+  it('lays nothing for a zone without them', () => {
+    const bare = [{ ground: [[0, 0]] }];
+
+    expect(layoutFallingBlocks(bare, [ZONE], terrain)).toEqual([]);
+    expect(layoutTimberProps(bare, [ZONE], terrain)).toEqual([]);
+    expect(layoutRootStrikes(bare, [ZONE])).toEqual([]);
+  });
+});

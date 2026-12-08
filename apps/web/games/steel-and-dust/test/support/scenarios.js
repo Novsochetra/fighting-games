@@ -1,7 +1,6 @@
 import { BOSS_SCENARIOS } from './boss-scenarios.js';
 import { COOP_SCENARIO } from './coop-scenario.js';
-import { KULEN_SCENARIO } from './kulen-scenario.js';
-import { TONLE_SAP_SCENARIO } from './tonle-sap-scenario.js';
+import { LATE_SCENARIOS } from './late-scenarios.js';
 
 export const SCENARIOS = {
   campaign: {
@@ -142,7 +141,6 @@ export const SCENARIOS = {
     renderEvery: 240,
     scheduled: { 600: ['fill'], 1200: ['w4'], 2400: ['w2'], 3000: ['fill'], 3600: ['w3'] },
   },
-  tonleSap: TONLE_SAP_SCENARIO,
-  phnomKulen: KULEN_SCENARIO,
+  ...LATE_SCENARIOS,
   coop: COOP_SCENARIO,
 };

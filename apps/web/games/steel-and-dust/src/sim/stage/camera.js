@@ -1,6 +1,9 @@
 import { VIEW_WIDTH } from '../../config.js';
 import { clamp } from '../../lib/math.js';
+import { leadHero } from '../coop/heroes.js';
 import { missionOf } from './mission.js';
+
+const LANDED_HOLD = 24;
 
 // two heroes on the road share the screen: the camera keeps their middle in the centre, and the
 // screen's edges hold each one in, so neither can walk off and leave the other behind
@@ -13,14 +16,37 @@ function heroesMiddle(game) {
   return (player.x + partner.x) / 2 - VIEW_WIDTH / 2;
 }
 
-// the camera keeps the hero a little left of center, inside the zone when one is running
+// the camera keeps the hero a little left of center, inside the zone when one is running; past a
+// ride it never looks back down the road the ride carried the heroes over
 export function cameraTarget(game) {
-  const { left, right } = game.arena ?? { left: 0, right: missionOf(game).length };
+  const road = { left: game.stage?.roadFrom ?? 0, right: missionOf(game).length };
+  const { left, right } = game.arena ?? road;
 
   return clamp(heroesMiddle(game), left, right - VIEW_WIDTH);
 }
 
+const hasLanded = (stage) => stage?.landed !== undefined && stage?.landed !== null;
+
+// once a ride lands, the camera holds the picture the heroes arrived in until they walk off
+// (`landed`, where they stood), so the screen they rode into does not slide away under them
+function holdsStill(game) {
+  const { stage } = game;
+  if (stage?.exit?.phase === 'ride') {
+    return true;
+  }
+
+  return hasLanded(stage) && Math.abs(leadHero(game).x - stage.landed) < LANDED_HOLD;
+}
+
 export function updateCamera(game) {
+  if (holdsStill(game)) {
+    return;
+  }
+
+  if (hasLanded(game.stage)) {
+    game.stage.landed = null;
+  }
+
   const camera = game.camera;
   const target = cameraTarget(game);
   camera.x += (target - camera.x) * 0.12;

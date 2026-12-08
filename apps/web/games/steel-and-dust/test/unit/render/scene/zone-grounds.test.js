@@ -38,7 +38,7 @@ describe("a zone's own ground", () => {
 
   it('cuts its stretches out of the road around it with an even-odd clip', () => {
     const { context, log } = createRecordingContext(null);
-    clipOutside(context, [{ from: 500, to: 800 }], 450);
+    clipOutside(context, [{ from: 500, to: 800 }], { cameraX: 450 });
 
     expect(log[0]).toBe('beginPath()');
     expect(log).toContain('clip(evenodd)');

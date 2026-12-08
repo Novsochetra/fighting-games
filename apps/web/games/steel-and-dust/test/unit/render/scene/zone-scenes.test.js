@@ -43,6 +43,17 @@ describe("a zone's own scene", () => {
     expect(first).toBe(VIEW_WIDTH / 2);
   });
 
+  it("stands a layer anchored on its zone with its left edge on the screen's left as the zone starts", () => {
+    const court = layer(400, 0.5);
+    const span = { from: 1218, to: 2670 };
+
+    const [first] = layerTiles(court, span, 1368, 1368);
+    const [later] = layerTiles(court, span, 1468, 1368);
+
+    expect(first).toBe(0);
+    expect(later).toBe(-50);
+  });
+
   it('skips the copies out of sight', () => {
     const tiles = layerTiles(layer(100, 1), { from: 0, to: 5000 }, 2000);
 

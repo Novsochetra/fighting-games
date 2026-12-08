@@ -14,4 +14,5 @@ export const BOSS_ULT_COLORS = {
   naga: { dim: '#02101a', title: '#7ff0ff', ring: '#e6fbff' },
   khla: { dim: '#0a1206', title: '#ffb43a', ring: '#ffe2a8' },
   crocKing: { dim: '#040e08', title: '#e4c25a', ring: '#f0e2b0' },
+  neakta: { dim: '#0d0a06', title: '#ffd27a', ring: '#fff3c4' },
 };

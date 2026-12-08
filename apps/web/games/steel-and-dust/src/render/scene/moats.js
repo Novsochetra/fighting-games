@@ -101,7 +101,8 @@ function drawGully(painter, { from, to }, { colors, ground, deep, cliff, picture
 
 export function drawMoats(painter, { water, cameraX, tick, glints, gully, summons, sheets }) {
   for (const span of water ?? []) {
-    if (span.to > cameraX && span.from < cameraX + VIEW_WIDTH) {
+    // a gap open to the air shows the far scenery through it, and nothing splashes in it
+    if (!span.air && span.to > cameraX && span.from < cameraX + VIEW_WIDTH) {
       if (gully) {
         drawGully(painter, span, gully);
       } else {

@@ -2,6 +2,7 @@ import { VIEW_WIDTH } from '../../config.js';
 import { loadBackdropImage as loadImage } from './backdrop-image.js';
 import { drawFlow, loadFlow } from './layer-flows.js';
 import { drawLights } from './scene-lights.js';
+import { drawZonePlates } from './zone-plates.js';
 
 // a layer lines up with the road where the screen's middle is, so the scenes of two zones meet
 // at the road between them whatever their drift
@@ -25,8 +26,11 @@ export function loadZoneScenes(loaders, spec) {
   const scenes = Object.entries(spec.scenes).map(([name, scene]) => [
     name,
     {
+      plate: scene.plate ? loadLayers(loaders, spec.folder, [scene.plate])[0] : null,
       layers: loadLayers(loaders, spec.folder, scene.layers),
       fronts: loadLayers(loaders, spec.folder, scene.fronts),
+      ambient: scene.ambient ?? null,
+      afterBoss: scene.afterBoss ?? null,
     },
   ]);
 
@@ -42,10 +46,10 @@ export function zoneScenePieces(zoneScenes) {
   }
 
   const scenes = Object.values(zoneScenes.byName);
-  const layers = scenes.flatMap((scene) => [...scene.layers, ...scene.fronts]);
-  const flows = layers.map((layer) => layer.flow).filter(Boolean);
+  const layers = scenes.flatMap((scene) => [scene.plate, ...scene.layers, ...scene.fronts]);
+  const flows = layers.map((layer) => layer?.flow).filter(Boolean);
 
-  return [...layers, ...flows, zoneScenes.halo];
+  return [...layers.filter(Boolean), ...flows, zoneScenes.halo];
 }
 
 export function sceneSpan(mission, index) {
@@ -60,10 +64,15 @@ export function sceneSpan(mission, index) {
 }
 
 // whole copies of the layer side by side, as many as fit the span at its drift, so one never
-// runs on into the next zone's
-export function layerTiles(layer, span, cameraX) {
+// runs on into the next zone's; a layer lines up with the road at the screen's middle, or, in a
+// zone a ride reaches or for a layer that says so (`anchor: 'zone'`), with its left edge on the
+// screen's left as the zone starts
+export function layerTiles(layer, span, cameraX, anchored = null) {
   const width = layer.image.width;
-  const start = (span.from - cameraX) * layer.parallax + MIDDLE * (1 - layer.parallax);
+  const start =
+    anchored === null
+      ? (span.from - cameraX) * layer.parallax + MIDDLE * (1 - layer.parallax)
+      : (anchored - cameraX) * layer.parallax;
   const count = Math.max(1, Math.floor(((span.to - span.from) * layer.parallax) / width));
 
   return Array.from({ length: count }, (_, i) => Math.round(start + i * width)).filter(
@@ -71,10 +80,12 @@ export function layerTiles(layer, span, cameraX) {
   );
 }
 
-function drawLayer(context, { layer, span }, { cameraX, tick, halo }) {
-  const offsetY = layer.offsetY ?? 0;
+// a canopy hanging into the view bobs a pixel in the wind (`bob`)
+function drawLayer(context, { layer, span, anchored }, { cameraX, tick, halo }) {
+  const bob = layer.bob ? Math.round(layer.bob * Math.sin(tick / 55)) : 0;
+  const offsetY = (layer.offsetY ?? 0) + bob;
   const lights = (layer.lights ?? []).map(([x, y]) => [x, y + offsetY]);
-  for (const x of layerTiles(layer, span, cameraX)) {
+  for (const x of layerTiles(layer, span, cameraX, anchored)) {
     context.drawImage(layer.image, x, offsetY);
     drawFlow(context, layer.flow, { x, y: offsetY, tick });
     drawLights(context, { halo, lights, x, tick });
@@ -91,8 +102,15 @@ function layersOfPlane(mission, zoneScenes, plane) {
     }
 
     const layers = plane === 'back' ? scene.layers : scene.fronts;
+    const reached = Boolean(mission.zones[index - 1]?.exit);
 
-    return layers.map((layer) => ({ layer, span: sceneSpan(mission, index) }));
+    return layers.map((layer) => ({
+      layer,
+      span: layer.inZone
+        ? { ...sceneSpan(mission, index), to: zone.right }
+        : sceneSpan(mission, index),
+      anchored: reached || layer.anchor === 'zone' ? zone.left : null,
+    }));
   });
 
   return placed.sort((first, second) => first.layer.parallax - second.layer.parallax);
@@ -102,6 +120,10 @@ export function drawZoneScenes(painter, setLayer, { game, backdrop, cameraX, mis
   const zoneScenes = backdrop.zoneScenes;
   if (!zoneScenes) {
     return;
+  }
+
+  if (plane === 'back') {
+    drawZonePlates(painter, setLayer, { mission, zoneScenes, cameraX });
   }
 
   setLayer(0, true);

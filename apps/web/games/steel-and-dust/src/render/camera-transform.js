@@ -21,13 +21,14 @@ function zoomOf(camera) {
   return { scale, x: zoom.x * (1 - scale), y: zoom.y * (1 - scale) };
 }
 
-export function createCameraTransform(context, game) {
+// a ride lays each zone and the shaft between them `offsetY` down the screen
+export function createCameraTransform(context, game, offsetY = 0) {
   const shake = shakeOffset(game);
   const zoom = zoomOf(game.camera);
   const setLayer = (offsetX, shaken) => {
     const scale = RENDER_SCALE * zoom.scale;
     const x = RENDER_SCALE * (zoom.scale * offsetX + zoom.x + (shaken ? shake.x : 0));
-    const y = RENDER_SCALE * (zoom.scale * 0 + zoom.y + (shaken ? shake.y : 0));
+    const y = RENDER_SCALE * (zoom.scale * offsetY + zoom.y + (shaken ? shake.y : 0));
     context.setTransform(scale, 0, 0, scale, x, y);
   };
 

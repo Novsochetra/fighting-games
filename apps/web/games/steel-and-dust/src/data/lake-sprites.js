@@ -1,6 +1,9 @@
+import { ROAD_PROP_SPRITES } from './road-prop-sprites.js';
+
 // made by tools/tonle_sap_sprites.py; unlike the fx strips these are drawn one pixel to one world
 // pixel, like the boats
 export const LAKE_SPRITES = {
+  ...ROAD_PROP_SPRITES,
   pierMarket: {
     file: 'pier-market.png',
     frameWidth: 280,
@@ -54,30 +57,6 @@ export const LAKE_SPRITES = {
     frames: 8,
     anchorX: 24,
     anchorY: 29,
-  },
-  kulenBreakables: {
-    file: 'kulen-breakables.png',
-    frameWidth: 48,
-    frameHeight: 30,
-    frames: 8,
-    anchorX: 24,
-    anchorY: 29,
-  },
-  kulenFence: {
-    file: 'kulen-fence.png',
-    frameWidth: 40,
-    frameHeight: 42,
-    frames: 3,
-    anchorX: 20,
-    anchorY: 41,
-  },
-  kulenPlanks: {
-    file: 'kulen-planks.png',
-    frameWidth: 66,
-    frameHeight: 87,
-    frames: 3,
-    anchorX: 33,
-    anchorY: 8,
   },
   planks: {
     file: 'planks.png',
@@ -152,4 +131,10 @@ export const LAKE_SPRITES = {
 export const LAKE_PROP_SETS = {
   lake: { breakables: 'breakables', fence: 'fence', planks: 'planks' },
   kulen: { breakables: 'kulenBreakables', fence: 'kulenFence', planks: 'kulenPlanks' },
+  taProhm: {
+    breakables: 'kulenBreakables',
+    fence: 'tpFence',
+    planks: 'tpPlanks',
+    plankWarning: 'dust',
+  },
 };

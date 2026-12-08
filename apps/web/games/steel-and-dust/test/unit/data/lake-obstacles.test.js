@@ -6,14 +6,15 @@ import { groundAt, waterAt } from '../../../src/sim/stage/terrain.js';
 import { TONLE_SAP } from '../../support/lake-game.js';
 
 const { terrain } = TONLE_SAP;
-// Phnom Kulen sets the same jars, stakes and planks along its trail in its own art
+// Phnom Kulen sets the same jars, stakes and planks along its trail in its own art, and Ta Prohm
+// its jars, its root curtain and its weak roof
 const others = MISSIONS.filter(
-  (mission) => ![TONLE_SAP.name, 'Phnom Kulen'].includes(mission.name),
+  (mission) => ![TONLE_SAP.name, 'Phnom Kulen', 'Ta Prohm'].includes(mission.name),
 );
 const zoneOf = (x) => TONLE_SAP.zones.find((zone) => x >= zone.left && x < zone.right);
 
 describe("the Tonle Sap's obstacles", () => {
-  it('lie on the Tonle Sap and Phnom Kulen alone, with the logs and gyrocopter on the lake only', () => {
+  it('lie on the Tonle Sap, Phnom Kulen and Ta Prohm alone, with the logs and gyrocopter on the lake only', () => {
     for (const mission of MISSIONS.filter((item) => item !== TONLE_SAP)) {
       expect(
         mission.zones.some((zone) => zone.drift || zone.gyro),

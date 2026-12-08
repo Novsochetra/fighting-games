@@ -1,0 +1,82 @@
+import { describe, expect, it } from 'vitest';
+import { GROUND_Y } from '../../../src/config.js';
+import { layoutTerrain } from '../../../src/data/missions/terrain.js';
+import { layoutCeilings, layoutZoneTiles } from '../../../src/data/missions/tile-layout.js';
+
+const ZONE = { left: 300, right: 1068 };
+
+describe('a tiled zone', () => {
+  it('places its blocks, back walls and dressing in the world', () => {
+    const tiles = layoutZoneTiles(
+      {
+        tiles: 'kit',
+        blocks: [[0, 96, 216, 136]],
+        backs: [
+          [32, 160, 128, 0, 'back-earth'],
+          [160, 224, 96, 16, 'back-gallery', { cap: true }],
+        ],
+        dress: [
+          [10, 'fern'],
+          [20, 'lamp', 40],
+          [30, 'basket', 'top'],
+          [40, 'root', 'sky'],
+          [50, 'arch', 'behind'],
+        ],
+      },
+      ZONE,
+    );
+
+    expect(tiles.kit).toBe('kit');
+    expect(tiles.blocks[0]).toEqual({
+      from: 300,
+      to: 396,
+      top: GROUND_Y - 216,
+      bottom: 48,
+      solid: false,
+    });
+    expect(tiles.backs.map(({ texture, cap }) => ({ texture, cap }))).toEqual([
+      { texture: 'back-earth', cap: false },
+      { texture: 'back-gallery', cap: true },
+    ]);
+    expect(tiles.dress.map((piece) => [piece.x, piece.on, piece.raise, piece.behind])).toEqual([
+      [310, 'ground', 0, false],
+      [320, 'ground', 40, false],
+      [330, 'top', 0, false],
+      [340, 'sky', 0, false],
+      [350, 'ground', 0, true],
+    ]);
+  });
+
+  it('gives the terrain a ceiling only for its solid blocks, and none to a road without', () => {
+    const zoneSpec = {
+      ground: [[0, 0]],
+      blocks: [
+        [0, 96, 216, 136],
+        [592, 736, 216, 64, { solid: true }],
+      ],
+    };
+
+    expect(layoutCeilings([zoneSpec], [ZONE])).toEqual([
+      { from: 892, to: 1036, bottom: GROUND_Y - 64 },
+    ]);
+    expect(layoutTerrain([zoneSpec], [ZONE], 1400).ceilings).toHaveLength(1);
+    expect('ceilings' in layoutTerrain([{ ground: [[0, 0]] }], [ZONE], 1400)).toBe(false);
+  });
+
+  it('marks a gap open to the air', () => {
+    const terrain = layoutTerrain(
+      [
+        {
+          moats: [
+            [100, 140, 'air'],
+            [200, 240],
+          ],
+        },
+      ],
+      [ZONE],
+      1400,
+    );
+
+    expect(terrain.water.map((span) => Boolean(span.air))).toEqual([true, false]);
+  });
+});

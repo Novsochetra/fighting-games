@@ -2,6 +2,8 @@ import { PAINTED_BACKDROPS } from '../../data/backdrops/index.js';
 import { MISSIONS, missionAt } from '../../data/missions/index.js';
 import { loadPaintedBackdrop } from './painted-backdrop.js';
 import { zoneScenePieces } from './zone-scenes.js';
+import { ridePieces } from '../ride/ride-art.js';
+import { tilePieces } from '../tiles/tile-kits.js';
 
 // each mission's painted layers are loaded once: ahead of time while the mission before it is
 // fought, or the first time the mission is drawn
@@ -12,7 +14,19 @@ export function backdropFor(view, themeId) {
 }
 
 export function backdropPieces(backdrop) {
-  const { layers, fronts, ground, cliff, deep, lake, gully, zoneScenes, zoneGrounds } = backdrop;
+  const {
+    layers,
+    fronts,
+    ground,
+    cliff,
+    deep,
+    lake,
+    gully,
+    zoneScenes,
+    zoneGrounds,
+    rides,
+    tiles,
+  } = backdrop;
 
   return [
     ...layers,
@@ -27,6 +41,8 @@ export function backdropPieces(backdrop) {
     gully,
     ...Object.values(zoneGrounds ?? {}).flatMap((strip) => [strip, strip.cliff]),
     ...zoneScenePieces(zoneScenes),
+    ...ridePieces(rides),
+    ...tilePieces(tiles),
   ].filter(Boolean);
 }
 

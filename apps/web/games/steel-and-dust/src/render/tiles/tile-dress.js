@@ -1,0 +1,65 @@
+import { floorBelow, groundAt } from '../../sim/stage/terrain.js';
+
+// the underside a hanging piece hangs from: the lowest block or ledge over the spot, if any
+function undersideAt(masses, x) {
+  const over = masses.filter((mass) => x >= mass.from && x < mass.to);
+
+  return over.length ? Math.max(...over.map((mass) => mass.bottom)) : null;
+}
+
+// a hanging piece ends well clear of whatever is under it
+const CLEAR = 24;
+
+const FLOORS = {
+  ground: (dress, { terrain }) => groundAt(terrain, dress.x) - dress.raise,
+  top: (dress, { terrain }) => floorBelow(terrain, dress.x, -Infinity),
+  hang: (dress, { masses }) => undersideAt(masses, dress.x),
+  sky: () => 0,
+};
+
+const HANGING = new Set(['hang', 'sky']);
+
+// a piece stands on its floor, centred on its spot or with its left edge there (`anchor:
+// 'left'`); one that hangs hangs from its top centre, swaying, knowing how
+// far it may reach and stay clear of the floor or deck under it (`reach`), and one meant to hang
+// where nothing is overhead is not hung at all
+export function placeDress(dress, art, road) {
+  const floor = FLOORS[dress.on](dress, road);
+  if (floor === null) {
+    return null;
+  }
+
+  const { width, height } = art.image;
+  const left = Math.round(art.anchor === 'left' ? dress.x : dress.x - width / 2);
+  const hanging = HANGING.has(dress.on);
+  const top = hanging ? floor : floor - height;
+  const below = hanging ? floorBelow(road.terrain, dress.x, top + 1) : null;
+  const reach = hanging ? Math.min(height, below - CLEAR - top) : height;
+
+  return { art, left, top, reach, behind: dress.behind || Boolean(art.behind), sways: hanging };
+}
+
+// a hanger is never cut short: of its kind (`hang-root`, `hang-root-104`, …) the tallest that
+// ends clear of what is under it hangs there, and if none fits, none does
+export function placeHanger(dress, { terrain, masses, pieces }) {
+  const road = { terrain, masses };
+  const placed = placeDress(dress, pieces[dress.name], road);
+  if (!placed?.sways || placed.reach >= placed.art.image.height) {
+    return placed;
+  }
+
+  const kind = dress.name.replace(/-\d+$/, '');
+  const fitting = Object.entries(pieces)
+    .filter(([name, art]) => name.replace(/-\d+$/, '') === kind && art.ready)
+    .map(([, art]) => art)
+    .filter((art) => art.image.height <= placed.reach)
+    .sort((first, second) => second.image.height - first.image.height);
+
+  return fitting.length ? placeDress(dress, fitting[0], road) : null;
+}
+
+export function dressLights(placed) {
+  return placed.flatMap(({ art, left, top }) =>
+    (art.lit ?? []).map(([x, y]) => [left + x, top + y]),
+  );
+}

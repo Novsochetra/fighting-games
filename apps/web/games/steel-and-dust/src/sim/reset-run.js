@@ -29,11 +29,11 @@ function partnerFor(game, terrain) {
   return game.coop ? createPartner(game, terrain, partnerStart(START_X)) : null;
 }
 
-// a road with boats or planks that give way gets its own set of platforms for the run, as its
-// boats move and its planks fall
-function terrainFor(mission, { boats, fallingPlanks }) {
+// a road with boats, planks that give way or blocks that fall and stay gets its own set of
+// platforms for the run, as its boats move, its planks fall and its blocks land
+function terrainFor(mission, { boats, fallingPlanks, fallingBlocks }) {
   const runOwn = [...boats, ...plankPlatforms(fallingPlanks)];
-  if (!runOwn.length) {
+  if (!runOwn.length && !fallingBlocks.some((block) => block.stays)) {
     return mission.terrain;
   }
 

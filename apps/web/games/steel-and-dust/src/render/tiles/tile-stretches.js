@@ -1,0 +1,163 @@
+import { VIEW_HEIGHT, VIEW_WIDTH } from '../../config.js';
+import { drawLights } from '../scene/scene-lights.js';
+import { sceneSpan } from '../scene/zone-scenes.js';
+import { TILE } from './tile-cells.js';
+import { dressLights, placeHanger } from './tile-dress.js';
+import { drawTileGround } from './tile-ground.js';
+import { drawBack, drawMass } from './tile-masses.js';
+import { drawDecks } from './tile-decks.js';
+import { drawLive } from './tile-live.js';
+import { groundAt } from '../../sim/stage/terrain.js';
+
+// a zone's tiled ground runs from the middle of the road before it to the middle of the road
+// after, as its scenes do; a road a ride carries the heroes over belongs wholly to the zone the
+// ride reaches, the pit or shaft its camera may show
+function tileSpan(mission, index) {
+  const { zones } = mission;
+  const span = sceneSpan(mission, index);
+  const from = zones[index - 1]?.exit ? zones[index - 1].right : span.from;
+  const to = zones[index].exit && zones[index + 1] ? zones[index].right : span.to;
+
+  return { from: Math.round(from), to: Math.round(to) };
+}
+
+// a lamp among the dressing flickers a good deal, as a flame in a niche does
+const FLAME = 0.4;
+
+export function tileStretches(mission, tiles, cameraX) {
+  if (!tiles) {
+    return [];
+  }
+
+  return mission.zones.flatMap((zone, index) => {
+    const kit = zone.tiles && tiles.kits[zone.tiles.kit];
+    const { from, to } = tileSpan(mission, index);
+    const inView = to > cameraX && from < cameraX + VIEW_WIDTH;
+
+    return kit?.ready && inView ? [{ from, to, kit: kit.image, shading: kit.shading, zone }] : [];
+  });
+}
+
+function tilePlatforms(terrain, { from, to }) {
+  return terrain.platforms
+    .filter(
+      (deck) => deck.kind === 'tile' && !deck.bare && deck.x < to && deck.x + deck.width > from,
+    )
+    .map(({ x, y, width }) => ({
+      from: x,
+      to: x + width,
+      top: y,
+      bottom: y + TILE,
+    }));
+}
+
+function placedDressOf(stretch, { terrain, tiles, masses }) {
+  return stretch.zone.tiles.dress
+    .filter((dress) => tiles.dress[dress.name]?.ready)
+    .map((dress) => placeHanger(dress, { terrain, masses, pieces: tiles.dress }))
+    .filter(Boolean);
+}
+
+// a gap open to the air may show its own picture of what is far below (a moat's `art`), its top on
+// the bank, cut to the gap
+function drawGapArt(context, { terrain, tiles, stretch }) {
+  for (const gap of terrain.water ?? []) {
+    const art = gap.art && tiles.dress[gap.art];
+    if (art?.ready && gap.to > stretch.from && gap.from < stretch.to) {
+      context.save();
+      context.beginPath();
+      context.rect(gap.from, 0, gap.to - gap.from, VIEW_HEIGHT);
+      context.clip();
+
+      context.drawImage(art.image, gap.from, groundAt(terrain, gap.from - 1));
+      context.restore();
+    }
+  }
+}
+
+const isLive = ({ art, sways }) => Boolean(art.awake || art.bolts || sways);
+
+// the blocks and decks of a stretch, and its dressing on them; a block that gave way (`gone` on
+// the run's terrain) is laid no more
+function piecesOf(stretch, { terrain, tiles }) {
+  const standing = stretch.zone.tiles.blocks.filter(
+    (block) =>
+      !(terrain.gone ?? []).some((gone) => gone.from === block.from && gone.top === block.top),
+  );
+  const masses = [...standing, ...tilePlatforms(terrain, stretch)];
+
+  return { masses, placed: placedDressOf(stretch, { terrain, tiles, masses }) };
+}
+
+// back walls and pieces set behind the ground first, then the ground, the blocks and ledges over
+// it, and the dressing on them
+function layStretch(context, { stretch, terrain, tiles, shade, pieces }) {
+  const { kit, zone, from, to } = stretch;
+  context.translate(-from, 0);
+  drawGapArt(context, { terrain, tiles, stretch });
+
+  const shading = { ...stretch.shading, color: shade.color, rimColor: shade.rim };
+  zone.tiles.backs.forEach((back) =>
+    drawBack(context, kit, { back, textures: tiles.backs, shading }),
+  );
+
+  const lay = ({ art, left, top }) => context.drawImage(art.image, left, top);
+  const still = pieces.placed.filter((piece) => !isLive(piece));
+  still.filter((piece) => piece.behind).forEach(lay);
+
+  const columns = { fromColumn: Math.floor(from / TILE), toColumn: Math.ceil(to / TILE) };
+  drawTileGround(context, kit, { terrain, ...columns, shading });
+  pieces.masses.forEach((mass) => drawMass(context, kit, mass));
+  still.filter((piece) => !piece.behind).forEach(lay);
+
+  return { lights: dressLights(still), live: pieces.placed.filter(isLive) };
+}
+
+// the tiles of a stretch only change with the height table and its decks (a ledge that gives way
+// leaves a new list of them), so they are laid once into a picture as wide as the stretch, and
+// each frame shows the part of it in view
+function laidStretch(tiles, terrain, { stretch, shade }) {
+  let byHeights = tiles.laid.get(terrain.heights);
+  if (!byHeights) {
+    byHeights = new WeakMap();
+    tiles.laid.set(terrain.heights, byHeights);
+  }
+
+  let byStretch = byHeights.get(terrain.platforms);
+  if (!byStretch) {
+    byStretch = new Map();
+    byHeights.set(terrain.platforms, byStretch);
+  }
+
+  if (!byStretch.has(stretch.from)) {
+    const pieces = piecesOf(stretch, { terrain, tiles });
+    const canvas = tiles.createCanvas(stretch.to - stretch.from, VIEW_HEIGHT);
+    const context = canvas.getContext('2d');
+    context.imageSmoothingEnabled = false;
+    byStretch.set(stretch.from, {
+      canvas,
+      ...layStretch(context, { stretch, terrain, tiles, shade, pieces }),
+    });
+  }
+
+  return byStretch.get(stretch.from);
+}
+
+export function drawTileStretches(painter, { stretches, terrain, tiles, cameraX, look }) {
+  if (!tiles) {
+    return;
+  }
+
+  for (const stretch of stretches) {
+    const { canvas, lights, live } = laidStretch(tiles, terrain, { stretch, shade: look.shade });
+    const left = Math.max(stretch.from, cameraX);
+    const width = Math.min(stretch.to, cameraX + VIEW_WIDTH) - left;
+    const sourceX = left - stretch.from;
+
+    painter.context.drawImage(canvas, sourceX, 0, width, VIEW_HEIGHT, left, 0, width, VIEW_HEIGHT);
+    drawLights(painter.context, { halo: look.halo, lights, x: 0, tick: look.tick, flicker: FLAME });
+    drawLive(painter.context, { live, look });
+  }
+
+  drawDecks(painter, { terrain, decks: tiles.decks, cameraX, fighters: look.fighters });
+}

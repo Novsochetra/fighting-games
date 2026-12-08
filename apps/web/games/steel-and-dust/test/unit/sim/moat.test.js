@@ -162,6 +162,15 @@ describe('the hero or a boss in the moat', () => {
     expect(hero.invincible).toBe(MOAT.heroInvincible);
   });
 
+  it('sets a hero hauled out of a gap open to the air well back from its edge', () => {
+    const { game } = moatGame(buildTerrain({ moats: [[FROM, TO, 'air']] }));
+    const hero = fallingIn(game.player, FROM + 6);
+
+    updateMoat(game);
+
+    expect(hero).toMatchObject({ x: FROM - 40, y: GROUND_Y, airborne: false });
+  });
+
   it('hauls a boss out unharmed rather than ringing it out', () => {
     const { game } = moatGame();
     const boss = fallingIn(spawnEnemy(game, 'naga', FROM + 6), FROM + 6);

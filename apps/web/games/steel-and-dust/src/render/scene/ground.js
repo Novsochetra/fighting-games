@@ -1,17 +1,45 @@
 import { floorBelow, groundAt } from '../../sim/stage/terrain.js';
 import { drawnSurface, drawTerrainGround } from './terrain-ground.js';
 import { clipInside, clipOutside, zoneGroundStretches } from './zone-grounds.js';
+import { drawTileStretches, tileStretches } from '../tiles/tile-stretches.js';
+
+// what the tiled ground needs of the moment: the halo its lamps glow in, the shade of its depths,
+// who stands on its decks and whether the zone's boss is up
+function tileLook({ backdrop, tick, colors, game }) {
+  return {
+    halo: backdrop?.zoneScenes?.halo,
+    tick,
+    shade: { color: colors.shadow, rim: colors.rim },
+    fighters: game?.fighters ?? [],
+    bossAwake: Boolean(game?.boss) && game.boss.state !== 'ko',
+  };
+}
+
+function stretchesOf(mission, { zoneGrounds, tiles, cameraX }) {
+  if (!mission) {
+    return { stretches: [], tiled: [] };
+  }
+
+  return {
+    stretches: zoneGroundStretches(mission, zoneGrounds, cameraX),
+    tiled: tileStretches(mission, tiles, cameraX),
+  };
+}
 
 // the road follows the terrain's hills and steps, laid from the backdrop's painted cross-section,
 // and a zone with a ground of its own laid from its own over its stretch, its steps faced with its
 // own rock and its whole strip shown under them; a zone's ground is paving or rock, so no grass
 // sways on it
-export function drawGround(painter, { cameraX, colors, tick, terrain, backdrop, mission }) {
+export function drawGround(painter, { cameraX, colors, tick, terrain, backdrop, mission, game }) {
   const surfaceAt = (x) => groundAt(terrain, x);
   const { ground: texture, cliff, deep, zoneGrounds } = backdrop ?? {};
   const road = { cameraX, tick, surfaceAt, cliff, deep };
-  const stretches = mission ? zoneGroundStretches(mission, zoneGrounds, cameraX) : [];
-  if (!stretches.length) {
+  const { stretches, tiled } = stretchesOf(mission, {
+    zoneGrounds,
+    tiles: backdrop?.tiles,
+    cameraX,
+  });
+  if (!stretches.length && !tiled.length) {
     drawTerrainGround(painter, { ...road, colors, texture });
 
     return;
@@ -19,7 +47,7 @@ export function drawGround(painter, { cameraX, colors, tick, terrain, backdrop, 
 
   const { context } = painter;
   context.save();
-  clipOutside(context, stretches, cameraX);
+  clipOutside(context, stretches, { cameraX, cutouts: tiled });
   drawTerrainGround(painter, { ...road, colors, texture });
   context.restore();
 
@@ -35,6 +63,9 @@ export function drawGround(painter, { cameraX, colors, tick, terrain, backdrop, 
     });
     context.restore();
   }
+
+  const look = tileLook({ backdrop, tick, colors, game });
+  drawTileStretches(painter, { stretches: tiled, terrain, tiles: backdrop?.tiles, cameraX, look });
 }
 
 // what the light from straight overhead meets in each column: a deck over the road there, or the

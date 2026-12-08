@@ -2,6 +2,8 @@ import { VIEW_WIDTH } from '../../config.js';
 import { loadCliff } from './backdrop-image.js';
 import { loadZoneGrounds } from './zone-grounds.js';
 import { loadZoneScenes } from './zone-scenes.js';
+import { loadRides } from '../ride/ride-art.js';
+import { loadTileKits } from '../tiles/tile-kits.js';
 
 const DIRECTORY = 'assets/backdrops/';
 
@@ -46,11 +48,29 @@ function loadLake(loaders, folder) {
   };
 }
 
+// the image marks this same object ready when it loads, so the surface row goes onto it too; a
+// road laid wholly from tile kits has no cross-section (`crossSection: false`)
+function loadGround(loaders, spec) {
+  if (spec.crossSection === false) {
+    return null;
+  }
+
+  const ground = loadLayer(loaders, spec.folder, { name: 'ground', parallax: 1 });
+
+  return Object.assign(ground, { top: spec.groundTop });
+}
+
+// what a road builds its rides between zones and its tiled ground from
+function loadTileRoad(loaders, spec) {
+  return {
+    rides: loadRides(loaders, spec),
+    tiles: loadTileKits(loaders, spec),
+    fallingBlocks: spec.fallingBlocks ?? null,
+  };
+}
+
 export function loadPaintedBackdrop(loaders, spec) {
-  // the image marks this same object ready when it loads, so the surface row goes onto it too
-  const ground = Object.assign(loadLayer(loaders, spec.folder, { name: 'ground', parallax: 1 }), {
-    top: spec.groundTop,
-  });
+  const ground = loadGround(loaders, spec);
 
   return {
     layers: spec.layers.map((layer) => loadLayer(loaders, spec.folder, layer)),
@@ -70,6 +90,7 @@ export function loadPaintedBackdrop(loaders, spec) {
     ambient: spec.ambient,
     nestTree: spec.nestTree,
     fighterLight: spec.fighterLight ?? false,
+    ...loadTileRoad(loaders, spec),
   };
 }
 

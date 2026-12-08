@@ -1,4 +1,6 @@
 import { propsShown } from '../data/missions/props-layout.js';
+import { PROP_SPRITES } from '../data/prop-sprites.js';
+import { isFightOver } from '../sim/stage/loot-time.js';
 import { drawFighters } from './draw-fighters.js';
 import { drawDebugBoxes } from './fx/debug-boxes.js';
 import { drawEffects } from './fx/effects.js';
@@ -27,6 +29,9 @@ import { drawProps } from './scene/props/index.js';
 import { scenePalette } from './scene/scene-palette.js';
 import { missionOf } from '../sim/stage/mission.js';
 import { drawPlayerTags } from './fighters/player-tags.js';
+import { drawExits } from './ride/exits.js';
+import { drawZoneLights } from './lights/zone-lights.js';
+import { drawFallingBlocks } from './scene/falling-blocks.js';
 
 // a drop spot's shadow falls on whatever is under the open sky in each column: a deck, or the turf
 function drawHazardsOnRoad(painter, { game, view, backdrop, cameraX }) {
@@ -63,11 +68,13 @@ function drawStanding(painter, { game, view, mission, backdrop, cameraX }) {
     tick,
     halo: backdrop?.zoneScenes?.halo,
   });
-  const props = propsShown(mission, game.wallSmashed);
+  const opened = PROP_SPRITES[mission.endWall]?.opensWithBoss && isFightOver(game);
+  const props = propsShown(mission, game.wallSmashed || Boolean(opened));
   drawProps(painter, { cameraX, props, sheets: view.propSheets });
   drawTrees(painter, view.fxSheets, { trees: game.trees, cameraX });
   drawNestTrees(painter, view.fxSheets, { nests: game.nests, backdrop, cameraX });
   drawPlatforms(painter, { cameraX, terrain: game.terrain, sheets: view.platformSheets });
+  drawExits(painter, { game, mission, backdrop, cameraX });
   drawLakeLife(painter, { game, sheets: view.lakeSheets, cameraX });
   drawWakes(painter, { game, sheets: view.lakeSheets, cameraX });
   drawBoatLanes(painter, {
@@ -80,7 +87,7 @@ function drawStanding(painter, { game, view, mission, backdrop, cameraX }) {
   drawLakeProps(painter, { game, sheets: view.lakeSheets, cameraX });
 }
 
-function drawInFront(painter, { game, view }) {
+function drawInFront(painter, { game, view, riders }) {
   drawLakeRaid(painter, { game, sheets: view.lakeSheets });
   drawSummons(painter, game.summons, view.fxSheets);
   drawShockwaves(painter, game.shockwaves);
@@ -89,13 +96,17 @@ function drawInFront(painter, { game, view }) {
   drawEffects(painter, game.effects);
   drawLootSparkles(painter, { game, sheets: view.lootSheets });
   drawFloaters(painter, game.floaters);
-  drawPlayerTags(painter, game);
+  if (riders) {
+    drawPlayerTags(painter, game);
+  }
+
   if (game.settings.hitboxes) {
     drawDebugBoxes(painter, game);
   }
 }
 
-export function drawWorld(painter, { game, view, cameraX }) {
+// on a ride the heroes are drawn apart, riding between the zones (`riders` false)
+export function drawWorld(painter, { game, view, cameraX, riders = true }) {
   const mission = missionOf(game);
   const palette = scenePalette(mission.theme);
   const backdrop = view.backdrops[mission.theme];
@@ -118,15 +129,20 @@ export function drawWorld(painter, { game, view, cameraX }) {
   };
 
   drawWater(painter, { game, view, palette, waterScene });
-  drawGround(painter, { cameraX, colors: palette.ground, tick, terrain, backdrop, mission });
+  drawGround(painter, { cameraX, colors: palette.ground, tick, terrain, backdrop, mission, game });
   drawStanding(painter, { game, view, mission, backdrop, cameraX });
+  drawZoneLights(painter, { game, mission, cameraX });
+  drawFallingBlocks(painter, { game, backdrop, mission, cameraX });
   drawCrates(painter, game.crates, cameraX);
   drawRoadProps(painter, { game, view, cameraX });
   drawPickups(painter, game.pickups);
   drawHazardsOnRoad(painter, { game, view, backdrop, cameraX });
-  drawFighterLight(painter, { game, backdrop, cameraX });
-  drawFighters(painter, { game, view, cameraX });
+  if (riders) {
+    drawFighterLight(painter, { game, backdrop, cameraX });
+    drawFighters(painter, { game, view, cameraX });
+  }
+
   drawLakeFront(painter, waterScene);
   drawOverheadProps(painter, { game, view, cameraX });
-  drawInFront(painter, { game, view });
+  drawInFront(painter, { game, view, riders });
 }

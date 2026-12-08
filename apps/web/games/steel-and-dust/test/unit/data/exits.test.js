@@ -1,0 +1,72 @@
+import { describe, expect, it } from 'vitest';
+import { VIEW_WIDTH } from '../../../src/config.js';
+import { layoutMission } from '../../../src/data/missions/layout.js';
+
+const flat = (extra = {}) => ({ screens: 2, waves: [['knife']], ...extra });
+
+function missionWith(exit) {
+  return layoutMission(
+    {
+      name: 'Test',
+      theme: 'taProhm',
+      boss: 'neakta',
+      crates: ['ration'],
+      props: [],
+      endWall: 'angkorWatDoor',
+      zones: [flat({ exit }), flat(), { boss: 'neakta' }],
+    },
+    0,
+  );
+}
+
+describe('a zone that ends in a ride', () => {
+  it('lays its exit on its last screen and the heroes where they stood on the screen', () => {
+    const { zones } = missionWith({ kind: 'lift', at: 672, width: 80, ride: 200 });
+    const [zone, next] = zones;
+    const exit = zone.exit;
+
+    expect(exit).toMatchObject({ kind: 'lift', x: zone.left + 672, width: 80, ride: 200 });
+    expect(exit.fromCameraX).toBe(zone.right - VIEW_WIDTH);
+    expect(exit.toCameraX).toBe(next.left);
+    expect(exit.fromScreenX).toBe(exit.toScreenX);
+    expect(exit.x + exit.shift - exit.toCameraX).toBe(exit.x - exit.fromCameraX);
+  });
+
+  it('lands on the next zone own spot, its camera kept on the zone', () => {
+    const { zones } = missionWith({ kind: 'fall', at: 672, width: 80, ride: 150, arriveAt: 80 });
+    const [zone, next] = zones;
+    const exit = zone.exit;
+
+    expect(exit.x + exit.shift).toBe(next.left + 80);
+    expect(exit.toCameraX).toBe(next.left);
+    expect(exit.toScreenX).toBe(80);
+    expect(exit.fromScreenX).toBe(672 - VIEW_WIDTH);
+  });
+
+  it('leaves zones without one as they were, and puts no crate on the road a ride skips', () => {
+    const plain = missionWith(undefined);
+    const riding = missionWith({ kind: 'lift', at: 672, width: 80, ride: 200 });
+
+    expect(plain.zones.some((zone) => 'exit' in zone)).toBe(false);
+    expect(plain.crates.some((crate) => crate.x === plain.zones[1].left - 120)).toBe(true);
+    expect(riding.crates.some((crate) => crate.x === riding.zones[1].left - 120)).toBe(false);
+  });
+});
+
+describe('a wave with a place of its own', () => {
+  it('stands where it says, from the zone left wall, and the others spread as ever', () => {
+    const spec = {
+      name: 'Test',
+      theme: 'taProhm',
+      boss: 'neakta',
+      crates: [],
+      props: [],
+      endWall: 'angkorWatDoor',
+      zones: [flat({ waves: [{ kinds: ['knife'], at: 300 }, ['sling'], ['grunt']] })],
+    };
+    const [zone] = layoutMission(spec, 0).zones;
+
+    expect(zone.waves[0]).toMatchObject({ at: zone.left + 300, kinds: ['knife'], ambush: null });
+    expect(zone.waves[2].lock).toBe(true);
+  });
+});
