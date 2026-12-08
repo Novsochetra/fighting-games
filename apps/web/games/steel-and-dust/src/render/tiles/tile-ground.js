@@ -32,8 +32,16 @@ function topPiece({ y, left, right }) {
   return right < y - STEP_UP ? 'innerR' : 'top';
 }
 
+function bodyPiece(course, shading) {
+  if (course > FILL_COURSES) {
+    return 'deep';
+  }
+
+  return shading?.fillCourses ? `fill${course}` : 'fill';
+}
+
 // a course whose side stands over the lower ground beside it shows its face
-function coursePiece({ left, right }, { course, top }) {
+function coursePiece({ left, right, shading }, { course, top }) {
   if (left > top) {
     return 'faceL';
   }
@@ -42,7 +50,7 @@ function coursePiece({ left, right }, { course, top }) {
     return 'faceR';
   }
 
-  return course > FILL_COURSES ? 'deep' : 'fill';
+  return bodyPiece(course, shading);
 }
 
 // a lone block half a block off the courses is a stair's tread, laid as a half block (painted in
@@ -95,10 +103,43 @@ function shadeCourse(context, { x, top, course }, shading) {
   context.globalAlpha = 1;
 }
 
+// a kit laid with `deepFrom: 'neighbours'` counts its courses from the lowest ground within two
+// blocks either side, so a tall, narrow rise turns deep on the same row as the ground beside it
+// instead of hanging a dark block into the lighter courses there
+const NEIGHBOURS = 2;
+
+function baseOf(terrain, { column, y, shading }) {
+  if (shading?.deepFrom !== 'neighbours') {
+    return y;
+  }
+
+  let base = y;
+  for (let near = column - NEIGHBOURS; near <= column + NEIGHBOURS; near++) {
+    const surface = surfaceOf(terrain, near);
+    if (surface !== OPEN) {
+      base = Math.max(base, surface);
+    }
+  }
+
+  return base;
+}
+
+// above the lowest ground near it a rise keeps to its fill, taking turns between its pieces
+function courseOf({ y, base }, { course, top }) {
+  const counted = Math.round((top - base) / TILE);
+  if (base === y || counted >= 1) {
+    return base === y ? course : counted;
+  }
+
+  return ((course - 1) % FILL_COURSES) + 1;
+}
+
 function drawColumn(context, kit, place) {
-  const x = place.column * TILE;
   let top = drawTop(context, kit, place);
-  for (let course = 1; top < VIEW_HEIGHT; course++) {
+
+  const x = place.column * TILE;
+  for (let laid = 1; top < VIEW_HEIGHT; laid++) {
+    const course = courseOf(place, { course: laid, top });
     const piece = coursePiece(place, { course, top });
     drawCell(context, kit, { piece, seed: tileHash(place.column, top), x, y: top });
     shadeCourse(context, { x, top, course }, place.shading);
@@ -114,7 +155,8 @@ export function drawTileGround(context, kit, { terrain, fromColumn, toColumn, sh
     if (y !== OPEN) {
       const left = surfaceOf(terrain, column - 1);
       const right = surfaceOf(terrain, column + 1);
-      drawColumn(context, kit, { column, y, left, right, shading });
+      const base = baseOf(terrain, { column, y, shading });
+      drawColumn(context, kit, { column, y, left, right, shading, base });
     }
   }
 }

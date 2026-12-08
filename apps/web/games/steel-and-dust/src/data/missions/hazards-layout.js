@@ -1,5 +1,6 @@
 import { layoutConveyors } from '../conveyors.js';
 import { FALLING_PLANKS } from '../lake-hazards.js';
+import { layoutCrumbles } from './crumbles-layout.js';
 import {
   layoutFallingBlocks,
   layoutRootStrikes,
@@ -73,6 +74,7 @@ export function layoutRoadProps(zoneSpecs, zones, terrain) {
     fallingBlocks: layoutFallingBlocks(zoneSpecs, zones, terrain),
     rootStrikes: layoutRootStrikes(zoneSpecs, zones),
     timberProps: layoutTimberProps(zoneSpecs, zones, terrain),
+    crumbles: layoutCrumbles(zoneSpecs, zones, terrain),
     ...layoutLakeProps(zoneSpecs, zones, terrain),
   };
 }

@@ -1,8 +1,9 @@
 import { VIEW_WIDTH } from '../../config.js';
+import { clamp } from '../../lib/math.js';
 import { loadBackdropImage as loadImage } from './backdrop-image.js';
 import { drawFlow, loadFlow } from './layer-flows.js';
 import { drawLights } from './scene-lights.js';
-import { drawZonePlates } from './zone-plates.js';
+import { drawZonePlates, zoneShare } from './zone-plates.js';
 
 // a layer lines up with the road where the screen's middle is, so the scenes of two zones meet
 // at the road between them whatever their drift
@@ -30,6 +31,7 @@ export function loadZoneScenes(loaders, spec) {
       layers: loadLayers(loaders, spec.folder, scene.layers),
       fronts: loadLayers(loaders, spec.folder, scene.fronts),
       ambient: scene.ambient ?? null,
+      grade: scene.grade ?? null,
       afterBoss: scene.afterBoss ?? null,
     },
   ]);
@@ -66,13 +68,14 @@ export function sceneSpan(mission, index) {
 // whole copies of the layer side by side, as many as fit the span at its drift, so one never
 // runs on into the next zone's; a layer lines up with the road at the screen's middle, or, in a
 // zone a ride reaches or for a layer that says so (`anchor: 'zone'`), with its left edge on the
-// screen's left as the zone starts
+// screen's left as the zone starts.
+// `shiftX` moves a layer that far along from there
 export function layerTiles(layer, span, cameraX, anchored = null) {
   const width = layer.image.width;
   const start =
-    anchored === null
+    (anchored === null
       ? (span.from - cameraX) * layer.parallax + MIDDLE * (1 - layer.parallax)
-      : (anchored - cameraX) * layer.parallax;
+      : (anchored - cameraX) * layer.parallax) + (layer.shiftX ?? 0);
   const count = Math.max(1, Math.floor(((span.to - span.from) * layer.parallax) / width));
 
   return Array.from({ length: count }, (_, i) => Math.round(start + i * width)).filter(
@@ -80,15 +83,59 @@ export function layerTiles(layer, span, cameraX, anchored = null) {
   );
 }
 
-// a canopy hanging into the view bobs a pixel in the wind (`bob`)
-function drawLayer(context, { layer, span, anchored }, { cameraX, tick, halo }) {
+// a layer that drifts on its own (`drift`, px a tick, + to the right: a sea of cloud) moves while
+// the camera holds, each copy followed by the next so no gap opens
+function driftedTiles(layer, tiles, tick) {
+  if (!layer.drift) {
+    return tiles;
+  }
+
+  const width = layer.image.width;
+  const shift = (((tick * layer.drift) % width) + width) % width;
+
+  return tiles.flatMap((x) => [Math.round(x + shift), Math.round(x + shift - width)]);
+}
+
+// a layer with `sinkY` sinks that many rows as the camera crosses its zone, as far ridges do
+// while the heroes climb
+function sinkOf(layer, zone, cameraX) {
+  if (!layer.sinkY) {
+    return 0;
+  }
+
+  const travel = Math.max(1, zone.right - VIEW_WIDTH - zone.left);
+
+  return Math.round(layer.sinkY * clamp((cameraX - zone.left) / travel, 0, 1));
+}
+
+// a layer with `fade` shows as much as its zone's plate does, so a slow layer whose one copy is
+// still on screen past its zone fades out with it
+function drawLayer(
+  context,
+  { layer, span, zone, anchored, index },
+  { cameraX, tick, halo, mission },
+) {
+  const share = layer.fade ? zoneShare(mission, index, cameraX) : 1;
+  if (share <= 0) {
+    return;
+  }
+
+  if (layer.fade) {
+    context.globalAlpha = share;
+  }
+
+  // a canopy hanging into the view bobs a pixel in the wind (`bob`)
   const bob = layer.bob ? Math.round(layer.bob * Math.sin(tick / 55)) : 0;
-  const offsetY = (layer.offsetY ?? 0) + bob;
+  const offsetY = (layer.offsetY ?? 0) + sinkOf(layer, zone, cameraX) + bob;
   const lights = (layer.lights ?? []).map(([x, y]) => [x, y + offsetY]);
-  for (const x of layerTiles(layer, span, cameraX, anchored)) {
+  for (const x of driftedTiles(layer, layerTiles(layer, span, cameraX, anchored), tick)) {
     context.drawImage(layer.image, x, offsetY);
     drawFlow(context, layer.flow, { x, y: offsetY, tick });
     drawLights(context, { halo, lights, x, tick });
+  }
+
+  if (layer.fade) {
+    context.globalAlpha = 1;
   }
 }
 
@@ -109,6 +156,8 @@ function layersOfPlane(mission, zoneScenes, plane) {
       span: layer.inZone
         ? { ...sceneSpan(mission, index), to: zone.right }
         : sceneSpan(mission, index),
+      zone,
+      index,
       anchored: reached || layer.anchor === 'zone' ? zone.left : null,
     }));
   });
@@ -127,7 +176,7 @@ export function drawZoneScenes(painter, setLayer, { game, backdrop, cameraX, mis
   }
 
   setLayer(0, true);
-  const look = { cameraX, tick: game.tickCount, halo: zoneScenes.halo };
+  const look = { cameraX, tick: game.tickCount, halo: zoneScenes.halo, mission };
   for (const placed of layersOfPlane(mission, zoneScenes, plane)) {
     if (placed.layer.ready && placed.layer.image.width > 0) {
       drawLayer(painter.context, placed, look);

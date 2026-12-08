@@ -14,6 +14,7 @@ import { BAYON } from './specs/12-bayon.js';
 import { TONLE_SAP } from './specs/13-tonle-sap.js';
 import { PHNOM_KULEN } from './specs/14-phnom-kulen.js';
 import { TA_PROHM } from './specs/15-ta-prohm.js';
+import { PREAH_VIHEAR } from './specs/16-preah-vihear.js';
 
 export const MISSIONS = [
   PINE_RIDGE,
@@ -31,6 +32,7 @@ export const MISSIONS = [
   TONLE_SAP,
   PHNOM_KULEN,
   TA_PROHM,
+  PREAH_VIHEAR,
 ].map(layoutMission);
 
 export function missionAt(index) {

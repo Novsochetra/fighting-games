@@ -51,10 +51,10 @@ function layoutHeights(zoneSpecs, zones, length) {
   return heights;
 }
 
-// a deck no one drops through (`solid`: a bridge, the trunk), which is afloat as a boat's deck
-// is, and one drawn by the block it stands on, not by itself (`bare`)
-function deckExtras({ solid, bare }) {
-  return { ...(solid && { afloat: true }), ...(bare && { bare }) };
+// a tile deck's depth, a deck no one drops through (`solid`: a bridge, the trunk), which is afloat
+// as a boat's deck is, and one drawn by the block it stands on, not by itself (`bare`)
+function deckExtras({ depth, solid, bare }) {
+  return { ...(depth && { depth }), ...(solid && { afloat: true }), ...(bare && { bare }) };
 }
 
 // a platform's rise is measured from the ground under its left end, or its `top` from the road

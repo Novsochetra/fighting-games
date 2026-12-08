@@ -16,6 +16,14 @@ function drawShaft(painter, { left, width, slope }) {
   }
 }
 
+// a plain shaft breathes between four and ten parts in a hundred of cover, or up to its road's own
+// `alpha` (and down to two fifths of it), which a hazy road sets higher so its shafts read at all
+function breathOf(effect) {
+  const peak = effect.alpha;
+
+  return peak ? [peak * 0.7, peak * 0.3] : [0.07, 0.03];
+}
+
 export function drawShafts(painter, { effect, tick, cameraX, colors }) {
   const slope = effect.slope ?? 0;
   painter.use(colors.shaft);
@@ -33,7 +41,8 @@ export function drawShafts(painter, { effect, tick, cameraX, colors }) {
       return;
     }
 
-    painter.alpha(0.07 + 0.03 * Math.sin(tick * 0.012 + index * 1.9));
+    const [base, swing] = breathOf(effect);
+    painter.alpha(base + swing * Math.sin(tick * 0.012 + index * 1.9));
     drawShaft(painter, { left, width: shaft.width, slope });
   });
   painter.alpha(1);

@@ -18,16 +18,16 @@ const bossTypes = Object.entries(ENEMY_TYPES).filter(([, type]) => type.boss);
 
 const BAYON = MISSIONS.findIndex((mission) => mission.theme === 'bayon');
 
-describe('the fifteen missions', () => {
-  it('are fifteen, each with its own name and a scene theme that exists', () => {
-    expect(MISSIONS).toHaveLength(15);
-    expect(new Set(MISSIONS.map((mission) => mission.name)).size).toBe(15);
+describe('the sixteen missions', () => {
+  it('are sixteen, each with its own name and a scene theme that exists', () => {
+    expect(MISSIONS).toHaveLength(16);
+    expect(new Set(MISSIONS.map((mission) => mission.name)).size).toBe(16);
     for (const mission of MISSIONS) {
       expect(PAINTED_THEMES[mission.theme], mission.name).toBeDefined();
     }
   });
 
-  it('walk through the six forests from sunrise to night, out into the desert, to the temples, across the lake, up the holy mountain and into Ta Prohm', () => {
+  it('walk through the six forests from sunrise to night, out into the desert, to the temples, across the lake, up the holy mountain, into Ta Prohm and up the cliff to the mountain temple', () => {
     expect(MISSIONS.slice(0, 6).map((mission) => mission.theme)).toEqual([
       'pineRidge',
       'oldGrove',
@@ -49,6 +49,7 @@ describe('the fifteen missions', () => {
       'tonleSap',
       'phnomKulen',
       'taProhm',
+      'preahVihear',
     ]);
   });
 
@@ -143,9 +144,10 @@ describe('the fifteen missions', () => {
     const ownBosses = MISSIONS.map((mission) => mission.boss);
     expect(new Set(ownBosses).size).toBe(bossTypes.length);
     expect(MISSIONS[BAYON].boss).toBe('guardian');
-    expect(MISSIONS.at(-3).boss).toBe('crocKing');
-    expect(MISSIONS.at(-2).boss).toBe('khla');
-    expect(MISSIONS.at(-1).boss).toBe('neakta');
+    expect(MISSIONS.at(-4).boss).toBe('crocKing');
+    expect(MISSIONS.at(-3).boss).toBe('khla');
+    expect(MISSIONS.at(-2).boss).toBe('neakta');
+    expect(MISSIONS.at(-1).boss).toBe('khleng');
   });
 
   it('bring the Warden Ox back to guard the road of the Bayon', () => {

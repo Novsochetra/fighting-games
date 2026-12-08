@@ -20,6 +20,9 @@ function layoutExit(spec, zone, next) {
     ride: spec.ride,
     brace: spec.brace ?? BRACE,
     art: spec.art ?? null,
+    // the opening a lift comes up through: shown on the ride and after (true), on the ride only
+    // ('ride'), or never (false)
+    opening: spec.opening ?? true,
     ease: spec.ease ?? null,
     midFloor: spec.midFloor ?? null,
     kit: zone.tiles?.kit ?? null,

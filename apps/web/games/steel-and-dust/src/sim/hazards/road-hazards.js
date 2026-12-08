@@ -6,6 +6,8 @@ import { createFallingBlocks, updateFallingBlocks } from './falling-blocks.js';
 import { createFallingPlanks, updateFallingPlanks } from './falling-planks.js';
 import { createRootStrikes, updateRootStrikes } from './root-strikes.js';
 import { createTimberProps } from './timber-props.js';
+import { createCrumbles, updateCrumbles } from './crumbles.js';
+import { updateWind } from '../stage/wind.js';
 import { createFences, updateFences } from './fences.js';
 import { updateFishLeap } from './fish-leaps.js';
 import { createHammers, updateHammers } from './hammers.js';
@@ -43,6 +45,7 @@ export function createRoadHazards(mission) {
     fallingBlocks: createFallingBlocks(mission.fallingBlocks),
     rootStrikes: createRootStrikes(mission.rootStrikes),
     timberProps: createTimberProps(mission.timberProps),
+    crumbles: createCrumbles(mission.crumbles),
     lakeRaid: createLakeRaid(),
   };
 }
@@ -68,5 +71,7 @@ export function updateRoadHazards(game) {
   updateFallingPlanks(game);
   updateFallingBlocks(game);
   updateRootStrikes(game);
+  updateWind(game);
+  updateCrumbles(game);
   updateLakeRaid(game);
 }

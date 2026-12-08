@@ -3,18 +3,24 @@ import { loadBackdropImage } from '../scene/backdrop-image.js';
 const picture = (loaders, folder, name) =>
   name ? loadBackdropImage(loaders, `${folder}/${name}.png`) : null;
 
-// the lift that carries the heroes, or the floor that drops them: lit while it waits for them
-function loadCarrier(loaders, folder, carrier) {
+// the lift that carries the heroes, or the floor that drops them: lit while it waits for them,
+// and a picture of its own from a share of the ride on (`frames`)
+function loadCarrier(loaders, folder, carrier = {}) {
   return {
     ...carrier,
     picture: picture(loaders, folder, carrier.name),
     lit: picture(loaders, folder, carrier.lit),
+    frames: (carrier.frames ?? []).map((frame) => ({
+      ...frame,
+      picture: picture(loaders, folder, frame.name),
+    })),
   };
 }
 
 function loadShaft(loaders, folder, shaft) {
   return {
     height: shaft.height,
+    plates: (shaft.plates ?? []).map((name) => picture(loaders, folder, name)),
     layers: shaft.layers.map((layer) => ({
       ...layer,
       picture: picture(loaders, folder, layer.name),
@@ -29,7 +35,7 @@ export function loadRides(loaders, spec) {
     {
       ...ride,
       carrier: loadCarrier(loaders, spec.folder, ride.carrier),
-      shaft: loadShaft(loaders, spec.folder, ride.shaft),
+      shaft: loadShaft(loaders, spec.folder, ride.shaft ?? { height: 0, layers: [] }),
     },
   ]);
 
@@ -40,6 +46,8 @@ export function ridePieces(rides) {
   return Object.values(rides ?? {}).flatMap(({ carrier, shaft }) => [
     carrier.picture,
     carrier.lit,
+    ...carrier.frames.map((frame) => frame.picture),
+    ...shaft.plates,
     ...shaft.layers.map((layer) => layer.picture),
   ]);
 }

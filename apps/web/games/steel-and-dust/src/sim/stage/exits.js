@@ -7,10 +7,12 @@ const ON_FOOT = new Set(['idle', 'walk', 'run']);
 // a zone's exit once it is cleared: its lift lights up, or its floor starts to give, and the
 // camera holds the zone's last screen, where it stands, until every hero steps onto it
 export function openExit(game, zone) {
-  game.stage.exit = { phase: 'wait' };
+  game.stage.exit = { phase: 'wait', time: 0, zone: game.stage.zoneIndex };
   game.arena = { left: zone.right - VIEW_WIDTH, right: zone.right };
   game.io.sfx('go');
 }
+
+export const exitWaiting = (game) => game.stage.exit?.phase === 'wait';
 
 export const isRiding = (game) => game.stage.exit?.phase === 'ride';
 
@@ -30,6 +32,8 @@ export function everyHeroAboard(game, exit) {
 }
 
 export function updateExit(game, zone) {
+  const wait = game.stage.exit;
+  wait.time++;
   if (everyHeroAboard(game, zone.exit)) {
     startRide(game, zone.exit);
   }

@@ -7,8 +7,9 @@ function kitMoves(kit) {
   const skills = kit.skills.map((skill) => skill.move);
   const swaps = Object.values(kit.phaseTwo?.swaps ?? {});
   const opener = kit.phaseTwo?.opener ? [kit.phaseTwo.opener] : [];
+  const ultimate = kit.ultimate ? [kit.ultimate.move] : [];
 
-  return [...kit.close.moves, ...skills, ...swaps, kit.ultimate.move, ...opener];
+  return [...kit.close.moves, ...skills, ...swaps, ...ultimate, ...opener];
 }
 
 // the raiders a boss calls onto the road itself, as the Gnoll Packlord's howls bring hounds

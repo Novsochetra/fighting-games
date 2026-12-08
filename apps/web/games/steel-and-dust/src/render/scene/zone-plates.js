@@ -45,3 +45,20 @@ export function drawZonePlates(painter, setLayer, { mission, zoneScenes, cameraX
     drawPlate(painter.context, next, { span: spans[index + 1], cameraX, alpha });
   }
 }
+
+// how much of a zone's own scenery shows with the screen's middle at `cameraX`, as its plate does:
+// fading in over the last half screen before its stretch, all of it inside, fading out over the
+// last half screen of its stretch as the next zone's fades in
+export function zoneShare(mission, index, cameraX) {
+  const middle = cameraX + VIEW_WIDTH / 2;
+  const span = sceneSpan(mission, index);
+  if (middle < span.from) {
+    return mission.zones[index - 1] ? clamp((middle - (span.from - FADE)) / FADE, 0, 1) : 1;
+  }
+
+  if (middle < span.to) {
+    return mission.zones[index + 1] ? 1 - clamp((middle - (span.to - FADE)) / FADE, 0, 1) : 1;
+  }
+
+  return 0;
+}

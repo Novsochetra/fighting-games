@@ -12,6 +12,7 @@ import { missionWipe, mosaicBlock } from './overlays/wipe-timing.js';
 import { missionOf } from '../sim/stage/mission.js';
 import { sceneLoaded } from './scene-loaded.js';
 import { backdropFor } from './scene/backdrop.js';
+import { drawZoneGrade } from './scene/zone-grade.js';
 
 // the title has no run to show, and once the last mission clears the run is over: the credits and
 // the clear menu stand over the bare road, with no HUD, card or loot summary under them
@@ -38,6 +39,7 @@ export function renderFrame(game, view) {
   }
 
   context.setTransform(RENDER_SCALE, 0, 0, RENDER_SCALE, 0, 0);
+  drawZoneGrade(painter, scene);
   drawScreenFlashes(painter, game);
   drawVignette(painter, game, view);
   const wipe = missionWipe(game);

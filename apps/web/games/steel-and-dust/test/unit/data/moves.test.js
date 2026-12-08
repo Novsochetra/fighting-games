@@ -145,6 +145,7 @@ describe('move tables', () => {
       'ledgeDive2',
       'ledgeRise2',
       'ledgeDive3',
+      'kiteGale',
       'chop',
       'heave',
       'steal',

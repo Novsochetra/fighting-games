@@ -8,11 +8,12 @@ import { DOOR_SPRITES } from './door-sprites.js';
 // A broken wall's `doorway` is the opening the hero goes through, [left, top, right, bottom] in the
 // sprite's own pixels, a black hole painted in it (`dark`) the hero steps into and fades in. A door
 // seen from the side (`side`) is up its sill's step from the road, and the hero goes in behind its
-// far jamb. Ta Prohm ends at a doorway its roots sealed, which they open once its boss sleeps;
-// every other road ends at a door (door-sprites.js)
+// far jamb. Ta Prohm ends at a doorway its roots sealed, which they open once its boss sleeps,
+// Preah Vihear at the cliff's edge, and every other road at a door (door-sprites.js)
 const DOORWAYS = {
   poolDoorBroken: { opening: [64, 240, 89, 364], dark: true, side: true },
   tpDoorBroken: { opening: [40, 86, 82, 164] },
+  pvOpenEdgeBroken: { opening: [58, 83, 96, 187] },
 };
 
 // a wall whose door stands back from its left edge (the pool's tower, its door in a porch over a
@@ -23,6 +24,17 @@ const SPRITES = {
   // the raiders' log dam on the river of Lingas: its feet are the middle of its plank deck, which
   // the dam's walkway on the road runs along
   kulenDam: { file: 'kulen-dam.png', width: 182, paintedRight: 181, feetX: 89, feetY: 88 },
+  // Preah Vihear ends at the cliff's lip over open air: its closing wall is a clear picture but
+  // for a fleck of slate at its foot, standing in the air below the edge, so no gate of an older
+  // road is ever seen and the scaffold ride carries nothing up into view
+  pvOpenEdge: { file: 'pv-open-edge.png', width: 168, paintedRight: 167, feetX: 141, feetY: 187 },
+  pvOpenEdgeBroken: {
+    file: 'pv-open-edge.png',
+    width: 168,
+    paintedRight: 167,
+    feetX: 141,
+    feetY: 187,
+  },
   poolDoor: {
     file: 'pool-door.png',
     width: 226,

@@ -26,6 +26,7 @@ const PIECES = {
 
 const ROWS = ['top', 'fill', 'deep', 'edge', 'under', 'hang', 'half', 'back'];
 
+// the cells laid, by where they land: [x, y] -> the piece of the atlas
 function lay(draw) {
   const cells = new Map();
   const context = {
@@ -44,6 +45,7 @@ function lay(draw) {
 }
 
 describe('the tiled ground', () => {
+  // a bank 32 high between x 64 and 128, a tread 8 high from 160 to 176
   const terrain = buildTerrain({
     ground: [
       [64, 0],
@@ -78,6 +80,19 @@ describe('the tiled ground', () => {
 
   it('lays a tread half a block high as a half block', () => {
     expect(cells.get(`160,${GROUND_Y - 8}`)).toBe('half');
+  });
+
+  it('turns a narrow rise deep on the same row as the ground beside it, if its kit says so', () => {
+    const shading = { deepFrom: 'neighbours' };
+    const even = lay((context) =>
+      drawTileGround(context, {}, { terrain, fromColumn: 2, toColumn: 12, shading }),
+    );
+
+    // the ground beside it shows two courses before the bottom of the view, both of fill
+    const rows = [16, 32, 48].map((below) => top + below);
+    expect(rows.map((y) => cells.get(`80,${y}`))).toContain('deep');
+    expect(rows.map((y) => even.get(`80,${y}`))).toEqual(['fill', 'fill', 'fill']);
+    expect(even.get(`48,${GROUND_Y + 16}`)).toBe('fill');
   });
 });
 

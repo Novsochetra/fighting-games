@@ -1,4 +1,5 @@
 import { floorBelow, groundAt } from '../../sim/stage/terrain.js';
+import { windState } from '../../sim/stage/wind.js';
 import { drawnSurface, drawTerrainGround } from './terrain-ground.js';
 import { clipInside, clipOutside, zoneGroundStretches } from './zone-grounds.js';
 import { drawTileStretches, tileStretches } from '../tiles/tile-stretches.js';
@@ -12,6 +13,7 @@ function tileLook({ backdrop, tick, colors, game }) {
     shade: { color: colors.shadow, rim: colors.rim },
     fighters: game?.fighters ?? [],
     bossAwake: Boolean(game?.boss) && game.boss.state !== 'ko',
+    gusting: game ? windState(game).phase === 'gusting' : false,
   };
 }
 

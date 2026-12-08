@@ -1,5 +1,6 @@
 import { VIEW_HEIGHT, VIEW_WIDTH } from '../../config.js';
 import { groundAt } from '../../sim/stage/terrain.js';
+import { windState } from '../../sim/stage/wind.js';
 import { drawCarrier } from './carrier.js';
 import { drawExitCue } from './exit-cue.js';
 import { drawBreakingFloor } from './fall.js';
@@ -35,13 +36,14 @@ function drawExit(painter, { game, exit, place, art, colors, kit }) {
     return;
   }
 
-  if (place.arrived) {
+  if (place.arrived && exit.opening === true && !art?.openAir) {
     const deck = { x: place.x, width: exit.width };
     drawLiftOpening(painter, { kit, deck, top: floor, bottom: VIEW_HEIGHT, colors });
   }
 
   if (art) {
-    const look = { lit: place.lit, skyY: 0 };
+    const gusting = windState(game).phase === 'gusting';
+    const look = { lit: place.lit, progress: 0, skyY: 0, tick: game.tickCount, gusting };
     drawCarrier(painter, { carrier: art.carrier, spot, look, colors });
   }
 

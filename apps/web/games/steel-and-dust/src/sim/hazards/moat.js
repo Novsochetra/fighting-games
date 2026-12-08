@@ -119,6 +119,7 @@ function sinks(game, piece) {
   return true;
 }
 
+// a gap open to the air below (`air`) swallows a body without a splash
 function plunge(game, fighter, water) {
   if (!water.air) {
     splash(game, fighter.x, water);

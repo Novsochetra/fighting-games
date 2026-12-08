@@ -5,6 +5,9 @@ export const TILE = 16;
 const CELLS = {
   top: [0, 0, 8],
   fill: [1, 0, 8],
+  // a kit whose courses differ (`fillCourses`) keeps the first course's fill apart from the second's
+  fill1: [1, 0, 4],
+  fill2: [1, 4, 4],
   deep: [2, 0, 8],
   capL: [3, 0, 1],
   capR: [3, 1, 1],

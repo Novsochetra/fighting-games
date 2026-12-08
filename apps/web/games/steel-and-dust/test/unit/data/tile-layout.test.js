@@ -63,10 +63,11 @@ describe('a tiled zone', () => {
     expect('ceilings' in layoutTerrain([{ ground: [[0, 0]] }], [ZONE], 1400)).toBe(false);
   });
 
-  it('marks a gap open to the air', () => {
+  it('keeps a deck depth and marks an air gap', () => {
     const terrain = layoutTerrain(
       [
         {
+          platforms: [{ at: 10, width: 32, rise: 32, kind: 'tile', depth: 32 }],
           moats: [
             [100, 140, 'air'],
             [200, 240],
@@ -77,6 +78,7 @@ describe('a tiled zone', () => {
       1400,
     );
 
+    expect(terrain.platforms[0].depth).toBe(32);
     expect(terrain.water.map((span) => Boolean(span.air))).toEqual([true, false]);
   });
 });

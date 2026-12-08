@@ -8,6 +8,7 @@ import { GUARDIAN_KIT } from './guardian.js';
 import { IRONHORN_KIT } from './ironhorn.js';
 import { KHAN_KIT } from './khan.js';
 import { KHLA_KIT } from './khla.js';
+import { KHLENG_KIT } from './khleng.js';
 import { OX_KIT } from './ox.js';
 import { NAGA_KIT } from './naga.js';
 import { PHARAOH_KIT } from './pharaoh.js';
@@ -30,4 +31,5 @@ export const BOSS_KITS = {
   naga: NAGA_KIT,
   khla: KHLA_KIT,
   crocKing: CROC_KING_KIT,
+  khleng: KHLENG_KIT,
 };

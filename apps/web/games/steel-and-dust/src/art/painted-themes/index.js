@@ -8,6 +8,7 @@ import { MIRAGE_TEMPLE } from './mirage-temple.js';
 import { OLD_GROVE } from './old-grove.js';
 import { PHNOM_KULEN } from './phnom-kulen.js';
 import { PINE_RIDGE } from './pine-ridge.js';
+import { PREAH_VIHEAR } from './preah-vihear.js';
 import { RAIDER_CAMP } from './raider-camp.js';
 import { SANDSTORM_PASS } from './sandstorm-pass.js';
 import { TA_PROHM } from './ta-prohm.js';
@@ -32,4 +33,5 @@ export const PAINTED_THEMES = {
   tonleSap: TONLE_SAP,
   phnomKulen: PHNOM_KULEN,
   taProhm: TA_PROHM,
+  preahVihear: PREAH_VIHEAR,
 };

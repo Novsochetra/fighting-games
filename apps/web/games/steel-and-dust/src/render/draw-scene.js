@@ -27,21 +27,30 @@ function drawFronts(painter, setLayer, scene) {
   drawForeground(painter, cameraX, scenePalette(theme).rubble, game.tickCount);
 }
 
-// the road as the camera sees it, from the painted sky to the rubble in front of the fighters;
-// on a ride it is drawn once for the zone left and once for the zone ahead, each without the
-// heroes, who ride between them, and without what hangs in front, which would ride with the zone
-// (render/ride/)
-export function drawScene(painter, { view, setLayer, scene, riders = true }) {
+// everything behind the road: its far plates and layers, the zone's own, and the air among them
+export function drawSky(painter, setLayer, scene) {
   drawPaintedBackdrop(painter, setLayer, scene);
   drawZoneScenes(painter, setLayer, scene, 'back');
   drawCanopyRustle(painter, setLayer, scene);
   drawAir(painter, setLayer, scene, 'back');
+}
+
+// the road as the camera sees it, from the painted sky to the rubble in front of the fighters;
+// on a ride it is drawn once for the zone left and once for the zone ahead, each without the
+// heroes, who ride between them, and without what hangs in front, which would ride with the zone
+// (render/ride/), which lays each zone's sky apart (`sky` false)
+export function drawScene(painter, { view, setLayer, scene, riders = true, sky = true }) {
+  if (sky) {
+    drawSky(painter, setLayer, scene);
+  }
 
   const { game, cameraX } = scene;
   setLayer(-cameraX, true);
   drawWorld(painter, { game, view, cameraX, riders });
+
   drawCrownCover(painter, setLayer, scene);
   drawAir(painter, setLayer, scene, 'front');
+
   if (riders) {
     drawFronts(painter, setLayer, scene);
   }

@@ -88,9 +88,8 @@ const shown = (block, cameraX) =>
   block.state !== 'gone' && block.x > cameraX - 40 && block.x < cameraX + VIEW_WIDTH + 40;
 
 function drawOne(painter, { block, game, art, kit, colors }) {
-  drawHanger(painter.context, { block, art });
-
   const warning = block.state === 'warning';
+  drawHanger(painter.context, { block, art });
   if (warning) {
     drawWarning(painter, { block, colors, tick: game.tickCount });
   }
@@ -99,12 +98,20 @@ function drawOne(painter, { block, game, art, kit, colors }) {
   drawBlock(painter, { block, art, kit, shake });
 }
 
-function drawTimberProps(context, { game, art, cameraX }) {
+const artOf = (backdrop, colors) => ({
+  tiles: backdrop?.tiles,
+  names: backdrop?.fallingBlocks ?? {},
+  shadow: colors.wash,
+});
+
+// the timber props that hold blocks up: standing with their block on top, or knocked flat
+export function drawTimberProps(painter, { game, backdrop, mission, cameraX }) {
+  const art = artOf(backdrop, rideColors(mission.theme));
   for (const prop of game.timberProps ?? []) {
     const name = prop.state === 'standing' ? art.names.prop : art.names.propFallen;
     const picture = pictureOf(art.tiles, name);
     if (picture && prop.x > cameraX - 60 && prop.x < cameraX + VIEW_WIDTH + 60) {
-      context.drawImage(
+      painter.context.drawImage(
         picture,
         Math.round(prop.x - picture.width / 2),
         prop.floor - picture.height,
@@ -113,13 +120,10 @@ function drawTimberProps(context, { game, art, cameraX }) {
   }
 }
 
-// the blocks the roots hold over the road: hanging, warning, falling, and the ones that stayed,
-// and the timber props that hold blocks up
+// the blocks the roots hold over the road: hanging, warning, falling, and the ones that stayed
 export function drawFallingBlocks(painter, { game, backdrop, mission, cameraX }) {
   const colors = rideColors(mission.theme);
-  const art = { tiles: backdrop?.tiles, names: backdrop?.fallingBlocks ?? {}, shadow: colors.wash };
-  drawTimberProps(painter.context, { game, art, cameraX });
-
+  const art = artOf(backdrop, colors);
   for (const block of (game.fallingBlocks ?? []).filter((each) => shown(each, cameraX))) {
     drawOne(painter, { block, game, art, kit: kitOver(backdrop, mission, block), colors });
   }

@@ -6,6 +6,8 @@ import { PLATFORM_SPRITES } from '../../../src/data/platform-sprites.js';
 import { PROP_SPRITES } from '../../../src/data/prop-sprites.js';
 import { STEP_UP, groundAt, waterAt } from '../../../src/sim/stage/terrain.js';
 
+// a road built of tiles is laid on a grid of 16 px blocks with 8 px treads, rises in steps a hero
+// jumps, and fights only on runs wide enough to fight on
 const TILE_ROADS = MISSIONS.filter((mission) => mission.zones.some((zone) => zone.tiles));
 const FIGHT_RUN = 112;
 // the hero's jump peaks 56 px up; a deck no higher than that over the ground beside it is reached
@@ -33,6 +35,8 @@ function levelRunAround(mission, x) {
   return to - from;
 }
 
+// the highest footing within reach of a deck's ends: the ground there, or a lower deck beside it,
+// a deck of planks that give way among them
 function highestBeside(mission, deck) {
   const { terrain } = mission;
   const ground = [deck.x - REACH, deck.x + deck.width + REACH, deck.x].map((x) =>

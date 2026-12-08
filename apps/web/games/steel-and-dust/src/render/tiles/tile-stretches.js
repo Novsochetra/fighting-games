@@ -43,11 +43,11 @@ function tilePlatforms(terrain, { from, to }) {
     .filter(
       (deck) => deck.kind === 'tile' && !deck.bare && deck.x < to && deck.x + deck.width > from,
     )
-    .map(({ x, y, width }) => ({
+    .map(({ x, y, width, depth = TILE }) => ({
       from: x,
       to: x + width,
       top: y,
-      bottom: y + TILE,
+      bottom: y + depth,
     }));
 }
 
@@ -75,7 +75,7 @@ function drawGapArt(context, { terrain, tiles, stretch }) {
   }
 }
 
-const isLive = ({ art, sways }) => Boolean(art.awake || art.bolts || sways);
+const isLive = ({ art, sways }) => Boolean(art.awake || art.bolts || art.frames.length || sways);
 
 // the blocks and decks of a stretch, and its dressing on them; a block that gave way (`gone` on
 // the run's terrain) is laid no more
@@ -89,14 +89,25 @@ function piecesOf(stretch, { terrain, tiles }) {
   return { masses, placed: placedDressOf(stretch, { terrain, tiles, masses }) };
 }
 
+// the picture runs on below the screen as far as its dressing hangs (a skirt under a zone a ride
+// reaches shows on the ride, below where the zone's screen ends)
+function heightOf({ placed }) {
+  const bottoms = placed
+    .filter((piece) => !isLive(piece))
+    .map(({ art, top }) => top + art.image.height);
+
+  return Math.max(VIEW_HEIGHT, ...bottoms);
+}
+
 // back walls and pieces set behind the ground first, then the ground, the blocks and ledges over
 // it, and the dressing on them
 function layStretch(context, { stretch, terrain, tiles, shade, pieces }) {
-  const { kit, zone, from, to } = stretch;
+  const { from, to } = stretch;
   context.translate(-from, 0);
-  drawGapArt(context, { terrain, tiles, stretch });
 
+  const { kit, zone } = stretch;
   const shading = { ...stretch.shading, color: shade.color, rimColor: shade.rim };
+  drawGapArt(context, { terrain, tiles, stretch });
   zone.tiles.backs.forEach((back) =>
     drawBack(context, kit, { back, textures: tiles.backs, shading }),
   );
@@ -131,11 +142,13 @@ function laidStretch(tiles, terrain, { stretch, shade }) {
 
   if (!byStretch.has(stretch.from)) {
     const pieces = piecesOf(stretch, { terrain, tiles });
-    const canvas = tiles.createCanvas(stretch.to - stretch.from, VIEW_HEIGHT);
+    const height = heightOf(pieces);
+    const canvas = tiles.createCanvas(stretch.to - stretch.from, height);
     const context = canvas.getContext('2d');
     context.imageSmoothingEnabled = false;
     byStretch.set(stretch.from, {
       canvas,
+      height,
       ...layStretch(context, { stretch, terrain, tiles, shade, pieces }),
     });
   }
@@ -149,12 +162,13 @@ export function drawTileStretches(painter, { stretches, terrain, tiles, cameraX,
   }
 
   for (const stretch of stretches) {
-    const { canvas, lights, live } = laidStretch(tiles, terrain, { stretch, shade: look.shade });
+    const laid = laidStretch(tiles, terrain, { stretch, shade: look.shade });
+    const { canvas, height, lights, live } = laid;
     const left = Math.max(stretch.from, cameraX);
     const width = Math.min(stretch.to, cameraX + VIEW_WIDTH) - left;
     const sourceX = left - stretch.from;
 
-    painter.context.drawImage(canvas, sourceX, 0, width, VIEW_HEIGHT, left, 0, width, VIEW_HEIGHT);
+    painter.context.drawImage(canvas, sourceX, 0, width, height, left, 0, width, height);
     drawLights(painter.context, { halo: look.halo, lights, x: 0, tick: look.tick, flicker: FLAME });
     drawLive(painter.context, { live, look });
   }

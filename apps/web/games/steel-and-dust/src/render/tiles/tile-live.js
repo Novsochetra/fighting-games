@@ -1,4 +1,5 @@
 import { drawLights } from '../scene/scene-lights.js';
+import { tileHash } from './tile-cells.js';
 import { drawBolting } from './tile-bolting.js';
 import { dressLights } from './tile-dress.js';
 
@@ -15,6 +16,22 @@ function drawAwake(context, { piece, look }) {
   }
 }
 
+// a piece that plays its frames (a tuft of grass, a flame, a strip of cloth), each piece on a beat of
+// its own; one that bends in the wind (`wind`) plays its later half while a gust blows
+function drawPlaying(context, { piece, look }) {
+  const { art, left, top } = piece;
+  const half = Math.ceil(art.frames.length / 2);
+  const gusting = art.wind && look.gusting;
+  const frames = art.wind
+    ? art.frames.slice(gusting ? half : 0, gusting ? undefined : half)
+    : art.frames;
+  const phase = tileHash(left, top) % (art.period * frames.length);
+  const frame = frames[Math.floor((look.tick + phase) / art.period) % frames.length];
+  if (frame?.ready) {
+    context.drawImage(frame.image, left, top);
+  }
+}
+
 // a root, vine or rope hung from the sky sways a pixel or two in the air
 function drawSwaying(context, { piece, look }) {
   const { art, left, top } = piece;
@@ -24,7 +41,9 @@ function drawSwaying(context, { piece, look }) {
 
 export function drawLive(context, { live, look }) {
   for (const piece of live) {
-    if (piece.sways) {
+    if (piece.art.frames.length) {
+      drawPlaying(context, { piece, look });
+    } else if (piece.sways) {
       drawSwaying(context, { piece, look });
     } else if (piece.art.bolts) {
       drawBolting(context, { piece, look });

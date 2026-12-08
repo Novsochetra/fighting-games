@@ -1,20 +1,38 @@
+import { drawCarrierDust, drawSwayingRope, ropeLean } from './carrier-life.js';
 import { isDrawable } from './ride-art.js';
 
-// a carrier shows its lit picture while it waits for the heroes, or its own
-const pictureOf = (carrier, { lit }) =>
-  lit && isDrawable(carrier.lit) ? carrier.lit : carrier.picture;
+// the picture a carrier shows: the last of its `frames` the ride has reached, its lit picture
+// while it waits for the heroes, or its own
+function pictureOf(carrier, { lit, progress }) {
+  const frames = carrier.frames.filter(
+    (frame) => progress >= frame.at && isDrawable(frame.picture),
+  );
+  if (frames.length) {
+    return frames[frames.length - 1].picture;
+  }
 
-// a hanging carrier's ropes run from their foot on it up off the top of the screen
-function drawRopes(painter, { carrier, left, footY, skyY, colors }) {
-  for (const offset of carrier.ropes ?? []) {
+  return lit && isDrawable(carrier.lit) ? carrier.lit : carrier.picture;
+}
+
+// a hanging carrier's ropes run from its knot up off the top of the screen
+function drawRopes(painter, { carrier, left, footY, skyY, colors, tick }) {
+  (carrier.ropes ?? []).forEach((offset, index) => {
     const x = left + offset;
+    if (carrier.ropeSway) {
+      const lean = ropeLean(carrier, { tick, index });
+      drawSwayingRope(painter, { x, top: skyY, foot: footY, lean, colors });
+
+      return;
+    }
+
     painter.use(colors.ropeEdge).rect(x - 1, skyY, 3, footY - skyY);
     painter.use(colors.rope).rect(x, skyY, 1, footY - skyY);
-  }
+  });
 }
 
 // the carrier sits centred on its spot, its deck (`top`, the picture's row the heroes stand on)
-// on the floor; `skyY` is the top of the screen in the same rows
+// on the floor; `skyY` is the top of the screen in the same rows, `tick` and `gusting` what its
+// ropes and dust move by
 export function drawCarrier(painter, { carrier, spot, look, colors }) {
   const piece = pictureOf(carrier, look);
   if (!isDrawable(piece)) {
@@ -24,9 +42,13 @@ export function drawCarrier(painter, { carrier, spot, look, colors }) {
   const { image } = piece;
   const left = Math.round(spot.x + (spot.width - image.width) / 2);
   const topY = spot.floor - (carrier.top ?? 0);
+  const tick = look.tick ?? 0;
 
-  // the ropes end just inside the top of the carrier's picture, where its knot or its rings are
-  drawRopes(painter, { carrier, left, footY: topY + 2, skyY: look.skyY, colors });
+  // the ropes end at the top of the carrier's picture, where its knot or its rings are
+  drawRopes(painter, { carrier, left, footY: topY + 2, skyY: look.skyY, colors, tick });
 
   painter.context.drawImage(image, left, topY);
+
+  const under = { left, width: image.width, bottom: topY + image.height };
+  drawCarrierDust(painter, { carrier, under, tick, gusting: look.gusting, colors });
 }

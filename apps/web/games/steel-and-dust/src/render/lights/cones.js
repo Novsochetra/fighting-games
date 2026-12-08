@@ -8,7 +8,7 @@ const BREATH = 0.25;
 
 export function coneSpan(cone, y) {
   const share = Math.min(1, Math.max(0, (y - cone.top) / Math.max(1, cone.floor - cone.top)));
-  const centre = cone.x + SLANT * share;
+  const centre = cone.x + (cone.slant ?? SLANT) * share;
   const width = cone.topWidth + (cone.floorWidth - cone.topWidth) * share;
 
   return { left: Math.round(centre - width / 2), right: Math.round(centre + width / 2), share };
@@ -16,7 +16,8 @@ export function coneSpan(cone, y) {
 
 // its edges fade out in steps, the outer one a checker of every other band, so it has no hard rim
 function drawBands(painter, { cone, pulse }) {
-  const [high, low] = cone.alpha;
+  const [high, low] = cone.alpha ?? [0.16, 0.06];
+
   for (let y = cone.top; y < cone.floor; y += BAND) {
     const { left, right, share } = coneSpan(cone, y + BAND / 2);
     const strength = (high + (low - high) * share) * pulse;
@@ -33,14 +34,17 @@ function drawBands(painter, { cone, pulse }) {
 // the pool of light on the floor, wider than the cone's foot and softer at its ends
 function drawPool(painter, cone) {
   const { left, right } = coneSpan(cone, cone.floor);
-  painter.alpha(cone.pool).rect(left, cone.floor - 2, right - left, 3);
-  painter.alpha(cone.pool * 0.6).rect(left - 6, cone.floor - 1, right - left + 12, 2);
+  const [, low] = cone.alpha ?? [0.16, 0.06];
+  const pool = cone.pool ?? low * 1.6;
+
+  painter.alpha(pool).rect(left, cone.floor - 2, right - left, 3);
+  painter.alpha(pool * 0.6).rect(left - 6, cone.floor - 1, right - left + 12, 2);
 }
 
 function drawMotes(painter, cone, tick) {
-  const height = cone.floor - cone.top;
   painter.use(cone.moteColor);
   for (let i = 0; i < MOTES; i++) {
+    const height = cone.floor - cone.top;
     const y = cone.top + ((i * 37 + tick * (0.2 + (i % 3) * 0.07)) % height);
     const { left, right } = coneSpan(cone, y);
     const x =
@@ -52,12 +56,13 @@ function drawMotes(painter, cone, tick) {
 }
 
 export function drawCone(painter, { cone, color, moteColor, tick }) {
+  const pulse = 1 + BREATH * Math.sin((tick / 180) * Math.PI * 2 + cone.x * 0.05);
+
   const { context } = painter;
   context.save();
   context.globalCompositeOperation = 'lighter';
-
-  const pulse = 1 + BREATH * Math.sin((tick / 180) * Math.PI * 2 + cone.x * 0.05);
   painter.use(color);
+
   drawBands(painter, { cone, pulse });
   drawPool(painter, cone);
   if (moteColor) {

@@ -24,17 +24,17 @@ function carryOver(game, hero, shift) {
   refreshPose(hero);
 }
 
-// the raiders the zone left lying, and what was still in the air, stay behind with it
-export function startRide(game, exit) {
-  game.fighters = game.fighters.filter((fighter) => isHero(game, fighter));
-  Object.assign(game, { projectiles: [], shockwaves: [] });
-  heroesOf(game).forEach((hero) => carryOver(game, hero, exit.shift));
-
+// the ride as the stage keeps it: the exit's own settings, and the camera and floor it leaves
+// and arrives at
+function rideOf(game, exit) {
   const middle = exit.x + exit.width / 2;
-  game.stage.exit = {
+  const ends = (cameraX, screenX, x) => ({ cameraX, screenX, floor: groundAt(game.terrain, x) });
+
+  return {
     phase: 'ride',
     kind: exit.kind,
     art: exit.art,
+    opening: exit.opening,
     time: 0,
     length: exit.ride,
     brace: exit.brace,
@@ -42,17 +42,18 @@ export function startRide(game, exit) {
     midFloor: exit.midFloor,
     kit: exit.kit,
     carrier: { x: exit.x + exit.shift, width: exit.width },
-    from: {
-      cameraX: exit.fromCameraX,
-      screenX: exit.fromScreenX,
-      floor: groundAt(game.terrain, middle),
-    },
-    to: {
-      cameraX: exit.toCameraX,
-      screenX: exit.toScreenX,
-      floor: groundAt(game.terrain, middle + exit.shift),
-    },
+    from: ends(exit.fromCameraX, exit.fromScreenX, middle),
+    to: ends(exit.toCameraX, exit.toScreenX, middle + exit.shift),
   };
+}
+
+// the raiders the zone left lying, and what was still in the air, stay behind with it
+export function startRide(game, exit) {
+  game.fighters = game.fighters.filter((fighter) => isHero(game, fighter));
+  Object.assign(game, { projectiles: [], shockwaves: [] });
+
+  heroesOf(game).forEach((hero) => carryOver(game, hero, exit.shift));
+  game.stage.exit = rideOf(game, exit);
 
   // the rest of this tick holds the heroes to what the camera shows, now the zone ahead
   game.arena = null;

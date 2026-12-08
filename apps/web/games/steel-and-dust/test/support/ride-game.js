@@ -28,6 +28,8 @@ export function stand(game, hero, x) {
   });
 }
 
+// a game on the first mission with an exit of this kind, its zone with it cleared, the camera
+// settled on its last screen and the hero off to one side of the exit
 export function clearedZoneGame(kind, { partner, ...options } = {}) {
   const game = createTestGame(options);
   if (partner) {

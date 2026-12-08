@@ -10,6 +10,7 @@ import { drawFlames } from './flames.js';
 import { drawGlints } from './glints.js';
 import { drawGlow } from './glow.js';
 import { drawGusts } from './gusts.js';
+import { drawWindCurl } from './wind-curl.js';
 import { drawLeaves } from './leaves.js';
 import { drawLightning } from './lightning.js';
 import { drawMirage } from './mirage.js';
@@ -42,6 +43,7 @@ const AMBIENT_EFFECTS = {
   embers: { draw: drawEmbers, color: 'embers' },
   smoke: { draw: drawSmoke, color: 'smoke' },
   gusts: { draw: drawGusts, color: 'gusts' },
+  windCurl: { draw: drawWindCurl, color: 'windCurl' },
   veil: { draw: drawVeil, color: 'veil' },
   plumes: { draw: drawPlumes, color: 'plume' },
   devil: { draw: drawDevil, color: 'devil' },

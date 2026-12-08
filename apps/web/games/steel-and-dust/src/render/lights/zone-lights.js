@@ -18,10 +18,10 @@ function drawZone(painter, { zone, colors, cameraX, tick, lit }) {
 
   for (const cone of cones) {
     const reach = Math.max(cone.topWidth, cone.floorWidth);
-    if (inView(cone.x - reach, cone.x + reach, cameraX) && colors.cone) {
+    if (inView(cone.x - reach, cone.x + reach, cameraX) && colors[cone.color ?? 'cone']) {
       drawCone(painter, {
         cone,
-        color: colors.cone,
+        color: colors[cone.color ?? 'cone'],
         moteColor: colors.mote,
         tick,
       });

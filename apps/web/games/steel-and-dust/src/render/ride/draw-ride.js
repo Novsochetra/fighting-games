@@ -5,6 +5,7 @@ import {
   riderDrift,
   riderFloor,
 } from '../../sim/stage/ride-motion.js';
+import { windState } from '../../sim/stage/wind.js';
 import { createCameraTransform } from '../camera-transform.js';
 import { drawFighters } from '../draw-fighters.js';
 import { drawPlayerTags } from '../fighters/player-tags.js';
@@ -12,6 +13,7 @@ import { drawCarrier } from './carrier.js';
 import { rideColors } from './ride-colors.js';
 import { drawSlabs } from './fall.js';
 import { drawRideLife, drawUnderRiders } from './ride-life.js';
+import { drawOpenSky } from './open-sky.js';
 import { drawLiftOpening, drawSeam } from './seams.js';
 import { drawPlates, drawShaft } from './shaft.js';
 import { drawZoneBand } from './zone-band.js';
@@ -40,24 +42,26 @@ const kitOfZone = (scene, index) => {
 // how far the courses carried under a zone reach into the shaft
 const SEAM_DEPTH = 64;
 
+// where the floor the heroes fell through was, on the screen of the zone left
 const holeOnScreen = (ride) => ({
   from: ride.from.screenX,
   to: ride.from.screenX + ride.carrier.width,
 });
 
 // where the zones meet the shaft their ground runs on into it, and a lift comes up through an
-// opening in the zone above
+// opening in the zone above; under open sky (`openAir`) the shaft's own plates meet them instead
 function drawJoins(painter, { scene, ride, lower, upper }) {
-  const shade = rideColors(scene.theme).wash;
+  const colors = rideColors(scene.theme);
   const gap = ride.kind === 'fall' ? holeOnScreen(ride) : null;
   const edge = upper.offsetY + VIEW_HEIGHT;
+
+  const shade = colors.wash;
   drawSeam(painter, { kit: upper.kit, cameraX: upper.cameraX, edge, below: true, gap, shade });
   drawSeam(painter, { kit: lower.kit, cameraX: lower.cameraX, edge: lower.offsetY, below: false });
 
-  if (ride.kind === 'lift') {
+  if (ride.kind === 'lift' && ride.opening !== false) {
     const top = upper.offsetY + ride.to.floor;
     const bottom = Math.min(VIEW_HEIGHT, edge + SEAM_DEPTH);
-    const colors = rideColors(scene.theme);
     const deck = { x: ride.carrier.x - ride.to.cameraX, width: ride.carrier.width };
     drawLiftOpening(painter, { kit: upper.kit, deck, top, bottom, colors });
   }
@@ -65,7 +69,7 @@ function drawJoins(painter, { scene, ride, lower, upper }) {
 
 // the zone left and the zone ahead; a lift leaves the zone below and climbs to the zone above, a
 // fall the other way round, through the hole its floor left
-function drawBands(painter, { view, scene, ride, layout }) {
+function drawBands(painter, { view, scene, ride, layout, openAir }) {
   const { scroll, direction, travel } = layout;
   const index = scene.game.stage.zoneIndex;
   const zones = [
@@ -77,12 +81,14 @@ function drawBands(painter, { view, scene, ride, layout }) {
     },
   ];
   for (const zone of zones) {
-    drawZoneBand(painter, { view, scene, ...zone });
+    drawZoneBand(painter, { view, scene, ...zone, openAir });
   }
 
   painter.context.setTransform(RENDER_SCALE, 0, 0, RENDER_SCALE, 0, 0);
-  const [lower, upper] = direction > 0 ? zones : [...zones].reverse();
-  drawJoins(painter, { scene, ride, lower, upper });
+  if (!openAir) {
+    const [lower, upper] = direction > 0 ? zones : [...zones].reverse();
+    drawJoins(painter, { scene, ride, lower, upper });
+  }
 }
 
 function swayOf(carrier, tick) {
@@ -92,17 +98,25 @@ function swayOf(carrier, tick) {
 }
 
 // the carrier under the heroes, a lift's lotus glowing all the way up
-function drawRidersCarrier(painter, { scene, ride, art, progress, offsetY }) {
+function drawRidingCarrier(painter, { scene, ride, art, progress, offsetY }) {
+  const { game } = scene;
+  const colors = rideColors(scene.theme);
   const spot = {
     ...ride.carrier,
     floor: ride.to.floor + (ride.kind === 'fall' ? Math.round(progress * 30) : 0),
   };
-  const look = { lit: ride.kind === 'lift', skyY: -offsetY - 8 };
-  drawCarrier(painter, { carrier: art.carrier, spot, look, colors: rideColors(scene.theme) });
+  const look = {
+    lit: ride.kind === 'lift',
+    progress,
+    skyY: -offsetY - 8,
+    tick: game.tickCount,
+    gusting: windState(game).phase === 'gusting',
+  };
+  drawCarrier(painter, { carrier: art.carrier, spot, look, colors });
 
   painter.context.save();
   painter.context.setTransform(RENDER_SCALE, 0, 0, RENDER_SCALE, 0, 0);
-  drawUnderRiders(painter, { ride, colors: rideColors(scene.theme) });
+  drawUnderRiders(painter, { ride, colors });
   painter.context.restore();
 }
 
@@ -115,7 +129,7 @@ function drawRiders(painter, { view, scene, ride, art, progress }) {
   setLayer(-ride.to.cameraX + sway + riderDrift(ride), true);
 
   if (art) {
-    drawRidersCarrier(painter, { scene, ride, art, progress, offsetY });
+    drawRidingCarrier(painter, { scene, ride, art, progress, offsetY });
   }
 
   if (ride.kind === 'fall') {
@@ -151,17 +165,20 @@ export function drawRide(painter, { view, scene }) {
   const art = backdrop.rides?.[ride.art] ?? null;
   const layout = rideLayout(ride, art);
   const { progress } = layout;
-  const colors = rideColors(scene.theme);
 
   painter.context.setTransform(RENDER_SCALE, 0, 0, RENDER_SCALE, 0, 0);
-  painter.use(colors.shaft).rect(0, 0, VIEW_WIDTH, VIEW_HEIGHT);
-  drawPlates(painter, { progress, scene, ride });
+  painter.use(rideColors(scene.theme).shaft).rect(0, 0, VIEW_WIDTH, VIEW_HEIGHT);
+  drawPlates(painter, { art, progress, scene, ride });
+  if (art?.openAir) {
+    drawOpenSky(painter, { view, scene, ride, art, progress });
+  }
+
   drawShaft(painter, { art, layout, plane: 'back' });
-  drawBands(painter, { view, scene, ride, layout });
+  drawBands(painter, { view, scene, ride, layout, openAir: Boolean(art?.openAir) });
 
   drawRiders(painter, { view, scene, ride, art, progress });
-  drawRideLife(painter, { scene, ride, progress, colors });
+  drawRideLife(painter, { scene, ride, progress, colors: rideColors(scene.theme) });
 
   drawShaft(painter, { art, layout, plane: 'front' });
-  drawWash(painter, { art, progress, colors });
+  drawWash(painter, { art, progress, colors: rideColors(scene.theme) });
 }

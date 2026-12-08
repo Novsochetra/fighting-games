@@ -1344,7 +1344,7 @@ the run is posted, and one that fails is no loss: the run is on the board either
 
 ### Missions
 
-The game is fifteen missions (`src/data/missions/specs/`), each a road of its own with a painted theme,
+The game is sixteen missions (`src/data/missions/specs/`), each a road of its own with a painted theme,
 a boss, the raiders that boss calls in, crate contents, its way in and its closing wall. A spec only lists its zones
 and the raider kinds in each wave; `layoutMission` (`src/data/missions/layout.js`) turns that into
 places on the road: zone walls, where each wave starts, crates, its way in and wall, and the mission's
@@ -1591,8 +1591,10 @@ length.
   tile road to its grid, its lock waves to level runs and its decks to a jump.
 - A zone's scene may carry its own far plate (`plate`, cross-fading into the next zone's over the
   last half screen of its stretch, `zone-plates.js`), its own air (`ambient`, drawn over its
-  stretch alone, `scene-air.js`; a shaft may stand on the world, `world`, and glow, `fade`), and
-  layers that stop at its wall (`inZone`) or stand on it (`anchor: 'zone'`). A zone's `lights`
+  stretch alone, `scene-air.js`; a shaft may stand on the world, `world`, and glow, `fade`), a grade
+  over the whole picture (`grade`: a multiply wash and a low sun along the right edge,
+  `zone-grade.js`), and layers that `fade` with it, sink as the camera crosses the zone (`sinkY`),
+  stop at its wall (`inZone`) or stand on it (`anchor: 'zone'`). A zone's `lights`
   (`src/render/lights/`) lay cones of daylight and washes of colour on its world behind the
   fighters, the dark cut where the cones fall.
 - A zone may end in a ride instead of a road (`exit`, `src/data/missions/exits.js`): a `lift` or a
@@ -1609,8 +1611,10 @@ length.
   the heroes walk off the spot they landed on.
 - Roads of tiles have hazards of their own: blocks the roots let go once the lead hero passes their
   `trigger`, one that `stays` becoming a step (`falling-blocks.js`), timber props one blow knocks out
-  from under their block (`timber-props.js`) and fig roots that strike through the road while a
-  zone's last wave fights (`rootStrikes`, `root-strikes.js`).
+  from under their block (`timber-props.js`), fig roots that strike through the road while a zone's
+  last wave fights (`rootStrikes`, `root-strikes.js`), wind that pushes whoever stands in the open
+  (`wind`, `src/sim/stage/wind.js`), and a ledge that gives way in a boss's second phase
+  (`crumble`, `src/sim/hazards/crumbles.js`: its deck leaves the run's terrain and its stones fall).
 
 Fighters are drawn from PixelLab sprite sheets in `assets/sprites/`: one folder of strips per playable
 Shade (`src/data/heroes.js`; only the picked Shade's are kept, `keepPickedHero` in

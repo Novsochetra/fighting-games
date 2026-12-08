@@ -26,8 +26,8 @@ describe("a road's way out and way in", () => {
   const doors = MISSIONS.filter((mission) => mission.wayOut.standsOpen);
   const gates = MISSIONS.filter((mission) => !mission.wayOut.standsOpen);
 
-  it('closes every road on a door but the Tonle Sap and Ta Prohm, which close on a gate', () => {
-    expect(gates.map((mission) => mission.theme)).toEqual(['tonleSap', 'taProhm']);
+  it('closes every road on a door but the Tonle Sap, Ta Prohm and Preah Vihear, which close on a gate or the cliff edge', () => {
+    expect(gates.map((mission) => mission.theme)).toEqual(['tonleSap', 'taProhm', 'preahVihear']);
   });
 
   for (const mission of doors) {

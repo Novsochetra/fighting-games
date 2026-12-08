@@ -46,6 +46,7 @@ export function layoutZoneTiles(spec, zone) {
   };
 }
 
+// the solid blocks a rising body's head meets
 export function layoutCeilings(zoneSpecs, zones) {
   return zoneSpecs.flatMap((spec, index) =>
     (spec.blocks ?? [])

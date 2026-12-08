@@ -34,6 +34,15 @@ describe('ambient light shafts', () => {
     expect(Math.max(...alphas) - Math.min(...alphas)).toBeGreaterThan(0.04);
   });
 
+  it("breathe up to their road's own alpha when it sets one", () => {
+    const hazy = shaftAt(80, 30, { alpha: 0.15 });
+    const alphas = ticksUpTo(1200, 20).map((tick) => rectsOf(hazy, { tick })[0].alpha);
+
+    expect(Math.max(...alphas)).toBeLessThanOrEqual(0.15);
+    expect(Math.max(...alphas)).toBeGreaterThan(0.14);
+    expect(Math.min(...alphas)).toBeGreaterThanOrEqual(0.06);
+  });
+
   it('move with the camera by their drift', () => {
     const drifting = shaftAt(80, 30, { drift: 0.5 });
     const shifted = rectsOf(drifting, { cameraX: 40 }).map((rect) => rect.x);

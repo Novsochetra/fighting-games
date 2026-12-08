@@ -31,7 +31,8 @@ import { missionOf } from '../sim/stage/mission.js';
 import { drawPlayerTags } from './fighters/player-tags.js';
 import { drawExits } from './ride/exits.js';
 import { drawZoneLights } from './lights/zone-lights.js';
-import { drawFallingBlocks } from './scene/falling-blocks.js';
+import { drawCrumbles } from './scene/crumbles.js';
+import { drawFallingBlocks, drawTimberProps } from './scene/falling-blocks.js';
 
 // a drop spot's shadow falls on whatever is under the open sky in each column: a deck, or the turf
 function drawHazardsOnRoad(painter, { game, view, backdrop, cameraX }) {
@@ -132,6 +133,8 @@ export function drawWorld(painter, { game, view, cameraX, riders = true }) {
   drawGround(painter, { cameraX, colors: palette.ground, tick, terrain, backdrop, mission, game });
   drawStanding(painter, { game, view, mission, backdrop, cameraX });
   drawZoneLights(painter, { game, mission, cameraX });
+  drawTimberProps(painter, { game, backdrop, mission, cameraX });
+  drawCrumbles(painter, { game, mission, cameraX });
   drawFallingBlocks(painter, { game, backdrop, mission, cameraX });
   drawCrates(painter, game.crates, cameraX);
   drawRoadProps(painter, { game, view, cameraX });

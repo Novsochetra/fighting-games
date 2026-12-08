@@ -9,6 +9,7 @@ import { layoutProps, layoutWayIn, layoutWayOut } from './props-layout.js';
 import { groundAt, layoutTerrain } from './terrain.js';
 import { layoutZoneTiles } from './tile-layout.js';
 import { layoutZoneLights } from './zone-lights.js';
+import { layoutWind } from './wind-layout.js';
 
 // weapon crates are off for now so every hero fights with the weapon they start with; the rations
 // stay where they are
@@ -50,10 +51,12 @@ function layoutZone(spec, { left, label }) {
   const lastAt = screens > 1 ? right - FOLLOW_LEAD : at;
   const tiles = spec.tiles ? { tiles: layoutZoneTiles(spec, { left }) } : {};
   const lights = spec.lights ? { lights: layoutZoneLights(spec.lights, left) } : {};
+  const wind = spec.wind ? { wind: layoutWind(spec.wind, left) } : {};
 
   return {
     ...tiles,
     ...lights,
+    ...wind,
     at,
     left,
     right,

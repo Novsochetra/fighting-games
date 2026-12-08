@@ -14,6 +14,7 @@ export function drawSceneAir(painter, { scene, colors, plane }) {
 
   mission.zones.forEach((zone, index) => {
     const own = byName[zone.scene];
+    // once the zone's boss is down, its air may come more alive (`afterBoss`)
     const after = zone.boss && isFightOver(game) ? (own?.afterBoss ?? []) : [];
     const effects = own?.ambient && [...own.ambient, ...after];
     const span = sceneSpan(mission, index);
