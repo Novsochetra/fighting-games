@@ -2,7 +2,7 @@ import { RENDER_SCALE } from '../../config.js';
 import { PROP_SPRITES } from '../prop-sprites.js';
 import { groundAt } from './terrain.js';
 
-// the way in from the last mission (its door turned round) stands behind the hero's start
+// the way in, the road's own door turned round, stands behind the hero's start
 const ENTRY_X = 10;
 
 function entry(spec, { terrain }) {
@@ -17,8 +17,8 @@ function endWall(spec, { length, terrain }) {
   return { kind: spec.endWall, x, y: groundAt(terrain, x) };
 }
 
-// the painted layers dress the road, so the only pieces set on it are the way in from the last
-// mission and the wall that closes this one
+// the painted layers dress the road, so the only pieces set on it are its own door turned round at
+// its start, the way in, and that door closing it
 export function layoutProps(spec, road) {
   return [...entry(spec, road), endWall(spec, road)];
 }
@@ -59,7 +59,7 @@ export function layoutWayOut(wall) {
   return { face: leftOf(wall), doorway: doorwayOf(wall) };
 }
 
-// and comes onto the next road out of that door turned round, standing at its start
+// and comes onto the next road out of that road's own door turned round, standing at its start
 export function layoutWayIn(spec, props) {
   return spec.entry ? doorwayOf(props[0]) : null;
 }

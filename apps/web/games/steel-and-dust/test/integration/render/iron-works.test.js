@@ -49,10 +49,7 @@ const colorsIn = (log) =>
 describe('the Iron Works road', () => {
   it('is the eighth mission, its road dressed by the paintings with only its doors set on it', () => {
     expect(mission.number).toBe(8);
-    expect(mission.props.map((prop) => prop.kind)).toEqual([
-      'sandstormPassDoorOut',
-      'ironWorksDoor',
-    ]);
+    expect(mission.props.map((prop) => prop.kind)).toEqual(['ironWorksDoorOut', 'ironWorksDoor']);
   });
 
   it('opens on the canyon mouth and leaves it behind as the hero walks on', () => {

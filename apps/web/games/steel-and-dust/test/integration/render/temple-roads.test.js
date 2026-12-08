@@ -60,8 +60,8 @@ describe('the temple roads', () => {
     const { folder } = PAINTED_BACKDROPS[temple.theme];
     const wayIn = PAINTED_BACKDROPS[temple.theme].layers.find((layer) => layer.once);
 
-    it(`open ${temple.name} on ${before.name}'s door turned round and the last of its road`, () => {
-      expect(temple.entry).toBe(`${before.endWall}Out`);
+    it(`open ${temple.name} on its own door turned round and the last of ${before.name}'s road`, () => {
+      expect(temple.entry).toBe(`${temple.endWall}Out`);
       const log = renderAt(temple, 0);
       expect(drawsOf(log, PROP_SPRITES[temple.entry].file.split('/').at(-1))).toHaveLength(1);
       const [[startX]] = drawsOf(log, `${wayIn.name}.png`);

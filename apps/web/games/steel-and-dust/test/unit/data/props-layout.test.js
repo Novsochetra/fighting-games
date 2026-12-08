@@ -12,15 +12,11 @@ const PROPS = fileURLToPath(new URL('../../../assets/sprites/props/', import.met
 const leftEdge = ({ kind, x }) => x - PROP_SPRITES[kind].feetX / RENDER_SCALE;
 
 describe("a road's way out and way in", () => {
-  it('opens every road after the first on the door the road before closes with, turned round', () => {
-    for (const [i, mission] of MISSIONS.entries()) {
-      const before = MISSIONS[i - 1]?.endWall;
-      expect(mission.entry).toBe(before && `${before}Out`);
+  it('opens every road on the door it closes with, turned round', () => {
+    for (const mission of MISSIONS) {
+      expect(mission.entry, mission.name).toBe(`${mission.endWall}Out`);
+      expect(PROP_SPRITES[mission.entry], mission.name).toBeDefined();
     }
-  });
-
-  it('turns no door round after the last road, with no road after it to open', () => {
-    expect(PROP_SPRITES[`${MISSIONS.at(-1).endWall}Out`]).toBeUndefined();
   });
 
   for (const mission of MISSIONS) {
@@ -38,9 +34,9 @@ describe("a road's way out and way in", () => {
     });
   }
 
-  for (const mission of MISSIONS.slice(0, -1)) {
-    it(`turns ${mission.name}'s door round for the next road, its steps coming down on the right`, () => {
-      const { wayIn, entry } = MISSIONS[mission.index + 1];
+  for (const mission of MISSIONS) {
+    it(`turns ${mission.name}'s own door round at its start, its steps coming down on the right`, () => {
+      const { wayIn, entry } = mission;
       const { foot, head, rise } = wayIn.steps;
       const { feetY, doorway } = PROP_SPRITES[entry];
       expect(head).toBeLessThan(foot);

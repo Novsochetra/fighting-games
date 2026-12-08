@@ -97,12 +97,9 @@ describe('the twelve missions', () => {
     }
   });
 
-  it("come in out of the last road's door, turned round, every road after the first", () => {
-    const entered = MISSIONS.filter((mission) => mission.entry);
-    expect(entered).toEqual(MISSIONS.slice(1));
-    for (const mission of entered) {
-      const before = MISSIONS[mission.index - 1];
-      expect(mission.entry, mission.name).toBe(`${before.endWall}Out`);
+  it('each start and end at the same door, turned round at the start', () => {
+    for (const mission of MISSIONS) {
+      expect(mission.entry, mission.name).toBe(`${mission.endWall}Out`);
       expect(PROP_SPRITES[mission.entry], mission.name).toBeDefined();
     }
   });

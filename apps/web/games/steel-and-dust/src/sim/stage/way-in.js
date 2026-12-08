@@ -9,7 +9,7 @@ import { missionOf } from './mission.js';
 // a road with no wall at its start is run onto from off screen
 const WAY_IN_FROM = -24;
 
-// the hero comes onto the next road out of the last road's door and down its steps, and takes the
+// the hero comes onto the next road out of that road's own door and down its steps, and takes the
 // controls on the spot a road starts on, off the steps
 export function startWayIn(game) {
   const { player } = game;

@@ -47,7 +47,7 @@ export function startPlay(game) {
 }
 
 // the score, the purse, the clock, the continues, the lives and the ULT bar carry over; the hero
-// starts fresh, coming out of the door the road before closed on
+// starts fresh, coming out of the door the new road closes on, turned round
 export function enterNextMission(game) {
   const { score, coins, playTime, continues, lives, ultMeter } = game;
   resetRun(game, game.missionIndex + 1);

@@ -60,7 +60,7 @@ export function stepInHole(player, run, { comingOut }) {
   return share === 1;
 }
 
-// out of sight while the next road opens out of the wipe, then out of the last road's door and on
+// out of sight while the next road opens out of the wipe, then out of that road's own door and on
 // to the spot a road starts on, where the controls are handed over
 function leaveCover(run) {
   if (++run.time >= REVEAL_FRAMES) {

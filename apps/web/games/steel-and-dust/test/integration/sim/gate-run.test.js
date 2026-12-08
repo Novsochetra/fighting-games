@@ -162,10 +162,10 @@ describe('the hero coming onto the next road', () => {
     return game;
   }
 
-  it("waits unseen in the last road's door while the road opens, then comes out and down", () => {
+  it("waits unseen in the new road's own door while the road opens, then comes out and down", () => {
     const game = enteredNext();
     const { wayIn } = MISSIONS[2];
-    expect(wayIn.wall.kind).toBe(`${MISSIONS[1].endWall}Out`);
+    expect(wayIn.wall.kind).toBe(`${MISSIONS[2].endWall}Out`);
     expect(game.gateRun).toMatchObject({ phase: 'wait', inDoorway: true, alpha: 0 });
     expect(game.player.x).toBe(startOf(wayIn));
     runTicks(game, REVEAL_FRAMES - 1);

@@ -111,7 +111,7 @@ describe('laying out a mission', () => {
     expect(things.some((thing) => thing.y < GROUND_Y)).toBe(true);
   });
 
-  it("stands the way in from the last mission behind the hero's start, first of the props", () => {
+  it("stands the road's own door, turned round, behind the hero's start, first of the props", () => {
     const entered = layoutMission({ ...SPEC, entry: 'pineRidgeDoorOut' }, 6);
     expect(entered.props[0]).toEqual({ kind: 'pineRidgeDoorOut', x: 10, y: GROUND_Y });
     expect(entered.props.slice(1)).toEqual(mission.props);

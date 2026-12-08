@@ -1,13 +1,13 @@
 // every road ends at a building seen three-quarters on from the left, in
 // assets/sprites/props/doors/: steps rise from the road to a black doorway in its left wall, which
 // faces them and stands open, and the hero climbs them and runs straight in, with nothing to smash.
-// The next road opens on the same building turned round, its doorway and steps on the right, which
-// the hero comes out of and down.
+// Each road opens on its own building turned round, its doorway and steps on the right, which the
+// hero comes out of and down, so a road starts and ends at the same door.
 // `opening` is the doorway, [left, top, right, bottom] in the sprite's own pixels, its sill on the
 // porch; `steps` the columns the hero climbs over, [foot, head], both measured on the picture.
 // `feetY` is the row set on the road: on a road whose paved top shows below the fighters' feet, a
-// row above the base, so the base is laid over that top. `outFeetY`, where the next road's top
-// stands differently, is that row for the building turned round at its start.
+// row above the base, so the base is laid over that top; on one whose paved lip shows above their
+// feet, a row or two below the sprite, so the base stands on that lip.
 // The screen's edge cuts the building just past its doorway, so the hero runs off the road into
 // it; the rest of it stands on past the road's end, unseen
 const DOORS = {
@@ -55,10 +55,10 @@ const DOORS = {
   },
   sandstormPassDoor: {
     file: 'sandstorm-pass',
-    width: 328,
-    feetY: 224,
-    opening: [130, 66, 148, 146],
-    steps: [0, 78],
+    width: 314,
+    feetY: 205,
+    opening: [124, 57, 147, 137],
+    steps: [0, 68],
   },
   ironWorksDoor: {
     file: 'iron-works',
@@ -77,8 +77,7 @@ const DOORS = {
   wardenFortressDoor: {
     file: 'warden-fortress',
     width: 278,
-    feetY: 202,
-    outFeetY: 205,
+    feetY: 216,
     opening: [109, 92, 140, 172],
     steps: [0, 41],
   },
@@ -139,7 +138,6 @@ function wayIn([kind, door]) {
       ...closing,
       file: `doors/${door.file}-out.png`,
       feetX: WAY_IN_FEET_X + door.width - screenEdgeOf(door),
-      feetY: door.outFeetY ?? door.feetY,
       doorway: turnedRound(door),
     },
   ];
@@ -147,8 +145,4 @@ function wayIn([kind, door]) {
 
 const ROADS = Object.entries(DOORS);
 
-// the last road's door has no next road to open on
-export const DOOR_SPRITES = Object.fromEntries([
-  ...ROADS.map(closingDoor),
-  ...ROADS.slice(0, -1).map(wayIn),
-]);
+export const DOOR_SPRITES = Object.fromEntries([...ROADS.map(closingDoor), ...ROADS.map(wayIn)]);

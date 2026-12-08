@@ -12,7 +12,7 @@ export const SANDSTORM_PASS = {
   boss: 'djinn',
   reinforcements: ['witch', 'assassin', 'monk'],
   crates: ['axe', 'ration', 'sword', 'ration', 'spear', 'ration'],
-  entry: 'fireflyHollowDoorOut',
+  entry: 'sandstormPassDoorOut',
   endWall: 'sandstormPassDoor',
   zones: [
     {
