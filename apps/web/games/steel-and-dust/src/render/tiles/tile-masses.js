@@ -104,6 +104,28 @@ export function drawBack(context, kit, { back, textures, shading }) {
 
   shadeBack(context, back, shading);
   capBack(context, kit, back);
+  breakBackEnds(context, back);
+}
+
+const COURSE = 8;
+
+// a back wall cut off by the road (`broken`) ends in stones broken off course by course, a few
+// pixels more or less at each, never on a straight line
+export function breakBackEnds(context, back) {
+  if (!back.broken) {
+    return;
+  }
+
+  context.save();
+  context.globalCompositeOperation = 'destination-out';
+  for (let y = back.top; y < back.bottom; y += COURSE) {
+    const left = 2 + (tileHash(back.from, y) % 11);
+    const right = 2 + (tileHash(back.to, y) % 11);
+    context.fillRect(back.from, y, left, COURSE);
+    context.fillRect(back.to - right, y, right, COURSE);
+  }
+
+  context.restore();
 }
 
 // a back wall stands in the shade behind the ground, darker than the stone in front of it

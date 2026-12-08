@@ -32,4 +32,6 @@ export const BOSS_KITS = {
   khla: KHLA_KIT,
   crocKing: CROC_KING_KIT,
   khleng: KHLENG_KIT,
+  // Me Thmor fights with the Rust Colossus's kit until his own moves are made
+  thmor: COLOSSUS_KIT,
 };

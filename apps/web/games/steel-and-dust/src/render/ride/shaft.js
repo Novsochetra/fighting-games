@@ -1,6 +1,7 @@
 import { VIEW_HEIGHT, VIEW_WIDTH } from '../../config.js';
 import { clamp } from '../../lib/math.js';
 import { isDrawable } from './ride-art.js';
+import { flightOf, layerPicture } from './shaft-life.js';
 import { drawPlate, zonePlate } from '../scene/zone-plates.js';
 import { sceneSpan } from '../scene/zone-scenes.js';
 
@@ -56,7 +57,11 @@ function drawLayer(context, { layer, layout }) {
   }
 
   for (const top of layerTops(layer, { image, ...layout })) {
-    layerLefts(layer, image).forEach((left) => context.drawImage(image, left, top));
+    const flight = flightOf(layer, { top, direction: layout.direction });
+    const piece = layerPicture(layer, { tick: layout.tick ?? 0, flying: flight.flying });
+    layerLefts(layer, image).forEach((left) =>
+      context.drawImage(piece.image, left + flight.x, top + flight.y),
+    );
   }
 
   if (layer.fade) {
@@ -64,13 +69,35 @@ function drawLayer(context, { layer, layout }) {
   }
 }
 
-export function drawShaft(painter, { art, layout, plane }) {
+// the shaft's far plane may end at the walk line of the zone ahead (`below`, a row of the screen),
+// so none of it stands in that zone's sky
+function clipBelow(context, below) {
+  context.beginPath();
+  context.rect(0, below, VIEW_WIDTH, Math.max(0, VIEW_HEIGHT - below));
+  context.clip();
+}
+
+function drawLayers(context, { art, layout, plane }) {
   for (const layer of art?.shaft.layers ?? []) {
     const front = Boolean(layer.front);
     if (front === (plane === 'front') && isDrawable(layer.picture)) {
-      drawLayer(painter.context, { layer, layout });
+      drawLayer(context, { layer, layout });
     }
   }
+}
+
+export function drawShaft(painter, { art, layout, plane, below = null }) {
+  const { context } = painter;
+  if (below === null) {
+    drawLayers(context, { art, layout, plane });
+
+    return;
+  }
+
+  context.save();
+  clipBelow(context, below);
+  drawLayers(context, { art, layout, plane });
+  context.restore();
 }
 
 // the far plates behind the shaft, the one of the zone left fading into the one of the zone ahead:

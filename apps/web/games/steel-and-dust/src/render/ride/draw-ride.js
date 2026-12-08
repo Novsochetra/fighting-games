@@ -1,10 +1,5 @@
 import { RENDER_SCALE, VIEW_HEIGHT, VIEW_WIDTH } from '../../config.js';
-import {
-  rideDirection,
-  rideProgress,
-  riderDrift,
-  riderFloor,
-} from '../../sim/stage/ride-motion.js';
+import { riderDrift, riderFloor } from '../../sim/stage/ride-motion.js';
 import { windState } from '../../sim/stage/wind.js';
 import { createCameraTransform } from '../camera-transform.js';
 import { drawFighters } from '../draw-fighters.js';
@@ -16,22 +11,10 @@ import { drawRideLife, drawUnderRiders } from './ride-life.js';
 import { drawOpenSky } from './open-sky.js';
 import { drawLiftOpening, drawSeam } from './seams.js';
 import { drawPlates, drawShaft } from './shaft.js';
-import { drawZoneBand } from './zone-band.js';
-
-// how far the picture has scrolled: a screen and the shaft between the two zones, all told
-function rideLayout(ride, art) {
-  const shaftHeight = art?.shaft.height ?? 0;
-  const progress = rideProgress(ride);
-  const travel = VIEW_HEIGHT + shaftHeight;
-
-  return {
-    progress,
-    travel,
-    shaftHeight,
-    scroll: Math.round(progress * travel),
-    direction: rideDirection(ride),
-  };
-}
+import { drawRideAir } from './ride-air.js';
+import { drawArrivingUnderside } from './underside.js';
+import { drawArrivingFronts, drawBandFronts, drawZoneBand } from './zone-band.js';
+import { arrivalRow, rideLayout } from './ride-layout.js';
 
 const kitOfZone = (scene, index) => {
   const kit = scene.backdrop.tiles?.kits[scene.mission.zones[index]?.tiles?.kit];
@@ -69,7 +52,8 @@ function drawJoins(painter, { scene, ride, lower, upper }) {
 
 // the zone left and the zone ahead; a lift leaves the zone below and climbs to the zone above, a
 // fall the other way round, through the hole its floor left
-function drawBands(painter, { view, scene, ride, layout, openAir }) {
+function drawBands(painter, { view, scene, ride, layout, art }) {
+  const openAir = Boolean(art?.openAir);
   const { scroll, direction, travel } = layout;
   const index = scene.game.stage.zoneIndex;
   const zones = [
@@ -80,15 +64,18 @@ function drawBands(painter, { view, scene, ride, layout, openAir }) {
       kit: kitOfZone(scene, index + 1),
     },
   ];
-  for (const zone of zones) {
-    drawZoneBand(painter, { view, scene, ...zone, openAir });
-  }
+  const grounded = Boolean(art?.carryLayers);
+  zones.forEach((zone) => drawZoneBand(painter, { view, scene, ...zone, openAir, grounded }));
 
   painter.context.setTransform(RENDER_SCALE, 0, 0, RENDER_SCALE, 0, 0);
+  drawArrivingUnderside(painter, { art, scene, direction, zone: zones[1] });
+
   if (!openAir) {
     const [lower, upper] = direction > 0 ? zones : [...zones].reverse();
     drawJoins(painter, { scene, ride, lower, upper });
   }
+
+  return zones;
 }
 
 function swayOf(carrier, tick) {
@@ -165,6 +152,7 @@ export function drawRide(painter, { view, scene }) {
   const art = backdrop.rides?.[ride.art] ?? null;
   const layout = rideLayout(ride, art);
   const { progress } = layout;
+  layout.tick = game.tickCount;
 
   painter.context.setTransform(RENDER_SCALE, 0, 0, RENDER_SCALE, 0, 0);
   painter.use(rideColors(scene.theme).shaft).rect(0, 0, VIEW_WIDTH, VIEW_HEIGHT);
@@ -173,12 +161,18 @@ export function drawRide(painter, { view, scene }) {
     drawOpenSky(painter, { view, scene, ride, art, progress });
   }
 
-  drawShaft(painter, { art, layout, plane: 'back' });
-  drawBands(painter, { view, scene, ride, layout, openAir: Boolean(art?.openAir) });
+  drawShaft(painter, { art, layout, plane: 'back', below: arrivalRow(ride, art, layout) });
+  const zones = drawBands(painter, { view, scene, ride, layout, art });
 
   drawRiders(painter, { view, scene, ride, art, progress });
+  if (art?.carryFronts) {
+    drawBandFronts(painter, { scene, ...zones[0] });
+    drawArrivingFronts(painter, { scene, ride, zone: zones[1] });
+  }
+
   drawRideLife(painter, { scene, ride, progress, colors: rideColors(scene.theme) });
 
+  drawRideAir(painter, { scene, art, progress });
   drawShaft(painter, { art, layout, plane: 'front' });
   drawWash(painter, { art, progress, colors: rideColors(scene.theme) });
 }

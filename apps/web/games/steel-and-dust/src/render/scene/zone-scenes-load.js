@@ -1,0 +1,53 @@
+import { loadBackdropImage as loadImage } from './backdrop-image.js';
+import { loadFlow } from './layer-flows.js';
+import { loadFx } from './ambient/fx-sprite.js';
+
+// the loaded image marks this same object ready, so the layer's own fields go onto it, and the
+// water that pours over it is loaded beside it
+function loadLayers(loaders, folder, layers = []) {
+  return layers.map((layer) =>
+    Object.assign(loadImage(loaders, `${folder}/${layer.name}.png`), layer, {
+      flow: layer.flow ? loadFlow(loaders, folder, layer.flow) : null,
+    }),
+  );
+}
+
+export function loadZoneScenes(loaders, spec) {
+  if (!spec.scenes) {
+    return null;
+  }
+
+  const scenes = Object.entries(spec.scenes).map(([name, scene]) => [
+    name,
+    {
+      plate: scene.plate ? loadLayers(loaders, spec.folder, [scene.plate])[0] : null,
+      layers: loadLayers(loaders, spec.folder, scene.layers),
+      fronts: loadLayers(loaders, spec.folder, scene.fronts),
+      ambient: scene.ambient ?? null,
+      grade: scene.grade ?? null,
+      afterBoss: scene.afterBoss ?? null,
+      phaseTwo: scene.phaseTwo ?? null,
+      cutAt: scene.cutAt,
+    },
+  ]);
+
+  return {
+    byName: Object.fromEntries(scenes),
+    halo: loadImage(loaders, `${spec.folder}/glow-halo.png`),
+    fx: loadFx(loaders, spec),
+  };
+}
+
+export function zoneScenePieces(zoneScenes) {
+  if (!zoneScenes) {
+    return [];
+  }
+
+  const scenes = Object.values(zoneScenes.byName);
+  const layers = scenes.flatMap((scene) => [scene.plate, ...scene.layers, ...scene.fronts]);
+  const flows = layers.map((layer) => layer?.flow).filter(Boolean);
+
+  const fx = Object.values(zoneScenes.fx ?? {});
+
+  return [...layers.filter(Boolean), ...flows, zoneScenes.halo, ...fx];
+}

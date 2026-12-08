@@ -7,8 +7,8 @@ import { sceneSpan } from './zone-scenes.js';
 
 // a zone's grade (`grade` in its scene: `multiply` and `sun`, each [colour name, alpha], the
 // colour from its theme's `grade` palette) lies over the whole picture under the HUD: a wash that
-// darkens it, and the low sun's glow along the screen's right edge, strongest a little above the
-// middle. Walking on along a road the next zone's fades in over its last half screen, and a ride
+// darkens it, and the low sun's glow along the screen's right edge, or its left (`sun`'s third
+// entry, 'left'), strongest a little above the middle. Walking on along a road the next zone's fades in over its last half screen, and a ride
 // fades from the zone left to the zone ahead. A grade may darken further once the boss of the zone
 // the heroes are in turns (`phaseTwo`, a grade of its own, fading in over a second as the boss
 // falls under its kit's `phaseTwo.below` share of health)
@@ -46,13 +46,14 @@ function weights(game, mission, cameraX) {
   ];
 }
 
-function drawSun(context, { color, alpha }) {
+function drawSun(context, { color, alpha, side }) {
   context.fillStyle = color;
   for (let x = 0; x < SUN_WIDTH; x += SUN_STEP) {
     const share = 1 - x / SUN_WIDTH;
+    const left = side === 'left' ? x : VIEW_WIDTH - x - SUN_STEP;
     for (const [top, bottom, strength] of SUN_ROWS) {
       context.globalAlpha = alpha * share * share * strength;
-      context.fillRect(VIEW_WIDTH - x - SUN_STEP, top, SUN_STEP, bottom - top);
+      context.fillRect(left, top, SUN_STEP, bottom - top);
     }
   }
 }
@@ -69,7 +70,7 @@ function drawOne(context, { grade, colors, weight }) {
   const { sun } = grade;
   if (sun && colors[sun[0]]) {
     context.globalCompositeOperation = 'lighter';
-    drawSun(context, { color: colors[sun[0]], alpha: sun[1] * weight });
+    drawSun(context, { color: colors[sun[0]], alpha: sun[1] * weight, side: sun[2] });
   }
 }
 

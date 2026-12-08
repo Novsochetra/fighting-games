@@ -17,8 +17,10 @@ function groundColors(ground) {
   const { sand } = ground;
 
   return {
-    // the warm rim the sun lays along a tiled road's tops, if the road has one
+    // the warm rim the sun lays along a tiled road's tops, if the road has one, and the shades its
+    // tile kits of their own materials darken toward
     rim: ground.rim ?? null,
+    kitShades: ground.kitShades ?? null,
     sand,
     edge: shade(sand, 0.35),
     lip: shade(sand, 0.15),

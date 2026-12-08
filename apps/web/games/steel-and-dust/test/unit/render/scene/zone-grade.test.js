@@ -74,3 +74,38 @@ describe('a zone grade that turns with its boss', () => {
     expect(washes(game)).toEqual({ navy: 0.2 });
   });
 });
+
+describe("a zone grade's sun", () => {
+  beforeEach(() => {
+    PAINTED_THEMES[THEME] = { grade: { dusk: 'navy', gold: 'gold' } };
+  });
+
+  afterEach(() => {
+    delete PAINTED_THEMES[THEME];
+  });
+
+  // the columns the sun's glow is laid in, strongest first
+  function sunColumns(sun) {
+    const backdrop = { zoneScenes: { byName: { edge: { grade: { sun } } } } };
+    const { context, log } = createRecordingContext({ width: 384, height: 216 });
+    drawZoneGrade(createPainter(context), {
+      game: bossGame(100),
+      mission: MISSION,
+      backdrop,
+      cameraX: 0,
+    });
+
+    return log
+      .filter((call) => call.startsWith('fillRect('))
+      .map((call) => Number(call.slice(9).split(',')[0]));
+  }
+
+  it("glows along the screen's right edge, or its left for a sun on the left", () => {
+    const right = sunColumns(['gold', 0.1]);
+    const left = sunColumns(['gold', 0.1, 'left']);
+
+    expect(right[0]).toBe(384 - 12);
+    expect(left[0]).toBe(0);
+    expect(Math.max(...left)).toBeLessThan(192);
+  });
+});

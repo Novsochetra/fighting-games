@@ -1,7 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import { VIEW_WIDTH } from '../../../../src/config.js';
 import { createPainter } from '../../../../src/render/painter.js';
-import { drawZoneScenes, layerTiles, sceneSpan } from '../../../../src/render/scene/zone-scenes.js';
+import {
+  drawZoneScenes,
+  layerTiles,
+  loadZoneScenes,
+  sceneSpan,
+  zoneScenePieces,
+} from '../../../../src/render/scene/zone-scenes.js';
 import { createRecordingContext } from '../../../support/recording-canvas.js';
 import { lightStrength } from '../../../../src/render/scene/scene-lights.js';
 
@@ -54,6 +60,12 @@ describe("a zone's own scene", () => {
     expect(later).toBe(-50);
   });
 
+  it('lays a single copy of a layer that stands once (`once`)', () => {
+    const single = { image: { width: 100 }, parallax: 1, once: true };
+
+    expect(layerTiles(single, { from: 0, to: 1000 }, 0, 0)).toEqual([0]);
+  });
+
   it('skips the copies out of sight', () => {
     const tiles = layerTiles(layer(100, 1), { from: 0, to: 5000 }, 2000);
 
@@ -91,13 +103,34 @@ describe('the zone scenes drawn together', () => {
     ],
   };
 
-  function record(cameraX) {
+  function record(cameraX, own = {}) {
     const { context, log } = createRecordingContext(null);
-    const look = { game: { tickCount: 0 }, backdrop: { zoneScenes }, cameraX, mission };
+    const look = { game: { tickCount: 0 }, backdrop: { zoneScenes }, cameraX, mission, ...own };
     drawZoneScenes(createPainter(context), () => {}, look, 'back');
 
     return log;
   }
+
+  it("leave out under a ride's open sky a layer that stands near the road", () => {
+    const drawn = (own) => record(1000, own).some((call) => call.startsWith('drawImage(img(lake)'));
+    zoneScenes.byName.lake.layers[0].ride = false;
+
+    expect(drawn({})).toBe(true);
+    expect(drawn({ riding: true })).toBe(false);
+    delete zoneScenes.byName.lake.layers[0].ride;
+  });
+
+  it('bring down with the zone ahead only the layers that stand near its road', () => {
+    const names = (own) =>
+      ['lake', 'market'].filter((name) =>
+        record(1000, own).some((call) => call.startsWith(`drawImage(img(${name})`)),
+      );
+    zoneScenes.byName.lake.layers[0].ride = false;
+
+    expect(names({ riding: 'grounded' })).toEqual(['lake']);
+    expect(names({ riding: 'near' })).toEqual([]);
+    delete zoneScenes.byName.lake.layers[0].ride;
+  });
 
   it("draw the farther layer first, even when it is the next zone's", () => {
     const log = record(1000);
@@ -117,5 +150,48 @@ describe('the zone scenes drawn together', () => {
     expect(
       log.some((call) => call.startsWith('drawImage(img(halo)') && call.endsWith(`,${lampY})`)),
     ).toBe(true);
+  });
+});
+
+describe('a layer drawn over the nearer ones', () => {
+  const image = (name) => ({ width: 300, height: 216, recordingId: () => `img(${name})` });
+  const placed = (name, parallax, order) => ({
+    name,
+    parallax,
+    order,
+    ready: true,
+    image: image(name),
+  });
+  const zoneScenes = {
+    byName: {
+      moat: {
+        layers: [placed('glass', 0.12, 0.61), placed('water', 0.6), placed('far', 0.12)],
+        fronts: [],
+      },
+    },
+    halo: { ready: false },
+  };
+  const mission = { length: 2000, zones: [{ left: 300, right: 1452, scene: 'moat' }] };
+
+  it('takes its place by its `order` instead of its drift (a reflection on the water)', () => {
+    const { context, log } = createRecordingContext(null);
+    const look = { game: { tickCount: 0 }, backdrop: { zoneScenes }, cameraX: 400, mission };
+    drawZoneScenes(createPainter(context), () => {}, look, 'back');
+    const drawn = log
+      .filter((call) => call.startsWith('drawImage(img('))
+      .map((call) => call.slice(14, call.indexOf(')')));
+
+    expect(drawn.indexOf('far')).toBeLessThan(drawn.indexOf('water'));
+    expect(drawn.indexOf('water')).toBeLessThan(drawn.indexOf('glass'));
+  });
+});
+
+describe("a road's painted light", () => {
+  it('loads from its folder of fx and waits with the rest of the scenes', () => {
+    const loaders = { createImage: () => ({}), baseUrl: '/', createCanvas: () => null };
+    const zoneScenes = loadZoneScenes(loaders, { folder: 'kk', scenes: {}, fx: ['fx-orb'] });
+
+    expect(zoneScenes.fx['fx-orb'].image.src).toBe('/assets/backdrops/kk/fx/fx-orb.png');
+    expect(zoneScenePieces(zoneScenes)).toContain(zoneScenes.fx['fx-orb']);
   });
 });

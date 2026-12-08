@@ -3,6 +3,7 @@ import { onScreen, screenEdges } from '../fighters/arena-bounds.js';
 import { markDrop } from '../hazards/drop-marks.js';
 import { launchRaiderBoat } from '../hazards/raider-boats.js';
 import { burrowAt } from '../hazards/mounds.js';
+import { coverTaken, hideBehind, hidersWaiting } from '../hazards/covers.js';
 import { findPerch, perchesOf, perchX } from '../hazards/drop-perches.js';
 import { nextTurn, perchesTaken } from '../hazards/perch-turns.js';
 import { spawnEnemy } from './spawn-enemy.js';
@@ -47,8 +48,22 @@ function dropIn(game, { kind, slot }) {
   }
 }
 
-export function startAmbush(game, { kind, ambush, slot, side }) {
-  if (ambush === 'drop') {
+// a hiding wave's first raider is already behind its cover, since the road began (covers.js), or
+// hides there now; the rest of it, or one who finds his cover taken, walks in
+function hideIn(game, { kind, slot, side, cover, tell }) {
+  if (slot === 0 && coverTaken(game, cover)) {
+    return;
+  }
+
+  if (slot > 0 || !hideBehind(game, { kind, cover, tell })) {
+    spawnEnemy(game, kind, side);
+  }
+}
+
+export function startAmbush(game, { kind, ambush, slot, side, cover, tell }) {
+  if (ambush === 'hide') {
+    hideIn(game, { kind, slot, side, cover, tell });
+  } else if (ambush === 'drop') {
     dropIn(game, { kind, slot });
   } else if (ambush === 'boat') {
     launchRaiderBoat(game, { kind, side });
@@ -60,7 +75,7 @@ export function startAmbush(game, { kind, ambush, slot, side }) {
 const isWaiting = (shot) =>
   (shot.kind === 'dropMark' && !shot.raider) || (shot.kind === 'mound' && !shot.eruptAt);
 
-// raiders still in the trees or under the sand
+// raiders still in the trees, under the sand or behind a cover
 export function pendingAmbushes(game) {
-  return game.projectiles.filter(isWaiting).length;
+  return game.projectiles.filter(isWaiting).length + hidersWaiting(game);
 }

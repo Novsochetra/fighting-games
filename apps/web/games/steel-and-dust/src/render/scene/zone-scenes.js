@@ -1,58 +1,16 @@
 import { VIEW_WIDTH } from '../../config.js';
 import { clamp } from '../../lib/math.js';
-import { loadBackdropImage as loadImage } from './backdrop-image.js';
-import { drawFlow, loadFlow } from './layer-flows.js';
+import { drawFlow } from './layer-flows.js';
 import { drawLights } from './scene-lights.js';
-import { drawZonePlates, zoneShare } from './zone-plates.js';
+import { layerShare } from './layer-share.js';
+import { drawZonePlates } from './zone-plates.js';
+import { insideCut, zoneCut } from './zone-cut.js';
 
 // a layer lines up with the road where the screen's middle is, so the scenes of two zones meet
 // at the road between them whatever their drift
 const MIDDLE = VIEW_WIDTH / 2;
 
-// the loaded image marks this same object ready, so the layer's own fields go onto it, and the
-// water that pours over it is loaded beside it
-function loadLayers(loaders, folder, layers = []) {
-  return layers.map((layer) =>
-    Object.assign(loadImage(loaders, `${folder}/${layer.name}.png`), layer, {
-      flow: layer.flow ? loadFlow(loaders, folder, layer.flow) : null,
-    }),
-  );
-}
-
-export function loadZoneScenes(loaders, spec) {
-  if (!spec.scenes) {
-    return null;
-  }
-
-  const scenes = Object.entries(spec.scenes).map(([name, scene]) => [
-    name,
-    {
-      plate: scene.plate ? loadLayers(loaders, spec.folder, [scene.plate])[0] : null,
-      layers: loadLayers(loaders, spec.folder, scene.layers),
-      fronts: loadLayers(loaders, spec.folder, scene.fronts),
-      ambient: scene.ambient ?? null,
-      grade: scene.grade ?? null,
-      afterBoss: scene.afterBoss ?? null,
-    },
-  ]);
-
-  return {
-    byName: Object.fromEntries(scenes),
-    halo: loadImage(loaders, `${spec.folder}/glow-halo.png`),
-  };
-}
-
-export function zoneScenePieces(zoneScenes) {
-  if (!zoneScenes) {
-    return [];
-  }
-
-  const scenes = Object.values(zoneScenes.byName);
-  const layers = scenes.flatMap((scene) => [scene.plate, ...scene.layers, ...scene.fronts]);
-  const flows = layers.map((layer) => layer?.flow).filter(Boolean);
-
-  return [...layers.filter(Boolean), ...flows, zoneScenes.halo];
-}
+export { loadZoneScenes, zoneScenePieces } from './zone-scenes-load.js';
 
 export function sceneSpan(mission, index) {
   const zone = mission.zones[index];
@@ -76,7 +34,9 @@ export function layerTiles(layer, span, cameraX, anchored = null) {
     (anchored === null
       ? (span.from - cameraX) * layer.parallax + MIDDLE * (1 - layer.parallax)
       : (anchored - cameraX) * layer.parallax) + (layer.shiftX ?? 0);
-  const count = Math.max(1, Math.floor(((span.to - span.from) * layer.parallax) / width));
+  const count = layer.once
+    ? 1
+    : Math.max(1, Math.floor(((span.to - span.from) * layer.parallax) / width));
 
   return Array.from({ length: count }, (_, i) => Math.round(start + i * width)).filter(
     (x) => x < VIEW_WIDTH && x + width > 0,
@@ -108,19 +68,14 @@ function sinkOf(layer, zone, cameraX) {
   return Math.round(layer.sinkY * clamp((cameraX - zone.left) / travel, 0, 1));
 }
 
-// a layer with `fade` shows as much as its zone's plate does, so a slow layer whose one copy is
-// still on screen past its zone fades out with it
-function drawLayer(
-  context,
-  { layer, span, zone, anchored, index },
-  { cameraX, tick, halo, mission },
-) {
-  const share = layer.fade ? zoneShare(mission, index, cameraX) : 1;
+function drawLayer(context, placed, { cameraX, tick, halo, mission }) {
+  const { layer, span, zone, anchored, index } = placed;
+  const { share, veiled } = layerShare(layer, { mission, index, zone, cameraX, cut: placed.cut });
   if (share <= 0) {
     return;
   }
 
-  if (layer.fade) {
+  if (veiled) {
     context.globalAlpha = share;
   }
 
@@ -134,7 +89,7 @@ function drawLayer(
     drawLights(context, { halo, lights, x, tick });
   }
 
-  if (layer.fade) {
+  if (veiled) {
     context.globalAlpha = 1;
   }
 }
@@ -159,27 +114,58 @@ function layersOfPlane(mission, zoneScenes, plane) {
       zone,
       index,
       anchored: reached || layer.anchor === 'zone' ? zone.left : null,
+      // what stands on the cut itself (`uncut`, the trees the cut hides behind) is never cut
+      cut: layer.uncut ? null : zoneCut(mission, zoneScenes, index),
     }));
   });
 
-  return placed.sort((first, second) => first.layer.parallax - second.layer.parallax);
+  // a layer may be drawn over the nearer ones it lies on (`order`: a reflection on the water)
+  const depth = ({ layer }) => layer.order ?? layer.parallax;
+
+  return placed.sort((first, second) => depth(first) - depth(second));
 }
 
-export function drawZoneScenes(painter, setLayer, { game, backdrop, cameraX, mission }, plane) {
+// under a ride's open sky a layer that stands near the road (`ride: false`: water, a wall, the
+// next tiers) is left out of the still sky, as the road it stands on scrolls away under the heroes;
+// the zone ahead's band brings its own down with it (`riding: 'grounded'`), only those
+// and as the ride ends its near fronts (`riding: 'near'`, the grass at its foot) rise into place
+const RIDE_SHOWS = {
+  grounded: (layer) => layer.ride === false,
+  near: (layer) => (layer.parallax ?? 1) > 1,
+};
+
+const shownOnRide = ({ layer }, riding) =>
+  RIDE_SHOWS[riding]?.(layer) ?? (!riding || layer.ride !== false);
+
+function drawPlaced(context, placed, look) {
+  if (!placed.layer.ready || placed.layer.image.width <= 0) {
+    return;
+  }
+
+  if (placed.cut) {
+    insideCut(context, { cut: placed.cut, cameraX: look.cameraX }, () =>
+      drawLayer(context, placed, look),
+    );
+  } else {
+    drawLayer(context, placed, look);
+  }
+}
+
+export function drawZoneScenes(painter, setLayer, scene, plane) {
+  const { game, backdrop, cameraX, mission, riding = false } = scene;
   const zoneScenes = backdrop.zoneScenes;
   if (!zoneScenes) {
     return;
   }
 
-  if (plane === 'back') {
+  if (plane === 'back' && !RIDE_SHOWS[riding]) {
     drawZonePlates(painter, setLayer, { mission, zoneScenes, cameraX });
   }
 
   setLayer(0, true);
   const look = { cameraX, tick: game.tickCount, halo: zoneScenes.halo, mission };
-  for (const placed of layersOfPlane(mission, zoneScenes, plane)) {
-    if (placed.layer.ready && placed.layer.image.width > 0) {
-      drawLayer(painter.context, placed, look);
-    }
+  const placedLayers = layersOfPlane(mission, zoneScenes, plane);
+  for (const placed of placedLayers.filter((each) => shownOnRide(each, riding))) {
+    drawPlaced(painter.context, placed, look);
   }
 }

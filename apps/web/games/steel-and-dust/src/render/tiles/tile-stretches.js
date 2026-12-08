@@ -75,7 +75,10 @@ function drawGapArt(context, { terrain, tiles, stretch }) {
   }
 }
 
-const isLive = ({ art, sways }) => Boolean(art.awake || art.bolts || art.frames.length || sways);
+// a still piece that stands in front of a live one (a cart before its grazing oxen) is drawn live
+// too (`live`), after it, instead of being laid into the stretch's picture under it
+export const isLive = ({ art, sways }) =>
+  Boolean(art.awake || art.bolts || art.frames.length || art.live || sways);
 
 // the blocks and decks of a stretch, and its dressing on them; a block that gave way (`gone` on
 // the run's terrain) is laid no more
@@ -99,6 +102,14 @@ function heightOf({ placed }) {
   return Math.max(VIEW_HEIGHT, ...bottoms);
 }
 
+// a kit of its own material darkens toward its own shade (its `shade`, named in the road's
+// `kitShades`), not the road's
+export function stretchShading(shading, shade) {
+  const color = shade.kits?.[shading?.shade] ?? shade.color;
+
+  return { ...shading, color, rimColor: shade.rim };
+}
+
 // back walls and pieces set behind the ground first, then the ground, the blocks and ledges over
 // it, and the dressing on them
 function layStretch(context, { stretch, terrain, tiles, shade, pieces }) {
@@ -106,7 +117,7 @@ function layStretch(context, { stretch, terrain, tiles, shade, pieces }) {
   context.translate(-from, 0);
 
   const { kit, zone } = stretch;
-  const shading = { ...stretch.shading, color: shade.color, rimColor: shade.rim };
+  const shading = stretchShading(stretch.shading, shade);
   drawGapArt(context, { terrain, tiles, stretch });
   zone.tiles.backs.forEach((back) =>
     drawBack(context, kit, { back, textures: tiles.backs, shading }),

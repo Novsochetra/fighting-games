@@ -24,4 +24,10 @@ describe("a zone's own light", () => {
     expect(whole).toMatchObject({ from: 0, to: 1452, top: GROUND_Y - 216, bottom: GROUND_Y + 32 });
     expect(band).toMatchObject({ from: 546, to: 574, top: GROUND_Y - 124, bottom: GROUND_Y - 64 });
   });
+
+  it("sets a lamp's glow centred on its spot, its middle row on its rise", () => {
+    const [glow] = layoutZoneLights([{ kind: 'glow', piece: 'pool-amber', at: 136, rise: 2 }], 300);
+
+    expect(glow).toMatchObject({ x: 436, y: GROUND_Y - 2, piece: 'pool-amber' });
+  });
 });

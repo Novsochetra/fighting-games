@@ -4,10 +4,12 @@ import { drawBolting } from './tile-bolting.js';
 import { dressLights } from './tile-dress.js';
 
 // a piece that wakes with the zone's boss (a face in the wall) is drawn each frame, lit while the
-// boss is up
+// boss is up; one that wakes as a raider bursts out of cover (`wakes: 'flush'`, grazing oxen
+// lifting their heads) shows its waking picture a while after
 function drawAwake(context, { piece, look }) {
   const { art, left, top } = piece;
-  const picture = look.bossAwake && art.awake?.ready ? art.awake : art;
+  const woken = art.wakes === 'flush' ? look.startled : look.bossAwake;
+  const picture = woken && art.awake?.ready ? art.awake : art;
   context.drawImage(picture.image, left, top);
 
   if (look.bossAwake && art.lit) {
@@ -32,6 +34,22 @@ function drawPlaying(context, { piece, look }) {
   }
 }
 
+// birds that burst out of the crowns as a raider bursts out of cover (`flies`: how far they go a
+// tick, `dx` and `dy`, for how many `ticks`), playing their frames as they go, unseen till then
+function drawFlying(context, { piece, look }) {
+  const { art, left, top } = piece;
+  const { dx, dy, ticks } = art.flies;
+  const age = look.flushAge ?? Infinity;
+  if (age >= ticks) {
+    return;
+  }
+
+  const frame = art.frames[Math.floor(age / art.period) % art.frames.length];
+  if (frame?.ready) {
+    context.drawImage(frame.image, Math.round(left + dx * age), Math.round(top + dy * age));
+  }
+}
+
 // a root, vine or rope hung from the sky sways a pixel or two in the air
 function drawSwaying(context, { piece, look }) {
   const { art, left, top } = piece;
@@ -41,7 +59,9 @@ function drawSwaying(context, { piece, look }) {
 
 export function drawLive(context, { live, look }) {
   for (const piece of live) {
-    if (piece.art.frames.length) {
+    if (piece.art.flies) {
+      drawFlying(context, { piece, look });
+    } else if (piece.art.frames.length) {
       drawPlaying(context, { piece, look });
     } else if (piece.sways) {
       drawSwaying(context, { piece, look });

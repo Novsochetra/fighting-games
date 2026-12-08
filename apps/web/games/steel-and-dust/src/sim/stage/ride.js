@@ -6,9 +6,16 @@ import { land } from '../fighters/landing.js';
 import { placeOnGround } from '../fighters/terrain-motion.js';
 import { refreshPose } from '../pose/refresh-pose.js';
 import { attachScarf, updateScarf } from '../pose/scarf.js';
-import { groundAt } from './terrain.js';
+import { waterAt } from '../../data/missions/moats.js';
+import { floorBelow, groundAt } from './terrain.js';
 
 const FALL_SPEED = 4;
+
+// a lift may set its heroes down over open air, on the deck that waits there (a pedestal left
+// hanging at a terrace's broken edge); anywhere else on the ground
+export function floorAt(terrain, x) {
+  return waterAt(terrain, x) ? floorBelow(terrain, x, -Infinity) : groundAt(terrain, x);
+}
 
 // every hero goes over to the next zone at once, where they stood on the screen: the ride is only
 // a picture of the way between, so nothing can strike them and no one is left behind
@@ -20,6 +27,7 @@ function carryOver(game, hero, shift) {
   Object.assign(hero, { x: hero.x + shift, vx: 0, vy: 0, airborne: false, state: 'idle' });
   Object.assign(hero, { move: null, stateTime: 0 });
   placeOnGround(game.terrain, hero);
+  hero.y = waterAt(game.terrain, hero.x) ? floorAt(game.terrain, hero.x) : hero.y;
   attachScarf(hero);
   refreshPose(hero);
 }
@@ -28,7 +36,7 @@ function carryOver(game, hero, shift) {
 // and arrives at
 function rideOf(game, exit) {
   const middle = exit.x + exit.width / 2;
-  const ends = (cameraX, screenX, x) => ({ cameraX, screenX, floor: groundAt(game.terrain, x) });
+  const ends = (cameraX, screenX, x) => ({ cameraX, screenX, floor: floorAt(game.terrain, x) });
 
   return {
     phase: 'ride',

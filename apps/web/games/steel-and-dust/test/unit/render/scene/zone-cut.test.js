@@ -1,0 +1,30 @@
+import { describe, expect, it } from 'vitest';
+import { insideCut, zoneCut } from '../../../../src/render/scene/zone-cut.js';
+import { createRecordingContext } from '../../../support/recording-canvas.js';
+
+const mission = {
+  zones: [
+    { left: 300, scene: 'road' },
+    { left: 1560, scene: 'moat' },
+    { left: 3000, scene: 'tiers' },
+  ],
+};
+const zoneScenes = { byName: { road: { cutAt: 1004 }, moat: {}, tiers: {} } };
+
+describe("a zone's scene cut on a line instead of fading", () => {
+  it('ends the zone on its line and starts the next on it; the rest fade as ever', () => {
+    expect(zoneCut(mission, zoneScenes, 0)).toEqual({ from: -Infinity, to: 1304 });
+    expect(zoneCut(mission, zoneScenes, 1)).toEqual({ from: 1304, to: Infinity });
+    expect(zoneCut(mission, zoneScenes, 2)).toBeNull();
+  });
+
+  it('draws inside the cut only, and nothing where it is off the screen', () => {
+    const { context, log } = createRecordingContext(null);
+    let drawn = 0;
+    insideCut(context, { cut: { from: 1304, to: Infinity }, cameraX: 1200 }, () => drawn++);
+    insideCut(context, { cut: { from: -Infinity, to: 1100 }, cameraX: 1200 }, () => drawn++);
+
+    expect(drawn).toBe(1);
+    expect(log).toContain('rect(104,0,280,216)');
+  });
+});

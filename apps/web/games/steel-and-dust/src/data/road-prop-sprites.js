@@ -1,6 +1,15 @@
 // the jars, stakes and planks of a road beyond the lake, drawn in the same frames as the lake's own
 // and set on the road by its mission's `lakeProps` (LAKE_PROP_SETS)
 export const ROAD_PROP_SPRITES = {
+  // Koh Ker's own: a jar, a straw-packed crate of carvings, a tied pot and a sack of stone dust
+  kkBreakables: {
+    file: 'kk-breakables.png',
+    frameWidth: 48,
+    frameHeight: 30,
+    frames: 8,
+    anchorX: 24,
+    anchorY: 29,
+  },
   kulenBreakables: {
     file: 'kulen-breakables.png',
     frameWidth: 48,

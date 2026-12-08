@@ -1,0 +1,49 @@
+import { describe, expect, it } from 'vitest';
+import { drawFx, shadeFx } from '../../../../src/render/scene/ambient/fx-sprite.js';
+import { createPainter } from '../../../../src/render/painter.js';
+import { RecordingCanvas, createRecordingContext } from '../../../support/recording-canvas.js';
+import { drawnPieces, fakeFx } from './fx-fakes.js';
+
+function drawn(sprites, box) {
+  const { context, log } = createRecordingContext(null);
+  const shown = drawFx(createPainter(context), sprites, 'fx-orb', box);
+
+  return { shown, log };
+}
+
+describe('painted light', () => {
+  it('is added onto the picture, unless it is laid on as it is', () => {
+    const sprites = fakeFx(['fx-orb']);
+
+    expect(drawn(sprites, { x: 4, y: 6 }).log).toContain('globalCompositeOperation=lighter');
+    expect(drawn(sprites, { x: 4, y: 6, blend: 'source-over' }).log).toContain(
+      'globalCompositeOperation=source-over',
+    );
+  });
+
+  it('draws its dark edge first, on four sides, when asked', () => {
+    const { log } = drawn(fakeFx(['fx-orb']), { x: 4, y: 6, edge: 0.5 });
+
+    expect(drawnPieces(log)).toEqual([...Array(4).fill('fx-orb-edge'), 'fx-orb']);
+  });
+
+  it('shows only its top share as it crawls in', () => {
+    const { log } = drawn(fakeFx(['fx-orb']), { x: 0, y: 0, shown: 0.5 });
+
+    expect(log).toContain('drawImage(fx-orb,0,0,12,12,0,0,12,12)');
+  });
+
+  it('draws nothing and says so while the picture is missing', () => {
+    const { shown, log } = drawn({}, { x: 0, y: 0 });
+
+    expect(shown).toBe(false);
+    expect(log).toEqual([]);
+  });
+
+  it('makes its dark edge once, as it loads', () => {
+    const piece = { image: { width: 5, height: 7 } };
+    shadeFx({ createCanvas: () => new RecordingCanvas() }, piece);
+
+    expect(piece.edge.getContext('2d').globalCompositeOperation).toBe('source-in');
+  });
+});

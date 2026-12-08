@@ -1,5 +1,6 @@
 import { layoutConveyors } from '../conveyors.js';
 import { FALLING_PLANKS } from '../lake-hazards.js';
+import { layoutCovers } from './covers-layout.js';
 import { layoutCrumbles } from './crumbles-layout.js';
 import {
   layoutFallingBlocks,
@@ -54,6 +55,17 @@ function layoutLakeProps(zoneSpecs, zones, terrain) {
   };
 }
 
+// a zone's `shallows` are [from, to] offsets where its ground stands in seen water (a moat's
+// causeway): the water lies over its foot there, as in its pools
+function layoutShallows(zoneSpecs, zones) {
+  return zoneSpecs.flatMap((spec, index) =>
+    (spec.shallows ?? []).map(([from, to]) => ({
+      from: zones[index].left + from,
+      to: zones[index].left + to,
+    })),
+  );
+}
+
 // every road hazard a mission's zones place, by the key the zones list them under
 export function layoutRoadProps(zoneSpecs, zones, terrain) {
   const onRoad = (key) => layoutOnRoad(zoneSpecs, zones, { terrain, key });
@@ -75,6 +87,8 @@ export function layoutRoadProps(zoneSpecs, zones, terrain) {
     rootStrikes: layoutRootStrikes(zoneSpecs, zones),
     timberProps: layoutTimberProps(zoneSpecs, zones, terrain),
     crumbles: layoutCrumbles(zoneSpecs, zones, terrain),
+    covers: layoutCovers(zoneSpecs, zones, terrain),
+    shallows: layoutShallows(zoneSpecs, zones),
     ...layoutLakeProps(zoneSpecs, zones, terrain),
   };
 }

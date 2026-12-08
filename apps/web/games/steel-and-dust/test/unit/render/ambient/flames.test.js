@@ -26,6 +26,18 @@ describe('ambient flames', () => {
     }
   });
 
+  it('may light a round pool instead, rows widest at its middle', () => {
+    const rows = rectsOf({ ...torch, round: true }, { tick: 40 }).filter(
+      (rect) => rect.color === ALL_COLORS.glow,
+    );
+    const outer = rows.slice(0, rows.length / 3);
+    const widths = outer.map((rect) => rect.width);
+
+    expect(rows.every((rect) => rect.height === 2)).toBe(true);
+    expect(Math.max(...widths)).toBeGreaterThan(widths[0]);
+    expect(Math.max(...widths)).toBeGreaterThan(widths.at(-1));
+  });
+
   it('burn as a tongue that rises from the emitter and narrows to its tip', () => {
     for (const tick of ticksUpTo(300, 37)) {
       const tongue = tongueOf(rectsOf(torch, { tick })).filter(

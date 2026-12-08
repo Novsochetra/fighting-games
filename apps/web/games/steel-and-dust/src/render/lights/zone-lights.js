@@ -29,7 +29,20 @@ function drawZone(painter, { zone, colors, cameraX, tick, lit }) {
   }
 }
 
-export function drawZoneLights(painter, { game, mission, cameraX }) {
+function drawGlows(context, { zone, pieces, cameraX }) {
+  for (const glow of zone.lights.filter((light) => light.kind === 'glow')) {
+    const art = pieces?.[glow.piece];
+    const half = art?.ready ? art.image.width / 2 : 0;
+    if (half && inView(glow.x - half, glow.x + half, cameraX)) {
+      const top = Math.round(glow.y - art.image.height / 2);
+      context.drawImage(art.image, Math.round(glow.x - half), top);
+    }
+  }
+}
+
+// a lamp's glow (`glow`, a picture among the road's dressing `pieces`) goes over the washes and the
+// cones, so its pool of light lies on the dark rather than under it
+export function drawZoneLights(painter, { game, mission, cameraX, pieces = null }) {
   const colors = PAINTED_THEMES[mission.theme]?.lights;
   if (!colors) {
     return;
@@ -39,6 +52,7 @@ export function drawZoneLights(painter, { game, mission, cameraX }) {
     if (zone.lights) {
       const lit = game.stage.zoneIndex === index && game.stage.exit?.phase === 'wait';
       drawZone(painter, { zone, colors, cameraX, tick: game.tickCount, lit });
+      drawGlows(painter.context, { zone, pieces, cameraX });
     }
   });
 }

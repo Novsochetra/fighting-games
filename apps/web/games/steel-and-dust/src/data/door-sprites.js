@@ -102,6 +102,22 @@ const DOORS = {
     opening: [129, 215, 146, 284],
     steps: [0, 75],
   },
+  // Koh Ker opens on a laterite rest house of its own (turned round, `kohKerEntryDoorOut`) and
+  // ends at the summit's sanctuary
+  kohKerEntryDoor: {
+    file: 'koh-ker-in',
+    width: 390,
+    feetY: 295,
+    opening: [135, 147, 152, 227],
+    steps: [0, 68],
+  },
+  kohKerDoor: {
+    file: 'koh-ker',
+    width: 344,
+    feetY: 359,
+    opening: [114, 196, 141, 275],
+    steps: [0, 84],
+  },
 };
 
 // the way in stands at the start of the road, cut by the road's edge as the way out is by its end

@@ -36,3 +36,22 @@ describe('a shaft layer that fades over the ride', () => {
     expect(laidAlphas(layer(), 1)).toEqual([1]);
   });
 });
+
+describe('a shaft that ends at the zone ahead', () => {
+  it("clips its layers to below that zone's walk line", () => {
+    const calls = [];
+    const context = {
+      save: () => calls.push('save'),
+      restore: () => calls.push('restore'),
+      beginPath: () => {},
+      rect: (...args) => calls.push(`rect(${args.join(',')})`),
+      clip: () => calls.push('clip'),
+      drawImage: () => calls.push('draw'),
+    };
+    const layout = { progress: 0.5, scroll: 216, direction: 1, shaftHeight: 216, travel: 432 };
+    const art = { shaft: { layers: [layer()] } };
+    drawShaft({ context }, { art, layout, plane: 'back', below: 40 });
+
+    expect(calls).toEqual(['save', 'rect(0,40,384,176)', 'clip', 'draw', 'restore']);
+  });
+});

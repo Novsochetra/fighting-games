@@ -1,5 +1,5 @@
 import { VIEW_HEIGHT, VIEW_WIDTH } from '../../config.js';
-import { groundAt } from '../../sim/stage/terrain.js';
+import { floorAt } from '../../sim/stage/ride.js';
 import { windState } from '../../sim/stage/wind.js';
 import { drawCarrier } from './carrier.js';
 import { drawExitCue } from './exit-cue.js';
@@ -28,7 +28,7 @@ function placeOf(stage, exit, index) {
 }
 
 function drawExit(painter, { game, exit, place, art, colors, kit }) {
-  const floor = groundAt(game.terrain, place.x + exit.width / 2);
+  const floor = floorAt(game.terrain, place.x + exit.width / 2);
   const spot = { x: place.x, width: exit.width, floor };
   if (place.breaking) {
     drawBreakingFloor(painter, { spot, ride: place.breaking, kit, colors });

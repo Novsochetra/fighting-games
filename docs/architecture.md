@@ -1379,7 +1379,8 @@ length.
   pins the camera to the screen it starts on (`src/sim/stage/zones.js`).
 - `screenEdges` (`src/sim/fighters/arena-bounds.js`) is the part of the road a fight happens in: the
   locked screen, or what the camera shows of a wide zone. Raiders walk in from just past it.
-- A wave in a spec may be an ambush instead (`dropIn` or `burrowIn`, `src/data/missions/ambushes.js`;
+- A wave in a spec may be an ambush instead (`dropIn`, `burrowIn`, `boatIn` or `hideIn`,
+  `src/data/missions/ambushes.js`;
   timings in `src/data/ambush.js`), whose raiders come in mid-screen (`src/sim/stage/ambush.js`).
   A drop waits overhead for `warn` ticks while its shadow gathers on the road, then falls with its
   weapon raised (the first frame of its attack strip) and lands striking, in a `dropSlam` that
@@ -1448,6 +1449,21 @@ length.
   (`src/sim/hazards/mounds.js`, the mound cut from the Scorpion Queen's burrow frames). Both are
   projectiles kept inside the screen until their raider is in the fight, and a zone counts a raider
   still waiting to ambush as standing, so it never moves on without it.
+
+  Behind a cover (`hideIn(kinds, { cover, tell })`): a zone laid from a tile kit lists `covers`,
+  `[offset, piece, { width, height, where }]` (`src/data/missions/covers-layout.js`), each drawn as
+  the dressing piece it names and standing on the road as a box a blow can land on
+  (`src/sim/hazards/covers.js`). The wave's first raider hides behind the cover at `cover` from the
+  start of the road (`cover-waves.js`), not drawn, so his tell is seen from far off; the rest of
+  the wave walk in, and he stands in the zone once his wave has come. His `tell` is data the
+  mission gives: a dressing piece whose frames twitch (`twitch` ticks each) on the cover's top
+  each `period`, where the cover's `tuft` puts it, two glints beside it while a hero is within
+  `glintRange`, the road's leaves or grit (`burst`) as he goes, and a piece played once as he
+  leaves (`flush`, `flushTicks` a frame, `src/render/scene/cover-tells.js`). A hero within `HIDE.reach` of the cover's middle makes him
+  gather himself, the tell shaking, and `HIDE.ready` ticks later he vaults over the top at the hero
+  and lands stabbing (`dropSlam`, `src/sim/hazards/cover-leap.js`); a blow, shot or shockwave on
+  the cover before that knocks him out tumbling, to lie dazed. Once the rest of his wave is down he
+  leaps out by himself `HIDE.alone` ticks later.
 
 - A mission ends when its own boss falls (`isMissionBoss` in `src/sim/stage/mission.js`); a boss met
   earlier on its road is a mid-boss and only opens the road. The score, clock, continues, lives and
@@ -1617,7 +1633,18 @@ length.
   stretch alone, `scene-air.js`; a shaft may stand on the world, `world`, and glow, `fade`), a grade
   over the whole picture (`grade`: a multiply wash and a low sun along the right edge,
   `zone-grade.js`), and layers that `fade` with it, sink as the camera crosses the zone (`sinkY`),
-  stop at its wall (`inZone`) or stand on it (`anchor: 'zone'`). A zone's `lights`
+  stop at its wall (`inZone`), stand on it (`anchor: 'zone'`) or give way within it (`fadeOut`,
+  the camera's offset into the zone, `layer-share.js`). Its air may change as its boss turns
+  (`phaseTwo`) and once he is down (`afterBoss`), and may play over the fronts (plane `over`, drawn
+  only on a road where some zone has it). A road's painted light (`fx` in its backdrop, pictures
+  in `fx/` on black turned clear) reaches its air as `sprites` (`ambient/fx-sprite.js`): added onto
+  the picture or laid on with a dark edge; a bolt on a mast (`strike`), sheet lightning in a cloud
+  (`cloudFlash`) and rain splashing on the walk line (`splashes`) draw with it, and with plain
+  shapes where it is missing. A dressing piece may wake as a raider bursts out of cover
+  (`wakes: 'flush'`, `src/render/tiles/tile-live.js`) instead of with the boss. A scene may end on
+  a line instead of fading into the next (`cutAt`, `zone-cut.js`): its plate and layers stop there
+  and the next zone's start there, whole, behind something standing on the line (a layer drawn
+  `once`, `uncut`). A zone's `lights`
   (`src/render/lights/`) lay cones of daylight and washes of colour on its world behind the
   fighters, the dark cut where the cones fall.
 - A zone may end in a ride instead of a road (`exit`, `src/data/missions/exits.js`): a `lift` or a
@@ -1631,7 +1658,10 @@ length.
   layers between them (`rides` in the backdrop data), the plates cross-fading, and the heroes on
   their carrier (a lift, or the slabs of the broken floor); `setLayer` takes the ride's offset. After
   the ride the camera never looks back down the road it skipped (`roadFrom`) and holds still until
-  the heroes walk off the spot they landed on.
+  the heroes walk off the spot they landed on. A lift may set them down over open air, on a deck
+  left where it arrived (a deck whose picture is `ride: true` is drawn by the ride, as its carrier).
+  Under open sky a ride may lay the arriving zone's kit underside along its cut (`underside`) and
+  carry air of its own (`ambient`, `ride-air.js`).
 - Roads of tiles have hazards of their own: blocks the roots let go once the lead hero passes their
   `trigger`, one that `stays` becoming a step (`falling-blocks.js`), timber props one blow knocks out
   from under their block (`timber-props.js`), fig roots that strike through the road while a zone's

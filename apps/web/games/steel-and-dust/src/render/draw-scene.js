@@ -6,21 +6,26 @@ import { drawForeground } from './scene/foreground/index.js';
 import { drawPaintedBackdrop, drawPaintedFronts } from './scene/painted-backdrop.js';
 import { drawZoneScenes } from './scene/zone-scenes.js';
 import { scenePalette } from './scene/scene-palette.js';
-import { drawSceneAir } from './scene/scene-air.js';
+import { drawSceneAir, zonesHaveAir } from './scene/scene-air.js';
 
 function drawAir(painter, setLayer, scene, plane) {
   setLayer(0, true);
 
   const { game, backdrop, theme, cameraX } = scene;
   const colors = scenePalette(theme).ambient;
-  drawAmbient(painter, { effects: backdrop.ambient, plane, tick: game.tickCount, cameraX, colors });
+  const tick = game.tickCount;
+  drawAmbient(painter, { effects: backdrop.ambient, plane, tick, cameraX, colors, game });
   drawSceneAir(painter, { scene, colors, plane });
 }
 
-// what hangs between the fight and the viewer: the road's and the zone's fronts and the rubble
+// what hangs between the fight and the viewer: the road's and the zone's fronts, the light that
+// plays over them (air on the `over` plane: a bolt on a mast that stands in front) and the rubble
 function drawFronts(painter, setLayer, scene) {
   drawPaintedFronts(painter, setLayer, scene);
   drawZoneScenes(painter, setLayer, scene, 'front');
+  if (zonesHaveAir(scene.backdrop, 'over')) {
+    drawAir(painter, setLayer, scene, 'over');
+  }
 
   const { game, cameraX, theme } = scene;
   setLayer(0, true);

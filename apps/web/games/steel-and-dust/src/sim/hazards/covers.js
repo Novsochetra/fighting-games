@@ -1,0 +1,126 @@
+import { HIDE } from '../../data/ambush.js';
+import { overlaps } from '../combat/boxes.js';
+import { heroesOf, inFight } from '../coop/heroes.js';
+import { landFromCover, leapOut } from './cover-leap.js';
+import { hiddenWaves } from './cover-waves.js';
+
+// the covers on the road a raider may hide behind (covers-layout.js), each with the raider hiding
+// behind it (`hider`), the wave that put him there (`claim`), the one leaping out of it (`leaper`)
+// and when and how the last one left it (`flushed`)
+const freshCover = ({ x, y, halfWidth, height, tuft = null }) => ({
+  x,
+  y,
+  halfWidth,
+  height,
+  tuft,
+  hider: null,
+  claim: null,
+  leaper: null,
+  flushed: null,
+});
+
+export function coverBox({ x, y, halfWidth, height }) {
+  return { x: x - halfWidth, y: y - height, width: halfWidth * 2, height };
+}
+
+// the cover standing nearest x, as a wave names its cover by where it stands
+function coverAt(covers, x) {
+  let best = null;
+
+  for (const cover of covers) {
+    if (!best || Math.abs(cover.x - x) < Math.abs(best.x - x)) {
+      best = cover;
+    }
+  }
+
+  return best;
+}
+
+function claimCover(covers, { kind, cover, tell, zone, wave }) {
+  const spot = coverAt(covers, cover);
+  if (!spot || spot.hider || spot.leaper) {
+    return false;
+  }
+
+  Object.assign(spot, {
+    hider: { kind, tell, time: 0, ready: 0, alone: 0 },
+    claim: { zone, wave },
+  });
+
+  return true;
+}
+
+// every hiding wave's raider is behind his cover from the start of the road, so his tell is seen
+// from far off
+export function createCovers(covers = [], zones = []) {
+  const fresh = covers.map(freshCover);
+
+  for (const hiding of hiddenWaves(zones)) {
+    claimCover(fresh, hiding);
+  }
+
+  return fresh;
+}
+
+export function hideBehind(game, { kind, cover, tell }) {
+  const { zoneIndex: zone, waveIndex: wave } = game.stage;
+
+  return claimCover(game.covers ?? [], { kind, cover, tell, zone, wave });
+}
+
+export function coverTaken(game, x) {
+  const spot = coverAt(game.covers ?? [], x);
+  const { zoneIndex, waveIndex } = game.stage;
+
+  return Boolean(spot?.claim) && spot.claim.zone === zoneIndex && spot.claim.wave === waveIndex;
+}
+
+// a hidden raider whose wave has come stands in the zone as much as one on the road
+const wavesCome = (game, { claim }) =>
+  claim.zone === game.stage.zoneIndex && claim.wave <= game.stage.waveIndex;
+
+export function hidersWaiting(game) {
+  return (game.covers ?? []).filter((cover) => cover.hider && wavesCome(game, cover)).length;
+}
+
+export function strikeCoversIn(game, area) {
+  for (const cover of game.covers ?? []) {
+    if (cover.hider && overlaps(area, coverBox(cover))) {
+      leapOut(game, cover, { dazed: true });
+    }
+  }
+}
+
+const heroComes = (game, cover) =>
+  heroesOf(game).some((hero) => inFight(hero) && Math.abs(hero.x - cover.x) <= HIDE.reach);
+
+const leftAlone = (game, cover) =>
+  wavesCome(game, cover) &&
+  !game.stage.spawnQueue.length &&
+  !game.fighters.some((fighter) => fighter.side === 'enemy' && fighter.state !== 'ko');
+
+// once he has seen a hero come he gathers himself, and goes however far the hero has gone again;
+// left alone in the zone he goes by himself
+function wait(game, cover) {
+  const { hider } = cover;
+
+  hider.time++;
+  hider.alone = leftAlone(game, cover) ? hider.alone + 1 : 0;
+  if (hider.ready || heroComes(game, cover)) {
+    hider.ready++;
+  }
+
+  if (hider.ready >= HIDE.ready || hider.alone >= HIDE.alone) {
+    leapOut(game, cover, { dazed: false });
+  }
+}
+
+export function updateCovers(game) {
+  for (const cover of game.covers ?? []) {
+    if (cover.hider) {
+      wait(game, cover);
+    } else if (cover.leaper) {
+      landFromCover(game, cover);
+    }
+  }
+}

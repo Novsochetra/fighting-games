@@ -20,16 +20,16 @@ const bossTypes = Object.entries(ENEMY_TYPES).filter(([, type]) => type.boss);
 
 const BAYON = MISSIONS.findIndex((mission) => mission.theme === 'bayon');
 
-describe('the sixteen missions', () => {
-  it('are sixteen, each with its own name and a scene theme that exists', () => {
-    expect(MISSIONS).toHaveLength(16);
-    expect(new Set(MISSIONS.map((mission) => mission.name)).size).toBe(16);
+describe('the seventeen missions', () => {
+  it('are seventeen, each with its own name and a scene theme that exists', () => {
+    expect(MISSIONS).toHaveLength(17);
+    expect(new Set(MISSIONS.map((mission) => mission.name)).size).toBe(17);
     for (const mission of MISSIONS) {
       expect(PAINTED_THEMES[mission.theme], mission.name).toBeDefined();
     }
   });
 
-  it('walk through the six forests from sunrise to night, out into the desert, to the temples, across the lake, up the holy mountain, into Ta Prohm and up the cliff to the mountain temple', () => {
+  it('walk through the six forests from sunrise to night, out into the desert, to the temples, across the lake, up the holy mountain, into Ta Prohm, up the cliff to the mountain temple and up the jungle pyramid', () => {
     expect(MISSIONS.slice(0, 6).map((mission) => mission.theme)).toEqual([
       'pineRidge',
       'oldGrove',
@@ -52,6 +52,7 @@ describe('the sixteen missions', () => {
       'phnomKulen',
       'taProhm',
       'preahVihear',
+      'kohKer',
     ]);
   });
 
@@ -69,7 +70,7 @@ describe('the sixteen missions', () => {
     }
   });
 
-  it('ambush from overhead on every road with trees or towers to wait on, out of the sand on the desert ones and by boat on the lake', () => {
+  it('ambush from overhead on every road with trees or towers to wait on, out of the sand on the desert ones, by boat on the lake and from behind cover on the jungle pyramid', () => {
     expect(MISSIONS.flatMap(ambushesIn)).toEqual([
       ['Pine Ridge', 'drop'],
       ['Old Grove', 'drop'],
@@ -87,6 +88,7 @@ describe('the sixteen missions', () => {
       ['Tonle Sap', 'boat'],
       ['Tonle Sap', 'boat'],
       ['Tonle Sap', 'boat'],
+      ...Array(12).fill(['Koh Ker', 'hide']),
     ]);
   });
 
@@ -99,6 +101,7 @@ describe('the sixteen missions', () => {
     }
   });
 
+  // a raider behind a cover waits where the road's own cover stands, in sight of the screen it locks
   it('never ambush with a boss, nor with the wave that locks a zone, and bring every raider on a lake by boat', () => {
     for (const mission of MISSIONS) {
       for (const zone of mission.zones) {
@@ -106,7 +109,7 @@ describe('the sixteen missions', () => {
         const byBoat = zone.waves.filter((wave) => wave.ambush === 'boat');
         expect(zone.boss && ambushes.length, mission.name).toBeFalsy();
         expect(
-          ambushes.some((wave) => wave.lock && wave.ambush !== 'boat'),
+          ambushes.some((wave) => wave.lock && !['boat', 'hide'].includes(wave.ambush)),
           mission.name,
         ).toBe(false);
         expect(byBoat.length, mission.name).toBe(zone.lake ? zone.waves.length : 0);
@@ -114,13 +117,17 @@ describe('the sixteen missions', () => {
     }
   });
 
-  // the Steel & Dust 2 roads go on from where the road before them ended
+  // the Steel & Dust 2 roads go on from where the road before them ended; Preah Vihear ends in open
+  // air at the cliff's edge, so Koh Ker opens on a building of its own
+  const OWN_ENTRY = { 'Koh Ker': 'kohKerEntryDoorOut' };
+
   it("start on their own door turned round, the sequel's on the last road's way out", () => {
     for (const mission of MISSIONS) {
       const before = MISSIONS[mission.index - 1]?.endWall;
       const lastWayOut = PROP_SPRITES[before]?.doorway ? `${before}Out` : `${before}Broken`;
       const sequel = mission.index >= FIRST_SEQUEL_ROAD;
-      expect(mission.entry, mission.name).toBe(sequel ? lastWayOut : `${mission.endWall}Out`);
+      const wayIn = OWN_ENTRY[mission.name] ?? lastWayOut;
+      expect(mission.entry, mission.name).toBe(sequel ? wayIn : `${mission.endWall}Out`);
       expect(PROP_SPRITES[mission.entry], mission.name).toBeDefined();
     }
   });
@@ -146,10 +153,11 @@ describe('the sixteen missions', () => {
     const ownBosses = MISSIONS.map((mission) => mission.boss);
     expect(new Set(ownBosses).size).toBe(bossTypes.length);
     expect(MISSIONS[BAYON].boss).toBe('guardian');
-    expect(MISSIONS.at(-4).boss).toBe('crocKing');
-    expect(MISSIONS.at(-3).boss).toBe('khla');
-    expect(MISSIONS.at(-2).boss).toBe('neakta');
-    expect(MISSIONS.at(-1).boss).toBe('khleng');
+    expect(MISSIONS.at(-5).boss).toBe('crocKing');
+    expect(MISSIONS.at(-4).boss).toBe('khla');
+    expect(MISSIONS.at(-3).boss).toBe('neakta');
+    expect(MISSIONS.at(-2).boss).toBe('khleng');
+    expect(MISSIONS.at(-1).boss).toBe('thmor');
   });
 
   it('bring the Warden Ox back to guard the road of the Bayon', () => {

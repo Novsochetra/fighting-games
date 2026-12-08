@@ -15,11 +15,15 @@ const PROPS = fileURLToPath(new URL('../../../assets/sprites/props/', import.met
 const leftEdge = ({ kind, x }) => x - PROP_SPRITES[kind].feetX / RENDER_SCALE;
 
 describe("a road's way out and way in", () => {
+  // Preah Vihear ends in open air at the cliff's edge, so Koh Ker opens on a building of its own
+  const OWN_ENTRY = { 'Koh Ker': 'kohKerEntryDoorOut' };
+
   it("opens every road of the first game on its own door turned round, a sequel's on the last road's way out", () => {
     for (const [i, mission] of MISSIONS.entries()) {
       const before = MISSIONS[i - 1]?.endWall;
       const lastWayOut = PROP_SPRITES[before]?.doorway ? `${before}Out` : `${before}Broken`;
-      expect(mission.entry, mission.name).toBe(i >= 12 ? lastWayOut : `${mission.endWall}Out`);
+      const sequel = OWN_ENTRY[mission.name] ?? lastWayOut;
+      expect(mission.entry, mission.name).toBe(i >= 12 ? sequel : `${mission.endWall}Out`);
     }
   });
 

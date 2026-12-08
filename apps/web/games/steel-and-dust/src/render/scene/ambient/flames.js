@@ -16,17 +16,31 @@ export function flickerAt(index, tick) {
   );
 }
 
-function drawGlow(painter, spot, { size, flicker, color }) {
+// a round pool (`round`) is laid in rows two pixels tall, each as wide as the oval is there
+function fillOval(painter, { x, y, width, height }) {
+  for (let row = 0; row < height; row += 2) {
+    const share = (row + 1 - height / 2) / (height / 2);
+    const half = Math.round((width / 2) * Math.sqrt(Math.max(0, 1 - share * share)));
+    fillClipped(painter, { x: x + width / 2 - half, y: y + row, width: half * 2, height: 2 });
+  }
+}
+
+function drawGlow(painter, spot, { size, flicker, color, round }) {
   painter.use(color);
   const centerY = spot.y - size / 2;
   for (const [width, height, alpha] of GLOW_LAYERS) {
     const box = { width: Math.round(width * size), height: Math.round(height * size) };
-    painter.alpha(alpha * (0.7 + flicker * 0.6));
-    fillClipped(painter, {
+    const placed = {
       ...box,
       x: Math.round(spot.x - box.width / 2),
       y: Math.round(centerY - box.height / 2),
-    });
+    };
+    painter.alpha(alpha * (0.7 + flicker * 0.6));
+    if (round) {
+      fillOval(painter, placed);
+    } else {
+      fillClipped(painter, placed);
+    }
   }
 }
 
@@ -59,7 +73,7 @@ export function drawFlames(painter, { effect, tick, cameraX, colors }) {
   const size = effect.size ?? 6;
   for (const spot of emitterSpots(effect, cameraX)) {
     const flicker = flickerAt(spot.index, tick);
-    drawGlow(painter, spot, { size, flicker, color: colors.glow });
+    drawGlow(painter, spot, { size, flicker, color: colors.glow, round: effect.round });
     painter.alpha(0.75);
     drawTongue(painter, spot, { size, flicker, tick, colors: colors.flame });
   }

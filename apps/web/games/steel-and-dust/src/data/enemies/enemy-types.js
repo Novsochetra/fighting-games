@@ -6,6 +6,7 @@ import { JUNGLE_RAIDERS } from './types/jungle-raiders.js';
 import { LAKE_BOSSES } from './types/lake-bosses.js';
 import { RANGED } from './types/ranged.js';
 import { SKY_BOSSES } from './types/sky-bosses.js';
+import { SUMMIT_BOSSES } from './types/summit-bosses.js';
 import { TEMPLE_BOSSES } from './types/temple-bosses.js';
 import { WARLORD_BOSSES } from './types/warlord-bosses.js';
 
@@ -20,4 +21,5 @@ export const ENEMY_TYPES = {
   ...JUNGLE_RAIDERS,
   ...LAKE_BOSSES,
   ...SKY_BOSSES,
+  ...SUMMIT_BOSSES,
 };

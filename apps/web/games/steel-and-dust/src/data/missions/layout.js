@@ -28,15 +28,19 @@ const waveOf = (spec) =>
   Array.isArray(spec) ? { kinds: spec, ambush: null } : { ambush: null, ...spec };
 
 // a wave may name its own place, `at` from the zone's left wall, so it fights on the run it was
-// drawn for; the others are spread evenly from the zone's start to its last screen
+// drawn for; the others are spread evenly from the zone's start to its last screen. A hiding
+// wave's cover is found on the road by its place too
 function spreadWaves(waves, { left, from, to }) {
   return waves.map((spec, i) => {
     const wave = waveOf(spec);
     const spread =
       waves.length > 1 ? Math.round(from + ((to - from) * i) / (waves.length - 1)) : from;
 
+    const cover = wave.cover === undefined ? {} : { cover: left + wave.cover };
+
     return {
       ...wave,
+      ...cover,
       at: wave.at === undefined ? spread : left + wave.at,
       lock: i === waves.length - 1,
     };

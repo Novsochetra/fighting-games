@@ -42,6 +42,8 @@ function releaseWave(game, wave) {
       side: SIDES[wave.from] ?? (i % 2 ? 1 : -1),
       delay: i === 0 ? 20 : 28,
       ambush: wave.ambush,
+      cover: wave.cover,
+      tell: wave.tell,
       slot: i,
     });
   });

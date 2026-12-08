@@ -36,8 +36,8 @@ export function drawOpenSky(painter, { view, scene, ride, art, progress }) {
 
   const setLayer = createCameraTransform(painter.context, scene.game);
   painter.context.save();
-  const left = { ...scene, cameraX: ride.from.cameraX };
-  const ahead = { ...scene, cameraX: ride.to.cameraX };
+  const left = { ...scene, cameraX: ride.from.cameraX, riding: true };
+  const ahead = { ...scene, cameraX: ride.to.cameraX, riding: true };
   drawSky(painter, setLayer, share < 1 ? left : ahead);
   if (share > 0 && share < 1) {
     drawFadedSky(painter, { view, scene: ahead, alpha: share });

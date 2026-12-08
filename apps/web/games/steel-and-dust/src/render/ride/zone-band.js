@@ -1,13 +1,16 @@
 import { RENDER_SCALE, VIEW_HEIGHT, VIEW_WIDTH } from '../../config.js';
 import { createCameraTransform } from '../camera-transform.js';
 import { drawScene } from '../draw-scene.js';
+import { drawZoneScenes } from '../scene/zone-scenes.js';
 
 // each zone is drawn whole, as the camera saw it, shifted down (or up) the screen and cut to its
 // own screen's height, so neither paints over the shaft between them. Under open sky (`openAir`)
 // a band carries only what stands on its ground, uncut, so nothing ends on a straight line in the
 // air, and what hangs off it a screen away still rides with it; its sky is laid apart and still
-// (open-sky.js)
-export function drawZoneBand(painter, { view, scene, cameraX, offsetY, openAir }) {
+// (open-sky.js); a ride that asks (`carryLayers`) has each band carry the layers that stand on its
+// zone's ground (`grounded`), so the zone left takes them away with it and the zone ahead brings
+// its own, and nothing comes or goes at either end of the ride
+export function drawZoneBand(painter, { view, scene, cameraX, offsetY, openAir, grounded }) {
   if (Math.abs(offsetY) >= VIEW_HEIGHT * (openAir ? 2 : 1)) {
     return;
   }
@@ -22,7 +25,41 @@ export function drawZoneBand(painter, { view, scene, cameraX, offsetY, openAir }
   }
 
   const setLayer = createCameraTransform(context, scene.game, offsetY);
+  if (openAir && grounded) {
+    drawZoneScenes(painter, setLayer, { ...scene, cameraX, riding: 'grounded' }, 'back');
+  }
+
   const look = { riders: false, sky: !openAir };
   drawScene(painter, { view, setLayer, scene: { ...scene, cameraX }, ...look });
   context.restore();
+}
+
+// what hangs in front of the zone left (its scene's fronts: leaves, a plant at the court's edge)
+// sinks away with its band in front of the heroes when the ride's art asks for it
+// (`carryFronts`), so nothing goes as the ride sets off
+export function drawBandFronts(painter, { scene, cameraX, offsetY, riding = false }) {
+  if (Math.abs(offsetY) >= VIEW_HEIGHT * 2) {
+    return;
+  }
+
+  const { context } = painter;
+  context.save();
+  const setLayer = createCameraTransform(context, scene.game, offsetY);
+  drawZoneScenes(painter, setLayer, { ...scene, cameraX, riding }, 'front');
+  context.restore();
+}
+
+const RISE_TICKS = 30;
+const RISE = 48;
+
+// the zone ahead's would come down as a band of leaves cut off in mid-air, so its near fronts (the
+// grass at its foot) rise from under the screen's foot over the ride's last ticks instead
+export function drawArrivingFronts(painter, { scene, ride, zone }) {
+  const left = ride.length - ride.time;
+  if (left > RISE_TICKS) {
+    return;
+  }
+
+  const offsetY = zone.offsetY + Math.round((Math.max(0, left) / RISE_TICKS) * RISE);
+  drawBandFronts(painter, { scene, cameraX: zone.cameraX, offsetY, riding: 'near' });
 }

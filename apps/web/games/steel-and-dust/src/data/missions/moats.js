@@ -1,4 +1,4 @@
-import { VIEW_HEIGHT } from '../../config.js';
+import { GROUND_Y, VIEW_HEIGHT } from '../../config.js';
 
 // the water lies at the foot of the pit the breach cuts, just under the bottom of the screen and
 // deeper than the hardest shake lifts the screen, so all that is ever seen of it is the splash a
@@ -7,14 +7,21 @@ export const MOAT_LEVEL = VIEW_HEIGHT + 8;
 // the bed lies deeper than any raider sinks before the water closes over its head, so nothing
 // ever lands on it
 const MOAT_BED = MOAT_LEVEL + 120;
+// a pool's water is seen: it lies this little under the road, in the gaps between its piers
+export const POOL_LEVEL = GROUND_Y + 12;
 
 // a zone's `moats` are [from, to] offsets from its left wall, cut through the road to the water,
-// or [from, to, 'air'], a gap with nothing under it but the far scenery; its `gullies` are cut the
-// same way, but the hero can walk off their edge (`gully`)
+// or [from, to, 'air'], a gap with nothing under it but the far scenery, or [from, to, 'pool'], a
+// gap whose water is seen, just under the road; its `gullies` are cut the same way, but the hero
+// can walk off their edge (`gully`)
 function carveSpan(left, [from, to, look, art], gully) {
   const span = { from: left + from, to: left + to, level: MOAT_LEVEL, gully };
   if (look === 'air') {
     Object.assign(span, { air: true }, art && { art });
+  }
+
+  if (look === 'pool') {
+    Object.assign(span, { pool: true, level: POOL_LEVEL });
   }
 
   return span;

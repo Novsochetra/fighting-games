@@ -9,6 +9,7 @@ import { drawGroundHazards, drawProjectiles, drawShockwaves } from './fx/hazards
 import { drawParticles } from './fx/particles.js';
 import { drawSummons } from './fx/summons.js';
 import { drawBoatLanes } from './scene/boat-lanes.js';
+import { drawCoverTells } from './scene/cover-tells.js';
 import { drawCrates } from './scene/crate.js';
 import { drawGround, floorUnderSky } from './scene/ground.js';
 import { drawLake, drawLakeFront } from './scene/lake.js';
@@ -21,6 +22,7 @@ import { drawLakeRaid } from './fx/lake-raid.js';
 import { drawMoats } from './scene/moats.js';
 import { drawNestTrees } from './scene/nest-trees.js';
 import { drawPlatforms } from './scene/platforms.js';
+import { drawPools } from './scene/pool-water.js';
 import { drawOverheadProps, drawRoadProps } from './scene/road-props.js';
 import { drawTrees } from './scene/trees.js';
 import { drawLootSparkles } from './scene/loot.js';
@@ -75,6 +77,9 @@ function drawStanding(painter, { game, view, mission, backdrop, cameraX }) {
   drawTrees(painter, view.fxSheets, { trees: game.trees, cameraX });
   drawNestTrees(painter, view.fxSheets, { nests: game.nests, backdrop, cameraX });
   drawPlatforms(painter, { cameraX, terrain: game.terrain, sheets: view.platformSheets });
+  drawCoverTells(painter, { game, tiles: backdrop?.tiles });
+  const { shallows, theme } = mission;
+  drawPools(painter, { water: game.terrain.water, shallows, theme, cameraX, tick });
   drawExits(painter, { game, mission, backdrop, cameraX });
   drawLakeLife(painter, { game, sheets: view.lakeSheets, cameraX });
   drawWakes(painter, { game, sheets: view.lakeSheets, cameraX });
@@ -132,7 +137,7 @@ export function drawWorld(painter, { game, view, cameraX, riders = true }) {
   drawWater(painter, { game, view, palette, waterScene });
   drawGround(painter, { cameraX, colors: palette.ground, tick, terrain, backdrop, mission, game });
   drawStanding(painter, { game, view, mission, backdrop, cameraX });
-  drawZoneLights(painter, { game, mission, cameraX });
+  drawZoneLights(painter, { game, mission, cameraX, pieces: backdrop?.tiles?.dress });
   drawTimberProps(painter, { game, backdrop, mission, cameraX });
   drawCrumbles(painter, { game, mission, cameraX });
   drawFallingBlocks(painter, { game, backdrop, mission, cameraX });

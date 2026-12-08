@@ -8,6 +8,10 @@ stands DOOR_HEIGHT sprite pixels tall, folds it to a palette of its own and writ
 turned-round twin, the next road's way in, to apps/web/games/steel-and-dust/assets/sprites/props/doors/;
 the Bayon's twin also in the Tonle Sap's night. It prints each door's numbers for
 src/data/door-sprites.js: the doorway, the columns its steps climb and its feet.
+
+    ~/ComfyUI-Installs/ComfyUI/ComfyUI/.venv/bin/python3 tools/side_doors.py --own [<name> ...]
+
+builds only the doors painted in a mission's own batch (OWN_PAINTINGS), all of them or those named.
 """
 import sys
 from pathlib import Path
@@ -50,6 +54,13 @@ PICKS = {
     'angkor-wat': ('h', (301, 675, 342, 864)),
     'bayon': ('g', (295, 684, 327, 859)),
     'phnom-kulen': ('j', (303, 758, 337, 896)),
+}
+# doors painted in their own mission's batch: its folder under ~/ComfyUI-Shared/output, the
+# painting, a pixel inside its doorway (or its box), whether a lamp painted purple on it turns to
+# timber, and the painting's rows from which down a ground line Krea drew under it is cleared
+OWN_PAINTINGS = {
+    'koh-ker-in': ('koh-ker', 'kk-door-entry', (384, 597), True, None),
+    'koh-ker': ('koh-ker', 'kk-door-end', (382, 545, 445, 732), False, 935),
 }
 
 
@@ -109,8 +120,8 @@ def even(image):
     return image.crop((1, 0, image.width, image.height)) if image.width % 2 else image
 
 
-def door(name, take, inside):
-    painting = Image.open(PAINTINGS / f'door-{name}-{take}_00001_.png').convert('RGB')
+def door(name, take, inside, painting=None):
+    painting = painting or Image.open(PAINTINGS / f'door-{name}-{take}_00001_.png').convert('RGB')
     box = list(inside) if len(inside) == 4 else doorway(painting, inside)
 
     keyed = without_band(unmixed(painting))
@@ -149,6 +160,36 @@ def save(image, path):
     indexed.save(path, optimize=True)
 
 
+def unpurpled(image):
+    # Krea paints an iron lamp purple-grey; it is folded onto warm timber at its own lightness
+    timber = np.array([(58, 42, 34), (90, 62, 42), (138, 98, 56), (184, 137, 90), (216, 180, 124)])
+    values = np.asarray(image).astype(int).copy()
+    red, green, blue = values[..., 0], values[..., 1], values[..., 2]
+    purple = (values[..., 3] > 0) & (blue > green + 12) & (red > green + 4)
+    light = values[..., :3].mean(axis=2)
+    index = np.clip((light / 255 * len(timber) * 1.3).astype(int), 0, len(timber) - 1)
+    values[purple, :3] = timber[index[purple]]
+
+    return Image.fromarray(values.astype(np.uint8), 'RGBA')
+
+
+def own_door(name):
+    folder, file, inside, lamp, line = OWN_PAINTINGS[name]
+    painting = Image.open(Path.home() / f'ComfyUI-Shared/output/{folder}/{file}_00001_.png').convert('RGB')
+
+    if line:
+        values = np.asarray(painting).copy()
+        values[line:] = (255, 0, 255)
+        painting = Image.fromarray(values)
+
+    sprite, numbers = door(name, None, inside, painting)
+    sprite = unpurpled(sprite) if lamp else sprite
+
+    save(sprite, OUT / f'{name}.png')
+    save(ImageOps.mirror(sprite), OUT / f'{name}-out.png')
+    print(name, numbers)
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     for name, (take, inside) in PICKS.items():
@@ -162,6 +203,10 @@ def main():
 
 
 if __name__ == '__main__':
-    if len(sys.argv) > 1:
-        PAINTINGS = Path(sys.argv[1])
-    main()
+    if len(sys.argv) > 1 and sys.argv[1] == '--own':
+        for own in sys.argv[2:] or OWN_PAINTINGS:
+            own_door(own)
+    else:
+        if len(sys.argv) > 1:
+            PAINTINGS = Path(sys.argv[1])
+        main()

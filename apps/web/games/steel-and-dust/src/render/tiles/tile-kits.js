@@ -11,7 +11,8 @@ function loadKits(loaders, spec) {
   });
 }
 
-// a piece of dressing may wake (`awake`, its picture while the zone's boss is up) or play
+// a piece of dressing may wake (`awake`, its picture while the zone's boss is up, or a while after
+// a raider bursts out of cover with `wakes: 'flush'`) or play
 // `frames` (files of one size, a frame every `period` ticks)
 function loadDress(loaders, spec) {
   return Object.entries(spec.dress ?? {}).map(([name, place]) => {

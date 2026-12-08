@@ -4,15 +4,29 @@ import { drawnSurface, drawTerrainGround } from './terrain-ground.js';
 import { clipInside, clipOutside, zoneGroundStretches } from './zone-grounds.js';
 import { drawTileStretches, tileStretches } from '../tiles/tile-stretches.js';
 
+// how long after a raider bursts out of cover the road's beasts keep their heads up
+const STARTLED = 150;
+
+const sinceFlush = (game) =>
+  Math.min(
+    Infinity,
+    ...(game?.covers ?? [])
+      .filter((cover) => cover.flushed)
+      .map((cover) => game.tickCount - cover.flushed.tick),
+  );
+
 // what the tiled ground needs of the moment: the halo its lamps glow in, the shade of its depths,
-// who stands on its decks and whether the zone's boss is up
+// who stands on its decks, whether the zone's boss is up and whether a raider just burst out of
+// cover
 function tileLook({ backdrop, tick, colors, game }) {
   return {
     halo: backdrop?.zoneScenes?.halo,
     tick,
-    shade: { color: colors.shadow, rim: colors.rim },
+    shade: { color: colors.shadow, rim: colors.rim, kits: colors.kitShades },
     fighters: game?.fighters ?? [],
     bossAwake: Boolean(game?.boss) && game.boss.state !== 'ko',
+    flushAge: sinceFlush(game),
+    startled: sinceFlush(game) < STARTLED,
     gusting: game ? windState(game).phase === 'gusting' : false,
   };
 }

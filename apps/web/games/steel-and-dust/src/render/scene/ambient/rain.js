@@ -17,11 +17,13 @@ function dropAt(i, { effect, tick, cameraX }) {
   };
 }
 
+// a storm's rain may be heavier than a shower's (`alpha`, its nearer drops')
 export function drawRain(painter, { effect, tick, cameraX, colors }) {
+  const alpha = effect.alpha ?? 0.5;
   painter.use(colors.rain);
   for (let i = 0; i < effect.count; i++) {
     const drop = dropAt(i, { effect, tick, cameraX });
-    painter.alpha(drop.near ? 0.5 : 0.25);
+    painter.alpha(drop.near ? alpha : alpha / 2);
     for (let step = 0; step < effect.length; step += STEP) {
       painter.rect(Math.round(drop.x - step / STEP), Math.round(drop.y + step), 1, STEP);
     }

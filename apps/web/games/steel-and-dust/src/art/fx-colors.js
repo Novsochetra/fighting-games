@@ -15,6 +15,10 @@ export const FX_COLORS = {
   mirageLight: '#d8fff6',
   sunGold: '#ffc83a',
   sunWhite: '#fff4c4',
+  // the eyes of a raider hiding behind a cover, catching the light
+  coverGlint: '#fff8dc',
+  // a dry leaf falling off a hidden raider's leaf cape
+  coverLeaf: '#a87838',
   scarabSand: '#e0b45a',
   orbBlue: '#5ab8ff',
   venom: '#8fe03a',
@@ -74,5 +78,7 @@ export const FX_COLORS = {
   canopyLeafDark: '#6f9a3e',
   // a shadow multiplies what it lies on by this, deepening it a little toward a cool dusk
   dropShadow: '#1c1830',
+  // the dark edge round a painted storm light, so a bolt still reads against a pale sky
+  fxEdge: '#000000',
   rainbow: ['#ff5a6e', '#ffa63a', '#ffe45a', '#6aff8a', '#4ad8ff', '#6a7aff', '#d27aff'],
 };

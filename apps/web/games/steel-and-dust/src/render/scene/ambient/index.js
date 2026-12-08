@@ -2,6 +2,7 @@ import { drawAsh } from './ash.js';
 import { drawBats } from './bats.js';
 import { drawBirds } from './birds.js';
 import { drawBraziers } from './braziers.js';
+import { drawCloudFlash } from './cloud-flash.js';
 import { drawButterflies } from './butterflies.js';
 import { drawDevil } from './devil.js';
 import { drawEmbers } from './embers.js';
@@ -23,8 +24,11 @@ import { drawSandDrift } from './sand-drift.js';
 import { drawShafts } from './shafts.js';
 import { drawShimmer } from './shimmer.js';
 import { drawSmoke } from './smoke.js';
+import { drawSplashes } from './splashes.js';
 import { drawSparks } from './sparks.js';
 import { drawSteam } from './steam.js';
+import { drawSheen } from './sheen.js';
+import { drawStrike } from './strike.js';
 import { drawTrickle } from './trickle.js';
 import { drawTumbleweeds } from './tumbleweeds.js';
 import { drawVeil } from './veil.js';
@@ -66,10 +70,15 @@ const AMBIENT_EFFECTS = {
   glints: { draw: drawGlints, color: 'glints' },
   butterflies: { draw: drawButterflies, color: 'butterflies' },
   rain: { draw: drawRain, color: 'rain' },
+  strike: { draw: drawStrike, color: 'strike' },
+  sheen: { draw: drawSheen, color: 'rain' },
+  splashes: { draw: drawSplashes, color: 'rain' },
+  cloudFlash: { draw: drawCloudFlash, color: 'strike' },
 };
 
 // an unknown kind or a forest without the effect's color is skipped rather than breaking the frame;
-// an effect may take another of its road's colors (`color`: falling fluff as leaves)
+// an effect may take another of its road's colors (`color`: falling fluff as leaves), and may read
+// the fight it hangs over (`game`, absent on the title) and its road's painted light (`sprites`)
 export function drawAmbientEffect(painter, air) {
   const ambient = AMBIENT_EFFECTS[air.effect.kind];
   const own = air.effect.color;
@@ -79,10 +88,10 @@ export function drawAmbientEffect(painter, air) {
   }
 }
 
-export function drawAmbient(painter, { effects, plane, tick, cameraX, colors }) {
+export function drawAmbient(painter, { effects, plane, ...air }) {
   for (const effect of effects ?? []) {
     if (effect.plane === plane) {
-      drawAmbientEffect(painter, { effect, tick, cameraX, colors });
+      drawAmbientEffect(painter, { game: null, ...air, effect });
     }
   }
 }

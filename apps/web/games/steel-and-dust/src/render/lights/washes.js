@@ -49,7 +49,12 @@ function drawGrowing(painter, wash, { view, lit }) {
   }
 }
 
+// a wash may darken what is under it instead of veiling it (`blend: 'multiply'`, a cave's shade)
 export function drawWash(painter, { wash, color, cones, cameraX, lit }) {
+  if (wash.blend) {
+    painter.context.globalCompositeOperation = wash.blend;
+  }
+
   const view = { from: cameraX, to: cameraX + VIEW_WIDTH };
   painter.use(color);
   if (wash.alphaTo !== undefined) {
@@ -68,4 +73,7 @@ export function drawWash(painter, { wash, color, cones, cameraX, lit }) {
   }
 
   painter.alpha(1);
+  if (wash.blend) {
+    painter.context.globalCompositeOperation = 'source-over';
+  }
 }

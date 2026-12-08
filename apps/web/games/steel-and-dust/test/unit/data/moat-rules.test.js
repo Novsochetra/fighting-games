@@ -11,10 +11,11 @@ const ENTRY_OUTSIDE = 18;
 const ENTRY_INSIDE = 10;
 const BANK = MOAT.bankIn + 8;
 
-// a gap open to the air on a road of tiles is crossed on its decks (tile-road-rules.test.js)
+// a gap open to the air on a road of tiles is crossed on its decks (tile-road-rules.test.js), and so
+// is a pool between piers, whose water is seen (pool-rules below)
 const moatsOf = (mission) =>
   mission.terrain.water
-    .filter((span) => !span.lake && !span.air)
+    .filter((span) => !span.lake && !span.air && !span.pool)
     .map((span) => ({
       span,
       zone: mission.zones.find((zone) => span.from >= zone.left && span.to <= zone.right),

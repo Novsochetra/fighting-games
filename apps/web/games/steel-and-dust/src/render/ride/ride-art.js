@@ -20,10 +20,12 @@ function loadCarrier(loaders, folder, carrier = {}) {
 function loadShaft(loaders, folder, shaft) {
   return {
     height: shaft.height,
+    endsAtArrival: Boolean(shaft.endsAtArrival),
     plates: (shaft.plates ?? []).map((name) => picture(loaders, folder, name)),
     layers: shaft.layers.map((layer) => ({
       ...layer,
       picture: picture(loaders, folder, layer.name),
+      frames: (layer.frames ?? []).map((name) => picture(loaders, folder, name)),
     })),
   };
 }
@@ -48,7 +50,7 @@ export function ridePieces(rides) {
     carrier.lit,
     ...carrier.frames.map((frame) => frame.picture),
     ...shaft.plates,
-    ...shaft.layers.map((layer) => layer.picture),
+    ...shaft.layers.flatMap((layer) => [layer.picture, ...layer.frames]),
   ]);
 }
 

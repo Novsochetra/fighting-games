@@ -1,0 +1,50 @@
+Engine options taken out of the Koh Ker branch because Koh Ker does not use them. They land with
+Bokor, which uses them and keeps its own copy. The whole engine diff before the split is saved at
+/private/tmp/claude-501/s/954266980965/scratchpad/engine-full-before-split.diff (scratchpad, may be
+cleared; Bokor's worktree has the same code applied).
+
+Enemy tint (a zone's light laid over its raiders)
+- removed: src/render/fighters/zone-tint.js and test/unit/render/fighters/zone-tint.test.js
+- reverted to HEAD: src/render/draw-fighters.js (zoneEnemyTint import and the zoneTint option),
+  src/render/fighters/draw-fighter.js (zoneTint passed on), src/render/fighters/enemy-fighter.js
+  (drawZoneTint and the zoneTint option of drawSpriteEnemy)
+- removed: `enemyTint` in src/render/scene/zone-scenes-load.js
+- docs/architecture.md: the enemyTint sentence
+
+A fall's own hole pictures and a lift's opening pictures (ride art `hole`, `holeRise`,
+`holeAlone`, `holeShaft`, `opening: { shaft, curb }`)
+- reverted to HEAD: src/render/ride/fall.js (drawPit's picture branch, drawOwnHole, the `hole`
+  option of drawBreakingFloor), src/render/ride/seams.js (drawOpeningPictures, middleOf, the `art`
+  option of drawLiftOpening, drawHoleShaft)
+- removed: holeOf and the opening art in src/render/ride/exits.js; the hole, holeShaft and opening
+  loading and their ridePieces entries in src/render/ride/ride-art.js; the drawHoleShaft call and
+  the opening art in drawJoins in src/render/ride/draw-ride.js
+- removed tests: test/unit/render/ride/fall.test.js, test/unit/render/ride/seams.test.js
+- docs/architecture.md: "a fall may name its own picture of the hole it leaves (`hole`, fall.js)"
+
+The hole's daylight switch (ride art `holeLight: false`)
+- reverted to HEAD: src/render/ride/ride-life.js; drawRideLife no longer takes `art`
+  (draw-ride.js)
+- removed test: test/unit/render/ride/ride-life.test.js
+
+A hanging carrier resting on the ground once arrived (carrier `restTop`)
+- removed: carrierAt in src/render/ride/exits.js
+- removed test: test/unit/render/ride/exits.test.js
+
+A shaft layer drifting sideways (shaft layer `drift`)
+- removed: driftLefts in src/render/ride/shaft-life.js and its branch in layerLefts in
+  src/render/ride/shaft.js
+- removed test: the "a shaft layer that drifts sideways" block of
+  test/unit/render/ride/shaft-life.test.js
+
+A tell that takes fright and a flush that climbs (tell `flees`, `flushRise`)
+- removed: the flees branch of wait() in src/sim/hazards/covers.js and the `fled` carry-over in
+  leapOut in src/sim/hazards/cover-leap.js; flushRise and the `fled` check in
+  src/render/scene/cover-tells.js
+- removed tests: "a tell that takes fright" in test/unit/sim/covers.test.js; "shows the bird flying
+  off ... whose tell fled" and "holds still where it burst for a tell whose flush does not climb"
+  in test/unit/render/scene/cover-tells.test.js (the bird test now expects no climb)
+- docs/architecture.md: the flushRise and flees wording in the hide-ambush paragraph
+
+engine-files.txt no longer lists the files that are now the same as HEAD or deleted (the saved
+list before the split is at /private/tmp/claude-501/s/954266980965/scratchpad/engine-files.before-split.txt).

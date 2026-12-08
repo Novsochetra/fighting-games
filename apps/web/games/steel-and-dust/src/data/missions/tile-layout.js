@@ -1,4 +1,5 @@
 import { GROUND_Y } from '../../config.js';
+import { coverDress } from './covers-layout.js';
 
 // [from, to] from the zone's left wall, and the top and bottom as rises above the road
 const rowsOf = (left, [from, to, topRise, bottomRise]) => ({
@@ -16,8 +17,10 @@ function placeBlock(left, [from, to, topRise, bottomRise, { solid = false } = {}
 
 // a back wall, with its own painting over its stones if it names one (`texture`), and a broken
 // course along its top where it stands open to the sky (`cap`)
-function placeBack(left, [from, to, topRise, bottomRise, texture = null, { cap = false } = {}]) {
-  return { ...rowsOf(left, [from, to, topRise, bottomRise]), texture, cap };
+function placeBack(left, [from, to, topRise, bottomRise, texture = null, options = {}]) {
+  const { cap = false, broken = false } = options;
+
+  return { ...rowsOf(left, [from, to, topRise, bottomRise]), texture, cap, broken };
 }
 
 // a dressing piece set by hand: on the ground under it, raised that many pixels over it (a
@@ -36,13 +39,13 @@ function placeDress(zone, [offset, name, where]) {
 }
 
 // a zone whose ground is laid from a tile kit (`tiles`, the kit's name) and the blocks, back walls
-// and dressing it sets on it, in the world's own columns and rows
+// and dressing it sets on it, its covers among them, in the world's own columns and rows
 export function layoutZoneTiles(spec, zone) {
   return {
     kit: spec.tiles,
     blocks: (spec.blocks ?? []).map((block) => placeBlock(zone.left, block)),
     backs: (spec.backs ?? []).map((back) => placeBack(zone.left, back)),
-    dress: (spec.dress ?? []).map((piece) => placeDress(zone, piece)),
+    dress: [...(spec.dress ?? []), ...coverDress(spec)].map((piece) => placeDress(zone, piece)),
   };
 }
 

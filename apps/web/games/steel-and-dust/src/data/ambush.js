@@ -38,3 +38,20 @@ export const BURROW = {
   eruptDamage: 10,
   hopVy: -3.8,
 };
+
+// a raider hidden behind a cover on the road (covers.js) gathers himself once a hero comes within
+// `reach` of the cover's middle and leaps out over its top `ready` ticks later; a blow that lands
+// on the cover first knocks him out of hiding dazed instead. Once the rest of his wave is down he
+// leaps out by himself `alone` ticks later, so a zone never waits on a raider nobody found
+export const HIDE = {
+  reach: 70,
+  ready: 22,
+  alone: 90,
+  leapVy: -3.4,
+  leapVx: 1.3,
+  dazedVy: -2.2,
+  dazedVx: 0.9,
+  // the tell's glints blink this far apart and this often, unless a tell gives its own range
+  glintRange: 120,
+  glintEvery: 24,
+};

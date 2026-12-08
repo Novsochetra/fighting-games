@@ -53,3 +53,40 @@ describe("the zones' far plates", () => {
     expect(platesAt(end + 10)).toEqual({ roof: 1 });
   });
 });
+
+describe("the plates either side of a zone's cut line", () => {
+  // the yard's scene stops on the forest giants at offset 700: the line at 1000 on the road
+  const cutScenes = {
+    byName: { yard: { plate: plate('yard'), cutAt: 700 }, roof: { plate: plate('roof') } },
+  };
+
+  // the clip rectangle each plate is drawn inside, with the screen's left at `cameraX`
+  function clipsAt(cameraX) {
+    const { context, log } = createRecordingContext(null);
+    drawZonePlates({ context }, () => {}, { mission: MISSION, zoneScenes: cutScenes, cameraX });
+
+    let clip = null;
+    const clips = {};
+    for (const entry of log) {
+      if (entry.startsWith('rect(')) {
+        clip = entry;
+      } else if (entry.startsWith('drawImage(img(')) {
+        clips[entry.slice('drawImage(img('.length, entry.indexOf(')'))] = clip;
+      }
+    }
+
+    return clips;
+  }
+
+  it('lays each whole, only on its own side of the line, with no fade between', () => {
+    expect(clipsAt(800)).toEqual({ yard: 'rect(0,0,200,216)', roof: 'rect(200,0,184,216)' });
+  });
+
+  it("lays the next zone's alone once the line is off the screen's left", () => {
+    expect(clipsAt(1100)).toEqual({ roof: 'rect(0,0,384,216)' });
+  });
+
+  it("cuts on the zone before's line while the screen is in the zone after it", () => {
+    expect(clipsAt(1400)).toEqual({ roof: 'rect(0,0,384,216)' });
+  });
+});

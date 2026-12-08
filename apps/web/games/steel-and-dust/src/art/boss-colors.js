@@ -16,4 +16,5 @@ export const BOSS_ULT_COLORS = {
   crocKing: { dim: '#040e08', title: '#e4c25a', ring: '#f0e2b0' },
   neakta: { dim: '#0d0a06', title: '#ffd27a', ring: '#fff3c4' },
   khleng: { dim: '#1c0a08', title: '#ffb050', ring: '#ffe6a8' },
+  thmor: { dim: '#0c141a', title: '#f8e8a0', ring: '#dcd8c0' },
 };

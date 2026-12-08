@@ -5,6 +5,7 @@ import { drawWash } from '../../../../src/render/lights/washes.js';
 function recordingPainter() {
   const rects = [];
   const painter = {
+    context: { globalCompositeOperation: 'source-over' },
     use: () => painter,
 
     alpha: (value) => {
@@ -14,7 +15,8 @@ function recordingPainter() {
     },
 
     rect: (x, y, width, height) => {
-      rects.push({ x, y, width, height, alpha: painter.current });
+      const blend = painter.context.globalCompositeOperation;
+      rects.push({ x, y, width, height, alpha: painter.current, blend });
 
       return painter;
     },
@@ -66,5 +68,16 @@ describe('the light laid on a zone', () => {
     const [first, last] = [rects[0], rects[7]];
     expect(last.alpha).toBeGreaterThan(first.alpha);
     expect(rects[15].alpha).toBeGreaterThan(last.alpha);
+  });
+});
+
+describe("a cave's shade", () => {
+  it('darkens what is under it (multiply) and leaves the canvas drawing as before', () => {
+    const { painter, rects } = recordingPainter();
+    const wash = { from: 100, to: 200, top: 120, bottom: 184, alpha: 0.35, blend: 'multiply' };
+    drawWash(painter, { wash, color: 'teal', cones: [], cameraX: 0, lit: false });
+
+    expect(rects[0]).toMatchObject({ alpha: 0.35, blend: 'multiply' });
+    expect(painter.context.globalCompositeOperation).toBe('source-over');
   });
 });

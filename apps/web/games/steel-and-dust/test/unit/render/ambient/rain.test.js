@@ -20,3 +20,16 @@ describe('ambient rain', () => {
     expect(frames[1]).not.toEqual(frames[0]);
   });
 });
+
+describe("a storm's heavier rain", () => {
+  const alphasOf = (effect) =>
+    [...new Set(rectsOf(effect, { tick: 120, cameraX: 80 }).map((rect) => rect.alpha))].sort();
+
+  it('draws its near drops at its own `alpha` and its far drops at half of it', () => {
+    expect(alphasOf({ ...rain, count: 60, alpha: 0.7 })).toEqual([0.35, 0.7]);
+  });
+
+  it("falls back to a shower's 0.5 and 0.25 without one", () => {
+    expect(alphasOf({ ...rain, count: 60 })).toEqual([0.25, 0.5]);
+  });
+});

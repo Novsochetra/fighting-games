@@ -1,5 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { tileStretches } from '../../../../src/render/tiles/tile-stretches.js';
+import {
+  isLive,
+  stretchShading,
+  tileStretches,
+} from '../../../../src/render/tiles/tile-stretches.js';
 
 const tiles = { kits: { stone: { ready: true, image: 'atlas', shading: {} } } };
 const zone = (left, extra = {}) => ({ left, right: left + 768, tiles: { kit: 'stone' }, ...extra });
@@ -30,5 +34,34 @@ describe('the stretches of tiled ground', () => {
 
     expect(tileStretches(mission, loading, 1000)).toEqual([]);
     expect(tileStretches(mission, null, 1000)).toEqual([]);
+  });
+});
+
+describe('the shading of a stretch', () => {
+  const shade = { color: 'teal', rim: 'gold', kits: { earth: 'brown' } };
+
+  it("darkens a kit of its own material toward that material's shade", () => {
+    expect(stretchShading({ depthShade: 0.1, shade: 'earth' }, shade)).toEqual({
+      depthShade: 0.1,
+      shade: 'earth',
+      color: 'brown',
+      rimColor: 'gold',
+    });
+  });
+
+  it("darkens any other kit toward the road's own shade", () => {
+    expect(stretchShading({ depthShade: 0.1 }, shade).color).toBe('teal');
+    expect(stretchShading({ shade: 'slate' }, { color: 'teal' }).color).toBe('teal');
+  });
+});
+
+describe('a piece of dressing drawn each frame', () => {
+  const art = (extra = {}) => ({ awake: null, bolts: null, frames: [], ...extra });
+
+  it('is one that plays, wakes, sways or stands before one of those (`live`)', () => {
+    expect(isLive({ art: art({ frames: [{}] }) })).toBe(true);
+    expect(isLive({ art: art({ live: true }) })).toBe(true);
+    expect(isLive({ art: art(), sways: true })).toBe(true);
+    expect(isLive({ art: art() })).toBe(false);
   });
 });

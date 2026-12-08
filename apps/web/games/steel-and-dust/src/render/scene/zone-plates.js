@@ -1,9 +1,34 @@
 import { VIEW_WIDTH } from '../../config.js';
 import { clamp } from '../../lib/math.js';
+import { cutLine, insideCut } from './zone-cut.js';
 import { sceneSpan } from './zone-scenes.js';
 
 // how far before the end of a zone's stretch the next zone's plate starts to show through
 const FADE = VIEW_WIDTH / 2;
+
+function cutAround(mission, zoneScenes, index) {
+  const ahead = cutLine(mission, zoneScenes, index);
+  if (ahead !== null) {
+    return { left: index, x: ahead };
+  }
+
+  const behind = cutLine(mission, zoneScenes, index - 1);
+
+  return behind === null ? null : { left: index - 1, x: behind };
+}
+
+function drawCutPair(context, { mission, zoneScenes, spans, cameraX, cut }) {
+  const sides = [
+    { index: cut.left, from: -Infinity, to: cut.x },
+    { index: cut.left + 1, from: cut.x, to: Infinity },
+  ];
+  for (const { index, from, to } of sides) {
+    const plate = zonePlate(zoneScenes, mission.zones[index]);
+    insideCut(context, { cut: { from, to }, cameraX }, () =>
+      drawPlate(context, plate, { span: spans[index], cameraX }),
+    );
+  }
+}
 
 // a zone's far plate (`plate` in its scene) fills the screen behind its layers, its left edge on
 // the screen's left as its stretch starts, drifting at its own `parallax`, `offsetY` rows down
@@ -31,6 +56,14 @@ export function drawZonePlates(painter, setLayer, { mission, zoneScenes, cameraX
   const spans = mission.zones.map((_, index) => sceneSpan(mission, index));
   const found = spans.findIndex((span) => middle < span.to);
   const index = found < 0 ? count - 1 : found;
+  const cut = cutAround(mission, zoneScenes, index);
+  if (cut) {
+    setLayer(0, false);
+    drawCutPair(painter.context, { mission, zoneScenes, spans, cameraX, cut });
+
+    return;
+  }
+
   const plate = zonePlate(zoneScenes, mission.zones[index]);
   if (!plate) {
     return;
