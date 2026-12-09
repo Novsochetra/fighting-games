@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { mapProblems } from '../../../../../packages/map/src/map-problems.js';
 import { VIEW_WIDTH } from '../../../src/config.js';
 import { MAP } from '../../../src/data/maps/01-pine-ridge.js';
-import { MAP_KIT } from '../../support/map-kit.js';
+import { MAP_KIT } from '../../../dev/map-editor/src/map-kit.js';
 
 const withLayer = (id, change) => ({
   ...MAP,

@@ -30,9 +30,10 @@ export function createArcadeServer({
   warn = console.warn,
   logError = console.error,
   serveFiles,
+  devRoutes = [],
   ...stores
 } = {}) {
-  const routes = createApiRoutes({
+  const apiRoutes = createApiRoutes({
     gamesRoot,
     stores: storesOrMemory(stores),
     trustProxy,
@@ -40,6 +41,7 @@ export function createArcadeServer({
     log: { warn, logError },
     now,
   });
+  const routes = [...apiRoutes, ...devRoutes];
   const serveStatic =
     serveFiles ?? (webRoot ? createStaticHandler({ webRoot }) : createSourceFiles());
 

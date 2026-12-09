@@ -3,7 +3,7 @@ import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { mapProblems } from '../../../../../packages/map/src/map-problems.js';
 import { orderMap } from '../../../../../packages/map/src/map-source.js';
-import { MAP_KIT } from '../../support/map-kit.js';
+import { MAP_KIT } from '../../../dev/map-editor/src/map-kit.js';
 
 const MAPS = path.join(import.meta.dirname, '../../../src/data/maps');
 const files = readdirSync(MAPS).sort();

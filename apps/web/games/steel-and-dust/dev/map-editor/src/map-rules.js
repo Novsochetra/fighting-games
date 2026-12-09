@@ -1,9 +1,9 @@
-import { itemsOf } from '../../../../packages/map/src/map-layers.js';
-import { PAINTED_THEMES } from '../../src/art/painted-themes/index.js';
-import { VIEW_WIDTH } from '../../src/config.js';
-import { ENEMY_TYPES } from '../../src/data/enemies/enemy-types.js';
-import { PROP_SPRITES } from '../../src/data/prop-sprites.js';
-import { ROAD_PROP_KEYS } from '../../src/data/missions/map-spec.js';
+import { itemsOf } from '../../../../../packages/map/src/map-layers.js';
+import { PAINTED_THEMES } from '../../../src/art/painted-themes/index.js';
+import { VIEW_WIDTH } from '../../../src/config.js';
+import { ENEMY_TYPES } from '../../../src/data/enemies/enemy-types.js';
+import { PROP_SPRITES } from '../../../src/data/prop-sprites.js';
+import { ROAD_PROP_KEYS } from '../../../src/data/missions/map-spec.js';
 
 const AMBUSHES = ['drop', 'burrow'];
 
@@ -85,7 +85,7 @@ function propertyProblems({ properties = {} }) {
   return [...problems, ...unknownKinds(properties.reinforcements ?? [], 'the horn')];
 }
 
-export const MAP_KIT = {
+export const MAP_RULES = {
   id: 'steel-and-dust',
   layers: {
     zones: { type: 'regions', kinds: ['zone'] },

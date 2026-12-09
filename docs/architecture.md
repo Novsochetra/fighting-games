@@ -12,6 +12,7 @@ apps/
   server/                 Node HTTP server: the API (games, supporters, health) and the arcade's files
     src/
       db/                 the Postgres pool, the migrations and their runner (migrate-cli.js)
+      dev/                what only npm run dev answers: the map editor's saves (see Map editor)
       routes/             the API's routes, and app-files.js: the build, Vite as you write (dev), or
                           the arcade as written with no Vite (the tests' server)
       security/           the same-site check and the rate limit for the API
@@ -74,7 +75,8 @@ apps/
                           folds, notches, gesture guards, full screen; host: the way back to the
                           arcade, JSON kept in storage; phone-pad: a phone as a game's pad;
                           qr-scan: a QR code read with the camera; map: the one map format of
-                          every game's roads and levels), which knows no game;
+                          every game's roads and levels; map-editor: the editor of those maps),
+                          which knows no game;
                           src/ and test/{unit,integration}, joined into each game
     games/
       <game-id>/          one self-contained app: it loads nothing from outside its folder but the
@@ -310,9 +312,44 @@ a map of an older `version` up to the current one, a step for each version the f
 and a `label`), `ground` (its rises on the road's own x), `water` (the moats) and `props` (the
 `platform`s, `conveyor`s and road hazards: `tree`, `keg`, `nest`, `spike-trap` and the rest).
 `specOfMap` (`src/data/missions/map-spec.js`) reads one as the spec `layoutMission` lays out, each
-thing standing before a zone's right wall that zone's, and `MAP_KIT` (`test/support/map-kit.js`) holds a map to
+thing standing before a zone's right wall that zone's, and `MAP_KIT` (`dev/map-editor/src/map-kit.js`) holds a map to
 the game's own rules: whole-screen zones in order, waves of raiders it has, a boss in a boss zone,
 its themes and doors, and platforms and conveyors with all they are built from.
+
+### Map editor
+
+`packages/map-editor/` edits any game's maps (see Map) on a page in the game's `dev/` folder, as
+Steel & Dust's `dev/map-editor/` (http://localhost:8765/games/steel-and-dust/dev/map-editor/ with
+`npm run dev`). It knows no game: the page mounts it (`mountEditor(root, { window, kit, game, maps,
+storage })`, and `installKeys(window, editor)` for its shortcuts) with the game's maps, each with
+the file it is saved to, and the game's kit, which adds to what `mapProblems` reads:
+
+- `world` (`height`, and `baseline`, the y of the open road, a ground height of 0) and `screen`
+  (the player's view, for the screen frame),
+- `kinds`: for each kind its `layer`, `name`, a `box(item, floorAt)` in world px (else a 16px
+  square on the ground), the `fields` its panel shows (`number`, `text`, `select` with `options`,
+  or `lines`, each with an optional `toText` and `fromText`), a `create()` for a new one and, for a
+  region, a `label(item, index)`,
+- `playAddress({ file, index }, x)`: the game's page playing that map from x.
+
+Every edit makes a new map (`edit/`), so undo and redo step along a history of maps and a drag is
+recorded once, when it is let go. The map is drawn on a canvas (`draw/`) in the colours the page
+sets (`--map-backdrop`, `--map-ground`, `--map-selected`…, from the game's own tokens): regions
+with a band along their top, which is what picks one, ground paths with their points, which drag,
+double-click on a path to add one, and objects by their boxes. The pointer pans the open map, the
+wheel scrolls it and zooms with Ctrl or Cmd, and F shows the player's screen as a frame that follows
+it. The side panel adds the kit's kinds and a ground path, stamps prefabs (a pick saved by name,
+kept in the browser for that kit) and edits the pick's fields, and lists the map's problems. Ctrl+S
+saves: `PUT /api/dev/maps` (`apps/server/src/dev/`, answered only under `npm run dev`) writes the
+map over the game's own file of that name, through `mapSource` and Prettier, after `mapProblems`,
+and the editor tells the game's tab on the `arcade-map-editor` channel. P opens the game at the
+middle of the view, or the frame, in a tab of its own.
+
+Steel & Dust's game page reads `?map-start=<mission>:<x>` (`src/boot/map-start.js`): it plays that
+road from x (`startAt`, `src/sim/stage/start-at.js`, which passes the zones before it and keeps
+nothing of the test in the player's saved run, records or boards, nor sends it online), and loads the page again where the hero stands each time
+the editor saves one of its maps. Its kit is in `dev/map-editor/src/` (`map-kit.js`, `map-kinds.js`
+and `map-rules.js`, its rules past the format), with its maps listed in `maps.js`.
 
 ## One app
 
