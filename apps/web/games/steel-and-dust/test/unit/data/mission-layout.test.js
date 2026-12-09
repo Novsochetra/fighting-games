@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest';
 import { GROUND_Y, VIEW_WIDTH } from '../../../src/config.js';
-import { burrowIn, dropIn } from '../../../src/data/missions/ambushes.js';
 import { layoutMission } from '../../../src/data/missions/layout.js';
 import { groundAt } from '../../../src/sim/stage/terrain.js';
 
@@ -65,7 +64,14 @@ describe('laying out a mission', () => {
 
   it('keeps the way a wave ambushes the hero, and lays out its raiders as any wave', () => {
     const zones = [
-      { screens: 2, waves: [['grunt'], dropIn(['knife', 'grunt']), burrowIn(['ghoul'])] },
+      {
+        screens: 2,
+        waves: [
+          ['grunt'],
+          { kinds: ['knife', 'grunt'], ambush: 'drop' },
+          { kinds: ['ghoul'], ambush: 'burrow' },
+        ],
+      },
     ];
     const [zone] = layoutMission({ ...SPEC, zones }, 0).zones;
     expect(zone.waves.map(({ kinds, ambush, lock }) => [kinds, ambush, lock])).toEqual([

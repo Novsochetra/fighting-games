@@ -16,7 +16,6 @@ const LEAD_IN = 110;
 // until the zone's final screen is in view
 const FOLLOW_LEAD = Math.round(VIEW_WIDTH * 0.58);
 
-// a spec's wave is its raiders' kinds, or an ambush of them (ambushes.js)
 const waveOf = (spec) => (Array.isArray(spec) ? { kinds: spec, ambush: null } : spec);
 
 function spreadWaves(waves, from, to) {
@@ -51,7 +50,8 @@ function layoutZones(spec, number) {
 
   return spec.zones.map((zoneSpec) => {
     fights += zoneSpec.boss ? 0 : 1;
-    const zone = layoutZone(zoneSpec, { left, label: `Zone ${number}-${fights}` });
+    const label = `Zone ${number}-${fights}`;
+    const zone = layoutZone(zoneSpec, { left: zoneSpec.left ?? left, label });
     left = zone.right + ROAD;
 
     return zone;
@@ -70,10 +70,10 @@ function layoutCrates(zones, items, terrain) {
 }
 
 // turns a mission's list of zones into places on the road
-export function layoutMission(spec, index) {
+export function layoutMission({ paths, ...spec }, index) {
   const zones = layoutZones(spec, index + 1);
   const length = lastOf(zones).right;
-  const terrain = layoutTerrain(spec.zones, zones, length);
+  const terrain = layoutTerrain(spec.zones, zones, length, paths);
   const props = layoutProps(spec, { length, terrain });
 
   return {

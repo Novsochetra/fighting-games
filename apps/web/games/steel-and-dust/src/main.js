@@ -4,6 +4,7 @@ import { createSession } from './boot/create-session.js';
 import { findElements } from './boot/dom-elements.js';
 import { createGameView } from './boot/game-view.js';
 import { installInput } from './boot/install-input.js';
+import { installMapStart, testPlayPorts } from './boot/map-start.js';
 import { installUi } from './boot/install-ui.js';
 import { installPadScreen } from './pad/pad-screen.js';
 import { isPadMode, startPadMode } from './pad/pad-mode.js';
@@ -11,6 +12,7 @@ import { TICK_MS } from './config.js';
 import { drawChangedFrame } from './render/draw-changed-frame.js';
 import { missionWait, sceneLoaded } from './render/scene-loaded.js';
 import { canAffordHeavy, ultReady } from './sim/combat/ult-bar.js';
+import { startAt } from './sim/stage/start-at.js';
 import { isFightOver } from './sim/stage/loot-time.js';
 import { beginTick, runTick } from './sim/tick.js';
 import { installTitleScene } from './ui/screen/title-scene.js';
@@ -48,6 +50,7 @@ if (padMode) {
 }
 
 const titleScene = installTitleScene(window);
+const mapStart = installMapStart(window, game);
 let view = null;
 let clock = null;
 
@@ -117,6 +120,10 @@ bootLoading.spritesMayStart.then(() => {
   view = createGameView({ window, canvas: elements.canvas });
   clock = createClock(performance.now());
   bootLoading.appReady();
+  if (mapStart) {
+    startAt(game, mapStart, testPlayPorts(window.localStorage));
+  }
+
   // the supporters the credits name wait until the game is up, so they never hold its loading
   supporters.load();
   requestAnimationFrame(frame);

@@ -12,6 +12,7 @@ apps/
   server/                 Node HTTP server: the API (games, supporters, health) and the arcade's files
     src/
       db/                 the Postgres pool, the migrations and their runner (migrate-cli.js)
+      dev/                what only npm run dev answers: the map editor's saves (see Map editor)
       routes/             the API's routes, and app-files.js: the build, Vite as you write (dev), or
                           the arcade as written with no Vite (the tests' server)
       security/           the same-site check and the rate limit for the API
@@ -73,7 +74,9 @@ apps/
                           touch-pad: the touch controls drawn from a skin; screen: the stage fit,
                           folds, notches, gesture guards, full screen; host: the way back to the
                           arcade, JSON kept in storage; phone-pad: a phone as a game's pad;
-                          qr-scan: a QR code read with the camera), which knows no game;
+                          qr-scan: a QR code read with the camera; map: the one map format of
+                          every game's roads and levels; map-editor: the editor of those maps),
+                          which knows no game;
                           src/ and test/{unit,integration}, joined into each game
     games/
       <game-id>/          one self-contained app: it loads nothing from outside its folder but the
@@ -281,6 +284,106 @@ the phone. The page takes no pinch, double-tap zoom or selection, as in play (ge
 A browser goes full screen only on a click or a key on its own computer, never on a gamepad's
 press or a phone pad's: refused, full screen waits for the next click or key there, and the menus'
 Full screen button says "Click to go full screen" (`isWaiting` in the screen package).
+
+### Map
+
+`packages/map/` is the one map format every game's roads, levels and arenas are kept in, so one map
+editor serves them all: a side-scrolling road, a tile platformer or a 2.5D stage. It knows no game;
+a game hands it a kit that says what its maps may hold. A map is JSON:
+
+- `format` (`arcade-map`), `version`, `kit` (the game's id), `name`, an optional `note` and the
+  game's own `properties` (Steel & Dust's theme, boss, crates and doors),
+- `layers`, each with an `id` and one of four types: `tiles` (`tileSize`, `columns`, `rows` and
+  `data`, a tile id for each cell, row by row, 0 for none), `ground` (`paths` whose `points` are
+  flat `[x, height, x, height…]`, as Tiled keeps its tiles, x never going back), `objects` (`items`,
+  each a `kind` at `x`, with an optional `y`, `depth` for a 2.5D stage, `note` and `props` of its
+  own) and `regions` (`items` with a `width` too, and an optional `height`: zones, water, triggers).
+
+A map is kept as a module, `export const MAP = {…}`, in the game's `src/data/maps/`, as a game's
+code keeps to ES2021, which has no JSON modules. `mapSource` writes it with its keys in a fixed
+order (`orderMap`), so saving a map that did not change writes the same file, and a formatter lays
+it out. `mapProblems(map, kit)` names
+every way a map breaks the format and, given the game's kit (its `id`, the `layers` it reads with
+the type and `kinds` of each, and a `problems(map)` of its own rules), the kit. `upgradeMap` brings
+a map of an older `version` up to the current one, a step for each version the format moved on.
+
+**Steel & Dust's maps** (`src/data/maps/01-pine-ridge.js` to `12-bayon.js`) hold four layers:
+`zones` (regions of whole screens, each its `waves` of `{ kinds, ambush }` or a one-screen `boss`,
+and a `label`), `ground` (its rises on the road's own x), `water` (the moats) and `props` (the
+`platform`s, `conveyor`s and road hazards: `tree`, `keg`, `nest`, `spike-trap` and the rest).
+`specOfMap` (`src/data/missions/map-spec.js`) reads one as the spec `layoutMission` lays out, each
+thing standing before a zone's right wall that zone's, and `MAP_KIT` (`dev/map-editor/src/map-kit.js`) holds a map to
+the game's own rules: whole-screen zones in order, waves of raiders it has, a boss in a boss zone,
+its themes and doors, and platforms and conveyors with all they are built from.
+
+### Map editor
+
+`packages/map-editor/` edits any game's maps (see Map) on a page in the game's `dev/` folder, as
+Steel & Dust's `dev/map-editor/` (http://localhost:8765/games/steel-and-dust/dev/map-editor/ with
+`npm run dev`). It knows no game: the page mounts it (`mountEditor(root, { window, kit, game, maps,
+storage })`, with `installKeys(window, editor)` for its shortcuts and `installMarks(window, editor)`
+for the heat map) with the game's maps, each with
+the file it is saved to, and the game's kit, which adds to what `mapProblems` reads:
+
+- `world` (`height`, and `baseline`, the y of the open road, a ground height of 0) and `screen`
+  (the player's view, for the screen frame),
+- `kinds`: for each kind its `layer`, `name`, a `box(item, floorAt)` in world px (else a 16px
+  square on the ground), the `fields` its panel shows (`number`, `text`, `select` with `options`,
+  or `lines`, each with an optional `toText` and `fromText`), a `create()` for a new one and, for a
+  region, a `label(item, index)`,
+- `playAddress({ file, index }, x)`: the game's page playing that map from x,
+- `mapId({ file, index })`: the id the game gives that map in its test plays' marks (else the file),
+- for a tiles layer, `tiles`: each painted id's `name` and `color` (the page sets
+  `--map-tile-<color>`),
+- for a 2.5D map, `depth`: its `lanes`, and the `kinds` that stand in them (else every object).
+
+Every edit makes a new map (`edit/`), so undo and redo step along a history of maps and a drag is
+recorded once, when it is let go. The map is drawn on a canvas (`draw/`) in the colours the page
+sets (`--map-backdrop`, `--map-ground`, `--map-selected`…, from the game's own tokens): regions
+with a band along their top, which is what picks one, ground paths with their points, which drag,
+double-click on a path to add one, and objects by their boxes (one with a `y` of its own drags both
+ways, one without slides along the ground). The pointer pans the open map, the
+wheel scrolls it and zooms with Ctrl or Cmd, and F shows the player's screen as a frame that follows
+it. The side panel adds the kit's kinds and a ground path, stamps prefabs (a pick saved by name,
+kept in the browser for that kit) and edits the pick's fields, and lists the map's problems. Ctrl+S
+saves: `PUT /api/dev/maps` (`apps/server/src/dev/`, answered only under `npm run dev`) writes the
+map over the game's own file of that name, through `mapSource` and Prettier, after `mapProblems`,
+and the editor tells the game's tab on the `arcade-map-editor` channel. P opens the game at the
+middle of the view, or the frame, in a tab of its own.
+
+A kit with a tiles layer gets Tiles in the side panel: its tiles and Erase (id 0), painted with
+Brush (a stroke), Box (from the press to the pointer) or Fill (every cell joined to the one pressed
+that holds its tile), each recorded once. Each cell is drawn in its tile's colour with an edge
+(`--map-edge`) on every side that meets another tile or open sky, as `edgeMask`
+(`packages/map/src/tile-grid.js`) finds them, the same edges the game draws its pieces by, so one
+painted id becomes ground with grass on top and rims at its ends. A kit with `depth` gets a strip
+under the map, its lanes seen from above (lane 0, the back, at the top): each object that stands in
+one is a mark there that drags along it and to another lane, and its panel has a Depth lane field.
+
+H shows the heat map: where heroes died in test plays of the open map, a soft dot each, so the spots
+where they pile up show red (`--map-heat`). A test play marks each death in the browser's own
+storage (`addMark`, `packages/map/src/play-marks.js`, under `map-marks.<kit>`, the newest 4000
+kept), never on a server, so only plays on this computer count; the editor reads them again when
+another tab writes them, and Clear deaths forgets the open map's.
+
+A game opened from the editor reads `?map-start=<map>:<x>` and loads again where its hero stands
+whenever the editor saves one of its maps (`installPlayStart`, `packages/map-editor/src/play-start.js`),
+and marks a test play's deaths through `testPlayPorts(storage, game)`.
+
+Steel & Dust's game page (`src/boot/map-start.js`, a map being a mission's number) plays that
+road from x (`startAt`, `src/sim/stage/start-at.js`, which passes the zones before it and keeps
+nothing of the test in the player's saved run, records or boards, nor sends it online, but marks
+each death for the heat map). Its kit is in `dev/map-editor/src/` (`map-kit.js`, `map-kinds.js`
+and `map-rules.js`, its rules past the format), with its maps listed in `maps.js`.
+
+**Map Sandbox** (`games/map-sandbox/`, `"listed": false`) is a small tile platformer kept to try the
+editor's tiles and lanes on, not a game for players: its meadow (`src/data/maps/01-meadow.js`) is a
+`ground` layer of grass and stone tiles and `props` of coins (each with its own `y`), one flag and
+bushes and trees in three depth lanes, drawn behind the hero at the back and before it at the front,
+each drifting at its own pace. The hero runs (arrows or A and D) and jumps (Space, Up or W) on any
+painted tile, picks up the coins and stops at the flag; a fall out of the map's bottom starts it
+again and is a death for the heat map. R starts again. Its editor is
+http://localhost:8765/games/map-sandbox/dev/map-editor/.
 
 ## One app
 
@@ -1367,8 +1470,8 @@ the run is posted, and one that fails is no loss: the run is on the board either
 
 ### Missions
 
-The game is twelve missions (`src/data/missions/specs/`), each a road of its own with a painted theme,
-a boss, the raiders that boss calls in, crate contents, its way in and its closing wall. A spec only lists its zones
+The game is twelve missions, each a map of its own (`src/data/maps/`, see Map) with a painted theme,
+a boss, the raiders that boss calls in, crate contents, its way in and its closing wall. A map only lists its zones
 and the raider kinds in each wave; `layoutMission` (`src/data/missions/layout.js`) turns that into
 places on the road: zone walls, where each wave starts, crates, its way in and wall, and the mission's
 length.
@@ -1379,8 +1482,8 @@ length.
   pins the camera to the screen it starts on (`src/sim/stage/zones.js`).
 - `screenEdges` (`src/sim/fighters/arena-bounds.js`) is the part of the road a fight happens in: the
   locked screen, or what the camera shows of a wide zone. Raiders walk in from just past it.
-- A wave in a spec may be an ambush instead (`dropIn` or `burrowIn`, `src/data/missions/ambushes.js`;
-  timings in `src/data/ambush.js`), whose raiders come in mid-screen (`src/sim/stage/ambush.js`).
+- A wave in a map may be an ambush instead (`ambush: 'drop'` or `'burrow'`; timings in
+  `src/data/ambush.js`), whose raiders come in mid-screen (`src/sim/stage/ambush.js`).
   A drop waits overhead for `warn` ticks while its shadow gathers on the road, then falls with its
   weapon raised (the first frame of its attack strip) and lands striking, in a `dropSlam` that
   knocks a hero still on the spot away (`src/sim/hazards/drop-marks.js`), the soil puffing up in
@@ -1557,10 +1660,9 @@ length.
   `src/sim/brains/player/doorway-steps.js` lifts it up the steps); the next road's entry is the same
   door turned round (`Out`). `test/unit/data/props-layout.test.js` keeps every entry the last road's
   door plus `Out`.
-- The roads rise and fall: a zone's spec lists its `ground` as shapes from
-  `src/data/missions/ground-shapes.js` (`mound`, `bank`, `ramp`, `terrace`, `ledge`, `stairs`,
-  `dais` for temple steps walked up and down, and `contour` for any outline walked leg by leg) and
-  its `platforms` (each road's own deck: plank trestles, scaffolds, iron catwalks, temple slabs,
+- The roads rise and fall: a map's `ground` layer lists its rises as paths of points (mounds,
+  banks, ramps, terraces, ledges, stairs, temple steps walked up and down, any outline) and its
+  `props` layer its `platform`s (each road's own deck: plank trestles, scaffolds, iron catwalks, temple slabs,
   ramparts and the temples' sandstone lintels). Each zone's shape has a job: a high ground to fight from, a deck for the throwers, a
   hollow, gentle lock screens and level boss arenas. `layoutTerrain`
   (`src/data/missions/terrain.js`) turns them into a height for every pixel of the road and the

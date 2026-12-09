@@ -78,9 +78,12 @@ describe('Steel & Dust bundled by the build', () => {
     const files = await readdir(gameRoot, { recursive: true });
     const { files: kept } = await offlineListOf(gameRoot);
 
-    expect(files.filter((file) => file.endsWith('.js') && !file.startsWith('build'))).toEqual([]);
+    // a dev page (the map editor) keeps its bundles in a build folder beside itself
+    const isBundle = (file) => /^(dev\/[^/]+\/)?build\//.test(file.split(path.sep).join('/'));
+
+    expect(files.filter((file) => file.endsWith('.js') && !isBundle(file))).toEqual([]);
     expect(kept).toEqual(expect.arrayContaining(scripts));
-    expect(kept.filter((file) => file.startsWith('src/'))).toEqual([]);
+    expect(kept.filter((file) => file.startsWith('src/') || file.startsWith('dev/'))).toEqual([]);
   });
 
   it('loads jsQR in a bundle of its own, kept for offline, with its licence', async () => {
