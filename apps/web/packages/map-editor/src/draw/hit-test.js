@@ -1,5 +1,6 @@
 import { pairsOf } from '../../../map/src/map-layers.js';
 import { inBox, itemBox, regionBox } from './boxes.js';
+import { depthHit, isInStrip } from './depth-strip.js';
 
 // the topmost, drawn last; findLastIndex came only in Chrome 97, which the packages keep below
 function lastIndexWhere(list, test) {
@@ -53,5 +54,9 @@ function itemHit(map, kit, spot, band) {
 // what lies under a spot in world px: a ground point first, then an object, then a region's band at
 // its top (the rest of a region is open, so a drag there pans the map)
 export function hitAt(map, kit, spot, { reach, band }) {
+  if (isInStrip(kit, spot)) {
+    return depthHit(map, kit, spot, reach);
+  }
+
   return pointHit(map, kit, spot, reach) ?? itemHit(map, kit, spot, band);
 }

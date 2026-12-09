@@ -21,13 +21,17 @@ describe('editing a map', () => {
     const map = testMap();
     const refs = [{ layer: 'props', index: 0 }];
 
-    expect(props(moveItems(map, refs, 30))[0].x).toBe(80);
+    expect(props(moveItems(map, refs, [30, 12]))[0]).toEqual({ kind: 'rock', x: 80 });
     expect(props(setItemProp(map, refs[0], { key: 'rise', value: 9 }))[0].props).toEqual({
       rise: 9,
     });
     expect(props(setItemField(map, refs[0], { key: 'note', value: 'big' }))[0].note).toBe('big');
     expect(props(addItem(map, 'props', { kind: 'rock', x: 9 }))).toHaveLength(3);
     expect(props(removeItems(map, [...refs, { layer: 'props', index: 1 }]))).toEqual([]);
+
+    const floating = addItem(map, 'props', { kind: 'rock', x: 0, y: 40 });
+    const lifted = moveItems(floating, [{ layer: 'props', index: 2 }], [5, -8]);
+    expect(props(lifted)[2]).toEqual({ kind: 'rock', x: 5, y: 32 });
     expect(props(map)[0]).toEqual({ kind: 'rock', x: 50 });
   });
 

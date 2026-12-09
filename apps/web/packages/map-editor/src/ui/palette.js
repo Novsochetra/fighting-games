@@ -3,6 +3,7 @@ import { addPath } from '../edit/map-edits.js';
 import { makePrefab } from '../edit/prefabs.js';
 import { commit, mapOf } from '../edit/editor-state.js';
 import { button, element } from './dom.js';
+import { paintsTiles, tileSection } from './tile-palette.js';
 
 const prefabsKey = (kit) => `map-editor.${kit.id}.prefabs`;
 
@@ -20,9 +21,12 @@ function kindButtons(document, { store, kit }) {
     });
 }
 
+const groundLayerId = (kit) =>
+  Object.keys(kit.layers).find((id) => kit.layers[id].type === 'ground') ?? null;
+
 // a new path is a low hump in the middle of the view, to be dragged into shape
 function newPath(store, kit) {
-  const layer = Object.keys(kit.layers).find((id) => kit.layers[id].type === 'ground');
+  const layer = groundLayerId(kit);
 
   return () =>
     store.update((state) => {
@@ -60,12 +64,16 @@ function prefabSection(document, { store, kit, storage }) {
 }
 
 export function renderPalette(document, { store, kit, storage }) {
+  const ground = groundLayerId(kit) ? [button(document, 'Ground path', newPath(store, kit))] : [];
+  const tiles = paintsTiles(kit) ? [tileSection(document, { store, kit })] : [];
+
   return element(document, 'div', { className: 'map-palette' }, [
     element(document, 'section', {}, [
       element(document, 'h2', { text: 'Add' }),
       ...kindButtons(document, { store, kit }),
-      button(document, 'Ground path', newPath(store, kit)),
+      ...ground,
     ]),
+    ...tiles,
     prefabSection(document, { store, kit, storage }),
   ]);
 }

@@ -1,5 +1,5 @@
 // every edit takes a map and gives a new one, leaving the old as it was for undo
-function withLayer(map, id, change) {
+export function withLayer(map, id, change) {
   return { ...map, layers: map.layers.map((layer) => (layer.id === id ? change(layer) : layer)) };
 }
 
@@ -12,9 +12,14 @@ export function updateItem(map, { layer, index }, change) {
   }));
 }
 
-export function moveItems(map, refs, dx) {
+// an item with a y of its own is placed anywhere and moves both ways; one without stands on the
+// ground and only slides along it
+const shifted = (item, [dx, dy]) =>
+  item.y === undefined ? { ...item, x: item.x + dx } : { ...item, x: item.x + dx, y: item.y + dy };
+
+export function moveItems(map, refs, [dx, dy]) {
   return refs.reduce(
-    (moved, ref) => updateItem(moved, ref, (item) => ({ ...item, x: item.x + dx })),
+    (moved, ref) => updateItem(moved, ref, (item) => shifted(item, [dx, dy])),
     map,
   );
 }

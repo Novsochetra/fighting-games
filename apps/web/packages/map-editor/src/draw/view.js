@@ -1,3 +1,5 @@
+import { stripHeight } from './depth-strip.js';
+
 const MIN_ZOOM = 0.25;
 const MAX_ZOOM = 8;
 
@@ -23,8 +25,9 @@ export function zoomAt(view, point, factor) {
 
 const SCREENS_IN_VIEW = 2.5;
 
-export function fitView({ world, screen }, size) {
-  const zoom = Math.min(size.height / world.height, size.width / (screen.width * SCREENS_IN_VIEW));
+export function fitView(kit, size) {
+  const height = kit.world.height + stripHeight(kit);
+  const zoom = Math.min(size.height / height, size.width / (kit.screen.width * SCREENS_IN_VIEW));
 
-  return { x: 0, y: (world.height - size.height / zoom) / 2, zoom };
+  return { x: 0, y: (height - size.height / zoom) / 2, zoom };
 }

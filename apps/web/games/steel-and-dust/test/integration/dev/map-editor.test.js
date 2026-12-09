@@ -201,8 +201,8 @@ describe("Steel & Dust's map editor", () => {
   it("shows where heroes died in the game's test plays, and clears them", () => {
     mount();
 
-    testPlayPorts(window.localStorage).markDeath({ mission: 0, x: 640, y: 190 });
-    testPlayPorts(window.localStorage).markDeath({ mission: 3, x: 900, y: 190 });
+    testPlayPorts(window.localStorage).markDeath({ map: 0, x: 640, y: 190 });
+    testPlayPorts(window.localStorage).markDeath({ map: 3, x: 900, y: 190 });
     pageEvents.dispatchEvent(new Event('storage'));
     key({ key: 'h' });
 

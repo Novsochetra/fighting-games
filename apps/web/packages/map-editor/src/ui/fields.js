@@ -1,5 +1,6 @@
 import { removePath, setItemField, setItemProp } from '../edit/map-edits.js';
 import { commit, mapOf } from '../edit/editor-state.js';
+import { hasDepth } from '../draw/depth-strip.js';
 import { button, element } from './dom.js';
 
 function input(document, field, value, onChange) {
@@ -40,13 +41,33 @@ function labelled(document, label, control) {
 }
 
 const SPOT_FIELD = { key: 'x', label: 'x', type: 'number', own: true };
+const Y_FIELD = { key: 'y', label: 'y', type: 'number', own: true };
 const WIDTH_FIELD = { key: 'width', label: 'Width', type: 'number', own: true };
 const NOTE_FIELD = { key: 'note', label: 'Note', type: 'text', own: true };
 
+function depthFields(kit, { ref, item }) {
+  if (!hasDepth(kit, item) || kit.layers[ref.layer]?.type !== 'objects') {
+    return [];
+  }
+
+  const options = Array.from({ length: kit.depth.lanes }, (_, lane) => String(lane));
+
+  return [
+    { key: 'depth', label: 'Depth lane', type: 'select', options, fromText: Number, own: true },
+  ];
+}
+
 function itemFields(document, { store, kit, ref, item }) {
   const kind = kit.kinds?.[item.kind] ?? {};
+  const placed = 'y' in item ? [SPOT_FIELD, Y_FIELD] : [SPOT_FIELD];
   const sized = 'width' in item ? [WIDTH_FIELD] : [];
-  const fields = [SPOT_FIELD, ...sized, ...(kind.fields ?? []), NOTE_FIELD];
+  const fields = [
+    ...placed,
+    ...sized,
+    ...depthFields(kit, { ref, item }),
+    ...(kind.fields ?? []),
+    NOTE_FIELD,
+  ];
   const change = (field) => (value) =>
     store.update((state) => {
       const edit = field.own ? setItemField : setItemProp;

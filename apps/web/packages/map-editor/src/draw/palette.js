@@ -10,14 +10,19 @@ const NAMES = [
   'selected',
   'frame',
   'heat',
+  'edge',
   'text',
   'font',
 ];
 
-export function readPalette(element, getStyle) {
-  const style = getStyle(element);
+const read = (style, name) => style.getPropertyValue(`--map-${name}`).trim();
 
-  return Object.fromEntries(
-    NAMES.map((name) => [name, style.getPropertyValue(`--map-${name}`).trim()]),
-  );
+export function readPalette(element, getStyle, kit) {
+  const style = getStyle(element);
+  const colors = Object.values(kit.tiles ?? {}).map((tile) => tile.color);
+
+  return {
+    ...Object.fromEntries(NAMES.map((name) => [name, read(style, name)])),
+    tiles: Object.fromEntries(colors.map((color) => [color, read(style, `tile-${color}`)])),
+  };
 }

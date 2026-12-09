@@ -1,0 +1,17 @@
+:root {
+  --color-ink: #101418;
+  --color-panel: #1b2229;
+  --color-line: #33404c;
+  --color-text: #e8eef2;
+  --color-muted: #8fa1b0;
+  --color-sky: #7ec8e3;
+  --color-grass: #7bc95f;
+  --color-stone: #a9aeb8;
+  --color-edge: #f1e7d6;
+  --color-coin: #f5c542;
+  --color-red: #e0533d;
+  --color-pick: #ffffff;
+  --font-ui: system-ui, sans-serif;
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.875rem;
+}

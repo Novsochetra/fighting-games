@@ -78,7 +78,7 @@ function drawer(window, parts, { store, kit, size }) {
       queued = false;
 
       const state = store.get();
-      const palette = readPalette(parts.canvas, (node) => window.getComputedStyle(node));
+      const palette = readPalette(parts.canvas, (node) => window.getComputedStyle(node), kit);
       const frameX = state.frame ? state.frameX : null;
       drawMap(context2d, {
         map: mapOf(state),

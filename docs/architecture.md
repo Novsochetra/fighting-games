@@ -332,13 +332,17 @@ the file it is saved to, and the game's kit, which adds to what `mapProblems` re
   or `lines`, each with an optional `toText` and `fromText`), a `create()` for a new one and, for a
   region, a `label(item, index)`,
 - `playAddress({ file, index }, x)`: the game's page playing that map from x,
-- `mapId({ file, index })`: the id the game gives that map in its test plays' marks (else the file).
+- `mapId({ file, index })`: the id the game gives that map in its test plays' marks (else the file),
+- for a tiles layer, `tiles`: each painted id's `name` and `color` (the page sets
+  `--map-tile-<color>`),
+- for a 2.5D map, `depth`: its `lanes`, and the `kinds` that stand in them (else every object).
 
 Every edit makes a new map (`edit/`), so undo and redo step along a history of maps and a drag is
 recorded once, when it is let go. The map is drawn on a canvas (`draw/`) in the colours the page
 sets (`--map-backdrop`, `--map-ground`, `--map-selected`…, from the game's own tokens): regions
 with a band along their top, which is what picks one, ground paths with their points, which drag,
-double-click on a path to add one, and objects by their boxes. The pointer pans the open map, the
+double-click on a path to add one, and objects by their boxes (one with a `y` of its own drags both
+ways, one without slides along the ground). The pointer pans the open map, the
 wheel scrolls it and zooms with Ctrl or Cmd, and F shows the player's screen as a frame that follows
 it. The side panel adds the kit's kinds and a ground path, stamps prefabs (a pick saved by name,
 kept in the browser for that kit) and edits the pick's fields, and lists the map's problems. Ctrl+S
@@ -347,18 +351,39 @@ map over the game's own file of that name, through `mapSource` and Prettier, aft
 and the editor tells the game's tab on the `arcade-map-editor` channel. P opens the game at the
 middle of the view, or the frame, in a tab of its own.
 
+A kit with a tiles layer gets Tiles in the side panel: its tiles and Erase (id 0), painted with
+Brush (a stroke), Box (from the press to the pointer) or Fill (every cell joined to the one pressed
+that holds its tile), each recorded once. Each cell is drawn in its tile's colour with an edge
+(`--map-edge`) on every side that meets another tile or open sky, as `edgeMask`
+(`packages/map/src/tile-grid.js`) finds them, the same edges the game draws its pieces by, so one
+painted id becomes ground with grass on top and rims at its ends. A kit with `depth` gets a strip
+under the map, its lanes seen from above (lane 0, the back, at the top): each object that stands in
+one is a mark there that drags along it and to another lane, and its panel has a Depth lane field.
+
 H shows the heat map: where heroes died in test plays of the open map, a soft dot each, so the spots
 where they pile up show red (`--map-heat`). A test play marks each death in the browser's own
 storage (`addMark`, `packages/map/src/play-marks.js`, under `map-marks.<kit>`, the newest 4000
 kept), never on a server, so only plays on this computer count; the editor reads them again when
 another tab writes them, and Clear deaths forgets the open map's.
 
-Steel & Dust's game page reads `?map-start=<mission>:<x>` (`src/boot/map-start.js`): it plays that
+A game opened from the editor reads `?map-start=<map>:<x>` and loads again where its hero stands
+whenever the editor saves one of its maps (`installPlayStart`, `packages/map-editor/src/play-start.js`),
+and marks a test play's deaths through `testPlayPorts(storage, game)`.
+
+Steel & Dust's game page (`src/boot/map-start.js`, a map being a mission's number) plays that
 road from x (`startAt`, `src/sim/stage/start-at.js`, which passes the zones before it and keeps
 nothing of the test in the player's saved run, records or boards, nor sends it online, but marks
-each death for the heat map), and loads the page again where the hero stands each time
-the editor saves one of its maps. Its kit is in `dev/map-editor/src/` (`map-kit.js`, `map-kinds.js`
+each death for the heat map). Its kit is in `dev/map-editor/src/` (`map-kit.js`, `map-kinds.js`
 and `map-rules.js`, its rules past the format), with its maps listed in `maps.js`.
+
+**Map Sandbox** (`games/map-sandbox/`, `"listed": false`) is a small tile platformer kept to try the
+editor's tiles and lanes on, not a game for players: its meadow (`src/data/maps/01-meadow.js`) is a
+`ground` layer of grass and stone tiles and `props` of coins (each with its own `y`), one flag and
+bushes and trees in three depth lanes, drawn behind the hero at the back and before it at the front,
+each drifting at its own pace. The hero runs (arrows or A and D) and jumps (Space, Up or W) on any
+painted tile, picks up the coins and stops at the flag; a fall out of the map's bottom starts it
+again and is a death for the heat map. R starts again. Its editor is
+http://localhost:8765/games/map-sandbox/dev/map-editor/.
 
 ## One app
 

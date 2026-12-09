@@ -1,0 +1,16 @@
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  display: grid;
+  place-items: center;
+  background: var(--color-ink);
+}
+
+#view {
+  width: min(100vw, calc(100vh * 320 / 192));
+  image-rendering: pixelated;
+}

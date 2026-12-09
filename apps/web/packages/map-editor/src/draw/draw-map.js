@@ -1,6 +1,8 @@
 import { drawGround, drawObjects, drawRegions } from './draw-layers.js';
 import { regionBox } from './boxes.js';
+import { drawDepth } from './depth-strip.js';
 import { drawMarks } from './draw-marks.js';
+import { drawTiles } from './draw-tiles.js';
 
 const BAND_PX = 16;
 const LABEL_PX = 11;
@@ -53,9 +55,11 @@ export function drawMap(
   const scene = { map, kit, selection, palette, unit, span, band: bandHeight(view), frameX };
   drawGrid(context, scene);
   drawRegions(context, scene);
+  drawTiles(context, scene);
   drawGround(context, scene);
   drawObjects(context, scene);
   drawMarks(context, { marks, palette });
+  drawDepth(context, scene);
   drawLabels(context, scene);
   if (frameX !== null) {
     drawFrame(context, scene);

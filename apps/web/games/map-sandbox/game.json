@@ -1,0 +1,12 @@
+{
+  "id": "map-sandbox",
+  "title": "Map Sandbox",
+  "listed": false,
+  "tagline": "A test bed for the map editor",
+  "description": "A small platformer for trying the shared map editor's tiles and depth lanes: run and jump along a painted meadow, pick up coins and reach the flag. Not a game for players.",
+  "genre": "Test bed",
+  "players": "1 player",
+  "year": 2026,
+  "controls": ["Keyboard"],
+  "cover": "assets/icons/icon-512.png"
+}
