@@ -6,6 +6,7 @@ import { LIVE_CHANNEL } from './live.js';
 import { element, replaceContent } from './ui/dom.js';
 import { createActions } from './ui/editor-actions.js';
 import { renderFields } from './ui/fields.js';
+import { shownMarks } from './ui/marks.js';
 import { renderPalette } from './ui/palette.js';
 import { installPointer } from './ui/pointer.js';
 import { renderProblems } from './ui/problems.js';
@@ -13,7 +14,18 @@ import { createStore } from './ui/store.js';
 import { renderToolbar } from './ui/toolbar.js';
 
 // what the panels show: the view and the frame move with the pointer, which redraws only the map
-const PANEL_KEYS = ['history', 'selection', 'tool', 'status', 'current', 'grid', 'frame', 'saved'];
+const PANEL_KEYS = [
+  'history',
+  'selection',
+  'tool',
+  'status',
+  'current',
+  'grid',
+  'frame',
+  'saved',
+  'marks',
+  'heat',
+];
 
 function layout(document, root) {
   const parts = {
@@ -32,7 +44,7 @@ function layout(document, root) {
 
 function renderPanels(document, parts, context) {
   const { store, kit, actions, storage } = context;
-  replaceContent(parts.toolbar, renderToolbar(document, { store, actions }));
+  replaceContent(parts.toolbar, renderToolbar(document, { store, kit, actions }));
 
   const map = mapOf(store.get());
   replaceContent(
@@ -75,6 +87,7 @@ function drawer(window, parts, { store, kit, size }) {
         selection: state.selection,
         palette,
         frameX,
+        marks: shownMarks(state, kit),
         size,
       });
     });
@@ -89,7 +102,8 @@ export function mountEditor(root, { window, kit, game, maps, storage }) {
   const store = createStore(createEditorState({ maps, view: fitView(kit, size) }));
 
   const channel = window.BroadcastChannel ? new window.BroadcastChannel(LIVE_CHANNEL) : null;
-  const actions = createActions({ window, store, kit, game, channel });
+  const actions = createActions({ window, store, kit, game, channel, storage });
+  actions.loadMarks();
 
   const context = { store, kit, actions, storage, size };
   const draw = drawer(window, parts, context);

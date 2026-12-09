@@ -23,6 +23,7 @@ function changeFor(event, actions) {
     escape: (state) => ({ ...state, tool: null, selection: [] }),
     f: !command && ((state) => ({ ...state, frame: !state.frame })),
     p: !command && { run: actions.play },
+    h: !command && ((state) => ({ ...state, heat: !state.heat })),
   };
 
   return shortcuts[key] || null;

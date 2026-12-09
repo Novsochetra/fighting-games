@@ -7,6 +7,8 @@ import { createScenarioGame } from '../../support/game-driver.js';
 import { tick } from '../../../src/sim/tick.js';
 import { saveCheckpoint, saveFall } from '../../../src/sim/stage/checkpoint.js';
 import { enterNextMission } from '../../../src/sim/stage/flow.js';
+import { testPlayPorts } from '../../../src/boot/map-start.js';
+import { readMarks } from '../../../../../packages/map/src/play-marks.js';
 import { endRun } from '../../../src/sim/stage/run-end.js';
 
 describe('playing a road from a spot, as the map editor asks', () => {
@@ -60,5 +62,23 @@ describe('playing a road from a spot, as the map editor asks', () => {
     for (const name of kept) {
       expect(ports[name], name).not.toHaveBeenCalled();
     }
+  });
+
+  it('marks where a hero dies in a test play, for the map editor', () => {
+    const values = new Map();
+    const storage = {
+      getItem: (key) => values.get(key) ?? null,
+      setItem: (key, value) => values.set(key, value),
+    };
+    const game = createScenarioGame('moss');
+    startAt(game, { mission: 2, x: 700 }, testPlayPorts(storage));
+
+    Object.assign(game.player, { hp: 0, state: 'ko', airborne: false, stateTime: 81 });
+    tick(game);
+
+    expect(game.mode).toBe('over');
+    expect(readMarks(storage, 'steel-and-dust')).toEqual([
+      { map: 2, kind: 'death', x: 700, y: Math.round(game.player.y) },
+    ]);
   });
 });

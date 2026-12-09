@@ -48,6 +48,8 @@ function updateGetup(_game, fighter) {
 
 // a run for two has no menu for a fall: the other player fights on meanwhile
 function heroLostTheFall(game, hero) {
+  game.io.markDeath({ mission: game.missionIndex, x: Math.round(hero.x), y: Math.round(hero.y) });
+
   if (game.partner) {
     heroFell(game, hero);
     return;

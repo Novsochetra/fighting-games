@@ -1,4 +1,5 @@
 import { LIVE_CHANNEL, onMapSaved } from '../../../../packages/map-editor/src/live.js';
+import { addMark } from '../../../../packages/map/src/play-marks.js';
 
 const START_PARAM = 'map-start';
 
@@ -30,3 +31,9 @@ export function installMapStart(window, game) {
 
   return start;
 }
+
+// where heroes die in a test play, for the map editor's heat map of each road
+export const testPlayPorts = (storage) => ({
+  markDeath: ({ mission, x, y }) =>
+    addMark(storage, 'steel-and-dust', { map: mission, kind: 'death', x, y }),
+});

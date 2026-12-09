@@ -16,13 +16,14 @@ const keepNothing = () => {};
 
 // a road played from the map editor is a test, not a run: it keeps nothing in the player's saved
 // run, records or local board, sends nothing to the online board, and passes the zones before it
-export function startAt(game, { mission, x }) {
+export function startAt(game, { mission, x }, testPorts = {}) {
   game.io = {
     ...game.io,
     saveRun: keepNothing,
     saveRecords: keepNothing,
     saveLeaderboard: keepNothing,
     runStarted: keepNothing,
+    ...testPorts,
   };
 
   selectMission(game, mission);

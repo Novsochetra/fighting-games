@@ -1,5 +1,6 @@
 import { isDirty, openMap, redone, undone } from '../edit/editor-state.js';
 import { button, element } from './dom.js';
+import { markButtons } from './marks.js';
 
 const GRIDS = [1, 4, 8, 16, 32];
 
@@ -35,7 +36,7 @@ function gridPicker(document, store) {
   return select;
 }
 
-export function renderToolbar(document, { store, actions }) {
+export function renderToolbar(document, { store, kit, actions }) {
   const state = store.get();
   const frame = button(document, 'Screen frame (F)', () =>
     store.update((now) => ({ ...now, frame: !now.frame })),
@@ -48,6 +49,7 @@ export function renderToolbar(document, { store, actions }) {
     button(document, 'Redo', () => store.update(redone)),
     gridPicker(document, store),
     frame,
+    ...markButtons(document, { store, kit, actions }),
     button(document, 'Play from here (P)', actions.play),
     button(document, isDirty(state) ? 'Save •' : 'Save', actions.save),
     element(document, 'output', { text: state.status }),

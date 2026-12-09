@@ -11,6 +11,7 @@ const SILENT_IO = {
   saveRun() {},
   saveLeaderboard() {},
   runStarted() {},
+  markDeath() {},
   setMuted() {},
   now: () => 0,
 };

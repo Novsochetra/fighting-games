@@ -9,6 +9,7 @@ const NAMES = [
   'object',
   'selected',
   'frame',
+  'heat',
   'text',
   'font',
 ];

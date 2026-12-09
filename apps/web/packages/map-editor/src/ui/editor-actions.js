@@ -1,5 +1,6 @@
 import { announceSaved, saveMap } from '../save-map.js';
 import { mapOf, markSaved } from '../edit/editor-state.js';
+import { createMarkActions } from './marks.js';
 
 const PLAY_WINDOW = 'map-editor-play';
 
@@ -9,7 +10,7 @@ function playSpot(state, kit) {
   return Math.max(0, Math.round(left + kit.screen.width / 2));
 }
 
-export function createActions({ window, store, kit, game, channel }) {
+export function createActions({ window, store, kit, game, channel, storage }) {
   async function save() {
     const state = store.get();
     const { file } = state.maps[state.current];
@@ -34,5 +35,5 @@ export function createActions({ window, store, kit, game, channel }) {
     window.open(address, PLAY_WINDOW);
   }
 
-  return { save, play };
+  return { save, play, ...createMarkActions({ store, kit, storage }) };
 }

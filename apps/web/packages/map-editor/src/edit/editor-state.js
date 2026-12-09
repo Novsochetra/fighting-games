@@ -10,6 +10,8 @@ export function createEditorState({ maps, view }) {
     tool: null,
     frame: false,
     frameX: 0,
+    marks: [],
+    heat: false,
     grid: 8,
     view,
     status: '',

@@ -4,7 +4,7 @@ import { createSession } from './boot/create-session.js';
 import { findElements } from './boot/dom-elements.js';
 import { createGameView } from './boot/game-view.js';
 import { installInput } from './boot/install-input.js';
-import { installMapStart } from './boot/map-start.js';
+import { installMapStart, testPlayPorts } from './boot/map-start.js';
 import { installUi } from './boot/install-ui.js';
 import { installPadScreen } from './pad/pad-screen.js';
 import { isPadMode, startPadMode } from './pad/pad-mode.js';
@@ -121,7 +121,7 @@ bootLoading.spritesMayStart.then(() => {
   clock = createClock(performance.now());
   bootLoading.appReady();
   if (mapStart) {
-    startAt(game, mapStart);
+    startAt(game, mapStart, testPlayPorts(window.localStorage));
   }
 
   // the supporters the credits name wait until the game is up, so they never hold its loading

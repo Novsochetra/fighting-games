@@ -24,6 +24,7 @@ body {
   --map-object: var(--color-gold);
   --map-selected: var(--color-white);
   --map-frame: var(--color-red);
+  --map-heat: var(--color-danger);
   --map-text: var(--color-sand);
   --map-font: var(--font-display);
 }

@@ -1,5 +1,6 @@
 import { drawGround, drawObjects, drawRegions } from './draw-layers.js';
 import { regionBox } from './boxes.js';
+import { drawMarks } from './draw-marks.js';
 
 const BAND_PX = 16;
 const LABEL_PX = 11;
@@ -36,7 +37,10 @@ function drawFrame(context, { kit, palette, unit, frameX }) {
 
 export const bandHeight = (view) => BAND_PX / view.zoom;
 
-export function drawMap(context, { map, kit, view, selection, palette, frameX = null, size }) {
+export function drawMap(
+  context,
+  { map, kit, view, selection, palette, frameX = null, marks = [], size },
+) {
   const ratio = size.ratio ?? 1;
   const scale = view.zoom * ratio;
   context.setTransform(ratio, 0, 0, ratio, 0, 0);
@@ -51,6 +55,7 @@ export function drawMap(context, { map, kit, view, selection, palette, frameX = 
   drawRegions(context, scene);
   drawGround(context, scene);
   drawObjects(context, scene);
+  drawMarks(context, { marks, palette });
   drawLabels(context, scene);
   if (frameX !== null) {
     drawFrame(context, scene);

@@ -321,7 +321,8 @@ its themes and doors, and platforms and conveyors with all they are built from.
 `packages/map-editor/` edits any game's maps (see Map) on a page in the game's `dev/` folder, as
 Steel & Dust's `dev/map-editor/` (http://localhost:8765/games/steel-and-dust/dev/map-editor/ with
 `npm run dev`). It knows no game: the page mounts it (`mountEditor(root, { window, kit, game, maps,
-storage })`, and `installKeys(window, editor)` for its shortcuts) with the game's maps, each with
+storage })`, with `installKeys(window, editor)` for its shortcuts and `installMarks(window, editor)`
+for the heat map) with the game's maps, each with
 the file it is saved to, and the game's kit, which adds to what `mapProblems` reads:
 
 - `world` (`height`, and `baseline`, the y of the open road, a ground height of 0) and `screen`
@@ -330,7 +331,8 @@ the file it is saved to, and the game's kit, which adds to what `mapProblems` re
   square on the ground), the `fields` its panel shows (`number`, `text`, `select` with `options`,
   or `lines`, each with an optional `toText` and `fromText`), a `create()` for a new one and, for a
   region, a `label(item, index)`,
-- `playAddress({ file, index }, x)`: the game's page playing that map from x.
+- `playAddress({ file, index }, x)`: the game's page playing that map from x,
+- `mapId({ file, index })`: the id the game gives that map in its test plays' marks (else the file).
 
 Every edit makes a new map (`edit/`), so undo and redo step along a history of maps and a drag is
 recorded once, when it is let go. The map is drawn on a canvas (`draw/`) in the colours the page
@@ -345,9 +347,16 @@ map over the game's own file of that name, through `mapSource` and Prettier, aft
 and the editor tells the game's tab on the `arcade-map-editor` channel. P opens the game at the
 middle of the view, or the frame, in a tab of its own.
 
+H shows the heat map: where heroes died in test plays of the open map, a soft dot each, so the spots
+where they pile up show red (`--map-heat`). A test play marks each death in the browser's own
+storage (`addMark`, `packages/map/src/play-marks.js`, under `map-marks.<kit>`, the newest 4000
+kept), never on a server, so only plays on this computer count; the editor reads them again when
+another tab writes them, and Clear deaths forgets the open map's.
+
 Steel & Dust's game page reads `?map-start=<mission>:<x>` (`src/boot/map-start.js`): it plays that
 road from x (`startAt`, `src/sim/stage/start-at.js`, which passes the zones before it and keeps
-nothing of the test in the player's saved run, records or boards, nor sends it online), and loads the page again where the hero stands each time
+nothing of the test in the player's saved run, records or boards, nor sends it online, but marks
+each death for the heat map), and loads the page again where the hero stands each time
 the editor saves one of its maps. Its kit is in `dev/map-editor/src/` (`map-kit.js`, `map-kinds.js`
 and `map-rules.js`, its rules past the format), with its maps listed in `maps.js`.
 

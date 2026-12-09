@@ -1,9 +1,11 @@
 // @vitest-environment happy-dom
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { installKeys } from '../../../../../packages/map-editor/src/ui/keys.js';
+import { installMarks } from '../../../../../packages/map-editor/src/ui/marks.js';
 import { mountEditor } from '../../../../../packages/map-editor/src/mount-editor.js';
 import { MAP_KIT } from '../../../dev/map-editor/src/map-kit.js';
 import { MAPS } from '../../../dev/map-editor/src/maps.js';
+import { testPlayPorts } from '../../../src/boot/map-start.js';
 
 // happy-dom draws nothing and lays nothing out: the canvas is 1200x600 and records what is drawn
 const CANVAS = { left: 0, top: 0, width: 1200, height: 600, right: 1200, bottom: 600 };
@@ -28,6 +30,7 @@ let root;
 let drawn;
 let opened;
 let keys;
+let pageEvents;
 
 function mount() {
   const editor = mountEditor(root, {
@@ -38,6 +41,7 @@ function mount() {
     storage: window.localStorage,
   });
   installKeys(keys, editor);
+  installMarks(pageEvents, editor);
 
   return editor;
 }
@@ -56,6 +60,8 @@ beforeEach(() => {
   vi.stubGlobal('requestAnimationFrame', (callback) => callback());
   vi.stubGlobal('open', opened);
   keys = new EventTarget();
+  pageEvents = new EventTarget();
+  window.localStorage.clear();
   root = document.createElement('div');
   document.body.append(root);
 });
@@ -190,5 +196,24 @@ describe("Steel & Dust's map editor", () => {
     const [added, stamped] = layerOf(store, 'ground').paths.slice(paths);
     expect(stamped.points.length).toBe(added.points.length);
     expect(stamped.points[0]).toBeGreaterThan(added.points[0]);
+  });
+
+  it("shows where heroes died in the game's test plays, and clears them", () => {
+    mount();
+
+    testPlayPorts(window.localStorage).markDeath({ mission: 0, x: 640, y: 190 });
+    testPlayPorts(window.localStorage).markDeath({ mission: 3, x: 900, y: 190 });
+    pageEvents.dispatchEvent(new Event('storage'));
+    key({ key: 'h' });
+
+    const buttonNamed = (text) =>
+      [...root.querySelectorAll('button')].find((node) => node.textContent === text);
+    expect(buttonNamed('Deaths 1 (H)').classList.contains('is-picked')).toBe(true);
+    expect(drawn.calls).toContainEqual(['arc', 640, 190, 14, 0, Math.PI * 2]);
+
+    buttonNamed('Clear deaths').click();
+
+    expect(buttonNamed('Deaths 0 (H)')).toBeDefined();
+    expect(buttonNamed('Clear deaths')).toBeUndefined();
   });
 });
