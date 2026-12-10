@@ -28,12 +28,24 @@ function drawPath(context, { pairs, baseline, palette }) {
   context.fill();
 }
 
-export function drawGround(context, { map, kit, selection, palette, unit }) {
+function drawPathLine(context, { pairs, baseline, palette, unit }) {
+  context.beginPath();
+  pairs.forEach(([x, height]) => context.lineTo(x, baseline - height));
+  context.lineWidth = 1.5 * unit;
+  context.strokeStyle = palette.point;
+  context.stroke();
+}
+
+export function drawGround(context, { map, kit, selection, palette, unit, art }) {
   const baseline = kit.world.baseline;
   for (const layer of map.layers.filter((found) => found.type === 'ground')) {
     layer.paths.forEach((path, index) => {
       const pairs = pairsOf(path.points);
-      drawPath(context, { pairs, baseline, palette });
+      if (art) {
+        drawPathLine(context, { pairs, baseline, palette, unit });
+      } else {
+        drawPath(context, { pairs, baseline, palette });
+      }
 
       const picked = selection.some((ref) => ref.layer === layer.id && ref.path === index);
       const size = 4 * unit;
@@ -45,11 +57,11 @@ export function drawGround(context, { map, kit, selection, palette, unit }) {
   }
 }
 
-export function drawObjects(context, { map, kit, selection, palette, unit }) {
+export function drawObjects(context, { map, kit, selection, palette, unit, art }) {
   for (const layer of map.layers.filter((found) => found.type === 'objects')) {
     layer.items.forEach((item, index) => {
       const box = itemBox(map, kit, item);
-      context.globalAlpha = 0.5;
+      context.globalAlpha = art ? 0.12 : 0.5;
       context.fillStyle = palette.object;
       context.fillRect(box.x, box.y, box.width, box.height);
 

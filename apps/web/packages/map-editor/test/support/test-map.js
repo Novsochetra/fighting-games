@@ -12,6 +12,7 @@ export const KIT = {
     rock: { layer: 'props' },
     deck: {
       layer: 'props',
+      lift: 'rise',
       box: (item, floorAt) => ({ x: item.x, y: floorAt(item.x) - 20, width: 40, height: 4 }),
       create: () => ({ props: { rise: 20 } }),
     },

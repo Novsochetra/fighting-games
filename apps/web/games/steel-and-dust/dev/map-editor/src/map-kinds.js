@@ -37,6 +37,7 @@ const roadProps = Object.fromEntries(
 const platform = {
   name: 'Platform',
   layer: 'props',
+  lift: 'rise',
 
   box: (item, floorAt) => ({
     x: item.x,

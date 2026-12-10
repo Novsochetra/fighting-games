@@ -39,10 +39,14 @@ function drawFrame(context, { kit, palette, unit, frameX }) {
 
 export const bandHeight = (view) => BAND_PX / view.zoom;
 
-export function drawMap(
-  context,
-  { map, kit, view, selection, palette, frameX = null, marks = [], size },
-) {
+// the kit's art may leave its own transform, alpha or smoothing set, which the boxes must not take on
+function drawArt(context, { map, kit, index, span }) {
+  context.save();
+  kit.art.draw(context, { map, index, span });
+  context.restore();
+}
+
+export function drawMap(context, { map, kit, view, palette, size, ...shown }) {
   const ratio = size.ratio ?? 1;
   const scale = view.zoom * ratio;
   context.setTransform(ratio, 0, 0, ratio, 0, 0);
@@ -50,9 +54,16 @@ export function drawMap(
   context.fillRect(0, 0, size.width, size.height);
   context.setTransform(scale, 0, 0, scale, -view.x * scale, -view.y * scale);
 
+  const { selection, frameX = null, marks = [], index = 0 } = shown;
   const unit = 1 / view.zoom;
   const span = { left: view.x, right: view.x + size.width * unit };
-  const scene = { map, kit, selection, palette, unit, span, band: bandHeight(view), frameX };
+  const art = Boolean(kit.art && shown.art);
+  const scene = { map, kit, selection, palette, unit, span, band: bandHeight(view), frameX, art };
+
+  if (art) {
+    drawArt(context, { map, kit, index, span });
+  }
+
   drawGrid(context, scene);
   drawRegions(context, scene);
   drawTiles(context, scene);

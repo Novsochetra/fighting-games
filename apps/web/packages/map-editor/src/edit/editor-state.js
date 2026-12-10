@@ -9,6 +9,7 @@ export function createEditorState({ maps, view }) {
     selection: [],
     tool: null,
     frame: false,
+    art: true,
     frameX: 0,
     marks: [],
     heat: false,
