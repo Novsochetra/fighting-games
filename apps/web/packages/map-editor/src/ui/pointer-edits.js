@@ -1,5 +1,5 @@
 import { stampPrefab } from '../edit/prefabs.js';
-import { addItem, moveItems, movePoint, setItemField } from '../edit/map-edits.js';
+import { addItem, moveItems, movePoint, setItemField, setItemProp } from '../edit/map-edits.js';
 import { snap } from '../edit/snap.js';
 import { commit, mapOf, preview } from '../edit/editor-state.js';
 import { dragTiles, pressTiles } from '../edit/tile-tools.js';
@@ -60,14 +60,27 @@ export function pressOn(state, { hit, spot, kit, adding }) {
   return { state: adding ? state : { ...state, selection: [] }, drag: { type: 'pan' } };
 }
 
+const itemIn = (map, ref) => map.layers.find((layer) => layer.id === ref.layer)?.items?.[ref.index];
+
 function inLane(map, { refs, kit, lane }) {
-  const itemOf = (ref) => map.layers.find((layer) => layer.id === ref.layer)?.items?.[ref.index];
+  const itemOf = (ref) => itemIn(map, ref);
   const objects = refs.filter((ref) => itemOf(ref) && hasDepth(kit, itemOf(ref)));
 
   return objects.reduce(
     (moved, ref) => setItemField(moved, ref, { key: 'depth', value: lane }),
     map,
   );
+}
+
+function lifted(map, { refs, kit, dy }) {
+  return refs.reduce((moved, ref) => {
+    const item = itemIn(moved, ref);
+    const key = item && kit.kinds[item.kind]?.lift;
+
+    return key
+      ? setItemProp(moved, ref, { key, value: Math.max(0, (item.props?.[key] ?? 0) - dy) })
+      : moved;
+  }, map);
 }
 
 function dragged(state, drag, spot, kit) {
@@ -79,7 +92,10 @@ function dragged(state, drag, spot, kit) {
 
   const dx = snap(spot[0] - drag.start[0], state.grid);
   if (drag.type !== 'depth') {
-    return moveItems(drag.from, state.selection, [dx, snap(spot[1] - drag.start[1], state.grid)]);
+    const dy = snap(spot[1] - drag.start[1], state.grid);
+    const moved = moveItems(drag.from, state.selection, [dx, dy]);
+
+    return lifted(moved, { refs: state.selection, kit, dy });
   }
 
   const moved = moveItems(drag.from, state.selection, [dx, 0]);

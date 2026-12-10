@@ -329,20 +329,27 @@ the file it is saved to, and the game's kit, which adds to what `mapProblems` re
   (the player's view, for the screen frame),
 - `kinds`: for each kind its `layer`, `name`, a `box(item, floorAt)` in world px (else a 16px
   square on the ground), the `fields` its panel shows (`number`, `text`, `select` with `options`,
-  or `lines`, each with an optional `toText` and `fromText`), a `create()` for a new one and, for a
-  region, a `label(item, index)`,
+  or `lines`, each with an optional `toText` and `fromText`), a `create()` for a new one, for a
+  region, a `label(item, index)`, and, for an object that stands at a height of its own over the
+  ground, `lift`: the prop a drag up or down sets (a platform's `rise`, never under 0),
 - `playAddress({ file, index }, x)`: the game's page playing that map from x,
 - `mapId({ file, index })`: the id the game gives that map in its test plays' marks (else the file),
 - for a tiles layer, `tiles`: each painted id's `name` and `color` (the page sets
   `--map-tile-<color>`),
-- for a 2.5D map, `depth`: its `lanes`, and the `kinds` that stand in them (else every object).
+- for a 2.5D map, `depth`: its `lanes`, and the `kinds` that stand in them (else every object),
+- `art`, which the page adds: `draw(context, { map, index, span })` paints the game's own scenery
+  for the world span in view under the map, and `watch(redraw)` is told when more of it loads. A
+  kit with art gets Art (A) to turn it off; over it, objects are faint and ground paths lines.
+  Steel & Dust's (`dev/map-editor/src/art/`) lays the map out as the game does and draws each
+  screen of the road with the game's scene drawers, without the fight, its painted layers pinned to
+  the road so the screens join.
 
 Every edit makes a new map (`edit/`), so undo and redo step along a history of maps and a drag is
 recorded once, when it is let go. The map is drawn on a canvas (`draw/`) in the colours the page
 sets (`--map-backdrop`, `--map-ground`, `--map-selected`…, from the game's own tokens): regions
 with a band along their top, which is what picks one, ground paths with their points, which drag,
 double-click on a path to add one, and objects by their boxes (one with a `y` of its own drags both
-ways, one without slides along the ground). The pointer pans the open map, the
+ways, one with a `lift` slides along the ground and up and down by it, any other only slides). The pointer pans the open map, the
 wheel scrolls it and zooms with Ctrl or Cmd, and F shows the player's screen as a frame that follows
 it. The side panel adds the kit's kinds and a ground path, stamps prefabs (a pick saved by name,
 kept in the browser for that kit) and edits the pick's fields, and lists the map's problems. Ctrl+S

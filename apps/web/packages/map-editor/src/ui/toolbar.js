@@ -36,12 +36,17 @@ function gridPicker(document, store) {
   return select;
 }
 
+function toggle(document, store, { label, key }) {
+  const node = button(document, label, () => store.update((now) => ({ ...now, [key]: !now[key] })));
+  node.classList.toggle('is-picked', Boolean(store.get()[key]));
+
+  return node;
+}
+
 export function renderToolbar(document, { store, kit, actions }) {
   const state = store.get();
-  const frame = button(document, 'Screen frame (F)', () =>
-    store.update((now) => ({ ...now, frame: !now.frame })),
-  );
-  frame.classList.toggle('is-picked', state.frame);
+  const frame = toggle(document, store, { label: 'Screen frame (F)', key: 'frame' });
+  const art = kit.art ? [toggle(document, store, { label: 'Art (A)', key: 'art' })] : [];
 
   return element(document, 'div', { className: 'map-toolbar' }, [
     mapPicker(document, store),
@@ -49,6 +54,7 @@ export function renderToolbar(document, { store, kit, actions }) {
     button(document, 'Redo', () => store.update(redone)),
     gridPicker(document, store),
     frame,
+    ...art,
     ...markButtons(document, { store, kit, actions }),
     button(document, 'Play from here (P)', actions.play),
     button(document, isDirty(state) ? 'Save •' : 'Save', actions.save),

@@ -11,19 +11,22 @@ function removePicked(state) {
 
 const isTyping = (target) => ['INPUT', 'TEXTAREA', 'SELECT'].includes(target?.tagName);
 
+const flip = (name) => (state) => ({ ...state, [name]: !state[name] });
+
+const TOGGLES = { f: flip('frame'), h: flip('heat'), a: flip('art') };
+
 function changeFor(event, actions) {
   const command = event.ctrlKey || event.metaKey;
   const key = event.key.toLowerCase();
   const shortcuts = {
+    ...(!command && TOGGLES),
     z: command && (event.shiftKey ? redone : undone),
     y: command && redone,
     s: command && { run: actions.save },
     delete: removePicked,
     backspace: removePicked,
     escape: (state) => ({ ...state, tool: null, selection: [] }),
-    f: !command && ((state) => ({ ...state, frame: !state.frame })),
     p: !command && { run: actions.play },
-    h: !command && ((state) => ({ ...state, heat: !state.heat })),
   };
 
   return shortcuts[key] || null;

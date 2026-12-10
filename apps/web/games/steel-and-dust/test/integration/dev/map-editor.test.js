@@ -32,10 +32,10 @@ let opened;
 let keys;
 let pageEvents;
 
-function mount() {
+function mount(kit = MAP_KIT) {
   const editor = mountEditor(root, {
     window,
-    kit: MAP_KIT,
+    kit,
     game: 'steel-and-dust',
     maps: MAPS,
     storage: window.localStorage,
@@ -96,6 +96,32 @@ describe("Steel & Dust's map editor", () => {
     expect(
       [...root.querySelectorAll('.map-palette button')].map((node) => node.textContent),
     ).toContain('Platform');
+  });
+
+  it("draws the game's art under the map, and turns it off and on with A", () => {
+    const art = { draw: vi.fn(), watch: vi.fn() };
+    const { store } = mount({ ...MAP_KIT, art });
+    const artButton = () =>
+      [...root.querySelectorAll('.map-toolbar button')].find(
+        (node) => node.textContent === 'Art (A)',
+      );
+
+    expect(art.watch).toHaveBeenCalledOnce();
+    expect(art.draw.mock.calls[0][1]).toMatchObject({ map: MAPS[0].map, index: 0 });
+    expect(artButton().classList.contains('is-picked')).toBe(true);
+
+    art.draw.mockClear();
+    key({ key: 'a' });
+
+    expect(store.get().art).toBe(false);
+    expect(artButton().classList.contains('is-picked')).toBe(false);
+    expect(art.draw).not.toHaveBeenCalled();
+  });
+
+  it('shows no art button for a kit with no art', () => {
+    mount();
+
+    expect(root.querySelector('.map-toolbar').textContent).not.toContain('Art (A)');
   });
 
   it('places a platform from the palette, shows its fields, and undoes it', () => {

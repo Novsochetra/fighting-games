@@ -22,6 +22,23 @@ describe('pressing and dragging on the map', () => {
     expect(done.history.past).toHaveLength(1);
   });
 
+  it('lifts a deck by its rise as it is dragged up, never under the ground', () => {
+    const hit = { type: 'item', layer: 'props', index: 1 };
+    const { state, drag } = pressOn(fresh(), { hit, spot: [410, 160], kit: KIT });
+    const deckAt = (spot) => mapOf(dragTo(state, { drag, spot, kit: KIT })).layers[2].items[1];
+
+    expect(deckAt([418, 136])).toEqual({ kind: 'deck', x: 408, props: { rise: 24 } });
+    expect(deckAt([410, 200]).props.rise).toBe(0);
+  });
+
+  it('slides a kind with no lift along the ground alone', () => {
+    const hit = { type: 'item', layer: 'props', index: 0 };
+    const { state, drag } = pressOn(fresh(), { hit, spot: [50, 170], kit: KIT });
+    const rock = mapOf(dragTo(state, { drag, spot: [50, 120], kit: KIT })).layers[2].items[0];
+
+    expect(rock).toEqual({ kind: 'rock', x: 50 });
+  });
+
   it('adds to the pick with shift, and clears it on open ground', () => {
     const first = pressOn(fresh(), {
       hit: { type: 'item', layer: 'props', index: 0 },

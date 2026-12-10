@@ -22,6 +22,7 @@ const PANEL_KEYS = [
   'current',
   'grid',
   'frame',
+  'art',
   'saved',
   'marks',
   'heat',
@@ -87,6 +88,8 @@ function drawer(window, parts, { store, kit, size }) {
         selection: state.selection,
         palette,
         frameX,
+        art: state.art,
+        index: state.current,
         marks: shownMarks(state, kit),
         size,
       });
@@ -109,6 +112,7 @@ export function mountEditor(root, { window, kit, game, maps, storage }) {
   const draw = drawer(window, parts, context);
 
   installPointer(parts.canvas, { store, kit });
+  kit.art?.watch(draw);
 
   new window.ResizeObserver(() => {
     Object.assign(size, fitCanvas(window, parts.canvas));
