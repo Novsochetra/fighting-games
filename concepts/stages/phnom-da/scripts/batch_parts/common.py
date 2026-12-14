@@ -127,14 +127,16 @@ ZONES = {
         'extra': f'{RED}, no carving, {GREEN}, ',
         'grid': 'every brick course level and every laterite block the same size on one regular pixel grid',
     },
+    # big laterite blocks come as a grid of loose blocks with no rim, so the block and the frame are
+    # said as one solid mass in one unbroken band
     'summit': {
         'light': L_SUMMIT,
         'pal': PAL_SUMMIT,
         'place': 'the causeway of an ancient Khmer temple platform',
-        'ground': 'laterite masonry',
-        'rim': 'a thick smooth rounded rim of worn grey-buff sandstone kerb with olive moss in its joints',
-        'fill': 'big square dark rust-brown laterite blocks of one size in level courses with tight joints, pitted all over with small worm holes',
-        'one_size': 'the laterite blocks and the kerb stones',
+        'rimmed': 'the sandstone band',
+        'block': 'one single large solid rounded block of laterite masonry, as wide as it is tall, one solid mass and not a grid of separate blocks: round the whole piece one continuous rounded grey-buff sandstone band, the same on all four sides, with a little olive moss along it, its four corners worn round like a worn pebble, and inside the band big square dark rust-brown laterite blocks of one size laid tight in one solid mass in level courses, the joints only thin lines with no gaps, pitted all over with small worm holes, with no big feature in the middle',
+        'frame': 'beside it a square frame of the same masonry, the same size as the block, one solid ring laid tight with joints only thin lines, its wall one third as thick as the frame is wide round a square hole of flat magenta, with the same continuous rounded sandstone band round its outside and round the hole',
+        'one_size': 'the laterite blocks',
         'lip': 'a rounded grey-buff sandstone kerb moulding carved with a plain row of lotus petals, every petal the same size, wet and shining, with a few wet leaves and fallen cream-yellow frangipani flowers on it',
         'extra': f'{RUST}, {LEAF}, {GREEN}, ',
     },

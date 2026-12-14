@@ -1,4 +1,4 @@
-from .common import GREEN, L_BARAY, LATERITE, LEAF, NOS, R16, R21, TS, blocks_job, dress, front, ground, job, layer
+from .common import GREEN, L_BARAY, LATERITE, LEAF, NOS, R16, R21, TS, blocks_job, dress_alone, front, ground, job, layer
 
 BARAY = ('The Dry Baray (4 screens, crossed on the elephant)', [
     job('pk-baray-far', R21, True,
@@ -37,8 +37,8 @@ BARAY = ('The Dry Baray (4 screens, crossed on the elephant)', [
     blocks_job('bed', 'pk-bed', 'the Dry Baray\'s bed, four screens of it under the ride, and its hummocks',
                'a rounded block, a ring, a bar and a small block of pale layered dry mud bordered with curled plates of cracked crust; a strip of cracked mud plates, reed stubs and bleached grass for the bed\'s surface'),
     job('pk-tile-bed-dress', R16, True,
-        dress('bed', 'the cracked bed of a dried-up reservoir',
-              'a clump of dead reeds, three dry lotus seed heads on bent stalks, a curled plate of dry mud standing on edge, a scatter of pale mussel shells, a cracked clay pot half sunk, a bleached branch, a tuft of bleached grass, a dead lotus leaf dried like leather, a round laterite boulder, an old wooden paddle, a low thorn bush, a wooden net float on a frayed cord',
+        dress_alone('bed', 'the bed of a dried-up reservoir',
+              'a clump of dead reeds, three dry lotus seed heads on bent stalks, a curled plate of dry mud standing on edge, a scatter of pale mussel shells, a cracked clay pot, a bleached branch, a tuft of bleached grass, a dead lotus leaf dried like leather, a round laterite boulder, an old wooden paddle, a low thorn bush, a wooden net float on a frayed cord',
               'no bones, no skulls, '),
         'small things set on the bed so no run looks bare (16:9, magenta)', '1.0', '8–24 w each',
         '`key 0.1`, `pieces`',

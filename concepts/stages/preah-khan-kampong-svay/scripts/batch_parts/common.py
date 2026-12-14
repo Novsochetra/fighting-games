@@ -169,6 +169,17 @@ def dress(zone, what, pieces, extra=''):
     )
 
 
+# naming the tiles or the floor the things sit on gets that floor painted under every thing, so this
+# sheet names only the place and its palette, and says at the end that nothing lies under them
+def dress_alone(zone, where, pieces, extra=''):
+    return (
+        f'pixel art sheet of separate small set dressing sprites for {where}, each item drawn alone on flat solid '
+        f'magenta, straight side view, two rows with wide gaps of magenta between the items, each small and whole: '
+        f'{pieces}; in the colours {PALETTE[zone]}, lit by {ZONES[zone]["light"]}, {extra}{GREEN}, {NOS}, each item '
+        f'stands alone on the flat magenta, nothing under it, no floor, no ground, no tiles, no shadow'
+    )
+
+
 def layer(depth, what, light, feet=True):
     foot = ', the feet cut off flat on one line at the bottom' if feet else ''
 

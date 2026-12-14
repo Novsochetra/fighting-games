@@ -1,6 +1,6 @@
 from .common import (
     GREEN, L_COURT, L_GALLERY, L_WALL, LEAF, NOS, R16, R21, SANDSTONE, TS,
-    blocks_job, dress, front, ground, job, layer,
+    blocks_job, dress_alone, front, ground, job, layer,
 )
 
 # the walled court's guardians: the one sacred figure the batch paints, always whole and calm
@@ -47,8 +47,8 @@ GALLERIES = ('The Fallen Galleries and the lily moat (3.5 screens)', [
         'a tall doorway with colonettes and a leaf-scroll lintel, a low doorway under a fallen lintel, a false balustered window, a leaf-scroll pediment; openings keyed out',
         'medium'),
     job('pk-tile-gallery-dress', R16, True,
-        dress('gallery', 'the floor of a ruined Khmer temple gallery',
-              'a drift of sand, a heap of small stone chips, a fallen stone baluster, a dry fig root lying across the floor, a tuft of dry grass, a broken lotus-bud finial, a lintel fragment with a leaf scroll, a small clay oil lamp, a heap of dry leaves, a raider\'s water gourd and wooden bowl, a worm-eaten timber beam end, a cluster of dry ferns in a crack'),
+        dress_alone('gallery', 'a ruined Khmer temple gallery',
+              'a drift of sand, a heap of small stone chips, a fallen stone baluster, a dry fig root, a tuft of dry grass, a broken lotus-bud finial, a lintel fragment with a leaf scroll, a small clay oil lamp, a heap of dry leaves, a raider\'s water gourd and wooden bowl, a worm-eaten timber beam end, a cluster of dry ferns in a crack'),
         'small things set on the galleries\' tiles (16:9, magenta)', '1.0', '8–24 w each',
         '`key 0.1`, `pieces`',
         'twelve small gallery things: sand, chips, a baluster, a fig root, grass, a finial, a lintel fragment, an oil lamp, leaves, a gourd and bowl, a beam end, dry ferns',
@@ -81,11 +81,11 @@ GALLERIES = ('The Fallen Galleries and the lily moat (3.5 screens)', [
 
 COURT = ('The Garuda Court (boss)', [
     job('pk-court-wall', R21, True,
-        f'pixel art side-scrolling game background wall, straight front view, flat with no perspective, the inner wall of the central court of an ancient Khmer temple, running level across the full width from the left edge to the right edge: a tall wall of grey-buff sandstone blocks on a moulded base of rust-red laterite, and standing against it at even gaps five great guardian figures, each {GARUDA}, all five alike, whole, calm and weathered with soft worn edges and pale lichen, between the second and the third figure one empty shallow niche of the same size with only a plain block at its foot, a cornice of plain lotus petals along the top, the top edge of the wall one straight level line with flat magenta above it, wind-blown ochre sand heaped along the foot, {ground('court')}, lit by {L_COURT}, the lowest sixth of the image is a plain pale band of plinth with little detail, serene and dignified, no other figures, no human faces, no damage to the figures, no ropes, no scaffold, no raiders\' things on the wall, {GREEN}, {NOS}',
+        f'pixel art side-scrolling game background wall, straight front view, flat with no perspective, the inner wall of the central court of an ancient Khmer temple, running level across the full width from the left edge to the right edge: a tall wall of grey-buff sandstone blocks on a moulded base of rust-red laterite, with four guardian figures and one empty niche in five even bays, from left to right: a figure, a figure, an empty niche, a figure, a figure; the empty niche in the middle bay is a plain shallow recess in the wall as tall as a figure, with nothing in it but a plain block at its foot; each of the four figures is {GARUDA}, all four alike, whole, calm and weathered with soft worn edges and pale lichen; a cornice of plain lotus petals along the top, the top edge of the wall one straight level line with flat magenta above it, wind-blown ochre sand heaped along the foot, {ground('court')}, lit by {L_COURT}, the lowest sixth of the image is a plain pale band of plinth with little detail, serene and dignified, no other figures, no human faces, no damage to the figures, no ropes, no scaffold, no raiders\' things on the wall, {GREEN}, {NOS}',
         'the Garuda wall: the boss arena\'s back wall, `once`; never hit, never stood on; the empty niche is where Krut stands again at the end (21:9, magenta)', '0.6', '504 × about 130 w, its foot on row 188',
         '`key 0.3214`; the wall\'s top is level so the sky plate and `pk-court-ruin` show over it',
-        'a long sandstone wall with five great carved Garudas holding up its cornice, whole and calm, and one empty niche between the second and the third',
-        'high (the arena\'s whole look; five figures must come alike, whole and dignified)', 'the picture of the boss fight; figures can come uneven, monstrous or broken'),
+        'a long sandstone wall in five bays: two carved Garudas holding up its cornice, an empty niche in the middle, two more Garudas; whole and calm',
+        'high (the arena\'s whole look; four figures must come alike, whole and dignified, round an empty niche)', 'the picture of the boss fight; figures can come uneven, monstrous or broken'),
     job('pk-garuda-figure', R16, True,
         f'pixel art sheet of 2 separate game set piece sprites, straight front view, flat with no perspective, standing apart with a wide gap of flat magenta between them, each a tall panel of an ancient Khmer sandstone wall on a moulded base under a lotus-petal cornice, both panels the same size: on the left a panel with {GARUDA}, whole, calm and weathered with soft worn edges and pale lichen; on the right the same panel with an empty shallow niche where the figure would stand, only a plain block at its foot, clean and unbroken; {SANDSTONE}, {ground('court')}, lit by {L_COURT}, serene and dignified, each panel cut off straight at both sides and along its foot, no other figures, no human faces, no damage, no ropes, {NOS}',
         'one Garuda panel and one empty niche, to stand at the east gate of the Outer Wall (tinted to its light) and to mend `pk-court-wall` if one of its five comes poor; never hit (16:9, magenta)', '0.6 in the court; 1.0 behind the fighters at the gate', 'each about 120 × 260 s (60 × 130 w)',
@@ -114,8 +114,8 @@ COURT = ('The Garuda Court (boss)', [
     blocks_job('court', 'pk-court', 'the Garuda Court: the arena\'s floor, its two raised bases and the landing from the moat',
                'a rounded block, a ring, a bar and a small block of big sandstone paving blocks with sand in the joints, bordered with worn laterite kerb stones; a strip of wind-blown sand ridges over paving slabs for the floor'),
     job('pk-tile-court-dress', R16, True,
-        dress('court', 'the paved court of a ruined Khmer temple in a dust storm',
-              'a ridge of wind-blown sand, a heap of dry leaves, a scatter of stone chips, a fallen stone baluster, a cracked paving slab tilted up, a broken curved roof stone, an iron pry bar, a split crate lid, a cluster of candle stubs, a clay incense bowl, one great rust-red and gold feather lying on the ground, a bare twig bush'),
+        dress_alone('court', 'the court of a ruined Khmer temple in a dust storm',
+              'a ridge of wind-blown sand, a heap of dry leaves, a scatter of stone chips, a fallen stone baluster, one loose cracked paving slab tilted up on edge, a broken curved roof stone, an iron pry bar, a split crate lid, a cluster of candle stubs, a clay incense bowl, one great rust-red and gold feather, a bare twig bush'),
         'small things set on the court\'s tiles (16:9, magenta)', '1.0', '8–24 w each',
         '`key 0.1`, `pieces`',
         'twelve small court things: sand, leaves, chips, a baluster, a tilted slab, a roof stone, a pry bar, a crate lid, candle stubs, an incense bowl, one great feather, a twig bush',
