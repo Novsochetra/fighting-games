@@ -5,7 +5,8 @@ comes from the one painting, so the kit has one palette, one light and one stone
 
     python3 kk_blocks.py <kit> [sheet.png] [twin.png]   writes ../out/blocks/kit-kk-<kit>.png and a preview
 
-With no sheet given, it reads `kk-tile-<kit>-blocks` and `-b` from the paintings folder. The atlas
+With no sheet given, it reads `kk-tile-<kit>-blocks` and `-b` from the paintings folder, the ones
+the cutter can read. The atlas
 has the rows of `kk_kits.py` (tile-cells.js in the game), so the game reads it as any other kit.
 """
 import sys
@@ -98,20 +99,36 @@ def painted(name):
     return Path(name).exists() or (PAINTINGS / f'{name}_00001_.png').exists()
 
 
+# a seed's painting often comes out with a piece missing or welded; the other seed alone still makes a whole kit
+def readable_sheets(sources):
+    sheets, palette = [], None
+    for source in [source for source in sources if painted(source)]:
+        try:
+            parts, palette = parts_of(source, palette)
+        except ValueError as problem:
+            print(f'{source}: {problem}', file=sys.stderr)
+            continue
+
+        sheets.append(parts)
+
+    if not sheets:
+        raise ValueError(f'no block sheet of {sources} can be cut')
+
+    return sheets, palette
+
+
 def block_kit(kit, source=None, twin_source=None):
-    first, palette = parts_of(source or f'kk-tile-{kit}-blocks')
+    sources = [source or f'kk-tile-{kit}-blocks', twin_source or f'kk-tile-{kit}-blocks-b']
+    sheets, palette = readable_sheets(sources)
 
-    twin_source = twin_source or f'kk-tile-{kit}-blocks-b'
-    twin = parts_of(twin_source, palette)[0] if painted(twin_source) else None
-
-    atlas = stitched(kit_rows(kit, first, twin))
+    atlas = stitched(kit_rows(kit, *sheets[:2]))
     colours = ramp(*KIT_RAMPS[f'kk-{kit}'])
 
     return floored(toward_ramps(atlas, 0.3, palette=colours, lift=False), colours)
 
 
 def has_sheet(kit):
-    return painted(f'kk-tile-{kit}-blocks')
+    return painted(f'kk-tile-{kit}-blocks') or painted(f'kk-tile-{kit}-blocks-b')
 
 
 if __name__ == '__main__':
