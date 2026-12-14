@@ -1,0 +1,59 @@
+import { describe, expect, it } from 'vitest';
+
+import { createMemory, drive, keepAlive } from '../../../../dev/tour/src/autopilot/drive.js';
+import { seekTo } from '../../../../dev/tour/src/timeline/seek.js';
+import { missionAt } from '../../../../src/data/missions/index.js';
+import { startPlay } from '../../../../src/sim/stage/flow.js';
+import { tick } from '../../../../src/sim/tick.js';
+import { createScenarioGame } from '../../../support/game-driver.js';
+
+const KOH_KER = 16;
+
+function playing(mission) {
+  const game = createScenarioGame('moss', mission);
+  startPlay(game);
+
+  return game;
+}
+
+describe('a seek on the tour timeline', () => {
+  it('sets the hero down on the road, in the zone there, with the camera on him', () => {
+    const game = playing(KOH_KER);
+    const mission = missionAt(KOH_KER);
+    const x = seekTo(game, mission, 4900);
+
+    expect(game.player.x).toBe(4900);
+    expect(x).toBe(4900);
+    expect(mission.zones[game.stage.zoneIndex].label).toBe('Upper Tiers');
+    expect(game.camera.x).toBeLessThanOrEqual(4900);
+    expect(game.camera.x + 384).toBeGreaterThan(4900);
+    expect(game.player.airborne).toBe(false);
+  });
+
+  it('lets the game and the autopilot play on from there to the boss', () => {
+    const game = playing(KOH_KER);
+    const mission = missionAt(KOH_KER);
+    seekTo(game, mission, 4700);
+    const memory = createMemory();
+    let ticks = 0;
+
+    while (game.stage.zoneIndex < mission.zones.length - 1 && ticks < 60 * 60 * 3) {
+      keepAlive(game);
+      drive(game, memory, { quickFights: true });
+      tick(game);
+      ticks++;
+    }
+
+    expect(mission.zones[game.stage.zoneIndex].label).toBe('The Summit');
+  });
+
+  it('goes back down the road too, after the zones ahead were played', () => {
+    const game = playing(KOH_KER);
+    const mission = missionAt(KOH_KER);
+    seekTo(game, mission, 5000);
+    seekTo(game, mission, 900);
+
+    expect(mission.zones[game.stage.zoneIndex].label).toBe('Jungle Road');
+    expect(game.stage.roadFrom).toBe(0);
+  });
+});

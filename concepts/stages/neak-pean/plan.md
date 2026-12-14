@@ -72,16 +72,16 @@ into the water is out of the fight and swims off; a fisherman is always reached 
 Five fights, three rides and the boss. Each zone has its own ground, and a made thing carries the
 hero from each ground to the next.
 
-| Zone             | Screens        | Ground                                                                                | The crossing out of it                                    | New in the game                            |
-| ---------------- | -------------- | ------------------------------------------------------------------------------------- | --------------------------------------------------------- | ------------------------------------------ |
-| Baray's Edge     | 3              | packed red earth on a laterite dyke, in three terraces down to the water              | the landing's gong calls **Balaha**; the hero mounts      | the lake under everything; Reed Divers     |
-| The Gallop       | 8, a ride      | the lake's own skin; one sandbar                                                      | Balaha kneels at the causeway's first stone               | a ride that is played; the fishermen       |
-| Drowned Causeway | 3.5            | sandstone blocks standing in water; a drowned laterite embankment; a bamboo boardwalk | the raiders' **rope ferry** over the channel              | a floor in ankle water with a deck over it |
-| The Four Pools   | 3              | sandstone kerbs between the pools; the cracked silt floor of a drained pool           | the raiders' **dredging hoist** lowers him into their dig | spouts that gush; green shade under trees  |
-| Hoist ride       | 1 wide, 4 down | a plank cradle on four ropes, 96 w wide                                               | the cradle lands in the drain                             | the first lift that goes down              |
-| The Conduit      | 2              | wet laterite slabs under a corbelled ceiling, a sump                                  | the well fills and the **well raft** rises                | water light on stone; daylight in shafts   |
-| Well ride        | 1 wide, 5 up   | a bamboo raft on clay jars, 96 w wide                                                 | the raft comes up level with the island's terrace         | a lift that floats                         |
-| The Island       | boss           | pale sandstone paving between two pools, the sanctuary behind                         | Sovanmacha; then stepping stones rise to the end door     | noon; a boss in the water and the air      |
+| Zone             | Screens        | Ground                                                                                     | The crossing out of it                                    | New in the game                            |
+| ---------------- | -------------- | ------------------------------------------------------------------------------------------ | --------------------------------------------------------- | ------------------------------------------ |
+| Baray's Edge     | 3              | packed red earth on a laterite dyke, in three terraces down to the water                   | the landing's gong calls **Balaha**; the hero mounts      | the lake under everything; Reed Divers     |
+| The Gallop       | 8, a ride      | the lake's own skin; one sandbar                                                           | Balaha kneels at the causeway's first stone               | a ride that is played; the fishermen       |
+| Drowned Causeway | 3.5            | sandstone blocks standing in water; the same stone drowned under algae; a bamboo boardwalk | the raiders' **rope ferry** over the channel              | a floor in ankle water with a deck over it |
+| The Four Pools   | 3              | sandstone kerbs on laterite between the pools; the cracked silt floor of a drained pool    | the raiders' **dredging hoist** lowers him into their dig | spouts that gush; green shade under trees  |
+| Hoist ride       | 1 wide, 4 down | a plank cradle on four ropes, 96 w wide                                                    | the cradle lands in the drain                             | the first lift that goes down              |
+| The Conduit      | 2              | wet laterite slabs under a corbelled ceiling, a sump                                       | the well fills and the **well raft** rises                | water light on stone; daylight in shafts   |
+| Well ride        | 1 wide, 5 up   | a bamboo raft on clay jars, 96 w wide                                                      | the raft comes up level with the island's terrace         | a lift that floats                         |
+| The Island       | boss           | pale sandstone paving between two pools, the sanctuary behind                              | Sovanmacha; then stepping stones rise to the end door     | noon; a boss in the water and the air      |
 
 Neak Pean starts on Banteay Srei's end door turned round, on the top of the dyke at the left end
 of the Baray's Edge; it is tinted to the hazy gold light in code. Neak Pean's own end door is a
@@ -179,15 +179,15 @@ the pool. Time the jump.
 The raiders' dredging hoist: a plank cradle on four ropes under one wooden pulley block
 (`np-hoist`), hung from a bamboo sheer-legs over their dig pit. No net and no cage.
 
-| Layer          | Art                                                             | How it moves                          |
-| -------------- | --------------------------------------------------------------- | ------------------------------------- |
-| the pit's wall | `np-shaft-pit`, then `np-tile-laterite-fill`, then the drain    | scrolls up at the ride's speed        |
-| seeping water  | `np-fx-curtain`                                                 | with the wall                         |
-| the cradle     | `np-hoist`                                                      | still; sways a little                 |
-| fighters       |                                                                 |                                       |
-| the rope       | a line in code up to `np-hoist-gear`'s pulley, which turns      | still                                 |
-| light          | `np-fx-dapple` fades out, `np-fx-caustics` fades in             | the tint goes from green-gold to aqua |
-| the bottom     | the Conduit's ceiling with its broken hole, a shaft of daylight | comes up into view and stops          |
+| Layer          | Art                                                                      | How it moves                          |
+| -------------- | ------------------------------------------------------------------------ | ------------------------------------- |
+| the pit's wall | `np-shaft-pit`, then the fill cells of the Conduit's kit, then the drain | scrolls up at the ride's speed        |
+| seeping water  | `np-fx-curtain`                                                          | with the wall                         |
+| the cradle     | `np-hoist`                                                               | still; sways a little                 |
+| fighters       |                                                                          |                                       |
+| the rope       | a line in code up to `np-hoist-gear`'s pulley, which turns               | still                                 |
+| light          | `np-fx-dapple` fades out, `np-fx-caustics` fades in                      | the tint goes from green-gold to aqua |
+| the bottom     | the Conduit's ceiling with its broken hole, a shaft of daylight          | comes up into view and stops          |
 
 What passes: the pool's own steps; a band of silt full of shells; red earth; the laterite the
 temple stands on; then the broken roof of the drain, and cool air.
@@ -198,16 +198,16 @@ A bamboo raft on clay jars floats in the foot of the island's old well (`np-well
 zone is clear and every hero stands on it, the sluice behind them opens by itself (a gold flash at
 it: her fish) and the well fills.
 
-| Layer                | Art                                                                | How it moves                          |
-| -------------------- | ------------------------------------------------------------------ | ------------------------------------- |
-| the well's wall      | `np-shaft-well`, a band of `np-tile-sandstone-fill`, its top again | scrolls down                          |
-| water from the slots | `np-fx-curtain`                                                    | with the wall                         |
-| the raft             | `np-well-raft`                                                     | still; bobs                           |
-| fighters             |                                                                    |                                       |
-| the rising water     | `np-water-rise` at the raft's foot, `np-water-section` under it    | still; its surface churns             |
-| fish                 | golden carp of `np-life-fish`                                      | leap beside the raft                  |
-| light                | `np-fx-caustics`, then `np-fx-glitter` over the rim                | the tint goes from aqua to white-gold |
-| the top              | the well head of `np-isle-pedestals`, `np-sky-noon`                | comes down into view and stops        |
+| Layer                | Art                                                                          | How it moves                          |
+| -------------------- | ---------------------------------------------------------------------------- | ------------------------------------- |
+| the well's wall      | `np-shaft-well`, a band of the fill cells of the Island's kit, its top again | scrolls down                          |
+| water from the slots | `np-fx-curtain`                                                              | with the wall                         |
+| the raft             | `np-well-raft`                                                               | still; bobs                           |
+| fighters             |                                                                              |                                       |
+| the rising water     | `np-water-rise` at the raft's foot, `np-water-section` under it              | still; its surface churns             |
+| fish                 | golden carp of `np-life-fish`                                                | leap beside the raft                  |
+| light                | `np-fx-caustics`, then `np-fx-glitter` over the rim                          | the tint goes from aqua to white-gold |
+| the top              | the well head of `np-isle-pedestals`, `np-sky-noon`                          | comes down into view and stops        |
 
 **Game code the two lifts need.** The well ride is the engine's `lift` exit with new art
 (`wellRaft`). The hoist is the same exit going down, which it cannot do today (a lift climbs:
@@ -278,7 +278,7 @@ every column, so the heights are real. The water's surface, where it is seen, li
 the base line.
 
 ```
-=  top strip, the walk line       #  fill                       /  \  stair run, steps of 8 w
+=  top cells, the walk line       #  fill                       /  \  stair run, steps of 8 w
 -  bridge or boardwalk            _  stage on bamboo legs       x  plank that falls
 v  the Conduit's ceiling          w  water that is seen         ~  stepping stone
 :  rope                           i  post of the cut boardwalk  r  a beached raider raft
@@ -468,37 +468,83 @@ beat    1   2          3
 
 ## Tile kit
 
-The user's reference picture shows ground built from many pieces at many heights: block platforms
-with a grassy lip, steps and terraces, overhangs with things hanging under them, caves, pillars
-and arches, plank bridges, decks on ropes, a lift shaft. This batch holds that kind of kit for
-each of Neak Pean's five walked zones, in our own design and this stage's own earth, laterite,
-sandstone, bamboo and silt. The reference is for style and for the list of pieces only; nothing
-of its layout is copied.
+The first draft painted each zone's ground as seven to nine separate sheets: a top strip, end
+caps, a fill, an underside, steps, ledges, wall faces. Separate paintings never agree: colour,
+value, stone size and light drift from cell to cell, the edges come hard and square, and the map
+reads patched. Each kit now comes from **one painting of one rounded block**, cut 3 × 3 the way a
+hand-made tileset is built (corner, edge, corner; edge, centre, edge; corner, edge, corner). The
+user's reference is a tileset editor's sheet: a square of rocky ground with a soft, bumpy rim of
+the same rock all the way round, a small single block beside it, and under them a strip of grass
+that lies along the top of the ground; a whole map is laid from those few pieces and looks the
+same everywhere. The reference is for the method only: the ground is this stage's own earth,
+laterite, sandstone and silt, and nothing of the reference's look or layout is copied.
 
 **One block is 16 w** (32 s). A walked step is half a block (8 w); a jumped step is one block.
-Every built sheet says "every stone block the same size … on one regular pixel grid"; the natural
-ones say "equal square units".
 
-| Piece                  | Baray's Edge                                                  | Drowned Causeway                                                 | The Four Pools                                                | The Conduit                                           | The Island                                           |
-| ---------------------- | ------------------------------------------------------------- | ---------------------------------------------------------------- | ------------------------------------------------------------- | ----------------------------------------------------- | ---------------------------------------------------- |
-| top strip with its lip | `-edge-top` (twice): packed red earth, dry gold grass, reeds  | `-cause-top`: worn sandstone slabs, wet, moss in the joints      | `-pool-top` (twice): a moulded kerb, fallen leaves, fig roots | `-drain-top`: wet laterite slabs, a wet sheen         | `-isle-top`: pale paving over a lotus-petal lip      |
-| a second ground        | —                                                             | `-cause-bank`: the drowned laterite embankment; `np-boardwalk`   | `-pool-silt`: the cracked silt floor of the drained pool      | —                                                     | —                                                    |
-| end caps               | `-edge-caps`: the dyke's sheer steps, the sluice's sides      | `-cause-caps`: the two broken ends, the quay's corner            | `-pool-caps`: where a kerb ends at a pool                     | `-drain-caps`: the sump's sides, the well's rim       | `-isle-caps`: the terrace's two ends at the pools    |
-| fill                   | `np-tile-earth-fill`                                          | `np-tile-sandstone-fill`; `np-tile-laterite-fill` under the bank | `np-tile-sandstone-fill`; `np-pool-back` behind each pool     | `np-tile-laterite-fill`                               | `np-tile-sandstone-fill`                             |
-| underside              | `-edge-under`: laterite teeth, grass roots, a swallow's nest  | `-cause-under`: broken spans, water weed, drops                  | `-pool-under`: roots, the broken kerb over the pit            | `-drain-ceiling`: the corbelled vault; `-drain-holes` | —                                                    |
-| steps                  | `-edge-steps`: one block, two blocks, a walked flight of four | `-cause-stones`: stepping stones, each one block higher          | `-pool-steps`: the pools' own steps, walked                   | `-drain-steps`                                        | `-cause-stones`: the three that rise                 |
-| floating pieces        | `-edge-ledges`: laterite shelves                              | `np-boardwalk`, `np-boardwalk-parts`                             | `-pool-ledges`; the stages of `np-pool-scaffold`              | `-drain-stones`: the pier in the sump                 | `np-isle-pedestals`: the two slabs                   |
-| vertical faces         | `-edge-face`: risers, the sluice's walls, the landing's pier  | `-cause-face`: broken ends, the quay wall, piers                 | `-pool-face`: the kerbs' ends, the pit's sides                | `-drain-face`: the two ends, the pit, the well        | `-isle-face`: the ends under water, the well's shaft |
-| supports               | `-edge-arches`: the sluice culvert, the landing's piers       | the boardwalk's stilts                                           | the stages' bamboo legs                                       | —                                                     | —                                                    |
-| small dressing         | `-edge-dress`                                                 | `-cause-dress`                                                   | `-pool-dress`                                                 | `-drain-dress`                                        | `-isle-dress`                                        |
+**A block sheet** is `np-tile-<zone>-blocks`, 16:9 on magenta, always with a second seed. On it,
+set apart, painted together in one light:
 
-(Every name that starts with `-` starts with `np-tile`.) Each zone's pieces are painted in that
-zone's light. The Gallop has no kit: its ground is `np-water-plane` and one sandbar,
-`np-tile-sandbar`.
+- **the solid block**, as wide as it is tall, with a soft rounded rim on all four sides and an
+  even fill: the 3 × 3 cells,
+- **the ring**, the same ground round a square hole: the inner corners, and more edges,
+- **the bar**, three times as wide as it is tall: floating ledges, and the treads of walked stairs,
+- **the small block**: a lone stepping stone,
+- **the lip**, a long strip of what lies on the zone's walkable top, laid in code along every top
+  edge and over the top corners,
+- **a second lip** where the zone has a second ground (the drowned embankment, the silt floor),
+- **the fringe**, a strip of what hangs under the ground, where the zone has overhangs.
 
+How a sheet becomes the engine's 128 × 128 atlas is in `prompts.md`, "Tile kits: one block
+painting, cut 3 × 3". The atlas keeps its layout, so the engine does not change.
+
+| Zone             | Kit        | Rim of every block                              | Fill                                 | Lip on the walkable top                            | Second lip                                          | Fringe underneath                               |
+| ---------------- | ---------- | ----------------------------------------------- | ------------------------------------ | -------------------------------------------------- | --------------------------------------------------- | ----------------------------------------------- |
+| Baray's Edge     | `np-edge`  | worn laterite stones bedded in red earth        | laterite blocks, earth in the joints | a red earth path, dry gold grass, reed shoots      | —                                                   | laterite teeth, grass roots, creeper stems      |
+| Drowned Causeway | `np-cause` | big worn grey-buff sandstone edge stones        | grey-buff causeway blocks            | wet sandstone paving with a moulded lip, puddles   | the same paving drowned: algae, flat water weed     | stone teeth, water weed, algae beards           |
+| The Four Pools   | `np-pool`  | smooth honey-buff sandstone kerb stones         | rust-red laterite courses            | a kerb with a lotus-petal lip, yellow leaves, moss | the drained pool's floor: cracked pale silt, shells | laterite teeth, ferns, tree roots               |
+| The Conduit      | `np-drain` | big worn wet laterite slabs                     | wet pitted laterite, algae joints    | wet floor slabs, silt, sodden leaves               | —                                                   | the corbelled ceiling: root threads, lime drips |
+| The Island       | `np-isle`  | a smooth moulding of pale honey-white sandstone | pale honey-white sandstone courses   | pale paving with a lotus-petal lip, cream petals   | —                                                   | — (nothing overhangs)                           |
+
+**One palette a zone.** Each block sheet names its colours in one short phrase, and every other
+sheet that sits on that zone's tiles says the same phrase word for word:
+
+| Zone             | Palette                                                                                                                       | Also said by                                                  |
+| ---------------- | ----------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------- |
+| Baray's Edge     | "rust-red, warm red-brown, pale straw-gold, soft sage-green and deep jade-green in the deepest shade, not black"              | `np-tile-edge-arches`, `np-tile-edge-dress`                   |
+| Drowned Causeway | "cool grey-buff, pale stone-grey, bone-white, wet moss-green and deep teal in the deepest shade, not black"                   | `np-tile-cause-dress`                                         |
+| The Four Pools   | "honey-buff, warm ochre, rust-red, pale silt-grey, olive-green and deep olive-teal in the deepest shade, not black"           | `np-pool-back`, `np-tile-pool-dress`                          |
+| The Conduit      | "wet rust-brown, warm umber, pale lime-white, cool aqua-grey, algae-green and deep jade-teal in the deepest shade, not black" | `np-drain-back`, `np-tile-drain-holes`, `np-tile-drain-dress` |
+| The Island       | "pale honey-white, warm cream, soft gold-buff, light grey-green and deep teal-blue in the deepest shade, not black"           | `np-isle-pedestals`, `np-tile-isle-dress`                     |
+
+Red earth, then cool grey stone, then honey and rust under the trees, then wet brown in aqua
+light, then pale cream at noon: no two zones that follow each other share a palette. The deepest
+shade of each is the shadow colour of that zone's light, and never black.
+
+**What a zone keeps beside its block sheet** is what is not a generic cell:
+
+| Kept           | Baray's Edge                                               | Drowned Causeway                     | The Four Pools                            | The Conduit                                   | The Island                                        |
+| -------------- | ---------------------------------------------------------- | ------------------------------------ | ----------------------------------------- | --------------------------------------------- | ------------------------------------------------- |
+| set pieces     | `np-tile-edge-arches`: the sluice culvert, piers, a lintel | —                                    | —                                         | `np-tile-drain-holes`: the ceiling's openings | `np-isle-pedestals`: the two slabs, the well head |
+| back wall      | —                                                          | —                                    | `np-pool-back`: a pool's stepped far side | `np-drain-back`: the zone's back plate        | —                                                 |
+| made decks     | `np-bridges`, `np-platforms`                               | `np-boardwalk`, `np-boardwalk-parts` | `np-pool-scaffold`                        | —                                             | —                                                 |
+| small dressing | `np-tile-edge-dress`                                       | `np-tile-cause-dress`                | `np-tile-pool-dress`                      | `np-tile-drain-dress`                         | `np-tile-isle-dress`                              |
+
+The Gallop has no kit: its ground is `np-water-plane` and one sandbar, `np-tile-sandbar`, a strip
+that is already one painting and joins nothing.
+
+- **A zone's ground comes from its block sheet only.** No other job paints a piece of walkable
+  ground. The end of a kerb, the side of the sluice cut, a stepping stone, the pier in the sump
+  and the ceiling of the Conduit are all cells of their zone's one painting. What the raiders and
+  the fishermen built (the boardwalk, the stages, the bridges) is not ground: those are made
+  things with pictures of their own.
+- **A second ground is a second lip.** The drowned embankment is the causeway's own stone lying
+  under a skin of algae; the silt floor is cracked silt lying on the pool's own laterite. Each is
+  a strip on its zone's block sheet, so it shares the zone's palette and is laid over the tops of
+  its span.
 - **Every crossing changes what is underfoot.** Earth, then water, then stone standing in water,
-  then bamboo over drowned laterite, then a kerb round water, then silt where water was, then
-  wet slabs under the water, then pale stone in the middle of it. No two zones share a top strip.
+  then bamboo over drowned stone, then a kerb round water, then silt where water was, then wet
+  slabs under the water, then pale stone in the middle of it. No two zones share a lip or a
+  palette.
 - **Small things on the tiles.** Five dressing sheets of twelve things each (reed clumps, river
   shells, a paddle stuck in the earth, coils of rope, a fallen lotus-bud finial, snails, fallen
   leaves, a sieve bowl, candle stubs, mushrooms, puddles, a marigold garland …),
@@ -657,12 +703,12 @@ The whole list, with sizes and how to cut each, is in `prompts.md`. In short:
 | ----------------------------------------- | ---- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | sky plates and cards                      | 6    | three skies (noon twice), mission card, summary picture                                                                                                                            |
 | the water                                 | 5    | the plane in three bands (twice), the seen water of gaps and pools, the near water, lotus and reeds                                                                                |
-| Baray's Edge                              | 15   | far, middle, near, front; the edge's tile kit (its top twice), the earth fill, the culvert; the landing and its gong                                                               |
+| Baray's Edge                              | 9    | far, middle, near, front; the edge's block sheet (twice), the culvert and piers, small dressing; the landing and its gong                                                          |
 | The Gallop                                | 8    | far, middle, near, front; the sandbar, the jumps, the rafts, the fishermen's perches                                                                                               |
-| Drowned Causeway                          | 18   | far, middle, near, front; the causeway kit, the sandstone fill, the boardwalk (twice), the ferry (twice), its stations                                                             |
-| The Four Pools                            | 19   | far, middle, near, front, the canopy; the pool kit (its top twice), the silt floor, the chapel (twice), spouts, stages                                                             |
-| The Conduit                               | 12   | back wall, near, front; the drain kit, the laterite fill, the ceiling and its openings                                                                                             |
-| The Island                                | 11   | the sanctuary (twice), the horse's statue, far, near, front; the isle kit, the pedestal slabs                                                                                      |
+| Drowned Causeway                          | 13   | far, middle, near, front; the causeway's block sheet (twice), small dressing, the boardwalk (twice) and its parts, the ferry (twice), its stations                                 |
+| The Four Pools                            | 13   | far, middle, near, front, the canopy; the pools' block sheet (twice), small dressing, the pool's far side, the chapel (twice), spouts, stages                                      |
+| The Conduit                               | 7    | back wall, near, front; the drain's block sheet (twice), the ceiling's openings, small dressing                                                                                    |
+| The Island                                | 10   | the sanctuary (twice), the horse's statue, far, near, front; the isle's block sheet (twice), the pedestal slabs, small dressing                                                    |
 | platforms, bridges, lamps, story dressing | 5    | used in every zone                                                                                                                                                                 |
 | breakables                                | 4    | crate and jar, basket and rack, tarp shelter and crates of bronze, the bamboo barricade                                                                                            |
 | hiding obstacles                          | 5    | four sheets (the Edge's twice): eleven obstacles                                                                                                                                   |
@@ -676,7 +722,7 @@ The whole list, with sizes and how to cut each, is in `prompts.md`. In short:
 | boss                                      | 5    | risen (twice), the leap, at rest, her things                                                                                                                                       |
 | zone mocks                                | 6    | one screen per zone and one of the Gallop: the look to build toward                                                                                                                |
 
-166 jobs, 18 of them second seeds.
+143 jobs, 21 of them second seeds.
 
 ## Rules kept from Kulen, Tonle Sap, Ta Prohm, Preah Vihear and Bokor
 
@@ -698,11 +744,18 @@ The whole list, with sizes and how to cut each, is in `prompts.md`. In short:
 - **No ladders.** No prompt asks for one; the pit and the well say "no ladder", and the well adds
   "no rungs".
 - **Every job has its own seed** (Bokor ran out and started its count again; this mission's range
-  is wide enough).
+  is wide enough). `scripts/seeds.json` keeps each seed by its job's name, so a prompt that is
+  rewritten or dropped moves no other job's seed, and a dropped job's seed is never used again.
+- **A zone's ground is one painting.** One block sheet a kit, cut 3 × 3, always on two seeds; one
+  palette a zone, said word for word by everything that sits on its tiles; no other job paints
+  walkable ground (see "Tile kit"). A block sheet never asks for a grid, numbers, lines between
+  tiles or labels: a painting model draws them.
 
 ## Round 1
 
-`scripts/batch1.json`: 166 jobs, names `np-…`, seeds 25001–25166. Run it once on a pod, never on
+`scripts/batch1.json`: 143 jobs, names `np-…`, seeds in 25001–25176 (the first draft's jobs keep
+their seeds, the 33 seeds of its cell sheets are retired, and the ten block sheets have
+25167–25176). Run it once on a pod, never on
 the local ComfyUI; the commands are at the top of `prompts.md`. Paintings land in
 `~/ComfyUI-Shared/output/neak-pean/`. Nothing has been run.
 
@@ -756,6 +809,22 @@ the local ComfyUI; the commands are at the top of `prompts.md`. Paintings land i
   raider on an animal is still not wanted, the riders go on foot along the sandbar with poles.
 - **The fishermen.** Missing one costs nothing but his gift: he is seen wading to the sandbar.
   Say if all three should be made impossible to miss.
+- **The block sheets are the riskiest pictures of the batch**, and there is no second round. A
+  painting model may not hold one rim on six or seven pieces, may fill the ring's hole, or may
+  draw the strips as ground with blocks under them. Each sheet has two seeds. If neither ring
+  holds, the cutter can make the inner corners from the solid block's own corners turned round; if
+  a lip fails, the rim's top edge is still a clean top.
+- **The second grounds are lips now.** The drowned embankment was laterite and is now the
+  causeway's own grey stone under algae; the silt floor lies on the pool's laterite. If either
+  should be a ground of its own with its own blocks, it needs a kit and a block sheet of its own
+  (two more paintings), and a span that names its own kit, which a zone cannot do today.
+- **The pools' stepped sides.** A kerb used to end in a cap painted as the pool's own four steps.
+  It now ends in the block's rounded corner, and the steps are seen in `np-pool-back` behind the
+  water and walked as half-block treads. Say if the stepped end should come back as a set piece.
+- **The Gallop's sandbar** stays one strip (`np-tile-sandbar`): a ride with no kit and nothing to
+  join. If the sandbar should match the causeway it lands at, it can be the bar of
+  `np-tile-cause-blocks` under a lip of sand.
 - **The zone mocks** are six jobs that make no game art. They can go if the pod's time matters
   more than seeing each zone as one picture first.
-- **Seeds.** 166 of the 999 seeds given are used; a later round has 25167–25999.
+- **Seeds.** 176 of the 999 seeds given have been given out (143 in the batch, 33 retired with
+  the first draft's cell sheets); a later round has 25177–25999.

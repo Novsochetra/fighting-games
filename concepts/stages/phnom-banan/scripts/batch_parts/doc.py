@@ -1,22 +1,23 @@
 # the words of prompts.md round its tables; make_batch.py fills in the counts and the tables
 HEAD = '''# Phnom Banan, round 1: the whole stage
 
-{jobs} Krea jobs in `scripts/batch1.json` (names `pb-…`, seeds 26001–{last}), in order from low risk
-to high risk inside each part, to run as one batch in one pod session: there is no test run and no
-later round. The {twins} riskiest prompts are in it twice, the second time as a `-b` job on the
-next seed, so the better of the two is picked without going back to the pod.
+{jobs} Krea jobs in `scripts/batch1.json` (names `pb-…`, seeds between 26001 and {last}), in order
+from low risk to high risk inside each part, to run as one batch in one pod session: there is no
+test run and no later round. The {twins} riskiest prompts are in it twice, the second time as a
+`-b` job on a seed of its own, so the better of the two is picked without going back to the pod.
 
 They cover every zone of `plan.md` back to front (sky, far, middle, near, play plane, foreground),
-a tile kit of its own for every ground (top edge with its lip, end caps, fill, underside, steps,
-floating pieces, wall faces, a sheet of small dressing), the made things that carry the hero from
-one ground to the next (the bamboo bridge, the cliff walkway, the cave floor that breaks, the
-counterweight hoist), the stair's naga balustrade and its guardians, the river and the cave pools
-as their own layers, the bat stream as four keyed layers, the hiding obstacles, things to break,
-light, dust, smoke and wind on black, things that are alive, loot, three new raiders, the boss's
-reference pictures, the end door, and one mock screen per zone. All of it is our own design: the
-towers and the stair are painted with the real character of their kind and age (sandstone towers
-with lotus-bud tops, laterite steps between naga balustrades) and named in no prompt; no
-character, vehicle, logo or picture of another game is asked for.
+a tile kit of its own for every ground (one painting of a rounded block of that ground that is cut
+3 × 3, with the lip for its tops and the fringe for its undersides; its landmarks; a sheet of
+small dressing), the made things that carry the hero from one ground to the next (the bamboo
+bridge, the cliff walkway, the cave floor that breaks, the counterweight hoist), the stair's naga
+balustrade and its guardians, the river and the cave pools as their own layers, the bat stream as
+four keyed layers, the hiding obstacles, things to break, light, dust, smoke and wind on black,
+things that are alive, loot, three new raiders, the boss's reference pictures, the end door, and
+one mock screen per zone. All of it is our own design: the towers and the stair are painted with
+the real character of their kind and age (sandstone towers with lotus-bud tops, laterite steps
+between naga balustrades) and named in no prompt; no character, vehicle, logo or picture of
+another game is asked for.
 
 No job uses `init`. `scripts/make_batch.py` wrote both `scripts/batch1.json` and this file from
 `scripts/batch_parts/`: change a prompt there and run `python3 scripts/make_batch.py` again, so
@@ -32,18 +33,51 @@ python3 scripts/fetch.py scripts/batch1.json
 python3 ../../runpod/comfy_pod.py down         # the pod bills until this runs
 ```
 
-At about 13 s a painting on the pod, the batch takes about 40 minutes. Paintings land in
+At about 13 s a painting on the pod, the batch takes about 35 minutes. Paintings land in
 `~/ComfyUI-Shared/output/phnom-banan/`. Nothing has been run.
 
 Always set `COMFY_URL`: without it `gen.py` queues on the local ComfyUI, which is not to be used.
 `scripts/gen.py`, `scripts/fetch.py` and `scripts/template.json` are Bokor's, with the output
 folder changed to `phnom-banan` and nothing else.
 
-**Seeds.** Mission 26 has the range 26001–26999. Every job takes the next seed in batch order, so
-no seed comes twice and a `-b` twin is always its first job's seed plus one.
+**Seeds.** Mission 26 has the range 26001–26999. Every job's seed is written down by its name in
+`scripts/batch_parts/seeds.py`, and no seed comes twice. The first list ran 26001–26176 in batch
+order, and a job from it keeps the seed it had. The 36 seeds of the cell paintings that the block
+sheets replaced are not used again. The twelve block sheets took the next free seeds, 26177–26188,
+one each; a new job takes the next seed after the highest in the file.
 
 ## Rules in every prompt
 
+- **A zone's ground comes from its one block sheet only** (`pb-tile-<zone>-blocks`); no other job
+  paints a piece of walkable ground. What else is walked on is a made thing or a landmark with a
+  prompt of its own (the stair's flights, the palm trunk, the root bridge, the rock bridge, the
+  diggers' boardwalk and walkway, the span that drops, a boat, a raft, a platform), never a top,
+  an end, a face, a fill or a step of the ground. See "Tile kits: one block painting, cut 3 × 3".
+- **One palette a zone, said word for word.** The block sheet and every other job that is built
+  into its zone's ground or is of its stone names the same palette, and with it the zone's
+  deepest shade: each zone's dressing sheet; the bridge's stage, heads and falling span; the
+  stair's flights, the naga rail, its heads and the lions, the root bridge's blocks and the
+  rockfall's steps; the cave mouth, the rock bridge, the shrine, the pool rims, the hollow floor
+  and the falling stalactites; the boardwalk, the roost's rock and the stumps; the fire bowls
+  and the cover blocks. The palettes:
+  - the Riverbank: "ochre-brown clay, tan, pale sand, grey river cobble and dry gold-green grass,
+    the deepest shade a deep olive-green and not black",
+  - the Sangker Bridge: "golden-tan bamboo, weathered silver-grey bamboo, pale straw-gold and dark
+    tan rope, the deepest shade a deep olive-brown and not black",
+  - the Naga Stair: "dark rust-brown laterite, deep orange-ochre, grey-buff sandstone, pale grey
+    lichen and dry olive moss, the deepest shade a deep blue-green and not black",
+  - the Shrine Cave: "pale cream-grey limestone, cream flowstone, ochre and rust-orange stain and
+    pale teal, the deepest shade a deep teal-grey and not black",
+  - the Deep: "dark grey-brown rock, pale ochre guano, pale mineral grey and warm umber, the
+    deepest shade a deep umber-brown and not black",
+  - the Five Towers: "grey-buff sandstone, dark rust-brown laterite, bright amber on the left
+    edges and slate-blue, the deepest shade a deep blue-teal and not black".
+
+  Neighbours differ on purpose: clay and sand, then bamboo, then red laterite, then pale
+  limestone, then dark rock under guano, then sandstone over laterite under amber. A thing of
+  another stuff (the sandstone naga on the laterite stair, the timber boardwalk beside the rock)
+  says "made to stand on ground painted in" the palette, so it takes those colours only where it
+  shares them. Every other keyed sheet says "the deepest shade a deep blue-green and not black".
 - **Paint it lit, and say from where.** The light comes from the **left** in every picture: the
   sun goes down behind the hero, over the plain he came from. It starts high and clear and ends
   low and amber. Every prompt has one of these, word for word, or the same light said for its own
@@ -84,11 +118,10 @@ no seed comes twice and a `-b` twin is always its first job's seed plus one.
   never rose" in every keyed prompt that paints it lit.
 - **Two waters, each one colour.** The river is "slow opaque green-brown river water with pale
   gold glints", and its two pictures say "no blue"; the cave pools are "still clear pale teal
-  cave water". **Paint
-  it dry:** near layers, set pieces, tiles and obstacles are "standing dry with no water painted
-  round its foot", and boats and rafts are "cut off flat along its waterline at the bottom with no
-  water painted". The water is five pictures of its own (`pb-river-…`, `pb-pool-…`,
-  `pb-fx-water`).
+  cave water". **Paint it dry:** near layers, set pieces and obstacles are "standing dry with no
+  water painted round its foot", a block sheet has "no water painted round any piece", and boats
+  and rafts are "cut off flat along its waterline at the bottom with no water painted". The
+  water is five pictures of its own (`pb-river-…`, `pb-pool-…`, `pb-fx-water`).
 - **No fog, mist, smoke, glow, halo, dust or light shaft in a plate or on a sprite.** They are
   ten pictures on flat black, drawn additive (`lighter`) in code. A lit lamp, candle or fire
   on a keyed sheet shows its flame "bright" with "no halo painted round" it. Only the two cards and the six
@@ -120,8 +153,8 @@ no seed comes twice and a `-b` twin is always its first job's seed plus one.
   hand rope … on short thick bamboo posts spaced far apart … no net"; fish baskets and trays are
   "solid … with no see-through weaving"; the tub's bridle is "three thick ropes with wide gaps
   and no net"; the counterweight's timbers are "close together with no gaps to see through".
-- **No ladders.** Stairs are "solid with no open gaps between the treads"; the trestle, the
-  boardwalk and the hoist's guide posts say "no rungs".
+- **No ladders.** Stairs are "solid with no open gaps between the treads"; the bridge's block
+  sheet, the boardwalk and the hoist's guide posts say "no rungs".
 - **A broken thing is one thing in two or three states, left to right**, or two things in two
   rows.
 - **A hiding obstacle is big and solid**: "as tall as a standing man's chest and wider than it is
@@ -196,7 +229,7 @@ that number. It is keyed, not additive: bats are dark, and a dark thing cannot b
 
 | Ride | Built on | From the bottom up | Height | At about |
 | ---- | -------- | ------------------ | ------ | -------- |
-| Counterweight hoist | the engine's `lift` exit with new art (`pbHoist`) | the Deep's camp (216 w), `pb-tile-deep-fill` (160 w), `pb-shaft-chimney` (684 w: guano-streaked rock, pale limestone with the lit cell, the roots, the platform's foundation), `pb-tile-laterite-fill` (130 w), the head of `pb-hoist-stations` | 1190 w: five and a half screens | 85 w a second for 14 s |
+| Counterweight hoist | the engine's `lift` exit with new art (`pbHoist`) | the Deep's camp (216 w), the Deep kit's `fill` cells (160 w), `pb-shaft-chimney` (684 w: guano-streaked rock, pale limestone with the lit cell, the roots, the platform's foundation), the summit kit's `fill` cells (130 w), the head of `pb-hoist-stations` | 1190 w: five and a half screens | 85 w a second for 14 s |
 
 - **The hoist goes up through the hill.** The four bands of `pb-shaft-chimney` pass in turn; the
   lit cell is where raiders step onto the deck. The two guide posts (`pb-tile-hoist-rails`)
@@ -210,7 +243,7 @@ that number. It is keyed, not additive: bats are dark, and a dark thing cannot b
 - At the top the wall is swapped for `pb-sky-dusk` behind the head frame, with `pb-stream-far`
   already crossing it.
 - A plate's top and bottom rows will not match the next picture's. Hide each join behind a row of
-  `pb-tile-deep-ceiling`, a band of roots, or the cell's floor.
+  the Deep kit's `hang` cells, a band of roots, or the cell's floor.
 
 ## Terrain: each zone has its own ground
 
@@ -222,30 +255,144 @@ or less and jumps a taller one, up to 32 w; he jumps a gap of 40 w.
 
 | Zone | Kit | Ground made of | Heights used (w) | What makes it not flat |
 | ---- | --- | -------------- | ---------------- | ---------------------- |
-| The Riverbank | `pb-tile-bank-…` | river clay and pale sand with a dry grass lip, cobbles, driftwood stakes | 0, +16, +32; creek at −16; trunk at +16; platforms at +48 and +64 | a creek mouth under a fallen palm trunk, a jumped bank, a walked flight, a fishing platform, the bridge's head |
-| The Sangker Bridge | `pb-tile-bridge-…` | split-bamboo deck on bamboo trestles, open underneath, over the river | +32, +16; barge at 0; look-out at +64 | a span that sags and drops, a barge under it, a wide stage, two steps down to a low span, a pulled-down span crossed on a raft |
-| The Naga Stair | `pb-tile-stair-…`, `pb-tile-laterite-fill` | laterite steps and landings with a sandstone kerb, the naga balustrade behind | 0, +32, +48, +64; hollow at 0; shelves at +64 and +80 | three walked flights, three landings, a torn gap under a root bridge with a hollow below, the walkway off the top |
-| The Shrine Cave | `pb-tile-shrine-…`, `pb-tile-limestone-fill` | pale flowstone with rimstone pools, under a roof | +32, +16, 0; chasm at −16; rock bridge at +16; shelf at +48; the roof's underside at +96 | a roof with holes, rimstone terraces stepping down with a pool on each, a chasm pool under a natural rock bridge, a floor that breaks |
-| The Deep | `pb-tile-deep-…` | timber boardwalk on posts over an underground river, and guano-crusted rock islands, under a roof | 0, +16, +32; raft and stumps at 0; hung decks at +16 and +64; the roof's underside at +96, at +64 over the passage | water under half the zone, a broken boardwalk crossed on a raft and stumps, two rock islands, a hung deck in a low passage |
-| The Five Towers | `pb-tile-summit-…` over the laterite fill | sandstone paving on a lotus-petal plinth edge over laterite | 0, +16; the Bat Mother's perches at +64 and +80 | the door's plinth, two cover blocks, three fire bowls, two cornice stubs out of the hero's reach |
+| The Riverbank | `pb-tile-bank-blocks` | banded river clay with cobbles and shells in a rim of clods and cobbles, dry grass on trodden sand on the lip | 0, +16, +32; creek at −16; trunk at +16; platforms at +48 and +64 | a creek mouth under a fallen palm trunk, a jumped bank, a walked flight, a fishing platform, the bridge's head |
+| The Sangker Bridge | `pb-tile-bridge-blocks` | a split-bamboo deck on bundles of lashed poles, open underneath on pairs of poles, over the river; closed bays of upright poles for the piers | +32, +16; barge at 0; look-out at +64 | a span that sags and drops, a barge under it, a wide stage, two steps down to a low span, a pulled-down span crossed on a raft |
+| The Naga Stair | `pb-tile-stair-blocks`; `pb-tile-stair-stairs` | small pitted laterite blocks in a rim of big worn ones, laterite paving over a sandstone kerb on the lip, the naga balustrade behind | 0, +32, +48, +64; hollow at 0; shelves at +64 and +80 | three walked flights, three landings, a torn gap under a root bridge with a hollow below, the walkway off the top |
+| The Shrine Cave | `pb-tile-shrine-blocks`; `pb-tile-shrine-arch` | layered pale limestone in a rim of cream flowstone, a wet flowstone floor on the lip, under a roof of the same | +32, +16, 0; chasm at −16; rock bridge at +16; shelf at +48; the roof's underside at +96 | a roof with holes, rimstone terraces stepping down with a pool on each, a chasm pool under a natural rock bridge, a floor that breaks |
+| The Deep | `pb-tile-deep-blocks`; `pb-tile-deep-walk` | layered dark rock in a rim of guano-streaked lumps, a guano crust on the lip, under a roof of the same; and the diggers' timber boardwalk on posts over an underground river | 0, +16, +32; raft and stumps at 0; hung decks at +16 and +64; the roof's underside at +96, at +64 over the passage | water under half the zone, a broken boardwalk crossed on a raft and stumps, two rock islands, a hung deck in a low passage |
+| The Five Towers | `pb-tile-summit-blocks` | big laterite blocks in a rim of sandstone moulding, sandstone paving over a plinth edge of lotus petals on the lip | 0, +16; the Bat Mother's perches at +64 and +80 | the door's plinth, two cover blocks, three fire bowls, two cornice stubs out of the hero's reach |
 
 Every fight is on a flat run of seven blocks (112 w) or more. Height is for flavour, loot, short
 cuts and the raiders' perches, never a wall in the middle of a fight.
+
+## Tile kits: one block painting, cut 3 × 3
+
+The first list painted each zone's ground as three to eight separate jobs (a top strip, end caps,
+a fill, an underside, steps, ledges, faces). Separate paintings never agree: colour, value, stone
+size and light drift from cell to cell, their ends are hard and square, and the map reads patched.
+Now each zone's ground is **one painting**, `pb-tile-<zone>-blocks` (with a second seed, `-b`): a
+single rounded block of the ground that is cut into a 3 × 3 grid (corner, edge, corner / edge,
+centre, edge / corner, edge, corner), the way a hand-made tileset is built. Every cell then shares
+one palette, one light and one stone size, and the rounded rim makes every join clean.
+
+A block sheet is 16:9 on magenta, in its zone's light sentence and its zone's palette, and holds
+these pieces, set apart, painted together:
+
+| Piece | What it is | Scaled to | Gives |
+| ----- | ---------- | --------- | ----- |
+| A, the solid block | a square of the ground, as wide as tall, a soft rounded rim of the edge stuff on all four sides, the inside filled evenly | 48 × 48 w | 3 × 3 cells: the four outside corners, the four edge middles, the centre |
+| B, the frame | a square ring of the same ground round a square hole of magenta, the same rim outside and round the hole | 64 × 64 w; 80 × 80 or 96 × 96 w where that puts the wall's inside rim on a 16 w line | the inside corners, and more edge middles from its straight runs |
+| C, the bar | a level bar three times as wide as tall, rimmed all round | 48 × 16 w | a ledge's left end, middle and right end; the half-block tread |
+| D, the single block | a small square block, rimmed all round | 16 × 16 w | a lone floating block or a stepping stone |
+| E, the top lip | a long level strip of what lies on the walked top, with a rounded end at each side | 16 w tall, a whole number of cells long | what code lays along every top and over the top corners |
+| F, the fringe | a long level strip of what hangs under the ground, flat along its top | 16 w tall, eight cells long | what code hangs under every underside |
+
+The Five Towers has nothing under its platform and so no F. No prompt asks for a grid, numbers,
+tile lines or labels: a picture model draws them. The cutter finds the grid.
+
+**The cutter** is code for later; nothing here has been run. What it does:
+
+1. `purekey` the magenta, then find each piece's bounding box. The solid square is A, the square
+   with a hole is B, the piece three times as wide as tall is C, the smallest square is D, and of
+   the long strips the upper is E and the lower is F.
+2. Quantize the **whole sheet** to one palette of about 24 colours before anything is cut, so
+   every cell of the kit shares it. A `-b` sheet that gives variants is mapped onto the first
+   sheet's palette, not quantized on its own.
+3. Scale each piece to its size in the table: a smooth downscale to twice that size, then
+   nearest-neighbour to the size itself, so the pixels stay hard. Measure B's wall first and take
+   the size that makes it 16 or 32 w thick.
+4. Cut every piece on a 16 w grid.
+5. Make the centre cell and every edge-middle cell tile: wrap each by half a cell and heal the
+   seam that lands in its middle, sideways for a top or bottom edge, up and down for a side edge,
+   both ways for the centre.
+6. Lay E's lip over the top-row cells and the two top corners, its walk line on the cell's first
+   full row. Keep E's two rounded ends: the left one closes `capL` and the right one `capR`, and
+   they close the lip where it meets a rising wall at `innerL` and `innerR`.
+7. Write the cells into the 128 × 128 w kit atlas, eight cells to a row, in the rows that
+   `apps/web/games/steel-and-dust/src/render/tiles/tile-cells.js` names:
+
+| Atlas row | Cells | From the block sheet |
+| --------- | ----- | -------------------- |
+| 0 | `top` × 8 | A's top-middle cell and B's top run, under E's lip; more from the `-b` sheet |
+| 1 | `fill` × 8 | A's centre cell, the same cell wrapped by half a cell, and the `-b` sheet's |
+| 2 | `deep` × 8 | the `fill` row shaded by the kit's `depthShade` |
+| 3 | `capL`, `capR` | A's top-left and top-right corners under E's rounded ends |
+| 3 | `faceL` × 2, `faceR` × 2 | A's left-middle and right-middle cells; B's left and right runs |
+| 3 | `innerL`, `innerR` | the cells of B's bottom wall under the hole's two lower corners: a top with the rim curving up into the wall beside it |
+| 4 | `under` × 6, `underL`, `underR` | A's bottom-middle cell and B's bottom run; A's bottom-left and bottom-right corners |
+| 5 | `hang` × 8 | F cut in eight; clear in the Five Towers |
+| 6 | `half` × 4 | C's three cells and D, each with its middle eight rows taken out so the top rim meets the bottom rim, in the top half of the cell |
+| 6 | `ledgeL`, `ledgeM` × 2, `ledgeR` | C's left end, C's middle and the `-b` sheet's middle, C's right end, under E's lip |
+| 7 | `back` × 8 | no kit of Phnom Banan has a back-wall job (the two caves' walls are the plates `pb-shrine-back` and `pb-deep-back`): the `fill` row at twice the `depthShade`, for the inside of the creek mouth, the stair's hollow and the chasm |
+
+Variants come from every straight run on the sheet (A's edge middles, B's four runs, the length
+of E and F) and from the `-b` seed: when both seeds come well, the better one is the kit and the
+other gives its second looks. **No engine change is needed: the atlas layout stays as
+`tile-cells.js` has it**, and the terrain drawer reads a block-sheet kit as it reads any other.
+
+What has no cell in the atlas is kept as a small piece of its own beside it, set by hand like any
+dressing: D, the lone block; and B's two upper inside corners, for where a cave's roof meets a
+wall.
+
+What the first list's cell jobs gave that the block sheets do not:
+
+- **Steps.** A jumped step is the kit's own `capL` over `faceL`; a walked flight of 8 w steps is
+  the `half` cells (the bank's flight to the bridge's head, the two steps down to the bridge's
+  low span, the steps off the hoist's head). Only the Naga Stair's own flights keep a painting
+  (`pb-tile-stair-stairs`, twice): they are the zone's landmark, and they name the stair's
+  palette.
+- **Rimstone terraces.** The Shrine Cave's steps between its halls are jumped blocks of its kit:
+  the block's own flowstone rim is the bowl's lip, `pb-pool-rims` stands on each tread and the
+  pool lies behind it.
+- **Platforms on legs.** The bank's bamboo fishing platforms and the stair's fallen coping stones
+  on their stumps are the bamboo stage and the sandstone slab of `pb-platforms`. The Shrine
+  Cave's rock shelf is its kit's `ledge` cells.
+- **Pillars, piers and posts.** A free rock pillar or a masonry pier is a `faceL` beside a
+  `faceR`, tiled upward. The bamboo post and the timber post that two face sheets held are gone:
+  a platform stands on the legs of its own sprite, and the boardwalk on its own posts.
+- **Ceilings.** A cave's roof is a block overhead like any other: its underside is the kit's
+  `under` cells with F's stalactites hanging from them. The three sleeping bats of the Deep's
+  old ceiling strip are not painted on the fringe: bats come from `pb-deep-roost` and
+  `pb-life-bats`, so none repeats along the roof.
+- **The fills two zones shared** are gone: the laterite fill of the stair and the summit, and the
+  limestone fill of the cliff and the Shrine Cave. Each zone's fill is its own block's centre.
+  The cliff behind the walkway is the Shrine Cave kit's `fill` cells, tinted 0.3 toward
+  `#d8cca0`; the foot of the hoist's shaft is the Deep kit's and its head the summit kit's.
+- **Ends that told a story** (the undercut bank, the snapped span, the stair torn by fig roots,
+  the stepped plinth corner) are rounded ends now; the story is told by the dressing sheets, the
+  near layers, the root bridge and the hanging halves of `pb-bridge-span-break`.
+
+**The Sangker Bridge is the one kit that is not solid ground**: a split-bamboo deck on trestles
+with the river showing under it. Its sheet is the same six pieces in bamboo. A is a closed bay
+(upright poles side by side in a rim of lashed pole bundles) for the piers a fighter climbs out
+at and for the bridge's two abutments. B is the **open bay**: a bundle above and below and a pair
+of poles at each side, round an opening of magenta. A span or the stage is laid as a block one
+course tall, so it takes C's `ledge` cells under E's slats with F's baskets and gourds hanging
+below; B's side runs are the legs, tiled down into the river as dressing under every second
+block, and B's top run is a floor bundle with nothing under it. The braced pair of the first
+list is not asked for: a slanting brace in every bay can come as a ladder.
+
+**The Deep has two floors and one kit.** Its rock (the landing rock, the great island, the camp,
+the roof) is the block sheet. Its other floor, the diggers' boardwalk, is not ground but a made
+thing, like the walkway on the cliff: `pb-tile-deep-walk` (twice) is one strip of planks on a
+beam and braced posts, laid as platforms over the river, and a length of it cut above the posts
+and hung on two ropes drawn in code is each hung deck. It names the Deep's palette for its dust
+and its shade and is folded onto the block sheet's 24 colours with the rest of the kit.
 
 ## The crossings: what carries the hero to the next ground
 
 | From | To | The made thing | Kind | Art | In the engine |
 | ---- | -- | -------------- | ---- | --- | ------------- |
-| The Riverbank | The Naga Stair | the bamboo bridge over the Sangker | walked, and fought on | `pb-tile-bridge-…`, `pb-bridge-stage`, `pb-bridge-heads`, `pb-bridge-span-break`, `pb-boats`, `pb-bridge-far` | a zone of its own: ground with the bridge kit over a `pool` moat; one `crumble` span; boats as platforms |
-| The Naga Stair | The Shrine Cave | the guano diggers' plank walkway along the cliff | walked | `pb-catwalk`, `pb-catwalk-ends`, `pb-cave-mouth`, `pb-tile-limestone-fill` | a run of platforms over an `air` moat on the road between the zones; `fallingPlanks` behind the hero |
+| The Riverbank | The Naga Stair | the bamboo bridge over the Sangker | walked, and fought on | `pb-tile-bridge-blocks`, `pb-bridge-stage`, `pb-bridge-heads`, `pb-bridge-span-break`, `pb-boats`, `pb-bridge-far` | a zone of its own: ground with the bridge kit over a `pool` moat; one `crumble` span; boats as platforms |
+| The Naga Stair | The Shrine Cave | the guano diggers' plank walkway along the cliff | walked | `pb-catwalk`, `pb-catwalk-ends`, `pb-cave-mouth`, the Shrine Cave kit's `fill` cells as the cliff | a run of platforms over an `air` moat on the road between the zones; `fallingPlanks` behind the hero |
 | The Shrine Cave | The Deep | the hollow flowstone floor | a drop | `pb-floor-break` | the `fall` exit with new art |
 | The Deep | The Five Towers | the diggers' counterweight hoist up the chimney | a ride, upward | `pb-hoist`, `pb-counterweight`, `pb-shaft-chimney`, `pb-tile-hoist-rails`, `pb-hoist-gear`, `pb-hoist-stations` | the `lift` exit with new art |
 
 Inside the zones, smaller made things do the same work: the fallen palm trunk over the creek
 (`pb-trunk-bridge`), the fishing platforms, the sand barge and the raft under the bridge
 (`pb-boats`), the fig-root bridge over the stair's torn gap (`pb-root-bridge`), the rimstone
-terraces and the natural rock bridge (`pb-tile-shrine-arch`), the boardwalks, the tethered raft
-and the stalagmite stumps (`pb-deep-floats`), the decks hung on ropes (`pb-tile-deep-ledges`).
+terraces and the natural rock bridge (`pb-tile-shrine-arch`), the boardwalks and the decks hung
+on ropes (`pb-tile-deep-walk`), the tethered raft and the stalagmite stumps (`pb-deep-floats`).
 
 ## Where each obstacle and breakable goes
 
@@ -362,8 +509,9 @@ heads, the guardian lions, the dripping-water shrine, the bell pavilion, the tow
   with pink ears loses them. Fold pink toward `#6c5040` before the key.
 - **Bats facing both ways, or as birds.** The stream's bats must all fly left. A band that comes
   mixed is cut into single bats by hand and the wrong ones mirrored.
-- **Red on magenta.** Laterite on the stair, the summit and the door, the carnelian beads, the
-  krama. Look at every lit red edge; a stair that comes rose is folded toward `#a8582c`.
+- **Red on magenta.** Laterite on the stair's and the summit's block sheets, the flights and the
+  door, the carnelian beads, the krama. Look at every lit red edge; a stair that comes rose is
+  folded toward `#a8582c`.
 - **An evening that goes pink, red or violet** (`pb-sky-dusk`, `pb-summit-far`, `pb-towers`, the
   door). Fold pink toward `#e0a848` and violet toward `#2c5870`. A sky that comes near black is
   lifted toward `#3c6474`.
@@ -383,14 +531,24 @@ heads, the guardian lions, the dripping-water shrine, the bell pavilion, the tow
   towers are cut out singly and set five in a row.
 - **Open decks.** The hoist may come as a cage or a basket. The prompt gives the deck's width
   against the rail's height.
-- **Bamboo as mesh or as ladders.** `pb-tile-bridge-top`, `pb-tile-bridge-trestle`, `pb-catwalk`,
-  `pb-waterwheel`, `pb-tile-bank-ledges`. A lattice is redrawn by hand as a few thick poles.
-- **Strips that must tile and stay open** (`pb-tile-bridge-top`, `pb-tile-deep-walk`,
-  `pb-catwalk`, `pb-naga-rail`): each has a second seed; if the posts come uneven, the strip is
-  cut to one bay and repeated.
-- **Tiles.** As on Bokor: a top strip may show its top surface; ends will not match exactly;
-  counts ("eight steps", "three blocks wide") are often off by one. The stair's flights are
-  scaled by hand until one step is 16 × 8 w.
+- **Bamboo as mesh or as ladders.** `pb-tile-bridge-blocks`, `pb-catwalk`, `pb-waterwheel`,
+  `pb-platforms`. A lattice is redrawn by hand as a few thick poles.
+- **Strips that must tile and stay open** (`pb-tile-deep-walk`, `pb-catwalk`, `pb-naga-rail`):
+  each has a second seed; if the posts come uneven, the strip is cut to one bay and repeated.
+- **Block sheets.** A new kind of picture, and each zone's whole ground: all six have a second
+  seed. A sheet may come as a scene, with a drawn grid or labels, with the frame's hole filled,
+  with pieces touching, or with a block that is a rounded hill and not a square; a rim may come
+  thicker on one piece than another. A piece that fails is taken from the `-b` sheet, mapped onto
+  the first sheet's palette. A strip (E or F) that fails on both is drawn by hand in the sheet's
+  palette.
+- **The bridge's open bay** must come open: bundles and pole pairs round magenta. If it comes
+  filled, the legs are cut from the closed bay's rim; if it comes as a lattice or a ladder, they
+  are drawn by hand as two poles.
+- **Pale and dark rock on magenta.** The Shrine Cave's sheet may come washed out and the Deep's
+  near black; each is lifted or lowered toward its plate (`pb-shrine-back`, `pb-deep-back`)
+  before the 24 colours are taken.
+- **Counts** ("eight steps", "three times as wide") are often off by one. Each piece of a block
+  sheet is scaled on its own; the stair's flights are scaled by hand until one step is 16 × 8 w.
 - **Three states** (`pb-bridge-span-break`, `pb-floor-break`, `pb-bucket-drop`,
   `pb-barricade-break`, `pb-braziers`) can come as three different things.
 - **Loops** (`pb-fx-drips`, the myna, the leaves, the flames) are key shapes, not smooth loops;

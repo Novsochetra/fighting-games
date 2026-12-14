@@ -4,6 +4,7 @@ from pathlib import Path
 
 from batch_parts import actors, effects, fig, forest, moat, ravine, shared, terrace
 from batch_parts.doc import HEAD, TAIL
+from batch_parts.seeds import SEEDED
 
 HERE = Path(sys.argv[0]).resolve().parent
 FIRST_SEED = 21001
@@ -18,13 +19,16 @@ COLUMNS = '| Name | Seed | Layer or use | Parallax | Final game size | How to cu
 RULE = '| ---- | ---- | ------------ | -------- | --------------- | ---------- | ----------------- | ---- |'
 
 
-# every job has a seed of its own, so a batch that outgrows the mission's range must stop here
-# instead of handing a second job a seed that is already used
-def seed_at(index):
-    seed = FIRST_SEED + index
+# a job's seed is its name's place in `seeds.py`, so no job's seed moves when another job leaves the
+# batch or joins it; a name with no place there must be added at its end, inside the mission's range
+def seed_of(name):
+    if name not in SEEDED:
+        raise SystemExit(f'{name} has no seed: add it at the end of batch_parts/seeds.py')
+
+    seed = FIRST_SEED + SEEDED.index(name)
 
     if seed > LAST_SEED:
-        raise SystemExit(f'job {index + 1} needs seed {seed}, past the mission\'s range {FIRST_SEED}-{LAST_SEED}')
+        raise SystemExit(f'{name} needs seed {seed}, past the mission\'s range {FIRST_SEED}-{LAST_SEED}')
 
     return seed
 
@@ -44,13 +48,13 @@ def section_rows(title, specs, jobs, twins):
     rows = [f'### {title}', '', COLUMNS, RULE]
 
     for spec in specs:
-        seed = seed_at(len(jobs))
+        seed = seed_of(spec['name'])
         jobs.append(batch_job(spec, spec['name'], seed))
         seeds = str(seed)
         risk = spec['risk']
 
         if spec['twin']:
-            second = seed_at(len(jobs))
+            second = seed_of(spec['name'] + '-b')
             jobs.append(batch_job(spec, spec['name'] + '-b', second))
             seeds = f'{seed}, {second}'
             risk += f', second seed `{spec["name"]}-b`'
@@ -72,8 +76,10 @@ def build():
 
 def main():
     jobs, tables, twins = build()
+    used = {job['name'] for job in jobs}
     count = {
-        'jobs': len(jobs), 'twins': len(twins), 'last': jobs[-1]['seed'],
+        'jobs': len(jobs), 'twins': len(twins), 'last': max(job['seed'] for job in jobs),
+        'retired': len([name for name in SEEDED if name not in used]),
         'minutes': round(len(jobs) * SECONDS_A_PAINTING / 60),
     }
 

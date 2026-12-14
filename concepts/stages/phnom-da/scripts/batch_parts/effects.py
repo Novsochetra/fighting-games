@@ -24,7 +24,7 @@ AIR = ('Rain, run-off and light (on black, additive)', [
         'medium (Kulen\'s mist came as a flat band)'),
     job('pd-fx-drips', R21, False,
         f'pixel art sprite sheet {BLACK}, 6 frames in one row, one drop of water falling from an overhang, each frame the same size with the top of the frame as the overhang: frame 1 a small bead hanging at the top; frame 2 the bead stretched long; frame 3 the drop falling free a third of the way down; frame 4 the drop near the bottom; frame 5 a small splash crown at the bottom; frame 6 a flat ripple ring fading; pale blue-silver with one bright pixel of light on the upper left of the drop, the light from the upper left, only water, no pink, no purple, no outlines, no text',
-        'additive at 0.7: drips from every underside strip, the eaves, the cave\'s ceiling and the scaffold (21:9, black)', '1.0', '6 cells of 16 × 64 s; the fall is stretched to the height in code',
+        'additive at 0.7: drips from every underside fringe, the eaves, the cave\'s ceiling and the scaffold (21:9, black)', '1.0', '6 cells of 16 × 64 s; the fall is stretched to the height in code',
         'scale 0.2, no key, cut in sixths',
         'one drip in six frames: bead, stretched, falling, low, splash, ripple',
         'low'),

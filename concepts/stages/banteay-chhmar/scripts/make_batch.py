@@ -4,6 +4,7 @@ from pathlib import Path
 
 from batch_parts import actors, baray, effects, gallery, heap, moat, shared
 from batch_parts.doc import HEAD, TAIL, table
+from batch_parts.seeds import SEEDS
 
 HERE = Path(sys.argv[0]).resolve().parent
 FIRST_SEED = 27001
@@ -17,12 +18,18 @@ COLUMNS = ['Name', 'Seed', 'Layer or use', 'Parallax', 'Final game size', 'How t
 TWIN_COLUMNS = ['Job', 'Why it has a twin']
 
 
-# every job has a seed of its own, so a batch that outgrew the mission's range must fail here
-def seed_at(index):
-    seed = FIRST_SEED + index
+# seeds are looked up by name so adding or removing a job moves no other job's seed
+def seed_of(name, jobs):
+    seed = SEEDS.get(name)
 
-    if seed > LAST_SEED:
-        raise SystemExit(f'job {index + 1} is past the last seed of the mission, {LAST_SEED}')
+    if seed is None:
+        raise SystemExit(f'{name} has no seed in batch_parts/seeds.py')
+
+    if not FIRST_SEED <= seed <= LAST_SEED:
+        raise SystemExit(f'{name} has seed {seed}, outside {FIRST_SEED} to {LAST_SEED}')
+
+    if any(made['seed'] == seed for made in jobs):
+        raise SystemExit(f'{name} has seed {seed}, which another job has already')
 
     return seed
 
@@ -47,13 +54,13 @@ def build():
         rows = []
 
         for spec in specs:
-            seed = seed_at(len(jobs))
+            seed = seed_of(spec['name'], jobs)
             jobs.append(batch_job(spec, spec['name'], seed))
             seeds = str(seed)
             risk = spec['risk']
 
             if spec['twin']:
-                second = seed_at(len(jobs))
+                second = seed_of(spec['name'] + '-b', jobs)
                 jobs.append(batch_job(spec, spec['name'] + '-b', second))
                 seeds = f'{seed}, {second}'
                 risk += f', second seed `{spec["name"]}-b`'
@@ -68,7 +75,13 @@ def build():
 
 def main():
     jobs, tables, twins = build()
-    count = {'jobs': len(jobs), 'twins': len(twins), 'last': jobs[-1]['seed'], 'minutes': round(len(jobs) * 13 / 60)}
+    stale = sorted(set(SEEDS) - {made['name'] for made in jobs})
+
+    if stale:
+        raise SystemExit(f'batch_parts/seeds.py names jobs that are not in the batch: {stale}')
+
+    last = max(made['seed'] for made in jobs)
+    count = {'jobs': len(jobs), 'twins': len(twins), 'last': last, 'minutes': round(len(jobs) * 13 / 60)}
 
     (HERE / 'batch1.json').write_text(json.dumps(jobs, indent=2, ensure_ascii=False) + '\n')
     text = HEAD.format(**count) + '\n\n'.join(tables) + '\n' + TAIL.format(twin_table=table(TWIN_COLUMNS, twins), **count)

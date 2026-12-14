@@ -341,5 +341,14 @@ KITS = {'kk-road': road, 'kk-moat': moat, 'kk-tier': tier, 'kk-top': top}
 KIT_OPTIONS = {name: {'depthShade': 0.1, 'depthMax': 0.4} for name in KITS}
 
 
+def from_sheet_or_strips(name, make):
+    # kk_blocks reads this module's ramps, so it is imported here and not at the top
+    import kk_blocks
+
+    kit = name.removeprefix('kk-')
+
+    return kk_blocks.block_kit(kit) if kk_blocks.has_sheet(kit) else make()
+
+
 def kits(names=None):
-    return {name: make() for name, make in KITS.items() if not names or name in names}
+    return {name: from_sheet_or_strips(name, make) for name, make in KITS.items() if not names or name in names}

@@ -16,11 +16,12 @@ GREEN = 'deep green, olive and yellow-green leaves and no bright emerald green'
 # the temple is real, so its stones show what the real ones show and nothing that could be a god
 CARVE = 'the only carving is leaf scrolls and lotus petals, no figures, no faces'
 # the end of every keyed sheet
-NOS = (
-    'the shade deep blue-green and not black, no ladders, no flags, no signs, no symbols, no people, '
+BANS = (
+    'no ladders, no flags, no signs, no symbols, no people, '
     'no text, no fog, no mist, no rain, no glow, no light rays, '
     'no pink, no purple, no black areas, clear readable details, dark outlines'
 )
+NOS = f'the shade deep blue-green and not black, {BANS}'
 # the end of every plate that is not keyed
 PLATE = (
     'no fog, no mist, no light rays, no rain, no characters, no birds, no flags, no signs, '
@@ -45,57 +46,101 @@ STONE = (
     'sage lichen patches and deep green moss'
 )
 
+# every ground is one palette, named once here: its colour words stand, word for word, in the ground's
+# block sheet and in every other sheet that is laid on that ground, so the pieces agree when they meet
 ZONES = {
     'bank': {
+        'name': 'the earth bank',
         'light': L_MOAT,
-        'mat': 'packed red-brown earth with lumps of pitted rust-red laterite, pebbles and thin pale roots',
-        'lip': 'a bank edge of red-brown earth under a low kerb of pitted rust-red laterite blocks and a thick lip of wet grass that hangs a few pixels over the front, with small rain puddles, fallen leaves and tiny yellow flowers on it',
-        'grid': 'built from equal square units on one regular pixel grid so pieces fit together',
-        'hang': 'thin roots, trailing grass and a few loose laterite lumps, wet with small water drops clinging to the tips',
+        'palette': 'rust-red, red-brown, warm tan and grass-green, with deep umber-brown as its deepest shade, not black',
+        'ground': 'the wet earth bank of a temple moat',
+        'rim': 'rounded lumps of pitted laterite bedded in packed earth',
+        'fill': 'packed earth with small lumps of pitted laterite, pebbles and thin pale roots',
+        'units': 'the lumps and the pebbles',
+        'lip': 'a low kerb of pitted laterite blocks under a thick lip of wet grass, with small rain puddles and fallen leaves on it',
+        'hang': '',
+        'extra': '',
     },
     'cause': {
+        'name': 'the causeway',
         'light': L_MOAT,
-        'mat': 'big squared blue-grey sandstone blocks of an old Khmer temple causeway with fine dark blue-green joints, pale cream and sage lichen patches and deep green moss in the joints',
-        'lip': 'a causeway edge of big worn sandstone paving slabs with a rounded moulded stone lip that hangs a few pixels over the front, with small rain puddles, wet fallen leaves, short tufts of grass and tiny ferns in the joints',
-        'grid': 'every stone block the same size, square blocks on one regular pixel grid',
-        'hang': 'broken slab ends and stone teeth of different lengths, thin roots, trailing creepers, beards of moss and a few loose stones, wet with small water drops clinging to the tips',
+        'palette': 'pale blue-grey, mid blue-grey, cream, sage and moss-green, with deep blue-green as its deepest shade, not black',
+        'ground': 'an old Khmer temple causeway of sandstone after rain',
+        'rim': 'big worn sandstone edge stones with moss in their joints',
+        'fill': 'small squared sandstone blocks in level courses with fine joints and flecks of lichen',
+        'units': 'the stones',
+        'lip': 'worn sandstone paving slabs with a rounded moulded lip, small rain puddles, wet leaves and tufts of grass in the joints',
+        'hang': 'broken slab ends and stone teeth of different lengths, thin roots, creepers and beards of moss',
+        'extra': 'plain stones with no carving, no figures, no faces, ',
     },
     'deck': {
+        'name': 'the boardwalk',
         'light': L_FIELD,
-        'mat': 'new honey-gold sawn timber beams and thick yellow-green bamboo poles lashed with tan rattan rope',
-        'lip': 'a boardwalk deck of thick honey-gold planks laid crosswise and seen end-on as a row of square plank ends that stand a few pixels proud of the long beam under them, with wet fallen leaves, a little sawdust and one coil of rope on it',
-        'grid': 'every plank end the same size and every post the same width on one regular pixel grid',
-        'hang': 'the round ends of joists, two hanging rope ends of different lengths, one lashed bamboo brace and one small unlit clay oil lamp hanging on a cord',
+        'palette': 'honey-gold, pale straw, amber-brown, yellow-green and tan, with deep olive-brown as its deepest shade, not black',
     },
     'rubble': {
+        'name': 'the rubble',
         'light': L_FIELD,
-        'mat': 'tumbled blue-grey sandstone blocks of a fallen Khmer temple lying at small odd angles and jammed tight together, with dark earth, leaf litter, thin roots and deep green moss packed between them',
-        'lip': 'the level tops of fallen sandstone blocks with a ragged lip of moss, leaf litter and small ferns that hangs a few pixels over the front, with rain puddles in the hollows and a few fallen yellow leaves on it',
-        'grid': 'built from equal square units on one regular pixel grid so pieces fit together',
-        'hang': 'block corners and stone teeth of different lengths, hanging roots, fern fronds, beards of moss and a few loose stones, wet with small water drops clinging to the tips',
+        'palette': 'grey-green, moss-green, olive, ochre and earth-brown, with deep moss-green as its deepest shade, not black',
+        'ground': 'a field of fallen temple stones in a wet forest',
+        'rim': 'tumbled sandstone blocks lying at small odd angles under cushions of moss',
+        'fill': 'small tumbled sandstone blocks jammed tight together with earth, leaf litter and thin roots between them',
+        'units': 'the stones',
+        'lip': 'a ragged lip of moss, leaf litter and small ferns with rain puddles and a few ochre leaves',
+        'hang': 'block corners and stone teeth of different lengths, hanging roots, fern fronds and beards of moss',
+        'extra': 'plain stones with no carving, no figures, no faces, ',
     },
     'roof': {
+        'name': 'the gallery roofs',
         'light': L_ROOFS,
-        'mat': 'the curved stone roof of an old Khmer temple gallery, long blue-grey sandstone roof stones carved with rows of rounded ridges like roof tiles, in level courses, with pale cream lichen, dark rain streaks and deep green moss in the grooves',
-        'lip': 'a roof ridge of big worn capping stones with a rounded lip that hangs a few pixels over the front, the low stumps of a few broken ridge finials, cushions of moss, rain puddles, fallen leaves and small ferns on it',
-        'grid': 'every roof stone the same size in level courses on one regular pixel grid',
-        'hang': 'stepped corbel stones of different lengths, hanging tree roots, trailing creepers and beards of moss, wet with small water drops clinging to the tips',
+        'palette': 'pale gold-grey, warm grey, cream, olive and umber, with deep blue-green as its deepest shade, not black',
+        'ground': 'the stone roof of an old Khmer temple gallery in the low sun',
+        'rim': 'big worn sandstone capping stones with cushions of moss in their joints',
+        'fill': 'long sandstone roof stones carved with rows of rounded ridges like roof tiles, in level courses',
+        'units': 'the roof stones',
+        'lip': 'a roof ridge of worn capping stones with a rounded lip, a few low stumps of broken finials, cushions of moss, rain puddles and fallen leaves',
+        'hang': 'stepped corbel stones of different lengths, hanging tree roots, creepers and beards of moss',
+        'extra': 'roof stones of stone and not clay tiles, no other carving, no figures, no faces, ',
     },
     'pass': {
+        'name': 'the Passages',
         'light': L_PASS,
-        'mat': 'blue-grey sandstone wall blocks of an old Khmer temple gallery in level courses with fine dark blue-green joints, damp stains, pale lichen and dark green moss in the joints',
-        'lip': 'a gallery floor edge of big worn sandstone paving slabs with a rounded front lip that hangs a few pixels over the front, with shallow rain puddles, drifted dry leaves, crumbs of fallen stone and a thin trickle of water on it',
-        'grid': 'every stone block the same size in level courses on one regular pixel grid',
-        'hang': 'stepped corbel stones of different lengths, hanging tree roots, a strand of old rope and beards of moss, wet with small water drops clinging to the tips',
+        'palette': 'pale blue-white, blue-grey, slate-blue, grey-green and dull teal, with deep slate-blue as its deepest shade, not black',
+        'ground': 'the floor and the vault of a gallery inside an old Khmer temple',
+        'rim': 'big worn damp sandstone edge stones with moss in their joints',
+        'fill': 'small squared sandstone wall blocks in level courses with fine joints and damp stains',
+        'units': 'the stones',
+        'lip': 'worn sandstone paving slabs with a rounded front lip, shallow rain puddles, drifted dry leaves and crumbs of fallen stone',
+        'hang': 'stepped corbel stones of different lengths, hanging tree roots, a strand of old rope and beards of moss',
+        'extra': 'plain stones with no carving, no figures, no faces, ',
     },
     'heap': {
+        'name': 'the heap',
         'light': L_HEAP,
-        'mat': 'great tumbled blue-grey sandstone blocks of a fallen Khmer temple tower lying at small odd angles and jammed tight together, with dry leaves, thin roots and deep green moss packed between them',
-        'lip': 'the level tops of great fallen sandstone blocks with a ragged lip of moss and dry leaves that hangs a few pixels over the front, with small ferns, one fallen stone carved with lotus petals and rain puddles in the hollows',
-        'grid': 'built from equal square units on one regular pixel grid so pieces fit together',
-        'hang': 'block corners and stone teeth of different lengths, hanging roots, beards of moss and a few loose stones, wet with small water drops clinging to the tips',
+        'palette': 'pale silver-aqua, blue-jade, grey-teal, sea-green and straw, with deep blue-green as its deepest shade, not black',
+        'ground': 'the heap of a fallen Khmer temple tower at the blue hour',
+        'rim': 'great tumbled sandstone blocks lying at small odd angles',
+        'fill': 'small tumbled sandstone blocks jammed tight together with dry leaves, thin roots and moss between them',
+        'units': 'the stones',
+        'lip': 'a ragged lip of moss and dry straw-coloured leaves, with small ferns and rain puddles in the hollows',
+        'hang': '',
+        'extra': 'plain stones with no carving, no figures, no faces, ',
     },
 }
+BLOCK_RULES = (
+    'every piece in the same colours and the same light, the rim the same thickness and the same rounding on every '
+    'piece, {units} the same size on every piece, the fill evenly patterned so it repeats, straight sides and level '
+    'tops between the rounded corners, flat magenta between the pieces and nothing touching the edges of the '
+    'picture, nothing standing on the pieces'
+)
+BLOCK_END = (
+    'no bright emerald green, no people, no symbols, no text, no fog, no mist, no glow, no light rays, '
+    'no pink, no purple, no black areas, clear readable details, dark outlines'
+)
+BLOCK_CUT = (
+    'as "Tile kits: one block painting, cut 3 × 3" says: `purekey`, one palette of 24 colours for the whole sheet, '
+    'the pieces found by their shape, sized to 48 × 48, 64 × 64, 48 × 16 and 16 × 16 w, cut on a 16 w grid'
+)
 
 
 def job(name, ratio, magenta, text, use, parallax, size, cut, show, risk, twin=''):
@@ -105,95 +150,57 @@ def job(name, ratio, magenta, text, use, parallax, size, cut, show, risk, twin='
     }
 
 
-def tile_top(zone, extra=''):
+def on_tiles(zone):
     words = ZONES[zone]
 
-    return (
-        f'{TS}, one long top-edge terrain strip that runs perfectly level across the full width from the left edge '
-        f'to the right edge of the picture, as a band across the middle of the picture with flat magenta above it '
-        f'and below it: the walkable top line is one straight level line, on it {words["lip"]}, and under the lip two '
-        f'courses of {words["mat"]}, {words["grid"]}, the band is cut off straight and flat along its bottom so more tiles '
-        f'can go under it, the same all along so its left end matches its right end and it tiles sideways with a '
-        f'seamless edge, lit by {words["light"]}, {extra}nothing standing on it, no plants taller than the grass, {GREEN}, {NOS}'
-    )
+    return f'in the colours of the tiles of {words["name"]}, {words["palette"]}'
 
 
-def tile_caps(zone, edge):
+def tile_blocks(zone):
     words = ZONES[zone]
 
+    count = 'six' if words['hang'] else 'five'
+    fringe = ''
+
+    if words['hang']:
+        fringe = (
+            '; and under it a second long strip of what hangs under this ground, its top edge straight and level: '
+            f'{words["hang"]}'
+        )
+
     return (
-        f'{TS}, 2 separate end cap pieces of a raised terrain mass standing apart with a wide gap of flat magenta '
-        f'between them: on the left a left end cap whose outer side is its left side, on the right a right end cap '
-        f'whose outer side is its right side, each three blocks wide and four blocks tall with a straight level '
-        f'walkable top line and on it {words["lip"]}, each made of {words["mat"]}, {words["grid"]}, the outer side of each is '
-        f'{edge}, the inner side and the bottom of each are cut off perfectly straight and flat so it joins the next '
-        f'tile, the outer face of the left cap is bright and the outer face of the right cap is in deep blue-green '
-        f'shade, lit by {words["light"]}, flat magenta open air beyond each outer side, {GREEN}, {NOS}'
+        f'{TS}, one single painting of the {count} pieces that the ground of {words["ground"]} is cut from, set well '
+        f'apart on flat magenta, in one palette of {words["palette"]}: at the upper left one solid square block, as '
+        f'wide as it is tall, with a soft rounded rim on all four sides, a bumpy, chunky outline of {words["rim"]}, '
+        f'its corners rounded like a worn pebble, its inside filled evenly with {words["fill"]}, quiet and low in contrast, all of one size, '
+        f'no big feature in the middle; beside it a square frame of the same ground, one third wider, a ring whose '
+        f'wall is a third as thick as the block is wide, with a square hole of flat magenta in its middle and the '
+        f'same rim round its outside and round the hole; at the upper right a flat level bar of the same ground, '
+        f'three times as wide as it is tall, and under it one small square block a third as wide as the solid '
+        f'block, both rimmed all round; across the lower part, alone on the magenta, one long thin level strip of '
+        f'what lies along the walkable top: {words["lip"]}, with a rounded end at each side{fringe}; '
+        f'{BLOCK_RULES.format(units=words["units"])}, lit by {words["light"]}, {words["extra"]}{BLOCK_END}'
     )
 
 
-def tile_under(zone, extra=''):
+def block_job(zone, text, use, show):
+    name = ZONES[zone]['name']
+
+    return job(
+        f'bm-tile-{zone}-blocks', R16, True, text, f'{use} (16:9, magenta)', '1.0',
+        f'`kit-bm-{zone}.png`: 128 × 128 w, 8 × 8 cells of 16 w', BLOCK_CUT, show,
+        'high (every piece must come in one style, with one rim and an even fill)',
+        f'all the ground of {name} is cut from this one picture',
+    )
+
+
+def dress(zone, what, pieces, extra=''):
     words = ZONES[zone]
 
-    return (
-        f'{TS}, one long underside strip of an overhanging terrain mass that runs level across the full width from '
-        f'the left edge to the right edge of the picture, as a band across the upper half of the picture with flat '
-        f'magenta below it: its top is cut off perfectly straight and flat so it joins the next tile because it '
-        f'hangs under other tiles, one course of {words["mat"]}, {words["grid"]}, and below that a ragged broken underside '
-        f'hanging down: {words["hang"]}, {extra}the same all along so its left end matches its right end and it tiles '
-        f'sideways with a seamless edge, lit by {words["light"]}, the light catching the left side of every hanging '
-        f'piece, the underside itself in deep blue-green shade, no falling water, no streams, {GREEN}, {NOS}'
-    )
-
-
-def tile_steps(zone, pieces, what):
-    words = ZONES[zone]
-
-    return (
-        f'{TS}, 3 separate step pieces standing apart on one foot line with gaps of flat magenta, each rising from '
-        f'left to right: {pieces}, each with a straight level walkable top and on it {words["lip"]}, made of {words["mat"]}, '
-        f'{words["grid"]}, solid {what} underneath down to one flat foot line, the two sides and the bottom of each piece '
-        f'cut off perfectly straight and flat so it joins the next tile, lit by {words["light"]}, the risers look left '
-        f'and are bright, {GREEN}, {NOS}'
-    )
-
-
-def tile_ledges(zone, what, under):
-    words = ZONES[zone]
-
-    return (
-        f'{TS}, 3 separate floating platform pieces standing apart with wide gaps of flat magenta, not touching: '
-        f'one block wide, two blocks wide and three blocks wide, each {what}, with a straight level walkable top '
-        f'line and on it {words["lip"]}, and {under}, the two ends of each piece broken and rounded, {words["grid"]}, lit by '
-        f'{words["light"]}, flat magenta all around each piece, {GREEN}, {NOS}'
-    )
-
-
-def tile_face(zone, left, right, pier):
-    words = ZONES[zone]
-
-    return (
-        f'{TS}, 3 separate tall narrow vertical strips side by side with wide gaps of flat magenta between them, all '
-        f'the same height and each as tall as the picture allows without touching its edges: {left}; {right}; {pier}; '
-        f'each made of {words["mat"]}, {words["grid"]}, each strip the same from top to bottom so it tiles up and down with a '
-        f'seamless edge and is cut off flat at its top and at its bottom, lit by {words["light"]}, {NOS}'
-    )
-
-
-def fill(what, body, light_words, bans):
-    return (
-        f'pixel art seamless tileset texture for a side-scrolling platform game, {what} seen straight on, close-up: '
-        f'{body}, {light_words}, mid-bright all over with no dark areas, flat and even all over so it tiles up and '
-        f'down and sideways with seamless edges, {bans}, no carvings, no figures, no faces, no sky, no water, '
-        f'no characters, no fog, no pink, no purple, no black, no text'
-    )
-
-
-def dress(what, pieces, light, extra=''):
     return (
         f'pixel art sheet of separate small set dressing sprites that sit on the terrain tiles of {what}, straight '
-        f'side view, two rows, each on its own flat foot line, each small and whole: {pieces}; lit by {light}, '
-        f'{extra}{GREEN}, {NOS}'
+        f'side view, two rows, each on its own flat foot line, each small and whole: {pieces}; lit by '
+        f'{words["light"]}, {on_tiles(zone)}, {extra}{GREEN}, {BANS}'
     )
 
 

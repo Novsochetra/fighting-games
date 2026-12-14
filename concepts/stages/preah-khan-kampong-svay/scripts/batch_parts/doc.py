@@ -7,8 +7,8 @@ The {twins} riskiest prompts are in it twice, the second time as a `-b` job on t
 better of the two is picked without going back to the pod.
 
 They cover every zone of `plan.md` back to front (sky, far, middle, near, play plane, foreground),
-a tile kit of its own for every zone (top edge with its lip, end caps, fill, underside, steps,
-floating pieces, wall faces, a sheet of small dressing), the crossings between the zones (the war
+a tile kit of its own for every zone (one painting of a rounded block, cut 3 × 3 into every cell
+of the kit, and a sheet of small dressing), the crossings between the zones (the war
 elephant and the raiders' ox-carts, the loading stage and the landing terrace, the roof that
 falls and the shaft it falls through, the rope ferry), the hiding obstacles, things to break, dust,
 light and water effects on black, things that are alive, loot, three new raiders, the boss's
@@ -36,8 +36,13 @@ Always set `COMFY_URL`: without it `gen.py` queues on the local ComfyUI, which i
 `scripts/gen.py`, `scripts/fetch.py` and `scripts/template.json` are Bokor's, with the output
 folder changed to `preah-khan-kampong-svay` and nothing else.
 
-**Seeds.** Mission 22 owns the seeds 22001–22999. Every job takes the next seed in batch order, a
-`-b` twin the seed after its first job, so no seed comes twice; the batch uses 22001–{last}.
+**Seeds.** Mission 22 owns the seeds 22001–22999. A job keeps the seed it was first given
+(`scripts/seeds.json`, which `make_batch.py` reads and adds to), and a new job takes the seed after
+the highest ever given, a `-b` twin the one after its first job. So taking a job out moves no other
+job's seed, and the seed of a job that was taken out is never given again: no seed comes twice.
+The five block sheets and their twins came after the first 161 jobs and hold 22162–22171; the 33
+ground jobs they replace keep their old seeds in `seeds.json`, unused. The batch's seeds lie in
+22001–{last}, and the tables are in batch order, not seed order.
 
 ## Rules in every prompt
 
@@ -70,6 +75,29 @@ folder changed to `preah-khan-kampong-svay` and nothing else.
   sandstone grey-buff, dry mud pale grey-tan, grass and bamboo straw-gold. "No pink, no purple" is
   in all {jobs} prompts; every plate that is not keyed adds "no violet", and two of the skies "no
   red": an orange sky drifts to pink and to blood red.
+- **One ground, one painting.** A zone's ground comes from its one block sheet only
+  (`pk-tile-<zone>-blocks`, see "Tile kits: one block painting, cut 3 × 3"); no other job paints a
+  piece of walkable ground. What else is walked on is a built thing with a name and a shape of its
+  own (the bridge, the landing terrace and its stair, the scaffold, the rope bridge, the roof that
+  breaks, the decks, the raft), never a tile. Each zone has one palette, said word for word in its
+  block sheet and, after "in the same colours as the ground tiles of its zone", in every stone job
+  that joins its tiles (its back wall, its built set pieces, its dressing sheet):
+  - Laterite Road: "rust-red laterite, red-brown earth, ochre dust, straw-gold dry grass and deep
+    dusty teal-blue shade, not black",
+  - the Dry Baray: "pale grey-tan dry mud, chalk-white cracked crust, clay-brown bands, bleached
+    straw and deep dusty teal shade, not black",
+  - the Outer Wall: "rust-red laterite, grey-buff sandstone, ochre sand, hot orange-gold highlights
+    and deep dusty teal shade, not black",
+  - the Fallen Galleries: "grey-buff sandstone, ochre stains, charcoal-grey lichen, warm amber
+    highlights and cool dusty teal-green shade, not black",
+  - the Garuda Court: "ochre wind-blown sand, grey-buff sandstone, rust-red laterite kerbs,
+    copper-orange highlights and deep umber-teal shade, not black".
+
+  A block sheet says "one single painting", "every piece in the same colours … and in the same
+  light", "the same border thickness and rounding on every piece", the stones "the same size on
+  every piece", "the fill evenly patterned so it repeats", "straight sides and level tops between
+  the rounded corners" and "nothing standing on the pieces". It never asks for a grid, a number, a
+  tile line or a label: a model draws them, and the cutter finds the grid itself.
 - **No black areas.** Shade is deep dusty teal. No prompt says "night" or "dusk": the galleries
   and the court are "mid-bright and not dark". Doorways show "warm brown shadow and not
   black"; cracks are "teal-brown and not black"; kites, mynas and buffalo are "not pure black".
@@ -143,6 +171,103 @@ Pictures on black are never keyed: they are scaled, cut by brightness and drawn 
 Look at every painting before it is used, for a letter, a flag, a ladder, a figure or a face
 where none was asked, pink, black shade, or a Garuda that is not whole and calm.
 
+## Tile kits: one block painting, cut 3 × 3
+
+Each zone's ground is one painting, `pk-tile-<zone>-blocks`, with a second seed `-b`: a rounded
+block of that ground and its companions, painted together. Every cell of the zone's kit is cut
+from it, so every cell has the same palette, the same light and the same stone size, and the
+rounded rim makes every join clean. The cutter is code for later; this is what it has to do.
+
+**What is on a sheet.** The pieces stand apart on flat magenta. The prompts call the rim a
+"border", because two of the light sentences already say "rim" for a line of light.
+
+| Piece             | What is painted                                                                                           | What is cut from it                                                                         |
+| ----------------- | --------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| A the block       | one square block with a soft rounded rim on all four sides and an even fill                               | 3 × 3 cells: the four corners, the four edge middles, the centre                            |
+| B the ring        | a square ring a little bigger than A, its wall one third of its width, a magenta hole, rimmed in and out  | the inner corners, at the corners of its hole; every straight run is more edge variants     |
+| C the bar         | a level bar three times as wide as it is tall, rimmed all round                                           | the floating ledge: `ledgeL`, `ledgeM`, `ledgeR`, and `half`                                |
+| D the small block | one block a third of A's size, rimmed all round                                                           | a lone floating block, a stepping stone, one block of a fallen heap                         |
+| E the top lip     | a long level strip of what lies on the zone's walkable top, with a rounded end at each side               | laid along every top edge and over the top corners                                          |
+| F the fringe      | a long strip of what hangs under the ground, from one level line (the road, the wall, the galleries only) | `hang`, under every underside                                                               |
+
+**From a sheet to the 128 × 128 w atlas:**
+
+1. Run `purekey.py` and key the magenta, the hole of B with it.
+2. Quantize the whole sheet to one palette of about 24 colours before anything is cut, so every
+   cell shares it. The second seed is folded to the palette of the seed that is picked.
+3. Find each piece's bounding box. A is the solid square, B the square with a hole, C the bar, D
+   the small square; E is the strip with the level underside, F the strip with the level top.
+4. Resize each piece, a smooth downscale first and nearest-neighbour onto whole world pixels after
+   it: A to 48 × 48 w, B to 64 × 64 w (or 80 × 80 w), C to 48 × 16 w, D to 16 × 16 w, E and F to
+   16 w tall. Scale B's wall and its hole apart if they must be, so the sides of the hole land on
+   cell lines. (Painted with a wall one third of its width, B falls on the lines by itself at
+   96 × 96 w; which size to keep is under "Not decided" in `plan.md`.)
+5. Cut every piece on a 16 w grid.
+6. Make the centre cell and the edge-middle cells tile without a seam: wrap each and heal the
+   seam, the centre on all four sides, an edge middle along its own run. E and F are cut into
+   16 w lengths that wrap the same way.
+7. Lay E's lip over the top-row cells and over the top corners. Keep its two rounded ends for
+   `capL` and `capR` and for the inner corners.
+8. Put the cells in the atlas rows of
+   `apps/web/games/steel-and-dust/src/render/tiles/tile-cells.js`:
+
+| Atlas row | Cells                                         | Cut from                                                                                                                                     |
+| --------- | --------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| 0         | `top` × 8                                     | A's top middle, the middles of B's top run and the floor of B's hole, each under a different 16 w length of E                               |
+| 1         | `fill` × 8 (`fill1`, `fill2`)                 | A's centre; its other looks are the same cell wrapped and shifted by half a cell, never mirrored (the light would turn)                      |
+| 2         | `deep` × 8                                    | the fill again, shaded toward the palette's deepest shade by the kit's `depthShade`                                                          |
+| 3         | `capL`, `capR`                                | A's top-left and top-right corners under E's rounded ends                                                                                    |
+| 3         | `faceL` × 2, `faceR` × 2                      | A's left and right edge middles; the middles of B's outer left and right runs                                                                |
+| 3         | `innerL`, `innerR`                            | the two ends of the floor of B's hole, where its wall rises beside the floor, with E's lip run into the corner                               |
+| 4         | `under` × 6, `underL`, `underR`               | A's bottom middle, the middles of B's bottom run and the roof of B's hole; A's two bottom corners                                            |
+| 5         | `hang` × 8                                    | F in 16 w lengths that hang from the cell's top row; left empty in a kit with no F                                                           |
+| 6         | `half` × 4                                    | the top half of C's cells under E's lip, drawn in the top half of the cell: one tread of a walked stair                                      |
+| 6         | `ledgeL`, `ledgeM` × 2, `ledgeR`              | C's left end, its middle, its right end                                                                                                      |
+| 7         | `back` × 8                                    | plain courses of the zone's back-wall job, folded to the kit's palette and darkened a step; a zone with no cave leaves the fill there        |
+
+Variants come from every straight run on the sheet and from the `-b` seed: the better painting
+gives the first cells of a row, the other, folded to its palette, the rest. D is no cell of the
+atlas: it is kept as a 16 × 16 w sprite beside it (`kit-<name>-block.png`) and set like any
+platform sprite. **No engine change is needed**: the atlas stays eight cells by eight as
+`tile-cells.js` has it, a zone still names its kit, and the terrain drawer lays the same cells.
+
+**The five sheets:**
+
+| Kit          | Sheet                    | Rim and fill                                                    | E, the top lip                                         | F, the fringe                       | `back` from                    |
+| ------------ | ------------------------ | --------------------------------------------------------------- | ------------------------------------------------------ | ----------------------------------- | ------------------------------ |
+| `pk-road`    | `pk-tile-road-blocks`    | worn laterite cobbles round packed red earth and gravel         | earth and gravel, dry grass tufts, big dry leaves      | dry roots, laterite teeth           | a pier of `pk-bridge-laterite` |
+| `pk-bed`     | `pk-tile-bed-blocks`     | curled plates of cracked crust round layered dry mud            | cracked mud plates, reed stubs, bleached grass         | —                                   | no cave                        |
+| `pk-wall`    | `pk-tile-wall-blocks`    | worn laterite edge stones round square pitted laterite blocks   | the rounded sandstone coping, sand, dry grass          | corbel stones, teeth, dry roots     | `pk-wall-back`                 |
+| `pk-gallery` | `pk-tile-gallery-blocks` | worn sandstone edge stones round small coursed sandstone blocks | paving slabs on a band of lotus petals, sand, leaves   | a row of corbel stones, a fig root  | `pk-gallery-back`              |
+| `pk-court`   | `pk-tile-court-blocks`   | worn laterite kerb stones round sandstone paving blocks         | ridges of blown sand over paving slabs                 | —                                   | no cave                        |
+
+Their palettes are in "Rules in every prompt". These jobs say their zone's palette too, so they
+sit on the tiles in the same colours: `pk-bridge-laterite`, `pk-tile-road-dress`;
+`pk-tile-bed-dress`, `pk-wallow`; `pk-wall-back`, `pk-landing-west`, `pk-gate-east`,
+`pk-roof-break`, `pk-tile-wall-dress`; `pk-gallery-back`, `pk-gallery-doors`, `pk-slab-break`,
+`pk-tile-gallery-dress`; `pk-court-wall`, `pk-garuda-figure`, `pk-court-perches`,
+`pk-tile-court-dress`. Timber is the raiders' and keeps its own colours.
+
+**Where a zone does not fit a block:**
+
+- **The bed is never stood on.** It is one level line under the ride for four screens, so nearly
+  all of it is E's lip over one course: E must give eight different 16 w lengths that wrap. Its bar
+  and its small block stand on the bed as hummocks and sand bars, behind the elephant's legs.
+- **The galleries' roof is the bar.** Their C is a fallen length of stone roof with a front of
+  tile ends. A long run of its cells at +64 is the roof the fight goes under and the roof walk on
+  top of it, F under it is the halls' ceiling, and `pk-slab-break` is set into it.
+- **A walked stair is `half` cells**, one tread of 8 w each: the road's flight of six, the
+  cloister court's two steps up and two down. The landing terrace keeps its own carved stair
+  (`pk-landing-west`).
+- **A heap of fallen blocks is D**, stacked: the heap in the bridge's gap is the bridge's own, the
+  breach's rubble and the galleries' block heaps are small blocks.
+- **The moat's two quays are the galleries' ground** ending at the water in its rounded corner and
+  its face. The wet band and the green waterline stain are a tint in code; the mooring is
+  `pk-ferry-posts`.
+- **The court has a fill of its own now.** It used the galleries' sandstone fill; its ground is
+  now paving blocks in a laterite kerb under blown sand, so the two neighbours cannot be mistaken
+  for each other.
+
 ## The jobs
 
 Parallax 1.0 is the play plane. `once` means drawn one time at its place. The second column is
@@ -178,7 +303,7 @@ TAIL = '''
 | the bed's middle | `pk-baray-mid`, then `pk-thkol` (`once`, half way) | 0.25; the island 0.35 |
 | the bed's near things | `pk-baray-near`, `pk-life-herd` | 0.6 |
 | dust behind | `pk-fx-dust-low` | 0.5 |
-| the bed | `pk-tile-bed-top` over `pk-tile-bed-fill`, `pk-tile-bed-humps`, `pk-tile-bed-dress`, `pk-wallow` | 1.0 |
+| the bed | the `pk-bed` kit (`pk-tile-bed-blocks`: its lip along the whole bed, its bar and small block as hummocks), `pk-tile-bed-dress`, `pk-wallow` | 1.0 |
 | the carts in their lane | `pk-oxcart`, wheels and oxen from `pk-oxcart-parts` and the trot frames | race in, hold, fall back |
 | the elephant | the walk frames (from `pk-elephant`, `pk-elephant-walk`, `pk-elephant-parts`) | walks at the ride's speed |
 | the deck | `pk-howdah-deck` | bobs 1 w with each step |
@@ -205,8 +330,8 @@ TAIL = '''
 `pk-fall-shaft` behind the falling heroes, with `pk-fx-dust-puffs`' tall burst and a gold shaft
 of `pk-fx-light`; they land on the heap of roof stones in the first screen of the galleries.
 
-**The ferry.** `pk-ferry-raft` lies against the near quay (`pk-tile-moat-bank`), its deck level
-with the bank. The rope is a line in code from `pk-ferry-posts`' near post through the raft's two
+**The ferry.** `pk-ferry-raft` lies against the near quay (the galleries' own ground, ending at
+the water), its deck level with the bank. The rope is a line in code from `pk-ferry-posts`' near post through the raft's two
 guides to the far post's pulley. Water is `pk-moat-water` from the surface down, `pk-moat-lilies`
 behind and in front of the raft, `pk-fx-water`'s wake behind it. `pk-moat-far` and the storm
 (`pk-sky-wall`, then `pk-fx-dust-wall` rising at 0.06) fill the sky ahead.
@@ -221,12 +346,12 @@ walks up a step of 8 w or less and jumps a taller one, up to 32 w; he jumps a ga
 
 | Zone | Kit | Ground material | Heights used (w) | What makes it not flat |
 | ---- | --- | --------------- | ---------------- | ---------------------- |
-| Laterite Road | `pk-tile-road-…`, `pk-tile-earth-fill`, `pk-bridge-laterite` | packed red earth on a laterite embankment | 0, +48, +64; the stream bed at −16; shelves at +32 and +80 | a walked flight of six, the corbel-arched bridge with a cave under its deck, its broken end with a heap in the gap, a jumped block up onto the dike |
-| The Dry Baray | `pk-tile-bed-…`, `pk-howdah-deck` | cracked dry mud below; the fight is on the elephant's plank deck | bed 0; deck and both banks +64; carts' stages +70 | the deck is the only floor; the bed is hummocks, a pool and sand bars under it |
-| The Outer Wall | `pk-tile-wall-…`, `pk-tile-laterite-fill`, `pk-scaffold`, `pk-bridge-rope` | sandstone landing, then the rampart's laterite with a sandstone coping | 0, +32, +64; the breach at +16; shelf at +96 | a walked flight of eight down, the wall's foot, a bamboo scaffold stair and deck up, the wall walk, a breach under a rope bridge, a roof that falls |
-| The Fallen Galleries | `pk-tile-gallery-…`, `pk-tile-sandstone-fill`, `pk-gallery-doors` | sandstone paving on a lotus-petal plinth; the curved stone roof above | 0, +16, +48; the roof walk at +80; ceiling undersides at +64, +48 over the squeeze | halls under a roof with holes, block heaps up to a roof walk with slabs that give way, a low doorway, a raised cloister court, steps down to the quay |
-| the lily moat | `pk-tile-moat-bank`, `pk-moat-water`, `pk-ferry-raft` | water; the raft's planks on bamboo | banks and deck 0; water −12 | open water a screen wide between two quays |
-| The Garuda Court | `pk-tile-court-…` over the galleries' fill, `pk-court-perches` | sandstone paving with a laterite kerb, sand blown over it | 0, +16; perches at +48 and +80 | two raised bases, two covers, a low pillar, two perches out of reach |
+| Laterite Road | `pk-road` from `pk-tile-road-blocks`; `pk-bridge-laterite` | packed red earth in a rim of laterite cobbles | 0, +48, +64; the stream bed at −16; shelves at +32 and +80 | a walked flight of six, the corbel-arched bridge with a cave under its deck, its broken end with a heap in the gap, a jumped block up onto the dike |
+| The Dry Baray | `pk-bed` from `pk-tile-bed-blocks`; `pk-howdah-deck` | cracked dry mud below; the fight is on the elephant's plank deck | bed 0; deck and both banks +64; carts' stages +70 | the deck is the only floor; the bed is hummocks, a pool and sand bars under it |
+| The Outer Wall | `pk-wall` from `pk-tile-wall-blocks`; `pk-landing-west`, `pk-scaffold`, `pk-bridge-rope` | sandstone landing, then the rampart's laterite with a sandstone coping | 0, +32, +64; the breach at +16; shelf at +96 | a walked flight of eight down, the wall's foot, a bamboo scaffold stair and deck up, the wall walk, a breach under a rope bridge, a roof that falls |
+| The Fallen Galleries | `pk-gallery` from `pk-tile-gallery-blocks`; `pk-gallery-doors` | sandstone paving on a lotus-petal band; the stone roof above is the kit's bar | 0, +16, +48; the roof walk at +80; ceiling undersides at +64, +48 over the squeeze | halls under a roof with holes, block heaps up to a roof walk with slabs that give way, a low doorway, a raised cloister court, steps down to the quay |
+| the lily moat | `pk-gallery` for both quays; `pk-moat-water`, `pk-ferry-raft` | water; the raft's planks on bamboo | banks and deck 0; water −12 | open water a screen wide between two quays |
+| The Garuda Court | `pk-court` from `pk-tile-court-blocks`; `pk-court-perches` | sandstone paving in a laterite kerb, sand blown over it | 0, +16; perches at +48 and +80 | two raised bases, two covers, a low pillar, two perches out of reach |
 
 Every fight is on a flat run of seven blocks (112 w) or more; the elephant's deck is 104 w, as
 Bokor's lift decks were 96 and 100. Height is for flavour, loot, short cuts and the raiders'
@@ -290,6 +415,10 @@ every animal.
 - **The end.** When Krut is beaten the dust walls draw back, the sky plate is cross-faded from
   `pk-sky-storm` to `pk-sky-wall`, he stands in the empty niche of `pk-court-wall` and
   `pk-garuda-figure`'s panel is drawn over it: the wall is whole. One feather lies on the paving.
+- **The tile cutter.** A block sheet becomes its kit's atlas in code ("Tile kits: one block
+  painting, cut 3 × 3"). Nothing in the engine changes for it.
+- **The quays' wet band.** The galleries' cells that stand in the moat are darkened from the
+  water line down and get a 1 w sage line at it.
 - **The tint of everything keyed**, from white-gold on the road to amber on the baray, orange on
   the wall and copper in the court.
 '''

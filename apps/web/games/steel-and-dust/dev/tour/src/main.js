@@ -1,0 +1,144 @@
+import { VIEW_WIDTH } from '../../../src/config.js';
+import { missionAt } from '../../../src/data/missions/index.js';
+import { createMemory, letGo } from './autopilot/drive.js';
+import { knockOutFoes } from './autopilot/foes.js';
+import { whenGameReady } from './game-frame.js';
+import { fillChoices, findControls, markZone, showStuck, showZones } from './panel.js';
+import { startMission } from './start-mission.js';
+import { createTimeControl } from './time-control.js';
+import { zoneStartX } from './timeline/road.js';
+import { seekTo } from './timeline/seek.js';
+import { wireTimeline } from './timeline/wire-timeline.js';
+import { createTour, describe, restartTour, tourFrame } from './tour.js';
+
+// a stuck spot is shown from a little before it, so the hero walks into it again
+const GO_BEFORE = 120;
+
+const controls = findControls(document);
+const tour = createTour();
+const { handle, win } = await whenGameReady(document.getElementById('game'));
+const game = handle.game;
+const shown = { status: '', stuck: -1, zone: -1 };
+const time = createTimeControl(win, onFrame);
+const frame = win.document.getElementById('game');
+const timeline = wireTimeline({ doc: document, game, frame, tour, seek });
+
+function refreshPause() {
+  controls.pause.textContent = time.paused ? 'Play' : 'Pause';
+  controls.step.disabled = !time.paused;
+}
+
+function refreshPanel() {
+  const status = describe(tour, game);
+  if (status !== shown.status) {
+    controls.status.textContent = status;
+    shown.status = status;
+  }
+
+  if (game.stage.zoneIndex !== shown.zone) {
+    markZone(controls, game.mode === 'play' ? game.stage.zoneIndex : -1);
+    shown.zone = game.stage.zoneIndex;
+  }
+
+  if (tour.stuck.length !== shown.stuck) {
+    showStuck(controls, tour.stuck, goTo);
+    shown.stuck = tour.stuck.length;
+  }
+}
+
+function onFrame() {
+  if (tourFrame(tour, game)) {
+    time.paused = true;
+    refreshPause();
+  }
+
+  refreshPanel();
+  timeline.onFrame();
+}
+
+function start() {
+  const index = Number(controls.mission.value);
+  restartTour(tour, index);
+  startMission(handle, index, controls.hero.value);
+
+  showZones(controls, index, pickZone);
+  shown.zone = -1;
+
+  time.paused = false;
+  refreshPause();
+}
+
+// a seek while paused runs one tick, so the game draws the spot it moved to
+function seek(x) {
+  const picked = Number(controls.mission.value);
+  if (tour.mission !== picked || game.missionIndex !== picked || game.mode !== 'play') {
+    start();
+  }
+
+  seekTo(game, missionAt(game.missionIndex), x);
+  Object.assign(tour, { memory: createMemory(), ended: false });
+
+  if (time.paused) {
+    time.steps = 1;
+  }
+}
+
+function pickZone(zoneIndex) {
+  seek(zoneStartX(missionAt(Number(controls.mission.value)), zoneIndex));
+}
+
+function goTo(spot) {
+  controls.mission.value = String(spot.mission);
+  seek(spot.x - GO_BEFORE);
+}
+
+function togglePause() {
+  time.paused = !time.paused;
+  refreshPause();
+}
+
+function wireButtons() {
+  controls.start.addEventListener('click', start);
+  controls.pause.addEventListener('click', togglePause);
+  controls.step.addEventListener('click', () => (time.steps += 1));
+  controls.skip.addEventListener('click', () => knockOutFoes(game));
+  controls.speed.addEventListener('change', () => (time.speed = Number(controls.speed.value)));
+  controls.mission.addEventListener('change', () => {
+    showZones(controls, Number(controls.mission.value), pickZone);
+    shown.zone = -1;
+  });
+}
+
+function wireToggles() {
+  controls.autopilot.addEventListener('change', () => {
+    tour.autopilot = controls.autopilot.checked;
+    letGo(game);
+  });
+  controls.quick.addEventListener('change', () => (tour.quickFights = controls.quick.checked));
+  controls.stop.addEventListener('change', () => (tour.stopAtEnd = controls.stop.checked));
+}
+
+// these keys work while the page around the game has the focus; in the game they play it
+document.addEventListener('keydown', (event) => {
+  if (event.target.matches?.('select, input')) {
+    return;
+  }
+
+  if (event.key === 'p' || event.key === 'P') {
+    togglePause();
+  } else if (event.key === '.') {
+    time.steps += 1;
+  } else if ((event.key === 'ArrowLeft' || event.key === 'ArrowRight') && tour.mission !== null) {
+    seek(game.player.x + (event.key === 'ArrowLeft' ? -VIEW_WIDTH : VIEW_WIDTH));
+  }
+});
+
+fillChoices(controls, game.settings.hero);
+showZones(controls, Number(controls.mission.value), pickZone);
+wireButtons();
+wireToggles();
+refreshPause();
+Object.assign(controls.start, { disabled: false, textContent: 'Start mission' });
+
+// browser checks read the tour's clock and steering through this handle
+window.__tour = { tour, time, game };

@@ -1,6 +1,6 @@
 from .common import (
     CARVE, GREEN, L_ALL, L_FIELD, L_MOAT, L_PASS, L_ROOFS, NEW_WOOD, NOS, OLD_WOOD, R16, STONE, TS,
-    job, states,
+    job, on_tiles, states,
 )
 
 HIDE = (
@@ -90,7 +90,7 @@ BREAKABLES = ('Breakables and things that give way', [
     job('bm-roof-break', R16, True,
         states('the same stretch of the stone roof of a temple gallery seen edge-on',
                'whole, a level ridge of worn capping stones over three courses of roof stones that step inward under it like a corbel arch; cracked, the same roof sagging in the middle with one wide crack, two stones tilting and grit falling; broken, a ragged hole with the stepped corbel stones jutting at both sides, two roots hanging down and open flat magenta between them',
-               'blue-grey sandstone with pale lichen and deep green moss', L_ROOFS),
+               f'sandstone with lichen and moss {on_tiles("roof")},', L_ROOFS),
         'the way down, 3 states: the roof at the end of the Gallery Roofs gives way and the heroes fall into the Passages (16:9, magenta)', '1.0', 'each about 160 × 64 s (80 × 32 w)',
         '`key 0.25`, `pieces`; the same top row for all three',
         'one stretch of stone roof edge-on: whole, sagging with a wide crack, a hole with corbel stones jutting at both sides',
@@ -98,7 +98,7 @@ BREAKABLES = ('Breakables and things that give way', [
     job('bm-roof-weak', R16, True,
         states('the same three cracked capping stones of a temple roof ridge seen edge-on, lying flush in a level row',
                'cracked, the three stones whole with thin hair cracks across them and a little moss; breaking, the same stones split and tilting with wider cracks and grit falling; open, the stones gone and a ragged gap with broken edges at both sides and open flat magenta between them',
-               'blue-grey sandstone with pale lichen and deep green moss', L_ROOFS),
+               f'sandstone with lichen and moss {on_tiles("roof")},', L_ROOFS),
         'the weak roof stones on the second roof, 3 states: a dive or a raider thrown down on them breaks them (16:9, magenta)', '1.0', 'each 144 × 32 s (72 × 16 w), as wide as the cracked slab of the engine',
         '`key 0.25`, `pieces`',
         'three cracked capping stones flush with the ridge: hair cracks, split and tilting, an open gap',

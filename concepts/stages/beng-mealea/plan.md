@@ -120,8 +120,8 @@ What happens on the way over:
 
 Not a ride: he walks. A frame of thick bamboo poles stands against the broken end of the outer
 gallery (`bm-scaffold`, behind the fighters), and inside it a plank ramp of four low steps climbs
-from the boardwalk at +32 to the roof at +64 (`bm-tile-deck-ramps`, on the ground line). From its
-head the camera has the roofs ahead and the field he crossed behind and below.
+from the boardwalk at +32 to the roof at +64 (half blocks of the boardwalk kit, on the ground
+line). From its head the camera has the roofs ahead and the field he crossed behind and below.
 
 ### The fall (after the Gallery Roofs)
 
@@ -138,17 +138,17 @@ under it, and they lift them out on a hoist: an open plank deck between two end 
 cross beam with a pulley block, a low bamboo rail at the back, a gong, a lamp (`bm-hoist`). No
 cage.
 
-| Layer                 | Art                                                                        | How it moves                                                    |
-| --------------------- | -------------------------------------------------------------------------- | --------------------------------------------------------------- |
-| the shaft's wall      | the hoist hall, `bm-shaft-heap`, `bm-tile-rubble-fill`, then `bm-sky-heap` | scrolls down; the sky comes in over the rim                     |
-| the far guide mast    | `bm-tile-hoist-frame`                                                      | scrolls down                                                    |
-| lamps on the wall     | `bm-lamps`, `bm-fx-light`, `bm-fx-flame`                                   | with the wall; none in the top third                            |
-| the counterweight     | the plank box of `bm-hoist-gear` on its rope                               | passes going down at twice the speed, half way up               |
-| the deck              | `bm-hoist`                                                                 | still; jolts when it starts, when the box passes, when it stops |
-| fighters              |                                                                            |                                                                 |
-| the near guide mast   | `bm-tile-hoist-frame`, darkened                                            | scrolls down, a little faster (1.15)                            |
-| dust, bats, fireflies | `bm-fx-dust`, `bm-life-bats`, `bm-fx-fireflies`                            | dust low down, bats in the middle, fireflies at the top         |
-| the top               | the rim of `bm-heap-skyline`, the head frame of `bm-hoist-gear`            | comes down into view and stops                                  |
+| Layer                 | Art                                                                      | How it moves                                                    |
+| --------------------- | ------------------------------------------------------------------------ | --------------------------------------------------------------- |
+| the shaft's wall      | the hoist hall, `bm-shaft-heap`, the heap kit's fill, then `bm-sky-heap` | scrolls down; the sky comes in over the rim                     |
+| the far guide mast    | `bm-tile-hoist-frame`                                                    | scrolls down                                                    |
+| lamps on the wall     | `bm-lamps`, `bm-fx-light`, `bm-fx-flame`                                 | with the wall; none in the top third                            |
+| the counterweight     | the plank box of `bm-hoist-gear` on its rope                             | passes going down at twice the speed, half way up               |
+| the deck              | `bm-hoist`                                                               | still; jolts when it starts, when the box passes, when it stops |
+| fighters              |                                                                          |                                                                 |
+| the near guide mast   | `bm-tile-hoist-frame`, darkened                                          | scrolls down, a little faster (1.15)                            |
+| dust, bats, fireflies | `bm-fx-dust`, `bm-life-bats`, `bm-fx-fireflies`                          | dust low down, bats in the middle, fireflies at the top         |
+| the top               | the rim of `bm-heap-skyline`, the head frame of `bm-hoist-gear`          | comes down into view and stops                                  |
 
 What happens on the way up: a raider cuts in from a side tunnel shored with timber, and a Thorn
 Bearer steps on behind his hurdle; the counterweight passes and the deck jolts, and everyone
@@ -180,8 +180,10 @@ from.
 
 - **Colours.** Blue-grey sandstone, pale cream and sage lichen, deep green moss; the moat is
   green-gold; leaves are deep green, olive and yellow-green. Rust-red laterite shows only in the
-  bank's kerb and the end door's plinth. Never pink or purple, never bright emerald (the hero's
-  own), no black areas: shade is deep blue-green, and slate-blue in the Passages.
+  bank and the end door's plinth. Never pink or purple, never bright emerald (the hero's own), no
+  black areas: shade is deep blue-green, and slate-blue in the Passages. Each ground is painted in
+  one palette of its own, named under "Tile kit": that is what the stone looks like in that
+  zone's light.
 - **Two timbers.** New timber is honey-gold with yellow-green bamboo and tan rope. Old timber is
   silver-grey, cracked, furred with lichen. The two are never mixed in one piece.
 - **Two lights.** Warm amber is a raider's lamp: somebody is there, and it is true. Pale jade is
@@ -215,7 +217,7 @@ tables counts blocks from the zone's left end. The maps were drawn by a script f
 every column, so the heights are real.
 
 ```
-=  top strip, the walk line     #  fill                  /  \  stair or plank ramp, steps of 8 w
+=  top row, the walk line       #  fill                  /  \  stair or plank ramp, steps of 8 w
 _  timber deck on posts, or afloat      -  pontoon, fallen trunk or plank walk (it holds)
 ~  floating shelf or ledge      x  old timber or cracked stone: it gives way
 v  the vault's underside        w  water                 ^  a gap in the vault: daylight comes in
@@ -431,22 +433,57 @@ grounds, in our own design and this temple's own stone and timber. The reference
 and for the list of pieces only; nothing of their layout or their content is copied.
 
 **One block is 16 w** (32 s). A walked step is half a block (8 w); a jumped step is one block.
-Every built sheet says "every stone block the same size … on one regular pixel grid"; the natural
-ones say "equal square units".
 
-| Piece                  | Earth bank                              | Causeway                                         | Boardwalk                                                  | Rubble                                 | Gallery roof                                   | Passage                               | Heap                          |
-| ---------------------- | --------------------------------------- | ------------------------------------------------ | ---------------------------------------------------------- | -------------------------------------- | ---------------------------------------------- | ------------------------------------- | ----------------------------- |
-| top strip with its lip | `-bank-top`: a laterite kerb, wet grass | `-cause-top` (twice): worn paving, a moulded lip | `-deck-top` (twice): new boards; `-deck-old`: grey boards  | `-rubble-top`: tumbled blocks, ferns   | `-roof-top` (twice): the tiled ridge           | `-pass-top`: worn paving, puddles     | `-heap-top`: great blocks     |
-| end caps               | —                                       | `-cause-caps`: the sides of a breach             | `-deck-caps`: snapped board ends                           | `-rubble-caps`                         | `-roof-caps`: the broken vault in section      | `-pass-caps`                          | `-heap-caps`                  |
-| fill                   | `bm-tile-earth-fill`                    | `bm-tile-stone-fill`                             | none: open between the posts                               | `-rubble-fill`, `bm-tile-earth-fill`   | `bm-tile-stone-fill`                           | `bm-tile-stone-fill`                  | `-rubble-fill`                |
-| what holds it up       | —                                       | `-cause-cols`: round columns down to the water   | `-deck-posts`; `-deck-under`: the underside over the court | —                                      | `-roof-wall`: the gallery wall and its windows | `-pass-ceiling`: the vault, with gaps | —                             |
-| steps                  | —                                       | `-cause-steps`                                   | `-deck-ramps`: plank ramps with cleats                     | `-rubble-steps`                        | `-roof-steps`                                  | `-pass-steps`                         | `-heap-steps`                 |
-| floating pieces        | —                                       | `-cause-ledges`: column tops                     | `-deck-ledges`: shelves on ropes                           | `-rubble-ledges`: blocks held in roots | `-roof-ledges`                                 | `-pass-ledges`: stone stubs, a shelf  | the lintel of `bm-heap-props` |
-| vertical faces         | —                                       | cut from `-cause-caps`                           | `-deck-posts`                                              | cut from `-rubble-caps`                | `-roof-wall`                                   | `-pass-face`: wall ends, a pillar     | cut from `-heap-caps`         |
-| small dressing         | the causeway's                          | `-cause-dress`                                   | `-deck-dress`                                              | `-rubble-dress`                        | `-roof-dress`                                  | `-pass-dress`                         | `-heap-dress`                 |
+**One painting a ground, cut 3 × 3.** The first draft painted each kit as seven to nine separate
+pictures (a top strip, end caps, a fill, an underside, steps, ledges, faces), and separate
+paintings never agree: colour, value, stone size and light drift from cell to cell, and the map
+reads patched. Now every ground has one painting, `bm-tile-<ground>-blocks`, always with a second
+seed, and all its cells are cut from that, the way a hand-made tileset is built from one rounded
+block. On each sheet, set apart on magenta and painted together in one palette and one light:
 
-(Every name starts with `bm-tile`.) Each ground's pieces are painted in its zone's light.
+- **A, the solid block**: a square of the ground with a soft, rounded, bumpy rim of its edge
+  stones all the way round and an even fill of small stones of one size. Cut 3 × 3 it gives the
+  four corners, the four edges and the centre,
+- **B, the frame**: a square ring of the same ground round a square hole, rimmed outside and
+  inside: the inner corners and more straight runs,
+- **C, the bar**: a level bar three blocks wide, rimmed all round: the floating ledge and the half
+  block of a walked stair,
+- **D, the small block**: one block, rimmed all round: a lone block, a stepping stone,
+- **E, the top lip**: a long strip of what lies on the walkable top (grass on the bank, paving
+  with a moulded lip, plank ends, moss and leaf litter, the roof's ridge), which code lays along
+  every top edge and over the top corners,
+- **F, the underside fringe**, where the ground has overhangs: what hangs under it (slab ends,
+  corbel stones, roots, moss, joist ends), which code hangs under every underside.
 
+| Ground       | Block sheet (painted twice) | Its palette, word for word in every prompt laid on it                                                                  | Rim, fill and lip                                                                | F   | Kept beside it                                                               |
+| ------------ | --------------------------- | ---------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- | --- | ---------------------------------------------------------------------------- |
+| Earth bank   | `bm-tile-bank-blocks`       | rust-red, red-brown, warm tan and grass-green, with deep umber-brown as its deepest shade, not black                   | laterite lumps round packed earth; a laterite kerb under wet grass               | no  | the causeway's dressing                                                      |
+| Causeway     | `bm-tile-cause-blocks`      | pale blue-grey, mid blue-grey, cream, sage and moss-green, with deep blue-green as its deepest shade, not black        | big worn edge stones round small squared blocks; paving with a moulded lip       | yes | `bm-tile-cause-cols` (the colonnade it stands on), `bm-tile-cause-dress`     |
+| Boardwalk    | `bm-tile-deck-blocks`       | honey-gold, pale straw, amber-brown, yellow-green and tan, with deep olive-brown as its deepest shade, not black       | new timber: a crib of stacked baulks, an open trestle bay; a row of plank ends   | yes | `bm-tile-deck-dress`; old boards are `bm-deck-break` only                    |
+| Rubble       | `bm-tile-rubble-blocks`     | grey-green, moss-green, olive, ochre and earth-brown, with deep moss-green as its deepest shade, not black             | mossy tumbled blocks round small jammed ones; moss, leaf litter and ferns        | yes | `bm-tile-rubble-dress`                                                       |
+| Gallery roof | `bm-tile-roof-blocks`       | pale gold-grey, warm grey, cream, olive and umber, with deep blue-green as its deepest shade, not black                | capping stones round roof stones carved like tiles; the ridge with finial stumps | yes | `bm-tile-roof-wall` (the gallery wall and its windows), `bm-tile-roof-dress` |
+| Passage      | `bm-tile-pass-blocks`       | pale blue-white, blue-grey, slate-blue, grey-green and dull teal, with deep slate-blue as its deepest shade, not black | damp edge stones round small wall blocks; paving with puddles and dry leaves     | yes | `bm-pass-back` (the back wall), `bm-tile-pass-dress`                         |
+| Heap         | `bm-tile-heap-blocks`       | pale silver-aqua, blue-jade, grey-teal, sea-green and straw, with deep blue-green as its deepest shade, not black      | great tumbled blocks round small jammed ones; moss and dry leaves                | no  | `bm-tile-heap-dress`; the lintel ledge of `bm-heap-props`                    |
+
+- **Different terrain from zone to zone.** The stone is the same blue-grey sandstone everywhere,
+  but no two neighbours share a palette: red earth, then pale washed stone, then gold timber over
+  green mossy rubble, then stone gilded by the low sun, then cool slate under the vault, then
+  blue-jade at the blue hour. Inside one ground nothing drifts, because it is one picture.
+- **What is kept beside the block sheet** is what is not ground: the colonnade the causeway
+  stands on, the gallery wall under the roofs, the back wall of the Passages, and one sheet of
+  small dressing a ground. Each names its ground's palette in the same words, and so do the two
+  pieces of roof that give way (`bm-roof-break`, `bm-roof-weak`), which lie flush in the tiles.
+- **What went.** The top strips, end caps, fills, undersides, generic steps, ledges and faces of
+  all seven grounds, 35 paintings. With them went the three fills that grounds shared (each
+  ground's fill is now the centre of its own block), the passage's vault as a strip (it is the
+  underside of the passage's block with F hung under it), the plank ramps (half blocks of the
+  boardwalk kit) and the old boardwalk's strip (old boards are only ever the span that gives way,
+  `bm-deck-break`).
+- **How a sheet is cut** into the engine's 128 × 128 w atlas is in `prompts.md`, "Tile kits: one
+  block painting, cut 3 × 3". The atlas stays as
+  `apps/web/games/steel-and-dust/src/render/tiles/tile-cells.js` has it: no engine change.
+- **The boardwalk is not a block**, and the raft and the hoist are no ground at all: see "Not
+  decided".
 - **Small things on the tiles.** Six dressing sheets (leaves, puddles, ferns, mushrooms, loose
   balusters, rope coils, wedges, a dropped saw, a clay lamp, a bedroll, an empty pedestal …),
   `bm-dress-raiders` (who is stripping the temple), `bm-dress-offerings` (whose temple it is),
@@ -516,18 +553,18 @@ little way ahead (`bm-fx-ap-lure`).
 
 ## Hazards
 
-| Hazard             | Where                                                       | What it does                                                                                       | Art                                 |
-| ------------------ | ----------------------------------------------------------- | -------------------------------------------------------------------------------------------------- | ----------------------------------- |
-| the moat           | the causeway's two breaches                                 | a raider knocked in is out; the hero climbs out, a little worse for it                             | `bm-moat-water`                     |
-| old span           | the second breach, the field (twice), the roofs' second bay | shakes, then drops a moment after the hero stands on it                                            | `bm-tile-deck-old`, `bm-deck-break` |
-| the swinging block | the library terrace                                         | crosses the terrace on its rope on a beat; knocks down whoever it meets                            | `bm-derrick`                        |
-| weak roof stones   | the second roof                                             | a dive or a thrown raider breaks them; whoever stands there falls into the gallery and climbs back | `bm-roof-weak`                      |
-| timber prop        | the cloister hall                                           | one blow knocks it out; its block falls on whoever is under it                                     | `bm-timber-prop`                    |
-| falling stones     | the squeeze, the landing                                    | dust, a shadow, the stone; the first stays as a step                                               | `bm-falling-blocks`, `bm-fx-dust`   |
-| flood water        | the Passages                                                | slow wading; raiders on the plank walk have the high ground                                        | `bm-pass-water`                     |
-| thorn fence        | three camps, the court                                      | stops everyone until three blows break it                                                          | `bm-thorn-fence`                    |
-| drifting timber    | the raft crossing                                           | sweeps the deck: jump it                                                                           | `bm-moat-lotus` (the log)           |
-| the roof           | end of the Gallery Roofs                                    | breaks when the zone is clear: the way down                                                        | `bm-roof-break`                     |
+| Hazard             | Where                                                       | What it does                                                                                       | Art                               |
+| ------------------ | ----------------------------------------------------------- | -------------------------------------------------------------------------------------------------- | --------------------------------- |
+| the moat           | the causeway's two breaches                                 | a raider knocked in is out; the hero climbs out, a little worse for it                             | `bm-moat-water`                   |
+| old span           | the second breach, the field (twice), the roofs' second bay | shakes, then drops a moment after the hero stands on it                                            | `bm-deck-break`                   |
+| the swinging block | the library terrace                                         | crosses the terrace on its rope on a beat; knocks down whoever it meets                            | `bm-derrick`                      |
+| weak roof stones   | the second roof                                             | a dive or a thrown raider breaks them; whoever stands there falls into the gallery and climbs back | `bm-roof-weak`                    |
+| timber prop        | the cloister hall                                           | one blow knocks it out; its block falls on whoever is under it                                     | `bm-timber-prop`                  |
+| falling stones     | the squeeze, the landing                                    | dust, a shadow, the stone; the first stays as a step                                               | `bm-falling-blocks`, `bm-fx-dust` |
+| flood water        | the Passages                                                | slow wading; raiders on the plank walk have the high ground                                        | `bm-pass-water`                   |
+| thorn fence        | three camps, the court                                      | stops everyone until three blows break it                                                          | `bm-thorn-fence`                  |
+| drifting timber    | the raft crossing                                           | sweeps the deck: jump it                                                                           | `bm-moat-lotus` (the log)         |
+| the roof           | end of the Gallery Roofs                                    | breaks when the zone is clear: the way down                                                        | `bm-roof-break`                   |
 
 Already in the game and used again with no new art: the powder keg and the campfire.
 
@@ -594,32 +631,35 @@ later from another tool.
 
 The whole list, with sizes and how to cut each, is in `prompts.md`. In short:
 
-| Group                                     | Jobs | For                                                                                                                                                                           |
-| ----------------------------------------- | ---- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| sky plates and cards                      | 7    | three skies (the blue-hour one twice), the forest back plate, mission card, summary picture                                                                                   |
-| Naga Causeway and the moat                | 20   | far, middle, near, front; the naga rail (twice) and its hoods; the bank's strip, the causeway kit (its top twice), earth and stone fill; water, lotus, the ferry's two stages |
-| The Rubble Field                          | 25   | far, middle, near, front, canopy; the library (twice); the boardwalk kit (its top twice) and the rubble kit; the derrick; the scaffold (twice)                                |
-| Gallery Roofs                             | 13   | far, middle, near, front; the roof kit (its top twice); the fig, the trunk bridge                                                                                             |
-| The Passages                              | 13   | back wall (twice), near, front, doorways; the passage kit with its vault; the flood water                                                                                     |
-| The Fallen Sanctuary                      | 7    | skyline, props, front; the heap kit                                                                                                                                           |
-| platforms, pontoon, lamps, story dressing | 6    | used in every zone                                                                                                                                                            |
-| breakables and things that give way       | 11   | crates, jars, bamboo; the barricade, the thorn fence; the old span (twice), the roof, the weak stones; the prop, the falling stones                                           |
-| hiding obstacles                          | 4    | four sheets: thirteen obstacles                                                                                                                                               |
-| effects on magenta                        | 2    | debris; the pieces of a falling span and roof                                                                                                                                 |
-| mist, light and ghost light on black      | 17   | two mists (one twice), dust, two kinds of shaft (the cool one twice), dapple, lamp light, flame, drips, water, fireflies, her glow (twice), her moves, her far light          |
-| life                                      | 6    | dove, egret, butterflies, small animals, bats, buffalo                                                                                                                        |
-| loot                                      | 1    | food, treasure and the firefly jar                                                                                                                                            |
-| rides                                     | 11   | the raft (twice), the dugout, the open water; the shaft (twice), the hoist (twice), guide masts, hoist gear; the vault he falls past                                          |
-| end door                                  | 3    | the gate pavilion: two seeds, and one with a roof tower                                                                                                                       |
-| raiders                                   | 3    | Pole Vaulter, Sawyer, Thorn Bearer                                                                                                                                            |
-| boss                                      | 5    | idle (twice), the lash, the swoop, her parts                                                                                                                                  |
-| zone mocks                                | 6    | one screen per zone, and the roofs and passages in section                                                                                                                    |
+| Group                                     | Jobs | For                                                                                                                                                                                  |
+| ----------------------------------------- | ---- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| sky plates and cards                      | 7    | three skies (the blue-hour one twice), the forest back plate, mission card, summary picture                                                                                          |
+| Naga Causeway and the moat                | 16   | far, middle, near, front; the naga rail (twice) and its hoods; the bank's block sheet and the causeway's (each twice), the colonnade, dressing; water, lotus, the ferry's two stages |
+| The Rubble Field                          | 16   | far, middle, near, front, canopy; the library (twice); the boardwalk's block sheet and the rubble's (each twice), their dressing; the derrick; the scaffold (twice)                  |
+| Gallery Roofs                             | 10   | far, middle, near, front; the roof's block sheet (twice), the gallery wall, dressing; the fig, the trunk bridge                                                                      |
+| The Passages                              | 9    | back wall (twice), near, front, doorways; the passage's block sheet (twice), dressing; the flood water                                                                               |
+| The Fallen Sanctuary                      | 6    | skyline, props, front; the heap's block sheet (twice), dressing                                                                                                                      |
+| platforms, pontoon, lamps, story dressing | 6    | used in every zone                                                                                                                                                                   |
+| breakables and things that give way       | 11   | crates, jars, bamboo; the barricade, the thorn fence; the old span (twice), the roof, the weak stones; the prop, the falling stones                                                  |
+| hiding obstacles                          | 4    | four sheets: thirteen obstacles                                                                                                                                                      |
+| effects on magenta                        | 2    | debris; the pieces of a falling span and roof                                                                                                                                        |
+| mist, light and ghost light on black      | 17   | two mists (one twice), dust, two kinds of shaft (the cool one twice), dapple, lamp light, flame, drips, water, fireflies, her glow (twice), her moves, her far light                 |
+| life                                      | 6    | dove, egret, butterflies, small animals, bats, buffalo                                                                                                                               |
+| loot                                      | 1    | food, treasure and the firefly jar                                                                                                                                                   |
+| rides                                     | 11   | the raft (twice), the dugout, the open water; the shaft (twice), the hoist (twice), guide masts, hoist gear; the vault he falls past                                                 |
+| end door                                  | 3    | the gate pavilion: two seeds, and one with a roof tower                                                                                                                              |
+| raiders                                   | 3    | Pole Vaulter, Sawyer, Thorn Bearer                                                                                                                                                   |
+| boss                                      | 5    | idle (twice), the lash, the swoop, her parts                                                                                                                                         |
+| zone mocks                                | 6    | one screen per zone, and the roofs and passages in section                                                                                                                           |
 
-160 jobs, 17 of them second seeds.
+139 jobs, 21 of them second seeds: every block sheet is one of them.
 
 ## Rules kept from Kulen, Tonle Sap, Ta Prohm, Preah Vihear and Bokor
 
 - **One batch, one pod session.** No test round. The risky prompts are in the batch twice.
+- **A ground is one block painting** (new here, not kept from those missions). A zone's ground
+  comes from its one block sheet only, cut 3 × 3; no other job paints a piece of walkable ground,
+  and every job laid on a ground names that ground's palette in the same words.
 - **Body only.** The raft, the hoist, the raiders and the boss say "no fog, no glow … nothing
   touching the edges".
 - **Nothing woven, meshed or see-through.** The scaffold is thick poles with wide gaps, the thorn
@@ -638,8 +678,11 @@ The whole list, with sizes and how to cut each, is in `prompts.md`. In short:
 
 ## Round 1
 
-`scripts/batch1.json`: 160 jobs, names `bm-…`, seeds 23001–23160, every job on a seed of its own.
-Run it once on a pod, never on the local ComfyUI; the commands are at the top of `prompts.md`.
+`scripts/batch1.json`: 139 jobs, names `bm-…`, seeds between 23001 and 23174, every job on a seed
+of its own and keeping the one it was first given (`scripts/batch_parts/seeds.py`): the fourteen
+block sheets have 23161–23174, and the 35 seeds of the cell paintings they replaced are not used
+again. Run it once on a pod, never on the local ComfyUI; the commands are at the top of
+`prompts.md`.
 Paintings land in `~/ComfyUI-Shared/output/beng-mealea/`. Nothing has been run.
 
 ## Not decided
@@ -680,6 +723,22 @@ Paintings land in `~/ComfyUI-Shared/output/beng-mealea/`. Nothing has been run.
     only, drawn and not played),
   - her ribbon catching on a thorn fence (stand-in: she is stunned when a swoop ends at a fence),
   - slow wading in the flooded stretch (stand-in: plain floor with the water drawn over it).
+- **The boardwalk is not a block.** It is timber on posts with air under it, so its sheet is the
+  same six pieces in timber: a solid crib of stacked baulks for A, an open trestle bay for B, a
+  length of deck for C. The atlas has no cell for "air with a post in it": the kit's fill is left
+  clear, the posts at the ends of a run are its faces, and a post under the middle of a long run
+  is set as dressing every two blocks. If the piles should stand under every block instead, they
+  can be the fill and nothing is set by hand. Old boards are in no kit: they are only ever the
+  span that gives way (`bm-deck-break`).
+- **Rounded rims on built stone.** The user's reference is natural rock; the causeway, the roofs
+  and the passages are built masonry. Their rims are asked for as "big worn edge stones", rounded
+  at the four corners, with "straight sides and level tops between the rounded corners", so a
+  breach or the end of a roof now ends in a worn round corner and not in the stepped corbel break
+  the first draft had. That break is still seen where the roof gives way (`bm-roof-break`). Say
+  if the breaches should get their broken ends back as set pieces.
+- **The raft and the hoist** are decks over water and a shaft, with no ground: they keep their
+  own paintings (`bm-raft`, `bm-hoist`) and have no block sheet. The moat and the flood water are
+  textures of their own, as before.
 - **The fight under the high deck.** The deck over the court is a platform one can jump up through
   and drop down through, as every platform in the game. If the court should be closed overhead,
   it becomes a ceiling and the deck a second road, which is more map work.

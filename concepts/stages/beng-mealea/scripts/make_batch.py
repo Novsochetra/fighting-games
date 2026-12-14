@@ -5,6 +5,7 @@ from pathlib import Path
 
 from batch_parts import actors, causeway, effects, field, passages, roofs, shared
 from batch_parts.doc import HEAD, TAIL
+from batch_parts.seeds import SEEDS
 
 HERE = Path(sys.argv[0]).resolve().parent
 FIRST_SEED = 23001
@@ -39,14 +40,15 @@ def build():
         rows = [f'### {title}', '', COLUMNS, RULE]
 
         for spec in specs:
-            seed = FIRST_SEED + len(jobs)
+            seed = SEEDS[spec['name']]
             jobs.append(batch_job(spec, spec['name'], seed))
             seeds = str(seed)
             risk = spec['risk']
 
             if spec['twin']:
-                jobs.append(batch_job(spec, spec['name'] + '-b', seed + 1))
-                seeds = f'{seed}, {seed + 1}'
+                twin_seed = SEEDS[spec['name'] + '-b']
+                jobs.append(batch_job(spec, spec['name'] + '-b', twin_seed))
+                seeds = f'{seed}, {twin_seed}'
                 risk += f', second seed `{spec["name"]}-b`'
                 twins.append(f'| `{spec["name"]}` | {spec["twin"]} |')
 
@@ -95,8 +97,15 @@ def problems(jobs, text):
     if len(set(names)) != len(names):
         found.append('two jobs share a name')
 
-    if jobs[-1]['seed'] > LAST_SEED:
-        found.append(f'seeds run past {LAST_SEED}')
+    seeds = [made['seed'] for made in jobs]
+
+    if len(set(seeds)) != len(seeds):
+        found.append('two jobs share a seed')
+
+    if min(seeds) < FIRST_SEED or max(seeds) > LAST_SEED:
+        found.append(f'a seed is outside {FIRST_SEED}-{LAST_SEED}')
+
+    found += [f'{name}: a seed for a job that is not in the batch' for name in SEEDS if name not in names]
 
     found += [f'{made["name"]}: no "no pink, no purple"' for made in jobs if 'no pink, no purple' not in made['text']]
 
@@ -110,7 +119,7 @@ def problems(jobs, text):
 def main():
     jobs, tables, twins = build()
     count = {
-        'jobs': len(jobs), 'twins': len(twins), 'first': FIRST_SEED, 'last': jobs[-1]['seed'],
+        'jobs': len(jobs), 'twins': len(twins), 'first': FIRST_SEED, 'last': max(made['seed'] for made in jobs),
         'minutes': round(len(jobs) * SECONDS_A_PAINTING / 60),
     }
 

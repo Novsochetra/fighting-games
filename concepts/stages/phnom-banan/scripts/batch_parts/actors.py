@@ -9,7 +9,7 @@ RIDES = ('The hoist: the ride up the chimney', [
     job('pb-shaft-chimney', R9, False,
         f'pixel art vertical game background, straight front view, flat with no perspective, the wall of a natural chimney that goes up through a limestone hill from its deepest cave to its top, the wall fills the whole picture from edge to edge and tells four things from the bottom to the top: at the bottom dark grey-brown cave rock with long pale ochre guano streaks and heavy blunt stalactites over a hollow; above it a tall band of pale cream-grey limestone with cream flowstone curtains and one small hand-cut square cell in the rock showing warm shadowed umber with a single lit clay lamp on its sill and nothing else in it; above that red earth and broken rock held by a thick curtain of pale tree roots with ferns; at the top the foundation of a temple platform, four level courses of big dark rust-brown laterite blocks with one plain sandstone drain spout, a thick old rope and a row of timber wall brackets running straight up the right side of the whole wall, {L_DEEP}, {RED}, mid-bright all over with no dark areas, no lift, no cage, no ladder, no water, no sky, no statues, no figures, no faces, {GREEN}, {PLATE}',
         'the hoist ride\'s shaft: the hill passes behind the hoist, from the Deep to the towers\' foundation (9:16, no key)', '1.0 upward', '384 × 684 w',
-        'scale 0.5, no key; `pb-tile-deep-fill` goes on below it and `pb-tile-laterite-fill` above; the cell\'s lamp gets a `pb-fx-light` disc',
+        'scale 0.5, no key; the Deep kit\'s fill cells go on below it and the summit kit\'s fill cells above; the cell\'s lamp gets a `pb-fx-light` disc',
         'a chimney wall in four bands from the bottom up: dark guano-streaked rock, pale limestone with one small lit cell, red earth held by roots, the laterite foundation of a platform',
         'high (four bands stacked in one tall picture)', 'the ride\'s whole story; the bands can come out of order, black, or as plain rock from top to bottom'),
     job('pb-hoist', R1, True,
@@ -157,8 +157,8 @@ BOSS = ('Boss: the Bat Mother (reference pictures)', [
 
 MOCK = (
     'pixel art mock-up of one full screen of a side-scrolling platform beat em up game, straight side view, flat '
-    'with no perspective, the ground is built from square block tiles with clear walkable top lines at many '
-    'different heights, never one flat floor, the play plane reads as a clear shape against a paler background'
+    'with no perspective, the ground is built from square block tiles with soft rounded rims and corners and '
+    'clear walkable top lines at many different heights, never one flat floor, the play plane reads as a clear shape against a paler background'
 )
 MOCK_END = (
     'one small lone warrior hero in dark clothes with a green scarf and two short blades, about one eighth of the '
@@ -169,7 +169,7 @@ MOCK_END = (
 
 MOCKS = ('Zone mocks (the look to build toward; nothing is cut from them)', [
     job('pb-mock-river', R16, False,
-        f'{MOCK}, a river bank in dry-season rice country on a clear afternoon: a low pale sand bar at the left with a small laterite landing pavilion and a wooden fishing boat propped on logs, a creek mouth cut through the bank with a fallen sugar palm trunk lying level across it as a bridge and green-brown water under it, a higher bank of banded ochre clay with a grass lip, an ox-cart loaded with bamboo poles, a bamboo fishing platform on tall posts, log-faced earth steps up to a still higher bank with a raider camp fire and a tarped stack of bamboo, and at the far right the head of a long bamboo bridge on tall poles running out over the river, a big bamboo water wheel turning behind, tall sugar palms, water buffalo with white egrets, a myna on the boat, {RIVER} behind the bank, gold stubble fields beyond it and far off at the right a steep hill with five small temple towers on its top and a thin pale stair up its side, {L_RIVER}, the bank steps upward to the right, {MOCK_END.format(where="standing on the sand bar beside the boat")}',
+        f'{MOCK}, a river bank in dry-season rice country on a clear afternoon: a low pale sand bar at the left with a small laterite landing pavilion and a wooden fishing boat propped on logs, a creek mouth cut through the bank with a fallen sugar palm trunk lying level across it as a bridge and green-brown water under it, a higher bank of banded ochre clay with a grass lip, an ox-cart loaded with bamboo poles, a bamboo fishing platform on tall posts, low earth steps up to a still higher bank with a raider camp fire and a tarped stack of bamboo, and at the far right the head of a long bamboo bridge on tall poles running out over the river, a big bamboo water wheel turning behind, tall sugar palms, water buffalo with white egrets, a myna on the boat, {RIVER} behind the bank, gold stubble fields beyond it and far off at the right a steep hill with five small temple towers on its top and a thin pale stair up its side, {L_RIVER}, the bank steps upward to the right, {MOCK_END.format(where="standing on the sand bar beside the boat")}',
         'look target for the Riverbank (16:9, no key)', '—', 'one screen', 'not cut',
         'a sand bar, the creek under the palm-trunk bridge, banks at three heights, the ox-cart, the fishing platform, the bridge\'s head, the water wheel, the hill with five towers far off',
         'medium'),

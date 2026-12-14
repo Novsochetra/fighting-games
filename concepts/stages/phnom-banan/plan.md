@@ -117,7 +117,7 @@ the plain he crossed lies below in blue-teal with the river one thin line in it 
 The fishermen's bridge is the kind that is built new of bamboo every dry season: a deck of split
 bamboo slats on trestles of crossed poles, open underneath, the slow green-brown river under all
 of it. The raiders have pulled one span down near the far bank and keep a toll bar on its head.
-It has its own tile kit (`pb-tile-bridge-…`), so it is ground like any other, of its own
+It has its own tile kit (`pb-tile-bridge-blocks`), so it is ground like any other, of its own
 material: it creaks, it is narrow over the low span, and a fighter knocked off it goes into the
 river (a `pool` moat: he climbs out at the last pier, as from every pool). Its map and beats are
 under "Zone maps".
@@ -145,14 +145,14 @@ The diggers haul their sacks up a natural chimney from the Deep to the hill's to
 counterweight hoist: a plank deck between two guide posts, a crib of boulders going down as the
 deck goes up. The hero rides it. It is the engine's `lift` exit with new art.
 
-| Layer              | Art                                                                                                  | Moves                                                                                |
-| ------------------ | ---------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
-| the chimney's wall | `pb-shaft-chimney` (384 × 684 w) between `pb-tile-deep-fill` below and `pb-tile-laterite-fill` above | scrolls down at the ride's speed                                                     |
-| the counterweight  | `pb-counterweight`                                                                                   | comes down past the deck half way up, at twice the wall's speed, behind the fighters |
-| the guide posts    | `pb-tile-hoist-rails`                                                                                | scroll with the wall; the near one in front of the fighters, at 1.15                 |
-| the deck           | `pb-hoist`, its ropes drawn in code, its lantern lit                                                 | stays; jolts when the counterweight passes                                           |
-| the bats           | `pb-stream-flurry` (the rising burst)                                                                | pour up past the deck as the roots pass                                              |
-| foot and head      | `pb-hoist-stations`, `pb-hoist-gear`                                                                 | the windlass turns at the foot; the sheave wheels turn at the head                   |
+| Layer              | Art                                                                                                 | Moves                                                                                |
+| ------------------ | --------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
+| the chimney's wall | `pb-shaft-chimney` (384 × 684 w) between the Deep kit's fill cells below and the summit kit's above | scrolls down at the ride's speed                                                     |
+| the counterweight  | `pb-counterweight`                                                                                  | comes down past the deck half way up, at twice the wall's speed, behind the fighters |
+| the guide posts    | `pb-tile-hoist-rails`                                                                               | scroll with the wall; the near one in front of the fighters, at 1.15                 |
+| the deck           | `pb-hoist`, its ropes drawn in code, its lantern lit                                                | stays; jolts when the counterweight passes                                           |
+| the bats           | `pb-stream-flurry` (the rising burst)                                                               | pour up past the deck as the roots pass                                              |
+| foot and head      | `pb-hoist-stations`, `pb-hoist-gear`                                                                | the windlass turns at the foot; the sheave wheels turn at the head                   |
 
 1190 w in fourteen seconds: five and a half screens.
 
@@ -233,7 +233,7 @@ stand just above it. The maps were drawn by a script from the height of every co
 heights are real.
 
 ```
-=  top strip, the walk line     #  fill                     /  stair run, steps of 8 w
+=  top, the walk line           #  fill                     /  stair run, steps of 8 w
 ~  floating shelf, coping stone or ledge        -  bridge span, walkway, trunk, root bridge or rock bridge
 _  deck on posts or fishermen's stage           |  posts or trestle under a deck: open, the water shows between
 v  underside of a cave roof (a gap in it is a hole to the day, or the shaft)      w  water
@@ -294,7 +294,7 @@ beat 1     2            3   4             5       6             7
 | 2    | 6     | **Wave 1** on the sand bar: grunts and a knife. A myna stands on the beached boat; it flies, and a knife comes over the boat.                                                                    | The hiding tell, taught again outdoors |
 | 3    | 19    | The creek mouth. A fallen sugar-palm trunk lies across it on two props: over it at +16, or wade under it for the loot in the creek.                                                              | Over or under                          |
 | 4    | 23    | **Wave 2** on the middle bank, the water wheel turning behind. An ox-cart of bamboo (nobody behind it). A slinger on the fishing platform at +48.                                                | A perch to clear first                 |
-| 5    | 37    | A walked flight of log-faced steps up to the high bank.                                                                                                                                          | A breath                               |
+| 5    | 37    | A walked flight of low earth steps up to the high bank.                                                                                                                                          | A breath                               |
 | 6    | 45    | **Wave 3**, the raiders' toll camp: a shield, a bomber, an assassin behind the tarped bamboo stack. A loot stage at +64, a campfire, a powder keg.                                               | The gang that holds the hill           |
 | 7    | 59    | The bridge's head: a bamboo gate frame and the raiders' toll bar. The bar lifts when the camp is clear.                                                                                          | The way is open                        |
 
@@ -432,27 +432,78 @@ beat 1   2                3
 
 ## Tile kit
 
-The user's reference picture shows ground built by hand from many pieces at many heights, each
-stretch of its own material, joined by made things: block platforms with a grassy lip, a plank
-bridge, a hut on posts, a lift in a shaft, a cave under a ledge. This batch holds that kind of
-kit for each of Phnom Banan's six grounds, in our own design. The reference is for the idea and
-for the list of pieces only; nothing of its content or layout is copied.
+The user's reference picture shows ground built by hand from a few pieces of one hand-made
+tileset: a square frame of rocky ground with a soft, rounded, bumpy rim of the same rock all the
+way round, a small single block beside it, and a strip of grass that lies along the top. The whole
+map is laid from those pieces and looks the same everywhere. This batch holds that kind of kit for
+each of Phnom Banan's six grounds, in our own design. The reference is for the idea and for the
+list of pieces only; nothing of its content or layout is copied.
+
+**One painting a zone.** The first list painted each kit as three to eight separate jobs (top
+strip, end caps, fill, underside, steps, ledges, faces). Separate paintings never agree: colour,
+value, stone size and light drift from cell to cell, the ends are hard and square, and the map
+reads patched. Now every zone's ground comes from one painting, `pb-tile-<zone>-blocks` (in the
+batch twice: it is the riskiest picture of its zone), of a single rounded block that is cut 3 × 3:
+corner, edge, corner / edge, centre, edge / corner, edge, corner. On the same sheet, in the same
+paint: a frame (the inside corners), a bar (the floating ledge and the half-block tread), a small
+single block, the lip that code lays along every walked top, and the fringe that code hangs under
+every underside. How a sheet becomes the engine's 128 × 128 w atlas is in `prompts.md`, "Tile
+kits: one block painting, cut 3 × 3". The engine is not changed.
 
 **One block is 16 w** (32 s). A walked step is half a block (8 w); a jumped step is one block.
-Every built sheet says "every … the same size … on one regular pixel grid"; the natural ones say
-"equal square units".
 
-| Ground                                 | Top edge and its lip                                                                           | End caps                                           | Fill                     | Underside                                                     | Steps                                                 | Floating pieces                                   | Faces                                      | Dressing        | Its own                                                                                       |
-| -------------------------------------- | ---------------------------------------------------------------------------------------------- | -------------------------------------------------- | ------------------------ | ------------------------------------------------------------- | ----------------------------------------------------- | ------------------------------------------------- | ------------------------------------------ | --------------- | --------------------------------------------------------------------------------------------- |
-| river clay (the Riverbank)             | `pb-tile-bank-top`: sand and dry clay under a lip of dry grass                                 | `-bank-caps`: undercut, with stakes and cobbles    | `-bank-fill`             | `-bank-under`: roots and swallow holes                        | `-bank-steps`: staked blocks and a log-faced flight   | `-bank-ledges`: bamboo fishing platforms          | `-bank-face`, and a bamboo post            | `-bank-dress`   | `pb-trunk-bridge`, `pb-waterwheel`                                                            |
-| bamboo (the bridge)                    | `pb-tile-bridge-top`: slats over a lashed beam, trestle tops under it                          | `-bridge-caps`: snapped span ends                  | none: it is open         | `-bridge-under`: what hangs under the stage                   | two walked steps cut from the top strip               | the look-out of `pb-bridge-stage`                 | `-bridge-trestle`: pole, braced pair, pier | `-bridge-dress` | `pb-bridge-span-break`, `pb-bridge-heads`, `pb-boats`                                         |
-| laterite and sandstone (the stair)     | `pb-tile-stair-top`: laterite paving over a rounded sandstone kerb                             | `-stair-caps`: torn open by fig roots              | `pb-tile-laterite-fill`  | `-stair-under`                                                | `-stair-stairs`: flights of two, four and eight steps | `-stair-ledges`: fallen coping stones on stumps   | `-stair-face`, and a sandstone pier        | `-stair-dress`  | `pb-naga-rail`, `-rail-steps`, `pb-naga-heads`, `pb-root-bridge`                              |
-| limestone (the cliff, the Shrine Cave) | `pb-tile-shrine-top`: a smooth flowstone lip with puddles and rimstone                         | `-shrine-caps`: rounded, with a flowstone overhang | `pb-tile-limestone-fill` | `-shrine-ceiling`: the roof's stalactites                     | `-shrine-steps`: rimstone terraces                    | `-shrine-ledges`: rock shelves                    | `-shrine-face`, and a free pillar          | `-shrine-dress` | `-shrine-arch` (the rock bridge), `pb-pool-rims`, `pb-floor-break`; `pb-catwalk` on the cliff |
-| timber and dark rock (the Deep)        | `pb-tile-deep-walk`: a boardwalk on braced posts; `pb-tile-deep-top`: rock under a guano crust | `-deep-caps`: undercut island ends                 | `-deep-fill`             | `-deep-ceiling`: dark stalactites, roots, three sleeping bats | jumped blocks cut from the caps                       | `-deep-ledges`: plank decks hung on ropes         | `-deep-face`, and a timber post            | `-deep-dress`   | `pb-deep-floats`, `pb-bucket-drop`, `pb-deep-roost`                                           |
-| sandstone paving (the summit)          | `pb-tile-summit-top`: paving over a plinth edge of lotus petals                                | `-summit-caps`: a stepped moulded corner           | `pb-tile-laterite-fill`  | none: nothing is under it                                     | `-summit-steps`                                       | the two cornice stubs, cut from `pb-summit-props` | the caps                                   | `-summit-dress` | `pb-braziers`, `pb-summit-props`                                                              |
+| Zone               | Block sheet             | Inside the block (the fill)                           | Its rim, all round                                  | The lip on every top                                                    | The fringe under                                        | Palette, as every job of the zone says it                                                                                                                |
+| ------------------ | ----------------------- | ----------------------------------------------------- | --------------------------------------------------- | ----------------------------------------------------------------------- | ------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| The Riverbank      | `pb-tile-bank-blocks`   | banded ochre clay, sand bands, cobbles, mussel shells | clay clods and river cobbles bound with grass roots | dry grass on trodden sand, pebbles, shells, driftwood                   | clay teeth, grass roots, tree roots, a creeper          | ochre-brown clay, tan, pale sand, grey river cobble and dry gold-green grass, the deepest shade a deep olive-green and not black                         |
+| The Sangker Bridge | `pb-tile-bridge-blocks` | upright bamboo poles side by side                     | one bundle of three lashed poles                    | split-bamboo slats laid crosswise, a rope coil, rice husks              | pole ends, a fish basket, gourds, dried fish, a lantern | golden-tan bamboo, weathered silver-grey bamboo, pale straw-gold and dark tan rope, the deepest shade a deep olive-brown and not black                   |
+| The Naga Stair     | `pb-tile-stair-blocks`  | small pitted laterite blocks in level courses         | big worn laterite blocks, brighter, lichen and moss | laterite paving over a rounded sandstone kerb, leaves, frangipani       | laterite teeth, roots, a fern, a creeper                | dark rust-brown laterite, deep orange-ochre, grey-buff sandstone, pale grey lichen and dry olive moss, the deepest shade a deep blue-green and not black |
+| The Shrine Cave    | `pb-tile-shrine-blocks` | layered pale limestone, ochre and rust stains         | cream flowstone, like a rimstone bowl's lip         | a wet flowstone floor, teal puddles, cave pearls                        | blunt and straw stalactites, flowstone ribbons, roots   | pale cream-grey limestone, cream flowstone, ochre and rust-orange stain and pale teal, the deepest shade a deep teal-grey and not black                  |
+| The Deep           | `pb-tile-deep-blocks`   | layered dark grey-brown rock, pale veins              | worn rock lumps, paler, streaked with guano         | a crust of pale guano and trodden dust, stalactite tips                 | blunt dark stalactites, roots, ochre flowstone          | dark grey-brown rock, pale ochre guano, pale mineral grey and warm umber, the deepest shade a deep umber-brown and not black                             |
+| The Five Towers    | `pb-tile-summit-blocks` | big pitted laterite blocks                            | worn sandstone moulding                             | sandstone paving over a plinth edge of lotus petals, leaves, frangipani | none: nothing is under the platform                     | grey-buff sandstone, dark rust-brown laterite, bright amber on the left edges and slate-blue, the deepest shade a deep blue-teal and not black           |
 
-Four platform kinds for any zone (`pb-platforms`): a bamboo stage, a sandstone slab on laterite
-stumps, a raider trestle, planks on sack stacks.
+Each zone stays one palette, and neighbours differ clearly: clay and sand, then bamboo, then red
+laterite, then pale limestone, then dark rock under guano, then sandstone over laterite under
+amber. Each sheet is painted in its zone's light, said word for word.
+
+**What still has a painting of its own** is what is not a cell of the ground. What is built into
+the ground or of its stone names its zone's palette word for word, so it sits on the tiles in the
+same colours; a thing of another stuff (the sandstone naga on the laterite stair, the timber
+boardwalk beside the rock) is "made to stand on ground painted in" it. What only stands, floats or
+hangs on the ground (the platforms, the boats and rafts, the palm trunk, the walkway, the tub)
+keeps its own timber and bamboo:
+
+| Zone               | Landmarks and made things                                                                                                                                                                                                                                | Small dressing         |
+| ------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------- |
+| The Riverbank      | `pb-trunk-bridge`; the bamboo stage of `pb-platforms` (the fishing platform, the loot stage); `pb-waterwheel` behind                                                                                                                                     | `pb-tile-bank-dress`   |
+| The Sangker Bridge | `pb-bridge-stage`, `pb-bridge-heads`, `pb-bridge-span-break`, all in the bridge's palette; `pb-boats`                                                                                                                                                    | `pb-tile-bridge-dress` |
+| The Naga Stair     | `pb-tile-stair-stairs` (twice): the flights of two, four and eight steps; `pb-naga-rail` (twice), `pb-naga-rail-steps`, `pb-naga-heads` (twice), `pb-stair-guardians`; `pb-root-bridge`; the sandstone slab of `pb-platforms` (the fallen coping stones) | `pb-tile-stair-dress`  |
+| the cliff path     | `pb-catwalk` (twice), `pb-catwalk-ends`, `pb-cave-mouth`; the cliff is the Shrine Cave kit's fill cells, tinted gold                                                                                                                                     | —                      |
+| The Shrine Cave    | `pb-tile-shrine-arch`: the rock bridge; `pb-pool-rims`; `pb-floor-break`; `pb-shrine-niche` behind                                                                                                                                                       | `pb-tile-shrine-dress` |
+| The Deep           | `pb-tile-deep-walk` (twice): the boardwalk, and the hung decks cut from it; `pb-deep-floats`; `pb-bucket-drop`; `pb-deep-roost` under the roof                                                                                                           | `pb-tile-deep-dress`   |
+| The Five Towers    | `pb-braziers`; `pb-summit-props`: the two cover blocks, and the two cornice stubs cut from it                                                                                                                                                            | `pb-tile-summit-dress` |
+
+- **What the block sheets took over.** Jumped steps are the kit's own corner over its face; walked
+  flights of 8 w steps are its half-block treads (the bank's flight, the bridge's two steps down,
+  the steps off the hoist's head); the Shrine Cave's rimstone terraces are jumped blocks whose
+  flowstone rim is the bowl's lip; its rock shelf is the ledge cells; a free pillar or pier is a
+  left face beside a right face; a cave's roof is a block overhead with the fringe hanging from
+  it. The laterite fill the stair and the summit shared and the limestone fill of the cliff and
+  the Shrine Cave are gone: each zone's fill is its own block's centre. Ends that told a story
+  (the undercut bank, the snapped span, the stair torn by fig roots) are rounded ends now, and
+  the story is told by the dressing, the near layers and the root bridge.
+- **The stair's flights keep their painting.** They are the zone's landmark, the one stair whose
+  steps a fighter walks for three screens, so `pb-tile-stair-stairs` stays (twice) and names the
+  stair's palette.
+- **The bridge is the one kit that is not solid ground.** Its sheet is the same pieces in bamboo:
+  a closed bay of upright poles for the piers and the abutments, and for the frame an **open
+  bay**, a bundle of poles above and below and a pair of poles at each side, so the river shows
+  under the deck. A span is the bar under the slat lip, with the open bay's pole pairs going down
+  into the water.
+- **The Deep has two floors.** Its rock is the block sheet. The diggers' boardwalk is a made
+  thing like the walkway on the cliff and keeps its strip (`pb-tile-deep-walk`, twice), in the
+  Deep's palette; the two hung decks are lengths of it on ropes drawn in code.
+- **Four platform kinds for any zone** (`pb-platforms`): a bamboo stage, a sandstone slab on
+  laterite stumps, a raider trestle, planks on sack stacks.
 
 ## Layers, zone by zone
 
@@ -461,9 +512,9 @@ stumps, a raider trestle, planks on sack stacks.
 | The Riverbank      | `pb-sky-river`           | `pb-river-far` 0.12 (`once`), `pb-river-mid` 0.25, the river's back sheet 0.3     | `pb-river-near`, `pb-waterwheel`               | the bank kit, `pb-trunk-bridge`, `pb-hide-bank`, the river in the creek, the near head of `pb-bridge-heads`                                                        | `pb-river-front` 1.3                                                 |
 | The Sangker Bridge | `pb-sky-river`           | `pb-bridge-far` 0.2 (`once`), the river's back sheet 0.3                          | —                                              | the bridge kit, `pb-bridge-stage`, `pb-bridge-span-break`, `pb-boats`, the river under all of it                                                                   | `pb-river-front` 1.3, sparse                                         |
 | The Naga Stair     | `pb-sky-gold`            | `pb-stair-far` 0.08, `pb-stair-mid` 0.25, `pb-hill-mid` 0.3 (`once`, last screen) | `pb-stair-near`                                | the stair kit, `pb-naga-rail` and `pb-naga-heads` behind the fighters, `pb-stair-guardians` 0.9, `pb-root-bridge`, `pb-hide-stair`, `pb-rockfall`, `pb-gate-break` | `pb-stair-front` 1.3, `pb-fx-sunrays`                                |
-| the cliff path     | `pb-sky-gold`            | `pb-stair-far` 0.08                                                               | `pb-tile-limestone-fill` as the cliff          | `pb-catwalk`, `pb-catwalk-ends`, `pb-cave-mouth`                                                                                                                   | `pb-stair-front` 1.3, sparse                                         |
-| The Shrine Cave    | —                        | `pb-shrine-back` 0.6 in place of a sky                                            | `pb-shrine-near`, `pb-shrine-niche` (`once`)   | the shrine kit under `pb-tile-shrine-ceiling`, `pb-tile-shrine-arch`, the pools behind `pb-pool-rims`, `pb-hide-shrine`, `pb-stalactite-fall`, `pb-floor-break`    | `pb-shrine-front` 1.2                                                |
-| The Deep           | —                        | `pb-deep-back` 0.6 in place of a sky                                              | `pb-deep-near`, `pb-deep-roost` under the roof | the deep kit under `pb-tile-deep-ceiling`, `pb-deep-floats`, `pb-bucket-drop`, `pb-hide-deep`, the river, the foot of `pb-hoist-stations`                          | `pb-deep-front` 1.2, `pb-stream-flurry`                              |
+| the cliff path     | `pb-sky-gold`            | `pb-stair-far` 0.08                                                               | the Shrine Cave kit's fill cells as the cliff  | `pb-catwalk`, `pb-catwalk-ends`, `pb-cave-mouth`                                                                                                                   | `pb-stair-front` 1.3, sparse                                         |
+| The Shrine Cave    | —                        | `pb-shrine-back` 0.6 in place of a sky                                            | `pb-shrine-near`, `pb-shrine-niche` (`once`)   | the shrine kit, floor and roof, `pb-tile-shrine-arch`, the pools behind `pb-pool-rims`, `pb-hide-shrine`, `pb-stalactite-fall`, `pb-floor-break`                   | `pb-shrine-front` 1.2                                                |
+| The Deep           | —                        | `pb-deep-back` 0.6 in place of a sky                                              | `pb-deep-near`, `pb-deep-roost` under the roof | the deep kit, floor and roof, `pb-tile-deep-walk`, `pb-deep-floats`, `pb-bucket-drop`, `pb-hide-deep`, the river, the foot of `pb-hoist-stations`                  | `pb-deep-front` 1.2, `pb-stream-flurry`                              |
 | Hoist ride         | `pb-sky-dusk` at the top | —                                                                                 | `pb-shaft-chimney`, `pb-counterweight`         | `pb-hoist`, `pb-tile-hoist-rails`                                                                                                                                  | the near guide post 1.15                                             |
 | The Five Towers    | `pb-sky-dusk`            | `pb-summit-far` 0.08, `pb-stream-far` 0.1, `pb-towers` 0.3 (`once`)               | `pb-summit-near`, `pb-stream-band`             | the summit kit, `pb-braziers`, `pb-summit-props`, the head of `pb-hoist-stations`, `pb-door-end`, `pb-stream-band` again                                           | `pb-summit-front` 1.15, `pb-stream-band` 1.15, `pb-stream-front` 1.3 |
 
@@ -587,32 +638,32 @@ twice) and `pb-boss-things`. Her animated frames come later from another tool.
 
 The whole list, with sizes and how to cut each, is in `prompts.md`. In short:
 
-| Group                                | Jobs | For                                                                                                                                                                                                                                  |
-| ------------------------------------ | ---- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| sky plates and cards                 | 6    | three skies (the evening one twice), mission card, summary picture                                                                                                                                                                   |
-| The Riverbank                        | 15   | far, middle, near, the water wheel, front; the bank's tile kit (its top strip twice); the palm-trunk bridge                                                                                                                          |
-| The Sangker Bridge                   | 11   | far; the bridge's tile kit (its deck twice), the stage, the two heads, the span that drops, the boats                                                                                                                                |
-| The Naga Stair                       | 25   | far, middle, the hill above (twice), near, front; the stair kit (landing and flights twice) and the laterite fill; the naga rail (twice), its sloping lengths, its heads (twice); the lions; the root bridge; the rockfall; the gate |
-| the cliff path                       | 5    | the walkway (twice), its ends, the cave mouth, the limestone fill                                                                                                                                                                    |
-| The Shrine Cave                      | 16   | back wall (twice), near, the shrine (twice), front; the cave kit, its rock bridge, the pool rims, the floor that breaks                                                                                                              |
-| The Deep                             | 16   | back wall (twice), near, the roost, front; the deep kit (its boardwalk twice); the raft and stumps; the hanging tub                                                                                                                  |
-| The Five Towers                      | 11   | far, the five towers (twice), near, the cover, the fire bowls, front; the summit's kit                                                                                                                                               |
-| platforms, lamps, story dressing     | 5    | used in every zone: who holds the hill, whose hill it is, who comes here                                                                                                                                                             |
-| breakables                           | 4    | jar and juice tubes, crate and sacks, wheelbarrow and tub, the barricade                                                                                                                                                             |
-| hiding obstacles                     | 4    | four sheets: thirteen obstacles                                                                                                                                                                                                      |
-| effects on magenta                   | 4    | debris, falling stalactites, the boss's shadows and brood, the smoke pot                                                                                                                                                             |
-| the bat stream                       | 6    | the far ribbon (twice), the band (twice), the front bats, the flurries                                                                                                                                                               |
-| the river and the pools              | 6    | the river's body and surface (twice), the pools' body and surface, what water does when touched                                                                                                                                      |
-| light, dust, smoke and wind on black | 10   | light, flame, drips, sun rays, glints, motes, gust, smoke, water light, boss light                                                                                                                                                   |
-| life                                 | 6    | bats, myna, macaques, buffalo and egrets, small animals, leaves                                                                                                                                                                      |
-| loot                                 | 1    | food, treasure and the torch                                                                                                                                                                                                         |
-| the hoist                            | 8    | the shaft (twice), the hoist (twice), the counterweight, guide posts, gear, stations                                                                                                                                                 |
-| end door                             | 3    | the gate tower: two seeds, and the same with a length of carved wall                                                                                                                                                                 |
-| raiders                              | 3    | Roof Hanger, Smoke Carrier, Gong Bearer                                                                                                                                                                                              |
-| boss                                 | 5    | standing (twice), in the air (twice), her things                                                                                                                                                                                     |
-| zone mocks                           | 6    | one screen per zone: the look to build toward                                                                                                                                                                                        |
+| Group                                | Jobs | For                                                                                                                                                                                                                                        |
+| ------------------------------------ | ---- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| sky plates and cards                 | 6    | three skies (the evening one twice), mission card, summary picture                                                                                                                                                                         |
+| The Riverbank                        | 9    | far, middle, near, the water wheel, front; the bank's block sheet (twice) and its dressing; the palm-trunk bridge                                                                                                                          |
+| The Sangker Bridge                   | 8    | far; the bridge's block sheet (twice) and its dressing, the stage, the two heads, the span that drops, the boats                                                                                                                           |
+| The Naga Stair                       | 20   | far, middle, the hill above (twice), near, front; the stair's block sheet (twice), its flights (twice) and its dressing; the naga rail (twice), its sloping lengths, its heads (twice); the lions; the root bridge; the rockfall; the gate |
+| the cliff path                       | 4    | the walkway (twice), its ends, the cave mouth                                                                                                                                                                                              |
+| The Shrine Cave                      | 12   | back wall (twice), near, the shrine (twice), front; the cave's block sheet (twice) and its dressing, its rock bridge, the pool rims, the floor that breaks                                                                                 |
+| The Deep                             | 12   | back wall (twice), near, the roost, front; the Deep's block sheet (twice) and its dressing, the boardwalk (twice); the raft and stumps; the hanging tub                                                                                    |
+| The Five Towers                      | 10   | far, the five towers (twice), near, the cover, the fire bowls, front; the summit's block sheet (twice) and its dressing                                                                                                                    |
+| platforms, lamps, story dressing     | 5    | used in every zone: who holds the hill, whose hill it is, who comes here                                                                                                                                                                   |
+| breakables                           | 4    | jar and juice tubes, crate and sacks, wheelbarrow and tub, the barricade                                                                                                                                                                   |
+| hiding obstacles                     | 4    | four sheets: thirteen obstacles                                                                                                                                                                                                            |
+| effects on magenta                   | 4    | debris, falling stalactites, the boss's shadows and brood, the smoke pot                                                                                                                                                                   |
+| the bat stream                       | 6    | the far ribbon (twice), the band (twice), the front bats, the flurries                                                                                                                                                                     |
+| the river and the pools              | 6    | the river's body and surface (twice), the pools' body and surface, what water does when touched                                                                                                                                            |
+| light, dust, smoke and wind on black | 10   | light, flame, drips, sun rays, glints, motes, gust, smoke, water light, boss light                                                                                                                                                         |
+| life                                 | 6    | bats, myna, macaques, buffalo and egrets, small animals, leaves                                                                                                                                                                            |
+| loot                                 | 1    | food, treasure and the torch                                                                                                                                                                                                               |
+| the hoist                            | 8    | the shaft (twice), the hoist (twice), the counterweight, guide posts, gear, stations                                                                                                                                                       |
+| end door                             | 3    | the gate tower: two seeds, and the same with a length of carved wall                                                                                                                                                                       |
+| raiders                              | 3    | Roof Hanger, Smoke Carrier, Gong Bearer                                                                                                                                                                                                    |
+| boss                                 | 5    | standing (twice), in the air (twice), her things                                                                                                                                                                                           |
+| zone mocks                           | 6    | one screen per zone: the look to build toward                                                                                                                                                                                              |
 
-176 jobs, 22 of them second seeds.
+152 jobs, 25 of them second seeds: the six block sheets are each in the batch twice.
 
 ## Rules kept from Kulen, Tonle Sap, Ta Prohm, Preah Vihear, Koh Ker and Bokor
 
@@ -637,11 +688,23 @@ The whole list, with sizes and how to cut each, is in `prompts.md`. In short:
 - **Paint it dry** (Phnom Da's rule): nothing keyed stands in painted water, and everything that
   floats is cut at its waterline. The river and the pools are layers of their own.
 - **The door stands on one flat line**, in three-quarter view, with one doorway.
+- **A zone's ground is one painting.** New with this pass, because kits cut from many paintings
+  read patched: a zone's ground comes from its one block sheet only, and no other job paints a
+  piece of walkable ground. What else is walked on is a made thing or a landmark (the stair's
+  flights, the palm trunk, the root bridge, the rock bridge, the boardwalk and the walkway, the
+  span that drops, a boat, a raft, a platform).
+- **One palette a zone.** Its block sheet, its landmarks and its dressing name the same four to
+  six colours and the same deepest shade, word for word.
+- **No grid, numbers or labels are asked for** on a block sheet: a picture model draws them. The
+  cutter finds the grid.
 
 ## Round 1
 
-`scripts/batch1.json`: 176 jobs, names `pb-…`, seeds 26001–26176, each job on a seed of its own.
-Run it once on a pod, never on the local ComfyUI; the commands are at the top of `prompts.md`.
+`scripts/batch1.json`: 152 jobs, names `pb-…`, each on a seed of its own between 26001 and 26188.
+A job of the first list keeps the seed it had; the 36 seeds of the cell paintings that the block
+sheets replaced are not used again; the twelve block sheets have 26177–26188
+(`scripts/batch_parts/seeds.py`). Run it once on a pod, never on the local ComfyUI; the commands
+are at the top of `prompts.md`.
 Paintings land in `~/ComfyUI-Shared/output/phnom-banan/`. Nothing has been run.
 
 ## Not decided
@@ -690,6 +753,35 @@ Paintings land in `~/ComfyUI-Shared/output/phnom-banan/`. Nothing has been run.
   over a `pool` moat, with raiders arriving by canoe (`boatIn`). If a zone cannot be all moat,
   its two wave floors (the stage and the low span) become ground with the bridge's kit and only
   the spans between them stay platforms.
+- **The cutter for the block sheets is not written.** `prompts.md` says what it must do (key, one
+  palette of 24 colours for the whole sheet, scale each piece, cut on a 16 w grid, heal the seams
+  of the centre and the edge middles, lay the lip, write the atlas). Until it is run on a real
+  sheet, how thick a rim a picture model paints, and so whether the frame is cut at 64, 80 or
+  96 w, is a guess.
+- **The bridge as a block sheet.** A bamboo deck on trestles is not a rounded block of ground.
+  The plan paints it as the same six pieces in bamboo, with an open bay for the frame, lays each
+  span from the bar's ledge cells and sets the open bay's pole pairs under it as legs. The braced
+  pair and the bound pier of the first list's trestle sheet are not asked for. If the sheet comes
+  as a wall or a lattice of bamboo, the bridge is better served by two pictures cut the old way
+  (a deck strip and a pole pair), in the block sheet's palette.
+- **The Deep's boardwalk is not on its block sheet.** Half the Deep is walked on timber over
+  water, the other half on rock. One painting cannot hold both stuffs and stay one palette, so
+  the rock is the block sheet and the boardwalk keeps its own strip (`pb-tile-deep-walk`, twice)
+  as a made thing, in the Deep's palette. The plank decks hung on ropes, which had a sheet of
+  their own, are lengths of that strip now. Say if the boardwalk should be the Deep's kit
+  instead, with the rock islands as landmarks.
+- **Platforms that were kit pieces.** The bank's bamboo fishing platforms and the stair's fallen
+  coping stones on laterite stumps had sheets of their own; they are now the bamboo stage and
+  the sandstone slab of `pb-platforms`, one width each, in neutral light tinted to the zone. Say
+  if either should have its own sheet again.
+- **The cliff behind the walkway** had the limestone fill, a 128 w painting. It is now laid from
+  the Shrine Cave kit's fill cells, tinted gold, so the cliff and the cave it leads into are one
+  rock. If 16 w cells read too small on a cliff a whole screen tall, it needs a wall painting of
+  its own in the Shrine Cave's palette.
+- **Sandstone over laterite on the summit.** The platform was sandstone paving and a plinth edge
+  over a laterite wall. A block with the same rim all round cannot have a different top, so the
+  sandstone is now the rim: it frames the laterite on every edge and face, and the paving with
+  its lotus petals is the lip.
 - **Macaques are life only.** The game has a `macaque` enemy from an earlier mission. Here the
   monkeys are the hill's own and only watch. Say if a wave of them should steal loot on the
   stair.
