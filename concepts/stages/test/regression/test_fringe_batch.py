@@ -1,0 +1,20 @@
+import json
+import sys
+import unittest
+from pathlib import Path
+
+STAGES = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(STAGES))
+from fringe_batch import MISSIONS, jobs  # noqa: E402
+
+
+class CommittedFringeBatchTest(unittest.TestCase):
+    def test_each_committed_batch_is_what_the_script_writes(self):
+        for mission in MISSIONS:
+            committed = (STAGES / mission / 'scripts/batch-fringe.json').read_text()
+
+            self.assertEqual(committed, json.dumps(jobs(mission), indent=1, ensure_ascii=False) + '\n', mission)
+
+
+if __name__ == '__main__':
+    unittest.main()
