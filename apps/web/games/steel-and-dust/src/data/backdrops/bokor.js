@@ -9,7 +9,7 @@ export const BOKOR = {
   layers: [],
   scenes: BOKOR_SCENES,
   tileKits: [
-    { name: 'bk-road', rim: 0.3, depthShade: 0.1, depthMax: 0.4, fillCourses: true },
+    { name: 'bk-road', blocks: true, rim: 0.3, depthShade: 0.1, depthMax: 0.4, fillCourses: true },
     { name: 'bk-heath', rim: 0.3, depthShade: 0.1, depthMax: 0.4 },
     { name: 'bk-terrace', rim: 0.25, depthShade: 0.1, depthMax: 0.4, fillCourses: true },
     { name: 'bk-cellar', depthShade: 0.08, depthMax: 0.32 },
