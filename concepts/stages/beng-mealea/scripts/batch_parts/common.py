@@ -194,18 +194,29 @@ def block_job(zone, text, use, show):
     )
 
 
+def in_palette(zone):
+    return f'in the colours {ZONES[zone]["palette"]}'
+
+
+# "sprites that sit on the terrain tiles" made the model paint a tile or a floor under every item, so
+# the items are named alone and the sheet ends by saying there is nothing under them
 def dress(zone, what, pieces, extra=''):
     words = ZONES[zone]
 
     return (
-        f'pixel art sheet of separate small set dressing sprites that sit on the terrain tiles of {what}, straight '
-        f'side view, two rows, each on its own flat foot line, each small and whole: {pieces}; lit by '
-        f'{words["light"]}, {on_tiles(zone)}, {extra}{GREEN}, {BANS}'
+        f'pixel art sheet of separate small set dressing sprites, loose things found in {what}, each item drawn '
+        f'alone on flat solid magenta, straight side view, two rows with wide gaps of magenta between the items, each '
+        f'small and whole: {pieces}; lit by {words["light"]}, {in_palette(zone)}, {extra}{GREEN}, {BANS}, each item '
+        f'stands alone on the flat magenta, nothing under it, no floor, no ground, no tiles, no base, no shadow'
     )
 
 
-def states(what, steps, materials, light, extra=''):
+# a thing with a top surface drifts to a view from above and its states come out as copies of the
+# first, so the side-on profile is said straight after the subject and each state is its own picture
+def states(what, profile, steps, materials, light):
     return (
-        f'pixel art sheet of separate game sprites, straight side view, {what} in three states from left to right: '
-        f'{steps}; the same width and the same level top line in all three, {materials} lit by {light}, {extra}{NOS}'
+        f'pixel art sheet of 3 separate game sprites, {what}, seen exactly from the side at eye level, its top '
+        f'surface not visible, drawn as a flat edge-on profile: {profile}; three clearly different states, each '
+        f'small in its own third of the picture with wide gaps of flat magenta between them, {steps}; each the same '
+        f'width with its two ends at the same height, {materials} lit by {light}, {NOS}'
     )

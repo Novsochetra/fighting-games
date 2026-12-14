@@ -225,14 +225,17 @@ def joins(zone, what='it joins'):
     return f'weathered into the colours of the ground {what}, {ZONES[zone]["pal"]}'
 
 
+# naming the tiles or the ground the things sit on gets that ground painted under every thing, so this
+# sheet names only the place and its palette, and says at the end that nothing lies under them
 def dress(what, pieces, zone, extra=''):
     words = ZONES[zone]
 
     return (
-        f'pixel art sheet of separate small set dressing sprites that sit on the terrain tiles of {what}, straight '
-        f'side view, two rows, each on its own flat foot line, each small and whole: {pieces}; lit by '
-        f'{words["light"]}, made to sit on ground painted in {words["pal"]}, and in those same colours wherever '
-        f'they are earth, stone, timber or leaf, {extra}{GREEN}, {PAL_END}'
+        f'pixel art sheet of separate small set dressing sprites of {what}, each item drawn alone on flat solid '
+        f'magenta, seen from the side at eye level, flat with no perspective, two rows with wide gaps of magenta '
+        f'between the items, each small and whole: {pieces}; in the colours {words["pal"]}, lit by '
+        f'{words["light"]}, {extra}{GREEN}, {PAL_END}, each item stands alone on the flat magenta, nothing under '
+        f'it, no floor, no ground, no tiles, no base, no ground patch, no shadow'
     )
 
 

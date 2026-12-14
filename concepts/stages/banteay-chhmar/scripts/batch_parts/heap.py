@@ -52,7 +52,7 @@ YARD = ('The Numbering Yard (2.5 screens)', [
         'a wheeled timber gantry open underneath, and a sandstone block in a rope sling',
         'medium'),
     job('bc-tile-yard-dress', R16, True,
-        dress('a stone mason\'s yard inside a ruined temple',
+        dress('the tools and things of a stone mason at work in a ruined temple',
               'a single dressed block with a blank cloth tag, a heap of pale sand, a wooden mallet with two chisels, a pot of white paint with a brush, a bundle of blank cloth tags on strings, a wooden set square and a plumb line, a coil of thick rope, two timber rollers, a wooden wedge block, a clay water jar with a dipper, a low three-legged stool, a clay oil lamp on a block lit with a small bright flame and no halo',
               'yard', 'no numbers and no writing on anything, '),
         'small things set on the yard\'s tiles (16:9, magenta)', '1.0', '8–24 w each',
@@ -114,8 +114,8 @@ HEAP = ('The Fallen Heart (3 screens)', [
         'five pieces standing in water: a leaning pillar, two flat-topped stumps, a broken pillar, an upended roof block',
         'low'),
     job('bc-tile-heap-dress', R16, True,
-        dress('a path over the fallen blocks of a ruined temple at the deep of an eclipse',
-              'a clump of small ferns, a moss cushion on a stone, a heap of dry leaves, a looping fig root, a fallen sandstone finial shaped like a lotus bud, a carved block with a band of plain lotus petals, three timber wedges, a clay oil lamp on a block lit with a small bright flame and no halo, a cluster of small tan mushrooms, a coil of rope, a bucket of sand, a bird\'s nest of sticks on a block',
+        dress('the things found among the fallen stones of a ruined temple',
+              'a clump of small ferns, a round moss-covered stone, a heap of dry leaves, a looping fig root, a fallen sandstone finial shaped like a lotus bud, a carved block with a band of plain lotus petals, three timber wedges, a clay oil lamp on a block lit with a small bright flame and no halo, a cluster of small tan mushrooms, a coil of rope, a bucket of sand, a bird\'s nest of sticks',
               'heap'),
         'small things set on the heap\'s tiles (16:9, magenta)', '1.0', '8–24 w each',
         '`key 0.1`, `pieces`',
@@ -123,11 +123,14 @@ HEAP = ('The Fallen Heart (3 screens)', [
         'low'),
 ])
 
-# the head and the hands on the lintel are the carving Reahu wakes from, and goes back into
+# the head and the hands on the lintel are the carving Reahu wakes from, and goes back into; named with
+# his crown first he came as a tiny calm Buddha head, so the fanged face and its size lead
 REAHU_STONE = (
-    'the demon who swallows the sun in Khmer carving, shown as temple carvers show him: only a great round head and '
-    'two arms and no body, wide jaws with two curved tusks, round eyes, a tall pointed crown, his two hands raised '
-    'to his mouth'
+    'one big fierce fanged ogre demon head like a kala monster mask on a Khmer lintel, filling the whole middle '
+    'third of the stone from its top to its bottom: round bulging eyes, a heavy scowling brow, a broad flat nose, '
+    'a wide open mouth with square teeth and two curved tusks, and beside his cheeks his two hands raised, holding '
+    'a plain round disc to his open mouth; he is the demon who swallows the sun, only a head and two hands and no '
+    'body, with a small pointed crown on top'
 )
 
 SANCTUARY = ('The Sanctuary of the Sun (boss)', [
@@ -144,10 +147,10 @@ SANCTUARY = ('The Sanctuary of the Sun (boss)', [
         'a broken sanctuary tower with a corbel doorway, an empty lintel panel over it, a pediment, five steps and two low wings',
         'high (the arena\'s landmark; the lintel\'s panel must come empty and plain)', 'the picture the last fight is remembered by; a building must come whole, and its doorway not black'),
     job('bc-reahu-lintel', R16, True,
-        f'pixel art sheet of 2 separate game sprites, straight front view, one above the other with a wide gap of flat magenta between them, the same long sandstone temple lintel in two states: on top the lintel carved in bold low relief with {REAHU_STONE}, holding a plain round disc between his jaws, with a band of leaf scrolls running out from him to both ends of the stone, old weathered carving all one grey-buff sandstone, whole and undamaged; below it the same lintel with the same leaf scrolls, but in the middle only an empty smooth shallow hollow in the exact shape of the head, the hands and the disc, a little darker slate-buff and not black; pale lichen, the fine joints of two blocks, lit by {L_SANCT}, no cracks, no rubble, no broken stone, no glow, no paint, {KEYED_FIGURES_END}',
+        f'pixel art sheet of 2 separate game sprites, straight front view, one above the other with a wide gap of flat magenta between them, the same long sandstone temple lintel in two states: on top the lintel carved in bold low relief with {REAHU_STONE}, and a band of leaf scrolls running out from him to both ends of the stone, old weathered carving all one grey-buff sandstone, whole and undamaged; below it the same lintel with the same leaf scrolls, but its whole middle third only an empty smooth shallow hollow in the exact shape of the carving that was there, a big round head with a raised hand at each side of it and the disc between them, not a triangle, a little darker slate-buff and not black; pale lichen, the fine joints of two blocks, lit by {L_SANCT}, no cracks, no rubble, no broken stone, no glow, no paint, {KEYED_FIGURES_END}',
         'the lintel over the sanctuary\'s door: Reahu is this carving, and it is empty while he is out of it. He goes back into it when he is beaten, and it is whole (16:9, magenta)', '0.3, with the tower', 'each 112 × 44 s (56 × 22 w)',
         '`key 0.1`, `pieces`',
-        'one lintel twice: carved with the bodiless head and two hands holding a disc in its jaws, and with an empty hollow in his shape',
+        'one lintel twice: its middle third carved with a big fanged ogre head and two hands holding a disc to its open mouth, and with an empty hollow in that shape',
         'high (two states of one stone, and a carved face that must come whole)', 'the first and last picture of the boss; both states must be the same stone'),
     job('bc-sanct-props', R16, True,
         f'pixel art sheet of 4 separate game sprites on a temple terrace, straight side view, in one row standing apart with wide gaps of flat magenta, each on its own flat foot line: a big round bronze gong as tall as a man\'s chest hanging by two cords in a heavy timber frame of two posts and a beam, with a padded striker hung beside it; the same gong and frame with the gong swung to one side as it rings; a great barrel drum of dark wood and hide lying level on a low carved timber cradle, with two drum sticks; a low square sandstone pedestal with a lotus-petal moulding, one block tall and two blocks wide with a flat level top; dark bronze with a pale gold boss in the middle of each gong, dark wood, hide and pale honey-grey sandstone lit by {L_SANCT}, the pedestal {joins("sanct", "it stands on")}, the gong plain with no letters and no symbols on it, {PAL_END}',
@@ -168,8 +171,8 @@ SANCTUARY = ('The Sanctuary of the Sun (boss)', [
         'a rounded block of pale honey-grey sandstone blocks in a border of two plain stepped mouldings, the same as a frame, a bar and a small block; a strip of pale paving slabs over a moulding of lotus petals, with dry leaves, grass and cream petals, for every top',
         'the last floor of the campaign is this one picture; the petal row must stay one size, and pale warm stone on magenta can come pink'),
     job('bc-tile-sanct-dress', R16, True,
-        dress('the top terrace of an old temple where villagers still leave offerings',
-              'a row of four small clay oil lamps lit with small bright flames and no halo, a tin of sand full of incense sticks, an offering tray with a hand of yellow bananas and a green coconut, a bowl of water with one cream-white lotus bud, a clay pot of orange marigolds, a marigold garland lying on a stone, a small tuft of grass in a joint, a few dry leaves, a fallen lotus-bud finial, a small cairn of three flat stones, a folded red checkered krama on a stone, a pair of drum sticks left on the paving',
+        dress('the offerings villagers still leave at an old temple',
+              'a row of four small clay oil lamps lit with small bright flames and no halo, a tin of sand full of incense sticks, an offering tray with a hand of yellow bananas and a green coconut, a bowl of water with one cream-white lotus bud, a clay pot of orange marigolds, a marigold garland, a small tuft of grass, a few dry leaves, a fallen lotus-bud finial, a small cairn of three flat stones, a folded red checkered krama, a pair of drum sticks',
               'sanct', 'cream-white and orange flowers only, '),
         'small things set on the terrace: offerings only, no rubble (16:9, magenta)', '1.0', '8–24 w each',
         '`key 0.1`, `pieces`; check the lotus for a pink fringe',
