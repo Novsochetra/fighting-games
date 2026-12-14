@@ -1,6 +1,6 @@
 from .common import (
-    GREEN, L_SUMMIT, LEAF, NOS_END, R16, R21, RED, STONE,
-    blocks_job, dress, far_layer, front_layer, job, joins, near_layer, stands,
+    GREEN, L_SUMMIT, L_SUMMIT_SHEET, LEAF, NOS_END, R16, R21, RED, STONE,
+    blocks_job, far_layer, front_layer, job, joins, loose_dress, near_layer, stands,
 )
 
 # the towers are painted with their real character and named in no prompt
@@ -14,8 +14,8 @@ AMBER = 'amber, gold, grey-buff, slate-blue and blue-teal only, no red, no orang
 SUMMIT = ('The Five Towers (boss arena, 1 screen)', [
     job('pb-summit-far', R21, True,
         far_layer(
-            'a wide river plain seen from a hill top in the evening, far below: one level horizon with low blue hills, flat fields in soft bands of blue-green and dusty gold, lines of tiny sugar palms, small dark tree islands with three tiny warm amber window lights, and one pale winding river that catches the light as a thin bright gold line, everything in three depths of blue-teal and slate-blue with a thin amber edge on the left side of each shape, the farthest palest',
-            L_SUMMIT, f'{AMBER}, no temples, no towers, '),
+            'against a flat solid magenta sky with no sky colour and no gradient, a wide river plain far away in the evening seen from the side: one level horizon with low blue hills, flat fields in soft bands of blue-green and dusty gold, lines of tiny sugar palms, small dark tree islands with three tiny warm amber window lights, and one pale winding river that catches the light as a thin bright gold line, everything in three depths of blue-teal and slate-blue with a thin amber edge on the left side of each shape, the farthest palest',
+            L_SUMMIT_SHEET, f'{AMBER}, no temples, no towers, no hill top, no dark foreground, '),
         'far strip of the boss arena: the plain below at evening (21:9, magenta)', '0.08', '504 × about 70 w, its foot on row 190',
         '`key 0.3214`, haze 0.3 toward `#5c8088`; `pb-fx-glints` lies on its river',
         'the plain far below at evening: blue-teal fields, palms, tree islands with three tiny lit windows, the river as one thin gold line, far hills',
@@ -28,14 +28,15 @@ SUMMIT = ('The Five Towers (boss arena, 1 screen)', [
         'high (five towers, whole, with no faces)', 'the place itself; towers want to come with carved faces, and five can come as three or seven'),
     job('pb-summit-near', R21, True,
         near_layer(
-            f'the top of a long stone stairway arriving on a hill top, the last three steps between two rearing seven-headed naga finials of {STONE} seen from behind; an old frangipani tree with bare twisted grey branches and a few cream-yellow flowers; a fallen sandstone pediment block lying on the ground, carved with leaf scrolls, with grass growing over it; an open wooden pavilion with a tiled roof on four posts over a big bronze bell hanging from its beam; a small wooden Khmer spirit house on a post with lit candles and an orange marigold garland; a broken sandstone door frame standing by itself, two jambs and a lintel carved with leaf scrolls, with flat magenta through it',
-            'weathered sandstone, old timber, bronze and dry leaves', L_SUMMIT) + f', {AMBER}, {LEAF}',
+            f'the last three steps of a stone stairway between two rearing seven-headed naga finials of {STONE} seen from behind; an old frangipani tree with bare twisted grey branches and a few cream-yellow flowers; a fallen sandstone pediment block lying on its side, carved with leaf scrolls, with grass growing over it; an open wooden pavilion with a tiled roof on four posts over a big bronze bell hanging from its beam; a small wooden Khmer spirit house on a post with lit candles and an orange marigold garland; a broken sandstone door frame standing by itself, two jambs and a lintel carved with leaf scrolls, with flat magenta through it',
+            'weathered sandstone, old timber, bronze and dry leaves', L_SUMMIT_SHEET)
+        + f', {AMBER}, {LEAF}, nothing under the pieces and nothing between them, no grass strip, no ground strip, no sky',
         'near layer of the boss arena (21:9, magenta)', '0.45', 'on a 520 w strip: stair head 60 w tall, frangipani 100, pediment 30, bell pavilion 70, spirit house 34, door frame 80',
         '`key 0.3214`, `pieces`, `place … 520 187 \'#5c8088\' 0.15 48`',
         'six hill-top pieces: the stair\'s head between two naga finials, a frangipani, a fallen pediment block, a bell pavilion, a spirit house with candles, a standing door frame',
         'medium (the naga finials and the lintels must come with no figures)'),
     job('pb-summit-props', R16, True,
-        f'pixel art sheet of 3 separate game obstacle sprites on the paving of an ancient Khmer temple platform, straight side view, in one row standing apart, each on its own flat foot line, each a solid block of stone as tall as a standing man\'s chest: a fallen piece of a sandstone tower cornice lying on its side, a long moulded block with a plain row of lotus petals along one edge; a square sandstone pedestal with a moulded base and a flat empty top with a square socket; a stack of two big squared laterite blocks with grass in the joint; {STONE}, {RED}, lit by {L_SUMMIT}, {joins("summit", "they lie on")}, {LEAF}, nothing standing on the pedestal, {GREEN}, {NOS_END}',
+        f'pixel art sheet of 3 separate game obstacle sprites on a flat solid magenta background, straight side view, in one row standing apart with wide gaps of flat magenta, each standing straight on the flat magenta with nothing under it, no paving, no floor, no ground, each a solid block of stone as tall as a standing man\'s chest: a fallen piece of a sandstone tower cornice lying on its side, a long moulded block with a plain row of lotus petals along one edge; a square sandstone pedestal with a moulded base and a flat empty top with a square socket; a stack of two big squared laterite blocks with grass in the joint; {STONE}, {RED}, lit by {L_SUMMIT_SHEET}, {joins("summit", "they lie on")}, {LEAF}, nothing standing on the pedestal, no sky, {GREEN}, {NOS_END}',
         'the boss arena\'s cover: the hero shelters behind the cornice block and the laterite stack from the wing gust; the pedestal is dressing; two more cornice blocks, set high, are the stubs only the Bat Mother reaches (16:9, magenta)', '1.0', 'cornice block 80 × 64 s (40 × 32 w), pedestal 48 × 64 s, laterite stack 56 × 72 s',
         '`key 0.18`, `pieces`',
         'a fallen cornice block with lotus petals, a plain empty pedestal, a stack of two laterite blocks',
@@ -60,8 +61,8 @@ SUMMIT = ('The Five Towers (boss arena, 1 screen)', [
         'five pieces of one temple platform: a rounded square block of big pitted laterite blocks in a rim of worn sandstone moulding, a square frame of it round a hole, a bar, a small block, a strip of sandstone paving over a plinth edge of lotus petals with leaves and frangipani flowers; no fringe, nothing is under it',
         'the boss fight\'s floor, laterite and amber on a magenta ground; evening colours drift to pink and violet, and a plinth wants to come carved with figures'),
     job('pb-tile-summit-dress', R16, True,
-        dress('the paving of an ancient Khmer temple platform on a hill top at evening',
-              'a heap of fallen cream-yellow frangipani flowers, a tin of sand with burnt incense sticks, a row of five candle stubs on a stone, lit, a small sandstone block carved with a leaf scroll, a clay oil lamp on a stone, lit, a tuft of dry grass in a paving joint, a fallen rounded roof stone, a pot of orange marigolds, a bundle of firewood tied with a cord, a bronze bowl of water, a folded straw mat, a small fern in a crack',
+        loose_dress('small offerings and things left at an old Khmer hill-top temple at evening',
+              'a heap of fallen cream-yellow frangipani flowers, a tin of sand with burnt incense sticks, a row of five candle stubs on a stone, lit, a small sandstone block carved with a leaf scroll, a clay oil lamp on a stone, lit, a tuft of dry grass, a fallen rounded roof stone, a pot of orange marigolds, a bundle of firewood tied with a cord, a bronze bowl of water, a folded straw mat, a small fern tuft',
               'summit', f'the lit ones show small bright flames and no halo painted round them, {LEAF}, '),
         'small things set on the platform\'s tiles (16:9, magenta)', '1.0', '6–20 w each',
         '`key 0.1`, `pieces`',

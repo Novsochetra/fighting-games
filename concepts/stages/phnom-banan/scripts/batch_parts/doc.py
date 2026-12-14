@@ -76,8 +76,11 @@ one each; a new job takes the next seed after the highest in the file.
   Neighbours differ on purpose: clay and sand, then bamboo, then red laterite, then pale
   limestone, then dark rock under guano, then sandstone over laterite under amber. A thing of
   another stuff (the sandstone naga on the laterite stair, the timber boardwalk beside the rock)
-  says "made to stand on ground painted in" the palette, so it takes those colours only where it
-  shares them. Every other keyed sheet says "the deepest shade a deep blue-green and not black".
+  takes those colours only where it shares them: the lions and the fire bowls say "made to stand
+  on ground painted in" the palette, and the naga rails and heads and the boardwalk, which got
+  that ground painted under them, say "… in the colours" of it instead. The dressing sheets say "in the
+  colours" of it too, and that each item stands alone on the magenta with nothing under it. Every
+  other keyed sheet says "the deepest shade a deep blue-green and not black".
 - **Paint it lit, and say from where.** The light comes from the **left** in every picture: the
   sun goes down behind the hero, over the plain he came from. It starts high and clear and ends
   low and amber. Every prompt has one of these, word for word, or the same light said for its own
@@ -91,9 +94,15 @@ one each; a new job takes the next seed after the highest in the file.
     teal-grey shadows on the right sides and undersides, mid-bright and not dark",
   - the Deep and the hoist's shaft: "faint cool slate-blue light from the upper left with warm
     umber-brown shadows on the right sides and undersides, mid-bright and not dark",
-  - the Five Towers and the end door: "the last low amber light of evening from the left under a
-    deep blue-teal sky, a thin bright amber rim on the left edges and deep blue-teal shadows on
-    the right sides and undersides, mid-bright and not dark",
+  - the Five Towers: "the last low amber light of evening from the left under a deep blue-teal
+    sky, a thin bright amber rim on the left edges and deep blue-teal shadows on the right sides
+    and undersides, mid-bright and not dark",
+  - on a keyed sheet of the Shrine Cave or the Five Towers, and on the end door, the sky and the
+    falling daylight got painted round the pieces, so these say only how each is lit: "cool pale
+    blue-green light from the upper left on each piece with deep teal-grey shadows on its right
+    side and underside, mid-bright and not dark" and "the last low warm amber light of evening
+    from the left on each shape, a thin bright amber rim on the left side of each shape and cool
+    shadows on its right side and underside, mid-bright and not dark",
   - things used in every zone: "soft warm neutral daylight from the upper left with grey-green
     shadows on the right sides and undersides"; code tints them to the zone.
 

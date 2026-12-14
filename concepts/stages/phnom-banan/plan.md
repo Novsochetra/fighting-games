@@ -468,7 +468,9 @@ amber. Each sheet is painted in its zone's light, said word for word.
 **What still has a painting of its own** is what is not a cell of the ground. What is built into
 the ground or of its stone names its zone's palette word for word, so it sits on the tiles in the
 same colours; a thing of another stuff (the sandstone naga on the laterite stair, the timber
-boardwalk beside the rock) is "made to stand on ground painted in" it. What only stands, floats or
+boardwalk beside the rock) is painted "in the colours" of it where it shares them, with nothing
+under it (asked to be "made to stand on ground painted in" it, both seeds painted that ground
+under the rail and the boardwalk). What only stands, floats or
 hangs on the ground (the platforms, the boats and rafts, the palm trunk, the walkway, the tub)
 keeps its own timber and bamboo:
 

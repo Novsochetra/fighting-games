@@ -210,9 +210,9 @@ def far(what, light):
     )
 
 
-def mid(where, pieces, materials, light):
+def mid(where, pieces, materials, light, count='five'):
     return (
-        f'pixel art side-scrolling game middle background layer, straight side view, a row of five big things '
+        f'pixel art side-scrolling game middle background layer, straight side view, a row of {count} big things '
         f'{where} standing apart with wide gaps of flat magenta between them, every one whole and complete inside '
         f'the picture: {pieces}, {materials} lit by {light}, rich colours, {LEAF}, no pink, no purple, no black '
         f'areas, no people, no figures, no faces, no flags, no signs, no dust clouds, no smoke, no mist, no text, '

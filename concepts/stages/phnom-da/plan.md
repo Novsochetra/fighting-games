@@ -533,7 +533,7 @@ platforms, the floats, the trunk, the scaffold) keeps its own timber and bamboo:
 | Stilt Village     | `pd-village-floats`: the boat, the raft                                                                                                                                                              | `pd-tile-village-dress` |
 | The Laterite Cut  | `pd-trunk-bridge`; `pd-floor-break`; the trestle deck of `pd-platforms`                                                                                                                              | `pd-tile-foot-dress`    |
 | The Cave          | `pd-tile-cave-arch`: the natural arch                                                                                                                                                                | `pd-tile-cave-dress`    |
-| Brick Terraces    | `pd-tile-terrace-stairs` (twice): the temple's flight of twelve; `pd-tile-terrace-drain`: drain, spout, false door, rubble; the sandstone slab of `pd-platforms` (the fallen lintels); `pd-scaffold` | `pd-tile-terrace-dress` |
+| Brick Terraces    | `pd-tile-terrace-stairs` (twice): one step, the flights in code; `pd-tile-terrace-drain`: drain, spout, false door, rubble; the sandstone slab of `pd-platforms` (the fallen lintels); `pd-scaffold` | `pd-tile-terrace-dress` |
 | The Tower's Court | `pd-summit-props`: the two cover blocks                                                                                                                                                              | `pd-tile-summit-dress`  |
 
 - **What the block sheets took over.** Jumped steps are the kit's own corner over its face; walked

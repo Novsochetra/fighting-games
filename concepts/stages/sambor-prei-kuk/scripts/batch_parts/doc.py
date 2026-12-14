@@ -121,10 +121,11 @@ or for a seed past 21999.
   deepest shade (the table in "Tile kits: one block painting, cut 3 × 3"). The block sheet says
   them, and so does every other job that paints something of that ground: the zone's dressing
   sheet, its set pieces that join the tiles (`sp-tile-moat-piers`, `sp-ride-passing`,
-  `sp-tile-fig-roots`, `sp-floor-break`, `sp-slab-crack`, `sp-root-burst`, `sp-dig-plank-walks`)
-  and its back wall (`sp-ravine-back`, `sp-dig-back`).
-- **No ladders.** The hoist's guide posts say "no rungs"; the scaffold is "one flight of six equal
-  low plank steps … no ladders, no rungs"; every keyed sheet says "no ladders".
+  `sp-floor-break`, `sp-slab-crack`, `sp-root-burst`) and its back wall (`sp-ravine-back`,
+  `sp-dig-back`). The root pieces and the plank walks (`sp-tile-fig-roots`, `sp-dig-plank-walks`)
+  leave it out: on both seeds its brick and moss words turned roots and planks into blocks.
+- **No ladders.** The hoist's guide posts say "no rungs"; the scaffold is "six equal low steps
+  rising evenly to the right … no ladders, no rungs"; every keyed sheet says "no ladders".
 - **No text anywhere.**
 - `gen.py` adds the magenta sentence and the style line itself.
 

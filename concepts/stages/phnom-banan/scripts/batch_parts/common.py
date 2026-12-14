@@ -10,6 +10,10 @@ L_STAIR = 'low rich late-afternoon gold sunlight from the left with a warm gold 
 L_SHRINE = 'cool pale blue-green daylight falling in from the upper left with deep teal-grey shadows on the right sides and undersides, mid-bright and not dark'
 L_DEEP = 'faint cool slate-blue light from the upper left with warm umber-brown shadows on the right sides and undersides, mid-bright and not dark'
 L_SUMMIT = 'the last low amber light of evening from the left under a deep blue-teal sky, a thin bright amber rim on the left edges and deep blue-teal shadows on the right sides and undersides, mid-bright and not dark'
+# on a keyed sheet "daylight falling in" paints the cave round the pieces and "under a deep blue-teal sky"
+# paints the sky, and "the left edges" is read as the picture's own edge: these say only how each piece is lit
+L_SHRINE_SHEET = 'cool pale blue-green light from the upper left on each piece with deep teal-grey shadows on its right side and underside, mid-bright and not dark'
+L_SUMMIT_SHEET = 'the last low warm amber light of evening from the left on each shape, a thin bright amber rim on the left side of each shape and cool shadows on its right side and underside, mid-bright and not dark'
 L_ALL = 'soft warm neutral daylight from the upper left with grey-green shadows on the right sides and undersides'
 
 GREEN = 'olive, dry gold-green and deep grey-green leaves and no bright emerald green'
@@ -105,15 +109,15 @@ ZONES = {
         'grid': 'every laterite block the same size on one regular pixel grid',
     },
     'shrine': {
-        'light': L_SHRINE,
+        'light': L_SHRINE_SHEET,
         'pal': PAL_SHRINE,
         'place': 'a pale limestone cave inside a hill',
         'ground': 'water-worn cave limestone',
-        'rim': 'a thick smooth bumpy rim of cream flowstone, rounded like the lip of a rimstone bowl',
-        'fill': 'pale cream-grey limestone in small rounded level layers of one size with thin ochre and rust-orange mineral stains and fine teal-grey cracks that are not black',
+        'rim': 'a thick smooth rounded rim of pale cream flowstone, clearly paler and smoother than the layered inside, rounded like the lip of a rimstone bowl',
+        'fill': 'pale cream-grey limestone in fine thin level strata like the layers of a cliff, with no separate stones, no cobbles and no paving, with thin ochre and rust-orange mineral stains and fine teal-grey cracks that are not black',
         'one_size': 'the rock layers',
         'lip': 'a smooth wet flowstone floor with a rounded pale cream front that hangs a few pixels down, with shallow clear pale teal puddles, low rimstone ridges, pebbles and a few pale cave pearls on it',
-        'fringe': 'short blunt stalactites of different lengths, thin straw stalactites, ribbons of cream flowstone and thin pale roots, wet with small water drops on the tips',
+        'fringe': 'a row of separate pointed stalactites hanging point down, of very different lengths, with thin straw stalactites, ribbons of cream flowstone and thin pale roots between them, wet with small water drops on the tips',
         'extra': 'no bright emerald green, ',
         'mat': 'pale cream-grey cave limestone in smooth rounded level layers with cream flowstone streaks, ochre and rust-orange mineral stains and fine teal-grey cracks that are not black',
         'grid': 'built from equal square units on one regular pixel grid so pieces fit together',
@@ -122,24 +126,24 @@ ZONES = {
         'light': L_DEEP,
         'pal': PAL_DEEP,
         'place': 'a great low cave deep under a limestone hill',
-        'ground': 'rough dark cave rock',
+        'ground': 'rough grey-brown cave rock',
         'rim': 'a thick chunky bumpy rim of worn rounded rock lumps, a shade paler than the inside and streaked with pale ochre bat guano',
-        'fill': 'dark grey-brown rock in small rough level layers of one size with thin pale mineral veins, a few ochre streaks and fine umber cracks that are not black',
+        'fill': 'mid-bright warm grey-brown rock, only a shade darker than the rim and never black, in small rough level layers of one size that show clearly, with thin pale mineral veins, a few ochre streaks and fine umber cracks that are not black',
         'one_size': 'the rock layers and the lumps of the rim',
-        'lip': 'a crust of pale ochre-grey bat guano and trodden dust with a rounded front that hangs a few pixels down, with small stones and two fallen stalactite tips on it',
-        'fringe': 'blunt dark stalactites of different lengths, thin pale roots and ribbons of ochre flowstone, wet with small water drops on the tips',
+        'lip': 'a thick smooth crust of pale ochre bat guano, much paler than the rock, with a rounded front that hangs a few pixels down, with small stones and two fallen stalactite tips lying on it',
+        'fringe': 'a row of separate grey-brown stalactites hanging point down, of very different lengths, with thin pale roots and ribbons of ochre flowstone between them, wet with small water drops on the tips',
         'extra': 'no bats, no bright emerald green, ',
     },
     'summit': {
-        'light': L_SUMMIT,
+        'light': L_SUMMIT_SHEET,
         'pal': PAL_SUMMIT,
         'place': 'the platform of an ancient Khmer hill-top temple',
         'ground': 'old temple platform masonry',
-        'rim': 'a thick smooth rounded rim of worn grey-buff sandstone moulding with dry grass in its joints',
-        'fill': 'big square dark rust-brown laterite blocks of one size in level courses with tight joints, pitted all over with small worm holes, with a little pale grey lichen',
+        'rim': 'a thick smooth rounded rim of worn warm grey-buff sandstone moulding, clearly buff and never slate, with dry grass in its joints',
+        'fill': 'big square laterite blocks of one size, clearly dark rust-brown and deep orange-ochre and never slate or teal, in level courses with tight joints, pitted all over with small worm holes, with a little pale grey lichen',
         'one_size': 'the laterite blocks and the stones of the moulding',
-        'lip': 'worn grey-buff sandstone paving slabs with dry grass in the joints over a rounded plinth edge carved with one plain row of lotus petals, every petal the same size, hanging a few pixels down its front, with dry leaves and a few fallen cream-yellow frangipani flowers on it',
-        'extra': f'{RED}, {LEAF}, {GREEN}, ',
+        'lip': 'a rounded grey-buff sandstone plinth edge carved with one plain row of big rounded lotus petals, every petal the same size, hanging a few pixels down its front, under a thin line of worn paving with dry grass in the joints, with dry leaves and a few fallen cream-yellow frangipani flowers on it',
+        'extra': f'{RED}, slate-blue and blue-teal only in the deepest shadows, {LEAF}, {GREEN}, ',
     },
 }
 
@@ -160,13 +164,17 @@ def far_layer(scene, light, extra=''):
     )
 
 
-def mid_layer(where, pieces, look, light):
+# a place named for the row ("on a river bank") and "the feet cut off flat on one line" each get a ground
+# strip painted under all five, so the row stands on nothing
+def mid_layer(pieces, look, light):
     return (
-        f'pixel art side-scrolling game middle background layer, straight side view, a row of five big things '
-        f'{where} standing apart with wide gaps of flat magenta between them, every one whole and complete inside '
-        f'the picture and {DRY}: {pieces}, {look} lit by {light}, rich colours, {GREEN}, no pink, no purple, no '
-        f'black areas, no people, no flags, no signs, no fog, no mist, no smoke, no text, nothing touching the top or '
-        f'the sides of the picture, flat solid magenta background, the feet cut off flat on one line at the bottom'
+        f'pixel art side-scrolling game middle background layer, straight side view, five big separate things in a '
+        f'row on a flat solid magenta background, standing far apart with wide gaps of flat magenta between them and '
+        f'a wide margin of flat magenta at the left and right edges, every one whole and complete inside the picture '
+        f'and {DRY}: {pieces}, {look} lit by {light}, rich colours, {GREEN}, the foot of each thing cut off flat with '
+        f'nothing under it and nothing between them, no ground strip, no grass strip, no hillside, no bank, no pink, '
+        f'no purple, no black areas, no people, no flags, no signs, no fog, no mist, no smoke, no text, nothing '
+        f'touching the top or the sides of the picture'
     )
 
 
@@ -263,6 +271,11 @@ def stands(zone, where='wherever it is the same stone'):
     return f'made to stand on ground painted in {ZONES[zone]["pal"]}, and in those same colours {where}'
 
 
+# "made to stand on ground painted in …" gets that ground painted under the thing: name the colours alone
+def tinted(zone, where='wherever it is the same stone'):
+    return f'{where} in the colours {ZONES[zone]["pal"]}'
+
+
 def dress(what, pieces, zone, extra=''):
     words = ZONES[zone]
 
@@ -271,4 +284,17 @@ def dress(what, pieces, zone, extra=''):
         f'side view, two rows, each on its own flat foot line, each small and whole: {pieces}; lit by '
         f'{words["light"]}, made to sit on ground painted in {words["pal"]}, and in those same colours wherever '
         f'they are earth, stone, timber, bamboo or leaf, {extra}{GREEN}, {NOS_END}'
+    )
+
+
+# "sprites that sit on the terrain tiles of …" and "made to sit on ground painted in …" get a floor painted
+# under every item, so the items are named alone
+def loose_dress(what, pieces, zone, extra=''):
+    words = ZONES[zone]
+
+    return (
+        f'pixel art sheet of separate small set dressing sprites, {what}, straight side view, loose items in two '
+        f'rows set well apart on a flat solid magenta background, each small and whole: {pieces}; lit by '
+        f'{words["light"]}, in the colours {words["pal"]}, {extra}{GREEN}, each item stands alone on the flat '
+        f'magenta, nothing under it, no floor, no ground, no tiles, no base, no ground patch, no shadow, {NOS_END}'
     )

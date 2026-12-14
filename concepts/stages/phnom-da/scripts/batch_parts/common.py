@@ -127,16 +127,18 @@ ZONES = {
         'extra': f'{RED}, no carving, {GREEN}, ',
         'grid': 'every brick course level and every laterite block the same size on one regular pixel grid',
     },
-    # big laterite blocks come as a grid of loose blocks with no rim, so the block and the frame are
-    # said as one solid mass in one unbroken band
+    # the word block brings a grid of loose laterite blocks on every seed, so the summit's pieces are
+    # named as slabs of one stone with no blocks in them
     'summit': {
         'light': L_SUMMIT,
         'pal': PAL_SUMMIT,
         'place': 'the causeway of an ancient Khmer temple platform',
-        'rimmed': 'the sandstone band',
-        'block': 'one single large solid rounded block of laterite masonry, as wide as it is tall, one solid mass and not a grid of separate blocks: round the whole piece one continuous rounded grey-buff sandstone band, the same on all four sides, with a little olive moss along it, its four corners worn round like a worn pebble, and inside the band big square dark rust-brown laterite blocks of one size laid tight in one solid mass in level courses, the joints only thin lines with no gaps, pitted all over with small worm holes, with no big feature in the middle',
-        'frame': 'beside it a square frame of the same masonry, the same size as the block, one solid ring laid tight with joints only thin lines, its wall one third as thick as the frame is wide round a square hole of flat magenta, with the same continuous rounded sandstone band round its outside and round the hole',
-        'one_size': 'the laterite blocks',
+        'rimmed': 'the grey-buff border',
+        'block': 'one single large rounded slab of pitted dark rust-brown laterite stone, as wide as it is tall, one solid piece of stone with no gaps and no grooves, only a few faint thin joint lines on its face, round the whole slab one continuous smooth pale grey-buff rounded border, the same on all four sides, with a little olive moss along it, its four corners worn round like a worn pebble, the face of the slab rust-brown and not grey and not blue, evenly pitted all over with small worm holes, with no big feature in the middle',
+        'frame': 'beside it a square ring of the same rust-brown laterite stone as the slab, the same size as the slab, one solid unbroken ring with no gaps, its wall one third as thick as the ring is wide round a square hole of flat magenta, with the same smooth pale grey-buff rounded border round its outside and round the hole',
+        'bar': 'a flat level bar of the same rust-brown stone, one solid piece three times as wide as it is tall, with the same border all round it',
+        'single': 'one small square of the same rust-brown stone, a third as wide as the big slab, one solid piece with the same border all round it',
+        'one_size': 'the worm holes',
         'lip': 'a rounded grey-buff sandstone kerb moulding carved with a plain row of lotus petals, every petal the same size, wet and shining, with a few wet leaves and fallen cream-yellow frangipani flowers on it',
         'extra': f'{RUST}, {LEAF}, {GREEN}, ',
     },
@@ -156,6 +158,18 @@ def far_layer(scene, light, extra=''):
         f'little detail, the uneven top line sits in the upper third of the image, {light}, {extra}no bright emerald '
         f'green, no pink, no purple, no people, no flags, no signs, no fog, no mist, no rain, no text, flat solid '
         f'magenta sky above the skyline, cut off flat along the bottom edge'
+    )
+
+
+# "cut off flat along the bottom edge" gets a dark ground band painted under the skyline, so a far
+# layer of the flood says that its water reaches the bottom edge
+def flooded_far(scene, light, extra=''):
+    return (
+        f'pixel art side-scrolling game far background layer, flat solid magenta sky above the skyline, straight '
+        f'side view, {scene}, flat soft shapes with little detail, the uneven top line sits in the upper third of '
+        f'the image, everything in level horizontal bands, {light}, {extra}no bright emerald green, no pink, no '
+        f'purple, no people, no flags, no signs, no fog, no mist, no rain, no text, the pale flood water reaches '
+        f'the bottom edge of the picture, no bank, no ground, no dark band, nothing dark at the bottom'
     )
 
 
@@ -263,4 +277,17 @@ def dress(what, pieces, zone, extra=''):
         f'side view, two rows, each on its own flat foot line, each small and whole: {pieces}; lit by '
         f'{words["light"]}, made to sit on ground painted in {words["pal"]}, and in those same colours wherever '
         f'they are earth, stone, timber or leaf, {extra}{GREEN}, {NOS_END}'
+    )
+
+
+# a word of tiles, ground or a foot line under the items gets a patch of ground painted under each one
+def loose_dress(what, pieces, zone, extra=''):
+    words = ZONES[zone]
+
+    return (
+        f'pixel art sheet of separate small set dressing sprites, {what}, seen exactly from the side at eye level '
+        f'with no top surfaces visible, loose items in two rows set well apart, each small and whole: {pieces}; '
+        f'lit by {words["light"]}, in the colours {words["pal"]}, {extra}{GREEN}, each item stands alone on the '
+        f'flat magenta, nothing under it, no floor, no ground, no tiles, no squares, no paving, no base, no ground '
+        f'patch, no shadow, its bottom a straight cut, {NOS_END}'
     )

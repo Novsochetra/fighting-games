@@ -328,8 +328,9 @@ wall.
 What the first list's cell jobs gave that the block sheets do not:
 
 - **Steps.** A jumped step is the kit's own `capL` over `faceL`; a walked flight of 8 w steps is
-  the `half` cells. Only the temple's own stair keeps a painting (`pd-tile-terrace-stairs`): it is
-  a landmark, and it names the terrace's palette.
+  the `half` cells. Only the temple's own stair keeps a painting, of its single step
+  (`pd-tile-terrace-stairs`), and its flights are built from that step in code: it is a landmark,
+  and it names the terrace's palette.
 - **Platforms on legs.** The fields' bamboo watch platforms and the terraces' fallen lintels on
   their stumps are the bamboo stage and the sandstone slab of `pd-platforms`. The quarry's cut
   shelves, the cave's rock shelf and the village's walkways are their kits' `ledge` cells.
@@ -414,7 +415,7 @@ statues, the tower.
   every cut face and from every spout; `pd-fx-cascade` lies on every walked stair of the quarry
   and the terraces, and thins out as the rain does.
 - **Lamps and hearths.** Each lit lamp is its sprite, a `pd-fx-flame` frame and a `pd-fx-light`
-  disc that breathes a little; a hanging lantern swings through its three positions. The lit
+  disc that breathes a little; a hanging lantern swings by turning about its hook. The lit
   doorway and window of `pd-village-houses` get the doorway and window patches.
 - **Daylight in the Cave.** Under each crack in the roof a `pd-fx-light` shaft, a thread of
   `pd-fx-runoff` and a pool on the floor. Between the cracks the zone is tinted 0.25 toward

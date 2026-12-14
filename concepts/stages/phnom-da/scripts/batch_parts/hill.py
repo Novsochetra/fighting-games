@@ -1,6 +1,6 @@
 from .common import (
     DRY, GREEN, L_CAVE, L_FOOT, LEAF, NOS, NOS_END, PLATE, R16, R21, RED, TS, ZONES,
-    blocks_job, dress, far_layer, front_layer, job, joins, mid_layer, near_layer,
+    blocks_job, dress, flooded_far, front_layer, job, joins, loose_dress, mid_layer, near_layer,
 )
 
 CAVE_ZONE = ZONES['cave']
@@ -13,8 +13,8 @@ TOWER = (
 
 FOOT = ('The Laterite Cut (3 screens)', [
     job('pd-foot-far', R21, True,
-        far_layer(
-            'a great monsoon flood seen from the foot of a hill, looking back the way one came: one long level line of pale flood water, and standing in it a drowned Khmer village, the steep thatch and tile roofs of nine stilt houses with the water up to their floors, the tops of their posts, two round granary roofs, a long thin rope bridge on its posts leading off to the right, groups of tall sugar palms and coconut palms and a far line of tree islands, everything in three depths of slate blue-grey and grey-green, the farthest palest',
+        flooded_far(
+            'a great monsoon flood seen from the foot of a hill, looking back the way one came: a wide sheet of pale flood water filling the lower half of the picture down to its bottom edge, and standing in it a drowned Khmer village, the steep thatch and tile roofs of nine stilt houses with the water up to their floors, the tops of their posts, two round granary roofs, a long thin rope bridge on its posts leading off to the right, groups of tall sugar palms and coconut palms and a far line of tree islands, everything in three depths of slate blue-grey and grey-green, the farthest palest',
             L_FOOT, 'no hills, '),
         'far strip of the Laterite Cut: the village he has just left, half under water (21:9, magenta)', '0.12', '504 × about 90 w, its foot on row 172',
         '`key 0.3214`, haze 0.45 toward `#a8b4b8`, ends joined with `join`; `pd-fx-rain-curtain` drifts in front of it',
@@ -56,7 +56,7 @@ FOOT = ('The Laterite Cut (3 screens)', [
         'a rounded block of small cut laterite blocks, pitted and chisel-grooved, in a rim of worn orange-ochre lumps, the same as a frame, a bar and a small block; a strip of wet gravel, rust puddles and grass tufts for every top; a strip of laterite teeth, roots and moss for every underside',
         'every bench of the quarry is this one picture; rust-red laterite on magenta can come pink, and cut blocks can come in two sizes'),
     job('pd-tile-foot-dress', R16, True,
-        dress('a wet old laterite quarry on a hillside',
+        loose_dress('small things found in a wet old laterite quarry',
               'a squared laterite block with a rope round it, a heap of orange laterite chips, two iron wedges and a wooden mallet on a flat stone, a long iron pry bar leaning on a block, a clump of ferns, a flat rust-coloured puddle with one pale glint, a rounded grey boulder with moss, a log roller, a clay water jar in a rope sling, a broken timber sledge runner, a tuft of olive grass with a fallen cream-yellow frangipani flower, a small heap of wet brown leaves',
               'foot', f'{RED}, '),
         'small things set on the quarry\'s tiles (16:9, magenta)', '1.0', '8–24 w each',
@@ -64,16 +64,16 @@ FOOT = ('The Laterite Cut (3 screens)', [
         'twelve small quarry things: a roped block, chips, wedges and a mallet, a pry bar, ferns, a rust puddle, a boulder, a roller, a slung jar, a sledge runner, grass with a frangipani flower, leaves',
         'low'),
     job('pd-trunk-bridge', R21, True,
-        f'{TS}, one great fallen forest tree lying level across the full width of the picture as a natural bridge, a band across the middle of the picture with flat magenta above it and below it: a thick straight trunk whose top is one straight level walkable line, flattened and worn where feet have crossed it, with rough grey-brown bark, patches of olive moss, two shelf fungi and a few small ferns on its sides, at its left end its torn-up root plate with red earth and stones caught in the roots, at its right end three broken branch stubs, the underside of the trunk rounded with strips of hanging bark and two thin roots, lit by {L_FOOT}, nothing standing on it, {DRY}, flat magenta under the whole trunk, {GREEN}, {NOS}',
+        f'{TS}, one great fallen forest tree trunk lying level as a natural bridge, small enough that the whole of it fits inside the picture with a wide margin of flat magenta on every side, a band across the middle of the picture with flat magenta above it and below it: a thick straight trunk whose top is one straight level walkable line, flattened and worn where feet have crossed it, with rough grey-brown bark, patches of olive moss, two shelf fungi and a few small ferns on its sides, at its left end its torn-up root plate, a round disc of roots with red earth and stones caught in them, inside the picture with magenta all round it, at its right end the trunk snapped off in a jagged break, no branches, no leaves, no crown, the underside of the trunk rounded with strips of hanging bark and two thin roots, lit by {L_FOOT}, nothing standing on it, {DRY}, flat magenta under the whole trunk, {GREEN}, {NOS}',
         'the crossing over the torrent gully of the Laterite Cut: walked over, with the run-off rushing under it (21:9, magenta)', '1.0', 'about 96 × 24 w with its root plate; the level top 64 w long',
         '`key 0.2`, crop; the middle of the trunk repeats if the gully is wider',
-        'a fallen tree trunk with a level worn top, a torn-up root plate at the left and branch stubs at the right',
+        'a fallen tree trunk with a level worn top, a round torn-up root plate at the left and a jagged snapped end at the right, all inside the picture',
         'medium (the top must come level)'),
     job('pd-floor-break', R16, True,
-        f'pixel art sheet of separate game sprites, straight side view, the same timber cover over an old quarry shaft in three states from left to right: whole, a level floor of eight thick wet planks laid side by side on two heavy cross beams, set flush between two cut laterite kerbs, with an iron ring in the middle plank; cracking, the same floor sagging in the middle with three planks split and water welling up through the cracks; broken, the planks snapped and falling into the open shaft between the two kerbs with one beam hanging by its end; weathered grey-brown timber and dark rust-brown laterite lit by {L_FOOT}, the two kerbs {joins("foot", "they are cut from")}, the same width and the same level top line in all three, the open shaft in the third state flat magenta, {NOS_END}',
+        f'pixel art sheet of 3 separate game sprites, straight side view at eye level, in one row standing apart with wide gaps of flat magenta, each piece a thin level strip six times wider than it is tall, seen exactly edge-on with its top surface not visible: left, whole: a row of eight thick wet plank ends seen edge-on side by side on top of one heavy cross beam, a short cut laterite kerb block at each end, an iron ring hanging from the middle plank; middle, cracking: the row of planks sagging down in a shallow V between the same two kerb blocks, two gaps of magenta between the planks at the bottom of the V, water drops falling from the gaps; right, broken: only the two kerb blocks with flat magenta between them, two snapped plank stubs hanging down from the inside of each kerb and one beam end hanging from the left kerb; weathered grey-brown timber and dark rust-brown laterite lit by {L_FOOT}, the two kerbs {joins("foot", "they are cut from")}, the same width and the same level top line in all three, no door, no frame, no wall, no opening behind, {NOS_END}',
         'the way down, 3 states: the plank cover at the end of the Laterite Cut gives way when the flood comes over the yard, and the heroes fall into the Cave (16:9, magenta)', '1.0', 'each about 160 × 60 s (80 × 30 w)',
         '`key 0.25`, `pieces`; the same top row for all three',
-        'a plank cover over a shaft between two laterite kerbs: whole, sagging and split with water welling through, snapped and falling in',
+        'a plank cover seen edge-on between two laterite kerbs: whole, sagging in a V with gaps and dripping, only the kerbs with snapped plank stubs',
         'medium (three states must stay the same floor)'),
 ])
 
@@ -110,10 +110,10 @@ CAVE = ('The Cave (3 screens, under the hill)', [
         'a rounded block of layered grey-brown rock in a rim of pale cream flowstone, the same as a frame, a bar and a small block; a strip of flowstone floor with puddles and cave pearls for every top; a strip of blunt stalactites, roots and flowstone ribbons for the roof\'s underside',
         'the floor and the roof of the whole zone are this one picture; a cave wants to come near black, and rock wants to come as a brick wall'),
     job('pd-tile-cave-arch', R16, True,
-        f'{TS}, 2 separate natural rock bridge pieces of a cave standing apart with a wide gap of flat magenta between them: on the left one whole natural stone arch five blocks long and two blocks tall, a low flat span of water-worn grey-brown rock with a straight level walkable top line and a smooth pale flowstone lip along it, the opening under the arch flat magenta, both ends cut off perfectly straight so they join the terrain; on the right the same arch broken in the middle, only its left half standing, ending in a ragged edge of cracked rock with one hanging stalactite, its left end cut off straight; {CAVE_ZONE["mat"]}, {CAVE_ZONE["grid"]}, short stalactites under the span, lit by {L_CAVE}, {joins("cave")}, flat magenta under and beside each piece, {DRY}, {NOS_END}',
+        f'{TS}, 2 separate natural rock bridge pieces of a cave, small in the frame, standing apart with a wide gap of flat magenta between them: in the left half of the picture with magenta all round it, a thick flat rock slab bridge resting on two short rock stubs, the slab five blocks long and one block thick with a straight level walkable top line and a smooth pale flowstone lip along it, short stalactites under it, flat magenta under the slab between the stubs; in the right half of the picture with magenta all round it, a broken piece, one short rock stub carrying half of the same slab, ending in a ragged edge of cracked rock with one hanging stalactite; {CAVE_ZONE["mat"]}, {CAVE_ZONE["grid"]}, lit by {L_CAVE}, {joins("cave")}, nothing touching the edges of the picture, no cave walls, no cave mouth, {DRY}, {NOS_END}',
         'the natural rock arch over the Cave\'s sump: walked over, waded under (16:9, magenta)', '1.0', 'whole 80 × 32 w; half 40 × 32 w',
         '`key 0.25`, `pieces`; the half is a spare if the whole arch comes too thick to pass under',
-        'a low natural rock arch with a level top and a flowstone lip, whole; and its left half ending in a ragged break',
+        'a flat rock slab on two short rock stubs with a level top and a flowstone lip, whole; and one stub with half the slab, ending in a ragged break',
         'medium (the span must be thin enough to pass under: one block thick)'),
     job('pd-tile-cave-dress', R16, True,
         dress('the wet floor of a natural cave that raiders use as a store',
