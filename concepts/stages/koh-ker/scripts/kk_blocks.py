@@ -123,7 +123,7 @@ def block_kit(kit, source=None, twin_source=None):
     sources = [source or f'kk-tile-{kit}-blocks', twin_source or f'kk-tile-{kit}-blocks-b']
     sheets, palette = readable_sheets(sources)
 
-    fringes = [f'kk-tile-{kit}-fringe{seed}' for seed in ('', '-b', '-c', '-d')]
+    fringes = [f'kk-tile-{kit}-fringe{seed}' for seed in ('', '-b', '-c', '-d', '-e', '-f')]
     fringes = [name for name in fringes if painted(name)]
 
     atlas = stitched(kit_rows(kit, sheets[:2], hanging_cells(fringes, palette)))

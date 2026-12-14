@@ -82,5 +82,23 @@
   "ratio": "16:9 (Widescreen)",
   "magenta": true,
   "text": "pixel art terrain pieces for a side-scrolling platform game, one single painting, straight side view at eye level, flat with no perspective, two long straight level strips set well apart one above the other with a wide gap of flat magenta between them, each strip is what hangs under packed river-bank clay: only roots, ragged teeth of dry clay of different lengths, hanging grass roots, thin pale tree roots and a trailing creeper, dangling down from a thin dark band of earth, no grass at all, no blades and no plants on the band, no background, no trees, no sky; each strip has a flat straight level top edge, a thin band of packed river-bank clay cut clean as if sawn, and everything on it hangs down from that edge toward the bottom of the picture in pieces of different lengths with flat magenta between them, so the bottom edge is ragged and open; nothing grows up from the top edge, no grass and no ground on top, all of it in one palette of ochre-brown clay, tan, pale sand, grey river cobble and dry gold-green grass, the deepest shade a deep olive-green and not black, lit by warm clear afternoon sunlight from the upper left with soft olive-green shadows on the right sides and undersides, olive, dry gold-green and deep grey-green leaves and no bright emerald green, nothing touching the edges of the picture, no ladders, no flags, no signs, no symbols, no people, no text, no fog, no mist, no rain, no glow, no pink, no purple, no black areas, clear readable details, dark outlines"
+ },
+ {
+  "name": "pb-tile-bank-fringe-e",
+  "seed": 26913,
+  "ratio": "16:9 (Widescreen)",
+  "magenta": true,
+  "text": "pixel art terrain pieces for a side-scrolling platform game, one single painting, straight side view at eye level, flat with no perspective, two long straight level strips set well apart one above the other with a wide gap of flat magenta between them, each strip is what hangs under packed river-bank clay: ragged teeth of dry clay of different lengths, hanging grass roots, thin pale tree roots and a trailing creeper; each strip has a flat straight level top edge, a thin band of packed river-bank clay cut clean as if sawn, and everything on it hangs down from that edge toward the bottom of the picture in pieces of different lengths with flat magenta between them, so the bottom edge is ragged and open; nothing grows up from the top edge, no grass and no ground on top, all of it in one palette of ochre-brown clay, tan, pale sand, grey river cobble and dry gold-green grass, the deepest shade a deep olive-green and not black, lit by warm clear afternoon sunlight from the upper left with soft olive-green shadows on the right sides and undersides, olive, dry gold-green and deep grey-green leaves and no bright emerald green, nothing touching the edges of the picture, no ladders, no flags, no signs, no symbols, no people, no text, no fog, no mist, no rain, no glow, no pink, no purple, no black areas, clear readable details, dark outlines",
+  "init": "pb-tile-stair-fringe_00001_.png",
+  "denoise": 0.6
+ },
+ {
+  "name": "pb-tile-bank-fringe-f",
+  "seed": 26914,
+  "ratio": "16:9 (Widescreen)",
+  "magenta": true,
+  "text": "pixel art terrain pieces for a side-scrolling platform game, one single painting, straight side view at eye level, flat with no perspective, two long straight level strips set well apart one above the other with a wide gap of flat magenta between them, each strip is what hangs under packed river-bank clay: ragged teeth of dry clay of different lengths, hanging grass roots, thin pale tree roots and a trailing creeper; each strip has a flat straight level top edge, a thin band of packed river-bank clay cut clean as if sawn, and everything on it hangs down from that edge toward the bottom of the picture in pieces of different lengths with flat magenta between them, so the bottom edge is ragged and open; nothing grows up from the top edge, no grass and no ground on top, all of it in one palette of ochre-brown clay, tan, pale sand, grey river cobble and dry gold-green grass, the deepest shade a deep olive-green and not black, lit by warm clear afternoon sunlight from the upper left with soft olive-green shadows on the right sides and undersides, olive, dry gold-green and deep grey-green leaves and no bright emerald green, nothing touching the edges of the picture, no ladders, no flags, no signs, no symbols, no people, no text, no fog, no mist, no rain, no glow, no pink, no purple, no black areas, clear readable details, dark outlines",
+  "init": "pb-tile-stair-fringe_00001_.png",
+  "denoise": 0.75
  }
 ]

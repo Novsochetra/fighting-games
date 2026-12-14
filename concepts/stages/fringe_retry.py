@@ -4,6 +4,10 @@ Where the words name stone teeth, the painter made a wall course with a flat bot
 is grassy, another strip of grass. Roots, stalactites and hanging things came back right, so the
 second wording asks for a few stubs far apart with those dangling between them, or for the roots
 alone with no sod. A scene behind the strip (Neak Pean's pool, Ta Prohm's tree) is banned outright.
+
+Most second wordings failed too, so the kits still without a fringe start from one that hangs, of a
+kit of the same mission (`STARTS`): painted over at two strengths, it keeps the hanging shape and
+takes the kit's own stone and colours. The start paintings are uploaded to the ComfyUI first.
 """
 STONE = 'stone'
 SOD = 'sod'
@@ -20,6 +24,22 @@ RETRY = {
     'banteay-chhmar': {'cause': STONE},
 }
 NO_SCENE = 'no background, no trees, no sky'
+STARTS = {
+    'ta-prohm': {'tree': ('tp-tile-yard-fringe-b',)},
+    'koh-ker': {'moat': ('kk-tile-tier-fringe',), 'top': ('kk-tile-tier-fringe',)},
+    'phnom-da': {'fields': ('pd-tile-foot-fringe',)},
+    'preah-khan-kampong-svay': {'gallery': ('pk-tile-wall-fringe-b', 'pk-tile-road-fringe-b')},
+    'beng-mealea': {'rubble': ('bm-tile-cause-fringe', 'bm-tile-roof-fringe-b'), 'pass': ('bm-tile-roof-fringe',)},
+    'banteay-srei': {'way': ('bs-tile-court-fringe',)},
+    'neak-pean': {
+        'edge': ('np-tile-cause-fringe',), 'pool': ('np-tile-cause-fringe',), 'drain': ('np-tile-cause-fringe',),
+    },
+    'phnom-banan': {'bank': ('pb-tile-stair-fringe',)},
+    'banteay-chhmar': {'cause': ('bc-tile-heap-fringe',)},
+}
+# 0.6 keeps the start's teeth and roots, 0.75 lets the kit's own stone come through more; a kit whose
+# first start gave nothing that hangs tries a second, as seeds -g and -h
+STRENGTHS = ((('-e', 0.6), ('-f', 0.75)), (('-g', 0.6), ('-h', 0.75)))
 
 
 # some missions' fringe words open with "what hangs under <it>, " or "...: ": the second wording

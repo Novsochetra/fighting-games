@@ -82,5 +82,59 @@
   "ratio": "16:9 (Widescreen)",
   "magenta": true,
   "text": "pixel art terrain pieces for a side-scrolling platform game, one single painting, straight side view at eye level, flat with no perspective, two long straight level strips set well apart one above the other with a wide gap of flat magenta between them, each strip is what hangs under the broken underside of the floor and the vault of a gallery inside an old Khmer temple: only a few short broken stubs of it far apart, with stepped corbel stones of different lengths, hanging tree roots, a strand of old rope and beards of moss dangling down between them, most of each strip open magenta below its band, no wall and no course of blocks, no background, no trees, no sky; each strip has a flat straight level top edge, a thin band of the floor and the vault of a gallery inside an old Khmer temple cut clean as if sawn, and everything on it hangs down from that edge toward the bottom of the picture in pieces of different lengths with flat magenta between them, so the bottom edge is ragged and open; nothing grows up from the top edge, no grass and no ground on top, all of it in one palette of pale blue-white, blue-grey, slate-blue, grey-green and dull teal, with deep slate-blue as its deepest shade, not black, lit by cool pale blue-white daylight falling from the upper left through gaps overhead with slate-blue shadows on the right sides and undersides, mid-bright and not dark, deep green, olive and yellow-green leaves and no bright emerald green, nothing touching the edges of the picture, no ladders, no flags, no signs, no symbols, no people, no text, no fog, no mist, no rain, no glow, no pink, no purple, no black areas, clear readable details, dark outlines"
+ },
+ {
+  "name": "bm-tile-rubble-fringe-e",
+  "seed": 23913,
+  "ratio": "16:9 (Widescreen)",
+  "magenta": true,
+  "text": "pixel art terrain pieces for a side-scrolling platform game, one single painting, straight side view at eye level, flat with no perspective, two long straight level strips set well apart one above the other with a wide gap of flat magenta between them, each strip is what hangs under a field of fallen temple stones in a wet forest: block corners and stone teeth of different lengths, hanging roots, fern fronds and beards of moss; each strip has a flat straight level top edge, a thin band of a field of fallen temple stones in a wet forest cut clean as if sawn, and everything on it hangs down from that edge toward the bottom of the picture in pieces of different lengths with flat magenta between them, so the bottom edge is ragged and open; nothing grows up from the top edge, no grass and no ground on top, all of it in one palette of grey-green, moss-green, olive, ochre and earth-brown, with deep moss-green as its deepest shade, not black, lit by soft leaf-filtered green-gold forest daylight from the upper left with deep moss-green shadows on the right sides and undersides, deep green, olive and yellow-green leaves and no bright emerald green, nothing touching the edges of the picture, no ladders, no flags, no signs, no symbols, no people, no text, no fog, no mist, no rain, no glow, no pink, no purple, no black areas, clear readable details, dark outlines",
+  "init": "bm-tile-cause-fringe_00001_.png",
+  "denoise": 0.6
+ },
+ {
+  "name": "bm-tile-rubble-fringe-f",
+  "seed": 23914,
+  "ratio": "16:9 (Widescreen)",
+  "magenta": true,
+  "text": "pixel art terrain pieces for a side-scrolling platform game, one single painting, straight side view at eye level, flat with no perspective, two long straight level strips set well apart one above the other with a wide gap of flat magenta between them, each strip is what hangs under a field of fallen temple stones in a wet forest: block corners and stone teeth of different lengths, hanging roots, fern fronds and beards of moss; each strip has a flat straight level top edge, a thin band of a field of fallen temple stones in a wet forest cut clean as if sawn, and everything on it hangs down from that edge toward the bottom of the picture in pieces of different lengths with flat magenta between them, so the bottom edge is ragged and open; nothing grows up from the top edge, no grass and no ground on top, all of it in one palette of grey-green, moss-green, olive, ochre and earth-brown, with deep moss-green as its deepest shade, not black, lit by soft leaf-filtered green-gold forest daylight from the upper left with deep moss-green shadows on the right sides and undersides, deep green, olive and yellow-green leaves and no bright emerald green, nothing touching the edges of the picture, no ladders, no flags, no signs, no symbols, no people, no text, no fog, no mist, no rain, no glow, no pink, no purple, no black areas, clear readable details, dark outlines",
+  "init": "bm-tile-cause-fringe_00001_.png",
+  "denoise": 0.75
+ },
+ {
+  "name": "bm-tile-pass-fringe-e",
+  "seed": 23915,
+  "ratio": "16:9 (Widescreen)",
+  "magenta": true,
+  "text": "pixel art terrain pieces for a side-scrolling platform game, one single painting, straight side view at eye level, flat with no perspective, two long straight level strips set well apart one above the other with a wide gap of flat magenta between them, each strip is what hangs under the floor and the vault of a gallery inside an old Khmer temple: stepped corbel stones of different lengths, hanging tree roots, a strand of old rope and beards of moss; each strip has a flat straight level top edge, a thin band of the floor and the vault of a gallery inside an old Khmer temple cut clean as if sawn, and everything on it hangs down from that edge toward the bottom of the picture in pieces of different lengths with flat magenta between them, so the bottom edge is ragged and open; nothing grows up from the top edge, no grass and no ground on top, all of it in one palette of pale blue-white, blue-grey, slate-blue, grey-green and dull teal, with deep slate-blue as its deepest shade, not black, lit by cool pale blue-white daylight falling from the upper left through gaps overhead with slate-blue shadows on the right sides and undersides, mid-bright and not dark, deep green, olive and yellow-green leaves and no bright emerald green, nothing touching the edges of the picture, no ladders, no flags, no signs, no symbols, no people, no text, no fog, no mist, no rain, no glow, no pink, no purple, no black areas, clear readable details, dark outlines",
+  "init": "bm-tile-roof-fringe_00001_.png",
+  "denoise": 0.6
+ },
+ {
+  "name": "bm-tile-pass-fringe-f",
+  "seed": 23916,
+  "ratio": "16:9 (Widescreen)",
+  "magenta": true,
+  "text": "pixel art terrain pieces for a side-scrolling platform game, one single painting, straight side view at eye level, flat with no perspective, two long straight level strips set well apart one above the other with a wide gap of flat magenta between them, each strip is what hangs under the floor and the vault of a gallery inside an old Khmer temple: stepped corbel stones of different lengths, hanging tree roots, a strand of old rope and beards of moss; each strip has a flat straight level top edge, a thin band of the floor and the vault of a gallery inside an old Khmer temple cut clean as if sawn, and everything on it hangs down from that edge toward the bottom of the picture in pieces of different lengths with flat magenta between them, so the bottom edge is ragged and open; nothing grows up from the top edge, no grass and no ground on top, all of it in one palette of pale blue-white, blue-grey, slate-blue, grey-green and dull teal, with deep slate-blue as its deepest shade, not black, lit by cool pale blue-white daylight falling from the upper left through gaps overhead with slate-blue shadows on the right sides and undersides, mid-bright and not dark, deep green, olive and yellow-green leaves and no bright emerald green, nothing touching the edges of the picture, no ladders, no flags, no signs, no symbols, no people, no text, no fog, no mist, no rain, no glow, no pink, no purple, no black areas, clear readable details, dark outlines",
+  "init": "bm-tile-roof-fringe_00001_.png",
+  "denoise": 0.75
+ },
+ {
+  "name": "bm-tile-rubble-fringe-g",
+  "seed": 23917,
+  "ratio": "16:9 (Widescreen)",
+  "magenta": true,
+  "text": "pixel art terrain pieces for a side-scrolling platform game, one single painting, straight side view at eye level, flat with no perspective, two long straight level strips set well apart one above the other with a wide gap of flat magenta between them, each strip is what hangs under a field of fallen temple stones in a wet forest: block corners and stone teeth of different lengths, hanging roots, fern fronds and beards of moss; each strip has a flat straight level top edge, a thin band of a field of fallen temple stones in a wet forest cut clean as if sawn, and everything on it hangs down from that edge toward the bottom of the picture in pieces of different lengths with flat magenta between them, so the bottom edge is ragged and open; nothing grows up from the top edge, no grass and no ground on top, all of it in one palette of grey-green, moss-green, olive, ochre and earth-brown, with deep moss-green as its deepest shade, not black, lit by soft leaf-filtered green-gold forest daylight from the upper left with deep moss-green shadows on the right sides and undersides, deep green, olive and yellow-green leaves and no bright emerald green, nothing touching the edges of the picture, no ladders, no flags, no signs, no symbols, no people, no text, no fog, no mist, no rain, no glow, no pink, no purple, no black areas, clear readable details, dark outlines",
+  "init": "bm-tile-roof-fringe-b_00001_.png",
+  "denoise": 0.6
+ },
+ {
+  "name": "bm-tile-rubble-fringe-h",
+  "seed": 23918,
+  "ratio": "16:9 (Widescreen)",
+  "magenta": true,
+  "text": "pixel art terrain pieces for a side-scrolling platform game, one single painting, straight side view at eye level, flat with no perspective, two long straight level strips set well apart one above the other with a wide gap of flat magenta between them, each strip is what hangs under a field of fallen temple stones in a wet forest: block corners and stone teeth of different lengths, hanging roots, fern fronds and beards of moss; each strip has a flat straight level top edge, a thin band of a field of fallen temple stones in a wet forest cut clean as if sawn, and everything on it hangs down from that edge toward the bottom of the picture in pieces of different lengths with flat magenta between them, so the bottom edge is ragged and open; nothing grows up from the top edge, no grass and no ground on top, all of it in one palette of grey-green, moss-green, olive, ochre and earth-brown, with deep moss-green as its deepest shade, not black, lit by soft leaf-filtered green-gold forest daylight from the upper left with deep moss-green shadows on the right sides and undersides, deep green, olive and yellow-green leaves and no bright emerald green, nothing touching the edges of the picture, no ladders, no flags, no signs, no symbols, no people, no text, no fog, no mist, no rain, no glow, no pink, no purple, no black areas, clear readable details, dark outlines",
+  "init": "bm-tile-roof-fringe-b_00001_.png",
+  "denoise": 0.75
  }
 ]
