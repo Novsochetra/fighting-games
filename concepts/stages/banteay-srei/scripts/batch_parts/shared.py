@@ -1,0 +1,96 @@
+from .common import GREEN, L_ALL, L_COURT, L_ROAD, L_WAY, LATERITE, NOS, R16, TIMBER, job
+
+HIDE = (
+    'each one a big solid obstacle as tall as a standing man is to the chest and wider than it is tall, a thing a '
+    'man can crouch behind and not be seen, solid with no holes to see through'
+)
+
+PIECES = ('Platforms, lamps and story dressing (every zone)', [
+    job('bs-platforms', R16, True,
+        f'pixel art sheet of 4 separate platform sprites for a side-scrolling game, straight side view at eye level, each one a flat level deck seen edge-on standing on two straight legs with empty space between the legs: a deck of thick split bamboo poles on two bundles of bamboo posts lashed with rope; a raider deck of thick planks on two timber trestles; a long flat slab of orange-red sandstone on two stacks of laterite blocks; a deck of planks on two stacks of full rice sacks; every deck the same width with a straight level top line, {TIMBER}, {LATERITE}, lit by {L_ALL}, no letters on the sacks, {NOS}',
+        'four platform kinds: a bamboo deck, a raider trestle (the planks over the slumped causeway), a stone slab, a rice-sack deck (16:9, magenta)', '1.0', '160 × 40–60 s each, like `planks.png`',
+        '`key 0.5`, `pieces`; redraw the last row as the clean cross-section of the two legs',
+        'four level decks on two legs: bamboo on bamboo posts, planks on trestles, a stone slab on laterite blocks, planks on rice sacks',
+        'medium'),
+    job('bs-lamps', R16, True,
+        f'pixel art sheet of separate game sprites of old lamps, straight side view, two rows: top row from left to right a clay oil lamp on a tall wooden stand, unlit, then the same lamp lit with one small flame; a raider torch of bound reeds on a bamboo pole stuck in the ground, unlit, then the same torch burning; a cluster of five candles of different heights on a stone, unlit, then the same cluster with five small flames; bottom row from left to right the same small brass oil lantern hanging from a bamboo hook in three positions, hanging straight, swung to the left and swung to the right; and a bronze temple bell on a wooden post in two positions, hanging at rest and swung to one side; clay, brass, bronze and bamboo lit by {L_ALL}, the lit ones show a small hard-edged flame and no halo painted round them, {NOS}',
+        'every lamp of the mission in its two states, the swinging lantern, and the bell that rings when a ride is ready (16:9, magenta)', '1.0', 'oil lamp 8 × 26 w, torch 8 × 34 w, candles 12 × 10 w, hanging lantern 10 × 24 w, bell 14 × 20 w',
+        '`key 0.12`, `pieces`; halos are `bs-fx-light`, flames `bs-fx-flame`; the lamps burn on the road and go out one by one as the sun comes up',
+        'an oil lamp on a stand, a reed torch and a candle cluster, each dark and lit; a hanging lantern in three swing positions; a bell at rest and swung',
+        'medium (states must stay the same lamp)'),
+    job('bs-dress-raiders', R16, True,
+        f'pixel art sheet of separate small game set dressing sprites of a camp of raiders who strip carved stone from an old temple, straight side view, two rows, each on its own flat foot line: a supply cache under a patched tan tarp lashed with rope; a cold campfire ring of stones with a dark iron pot and a dropped bowl; a timber rack of four long iron pry bars and two mallets; an open crate packed with straw round one plain wrapped block; a heap of rope coils and three wooden pulley blocks; three rolled bedrolls and a rice sack; a carrying yoke with two clay water jars; a sawhorse with a half-sawn beam and a saw; {TIMBER}, canvas and rusty iron lit by {L_ALL}, plain cloth, the wrapped block plain with no carving showing, no labels and no letters on anything, {NOS}',
+        'who is here: set on the tiles at the raider camps of the stone yard, the gate and the courts; never broken (16:9, magenta)', '1.0', '16–40 w each',
+        '`key 0.12`, `pieces`',
+        'eight raider things: a tarped cache, a cold fire with a pot, a rack of pry bars, a straw crate with a wrapped block, ropes and pulley blocks, bedrolls, a yoke with jars, a sawhorse',
+        'low'),
+    job('bs-dress-offerings', R16, True,
+        f'pixel art sheet of separate small game set dressing sprites of offerings left at an old Khmer temple, straight side view, two rows, each on its own flat foot line: a small wooden Khmer spirit house on a post with incense sticks and an orange marigold garland; a cluster of seven lit candles on a stone ledge with pooled wax; an offering tray with a hand of yellow bananas, a green coconut and three incense sticks; a row of four small clay oil lamps, lit; a tin of sand full of burnt incense sticks; a bowl of water with one cream-white lotus bud; a garland of small white jasmine flowers hung on a stone post; a clay pot of orange marigolds; warm wood, clay and wax lit by {L_ALL}, the flames small and bright with no halo painted round them, cream-white, white and orange flowers only, {NOS}',
+        'whose temple it is: set at the quiet beats (the spirit house on the road, the east landing, the terrace by the library, the platform); never broken (16:9, magenta)', '1.0', '8–30 w each',
+        '`key 0.1`, `pieces`; check the cream lotus and the white jasmine for a pink fringe',
+        'eight offerings: a spirit house, candles on a ledge, an offering tray, oil lamps, an incense tin, a lotus bowl, a jasmine garland, a pot of marigolds',
+        'low'),
+    job('bs-dress-village', R16, True,
+        f'pixel art sheet of separate small game set dressing sprites of a Cambodian palm sugar village, straight side view, two rows, each on its own flat foot line: a bamboo rack hung with eight bamboo sap tubes; a low clay stove with a wide shallow iron pan on it, cold; a wooden tray of round golden-brown palm sugar cakes on a stand; a carrying yoke with a bunch of bamboo tubes at each end; a wooden rice mortar with a long pestle; a sickle and a hoe leaning on a post; a big clay water jar with a coconut-shell dipper; a low bamboo bench with a folded brick-red and cream checkered krama on it; {TIMBER}, clay and dark iron lit by {L_ROAD}, plain cloth, {GREEN}, {NOS}',
+        'whose road it is: set on the tiles at the stilt house and the palm-sugar camp; never broken (16:9, magenta)', '1.0', '12–36 w each',
+        '`key 0.12`, `pieces`',
+        'eight village things: a rack of sap tubes, a clay stove with a pan, a tray of palm sugar cakes, a yoke of tubes, a rice mortar, a sickle and hoe, a water jar, a bench with a krama',
+        'low'),
+])
+
+BREAKABLES = ('Breakables', [
+    job('bs-breakables-crates', R16, True,
+        f'pixel art sheet of separate game sprites, straight side view, two rows: top row a wooden raider supply crate bound with rope and a wooden tub with two iron hoops, bottom row the same crate smashed into broken planks with straw spilling out and the same tub burst into staves with its hoops sprung; warm brown wood, straw and rusty iron lit by {L_ALL}, no labels and no letters, {NOS}',
+        'breakables, 2 states (16:9, magenta)', '1.0', 'crate 40 × 40 s, tub 40 × 36 s',
+        '`key 0.12`, `pieces`',
+        'a roped raider crate and a hooped wooden tub, whole and smashed',
+        'low'),
+    job('bs-breakables-jars', R16, True,
+        f'pixel art sheet of separate game sprites, straight side view, two rows: top row a tall clay water jar with a wooden lid and a stack of three round clay palm sugar pots tied with a strip of palm leaf, bottom row the same jar smashed into curved shards with a puddle of water and the same pots broken with golden-brown sugar spilled; warm orange-brown clay lit by {L_ALL}, {NOS}',
+        'breakables, 2 states (16:9, magenta)', '1.0', 'jar 28 × 48 s, pots 32 × 44 s',
+        '`key 0.12`, `pieces`',
+        'a clay water jar and a stack of palm sugar pots, whole and broken',
+        'low'),
+    job('bs-breakables-sacks', R16, True,
+        f'pixel art sheet of separate game sprites, straight side view, two rows: top row a pile of four full rice sacks of plain tan sacking and a bamboo rack hung with six bamboo sap tubes, bottom row the same sacks slashed open with white rice spilled in a heap and the same rack broken with the tubes fallen and split; tan sacking and golden-tan bamboo lit by {L_ALL}, no letters on the sacks, {NOS}',
+        'breakables of the road and the camps, 2 states (16:9, magenta)', '1.0', 'sacks 44 × 36 s, rack 40 × 48 s',
+        '`key 0.12`, `pieces`',
+        'a pile of rice sacks and a rack of bamboo sap tubes, whole and broken',
+        'low'),
+])
+
+HIDING = ('Hiding obstacles (a raider waits behind each)', [
+    job('bs-hide-road', R16, True,
+        f'pixel art sheet of 3 separate large game obstacle sprites beside a Cambodian village road, straight side view, in one row standing apart, each on its own flat foot line, {HIDE}: a two-wheeled wooden handcart with solid plank sides heaped high with bamboo sap tubes and clay pots under a cover of palm fronds; a big rounded heap of cut sugar palm fronds and rice straw with a wooden fork stuck in it; a low raider stone sledge on two runners carrying one big roped block wrapped in tan sacking with two roller logs in front; {TIMBER}, straw and tan sacking lit by {L_ROAD}, the wrapped block plain with no carving showing, no letters, {GREEN}, {NOS}',
+        'hiding obstacles of the Sugar-Palm Road: the handcart (wave 1), the frond heap (wave 2), the sledge (wave 3) (16:9, magenta)', '1.0', 'handcart 84 × 76 s (42 × 38 w), heap 100 × 76 s, sledge 100 × 80 s',
+        '`key 0.2`, `pieces`',
+        'a handcart heaped with sap tubes under palm fronds, a heap of palm fronds and straw, a stone sledge with a wrapped roped block',
+        'medium'),
+    job('bs-hide-way', R16, True,
+        f'pixel art sheet of 3 separate large game obstacle sprites on an old temple causeway, straight side view, in one row standing apart, each on its own flat foot line, {HIDE}: a stack of sawn timber props and bamboo poles piled level and roped, with a mallet on top; a mossy heap of big fallen square pillar blocks of orange-red stone that fell long ago, with grass and a small fern growing in it; a stack of six roped raider crates under a patched tan tarp with a cart wheel leaning on it; {TIMBER}, {LATERITE}, lit by {L_WAY}, no carving of figures on the blocks, no faces, no letters on the crates, {GREEN}, {NOS}',
+        'hiding obstacles of the Causeway: the timber stack (wave 1), the fallen pillar blocks (wave 2), the crate stack (wave 3) (16:9, magenta)', '1.0', 'timber 96 × 76 s, blocks 100 × 80 s, crates 88 × 84 s',
+        '`key 0.2`, `pieces`',
+        'a roped stack of timber props, a mossy heap of fallen pillar blocks, a tarped stack of crates with a cart wheel',
+        'medium'),
+    job('bs-hide-court', R16, True,
+        f'pixel art sheet of 4 separate large game obstacle sprites in the court of an old temple that raiders are working in, straight side view, in one row standing apart, each on its own flat foot line, {HIDE}: a stack of three big roped crates under a tan tarp with straw sticking out; a wall of stacked sandbags five high with two buckets; a heavy work table turned on its side with a tarp thrown over it and a coil of rope; a long raider stone sledge jammed crooked, carrying one long roped crate wrapped in tan sacking that is taller than a man is to the chest; {TIMBER}, tan sacking and straw lit by {L_COURT}, plain cloth, nothing carved showing, no letters, {NOS}',
+        'hiding obstacles of the Courts: the crates (wave 1), the sandbags (wave 3), the table (wave 2, hides loot); the jammed sledge blocks the last gateway and sends the heroes up the scaffold (16:9, magenta)', '1.0', 'crates 88 × 80 s, sandbags 80 × 76 s, table 96 × 72 s, sledge 112 × 84 s',
+        '`key 0.2`, `pieces`',
+        'a tarped stack of crates, a wall of sandbags, a work table on its side under a tarp, a jammed sledge with a long wrapped crate',
+        'medium'),
+])
+
+KEYED_FX = ('Effects (keyed)', [
+    job('bs-fx-debris', R16, True,
+        f'pixel art sheet of separate small game debris sprites for things breaking, side view, two rows: wood splinters, a broken plank with a nail, three split pieces of bamboo, a snapped rope end, three curved clay shards, three rough chips of rust-orange laterite, a handful of straw, a torn scrap of tan sacking, a strip of palm frond, a small heap of spilled rice, two iron wedges, a few dry leaves; warm brown wood, golden-tan bamboo, orange clay and laterite with {L_ALL} on each, no mist, no glow, no pink, no magenta, no purple, no text, clear readable details, dark outlines',
+        'bits that fly when a thing breaks (16:9, magenta)', '1.0', '6–20 s each',
+        '`key 0.06`, `pieces`',
+        'splinters, a plank, split bamboo, rope, clay shards, laterite chips, straw, sacking, a palm strip, rice, wedges, dry leaves',
+        'low'),
+    job('bs-fx-boss', R16, True,
+        f'pixel art sheet of separate game sprites for a boss who shakes the ground, side view, two rows, each one whole: top row the same raider sling load in three states from left to right, hanging, three rough laterite blocks held in a sling of thick rope under a short rope cut off flat; falling, the same three blocks dropping apart with the cut ropes trailing above them; landed, the same blocks lying cracked in a low heap with rope across them; bottom row one rough laterite block alone in three tumbling positions, and a flat umber oval shadow for the ground in three sizes, small, middle and wide; {LATERITE}, pale hemp rope, lit by {L_ALL}, no dust, no smoke, no mist, no glow, no pink, no magenta, no purple, no text, dark outlines on the blocks only',
+        'the falling stones of the boss fight: the raider counterweights that hang from the gantry and come down where their shadows gather; drawn in code (16:9, magenta)', '1.0', 'sling load 44 × 48 s, single block 20 × 20 s, shadows 24–56 × 10 s',
+        '`key 0.12`, `pieces`',
+        'a sling load of three laterite blocks hanging, falling and landed; one block in three tumbling positions; an oval ground shadow in three sizes',
+        'medium'),
+])
