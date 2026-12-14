@@ -135,21 +135,22 @@ twin has the seed after its first job's.
   temple wall) and "no red anywhere". Her glow and the ribbon of light under her chin are never
   painted on her: they are `bm-fx-ap-glow`, on black, "a ribbon of pure light … nothing solid in
   it".
-- **Nothing woven, meshed or see-through.** The scaffold is "thick upright bamboo poles … with
-  wide open gaps … no netting, no fine lattice"; the thorn fence and the Thorn Bearer's hurdle are
-  "a dense solid … mass with no holes to see through"; balusters stand "in front of solid …
+- **Nothing woven, meshed or see-through.** The scaffold is "thick upright yellow-green bamboo
+  poles … with wide open gaps … no netting, no fine lattice"; the thorn fence is "a solid mass with
+  no holes to see through" and the Thorn Bearer's hurdle "a dense solid mass … no holes to see
+  through"; balusters stand "in front of solid …
   shadow"; the counterweight is "a box of solid planks and not a woven basket"; the cart has
   "solid wooden disc wheels"; roots are "thick roots with wide gaps and no fine mesh".
-- **A thing that gives way is one thing in three states, left to right**, the same width and the
-  same top line in all three.
+- **A thing that gives way is one thing in three states, left to right**, each state named as its
+  own picture; the spans and the roof keep the same width and the same top line in all three.
 - **A hiding obstacle is big and solid**: "as tall as the chest of a standing man and wider than
   it is tall … solid with no holes to see through" (36 w tall and 30 w wide or more in the game).
 - **The door stands on one flat line.** Both door prompts carry, word for word: "the steps and the
   building stand together on one flat level ground line along the very bottom, nothing under them,
   no roots, no rocks, no leaf piles, no slope, the bottom edge is a straight horizontal line", and
   "no plants at its foot".
-- **No ladders.** Every way up is walked or jumped: the scaffold's ramp is "four low steps … every
-  step a thick plank with a square cleat across its edge … no rungs, no ladders"; the boardwalk's
+- **No ladders.** Every way up is walked or jumped: the scaffold's ramp is "four honey-gold wooden
+  plank steps … every step exactly the same height and depth … no rungs, no ladders"; the boardwalk's
   posts and the hoist's masts say "no rungs, no pegs".
 - **Nothing keyed may be pink.** Lotus flowers are cream-white, jasmine white, marigolds orange,
   the krama red, the egret "cream-white and not pure white". Check the pale things (lotus, egret,
