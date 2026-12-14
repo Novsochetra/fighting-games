@@ -173,7 +173,7 @@ hill's old well shaft on it to their boats in the cave.
 
 | Layer                       | Art                                                                                 | How it moves                                                          |
 | --------------------------- | ----------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
-| the shaft's wall            | `pd-tile-cave-fill`, `pd-shaft-quarry`, `pd-tile-terrace-fill`, then `pd-sky-break` | scrolls down; the sky comes in behind the head frame                  |
+| the shaft's wall            | the cave kit's fill, `pd-shaft-quarry`, the terrace kit's fill, then `pd-sky-break` | scrolls down; the sky comes in behind the head frame                  |
 | the far guide post          | `pd-tile-hoist-rails`                                                               | scrolls down                                                          |
 | run-off, the gallery's lamp | `pd-fx-runoff`, `pd-fx-light`, `pd-fx-flame`                                        | with the wall                                                         |
 | the flood                   | `pd-flood-body`, `pd-flood-surface`, `pd-fx-flood`, `pd-fx-cascade`                 | climbs 24 w under the deck for three screens, then falls behind       |
@@ -272,7 +272,7 @@ level in w: at the start, and after each wave. The maps were drawn by a script f
 every column, so the heights are real.
 
 ```
-=  top strip, the walk line     #  fill                     /  stair run, steps of 8 w
+=  top, the walk line           #  fill                     /  stair run, steps of 8 w
 ~  floating shelf, lintel or watch platform     -  bridge, walkway, trunk, arch or lintel to walk over
 _  deck on posts, cart bed or scaffold stage    |  stilt posts under a deck: open, the flood shows between
 v  underside or roof            x  floor or raft that gives way     w  the flood at the zone's starting level
@@ -488,31 +488,64 @@ beat 1  2               3
 
 ## Tile kit
 
-The user's reference picture shows ground built by hand from many pieces at many heights, each
-stretch of its own material, joined by made things: block platforms with a grassy lip, a plank
-bridge, a hut on posts, a lift in a shaft, a cave under a ledge. This batch holds that kind of
-kit for each of Phnom Da's six grounds, in our own design. The reference is for the idea and for
-the list of pieces only; nothing of its content or layout is copied.
+The user's reference picture shows ground built by hand from a few pieces of one hand-made
+tileset: a square frame of rocky ground with a soft, rounded, bumpy rim of the same rock all the
+way round, a small single block beside it, and a strip of grass that lies along the top. The whole
+map is laid from those pieces and looks the same everywhere. This batch holds that kind of kit for
+each of Phnom Da's six grounds, in our own design. The reference is for the idea and for the list
+of pieces only; nothing of its content or layout is copied.
+
+**One painting a zone.** The first list painted each kit as seven to nine separate jobs (top strip,
+end caps, fill, underside, steps, ledges, faces). Separate paintings never agree: colour, value,
+stone size and light drift from cell to cell, the ends are hard and square, and the map reads
+patched. Now every zone's ground comes from one painting, `pd-tile-<zone>-blocks` (in the batch
+twice: it is the riskiest picture of its zone), of a single rounded block that is cut 3 × 3:
+corner, edge, corner / edge, centre, edge / corner, edge, corner. On the same sheet, in the same
+paint: a frame (the inside corners), a bar (the floating ledge and the half-block tread), a small
+single block, the lip that code lays along every walked top, and the fringe that code hangs under
+every underside. How a sheet becomes the engine's 128 × 128 w atlas is in `prompts.md`, "Tile
+kits: one block painting, cut 3 × 3". The engine is not changed.
 
 **One block is 16 w** (32 s). A walked step is half a block (8 w); a jumped step is one block.
-Every built sheet says "every … the same size … on one regular pixel grid"; the natural ones say
-"equal square units".
 
-| Piece                  | Drowned Fields                                     | Stilt Village                                         | The Laterite Cut                         | The Cave                               | Brick Terraces                                            | The Tower's Court                 |
-| ---------------------- | -------------------------------------------------- | ----------------------------------------------------- | ---------------------------------------- | -------------------------------------- | --------------------------------------------------------- | --------------------------------- |
-| top strip with its lip | `-fields-top` (twice): wet clay, grass, young rice | `-village-top` (twice): planks on a beam, post tops   | `-foot-top`: a worn laterite lip, gravel | `-cave-top`: a flowstone lip, puddles  | `-terrace-top` (twice): sandstone paving, a brick lip     | `-summit-top`: a lotus-petal kerb |
-| end caps               | `-fields-caps`: washed out and slumped             | `-village-caps`: snapped planks, a mooring post       | `-foot-caps`: stepped cut faces          | `-cave-caps`: rounded rock             | `-terrace-caps`: collapsed brick, a root                  | `-summit-caps`: a stepped plinth  |
-| fill                   | `-fields-fill`: banded clay                        | `-village-fill`: posts before a plank wall            | `pd-tile-laterite-fill`                  | `-cave-fill`: layered bedrock          | `-terrace-fill`: old brick, over the laterite fill        | the laterite fill                 |
-| underside              | `-fields-under`: rice roots, clay drips            | `-village-under`: joists, gourds, dried fish, paddles | `-foot-under`: laterite teeth, roots     | `-cave-ceiling`: blunt stalactites     | `-terrace-under`: corbel teeth, a creeper                 | the terrace's                     |
-| steps                  | `-fields-steps`: staked steps, a log-faced flight  | `-village-stairs`: plank flights, a log step          | `-foot-steps`: cut blocks, a worn flight | `-cave-steps`                          | `-terrace-stairs` (twice): a flight of twelve             | —                                 |
-| floating pieces        | `-fields-ledges`: bamboo watch platforms           | `-village-ledges`: plank walkways on posts            | `-foot-ledges`: cut shelves              | `-cave-ledges`: rock shelves           | `-terrace-ledges`: fallen lintels on brick stumps         | —                                 |
-| vertical faces         | `-fields-face`: staked faces, a bamboo post        | `-village-face`: posts, a braced pair                 | `-foot-face`: cut faces, a pillar        | `-cave-face`: wall ends, a rock pillar | `-terrace-face`: pilastered wall ends, a brick pier       | the terrace's                     |
-| supports and crossings | `-fields-sluice`: culvert, pier, lintel, board     | `pd-village-floats`: the boat, the raft               | `pd-trunk-bridge`                        | `-cave-arch`: the natural arch         | `-terrace-drain`: drain, spout, false door; `pd-scaffold` | —                                 |
-| small dressing         | `-fields-dress`                                    | `-village-dress`                                      | `-foot-dress`                            | `-cave-dress`                          | `-terrace-dress`                                          | `-summit-dress`                   |
+| Zone              | Block sheet              | Inside the block (the fill)                 | Its rim, all round                       | The lip on every top                              | The fringe under                           | Palette, as every job of the zone says it                                                                                                                          |
+| ----------------- | ------------------------ | ------------------------------------------- | ---------------------------------------- | ------------------------------------------------- | ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Drowned Fields    | `pd-tile-fields-blocks`  | banded wet clay, straw, snail shells, roots | darker clay clods bound with grass roots | wet grass and young rice, puddles, straw          | rice roots, trailing grass, clay teeth     | grey-brown clay, olive-brown silt, pale straw and rice-green, the deepest shade a deep grey-green and not black                                                    |
+| Stilt Village     | `pd-tile-village-blocks` | round posts before a plank wall             | one heavy squared beam, pegged           | deck planks seen edge-on, puddles, thatch straws  | joist ends, gourds, dried fish, paddles    | silver-brown timber, pale driftwood grey, straw tan and dark rope tan, the deepest shade a deep slate blue-green and not black                                     |
+| The Laterite Cut  | `pd-tile-foot-blocks`    | small cut laterite blocks, pitted, grooved  | worn rounded laterite lumps, brighter    | wet orange gravel, rust puddles, grass tufts      | laterite teeth, roots, a fern, moss beards | dark rust-brown, deep orange-ochre, wet orange and olive moss green, the deepest shade a deep olive-brown and not black                                            |
+| The Cave          | `pd-tile-cave-blocks`    | layered grey-brown rock, cream veins        | pale cream flowstone, like melted wax    | a flowstone floor, clear puddles, cave pearls     | blunt stalactites, roots, flowstone        | grey-brown rock, pale cream flowstone, rust-orange stain and warm umber, the deepest shade a deep umber and not black                                              |
+| Brick Terraces    | `pd-tile-terrace-blocks` | thin old brick in level courses             | big worn laterite blocks, lichen, moss   | sandstone paving, a moulded front, frangipani     | brick corbel teeth, roots, a creeper       | burnt orange-brown brick, dark rust-brown laterite, grey-buff sandstone, pale grey lichen and olive moss green, the deepest shade a deep slate-green and not black |
+| The Tower's Court | `pd-tile-summit-blocks`  | big pitted laterite blocks                  | a smooth worn sandstone kerb             | a sandstone kerb of lotus petals, leaves, flowers | none: the court has no overhang            | dark rust-brown laterite, grey-buff sandstone, bright gold on the left edges and olive moss green, the deepest shade a deep slate-blue and not black               |
 
-(Every name not written in full starts with `pd-tile`.) Each zone's pieces are painted in that
-zone's light.
+Each zone stays one palette, and neighbours differ clearly: clay, then timber, then red laterite,
+then grey rock, then orange brick, then laterite in a sandstone kerb under gold. Each sheet is
+painted in its zone's light, said word for word.
 
+**What still has a painting of its own** is what is not a cell of the ground. What is built into
+the ground or of its stone (the sluice, the arch, the stair, the drain, the plank cover's kerbs,
+the gate's brick stumps, the court's cover blocks, every dressing sheet) names its zone's palette
+word for word, so it sits on the tiles in the same colours. What only stands or floats on it (the
+platforms, the floats, the trunk, the scaffold) keeps its own timber and bamboo:
+
+| Zone              | Landmarks and made things                                                                                                                                                                            | Small dressing          |
+| ----------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------- |
+| Drowned Fields    | `pd-tile-fields-sluice`: culvert, pier, lintel, board; the bamboo stage of `pd-platforms` (the two watch platforms)                                                                                  | `pd-tile-fields-dress`  |
+| Stilt Village     | `pd-village-floats`: the boat, the raft                                                                                                                                                              | `pd-tile-village-dress` |
+| The Laterite Cut  | `pd-trunk-bridge`; `pd-floor-break`; the trestle deck of `pd-platforms`                                                                                                                              | `pd-tile-foot-dress`    |
+| The Cave          | `pd-tile-cave-arch`: the natural arch                                                                                                                                                                | `pd-tile-cave-dress`    |
+| Brick Terraces    | `pd-tile-terrace-stairs` (twice): the temple's flight of twelve; `pd-tile-terrace-drain`: drain, spout, false door, rubble; the sandstone slab of `pd-platforms` (the fallen lintels); `pd-scaffold` | `pd-tile-terrace-dress` |
+| The Tower's Court | `pd-summit-props`: the two cover blocks                                                                                                                                                              | `pd-tile-summit-dress`  |
+
+- **What the block sheets took over.** Jumped steps are the kit's own corner over its face; walked
+  flights of 8 w steps are its half-block treads; cut shelves, rock shelves and plank walkways are
+  its ledge cells; a free pillar or pier is a left face beside a right face. The laterite fill
+  that three zones shared is gone: each zone's fill is its own block's centre. Ends that told a
+  story (the washed-out dike, the snapped deck, the collapsed brick) are rounded ends now, and the
+  story is told by the dressing and the near layers.
+- **The village is the one ground that is not a solid block.** Its sheet is the same pieces in
+  timber: a closed bay of the under-house for where it is solid, and for the frame an **open
+  bay**, a beam above and below and a post at each side, so the flood shows under the decks. A
+  deck is the bar under the plank lip, with the open bay's posts going down to the water.
 - **Small things on the tiles.** One dressing sheet for each of the six grounds, `pd-dress-raiders`
   (who holds the hill), `pd-dress-village` (who lives here, and left in time),
   `pd-dress-offerings` (whose hill it is), and `pd-lamps`. No run of tiles should show bare for
@@ -532,15 +565,15 @@ zone's light.
 
 ## Layers, zone by zone
 
-| Zone              | 0.03                                | 0.08–0.25                                                                                 | 0.45 near                                                      | 1.0 play plane                                                                                                                          | front                                                          |
-| ----------------- | ----------------------------------- | ----------------------------------------------------------------------------------------- | -------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------- |
-| Drowned Fields    | `pd-sky-fields`                     | `pd-fields-far` 0.12, `pd-fields-mid` 0.25                                                | `pd-fields-near`, the flood's back sheet                       | the fields kit, `pd-tile-fields-sluice`, `pd-hide-fields`, the near stage of `pd-canal-banks`, the flood                                | `pd-fields-front` 1.3, `pd-flood-front` 1.15                   |
-| The Old Canal     | `pd-sky-fields`, then `pd-sky-rain` | `pd-fx-rain-curtain`, `pd-canal-far` 0.2                                                  | —                                                              | `pd-ferry`, `pd-raider-boats`, `pd-canal-banks`, `pd-flotsam`, the flood                                                                | `pd-flood-front` 1.15, rain 1.3                                |
-| Stilt Village     | `pd-sky-rain`                       | `pd-village-far` 0.12, `pd-fx-rain-curtain`, `pd-village-mid` 0.25                        | `pd-village-houses`, `pd-village-near`, the flood's back sheet | the village kit, `pd-village-floats`, `pd-hide-village`, `pd-jar-drop`, `pd-bridge-rope`, `pd-bridge-ends`, the flood                   | `pd-village-front` 1.3, `pd-village-eaves` 1.2 (top), rain 1.3 |
-| The Laterite Cut  | `pd-sky-rain`                       | `pd-foot-far` 0.12, `pd-foot-mid` 0.25, `pd-tower-mid` 0.25 (`once`)                      | `pd-foot-near`                                                 | the foot kit, `pd-trunk-bridge`, `pd-platforms`, `pd-hide-foot`, `pd-floor-break`, the flood                                            | `pd-foot-front` 1.3, rain 1.3                                  |
-| The Cave          | `pd-cave-back` 0.6                  | —                                                                                         | `pd-cave-near` 0.8, `pd-cave-shrine`                           | the cave kit, `pd-tile-cave-arch`, `pd-hide-cave`, the foot of `pd-hoist-stations`, `pd-hoist`, the flood                               | `pd-cave-front` 1.2                                            |
-| Brick Terraces    | `pd-sky-break`                      | `pd-terrace-far` 0.12, `pd-foot-mid` 0.25, `pd-terrace-mid` 0.25, `pd-tower-mid` (`once`) | `pd-terrace-near`                                              | the terrace kit, `pd-tile-terrace-drain`, `pd-scaffold`, `pd-hide-terrace`, `pd-gate-break`, the head of `pd-hoist-stations`, the flood | `pd-terrace-front` 1.3                                         |
-| The Tower's Court | `pd-sky-gold`                       | `pd-summit-far` 0.08, `pd-fx-sunrays`, `pd-fx-rain-curtain` (far right)                   | `pd-summit-near` 0.3, `pd-yeak-statues` 0.9                    | the summit kit, `pd-summit-props`, `pd-door-end`, the flood with `pd-fx-glints`                                                         | `pd-summit-front` 1.15, `pd-flood-front` 1.15                  |
+| Zone              | 0.03                                | 0.08–0.25                                                                                 | 0.45 near                                                      | 1.0 play plane                                                                                                                                                                    | front                                                          |
+| ----------------- | ----------------------------------- | ----------------------------------------------------------------------------------------- | -------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------- |
+| Drowned Fields    | `pd-sky-fields`                     | `pd-fields-far` 0.12, `pd-fields-mid` 0.25                                                | `pd-fields-near`, the flood's back sheet                       | the fields kit, `pd-tile-fields-sluice`, `pd-platforms`, `pd-hide-fields`, the near stage of `pd-canal-banks`, the flood                                                          | `pd-fields-front` 1.3, `pd-flood-front` 1.15                   |
+| The Old Canal     | `pd-sky-fields`, then `pd-sky-rain` | `pd-fx-rain-curtain`, `pd-canal-far` 0.2                                                  | —                                                              | `pd-ferry`, `pd-raider-boats`, `pd-canal-banks`, `pd-flotsam`, the flood                                                                                                          | `pd-flood-front` 1.15, rain 1.3                                |
+| Stilt Village     | `pd-sky-rain`                       | `pd-village-far` 0.12, `pd-fx-rain-curtain`, `pd-village-mid` 0.25                        | `pd-village-houses`, `pd-village-near`, the flood's back sheet | the village kit, `pd-village-floats`, `pd-hide-village`, `pd-jar-drop`, `pd-bridge-rope`, `pd-bridge-ends`, the flood                                                             | `pd-village-front` 1.3, `pd-village-eaves` 1.2 (top), rain 1.3 |
+| The Laterite Cut  | `pd-sky-rain`                       | `pd-foot-far` 0.12, `pd-foot-mid` 0.25, `pd-tower-mid` 0.25 (`once`)                      | `pd-foot-near`                                                 | the foot kit, `pd-trunk-bridge`, `pd-platforms`, `pd-hide-foot`, `pd-floor-break`, the flood                                                                                      | `pd-foot-front` 1.3, rain 1.3                                  |
+| The Cave          | `pd-cave-back` 0.6                  | —                                                                                         | `pd-cave-near` 0.8, `pd-cave-shrine`                           | the cave kit, `pd-tile-cave-arch`, `pd-hide-cave`, the foot of `pd-hoist-stations`, `pd-hoist`, the flood                                                                         | `pd-cave-front` 1.2                                            |
+| Brick Terraces    | `pd-sky-break`                      | `pd-terrace-far` 0.12, `pd-foot-mid` 0.25, `pd-terrace-mid` 0.25, `pd-tower-mid` (`once`) | `pd-terrace-near`                                              | the terrace kit, `pd-tile-terrace-stairs`, `pd-tile-terrace-drain`, `pd-platforms`, `pd-scaffold`, `pd-hide-terrace`, `pd-gate-break`, the head of `pd-hoist-stations`, the flood | `pd-terrace-front` 1.3                                         |
+| The Tower's Court | `pd-sky-gold`                       | `pd-summit-far` 0.08, `pd-fx-sunrays`, `pd-fx-rain-curtain` (far right)                   | `pd-summit-near` 0.3, `pd-yeak-statues` 0.9                    | the summit kit, `pd-summit-props`, `pd-door-end`, the flood with `pd-fx-glints`                                                                                                   | `pd-summit-front` 1.15, `pd-flood-front` 1.15                  |
 
 Every layer is made for side-scrolling: a clear outline, pieces standing apart with gaps, nothing
 cut by the picture's edge, the lowest part of each plate pale and plain behind the fighters, and
@@ -608,7 +641,7 @@ itself, always moving, always a little higher.
 | falling planks      | the rope bridge                                 | planks drop out behind the hero                                                       | `pd-bridge-rope` (`fallingPlanks`)        |
 | the torrent         | the quarry's gully; the terraces' stairs        | pushes to the left whoever stands in it; no hurt                                      | `pd-flood-rush`, `pd-fx-cascade` (`wind`) |
 | a loose block       | the quarry's flight; the terraces' second stair | rolls down the stair and across the fight (the rolling boulder)                       | a cut block of `pd-tile-foot-dress`       |
-| falling stalactites | The Cave, wave 2                                | fall where their shadows gather (Ta Prohm's falling blocks)                           | cut from `pd-tile-cave-ceiling`           |
+| falling stalactites | The Cave, wave 2                                | fall where their shadows gather (Ta Prohm's falling blocks)                           | the fringe of `pd-tile-cave-blocks`       |
 | the floor           | end of the Laterite Cut                         | breaks when the zone is clear: the way down                                           | `pd-floor-break`                          |
 
 Already in the game and used again with no new art: the powder keg and the campfire (the levee,
@@ -674,12 +707,12 @@ The whole list, with sizes and how to cut each, is in `prompts.md`. In short:
 | Group                                         | Jobs | For                                                                                                                                         |
 | --------------------------------------------- | ---- | ------------------------------------------------------------------------------------------------------------------------------------------- |
 | sky plates and cards                          | 7    | four skies (the gold one twice), mission card, summary picture                                                                              |
-| Drowned Fields                                | 14   | far, middle, near, front; the fields' tile kit (its top strip twice) and the old sluice                                                     |
-| Stilt Village                                 | 18   | far, middle, the three houses (twice), near, front, the eave; the village kit; the floats; the hanging jar                                  |
-| The Laterite Cut                              | 16   | far, middle, the tower from below (twice), near, front; the quarry kit and the laterite fill; the trunk; the plank cover                    |
-| The Cave                                      | 15   | back wall (twice), near, the cell (twice), front; the cave kit and its rock arch                                                            |
-| Brick Terraces                                | 17   | far, middle, near, front; the terrace kit (top strip and stair twice); the gate; the scaffold                                               |
-| The Tower's Court                             | 8    | far, near, the guardian statues, props, front; the court's kit                                                                              |
+| Drowned Fields                                | 8    | far, middle, near, front; the fields' block sheet (twice), the old sluice, the dressing                                                     |
+| Stilt Village                                 | 12   | far, middle, the three houses (twice), near, front, the eave; the village's block sheet (twice), the dressing; the floats; the hanging jar  |
+| The Laterite Cut                              | 11   | far, middle, the tower from below (twice), near, front; the quarry's block sheet (twice), the dressing; the trunk; the plank cover          |
+| The Cave                                      | 10   | back wall (twice), near, the cell (twice), front; the cave's block sheet (twice), its rock arch, the dressing                               |
+| Brick Terraces                                | 12   | far, middle, near, front; the terraces' block sheet (twice), the stair (twice), the drain, the dressing; the gate; the scaffold             |
+| The Tower's Court                             | 8    | far, near, the guardian statues, props, front; the court's block sheet (twice), the dressing                                                |
 | platforms, rope bridge, lamps, story dressing | 8    | used in every zone; the bridge's span twice                                                                                                 |
 | breakables                                    | 4    | jar and sugar pots, crate and sacks, canoe and cask, the boat barricade                                                                     |
 | hiding obstacles                              | 5    | five sheets: fifteen obstacles                                                                                                              |
@@ -694,11 +727,19 @@ The whole list, with sizes and how to cut each, is in `prompts.md`. In short:
 | boss                                          | 4    | idle (twice), slam pose, his things                                                                                                         |
 | zone mocks                                    | 7    | one screen per zone and one for the canal: the look to build toward                                                                         |
 
-170 jobs, 17 of them second seeds.
+143 jobs, 20 of them second seeds: the six block sheets are each in the batch twice.
 
 ## Rules kept from Kulen, Tonle Sap, Ta Prohm, Preah Vihear, Koh Ker and Bokor
 
 - **One batch, one pod session.** No test round. The risky prompts are in the batch twice.
+- **A zone's ground is one painting.** New with this pass, because kits cut from many paintings
+  read patched: a zone's ground comes from its one block sheet only, and no other job paints a
+  piece of walkable ground. What else is walked on is a made thing or a landmark (the sluice's
+  lintel, the rock arch, the fallen trunk, the temple stair, a deck, a boat, a platform).
+- **One palette a zone.** Its block sheet, its landmarks and its dressing name the same four to
+  six colours and the same deepest shade, word for word.
+- **No grid, numbers or labels are asked for** on a block sheet: a picture model draws them. The
+  cutter finds the grid.
 - **Body only.** The ferry, the boats, the hoist, the raiders and the boss say "no water, no
   splash, no rain … nothing touching the edges".
 - **Nothing woven, meshed or see-through.** No cage on the hoist, no cabin on the ferry, no net on
@@ -717,12 +758,32 @@ The whole list, with sizes and how to cut each, is in `prompts.md`. In short:
 
 ## Round 1
 
-`scripts/batch1.json`: 170 jobs, names `pd-…`, seeds 20001–20170, each job on a seed of its own.
-Run it once on a pod, never on the local ComfyUI; the commands are at the top of `prompts.md`.
+`scripts/batch1.json`: 143 jobs, names `pd-…`, each on a seed of its own between 20001 and 20182.
+A job of the first list keeps the seed it had; the 39 seeds of the cell paintings that the block
+sheets replaced are not used again; the twelve block sheets have 20171–20182
+(`scripts/batch_parts/seeds.py`). Run it once on a pod, never on the local ComfyUI; the commands
+are at the top of `prompts.md`.
 Paintings land in `~/ComfyUI-Shared/output/phnom-da/`. Nothing has been run.
 
 ## Not decided
 
+- **The cutter for the block sheets is not written.** `prompts.md` says what it must do (key, one
+  palette of 24 colours for the whole sheet, scale each piece, cut on a 16 w grid, heal the seams
+  of the centre and the edge middles, lay the lip, write the atlas). Until it is run on a real
+  sheet, how thick a rim a picture model paints, and so whether the frame is cut at 64, 80 or
+  96 w, is a guess.
+- **The village's decks as a block sheet.** A deck on posts is not a rounded block of ground. The
+  plan paints it as the same six pieces in timber, with an open bay for the frame, and lays each
+  deck from the bar's ledge cells. If the sheet comes as a wall of timber, the village is better
+  served by two pictures cut the old way (a deck strip and a post), in the block sheet's palette.
+- **Platforms that were kit pieces.** The fields' bamboo watch platforms and the terraces' fallen
+  lintels on brick stumps had sheets of their own; they are now the bamboo stage and the
+  sandstone slab of `pd-platforms`, one width each, in neutral light tinted to the zone. The
+  lintels lose their leaf-scroll carving and their brick stumps become laterite ones. Say if
+  either should have its own sheet again.
+- **Brick over laterite.** The terraces' wall was brick above two courses of laterite. A block
+  with the same rim all round cannot have a different foot, so the laterite is now the rim: it
+  frames the brick on every edge, face and underside.
 - **The start door.** Mission 19, Koh Rong, is being designed at the same time, so its end door is
   not known. Phnom Da starts on it turned round, with no new art, on the landing dike at the left
   end of the Drowned Fields, tinted to the fields' pewter light. If an island's door reads wrong on
