@@ -1,7 +1,11 @@
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { BOKOR } from '../../../src/data/backdrops/bokor.js';
+import { CELLARS } from '../../../src/data/missions/specs/18-bokor-cellars.js';
+import { CHAPEL_HEATH } from '../../../src/data/missions/specs/18-bokor-heath.js';
 import { CLIFF_ROAD } from '../../../src/data/missions/specs/18-bokor-road.js';
+import { ROOF_TERRACE } from '../../../src/data/missions/specs/18-bokor-roof.js';
+import { HOTEL_TERRACES } from '../../../src/data/missions/specs/18-bokor-terraces.js';
 import { CELL, MORTAR } from '../../../src/render/tiles/block-sheet.js';
 import { readPngAlpha } from '../../support/png-alpha.js';
 
@@ -21,18 +25,25 @@ function colorsOf(image, keep) {
   return colors;
 }
 
-describe('Cliff Road’s block tile', () => {
-  const tile = read('block-bk-road.png');
+const KITS = BOKOR.tileKits.filter((kit) => kit.blocks);
+const ZONES = [CLIFF_ROAD, CHAPEL_HEATH, HOTEL_TERRACES, CELLARS, ROOF_TERRACE];
+
+it('lays every zone of Bokor from a block tile', () => {
+  expect(KITS.map((kit) => kit.name).sort()).toEqual(ZONES.map((zone) => zone.tiles).sort());
+});
+
+describe.each(KITS)('$name’s block tile', ({ name }) => {
+  const tile = read(`block-${name}.png`);
   const mortar = tile.colorKey(...MORTAR);
 
-  it('is one opaque tile of four courses, 32 x 32', () => {
-    expect([tile.width, tile.height]).toEqual([32, 32]);
-    expect(BOKOR.tileKits.find((kit) => kit.name === 'bk-road').blocks).toBe(true);
+  it('is one opaque tile of four courses, 32 high and two bricks wide', () => {
+    expect(tile.height).toBe(32);
+    expect([32, 64]).toContain(tile.width);
     expect([...colorsOf(tile, (alpha) => alpha < 255)]).toEqual([]);
   });
 
-  it('paints only in the colours of the road’s own kit, so it keeps the zone’s grade', () => {
-    const palette = colorsOf(read('kit-bk-road.png'), (alpha) => alpha === 255);
+  it('paints only in the colours of its zone’s own kit, so it keeps the zone’s grade', () => {
+    const palette = colorsOf(read(`kit-${name}.png`), (alpha) => alpha === 255);
     const painted = colorsOf(tile, () => true);
 
     expect([...painted].filter((color) => !palette.has(color))).toEqual([]);
@@ -63,16 +74,16 @@ describe('Cliff Road’s block tile', () => {
   });
 });
 
-describe('Cliff Road', () => {
+describe.each(ZONES)('$label', (zone) => {
   const onCells = (...values) => values.every((value) => value % CELL === 0);
 
   it('stands every walk line and block edge on the block tile’s cells', () => {
-    // the first point only starts the height table, well before the road is seen
-    const [, ...edges] = CLIFF_ROAD.ground;
+    // the first point only starts the height table, well before the zone is seen
+    const [, ...edges] = zone.ground;
     expect(edges.every(([x, height]) => onCells(x, height))).toBe(true);
-    expect(CLIFF_ROAD.blocks.every((block) => onCells(...block))).toBe(true);
+    expect((zone.blocks ?? []).every((block) => onCells(...block.slice(0, 4)))).toBe(true);
 
-    const decks = CLIFF_ROAD.platforms.filter((deck) => deck.kind === 'tile');
+    const decks = (zone.platforms ?? []).filter((deck) => deck.kind === 'tile');
     const sides = decks.map(({ at, width, rise = 0, top = 0, depth = 0 }) => [
       at,
       width,

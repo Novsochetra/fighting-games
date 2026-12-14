@@ -22,7 +22,7 @@ class MissingBlockImage extends FakeImage {
 }
 
 // the ground is laid once into a canvas of its own, so what laid it is read off those canvases
-function laidStretches(Image) {
+function laidStretches(Image, cameraX = 0) {
   const canvases = [];
   const createCanvas = (width, height) => {
     const canvas = Object.assign(new RecordingCanvas(), { width, height });
@@ -42,6 +42,7 @@ function laidStretches(Image) {
   selectMission(game, BOKOR.index);
   startPlay(game);
   runTicks(game, 2);
+  game.camera.x = cameraX;
   renderFrame(game, view);
 
   return canvases
@@ -70,5 +71,13 @@ describe('Bokor’s Cliff Road', () => {
 
     expect(draws(logs, BLOCK)).toBe(false);
     expect(kitGround(logs)).toBe(true);
+  });
+});
+
+describe.each(BOKOR.zones)('Bokor’s $label', (zone) => {
+  it('lays its ground from its own kit’s block tile', () => {
+    const logs = laidStretches(FakeImage, zone.left);
+
+    expect(draws(logs, `block-${zone.tiles.kit}.png`)).toBe(true);
   });
 });
