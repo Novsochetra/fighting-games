@@ -167,7 +167,7 @@ def block_pieces(words):
     pieces = [
         f'one big solid square block of {words["ground"]}, as wide as it is tall, with the same border all the way '
         f'round it on all four sides, {words["border"]}, its four corners rounded like a worn pebble, and its '
-        f'whole inside filled evenly with {words["fill"]}, with no big feature in the middle',
+        f'whole inside filled evenly with {words["fill"]}, quiet and low in contrast, with no big feature in the middle',
         'beside it a square frame of the same ground, twice as wide as the block, a ring whose wall is one third '
         'as thick as the frame is wide round a square hole of flat magenta, with the same border round its '
         'outside and round the hole',

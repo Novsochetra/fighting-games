@@ -136,7 +136,7 @@ def tile_blocks(zone):
         f'{BLOCK_START}, one single painting of {count} separate pieces of the same ground, set well apart on flat magenta '
         f'and not touching the edges of the picture: a big solid square block as wide as it is tall, with a soft '
         f'rounded border of {words["border"]} on all four sides, bumpy along its outline, its corners rounded like '
-        f'a worn pebble, its inside filled evenly with {words["fill"]}, all of one size with no big feature in the '
+        f'a worn pebble, its inside filled evenly with {words["fill"]}, quiet and low in contrast, all of one size with no big feature in the '
         f'middle; a square ring of the same ground a little bigger than the block, its wall one third of its width '
         f'thick, round a square hole of flat magenta, with the same border round its outside and round the hole; '
         f'{words["bar"]} with the same border all round; one small square block one third as wide as the big '
