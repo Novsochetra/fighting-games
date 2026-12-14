@@ -13,7 +13,7 @@ class CommittedFringeBatchTest(unittest.TestCase):
         for mission in MISSIONS:
             committed = (STAGES / mission / 'scripts/batch-fringe.json').read_text()
 
-            self.assertEqual(committed, json.dumps(jobs(mission), indent=1, ensure_ascii=False) + '\n', mission)
+            self.assertEqual(committed, json.dumps(jobs(mission), indent=2, ensure_ascii=False) + '\n', mission)
 
 
 if __name__ == '__main__':
