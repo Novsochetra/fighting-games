@@ -42,9 +42,11 @@ function doorPair([kind, door]) {
 const BY_KIND = Object.fromEntries(Object.entries(DOORS).flatMap(doorPair));
 
 // the Bayon's building stands behind the hero at the start of the Tonle Sap in the lake's night,
-// and Koh Ker's at the start of Bokor in the mountain's mist (bokor/scripts/bk_entry_door.py)
+// Koh Ker's at the start of Bokor in the mountain's mist (bokor/scripts/bk_entry_door.py), and
+// Bokor's at the start of Koh Rong in the beach's dusk (koh-rong/scripts/)
 export const DOOR_SPRITES = {
   ...BY_KIND,
   bayonDoorNightOut: { ...BY_KIND.bayonDoorOut, file: 'doors/bayon-out-night.png' },
   kohKerDoorMistOut: { ...BY_KIND.kohKerDoorOut, file: 'doors/koh-ker-out-mist.png' },
+  bokorDoorDuskOut: { ...BY_KIND.bokorDoorOut, file: 'doors/bokor-out-dusk.png' },
 };

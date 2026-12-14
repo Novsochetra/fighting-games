@@ -1,5 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { drawLampIntro, lampShare } from '../../../../src/render/scene/ambient/lamp-intro.js';
+import {
+  drawLampIntro,
+  haloBox,
+  lampShare,
+} from '../../../../src/render/scene/ambient/lamp-intro.js';
 import { ROOF_LAMPS } from '../../../../src/data/backdrops/bokor-lights.js';
 
 const effect = ROOF_LAMPS;
@@ -60,5 +64,17 @@ describe("the roof's lamps lighting one by one", () => {
     expect(drawn.filter((name) => name === 'pool')).toHaveLength(3);
     expect(drawn.filter((name) => name === 'halo')).toHaveLength(3);
     expect(drawn).toContain('glass');
+  });
+
+  it("draws a lamp's halo at its own size round its flame, the picture's size by default", () => {
+    const halo = { width: 40, height: 30 };
+
+    expect(haloBox(halo, { head: 100 }, 50)).toEqual({ x: 30, y: 85, width: 40, height: 30 });
+    expect(haloBox(halo, { head: 100, halo: 0.5 }, 50)).toEqual({
+      x: 40,
+      y: 92.5,
+      width: 20,
+      height: 15,
+    });
   });
 });

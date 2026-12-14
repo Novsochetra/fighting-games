@@ -33,8 +33,9 @@ export function rideProgress(ride) {
   return 1 - (speed * left * left) / (2 * Math.max(1, easeOut));
 }
 
-// a lift climbs, so the picture scrolls down past the heroes; a fall scrolls it up
-export const rideDirection = (ride) => (ride.kind === 'fall' ? -1 : 1);
+// a lift climbs, so the picture scrolls down past the heroes; a fall, or a lift going `down`,
+// scrolls it up
+export const rideDirection = (ride) => (ride.kind === 'fall' || ride.down ? -1 : 1);
 
 const lerp = (from, to, share) => from + (to - from) * Math.min(1, Math.max(0, share));
 

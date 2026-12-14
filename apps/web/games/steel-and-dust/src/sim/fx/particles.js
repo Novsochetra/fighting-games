@@ -1,5 +1,11 @@
 import { COLORS } from '../../art/colors.js';
+import { FX_COLORS } from '../../art/fx-colors.js';
 import { randomBetween } from '../../lib/math.js';
+import { currentZone } from '../stage/mission.js';
+
+const zoneDust = (game) => (game.stage ? (FX_COLORS[currentZone(game)?.dust] ?? null) : null);
+
+export const dustColor = (game) => zoneDust(game) ?? COLORS.dustTan;
 
 export function addSparks(game, { x, y, count, color, speed }) {
   for (let i = 0; i < count; i++) {
@@ -29,7 +35,7 @@ export function addDust(game, { x, y, count, color }) {
       life: randomBetween(14, 24) | 0,
       maxLife: 24,
       size: 2,
-      color: color || COLORS.dustTan,
+      color: color || zoneDust(game) || COLORS.dustTan,
     });
   }
 }

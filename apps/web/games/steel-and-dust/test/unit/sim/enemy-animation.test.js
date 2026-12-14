@@ -56,6 +56,14 @@ describe('enemyAnimation', () => {
     expect(enemyAnimation(enemy, SPRITE)).toEqual(['slam', 5]);
   });
 
+  it('plays a move on the strip its body names for it instead (`strips`)', () => {
+    const move = { ...MOVE, id: 'slam' };
+    const def = { strips: { slam: 'horn' } };
+    const enemy = fighter({ state: 'attack', def, move, moveTime: after(20) });
+
+    expect(enemyAnimation(enemy, SPRITE)).toEqual(['horn', 2]);
+  });
+
   it('cycles the charge strip for as long as the rush lasts', () => {
     const charge = { id: 'charge', startup: 10, active: 40, recovery: 10, sustain: true };
     const enemy = fighter({ state: 'attack', move: charge, moveTime: after(10 + 4 * 9) });

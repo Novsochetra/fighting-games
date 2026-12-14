@@ -21,7 +21,13 @@ function loadShaft(loaders, folder, shaft) {
   return {
     height: shaft.height,
     endsAtArrival: Boolean(shaft.endsAtArrival),
-    plates: (shaft.plates ?? []).map((name) => picture(loaders, folder, name)),
+    arrivalSky: shaft.arrivalSky ?? 0,
+    seams: shaft.seams !== false,
+    plates: (shaft.plates ?? []).map((plate) =>
+      typeof plate === 'string'
+        ? picture(loaders, folder, plate)
+        : Object.assign(picture(loaders, folder, plate.name), plate),
+    ),
     layers: shaft.layers.map((layer) => ({
       ...layer,
       picture: picture(loaders, folder, layer.name),

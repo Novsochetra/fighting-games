@@ -10,7 +10,7 @@ import { heroSheetFor } from './fighters/hero-sheets.js';
 import { drawSinking } from './fighters/sinking.js';
 import { drawSurfacing } from './fighters/surfacing.js';
 import { drawTrail } from './fighters/trail.js';
-import { zoneEnemyTint } from './fighters/zone-tint.js';
+import { enemyTintOf } from './fighters/zone-tint.js';
 import { drawCarvings } from './fx/carvings.js';
 import { drawEchoes } from './fx/echoes.js';
 import { drawSoldiers } from './fx/soldiers.js';
@@ -63,7 +63,7 @@ function drawOne(painter, { game, view, fighter, cameraX }) {
           enemySheets: view.enemySheets,
           tickCount: game.tickCount,
           floor: floorBelow(game.terrain, fighter.x, fighter.y),
-          zoneTint: fighter.side === 'player' ? null : zoneEnemyTint(game, view, fighter.x),
+          zoneTint: fighter.side === 'player' ? null : enemyTintOf(game, view, fighter),
         }),
       ),
     );
@@ -106,4 +106,11 @@ export function drawFighters(painter, { game, view, cameraX }) {
   }
 
   drawWallOverHero(painter, { game, sheets: view.propSheets });
+}
+
+// the hero always stands in front of the raiders, so he is drawn again over a cover laid over one
+export function drawHeroesOver(painter, { game, view, cameraX }) {
+  for (const fighter of game.fighters.filter((each) => each.side === 'player')) {
+    drawOne(painter, { game, view, fighter, cameraX });
+  }
 }

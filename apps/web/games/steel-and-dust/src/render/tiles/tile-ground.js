@@ -1,6 +1,6 @@
 import { GROUND_Y, VIEW_HEIGHT } from '../../config.js';
 import { STEP_UP, groundAt, waterAt } from '../../sim/stage/terrain.js';
-import { TILE, drawCell, tileHash } from './tile-cells.js';
+import { TILE, drawCell, pairedCell, tileHash } from './tile-cells.js';
 
 // the courses under a top: two of fill, then the darker deep ones on down
 const FILL_COURSES = 2;
@@ -66,10 +66,29 @@ function drawTop(context, kit, place) {
   }
 
   const piece = topPiece(place);
-  drawCell(context, kit, { piece, seed, x: column * TILE, y });
+  drawTopCell(context, kit, { piece, seed, x: column * TILE, y, capRows: place.shading?.capRows });
   drawRim(context, { piece, x: column * TILE, y }, place.shading);
 
   return y + TILE;
+}
+
+// a kit whose top is only a rail over its courses (`capRows`: a ship's rail and wale) lays a plain
+// top's cell as a fill with the rail over it, so the strakes run on at one row from deck to deck
+function drawTopCell(context, kit, { piece, seed, x, y, capRows }) {
+  if (!capRows || piece !== 'top') {
+    drawCell(context, kit, { piece, seed, x, y });
+
+    return;
+  }
+
+  drawCell(context, kit, { piece: 'fill', seed, x, y });
+
+  context.save();
+  context.beginPath();
+  context.rect(x, y, TILE, capRows);
+  context.clip();
+  drawCell(context, kit, { piece, seed, x, y });
+  context.restore();
 }
 
 // the low sun from the upper left lays a warm rim along every top and down the left end of a run
@@ -134,6 +153,14 @@ function courseOf({ y, base }, { course, top }) {
   return ((course - 1) % FILL_COURSES) + 1;
 }
 
+const PAIRED = new Set(['fill', 'fill1', 'fill2', 'deep']);
+
+function bodySeed(place, { piece, top }) {
+  return place.shading?.pairs && PAIRED.has(piece)
+    ? pairedCell(piece, place.column, top)
+    : tileHash(place.column, top);
+}
+
 function drawColumn(context, kit, place) {
   let top = drawTop(context, kit, place);
 
@@ -141,7 +168,7 @@ function drawColumn(context, kit, place) {
   for (let laid = 1; top < VIEW_HEIGHT; laid++) {
     const course = courseOf(place, { course: laid, top });
     const piece = coursePiece(place, { course, top });
-    drawCell(context, kit, { piece, seed: tileHash(place.column, top), x, y: top });
+    drawCell(context, kit, { piece, seed: bodySeed(place, { piece, top }), x, y: top });
     shadeCourse(context, { x, top, course }, place.shading);
     top += TILE;
   }

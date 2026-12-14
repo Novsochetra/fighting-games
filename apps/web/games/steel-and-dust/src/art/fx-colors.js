@@ -17,6 +17,9 @@ export const FX_COLORS = {
   sunWhite: '#fff4c4',
   // the eyes of a raider hiding behind a cover, catching the light
   coverGlint: '#fff8dc',
+  seaSpray: '#d8f4ff',
+  seaSpout: ['#f0fcff', '#8fe6ff', '#2a8aa8'],
+  deckSplinter: ['#c8925a', '#6e4426'],
   // a dry leaf falling off a hidden raider's leaf cape
   coverLeaf: '#a87838',
   scarabSand: '#e0b45a',

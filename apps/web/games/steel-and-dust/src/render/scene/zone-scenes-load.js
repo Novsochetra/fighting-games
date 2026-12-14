@@ -12,6 +12,12 @@ function loadLayers(loaders, folder, layers = []) {
   );
 }
 
+const tintsOf = ({ enemyTint = null, raiderTint = null, sunkTint = null }) => ({
+  enemyTint,
+  raiderTint,
+  sunkTint,
+});
+
 export function loadZoneScenes(loaders, spec) {
   if (!spec.scenes) {
     return null;
@@ -28,7 +34,9 @@ export function loadZoneScenes(loaders, spec) {
       afterBoss: scene.afterBoss ?? null,
       phaseTwo: scene.phaseTwo ?? null,
       cutAt: scene.cutAt,
-      enemyTint: scene.enemyTint ?? null,
+      cutBlend: scene.cutBlend ?? 0,
+      airBlend: scene.airBlend ?? 0,
+      ...tintsOf(scene),
     },
   ]);
 

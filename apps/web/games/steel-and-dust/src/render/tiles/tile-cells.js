@@ -35,6 +35,23 @@ export function tileHash(column, row) {
   return (Math.imul(hash, 0x85ebca6b) ^ (hash >>> 13)) >>> 0;
 }
 
+// a kit painted in pieces two cells wide (`pairs`) lays its fill a pair at a time, its left cell
+// on even columns and its right on odd ones, each pair stepping on from the one before it (a run
+// of eight pairs from a fixed scramble), so the same pair never stands twice side by side
+const PAIR_RUN = 8;
+
+export function pairedCell(piece, column, row) {
+  const pairs = Math.max(1, Math.floor(CELLS[piece][2] / 2));
+  const pair = Math.floor(column / 2);
+  const start = pair - (((pair % PAIR_RUN) + PAIR_RUN) % PAIR_RUN);
+  let chosen = tileHash(start, row) % pairs;
+  for (let next = start + 1; next <= pair; next++) {
+    chosen = (chosen + 1 + (tileHash(next, row) % Math.max(1, pairs - 1))) % pairs;
+  }
+
+  return chosen * 2 + (((column % 2) + 2) % 2);
+}
+
 export function cellOf(piece, seed) {
   const [row, first, count] = CELLS[piece];
 

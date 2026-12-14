@@ -4,11 +4,12 @@ import { ENEMY_TYPES } from '../../data/enemies/enemy-types.js';
 import { showBanner } from '../fx/effects.js';
 import { pendingAmbushes, startAmbush } from './ambush.js';
 import { openExit, updateExit } from './exits.js';
+import { keepBossOnDeck, updateTurnRaiders } from './boss-deck.js';
 import { cameraTarget } from './camera.js';
 import { isFightOver } from './loot-time.js';
 import { currentZone } from './mission.js';
 import { callReinforcements } from './reinforcements.js';
-import { spawnEnemy } from './spawn-enemy.js';
+import { spawnEnemy, spawnWaiting } from './spawn-enemy.js';
 import { leadHero } from '../coop/heroes.js';
 
 const WAVE_PAUSE = 45;
@@ -35,15 +36,25 @@ function lockScreen(game) {
   game.arena = { left, right: left + VIEW_WIDTH };
 }
 
+// a boss waiting on his own ground is there the moment his zone is entered
+const delayOf = (wave, i) => {
+  if (wave.waitsAt !== undefined) {
+    return 1;
+  }
+
+  return i === 0 ? 20 : 28;
+};
+
 function releaseWave(game, wave) {
   wave.kinds.forEach((kind, i) => {
     game.stage.spawnQueue.push({
       kind,
       side: SIDES[wave.from] ?? (i % 2 ? 1 : -1),
-      delay: i === 0 ? 20 : 28,
+      delay: delayOf(wave, i),
       ambush: wave.ambush,
       cover: wave.cover,
       tell: wave.tell,
+      ...(wave.waitsAt !== undefined && { waitsAt: wave.waitsAt }),
       slot: i,
     });
   });
@@ -88,6 +99,8 @@ function spawnFromQueue(game) {
     // a raider that comes down on a rope always drops in, on any road (the Vine Raider)
     if (next.ambush || ENEMY_TYPES[next.kind].dropsIn) {
       startAmbush(game, { slot: 0, ...next, ambush: next.ambush ?? 'drop' });
+    } else if (next.waitsAt !== undefined) {
+      spawnWaiting(game, next.kind, next.waitsAt);
     } else {
       spawnEnemy(game, next.kind, next.side);
     }
@@ -102,8 +115,9 @@ function leaveZone(game, zone) {
     return;
   }
 
+  // no wave of the zone ahead has come until the hero walks into it, so its hidden raiders wait
+  Object.assign(game.stage, { zoneIndex: game.stage.zoneIndex + 1, waveIndex: -1 });
   game.arena = null;
-  game.stage.zoneIndex++;
   game.goArrowTime = 200;
   showBanner(game, { text: 'Go!', color: COLORS.amber, time: 60 });
   game.io.sfx('go');
@@ -156,6 +170,8 @@ export function updateZones(game) {
     return;
   }
 
+  updateTurnRaiders(game, currentZone(game));
+  keepBossOnDeck(game, currentZone(game));
   advanceWaves(game, currentZone(game));
   callReinforcements(game);
 }

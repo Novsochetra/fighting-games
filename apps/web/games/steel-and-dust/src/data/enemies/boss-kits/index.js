@@ -13,6 +13,7 @@ import { OX_KIT } from './ox.js';
 import { NAGA_KIT } from './naga.js';
 import { PHARAOH_KIT } from './pharaoh.js';
 import { QUEEN_KIT } from './queen.js';
+import { YUTTHKA_KIT } from './yutthka.js';
 
 // each boss with a kit of its own skills and ultimate; a boss without one swipes, slams and charges
 export const BOSS_KITS = {
@@ -36,4 +37,5 @@ export const BOSS_KITS = {
   thmor: COLOSSUS_KIT,
   // the Lamplighter fights with the Storm Djinn's kit until his own moves are made
   lamplighter: DJINN_KIT,
+  yutthka: YUTTHKA_KIT,
 };

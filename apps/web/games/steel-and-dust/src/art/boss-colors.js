@@ -18,4 +18,5 @@ export const BOSS_ULT_COLORS = {
   khleng: { dim: '#1c0a08', title: '#ffb050', ring: '#ffe6a8' },
   thmor: { dim: '#0c141a', title: '#f8e8a0', ring: '#dcd8c0' },
   lamplighter: { dim: '#0e1c22', title: '#ffc860', ring: '#d6f6ee' },
+  yutthka: { dim: '#08161e', title: '#e8b860', ring: '#b8f4ff' },
 };

@@ -24,3 +24,14 @@ export function arrivalRow(ride, art, { scroll, travel, direction }) {
 
   return scroll - travel + ride.to.floor;
 }
+
+export function ropeSkyRow(carrier, { layout, offsetY }) {
+  const sky = -offsetY - 8;
+  if (!Number.isFinite(carrier?.ropeTop)) {
+    return sky;
+  }
+
+  const ahead = layout.direction * (layout.scroll - layout.travel);
+
+  return Math.max(sky, ahead + carrier.ropeTop - offsetY);
+}

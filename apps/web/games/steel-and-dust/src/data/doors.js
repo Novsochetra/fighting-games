@@ -126,4 +126,12 @@ export const DOORS = {
     opening: [126, 154, 148, 234],
     steps: [0, 73],
   },
+  // Koh Rong's keeper's storehouse on the cove's quay (concepts/stages/koh-rong/scripts/kr_door.py)
+  kohRongDoor: {
+    file: 'koh-rong',
+    width: 240,
+    feetY: 212,
+    opening: [79, 79, 104, 159],
+    steps: [0, 53],
+  },
 };

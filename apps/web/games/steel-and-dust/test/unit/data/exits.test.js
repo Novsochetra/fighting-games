@@ -70,3 +70,13 @@ describe('a wave with a place of its own', () => {
     expect(zone.waves[2].lock).toBe(true);
   });
 });
+
+describe('a lift that goes down', () => {
+  it('is a lift going down only when its zone says so', () => {
+    const down = missionWith({ kind: 'lift', at: 672, width: 80, ride: 200, down: true });
+    const up = missionWith({ kind: 'lift', at: 672, width: 80, ride: 200 });
+
+    expect(down.zones[0].exit.down).toBe(true);
+    expect(up.zones[0].exit.down).toBe(false);
+  });
+});

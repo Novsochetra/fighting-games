@@ -1,5 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { riderDrift, riderFloor, rideProgress } from '../../../../src/sim/stage/ride-motion.js';
+import {
+  rideDirection,
+  riderDrift,
+  riderFloor,
+  rideProgress,
+} from '../../../../src/sim/stage/ride-motion.js';
 
 const ride = (time, extra = {}) => ({
   kind: 'lift',
@@ -38,5 +43,13 @@ describe('a ride on its way', () => {
   it('drifts the heroes across the screen to where they land', () => {
     expect(riderDrift(ride(0))).toBe(208);
     expect(riderDrift(ride(200))).toBe(0);
+  });
+});
+
+describe('the way a ride scrolls its picture', () => {
+  it('down past a lift that climbs, and up past a fall or a lift that goes down', () => {
+    expect(rideDirection(ride(0))).toBe(1);
+    expect(rideDirection(ride(0, { kind: 'fall' }))).toBe(-1);
+    expect(rideDirection(ride(0, { down: true }))).toBe(-1);
   });
 });

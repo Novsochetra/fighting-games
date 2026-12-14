@@ -19,12 +19,18 @@ export function coverDress(spec) {
   );
 }
 
+// and one standing on legs (a sail on its frame) lets its raider rise from `rise` px over its foot,
+// so his feet never show under it
+const stirOf = ({ stir, sprung, rise }) =>
+  stir ? { stir, ...(sprung && { sprung }), ...(rise && { rise }) } : {};
+
 export function layoutCovers(zoneSpecs, zones, terrain) {
   return zoneSpecs.flatMap((spec, index) =>
-    (spec.covers ?? []).map(([offset, piece, { width, height, where, tuft = null }]) => {
+    (spec.covers ?? []).map(([offset, piece, { width, height, where, tuft = null, ...stir }]) => {
       const x = zones[index].left + offset;
+      const y = floorOf(terrain, x, where);
 
-      return { x, y: floorOf(terrain, x, where), halfWidth: width / 2, height, piece, tuft };
+      return { x, y, halfWidth: width / 2, height, piece, tuft, ...stirOf(stir) };
     }),
   );
 }

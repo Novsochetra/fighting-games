@@ -34,6 +34,7 @@ export function raiseSpikes(game, fighter, { count, gap, every, bothWays }) {
         time: -(2 + i * every),
         damage: SPIKE_DAMAGE,
         hitTargets: new Set(),
+        ...(fighter.def?.fxStyle && { style: fighter.def.fxStyle }),
       });
     }
   }

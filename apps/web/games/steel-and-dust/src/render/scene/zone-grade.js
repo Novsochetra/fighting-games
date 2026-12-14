@@ -23,7 +23,7 @@ const SUN_ROWS = [
   [130, VIEW_HEIGHT, 0.5],
 ];
 
-function weights(game, mission, cameraX) {
+function weights(game, { mission, cameraX, byName }) {
   const ride = game.stage?.exit?.phase === 'ride' ? game.stage.exit : null;
   if (ride) {
     const progress = rideProgress(ride);
@@ -38,7 +38,8 @@ function weights(game, mission, cameraX) {
   const spans = mission.zones.map((_, index) => sceneSpan(mission, index));
   const found = spans.findIndex((span) => middle < span.to);
   const index = found < 0 ? spans.length - 1 : found;
-  const next = clamp((middle - (spans[index].to - FADE)) / FADE, 0, 1);
+  const fade = byName[mission.zones[index]?.scene]?.grade?.fadeOver ?? FADE;
+  const next = clamp((middle - (spans[index].to - fade)) / fade, 0, 1);
 
   return [
     [index, 1 - next],
@@ -104,6 +105,11 @@ function withTurn(graded, { game, turn }) {
   });
 }
 
+const fadeTints = (graded) =>
+  graded
+    .filter(({ grade, weight }) => grade.fadeTint && weight < 1)
+    .map(({ grade, weight }) => ({ grade: { multiply: grade.fadeTint }, weight: 1 - weight }));
+
 export function drawZoneGrade(painter, { game, mission, backdrop, cameraX }) {
   const colors = PAINTED_THEMES[mission.theme]?.grade;
   const byName = backdrop?.zoneScenes?.byName;
@@ -111,14 +117,14 @@ export function drawZoneGrade(painter, { game, mission, backdrop, cameraX }) {
     return;
   }
 
-  const graded = weights(game, mission, cameraX)
+  const graded = weights(game, { mission, cameraX, byName })
     .map(([index, weight]) => ({
       grade: byName[mission.zones[index]?.scene]?.grade,
       weight,
       index,
     }))
     .filter(({ grade, weight }) => grade && weight > 0);
-  const turned = withTurn(graded, { game, turn: turnShare(game) });
+  const turned = [...withTurn(graded, { game, turn: turnShare(game) }), ...fadeTints(graded)];
 
   const { context } = painter;
   context.save();

@@ -48,6 +48,10 @@ import { drawLanternArcs } from './lantern-arcs.js';
 import { drawConeMotes } from './cone-motes.js';
 import { drawSteamWisps } from './steam-wisps.js';
 import { drawPuddleRings } from './puddle-rings.js';
+import { drawSeaStrip } from './sea-strip.js';
+import { drawGlowSteps } from './glow-steps.js';
+import { drawBeamSweep } from './beam-sweep.js';
+import { drawSeaTrails } from './sea-trails.js';
 
 export { wrapX } from './motion.js';
 
@@ -102,6 +106,10 @@ const AMBIENT_EFFECTS = {
   coneMotes: { draw: drawConeMotes, color: 'mote' },
   steamWisps: { draw: drawSteamWisps, color: 'steam' },
   puddleRings: { draw: drawPuddleRings, color: 'glints' },
+  seaStrip: { draw: drawSeaStrip, color: 'seaGlow' },
+  glowSteps: { draw: drawGlowSteps, color: 'seaGlow' },
+  beamSweep: { draw: drawBeamSweep, color: 'seaGlow' },
+  seaTrails: { draw: drawSeaTrails, color: 'seaGlow' },
 };
 
 // an unknown kind or a forest without the effect's color is skipped rather than breaking the frame;

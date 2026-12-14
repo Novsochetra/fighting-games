@@ -7,9 +7,13 @@ import { placeOnGround } from '../fighters/terrain-motion.js';
 import { refreshPose } from '../pose/refresh-pose.js';
 import { attachScarf, updateScarf } from '../pose/scarf.js';
 import { waterAt } from '../../data/missions/moats.js';
+import { rideProgress } from './ride-motion.js';
+import { missionOf } from './mission.js';
+import { placeWaiting } from './spawn-enemy.js';
 import { floorBelow, groundAt } from './terrain.js';
 
 const FALL_SPEED = 4;
+const ON_FOOT = new Set(['walk', 'run']);
 
 // a lift may set its heroes down over open air, on the deck that waits there (a pedestal left
 // hanging at a terrace's broken edge); anywhere else on the ground
@@ -41,6 +45,9 @@ function rideOf(game, exit) {
   return {
     phase: 'ride',
     kind: exit.kind,
+    down: exit.down,
+    ...(exit.standAboard && { standAboard: true }),
+    ...(exit.jolt && { jolt: exit.jolt, jolted: false }),
     art: exit.art,
     opening: exit.opening,
     time: 0,
@@ -55,6 +62,13 @@ function rideOf(game, exit) {
   };
 }
 
+function placeWaitingBoss(game) {
+  const wave = missionOf(game).zones[game.stage.zoneIndex + 1]?.waves[0];
+  if (wave?.waitsAt !== undefined) {
+    placeWaiting(game, wave.kinds[0], wave.waitsAt);
+  }
+}
+
 // the raiders the zone left lying, and what was still in the air, stay behind with it
 export function startRide(game, exit) {
   game.fighters = game.fighters.filter((fighter) => isHero(game, fighter));
@@ -62,6 +76,7 @@ export function startRide(game, exit) {
 
   heroesOf(game).forEach((hero) => carryOver(game, hero, exit.shift));
   game.stage.exit = rideOf(game, exit);
+  placeWaitingBoss(game);
 
   // the rest of this tick holds the heroes to what the camera shows, now the zone ahead
   game.arena = null;
@@ -83,6 +98,8 @@ function drop(game) {
 function arrive(game, ride) {
   const { stage } = game;
   Object.assign(stage, { exit: null, zoneIndex: stage.zoneIndex + 1, roadFrom: ride.to.cameraX });
+  // no wave of the zone ridden to has come until the hero walks into it
+  stage.waveIndex = -1;
   stage.landed = leadHero(game).x;
   game.arena = null;
 
@@ -99,9 +116,35 @@ function arrive(game, ride) {
   game.io.sfx('heavy');
 }
 
+// the tick the heroes board, their held keys still walk them on; a ride that asks (`standAboard`)
+// stands them still from its first step, so none runs on the spot the whole way
+function standAboard(game, ride) {
+  if (!ride.standAboard || ride.time !== 1) {
+    return;
+  }
+
+  for (const hero of heroesOf(game).filter((each) => ON_FOOT.has(each.state))) {
+    Object.assign(hero, { state: 'idle', vx: 0, stateTime: 0 });
+  }
+}
+
+// a boss who waits in the zone ahead stands at ease there as the ride shows him: the tick the
+// heroes board he was already stepped toward them once, so he is stood still again
+function stepWaiting(game, ride) {
+  for (const waiting of game.fighters.filter((fighter) => fighter.side === 'enemy')) {
+    if (ride.time === 1) {
+      Object.assign(waiting, { state: 'idle', vx: 0 });
+    }
+
+    waiting.animTime++;
+    refreshPose(waiting);
+  }
+}
+
 export function stepRide(game) {
   const ride = game.stage.exit;
   ride.time++;
+  standAboard(game, ride);
 
   for (const hero of heroesOf(game).filter((each) => !each.away)) {
     hero.animTime++;
@@ -109,8 +152,16 @@ export function stepRide(game) {
     updateScarf(hero, game.tickCount);
   }
 
+  stepWaiting(game, ride);
+
   if (ride.kind === 'fall' && ride.time === ride.brace) {
     drop(game);
+  }
+
+  if (ride.jolt && !ride.jolted && rideProgress(ride) >= ride.jolt) {
+    ride.jolted = true;
+    shake(game, 3, 14);
+    game.io.sfx('heavy');
   }
 
   if (ride.time >= ride.length) {

@@ -3,12 +3,24 @@ import { tileHash } from './tile-cells.js';
 import { drawBolting } from './tile-bolting.js';
 import { dressLights } from './tile-dress.js';
 
+const sprungUnder = ({ art, left }, look) =>
+  (look.sprungAt ?? []).some((x) => x >= left && x < left + art.image.width);
+
+function wokenOf(piece, look) {
+  const { wakes } = piece.art;
+  if (wakes === 'sprung') {
+    return sprungUnder(piece, look);
+  }
+
+  return wakes === 'flush' ? look.startled : look.bossAwake;
+}
+
 // a piece that wakes with the zone's boss (a face in the wall) is drawn each frame, lit while the
 // boss is up; one that wakes as a raider bursts out of cover (`wakes: 'flush'`, grazing oxen
 // lifting their heads) shows its waking picture a while after
 function drawAwake(context, { piece, look }) {
   const { art, left, top } = piece;
-  const woken = art.wakes === 'flush' ? look.startled : look.bossAwake;
+  const woken = wokenOf(piece, look);
   const picture = woken && art.awake?.ready ? art.awake : art;
   context.drawImage(picture.image, left, top);
 

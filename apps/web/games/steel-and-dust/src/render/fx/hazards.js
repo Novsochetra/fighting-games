@@ -8,6 +8,7 @@ import { drawPillarMark, drawRootMark } from './bayon-hazards.js';
 import { BOSS_HAZARD_DRAWERS } from './boss-hazards.js';
 import { drawFxFrame } from './fx-sheets.js';
 import { drawLandingShadow } from './rock-hazards.js';
+import { drawSprayCrest } from './sea-spout.js';
 import { drawStoneFaceLight } from './stone-face-draw.js';
 import { drawStrikeMark } from './storm-hazards.js';
 
@@ -26,15 +27,23 @@ function drawShockPeak(painter, { x, y, height }) {
   }
 }
 
+function drawShockRidge(painter, wave) {
+  const size = Math.max(4, 14 - wave.time * 0.4);
+  for (let peak = 0; peak < 3; peak++) {
+    const height = Math.round(size - peak * 3.5);
+    if (height >= 3) {
+      const x = Math.round(wave.x - wave.direction * peak * 6);
+      drawShockPeak(painter, { x, y: wave.y, height });
+    }
+  }
+}
+
 export function drawShockwaves(painter, shockwaves) {
   for (const wave of shockwaves) {
-    const size = Math.max(4, 14 - wave.time * 0.4);
-    for (let peak = 0; peak < 3; peak++) {
-      const height = Math.round(size - peak * 3.5);
-      if (height >= 3) {
-        const x = Math.round(wave.x - wave.direction * peak * 6);
-        drawShockPeak(painter, { x, y: wave.y, height });
-      }
+    if (wave.style === 'sea') {
+      drawSprayCrest(painter, wave);
+    } else {
+      drawShockRidge(painter, wave);
     }
   }
 }

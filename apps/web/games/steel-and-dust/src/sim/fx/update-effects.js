@@ -1,5 +1,6 @@
 import { floorBelow } from '../stage/terrain.js';
 import { HEAVY_PARTICLE_MOVERS } from './heavy/index.js';
+import { SEA_PARTICLE_MOVERS } from './sea-spray.js';
 
 const MAX_PARTICLES = 500;
 
@@ -89,7 +90,7 @@ const MOVE_PARTICLE = {
   },
 };
 MOVE_PARTICLE.streak = MOVE_PARTICLE.mote;
-Object.assign(MOVE_PARTICLE, HEAVY_PARTICLE_MOVERS);
+Object.assign(MOVE_PARTICLE, HEAVY_PARTICLE_MOVERS, SEA_PARTICLE_MOVERS);
 
 function updateParticles(game) {
   for (const particle of game.particles) {

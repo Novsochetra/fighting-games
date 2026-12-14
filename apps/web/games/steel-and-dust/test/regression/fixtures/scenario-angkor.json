@@ -4275,7 +4275,7 @@
    "tick": 1050,
    "mode": "play",
    "zone": 1,
-   "wave": 1,
+   "wave": -1,
    "arena": null,
    "score": 5022,
    "combo": [
@@ -4416,7 +4416,7 @@
    "tick": 1080,
    "mode": "play",
    "zone": 1,
-   "wave": 1,
+   "wave": -1,
    "arena": null,
    "score": 5022,
    "combo": [
@@ -4557,7 +4557,7 @@
    "tick": 1110,
    "mode": "play",
    "zone": 1,
-   "wave": 1,
+   "wave": -1,
    "arena": null,
    "score": 5022,
    "combo": [
@@ -4654,7 +4654,7 @@
    "tick": 1140,
    "mode": "play",
    "zone": 1,
-   "wave": 1,
+   "wave": -1,
    "arena": null,
    "score": 5022,
    "combo": [
@@ -4728,7 +4728,7 @@
    "tick": 1170,
    "mode": "play",
    "zone": 1,
-   "wave": 1,
+   "wave": -1,
    "arena": null,
    "score": 5022,
    "combo": [
@@ -4802,7 +4802,7 @@
    "tick": 1200,
    "mode": "play",
    "zone": 1,
-   "wave": 1,
+   "wave": -1,
    "arena": null,
    "score": 5022,
    "combo": [
@@ -4876,7 +4876,7 @@
    "tick": 1230,
    "mode": "play",
    "zone": 1,
-   "wave": 1,
+   "wave": -1,
    "arena": null,
    "score": 5022,
    "combo": [

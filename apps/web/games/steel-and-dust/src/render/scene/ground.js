@@ -27,6 +27,7 @@ function tileLook({ backdrop, tick, colors, game }) {
     bossAwake: Boolean(game?.boss) && game.boss.state !== 'ko',
     flushAge: sinceFlush(game),
     startled: sinceFlush(game) < STARTLED,
+    sprungAt: (game?.covers ?? []).filter((cover) => cover.leapt).map((cover) => cover.x),
     gusting: game ? windState(game).phase === 'gusting' : false,
   };
 }

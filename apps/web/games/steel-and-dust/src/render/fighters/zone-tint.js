@@ -1,18 +1,55 @@
+import { GROUND_Y } from '../../config.js';
 import { PAINTED_THEMES } from '../../art/painted-themes/index.js';
 import { missionOf } from '../../sim/stage/mission.js';
 
-function sceneAt(mission, view, x) {
-  const zone = mission.zones.find((each) => x >= each.left && x < each.right);
+const zoneAt = (mission, x) => mission.zones.find((each) => x >= each.left && x < each.right);
+
+function sceneOf(mission, view, zone) {
   const scenes = view.backdrops?.[mission.theme]?.zoneScenes?.byName;
 
   return zone && scenes ? scenes[zone.scene] : null;
 }
 
+const tintColor = (mission, themes, name) => (name && themes[mission.theme]?.tints?.[name]) || null;
+
+function tintFrom(mission, entry, themes, rimName = null) {
+  const [name, alpha, blend] = entry ?? [];
+  const color = tintColor(mission, themes, name);
+  const rim = tintColor(mission, themes, rimName);
+
+  return color ? { color, alpha, ...(blend && { blend }), ...(rim && { rim }) } : null;
+}
+
 // for raiders whose sheets were painted for another light than their zone's
 export function zoneEnemyTint(game, view, x, themes = PAINTED_THEMES) {
   const mission = missionOf(game);
-  const [name, alpha] = (mission && sceneAt(mission, view, x)?.enemyTint) ?? [];
-  const color = name ? themes[mission.theme]?.tints?.[name] : null;
+  const scene = mission ? sceneOf(mission, view, zoneAt(mission, x)) : null;
 
-  return color ? { color, alpha } : null;
+  return mission ? tintFrom(mission, scene?.enemyTint, themes) : null;
+}
+
+// one on the bridge or the slab over a sunk place has no rock behind him to be set off from
+function sunkTintOf(scene, zone, fighter) {
+  const sunk = scene?.sunkTint;
+  const below = fighter.y >= GROUND_Y;
+  const inside = sunk?.spans.some(
+    ([from, to]) => fighter.x >= zone.left + from && fighter.x <= zone.left + to,
+  );
+
+  return sunk && below && inside ? sunk : null;
+}
+
+export function enemyTintOf(game, view, fighter, themes = PAINTED_THEMES) {
+  const mission = missionOf(game);
+  const zone = mission ? zoneAt(mission, fighter.x) : null;
+  const scene = zone ? sceneOf(mission, view, zone) : null;
+  const raider = !fighter.def?.boss;
+  const sunk = raider ? sunkTintOf(scene, zone, fighter) : null;
+  if (sunk) {
+    return tintFrom(mission, sunk.tint, themes, sunk.rim);
+  }
+
+  const own = raider && scene?.raiderTint;
+
+  return own ? tintFrom(mission, own, themes) : zoneEnemyTint(game, view, fighter.x, themes);
 }

@@ -3,6 +3,7 @@ import { FX_COLORS } from '../../art/fx-colors.js';
 import { FX_SPRITES, sheetOf } from '../../data/fx-sprites.js';
 import { clamp } from '../../lib/math.js';
 import { drawFxFrame, fxFrameAt } from './fx-sheets.js';
+import { drawSeaSpout } from './sea-spout.js';
 
 const SHARD_BOUNCE = [0, 1, 2, 3, 2, 1];
 
@@ -70,6 +71,11 @@ export function drawBamboo(painter, stalk, sheets) {
 export function drawSpike(painter, spike, sheets) {
   if (spike.time < 0) {
     drawCrack(painter, spike);
+    return;
+  }
+
+  if (spike.style === 'sea') {
+    drawSeaSpout(painter, spike);
     return;
   }
 

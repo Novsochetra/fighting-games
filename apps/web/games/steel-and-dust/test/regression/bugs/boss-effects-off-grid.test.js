@@ -55,7 +55,10 @@ function movesOf(kit) {
   const opener = kit.phaseTwo?.opener ? [kit.phaseTwo.opener] : [];
   const skills = kit.skills.map((skill) => skill.move);
 
-  return [...new Set([...kit.close.moves, ...skills, ...swaps, kit.ultimate.move, ...opener])];
+  // a kit may have no ultimate (the Anchor Chief, who fights without the Colossus's rockfall)
+  const ultimate = kit.ultimate ? [kit.ultimate.move] : [];
+
+  return [...new Set([...kit.close.moves, ...skills, ...swaps, ...ultimate, ...opener])];
 }
 
 function bossArena(kind) {

@@ -11,12 +11,21 @@ const placed = MISSIONS.flatMap((mission) =>
   mission.campfires.map((fire) => ({ mission, fire, label: `${mission.name} fire at ${fire.x}` })),
 );
 
+const CAMPS = new Set(['Raider Camp', 'Koh Rong']);
+
 describe('the campfires on the roads', () => {
-  it('burn in the raider camp, one to each of its fights', () => {
+  it("burn only on the roads with a raiders' camp, one to each of the Raider Camp's fights", () => {
     const camp = MISSIONS.find((mission) => mission.name === 'Raider Camp');
 
-    expect(placed.every(({ mission }) => mission === camp)).toBe(true);
+    expect(placed.every(({ mission }) => CAMPS.has(mission.name))).toBe(true);
     expect(camp.campfires.length).toBe(camp.zones.filter((zone) => !zone.boss).length);
+  });
+
+  it("burns one fire in Koh Rong, at the raiders' camp on Lighthouse Hill", () => {
+    const kohRong = MISSIONS.find((mission) => mission.name === 'Koh Rong');
+    const hill = kohRong.zones.find((zone) => zone.label === 'Lighthouse Hill');
+
+    expect(kohRong.campfires.map((fire) => fire.x)).toEqual([hill.left + 570]);
   });
 
   it('each burn on level ground inside a fight, clear of kegs, crates and platforms', () => {

@@ -1,5 +1,7 @@
 import { drawCarrierDust, drawSwayingRope, ropeLean } from './carrier-life.js';
 import { isDrawable } from './ride-art.js';
+import { drawLights } from '../scene/scene-lights.js';
+import { drawFx } from '../scene/ambient/fx-sprite.js';
 
 // the picture a carrier shows: the last of its `frames` the ride has reached, its lit picture
 // while it waits for the heroes, or its own
@@ -30,6 +32,24 @@ function drawRopes(painter, { carrier, left, footY, skyY, colors, tick }) {
   });
 }
 
+function drawGlow(painter, { carrier, left, topY, look }) {
+  const tick = look.tick ?? 0;
+  if (carrier.glow && look.halo) {
+    const lights = [[carrier.glow[0], topY + carrier.glow[1]]];
+    drawLights(painter.context, { halo: look.halo, lights, x: left, tick });
+  }
+
+  // its painted lamp lights only once its zone is cleared (`lamp`, or else `lit`, as it waits for
+  // the heroes and rides)
+  const glows = (look.lamp ?? look.lit) ? (carrier.glows ?? []) : [];
+  glows.forEach(({ name, at, size, alpha }, index) => {
+    const [width, height] = size;
+    const box = { x: left + at[0] - width / 2, y: topY + at[1] - height / 2, width, height };
+    const strength = alpha * (0.9 + 0.1 * Math.sin(tick * 0.07 + index * 1.7));
+    drawFx(painter, look.fx, name, { ...box, alpha: strength });
+  });
+}
+
 // the carrier sits centred on its spot, its deck (`top`, the picture's row the heroes stand on)
 // on the floor; `skyY` is the top of the screen in the same rows, `tick` and `gusting` what its
 // ropes and dust move by
@@ -48,6 +68,7 @@ export function drawCarrier(painter, { carrier, spot, look, colors }) {
   drawRopes(painter, { carrier, left, footY: topY + 2, skyY: look.skyY, colors, tick });
 
   painter.context.drawImage(image, left, topY);
+  drawGlow(painter, { carrier, left, topY, look });
 
   const under = { left, width: image.width, bottom: topY + image.height };
   drawCarrierDust(painter, { carrier, under, tick, gusting: look.gusting, colors });

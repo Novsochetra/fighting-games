@@ -27,6 +27,9 @@ const FOLLOW_LEAD = Math.round(VIEW_WIDTH * 0.58);
 const waveOf = (spec) =>
   Array.isArray(spec) ? { kinds: spec, ambush: null } : { ambush: null, ...spec };
 
+const coverOn = (cover, left) =>
+  Array.isArray(cover) ? cover.map((at) => left + at) : left + cover;
+
 // a wave may name its own place, `at` from the zone's left wall, so it fights on the run it was
 // drawn for; the others are spread evenly from the zone's start to its last screen. A hiding
 // wave's cover is found on the road by its place too
@@ -36,7 +39,7 @@ function spreadWaves(waves, { left, from, to }) {
     const spread =
       waves.length > 1 ? Math.round(from + ((to - from) * i) / (waves.length - 1)) : from;
 
-    const cover = wave.cover === undefined ? {} : { cover: left + wave.cover };
+    const cover = wave.cover === undefined ? {} : { cover: coverOn(wave.cover, left) };
 
     return {
       ...wave,
@@ -47,20 +50,32 @@ function spreadWaves(waves, { left, from, to }) {
   });
 }
 
+function zoneExtras(spec, left) {
+  return {
+    ...(spec.tiles && { tiles: layoutZoneTiles(spec, { left }) }),
+    ...(spec.lights && { lights: layoutZoneLights(spec.lights, left) }),
+    ...(spec.wind && { wind: layoutWind(spec.wind, left) }),
+    ...(spec.dust && { dust: spec.dust }),
+    ...(spec.turnRaiders && {
+      turnRaiders: spec.turnRaiders.map(([kind, at]) => [kind, left + at]),
+    }),
+    ...(spec.bossBounds && { bossBounds: spec.bossBounds.map((at) => left + at) }),
+  };
+}
+
+const bossWave = ({ boss, bossWaitsAt }, left) =>
+  bossWaitsAt === undefined ? [boss] : { kinds: [boss], waitsAt: left + bossWaitsAt };
+
 function layoutZone(spec, { left, label }) {
   const screens = spec.boss ? 1 : spec.screens;
   const right = left + screens * VIEW_WIDTH;
-  const at = left + LEAD_IN;
-  const waves = spec.boss ? [[spec.boss]] : spec.waves;
+  // a boss waiting on his own ground (`bossWaitsAt`) is met the moment the heroes reach his zone
+  const at = left + (spec.bossWaitsAt === undefined ? LEAD_IN : 0);
+  const waves = spec.boss ? [bossWave(spec, left)] : spec.waves;
   const lastAt = screens > 1 ? right - FOLLOW_LEAD : at;
-  const tiles = spec.tiles ? { tiles: layoutZoneTiles(spec, { left }) } : {};
-  const lights = spec.lights ? { lights: layoutZoneLights(spec.lights, left) } : {};
-  const wind = spec.wind ? { wind: layoutWind(spec.wind, left) } : {};
 
   return {
-    ...tiles,
-    ...lights,
-    ...wind,
+    ...zoneExtras(spec, left),
     at,
     left,
     right,

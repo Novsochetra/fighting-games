@@ -40,7 +40,7 @@ const riseOver = (vy, height) => -Math.sqrt(vy * vy + 2 * GRAVITY * height);
 export function leapOut(game, cover, { dazed }) {
   const { kind, tell } = cover.hider;
   const side = heroNear(game, cover.x).x >= cover.x ? 1 : -1;
-  const raider = spawnRaiderAt(game, kind, { x: cover.x, y: cover.y });
+  const raider = spawnRaiderAt(game, kind, { x: cover.x, y: cover.y - (cover.rise ?? 0) });
   const [vx, vy] = dazed ? [HIDE.dazedVx, HIDE.dazedVy] : [HIDE.leapVx, HIDE.leapVy];
 
   Object.assign(raider, {
@@ -57,6 +57,7 @@ export function leapOut(game, cover, { dazed }) {
     hider: null,
     leaper: dazed ? null : raider,
     flushed: fled ?? { tell, tick: game.tickCount },
+    leapt: { tell, tick: game.tickCount, side },
   });
 
   burst(game, cover, tell);

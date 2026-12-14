@@ -28,6 +28,32 @@ describe('a beast that wakes as a raider bursts out of cover', () => {
   });
 });
 
+describe('a cover that throws off its loose part as its raider leaps', () => {
+  const hut = {
+    art: {
+      image: Object.assign(image('hut'), { width: 64 }),
+      awake: { ready: true, image: image('hut-bare') },
+      wakes: 'sprung',
+      frames: [],
+    },
+    left: 100,
+    top: 20,
+  };
+
+  function shown(sprungAt) {
+    const { context, log } = createRecordingContext(null);
+    drawLive(context, { live: [hut], look: { tick: 0, bossAwake: true, sprungAt } });
+
+    return log.find((call) => call.startsWith('drawImage('));
+  }
+
+  it('stands without it once a cover inside its width has leapt, and with it before', () => {
+    expect(shown([])).toBe('drawImage(hut,100,20)');
+    expect(shown([90, 170])).toBe('drawImage(hut,100,20)');
+    expect(shown([132])).toBe('drawImage(hut-bare,100,20)');
+  });
+});
+
 describe('birds that burst out of the crowns as a raider bursts out of cover', () => {
   const frame = (name) => ({ ready: true, image: { recordingId: () => name } });
   const flock = {

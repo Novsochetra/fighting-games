@@ -1,6 +1,7 @@
 import { RUN_SPEED } from '../../../config.js';
-import { startMove } from '../../fighters/actions.js';
+import { jump, startMove } from '../../fighters/actions.js';
 import { missionOf } from '../../stage/mission.js';
+import { faceAhead } from '../../stage/terrain.js';
 import { smashWall } from '../../stage/way-out.js';
 import {
   comeIn,
@@ -16,6 +17,11 @@ import {
 const SMASH_REACH = 18;
 
 const ON_FOOT = new Set(['idle', 'walk', 'run', 'win']);
+
+// a raised deck between the hero and the door (a boss arena's stern, a chimney's base) is too tall
+// to walk up, so the hero jumps it as a player would, or it would run on the spot under it
+const HOP = { vy: -6.6 };
+const HOP_REACH = 12;
 
 // a hero already up against the wall, or standing over its picture, backs off to swing at it
 function runToWall(game, player, run) {
@@ -57,9 +63,14 @@ function runToDoorway(game, player, run) {
   const { doorway } = missionOf(game).wayOut;
   const start = startOf(doorway);
 
+  if (!player.airborne && faceAhead(game.terrain, player, 1, HOP_REACH) !== null) {
+    jump(game, player, HOP);
+  }
+
   runToward(player, 1);
 
-  if (player.x + player.vx < start) {
+  // one who jumped a deck lands before he steps into the door's dark
+  if (player.airborne || player.x + player.vx < start) {
     return;
   }
 

@@ -109,3 +109,91 @@ describe("a zone grade's sun", () => {
     expect(Math.max(...left)).toBeLessThan(192);
   });
 });
+
+describe('a zone grade handing over to the next', () => {
+  const TWO = {
+    theme: THEME,
+    length: 1600,
+    zones: [
+      { left: 0, right: 768, scene: 'dusk' },
+      { left: 1068, right: 1452, scene: 'night' },
+    ],
+  };
+  const backdrop = (fadeOver) => ({
+    zoneScenes: {
+      byName: {
+        dusk: { grade: { multiply: ['dusk', 0.2], ...(fadeOver && { fadeOver }) } },
+        night: { grade: { multiply: ['blood', 0.2] } },
+      },
+    },
+  });
+
+  beforeEach(() => {
+    PAINTED_THEMES[THEME] = { grade: { dusk: 'navy', blood: 'crimson' } };
+  });
+
+  afterEach(() => {
+    delete PAINTED_THEMES[THEME];
+  });
+
+  function nightShare(fadeOver, cameraX) {
+    const { context, log } = createRecordingContext({ width: 384, height: 216 });
+    const game = { fighters: [], tickCount: 0, stage: { zoneIndex: 0 } };
+
+    drawZoneGrade(createPainter(context), {
+      game,
+      mission: TWO,
+      backdrop: backdrop(fadeOver),
+      cameraX,
+    });
+
+    const index = log.indexOf('fillStyle=crimson');
+
+    return index < 0 ? 0 : alphaBefore(log, index) / 0.2;
+  }
+
+  it('fades the next in over its last half screen, or over as long as it says', () => {
+    // the dusk's scene ends halfway between the zones, at 918; the screen's middle 192 short of it
+    const camera = 918 - 192 - 192;
+
+    expect(nightShare(undefined, camera)).toBe(0);
+    expect(nightShare(384, camera)).toBeCloseTo(0.5);
+  });
+});
+
+describe('a zone grade that cools as it hands over', () => {
+  beforeEach(() => {
+    PAINTED_THEMES[THEME] = { grade: { dusk: 'navy', blood: 'crimson', cool: 'teal' } };
+  });
+
+  afterEach(() => {
+    delete PAINTED_THEMES[THEME];
+  });
+
+  it('lays its own wash over the picture by the share already handed over', () => {
+    const mission = {
+      theme: THEME,
+      length: 1600,
+      zones: [
+        { left: 0, right: 768, scene: 'dusk' },
+        { left: 1068, right: 1452, scene: 'night' },
+      ],
+    };
+    const backdrop = {
+      zoneScenes: {
+        byName: {
+          dusk: { grade: { multiply: ['dusk', 0.2], fadeOver: 384, fadeTint: ['cool', 0.4] } },
+          night: { grade: { multiply: ['blood', 0.2] } },
+        },
+      },
+    };
+    const { context, log } = createRecordingContext({ width: 384, height: 216 });
+    const game = { fighters: [], tickCount: 0, stage: { zoneIndex: 0 } };
+
+    drawZoneGrade(createPainter(context), { game, mission, backdrop, cameraX: 918 - 192 - 192 });
+
+    const index = log.indexOf('fillStyle=teal');
+
+    expect(alphaBefore(log, index)).toBeCloseTo(0.2);
+  });
+});

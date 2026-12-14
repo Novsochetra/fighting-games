@@ -1,5 +1,6 @@
 import { VIEW_WIDTH } from '../../config.js';
 import { clamp } from '../../lib/math.js';
+import { rideProgress } from '../../sim/stage/ride-motion.js';
 import { drawFlow } from './layer-flows.js';
 import { drawLights } from './scene-lights.js';
 import { layerShare } from './layer-share.js';
@@ -58,17 +59,21 @@ function driftedTiles(layer, tiles, tick) {
 
 // a layer with `sinkY` sinks that many rows as the camera crosses its zone, as far ridges do
 // while the heroes climb
-function sinkOf(layer, zone, cameraX) {
+function sinkOf(layer, zone, { cameraX, rideShare }) {
+  // and one in the sky a ride leaves behind under open sky (`rideSinkY`, Koh Rong's bay under the
+  // hoist) keeps sinking as the heroes rise, not frozen while the cliff goes by
+  const riding = Math.round((layer.rideSinkY ?? 0) * rideShare);
   if (!layer.sinkY) {
-    return 0;
+    return riding;
   }
 
   const travel = Math.max(1, zone.right - VIEW_WIDTH - zone.left);
 
-  return Math.round(layer.sinkY * clamp((cameraX - zone.left) / travel, 0, 1));
+  return riding + Math.round(layer.sinkY * clamp((cameraX - zone.left) / travel, 0, 1));
 }
 
-function drawLayer(context, placed, { cameraX, tick, halo, mission }) {
+function drawLayer(context, placed, look) {
+  const { cameraX, tick, halo, mission } = look;
   const { layer, span, zone, anchored, index } = placed;
   const { share, veiled } = layerShare(layer, { mission, index, zone, cameraX, cut: placed.cut });
   if (share <= 0) {
@@ -81,7 +86,7 @@ function drawLayer(context, placed, { cameraX, tick, halo, mission }) {
 
   // a canopy hanging into the view bobs a pixel in the wind (`bob`)
   const bob = layer.bob ? Math.round(layer.bob * Math.sin(tick / 55)) : 0;
-  const offsetY = (layer.offsetY ?? 0) + sinkOf(layer, zone, cameraX) + bob;
+  const offsetY = (layer.offsetY ?? 0) + sinkOf(layer, zone, look) + bob;
   const lights = (layer.lights ?? []).map(([x, y]) => [x, y + offsetY]);
   for (const x of driftedTiles(layer, layerTiles(layer, span, cameraX, anchored), tick)) {
     context.drawImage(layer.image, x, offsetY);
@@ -143,8 +148,8 @@ function drawPlaced(context, placed, look) {
   }
 
   if (placed.cut) {
-    insideCut(context, { cut: placed.cut, cameraX: look.cameraX }, () =>
-      drawLayer(context, placed, look),
+    insideCut(context, { cut: placed.cut, cameraX: look.cameraX }, (target) =>
+      drawLayer(target, placed, look),
     );
   } else {
     drawLayer(context, placed, look);
@@ -163,7 +168,8 @@ export function drawZoneScenes(painter, setLayer, scene, plane) {
   }
 
   setLayer(0, true);
-  const look = { cameraX, tick: game.tickCount, halo: zoneScenes.halo, mission };
+  const rideShare = riding === true && game.stage?.exit ? rideProgress(game.stage.exit) : 0;
+  const look = { cameraX, tick: game.tickCount, halo: zoneScenes.halo, mission, rideShare };
   const placedLayers = layersOfPlane(mission, zoneScenes, plane);
   for (const placed of placedLayers.filter((each) => shownOnRide(each, riding))) {
     drawPlaced(painter.context, placed, look);

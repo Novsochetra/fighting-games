@@ -6,6 +6,7 @@ import { EMBER_WOODS } from './ember-woods.js';
 import { FIREFLY_HOLLOW } from './firefly-hollow.js';
 import { IRON_WORKS } from './iron-works.js';
 import { KOH_KER } from './koh-ker.js';
+import { KOH_RONG } from './koh-rong.js';
 import { MIRAGE_TEMPLE } from './mirage-temple.js';
 import { OLD_GROVE } from './old-grove.js';
 import { PHNOM_KULEN } from './phnom-kulen.js';
@@ -38,4 +39,5 @@ export const PAINTED_THEMES = {
   preahVihear: PREAH_VIHEAR,
   kohKer: KOH_KER,
   bokor: BOKOR,
+  kohRong: KOH_RONG,
 };

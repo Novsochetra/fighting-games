@@ -17,9 +17,10 @@ export const exitWaiting = (game) => game.stage.exit?.phase === 'wait';
 export const isRiding = (game) => game.stage.exit?.phase === 'ride';
 
 function standsOn(hero, exit) {
-  return (
-    !hero.airborne && ON_FOOT.has(hero.state) && hero.x >= exit.x && hero.x <= exit.x + exit.width
-  );
+  const inset = exit.board ?? 0;
+  const aboard = hero.x >= exit.x + inset && hero.x <= exit.x + exit.width - inset;
+
+  return !hero.airborne && ON_FOOT.has(hero.state) && aboard;
 }
 
 // the ride waits for the camera to settle on the last screen, so the heroes reach the next zone

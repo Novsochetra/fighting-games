@@ -3,6 +3,7 @@ import { clamp } from '../../lib/math.js';
 import { isDrawable } from './ride-art.js';
 import { driftLefts, flightOf, layerPicture } from './shaft-life.js';
 import { drawPlate, zonePlate } from '../scene/zone-plates.js';
+import { drawLights } from '../scene/scene-lights.js';
 import { sceneSpan } from '../scene/zone-scenes.js';
 
 // a shaft layer is a tall picture standing `from` pixels past the edge of the zone left (above it
@@ -19,6 +20,19 @@ function layerTops(layer, { image, scroll, direction, shaftHeight }) {
 
     return direction > 0 ? moved - near - image.height : VIEW_HEIGHT - moved + near;
   }).filter((top) => top < VIEW_HEIGHT && top + image.height > 0);
+}
+
+export function layerTopOf(art, layout, name) {
+  const layer = art?.shaft.layers.find((each) => each.name === name);
+  if (!layer || !isDrawable(layer.picture)) {
+    return null;
+  }
+
+  const moved = Math.round(layout.scroll * (layer.parallax ?? 1));
+  const { height } = layer.picture.image;
+  const near = layer.from ?? 0;
+
+  return layout.direction > 0 ? moved - near - height : VIEW_HEIGHT - moved + near;
 }
 
 function layerLefts(layer, image, tick) {
@@ -49,6 +63,19 @@ function fadeOf(layer, progress) {
   return Math.min(coming, going);
 }
 
+// a layer may end after its first `rows` (Koh Rong's shaft rock and the rock behind it, ending
+// under the grotto's top), so neither shows under the grotto's lip
+function drawPiece(context, { image, rows, x, y }) {
+  if (!rows) {
+    context.drawImage(image, x, y);
+
+    return;
+  }
+
+  const height = Math.min(rows, image.height);
+  context.drawImage(image, 0, 0, image.width, height, x, y, image.width, height);
+}
+
 function drawLayer(context, { layer, layout }) {
   const alpha = fadeOf(layer, layout.progress);
   if (alpha <= 0) {
@@ -63,9 +90,18 @@ function drawLayer(context, { layer, layout }) {
   for (const top of layerTops(layer, { image, ...layout })) {
     const flight = flightOf(layer, { top, direction: layout.direction });
     const piece = layerPicture(layer, { tick: layout.tick ?? 0, flying: flight.flying });
-    layerLefts(layer, image, layout.tick ?? 0).forEach((left) =>
-      context.drawImage(piece.image, left + flight.x, top + flight.y),
-    );
+    const y = top + flight.y;
+    const lights = (layer.lights ?? []).map(([lightX, lightY]) => [lightX, lightY + y]);
+
+    layerLefts(layer, image, layout.tick ?? 0).forEach((left) => {
+      drawPiece(context, { image: piece.image, rows: layer.rows, x: left + flight.x, y });
+      drawLights(context, {
+        halo: layout.halo,
+        lights,
+        x: left + flight.x,
+        tick: layout.tick ?? 0,
+      });
+    });
   }
 
   if (layer.fade) {

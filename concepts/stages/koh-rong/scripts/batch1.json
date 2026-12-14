@@ -1,0 +1,880 @@
+[
+  {
+    "name": "kr-sky-bluehour",
+    "ratio": "21:9 (Ultrawide)",
+    "seed": 2901,
+    "text": "pixel art, wide side-scrolling game background, fine detailed pixel art, the blue hour just after sunset over a wide calm tropical bay, the sky clear deep teal-blue at the top going to soft turquoise and to one last thin band of warm orange along the horizon at the right edge, a scatter of small bright stars in the upper half, a few thin clouds with pale silver edges, the sea horizon a straight level line a little below the middle of the image, two small far islands as soft blue-grey shapes, four tiny warm lamp dots of far fishing boats on the horizon, the calm sea a mid-bright teal with soft pale turquoise bands, soft cool light from the upper right with the last warm glow at the right edge, a luminous clear evening that is not dark, the lowest quarter of the image is pale and plain: smooth soft aqua-teal water with little detail, no moon, no sun, no big boats, no houses, no palms in front, no dark foreground, no characters, no birds, no mist, no light rays, no glowing water, no black areas, no pink, no purple, no text"
+  },
+  {
+    "name": "kr-card",
+    "ratio": "16:9 (Widescreen)",
+    "seed": 2902,
+    "text": "pixel art key art for a game mission card, a tropical island on a bright moonlit night, in the foreground a curve of white sand beach with leaning coconut palms and huge rounded granite boulders, in the middle distance a fishing village of thatched houses on stilts with warm amber lanterns and a long wooden pier running out over the sea, behind it a jungle hill with a small old whitewashed stone lighthouse on top sending one pale beam across the sky, a dark two-masted wooden raider ship with furled sails at anchor in the bay, the edge of every small wave on the sand and a ring round every pier post glowing bright electric cyan-blue with sea sparkle, a big full moon in the upper right, stars, a luminous teal-blue sky with one last band of warm orange on the horizon, bright cool moonlight from the upper right with deep teal-blue shadows, in the lower left corner a lone Khmer warrior in dark clothes with a green scarf and two short blades seen from behind, small, standing on the wet sand with a few glowing blue footprints behind him, cinematic low camera, luminous and not dark, no flags, no banners, no pink, no purple, no text, no letters, no logo"
+  },
+  {
+    "name": "kr-card-boss",
+    "ratio": "16:9 (Widescreen)",
+    "seed": 2903,
+    "text": "pixel art key art for a game mission summary picture, the deck of a wooden sea raider ship rocking on a glowing sea on a bright moonlit night, in the middle a giant barrel-chested sea raider captain with his head inside an old dented brass diving helmet with one round porthole, a long coat of grey shark hide, heavy brass-toed boots, swinging a huge rusty iron ship's anchor on a chain over his head, a wave bursting over the ship's side behind him in bright electric cyan-blue glowing spray, two ship's lanterns swinging warm amber, masts with furled rust-brown sails and single ropes, behind the ship a granite cliff with a small whitewashed lighthouse and the big full moon in the upper right, a luminous teal-blue sky with stars, bright cool moonlight from the upper right on his helmet and shoulders with deep teal-blue shadows, dramatic low camera, luminous and not dark, no flags, no banners, no symbols, no pink, no purple, no text, no letters, no logo"
+  },
+  {
+    "name": "kr-water-dusk",
+    "ratio": "21:9 (Ultrawide)",
+    "seed": 2904,
+    "text": "pixel art game terrain strip, straight side view of a calm tropical sea surface at sunset, small gentle rolling wavelets along a flat top waterline in the top quarter of the image, clear teal-turquoise water with orange-gold glints of low sunlight from the right on the right side of every wavelet, a few thin lines of white foam, the water a little deeper teal-blue toward the bottom, mid-bright all over with no dark areas, the pattern repeats evenly so its left edge matches its right edge and it tiles sideways, no sky, no land, no boats, no characters, no glowing plankton, no black, no pink, no purple, no text"
+  },
+  {
+    "name": "kr-water-front",
+    "ratio": "21:9 (Ultrawide)",
+    "seed": 2905,
+    "text": "pixel art game foreground strip, straight side view, one long thin horizontal band of small sea wavelets, the band runs across the full width from the left edge to the right edge in the middle of the image, flat magenta above and below the band, teal-blue water with silver-white crests lit by moonlight from the upper right, small curls of pale foam on the crests, the waves repeat evenly so the band tiles sideways, no boats, no land, no glow, no pink, no purple, no text, dark teal outlines",
+    "magenta": true
+  },
+  {
+    "name": "kr-tile-beach-fill",
+    "ratio": "1:1 (Square)",
+    "seed": 2906,
+    "text": "pixel art seamless tileset texture for a side-scrolling platform game, the inside of a beach bank seen straight on in cross-section, close-up: packed pale cream and tan beach sand in soft level layers with thin lines of crushed shell, small white shells, bits of white coral, round pebbles and rounded grey granite stones set in it, warm orange-gold sunset light from the right on the right side of every stone and shell and cool deep blue shade on the left sides, mid-bright all over with no dark areas, flat and even all over so it tiles up and down and sideways with seamless edges, no sky, no grass, no surface, no bricks, no built blocks, no water, no characters, no pink, no purple, no black, no text"
+  },
+  {
+    "name": "kr-tile-hill-waterfall",
+    "ratio": "1:1 (Square)",
+    "seed": 2907,
+    "text": "pixel art seamless texture of a thin jungle waterfall seen straight on, close-up, the whole image is falling water from edge to edge, long vertical streaks of white and pale silver-aqua water falling straight down, small clumps of foam, thin teal-blue shadow streaks between the white ones, lit by cool blue-white moonlight from the upper right, even all over so it tiles up and down and sideways, no rocks, no sky, no pool, no mist, no rainbow, no characters, no glow, no pink, no purple, no black, no text"
+  },
+  {
+    "name": "kr-beach-far",
+    "ratio": "21:9 (Ultrawide)",
+    "seed": 2908,
+    "text": "pixel art side-scrolling game far background layer, straight side view, a tropical island shore seen from far along its beach at sunset: a long low line of coconut palms and jungle behind a pale strip of beach, many rounded tree crowns and palm tops overlapping in three depths of warm orange haze, the nearest olive-green and the farthest pale apricot, and on the right half the land rising into a jungle headland of rounded granite cliffs with one tiny pale stone lighthouse tower on its highest point, its lamp not lit, the uneven top line sits in the upper third of the image, soft shapes with little detail, low warm orange-gold sunset light from the right on the right sides of the crowns and cliffs with cool deep blue shade on the left sides, no bright emerald green, no pink, no purple, no violet, no boats, no houses, no flags, no people, no text, flat solid magenta sky above the trees and the headland, cut off flat along the bottom edge",
+    "magenta": true
+  },
+  {
+    "name": "kr-beach-mid",
+    "ratio": "21:9 (Ultrawide)",
+    "seed": 2909,
+    "text": "pixel art side-scrolling game middle background layer, straight side view, a row of five big things of a tropical beach standing apart with wide gaps of flat magenta between them, every one whole and complete inside the picture: a pair of tall coconut palms leaning out to the right with heavy crowns and bunches of green coconuts; a pile of three huge rounded grey granite boulders as big as a house with a small twisted tree on top; a tall feathery casuarina tree; a wooden fishing boat propped level on timber trestles with a faded teal-blue hull, a rust-red bottom and no mast; a clump of three young palms with a spiky pandanus bush at their foot; pale sand drifted at their feet, lit by low warm orange-gold sunset light from the right with cool deep blue shadows on the left sides and undersides, rich colours, olive and deep teal-green leaves with orange-gold rims and no bright emerald green, solid bold palm frond shapes with no thin wisps, no pink, no purple, no violet, no black areas, no people, no flags, no text, nothing touching the top or the sides of the picture, flat solid magenta background, the feet cut off flat on one line at the bottom",
+    "magenta": true
+  },
+  {
+    "name": "kr-beach-near",
+    "ratio": "21:9 (Ultrawide)",
+    "seed": 2910,
+    "text": "pixel art side-scrolling game near background layer, straight side view, six separate pieces standing apart on one ground line with clear gaps of flat magenta between them: an open-sided beach shelter of four driftwood posts with a palm-thatch roof and a rolled hammock tied to one post; a fish drying rack of bamboo poles hung with rows of split dried fish; a small wooden spirit house on a single post with marigold garlands and an unlit candle; an upturned dugout canoe resting on two logs with two paddles leaning on it; a big bleached driftwood tree stump with its roots in the air; a tall screwpine pandanus on stilt roots with long blade leaves, weathered silver-grey wood and tan thatch lit by low warm orange-gold sunset light from the right with cool deep blue shadows on the left sides and undersides, rich colours, olive and deep teal-green leaves with orange-gold rims and no bright emerald green, no pink, no purple, no violet, no black areas, no people, no animals, no nets, no flags, no signs, no text, flat solid magenta background, the feet cut off flat on one line at the bottom",
+    "magenta": true
+  },
+  {
+    "name": "kr-village-far",
+    "ratio": "21:9 (Ultrawide)",
+    "seed": 2911,
+    "text": "pixel art side-scrolling game far background layer, straight side view, a fishing village on stilts across a calm bay seen from far away in the blue hour after sunset: a long row of small thatched houses on thin stilts joined by walkways, in soft blue-teal haze, some with one tiny warm amber window, a few small moored boats in front of them, coconut palm tops behind, and on the right half the land rising into a jungle headland of rounded granite cliffs with one tiny pale stone lighthouse tower on its highest point, its lamp lit as one small warm gold point, the uneven top line sits in the upper third of the image, soft shapes with little detail, soft cool blue evening light from the upper right on the roofs and the cliffs with deep teal-blue shade on the left sides, mid-bright and never black, no bright emerald green, no pink, no purple, no flags, no people, no beam of light, no glow, no text, flat solid magenta sky above the roofs and the headland, cut off flat along the bottom edge",
+    "magenta": true
+  },
+  {
+    "name": "kr-village-near",
+    "ratio": "21:9 (Ultrawide)",
+    "seed": 2912,
+    "text": "pixel art side-scrolling game near background layer, straight side view, six separate pieces of a fishing village standing apart on one deck line with clear gaps of flat magenta between them: a house front of weathered planks with a plank door, one shuttered window lit warm amber and a palm-thatch eave; a bamboo rack hung with rows of drying squid and one hanging glass lantern; a small boat hanging level on two timber davit arms; a stack of three big clay rainwater jars with a bamboo gutter pipe; a net mender's bench with rolled net bundles drawn as solid heaps, cork floats and a stool; a tall bamboo frame with round blue-green glass fishing floats hanging on cords, weathered silver-grey wood, bamboo and tan thatch lit by soft cool blue evening light from the upper right with deep teal-blue shadows on the left sides and undersides, warm amber lantern light on the wood near each lamp, mid-bright and never black, no water, no glow, no nets stretched open, no ladders, no flags, no signs, no people, no animals, no pink, no purple, no black areas, no text, flat solid magenta background, the feet cut off flat on one line at the bottom",
+    "magenta": true
+  },
+  {
+    "name": "kr-pier-far",
+    "ratio": "21:9 (Ultrawide)",
+    "seed": 2913,
+    "text": "pixel art side-scrolling game far background layer, straight side view, a sea raider anchorage seen from far away under a bright full moon: on the left two thirds a scatter of small moored wooden fishing boats as soft shapes in three depths of pale teal haze, some with one tiny warm amber lamp, and two small rocky islets with a lone tree, and on the right third a tall jungle headland of rounded granite cliffs rising straight out of the sea with a small pale stone lighthouse tower on its top, its lamp room lit warm gold, the uneven top line sits in the upper third of the image on the right and low on the left, soft shapes with little detail, cool blue-white moonlight from the upper right on the right sides of the hulls and the cliffs with deep teal-blue shade on the left sides, mid-bright and never black, no bright emerald green, no pink, no purple, no flags, no people, no beam of light, no glow, no water, no text, flat solid magenta sky above the boats and the headland, cut off flat along the bottom edge",
+    "magenta": true
+  },
+  {
+    "name": "kr-pier-near",
+    "ratio": "21:9 (Ultrawide)",
+    "seed": 2914,
+    "text": "pixel art side-scrolling game near background layer, straight side view, six separate pieces of a sea pier standing apart on one deck line with clear gaps of flat magenta between them: a long low net store shed with plank walls and a plank roof; a timber cargo crane, one stout post with a slanting boom, an iron hook on a chain and a hand winch; a wall of stacked fish crates and barrels under a patched tan tarp; the stern half of a moored wooden fishing boat with a small cabin and a hanging ship's lantern, cut off flat at its waterline; a tall lantern mast with a cross arm and two ship's lanterns with warm amber glass; a rack of six harpoons and boat hooks standing upright, heavy tarred brown timber, rusty iron and tan rope lit by bright cool blue-white moonlight from the upper right with moonlit blue-grey mid-tones and deep teal-blue shadows on the left sides and undersides, warm amber lantern light on the wood near each lamp, the wood moonlit blue-grey and lamp-lit warm brown and never black, no water, no glow, no nets, no ladders, no flags, no signs, no people, no animals, no pink, no purple, no black areas, no text, flat solid magenta background, the feet cut off flat on one line at the bottom",
+    "magenta": true
+  },
+  {
+    "name": "kr-hill-far",
+    "ratio": "21:9 (Ultrawide)",
+    "seed": 2915,
+    "text": "pixel art side-scrolling game far background layer, straight side view, the forested ridges of a tropical island seen from high on a hill under a bright full moon: three overlapping ridges of jungle canopy falling away to the left in three depths of pale teal haze, the nearest deep teal-green and the farthest pale silver-blue, a few tall palms standing above the canopy, and far below on the left two curved bays with pale sand edges and the tiny warm lamp dots of a stilt village and a long pier, the uneven top line sits in the upper third of the image on the right and low on the left, soft shapes with little detail, cool blue-white moonlight from the upper right on the right side of every crown with deep teal-blue shade on the left sides, the sea in the two bays pale silver-teal, mid-bright and never black, no bright emerald green, no pink, no purple, no flags, no people, no glow, no text, flat solid magenta sky above the ridges, cut off flat along the bottom edge",
+    "magenta": true
+  },
+  {
+    "name": "kr-hill-mid",
+    "ratio": "21:9 (Ultrawide)",
+    "seed": 2916,
+    "text": "pixel art side-scrolling game middle background layer, straight side view, a row of five big things of an island jungle standing apart with wide gaps of flat magenta between them, every one whole and complete inside the picture: a huge old rainforest tree with a tall straight pale trunk, wide buttress roots and a spreading crown; a rounded granite boulder as big as a house wrapped in the pale roots of a strangler fig; a pair of tall coconut palms leaning to the right; a tree fern with a hairy trunk and a wide crown of fronds; a stack of three rounded granite boulders with ferns and a small twisted frangipani tree with white flowers, lit by bright cool blue-white moonlight from the upper right with moonlit blue-grey mid-tones and deep teal-blue shadows on the left sides and undersides, rich colours, deep teal-green and blue-green leaves with silver-blue rims and no bright emerald green, solid bold leaf shapes with no thin wisps, mid-bright and never black, no pink, no purple, no black areas, no people, no animals, no flags, no text, nothing touching the top or the sides of the picture, flat solid magenta background, the feet cut off flat on one line at the bottom",
+    "magenta": true
+  },
+  {
+    "name": "kr-hill-near",
+    "ratio": "21:9 (Ultrawide)",
+    "seed": 2917,
+    "text": "pixel art side-scrolling game near background layer, straight side view, six separate pieces beside a jungle hill path standing apart on one ground line with clear gaps of flat magenta between them: an old mossy cairn of stacked flat stones; a small weathered wooden spirit house on a post with candle stubs and a marigold garland; a raider lookout seat, a plank seat on a tripod of three thick poles with an unlit lantern hanging under it; a clump of tall bamboo; a clump of wild banana plants with big torn leaves; a low ruined wall of old whitewashed stone blocks with a rusty iron gate post, mossy stone and weathered wood lit by bright cool blue-white moonlight from the upper right with moonlit blue-grey mid-tones and deep teal-blue shadows on the left sides and undersides, rich colours, deep teal-green and blue-green leaves with silver-blue rims and no bright emerald green, mid-bright and never black, no pink, no purple, no black areas, no people, no animals, no ladders, no flags, no signs, no glow, no text, flat solid magenta background, the feet cut off flat on one line at the bottom",
+    "magenta": true
+  },
+  {
+    "name": "kr-cove-stacks",
+    "ratio": "21:9 (Ultrawide)",
+    "seed": 2918,
+    "text": "pixel art side-scrolling game middle background layer, straight side view, a row of four rocky sea stacks standing apart with wide gaps of flat magenta between them, every one whole and complete inside the picture: a tall narrow stack of rounded granite with one wind-bent tree on top; a low wide rock with a natural arch through it, the arch opening flat magenta; a pair of rounded boulders leaning together; a flat-topped rock with the bleached ribs of a wrecked boat lying on it, each rising straight up from one flat waterline along the bottom, a dark band of barnacles and weed at their feet, grey granite with pale lichen lit by bright cool blue-white moonlight from the upper right with moonlit blue-grey mid-tones and deep teal-blue shadows on the left sides and undersides, mid-bright and never black, no water, no waves, no reflections, no glow, no people, no birds, no flags, no pink, no purple, no black areas, no text, nothing touching the top or the sides of the picture, cut off flat on one line at the bottom",
+    "magenta": true
+  },
+  {
+    "name": "kr-tile-beach-dress-a",
+    "ratio": "16:9 (Widescreen)",
+    "seed": 2919,
+    "text": "pixel art sheet of separate small set dressing sprites that sit on the terrain tiles of a side-scrolling game, straight side view, three rows, each sprite on its own flat foot line, evenly spaced and not touching: a big spiral conch shell; a cluster of three small cowrie and scallop shells; an orange starfish; a black spiny sea urchin; a chunk of white branching coral; a small rounded granite boulder with barnacles; a pair of smooth pebbles; a small spiral shell with a hermit crab's legs showing; a heap of dark olive seaweed; a round blue-green glass fishing float in a rope sling; a short bleached driftwood log; a broken oar blade half buried in sand; found on a white sand beach, lit by low warm orange-gold sunset light from the right with cool deep blue shadows on the left sides and undersides, pale sand under each only as a small flat mound, the shade deep blue and never black, no ladders, no flags, no symbols, no people, no text, no pink, no purple, no violet, no black areas, clear readable details, dark outlines",
+    "magenta": true
+  },
+  {
+    "name": "kr-tile-beach-dress-b",
+    "ratio": "16:9 (Widescreen)",
+    "seed": 2920,
+    "text": "pixel art sheet of separate small set dressing sprites that sit on the terrain tiles of a side-scrolling game, straight side view, three rows, each sprite on its own flat foot line, evenly spaced and not touching: a tuft of tall beach grass with seed heads; a low mat of beach creeper with round olive-green leaves; a sprouting coconut with two young leaves; a fallen green coconut beside a brown husk; a fallen dry palm frond; a small spiky pandanus seedling; a coil of old tan rope; a wooden fish crate half buried in sand; a small rusty iron boat anchor; three bamboo stakes in a row with a cord between them; a small heap of sand with one shell on top; a cold beach fire ring of stones with burnt sticks; found on a white sand beach, lit by low warm orange-gold sunset light from the right with cool deep blue shadows on the left sides and undersides, olive and deep teal-green leaves with orange-gold rims and no bright emerald green, the shade deep blue and never black, no ladders, no flags, no symbols, no people, no text, no pink, no purple, no violet, no black areas, clear readable details, dark outlines",
+    "magenta": true
+  },
+  {
+    "name": "kr-tile-village-dress-b",
+    "ratio": "16:9 (Widescreen)",
+    "seed": 2921,
+    "text": "pixel art sheet of separate small set dressing sprites that sit on the terrain tiles of a side-scrolling game, straight side view, three rows, each sprite on its own flat foot line, evenly spaced and not touching: a round fish basket with a lid drawn as a solid shape; a stack of three flat drying trays of small silver fish; a string of dried squid on a bamboo pole across two forked sticks; a big clay water jar with a wooden ladle; a charcoal cooking stove with a black pot; a low plank stool with a tin bowl; a chili plant growing in an old tin; a coil of rope with a cork float; a pair of crossed oars leaning; a wooden bucket of crabs; a cone-shaped bamboo fish trap drawn as a solid shape with no see-through gaps; a folded hammock on a peg post; found on the plank decks of a fishing village, weathered silver-grey wood, bamboo and clay lit by soft cool blue evening light from the upper right with deep teal-blue shadows on the left sides and undersides, the shade deep teal-blue and never black, no ladders, no flags, no symbols, no people, no text, no pink, no purple, no black areas, clear readable details, dark outlines",
+    "magenta": true
+  },
+  {
+    "name": "kr-tile-pier-dress-b",
+    "ratio": "16:9 (Widescreen)",
+    "seed": 2922,
+    "text": "pixel art sheet of separate small set dressing sprites that sit on the terrain tiles of a side-scrolling game, straight side view, three rows, each sprite on its own flat foot line, evenly spaced and not touching: a wooden fish crate full of silver fish and crushed ice; a stack of two empty fish crates; a wooden cask lying on its side; an upright barrel with a tin dipper; a round crab pot drawn as a solid shape with no see-through gaps; a heap of round blue-green glass floats in a rope sling; a pile of four tan salt sacks; a hanging weighing scale on a timber tripod; a wooden tub of squid; a rolled tan sail tied with cord; a bucket with a mop; a small heap of oyster shells; the cargo of a fishing pier, weathered wood, tan canvas and rusty iron lit by bright cool blue-white moonlight from the upper right with moonlit blue-grey mid-tones and deep teal-blue shadows on the left sides and undersides, the shade deep teal-blue and never black, no ladders, no flags, no symbols, no people, no text, no pink, no purple, no black areas, clear readable details, dark outlines",
+    "magenta": true
+  },
+  {
+    "name": "kr-tile-hill-dress-a",
+    "ratio": "16:9 (Widescreen)",
+    "seed": 2923,
+    "text": "pixel art sheet of separate small set dressing sprites that sit on the terrain tiles of a side-scrolling game, straight side view, three rows, each sprite on its own flat foot line, evenly spaced and not touching: a clump of sword ferns; a big elephant-ear leaf plant; a cluster of pale cream mushrooms on a rotting log; a white wild orchid on a mossy branch; a bunch of thick pale roots coming out of the ground; a hanging curtain of thin vines with a flat top, made to hang under a ledge; a second shorter hanging vine with a flat top; a cushion of moss on a small stone; a fallen coconut beside a sprouting one; a clump of young bamboo shoots; a small fan palm seedling; a heap of fallen leaves; the plants of an island jungle path, lit by bright cool blue-white moonlight from the upper right with moonlit blue-grey mid-tones and deep teal-blue shadows on the left sides and undersides, deep teal-green and blue-green leaves with silver-blue rims and no bright emerald green, the white orchid and the pale mushrooms plain and not glowing, the shade deep teal-blue and never black, no ladders, no flags, no symbols, no people, no text, no pink, no purple, no black areas, clear readable details, dark outlines",
+    "magenta": true
+  },
+  {
+    "name": "kr-tile-hill-dress-b",
+    "ratio": "16:9 (Widescreen)",
+    "seed": 2924,
+    "text": "pixel art sheet of separate small set dressing sprites that sit on the terrain tiles of a side-scrolling game, straight side view, three rows, each sprite on its own flat foot line, evenly spaced and not touching: a small mossy rounded boulder; a pair of boulders with a fern between them; an old square stone marker post, leaning; a little stone shrine niche with three lit candle stubs; an offering of a coconut, a hand of bananas and three incense sticks on a banana leaf; a cairn of five flat stones; a raider's lashed supply bundle with a bedroll on top; a cold campfire ring of stones with a black pot on a tripod of sticks; a rack of three harpoons; an ox horn hanging on a peg post; a small cask of lamp oil with a tin funnel; a heap of rope with an iron hook; found beside an island jungle path, mossy grey granite, weathered wood and rusty iron lit by bright cool blue-white moonlight from the upper right with moonlit blue-grey mid-tones and deep teal-blue shadows on the left sides and undersides, the candle flames tiny and warm amber with no halo, deep teal-green and blue-green leaves with silver-blue rims and no bright emerald green, the shade deep teal-blue and never black, no ladders, no flags, no symbols, no people, no text, no pink, no purple, no black areas, clear readable details, dark outlines",
+    "magenta": true
+  },
+  {
+    "name": "kr-loot-food",
+    "ratio": "16:9 (Widescreen)",
+    "seed": 2925,
+    "text": "pixel art sheet of separate small game item icons, simple bold shapes, thick dark outline, warm light from the right on each: a grilled squid on a bamboo skewer; a green coconut cut open at the top with a bamboo straw; a steamed crab with a red-orange shell on a banana leaf; a grilled whole fish on a stick; a ripe yellow mango with one leaf; a small hand of yellow bananas; a clay cup of sugar palm juice; a banana-leaf parcel of sticky rice tied with string; no pink, no purple, no text",
+    "magenta": true
+  },
+  {
+    "name": "kr-loot-treasure",
+    "ratio": "16:9 (Widescreen)",
+    "seed": 2926,
+    "text": "pixel art sheet of separate small game item icons, simple bold shapes, thick dark outline, warm light from the right on each: an open oyster shell holding one big white pearl; a small brass ship's compass with a plain dial; a round blue-green glass fishing float on a cord; a branch of red-orange coral; a spiral conch shell horn with a brass mouthpiece; a small brass storm lantern; a string of white shells; a small tan pouch spilling gold coins; no letters on the compass, no glow, no pink, no purple, no text",
+    "magenta": true
+  },
+  {
+    "name": "kr-life-village",
+    "ratio": "16:9 (Widescreen)",
+    "seed": 2927,
+    "text": "pixel art sheet of separate small game sprites of fishing village animals, side view, three rows, evenly spaced and not touching: top row one skinny tabby cat in four poses, sitting, walking, stretching, curled asleep; middle row one small tan dog asleep, the same dog sitting with its ears up, a brown hen roosting, a pale gecko on a short plank; bottom row six pale cream moths in different wing poses and a loose swarm of ten tiny gnats as dots; simple bold shapes lit by soft cool blue evening light from the upper right with a warm amber rim on the right side as from a lamp and deep teal-blue shade on the left sides, mid-bright and never black, no glow, no pink, no purple, no text, dark outlines",
+    "magenta": true
+  },
+  {
+    "name": "kr-breakables-a",
+    "ratio": "16:9 (Widescreen)",
+    "seed": 2928,
+    "text": "pixel art sheet of separate game sprites, straight side view, two rows: top row a wooden fish crate with rope handles and a wooden cask with iron hoops standing upright, bottom row the same crate smashed into broken planks with silver fish and crushed ice spilled out and the same cask burst into loose staves with its hoops fallen; weathered wood and rusty iron lit by bright cool blue-white moonlight from the upper right with lamp-lit warm brown wood and deep teal-blue shadows on the left sides and undersides, the same width and the same flat foot line above and below, no water, no glow, no pink, no purple, no text, clear readable details, dark outlines",
+    "magenta": true
+  },
+  {
+    "name": "kr-breakables-b",
+    "ratio": "16:9 (Widescreen)",
+    "seed": 2929,
+    "text": "pixel art sheet of separate game sprites, straight side view, two rows: top row a big clay rainwater jar with a wooden lid and a heap of six green coconuts tied together with rope, bottom row the same jar broken into curved clay shards with its lid fallen and the same coconuts scattered with two cracked open showing white flesh; warm brown clay and olive-green coconuts lit by bright cool blue-white moonlight from the upper right with lamp-lit warm brown wood and deep teal-blue shadows on the left sides and undersides, the same width and the same flat foot line above and below, no water, no glow, no pink, no purple, no text, clear readable details, dark outlines",
+    "magenta": true
+  },
+  {
+    "name": "kr-fx-debris",
+    "ratio": "16:9 (Widescreen)",
+    "seed": 2930,
+    "text": "pixel art sheet of separate small game debris sprites for things breaking, side view, two rows: wood splinters, a broken plank with a nail, a frayed rope end, three curved clay shards, a curved shard of a blue-green glass float, a tuft of tan palm thatch, a torn scrap of tan canvas, a broken bamboo rib, one small silver fish, half a cracked coconut, three small grey granite chips, a bent iron hoop; warm browns, tan, grey stone and rust with cool moonlight from the upper right on each, no glow, no pink, no purple, no text, clear readable details, dark outlines",
+    "magenta": true
+  },
+  {
+    "name": "kr-fx-water",
+    "ratio": "16:9 (Widescreen)",
+    "seed": 2931,
+    "text": "pixel art sheet of separate small water effect sprites for a calm sea, side view, evenly spaced and not touching: three ripple rings lying flat on the water from tiny to wide, a small splash of droplets from a footstep, a tall narrow splash column, a wide splash crown, a ring of white foam round a post, a curl of white foam on a rock, a cluster of falling drips, a soft puff of fine white waterfall spray; white and pale turquoise water with hard pixel edges and dark teal outlines, cool light from the upper right on each, no glow, no electric blue, no mist bank, no pink, no purple, no text",
+    "magenta": true
+  },
+  {
+    "name": "kr-fx-glow-splash",
+    "ratio": "16:9 (Widescreen)",
+    "seed": 2932,
+    "text": "pixel art sheet of separate game light effect sprites on a flat solid pure black #000000 background, evenly spaced, not touching, each one a soft glow drawn in a few dithered bands that fade into the black: a small splash crown of glowing droplets, a medium splash crown, a tall splash column with a spray of droplets at its top, a wide low burst as a body hits the water flat, a shower of falling glowing droplets, a single curved arc of droplets as from a kicking foot, a round cluster of rising bubbles, three single droplets with short tails, only light and no objects, electric cyan-blue with pale aqua-white cores only, each glow is its own light and brightest in its core, no green, no pink, no purple, no outlines, no text"
+  },
+  {
+    "name": "kr-fx-glow-rings",
+    "ratio": "16:9 (Widescreen)",
+    "seed": 2933,
+    "text": "pixel art sheet of separate game light effect sprites on a flat solid pure black #000000 background, evenly spaced, not touching, each one a soft glow drawn in a few dithered bands that fade into the black: a thin flat ring of light as it lies on the water round a post seen from the side, the same ring wider and fainter, the same ring widest and broken into dashes, a long thin level streak of light as it lies along a boat's waterline, a flat oval pool of soft light with a few bright twinkles in it like a tidepool, a smaller oval pool, a trail of four small flat oval footprints fading from bright to dim, three hanging drips of light of different lengths, a small four-point sparkle, only light and no objects, electric cyan-blue with pale aqua-white cores only, each glow is its own light and brightest in its core, no green, no pink, no purple, no outlines, no text"
+  },
+  {
+    "name": "kr-fx-lamp",
+    "ratio": "16:9 (Widescreen)",
+    "seed": 2934,
+    "text": "pixel art sheet of separate game light effect sprites on a flat solid pure black #000000 background, evenly spaced, not touching, each one a soft glow drawn in a few dithered bands that fade into the black: a filled round disc of warm amber lantern glow that is brightest in its centre, a smaller disc of the same glow, a wide flat oval pool of warm amber light as it falls on a plank floor seen from the side, a tall cone of warm light spreading downward from a small bright point at its top, a long wobbly vertical streak of orange lamp reflection on water made of short horizontal dashes, a shorter streak of the same, a small square of warm window light with a soft edge, a small four-point gold sparkle, only light and no objects, no lamps, amber and gold only, each glow is its own light and brightest in its core, no pink, no purple, no outlines, no text"
+  },
+  {
+    "name": "kr-fx-flame",
+    "ratio": "21:9 (Ultrawide)",
+    "seed": 2935,
+    "text": "pixel art sprite sheet on a flat solid pure black #000000 background, 4 frames in one row, evenly spaced, not touching, the same small campfire flame in every frame, each frame a different flicker shape: frame 1 upright, frame 2 leaning a little to the left, frame 3 tall and split in two tongues, frame 4 low and wide with three sparks rising, a gold core, orange body and red-orange tip with hard pixel edges, same size cells, flat bottom on one line, only flame, no logs, no smoke, the flame is its own light and brightest in its core, no pink, no purple, no outlines, no text"
+  },
+  {
+    "name": "kr-fx-dusk",
+    "ratio": "16:9 (Widescreen)",
+    "seed": 2936,
+    "text": "pixel art sheet of separate game light effect sprites on a flat solid pure black #000000 background, evenly spaced, not touching, each one a soft glow drawn in a few dithered bands that fade into the black: a wide low half-disc of orange-gold glow as it sits on a sea horizon, a very long wide shaft of orange-gold sunset light slanting gently down from the upper right to the lower left, almost level, a second narrower shaft at the same slant, a long tapering path of orange-gold sun glitter on water made of short horizontal dashes, a long thin level streak of gold light as it lies along the top of a rock, a soft round orange glow, two small four-point gold sparkles, only light and no objects, orange, amber and gold only, each glow is its own light and brightest in its core, no pink, no purple, no outlines, no text"
+  },
+  {
+    "name": "kr-fx-fireflies",
+    "ratio": "16:9 (Widescreen)",
+    "seed": 2937,
+    "text": "pixel art sheet of separate game light effect sprites on a flat solid pure black #000000 background, evenly spaced, not touching, each one a soft glow drawn in a few dithered bands that fade into the black: a loose cluster of twelve tiny firefly dots of three brightnesses, a second cluster of six, three single fireflies each with a small soft halo, the same three dimmed, three short curved firefly light trails, a loose ring of eight dots, only light and no objects, no insects drawn, warm gold-yellow only, each glow is its own light and brightest in its core, no green, no pink, no purple, no outlines, no text"
+  },
+  {
+    "name": "kr-fx-lift-ready",
+    "ratio": "16:9 (Widescreen)",
+    "seed": 2938,
+    "text": "pixel art sheet of separate game light effect sprites on a flat solid pure black #000000 background, evenly spaced, not touching, each one a soft glow drawn in a few dithered bands that fade into the black: a wide flat oval ring of amber-gold light as it lies on a floor seen from the side, a tall column of soft gold light rising from a flat base and fading upward, three chevron arrows of gold light pointing straight up one above another, three chevron arrows of gold light pointing straight down one below another, a round halo of amber lantern glow brightest in its centre, a ring of small gold sparks, two small four-point sparkles, three short curved arcs like the sound of a struck bell spreading to the right, only light and no objects, amber and gold only, each glow is its own light and brightest in its core, no pink, no purple, no outlines, no text"
+  },
+  {
+    "name": "kr-sky-dusk",
+    "ratio": "21:9 (Ultrawide)",
+    "seed": 2939,
+    "text": "pixel art, wide side-scrolling game background, fine detailed pixel art, sunset on a calm tropical sea seen from a white sand beach, the sun has just gone down behind the horizon about three quarters of the way across to the right and is not in the picture, the sky a rich gradient: burning orange and gold low on the right where the sun went down, warm coral-orange in the middle, deep dusky violet-blue at the top and on the left, long thin bars of cloud lit orange-gold underneath with violet-blue tops, the first two small stars high on the left, the sea horizon a straight level line a little below the middle of the image, three small far islands on the horizon as soft blue-grey shapes, the calm sea teal-blue with a long path of orange-gold glints toward the right, the low light comes from the right and warms the right side of every cloud, the lowest quarter of the image is pale and plain: smooth pale gold and soft aqua shallow water with little detail, no sun disc, no moon, no boats, no palms in front, no dark foreground, no characters, no birds, no mist, no light rays, no glowing water, no black areas, no bright pink, no magenta, no text"
+  },
+  {
+    "name": "kr-water-night",
+    "ratio": "21:9 (Ultrawide)",
+    "seed": 2940,
+    "text": "pixel art game terrain strip, straight side view of a calm tropical sea surface on a bright moonlit night, small gentle rolling wavelets along a flat top waterline in the top quarter of the image, deep teal-blue water with silver-white glints of moonlight from the upper right on every wavelet crest, a few thin lines of pale foam, the water deeper navy-teal toward the bottom, mid-dark teal and never black, the pattern repeats evenly so its left edge matches its right edge and it tiles sideways, no sky, no land, no boats, no characters, no electric blue glow, no glowing plankton, no black, no pink, no purple, no text"
+  },
+  {
+    "name": "kr-tile-hill-fill",
+    "ratio": "1:1 (Square)",
+    "seed": 2941,
+    "text": "pixel art seamless tileset texture for a side-scrolling platform game, the inside of a granite jungle hillside seen straight on in cross-section, close-up: big rounded grey granite blocks fitted together with fine cracks, packed red-brown jungle earth and thick pale tree roots between them, a few small pebbles and pockets of dark wet earth, cool blue-white moonlight from the upper right on the right side of every block and deep teal-blue shade on the left sides, mid-bright blue-grey all over with no dark areas, flat and even all over so it tiles up and down and sideways with seamless edges, no sky, no grass, no surface, no bricks, no built blocks, no water, no characters, no pink, no purple, no black, no text"
+  },
+  {
+    "name": "kr-beach-front",
+    "ratio": "21:9 (Ultrawide)",
+    "seed": 2942,
+    "text": "pixel art side-scrolling game foreground layer, straight side view from ground level, big shapes very close to the camera rising from the bottom edge with very wide gaps of flat magenta between them: a clump of tall beach grass, a rounded granite boulder with barnacles, a bleached driftwood branch, a spiky pandanus bush with blade leaves, a fallen coconut palm frond lying on the sand, and one big coconut palm frond hanging down from the top right corner, dark olive-brown and deep blue shapes with a thin bright orange-gold rim of low sunset light from the right on their right edges, simple inner detail, solid shapes with no holes, no bright emerald green, no pink, no purple, no violet, no text, nothing in the middle of the image between the frond at the top and the low shapes at the bottom",
+    "magenta": true
+  },
+  {
+    "name": "kr-village-mid",
+    "ratio": "21:9 (Ultrawide)",
+    "seed": 2943,
+    "text": "pixel art side-scrolling game middle background layer, straight side view, a row of four fishing houses on stilts standing apart with wide gaps of flat magenta between them, every one whole and complete inside the picture: a tall narrow plank house with a steep palm-thatch roof and a covered porch; a wide low house with a rust-red tin roof patched with thatch and a small boat hanging level on ropes under its floor; a two-storey net loft with an open upper floor holding rolled net bundles; a small cook house with a clay chimney pot and a big water jar on its porch; each one on six tall thin stilts with crossed bamboo braces, a short plank stair with a handrail to its porch, small square windows lit warm amber, strings of glass fishing floats under the eaves, weathered silver-grey driftwood planks, bamboo and tan thatch lit by soft cool blue evening light from the upper right with deep teal-blue shadows on the left sides and undersides, warm amber lantern light on the wood near each lamp, the open space between the stilts flat magenta, the stilts cut off flat on one line at the bottom, mid-bright and never black, no water, no reflections, no glow, no ladders, no nets stretched open, no flags, no signs, no people, no pink, no purple, no black areas, no text, nothing touching the top or the sides of the picture",
+    "magenta": true
+  },
+  {
+    "name": "kr-timber-front",
+    "ratio": "21:9 (Ultrawide)",
+    "seed": 2944,
+    "text": "pixel art side-scrolling game foreground layer, straight side view from deck level, big shapes very close to the camera rising from the bottom edge with very wide gaps of flat magenta between them: a thick mooring post wrapped with heavy rope, a shorter post with an iron ring, the curved bow of a moored boat, a ship's lantern with warm amber glass on an iron bracket post, a heap of rope coils with two round glass floats, and one string of round glass fishing floats hanging down from the top left corner, dark blue-grey shapes with a thin bright silver-blue rim of moonlight from the upper right on their right edges, simple inner detail, solid shapes with no holes, no nets, no glow, no pink, no purple, no text, nothing in the middle of the image between the string at the top and the low shapes at the bottom",
+    "magenta": true
+  },
+  {
+    "name": "kr-hill-front",
+    "ratio": "21:9 (Ultrawide)",
+    "seed": 2945,
+    "text": "pixel art side-scrolling game foreground layer, straight side view from ground level, big shapes very close to the camera rising from the bottom edge with very wide gaps of flat magenta between them: a huge elephant-ear leaf plant, a clump of sword ferns, a mossy rounded boulder, a tangle of buttress roots, and one thick liana vine with a few big leaves hanging down from the top left corner, dark teal and deep blue shapes with a thin bright silver-blue rim of moonlight from the upper right on their right edges, simple inner detail, solid shapes with no holes, no bright emerald green, no glow, no pink, no purple, no text, nothing in the middle of the image between the vine at the top and the low shapes at the bottom",
+    "magenta": true
+  },
+  {
+    "name": "kr-cove-arch",
+    "ratio": "16:9 (Widescreen)",
+    "seed": 2946,
+    "text": "pixel art game background set piece, one single thing, straight side view, the mouth of a sea cave seen from just outside it: a great natural arch of rounded grey granite like an upside-down letter U standing on two thick rock legs, the wide tall opening under the arch is empty flat magenta, pale hanging roots, ferns and a few short stalactites along the underside of the arch, jungle bushes and one leaning palm on top, a dark band of barnacles and weed at the foot of each leg, both legs cut off flat on one waterline at the bottom, grey granite with pale lichen and rust stains lit by bright cool blue-white moonlight from the upper right with moonlit blue-grey mid-tones and deep teal-blue shadows on the left sides and undersides, rich colours, deep teal-green and blue-green leaves with silver-blue rims and no bright emerald green, mid-bright and never black, no water, no waves, no glow, no people, no boats, no pink, no purple, no black areas, no text, whole and complete and not touching the edges of the picture, clear readable details, dark outlines",
+    "magenta": true
+  },
+  {
+    "name": "kr-tile-village-dress-a",
+    "ratio": "16:9 (Widescreen)",
+    "seed": 2947,
+    "text": "pixel art sheet of separate small game prop sprites, straight side view, the lamps of a fishing village, five lamps and each one drawn twice side by side, first unlit and then lit, in two rows, evenly spaced and not touching: a glass storm lantern hanging on an iron hook; a paper lantern shaped like a plain round fish on a bamboo stick; a small oil lamp standing on a three-legged stool; a tall bamboo lantern post with a cross arm and one hanging glass lantern; a plank shelf with three small candle jars; each unlit one has clear dark teal glass and each lit one has a small warm amber-gold flame and warm amber glass, the glow itself is not drawn, no halo and no rays, weathered silver-grey wood, bamboo and rusty iron lit by soft cool blue evening light from the upper right with deep teal-blue shadows on the left sides and undersides, the same size and the same foot line or hook in each pair, the shade deep teal-blue and never black, no ladders, no flags, no symbols, no people, no text, no pink, no purple, no black areas, clear readable details, dark outlines",
+    "magenta": true
+  },
+  {
+    "name": "kr-tile-pier-dress-a",
+    "ratio": "16:9 (Widescreen)",
+    "seed": 2948,
+    "text": "pixel art sheet of separate small set dressing sprites that sit on the terrain tiles of a side-scrolling game, straight side view, three rows, each sprite on its own flat foot line, evenly spaced and not touching: a thick timber mooring bollard with turns of heavy rope; a pair of iron cleats on a plank; a big coil of heavy rope; a rusty iron anchor leaning on its fluke; a heap of heavy iron chain; a rope fender hanging on a short cord from a peg; a brass ship's bell hanging in a timber bracket; the same bell swung to the right as it rings; a signal lantern on a tall iron post with clear dark teal glass, unlit; the same signal lantern with warm amber-gold glass and a small flame, lit; a two-wheeled hand cart; a plank gangway board with cleats; the hardware of a sea pier, heavy tarred brown timber, rusty iron and brass lit by bright cool blue-white moonlight from the upper right with moonlit blue-grey mid-tones and deep teal-blue shadows on the left sides and undersides, the glow of the lit lantern is not drawn, no halo and no rays, the shade deep teal-blue and never black, no ladders, no flags, no symbols, no people, no text, no pink, no purple, no black areas, clear readable details, dark outlines",
+    "magenta": true
+  },
+  {
+    "name": "kr-boat-deck-props",
+    "ratio": "16:9 (Widescreen)",
+    "seed": 2949,
+    "text": "pixel art sheet of separate game prop sprites that stand on the deck of a wooden sea raider ship, straight side view, two rows, each on its own flat foot line, evenly spaced and not touching: a low deckhouse cabin of brown teak planks with a curved plank roof, one round brass porthole and a closed plank door; a square cargo hatch with a raised timber rim and its plank lid shut; the same cargo hatch with its lid thrown open and leaning back; a wooden capstan with four bars; a ship's steering wheel on a post; a rack of six harpoons; a big rusty iron anchor lashed to a timber beam; a water barrel with a tin dipper; a ship's lantern on a short iron post with clear dark teal glass, unlit; the same ship's lantern with warm amber-gold glass, lit, with no halo; a long wooden spar hanging level on two thick ropes that go straight up to an iron ring each; a pile of three rolled rust-brown sails, brown teak, rust-red paint, brass and tan rope lit by bright cool blue-white moonlight from the upper right with moonlit blue-grey mid-tones and deep teal-blue shadows on the left sides and undersides, no nets, no rope ladders, the shade deep teal-blue and never black, no ladders, no flags, no symbols, no people, no text, no pink, no purple, no black areas, clear readable details, dark outlines",
+    "magenta": true
+  },
+  {
+    "name": "kr-life-shore",
+    "ratio": "16:9 (Widescreen)",
+    "seed": 2950,
+    "text": "pixel art sheet of separate small game sprites of sea shore animals, side view, three rows, evenly spaced and not touching: top row one big brown and blue-grey coconut crab in four poses, standing low, walking with two legs lifted, both claws raised, tucked down flat; middle row one small pale sand-coloured ghost crab in four running poses and one hermit crab in a spiral shell in two poses; bottom row one silver fish leaping in four poses of an arc, rising nose up, level at the top, diving nose down, and only its tail fin, and three small flying fish with spread fins; simple bold shapes lit by cool blue-white moonlight from the upper right with deep teal-blue shade on the left sides, mid-bright and never black, no water, no splashes, no glow, no pink, no purple, no text, dark outlines",
+    "magenta": true
+  },
+  {
+    "name": "kr-life-wings",
+    "ratio": "16:9 (Widescreen)",
+    "seed": 2951,
+    "text": "pixel art sheet of separate small game sprites of island birds and bats, side view, three rows, evenly spaced and not touching: top row one white-bellied sea eagle gliding in four poses, wings level, wings raised, wings lowered, banking; middle row one big brown fruit bat flying in four wing poses, wings up, wings level, wings down, wings folded forward; bottom row a white egret standing on one leg, the same egret with its neck stretched forward, a gull asleep with its head tucked in, and a small brown owl perched; solid bold wing shapes lit by cool blue-white moonlight from the upper right with deep teal-blue shade on the left sides, mid-bright and never black, no glow, no pink, no purple, no text, dark outlines",
+    "magenta": true
+  },
+  {
+    "name": "kr-barricade-break",
+    "ratio": "16:9 (Widescreen)",
+    "seed": 2952,
+    "text": "pixel art sheet of separate game sprites, straight side view, the same sea raider barricade in three states from left to right: whole, an old boat hull turned on its side as a wall, braced with two oars and a timber prop, fish crates and two round hide shields at its foot; damaged, the same hull cracked with planks snapped, one oar broken and a crate burst; broken, a low heap of hull planks, ribs, oars and a rolling cask; weathered grey-brown planks with faded teal-blue paint lit by bright cool blue-white moonlight from the upper right with lamp-lit warm brown wood and deep teal-blue shadows on the left sides and undersides, the same width and the same flat foot line in all three, no people, no flags, no nets, no water, no glow, no text, no pink, no purple, no black areas, clear readable details, dark outlines",
+    "magenta": true
+  },
+  {
+    "name": "kr-endwall",
+    "ratio": "16:9 (Widescreen)",
+    "seed": 2953,
+    "text": "pixel art sheet of 2 separate game sprites side by side with a wide gap of flat magenta between them, straight side view, the same sea raider gate twice, both the same size: two thick timber posts with a heavy double gate of upright planks between them bound with rope and iron bands, a cross beam above hung with three round glass fishing floats and one unlit ship's lantern; on the left whole and shut; on the right the same gate smashed open, one leaf hanging from one hinge and the other fallen in broken planks at its foot; heavy weathered timber and rusty iron lit by bright cool blue-white moonlight from the upper right with lamp-lit warm brown wood and deep teal-blue shadows on the left sides and undersides, the same posts and the same flat foot line in both, no people, no flags, no banners, no symbols, no nets, no ladders, no water, no glow, no text, no pink, no purple, no black areas, clear readable details, dark outlines",
+    "magenta": true
+  },
+  {
+    "name": "kr-obstacles-village",
+    "ratio": "16:9 (Widescreen)",
+    "seed": 2954,
+    "text": "pixel art sheet of separate large game obstacle sprites, straight side view, standing apart on one flat foot line with wide gaps of flat magenta between them, each one whole and complete, each taller than a standing man and wide enough for a crouching man to hide behind, solid with no see-through gaps: a stack of big cone-shaped bamboo fish traps piled three high and four wide and lashed with rope, drawn as solid tightly woven shapes, with two round glass floats hanging on it; a patched tan canvas sail hung out to dry on a bamboo frame like a wide screen that reaches down to the deck, with a boat hook leaning on it; a cluster of three man-high clay rainwater jars with wooden lids and two barrels; weathered silver-grey wood, bamboo, tan canvas and brown clay lit by soft cool blue evening light from the upper right with deep teal-blue shadows on the left sides and undersides, no nets stretched open, the wood weathered blue-grey and warm brown and never black, no water, no waves, no reflections, no glow, no ladders, no flags, no symbols, no people, no text, no pink, no purple, no black areas, clear readable details, dark outlines",
+    "magenta": true
+  },
+  {
+    "name": "kr-obstacles-pier",
+    "ratio": "16:9 (Widescreen)",
+    "seed": 2955,
+    "text": "pixel art sheet of separate large game obstacle sprites, straight side view, standing apart on one flat foot line with wide gaps of flat magenta between them, each one whole and complete, each taller than a standing man and wide enough for a crouching man to hide behind, solid with no see-through gaps: a tall stack of crates and sacks under a tan tarp lashed down with rope, with a hand hook hanging on it; a pyramid of six big barrels on their sides with coils of heavy rope piled against it; a small net store shed of brown planks with a slanted plank roof and a closed half door; heavy tarred brown timber, tan canvas and rusty iron lit by bright cool blue-white moonlight from the upper right with moonlit blue-grey mid-tones and deep teal-blue shadows on the left sides and undersides, no nets, the wood weathered blue-grey and warm brown and never black, no water, no waves, no reflections, no glow, no ladders, no flags, no symbols, no people, no text, no pink, no purple, no black areas, clear readable details, dark outlines",
+    "magenta": true
+  },
+  {
+    "name": "kr-obstacles-hill",
+    "ratio": "16:9 (Widescreen)",
+    "seed": 2956,
+    "text": "pixel art sheet of separate large game obstacle sprites, straight side view, standing apart on one flat foot line with wide gaps of flat magenta between them, each one whole and complete, each taller than a standing man and wide enough for a crouching man to hide behind, solid with no see-through gaps: a rounded grey granite boulder wrapped in the pale roots of a strangler fig with ferns at its foot; a raider lean-to, a patched tan tarp over a frame of poles that comes down to the ground at the front, with a bedroll and a black pot beside it; a dense clump of wild banana plants with broad leaves down to the ground; a stack of lamp-oil casks and crates under a tarp with an unlit lantern hanging on it; mossy stone, tan canvas and weathered wood lit by bright cool blue-white moonlight from the upper right with moonlit blue-grey mid-tones and deep teal-blue shadows on the left sides and undersides, deep teal-green and blue-green leaves with silver-blue rims and no bright emerald green, the shade deep teal-blue and never black, no ladders, no flags, no symbols, no people, no text, no pink, no purple, no black areas, clear readable details, dark outlines",
+    "magenta": true
+  },
+  {
+    "name": "kr-obstacles-sprung",
+    "ratio": "16:9 (Widescreen)",
+    "seed": 2957,
+    "text": "pixel art sheet of separate game sprites of things knocked aside when someone bursts out of a hiding place, side view, two rows, evenly spaced and not touching: a crumpled tan tarp flying through the air; three cone-shaped bamboo fish traps tumbling, drawn as solid shapes; a tan canvas sail panel slashed open with one long diagonal cut, its two flaps hanging; a plain plaited palm door mat torn off its cords; a barrel rolling on its side; a fallen frame of four lashed poles; a burst of five torn banana leaves; a snapped oar in two pieces; tan canvas, bamboo and weathered wood lit by bright cool blue-white moonlight from the upper right with lamp-lit warm brown wood and deep teal-blue shadows on the left sides and undersides, no nets, no people, no glow, no pink, no purple, no text, clear readable details, dark outlines",
+    "magenta": true
+  },
+  {
+    "name": "kr-fx-sand",
+    "ratio": "16:9 (Widescreen)",
+    "seed": 2958,
+    "text": "pixel art sheet of separate small game effect sprites of beach sand, side view, two rows, evenly spaced and not touching: top row a burst of sand in four stages, a low smooth mound of pale sand, the same mound cracked and shaking with grains jumping off it, a tall spray of sand bursting upward, falling clumps of sand; bottom row three puffs of kicked pale sand from tiny to wide, a falling green coconut, the same coconut split into two halves showing white flesh, a falling dry palm frond; pale cream and tan sand with hard pixel edges and tan outlines, warm light from the right on each, no mist, no smoke, no glow, no pink, no purple, no text",
+    "magenta": true
+  },
+  {
+    "name": "kr-fx-boss",
+    "ratio": "16:9 (Widescreen)",
+    "seed": 2959,
+    "text": "pixel art sheet of separate game effect sprites for a boss fight on a ship's deck, side view, evenly spaced and not touching: a wide flat ring of splintered deck planks and dust flying outward as seen from the side; a tall column of white sea water bursting upward; a long thin motion streak as left behind a thrown harpoon; a wide curved arc of heavy iron chain links in full swing; a curling wave crest of white foam breaking over a rail; a spray of deck splinters; a round ring of white bubbles; a rolling dented brass helmet; white and pale turquoise water, rusty iron, brass and brown wood with cool moonlight from the upper right on each, no glow, no electric blue, no people, no pink, no purple, no text, clear readable details, dark outlines",
+    "magenta": true
+  },
+  {
+    "name": "kr-fx-glow-step",
+    "ratio": "21:9 (Ultrawide)",
+    "seed": 2960,
+    "text": "pixel art sprite sheet on a flat solid pure black #000000 background, 6 frames in one row, evenly spaced, not touching, the same footstep in glowing sea plankton on wet sand seen from the side in every frame, each frame a later moment: frame 1 a small bright flat oval of light, frame 2 the oval wider with a few tiny sparks jumping up from it, frame 3 a wide flat ring with a hollow middle and scattered sparks, frame 4 a wider thinner broken ring, frame 5 a few fading specks in a flat oval, frame 6 two last dim specks; same size cells, flat bottom on one line, only light and no objects, electric cyan-blue with pale aqua-white cores only, each glow is its own light and brightest in its core, no green, no pink, no purple, no outlines, no text"
+  },
+  {
+    "name": "kr-fx-glow-trails",
+    "ratio": "16:9 (Widescreen)",
+    "seed": 2961,
+    "text": "pixel art sheet of separate game light effect sprites on a flat solid pure black #000000 background, evenly spaced, not touching, each one a soft glow drawn in a few dithered bands that fade into the black: a long thin wavy trail like a fish darting under water, thick and bright at its head and fading to specks at its tail; a shorter curved trail; a long flat wedge of two spreading lines of sparkle like a boat's wake seen from the side; a slow fat S-shaped trail of a swimmer under water with a few bubbles; a loose school of twelve tiny dashes all pointing the same way; three small bell-shaped jellyfish made only of soft light with short trailing threads, each in a different pulse shape; one spiral swirl, only light and no objects, electric cyan-blue with pale aqua-white cores only, each glow is its own light and brightest in its core, no green, no pink, no purple, no outlines, no text"
+  },
+  {
+    "name": "kr-fx-glow-specks",
+    "ratio": "1:1 (Square)",
+    "seed": 2962,
+    "text": "pixel art seamless effect texture on a flat solid pure black #000000 background, a sparse even scatter of tiny glowing specks of sea plankton, single pixels, small two-pixel dots and a few tiny four-point twinkles, more empty black than specks, even all over with no clusters and no lines so it tiles up and down and sideways with seamless edges, only light and no objects, electric cyan-blue with pale aqua-white cores only, each glow is its own light and brightest in its core, no green, no pink, no purple, no outlines, no text"
+  },
+  {
+    "name": "kr-fx-glow-wash",
+    "ratio": "21:9 (Ultrawide)",
+    "seed": 2963,
+    "text": "pixel art sprite sheet on a flat solid pure black #000000 background, 3 frames in one row, evenly spaced, not touching, the same wave of glowing sea water washing across a ship's deck seen from the side, drawn only as light: frame 1 a tall curling wall of water rising at the left of its cell, frame 2 the wall breaking forward into a long low rolling surge with a spray of droplets above it, frame 3 a thin flat sheet spreading out with small puddles and sparkles; bright crests and darker bodies in a few dithered bands, same size cells, flat bottom on one line, only light and no objects, electric cyan-blue with pale aqua-white cores only, each glow is its own light and brightest in its core, no green, no pink, no purple, no outlines, no text"
+  },
+  {
+    "name": "kr-fx-moon",
+    "ratio": "16:9 (Widescreen)",
+    "seed": 2964,
+    "text": "pixel art sheet of separate game light effect sprites on a flat solid pure black #000000 background, evenly spaced, not touching, each one a soft glow drawn in a few dithered bands that fade into the black: a big filled round disc of pale blue-white moon glow that is brightest in its centre, a thin wide ring like a halo round the moon, a long tapering path of pale silver moonlight on water made of short horizontal dashes, three long thin shafts of pale blue-white moonlight slanting down from the upper right to the lower left as through leaves, a long narrow cone of pale gold-white lighthouse beam that widens toward the left, a second wider and fainter cone of the same beam, a bright six-point lamp flare, four small four-point star twinkles of different sizes, one shooting star with a short tail, only light and no objects, pale silver-blue and pale gold-white only, each glow is its own light and brightest in its core, no pink, no purple, no outlines, no text"
+  },
+  {
+    "name": "kr-fx-ambush",
+    "ratio": "16:9 (Widescreen)",
+    "seed": 2965,
+    "text": "pixel art sheet of separate game light effect sprites on a flat solid pure black #000000 background, evenly spaced, not touching, each one a soft glow drawn in a few dithered bands that fade into the black: a pair of small narrow glinting eyes as two short slanted slits of light, a second pair set wider apart, one sharp glint on a blade as a thin four-point star with one long ray, a small burst of eight short rays spreading from a centre like a sudden alarm, three short curved shake lines on each side of an empty middle, a small soft puff ring, a tiny flicker of amber lantern light, only light and no objects, no faces, white-gold and pale amber only, each glow is its own light and brightest in its core, no pink, no purple, no outlines, no text"
+  },
+  {
+    "name": "kr-fx-boss-light",
+    "ratio": "16:9 (Widescreen)",
+    "seed": 2966,
+    "text": "pixel art sheet of separate game light effect sprites on a flat solid pure black #000000 background, evenly spaced, not touching, each one a soft glow drawn in a few dithered bands that fade into the black: a wide flat shock ring of electric cyan-blue light as it spreads over a deck seen from the side, a tall narrow column of cyan-blue light as water bursts upward, a long fat glowing trail of a big swimmer under water with a bright round head and a fading tail, a big burst of glowing spray, a curved arc of cyan sparks as left by a swung chain, a ring of rising bubbles of light, a round disc of warm amber glow like a lit porthole, a thin bright streak of white light as along a harpoon, only light and no objects, electric cyan-blue with pale aqua-white cores and one warm amber disc, each glow is its own light and brightest in its core, no green, no pink, no purple, no outlines, no text"
+  },
+  {
+    "name": "kr-tile-beach-top",
+    "ratio": "21:9 (Ultrawide)",
+    "seed": 2967,
+    "text": "pixel art tileset sheet for a side-scrolling platform game, straight side view at eye level, flat with no perspective, only the front faces are visible and the top surfaces are not visible, one long top-edge terrain strip that runs perfectly level across the full width from the left edge to the right edge of the picture, as a band across the middle of the picture with flat magenta above it and below it: the walkable top line is one straight level line, on it a thin lip of fine pale cream-white sand with a few small shells and short tufts of beach grass that hangs a few pixels over the front, and under the lip two courses of packed pale cream and tan beach sand in soft level layers with thin lines of crushed shell, small white shells, bits of white coral, round pebbles and rounded grey granite stones set in it, everything sized in the same equal square units on one regular pixel grid, the band is cut off straight and flat along its bottom so more tiles can go under it, the same all along so its left end matches its right end and it tiles sideways with a seamless edge, lit by low warm orange-gold sunset light from the right with cool deep blue shadows on the left sides and undersides, nothing standing on it, no plants taller than the grass, the shade deep blue and never black, no ladders, no flags, no symbols, no people, no text, no pink, no purple, no violet, no black areas, clear readable details, dark outlines",
+    "magenta": true
+  },
+  {
+    "name": "kr-tile-beach-caps",
+    "ratio": "16:9 (Widescreen)",
+    "seed": 2968,
+    "text": "pixel art tileset sheet for a side-scrolling platform game, straight side view at eye level, flat with no perspective, only the front faces are visible and the top surfaces are not visible, 2 separate end cap pieces of a raised bank of beach sand standing apart with a wide gap of flat magenta between them: on the left a left end cap whose outer side is its left side, on the right a right end cap whose outer side is its right side, each three units wide and four units tall with a straight level walkable top line and on it a thin lip of fine pale cream-white sand with a few small shells and short tufts of beach grass that hangs a few pixels over the front, each made of packed pale cream and tan beach sand in soft level layers with thin lines of crushed shell, small white shells, bits of white coral, round pebbles and rounded grey granite stones set in it, everything sized in the same equal square units on one regular pixel grid, the outer side of each is a crumbling bank edge: sand slumped away in steps, a rounded grey granite boulder showing through, pale palm roots hanging out and a tuft of beach grass about to fall, the inner side and the bottom of each are cut off perfectly straight and flat so it joins the next tile, the left cap's outer face is in deep blue shade and the right cap's outer face is bright, lit by low warm orange-gold sunset light from the right with cool deep blue shadows on the left sides and undersides, flat magenta open air beyond each outer side, the shade deep blue and never black, no ladders, no flags, no symbols, no people, no text, no pink, no purple, no violet, no black areas, clear readable details, dark outlines",
+    "magenta": true
+  },
+  {
+    "name": "kr-tile-beach-under",
+    "ratio": "21:9 (Ultrawide)",
+    "seed": 2969,
+    "text": "pixel art tileset sheet for a side-scrolling platform game, straight side view at eye level, flat with no perspective, only the front faces are visible and the top surfaces are not visible, one long underside strip of an overhanging bank of beach sand that runs level across the full width from the left edge to the right edge of the picture, as a band across the upper half of the picture with flat magenta below it: its top is cut off perfectly straight and flat so it joins the next tile because it hangs under other tiles, one course of packed pale cream and tan beach sand in soft level layers with thin lines of crushed shell, small white shells, bits of white coral, round pebbles and rounded grey granite stones set in it, everything sized in the same equal square units on one regular pixel grid, and below that a ragged underside hanging down: pale palm roots of different lengths, clumps of sand held together by roots, small rounded stones about to drop, hanging strands of dry olive seaweed and a few barnacles, dry with no water drops, the same all along so its left end matches its right end and it tiles sideways with a seamless edge, lit by low warm orange-gold sunset light from the right with cool deep blue shadows on the left sides and undersides, the low light catching the right side of every hanging root, the underside itself in deep blue shade, the shade deep blue and never black, no ladders, no flags, no symbols, no people, no text, no pink, no purple, no violet, no black areas, clear readable details, dark outlines",
+    "magenta": true
+  },
+  {
+    "name": "kr-tile-beach-slopes",
+    "ratio": "16:9 (Widescreen)",
+    "seed": 2970,
+    "text": "pixel art tileset sheet for a side-scrolling platform game, straight side view at eye level, flat with no perspective, only the front faces are visible and the top surfaces are not visible, 4 separate terrain pieces standing apart on one foot line with gaps of flat magenta, each a solid wedge with filled ground underneath: a gentle sand dune slope that rises from left to right, the same dune slope falling from left to right, a low rounded granite rock step up one unit tall rising to the right, a low rounded granite rock step down one unit tall falling to the right, the two dunes with a walkable top line and on it a thin lip of fine pale cream-white sand with a few small shells and short tufts of beach grass that hangs a few pixels over the front and made of packed pale cream and tan beach sand in soft level layers with thin lines of crushed shell, small white shells, bits of white coral, round pebbles and rounded grey granite stones set in it, the two rock steps of smooth grey granite with pale lichen and sand drifted in their corners, everything sized in the same equal square units on one regular pixel grid, the sides and the bottom of each piece are cut off perfectly straight and flat so it joins the next tile, lit by low warm orange-gold sunset light from the right with cool deep blue shadows on the left sides and undersides, the shade deep blue and never black, no ladders, no flags, no symbols, no people, no text, no pink, no purple, no violet, no black areas, clear readable details, dark outlines",
+    "magenta": true
+  },
+  {
+    "name": "kr-tile-beach-ledges",
+    "ratio": "16:9 (Widescreen)",
+    "seed": 2971,
+    "text": "pixel art tileset sheet for a side-scrolling platform game, straight side view at eye level, flat with no perspective, only the front faces are visible and the top surfaces are not visible, 3 separate floating platform pieces standing apart with wide gaps of flat magenta, not touching: one unit wide, two units wide and three units wide, each a slab of smooth rounded grey granite floating free in the air, one course thick, with a straight level walkable top line and on it a thin dusting of pale sand and one tuft of beach grass, and a rounded underside with barnacles, a hanging strand of dry olive seaweed and a few pale roots, the two ends of each piece rounded, fine cracks and pale lichen, everything sized in the same equal square units on one regular pixel grid, lit by low warm orange-gold sunset light from the right with cool deep blue shadows on the left sides and undersides, flat magenta all around each piece, the shade deep blue and never black, no ladders, no flags, no symbols, no people, no text, no pink, no purple, no violet, no black areas, clear readable details, dark outlines",
+    "magenta": true
+  },
+  {
+    "name": "kr-tile-beach-boulders",
+    "ratio": "16:9 (Widescreen)",
+    "seed": 2972,
+    "text": "pixel art tileset sheet for a side-scrolling platform game, straight side view at eye level, flat with no perspective, only the front faces are visible and the top surfaces are not visible, 4 separate giant boulders of a tropical beach standing apart on one foot line with gaps of flat magenta, each with a level top for a fighter to stand on: a low wide slab one unit tall and three units wide; a tall cracked boulder three units tall and three units wide with a flat top; a pair of boulders leaning together two units tall with an arch-shaped gap under them big enough to walk through, the gap flat magenta; a stack of two boulders two units tall with a stepped side; smooth rounded grey granite with pale lichen, fine cracks, a dark tide line of barnacles near the bottom and pale sand drifted at their feet, everything sized in the same equal square units on one regular pixel grid, lit by low warm orange-gold sunset light from the right with cool deep blue shadows on the left sides and undersides, the right sides glowing warm orange, the shade deep blue and never black, no ladders, no flags, no symbols, no people, no text, no pink, no purple, no violet, no black areas, clear readable details, dark outlines",
+    "magenta": true
+  },
+  {
+    "name": "kr-tile-village-deck-top",
+    "ratio": "21:9 (Ultrawide)",
+    "seed": 2973,
+    "text": "pixel art game platform sprite, straight side view at eye level like a side-scrolling platform game, one long plank walkway of a fishing village on stilts seen exactly edge-on as a perfectly level horizontal strip across the full width from the left edge to the right edge, as a band across the middle of the picture with flat magenta above it and below it: on top a single row of thick plank ends side by side whose straight level top line is the walk line, under them one long level beam bound with rope lashings and the round ends of bamboo joists at even spacing, a few planks cracked or patched, only the front edge of the walkway is visible and its top surface is not visible, it repeats evenly so its left end matches its right end and it tiles sideways with a seamless edge, cut off straight and flat under the beam, weathered silver-grey driftwood planks, bamboo and tan rope lashings lit by soft cool blue evening light from the upper right with deep teal-blue shadows on the left sides and undersides, the plank ends warm brown, no posts, no rails, no lamps, the wood weathered blue-grey and warm brown and never black, no water, no waves, no reflections, no glow, no ladders, no flags, no symbols, no people, no text, no pink, no purple, no black areas, clear readable details, dark outlines",
+    "magenta": true
+  },
+  {
+    "name": "kr-tile-village-caps",
+    "ratio": "16:9 (Widescreen)",
+    "seed": 2974,
+    "text": "pixel art tileset sheet for a side-scrolling platform game, straight side view at eye level, flat with no perspective, only the front faces are visible and the top surfaces are not visible, 3 separate end pieces of a plank walkway on stilts standing apart with wide gaps of flat magenta: a left end, the first four planks of a walkway on their beam starting at a stout round stilt post with a short rope-rail post and a coil of rope on top, the walkway going off to the right and cut off straight; a right end, the last four planks coming in from the left and ending at the same kind of stilt post, cut off straight on its left; a broken end, a stilt post with snapped planks hanging down from it, a split beam and loose rope ends; every stilt post runs down three units below the deck and is cut off perfectly straight and flat so it joins the next tile at the bottom, weathered silver-grey driftwood planks, bamboo and tan rope lashings lit by soft cool blue evening light from the upper right with deep teal-blue shadows on the left sides and undersides, the open space under the planks flat magenta, the wood weathered blue-grey and warm brown and never black, no water, no waves, no reflections, no glow, no ladders, no flags, no symbols, no people, no text, no pink, no purple, no black areas, clear readable details, dark outlines",
+    "magenta": true
+  },
+  {
+    "name": "kr-tile-village-piles",
+    "ratio": "16:9 (Widescreen)",
+    "seed": 2975,
+    "text": "pixel art tileset sheet for a side-scrolling platform game, straight side view at eye level, flat with no perspective, only the front faces are visible and the top surfaces are not visible, 4 separate tall narrow vertical pieces side by side with wide gaps of flat magenta between them, all the same height and each as tall as the picture allows without touching its edges: a single round timber stilt post with rope lashings that is the same from top to bottom so it tiles up and down; the foot of the same stilt post with a wide band of barnacles and dark weed round its lower part, cut off flat at the bottom; a pair of stilt posts two units apart joined by two crossed bamboo braces, the spaces between them flat magenta; a thick bundle of three bamboo poles lashed together that is the same from top to bottom; weathered silver-grey driftwood planks, bamboo and tan rope lashings lit by soft cool blue evening light from the upper right with deep teal-blue shadows on the left sides and undersides, each cut off flat at its top and at its bottom, the wood weathered blue-grey and warm brown and never black, no water, no waves, no reflections, no glow, no ladders, no flags, no symbols, no people, no text, no pink, no purple, no black areas, clear readable details, dark outlines",
+    "magenta": true
+  },
+  {
+    "name": "kr-tile-village-under",
+    "ratio": "21:9 (Ultrawide)",
+    "seed": 2976,
+    "text": "pixel art tileset sheet for a side-scrolling platform game, straight side view at eye level, flat with no perspective, only the front faces are visible and the top surfaces are not visible, one long underside strip of a plank walkway on stilts that runs level across the full width from the left edge to the right edge of the picture, as a band across the upper half of the picture with flat magenta below it: its top is cut off perfectly straight and flat so it joins the next tile because it hangs under the deck tiles, one level beam with round bamboo joist ends, and hanging under it at uneven spacing: loops of tan rope, round blue-green glass fishing floats on short cords, strings of small dried fish, a hanging wooden bucket, a rolled net bundle tied up as a solid shape and tufts of dry weed, the same all along so its left end matches its right end and it tiles sideways with a seamless edge, weathered silver-grey driftwood planks, bamboo and tan rope lashings lit by soft cool blue evening light from the upper right with deep teal-blue shadows on the left sides and undersides, no nets stretched open, the wood weathered blue-grey and warm brown and never black, no water, no waves, no reflections, no glow, no ladders, no flags, no symbols, no people, no text, no pink, no purple, no black areas, clear readable details, dark outlines",
+    "magenta": true
+  },
+  {
+    "name": "kr-tile-village-stairs",
+    "ratio": "16:9 (Widescreen)",
+    "seed": 2977,
+    "text": "pixel art tileset sheet for a side-scrolling platform game, straight side view at eye level, flat with no perspective, only the front faces are visible and the top surfaces are not visible, 4 separate pieces standing apart on one foot line with gaps of flat magenta: a plank stair that rises two units from left to right, wide deep steps on two solid stringer boards with a rope handrail on short posts; the same plank stair falling two units from left to right; a plank box step one unit tall with a rope handle; a gangplank ramp with cleats rising one unit gently to the right; each a solid shape with plank framing underneath and wide enough to walk up, weathered silver-grey driftwood planks, bamboo and tan rope lashings lit by soft cool blue evening light from the upper right with deep teal-blue shadows on the left sides and undersides, the bottom of each piece cut off perfectly straight and flat so it joins the next tile, steps and not rungs, the wood weathered blue-grey and warm brown and never black, no water, no waves, no reflections, no glow, no ladders, no flags, no symbols, no people, no text, no pink, no purple, no black areas, clear readable details, dark outlines",
+    "magenta": true
+  },
+  {
+    "name": "kr-tile-village-platforms",
+    "ratio": "16:9 (Widescreen)",
+    "seed": 2978,
+    "text": "pixel art sheet of 4 separate platform sprites for a side-scrolling game, straight side view at eye level, standing apart with wide gaps of flat magenta, each one a flat level deck seen edge-on with a straight level top line: a small plank deck two units wide hanging on two thick single ropes that go straight up from its ends, each rope ending in an iron ring at the top of the piece; the same hanging plank deck three units wide with an unlit glass lantern hanging under it; a plank deck two units wide on two timber trestles lashed with rope; a flat-bottomed wooden punt three units wide with a level plank deck from end to end and low sides, cut off flat along its waterline with no water drawn; weathered silver-grey driftwood planks, bamboo and tan rope lashings lit by soft cool blue evening light from the upper right with deep teal-blue shadows on the left sides and undersides, thick single ropes with no netting, the wood weathered blue-grey and warm brown and never black, no water, no waves, no reflections, no glow, no ladders, no flags, no symbols, no people, no text, no pink, no purple, no black areas, clear readable details, dark outlines",
+    "magenta": true
+  },
+  {
+    "name": "kr-tile-pier-top",
+    "ratio": "21:9 (Ultrawide)",
+    "seed": 2979,
+    "text": "pixel art game platform sprite, straight side view at eye level like a side-scrolling platform game, one long heavy sea pier deck seen exactly edge-on as a perfectly level horizontal strip across the full width from the left edge to the right edge, as a band across the middle of the picture with flat magenta above it and below it: on top a row of thick plank ends side by side whose straight level top line is the walk line, a heavy square kerb timber along the front edge with iron bolt heads, under it one deep level beam with iron straps and the square ends of cross beams at even spacing, two rusty mooring rings hanging, only the front edge of the pier is visible and its top surface is not visible, it repeats evenly so its left end matches its right end and it tiles sideways with a seamless edge, cut off straight and flat under the beam, heavy tarred brown timber with rusty iron bands and bolts lit by bright cool blue-white moonlight from the upper right with moonlit blue-grey mid-tones and deep teal-blue shadows on the left sides and undersides, the plank ends warm brown, no posts, no rails, no lamps, the wood weathered blue-grey and warm brown and never black, no water, no waves, no reflections, no glow, no ladders, no flags, no symbols, no people, no text, no pink, no purple, no black areas, clear readable details, dark outlines",
+    "magenta": true
+  },
+  {
+    "name": "kr-tile-pier-piles",
+    "ratio": "16:9 (Widescreen)",
+    "seed": 2980,
+    "text": "pixel art tileset sheet for a side-scrolling platform game, straight side view at eye level, flat with no perspective, only the front faces are visible and the top surfaces are not visible, 3 separate tall pieces side by side with wide gaps of flat magenta between them, all the same height and each as tall as the picture allows without touching its edges: a thick round tarred pier pile that is the same from top to bottom so it tiles up and down; the foot of the same pile with a wide band of barnacles and dark weed round its lower part, cut off flat at the bottom; one bay of pier framing, two thick piles three units apart joined by two crossed timber braces bolted with iron plates and one level beam, the spaces between the timbers flat magenta, the bay the same at its left and its right so it tiles sideways; heavy tarred brown timber with rusty iron bands and bolts lit by bright cool blue-white moonlight from the upper right with moonlit blue-grey mid-tones and deep teal-blue shadows on the left sides and undersides, each cut off flat at its top and at its bottom, every bay as tall as a standing man so it reads as framing and not as a ladder, the wood weathered blue-grey and warm brown and never black, no water, no waves, no reflections, no glow, no ladders, no flags, no symbols, no people, no text, no pink, no purple, no black areas, clear readable details, dark outlines",
+    "magenta": true
+  },
+  {
+    "name": "kr-tile-pier-pieces",
+    "ratio": "16:9 (Widescreen)",
+    "seed": 2981,
+    "text": "pixel art tileset sheet for a side-scrolling platform game, straight side view at eye level, flat with no perspective, only the front faces are visible and the top surfaces are not visible, 5 separate pieces of a heavy sea pier standing apart with wide gaps of flat magenta: a broken deck end that comes in from the left and breaks off at its right, snapped plank ends, a split kerb timber and one leaning pile under it, its left side cut off straight; a broken deck end that comes in from the right and breaks off at its left, its right side cut off straight; a heavy plank stair that goes down two units from left to right with a timber handrail, solid underneath; a stack of cargo crates built as two steps, one crate high and then two crates high; a cargo pallet of planks two units wide hanging level on four chains that meet at one iron hook ring above it; heavy tarred brown timber with rusty iron bands and bolts lit by bright cool blue-white moonlight from the upper right with moonlit blue-grey mid-tones and deep teal-blue shadows on the left sides and undersides, steps and not rungs, thick single chains with wide links, the wood weathered blue-grey and warm brown and never black, no water, no waves, no reflections, no glow, no ladders, no flags, no symbols, no people, no text, no pink, no purple, no black areas, clear readable details, dark outlines",
+    "magenta": true
+  },
+  {
+    "name": "kr-tile-pier-boats",
+    "ratio": "16:9 (Widescreen)",
+    "seed": 2982,
+    "text": "pixel art sheet of 3 separate game platform sprites, straight side view at eye level, 3 wooden sea fishing boats standing apart with wide gaps of flat magenta, each seen exactly from the side, floating level and cut off flat along its waterline at the bottom with no water drawn: a sturdy fishing boat with a flat fore deck, a small plank cabin with a flat roof to stand on and a short mast with a furled tan sail lashed to it; a long open boat with five plank thwarts and a flat stern deck; a small flat-bottomed punt with a level plank deck; faded teal-blue and rust-red paint over brown teak planks, rope fenders, one unlit ship's lantern each, every deck and the cabin roof a straight level line, lit by bright cool blue-white moonlight from the upper right with moonlit blue-grey mid-tones and deep teal-blue shadows on the left sides and undersides, the wood moonlit blue-grey and never black, no eyes painted on the bows, no flags, no symbols, no nets, no rope ladders, no people, no water, no waves, no reflections, no glow, no text, no pink, no purple, no black areas, clear readable details, dark outlines",
+    "magenta": true
+  },
+  {
+    "name": "kr-tile-hill-top",
+    "ratio": "21:9 (Ultrawide)",
+    "seed": 2983,
+    "text": "pixel art tileset sheet for a side-scrolling platform game, straight side view at eye level, flat with no perspective, only the front faces are visible and the top surfaces are not visible, one long top-edge terrain strip that runs perfectly level across the full width from the left edge to the right edge of the picture, as a band across the middle of the picture with flat magenta above it and below it: the walkable top line is one straight level line, on it a thin lip of deep teal-green moss, small ferns and fallen leaves that hangs a few pixels over the front, and under the lip two courses of big rounded grey granite blocks fitted together with fine cracks, packed red-brown jungle earth and thick pale tree roots between them, everything sized in the same equal square units on one regular pixel grid, the band is cut off straight and flat along its bottom so more tiles can go under it, the same all along so its left end matches its right end and it tiles sideways with a seamless edge, lit by bright cool blue-white moonlight from the upper right with moonlit blue-grey mid-tones and deep teal-blue shadows on the left sides and undersides, deep teal-green and blue-green leaves with silver-blue rims and no bright emerald green, nothing standing on it, no plants taller than the ferns, the shade deep teal-blue and never black, no ladders, no flags, no symbols, no people, no text, no pink, no purple, no black areas, clear readable details, dark outlines",
+    "magenta": true
+  },
+  {
+    "name": "kr-tile-hill-caps",
+    "ratio": "16:9 (Widescreen)",
+    "seed": 2984,
+    "text": "pixel art tileset sheet for a side-scrolling platform game, straight side view at eye level, flat with no perspective, only the front faces are visible and the top surfaces are not visible, 2 separate end cap pieces of a raised mass of jungle rock standing apart with a wide gap of flat magenta between them: on the left a left end cap whose outer side is its left side, on the right a right end cap whose outer side is its right side, each three units wide and four units tall with a straight level walkable top line and on it a thin lip of deep teal-green moss, small ferns and fallen leaves that hangs a few pixels over the front, each made of big rounded grey granite blocks fitted together with fine cracks, packed red-brown jungle earth and thick pale tree roots between them, everything sized in the same equal square units on one regular pixel grid, the outer side of each is a broken ragged cliff edge: blocks missing in steps, a small overhang at the top, pale roots, a fern and a thin vine hanging from it and one loose stone about to fall, the inner side and the bottom of each are cut off perfectly straight and flat so it joins the next tile, the left cap's outer face is in deep teal-blue shade and the right cap's outer face is bright silver-blue, lit by bright cool blue-white moonlight from the upper right with moonlit blue-grey mid-tones and deep teal-blue shadows on the left sides and undersides, deep teal-green and blue-green leaves with silver-blue rims and no bright emerald green, flat magenta open air beyond each outer side, the shade deep teal-blue and never black, no ladders, no flags, no symbols, no people, no text, no pink, no purple, no black areas, clear readable details, dark outlines",
+    "magenta": true
+  },
+  {
+    "name": "kr-tile-hill-under",
+    "ratio": "21:9 (Ultrawide)",
+    "seed": 2985,
+    "text": "pixel art tileset sheet for a side-scrolling platform game, straight side view at eye level, flat with no perspective, only the front faces are visible and the top surfaces are not visible, one long underside strip of an overhanging mass of jungle rock that runs level across the full width from the left edge to the right edge of the picture, as a band across the upper half of the picture with flat magenta below it: its top is cut off perfectly straight and flat so it joins the next tile because it hangs under other tiles, one course of big rounded grey granite blocks fitted together with fine cracks, packed red-brown jungle earth and thick pale tree roots between them, everything sized in the same equal square units on one regular pixel grid, and below that a ragged wet underside hanging down: short rounded stone teeth of different lengths, pale hanging roots, thin vines, beards of moss, small ferns and a few clear water drips, the same all along so its left end matches its right end and it tiles sideways with a seamless edge, lit by bright cool blue-white moonlight from the upper right with moonlit blue-grey mid-tones and deep teal-blue shadows on the left sides and undersides, the moonlight catching the right side of every hanging tooth, the underside itself in deep teal-blue shade, deep teal-green and blue-green leaves with silver-blue rims and no bright emerald green, the shade deep teal-blue and never black, no ladders, no flags, no symbols, no people, no text, no pink, no purple, no black areas, clear readable details, dark outlines",
+    "magenta": true
+  },
+  {
+    "name": "kr-tile-hill-steps",
+    "ratio": "16:9 (Widescreen)",
+    "seed": 2986,
+    "text": "pixel art tileset sheet for a side-scrolling platform game, straight side view at eye level, flat with no perspective, only the front faces are visible and the top surfaces are not visible, 4 separate terrain pieces standing apart on one foot line with gaps of flat magenta, each a solid wedge with filled rock underneath: a rock-cut stair that rises two units from left to right, four worn steps cut into grey granite with moss in their corners; the same rock-cut stair falling two units from left to right; a granite block step up one unit tall rising to the right with a moss lip; a granite block step down one unit tall falling to the right with a moss lip; each made of big rounded grey granite blocks fitted together with fine cracks, packed red-brown jungle earth and thick pale tree roots between them, everything sized in the same equal square units on one regular pixel grid, the sides and the bottom of each piece are cut off perfectly straight and flat so it joins the next tile, lit by bright cool blue-white moonlight from the upper right with moonlit blue-grey mid-tones and deep teal-blue shadows on the left sides and undersides, deep teal-green and blue-green leaves with silver-blue rims and no bright emerald green, the shade deep teal-blue and never black, no ladders, no flags, no symbols, no people, no text, no pink, no purple, no black areas, clear readable details, dark outlines",
+    "magenta": true
+  },
+  {
+    "name": "kr-tile-hill-ledges",
+    "ratio": "16:9 (Widescreen)",
+    "seed": 2987,
+    "text": "pixel art tileset sheet for a side-scrolling platform game, straight side view at eye level, flat with no perspective, only the front faces are visible and the top surfaces are not visible, 3 separate floating platform pieces standing apart with wide gaps of flat magenta, not touching: one unit wide, two units wide and three units wide, each a shelf of rounded grey granite floating free in the air, one course thick, with a straight level walkable top line and on it a thin lip of deep teal-green moss, small ferns and fallen leaves that hangs a few pixels over the front, and a full ragged underside hanging below it: short rounded stone teeth, pale hanging roots, a thin vine and a beard of moss, the two ends of each piece broken and rounded, everything sized in the same equal square units on one regular pixel grid, lit by bright cool blue-white moonlight from the upper right with moonlit blue-grey mid-tones and deep teal-blue shadows on the left sides and undersides, deep teal-green and blue-green leaves with silver-blue rims and no bright emerald green, flat magenta all around each piece, the shade deep teal-blue and never black, no ladders, no flags, no symbols, no people, no text, no pink, no purple, no black areas, clear readable details, dark outlines",
+    "magenta": true
+  },
+  {
+    "name": "kr-tile-hill-face",
+    "ratio": "16:9 (Widescreen)",
+    "seed": 2988,
+    "text": "pixel art tileset sheet for a side-scrolling platform game, straight side view at eye level, flat with no perspective, only the front faces are visible and the top surfaces are not visible, 3 separate tall narrow vertical strips side by side with wide gaps of flat magenta between them, all the same height and each as tall as the picture allows without touching its edges: a granite cliff side that looks left, its left side a rough outer rock face in deep teal-blue shade with a hanging fern and its right side cut straight; a granite cliff side that looks right, its right side a rough outer rock face lit bright silver-blue with a thin vine and its left side cut straight; a free-standing stack of rounded boulders two units wide with both sides rough; each made of big rounded grey granite blocks fitted together with fine cracks, packed red-brown jungle earth and thick pale tree roots between them, everything sized in the same equal square units on one regular pixel grid, each strip the same from top to bottom so it tiles up and down with a seamless edge and is cut off flat at its top and at its bottom, lit by bright cool blue-white moonlight from the upper right with moonlit blue-grey mid-tones and deep teal-blue shadows on the left sides and undersides, deep teal-green and blue-green leaves with silver-blue rims and no bright emerald green, the shade deep teal-blue and never black, no ladders, no flags, no symbols, no people, no text, no pink, no purple, no black areas, clear readable details, dark outlines",
+    "magenta": true
+  },
+  {
+    "name": "kr-tile-hill-bridge",
+    "ratio": "21:9 (Ultrawide)",
+    "seed": 2989,
+    "text": "pixel art game platform sprite, straight side view at eye level like a side-scrolling platform game, one long jungle rope bridge seen exactly edge-on as a perfectly level horizontal strip across the full width from the left edge to the right edge, a single row of thick plank ends side by side on two thick ropes, short thick rope hangers going up at even spacing to one thick level hand rope above, a few planks cracked and one with a patch of moss, only the front edge of the bridge is visible and its top surface is not visible, it repeats evenly so it tiles sideways with a seamless edge, thick single ropes with no netting, weathered grey-brown wood and tan rope with cool blue-white moonlight from the upper right on the top edge and the right side of every plank end and deep teal-blue shade under it, flat magenta above and below the bridge, no posts, no ladders, no people, no flags, no glow, no text, no pink, no purple, no black areas, dark outlines",
+    "magenta": true
+  },
+  {
+    "name": "kr-tile-hill-bridge-ends",
+    "ratio": "16:9 (Widescreen)",
+    "seed": 2990,
+    "text": "pixel art tileset sheet for a side-scrolling platform game, straight side view at eye level, flat with no perspective, only the front faces are visible and the top surfaces are not visible, 3 separate pieces of a jungle rope bridge standing apart with wide gaps of flat magenta: a left anchor, two stout timber posts on a mossy granite footing with rope lashings and the first three planks of the bridge going off to the right and cut off straight; a right anchor, the same posts with the last three planks coming in from the left and cut off straight; a broken half, one post with a short length of bridge hanging straight down from it, loose rope ends and two dangling planks; thick single ropes with no netting, weathered grey-brown wood, tan rope and mossy stone lit by bright cool blue-white moonlight from the upper right with moonlit blue-grey mid-tones and deep teal-blue shadows on the left sides and undersides, deep teal-green and blue-green leaves with silver-blue rims and no bright emerald green, the shade deep teal-blue and never black, no ladders, no flags, no symbols, no people, no text, no pink, no purple, no black areas, clear readable details, dark outlines",
+    "magenta": true
+  },
+  {
+    "name": "kr-tile-hill-arch",
+    "ratio": "16:9 (Widescreen)",
+    "seed": 2991,
+    "text": "pixel art tileset sheet for a side-scrolling platform game, straight side view at eye level, flat with no perspective, only the front faces are visible and the top surfaces are not visible, 3 separate cave and overhang pieces of a granite jungle hill standing apart on one foot line with wide gaps of flat magenta: a giant rounded boulder leaning against a second one so that a tall passage a man can walk through is left under it, the passage flat magenta; the mouth of a small cave in a granite bank, a rounded opening two units tall and three units wide filled with flat magenta, pale roots hanging along its top and ferns at its sides; a natural rock pillar three units tall holding up a flat rock roof slab like a table, open underneath; grey granite with pale lichen, moss and fine cracks, everything sized in the same equal square units on one regular pixel grid, lit by bright cool blue-white moonlight from the upper right with moonlit blue-grey mid-tones and deep teal-blue shadows on the left sides and undersides, deep teal-green and blue-green leaves with silver-blue rims and no bright emerald green, the shade deep teal-blue and never black, no ladders, no flags, no symbols, no people, no text, no pink, no purple, no black areas, clear readable details, dark outlines",
+    "magenta": true
+  },
+  {
+    "name": "kr-tile-boat-deck",
+    "ratio": "21:9 (Ultrawide)",
+    "seed": 2992,
+    "text": "pixel art game platform sprite, straight side view at eye level like a side-scrolling platform game, one long strip of the side of a wooden sea raider ship seen exactly from the side, running perfectly level across the full width from the left edge to the right edge, as a band across the middle of the picture with flat magenta above it and below it: the straight level top line is the edge of the deck and the walk line, with no rail above it, just under it a thick rust-red painted rubbing strake, then four courses of long brown teak hull planks with one faded teal-blue band, round iron bolt heads, a row of small square drain holes and two rope fenders hanging, it repeats evenly so its left end matches its right end and it tiles sideways with a seamless edge, cut off straight and flat along the bottom at the waterline with no water drawn, lit by bright cool blue-white moonlight from the upper right with moonlit blue-grey mid-tones and deep teal-blue shadows on the left sides and undersides, the wood moonlit blue-grey and never black, no rail, no posts, no nets, no eyes, no symbols, no flags, no people, no water, no waves, no reflections, no glow, no text, no pink, no purple, no black areas, clear readable details, dark outlines",
+    "magenta": true
+  },
+  {
+    "name": "kr-hoist-head",
+    "ratio": "16:9 (Widescreen)",
+    "seed": 2993,
+    "text": "pixel art game background set piece, one single thing, straight side view, the top station of a boat hoist on a sea cliff: a rim of rounded grey granite with a moss lip and a straight level top line, and standing on it a heavy timber crane frame that leans out over the edge to the left, two stout posts braced with struts, a slanting double boom with two big iron pulley wheels at its tip, a hand windlass drum wound with thick rope with a crank handle at each end, a wooden brake lever, one unlit ship's lantern hanging from the boom, rope coils and two casks, the open air under the boom on the left is flat magenta, weathered grey-brown timber, tan rope and rusty iron lit by bright cool blue-white moonlight from the upper right with moonlit blue-grey mid-tones and deep teal-blue shadows on the left sides and undersides, deep teal-green and blue-green leaves with silver-blue rims and no bright emerald green, the wood moonlit blue-grey and never black, no boat in it, no ropes hanging down, no ladders, no flags, no symbols, no people, no glow, no text, no pink, no purple, no black areas, whole and complete and not touching the edges of the picture, clear readable details, dark outlines",
+    "magenta": true
+  },
+  {
+    "name": "kr-lamplift-head",
+    "ratio": "16:9 (Widescreen)",
+    "seed": 2994,
+    "text": "pixel art game background set piece, one single thing, straight side view, the head of an old lift shaft at the foot of a lighthouse: a square shaft mouth in the ground ringed by a low kerb of whitewashed stone blocks, over it a rusty iron frame of two riveted posts and one cross beam that carries a big spoked iron wheel with a heavy chain running over it, beside it a hand crank wheel with a brake lever on a stone block, one unlit brass ship's lantern on an iron hook and three small lamp-oil casks, the tall opening between the two posts under the wheel is empty flat magenta, rusty iron, old dark green paint and whitewashed stone lit by bright cool blue-white moonlight from the upper right with moonlit blue-grey mid-tones and deep teal-blue shadows on the left sides and undersides, the stone moonlit pale blue-grey and never black, no lift platform in it, no ladders, no flags, no signs, no symbols, no people, no glow, no text, no pink, no purple, no black areas, standing on one flat foot line, whole and complete and not touching the edges of the picture, clear readable details, dark outlines",
+    "magenta": true
+  },
+  {
+    "name": "kr-shaft-dressing",
+    "ratio": "16:9 (Widescreen)",
+    "seed": 2995,
+    "text": "pixel art sheet of separate small game prop sprites found in an old lift shaft cut through rock and in a sea cave, straight side view, two rows, evenly spaced and not touching: a small stone wall niche holding an oil lamp with dark glass, unlit; the same niche with its lamp lit warm amber with no halo; a rusty iron wall bracket with a hanging chain; a counterweight, one big iron-bound block of granite hanging from a chain ring; a length of heavy iron chain that is the same from top to bottom so it tiles up and down; a cluster of three short stalactites; one long stalactite with a drip at its tip; a clump of pale hanging roots; three small bats hanging asleep upside down; a short plank landing shelf on two iron brackets; an iron mooring ring set in a rock; a rusty iron pulley wheel; rusty iron, wet grey granite and weathered wood lit by bright cool blue-white moonlight from the upper right with lamp-lit warm brown wood and deep teal-blue shadows on the left sides and undersides, thick single chains with wide links, the shade deep teal-blue and never black, no ladders, no flags, no symbols, no people, no text, no pink, no purple, no black areas, clear readable details, dark outlines",
+    "magenta": true
+  },
+  {
+    "name": "kr-shaft-rock",
+    "ratio": "9:16 (Portrait Widescreen)",
+    "seed": 2996,
+    "text": "pixel art vertical game background, the inside wall of an old lift shaft cut straight down through granite, seen straight on, the rock wall fills the whole tall picture from edge to edge: rough-cut grey granite with tool marks and long vertical cracks, bands of old whitewashed stone lining in level courses, two plain rusty iron guide rails running straight from the top edge to the bottom edge near the left side and near the right side with no cross bars and no rungs, pale roots hanging through the cracks, darker damp streaks, small ferns in the joints, three small wall niches each holding one oil lamp with warm amber glass, cool blue-white moonlight falling down the shaft from the upper right on the right side of every bulge with deep teal-blue shade on the left sides, mid-bright blue-grey all over with no black areas, the top rows and the bottom rows alike so it repeats up and down, no opening, no sky, no water, no ladders, no rungs, no chains, no people, no bats, no glow, no halo, no text, no pink, no purple"
+  },
+  {
+    "name": "kr-harpooner",
+    "ratio": "1:1 (Square)",
+    "seed": 2997,
+    "text": "pixel art game character sprite, detailed like a modern 16-bit fighting game, full body, side view facing right, standing ready pose with a barbed iron harpoon on a wooden shaft held level in both hands, a tall lean sea raider with sun-browned skin and a wiry build, a faded red checkered krama scarf tied round his head with its ends hanging, a sleeveless faded teal-blue fisherman's vest open over a bare chest, a cord of shark teeth round his neck, a wide tan rope belt holding a coil of line and two spare harpoon heads, loose dark grey trousers rolled to the knee, bare feet, three short harpoons in a hide quiver on his back, cool blue-white moonlit rim light from the upper right and deep teal-blue shade on his left side, skin and cloth mid-bright and never black, no glow, no water drops, no splashes, no symbols, no text, no pink, no purple, no ground, no shadow",
+    "magenta": true
+  },
+  {
+    "name": "kr-diver",
+    "ratio": "1:1 (Square)",
+    "seed": 2998,
+    "text": "pixel art game character sprite, detailed like a modern 16-bit fighting game, full body, side view facing right, low crouching ready pose with a short curved knife in each hand, a small strong sea raider diver with sun-browned skin and wet black hair in strings, round wooden swim goggles with glass lenses pushed up on his forehead, a faded red checkered krama tied as a headband, a bare chest crossed by a tan rope harness with one lead weight, a hollow reed breathing tube tucked behind his ear, dark teal-grey short trousers, a small hide pouch at his belt, bare feet, one strand of olive seaweed caught on his shoulder, cool blue-white moonlit rim light from the upper right and deep teal-blue shade on his left side, skin and cloth mid-bright and never black, no glow, no water drops, no splashes, no bubbles, no sand, no symbols, no text, no pink, no purple, no ground, no shadow",
+    "magenta": true
+  },
+  {
+    "name": "kr-crab",
+    "ratio": "16:9 (Widescreen)",
+    "seed": 2999,
+    "text": "pixel art sheet of 3 separate game enemy sprites side by side with wide gaps of flat magenta, side view facing right, the same giant coconut crab as big as a large dog in three key poses, standing on one foot line: standing low on its jointed legs with both heavy claws held forward; reared up on its back legs with both claws raised wide; one big claw snapped forward in a strike; a thick armoured shell of deep blue-grey and rust-orange with pale bumps, long jointed legs, two small stalk eyes and two feelers, the same size and the same design in all three, cool blue-white moonlit rim light from the upper right and deep teal-blue shade on its left side, mid-bright and never black, no glow, no sand, no water, no text, no pink, no purple, no ground, no shadow, clear readable details, dark outlines",
+    "magenta": true
+  },
+  {
+    "name": "kr-boss-weapons",
+    "ratio": "16:9 (Widescreen)",
+    "seed": 2901,
+    "text": "pixel art sheet of separate game prop sprites, side view, each whole and complete, evenly spaced and not touching: a huge rusty iron ship's anchor with a ring and a short length of heavy chain, lying level; a long barbed harpoon lance with a brass band and a coil of line; an old dented brass diving helmet alone, seen from the side, with one round porthole of dark amber glass; the same helmet cracked open with its porthole glass broken; a coil of heavy iron chain; one brass-toed diving boot; a short curved boarding hook on a wooden handle; a collar of shark teeth on a cord; rusty iron, brass and grey shark hide with cool blue-white moonlight from the upper right on each, no glow, no water, no symbols, no letters, no text, no pink, no purple, clear readable details, dark outlines",
+    "magenta": true
+  },
+  {
+    "name": "kr-sky-moon",
+    "ratio": "21:9 (Ultrawide)",
+    "seed": 2902,
+    "text": "pixel art, wide side-scrolling game background, fine detailed pixel art, a bright clear tropical night over the open sea under a big full moon, the moon a large pale cream-white disc high in the image about two thirds of the way across from the left, with a thin soft ring round it, the sky a luminous deep teal-blue that is never black, lighter turquoise toward the horizon, many small stars and a faint pale band of the Milky Way rising on the left, a few small clouds with bright silver-white edges on their right sides, the sea horizon a straight level line a little below the middle of the image, two tiny far islands, the sea a mid-bright teal with a wide path of silver-white moon glitter made of short level dashes under the moon, cool blue-white moonlight from the upper right, the lowest quarter of the image is pale and plain: soft silver-aqua water with little detail, no sun, no boats, no houses, no lighthouse, no palms in front, no dark foreground, no characters, no birds, no mist, no light rays, no electric blue glow, no glowing water, no black areas, no pink, no purple, no text"
+  },
+  {
+    "name": "kr-sky-moon-b",
+    "ratio": "21:9 (Ultrawide)",
+    "seed": 2903,
+    "text": "pixel art, wide side-scrolling game background, fine detailed pixel art, a bright clear tropical night over the open sea under a big full moon, the moon a large pale cream-white disc high in the image about two thirds of the way across from the left, with a thin soft ring round it, the sky a luminous deep teal-blue that is never black, lighter turquoise toward the horizon, many small stars and a faint pale band of the Milky Way rising on the left, a few small clouds with bright silver-white edges on their right sides, the sea horizon a straight level line a little below the middle of the image, two tiny far islands, the sea a mid-bright teal with a wide path of silver-white moon glitter made of short level dashes under the moon, cool blue-white moonlight from the upper right, the lowest quarter of the image is pale and plain: soft silver-aqua water with little detail, no sun, no boats, no houses, no lighthouse, no palms in front, no dark foreground, no characters, no birds, no mist, no light rays, no electric blue glow, no glowing water, no black areas, no pink, no purple, no text"
+  },
+  {
+    "name": "kr-sky-cove",
+    "ratio": "21:9 (Ultrawide)",
+    "seed": 2904,
+    "text": "pixel art, wide side-scrolling game background, fine detailed pixel art, a hidden rocky cove of a tropical island on a bright moonlit night seen from the water, tall rounded grey granite cliffs with jungle on top close the left third of the picture, and on top of that left cliff stands one small old whitewashed stone lighthouse tower with its lamp room lit warm gold, a lower rocky point with two palms closes the far right edge, between them the open sea to a straight level horizon a little below the middle of the image, the full moon a large pale cream-white disc high in the image a little right of the middle, the sky a luminous deep teal-blue that is never black with many small stars and thin clouds with silver-white edges, the sea a mid-bright teal with a wide path of silver-white moon glitter made of short level dashes, cool blue-white moonlight from the upper right on the right side of every cliff bulge with deep teal-blue shade on the left sides, the lowest quarter of the image is pale and plain: soft silver-aqua water with little detail, no boats, no ships, no pier, no houses, no characters, no birds, no mist, no beam of light, no light rays, no electric blue glow, no glowing water, no black areas, no pink, no purple, no text"
+  },
+  {
+    "name": "kr-sky-cove-b",
+    "ratio": "21:9 (Ultrawide)",
+    "seed": 2905,
+    "text": "pixel art, wide side-scrolling game background, fine detailed pixel art, a hidden rocky cove of a tropical island on a bright moonlit night seen from the water, tall rounded grey granite cliffs with jungle on top close the left third of the picture, and on top of that left cliff stands one small old whitewashed stone lighthouse tower with its lamp room lit warm gold, a lower rocky point with two palms closes the far right edge, between them the open sea to a straight level horizon a little below the middle of the image, the full moon a large pale cream-white disc high in the image a little right of the middle, the sky a luminous deep teal-blue that is never black with many small stars and thin clouds with silver-white edges, the sea a mid-bright teal with a wide path of silver-white moon glitter made of short level dashes, cool blue-white moonlight from the upper right on the right side of every cliff bulge with deep teal-blue shade on the left sides, the lowest quarter of the image is pale and plain: soft silver-aqua water with little detail, no boats, no ships, no pier, no houses, no characters, no birds, no mist, no beam of light, no light rays, no electric blue glow, no glowing water, no black areas, no pink, no purple, no text"
+  },
+  {
+    "name": "kr-obstacles-beach",
+    "ratio": "16:9 (Widescreen)",
+    "seed": 2906,
+    "text": "pixel art sheet of separate large game obstacle sprites, straight side view, standing apart on one flat foot line with wide gaps of flat magenta between them, each one whole and complete, each taller than a standing man and wide enough for a crouching man to hide behind, solid with no see-through gaps: a wooden fishing boat hauled up on the sand, about three times as long as a man is tall, lying heeled over on its side with a prop log under it so that its whole hull side shows like a wall, faded teal-blue paint, a rust-red bottom, a short mast stump, an oar and a rolled net bundle leaning on it; a huge rounded grey granite boulder with a smaller boulder leaning on it, barnacles near its foot and a tuft of beach grass; a small palm-thatch beach hut with plank walls, a thatch roof coming down to shoulder height and a doorway closed by a plain hanging mat of plaited palm; lit by low warm orange-gold sunset light from the right with cool deep blue shadows on the left sides and undersides, the shade deep blue and never black, no ladders, no flags, no symbols, no people, no text, no pink, no purple, no violet, no black areas, clear readable details, dark outlines",
+    "magenta": true
+  },
+  {
+    "name": "kr-obstacles-beach-b",
+    "ratio": "16:9 (Widescreen)",
+    "seed": 2907,
+    "text": "pixel art sheet of separate large game obstacle sprites, straight side view, standing apart on one flat foot line with wide gaps of flat magenta between them, each one whole and complete, each taller than a standing man and wide enough for a crouching man to hide behind, solid with no see-through gaps: a wooden fishing boat hauled up on the sand, about three times as long as a man is tall, lying heeled over on its side with a prop log under it so that its whole hull side shows like a wall, faded teal-blue paint, a rust-red bottom, a short mast stump, an oar and a rolled net bundle leaning on it; a huge rounded grey granite boulder with a smaller boulder leaning on it, barnacles near its foot and a tuft of beach grass; a small palm-thatch beach hut with plank walls, a thatch roof coming down to shoulder height and a doorway closed by a plain hanging mat of plaited palm; lit by low warm orange-gold sunset light from the right with cool deep blue shadows on the left sides and undersides, the shade deep blue and never black, no ladders, no flags, no symbols, no people, no text, no pink, no purple, no violet, no black areas, clear readable details, dark outlines",
+    "magenta": true
+  },
+  {
+    "name": "kr-fx-glow-surf",
+    "ratio": "21:9 (Ultrawide)",
+    "seed": 2908,
+    "text": "pixel art, wide side-scrolling game effect layer on a flat solid pure black #000000 background, one long thin level line of glowing surf across the full width from the left edge to the right edge in the middle of the image: the foam edge of a small wave where it touches the sand, an uneven bright band of light a few pixels thick, small scallops and curls along its top, a thin scatter of sparkles above it and a soft dithered fade below it into the black, the same all along so its left end matches its right end and it tiles sideways, everything else is flat solid pure black, no water, no sand, no sky, only light and no objects, electric cyan-blue with pale aqua-white cores only, each glow is its own light and brightest in its core, no green, no pink, no purple, no outlines, no text"
+  },
+  {
+    "name": "kr-fx-glow-surf-b",
+    "ratio": "21:9 (Ultrawide)",
+    "seed": 2909,
+    "text": "pixel art, wide side-scrolling game effect layer on a flat solid pure black #000000 background, one long thin level line of glowing surf across the full width from the left edge to the right edge in the middle of the image: the foam edge of a small wave where it touches the sand, an uneven bright band of light a few pixels thick, small scallops and curls along its top, a thin scatter of sparkles above it and a soft dithered fade below it into the black, the same all along so its left end matches its right end and it tiles sideways, everything else is flat solid pure black, no water, no sand, no sky, only light and no objects, electric cyan-blue with pale aqua-white cores only, each glow is its own light and brightest in its core, no green, no pink, no purple, no outlines, no text"
+  },
+  {
+    "name": "kr-tile-beach-tidepools",
+    "ratio": "16:9 (Widescreen)",
+    "seed": 2910,
+    "text": "pixel art tileset sheet for a side-scrolling platform game, straight side view at eye level, flat with no perspective, only the front faces are visible and the top surfaces are not visible, 3 separate tidepool pieces standing apart on one foot line with wide gaps of flat magenta, each a low basin of wet grey granite rock seen in cross-section from the side with a straight level rim, holding still clear shallow turquoise water with a flat level surface just under the rim: one unit wide, two units wide and three units wide, in each a starfish or a black sea urchin, small shells, a strand of olive seaweed and pale sand on the bottom, barnacles on the rim, the water mid-bright and clear with one small orange-gold glint from the right, everything sized in the same equal square units on one regular pixel grid, the sides and the bottom of each piece are cut off perfectly straight and flat so it joins the next tile, lit by low warm orange-gold sunset light from the right with cool deep blue shadows on the left sides and undersides, no glow, no waves, the shade deep blue and never black, no ladders, no flags, no symbols, no people, no text, no pink, no purple, no violet, no black areas, clear readable details, dark outlines",
+    "magenta": true
+  },
+  {
+    "name": "kr-tile-boat-ends",
+    "ratio": "16:9 (Widescreen)",
+    "seed": 2911,
+    "text": "pixel art tileset sheet for a side-scrolling platform game, straight side view at eye level, flat with no perspective, only the front faces are visible and the top surfaces are not visible, 2 separate end pieces of a wooden sea raider ship standing apart with a wide gap of flat magenta between them, each seen exactly from the side and cut off flat along its waterline at the bottom with no water drawn: on the left the stern, a raised stern deck one unit higher than the main deck with two plank steps leading down to the right, a high curved sternpost, a big wooden rudder and one unlit ship's lantern on an iron post, its right side cut off straight at main deck height; on the right the bow, a raised fore deck one unit higher than the main deck with two plank steps leading down to the left, a rising curved prow that ends in a plain rounded stem post wrapped with rope, a long bowsprit pole and a rusty anchor hanging at the side, its left side cut off straight at main deck height; brown teak hull planks with a faded teal-blue band and a rust-red painted rubbing strake, round iron bolt heads and tan rope, every deck a straight level line with no rail, lit by bright cool blue-white moonlight from the upper right with moonlit blue-grey mid-tones and deep teal-blue shadows on the left sides and undersides, the wood moonlit blue-grey and never black, no figurehead, no eyes painted on the bow, no symbols, no flags, no nets, no rope ladders, no people, no water, no waves, no reflections, no glow, no text, no pink, no purple, no black areas, clear readable details, dark outlines",
+    "magenta": true
+  },
+  {
+    "name": "kr-boat-masts",
+    "ratio": "9:16 (Portrait Widescreen)",
+    "seed": 2912,
+    "text": "pixel art sheet of 2 separate game set piece sprites side by side with a wide gap of flat magenta between them, straight side view, the two masts of a wooden sea raider ship, each whole and complete and cut off flat at its foot: on the left a tall main mast of one thick brown timber with a long level yard near its top and a rust-brown batten sail furled and lashed along the yard, two single thick ropes running down from the mast head to the left and to the right, a small round lookout platform two thirds of the way up and one unlit ship's lantern hanging from the yard; on the right a shorter fore mast with a shorter yard, a furled rust-brown sail lashed to it and one single thick rope; brown teak, rust-brown canvas and tan rope lit by bright cool blue-white moonlight from the upper right with moonlit blue-grey mid-tones and deep teal-blue shadows on the left sides and undersides, the wood moonlit blue-grey and never black, single ropes only, no rope ladders, no ratlines, no netting, no flags, no pennants, no symbols, no people, no glow, no text, no pink, no purple, no black areas, nothing touching the edges of the picture, clear readable details, dark outlines",
+    "magenta": true
+  },
+  {
+    "name": "kr-junk",
+    "ratio": "21:9 (Ultrawide)",
+    "seed": 2913,
+    "text": "pixel art game set piece sprite, one single thing, straight side view at eye level, a wooden two-masted sea raider ship seen exactly from the side, whole and complete, floating level: a long brown teak hull with a rust-red painted rubbing strake and one faded teal-blue band, in the middle a long flat level main deck as long as half the ship with no rail above it, for fighters to stand on, on the left a raised stern deck with two plank steps down to the main deck, a small deckhouse cabin and a high curved sternpost with a rudder, on the right a raised fore deck with two plank steps down to the main deck, a rising curved prow with a plain rounded stem post and a long bowsprit, two masts with rust-brown batten sails furled and lashed to their yards, a few single thick ropes, a square cargo hatch, a stack of crates under a tarp, a capstan, two unlit ship's lanterns and an anchor hanging at the bow, the hull cut off flat along its waterline at the bottom with no water drawn, lit by bright cool blue-white moonlight from the upper right with moonlit blue-grey mid-tones and deep teal-blue shadows on the left sides and undersides, the wood weathered blue-grey and warm brown and never black, no figurehead, no eyes painted on the bow, no symbols, no flags, no pennants, no nets, no rope ladders, no ratlines, no people, no water, no waves, no reflections, no glow, no text, no pink, no purple, no black areas, nothing touching the edges of the picture, clear readable details, dark outlines",
+    "magenta": true
+  },
+  {
+    "name": "kr-junk-b",
+    "ratio": "21:9 (Ultrawide)",
+    "seed": 2914,
+    "text": "pixel art game set piece sprite, one single thing, straight side view at eye level, a wooden two-masted sea raider ship seen exactly from the side, whole and complete, floating level: a long brown teak hull with a rust-red painted rubbing strake and one faded teal-blue band, in the middle a long flat level main deck as long as half the ship with no rail above it, for fighters to stand on, on the left a raised stern deck with two plank steps down to the main deck, a small deckhouse cabin and a high curved sternpost with a rudder, on the right a raised fore deck with two plank steps down to the main deck, a rising curved prow with a plain rounded stem post and a long bowsprit, two masts with rust-brown batten sails furled and lashed to their yards, a few single thick ropes, a square cargo hatch, a stack of crates under a tarp, a capstan, two unlit ship's lanterns and an anchor hanging at the bow, the hull cut off flat along its waterline at the bottom with no water drawn, lit by bright cool blue-white moonlight from the upper right with moonlit blue-grey mid-tones and deep teal-blue shadows on the left sides and undersides, the wood weathered blue-grey and warm brown and never black, no figurehead, no eyes painted on the bow, no symbols, no flags, no pennants, no nets, no rope ladders, no ratlines, no people, no water, no waves, no reflections, no glow, no text, no pink, no purple, no black areas, nothing touching the edges of the picture, clear readable details, dark outlines",
+    "magenta": true
+  },
+  {
+    "name": "kr-lighthouse",
+    "ratio": "9:16 (Portrait Widescreen)",
+    "seed": 2915,
+    "text": "pixel art game background set piece, one single thing, straight side view, an old stone lighthouse on a tropical island hill, whole and complete: a round slightly tapering tower of whitewashed stone blocks stained by rain, with patches of bare grey stone, three small arched windows one above another, an iron gallery with a plain rail round the top, a glass lamp room with a brass lamp inside and a domed green-copper roof with a short rod, at its foot a low stone base with three steps and a closed brown teak door, a small keeper's store with a clay tile roof built against its left side, vines climbing the lowest part of the tower, lit by bright cool blue-white moonlight from the upper right with moonlit blue-grey mid-tones and deep teal-blue shadows on the left sides and undersides, the walls moonlit pale blue-grey and never black, the lamp room glass warm gold but no beam and no glow drawn, deep teal-green and blue-green leaves with silver-blue rims and no bright emerald green, the tower and the store stand on one flat foot line at the bottom, no ladders, no flags, no signs, no symbols, no people, no birds, no rays, no text, no pink, no purple, no black areas, not touching the edges of the picture, clear readable details, dark outlines",
+    "magenta": true
+  },
+  {
+    "name": "kr-lighthouse-b",
+    "ratio": "9:16 (Portrait Widescreen)",
+    "seed": 2916,
+    "text": "pixel art game background set piece, one single thing, straight side view, an old stone lighthouse on a tropical island hill, whole and complete: a round slightly tapering tower of whitewashed stone blocks stained by rain, with patches of bare grey stone, three small arched windows one above another, an iron gallery with a plain rail round the top, a glass lamp room with a brass lamp inside and a domed green-copper roof with a short rod, at its foot a low stone base with three steps and a closed brown teak door, a small keeper's store with a clay tile roof built against its left side, vines climbing the lowest part of the tower, lit by bright cool blue-white moonlight from the upper right with moonlit blue-grey mid-tones and deep teal-blue shadows on the left sides and undersides, the walls moonlit pale blue-grey and never black, the lamp room glass warm gold but no beam and no glow drawn, deep teal-green and blue-green leaves with silver-blue rims and no bright emerald green, the tower and the store stand on one flat foot line at the bottom, no ladders, no flags, no signs, no symbols, no people, no birds, no rays, no text, no pink, no purple, no black areas, not touching the edges of the picture, clear readable details, dark outlines",
+    "magenta": true
+  },
+  {
+    "name": "kr-shaft-cliff",
+    "ratio": "9:16 (Portrait Widescreen)",
+    "seed": 2917,
+    "text": "pixel art vertical game background piece, a towering granite sea cliff face seen straight on, the cliff fills the right two thirds of the tall picture from the top edge to the bottom edge and the left third of the picture is flat solid magenta open air, the left side of the cliff is its outline against the air: an uneven sheer edge of rounded granite bulges with small ledges, overhangs and pale roots sticking out into the magenta, the rock is big rounded grey granite blocks with long cracks, pale lichen, rust stains and darker wet streaks, hanging ferns and thin vines, thick pale tree roots crawling down it, three small rock ledges with ferns, two empty stick nests of sea birds, one small twisted tree growing sideways from a crack, a thin trickle of water down one crack, and along the very bottom a band of barnacles and dark weed, lit by bright cool blue-white moonlight raking across the rock from the upper right, silver-blue on the right edge of every bulge and ledge and deep teal-blue shadows on the left sides and under the overhangs, mid-bright with no black areas, deep teal-green and blue-green leaves with silver-blue rims and no bright emerald green, no waterfall, no people, no birds, no buildings, no ropes, no ladders, no glow, no text, no pink, no purple, clear readable details, dark outlines",
+    "magenta": true
+  },
+  {
+    "name": "kr-shaft-cliff-b",
+    "ratio": "9:16 (Portrait Widescreen)",
+    "seed": 2918,
+    "text": "pixel art vertical game background piece, a towering granite sea cliff face seen straight on, the cliff fills the right two thirds of the tall picture from the top edge to the bottom edge and the left third of the picture is flat solid magenta open air, the left side of the cliff is its outline against the air: an uneven sheer edge of rounded granite bulges with small ledges, overhangs and pale roots sticking out into the magenta, the rock is big rounded grey granite blocks with long cracks, pale lichen, rust stains and darker wet streaks, hanging ferns and thin vines, thick pale tree roots crawling down it, three small rock ledges with ferns, two empty stick nests of sea birds, one small twisted tree growing sideways from a crack, a thin trickle of water down one crack, and along the very bottom a band of barnacles and dark weed, lit by bright cool blue-white moonlight raking across the rock from the upper right, silver-blue on the right edge of every bulge and ledge and deep teal-blue shadows on the left sides and under the overhangs, mid-bright with no black areas, deep teal-green and blue-green leaves with silver-blue rims and no bright emerald green, no waterfall, no people, no birds, no buildings, no ropes, no ladders, no glow, no text, no pink, no purple, clear readable details, dark outlines",
+    "magenta": true
+  },
+  {
+    "name": "kr-shaft-grotto",
+    "ratio": "9:16 (Portrait Widescreen)",
+    "seed": 2919,
+    "text": "pixel art vertical game background, the inside of a big sea cave under a granite cliff seen from inside looking out, a tall picture: at the top the rough rock ceiling with stalactites and pale hanging roots and in its middle the square mouth of a lift shaft coming down through the rock, rock walls down the left side and the right side, in the lower middle the cave's wide arched mouth opening onto a bright moonlit sea and a luminous teal-blue sky with stars, a strip of calm cave water across the lowest quarter, mid-bright teal with pale silver glints, two rusty iron mooring rings set in the rock wall on the left just above the water, wet blue-grey granite lit by cool blue-white moonlight coming in through the cave mouth from the right with silver-blue on the right side of every rock bulge and deep teal-blue shade on the left sides, mid-bright with no black areas, no boat, no ship, no pier, no landing, no people, no bats, no chain, no lift, no ladders, no electric blue glow, no glowing water, no rays, no text, no pink, no purple"
+  },
+  {
+    "name": "kr-shaft-grotto-b",
+    "ratio": "9:16 (Portrait Widescreen)",
+    "seed": 2920,
+    "text": "pixel art vertical game background, the inside of a big sea cave under a granite cliff seen from inside looking out, a tall picture: at the top the rough rock ceiling with stalactites and pale hanging roots and in its middle the square mouth of a lift shaft coming down through the rock, rock walls down the left side and the right side, in the lower middle the cave's wide arched mouth opening onto a bright moonlit sea and a luminous teal-blue sky with stars, a strip of calm cave water across the lowest quarter, mid-bright teal with pale silver glints, two rusty iron mooring rings set in the rock wall on the left just above the water, wet blue-grey granite lit by cool blue-white moonlight coming in through the cave mouth from the right with silver-blue on the right side of every rock bulge and deep teal-blue shade on the left sides, mid-bright with no black areas, no boat, no ship, no pier, no landing, no people, no bats, no chain, no lift, no ladders, no electric blue glow, no glowing water, no rays, no text, no pink, no purple"
+  },
+  {
+    "name": "kr-hoist",
+    "ratio": "1:1 (Square)",
+    "seed": 2921,
+    "text": "pixel art game sprite, straight side view at eye level, one flat-bottomed wooden fishing punt hanging level in the air as a lift, whole and complete: a wide shallow boat hull with a flat level plank deck from end to end for fighters to stand on, its sides only ankle high, faded teal-blue paint with a rust-red strake, slung in two wide rope slings that pass under the hull near each end, from each sling two thick single ropes rise to one long timber spreader beam above the middle of the boat, a big iron ring on top of the beam, one unlit brass ship's lantern hanging from the beam, a coil of rope and one oar lying on the deck, the deck is five times as wide as the sides are tall so a fighter can stand and fight on it, the open space between the ropes, the beam and the deck is flat magenta, weathered wood, tan rope and rusty iron lit by bright cool blue-white moonlight from the upper right with lamp-lit warm brown wood and deep teal-blue shadows on the left sides and undersides, solid shapes with no nets, nothing touching the edges of the picture, no people, no cargo, no glow, no water, no drips, no flags, no symbols, no text, no pink, no purple, no black areas, no ground, no shadow, clear readable details, dark outlines",
+    "magenta": true
+  },
+  {
+    "name": "kr-hoist-b",
+    "ratio": "1:1 (Square)",
+    "seed": 2922,
+    "text": "pixel art game sprite, straight side view at eye level, one flat-bottomed wooden fishing punt hanging level in the air as a lift, whole and complete: a wide shallow boat hull with a flat level plank deck from end to end for fighters to stand on, its sides only ankle high, faded teal-blue paint with a rust-red strake, slung in two wide rope slings that pass under the hull near each end, from each sling two thick single ropes rise to one long timber spreader beam above the middle of the boat, a big iron ring on top of the beam, one unlit brass ship's lantern hanging from the beam, a coil of rope and one oar lying on the deck, the deck is five times as wide as the sides are tall so a fighter can stand and fight on it, the open space between the ropes, the beam and the deck is flat magenta, weathered wood, tan rope and rusty iron lit by bright cool blue-white moonlight from the upper right with lamp-lit warm brown wood and deep teal-blue shadows on the left sides and undersides, solid shapes with no nets, nothing touching the edges of the picture, no people, no cargo, no glow, no water, no drips, no flags, no symbols, no text, no pink, no purple, no black areas, no ground, no shadow, clear readable details, dark outlines",
+    "magenta": true
+  },
+  {
+    "name": "kr-lamplift",
+    "ratio": "1:1 (Square)",
+    "seed": 2923,
+    "text": "pixel art game sprite, straight side view at eye level, one old iron and timber lift platform hanging in the air, whole and complete: a wide flat level deck of thick teak planks in a riveted iron frame, a single low iron handrail on three short posts along the back, at each end of the deck a tall riveted iron post, from the tops of the two posts two heavy chains rise and meet at one big iron ring above the middle, a big brass ship's lantern with dark glass hanging under the ring, a brake lever at the left end and a coil of chain on the deck, the deck is four times as wide as the handrail is tall so a fighter can stand and fight on it, the open space between the posts, the rail and the chains is flat magenta, rusty iron with patches of old dark green paint, brass and teak lit by bright cool blue-white moonlight from the upper right with lamp-lit warm brown wood and deep teal-blue shadows on the left sides and undersides, thick single chains with wide links, solid shapes with no nets and no cage, nothing touching the edges of the picture, no people, no cargo, no glow, no flags, no symbols, no text, no pink, no purple, no black areas, no ground, no shadow, clear readable details, dark outlines",
+    "magenta": true
+  },
+  {
+    "name": "kr-lamplift-b",
+    "ratio": "1:1 (Square)",
+    "seed": 2924,
+    "text": "pixel art game sprite, straight side view at eye level, one old iron and timber lift platform hanging in the air, whole and complete: a wide flat level deck of thick teak planks in a riveted iron frame, a single low iron handrail on three short posts along the back, at each end of the deck a tall riveted iron post, from the tops of the two posts two heavy chains rise and meet at one big iron ring above the middle, a big brass ship's lantern with dark glass hanging under the ring, a brake lever at the left end and a coil of chain on the deck, the deck is four times as wide as the handrail is tall so a fighter can stand and fight on it, the open space between the posts, the rail and the chains is flat magenta, rusty iron with patches of old dark green paint, brass and teak lit by bright cool blue-white moonlight from the upper right with lamp-lit warm brown wood and deep teal-blue shadows on the left sides and undersides, thick single chains with wide links, solid shapes with no nets and no cage, nothing touching the edges of the picture, no people, no cargo, no glow, no flags, no symbols, no text, no pink, no purple, no black areas, no ground, no shadow, clear readable details, dark outlines",
+    "magenta": true
+  },
+  {
+    "name": "kr-boss",
+    "ratio": "1:1 (Square)",
+    "seed": 2925,
+    "text": "pixel art game boss sprite, detailed like a modern 16-bit fighting game, full body, side three-quarter view facing right, standing idle pose, one clean figure whole and complete, a huge barrel-chested sea raider captain twice as broad as a normal man, his whole head inside an old dented brass diving helmet with one round glass porthole in front and a small round port on the side, the glass dark amber, a long sleeveless coat of grey shark hide with a collar of shark teeth over a patched tan canvas diving suit, a wide belt of thick rope with a brass buckle and two lead weights, heavy brass-toed diving boots, bare forearms wrapped in rope, over his right shoulder a huge rusty iron ship's anchor held by its shank, a length of heavy chain wound round his right forearm and hanging in one loop, in his left hand a long barbed harpoon lance held upright with its butt on the ground, calm and heavy with his feet apart, bright cool blue-white moonlit rim light from the upper right and deep teal-blue shade on his left side, the brass warm gold-brown, mid-bright and never black, no glow, no lit porthole, no water drops, no splashes, no bubbles, no flying cloth trails, no flag, no symbols, no letters, nothing touching the edges of the picture, no text, no pink, no purple, no black areas, no ground, no shadow",
+    "magenta": true
+  },
+  {
+    "name": "kr-boss-b",
+    "ratio": "1:1 (Square)",
+    "seed": 2926,
+    "text": "pixel art game boss sprite, detailed like a modern 16-bit fighting game, full body, side three-quarter view facing right, standing idle pose, one clean figure whole and complete, a huge barrel-chested sea raider captain twice as broad as a normal man, his whole head inside an old dented brass diving helmet with one round glass porthole in front and a small round port on the side, the glass dark amber, a long sleeveless coat of grey shark hide with a collar of shark teeth over a patched tan canvas diving suit, a wide belt of thick rope with a brass buckle and two lead weights, heavy brass-toed diving boots, bare forearms wrapped in rope, over his right shoulder a huge rusty iron ship's anchor held by its shank, a length of heavy chain wound round his right forearm and hanging in one loop, in his left hand a long barbed harpoon lance held upright with its butt on the ground, calm and heavy with his feet apart, bright cool blue-white moonlit rim light from the upper right and deep teal-blue shade on his left side, the brass warm gold-brown, mid-bright and never black, no glow, no lit porthole, no water drops, no splashes, no bubbles, no flying cloth trails, no flag, no symbols, no letters, nothing touching the edges of the picture, no text, no pink, no purple, no black areas, no ground, no shadow",
+    "magenta": true
+  },
+  {
+    "name": "kr-boss-slam",
+    "ratio": "16:9 (Widescreen)",
+    "seed": 2927,
+    "text": "pixel art sheet of 3 separate game boss sprites side by side with wide gaps of flat magenta, side three-quarter view facing right, the same boss in three key poses, each whole and complete on one foot line: both arms raised with a huge rusty iron ship's anchor held high over his head about to slam it down; leaning into a wide low swing with the anchor flying out level on its chain in front of him; leaning back on his rear foot with a long barbed harpoon lance drawn back over his shoulder to throw; the same design in all three, a huge barrel-chested sea raider captain twice as broad as a normal man, his whole head inside an old dented brass diving helmet with one round glass porthole in front and a small round port on the side, the glass dark amber, a long sleeveless coat of grey shark hide with a collar of shark teeth over a patched tan canvas diving suit, a wide belt of thick rope with a brass buckle and two lead weights, heavy brass-toed diving boots, bare forearms wrapped in rope, bright cool blue-white moonlit rim light from the upper right and deep teal-blue shade on his left side, the brass warm gold-brown, mid-bright and never black, no glow, no lit porthole, no motion lines, no water drops, no splashes, no dust, no flag, no symbols, no letters, nothing touching the edges of the picture, no text, no pink, no purple, no black areas, no ground, no shadow",
+    "magenta": true
+  },
+  {
+    "name": "kr-door-end",
+    "ratio": "1:1 (Square)",
+    "seed": 2928,
+    "text": "pixel art side-scrolling game prop, a building seen from the side for a side-scrolling platform game, drawn in three-quarter view from the front left, read from left to right: on the far left a short flight of four worn whitewashed stone steps rising from the ground to a low stone porch, then the left side wall of a small old lighthouse keeper's storehouse on a tropical island, thick whitewashed stone walls stained by sea air with patches of bare grey stone and a hipped roof of weathered terracotta clay tiles, the whole roof shown; that left side wall faces the steps and holds the only entrance, one tall open doorway seen at an angle, its teak door frame drawn in perspective and its inside a warm dark amber-brown and not pure black, so someone climbing the steps from the left walks straight into it; the front wall turns away to the right and has no door, only one small window with closed teal-blue wooden shutters, a brass ship's lantern with warm amber glass on an iron bracket beside the doorway and one round blue-green glass fishing float hanging on a cord under the eave, the steps and the building stand together on one flat level ground line along the very bottom, nothing under them, no roots, no rocks, no leaf piles, no slope, the bottom edge is a straight horizontal line, lit by bright cool blue-white moonlight from the upper right with moonlit pale blue-grey walls, lamp-lit warm brown wood beside the lantern and deep teal-blue shadows that are never black, the whole building small in the middle of the picture with wide empty space above its roof and on both sides, nothing touching the edges of the picture, standing on nothing else, no ground slab and no ledge under it, no plants at its foot, no water, no glow, no rays, no flags, no signs, no symbols, no people, no pink, no purple, no text",
+    "magenta": true
+  },
+  {
+    "name": "kr-door-end-b",
+    "ratio": "1:1 (Square)",
+    "seed": 2929,
+    "text": "pixel art side-scrolling game prop, a building seen from the side for a side-scrolling platform game, drawn in three-quarter view from the front left, read from left to right: on the far left a short flight of four worn whitewashed stone steps rising from the ground to a low stone porch, then the left side wall of a small old lighthouse keeper's storehouse on a tropical island, thick whitewashed stone walls stained by sea air with patches of bare grey stone and a hipped roof of weathered terracotta clay tiles, the whole roof shown; that left side wall faces the steps and holds the only entrance, one tall open doorway seen at an angle, its teak door frame drawn in perspective and its inside a warm dark amber-brown and not pure black, so someone climbing the steps from the left walks straight into it; the front wall turns away to the right and has no door, only one small window with closed teal-blue wooden shutters, a brass ship's lantern with warm amber glass on an iron bracket beside the doorway and one round blue-green glass fishing float hanging on a cord under the eave, the steps and the building stand together on one flat level ground line along the very bottom, nothing under them, no roots, no rocks, no leaf piles, no slope, the bottom edge is a straight horizontal line, lit by bright cool blue-white moonlight from the upper right with moonlit pale blue-grey walls, lamp-lit warm brown wood beside the lantern and deep teal-blue shadows that are never black, the whole building small in the middle of the picture with wide empty space above its roof and on both sides, nothing touching the edges of the picture, standing on nothing else, no ground slab and no ledge under it, no plants at its foot, no water, no glow, no rays, no flags, no signs, no symbols, no people, no pink, no purple, no text",
+    "magenta": true
+  },
+  {
+    "name": "kr-door-end-c",
+    "ratio": "1:1 (Square)",
+    "seed": 2930,
+    "text": "pixel art side-scrolling game prop, a building seen from the side for a side-scrolling platform game, drawn in three-quarter view from the front left, read from left to right: on the far left a short flight of four worn whitewashed stone steps rising from the ground to a low stone porch, then the left side wall of a small old lighthouse keeper's storehouse on a tropical island, thick whitewashed stone walls stained by sea air with patches of bare grey stone and a hipped roof of weathered terracotta clay tiles, the whole roof shown; that left side wall faces the steps and holds the only entrance, one tall open doorway seen at an angle, its teak door frame drawn in perspective and its inside a warm dark amber-brown and not pure black, so someone climbing the steps from the left walks straight into it; the front wall turns away to the right and has no door, only one small window with closed teal-blue wooden shutters, a brass ship's lantern with warm amber glass on an iron bracket beside the doorway and one round blue-green glass fishing float hanging on a cord under the eave, the steps and the building stand together on one flat level ground line along the very bottom, nothing under them, no roots, no rocks, no leaf piles, no slope, the bottom edge is a straight horizontal line, lit by bright cool blue-white moonlight from the upper right with moonlit pale blue-grey walls, lamp-lit warm brown wood beside the lantern and deep teal-blue shadows that are never black, the whole building small in the middle of the picture with wide empty space above its roof and on both sides, nothing touching the edges of the picture, standing on nothing else, no ground slab and no ledge under it, no plants at its foot, no water, no glow, no rays, no flags, no signs, no symbols, no people, no pink, no purple, no text",
+    "magenta": true
+  },
+  {
+    "name": "kr-door-end-d",
+    "ratio": "1:1 (Square)",
+    "seed": 2931,
+    "text": "pixel art side-scrolling game prop, a building seen from the side for a side-scrolling platform game, drawn in three-quarter view from the front left, read from left to right: on the far left a short flight of four worn whitewashed stone steps rising from the ground to a low stone porch, then the left side wall of a small old lighthouse keeper's storehouse on a tropical island, thick whitewashed stone walls stained by sea air with patches of bare grey stone and a hipped roof of weathered terracotta clay tiles, the whole roof shown; that left side wall faces the steps and holds the only entrance, one tall open doorway seen at an angle, its teak door frame drawn in perspective and its inside a warm dark amber-brown and not pure black, so someone climbing the steps from the left walks straight into it; the front wall turns away to the right and has no door, only one small window with closed teal-blue wooden shutters, a brass ship's lantern with warm amber glass on an iron bracket beside the doorway and one round blue-green glass fishing float hanging on a cord under the eave, the steps and the building stand together on one flat level ground line along the very bottom, nothing under them, no roots, no rocks, no leaf piles, no slope, the bottom edge is a straight horizontal line, lit by bright cool blue-white moonlight from the upper right with moonlit pale blue-grey walls, lamp-lit warm brown wood beside the lantern and deep teal-blue shadows that are never black, the whole building small in the middle of the picture with wide empty space above its roof and on both sides, nothing touching the edges of the picture, standing on nothing else, no ground slab and no ledge under it, no plants at its foot, no water, no glow, no rays, no flags, no signs, no symbols, no people, no pink, no purple, no text",
+    "magenta": true
+  }
+]
