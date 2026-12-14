@@ -14,17 +14,28 @@ sys.path.insert(0, str(HERE.parents[1] / 'preah-vihear/scripts'))
 
 from kk_dress import OUT, REVIEW, contact  # noqa: E402
 from kk_ramps import RAMPS, rgb  # noqa: E402
+from kk_wall_marks import crack, drain, moss, niche  # noqa: E402
 
 KITS = HERE.parents[3] / 'apps/web/games/steel-and-dust/assets/backdrops/koh-ker'
 CELL = 16
+LIP, FILL = (0, 6), (CELL, 2 * CELL)
 SHADE = rgb(RAMPS['teal'][1])
-LEAF = [rgb(colour) for colour in RAMPS['leaf']]
 
 
 def cells(kit, row, count=8):
     atlas = Image.open(KITS / f'kit-{kit}.png').convert('RGBA')
 
     return [atlas.crop((i * CELL, row * CELL, (i + 1) * CELL, (row + 1) * CELL)) for i in range(count)]
+
+
+def stone(kit, share, rows=FILL):
+    # frames and sills drawn by hand in fixed ramp colours kept batch 1's stone when the kits were
+    # cut again
+    atlas = np.asarray(Image.open(KITS / f'kit-{kit}.png').convert('RGBA'))[rows[0]:rows[1]]
+    solid = atlas[atlas[..., 3] > 0][:, :3]
+    order = np.argsort(solid @ np.array([0.3, 0.59, 0.11]), kind='stable')
+
+    return tuple(int(channel) for channel in solid[order[min(len(order) - 1, int(len(order) * share))]])
 
 
 def toned(image, factor, toward=None, amount=0.0):
@@ -66,30 +77,6 @@ def buttress(kit, tall, wide=20, shadow=4):
     return out
 
 
-def drain(frame, wide=22, tall=28):
-    # a drain arch through the wall: pale voussoirs, cool dark inside, a trickle and its green stain
-    kerb = rgb(frame)
-    out = Image.new('RGBA', (wide, tall + 18))
-    draw = ImageDraw.Draw(out)
-    draw.pieslice((0, 0, wide - 1, wide - 1), 180, 360, fill=(*[int(channel) for channel in kerb], 255))
-    draw.rectangle((0, wide // 2, wide - 1, tall - 1), fill=(*[int(channel) for channel in kerb], 255))
-    draw.pieslice((3, 3, wide - 4, wide - 4), 180, 360, fill=(*rgb(RAMPS['teal'][0]), 255))
-    draw.rectangle((3, wide // 2, wide - 4, tall - 1), fill=(*rgb(RAMPS['teal'][0]), 255))
-    draw.rectangle((3, tall - 6, wide - 4, tall - 1), fill=(*rgb(RAMPS['teal'][2]), 255))
-    for x in range(1, wide, 5):
-        draw.point((x, wide // 2 + 2), fill=(*rgb(RAMPS['bleached'][1]), 255))
-    draw.rectangle((0, tall, wide - 1, tall + 1), fill=(*[int(channel * 0.8) for channel in kerb], 255))
-    rng = np.random.default_rng(7)
-    for y in range(tall + 2, tall + 18):
-        reach = max(1, 6 - (y - tall) // 3)
-        for x in range(wide // 2 - reach, wide // 2 + reach):
-            if rng.random() < 0.7:
-                draw.point((x, y), fill=(*LEAF[int(rng.integers(1, 4))], 255))
-    draw.line((wide // 2, tall - 4, wide // 2, tall + 17), fill=(*rgb(RAMPS['slate'][4]), 255))
-
-    return out
-
-
 def string_course(kit, wide=32):
     # a band of the kit's lip stone along the wall, a line of shade under it
     lip = Image.new('RGBA', (wide, 6))
@@ -98,48 +85,6 @@ def string_course(kit, wide=32):
     ImageDraw.Draw(lip).line((0, 5, wide, 5), fill=(*SHADE, 150))
 
     return lip
-
-
-def moss(seed, wide=18, tall=26):
-    # a stain of moss running down from a joint, widest at its top
-    rng = np.random.default_rng(seed)
-    out = Image.new('RGBA', (wide, tall))
-    draw = ImageDraw.Draw(out)
-    for y in range(tall):
-        reach = (wide / 2) * (1 - y / tall) ** 0.7
-        for x in range(wide):
-            if abs(x - wide / 2 + rng.normal(0, 1)) < reach and rng.random() < 0.8 - 0.4 * y / tall:
-                draw.point((x, y), fill=(*LEAF[int(rng.integers(0, 3))], 255))
-
-    return out
-
-
-def crack(seed, tall=40):
-    # a crack wandering down a wall, dark with a lit right lip
-    rng = np.random.default_rng(seed)
-    out = Image.new('RGBA', (12, tall))
-    draw = ImageDraw.Draw(out)
-    x = 5
-    for y in range(tall):
-        x = int(np.clip(x + rng.integers(-1, 2), 1, 9))
-        draw.point((x, y), fill=(*rgb(RAMPS['teal'][1]), 255))
-        if y % 3:
-            draw.point((x + 1, y), fill=(*rgb(RAMPS['bleached'][3]), 200))
-
-    return out
-
-
-def niche(frame, wide=14, tall=18):
-    # a small square niche in a wall face, cool dark inside, its sill lit
-    lip = rgb(frame)
-    out = Image.new('RGBA', (wide, tall))
-    draw = ImageDraw.Draw(out)
-    draw.rectangle((0, 0, wide - 1, tall - 1), fill=(*[int(channel * 0.85) for channel in lip], 255))
-    draw.rectangle((2, 2, wide - 3, tall - 3), fill=(*rgb(RAMPS['teal'][1]), 255))
-    draw.rectangle((2, tall - 5, wide - 3, tall - 3), fill=(*rgb(RAMPS['teal'][2]), 255))
-    draw.line((0, tall - 1, wide - 1, tall - 1), fill=(*[int(channel) for channel in lip], 255))
-
-    return out
 
 
 def kit_pieces(kit, name, talls):
@@ -151,14 +96,14 @@ def kit_pieces(kit, name, talls):
 
 def pieces():
     out = kit_pieces('kk-moat', 'moat', (48, 64, 80, 96))
-    out['moat-drain'] = drain(RAMPS['bleached'][3])
+    out['moat-drain'] = drain(rgb(RAMPS['bleached'][3]))
     out['moat-moss-a'] = moss(1)
     out['moat-moss-b'] = moss(2, 14, 34)
     out.update(kit_pieces('kk-tier', 'tier', (32, 48, 64, 80)))
-    out['tier-niche'] = niche(RAMPS['honey'][3])
-    out['tier-drain'] = drain(RAMPS['honey'][3])
+    out['tier-niche'] = niche(stone('kk-tier', 0.8))
+    out['tier-drain'] = drain(stone('kk-tier', 0.8))
     out.update(kit_pieces('kk-top', 'top', (32, 48, 64, 80)))
-    out['top-niche'] = niche(RAMPS['bleached'][2])
+    out['top-niche'] = niche(stone('kk-top', 0.8))
     out['wall-crack-a'] = crack(3)
     out['wall-crack-b'] = crack(5, 56)
 
@@ -169,9 +114,6 @@ def main():
     made = pieces()
     for name, piece in made.items():
         piece.save(OUT / f'{name}.png')
-    sheet = contact(made, scale=5, width=900)
-    back = Image.new('RGBA', sheet.size, (176, 86, 48, 255))
-    back.alpha_composite(sheet.convert('RGBA').point(lambda value: value))
     contact(made, scale=5, width=900).save(REVIEW / 'under-sheet.png')
     print({name: piece.size for name, piece in made.items()})
 
