@@ -55,12 +55,12 @@ def pale_foot(image, rows=60, colour=(232, 228, 192), share=0.15):
     return Image.fromarray(values.astype(np.uint8), image.mode)
 
 
-def back_textures():
+def back_textures(kits=Path(__file__).resolve().parents[4] / 'apps/web/games/steel-and-dust/assets/backdrops/koh-ker'):
     # the torn tier's red laterite core, and the looters' tunnel dug into it, darker toward shade
     from ramps import rgb
 
     # the Moat kit's own pitted laterite courses, laid as a wall a cell at a time
-    atlas = Image.open(Path(__file__).resolve().parents[4] / 'apps/web/games/steel-and-dust/assets/backdrops/koh-ker/kit-kk-moat.png').convert('RGBA')
+    atlas = Image.open(kits / 'kit-kk-moat.png').convert('RGBA')
     core = Image.new('RGBA', (128, 128))
     for row in range(8):
         for column in range(8):

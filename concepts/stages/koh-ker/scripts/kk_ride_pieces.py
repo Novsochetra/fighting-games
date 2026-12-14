@@ -17,7 +17,8 @@ import kk_key  # noqa: E402
 from kk_dress import OUT, REVIEW, contact  # noqa: E402
 from kk_paths import SHEETS  # noqa: E402
 from kk_ramps import RAMPS, rgb  # noqa: E402
-from kk_under import SHADE, buttress, drain, string_course, toned, wall  # noqa: E402
+from kk_under import SHADE, buttress, string_course, toned, wall  # noqa: E402
+from kk_wall_marks import drain  # noqa: E402
 
 pv_cut.keyed = kk_key.keyed
 TIMBER = [rgb(colour) for colour in RAMPS['timber']]
@@ -37,8 +38,8 @@ def moat_base(width=384, height=300):
             out.alpha_composite(toned(string_course('kk-moat'), 1 - y / height * 0.6), (x, y))
     for x in (10, 108, 206, 300):
         out.alpha_composite(toned(buttress('kk-moat', 96), 0.9), (x, 6))
-    out.alpha_composite(drain(RAMPS['bleached'][3]), (58, 80))
-    out.alpha_composite(drain(RAMPS['bleached'][3]), (252, 150))
+    out.alpha_composite(drain(rgb(RAMPS['bleached'][3])), (58, 80))
+    out.alpha_composite(drain(rgb(RAMPS['bleached'][3])), (252, 150))
 
     return out
 

@@ -6,7 +6,8 @@ reads the Krea paintings from ~/ComfyUI-Shared/output/koh-ker (kept off the repo
 assets/backdrops/koh-ker/: the sky plates and the zones' layers (kk_layers.py), the four tile kits
 (kk_kits.py; export_kits.py writes them alone), and the dressing, covers, tells, set pieces and
 decks the designer cut into ../out/ (kk_dress.py, kk_setpieces.py, kk_decks.py) as they are. The doors come from
-tools/side_doors.py --own.
+tools/side_doors.py --own. export_kit_dress.py cuts the dressing made from the kits again from the
+kits in the game, alone: run it after the kits change.
 """
 import shutil
 import sys
