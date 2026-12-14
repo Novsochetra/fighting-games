@@ -377,6 +377,40 @@ start with `kk-tile`.
 | back wall                                              | `-tunnel-back` (the hollow)                                        | —                                                         | `-tier-backwall`, `-tunnel-back`                              | `-tier-backwall` tinted bleached                        |
 | supports and variants                                  | `-supports` (lintel on stumps)                                     | `-supports`                                               | `-supports` (shoring, arch), `-blocks-carved`                 | `-blocks-carved`                                        |
 
+### Batch 2: each kit from one block sheet
+
+Batch 1 painted each kit as six to eight strips (top, caps, fill, under, face, ledges, steps) that
+never agreed: colour, stone size and light drift from cell to cell, and `kk_kits.py` folds them
+toward the kit's ramps only part of the way. Batch 2 (`scripts/batch2.json`, written by
+`kk_blocks_batch.py`) paints each kit as **one picture**, `kk-tile-<kit>-blocks` with a second
+seed `-b`: a rounded block cut 3 × 3, a frame for the inside corners, a bar, a small block, the
+top lip and the underside fringe, all in one palette and one light, as missions 20 to 27 were
+drawn (Phnom Da's `prompts.md`, "Tile kits: one block painting, cut 3 × 3"). The fill is asked
+quiet and low in contrast, so it repeats without showing its seams.
+
+| Kit       | Sheet                 | Seeds        | Replaces from batch 1                                                                                      |
+| --------- | --------------------- | ------------ | ---------------------------------------------------------------------------------------------------------- |
+| `kk-road` | `kk-tile-road-blocks` | 17001, 17002 | `-road-top`, `-road-caps`, `-road-fill`, `-road-under`, `-road-ledges`, `-road-steps`                      |
+| `kk-moat` | `kk-tile-moat-blocks` | 17003, 17004 | `-moat-top`, `-moat-caps`, `-moat-fill`, `-moat-under`                                                     |
+| `kk-tier` | `kk-tile-tier-blocks` | 17005, 17006 | `-tier-top` (both), `-tier-caps`, `-tier-fill`, `-tier-under`, `-tier-face`, `-tier-ledges`, `-tier-steps` |
+| `kk-top`  | `kk-tile-top-blocks`  | 17007, 17008 | `-top-top`, `-top-caps` (both), `-top-fill`, `-top-under`, `-top-face`, `-top-ledges`                      |
+
+Kept from batch 1: the landmarks and the set pieces (`-stair-run`, `-moat-piers`, `-tier-backwall`,
+`-tunnel-back`, `-supports`, `-blocks-carved`, `-scaffold`, `-hanging`, the bridges, `-lift-frame`).
+
+`kk_blocks.py` cuts a sheet into the kit's atlas (the rows of `tile-cells.js`, so the game needs no
+change): it keys the magenta, folds the whole sheet to 24 colours before cutting (a `-b` sheet onto
+the first sheet's colours), tells the pieces apart by shape, scales the block to 48 w and the frame
+to the size that puts its wall on a 16 w line, takes the edge and middle windows that repeat best,
+lays the lip over every top and the lip's rounded ends over the caps, and leans the result toward
+the kit's ramps as batch 1's kits were. `kk_kits.kits()` uses a block sheet's kit as soon as its
+painting is in the paintings folder, so `export_game.py` ships it with no other step.
+`python3 kk_blocks.py <kit> [sheet] [twin]` writes the atlas and a test ground laid with the game's
+own piece rules (`kk_blocks_preview.py`) into `out/blocks/`, to judge a sheet before it ships.
+Its tests are in `scripts/test/unit/` and `scripts/test/integration/` (block sheets drawn in code,
+`test/sheets.py`): `python3 -m unittest discover -s test/unit` and the same for `test/integration`,
+run from `scripts/` with the ComfyUI venv's Python, which has scipy.
+
 - **Light from the left.** Risers and faces that look left are lit; those that look right are in
   shade. Step-downs are painted as their own pieces, never mirrored step-ups.
 - **Dressing on top.** Eight sheets of twelve small things each, two a zone (`kk-dress-…-nature` what
