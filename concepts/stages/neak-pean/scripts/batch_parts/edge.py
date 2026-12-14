@@ -111,7 +111,7 @@ EDGE = ('Baray\'s Edge (3 screens)', [
         'medium'),
     job('np-tile-edge-dress', R16, True,
         dress('edge', 'the grassy bank of a great reservoir lake',
-              'a tuft of dry gold grass, a clump of short green reeds, a rounded laterite boulder, a flat shallow puddle with one pale glint, a heap of small river shells, a split bamboo fish basket lying on its side, a wooden paddle stuck upright in the earth, a small clay cooking pot on three stones, a coil of rope, a low termite mound, a fallen sugar-palm frond, a row of three small clay jars'),
+              'a tuft of dry gold grass, a clump of short green reeds, a rounded laterite boulder, a flat shallow puddle with one pale glint, a heap of small river shells, a split bamboo fish basket lying on its side, a wooden paddle standing upright, a small clay cooking pot on three stones, a coil of rope, a low termite mound, a fallen sugar-palm frond, a row of three small clay jars'),
         'small things set on the dyke\'s tiles so no run looks bare (16:9, magenta)', '1.0', '8–24 w each',
         '`key 0.1`, `pieces`',
         'twelve small bank things: grass, reeds, a boulder, a puddle, shells, a fish basket, a paddle, a cooking pot, rope, a termite mound, a palm frond, small jars',

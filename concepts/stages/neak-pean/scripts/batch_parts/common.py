@@ -9,6 +9,8 @@ L_EDGE = 'soft hazy pale-gold late-morning sunlight from high on the upper left 
 L_BARAY = 'bright hazy silver-gold late-morning sunlight from high on the upper left with cool blue-jade shadows on the right sides and undersides'
 L_CAUSE = 'clear warm white-gold late-morning sunlight from high on the upper left with cool teal shadows on the right sides and undersides'
 L_POOL = 'warm green-gold sunlight falling through tall trees from high on the upper left with soft olive-teal shadows on the right sides and undersides'
+# the Four Pools' light for a sheet on magenta: the trees of L_POOL get a forest painted behind it
+L_POOL_SHEET = 'warm green-gold sunlight from high on the upper left with soft olive-teal shadows on the right sides and undersides'
 L_DRAIN = 'cool pale aqua daylight falling from openings at the upper left with deep jade-teal shadows on the right sides and undersides'
 L_ISLE = 'hard bright white-gold noon sunlight from high on the upper left with short crisp teal-blue shadows on the right sides and undersides'
 L_ALL = 'soft warm white-gold daylight from high on the upper left with cool teal shadows on the right sides and undersides'
@@ -43,7 +45,8 @@ PLAIN = 'carved only with plain lotus petals and leaf scrolls, no human figures,
 # a zone's ground is one palette and one stone size: `palette` is said word for word by the zone's
 # block sheet and by every other sheet that sits on its tiles; `rim` is what the rounded outside of
 # every block is made of and `mat` what fills it; `lip` lies along every walkable top, `lip2` is a
-# second ground of the same zone, `hang` hangs under every overhang
+# second ground of the same zone, `hang` hangs under every overhang; `loose_light` is the zone's light
+# for its dressing sheet, where it differs
 ZONES = {
     'edge': {
         'light': L_EDGE,
@@ -69,6 +72,7 @@ ZONES = {
     },
     'pool': {
         'light': L_POOL,
+        'loose_light': L_POOL_SHEET,
         'palette': 'honey-buff, warm ochre, rust-red, pale silt-grey, olive-green and deep olive-teal in the deepest shade, not black',
         'ground': 'the sandstone kerb and laterite wall of an old temple pool',
         'rim': 'smooth honey-buff sandstone kerb stones',
@@ -152,13 +156,18 @@ def tile_blocks(zone):
     )
 
 
+# "sprites that sit on the terrain tiles" and a foot line for each got a tile or a floor painted under
+# every item, so the items are named alone and the sheet ends by saying there is nothing under them
 def dress(zone, what, pieces, extra=''):
     words = ZONES[zone]
+    light = words.get('loose_light', words['light'])
 
     return (
-        f'pixel art sheet of separate small set dressing sprites that sit on the terrain tiles of {what}, straight '
-        f'side view, two rows, each on its own flat foot line, each small and whole: {pieces}; the stone, the earth '
-        f'and the plants among them {ground_colours(zone)}, lit by {words["light"]}, {extra}{GREEN}, {BANS}'
+        f'pixel art sheet of separate small set dressing sprites, loose things from {what}, each item drawn '
+        f'alone on flat solid magenta, straight side view, two rows with wide gaps of magenta between the items, each '
+        f'small and whole: {pieces}; the stone, the earth and the plants among them in the colours {words["palette"]}, '
+        f'lit by {light}, {extra}{GREEN}, {BANS}, each item stands alone on the flat magenta, nothing under it, no '
+        f'floor, no ground, no tiles, no base, no shadow'
     )
 
 

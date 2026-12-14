@@ -1,4 +1,15 @@
-from .common import GREEN, L_ALL, L_CAUSE, L_DRAIN, L_EDGE, L_POOL, NOS, R16, TS, job
+from .common import (
+    GREEN,
+    L_ALL,
+    L_CAUSE,
+    L_DRAIN,
+    L_EDGE,
+    L_POOL_SHEET,
+    NOS,
+    R16,
+    TS,
+    job,
+)
 
 HIDE = (
     'each one a big solid obstacle as tall as a standing man\'s chest and wider than it is tall, a thing a man '
@@ -80,7 +91,7 @@ HIDING = ('Obstacles that hide a raider', [
         'a fallen leaf-scroll lintel on a pillar stump, a tarped silt sledge, a stack of bamboo poles on trestles',
         'medium'),
     job('np-hide-pools', R16, True,
-        f'pixel art sheet of 3 separate large game obstacle sprites beside an old temple pool, straight side view, in one row standing apart, each on its own flat foot line, {HIDE}: a raider dredging punt, a flat-bottomed wooden boat turned on its side and propped with two poles so its flat bottom faces the viewer; a heap of grey silt as high as a man\'s chest with five bamboo baskets set against it and a shovel stuck in it; a roped stack of plain square pedestal stones with lotus-petal mouldings, three high and two wide, on wooden rollers; grey-brown wood, grey silt and honey-buff sandstone lit by {L_POOL}, no figures and no faces on the stone, {GREEN}, {NOS}',
+        f'pixel art sheet of 3 separate large game obstacle sprites beside an old temple pool, straight side view, in one row standing apart, each on its own flat foot line, {HIDE}: a raider dredging punt, a flat-bottomed wooden boat turned on its side and propped with two poles so its flat bottom faces the viewer; a heap of grey silt as high as a man\'s chest with five bamboo baskets set against it and a shovel stuck in it; a roped stack of plain square pedestal stones with lotus-petal mouldings, three high and two wide, on wooden rollers; grey-brown wood, grey silt and honey-buff sandstone lit by {L_POOL_SHEET}, no figures and no faces on the stone, nothing behind them, no trees, no forest, no ground strip, only flat magenta round them, {GREEN}, {NOS}',
         'hiding obstacles of the Four Pools: the punt in the drained pool, the silt heap and the pedestal stack on the last kerb (16:9, magenta)', '1.0', 'punt 120 × 80 s, silt heap 110 × 80 s, pedestal stack 80 × 90 s',
         '`key 0.2`, `pieces`',
         'a punt propped on its side, a silt heap with baskets, a roped stack of pedestal stones on rollers',

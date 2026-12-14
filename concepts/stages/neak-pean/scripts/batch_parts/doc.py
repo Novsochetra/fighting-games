@@ -75,9 +75,13 @@ pass 25999.
   - Drowned Causeway: "clear warm white-gold late-morning sunlight from high on the upper left
     with cool teal shadows on the right sides and undersides",
   - the Four Pools: "warm green-gold sunlight falling through tall trees from high on the upper
-    left with soft olive-teal shadows on the right sides and undersides",
-  - the Conduit, the pit and the well: "cool pale aqua daylight falling from openings at the upper
-    left with deep jade-teal shadows on the right sides and undersides",
+    left with soft olive-teal shadows on the right sides and undersides"; the chapel, the spouts, the
+    stages, the hiding things, the near and front layers and the dressing leave the trees out
+    ("warm green-gold sunlight from high on the upper left …"), as the trees got a forest painted
+    behind them on the magenta,
+  - the Conduit and the well: "cool pale aqua daylight falling from openings at the upper left
+    with deep jade-teal shadows on the right sides and undersides"; the pit says "cool pale aqua
+    daylight from the upper left", as the openings got a sky painted over its top,
   - the Island and the end door: "hard bright white-gold noon sunlight from high on the upper left
     with short crisp teal-blue shadows on the right sides and undersides",
   - things used in every zone: "soft warm white-gold daylight from high on the upper left with
