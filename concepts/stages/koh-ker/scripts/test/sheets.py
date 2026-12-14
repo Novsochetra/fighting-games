@@ -21,18 +21,29 @@ def rounded(draw, box, radius, hole=None):
         draw.rounded_rectangle(hole, radius // 2, fill=MAGENTA, outline=OUTLINE, width=3)
 
 
-def block_sheet(with_bar=True):
+SHORT_BAR = (1140, 230, 1560, 370)
+# far longer than the 3:1 bar asked for, as the painter often draws it
+LONG_BAR = (100, 560, 1000, 620)
+
+
+# a loose pebble or clod the painter leaves by a strip
+PEBBLE = (1500, 980, 1530, 1010)
+
+
+def block_sheet(bar=SHORT_BAR, frame_left=620, pebble=None):
     image = Image.new('RGB', (1920, 1080), MAGENTA)
     draw = ImageDraw.Draw(image)
 
     rounded(draw, (100, 90, 520, 510), 40)
-    rounded(draw, (620, 90, 1040, 510), 40, hole=(760, 230, 900, 370))
-    if with_bar:
-        draw.rounded_rectangle((1140, 230, 1560, 370), 30, fill=RIM, outline=OUTLINE, width=3)
+    rounded(draw, (frame_left, 90, frame_left + 420, 510), 40, hole=(frame_left + 140, 230, frame_left + 280, 370))
+    if bar:
+        draw.rounded_rectangle(bar, 30, fill=RIM, outline=OUTLINE, width=3)
     draw.rounded_rectangle((1660, 230, 1800, 370), 25, fill=RIM, outline=OUTLINE, width=3)
 
     draw.rounded_rectangle((100, 640, 1800, 720), 30, fill=(100, 130, 55), outline=OUTLINE, width=3)
     draw.rectangle((100, 820, 1800, 900), fill=(130, 100, 70))
+    if pebble:
+        draw.rectangle(pebble, fill=RIM)
 
     return image
 

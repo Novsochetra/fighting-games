@@ -10,6 +10,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from sheets import block_sheet, saved  # noqa: E402
 
 import kk_blocks  # noqa: E402
+import kk_blocks_pieces  # noqa: E402
 import kk_kits  # noqa: E402
 from kk_blocks_preview import preview  # noqa: E402
 
@@ -24,6 +25,23 @@ class BlockKitTest(unittest.TestCase):
         self.assertTrue((alpha[16:48] == 255).all(), 'fill and deep rows are solid')
         self.assertTrue((alpha[112:128] == 255).all(), 'the back row is solid')
         self.assertEqual(preview(atlas, scale=1).size, (24 * 16, 10 * 16))
+
+    def test_a_sheet_the_cutter_cannot_read_leaves_the_kit_to_its_twin(self):
+        with tempfile.TemporaryDirectory() as folder:
+            unreadable = saved(block_sheet(bar=None), folder)
+            twin = Path(folder) / 'twin.png'
+            block_sheet().save(twin)
+            atlas = kk_blocks.block_kit('moat', unreadable, twin)
+
+        self.assertEqual(atlas.size, (128, 128))
+
+    def test_a_kit_with_only_its_second_seed_is_cut_from_it(self):
+        with tempfile.TemporaryDirectory() as folder, mock.patch.object(kk_blocks, 'PAINTINGS', Path(folder)), \
+                mock.patch.object(kk_blocks_pieces, 'PAINTINGS', Path(folder)):
+            block_sheet().save(Path(folder) / 'kk-tile-moat-blocks-b_00001_.png')
+
+            self.assertTrue(kk_blocks.has_sheet('moat'))
+            self.assertEqual(kk_blocks.block_kit('moat').size, (128, 128))
 
     def test_a_kit_without_a_sheet_keeps_batch_ones_strips(self):
         strips = mock.Mock(return_value='strips')

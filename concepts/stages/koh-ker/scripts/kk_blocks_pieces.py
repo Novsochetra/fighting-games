@@ -13,6 +13,8 @@ from kk_cut import PAINTINGS, array, fold, picture, sheet_pieces, unmixed
 # one palette for the whole sheet, folded before anything is cut, so every cell shares it
 COLOURS = 24
 FRAME_SIZES = (48, 64, 80, 96)
+# a block sheet lays its pieces a few pixels apart: the strips' wider join welds them into one
+SHEET_JOIN = 3
 
 
 def sheet(path_or_name):
@@ -60,7 +62,12 @@ def by_shape(found):
 
 
 def sorted_pieces(image):
-    squares, bars, strips = by_shape([piece for _, piece in sheet_pieces(None, source=image)])
+    squares, bars, strips = by_shape([piece for _, piece in sheet_pieces(None, source=image, join=SHEET_JOIN)])
+
+    # the painter draws the bar longer than asked, five to ten blocks, but it stays the shortest strip
+    if not bars and len(strips) > 2:
+        bars = [min(strips, key=lambda piece: piece.width)]
+        strips = [piece for piece in strips if piece is not bars[0]]
 
     holed = [piece for piece in squares[:2] if has_hole(piece)]
     if len(squares) < 2 or len(holed) != 1 or not bars or len(strips) < 2:
@@ -72,9 +79,10 @@ def sorted_pieces(image):
     frame = holed[0]
     block = next(piece for piece in squares[:2] if piece is not frame)
 
+    # the single is the biggest piece left: a loose pebble off a strip is smaller
     return {
         'block': block, 'frame': frame, 'bar': max(bars, key=lambda piece: piece.width),
-        'single': squares[-1] if len(squares) > 2 else None, 'lip': strips[0], 'fringe': strips[1],
+        'single': squares[2] if len(squares) > 2 else None, 'lip': strips[0], 'fringe': strips[1],
     }
 
 
@@ -113,6 +121,18 @@ def strip_cells(strip):
     return grid(scaled(strip, (width, BLOCK)))[0]
 
 
+# squeezed whole into three blocks, a long bar's rounded ends would come out stretched thin
+def bar_cells(bar):
+    count = max(3, round(bar.width / bar.height))
+    cells = grid(scaled(bar, (count * BLOCK, BLOCK)))[0]
+
+    ends_and_middle = Image.new('RGBA', (3 * BLOCK, BLOCK))
+    for i, cell in enumerate((cells[0], cells[count // 2], cells[-1])):
+        ends_and_middle.paste(cell, (i * BLOCK, 0))
+
+    return ends_and_middle
+
+
 def parts_of(path_or_name, palette=None):
     image, palette = shared_palette(sheet(path_or_name), palette)
     found = sorted_pieces(image)
@@ -122,7 +142,7 @@ def parts_of(path_or_name, palette=None):
     return {
         'block': grid(scaled(found['block'], (3 * BLOCK, 3 * BLOCK))),
         'frame': frame_runs(scaled(found['frame'], (size, size)), wall),
-        'bar': scaled(found['bar'], (3 * BLOCK, BLOCK)),
+        'bar': bar_cells(found['bar']),
         'single': scaled(single, (BLOCK, BLOCK)) if single else None,
         'lip': strip_cells(found['lip']),
         'fringe': strip_cells(found['fringe']),
