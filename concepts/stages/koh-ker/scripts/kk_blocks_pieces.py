@@ -1,5 +1,6 @@
 """The pieces of a block sheet (`kk-tile-<kit>-blocks`), found, told apart and scaled to world
-size: the block, the frame, the bar, the single block, the lip strip and the fringe strip.
+size: the block, the frame, the bar, the single block, the lip strip and the fringe strip. The frame
+is only found, to tell the block apart; no cell is cut from it.
 """
 from pathlib import Path
 
@@ -12,7 +13,6 @@ from kk_cut import PAINTINGS, array, fold, picture, sheet_pieces, unmixed
 
 # one palette for the whole sheet, folded before anything is cut, so every cell shares it
 COLOURS = 24
-FRAME_SIZES = (48, 64, 80, 96)
 # a block sheet lays its pieces a few pixels apart: the strips' wider join welds them into one
 SHEET_JOIN = 3
 
@@ -31,19 +31,23 @@ def palette_of(image):
     return np.unique(values[values[..., 3] > 0][:, :3], axis=0)
 
 
-# a twin sheet folded on its own would bring its own 24 colours; moved onto the first sheet's, the
-# variants it gives sit in the same kit
+# a fringe painting folded on its own would bring its own 24 colours; moved onto the block sheet's,
+# the row it hangs sits in the same kit
 def shared_palette(image, palette=None):
     folded = fold(image, COLOURS)
     if palette is None:
         return folded, palette_of(folded)
 
-    values = array(folded)
+    return onto(folded, palette), palette
+
+
+def onto(image, palette):
+    values = array(image)
     solid = values[..., 3] > 0
     nearest = ((values[solid][:, None, :3] - palette[None]) ** 2).sum(axis=2).argmin(axis=1)
     values[solid, :3] = palette[nearest]
 
-    return picture(values), palette
+    return picture(values)
 
 
 def has_hole(image):
@@ -86,35 +90,6 @@ def sorted_pieces(image):
     }
 
 
-def wall_share(frame):
-    alpha = np.asarray(frame.getchannel('A')) > 0
-    row = alpha[alpha.shape[0] // 2]
-
-    return int(np.argmin(row[: len(row) // 2])) / len(row)
-
-
-# the frame's wall must land on a 16 w line for its inside corners to be whole cells
-def frame_size(frame):
-    wall = wall_share(frame)
-
-    fits = [(abs(wall * size - BLOCK * thick), size, thick) for size in FRAME_SIZES for thick in (1, 2)]
-    _, size, thick = min(fits)
-
-    return size, thick
-
-
-def frame_runs(frame, wall):
-    rows, last = grid(frame), frame.width // BLOCK - 1
-    middle = range(1, last)
-    floor = last - wall + 1
-
-    return {
-        'top': [rows[0][i] for i in middle], 'bottom': [rows[last][i] for i in middle],
-        'left': [rows[i][0] for i in middle], 'right': [rows[i][last] for i in middle],
-        'innerL': rows[floor][wall], 'innerR': rows[floor][last - wall],
-    }
-
-
 def strip_cells(strip):
     width = max(BLOCK * 2, round(strip.width * BLOCK / strip.height))
 
@@ -133,15 +108,13 @@ def bar_cells(bar):
     return ends_and_middle
 
 
-def parts_of(path_or_name, palette=None):
-    image, palette = shared_palette(sheet(path_or_name), palette)
+def parts_of(path_or_name):
+    image, palette = shared_palette(sheet(path_or_name))
     found = sorted_pieces(image)
-    size, wall = frame_size(found['frame'])
     single = found['single']
 
     return {
         'block': grid(scaled(found['block'], (3 * BLOCK, 3 * BLOCK))),
-        'frame': frame_runs(scaled(found['frame'], (size, size)), wall),
         'bar': bar_cells(found['bar']),
         'single': scaled(single, (BLOCK, BLOCK)) if single else None,
         'lip': strip_cells(found['lip']),

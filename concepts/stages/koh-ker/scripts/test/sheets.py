@@ -2,6 +2,7 @@
 import sys
 from pathlib import Path
 
+import numpy as np
 from PIL import Image, ImageDraw
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -10,6 +11,8 @@ MAGENTA = (255, 0, 255)
 RIM = (200, 140, 80)
 FILL = (90, 60, 48)
 OUTLINE = (40, 30, 35)
+# the painter shades a frame's hole with a dark bevel the block itself never has
+BEVEL = (20, 60, 70)
 
 
 def rounded(draw, box, radius, hole=None):
@@ -18,7 +21,7 @@ def rounded(draw, box, radius, hole=None):
     draw.rounded_rectangle((left + 40, top + 40, right - 40, bottom - 40), radius // 2, fill=FILL)
     if hole:
         draw.rounded_rectangle((hole[0] - 40, hole[1] - 40, hole[2] + 40, hole[3] + 40), radius // 2, fill=RIM)
-        draw.rounded_rectangle(hole, radius // 2, fill=MAGENTA, outline=OUTLINE, width=3)
+        draw.rounded_rectangle(hole, radius // 2, fill=MAGENTA, outline=BEVEL, width=12)
 
 
 SHORT_BAR = (1140, 230, 1560, 370)
@@ -30,12 +33,17 @@ LONG_BAR = (100, 560, 1000, 620)
 PEBBLE = (1500, 980, 1530, 1010)
 
 
-def block_sheet(bar=SHORT_BAR, frame_left=620, pebble=None):
+# the painter draws the frame's wall thinner than the third asked for, so it misses the cells' lines
+THIN_WALL = 100
+
+
+def block_sheet(bar=SHORT_BAR, frame_left=620, pebble=None, wall=140):
     image = Image.new('RGB', (1920, 1080), MAGENTA)
     draw = ImageDraw.Draw(image)
 
     rounded(draw, (100, 90, 520, 510), 40)
-    rounded(draw, (frame_left, 90, frame_left + 420, 510), 40, hole=(frame_left + 140, 230, frame_left + 280, 370))
+    hole = (frame_left + wall, 90 + wall, frame_left + 420 - wall, 510 - wall)
+    rounded(draw, (frame_left, 90, frame_left + 420, 510), 40, hole=hole)
     if bar:
         draw.rounded_rectangle(bar, 30, fill=RIM, outline=OUTLINE, width=3)
     draw.rounded_rectangle((1660, 230, 1800, 370), 25, fill=RIM, outline=OUTLINE, width=3)
@@ -46,6 +54,15 @@ def block_sheet(bar=SHORT_BAR, frame_left=620, pebble=None):
         draw.rectangle(pebble, fill=RIM)
 
     return image
+
+
+# a second seed of the same prompt, painted in a darker light
+def darker(sheet, amount=0.7):
+    values = np.asarray(sheet).astype(float)
+    ground = (values != MAGENTA).any(axis=2)
+    values[ground] *= amount
+
+    return Image.fromarray(values.astype(np.uint8), 'RGB')
 
 
 # the painter stands mushrooms on a fringe's band; the tuft is one, for the cutter to crop off

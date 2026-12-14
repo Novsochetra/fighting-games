@@ -1,5 +1,5 @@
 """Cell tools for the block-sheet kits (`kk_blocks.py`): 16 x 16 cells cut from a scaled piece, the
-window of a piece that repeats best, variants, and a lip laid over a cell.
+window of a piece that repeats best, variants, a lip laid over a cell and an inside corner's shade.
 """
 import numpy as np
 from PIL import Image
@@ -109,6 +109,18 @@ def half_cell(cell):
 
 def shade(cells_list, amount):
     return [picture(array(cell) * np.array([1 - amount] * 3 + [1])) for cell in cells_list]
+
+
+# the higher ground beside an inside corner keeps the sun off the foot of its wall, columns nearest first
+CORNER_SHADE = (0.62, 0.78, 0.9)
+
+
+def tucked(cell, side):
+    values = array(cell)
+    for column, amount in enumerate(CORNER_SHADE):
+        values[:, column if side == 'left' else BLOCK - 1 - column, :3] *= amount
+
+    return picture(values)
 
 
 def closed_row(cells_list, mode):

@@ -1,8 +1,10 @@
 """A Koh Ker tile kit cut from one block sheet (batch 2, `kk-tile-<kit>-blocks`), the way a hand-made
-tileset is built: one rounded block cut 3 x 3, a frame for the inside corners, a bar for ledges and
-treads, a lip strip laid over every top, and a fringe hung under every underside. Every cell but the
-fringe comes from the one painting, so the kit has one palette, one light and one stone size; the
-fringe comes from its own paintings where one hangs (`kk_blocks_fringe.py`), moved onto that palette.
+tileset is built: one rounded block cut 3 x 3, a bar for ledges and treads, a lip strip laid over
+every top, and a fringe hung under every underside. Every cell but the fringe comes from the one
+painting, so the kit has one palette, one light and one stone size; the fringe comes from its own
+paintings where one hangs (`kk_blocks_fringe.py`), moved onto that palette. The sheet's frame only
+tells the block apart: the dark bevel round its hole would show as notches in tops and faces, so an
+inside corner is a top shaded by its wall.
 
     python3 kk_blocks.py <kit> [sheet.png] [twin.png]   writes ../out/blocks/kit-kk-<kit>.png and a preview
 
@@ -15,10 +17,11 @@ from pathlib import Path
 
 from kit_cells import HALF
 from kk_blocks_cells import (
-    closed_row, grid, half_cell, joined, lip_over, rolled, shade, stitched, tiling_window, variants,
+    closed_row, grid, half_cell, lip_over, rolled, shade, stitched, tiling_window, tucked, variants,
 )
 from kk_blocks_fringe import hanging_cells
 from kk_blocks_pieces import parts_of
+from kk_blocks_tone import matched
 from kk_cut import PAINTINGS
 from kk_kits import KIT_RAMPS, floored
 from ramps import ramp, toward_ramps
@@ -39,27 +42,23 @@ def tiling(block, part):
     return tiling_window(stitched(block), (left, top, right, bottom), axes)
 
 
-def top_row(blocks, frame, lips):
-    plain = [tiling(block, 'top') for block in blocks] + frame['top']
+def top_row(blocks, lips):
+    plain = [tiling(block, 'top') for block in blocks]
 
     return [lip_over(cell, lips[i % len(lips)]) for i, cell in enumerate(variants(plain, 8))]
 
 
-def side_row(first, tops, lips):
-    block, frame, lip = first['block'], first['frame'], first['lip']
-    caps = [lip_over(block[0][0], lip[0]), lip_over(block[0][2], lip[-1])]
-    lit = variants([tiling(block, 'left'), *frame['left'][:1]], 2)
-    shaded = variants([tiling(block, 'right'), *frame['right'][:1]], 2)
-    inners = [
-        joined(lip_over(frame['innerL'], lips[0]), tops[0]),
-        joined(tops[0], lip_over(frame['innerR'], lips[-1])),
-    ]
+def side_row(blocks, lip, tops):
+    caps = [lip_over(blocks[0][0][0], lip[0]), lip_over(blocks[0][0][2], lip[-1])]
+    lit = variants([tiling(block, 'left') for block in blocks], 2, 0, HALF)
+    shaded = variants([tiling(block, 'right') for block in blocks], 2, 0, HALF)
+    inners = [tucked(tops[0], 'left'), tucked(tops[1], 'right')]
 
     return [*closed_row(caps, 'below'), *closed_row(lit + shaded, 'all'), *closed_row(inners, 'below')]
 
 
-def under_row(blocks, frame):
-    plain = [tiling(block, 'bottom') for block in blocks] + frame['bottom']
+def under_row(blocks):
+    plain = [tiling(block, 'bottom') for block in blocks]
     corners = [blocks[0][2][0], blocks[0][2][2]]
 
     return [*closed_row(variants(plain, 6), 'above'), *corners]
@@ -86,13 +85,13 @@ def kit_rows(kit, sheets, hanging=None):
     blocks = [part['block'] for part in sheets]
     lips = [cell for part in sheets for cell in part['lip'][1:-1]]
 
-    tops = top_row(blocks, first['frame'], lips)
+    tops = top_row(blocks, lips)
     fill = variants([tiling(block, 'centre') for block in blocks], 8, HALF, HALF)
     hang = variants(hanging or [cell for part in sheets for cell in part['fringe'][1:-1]], 8)
 
     return [
         closed_row(tops, 'below'), closed_row(fill, 'all'), closed_row(shade(fill, DEPTH[kit]), 'all'),
-        side_row(first, tops, lips), under_row(blocks, first['frame']), hang, tread_row(first, lips),
+        side_row(blocks, first['lip'], tops), under_row(blocks), hang, tread_row(first, lips),
         closed_row(shade(fill, DEPTH[kit] * 2), 'all'),
     ]
 
@@ -106,12 +105,13 @@ def readable_sheets(sources):
     sheets, palette = [], None
     for source in [source for source in sources if painted(source)]:
         try:
-            parts, palette = parts_of(source, palette)
+            parts, own = parts_of(source)
         except ValueError as problem:
             print(f'{source}: {problem}', file=sys.stderr)
             continue
 
         sheets.append(parts)
+        palette = own if palette is None else palette
 
     if not sheets:
         raise ValueError(f'no block sheet of {sources} can be cut')
@@ -126,7 +126,7 @@ def block_kit(kit, source=None, twin_source=None):
     fringes = [f'kk-tile-{kit}-fringe{seed}' for seed in ('', '-b', '-c', '-d', '-e', '-f')]
     fringes = [name for name in fringes if painted(name)]
 
-    atlas = stitched(kit_rows(kit, sheets[:2], hanging_cells(fringes, palette)))
+    atlas = stitched(kit_rows(kit, matched(sheets[:2], palette), hanging_cells(fringes, palette)))
     colours = ramp(*KIT_RAMPS[f'kk-{kit}'])
 
     return floored(toward_ramps(atlas, 0.3, palette=colours, lift=False), colours)
