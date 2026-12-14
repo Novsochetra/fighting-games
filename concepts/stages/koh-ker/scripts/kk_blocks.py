@@ -1,7 +1,8 @@
 """A Koh Ker tile kit cut from one block sheet (batch 2, `kk-tile-<kit>-blocks`), the way a hand-made
 tileset is built: one rounded block cut 3 x 3, a frame for the inside corners, a bar for ledges and
-treads, a lip strip laid over every top, and a fringe strip hung under every underside. Every cell
-comes from the one painting, so the kit has one palette, one light and one stone size.
+treads, a lip strip laid over every top, and a fringe hung under every underside. Every cell but the
+fringe comes from the one painting, so the kit has one palette, one light and one stone size; the
+fringe comes from its own painting where there is one (`kk_blocks_fringe.py`), moved onto that palette.
 
     python3 kk_blocks.py <kit> [sheet.png] [twin.png]   writes ../out/blocks/kit-kk-<kit>.png and a preview
 
@@ -16,6 +17,7 @@ from kit_cells import HALF
 from kk_blocks_cells import (
     closed_row, grid, half_cell, joined, lip_over, rolled, shade, stitched, tiling_window, variants,
 )
+from kk_blocks_fringe import hanging_cells
 from kk_blocks_pieces import parts_of
 from kk_cut import PAINTINGS
 from kk_kits import KIT_RAMPS, floored
@@ -79,14 +81,14 @@ def tread_row(first, lips):
     return [half_cell(cell) for cell in treads] + ledge_row(first['bar'], lips)
 
 
-def kit_rows(kit, first, twin=None):
-    sheets = [first] + ([twin] if twin else [])
+def kit_rows(kit, sheets, hanging=None):
+    first = sheets[0]
     blocks = [part['block'] for part in sheets]
     lips = [cell for part in sheets for cell in part['lip'][1:-1]]
 
     tops = top_row(blocks, first['frame'], lips)
     fill = variants([tiling(block, 'centre') for block in blocks], 8, HALF, HALF)
-    hang = variants([cell for part in sheets for cell in part['fringe'][1:-1]], 8)
+    hang = variants(hanging or [cell for part in sheets for cell in part['fringe'][1:-1]], 8)
 
     return [
         closed_row(tops, 'below'), closed_row(fill, 'all'), closed_row(shade(fill, DEPTH[kit]), 'all'),
@@ -121,7 +123,9 @@ def block_kit(kit, source=None, twin_source=None):
     sources = [source or f'kk-tile-{kit}-blocks', twin_source or f'kk-tile-{kit}-blocks-b']
     sheets, palette = readable_sheets(sources)
 
-    atlas = stitched(kit_rows(kit, *sheets[:2]))
+    fringes = [name for name in (f'kk-tile-{kit}-fringe', f'kk-tile-{kit}-fringe-b') if painted(name)]
+
+    atlas = stitched(kit_rows(kit, sheets[:2], hanging_cells(fringes, palette)))
     colours = ramp(*KIT_RAMPS[f'kk-{kit}'])
 
     return floored(toward_ramps(atlas, 0.3, palette=colours, lift=False), colours)

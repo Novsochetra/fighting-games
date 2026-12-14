@@ -48,6 +48,20 @@ def block_sheet(bar=SHORT_BAR, frame_left=620, pebble=None):
     return image
 
 
+# the painter stands mushrooms on a fringe's band; the tuft is one, for the cutter to crop off
+def fringe_sheet():
+    image = Image.new('RGB', (1920, 1080), MAGENTA)
+    draw = ImageDraw.Draw(image)
+
+    for top in (200, 650):
+        draw.rectangle((100, top, 1800, top + 40), fill=RIM, outline=OUTLINE, width=3)
+        for left in range(100, 1800, 60):
+            draw.rectangle((left, top + 40, left + 30, top + 160), fill=FILL)
+        draw.rectangle((400, top - 40, 420, top), fill=FILL)
+
+    return image
+
+
 def saved(image, folder):
     path = Path(folder) / 'sheet.png'
     image.save(path)
