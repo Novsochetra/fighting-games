@@ -11,9 +11,10 @@ from fringe_batch import MISSIONS, jobs  # noqa: E402
 class CommittedFringeBatchTest(unittest.TestCase):
     def test_each_committed_batch_is_what_the_script_writes(self):
         for mission in MISSIONS:
-            committed = (STAGES / mission / 'scripts/batch-fringe.json').read_text()
+            # compared as data, as Prettier re-indents the committed file for the repo's format check
+            committed = json.loads((STAGES / mission / 'scripts/batch-fringe.json').read_text())
 
-            self.assertEqual(committed, json.dumps(jobs(mission), indent=1, ensure_ascii=False) + '\n', mission)
+            self.assertEqual(committed, jobs(mission), mission)
 
 
 if __name__ == '__main__':
