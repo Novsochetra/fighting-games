@@ -1,0 +1,406 @@
+# the words of prompts.md round its tables; make_batch.py fills in the counts and the tables
+HEAD = '''# Phnom Banan, round 1: the whole stage
+
+{jobs} Krea jobs in `scripts/batch1.json` (names `pb-…`, seeds 26001–{last}), in order from low risk
+to high risk inside each part, to run as one batch in one pod session: there is no test run and no
+later round. The {twins} riskiest prompts are in it twice, the second time as a `-b` job on the
+next seed, so the better of the two is picked without going back to the pod.
+
+They cover every zone of `plan.md` back to front (sky, far, middle, near, play plane, foreground),
+a tile kit of its own for every ground (top edge with its lip, end caps, fill, underside, steps,
+floating pieces, wall faces, a sheet of small dressing), the made things that carry the hero from
+one ground to the next (the bamboo bridge, the cliff walkway, the cave floor that breaks, the
+counterweight hoist), the stair's naga balustrade and its guardians, the river and the cave pools
+as their own layers, the bat stream as four keyed layers, the hiding obstacles, things to break,
+light, dust, smoke and wind on black, things that are alive, loot, three new raiders, the boss's
+reference pictures, the end door, and one mock screen per zone. All of it is our own design: the
+towers and the stair are painted with the real character of their kind and age (sandstone towers
+with lotus-bud tops, laterite steps between naga balustrades) and named in no prompt; no
+character, vehicle, logo or picture of another game is asked for.
+
+No job uses `init`. `scripts/make_batch.py` wrote both `scripts/batch1.json` and this file from
+`scripts/batch_parts/`: change a prompt there and run `python3 scripts/make_batch.py` again, so
+the two never drift apart.
+
+```bash
+python3 concepts/runpod/comfy_pod.py up        # prints the pod's COMFY_URL when it is ready
+cd concepts/stages/phnom-banan
+export COMFY_URL=https://<pod>-8188.proxy.runpod.net
+export COMFY_PASSWORD=$(cat ../../runpod/.comfy-password)
+python3 scripts/gen.py scripts/batch1.json
+python3 scripts/fetch.py scripts/batch1.json
+python3 ../../runpod/comfy_pod.py down         # the pod bills until this runs
+```
+
+At about 13 s a painting on the pod, the batch takes about 40 minutes. Paintings land in
+`~/ComfyUI-Shared/output/phnom-banan/`. Nothing has been run.
+
+Always set `COMFY_URL`: without it `gen.py` queues on the local ComfyUI, which is not to be used.
+`scripts/gen.py`, `scripts/fetch.py` and `scripts/template.json` are Bokor's, with the output
+folder changed to `phnom-banan` and nothing else.
+
+**Seeds.** Mission 26 has the range 26001–26999. Every job takes the next seed in batch order, so
+no seed comes twice and a `-b` twin is always its first job's seed plus one.
+
+## Rules in every prompt
+
+- **Paint it lit, and say from where.** The light comes from the **left** in every picture: the
+  sun goes down behind the hero, over the plain he came from. It starts high and clear and ends
+  low and amber. Every prompt has one of these, word for word, or the same light said for its own
+  kind of picture (a rim on a front layer, "on each" on a sheet of small things):
+  - the Riverbank and the Sangker Bridge: "warm clear afternoon sunlight from the upper left with
+    soft olive-green shadows on the right sides and undersides",
+  - the Naga Stair and the cliff path: "low rich late-afternoon gold sunlight from the left with a
+    warm gold edge on the left sides and long cool blue-green shadows on the right sides and
+    undersides",
+  - the Shrine Cave: "cool pale blue-green daylight falling in from the upper left with deep
+    teal-grey shadows on the right sides and undersides, mid-bright and not dark",
+  - the Deep and the hoist's shaft: "faint cool slate-blue light from the upper left with warm
+    umber-brown shadows on the right sides and undersides, mid-bright and not dark",
+  - the Five Towers and the end door: "the last low amber light of evening from the left under a
+    deep blue-teal sky, a thin bright amber rim on the left edges and deep blue-teal shadows on
+    the right sides and undersides, mid-bright and not dark",
+  - things used in every zone: "soft warm neutral daylight from the upper left with grey-green
+    shadows on the right sides and undersides"; code tints them to the zone.
+
+  Sheets that are light itself say so instead (`pb-fx-flame`, `pb-fx-light`, `pb-fx-sunrays`,
+  `pb-fx-glints`, `pb-fx-motes`, `pb-fx-caustics`, `pb-fx-boss-light`).
+- **An evening with no red and no violet.** The summit's pictures name their colours: "amber,
+  gold, cream, blue-green, blue-teal and slate-blue only, no red, no orange-pink, no violet". "No
+  pink, no purple" is in all {jobs} prompts. No prompt says "night", "dusk" or "sunset", and none
+  calls its light dark: the evening is "the last low amber light of evening … mid-bright and not
+  dark".
+- **No black areas.** Shade is deep blue-green, teal-grey or umber. The two caves are "mid-bright
+  all over"; the dark of the caves and of the bat stream is laid on in code, where lamps and
+  fires can cut rounds out of it. Doorways and passages show "warm shadowed grey-brown and not
+  black" (the end door's alone is "almost black", as the door rule asks). Bats, buffalo and the
+  myna are "not pure black".
+- **Bats are never pink.** Every keyed prompt that draws a bat says "dark slate-brown fur and
+  warm umber wing skin, not pure black and never pink": a bat's ears and wing skin drift to pink,
+  and pink on a magenta ground is keyed away with it. The far ribbon's bats are only "deep
+  slate-brown and blue-grey specks, not pure black". In the band, the front bats and the flurry
+  all fly one way: "every bat flying to the left with its head to the left".
+- **Rust-brown, never pink.** Laterite is "dark rust-brown and deep orange-ochre, never pink and
+  never rose" in every keyed prompt that paints it lit.
+- **Two waters, each one colour.** The river is "slow opaque green-brown river water with pale
+  gold glints", and its two pictures say "no blue"; the cave pools are "still clear pale teal
+  cave water". **Paint
+  it dry:** near layers, set pieces, tiles and obstacles are "standing dry with no water painted
+  round its foot", and boats and rafts are "cut off flat along its waterline at the bottom with no
+  water painted". The water is five pictures of its own (`pb-river-…`, `pb-pool-…`,
+  `pb-fx-water`).
+- **No fog, mist, smoke, glow, halo, dust or light shaft in a plate or on a sprite.** They are
+  ten pictures on flat black, drawn additive (`lighter`) in code. A lit lamp, candle or fire
+  on a keyed sheet shows its flame "bright" with "no halo painted round" it. Only the two cards and the six
+  mocks may show light shafts, smoke and the stream painted in.
+- **Body only.** The hoist, its counterweight, the raiders and the boss say "no water, no smoke,
+  no dust, no mist, no glow … nothing touching the edges of the picture". The Bat Mother says "no
+  fangs showing, no wounds, no flames, no aura, no halo, no crown, no weapon"; her wings are
+  "solid and not see-through".
+- **Real towers and a real stair, and everything else our own.** The towers are "an ancient Khmer
+  sandstone temple tower of the eleventh century … one tall narrow doorway in a plain frame under
+  a lintel carved with leaf scrolls, a stepped roof of four shrinking tiers and a rounded
+  lotus-bud top stone", five in a row with the middle one tallest. The stair is laterite steps
+  between "a Khmer naga balustrade of weathered grey-buff sandstone". No prompt names the place.
+  Everything the raiders built (the toll bar, the walkway, the boardwalks, the hoist, the camps)
+  is our own design, and so is the bamboo bridge.
+- **Nothing holy is hit or stood on.** The spirit houses, the naga balustrade and its heads, the
+  guardian lions, the dripping-water shrine, the bell pavilion and the towers stand behind the
+  fight and never break. The shrine holds "a plain round stone basin on a plain square stone
+  pedestal … no statue, no idol". Carving is "only leaf scrolls and lotus petals", with "no
+  figures and no faces". A naga is "a serpent only, no human figures, no human faces, no gods",
+  painted "calm and whole and unbroken", with "no fangs, no tongues"; the lions have "a closed
+  mouth".
+- **No skulls, no bones, no blood. No flags, banners, signs or letters.** Cloth is plain: tarps,
+  sacks, a checkered krama. Sacks, crates, the gong and the bells say "no labels and no letters".
+  Boat bows are "plain … with no face and no eyes painted". Nobody is in the pilgrims' and
+  sellers' pictures: they went down to the village before the mission starts.
+- **Nothing woven, meshed or see-through.** The hoist is an open deck with "no mesh, no cage";
+  bamboo is "thick poles with wide gaps and no fine lattice"; the walkway has "one single thick
+  hand rope … on short thick bamboo posts spaced far apart … no net"; fish baskets and trays are
+  "solid … with no see-through weaving"; the tub's bridle is "three thick ropes with wide gaps
+  and no net"; the counterweight's timbers are "close together with no gaps to see through".
+- **No ladders.** Stairs are "solid with no open gaps between the treads"; the trestle, the
+  boardwalk and the hoist's guide posts say "no rungs".
+- **A broken thing is one thing in two or three states, left to right**, or two things in two
+  rows.
+- **A hiding obstacle is big and solid**: "as tall as a standing man's chest and wider than it is
+  tall … solid with no holes to see through" (36 w tall and 30 w wide or more in the game).
+- **The door stands on one flat line.** Both door prompts carry, word for word: "the steps and the
+  building stand together on one flat level ground line along the very bottom, nothing under them,
+  no roots, no rocks, no leaf piles, no slope, the bottom edge is a straight horizontal line", and
+  "no plants at its foot".
+- **No text anywhere.**
+- `gen.py` adds the magenta sentence and the style line itself.
+
+## Sizes
+
+As on Bokor. **w** is a world pixel: the view is 384 × 216 w, the road's surface is row 184, every
+backdrop layer is 216 rows tall. **s** is a sprite pixel, half a world pixel: fighters, props,
+platforms and effects are stored twice as fine. The hero is 60 s tall, 30 w on screen. One block
+of the tile kit is 16 w; one step of the stair is 8 w tall and 16 w deep.
+
+A `21:9` painting is 1568 × 672, so `key 0.3214` gives 504 × 216. A `16:9` is 1368 × 768, a `1:1`
+is 1024 × 1024, and a `9:16` is 768 × 1368, which at 0.5 is 384 × 684 w: one screen wide and a
+little over three screens tall. Every keyed sheet goes through `purekey.py` first (it and
+`match.py` are in `../phnom-kulen/scripts/`), then `painting_layers.py key <scale>`, `pieces`
+where it holds more than one thing, and the palette fold (48 colours a layer, 32 a sprite).
+Sprites then go through `match.py` with `strength=0`. The `key` scales in the tables are a start.
+Pictures on black are never keyed: they are scaled, cut by brightness and drawn additive.
+
+## The jobs
+
+Parallax 1.0 is the play plane. `once` means drawn one time at its place. The second column is
+the seed, or the two seeds where the job has a `-b` twin. The tables are in the batch's own
+order.
+
+'''
+
+TAIL = '''
+## The second seeds
+
+| Job | Why it has a twin |
+| --- | ----------------- |
+{twin_rows}
+
+`pb-door-end-wall` is a third picture of the door, with a length of carved wall, on a seed of its
+own.
+
+## The bat stream: four keyed pictures, and a dark and a push in code
+
+The stream has one number in code, its strength from 0 to 1, and everything is drawn and done from
+that number. It is keyed, not additive: bats are dark, and a dark thing cannot be added.
+
+| Layer | Art | Parallax | What it does as the strength rises |
+| ----- | --- | -------- | ---------------------------------- |
+| the ribbon in the sky | `pb-stream-far` | 0.1, drifting left | always there from the top of the hoist ride on; thicker (a second copy) above 0.5 |
+| behind the fight | `pb-stream-band` | 0.45 | fades in from 0.2; scrolls left at 2 w a tick |
+| in the play plane | `pb-stream-band`, a second copy | 1.0 behind the fighters, 1.15 in front of them | from 0.5; scrolls left at 3 w a tick; never drawn inside a fire's round |
+| nearest the camera | `pb-stream-front` | 1.3 | from 0.7: single big bats cross at 5 w a tick |
+| the dark | a wash toward `#14242c` over the whole screen | — | alpha up to 0.62 at full strength; every lit fire bowl, lamp and torch cuts its `pb-fx-light` disc out of it |
+| the push | `pb-fx-gust`, `pb-life-leaves` | 1.0 and 1.2 | streaks and leaves cross to the left; fighters in the open are pushed left |
+| eyes | `pb-fx-boss-light` (the eye pairs) | 1.0 | the Bat Mother's two amber eyes show where she is in the dark |
+
+- **It is told before it comes.** Single bats of `pb-life-bats` cross first; every flame leans to
+  the left (the blown frame of `pb-fx-flame`); `pb-fx-gust` fades in for a second; then the band.
+- **Fire is shelter.** Inside the round of a lit fire bowl (40 w each way) there is no dark and
+  no push: the stream parts round it. The same holds for a campfire or a torch in the Deep, with
+  a smaller round, and for a hero who carries the loot torch.
+- **A flurry** (the Deep, the hoist ride, the boss's call) is the same thing for two or three
+  seconds with `pb-stream-flurry` in place of the band and a dark of 0.35.
+- **The push never takes the floor away.** It is a walk-speed push to the left, no stronger than
+  Preah Vihear's wind: it costs ground, not health, and no ledge of the boss arena or the Deep's
+  wave floors lies downwind closer than four blocks.
+
+## The ride: what the pictures must do
+
+| Ride | Built on | From the bottom up | Height | At about |
+| ---- | -------- | ------------------ | ------ | -------- |
+| Counterweight hoist | the engine's `lift` exit with new art (`pbHoist`) | the Deep's camp (216 w), `pb-tile-deep-fill` (160 w), `pb-shaft-chimney` (684 w: guano-streaked rock, pale limestone with the lit cell, the roots, the platform's foundation), `pb-tile-laterite-fill` (130 w), the head of `pb-hoist-stations` | 1190 w: five and a half screens | 85 w a second for 14 s |
+
+- **The hoist goes up through the hill.** The four bands of `pb-shaft-chimney` pass in turn; the
+  lit cell is where raiders step onto the deck. The two guide posts (`pb-tile-hoist-rails`)
+  scroll with the wall; the near one is drawn after the fighters, darkened 0.3, at 1.15.
+- **The counterweight passes.** Half way up, `pb-counterweight` comes down the far side of the
+  shaft at the wall's speed again, behind the fighters; the deck jolts and everyone staggers a
+  step, as when Bokor's pylon arm passes.
+- **The bats go up with it.** As the roots pass, a rising flurry (`pb-stream-flurry`, turned
+  upright) pours up the shaft past the deck: a dark of 0.5 for three seconds with the deck's own
+  lantern cutting a round out of it, and no push. This is the first time the dark is whole.
+- At the top the wall is swapped for `pb-sky-dusk` behind the head frame, with `pb-stream-far`
+  already crossing it.
+- A plate's top and bottom rows will not match the next picture's. Hide each join behind a row of
+  `pb-tile-deep-ceiling`, a band of roots, or the cell's floor.
+
+## Terrain: each zone has its own ground
+
+The maps with real heights are in `plan.md`. The shapes are the game's own
+(`src/data/missions/ground-shapes.js`) and the tile terrain drawer of Ta Prohm, Preah Vihear and
+Bokor: a zone names its kit (`tiles: 'pb-bank'` and so on), gives its `ground` as columns and
+heights, its `platforms`, its `blocks` overhead and its `moats`. A fighter walks up a step of 8 w
+or less and jumps a taller one, up to 32 w; he jumps a gap of 40 w.
+
+| Zone | Kit | Ground made of | Heights used (w) | What makes it not flat |
+| ---- | --- | -------------- | ---------------- | ---------------------- |
+| The Riverbank | `pb-tile-bank-…` | river clay and pale sand with a dry grass lip, cobbles, driftwood stakes | 0, +16, +32; creek at −16; trunk at +16; platforms at +48 and +64 | a creek mouth under a fallen palm trunk, a jumped bank, a walked flight, a fishing platform, the bridge's head |
+| The Sangker Bridge | `pb-tile-bridge-…` | split-bamboo deck on bamboo trestles, open underneath, over the river | +32, +16; barge at 0; look-out at +64 | a span that sags and drops, a barge under it, a wide stage, two steps down to a low span, a pulled-down span crossed on a raft |
+| The Naga Stair | `pb-tile-stair-…`, `pb-tile-laterite-fill` | laterite steps and landings with a sandstone kerb, the naga balustrade behind | 0, +32, +48, +64; hollow at 0; shelves at +64 and +80 | three walked flights, three landings, a torn gap under a root bridge with a hollow below, the walkway off the top |
+| The Shrine Cave | `pb-tile-shrine-…`, `pb-tile-limestone-fill` | pale flowstone with rimstone pools, under a roof | +32, +16, 0; chasm at −16; rock bridge at +16; shelf at +48; the roof's underside at +96 | a roof with holes, rimstone terraces stepping down with a pool on each, a chasm pool under a natural rock bridge, a floor that breaks |
+| The Deep | `pb-tile-deep-…` | timber boardwalk on posts over an underground river, and guano-crusted rock islands, under a roof | 0, +16, +32; raft and stumps at 0; hung decks at +16 and +64; the roof's underside at +96, at +64 over the passage | water under half the zone, a broken boardwalk crossed on a raft and stumps, two rock islands, a hung deck in a low passage |
+| The Five Towers | `pb-tile-summit-…` over the laterite fill | sandstone paving on a lotus-petal plinth edge over laterite | 0, +16; the Bat Mother's perches at +64 and +80 | the door's plinth, two cover blocks, three fire bowls, two cornice stubs out of the hero's reach |
+
+Every fight is on a flat run of seven blocks (112 w) or more. Height is for flavour, loot, short
+cuts and the raiders' perches, never a wall in the middle of a fight.
+
+## The crossings: what carries the hero to the next ground
+
+| From | To | The made thing | Kind | Art | In the engine |
+| ---- | -- | -------------- | ---- | --- | ------------- |
+| The Riverbank | The Naga Stair | the bamboo bridge over the Sangker | walked, and fought on | `pb-tile-bridge-…`, `pb-bridge-stage`, `pb-bridge-heads`, `pb-bridge-span-break`, `pb-boats`, `pb-bridge-far` | a zone of its own: ground with the bridge kit over a `pool` moat; one `crumble` span; boats as platforms |
+| The Naga Stair | The Shrine Cave | the guano diggers' plank walkway along the cliff | walked | `pb-catwalk`, `pb-catwalk-ends`, `pb-cave-mouth`, `pb-tile-limestone-fill` | a run of platforms over an `air` moat on the road between the zones; `fallingPlanks` behind the hero |
+| The Shrine Cave | The Deep | the hollow flowstone floor | a drop | `pb-floor-break` | the `fall` exit with new art |
+| The Deep | The Five Towers | the diggers' counterweight hoist up the chimney | a ride, upward | `pb-hoist`, `pb-counterweight`, `pb-shaft-chimney`, `pb-tile-hoist-rails`, `pb-hoist-gear`, `pb-hoist-stations` | the `lift` exit with new art |
+
+Inside the zones, smaller made things do the same work: the fallen palm trunk over the creek
+(`pb-trunk-bridge`), the fishing platforms, the sand barge and the raft under the bridge
+(`pb-boats`), the fig-root bridge over the stair's torn gap (`pb-root-bridge`), the rimstone
+terraces and the natural rock bridge (`pb-tile-shrine-arch`), the boardwalks, the tethered raft
+and the stalagmite stumps (`pb-deep-floats`), the decks hung on ropes (`pb-tile-deep-ledges`).
+
+## Where each obstacle and breakable goes
+
+| Thing | States | Zones | Hides a raider | What it does |
+| ----- | ------ | ----- | -------------- | ------------ |
+| beached boat, ox-cart of bamboo, tarped bamboo stack (`pb-hide-bank`) | 1 | The Riverbank, waves 1, 2, 3 | the boat and the bamboo stack | the ox-cart is only a cart |
+| stack of fish baskets (`pb-hide-bank`) | 1 | the bridge's stage | yes | the last cover before the stair |
+| juice seller's handcart, sack sledge, fallen pavilion roof (`pb-hide-stair`) | 1 | The Naga Stair | the handcart and the sledge | the fallen roof hides loot instead |
+| stalagmites, crate stack, tub sledge (`pb-hide-shrine`) | 1 | The Shrine Cave | the crates and the sledge | the stalagmites hide nobody |
+| sack stack, guano cart, rope sledge (`pb-hide-deep`) | 1 | The Deep | the sacks and the sledge | the cart is cover from a flurry's push |
+| cornice block, laterite stack (`pb-summit-props`) | 1 | The Five Towers | no | the hero's cover from the wing gust |
+| fire bowl (`pb-braziers`) | 3 | The Five Towers | no | a round of light with no dark and no push; blown low by a wing gust, relit by a blow |
+| water jar, juice-tube rack | 2 | The Riverbank, the bridge, The Naga Stair | no | loot; the jar spills a puddle |
+| raider crate, sacks | 2 | every zone | no | loot or nothing |
+| wheelbarrow, guano tub | 2 | The Shrine Cave, The Deep | no | loot |
+| barricade | 3 | The Naga Stair, The Shrine Cave, The Deep | no, jumped (28 w) | the raiders behind it lose their cover |
+| bridge span (`pb-bridge-span-break`) | 3 | the bridge's first span | no | sags and drops a moment after it is stood on (`crumble`) |
+| bar gate (`pb-gate-break`) | 2 | end of The Naga Stair | — | closes wave 3; opens the way onto the walkway |
+| hollow floor (`pb-floor-break`) | 3 | end of The Shrine Cave | — | breaks by itself when the zone is clear: the fall into the Deep |
+| tethered raft (`pb-deep-floats`) | 2 | The Deep, the broken boardwalk | no | tips a moment after it is stood on (`crumble`) |
+| hanging tub (`pb-bucket-drop`) | 3 | The Deep, wave 2 | no | a blow to its rope drops it on who stands below |
+
+A myna (`pb-life-myna`) stands on every obstacle that hides a raider in the open and flies off
+half a second before he leaps; under the ground a cluster of bats (`pb-life-bats`) hangs on it
+and bursts off. Never broken and never stood on: the spirit houses, the naga balustrade and its
+heads, the guardian lions, the dripping-water shrine, the bell pavilion, the towers.
+
+## Used again from earlier missions (no new art)
+
+- The lift's "ready" ring (Preah Vihear's `pv-fx-lift-ready`), tinted amber, on the hoist's deck.
+- Bokor's hiding ambush (`hideIn`) and its tell, with the myna and the bat cluster in the crow's
+  place; `dropIn` for the Roof Hangers.
+- Preah Vihear's wind (`wind`) with its `cover` spans: the stream's push, turned to the left.
+- The dark `wash` and the lights that cut it (Ta Prohm's tunnels, Bokor's cellars): the two
+  caves' own dark, and the stream's.
+- Preah Vihear's `crumble` (the bridge span, the raft) and Tonle Sap's `fallingPlanks` (the
+  walkway).
+- Ta Prohm's falling block and its warning shadow: the Shrine Cave's stalactites.
+- Bokor's chandelier: the hanging tub. Bokor's flood water and Koh Ker's `shallows`: the cave
+  pools.
+- The hornets' flight, with `pb-fx-boss`'s brood ball: the Bat Mother's brood.
+- The rolling boulder (down the stair's second flight in wave 2), the powder keg, the campfire.
+
+## Left to code, not to a second run
+
+- **The stream** and everything drawn from its strength (see "The bat stream" above).
+- **The river.** `pb-river-body` under `pb-river-surface`, as a back sheet at 0.3 behind the bank
+  (its top on row 176) and in the play plane in the creek mouth and under the whole bridge;
+  `pb-fx-glints` on it; a splash of `pb-fx-water` where anything falls in. The trestle's feet,
+  the boats and the wading buffalo are drawn with the surface strip over their foot.
+- **The pools.** Each rimstone tread, the shrine hall's pool and the chasm are a row of
+  `pb-pool-surface` over `pb-pool-body` behind a `pb-pool-rims` dam; a `pb-fx-drips` drop falls
+  into each and a `pb-fx-water` ring spreads. The Deep's river is the same two pictures tinted
+  0.45 toward `#243c44`.
+- **The water wheel** turns: its face-on wheel is turned about its hub at one turn in eight
+  seconds, and a string of drops falls from the tube at its top.
+- **Gold on the stair.** `pb-fx-sunrays` shafts lie over the near layer and dapple the landings;
+  `pb-fx-motes` dust drifts in them; `pb-life-leaves` flowers fall. The gold fades by a third
+  from the stair's first screen to its last.
+- **Daylight in the caves.** At the Shrine Cave's mouth the wedge of `pb-fx-light` pours in from
+  the left, gold; under each roof hole a pale shaft, a pool of light on the floor and drips.
+  Between them the Shrine Cave is tinted 0.22 toward `#28444c` and the Deep 0.34 toward
+  `#1c2c34`; candles, lamps, torches and campfires cut warm rounds out of it. `pb-fx-caustics`
+  plays on the roof over every pool.
+- **Lamps.** Each lit lamp is its sprite, a `pb-fx-flame` frame and a `pb-fx-light` disc that
+  breathes a little; a hanging lantern swings through its three positions; every flame takes its
+  blown frame while the stream or a flurry passes.
+- **Ropes.** The hoist's two ropes, the counterweight's, the hanging tub's, the hung decks' and
+  the walkway's hand rope beyond its ends are lines in the rope colour of the sprite.
+- **Turning wheels.** The windlass, the pulley wheels and the capstan wheel of `pb-hoist-gear`
+  turn while the hoist moves.
+- **The walkway goes.** Planks fall from `pb-catwalk` behind the hero; the hanging end of
+  `pb-catwalk-ends` swings where they were.
+- **The evening comes on.** On the stair's last landing a first thread of `pb-stream-far` leaves
+  the cave mouth of `pb-hill-mid`. On the summit the sky plate is still, and the towers' amber
+  rims are faded 0.5 by the time the Bat Mother is at half health.
+- **The end.** When the Bat Mother is beaten the stream's strength falls to 0 over four seconds,
+  every fire bowl burns high, and `pb-stream-far` alone goes on crossing the sky, with her
+  sprite, small, at its head.
+- **The tint of everything keyed**, from clear afternoon on the bank to gold on the stair, cool
+  in the caves and amber and blue-teal on the summit.
+
+## Code the art needs that the game does not have yet
+
+- **The stream: a dark that comes and goes with a push.** A zone hazard with one strength on a
+  clock: it fades a dark wash in and out, pushes whoever stands in the open to the left, draws
+  its four layers, and leaves both the dark and the push out of every lit fire's round. Until it
+  exists: Preah Vihear's `wind` with a negative `strength` (the sim adds the strength to a
+  fighter's x, so it pushes left as it is; only its drawn streaks need turning), the fire bowls
+  as its `cover` spans, and a steady dark `wash` of 0.3 cut by their lights.
+- **Fire bowls that are blown low and relit.** A prop with three states that a boss's move sets
+  and a hero's blow resets, and that switches a `cover` span and a light on and off. Until it
+  exists the bowls always burn.
+- **A flurry a raider calls.** The Gong Bearer's beat starts a short gust of the stream. Until it
+  exists he is a `shield`, and the Deep's flurries come on the zone's own clock.
+- **A smoke cloud.** The Smoke Carrier's pot leaves a low cloud for three seconds that hides who
+  stands in it. Until it exists he is a `bomber` and `pb-fx-smoke` is only drawn where his pot
+  bursts.
+- **A dark cut round a moving light**: the hoist's lantern on the ride, and the loot torch a hero
+  carries. The lights that cut today's washes stand still.
+- **A thing that passes the lift downward** (the counterweight). Until it exists it scrolls with
+  the wall like Bokor's pylon arm.
+- **A boss that flies.** The Bat Mother hangs in the air over the platform, lands on two stubs
+  out of reach, and dives. Until it exists she is the `djinn`: its floating body and its vanish
+  for her going into the dark.
+- **Wading that slows**, if Bokor's cellar water is not in the game by then: the cave pools are
+  `shallows` that only show.
+
+## Risks
+
+- Nothing in this batch has been run. The {twins} extra seeds are the only cover.
+- **Pink bats.** Ears, muzzles and wing skin on `pb-stream-…`, `pb-life-bats`, `pb-deep-roost`,
+  `pb-fx-boss` and the boss. `purekey.py` takes strong pink for background: a bat that comes
+  with pink ears loses them. Fold pink toward `#6c5040` before the key.
+- **Bats facing both ways, or as birds.** The stream's bats must all fly left. A band that comes
+  mixed is cut into single bats by hand and the wrong ones mirrored.
+- **Red on magenta.** Laterite on the stair, the summit and the door, the carnelian beads, the
+  krama. Look at every lit red edge; a stair that comes rose is folded toward `#a8582c`.
+- **An evening that goes pink, red or violet** (`pb-sky-dusk`, `pb-summit-far`, `pb-towers`, the
+  door). Fold pink toward `#e0a848` and violet toward `#2c5870`. A sky that comes near black is
+  lifted toward `#3c6474`.
+- **Caves that come black** (`pb-shrine-back`, `pb-deep-back`, `pb-shaft-chimney`). Two seeds
+  each; a dark plate is lifted before the fold. The game's own dark goes on top, so the plates
+  must be the brighter of what comes.
+- **Blue water.** Every river prompt says "green-brown" and "no blue"; a blue river is folded
+  toward `#6c7040`.
+- **Faces and figures.** `pb-towers`, `pb-hill-mid`, the door and its carved wall, `pb-naga-heads`,
+  `pb-summit-near`, `pb-shrine-niche`. A tower that comes with carved faces, a shrine that comes
+  with an image, or a wall that comes with figures is not used; paint out a small one.
+- **The naga.** `pb-naga-rail` may come with heads all along it or as a plain wall;
+  `pb-naga-rail-steps` may come at the wrong slope; `pb-naga-heads` may come fanged, broken or
+  with a figure. The rail and the heads have a second seed; a rail that fails is cut to one bay
+  by hand and repeated.
+- **Five towers.** Counts drift: three, seven or nine. `pb-towers` has two seeds; if both fail,
+  towers are cut out singly and set five in a row.
+- **Open decks.** The hoist may come as a cage or a basket. The prompt gives the deck's width
+  against the rail's height.
+- **Bamboo as mesh or as ladders.** `pb-tile-bridge-top`, `pb-tile-bridge-trestle`, `pb-catwalk`,
+  `pb-waterwheel`, `pb-tile-bank-ledges`. A lattice is redrawn by hand as a few thick poles.
+- **Strips that must tile and stay open** (`pb-tile-bridge-top`, `pb-tile-deep-walk`,
+  `pb-catwalk`, `pb-naga-rail`): each has a second seed; if the posts come uneven, the strip is
+  cut to one bay and repeated.
+- **Tiles.** As on Bokor: a top strip may show its top surface; ends will not match exactly;
+  counts ("eight steps", "three blocks wide") are often off by one. The stair's flights are
+  scaled by hand until one step is 16 × 8 w.
+- **Three states** (`pb-bridge-span-break`, `pb-floor-break`, `pb-bucket-drop`,
+  `pb-barricade-break`, `pb-braziers`) can come as three different things.
+- **Loops** (`pb-fx-drips`, the myna, the leaves, the flames) are key shapes, not smooth loops;
+  expect to draw in-betweens or blend in code.
+- **Tiny things** (`pb-life-small`, `pb-life-leaves`, `pb-loot`, the dressing sheets) come too
+  big and too detailed; they are cut down hard and tidied by hand.
+- **New kinds of picture**: `pb-stream-far`, `pb-stream-band`, `pb-fx-gust`, `pb-pool-rims`,
+  `pb-fx-motes`. The first two have a second seed; the others can be drawn by hand if they fail.
+- **The boss** may come fanged, torn-winged, see-through-winged or with a crown or a halo.
+  `pb-boss-things` holds a wing by itself to keep.
+- All of it still needs the palette fold, the haze and sizing against the 30 w hero before it sits
+  beside the other roads.
+'''
