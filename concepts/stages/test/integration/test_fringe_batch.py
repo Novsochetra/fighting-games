@@ -6,6 +6,7 @@ from pathlib import Path
 STAGES = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(STAGES))
 from fringe_batch import MISSIONS, jobs  # noqa: E402
+from fringe_retry import STARTS  # noqa: E402
 
 OTHER_BATCHES = ('batch1.json', 'batch2.json', 'batch-blocks.json')
 
@@ -44,6 +45,19 @@ class FringeBatchTest(unittest.TestCase):
         self.assertIn('hangs down from that edge', text)
         self.assertIn('nothing grows up from the top edge', text)
         self.assertIn('a thin band of packed rust-red laterite earth', text)
+
+    def test_a_kit_still_without_a_fringe_starts_from_a_first_seed_of_its_own_mission(self):
+        for mission, starts in STARTS.items():
+            made = {job['name']: job for job in jobs(mission)}
+
+            for kit, kit_starts in starts.items():
+                for start, seeds in zip(kit_starts, (('-e', '-f'), ('-g', '-h'))):
+                    self.assertIn(start, made, mission)
+                    self.assertRegex(start, r'-fringe(-b)?$', 'a start is a first-round seed')
+
+                    for seed in seeds:
+                        started = made[f'{MISSIONS[mission][0]}-tile-{kit}-fringe{seed}']
+                        self.assertEqual(started['init'], f'{start}_00001_.png')
 
 
 if __name__ == '__main__':

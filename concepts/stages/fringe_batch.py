@@ -7,14 +7,15 @@ hangs. The cutter folds the strip onto the block sheet's palette, so it still ma
     python3 fringe_batch.py <mission>   writes <mission>/scripts/batch-fringe.json
 
 Queue it with the mission's own `./gen.py batch-fringe.json`. Kits whose fringe came back wrong on both
-seeds get two more, `-c` and `-d`, in a second wording (`fringe_retry.py`).
+seeds get two more, `-c` and `-d`, in a second wording, and those still without one `-e` and `-f`
+(then `-g` and `-h`), started from another kit's fringe that hangs (`fringe_retry.py`).
 """
 import importlib
 import json
 import sys
 from pathlib import Path
 
-from fringe_retry import RETRY, retry_words
+from fringe_retry import RETRY, STARTS, STRENGTHS, retry_words
 
 HERE = Path(__file__).resolve().parent
 WIDESCREEN = '16:9 (Widescreen)'
@@ -105,6 +106,11 @@ def job(name, seed, text):
     return {'name': name, 'seed': seed, 'ratio': WIDESCREEN, 'magenta': True, 'text': text}
 
 
+def started_jobs(name, seed, start, strengths, text):
+    return [dict(job(f'{name}{twin}', seed + i, text), init=f'{start}_00001_.png', denoise=strength)
+            for i, (twin, strength) in enumerate(strengths)]
+
+
 def jobs(mission):
     prefix, first_seed, _ = MISSIONS[mission]
     kits, module = mission_words(mission)
@@ -123,6 +129,13 @@ def jobs(mission):
         fringe = retry_words(fringe_words(kit, kits[kit], module), kind)
         made += [job(f'{prefix}-tile-{kit}-fringe{twin}', first_seed + len(made) + i, fringe_sheet(fringe))
                  for i, twin in enumerate(('-c', '-d'))]
+
+    # every kit's first start comes before any second one, so a second start moves no seed
+    for attempt, strengths in enumerate(STRENGTHS):
+        for kit, starts in STARTS.get(mission, {}).items():
+            if attempt < len(starts):
+                made += started_jobs(f'{prefix}-tile-{kit}-fringe', first_seed + len(made), starts[attempt],
+                                     strengths, fringe_sheet(fringe_words(kit, kits[kit], module)))
 
     return made
 

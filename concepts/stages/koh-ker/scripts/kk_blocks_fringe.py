@@ -1,4 +1,4 @@
-"""A Koh Ker kit's underside row from its own fringe painting (`kk-tile-<kit>-fringe` and `-b`).
+"""A Koh Ker kit's underside row from its own fringe paintings (`kk-tile-<kit>-fringe`, `-b` to `-f`).
 
 Asked for among the block sheet's pieces, the fringe comes back as a second strip to walk on; painted
 alone it hangs (`concepts/stages/fringe_batch.py`). Its colours are moved onto the block sheet's
