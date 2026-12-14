@@ -6,6 +6,7 @@ from batch_parts import actors, baray, effects, galleries, road, shared, wall
 from batch_parts.doc import HEAD, TAIL
 
 HERE = Path(sys.argv[0]).resolve().parent
+LEDGER = HERE / 'seeds.json'
 FIRST_SEED = 22001
 LAST_SEED = 22999
 SECTIONS = [
@@ -17,14 +18,19 @@ COLUMNS = '| Name | Seed | Layer or use | Parallax | Final game size | How to cu
 RULE = '| ---- | ---- | ------------ | -------- | --------------- | ---------- | ----------------- | ---- |'
 
 
-# mission 22 owns the seeds 22001 to 22999: every job takes the next one, so no seed comes twice
-def seed_at(index):
-    seed = FIRST_SEED + index
+# mission 22 owns the seeds 22001 to 22999. A job keeps the seed it was first given (seeds.json), and
+# a new job takes the one after the highest ever given, so taking a job out moves no other job's
+# seed and hands nobody a seed that was used before
+def seed_of(name, given):
+    if name not in given:
+        seed = max(given.values(), default=FIRST_SEED - 1) + 1
 
-    if seed > LAST_SEED:
-        raise SystemExit(f'job {index + 1} is past seed {LAST_SEED}: the batch has outgrown its range')
+        if seed > LAST_SEED:
+            raise SystemExit(f'{name} is past seed {LAST_SEED}: the batch has outgrown its range')
 
-    return seed
+        given[name] = seed
+
+    return given[name]
 
 
 def batch_job(spec, name, seed):
@@ -38,7 +44,7 @@ def batch_job(spec, name, seed):
     return made
 
 
-def build():
+def build(given):
     jobs = []
     tables = []
     twins = []
@@ -47,13 +53,13 @@ def build():
         rows = [f'### {title}', '', COLUMNS, RULE]
 
         for spec in specs:
-            seed = seed_at(len(jobs))
+            seed = seed_of(spec['name'], given)
             jobs.append(batch_job(spec, spec['name'], seed))
             seeds = str(seed)
             risk = spec['risk']
 
             if spec['twin']:
-                second = seed_at(len(jobs))
+                second = seed_of(spec['name'] + '-b', given)
                 jobs.append(batch_job(spec, spec['name'] + '-b', second))
                 seeds = f'{seed}, {second}'
                 risk += f', second seed `{spec["name"]}-b`'
@@ -68,8 +74,13 @@ def build():
 
 
 def main():
-    jobs, tables, twins = build()
-    count = {'jobs': len(jobs), 'twins': len(twins), 'last': jobs[-1]['seed'], 'minutes': round(len(jobs) * 13 / 60)}
+    given = json.loads(LEDGER.read_text())
+
+    jobs, tables, twins = build(given)
+    last = max(job['seed'] for job in jobs)
+    count = {'jobs': len(jobs), 'twins': len(twins), 'last': last, 'minutes': round(len(jobs) * 13 / 60)}
+
+    LEDGER.write_text(json.dumps(given, indent=2) + '\n')
 
     (HERE / 'batch1.json').write_text(json.dumps(jobs, indent=1, ensure_ascii=False) + '\n')
     text = HEAD.format(**count) + '\n\n'.join(tables) + '\n' + TAIL.format(twin_rows='\n'.join(twins), **count)

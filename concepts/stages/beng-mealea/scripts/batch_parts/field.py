@@ -1,24 +1,34 @@
 from .common import (
-    CARVE, GREEN, L_FIELD, NEW_WOOD, NOS, OLD_WOOD, R1, R16, R21, STONE, TS, ZONES,
-    dress, fill, job, tile_caps, tile_ledges, tile_steps, tile_top,
+    BLOCK_END, CARVE, GREEN, L_FIELD, NEW_WOOD, NOS, BLOCK_RULES, R16, R21, STONE, TS, ZONES,
+    block_job, tile_blocks, dress, job,
 )
 
-RUBBLE = ZONES['rubble']
 LAYER_END = 'no pink, no purple, no black areas, no people, no animals, no flags, no signs, no fog, no mist, no glow, no text'
 
 
-def deck_strip(wood, wear):
+# the boardwalk is timber on posts with air under it, so its sheet is the same six pieces in timber:
+# the solid block is a crib of stacked baulks and the frame is an open trestle bay
+def deck_blocks():
+    units = 'the plank ends and the baulk ends'
+
     return (
-        f'{TS}, one long boardwalk strip that runs perfectly level across the full width from the left edge to the '
-        f'right edge of the picture, as a band across the middle of the picture with flat magenta above it and '
-        f'below it: the walkable top line is one straight level line, the deck is a row of thick planks laid '
-        f'crosswise and seen end-on as a row of square plank ends, {wear}, under the planks one long square beam '
-        f'running level, and under the beam the tops of round timber posts, one post every two blocks with a short '
-        f'slanted brace on each side, the space between the posts flat magenta, the posts cut off straight and flat '
-        f'along the bottom of the band so more post can go under them, {wood}, every plank end the same size and '
-        f'every post the same distance apart on one regular pixel grid, the same all along so its left end matches '
-        f'its right end and it tiles sideways with a seamless edge, lit by {L_FIELD}, nothing standing on it, '
-        f'no handrail, no rope rail, {GREEN}, {NOS}'
+        f'{TS}, one single painting of the six pieces that a raider boardwalk of new timber is cut from, set well '
+        f'apart on flat magenta, in one palette of {ZONES["deck"]["palette"]}: at the upper left one solid square '
+        f'crib of timber, as wide as it is tall, squared baulks stacked in level courses and seen end-on as even '
+        f'rows of small square sawn ends, all of one size, no big feature in the middle, with a soft rounded rim on '
+        f'all four sides, a chunky outline of thicker beams with worn edges, its corners rounded; beside it a '
+        f'square open trestle frame of the same timber, one third wider: along its top a deck of square plank ends '
+        f'on one long beam, down each side one round post with a short slanted brace, along its bottom one sill '
+        f'beam, and a square opening of flat magenta in its middle; at the upper right a flat level bar of the same '
+        f'deck, three times as wide as it is tall, a row of square plank ends on two bearers, and under it one '
+        f'small square block of two stacked baulks a third as wide as the crib, both rimmed all round; across the '
+        f'lower part, alone on the magenta, one long thin level strip of what lies along the walkable top: thick '
+        f'planks laid crosswise and seen end-on as a row of square plank ends, with wet fallen leaves and a little '
+        f'sawdust on them, with a rounded end at each side; and under it a second long strip of what hangs under '
+        f'the deck, its top edge straight and level: the round ends of joists, hanging rope ends of different '
+        f'lengths and short lashed bamboo braces; {NEW_WOOD}, {BLOCK_RULES.format(units=units)}, lit by '
+        f'{L_FIELD}, new timber only and no grey weathered wood, plain posts with no rungs, no pegs and no steps, '
+        f'no handrail, no netting, {BLOCK_END}'
     )
 
 
@@ -59,92 +69,24 @@ FIELD = ('The Rubble Field (3 screens): the boardwalk', [
         '`key 0.22`',
         'a small Khmer library hall from the side: a high plinth, a curved stone roof carved like tiles, five blind balustered windows, a gabled porch with a stair at the left, a tree on its roof',
         'high (a building must come whole, plain and with no faces in its carving)', 'the landmark of the field; its windows must not come black or see-through, its gable must show leaves only'),
-    job('bm-tile-deck-top', R21, True,
-        deck_strip(NEW_WOOD, 'all whole and even, with wet fallen leaves, a little sawdust and one coil of rope on it'),
-        'top strip of the new boardwalk, the raiders own: it holds (21:9, magenta)', '1.0', '504 × about 40 w; the walk line is its first full row',
-        '`key 0.3214`, crop the band, `tile`; posts 32 w apart; `bm-tile-deck-posts` goes on under them',
-        'the new boardwalk edge-on: honey-gold plank ends, a long beam, the tops of braced round posts with open air between them',
-        'high (must tile; plank ends and posts must stay one size)', 'the most used strip of the second zone, and the colour that says "this one holds"'),
-    job('bm-tile-deck-old', R21, True,
-        deck_strip(OLD_WOOD + ' with rusted iron nails', 'warped and uneven, two of them split and one missing, with cushions of moss, wet leaves and one small fern growing on it'),
-        'top strip of the old boardwalk: every span of it gives way (21:9, magenta)', '1.0', '504 × about 40 w',
-        '`key 0.3214`, crop the band, `tile`; cut 64 w spans from it for `bm-deck-break`',
-        'the old boardwalk edge-on: warped silver-grey plank ends, two split and one missing, moss and a fern, on old posts',
-        'medium (it must read as old and grey beside the new one at a glance)'),
-    job('bm-tile-deck-caps', R16, True,
-        f'{TS}, 2 separate end cap pieces of a broken old boardwalk standing apart with a wide gap of flat magenta between them: on the left a left end cap whose broken end is its left side, on the right a right end cap whose broken end is its right side, each three blocks wide and three blocks tall with a straight level walkable top line: a deck of plank ends on a long beam on one round post, the broken end of each a ragged spray of snapped planks jutting into the air, a split beam end and one plank hanging down by a nail, the inner side of each cut off perfectly straight so it joins the next tile, the post cut off flat at the bottom, {OLD_WOOD} with rusted iron nails, lit by {L_FIELD}, flat magenta open air beyond each broken end and under the deck, {GREEN}, {NOS}',
-        'left and right end caps of the boardwalk: the two sides of every span that has given way (16:9, magenta)', '1.0', 'each 48 × 48 w',
-        '`key 0.25`, `pieces`',
-        'two broken boardwalk ends: snapped silver-grey planks jutting out, a split beam end, a plank hanging by a nail',
-        'medium'),
-    job('bm-tile-deck-posts', R16, True,
-        f'{TS}, 3 separate tall narrow vertical strips side by side with wide gaps of flat magenta between them, all the same height and each as tall as the picture allows without touching its edges: a round post of new honey-gold timber with a rattan lashing in every bay; a trestle leg of two thick yellow-green bamboo poles lashed together with tan rope in every bay; an old round post of silver-grey weathered timber with moss, a split and a fern; each strip the same from top to bottom so it tiles up and down with a seamless edge and is cut off flat at its top and at its bottom, lit by {L_FIELD}, plain posts with no rungs, no pegs and no steps, {GREEN}, {NOS}',
-        'the posts the boardwalks stand on, down to the rubble: under `bm-tile-deck-top`, `bm-tile-deck-old` and every deck platform (16:9, magenta)', '1.0', '8–12 × 96 w each, tiles upward',
-        '`key 0.2`, `pieces`',
-        'three post strips that tile upward: a new timber post, a lashed bamboo trestle leg, an old grey mossy post',
-        'low'),
-    job('bm-tile-deck-under', R21, True,
-        f'{TS}, one long underside strip of a timber boardwalk seen from the side that runs level across the full width from the left edge to the right edge of the picture, as a band across the upper half of the picture with flat magenta below it: its top is cut off perfectly straight and flat because it hangs under the deck tiles, one long square beam running level, and hanging below it {ZONES["deck"]["hang"]}, thin roots and one trailing creeper, {NEW_WOOD}, the same all along so its left end matches its right end and it tiles sideways with a seamless edge, lit by {L_FIELD}, the light catching the left side of every hanging piece, the underside itself in deep moss-green shade, no posts, no falling water, {GREEN}, {NOS}',
-        'underside strip of the high deck over the court, where the heroes fight beneath the boards (21:9, magenta)', '1.0', '504 × about 30 w',
-        '`key 0.3214`, crop the band, `tile`; `bm-fx-dapple` stripes fall from its gaps',
-        'the underside of the deck: a beam, joist ends, hanging rope ends, a bamboo brace, an unlit hanging lamp, roots',
-        'medium'),
-    job('bm-tile-deck-ramps', R16, True,
-        f'{TS}, 3 separate step pieces of a raider boardwalk standing apart on one foot line with gaps of flat magenta, each rising from left to right: a single block step made of two squared timber baulks stacked; a short plank ramp of two low steps; and one long plank ramp of four low steps, each step half a block tall and one block deep, made of thick planks with a square cleat nailed across as the edge of every step, the ramps carried on lashed bamboo trestles with open flat magenta between the trestle legs, each trestle standing on one flat foot line, {NEW_WOOD}, every step exactly the same height and depth on one regular pixel grid, lit by {L_FIELD}, the risers look left and are bright, solid plank steps, no rungs, no ladders, no handrail, {GREEN}, {NOS}',
-        'the plank ramps: up from the gate onto the boardwalk, and the walked flight of the scaffold (16:9, magenta)', '1.0', '16 × 16, 32 × 16 and 64 × 32 w',
-        '`key 0.25`, `pieces`; mirror them for a way down; stack two long ramps for the scaffold',
-        'three timber step pieces rising to the right: a block of stacked baulks, a ramp of two low steps, a ramp of four low cleated steps on bamboo trestles',
-        'medium (a ramp must come as low even steps, not a ladder)'),
-    job('bm-tile-deck-ledges', R16, True,
-        f'{TS}, 3 separate floating platform pieces standing apart with wide gaps of flat magenta, not touching: one block wide, two blocks wide and three blocks wide, each a short deck of thick planks seen end-on on two bamboo bearers, hung in the air by two thick tan ropes that rise straight up from its two ends and are cut off at the top of the piece, with a straight level walkable top line, a few wet leaves on it and two rope ends hanging under it, {NEW_WOOD}, every plank end the same size on one regular pixel grid, lit by {L_FIELD}, flat magenta all around each piece and between the ropes, thick ropes with no netting, {GREEN}, {NOS}',
-        'floating pieces of the field: plank shelves hung on ropes, for loot and for a slinger (16:9, magenta)', '1.0', '16, 32 and 48 w wide; ropes 40 w tall, go on up in code',
-        '`key 0.25`, `pieces`',
-        'three plank shelves on two ropes each, edge-on, one, two and three blocks wide',
-        'low'),
+    block_job('deck', deck_blocks(),
+              'the one painting all the new boardwalk is cut from, the raiders own, the timber that holds: the deck on its posts, the ramps, the hung shelves, the high deck over the court and its underside',
+              'a rounded crib of stacked honey-gold baulks, an open trestle frame (deck, two braced posts, a sill), a deck bar and a small block of two baulks, the strip of plank ends that lies on top and the strip that hangs under (joist ends, rope ends, braces)'),
     job('bm-tile-deck-dress', R16, True,
-        dress('a raider timber boardwalk in a ruined temple',
+        dress('deck', 'a raider timber boardwalk in a ruined temple',
               'a sawhorse with a long saw lying across it, a coil of tan rope, a wooden bucket of pegs, a bundle of six bamboo poles tied with rattan, a stack of three sawn planks, a wooden mallet with two wedges, a small heap of sawdust, a clay water jug, an unlit clay oil lamp on a short bamboo pole, a folded tan tarp, a wooden tool chest with a rope handle, two rolled coils of rattan',
-              L_FIELD, 'honey-gold wood and tan rope, no labels and no letters on anything, '),
+              'honey-gold wood and tan rope, no labels and no letters on anything, '),
         'small things set on the boardwalk so no run looks bare (16:9, magenta)', '1.0', '8–24 w each',
         '`key 0.1`, `pieces`',
         'twelve small boardwalk things: sawhorse, rope, bucket of pegs, bamboo bundle, planks, mallet and wedges, sawdust, water jug, lamp pole, tarp, tool chest, rattan coils',
         'low'),
-    job('bm-tile-rubble-top', R21, True, tile_top('rubble'),
-        'top strip of the rubble: the court under the deck, the pits under the old spans, the heaps (21:9, magenta)', '1.0', '504 × about 40 w',
-        '`key 0.3214`, crop the band, `tile`',
-        'the level tops of fallen blocks: a ragged lip of moss, leaf litter and small ferns, puddles, over two courses of tumbled jammed blocks',
-        'medium (tumbled blocks must still give one level top line)'),
-    job('bm-tile-rubble-caps', R16, True,
-        tile_caps('rubble', 'a tumbled slope of fallen blocks stepping down, one block hanging out at the top with a fern under it and two thin roots'),
-        'left and right end caps of every heap and of the two pits (16:9, magenta)', '1.0', 'each 48 × 64 w',
-        '`key 0.25`, `pieces`',
-        'two heap ends, three blocks wide and four tall, the outer side a tumbled slope of blocks with a fern and roots',
-        'medium'),
-    job('bm-tile-rubble-fill', R1, False,
-        fill('the inside of a great heap of fallen temple stones',
-             'squared blue-grey sandstone blocks of different sizes lying at small odd angles and jammed tight together, about eight across and eight rows, with dark earth, leaf litter and a few thin pale roots packed between them, fine dark blue-green gaps that are not black, a few patches of pale lichen and deep green moss',
-             'soft green-gold light from the upper left on the top left edge of every block and moss-green on the lower right edges', 'no bricks, no level courses, no open holes'),
-        'inner fill of the Rubble Field and of the heap of the Fallen Sanctuary (1:1, no key)', '1.0', '128 × 128 w',
-        'as `bm-tile-earth-fill`',
-        'tumbled sandstone blocks jammed together with earth, leaf litter and roots, even and mid-bright',
-        'medium (a heap must not come as a built wall)'),
-    job('bm-tile-rubble-steps', R16, True,
-        tile_steps('rubble', 'a single block step up, a terrace of two block steps and a terrace of three block steps, each step one great fallen block', 'heaped blocks'),
-        'the block steps of the field: out of the pits, up from the court to the library terrace (16:9, magenta)', '1.0', '16 × 16, 32 × 32 and 48 × 48 w',
-        '`key 0.25`, `pieces`; mirror them for a way down',
-        'three step pieces of fallen blocks rising to the right: one, two and three blocks',
-        'medium'),
-    job('bm-tile-rubble-ledges', R16, True,
-        tile_ledges('rubble', 'a row of fallen sandstone blocks caught in the air in the grip of thick pale tree roots, one block thick',
-                    f'a full ragged underside hanging below it: {RUBBLE["hang"]}'),
-        'floating pieces of stone: blocks held up by roots, over the field, the roofs and the heap (16:9, magenta)', '1.0', '16, 32 and 48 w wide, 16 w thick plus the hanging underside',
-        '`key 0.25`, `pieces`',
-        'three rows of blocks gripped by roots, one, two and three blocks wide, with moss on top and roots and ferns under',
-        'medium'),
+    block_job('rubble', tile_blocks('rubble'),
+              'the one painting all the ground of the rubble is cut from: the court under the deck, the pits under the old spans, the heaps, the block steps and the blocks held in roots',
+              'a rounded block of small tumbled sandstone blocks rimmed with bigger mossy ones, a frame, a bar and a small block of the same, the strip that lies on its top (moss, leaf litter, ferns) and the strip that hangs under it (block corners, roots, ferns)'),
     job('bm-tile-rubble-dress', R16, True,
-        dress('a field of fallen temple stones in a wet forest',
+        dress('rubble', 'a field of fallen temple stones in a wet forest',
               'a clump of small ferns, a cushion of deep green moss, a flat rain puddle with one pale glint, a fallen stone carved with lotus petals, a square stone pillar base, a turned stone baluster lying on its side, a tree seedling with four leaves, a heap of wet yellow and brown leaves, three tan mushrooms on a root, a loop of thick pale tree root, a broken roof stone carved with rounded ridges, a small squared block with moss',
-              L_FIELD, f'{CARVE}, '),
+              f'{CARVE}, '),
         'small things set on the rubble so no run looks bare (16:9, magenta)', '1.0', '8–24 w each',
         '`key 0.1`, `pieces`',
         'twelve small rubble things: ferns, moss, puddle, lotus-petal stone, pillar base, baluster, seedling, leaves, mushrooms, a root loop, a ridged roof stone, a small block',
@@ -157,8 +99,8 @@ FIELD = ('The Rubble Field (3 screens): the boardwalk', [
         'medium'),
     job('bm-scaffold', R16, True,
         f'pixel art game set piece sprite, straight side view at eye level, flat with no perspective, one raider scaffold built against the end of an old Khmer temple gallery, whole and complete on one flat foot line: a tall frame of six thick upright bamboo poles and four level bamboo poles lashed with tan rattan rope, with wide open gaps of flat magenta between the poles, inside the frame one wide plank ramp that rises from the lower left to the upper right in four low steps, each step twice as deep as it is tall, every step a thick plank with a square cleat across its edge, the ramp ends at the upper right on a level plank landing, and at the right edge of the piece stands a strip of sandstone gallery wall as tall as the landing with the broken end of a curved stone roof on top of it, level with the landing, two rope coils and an unlit clay oil lamp hanging on the poles, {NEW_WOOD}, {STONE}, every step exactly the same height and depth, lit by {L_FIELD}, thick poles and solid plank steps, no rungs, no ladders, no netting, no fine lattice, no cage, nothing touching the edges of the picture, {GREEN}, {NOS}',
-        'the scaffold, `once`: the walked crossing from the Rubble Field up onto the Gallery Roofs; its frame stands behind the fighters, the walked steps are `bm-tile-deck-ramps` (16:9, magenta)', '1.0', 'about 260 × 240 s (130 × 120 w); the ramp rises 32 w over 64 w',
-        '`key 0.19`; lay the ramp of the picture on the ground line of the map, or redraw the ramp from `bm-tile-deck-ramps`',
+        'the scaffold, `once`: the walked crossing from the Rubble Field up onto the Gallery Roofs; its frame stands behind the fighters, the walked steps are half blocks of the boardwalk kit (16:9, magenta)', '1.0', 'about 260 × 240 s (130 × 120 w); the ramp rises 32 w over 64 w',
+        '`key 0.19`; lay the ramp of the picture on the ground line of the map, or lay it from the `half` cells of `kit-bm-deck.png`',
         'a bamboo scaffold frame with one plank ramp of low cleated steps rising to the right onto a landing level with the top of a gallery wall',
         'high (a scaffold wants to be a lattice with ladders; it must be thick poles and one walked ramp)', 'the crossing to the roofs; a ladder, a net or a fine lattice must not appear'),
 ])

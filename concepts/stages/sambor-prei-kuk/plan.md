@@ -163,16 +163,16 @@ a shaft of dusty light.
 The raiders' brick hoist: an open plank deck in a timber frame, two end posts under a cross beam
 with a pulley block, a clapper bell (`sp-hoist`). No cage.
 
-| Layer                    | Art                                                                            | How it moves                                |
-| ------------------------ | ------------------------------------------------------------------------------ | ------------------------------------------- |
-| the shaft's back wall    | `sp-tile-earth-fill`, `sp-shaft-dig`, `sp-tile-brick-fill`, then `sp-sky-noon` | scrolls down; the sky comes in at the top   |
-| the far guide post       | `sp-tile-hoist-frame`                                                          | scrolls down                                |
-| the torch in the gallery | `sp-fx-light`, `sp-fx-flame`                                                   | with the wall                               |
-| the deck                 | `sp-hoist`                                                                     | still; shakes when it starts and stops      |
-| fighters                 |                                                                                |                                             |
-| the near guide post      | `sp-tile-hoist-frame`, darkened                                                | scrolls down, a little faster (1.15)        |
-| counterweight, dust      | `sp-hoist-gear`, `sp-fx-dust-puffs`                                            | the brick basket passes going down half way |
-| the top                  | the head frame of `sp-hoist-gear`, `sp-tile-terrace-top`                       | comes down into view and stops              |
+| Layer                    | Art                                                                        | How it moves                                |
+| ------------------------ | -------------------------------------------------------------------------- | ------------------------------------------- |
+| the shaft's back wall    | the Dig kit's fill, `sp-shaft-dig`, the fig kit's fill, then `sp-sky-noon` | scrolls down; the sky comes in at the top   |
+| the far guide post       | `sp-tile-hoist-frame`                                                      | scrolls down                                |
+| the torch in the gallery | `sp-fx-light`, `sp-fx-flame`                                               | with the wall                               |
+| the deck                 | `sp-hoist`                                                                 | still; shakes when it starts and stops      |
+| fighters                 |                                                                            |                                             |
+| the near guide post      | `sp-tile-hoist-frame`, darkened                                            | scrolls down, a little faster (1.15)        |
+| counterweight, dust      | `sp-hoist-gear`, `sp-fx-dust-puffs`                                        | the brick basket passes going down half way |
+| the top                  | the head frame of `sp-hoist-gear`, the terrace kit's top                   | comes down into view and stops              |
 
 What happens on the way up: the shored earth passes, and two raiders step onto the deck from the
 gallery; the laterite footing passes under its fig roots, and the counterweight goes by with a
@@ -298,7 +298,7 @@ beat  1         2             3     4    5            6  7              8
 | 2    | 10–23 | A root ramp up to wave 1 on the forest floor, thirteen flat blocks. The raiders' ox-cart of bricks stands at 15–17 with a dove on its load; the oxen are tethered behind. The dove flies; a raider vaults the load.                        | The first "it was hiding", and what they are stealing: bricks. |
 | 3    | 24–29 | Up the bank. At its lip stands a tall dead tree (29). A floating root shelf at 19–20 held loot on the way.                                                                                                                                 | Something tall that could fall.                                |
 | 4    | 27–34 | The gully, 112 w wide. Strike the tree and it falls across as a bridge (30–34), crushing the raider who waits below. Or drop in: under the bank's overhang is a cave with a candle and loot (27–28), and the far side is two jumped steps. | The mission's idea, taught where nothing depends on it.        |
-| 5    | 35–47 | Wave 2 on the high floor. A wide termite mound (42–43) hides a raider; a slinger stands on a bough two blocks up (45–46); a lookout deck (37–39) holds loot; a bee comb hangs at 41.                                                       | Pressure from above; the comb is a trap for either side.       |
+| 5    | 35–47 | Wave 2 on the high floor. A wide termite mound (42–43) hides a raider; a slinger stands on a root shelf two blocks up (45–46); a lookout deck (37–39) holds loot; a bee comb hangs at 41.                                                  | Pressure from above; the comb is a trap for either side.       |
 | 6    | 48–50 | Steps down to the landing. Between the last trunks: water, and across it the stepped roof of an eight-sided tower.                                                                                                                         | The next place, seen before it is reached.                     |
 | 7    | 51–65 | Wave 3 at the raiders' landing camp, fifteen flat blocks: a torch, a tarped brick stack (58–59) with a raider behind it, a barricade (62). The first Brick Hod throws from behind it.                                                      | Thrown brick: keep moving.                                     |
 | 8    | 66–71 | The landing stage. The bell rings, the raft waits on its rope.                                                                                                                                                                             | One way on: over the water.                                    |
@@ -438,31 +438,78 @@ beat  1     2              3
 
 ## Tile kit
 
-The user's reference picture shows ground built from many pieces at many heights: block platforms
-with a lip, steps, overhangs with things hanging under them, caves, pillars, bridges, decks. This
-batch holds that kind of kit for each of this mission's six grounds, in our own design and this
-place's own earth, laterite, rock and brick. The reference is for style and for the list of pieces
-only; nothing of its layout or its content is copied.
+The user's reference picture (a tileset editor) shows ground built from a few pieces: a square
+frame of rocky ground with a soft, rounded, bumpy rim of the same rock all the way round, a small
+single block beside it, and under them a strip of grass that lies along the top of the ground. A
+whole map is laid from those pieces and looks the same everywhere. Each of this mission's six
+grounds is painted that way: **one painting of a rounded block per zone, cut 3 × 3** (corner, edge,
+corner / edge, centre, edge / corner, edge, corner), in our own design and this place's own earth,
+laterite, rock and brick. The reference is for the method and the list of pieces only; nothing of
+its layout or its content is copied.
+
+It replaces seven to nine paintings a kit (a top strip, end caps, a fill, an underside, steps,
+ledges, wall faces). Separate paintings never agree: colour, value, stone size and light drift
+from cell to cell, edges come hard and square, and the map reads patched. Cells cut from one
+painting share one palette, one light and one stone size, and the rounded rim makes every join
+clean.
 
 **One block is 16 w** (32 s). A walked step is half a block (8 w); a jumped step is one block.
-Every built sheet says "every laterite block the same size" or "every brick the same size in level
-courses on one regular pixel grid"; the natural ones say "equal square units".
 
-| Piece                  | Dry Forest                                                  | Moat and Causeway                                     | The Ravine                                                                 | Fig Ruin                                                 | The Dig                                            | Lion Terrace                                  |
-| ---------------------- | ----------------------------------------------------------- | ----------------------------------------------------- | -------------------------------------------------------------------------- | -------------------------------------------------------- | -------------------------------------------------- | --------------------------------------------- |
-| top strip with its lip | `-forest-top` (twice): leaf litter over red earth and roots | `-moat-top` (twice): a sandstone kerb over laterite   | `-ravine-top`: bare rock with a grass lip; `-ravine-bed`: sand and pebbles | `-fig-top` (twice): lifted brick paving under flat roots | `-dig-top`: a plank walk on trodden earth          | `-terrace-top`: flagstones with a moulded lip |
-| end caps               | `-forest-caps`: a root-bound bank                           | `-moat-caps`: a broken span's end                     | `-ravine-caps`: the rims' drop                                             | `-fig-caps`: broken brick, a root down it                | `-dig-caps`: shored earth                          | `-terrace-caps`: moulded brick                |
-| fill                   | `sp-tile-earth-fill`                                        | `sp-tile-laterite-fill`                               | `-ravine-fill`: layered rock                                               | `sp-tile-brick-fill`                                     | the forest's earth                                 | the fig's brick                               |
-| underside              | `-forest-under`: roots, clods                               | `-moat-under`: laterite teeth, creeper                | `-ravine-under`: rock teeth, long roots                                    | `-fig-under`: brick teeth, aerial roots                  | `-dig-ceiling`: footings and root hair, with holes | the fig's                                     |
-| steps                  | `-forest-steps`: one, two, a root flight                    | `-moat-steps`: one, two, the gate flight              | `-ravine-steps`: one, two, three blocks                                    | `-fig-steps`: one, two, a root ramp                      | `-dig-steps`                                       | —                                             |
-| floating pieces        | `-forest-ledges`: boughs and root shelves                   | `-moat-ledges`: wall tops                             | `-ravine-ledges`: rock shelves                                             | `-fig-ledges`: slabs hung in roots                       | `-dig-ledges`: plank walks on ropes                | the gateway's lintel (`sp-terrace-props`)     |
-| vertical faces         | `-forest-face`                                              | `-moat-face`                                          | `-ravine-face`                                                             | `-fig-face`                                              | `-dig-face`                                        | the fig's                                     |
-| supports and crossings | `sp-tree-fall`, `sp-platforms`                              | `-moat-piers`, `sp-tower-topple-moat`, `sp-boardwalk` | `sp-tower-bridge`, `sp-bridge-rope`                                        | `-fig-roots`, `sp-pier-topple`, `sp-scaffold`            | `sp-dig-props`                                     | `sp-terrace-props`                            |
-| small dressing         | `-forest-dress`                                             | `-moat-dress`                                         | `-ravine-dress`                                                            | `-fig-dress`                                             | `-dig-dress`                                       | `-terrace-dress`                              |
+**The block sheet**, `sp-tile-<zone>-blocks`, always with a second seed `-b` (it is the riskiest
+picture of its zone), holds these pieces set apart on flat magenta, all in one style:
 
-(Every name that starts with `-` starts with `sp-tile`.) Each zone's pieces are painted in that
-zone's light.
+| Piece               | What it is                                                                                    | What it gives                                               |
+| ------------------- | --------------------------------------------------------------------------------------------- | ----------------------------------------------------------- |
+| A, the solid block  | a square block with the same soft rounded rim on all four sides and an even fill              | 3 × 3 cells: tops, caps, faces, fill, undersides            |
+| B, the frame        | a square ring, its wall a third of its width, the same rim round its outside and round a hole | the inner corners, and more variants of every straight edge |
+| C, the bar          | a level bar three times as wide as it is tall, rimmed all round                               | the floating ledge and the half block of a walked step      |
+| D, the single block | a block a third of A's size, rimmed all round                                                 | a lone floating block or a stepping stone                   |
+| E, the top lip      | a strip of what lies on the walkable top, rounded at both ends                                | laid by code along every top and over the top corners       |
+| F, the fringe       | a strip of what hangs under the ground, where the zone has overhangs                          | hung by code under every underside                          |
 
+| Zone              | Block sheet              | Palette words                                                                    | Rim                                    | Fill                                            | Top lip                                       | Fringe                                   |
+| ----------------- | ------------------------ | -------------------------------------------------------------------------------- | -------------------------------------- | ----------------------------------------------- | --------------------------------------------- | ---------------------------------------- |
+| Dry Forest        | `sp-tile-forest-blocks`  | rust-red, warm ochre, grey-brown, dry gold and pale cream                        | earth clods and pebbles bound by roots | packed red earth, gravel, root ends             | dry leaf litter and gold grass                | hanging roots and clods                  |
+| Moat and Causeway | `sp-tile-moat-blocks`    | dark rust-red, deep red-brown, grey-buff, pale lichen grey and green-brown       | worn laterite blocks with lichen       | small square laterite blocks in courses         | a sandstone kerb                              | laterite teeth, grass roots, a creeper   |
+| The Ravine        | `sp-tile-ravine-blocks`  | bright rust-orange, brick red, tan, pale sand and dry gold                       | rounded lumps of pitted rock           | layered rock with seams of earth and sand       | two: dry grass (rims), sand and pebbles (bed) | rock teeth and long roots                |
+| Fig Ruin          | `sp-tile-fig-blocks`     | orange-red, terracotta, pale root grey, moss olive and dry sage                  | worn bricks gripped by thick fig roots | thin-jointed brick in level courses             | brick paving under flat roots                 | brick teeth and aerial roots             |
+| The Dig           | `sp-tile-dig-blocks`     | dark red-brown, umber, weathered grey-brown, dull orange-red and pale root cream | earth clods and worn timber ends       | packed earth with footing bricks and root hairs | a plank walkway                               | the ceiling: beam ends, fig roots, clods |
+| Lion Terrace      | `sp-tile-terrace-blocks` | grey-buff, pale cream, sun-bleached orange, orange-red and lichen grey           | sandstone edging blocks                | sun-bleached brick in level courses             | sandstone flagstones with a moulded lip       | none: the terrace has no overhang        |
+
+Every palette ends "with deep blue-teal as the deepest shade and not black". Neighbouring zones
+differ clearly (red earth, dark laterite, bright rock, brick under green, brown earth, pale
+stone): the ground changes from zone to zone, and inside a zone it is one palette. Each sheet is
+painted in its zone's light, said word for word.
+
+What is still painted beside the block sheet is not generic ground:
+
+| Kept                   | Dry Forest                     | Moat and Causeway                                         | The Ravine                          | Fig Ruin                                                           | The Dig                                                       | Lion Terrace            |
+| ---------------------- | ------------------------------ | --------------------------------------------------------- | ----------------------------------- | ------------------------------------------------------------------ | ------------------------------------------------------------- | ----------------------- |
+| set pieces of the kit  | —                              | `sp-tile-moat-piers`: pier stumps, the drain, a kerb post | —                                   | `sp-tile-fig-roots`: root arch, root bridge, column, ramp          | `sp-dig-plank-walks`: plank decks hung on ropes over the pool | —                       |
+| supports and crossings | `sp-tree-fall`, `sp-platforms` | `sp-tower-topple-moat`, `sp-boardwalk`                    | `sp-tower-bridge`, `sp-bridge-rope` | `sp-pier-topple`, `sp-scaffold`, `sp-floor-break`, `sp-slab-crack` | `sp-dig-props`                                                | `sp-terrace-props`      |
+| back wall              | the fill, darkened             | the fill, darkened                                        | `sp-ravine-back`                    | the fill, darkened                                                 | `sp-dig-back`                                                 | the fill, darkened      |
+| small dressing         | `sp-tile-forest-dress`         | `sp-tile-moat-dress`                                      | `sp-tile-ravine-dress`              | `sp-tile-fig-dress`                                                | `sp-tile-dig-dress`                                           | `sp-tile-terrace-dress` |
+
+The dressing sheets, the kit's set pieces, the two back walls and the Fig Ruin's breaking floor
+pieces say their zone's palette words, word for word, so they sit on the tiles in the same
+colours.
+
+- **How a sheet is cut** is written out in `prompts.md` ("Tile kits: one block painting, cut
+  3 × 3"): key the magenta, find each piece by its box, fold the whole sheet to one palette of
+  about 24 colours, resize A to 48 × 48 w, B to 80 × 80 w, C to 48 × 16 w and D to 16 × 16 w, cut
+  on a 16 w grid, make the centre and the edge middles tile, lay the lip over the tops and its
+  rounded ends over the caps and the inner corners, and write the cells into the 128 × 128 w
+  atlas. The atlas is laid out as the engine's `tile-cells.js` has it today: **no engine change**.
+- **Nothing generic is painted twice.** A jumped step is a top beside a cap; a walked flight is a
+  run of half blocks; a sheer face, a pillar, a pier and the Ravine's rock stack are the block's
+  edge cells; a floating shelf, a wall top and a slab hung in roots are the bar with the fringe
+  under it. The forest's floating pieces are root-bound earth shelves, no longer boughs.
+- **The Ravine has two walk surfaces**, so its sheet has two top lips: dry grass for the rims and
+  sand and pebbles for the bed, over the same rock.
+- **The Dig's ceiling** is its kit's undersides and fringe over the whole zone, with gaps where
+  daylight falls in.
+- **The Lion Terrace has a kit of its own now**: its fill, faces and corners no longer come from
+  the fig kit.
 - **Small things on the tiles.** Six dressing sheets of about twelve things each (grass tufts,
   fallen leaves, pebbles, roots, loose bricks, lotus pads, kerb stones, candle stubs, pry bars,
   rope ends, finials …), `sp-dress-raiders` (who is robbing it), `sp-dress-offerings` (whose place
@@ -616,30 +663,30 @@ later from another tool; one set of frames serves both, with the Watcher's head 
 
 The whole list, with sizes and how to cut each, is in `prompts.md`. In short:
 
-| Group                            | Jobs | For                                                                                                                                                                                                 |
-| -------------------------------- | ---- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| sky plates and cards             | 6    | three skies (the noon one twice), mission card, summary picture                                                                                                                                     |
-| Dry Forest                       | 16   | far, middle, near, front, the canopy; the forest's tile kit (top strip twice) and the earth fill; the dead tree; the raft's two landings                                                            |
-| raft ride                        | 6    | the raft (twice), the moat's water and its far surface, the canoe, what the raft passes                                                                                                             |
-| Moat and Causeway                | 21   | far, middle, near, front; the eight-sided tower (twice), the palace wall (twice); the causeway's tile kit (top strip twice), piers, the laterite fill; the tower shell, the palisade, the boardwalk |
-| The Ravine                       | 19   | far, the back wall, near, front; the ravine's tile kit with rim and bed; the leaning tower (twice), the tower as a bridge (twice), the shores, the rope bridge                                      |
-| Fig Ruin                         | 22   | far, middle, near, front, hanging roots; the fig tower (twice); the fig's tile kit (top strip twice), root pieces, the brick fill; the pier, the floor, the slab, the root strike, the scaffold     |
-| The Dig                          | 11   | back wall, near, front; the dig's tile kit with its ceiling; props and loose blocks                                                                                                                 |
-| hoist ride                       | 6    | the shaft (twice), the hoist (twice), guide posts, gear                                                                                                                                             |
-| Lion Terrace                     | 8    | the sanctuary (twice), middle, props, front; the terrace kit                                                                                                                                        |
-| platforms, lamps, story dressing | 5    | used in every zone                                                                                                                                                                                  |
-| breakables                       | 4    | crate and brick basket, jar and resin pot, gourd rack and rice sacks, the barricade                                                                                                                 |
-| hiding obstacles                 | 7    | the ox-cart (twice) and five sheets: sixteen obstacles                                                                                                                                              |
-| effects on magenta               | 4    | debris; falling brickwork; the lions' chips and landing marks; leaves                                                                                                                               |
-| dust and light on black          | 12   | ground dust (twice), shafts (twice), the dust burst, puffs, dapple, motes, light, flame, water, boss light                                                                                          |
-| life                             | 5    | doves, birds, small animals, bees, oxen                                                                                                                                                             |
-| loot                             | 1    | food, treasure and the lion charm                                                                                                                                                                   |
-| end door                         | 3    | the gate pavilion: two seeds, and one under a brick tower roof                                                                                                                                      |
-| raiders                          | 3    | Brick Hod, Shore Man, Rope Hauler                                                                                                                                                                   |
-| boss                             | 5    | the Roarer (twice), the Watcher, the pounce, the statue in three states                                                                                                                             |
-| zone mocks                       | 6    | one screen per zone: the look to build toward                                                                                                                                                       |
+| Group                            | Jobs | For                                                                                                                                                                                                       |
+| -------------------------------- | ---- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| sky plates and cards             | 6    | three skies (the noon one twice), mission card, summary picture                                                                                                                                           |
+| Dry Forest                       | 10   | far, middle, near, front, the canopy; the forest's block sheet (twice) and its dressing; the dead tree; the raft's two landings                                                                           |
+| raft ride                        | 6    | the raft (twice), the moat's water and its far surface, the canoe, what the raft passes                                                                                                                   |
+| Moat and Causeway                | 15   | far, middle, near, front; the eight-sided tower (twice), the palace wall (twice); the causeway's block sheet (twice), piers and dressing; the tower shell, the palisade, the boardwalk                    |
+| The Ravine                       | 13   | far, the back wall, near, front; the ravine's block sheet (twice) with two top lips, rim and bed, and its dressing; the leaning tower (twice), the tower as a bridge (twice), the shores, the rope bridge |
+| Fig Ruin                         | 16   | far, middle, near, front, hanging roots; the fig tower (twice); the fig's block sheet (twice), root pieces and dressing; the pier, the floor, the slab, the root strike, the scaffold                     |
+| The Dig                          | 8    | back wall, near, front; the dig's block sheet (twice) with its ceiling fringe, the plank walks and dressing; props and loose blocks                                                                       |
+| hoist ride                       | 6    | the shaft (twice), the hoist (twice), guide posts, gear                                                                                                                                                   |
+| Lion Terrace                     | 8    | the sanctuary (twice), middle, props, front; the terrace's block sheet (twice) and its dressing                                                                                                           |
+| platforms, lamps, story dressing | 5    | used in every zone                                                                                                                                                                                        |
+| breakables                       | 4    | crate and brick basket, jar and resin pot, gourd rack and rice sacks, the barricade                                                                                                                       |
+| hiding obstacles                 | 7    | the ox-cart (twice) and five sheets: sixteen obstacles                                                                                                                                                    |
+| effects on magenta               | 4    | debris; falling brickwork; the lions' chips and landing marks; leaves                                                                                                                                     |
+| dust and light on black          | 12   | ground dust (twice), shafts (twice), the dust burst, puffs, dapple, motes, light, flame, water, boss light                                                                                                |
+| life                             | 5    | doves, birds, small animals, bees, oxen                                                                                                                                                                   |
+| loot                             | 1    | food, treasure and the lion charm                                                                                                                                                                         |
+| end door                         | 3    | the gate pavilion: two seeds, and one under a brick tower roof                                                                                                                                            |
+| raiders                          | 3    | Brick Hod, Shore Man, Rope Hauler                                                                                                                                                                         |
+| boss                             | 5    | the Roarer (twice), the Watcher, the pounce, the statue in three states                                                                                                                                   |
+| zone mocks                       | 6    | one screen per zone: the look to build toward                                                                                                                                                             |
 
-170 jobs, 18 of them second seeds.
+143 jobs, 21 of them second seeds.
 
 ## Rules kept from Kulen, Tonle Sap, Ta Prohm, Preah Vihear and Bokor
 
@@ -660,6 +707,13 @@ The whole list, with sizes and how to cut each, is in `prompts.md`. In short:
   in two rows.
 - **Krea draws key poses well, not loops.** Every sheet of frames is "the same thing" in three to
   six named poses (`sp-life-doves`, `sp-life-oxen`, `sp-root-burst`, `sp-fx-dust-burst`).
+- **A zone's ground comes from its one block sheet only.** No other job paints a piece of walkable
+  ground. What else is stood on is a thing: a set piece with a flat top (pier stumps, the root
+  bridge, a toppled tower, a deck of planks). A block sheet asks for no grid, no numbers, no tile
+  lines and no labels, because a picture model draws them: the cutter finds the grid.
+- **One palette per zone, said word for word**: the six `PAL_…` constants of
+  `scripts/batch_parts/common.py`, in the block sheet and in every other job that paints something
+  of that zone's ground (its dressing, its set pieces, its back wall).
 - **One light direction per zone, said word for word**: the seven sentences are constants in
   `scripts/batch_parts/common.py` and listed at the top of `prompts.md`.
 - **The door stands on one flat line**, in three-quarter view, with one doorway.
@@ -669,12 +723,25 @@ The whole list, with sizes and how to cut each, is in `prompts.md`. In short:
 
 ## Round 1
 
-`scripts/batch1.json`: 170 jobs, names `sp-…`, seeds 21001–21170, one seed per job. Run it once on
-a pod, never on the local ComfyUI; the commands are at the top of `prompts.md`. Paintings land in
-`~/ComfyUI-Shared/output/sambor-prei-kuk/`. Nothing has been run.
+`scripts/batch1.json`: 143 jobs, names `sp-…`, seeds within 21001–21182, one seed per job. Seeds
+are kept by name in `scripts/batch_parts/seeds.py`: the twelve block-sheet jobs took 21171–21182,
+no other job's seed moved, and the 39 seeds of the cell jobs they replaced are retired. Run it once
+on a pod, never on the local ComfyUI; the commands are at the top of `prompts.md`. Paintings land
+in `~/ComfyUI-Shared/output/sambor-prei-kuk/`. Nothing has been run.
 
 ## Not decided
 
+- **The block-sheet cutter is not written.** `prompts.md` says what it must do. Until it exists a
+  kit can be cut by hand from the same sheet. Two cuts have no cell in the atlas today: the single
+  block (D), kept as a piece of dressing set by hand, and the two inside corners over the frame's
+  hole, kept as spares while an overhang's inside corner is laid from the plain underside.
+- **The Ravine's sheet holds three strips** (two top lips and the fringe) where the others hold
+  two. If neither seed keeps them apart, the sheet is painted again on a new seed; the bed can
+  wear the rim's lip, tinted, until then.
+- **The Dig's plank walks are decks, not ground.** `sp-dig-plank-walks` (the old
+  `sp-tile-dig-ledges`, same seed) stays a painting of its own, hung on ropes over the seep pool.
+  The other floating pieces of the Dig, such as the shelf in the store, are the kit's bar. If the
+  plank walks should be the bar too, with ropes drawn in code, the job can go.
 - **Three things this mission shares with Phnom Da, the mission before it.** Phnom Da also has a
   rope ferry, a fall through a floor and a raiders' hoist, and its boss is also a stone guardian
   stepped down from a pedestal. Played back to back that may be too alike. Each of ours can go

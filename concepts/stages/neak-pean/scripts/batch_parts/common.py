@@ -14,12 +14,15 @@ L_ISLE = 'hard bright white-gold noon sunlight from high on the upper left with 
 L_ALL = 'soft warm white-gold daylight from high on the upper left with cool teal shadows on the right sides and undersides'
 
 GREEN = 'olive, sage and deep jade-green leaves and no bright emerald green'
-# the end of every keyed sheet
-NOS = (
-    'the shade deep jade-teal and not black, no ladders, no flags, no signs, no symbols, no people, '
+# the end of every keyed sheet; a sheet that names its zone's ground palette ends with BANS alone,
+# as the palette says what its own deepest shade is
+SHADE = 'the shade deep jade-teal and not black'
+BANS = (
+    'no ladders, no flags, no signs, no symbols, no people, '
     'no text, no mist, no haze, no glow, no sparkles, no light rays, no pink, no purple, no black areas, '
     'clear readable details, dark outlines'
 )
+NOS = f'{SHADE}, {BANS}'
 # the end of every plate that is not keyed
 PLATE = (
     'no mist, no fog, no light rays, no sparkles, no characters, no birds, no boats, no flags, no signs, '
@@ -37,41 +40,63 @@ BODY = (
 # a carved thing in this temple is a plant, a serpent or an animal, never a person
 PLAIN = 'carved only with plain lotus petals and leaf scrolls, no human figures, no human faces'
 
+# a zone's ground is one palette and one stone size: `palette` is said word for word by the zone's
+# block sheet and by every other sheet that sits on its tiles; `rim` is what the rounded outside of
+# every block is made of and `mat` what fills it; `lip` lies along every walkable top, `lip2` is a
+# second ground of the same zone, `hang` hangs under every overhang
 ZONES = {
     'edge': {
         'light': L_EDGE,
+        'palette': 'rust-red, warm red-brown, pale straw-gold, soft sage-green and deep jade-green in the deepest shade, not black',
+        'ground': 'the laterite and red earth of an old reservoir dyke',
+        'rim': 'worn rust-red laterite stones bedded in packed red-brown earth',
         'mat': 'rust-red pitted laterite blocks in level courses with packed red-brown earth in the joints, pale dry grass roots and patches of grey-green lichen',
-        'lip': 'a packed red earth path edge with a low lip of dry gold grass and short green reed shoots that hangs a few pixels over the front, with small pebbles, a few fallen leaves and tufts of sedge on it',
+        'units': 'the laterite blocks',
+        'lip': 'a packed red earth path with a low lip of dry gold grass and short green reed shoots, small pebbles and a few fallen leaves',
+        'hang': 'short laterite teeth, hanging pale grass roots, trailing creeper stems and a few loose pebbles',
         'grid': 'every laterite block the same size, square blocks on one regular pixel grid',
-        'hang': 'laterite teeth and broken block ends of different lengths, hanging pale grass roots, trailing creeper stems, a wasp-brown clay swallow nest and a few loose pebbles',
     },
     'cause': {
         'light': L_CAUSE,
-        'mat': 'big weathered grey-buff sandstone causeway blocks with fine dark joints, pale grey-green lichen and one dark green water-stain line along the lowest course',
-        'lip': 'a worn sandstone paving edge with a rounded moulded lip that hangs a few pixels over the front, with shallow bright puddles, small tufts of sedge, a few water snails and wet leaves on it',
-        'grid': 'every stone block the same size, square blocks on one regular pixel grid',
-        'hang': 'broken sandstone teeth of different lengths, hanging strands of water weed, thin pale roots and beards of dark green algae, wet with small water drops clinging to the tips',
+        'palette': 'cool grey-buff, pale stone-grey, bone-white, wet moss-green and deep teal in the deepest shade, not black',
+        'ground': 'the sandstone of an old causeway that stands in a lake',
+        'rim': 'big worn grey-buff sandstone edge stones',
+        'mat': 'weathered grey-buff sandstone causeway blocks in level courses with fine joints and thin pale grey-green lichen',
+        'units': 'the sandstone blocks',
+        'lip': 'worn sandstone paving with a rounded moulded front lip, shallow bright puddles, small tufts of sedge and a few wet leaves',
+        'lip2': 'the same paving as it lies just under the water of a lake, slick with a skin of wet moss-green algae, with flat strands of water weed, a few small snails and pale silt in the joints',
+        'hang': 'short broken sandstone teeth, hanging strands of water weed, thin pale roots and beards of moss-green algae with small water drops on the tips',
     },
     'pool': {
         'light': L_POOL,
-        'mat': 'honey-buff sandstone kerb blocks over level courses of rust-red laterite with pale lichen, dark water stains and small ferns in the joints',
-        'lip': 'a broad sandstone pool kerb with a rounded lotus-petal moulded lip that hangs a few pixels over the front, with fallen yellow leaves, small puddles, moss cushions and a few fallen tree seeds on it',
-        'grid': 'every block the same size in level courses on one regular pixel grid',
-        'hang': 'broken laterite teeth of different lengths, hanging fern fronds, thin tree roots, beards of moss and a few loose stones, damp with small water drops clinging to the tips',
+        'palette': 'honey-buff, warm ochre, rust-red, pale silt-grey, olive-green and deep olive-teal in the deepest shade, not black',
+        'ground': 'the sandstone kerb and laterite wall of an old temple pool',
+        'rim': 'smooth honey-buff sandstone kerb stones',
+        'mat': 'rust-red laterite blocks in level courses with pale lichen and small ferns in the joints',
+        'units': 'the laterite blocks',
+        'lip': 'a broad sandstone pool kerb with a rounded lotus-petal moulded front lip, fallen yellow leaves, small puddles and moss cushions',
+        'lip2': 'the floor of a drained pool, pale grey drying silt cracked into small plates, with shallow puddles, small white shells and a few dry brown lotus stalks cut short',
+        'hang': 'short broken laterite teeth, hanging fern fronds, thin tree roots and beards of moss with small water drops on the tips',
     },
     'drain': {
         'light': L_DRAIN,
-        'mat': 'wet dark rust-brown laterite blocks in level courses with green algae in the joints, pale lime streaks and beads of water',
-        'lip': 'a drain floor edge of big worn laterite slabs with a rounded front lip that hangs a few pixels over the front, with a wet sheen, pale silt, small pebbles and a few sodden leaves on it',
+        'palette': 'wet rust-brown, warm umber, pale lime-white, cool aqua-grey, algae-green and deep jade-teal in the deepest shade, not black',
+        'ground': 'the wet laterite of an old stone drain under a temple',
+        'rim': 'big worn wet rust-brown laterite slabs',
+        'mat': 'wet rust-brown pitted laterite blocks in level courses with green algae in the joints, pale lime streaks and beads of water',
+        'units': 'the laterite blocks',
+        'lip': 'a drain floor of big worn laterite slabs with a rounded front lip, a wet sheen, pale silt, small pebbles and a few sodden leaves',
+        'hang': 'corbelled laterite blocks stepping down in two courses, short pale root threads, beards of green algae and pale lime drips with small water drops on the tips',
         'grid': 'every laterite block the same size in level courses on one regular pixel grid',
-        'hang': 'corbelled laterite blocks stepping down in two courses, short pale root threads, beards of green algae and a few pale lime drips, wet with small water drops clinging to the tips',
     },
     'isle': {
         'light': L_ISLE,
-        'mat': 'pale honey-white sandstone blocks with one carved band of plain lotus petals, thin grey-green lichen and one dark water-stain line along the lowest course',
-        'lip': 'a temple terrace paving edge of big pale sandstone slabs with a rounded lotus-petal moulded lip that hangs a few pixels over the front, with shallow bright puddles, a few fallen cream-white flower petals and small tufts of grass in the joints on it',
-        'grid': 'every stone block and every moulding the same size on one regular pixel grid',
-        'hang': 'broken sandstone teeth of different lengths, hanging strands of water weed, thin pale roots and beards of dark green algae, wet with small water drops clinging to the tips',
+        'palette': 'pale honey-white, warm cream, soft gold-buff, light grey-green and deep teal-blue in the deepest shade, not black',
+        'ground': 'the pale sandstone of a small island temple\'s terrace',
+        'rim': 'smooth pale honey-white sandstone moulding',
+        'mat': 'pale honey-white sandstone blocks in level courses with fine joints and thin grey-green lichen',
+        'units': 'the sandstone blocks',
+        'lip': 'temple terrace paving of big pale sandstone slabs with a rounded lotus-petal moulded front lip, shallow bright puddles, a few fallen cream-white flower petals and small tufts of grass in the joints',
     },
 }
 
@@ -83,97 +108,57 @@ def job(name, ratio, magenta, text, use, parallax, size, cut, show, risk, twin='
     }
 
 
-def tile_top(zone, extra=''):
+# what a sheet that sits on a zone's tiles says, so it comes in the colours of the block sheet
+def ground_colours(zone):
+    return f'in the same colours as the ground tiles, {ZONES[zone]["palette"]}'
+
+
+def block_strips(words):
+    strips = [f'one long thin straight level strip of {words["lip"]}, with a rounded end at each side']
+
+    if 'lip2' in words:
+        strips.append(f'a second strip like it, {words["lip2"]}')
+
+    if 'hang' in words:
+        strips.append(f'one long thin straight strip that hangs down from a straight flat top edge: {words["hang"]}')
+
+    return strips
+
+
+# one painting, so the cells share one palette, one light and one stone size (see "Tile kits" in
+# prompts.md)
+def tile_blocks(zone):
     words = ZONES[zone]
 
+    strips = block_strips(words)
+    count = ['five', 'six', 'seven'][len(strips) - 1]
+    alone = '; '.join(f'alone on the magenta, {strip}' for strip in strips)
+    under = 'the long strip under them' if len(strips) == 1 else 'the long strips under them one above another'
+
     return (
-        f'{TS}, one long top-edge terrain strip that runs perfectly level across the full width from the left edge '
-        f'to the right edge of the picture, as a band across the middle of the picture with flat magenta above it '
-        f'and below it: the walkable top line is one straight level line, on it {words["lip"]}, and under the lip two '
-        f'courses of {words["mat"]}, {words["grid"]}, the band is cut off straight and flat along its bottom so more tiles '
-        f'can go under it, the same all along so its left end matches its right end and it tiles sideways with a '
-        f'seamless edge, lit by {words["light"]}, {extra}nothing standing on it, no plants taller than the grass, no lake painted under it, '
-        f'{GREEN}, {NOS}'
+        f'{TS}, one single painting of {count} separate pieces of the same ground, {words["ground"]}, set well '
+        f'apart with wide gaps of flat magenta between them: one solid square block as wide as it is tall, with a '
+        f'soft rounded rim of {words["rim"]} on all four sides, its corners rounded like a worn pebble and its '
+        f'outline bumpy and chunky, filled evenly inside with {words["mat"]}, small and repeating with no big '
+        f'feature in the middle; one square ring of the same ground a little bigger than the block, its wall one '
+        f'third of its width thick, with a square hole of flat magenta in the middle and the same rounded rim round '
+        f'the outside and round the hole; one flat level bar of the same ground three times as wide as it is tall, '
+        f'rimmed all round; one small square block a third the size of the first, rimmed all round; {alone}; the '
+        f'blocks in the upper part of the picture and {under}, every piece in the same colours and the same light, '
+        f'{words["palette"]}, the rim the same thickness and the same rounding on every piece, {words["units"]} the '
+        f'same size on every piece, the fill evenly patterned so it repeats, straight sides and level tops between '
+        f'the rounded corners, lit by {words["light"]}, nothing standing on the pieces, nothing touching the edges '
+        f'of the picture, no lake painted under it, {GREEN}, {BANS}'
     )
 
 
-def tile_caps(zone, edge):
+def dress(zone, what, pieces, extra=''):
     words = ZONES[zone]
 
-    return (
-        f'{TS}, 2 separate end cap pieces of a raised terrain mass standing apart with a wide gap of flat magenta '
-        f'between them: on the left a left end cap whose outer side is its left side, on the right a right end cap '
-        f'whose outer side is its right side, each three blocks wide and four blocks tall with a straight level '
-        f'walkable top line and on it {words["lip"]}, each made of {words["mat"]}, {words["grid"]}, the outer side of each is '
-        f'{edge}, the inner side and the bottom of each are cut off perfectly straight and flat so it joins the next '
-        f'tile, the left cap\'s outer face is bright and the right cap\'s outer face is in deep jade-teal shade, lit by '
-        f'{words["light"]}, flat magenta open air beyond each outer side, no lake painted under it, {GREEN}, {NOS}'
-    )
-
-
-def tile_under(zone, extra=''):
-    words = ZONES[zone]
-
-    return (
-        f'{TS}, one long underside strip of an overhanging terrain mass that runs level across the full width from '
-        f'the left edge to the right edge of the picture, as a band across the upper half of the picture with flat '
-        f'magenta below it: its top is cut off perfectly straight and flat so it joins the next tile because it '
-        f'hangs under other tiles, one course of {words["mat"]}, {words["grid"]}, and below that a ragged broken underside '
-        f'hanging down: {words["hang"]}, {extra}the same all along so its left end matches its right end and it tiles '
-        f'sideways with a seamless edge, lit by {words["light"]}, the light catching the left side of every hanging '
-        f'tooth, the underside itself in deep jade-teal shade, no falling water, no streams, {GREEN}, {NOS}'
-    )
-
-
-def tile_ledges(zone, what, under):
-    words = ZONES[zone]
-
-    return (
-        f'{TS}, 3 separate floating platform pieces standing apart with wide gaps of flat magenta, not touching: '
-        f'one block wide, two blocks wide and three blocks wide, each {what}, with a straight level walkable top '
-        f'line and on it {words["lip"]}, and {under}, {words["grid"]}, lit by {words["light"]}, flat magenta all around each '
-        f'piece, no lake painted under it, {GREEN}, {NOS}'
-    )
-
-
-def tile_face(zone, left, right, pier):
-    words = ZONES[zone]
-
-    return (
-        f'{TS}, 3 separate tall narrow vertical strips side by side with wide gaps of flat magenta between them, all '
-        f'the same height and each as tall as the picture allows without touching its edges: {left}; {right}; {pier}; '
-        f'each made of {words["mat"]}, {words["grid"]}, each strip the same from top to bottom so it tiles up and down with a '
-        f'seamless edge and is cut off flat at its top and at its bottom, lit by {words["light"]}, no lake painted under it, {NOS}'
-    )
-
-
-def tile_steps(zone, pieces, extra=''):
-    words = ZONES[zone]
-
-    return (
-        f'{TS}, 3 separate step pieces standing apart on one foot line with gaps of flat magenta, each rising from '
-        f'left to right: {pieces}, each with a straight level walkable top and on it {words["lip"]}, made of '
-        f'{words["mat"]}, {words["grid"]}, solid underneath down to one flat foot line, the two sides and the bottom of each '
-        f'piece cut off perfectly straight and flat so it joins the next tile, lit by {words["light"]}, the risers look '
-        f'left and are bright, {extra}no lake painted under it, {GREEN}, {NOS}'
-    )
-
-
-def fill(what, light, bans):
-    return (
-        f'pixel art seamless tileset texture for a side-scrolling platform game, {what}, equal square units, eight '
-        f'across and eight rows, {light} on the top left edge of every block and cool jade-teal on the lower right '
-        f'edges, mid-bright all over with no dark areas, flat and even all over so it tiles up and down and sideways '
-        f'with seamless edges, {bans}, no figures, no faces, no sky, no water, no characters, no mist, no pink, '
-        f'no purple, no black, no text'
-    )
-
-
-def dress(what, pieces, light, extra=''):
     return (
         f'pixel art sheet of separate small set dressing sprites that sit on the terrain tiles of {what}, straight '
-        f'side view, two rows, each on its own flat foot line, each small and whole: {pieces}; lit by {light}, '
-        f'{extra}{GREEN}, {NOS}'
+        f'side view, two rows, each on its own flat foot line, each small and whole: {pieces}; the stone, the earth '
+        f'and the plants among them {ground_colours(zone)}, lit by {words["light"]}, {extra}{GREEN}, {BANS}'
     )
 
 

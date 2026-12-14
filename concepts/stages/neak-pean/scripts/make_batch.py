@@ -3,7 +3,7 @@ import sys
 from pathlib import Path
 
 from batch_parts import actors, baray, edge, effects, pools, shared
-from batch_parts.doc import HEAD, TAIL, table
+from batch_parts.doc import HEAD, KIT_TABLES, TAIL, table
 
 HERE = Path(sys.argv[0]).resolve().parent
 FIRST_SEED = 25001
@@ -17,14 +17,17 @@ COLUMNS = ['Name', 'Seed', 'Layer or use', 'Parallax', 'Final game size', 'How t
 TWIN_COLUMNS = ['Job', 'Why it has a twin']
 
 
-# every job has a seed of its own, so a batch that outgrew the mission's range must fail here
-def seed_at(index):
-    seed = FIRST_SEED + index
+# a seed, once given to a job's name, stays with that name in seeds.json, also after the job has left
+# the batch: a prompt can be rewritten or dropped without moving any other job's seed, and no seed
+# is ever painted as two pictures. A new name takes the seed after the highest one ever given
+def seed_of(name, seeds):
+    if name not in seeds:
+        seeds[name] = max(seeds.values(), default=FIRST_SEED - 1) + 1
 
-    if seed > LAST_SEED:
-        raise SystemExit(f'job {index + 1} is past the last seed of the mission, {LAST_SEED}')
+    if seeds[name] > LAST_SEED:
+        raise SystemExit(f'{name} is past the last seed of the mission, {LAST_SEED}')
 
-    return seed
+    return seeds[name]
 
 
 def batch_job(spec, name, seed):
@@ -38,7 +41,7 @@ def batch_job(spec, name, seed):
     return made
 
 
-def build():
+def build(seeds):
     jobs = []
     tables = []
     twins = []
@@ -47,19 +50,19 @@ def build():
         rows = []
 
         for spec in specs:
-            seed = seed_at(len(jobs))
+            seed = seed_of(spec['name'], seeds)
             jobs.append(batch_job(spec, spec['name'], seed))
-            seeds = str(seed)
+            shown = str(seed)
             risk = spec['risk']
 
             if spec['twin']:
-                second = seed_at(len(jobs))
+                second = seed_of(spec['name'] + '-b', seeds)
                 jobs.append(batch_job(spec, spec['name'] + '-b', second))
-                seeds = f'{seed}, {second}'
+                shown = f'{seed}, {second}'
                 risk += f', second seed `{spec["name"]}-b`'
                 twins.append([f'`{spec["name"]}`', spec['twin']])
 
-            rows.append([f'`{spec["name"]}`', seeds, spec['use'], spec['parallax'], spec['size'], spec['cut'], spec['show'], risk])
+            rows.append([f'`{spec["name"]}`', shown, spec['use'], spec['parallax'], spec['size'], spec['cut'], spec['show'], risk])
 
         tables.append(f'### {title}\n\n' + table(COLUMNS, rows))
 
@@ -67,11 +70,22 @@ def build():
 
 
 def main():
-    jobs, tables, twins = build()
-    count = {'jobs': len(jobs), 'twins': len(twins), 'last': jobs[-1]['seed'], 'minutes': round(len(jobs) * 13 / 60)}
+    ledger = HERE / 'seeds.json'
+    seeds = json.loads(ledger.read_text())
 
+    jobs, tables, twins = build(seeds)
+    used = [job['seed'] for job in jobs]
+    count = {
+        'jobs': len(jobs), 'twins': len(twins), 'last': max(used), 'retired': len(seeds) - len(jobs),
+        'minutes': round(len(jobs) * 13 / 60),
+    }
+
+    if len(set(used)) != len(used):
+        raise SystemExit('two jobs of the batch share a seed: look at seeds.json')
+
+    ledger.write_text(json.dumps(seeds, indent=2) + '\n')
     (HERE / 'batch1.json').write_text(json.dumps(jobs, indent=2, ensure_ascii=False) + '\n')
-    text = HEAD.format(**count) + '\n\n'.join(tables) + '\n' + TAIL.format(twin_table=table(TWIN_COLUMNS, twins), **count)
+    text = HEAD.format(**count, **KIT_TABLES) + '\n\n'.join(tables) + '\n' + TAIL.format(twin_table=table(TWIN_COLUMNS, twins), **count)
     (HERE.parent / 'prompts.md').write_text(text)
     print(count)
 
