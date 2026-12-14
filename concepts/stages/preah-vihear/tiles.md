@@ -19,6 +19,14 @@ mission (a sun that sinks redder zone by zone), and what grows is dry: the green
 Run it as any batch: `COMFY_URL=… python3 scripts/gen.py scripts/batch-blocks.json`, then
 `python3 scripts/fetch.py scripts/batch-blocks.json` into `~/ComfyUI-Shared/output/preah-vihear/`.
 
-Before the sheets reach the game, the cutter needs a Preah Vihear copy: Koh Ker's `kk_blocks.py` reads
-Koh Ker's ramps and paintings folder. The decks, the stairs' set pieces and the dressing are not tile
-kits and stay as they are.
+The kits in the game are cut from these sheets by `scripts/pv_blocks.py`, which runs Koh Ker's cutter
+(`kk_blocks.py`, loaded beside this stage's own `kit_cells` and `ramps` by `scripts/koh_ker_cutter.py`)
+with what is this stage's own: its paintings, each kit's depth shade (`tiles.KIT_OPTIONS`) and the
+ramps it leans toward (`pv_blocks.KIT_RAMPS`). The fringe row hangs from the kit's own fringe paintings
+(`scripts/batch-fringe.json`, `pv-tile-<kit>-fringe` to `-h`) where one hangs. A seed the cutter cannot
+read is left out: `pv-tile-cause-blocks-b` has no bar, so the causeway is cut from its first seed alone.
+`python3 scripts/pv_blocks.py <kit> <game>/assets/backdrops/preah-vihear` writes one kit;
+`scripts/export_game.py` takes them through `tiles.kits()`, and `tiles.py`'s strips stay for a kit
+without a sheet. The decks, the stairs' set pieces and the dressing are not tile kits and stay as they
+are. The tests are in `scripts/test/` (`python3 -m unittest discover -s test/unit -t test/unit`, and so
+on for `integration` and `regression`).

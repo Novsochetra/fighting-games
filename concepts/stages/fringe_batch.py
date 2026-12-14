@@ -146,5 +146,5 @@ if __name__ == '__main__':
 
     made = jobs(name)
 
-    batch.write_text(json.dumps(made, indent=1, ensure_ascii=False) + '\n')
+    batch.write_text(json.dumps(made, indent=2, ensure_ascii=False) + '\n')
     print(batch, len(made))

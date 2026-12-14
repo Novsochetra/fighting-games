@@ -24,7 +24,7 @@ class BlockKitBugsTest(unittest.TestCase):
     def test_the_frames_bevel_shows_in_no_top_face_or_underside(self):
         with tempfile.TemporaryDirectory() as folder:
             sheets, _ = kk_blocks.readable_sheets([saved(block_sheet(wall=THIN_WALL), folder)])
-            atlas = np.asarray(kk_blocks.stitched(kk_blocks.kit_rows('tier', sheets))).astype(int)
+            atlas = np.asarray(kk_blocks.stitched(kk_blocks.kit_rows(kk_blocks.DEPTH['tier'], sheets))).astype(int)
 
         # scaled, the bevel blends into colours of its own, but only it is bluer than red
         rows = np.concatenate([atlas[0:16], atlas[48:80]])

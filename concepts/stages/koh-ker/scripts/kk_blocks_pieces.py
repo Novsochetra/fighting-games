@@ -90,8 +90,9 @@ def sorted_pieces(image):
     }
 
 
+# scaled to whole cells: the last cell is the strip's rounded end, which a right cap wears
 def strip_cells(strip):
-    width = max(BLOCK * 2, round(strip.width * BLOCK / strip.height))
+    width = BLOCK * max(2, round(strip.width / strip.height))
 
     return grid(scaled(strip, (width, BLOCK)))[0]
 
