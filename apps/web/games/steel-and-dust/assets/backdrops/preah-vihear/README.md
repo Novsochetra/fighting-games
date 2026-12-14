@@ -25,7 +25,7 @@ key.
 | `causeway-far.png`, `-mid.png`, `-near.png`, `-front.png` | | the far ridge as a low band with the upper temple's gallery; the gallery and towers; naga fragments, posts and a wind-bent tree; a naga head, grass and shrubs |
 | `clouds-far.png`, `clouds-near.png` | 504×216 | the sea of clouds along the foot of the Cliff Edge's view |
 | `edge-front.png` | 384×216 | dark boulders and bent grass under the arena's left |
-| `kit-pv-foot.png` … `kit-pv-edge.png` | 128×128 | the four tile kits: top, fill, deep, caps, faces and inner corners, underside, what hangs, treads and ledges, back wall (`concepts/.../scripts/tiles.py`); the Cliff Foot's second course and deep rows are quieter and darker in the atlas itself |
+| `kit-pv-foot.png` … `kit-pv-edge.png` | 128×128 | the four tile kits: top, fill, deep, caps, faces and inner corners, underside, what hangs, treads and ledges, back wall, each cut from its zone's block sheet and fringe paintings (`concepts/.../scripts/pv_blocks.py`, Koh Ker's cutter) |
 | `shaft-cliff-low.png`, `shaft-cliff-mid.png`, `shaft-cliff-high.png` | 384×440 | the cliff the basket rides up at the scale of every other layer, the open air on its left: each plate's ragged edge with `pv-shaft-cliff-wall` behind it to the right edge, the middle the wall alone; owls, a honeycomb, a lamp niche and a swallow nest in it; the upper two fade in over their lowest 12 rows |
 | `ride-hawk.png`, `ride-swifts.png`, `ride-mist.png` | 30×27, 130×80, 384×120 | the hawk sailing down the open air, the burst of swifts and the mist band the basket passes (`scripts/ride_life.py`) |
 | `ride-vista.png` | 384×125 | the plain far below the basket |

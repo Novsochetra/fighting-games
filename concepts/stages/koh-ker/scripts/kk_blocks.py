@@ -80,7 +80,7 @@ def tread_row(first, lips):
     return [half_cell(cell) for cell in treads] + ledge_row(first['bar'], lips)
 
 
-def kit_rows(kit, sheets, hanging=None):
+def kit_rows(depth, sheets, hanging=None):
     first = sheets[0]
     blocks = [part['block'] for part in sheets]
     lips = [cell for part in sheets for cell in part['lip'][1:-1]]
@@ -90,9 +90,9 @@ def kit_rows(kit, sheets, hanging=None):
     hang = variants(hanging or [cell for part in sheets for cell in part['fringe'][1:-1]], 8)
 
     return [
-        closed_row(tops, 'below'), closed_row(fill, 'all'), closed_row(shade(fill, DEPTH[kit]), 'all'),
+        closed_row(tops, 'below'), closed_row(fill, 'all'), closed_row(shade(fill, depth), 'all'),
         side_row(blocks, first['lip'], tops), under_row(blocks), hang, tread_row(first, lips),
-        closed_row(shade(fill, DEPTH[kit] * 2), 'all'),
+        closed_row(shade(fill, depth * 2), 'all'),
     ]
 
 
@@ -126,7 +126,7 @@ def block_kit(kit, source=None, twin_source=None):
     fringes = [f'kk-tile-{kit}-fringe{seed}' for seed in ('', '-b', '-c', '-d', '-e', '-f')]
     fringes = [name for name in fringes if painted(name)]
 
-    atlas = stitched(kit_rows(kit, matched(sheets[:2], palette), hanging_cells(fringes, palette)))
+    atlas = stitched(kit_rows(DEPTH[kit], matched(sheets[:2], palette), hanging_cells(fringes, palette)))
     colours = ramp(*KIT_RAMPS[f'kk-{kit}'])
 
     return floored(toward_ramps(atlas, 0.3, palette=colours, lift=False), colours)
