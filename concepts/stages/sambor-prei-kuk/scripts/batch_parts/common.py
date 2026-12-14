@@ -155,7 +155,7 @@ def tile_blocks(zone):
         f'{TS}, one single painting of the pieces of one ground, {words["ground"]}, set well apart with flat '
         f'magenta between them: a big solid square block, as wide as it is tall, with a soft rounded rim on all '
         f'four sides and its corners rounded like a worn pebble, the rim a bumpy chunky outline of {words["rim"]}, '
-        f'the same rim all the way round, the inside filled evenly with {words["fill"]}, with no big feature in the '
+        f'the same rim all the way round, the inside filled evenly with {words["fill"]}, quiet and low in contrast, with no big feature in the '
         f'middle; a square ring of the same ground, a little bigger, its wall one third of its width thick round a '
         f'square hole of flat magenta, the same rim round its outside and round the hole; a flat level bar of the '
         f'same ground, three times as wide as it is tall, rimmed all round; one small square block, one third as '

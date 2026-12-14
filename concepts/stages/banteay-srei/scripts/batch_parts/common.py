@@ -123,7 +123,7 @@ def block_pieces(words):
         f'one solid square block of this ground exactly as wide as it is tall, with a soft rounded rim with a bumpy '
         f'outline all the way round it, {words["rim"]}, the same rim along its top, its bottom, its left side and '
         f'its right side, its four corners rounded like a worn pebble, and its whole inside filled evenly with '
-        f'{words["fill"]}, with no big feature in the middle',
+        f'{words["fill"]}, quiet and low in contrast, with no big feature in the middle',
         'one square frame of the same ground a little bigger than the block, a square ring whose wall is one third '
         'as thick as the frame is wide, with a square hole of flat magenta in its middle, the same rim round its '
         'outside and round the hole, its four outside corners and its four inside corners all rounded',

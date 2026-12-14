@@ -196,7 +196,7 @@ def block_pieces(words):
         words.get('block') or (
             f'one big solid square block of {words["ground"]}, as wide as it is tall, with the same rim all the way '
             f'round it on all four sides, {words["rim"]}, its four corners rounded like a worn pebble, and its '
-            f'whole inside filled evenly with {words["fill"]}, with no big feature in the middle'
+            f'whole inside filled evenly with {words["fill"]}, quiet and low in contrast, with no big feature in the middle'
         ),
         words.get('frame') or (
             'beside it a square frame of the same ground, the same size as the block, a ring whose wall is one '

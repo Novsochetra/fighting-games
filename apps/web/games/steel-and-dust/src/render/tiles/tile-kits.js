@@ -2,12 +2,19 @@ import { loadBackdropImage } from '../scene/backdrop-image.js';
 
 const picture = (loaders, folder, file) => loadBackdropImage(loaders, `${folder}/${file}.png`);
 
-// a kit is its name, or { name, depthShade, depthMax, fillCourses } for how its courses are laid
+// a kit is its name, or { name, depthShade, depthMax, fillCourses } for how its courses are laid;
+// a kit with `blocks` lays its ground from one tile of its wall, `block-<name>.png` (block-sheet.js),
+// and one with `caps` tops it with `cap-<name>.png` (block-cap.js)
 function loadKits(loaders, spec) {
   return spec.tileKits.map((kit) => {
-    const { name, ...shading } = typeof kit === 'string' ? { name: kit } : kit;
+    const { name, blocks, caps, ...shading } = typeof kit === 'string' ? { name: kit } : kit;
+    const block = blocks ? picture(loaders, spec.folder, `block-${name}`) : null;
+    const cap = caps ? picture(loaders, spec.folder, `cap-${name}`) : null;
 
-    return [name, Object.assign(picture(loaders, spec.folder, `kit-${name}`), { shading })];
+    return [
+      name,
+      Object.assign(picture(loaders, spec.folder, `kit-${name}`), { shading, block, cap }),
+    ];
   });
 }
 
@@ -64,7 +71,10 @@ export function tilePieces(tiles) {
   }
 
   const awake = Object.values(tiles.dress).flatMap((piece) => [piece.awake, ...piece.frames]);
+  const blocks = Object.values(tiles.kits).flatMap((kit) => [kit.block, kit.cap]);
   const tables = [tiles.kits, tiles.dress, tiles.backs, tiles.decks];
 
-  return [...tables.flatMap((pieces) => Object.values(pieces)), ...awake].filter(Boolean);
+  const pieces = [...tables.flatMap((table) => Object.values(table)), ...awake, ...blocks];
+
+  return pieces.filter(Boolean);
 }

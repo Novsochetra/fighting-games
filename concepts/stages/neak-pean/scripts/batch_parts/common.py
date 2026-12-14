@@ -139,7 +139,7 @@ def tile_blocks(zone):
         f'{TS}, one single painting of {count} separate pieces of the same ground, {words["ground"]}, set well '
         f'apart with wide gaps of flat magenta between them: one solid square block as wide as it is tall, with a '
         f'soft rounded rim of {words["rim"]} on all four sides, its corners rounded like a worn pebble and its '
-        f'outline bumpy and chunky, filled evenly inside with {words["mat"]}, small and repeating with no big '
+        f'outline bumpy and chunky, filled evenly inside with {words["mat"]}, quiet and low in contrast, small and repeating with no big '
         f'feature in the middle; one square ring of the same ground a little bigger than the block, its wall one '
         f'third of its width thick, with a square hole of flat magenta in the middle and the same rounded rim round '
         f'the outside and round the hole; one flat level bar of the same ground three times as wide as it is tall, '
