@@ -189,6 +189,18 @@ def dress(what, pieces, zone, extra=''):
     )
 
 
+# a word of tiles, floor or a foot line under the items gets a patch of floor painted under each one
+def loose_dress(what, pieces, zone, extra=''):
+    words = ZONES[zone]
+
+    return (
+        f'pixel art sheet of separate small set dressing sprites, {what}, straight side view, loose items in two '
+        f'rows set well apart, each small and whole: {pieces}; lit by {words["light"]}, in the colours '
+        f'{words["pal"]}, {extra}{LEAF}, each item stands alone on the flat magenta, nothing under it, no floor, '
+        f'no ground, no tiles, no base, no ground patch, no shadow, {NOS}'
+    )
+
+
 def far(what, light):
     return (
         f'pixel art side-scrolling game far background layer, straight side view, {what}, the uneven top line sits '

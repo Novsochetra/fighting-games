@@ -1,6 +1,6 @@
 from .common import (
     BRICK, CARVE, L_ALL, L_MOAT, LEAF, MOAT_BLOCKS, MOAT_MAT, NOS, PAL_MOAT, R1, R16, R21, TS,
-    blocks_job, dress, far, front, job, mid, near, states,
+    blocks_job, far, front, job, loose_dress, mid, near, states,
 )
 
 MOAT_STONE = 'dark rust-red laterite, orange-red brick and grey-buff sandstone with pale lichen'
@@ -59,9 +59,9 @@ MOAT = ('Moat and Causeway (3 screens)', [
         'a low and a tall laterite pier stump, a stepped corbel drain opening keyed out, a sandstone kerb post',
         'medium'),
     job('sp-tile-moat-dress', R16, True,
-        dress('an old laterite causeway over a lotus moat',
-              'a clump of reeds, a cluster of lotus leaves with one cream-white flower, a fallen sandstone kerb slab, a round stone colonette drum lying on its side, a small heap of orange-red bricks, a tuft of dry grass, a clay cooking pot, a solid round fishing creel with a lid, a coil of rope on a wooden peg, a small pile of laterite rubble, a bundle of cut lotus stems, a flat stone with three candle stubs',
-              'moat', 'cream-white and green lotus only, '),
+        loose_dress('small things found by a lotus moat and its old laterite causeway',
+                    'a clump of reeds, a cluster of lotus leaves with one cream-white flower, a fallen sandstone kerb slab, a round stone colonette drum lying on its side, a small heap of orange-red bricks, a tuft of dry grass, a clay cooking pot, a solid round fishing creel with a lid, a coil of rope on a wooden peg, a small pile of laterite rubble, a bundle of cut lotus stems, a flat stone with three candle stubs',
+                    'moat', 'cream-white and green lotus only, '),
         'small things set on the causeway\'s tiles (16:9, magenta)', '1.0', '8–24 w each',
         '`key 0.1`, `pieces`; check the lotus for a pink fringe',
         'twelve small causeway things: reeds, lotus, a kerb slab, a colonette drum, bricks, grass, a pot, a creel, rope, rubble, lotus stems, candle stubs',

@@ -1,6 +1,6 @@
 from .common import (
     BODY, BRICK, CARVE, L_ALL, L_DIG, L_TERRACE, LEAF, NOS, PLATE, R1, R9, R16, R21,
-    blocks_job, dress, job, mid,
+    blocks_job, job, loose_dress, mid,
 )
 
 HOIST_RIDE = ('The hoist ride: tall plate and lift', [
@@ -34,7 +34,7 @@ TERRACE_STONE = 'orange-red brick, grey-buff sandstone and dark rust-red laterit
 
 TERRACE = ('Lion Terrace (boss)', [
     job('sp-sanctuary', R1, True,
-        f'pixel art side-scrolling game background building, straight front view, flat with no perspective, the great central sanctuary of a very old brick temple, whole and complete inside the picture: one big tall rectangular tower of {BRICK} on a high moulded brick base, a broad flight of nine sandstone steps rising up the middle of the base to one tall doorway in a grey-buff sandstone frame with two round colonettes and a wide sandstone lintel carved with an arch of leaf scrolls, on each side of the doorway a blind false door carved in the brick with a small palace relief above it, plain brick pilasters at the corners, above the body a roof of four big stepped storeys, each smaller than the one below, with rows of small blind niches, its top broken and grown with dry grass and one small tree, a raiders\' frame of four thick timbers and ropes built round the lintel to pry it off, pale lichen and dark rain streaks, the doorway shows the far wall inside in warm shadowed brown and not black, lit by {L_TERRACE}, standing on one flat foot line, nothing touching the edges of the picture, no statues, no lions, no plinths, {CARVE}, {LEAF}, {NOS}',
+        f'pixel art side-scrolling game background building, straight front view, flat with no perspective, the great central sanctuary of a very old brick temple, small in the frame, the whole of it from its broken top down to the foot of its base and steps fits inside the picture with a wide margin of flat magenta on every side, the base and the bottom step end well above the bottom edge with a wide band of flat magenta below them: one big tall rectangular tower of {BRICK} on a high moulded brick base, a broad flight of nine sandstone steps rising up the middle of the base to one tall doorway in a grey-buff sandstone frame with two round colonettes and a wide sandstone lintel carved with an arch of leaf scrolls, on each side of the doorway a plain blind false door, no niche, nothing inside it, plain brick pilasters at the corners, above the body a roof of four big stepped storeys, each smaller than the one below, with rows of small plain blind arches, shallow and empty with nothing inside them, its top broken and grown with dry grass and one small tree, a raiders\' frame of four thick timbers and ropes built round the lintel to pry it off, pale lichen and dark rain streaks, the doorway shows the far wall inside in warm shadowed brown and not black, lit by {L_TERRACE}, standing on one flat foot line, nothing touching the edges of the picture, no statues, no small figures anywhere on the building, no lions, no plinths, {CARVE}, {LEAF}, {NOS}',
         'the main sanctuary, `once`: the arena\'s near layer, its stair behind the middle of the fight; never broken, never stood on (1:1, magenta)', '0.3', 'about 190 × 190 w, its foot on row 178',
         '`key 0.19`, haze 0.1 toward `#e8e0c0` from row 120 down',
         'a big rectangular brick tower on a moulded base: a broad sandstone stair to one doorway with colonettes and a leaf-scroll lintel, false doors, a four-storey stepped roof, the raiders\' prying frame round the lintel',
@@ -64,9 +64,9 @@ TERRACE = ('Lion Terrace (boss)', [
                'a rounded block, a frame, a bar and a small block of sun-bleached brick with a rim of worn sandstone edging blocks; under them one strip of sandstone flagstones with a moulded lip',
                'the whole boss fight stands on it, and pale stone at noon washes out to white'),
     job('sp-tile-terrace-dress', R16, True,
-        dress('the stone-flagged terrace of an old brick sanctuary',
-              'a tuft of dry gold grass, a broken piece of sandstone flag, a round colonette drum on its side, a clay incense pot with burnt sticks, a small heap of bricks, a drift of dry leaves, an orange marigold garland lying on a step, a raider\'s iron pry bar and wedge, a broken clay lamp, a flat stone with three candle stubs, a small lotus-bud stone finial, a coil of rope',
-              'terrace'),
+        loose_dress('small things left round an old brick sanctuary',
+                    'a tuft of dry gold grass, a broken piece of sandstone flag, a round colonette drum on its side, a clay incense pot with burnt sticks, a small heap of bricks, a drift of dry leaves, an orange marigold garland lying in a loose coil, a raider\'s iron pry bar and wedge, a broken clay lamp, a flat stone with three candle stubs, a small lotus-bud stone finial, a coil of rope',
+                    'terrace'),
         'small things set on the terrace\'s tiles (16:9, magenta)', '1.0', '8–24 w each',
         '`key 0.1`, `pieces`',
         'twelve small terrace things: grass, a flag piece, a colonette drum, an incense pot, bricks, leaves, a marigold garland, a pry bar, a lamp, candle stubs, a finial, rope',
