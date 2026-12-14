@@ -44,17 +44,19 @@ class BlockKitTest(unittest.TestCase):
             self.assertEqual(kk_blocks.block_kit('moat').size, (128, 128))
 
     def test_a_kit_hangs_its_own_fringe_painting_under_its_undersides(self):
-        def hang_row(with_fringe):
+        def hang_row(fringe):
             with tempfile.TemporaryDirectory() as folder, mock.patch.object(kk_blocks, 'PAINTINGS', Path(folder)), \
                     mock.patch.object(kk_blocks_pieces, 'PAINTINGS', Path(folder)):
                 block_sheet().save(Path(folder) / 'kk-tile-moat-blocks_00001_.png')
-                if with_fringe:
-                    fringe_sheet().save(Path(folder) / 'kk-tile-moat-fringe_00001_.png')
+                if fringe:
+                    fringe.save(Path(folder) / 'kk-tile-moat-fringe-c_00001_.png')
 
-                return np.asarray(kk_blocks.block_kit('moat'))[80:96, :, 3]
+                return np.asarray(kk_blocks.block_kit('moat'))[80:96]
 
-        self.assertTrue((hang_row(False)[-4:] == 255).all(), 'the block sheet\'s strip is solid')
-        self.assertTrue((hang_row(True)[-4:] == 0).any(), 'the fringe painting\'s teeth leave gaps')
+        from_sheet = hang_row(None)
+        self.assertTrue((from_sheet[-4:, :, 3] == 255).all(), 'the block sheet\'s strip is solid')
+        self.assertTrue((hang_row(fringe_sheet())[-4:, :, 3] == 0).any(), 'the fringe painting\'s teeth leave gaps')
+        self.assertTrue((hang_row(fringe_sheet(hanging=False)) == from_sheet).all(), 'a course is left out')
 
     def test_a_kit_without_a_sheet_keeps_batch_ones_strips(self):
         strips = mock.Mock(return_value='strips')

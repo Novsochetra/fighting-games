@@ -6,12 +6,15 @@ hangs. The cutter folds the strip onto the block sheet's palette, so it still ma
 
     python3 fringe_batch.py <mission>   writes <mission>/scripts/batch-fringe.json
 
-Queue it with the mission's own `./gen.py batch-fringe.json`.
+Queue it with the mission's own `./gen.py batch-fringe.json`. Kits whose fringe came back wrong on both
+seeds get two more, `-c` and `-d`, in a second wording (`fringe_retry.py`).
 """
 import importlib
 import json
 import sys
 from pathlib import Path
+
+from fringe_retry import RETRY, retry_words
 
 HERE = Path(__file__).resolve().parent
 WIDESCREEN = '16:9 (Widescreen)'
@@ -98,6 +101,10 @@ def fringe_sheet(words):
     )
 
 
+def job(name, seed, text):
+    return {'name': name, 'seed': seed, 'ratio': WIDESCREEN, 'magenta': True, 'text': text}
+
+
 def jobs(mission):
     prefix, first_seed, _ = MISSIONS[mission]
     kits, module = mission_words(mission)
@@ -108,11 +115,14 @@ def jobs(mission):
         if not fringe['hang']:
             continue
 
-        for twin in ('', '-b'):
-            made.append({
-                'name': f'{prefix}-tile-{kit}-fringe{twin}', 'seed': first_seed + len(made), 'ratio': WIDESCREEN,
-                'magenta': True, 'text': fringe_sheet(fringe),
-            })
+        made += [job(f'{prefix}-tile-{kit}-fringe{twin}', first_seed + len(made) + i, fringe_sheet(fringe))
+                 for i, twin in enumerate(('', '-b'))]
+
+    # the second wording's seeds follow every first one, so no seed already painted moves
+    for kit, kind in RETRY.get(mission, {}).items():
+        fringe = retry_words(fringe_words(kit, kits[kit], module), kind)
+        made += [job(f'{prefix}-tile-{kit}-fringe{twin}', first_seed + len(made) + i, fringe_sheet(fringe))
+                 for i, twin in enumerate(('-c', '-d'))]
 
     return made
 
