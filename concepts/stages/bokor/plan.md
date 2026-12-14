@@ -394,28 +394,6 @@ regular pixel grid"; the natural ones say "equal square units".
 
 (Every name starts with `bk-tile`.) Each zone's pieces are painted in that zone's light.
 
-### Batch 2: each kit from one block sheet
-
-The strips above never agree: colour, stone size and light drift from cell to cell, and the map
-reads patched. Batch 2 (`scripts/batch2.json`, written by `bk_blocks_batch.py`) paints each kit as
-**one picture**, `bk-tile-<kit>-blocks` with a second seed `-b`, as Koh Ker's batch 2 does: a
-rounded block cut 3 × 3, a frame for the inside corners, a bar, a small block, the top lip and the
-underside fringe, all in one palette and the zone's light, the block's inside asked quiet and low
-in contrast so it repeats without showing seams.
-
-| Kit          | Sheet                    | Seeds        | Replaces from batch 1                                                                                               |
-| ------------ | ------------------------ | ------------ | ------------------------------------------------------------------------------------------------------------------- |
-| `bk-road`    | `bk-tile-road-blocks`    | 18001, 18002 | `-road-top` (both), `-road-caps`, `-rock-fill`, `-road-under`, `-road-steps`, `-road-ledges`, `-road-face`          |
-| `bk-heath`   | `bk-tile-heath-blocks`   | 18003, 18004 | `-heath-top`, `-heath-caps`, `-heath-under`, `-heath-steps`, `-heath-ledges`                                        |
-| `bk-terrace` | `bk-tile-terrace-blocks` | 18005, 18006 | `-terrace-top` (both), `-terrace-caps`, `-terrace-fill`, `-terrace-under`, `-terrace-ledges`, `-terrace-face`       |
-| `bk-cellar`  | `bk-tile-cellar-blocks`  | 18007, 18008 | `-cellar-top`, `-cellar-caps`, `-cellar-fill`, `-cellar-ceiling`, `-cellar-steps`, `-cellar-ledges`, `-cellar-face` |
-| `bk-roof`    | `bk-tile-roof-blocks`    | 18009, 18010 | `-roof-top`, `-roof-caps`                                                                                           |
-
-Kept from batch 1: the dressing sheets, `-road-arches`, the grand flight (`-terrace-stairs`, a
-landmark) and `-lift-frame`. The cutter is Koh Ker's (`kk_blocks.py`): it reads Koh Ker's ramps
-and paintings folder, so Bokor needs its own copy pointed at `bk_cut.py` and Bokor's ramps before
-these sheets can go into the game.
-
 - **Small things on the tiles.** Five dressing sheets of twelve things each (ferns, pitcher
   plants, puddles, mushrooms, kerb stones, candle stubs, fallen shutters, an empty suitcase, a
   cafe chair, bottles, a drip bucket, slates, a fallen weather vane …), `bk-dress-raiders` (who
