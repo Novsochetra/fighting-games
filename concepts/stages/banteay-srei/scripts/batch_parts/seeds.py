@@ -1,6 +1,6 @@
-# the seeds the jobs had before the tile kits became block sheets: a job that stayed keeps its seed,
-# so the batch changes only where the ground does; the seeds of the 23 cell paintings that went are
-# not used again, and a new job takes the next seed after the highest ever used
+# every job's seed by name, so adding or removing a job moves no other job's seed; the seeds of the
+# 23 cell paintings the block sheets replaced are not used again, and a new job takes the next seed
+# after the highest ever used
 FIRST_NEW_SEED = 24165
 KEPT = {
     'bs-sky-first': 24001,

@@ -178,9 +178,9 @@ inner face (`bc-shaft-wall`) scrolls up past it.
 | Passing, from the top                                               | Height |
 | ------------------------------------------------------------------- | ------ |
 | the top station on the wall's cornice (`bc-ropeway-stations`)       | —      |
-| a band of `bc-tile-sandstone-fill`                                  | 108 w  |
+| a band of the fill cells of the gallery's kit                       | 108 w  |
 | `bc-shaft-wall`: broken vault, plain courses, blind windows, a base | 684 w  |
-| a band of `bc-tile-earth-fill`                                      | 72 w   |
+| a band of the fill cells of the yard's kit                          | 72 w   |
 | the yard's floor and the anchor's landing deck                      | —      |
 
 864 w, four screens, at 96 w a second. On the way the tint goes from the gallery's pewter to the
@@ -202,7 +202,7 @@ it.
 | ----------------------------------------------------------------- | ------ |
 | the yard's floor and the foot of the ramp                         | —      |
 | `bc-shaft-heap`: block rows, tumbled blocks, fig roots, a doorway | 684 w  |
-| a band of `bc-tile-rubble-fill`                                   | 108 w  |
+| a band of the fill cells of the heap's kit                        | 108 w  |
 | the top 288 w of `bc-shaft-heap` again                            | 288 w  |
 | the winding drum at the heap's shoulder                           | —      |
 
@@ -300,7 +300,7 @@ by a script from the height of every column, so the heights are real. The water'
 it is seen, lies 12 w under the base line.
 
 ```
-=  top strip, the walk line       #  fill                       /  \  stair run, steps of 8 w
+=  top cells, the walk line       #  fill                       /  \  stair run, steps of 8 w
 -  bridge, span or causeway deck  _  deck on timber legs        x  plank or cart that gives way
 ~  perch (shelf, pillar top, hung slab)   ^  pillar stump       i  pier of the causeway (behind)
 w  water that is seen             m  a shield held up           :  rope
@@ -521,37 +521,80 @@ beat 1    2              3
 
 ## Tile kit
 
-The user's reference picture shows ground built from many pieces at many heights: block platforms
-with a grassy lip, steps and terraces, overhangs with things hanging under them, caves, pillars
-and arches, plank bridges, decks on ropes, a lift shaft. This batch holds that kind of kit for
-each of Banteay Chhmar's six walked zones, in our own design and this stage's own clay, laterite,
-sandstone, timber and tumbled block. The reference is for style and for the list of pieces only;
-nothing of its layout is copied.
+The user's reference picture shows ground built by hand from a few pieces of one hand-made
+tileset: a square frame of rocky ground with a soft, rounded, bumpy border of the same rock all
+the way round, a small single block beside it, and a strip of grass that lies along the top. The
+whole map is laid from those pieces and looks the same everywhere. This batch holds that kind of
+kit for each of Banteay Chhmar's six walked zones, in our own design and this stage's own clay,
+laterite, sandstone and tumbled block. The reference is for the idea and for the list of pieces
+only; nothing of its content or layout is copied.
+
+**One painting a zone.** The first list painted each kit as up to ten separate jobs (top strip,
+end caps, fill, underside, steps, ledges, faces). Separate paintings never agree: colour, value,
+stone size and light drift from cell to cell, the ends are hard and square, and the map reads
+patched. Now every zone's ground comes from one painting, `bc-tile-<zone>-blocks` (in the batch
+twice: it is the riskiest picture of its zone), of a single rounded block that is cut 3 × 3:
+corner, edge, corner / edge, centre, edge / corner, edge, corner. On the same sheet, in the same
+paint: a frame twice the block's width (the inside corners), a bar (the floating ledge and the
+half-block tread), a small single block, the lip that lies along every walked top, a second lip
+where the zone's low floor is another ground, and the fringe that hangs under every underside
+where the zone has overhangs. How a sheet becomes the engine's 128 × 128 w atlas is in
+`prompts.md`, "Tile kits: one block painting, cut 3 × 3". The engine is not changed.
 
 **One block is 16 w** (32 s). A walked step is half a block (8 w); a jumped step is one block.
-Every built sheet says "every stone block the same size … on one regular pixel grid"; the natural
-ones say "equal square units".
 
-| Piece                  | The Dry Baray                                          | The Long Causeway                                      | The Carved Gallery                                      | The Numbering Yard                                  | The Fallen Heart                                    | The Sanctuary                     |
-| ---------------------- | ------------------------------------------------------ | ------------------------------------------------------ | ------------------------------------------------------- | --------------------------------------------------- | --------------------------------------------------- | --------------------------------- |
-| top strip with its lip | `-bed-top` (twice): cracked clay plates, dry grass     | `-cause-top` (twice): worn paving, a moulded kerb      | `-gallery-top` (twice): paving slabs, stone dust, chips | `-yard-top`: sand, sawdust, duckboards              | `-heap-top` (twice): block tops bound by a fig root | `-sanct-top`: pale terrace slabs  |
-| a second ground        | `-bank-top`: the dike's packed earth over laterite     | `-flat-top`: the mud-and-lotus flat                    | `bc-cutting-stage`: the raiders' timber floor           | `-yard-blocks` (twice): the tops of the sorted rows | `bc-scaffold` (twice): the conservators' decks      | —                                 |
-| end caps               | `-bed-caps`, `-bank-caps`: the channel, the ford       | `-cause-caps`: the two breaks, the last broken end     | `-gallery-caps`: the water stair, the sunken bay        | `-yard-caps`: the rows' ends, the sieve pit         | `-heap-caps`: sheer steps, the passage's sides      | `-sanct-caps`: its two ends       |
-| fill                   | `bc-tile-clay-fill`, `bc-tile-laterite-fill`           | `bc-tile-sandstone-fill`                               | `bc-tile-sandstone-fill`                                | `bc-tile-earth-fill`                                | `bc-tile-rubble-fill`                               | `bc-tile-sandstone-fill`          |
-| underside              | `-bank-under`: laterite teeth, roots, a swallow's nest | `-cause-under`: corbel stones, water weed              | —                                                       | —                                                   | `-heap-under`: roots, moss, the passage's ceiling   | —                                 |
-| steps                  | `-bank-steps`: one block, two, a walked flight         | `-cause-steps`: block steps, a flight, the water stair | `-gallery-steps`: the fallen bay and the fallen vault   | `-yard-steps`: block stacks, the plank ramp         | `-heap-steps`: jumped blocks                        | —                                 |
-| floating pieces        | `bc-stranded-boats`, the barn floor of `bc-platforms`  | `bc-spans`                                             | `-gallery-pillars`: stumps, the pillar perch            | `-yard-ledges`: stones hung from the gantry         | `-heap-ledges`: blocks the fig holds in the air     | the pedestals of `bc-sanct-props` |
-| vertical faces         | `-bank-face`: risers, the ford's sides                 | `-cause-face`: the abutment, the breaks, piers         | `-gallery-face`: risers, the wall's broken ends         | the caps                                            | `-heap-face`: risers, the passage's walls           | the caps                          |
-| supports               | `-bank-arches`: the culvert cave, the old outlet       | `-cause-piers`: piers and corbel arches                | the stage's legs                                        | the sleepers; `bc-gantry`                           | `-heap-arches`: the propped doorway, props          | —                                 |
-| small dressing         | `-baray-dress`                                         | `-cause-dress`                                         | `-gallery-dress`                                        | `-yard-dress`                                       | `-heap-dress`                                       | `-sanct-dress`                    |
+The prompts call the edge of a block its **border**: the Fallen Heart's light and the bronze
+half-light say "rim" for a line of light, and the light sentences stay word for word.
 
-(Every name that starts with `-` starts with `bc-tile`.) Each zone's pieces are painted in that
-zone's light. The Moat has no kit: its ground is `bc-warboat` on `bc-moat-plane`.
+| Zone               | Block sheet              | Inside the block (the fill)                      | Its border, all round                    | The lip on every top                                       | The second lip, on the low floor                                               | The fringe under                                               | Palette, as every job of the zone says it                                                                                                            |
+| ------------------ | ------------------------ | ------------------------------------------------ | ---------------------------------------- | ---------------------------------------------------------- | ------------------------------------------------------------------------------ | -------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| The Dry Baray      | `bc-tile-baray-blocks`   | small laterite blocks, earth in the joints       | baked clay clods bound with grass roots  | a red earth cart road, wheel ruts, a dry grass edge        | the bed: a crust of cracked clay plates, dry grass, lotus stalks, snail shells | none                                                           | pale grey-buff clay, rust-red laterite, red-brown earth and straw-gold dry grass, the deepest shade a deep blue-teal and not black                   |
+| The Long Causeway  | `bc-tile-cause-blocks`   | square sandstone blocks, a few water-stained     | big worn edge stones                     | worn paving with a moulded kerb, dry grass, lichen rings   | the mud flat: olive mud and silt, lotus leaves and buds, reed shoots           | corbel stone ends, stone teeth, dry weed, a wasp nest          | grey-buff sandstone, dark water-stain green, olive-brown mud, pale silt grey and dull lotus green, the deepest shade a deep slate-blue and not black |
+| The Carved Gallery | `bc-tile-gallery-blocks` | long thin sandstone courses                      | one plain rounded moulding, lichen       | paving slabs with a rounded front, stone dust, fresh chips | none                                                                           | none                                                           | grey-buff sandstone, pale pewter-silver, pale grey-green lichen and rust-orange lichen, the deepest shade a deep slate-teal and not black            |
+| The Numbering Yard | `bc-tile-yard-blocks`    | sorted dressed blocks, one white dot each        | bigger fresh-cut blocks dusted with sand | the dusty tops of the sorted blocks, shavings, chips       | the floor: raked sand and sawdust, a duckboard walk                            | none                                                           | pale cream fresh-cut sandstone, pale sand, sawdust yellow and weathered grey-brown timber, the deepest shade a deep slate-blue and not black         |
+| The Fallen Heart   | `bc-tile-heap-blocks`    | small tumbled blocks packed tight, earth, leaves | big mossy blocks gripped by a fig root   | worn level block tops, dry leaves, moss, small ferns       | none                                                                           | block corners, fig roots, root threads, moss beards, a creeper | mossy grey-buff sandstone, dark moss green, pale fig-root grey, dry-leaf brown and pale bronze, the deepest shade a deep slate-teal and not black    |
+| The Sanctuary      | `bc-tile-sanct-blocks`   | pale honey-grey blocks                           | two plain stepped mouldings              | pale paving slabs over a row of lotus petals, cream petals | none                                                                           | none                                                           | pale honey-grey sandstone, warm cream, soft gold and grey-green lichen, the deepest shade a deep teal and not black                                  |
 
-- **Every crossing changes what is underfoot.** Cracked clay and red earth, then paving on piers
-  over mud, then a stone deck on water, then a plinth and the raiders' timber, then sand and
-  sorted blocks, then tumbled blocks and the conservators' timber, then pale terrace stone. No
-  two zones share a top strip.
+Each zone stays one palette, and neighbours differ clearly: clay and red laterite, then wet stone
+over olive mud, then dry stone in pewter light with orange lichen, then cream stone, sand and
+timber, then mossy stone in fig roots, then honey-pale stone in gold. The causeway, the gallery
+and the heap are the temple's one grey-buff sandstone, as the carved wall behind the fight is, so
+those three differ in what the stone carries. Each sheet is painted in its zone's light, said
+word for word. The Moat has no kit: its ground is `bc-warboat` on `bc-moat-plane`.
+
+**A second ground is a second lip.** Three zones have another ground on their low floor: the
+baray's bed, the causeway's mud flat, the yard's sand. A zone names one kit, so each of these is
+a second strip on its zone's own sheet, in that sheet's palette, and code sets it as dressing
+along the tops of its stretch. Under it the kit's own border and fill show: the bed is a clay
+crust on the bank's laterite, the mud lies on the causeway's footing stones, the sand on stored
+blocks.
+
+**What still has a painting of its own** is what is not a cell of the ground. What is built into
+the ground or of its stone names its zone's palette word for word, so it sits on the tiles in the
+same colours. What only stands or floats on it (boats, carts, spans, stages, scaffolds) keeps its
+own timber:
+
+| Zone               | Landmarks and back walls, in the zone's palette                                                                          | Made things that stand on it                                           | Small dressing          |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------- | ----------------------- |
+| The Dry Baray      | `bc-tile-bank-arches`: the culvert cave, the old outlet; the clay under `bc-stranded-boats`                              | `bc-stranded-boats`, the barn floor of `bc-platforms`, `bc-cart-train` | `bc-tile-baray-dress`   |
+| The Long Causeway  | `bc-tile-cause-piers`: piers and corbel arches; `bc-cause-rail`                                                          | `bc-spans`                                                             | `bc-tile-cause-dress`   |
+| The Carved Gallery | `bc-tile-gallery-pillars`: stumps, the pillar perch; `bc-wall-army`, `-boats`, `-daily` and `bc-wall-top`, the back wall | `bc-cutting-stage`, the lintel of `bc-bridges`                         | `bc-tile-gallery-dress` |
+| The Numbering Yard | —                                                                                                                        | `bc-gantry`, the plank walk of `bc-bridges`                            | `bc-tile-yard-dress`    |
+| The Fallen Heart   | `bc-tile-heap-arches`: the propped doorway, props; `bc-basin-pillars`                                                    | `bc-scaffold` (twice)                                                  | `bc-tile-heap-dress`    |
+| The Sanctuary      | the pedestals of `bc-sanct-props`                                                                                        | —                                                                      | `bc-tile-sanct-dress`   |
+
+- **What the block sheets took over.** Jumped steps are the kit's own corner over its face;
+  walked flights of 8 w steps are its half-block treads; the slab hung from the gantry and the
+  heap's loot shelves are its ledge cells; a free pier is a left face beside a right face. The
+  five fills are gone: each zone's fill is its own block's centre, and the bands that hide the
+  joins of the two rides are fill cells of the kit at each end. Ends that told a story (the
+  crumbling channel side, the broken span with its corbel stones in the air, the torn plinth, the
+  stepped end of a sorted row) are rounded corners now, and the story is told by the dressing,
+  the near layers and the landmarks.
+- **Every crossing changes what is underfoot.** A red earth road and cracked clay, then paving on
+  piers over mud, then a stone deck on water, then a plinth and the raiders' timber, then sorted
+  blocks and sand, then tumbled blocks and the conservators' timber, then pale terrace stone. No
+  two zones share a lip or a block.
 - **Small things on the tiles.** Six dressing sheets of twelve things each (dead lotus heads,
   snail shells, a cart rut, stone chips, a saw, wedges and a mallet, blank tags, a sieve, a
   fallen roof block with a fern, candle stubs …), `bc-dress-raiders` (who is robbing the wall),
@@ -575,7 +618,7 @@ zone's light. The Moat has no kit: its ground is `bc-warboat` on `bc-moat-plane`
 
 | Zone               | 0.03                                 | 0.12–0.3                                                           | 0.45 near                        | 1.0 play plane                                                                                                        | front                                  | Light, drawn additive                                                         |
 | ------------------ | ------------------------------------ | ------------------------------------------------------------------ | -------------------------------- | --------------------------------------------------------------------------------------------------------------------- | -------------------------------------- | ----------------------------------------------------------------------------- |
-| The Dry Baray      | `bc-sky-morning`                     | `bc-baray-far` 0.12, `bc-baray-mid` 0.25                           | `bc-bed-near`, `bc-village-near` | the bed and bank kits, `bc-stranded-boats`, `bc-platforms`, `bc-hide-baray`, `bc-cart-train`, `bc-water-section`      | `bc-baray-front` 1.3, `bc-water-front` | `bc-fx-sun` 1–2, round `bc-fx-crescents`                                      |
+| The Dry Baray      | `bc-sky-morning`                     | `bc-baray-far` 0.12, `bc-baray-mid` 0.25                           | `bc-bed-near`, `bc-village-near` | the baray kit, `bc-stranded-boats`, `bc-platforms`, `bc-hide-baray`, `bc-cart-train`, `bc-water-section`              | `bc-baray-front` 1.3, `bc-water-front` | `bc-fx-sun` 1–2, round `bc-fx-crescents`                                      |
 | The Long Causeway  | `bc-sky-thin`                        | `bc-cause-far` 0.12, `bc-moat-plane`, `bc-cause-mid` 0.25          | `bc-cause-near`                  | the causeway kit, `bc-cause-rail`, `bc-tile-cause-piers`, `bc-spans`, `bc-hide-cause`, `bc-barricade-break`           | `bc-cause-front` 1.3, `bc-water-front` | `bc-fx-sun` 3, `bc-fx-glints`                                                 |
 | The Moat           | `bc-sky-thin`                        | `bc-cause-far` 0.12, `bc-moat-plane`, `bc-cause-mid` 0.25          | `bc-cause-near`                  | `bc-warboat`, `bc-warboat-oars`, `bc-boat-landing`, `bc-wall-boats` and `bc-warboat-relief` at its end                | `bc-water-front` 1.15                  | `bc-fx-sun` 3, `bc-fx-glints`, `bc-fx-splash`                                 |
 | The Carved Gallery | `bc-sky-thin`                        | `bc-gallery-far` 0.12, `bc-gallery-mid` 0.25, `bc-face-tower` 0.25 | —: the wall is the near layer    | `bc-wall-army`, `-boats`, `-daily`, `-lokesvara`, `bc-wall-top` behind; the gallery kit, `bc-cutting-stage`           | `bc-gallery-front` 1.2                 | `bc-fx-sun` 4, crescent `bc-fx-crescents`, `bc-fx-wake`, `bc-fx-dust`         |
@@ -742,29 +785,29 @@ another tool.
 
 The whole list, with sizes and how to cut each, is in `prompts.md`. In short:
 
-| Group                                     | Jobs | For                                                                                                                                                                                                                         |
-| ----------------------------------------- | ---- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| sky plates and cards                      | 9    | five skies of one morning (totality twice), mission card, summary picture, the campaign's last picture                                                                                                                      |
-| The Dry Baray                             | 20   | far, middle, two near strips, front; the bed's and the bank's kits (the bed's top twice), clay and laterite fill, the stranded boats, the cart train (twice)                                                                |
-| The Long Causeway and the moat            | 19   | far, the moat plane, middle, near, front, the serpent rail; seen water and near water; the causeway kit (its top twice), the mud flat, sandstone fill, the spans                                                            |
-| The Carved Gallery                        | 24   | the three relief walls (the army twice), the many-armed panel (twice), the wall's top, far, middle, a face tower (twice), front; the gallery kit; the stage, frame, winch; the panel a soldier steps out of (twice)         |
-| The Numbering Yard                        | 13   | far, middle, near, front; the yard kit (the sorted rows twice), earth fill, the gantry and its block                                                                                                                        |
-| The Fallen Heart                          | 17   | far, middle, near, front; the heap kit (its top twice), rubble fill, the scaffold (twice), the basin's pillars                                                                                                              |
-| The Sanctuary of the Sun                  | 10   | far, the sanctuary tower (twice), Reahu's lintel in two states (twice), gongs and pedestals, front; the terrace kit                                                                                                         |
-| platforms, bridges, lamps, story dressing | 6    | used in every zone; the village's things                                                                                                                                                                                    |
-| breakables                                | 4    | crate and jar, sawhorse and tool chest, tarp shelter and lamp tripod, the bamboo barricade                                                                                                                                  |
-| hiding obstacles                          | 5    | five sheets: fifteen obstacles                                                                                                                                                                                              |
-| effects on magenta                        | 2    | debris; Reahu's shadow                                                                                                                                                                                                      |
-| the eclipse, light, dust, water on black  | 21   | the sun (twice), the corona (twice), horizon, stars, crescents (twice), shadow bands, rays, light, flame, the waking seam, dust, glints, fireflies, splash, sound rings, Reahu far off (twice), boss light                  |
-| life                                      | 6    | the myna, birds, small animals, villagers, oxen, the moat's life                                                                                                                                                            |
-| loot                                      | 1    | food, treasure and the hand-drum charm                                                                                                                                                                                      |
-| crossings and rides                       | 19   | the war boat (twice), its panel, its oars, the landings; the cradle (twice), its stations, the wall shaft (twice); the truck (twice), the ramp, the heap shaft (twice); ride gear; the bridge of shields (twice), the kneel |
-| end door                                  | 3    | the west gate: two seeds, and one with daylight in its doorway                                                                                                                                                              |
-| raiders and soldiers                      | 6    | Stone Sawyer, Crate Bearer; Stone Spearman (twice), Stone Shield-bearer, Stone Drummer                                                                                                                                      |
-| boss                                      | 9    | the head (twice), three faces (twice), the hands (twice), the three parts together (twice), his things                                                                                                                      |
-| zone mocks                                | 6    | one screen per walked zone and the boss: the look to build toward                                                                                                                                                           |
+| Group                                     | Jobs | For                                                                                                                                                                                                                                                          |
+| ----------------------------------------- | ---- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| sky plates and cards                      | 9    | five skies of one morning (totality twice), mission card, summary picture, the campaign's last picture                                                                                                                                                       |
+| The Dry Baray                             | 12   | far, middle, two near strips, front; the baray's block sheet (twice), the outlet's arches, dressing; the stranded boats, the cart train (twice)                                                                                                              |
+| The Long Causeway and the moat            | 13   | far, the moat plane, middle, near, front, the serpent rail; seen water and near water; the causeway's block sheet (twice), its piers and arches, dressing; the spans                                                                                         |
+| The Carved Gallery                        | 21   | the three relief walls (the army twice), the many-armed panel (twice), the wall's top, far, middle, a face tower (twice), front; the gallery's block sheet (twice), its pillars, dressing; the stage, frame, winch; the panel a soldier steps out of (twice) |
+| The Numbering Yard                        | 8    | far, middle, near, front; the yard's block sheet (twice), dressing; the gantry and its block                                                                                                                                                                 |
+| The Fallen Heart                          | 11   | far, middle, near, front; the heap's block sheet (twice), the propped doorway, dressing; the scaffold (twice), the basin's pillars                                                                                                                           |
+| The Sanctuary of the Sun                  | 10   | far, the sanctuary tower (twice), Reahu's lintel in two states (twice), gongs and pedestals, front; the terrace's block sheet (twice), dressing                                                                                                              |
+| platforms, bridges, lamps, story dressing | 6    | used in every zone; the village's things                                                                                                                                                                                                                     |
+| breakables                                | 4    | crate and jar, sawhorse and tool chest, tarp shelter and lamp tripod, the bamboo barricade                                                                                                                                                                   |
+| hiding obstacles                          | 5    | five sheets: fifteen obstacles                                                                                                                                                                                                                               |
+| effects on magenta                        | 2    | debris; Reahu's shadow                                                                                                                                                                                                                                       |
+| the eclipse, light, dust, water on black  | 21   | the sun (twice), the corona (twice), horizon, stars, crescents (twice), shadow bands, rays, light, flame, the waking seam, dust, glints, fireflies, splash, sound rings, Reahu far off (twice), boss light                                                   |
+| life                                      | 6    | the myna, birds, small animals, villagers, oxen, the moat's life                                                                                                                                                                                             |
+| loot                                      | 1    | food, treasure and the hand-drum charm                                                                                                                                                                                                                       |
+| crossings and rides                       | 19   | the war boat (twice), its panel, its oars, the landings; the cradle (twice), its stations, the wall shaft (twice); the truck (twice), the ramp, the heap shaft (twice); ride gear; the bridge of shields (twice), the kneel                                  |
+| end door                                  | 3    | the west gate: two seeds, and one with daylight in its doorway                                                                                                                                                                                               |
+| raiders and soldiers                      | 6    | Stone Sawyer, Crate Bearer; Stone Spearman (twice), Stone Shield-bearer, Stone Drummer                                                                                                                                                                       |
+| boss                                      | 9    | the head (twice), three faces (twice), the hands (twice), the three parts together (twice), his things                                                                                                                                                       |
+| zone mocks                                | 6    | one screen per walked zone and the boss: the look to build toward                                                                                                                                                                                            |
 
-200 jobs, 30 of them second seeds.
+172 jobs, 31 of them second seeds: the six block sheets are each in the batch twice.
 
 ## Rules kept from Kulen, Tonle Sap, Ta Prohm, Preah Vihear and Bokor
 
@@ -790,13 +833,29 @@ The whole list, with sizes and how to cut each, is in `prompts.md`. In short:
 - **No ladders.** Every scaffold, stage and station says "no ladder, no rungs, no steps".
 - **The door rule.** Three-quarter view from the front left, steps on the left, one doorway in
   the left side wall, one flat ground line.
-- **Every job has its own seed.**
+- **Every job has its own seed**, written down by its name in `scripts/batch_parts/seeds.py`, so
+  taking a job out or putting one in moves no other job's seed.
+
+New with the block sheets:
+
+- **A zone's ground is one painting.** Separate paintings of a top, an end, a fill and a face
+  never agree, and the map reads patched: a zone's ground comes from its one block sheet only, and
+  no other job paints a piece of walkable ground.
+- **One palette a zone.** Its block sheet, its landmarks, its back wall and its dressing name the
+  same four to six colour words and the same deepest shade, word for word.
+- **No grid, numbers or labels are asked for** on a block sheet: a picture model draws them. The
+  cutter finds the grid.
+- **The edge of a block is its border, never its rim**: "rim" is a line of light in two of the
+  light sentences.
 
 ## Round 1
 
-`scripts/batch1.json`: 200 jobs, names `bc-…`, seeds 27001–27200. Run it once on a pod, never on
-the local ComfyUI; the commands are at the top of `prompts.md`. Paintings land in
-`~/ComfyUI-Shared/output/banteay-chhmar/`. Nothing has been run.
+`scripts/batch1.json`: 172 jobs, names `bc-…`, each on a seed of its own between 27001 and 27212.
+A job of the first list keeps the seed it had; the 40 seeds of the cell paintings that the block
+sheets replaced are not used again; the twelve block sheets have 27201–27212
+(`scripts/batch_parts/seeds.py`). Run it once on a pod, never on the local ComfyUI; the commands
+are at the top of `prompts.md`. Paintings land in `~/ComfyUI-Shared/output/banteay-chhmar/`.
+Nothing has been run.
 
 ## Not decided
 
@@ -848,7 +907,7 @@ the local ComfyUI; the commands are at the top of `prompts.md`. Paintings land i
   The second boat that brings the soldiers is the war boat's own sprite turned round; say if a
   wave should instead step straight out of the first boat's side.
 - **The boss arena is painted in full sun and tinted for the fight.** If the tint reads flat,
-  a second set of the terrace's top strip in the bronze light is three more jobs.
+  a second block sheet of the terrace in the bronze light is two more jobs.
 - **The end door's inside.** `bc-door-end` has the classic dark doorway, as the door rule asks.
   `bc-door-end-sun` shows daylight through it, for the one door of the campaign that leads out.
   Pick one.
@@ -858,6 +917,34 @@ the local ComfyUI; the commands are at the top of `prompts.md`. Paintings land i
   basin of water, as is done. Say if any of it is shown wrongly.
 - **The zone mocks** are six jobs that make no game art. They can go if the pod's time matters
   more than seeing each zone as one picture first.
-- **Size.** 200 jobs is more than any mission before it (missions 20 to 26 have 156 to 176),
-  because it is the finale and has thirty second seeds. The twins can be thinned.
-- **Seeds.** 200 of the 999 seeds given are used; a later round has 27201–27999.
+- **Size.** 172 jobs, 31 of them second seeds, because it is the finale. The twins can be
+  thinned, but not the block sheets': each is its zone's whole ground.
+- **Seeds.** 212 of the 999 seeds given are taken, 40 of them retired with the cell paintings; a
+  later round has 27213–27999.
+- **The cutter for the block sheets is not written.** `prompts.md` says what it must do (key, one
+  palette of 24 colours for the whole sheet, scale each piece, cut on a 16 w grid, heal the seams
+  of the centre and the edge middles, lay the lip, write the atlas, save the second lips as
+  dressing). Nothing has been run, so how thick a border a picture model paints is not known.
+- **The frame is asked for at twice the block's width.** A wall one third of its width lands on
+  the 16 w grid only when the frame is cut at 96 × 96 w, and only a frame painted twice as wide
+  as the block has the block's own size of stone there. It takes much of the picture. If a model
+  will not paint it that big, the cutter takes the other seed's frame or builds the two inside
+  corners from the block's own cells.
+- **The second grounds are lips now.** The baray's bed, the causeway's mud flat and the yard's
+  sand floor were grounds with a top strip of their own, and the bed and the flat had fills of
+  their own. Each is now a second strip on its zone's block sheet, set as dressing over the kit's
+  tops, with the kit's own border and fill under it. If one should be a ground of its own again,
+  it needs a block sheet and a kit of its own (two more paintings), and a stretch of a zone that
+  names its own kit, which a zone cannot do today.
+- **The causeway's sheet has seven pieces**, more than any other: the block, the frame, the bar,
+  the small block, two lips and the fringe. If neither seed holds them all, the mud flat or the
+  fringe goes to a sheet of its own in the causeway's palette.
+- **The Dry Baray has no fringe.** Its one overhang is the roof of the culvert cave, which shows
+  the block's rounded underside; the laterite teeth, roots and swallow's nest of the first list
+  are gone. Say if the cave should have them back.
+- **A name used again.** The first list's `bc-tile-yard-blocks` was the top strip of the sorted
+  rows; the name is now the yard's block sheet, on new seeds. Nothing was ever painted under the
+  old one.
+- **The relief walls name the gallery's palette.** `bc-wall-army`, `bc-wall-boats` and
+  `bc-wall-daily` are the gallery's back wall, so each now says the plinth's palette; the
+  many-armed panel and the waking panels were left word for word.

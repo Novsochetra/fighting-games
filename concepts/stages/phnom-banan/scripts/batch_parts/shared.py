@@ -1,5 +1,6 @@
 from .common import (
-    BAT, BLACK, GREEN, L_ALL, L_DEEP, L_RIVER, L_SHRINE, L_STAIR, NOS, POOL, R1, R16, R21, RIVER, TS, job,
+    BAT, BLACK, GREEN, L_ALL, L_DEEP, L_RIVER, L_SHRINE, L_STAIR, NOS, NOS_END, POOL, R1, R16, R21, RIVER, TS, job,
+    joins,
 )
 
 HIDE = (
@@ -17,7 +18,7 @@ STREAM_END = (
 PIECES = ('Platforms, lamps and story dressing (every zone)', [
     job('pb-platforms', R16, True,
         f'pixel art sheet of 4 separate platform sprites for a side-scrolling game, straight side view at eye level, each one a flat level deck seen edge-on standing on two straight legs with empty space between the legs: a deck of thick split bamboo poles on two thick bamboo posts lashed with rope; a slab of grey-buff sandstone on two short stumps of dark rust-brown laterite blocks, never pink; a raider deck of thick planks on two timber trestles lashed with rope; a deck of planks on two stacks of plain full sacks; every deck the same width with a straight level top line, lit by {L_ALL}, {PLAIN}, thick poles with wide gaps and no lattice, {NOS}',
-        'four platform kinds: a bamboo stage, a sandstone slab on laterite, a raider trestle, a sack deck (16:9, magenta)', '1.0', '160 × 40–60 s each, like `planks.png`',
+        'four platform kinds: a bamboo stage (the bank\'s fishing platform and loot stage), a sandstone slab on laterite stumps (the stair\'s fallen coping stones), a raider trestle, a sack deck (16:9, magenta)', '1.0', '160 × 40–60 s each, like `planks.png`',
         '`key 0.5`, `pieces`; redraw the last row as the clean cross-section of the two legs',
         'four level decks on two legs: bamboo on bamboo posts, sandstone on laterite stumps, planks on trestles, planks on sack stacks',
         'medium'),
@@ -109,7 +110,7 @@ KEYED_FX = ('Effects (keyed)', [
         'splinters, a plank, bamboo ends and slats, clay shards, laterite and flowstone pieces, a tarp scrap, crumbs, a rope end, leaves, a bead',
         'low'),
     job('pb-stalactite-fall', R16, True,
-        f'pixel art sheet of separate game sprites, straight side view, two rows: top row three pale limestone stalactites of three sizes, each whole with its broken root at the top and its point down, the biggest as long as a man is tall; bottom row the biggest one shattered into five pieces lying on one flat foot line, a small heap of pale chips, and a flat oval ground shadow of deep teal-grey; pale cream-grey limestone with cream flowstone ribs lit by {L_SHRINE}, wet and shining, {NOS}',
+        f'pixel art sheet of separate game sprites, straight side view, two rows: top row three pale limestone stalactites of three sizes, each whole with its broken root at the top and its point down, the biggest as long as a man is tall; bottom row the biggest one shattered into five pieces lying on one flat foot line, a small heap of pale chips, and a flat oval ground shadow of deep teal-grey; pale cream-grey limestone with cream flowstone ribs lit by {L_SHRINE}, {joins("shrine", "they fall from")}, wet and shining, {NOS_END}',
         'the stalactites that fall in wave 2 of the Shrine Cave where their shadows gather; they fall by themselves and are not struck down (16:9, magenta)', '1.0', 'stalactites 12 × 28, 16 × 44 and 22 × 60 s; shadow 40 × 10 s',
         '`key 0.14`, `pieces`; Ta Prohm\'s falling block with these pictures',
         'three stalactites of three sizes, the biggest shattered, a heap of chips, an oval shadow',
