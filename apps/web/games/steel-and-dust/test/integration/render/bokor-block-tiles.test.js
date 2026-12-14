@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { BOKOR as BOKOR_BACKDROP } from '../../../src/data/backdrops/bokor.js';
 import { MISSIONS } from '../../../src/data/missions/index.js';
 import { createView } from '../../../src/render/create-view.js';
 import { renderFrame } from '../../../src/render/render-frame.js';
@@ -74,10 +75,18 @@ describe('Bokor’s Cliff Road', () => {
   });
 });
 
-describe.each(BOKOR.zones)('Bokor’s $label', (zone) => {
-  it('lays its ground from its own kit’s block tile', () => {
-    const logs = laidStretches(FakeImage, zone.left);
+const CAPPED = BOKOR_BACKDROP.tileKits.filter((kit) => kit.caps).map((kit) => kit.name);
 
+describe.each(BOKOR.zones)('Bokor’s $label', (zone) => {
+  const logs = laidStretches(FakeImage, zone.left);
+
+  it('lays its ground from its own kit’s block tile', () => {
     expect(draws(logs, `block-${zone.tiles.kit}.png`)).toBe(true);
+  });
+
+  it('tops it with its kit’s cap when the kit has one', () => {
+    const { kit } = zone.tiles;
+
+    expect(draws(logs, `cap-${kit}.png`)).toBe(CAPPED.includes(kit));
   });
 });

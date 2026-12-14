@@ -1,5 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { borderRects, roundCorners } from '../../../../src/render/tiles/block-border.js';
+import {
+  borderRects,
+  cappedBorderRects,
+  roundCorners,
+} from '../../../../src/render/tiles/block-border.js';
 
 const ALL_OPEN = { top: true, bottom: true, left: true, right: true };
 const NONE_OPEN = { top: false, bottom: false, left: false, right: false };
@@ -37,5 +41,21 @@ describe('the border of a cell of wall', () => {
       rect(0, 1, 1, 7),
       rect(8, 1, 1, 7),
     ]);
+  });
+});
+
+describe('the border of a capped cell', () => {
+  const capped = (open) =>
+    cappedBorderRects({ x: 0, y: 0, open: { ...NONE_OPEN, top: true, ...open } }).map((values) =>
+      rect(...values),
+    );
+
+  it('is only a ledge’s underside, as the cap paints its own top and ends', () => {
+    expect(capped({ left: true, right: true })).toEqual([]);
+    expect(capped({ bottom: true })).toEqual([rect(0, 8, 8, 1)]);
+  });
+
+  it('steps in a pixel under a rounded left end', () => {
+    expect(capped({ bottom: true, left: true })).toEqual([rect(1, 8, 7, 1)]);
   });
 });

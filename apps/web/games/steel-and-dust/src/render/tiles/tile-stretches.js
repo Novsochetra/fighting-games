@@ -38,15 +38,17 @@ export function tileStretches(mission, tiles, cameraX) {
   });
 }
 
-// a block tile that failed to load leaves the kit's own cells to lay the ground
+// a block tile that failed to load leaves the kit's own cells to lay the ground, and a cap that
+// failed leaves the wall's own tile on top
 function stretchesOf(kit, { from, to, zone }) {
-  if (kit.block && !kit.block.settled) {
+  if ([kit.block, kit.cap].some((picture) => picture && !picture.settled)) {
     return [];
   }
 
   const block = kit.block?.ready ? kit.block.image : null;
+  const cap = block && kit.cap?.ready ? kit.cap.image : null;
 
-  return [{ from, to, kit: kit.image, block, shading: kit.shading, zone }];
+  return [{ from, to, kit: kit.image, block, cap, shading: kit.shading, zone }];
 }
 
 function tilePlatforms(terrain, { from, to }) {

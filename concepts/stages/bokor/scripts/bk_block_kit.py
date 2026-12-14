@@ -102,7 +102,7 @@ def rounded(out):
 def checked(name, out):
     kit = np.asarray(Image.open(FOLDER / f'kit-{name}.png').convert('RGBA'))
     palette = {tuple(colour) for colour in kit[kit[..., 3] == 255][:, :3]}
-    used = {tuple(colour) for colour in out[..., :3].reshape(-1, 3)}
+    used = {tuple(colour) for colour in out[out[..., 3] == 255][:, :3]}
     if not used <= palette:
         raise ValueError(f'colours off the {name} palette: {sorted(used - palette)}')
 

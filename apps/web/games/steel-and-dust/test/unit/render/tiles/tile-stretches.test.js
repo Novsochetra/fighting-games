@@ -48,6 +48,24 @@ describe('the stretches of tiled ground', () => {
     expect(blocksOf(withBlock({ ready: false, settled: true }))).toEqual([null, null]);
     expect(blocksOf(tiles)).toEqual([null, null]);
   });
+
+  it('wait for a kit’s cap, and leave the wall’s own top if it or the block tile never loads', () => {
+    const block = { ready: true, settled: true, image: 'blocks' };
+    const withCap = (cap, ofBlock = block) => ({
+      kits: { stone: { ...tiles.kits.stone, block: ofBlock, cap } },
+    });
+    const capsOf = (kits) => tileStretches(mission, kits, 1000).map(({ cap }) => cap);
+
+    expect(capsOf(withCap({ ready: false, settled: false }))).toEqual([]);
+    expect(capsOf(withCap({ ready: true, settled: true, image: 'cap' }))).toEqual(['cap', 'cap']);
+    expect(capsOf(withCap({ ready: false, settled: true }))).toEqual([null, null]);
+
+    const noBlock = { ready: false, settled: true };
+    expect(capsOf(withCap({ ready: true, settled: true, image: 'cap' }, noBlock))).toEqual([
+      null,
+      null,
+    ]);
+  });
 });
 
 describe('the shading of a stretch', () => {

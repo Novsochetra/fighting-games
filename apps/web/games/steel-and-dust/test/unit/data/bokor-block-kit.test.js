@@ -74,6 +74,64 @@ describe.each(KITS)('$name’s block tile', ({ name }) => {
   });
 });
 
+const CAPPED = BOKOR.tileKits.filter((kit) => kit.caps);
+
+describe.each(CAPPED)('$name’s cap', ({ name }) => {
+  const cap = read(`cap-${name}.png`);
+  const mortar = read(`block-${name}.png`).colorKey(...MORTAR);
+
+  it('is one row of cells: a middle of 32, a left end, and a right and a lone end a column wider', () => {
+    expect(cap.width).toBe(58);
+    expect([CELL, CELL * 2]).toContain(cap.height);
+  });
+
+  it('paints only in the colours of its zone’s own kit', () => {
+    const palette = colorsOf(read(`kit-${name}.png`), (alpha) => alpha === 255);
+    const painted = colorsOf(cap, (alpha) => alpha === 255);
+
+    expect([...painted].filter((color) => !palette.has(color))).toEqual([]);
+  });
+
+  // the wall's border runs on into the cap's outline, so both are the block tile's mortar
+  it('tops its middle with the block tile’s mortar, and fills it whole', () => {
+    const middle = [...Array(32).keys()];
+
+    expect(middle.every((x) => cap.colorKey(x, 0) === mortar)).toBe(true);
+    expect(middle.every((x) => cap.alpha(x, CELL - 1) === 255)).toBe(true);
+  });
+
+  it('rounds the outer corner of every end, and outlines each end’s side in the mortar', () => {
+    const corners = [32, 48, 49, 57];
+    const sides = [32, 48, 49, 57];
+
+    expect(corners.map((x) => cap.alpha(x, 0))).toEqual([0, 0, 0, 0]);
+    expect(sides.every((x) => cap.colorKey(x, CELL - 1) === mortar)).toBe(true);
+  });
+});
+
+// a grass block is laid over a whole cell and the column past it, its outline on the wall's border
+describe('Chapel Heath’s cap', () => {
+  const cap = read('cap-bk-heath.png');
+  const mortar = read('block-bk-heath.png').colorKey(...MORTAR);
+
+  it('carries one grass block under it, outlined all round, its corners cut back', () => {
+    const top = [...Array(CELL + 1).keys()].map((x) => [x, CELL]);
+    const sides = [...Array(CELL).keys()].flatMap((y) => [
+      [0, CELL + y],
+      [CELL, CELL + y],
+    ]);
+    const cut = [
+      [1, CELL + 1],
+      [CELL - 1, CELL + 1],
+      [1, CELL * 2 - 1],
+      [CELL - 1, CELL * 2 - 1],
+    ];
+
+    expect([...top, ...sides, ...cut].every(([x, y]) => cap.colorKey(x, y) === mortar)).toBe(true);
+    expect(cap.alpha(CELL + 1, CELL)).toBe(0);
+  });
+});
+
 describe.each(ZONES)('$label', (zone) => {
   const onCells = (...values) => values.every((value) => value % CELL === 0);
 

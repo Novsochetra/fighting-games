@@ -4,9 +4,9 @@ import { drawTileGround } from './tile-ground.js';
 import { drawMass } from './tile-masses.js';
 
 export function layGround(context, { stretch, terrain, masses, shading }) {
-  const { from, to, kit, block } = stretch;
+  const { from, to, kit, block, cap } = stretch;
   if (block) {
-    drawBlockGround(context, block, { terrain, masses, from, to, shading });
+    drawBlockGround(context, block, { terrain, masses, from, to, shading, cap });
 
     return;
   }

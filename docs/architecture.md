@@ -1657,6 +1657,19 @@ length.
   kit's own atlas (bricks 16 px long, or slabs 32 px long in a 64 px tile), and
   `test/unit/data/bokor-block-kit.test.js` holds them to those colours, their mortar rows and every
   zone's edges to the 8 px cells.
+- A kit with a block tile may also have a cap (`caps: true`, `cap-<name>.png`; Chapel Heath's grass,
+  the Terraces' cornice, the Roof's tiles): one row of 8 px cells, 58 wide, a middle of 32 laid in
+  world space, then a left end, a right end and a lone end, the two last a column wider as a right
+  border lies past the wall (`src/render/tiles/block-cap.js`). Every open top is laid from it in place
+  of the wall; an end paints its own outline in the tile's mortar with a rounded outer corner, so only
+  a ledge's underside is bordered, and a wall beside a capped top closes that joint as it would an
+  open side, so a cap tucks into a brick end and never into half a brick (the cap lays the line of a
+  joint on its left itself, as it is drawn after the wall there). A cap two cells tall (Heath's)
+  carries a grass block on its second row, 9 wide and outlined all round, laid over every cell of an
+  open side under the top, so the grass runs down the wall's edges, the stone beside it closed the
+  same way. A kit whose cap never loads keeps the wall's own top.
+  `concepts/stages/bokor/scripts/bk_cap_kit.py` paints the caps in the kit's colours, with a preview
+  of steps, a ledge and a column laid by the same rules.
 - A zone's scene may carry its own far plate (`plate`, cross-fading into the next zone's over the
   last half screen of its stretch, `zone-plates.js`), its own air (`ambient`, drawn over its
   stretch alone, `scene-air.js`; a shaft may stand on the world, `world`, and glow, `fade`), a grade

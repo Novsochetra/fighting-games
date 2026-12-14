@@ -45,3 +45,10 @@ export function borderRects(cell) {
 
   return drawn.filter(([isOpen]) => isOpen).map(([, rect]) => rect);
 }
+
+// a capped top paints its own outline down its ends, so a ledge's underside is all it leaves
+export function cappedBorderRects(cell) {
+  const [, [isOpen, rect]] = lines(cell, roundCorners(cell.open));
+
+  return isOpen ? [rect] : [];
+}

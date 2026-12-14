@@ -42,4 +42,13 @@ describe('a road’s tile kits', () => {
     expect(tilePieces(tiles)).toContain(tiles.kits['bk-road'].block);
     expect(tilePieces(tiles)).toHaveLength(2);
   });
+
+  it('load a kit’s cap beside its block tile when the kit has `caps`, and wait for it too', () => {
+    const { tiles, loaded } = load({ tileKits: [{ name: 'bk-heath', blocks: true, caps: true }] });
+
+    expect(loaded).toContain('assets/backdrops/bokor/cap-bk-heath.png');
+    expect(tiles.kits['bk-heath'].shading).toEqual({});
+    expect(tilePieces(tiles)).toContain(tiles.kits['bk-heath'].cap);
+    expect(tilePieces(tiles)).toHaveLength(3);
+  });
 });
