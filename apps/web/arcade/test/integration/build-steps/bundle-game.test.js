@@ -78,9 +78,12 @@ describe('Steel & Dust bundled by the build', () => {
     const files = await readdir(gameRoot, { recursive: true });
     const { files: kept } = await offlineListOf(gameRoot);
 
-    expect(files.filter((file) => file.endsWith('.js') && !file.startsWith('build'))).toEqual([]);
+    // a page in dev/ (the map tour) has its bundles beside it, and the download never keeps them
+    const bundled = (file) => file.startsWith('build') || /^dev\/[^/]+\/build\//.test(file);
+
+    expect(files.filter((file) => file.endsWith('.js') && !bundled(file))).toEqual([]);
     expect(kept).toEqual(expect.arrayContaining(scripts));
-    expect(kept.filter((file) => file.startsWith('src/'))).toEqual([]);
+    expect(kept.filter((file) => file.startsWith('src/') || file.startsWith('dev/'))).toEqual([]);
   });
 
   it('loads jsQR in a bundle of its own, kept for offline, with its licence', async () => {
