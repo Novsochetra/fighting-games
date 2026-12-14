@@ -6,7 +6,7 @@ import numpy as np
 from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-from kk_blocks_cells import half_cell, lip_over, tiling_window, variants  # noqa: E402
+from kk_blocks_cells import half_cell, lip_over, tiling_window, tucked, variants  # noqa: E402
 
 
 def stripes(width, period):
@@ -51,6 +51,15 @@ class CellsTest(unittest.TestCase):
 
         self.assertTrue((values[:8, :, 3] == 255).all())
         self.assertTrue((values[8:, :, 3] == 0).all())
+
+    def test_an_inside_corner_is_shaded_on_its_walls_side_only(self):
+        cell = Image.new('RGBA', (16, 16), (200, 150, 100, 255))
+        left, right = np.asarray(tucked(cell, 'left')), np.asarray(tucked(cell, 'right'))
+
+        self.assertLess(left[8, 0, 0], left[8, 2, 0])
+        self.assertLess(left[8, 2, 0], left[8, 15, 0])
+        self.assertEqual(left[8, 15, 0], 200)
+        self.assertTrue(np.array_equal(right, left[:, ::-1]))
 
 
 if __name__ == '__main__':
