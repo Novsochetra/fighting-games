@@ -1,6 +1,6 @@
 from .common import (
-    GREEN, L_ALL, L_HEAP, L_SANCT, L_YARD, KEYED_END, KEYED_FIGURES_END, PAL_END, PLAIN, R1, R16, R21, TS, WATERLINE,
-    blocks_job, dress, far, front, job, joins, row,
+    GREEN, L_ALL, L_HEAP, L_SANCT, L_YARD, L_YARD_ITEM, KEYED_END, KEYED_FIGURES_END, PAL_END, PLAIN, R1, R16, R21, TS, WATERLINE,
+    blocks_job, dress, far, front, front_apart, job, joins, row,
 )
 
 TIMBER = 'thick square timber posts and beams lashed with rope, wide gaps between them and no fine lattice'
@@ -34,11 +34,11 @@ YARD = ('The Numbering Yard (2.5 screens)', [
         'six yard pieces: rows of sorted blocks, a lintel in two halves on trestles, a sand sieve, water jars, a lit lamp pole, rollers and levers',
         'low'),
     job('bc-yard-front', R21, True,
-        front('one big dressed sandstone block on two sleepers with a blank tag, a coil of thick rope over a wooden pulley block, a leaning stack of three planks, a clay water jar, a heap of sand with a shovel stuck in it',
-              'deep slate-blue and grey', 'pale steel-silver', 'weak cool steel-grey half-sunlight from the upper left'),
+        front_apart('one big dressed sandstone block on two sleepers with a blank tag; a coil of thick rope over a wooden pulley block; a clay water jar; a heap of sand with a shovel stuck in it',
+                    'deep slate-blue and grey', 'pale steel-silver', 'weak cool steel-grey half-sunlight from the upper left'),
         'foreground front layer (21:9, magenta)', '1.3', 'pieces 28–56 w tall, all below row 150',
         '`key 0.3214`, `pieces`, gaps of 200 w or more',
-        'a block on sleepers, rope and a pulley block, leaning planks, a jar, a sand heap; dark with a pale steel rim on the left',
+        'four pieces: a block on sleepers, rope and a pulley block, a jar, a sand heap; dark with a pale steel rim on the left',
         'medium'),
     blocks_job(
         'yard',
@@ -53,11 +53,11 @@ YARD = ('The Numbering Yard (2.5 screens)', [
         'medium'),
     job('bc-tile-yard-dress', R16, True,
         dress('the tools and things of a stone mason at work in a ruined temple',
-              'a single dressed block with a blank cloth tag, a heap of pale sand, a wooden mallet with two chisels, a pot of white paint with a brush, a bundle of blank cloth tags on strings, a wooden set square and a plumb line, a coil of thick rope, two timber rollers, a wooden wedge block, a clay water jar with a dipper, a low three-legged stool, a clay oil lamp on a block lit with a small bright flame and no halo',
-              'yard', 'no numbers and no writing on anything, '),
+              'each seen exactly from the side with its top not visible: a single dressed block with a blank cloth tag, a heap of pale sand, a wooden mallet with two chisels, a pot of white paint with a brush, a bundle of blank cloth tags on strings, a wooden set square and a plumb line, a coil of thick rope, two timber rollers, a wooden wedge block, a clay water jar with a dipper, a low three-legged stool, a clay oil lamp on a block lit with a small bright flame and no halo',
+              'yard', 'no numbers and no writing on anything, ', light=L_YARD_ITEM),
         'small things set on the yard\'s tiles (16:9, magenta)', '1.0', '8–24 w each',
         '`key 0.1`, `pieces`',
-        'twelve small things: a tagged block, sand, mallet and chisels, a paint pot, blank tags, a set square and plumb line, rope, rollers, a wedge, a jar, a stool, a lit oil lamp',
+        'twelve small things: a tagged block, sand, mallet and chisels, a paint pot, blank tags, a set square and plumb line, rope, rollers, a wedge, a jar, a stool, a lit oil lamp; shaded on themselves, no cast shadow',
         'low'),
 ])
 
@@ -96,10 +96,10 @@ HEAP = ('The Fallen Heart (3 screens)', [
         'a rounded block of small tumbled blocks packed tight in a border of big mossy blocks gripped by a fig root, the same as a frame, a bar and a small block; a strip of worn level block tops with dry leaves, moss and small ferns for every top; a strip of block corners, fig roots, root threads, moss beards and a creeper for every underside',
         'rubble wants to come as a slope or a heap; every piece must keep straight sides and a level top, and the dim light can come near black'),
     job('bc-tile-heap-arches', R16, True,
-        f'{TS}, 4 separate support pieces of a ruined Khmer temple under repair, standing apart on one foot line with gaps of flat magenta: a corbel-arched stone doorway three blocks wide and three blocks tall shored inside with a frame of two thick timber posts and a cross beam, the opening between the posts flat magenta; a low corbel passage mouth three blocks wide and two blocks tall with its opening flat magenta and a fig root across its top; a single slanting timber prop three blocks tall with a wedge at its foot and a pad at its head; a short stone pier one block wide and two blocks tall capped with a timber pad; grey-buff sandstone with dark moss, pale lichen and weathered grey-brown timber, {PLAIN}, the top of each piece flat and level so tiles sit on it, lit by {L_HEAP}, {joins("heap", "they join")}, {PAL_END}',
+        f'{TS}, 4 separate small support pieces of a ruined Khmer temple under repair, set far apart with a gap of flat magenta as wide as each piece between them, every piece small and whole inside the picture with a wide margin of flat magenta on all four sides: a stone doorway propped with timber, two thick upright timber posts standing inside its opening against its sides and one thick timber cross beam under its lintel, the doorway three blocks wide and three blocks tall with a flat stepped corbel top and no pointed gable, the opening between the posts flat magenta; a low corbel passage mouth three blocks wide and two blocks tall with its opening flat magenta and a fig root across its top; a single slanting timber prop three blocks tall with a wedge at its foot and a pad at its head; a short stone pier one block wide and two blocks tall capped with a timber pad; grey-buff sandstone with dark moss, pale lichen and weathered grey-brown timber, {PLAIN}, the top of each piece flat and level so tiles sit on it, lit by {L_HEAP}, {joins("heap", "they join")}, nothing under the pieces, no ground strip, {PAL_END}',
         'the propped doorway and the passage under the heap, the props under the leaning stones (16:9, magenta)', '1.0', 'doorway 48 × 48 w, passage mouth 48 × 32, prop 24 × 48, pier 16 × 32',
         '`key 0.25`, `pieces`',
-        'a timber-shored corbel doorway, a low passage mouth, a slanting prop, a capped pier; openings keyed out',
+        'a flat-topped corbel doorway shored inside with two timber posts and a beam, a low passage mouth, a slanting prop, a capped pier; openings keyed out',
         'medium'),
     job('bc-scaffold', R16, True,
         f'pixel art sheet of 4 separate platform sprites for a side-scrolling game, straight side view at eye level, standing apart with wide gaps of flat magenta, each one a flat level deck of three thick planks seen edge-on with a straight level top line: a deck three blocks wide on two tall legs; a deck five blocks wide on three tall legs with one slanting brace; a deck four blocks wide hung by two thick ropes that go straight up and are cut off at the top; a short deck two blocks wide standing on a stack of squared sandstone blocks; the legs {TIMBER}, a rope coil, a bucket of sand and a hanging clay oil lamp under the decks, the space between and under the legs flat magenta, weathered grey-brown timber and rope lit by {L_ALL}, no handrail, no ladder, no rungs, no steps, no tubes, no mesh, {KEYED_END}',
@@ -135,10 +135,10 @@ REAHU_STONE = (
 
 SANCTUARY = ('The Sanctuary of the Sun (boss)', [
     job('bc-sanct-far', R21, True,
-        far('the whole country seen from the top of a great ruined temple, looking back the way one came: just below, the tumbled roofs and tree tops of the temple, a yard with rows of small pale blocks, a very long gallery wall, beyond it a wide moat as one level band with a long straight causeway across it, beyond that a great dry reservoir bed, a village of small stilt houses among sugar palms on its bank with three thin threads of white cook smoke, and the flat plain going away to a far line of low hills, everything in three depths of soft olive, sage and pale blue, the farthest palest', L_SANCT),
+        far('the far country drawn as flat level horizontal bands stacked from the bottom of the picture to the top, seen straight from the side with no perspective, no road going into the distance, not seen from above: at the bottom a band of tree tops and tumbled temple roofs; above it a thin band of a yard with rows of small pale blocks; above it one very long low gallery wall seen straight from the front; above it a thin level band of moat water; above it a wide flat band of dry reservoir bed; above it a band of a village of small stilt houses among sugar palms with three thin threads of white cook smoke; on top a far line of low hills; everything in three depths of soft olive, sage and pale blue, the farthest palest', L_SANCT),
         'far strip of the boss arena, `once`: everything he crossed, seen from the top (21:9, magenta)', '0.12', '504 × about 90 w, its top on row 150',
         '`key 0.3214`, haze 0.35 toward `#d5dccf`; tinted with the arena in code',
-        'the way he came, small and far: the yard, the long wall, the moat and causeway, the dry baray, the village and its smoke, the plain',
+        'the way he came as flat level bands, small and far: temple roofs, the yard, the long wall, the moat, the dry baray, the village and its smoke, the hills',
         'medium (many small things in one strip)'),
     job('bc-sanct-skyline', R16, True,
         f'pixel art side-scrolling game set piece sprite, straight front view, the ruined central sanctuary of a Khmer temple of the late 12th century, whole and complete inside the picture: one square sandstone tower broken off at two thirds of its height with a ragged top of loose blocks and a small fig tree growing from it, in its front one tall corbel-arched doorway showing warm shadowed grey-brown and not black, over the doorway a long plain stone lintel with an empty smooth sunk panel and nothing carved on it, a triangular pediment of plain leaf scrolls above the lintel, a moulded base with five wide steps running the whole width of the tower, a low gallery wing with three solid baluster windows to its left and to its right, big grey-buff sandstone blocks with pale lichen and small ferns in the joints, lit by {L_SANCT}, standing on one flat foot line, nothing touching the edges of the picture, no faces on this tower, no statues, {PLAIN}, {GREEN}, {KEYED_END}',

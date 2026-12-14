@@ -15,6 +15,21 @@ L_DRAIN = 'cool pale aqua daylight falling from openings at the upper left with 
 L_ISLE = 'hard bright white-gold noon sunlight from high on the upper left with short crisp teal-blue shadows on the right sides and undersides'
 L_ALL = 'soft warm white-gold daylight from high on the upper left with cool teal shadows on the right sides and undersides'
 
+
+# a light that names the sides in shadow got cast shadows painted on the magenta, which a "no shadow"
+# at the end did not undo, so a sheet on magenta reworded after review says where its shading lies
+def shaded(colour, thing='item'):
+    return f'{colour} shading only on the {thing} itself, no cast shadow on the background'
+
+
+K_EDGE = f'soft hazy pale-gold late-morning sunlight from high on the upper left, {shaded("cool jade-green")}'
+K_BARAY = f'bright hazy silver-gold late-morning sunlight from high on the upper left, {shaded("cool blue-jade")}'
+K_CAUSE = f'clear warm white-gold late-morning sunlight from high on the upper left, {shaded("cool teal")}'
+K_POOL = f'warm green-gold sunlight from high on the upper left, {shaded("soft olive-teal")}'
+K_DRAIN = f'cool pale aqua daylight from the upper left, {shaded("deep jade-teal")}'
+K_ISLE = f'hard bright white-gold noon sunlight from high on the upper left, {shaded("crisp teal-blue")}'
+K_ALL = f'soft warm white-gold daylight from high on the upper left, {shaded("cool teal")}'
+
 GREEN = 'olive, sage and deep jade-green leaves and no bright emerald green'
 # the end of every keyed sheet; a sheet that names its zone's ground palette ends with BANS alone,
 # as the palette says what its own deepest shade is
@@ -105,10 +120,13 @@ ZONES = {
 }
 
 
-def job(name, ratio, magenta, text, use, parallax, size, cut, show, risk, twin=''):
+# `twin_text` is the `-b` job's own text, for a twin where review passed one seed and not the other: the
+# one that failed is reworded and the one that passed keeps the words it was painted from
+def job(name, ratio, magenta, text, use, parallax, size, cut, show, risk, twin='', twin_text=''):
     return {
         'name': name, 'ratio': ratio, 'magenta': magenta, 'text': text, 'use': use,
         'parallax': parallax, 'size': size, 'cut': cut, 'show': show, 'risk': risk, 'twin': twin,
+        'twin_text': twin_text or text,
     }
 
 
@@ -158,9 +176,9 @@ def tile_blocks(zone):
 
 # "sprites that sit on the terrain tiles" and a foot line for each got a tile or a floor painted under
 # every item, so the items are named alone and the sheet ends by saying there is nothing under them
-def dress(zone, what, pieces, extra=''):
+def dress(zone, what, pieces, extra='', light=''):
     words = ZONES[zone]
-    light = words.get('loose_light', words['light'])
+    light = light or words.get('loose_light', words['light'])
 
     return (
         f'pixel art sheet of separate small set dressing sprites, loose things from {what}, each item drawn '
@@ -171,12 +189,16 @@ def dress(zone, what, pieces, extra=''):
     )
 
 
+# a far strip got a lake painted under it and a pale band of hills or haze behind it, so it names no
+# water and says the magenta lies above and below it
 def far(what, light, extra=''):
     return (
-        f'pixel art side-scrolling game far background layer, straight side view, {what}, flat soft shapes with '
-        f'little detail, the uneven top line sits in the upper third of the image, {light}, {extra}no bright emerald '
-        f'green, no pink, no purple, no flags, no mist, no haze bands, no sparkles, no text, flat solid magenta sky '
-        f'above the skyline, cut off flat along the bottom edge'
+        f'pixel art side-scrolling game far background layer, straight side view, one long low band of far '
+        f'scenery across the middle of the picture with flat solid magenta above it and below it: {what}, in one '
+        f'depth only with nothing behind it, flat soft shapes with little detail, its bottom edge straight and '
+        f'level, {light}, {extra}no water, no lake, no reflections, no hills, no mountains, no clouds, no haze '
+        f'bands, no glow, no ground strip, no bright emerald green, no pink, no purple, no flags, no mist, no '
+        f'sparkles, no text, the whole background one flat even magenta from the top edge to the bottom edge'
     )
 
 
@@ -187,6 +209,20 @@ def row(layer, count, where, pieces, look, light, extra=''):
         f'{look} lit by {light}, rich colours, {extra}{GREEN}, no pink, no purple, no black areas, no people, no flags, '
         f'no signs, no mist, no haze, no glow, no sparkles, no text, nothing touching the top or the sides of the '
         f'picture, flat solid magenta background, the feet cut off flat on one line at the bottom'
+    )
+
+
+# a row "with the feet cut off flat on one line" got a ground or water strip painted under it and its
+# big trees grew past the top edge, so a row reworded after review is small in the frame and says
+# nothing lies under it
+def row_apart(layer, count, where, pieces, look, light, extra=''):
+    return (
+        f'pixel art side-scrolling game {layer} background layer, straight side view, small in the frame, {count} '
+        f'{where}, standing far apart with wide gaps of flat magenta between them, no piece touching another, a '
+        f'wide margin of flat magenta on all four sides, every one whole and complete inside the picture: '
+        f'{pieces}, {look} lit by {light}, rich colours, {extra}{GREEN}, no pink, no purple, no black areas, no '
+        f'people, no flags, no signs, no mist, no haze, no glow, no sparkles, no text, nothing under them, no '
+        f'ground strip, no water, no ripples, no reflections, no backdrop, flat solid magenta background'
     )
 
 

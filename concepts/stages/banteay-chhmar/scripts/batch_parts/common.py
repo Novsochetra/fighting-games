@@ -10,6 +10,12 @@ L_BARAY = 'clear bright warm-gold morning sunlight from the upper left with cris
 L_CAUSE = 'thin pale silver-gold morning sunlight from the upper left, a little weak, with cool slate-blue shadows on the right sides and undersides'
 L_GALLERY = 'thin cool pewter-silver sunlight from the upper left, weak and sharp, with hard-edged slate-teal shadows on the right sides and undersides'
 L_YARD = 'weak cool steel-grey half-sunlight from the upper left with long sharp deep slate-blue shadows on the right sides and undersides, mid-bright and not dark'
+# the yard's long shadows get cast onto the magenta of a sprite sheet, so its loose sprites are shaded on
+# themselves only
+L_YARD_ITEM = (
+    'weak cool steel-grey half-sunlight from the upper left, shading only on the item itself, deep slate-blue on '
+    'its right side and underside, no cast shadow on the background, mid-bright and not dark'
+)
 L_HEAP = 'dim cool blue-pewter eclipse light from the upper left with a thin pale bronze rim on the left edges and deep slate-teal shadows on the right sides and undersides, mid-bright and not dark'
 # the boss arena is painted in the sun that comes back; code lays the bronze half-light over it
 L_SANCT = 'clear full warm white-gold sunlight from the upper left with clean cool teal shadows on the right sides and undersides'
@@ -63,6 +69,7 @@ PAL_HEAP = 'mossy grey-buff sandstone, dark moss green, pale fig-root grey, dry-
 PAL_SANCT = 'pale honey-grey sandstone, warm cream, soft gold and grey-green lichen, the deepest shade a deep teal and not black'
 # the end of a keyed sheet that names its zone's palette, which says the deepest shade itself
 PAL_END = f'no people, {BANS}'
+ALONE = 'each item stands alone on the flat magenta, nothing under it, no floor, no ground, no tiles, no base, no ground patch, no shadow'
 # a block sheet is not called a tileset or a sheet: those words bring grid lines and labels
 BS = (
     'pixel art terrain pieces for a side-scrolling platform game, one single painting, straight side view at eye '
@@ -227,15 +234,14 @@ def joins(zone, what='it joins'):
 
 # naming the tiles or the ground the things sit on gets that ground painted under every thing, so this
 # sheet names only the place and its palette, and says at the end that nothing lies under them
-def dress(what, pieces, zone, extra=''):
+def dress(what, pieces, zone, extra='', light=None):
     words = ZONES[zone]
 
     return (
         f'pixel art sheet of separate small set dressing sprites of {what}, each item drawn alone on flat solid '
         f'magenta, seen from the side at eye level, flat with no perspective, two rows with wide gaps of magenta '
         f'between the items, each small and whole: {pieces}; in the colours {words["pal"]}, lit by '
-        f'{words["light"]}, {extra}{GREEN}, {PAL_END}, each item stands alone on the flat magenta, nothing under '
-        f'it, no floor, no ground, no tiles, no base, no ground patch, no shadow'
+        f'{light or words["light"]}, {extra}{GREEN}, {PAL_END}, {ALONE}'
     )
 
 
@@ -265,6 +271,20 @@ def front(pieces, tone, rim, light):
         f'shapes with a thin {rim} rim of light on their left edges, {light}, simple inner detail, solid shapes '
         f'with no holes, no faces, no bright emerald green, no pink, no purple, no black areas, no text, no mist, '
         f'nothing in the upper two thirds of the image'
+    )
+
+
+# five or six big shapes at 21:9 crowd into one run and leave the picture at its sides, so a front
+# layer that came back that way asks for four small ones with margins
+def front_apart(pieces, tone, rim, light):
+    return (
+        f'pixel art side-scrolling game foreground layer, straight side view from ground level, four separate shapes '
+        f'set far apart along the bottom of the picture, each small and whole inside the picture and rising from the '
+        f'bottom edge, with a gap of flat magenta as wide as each shape between them and a wide margin of flat '
+        f'magenta at the left and right ends: {pieces}, {tone} shapes with a thin {rim} rim of light on their left '
+        f'edges, {light}, simple inner detail, solid shapes with no holes, nothing behind them, flat magenta between '
+        f'them, nothing touching the left or the right side of the picture, no faces, no bright emerald green, no '
+        f'pink, no purple, no black areas, no text, no mist, nothing in the upper two thirds of the image'
     )
 
 

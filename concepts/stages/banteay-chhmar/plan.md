@@ -246,8 +246,10 @@ morning while it is eaten. Every prompt says where the light comes from, in its 
   (`bc-fx-horizon`), the corona is pearl-white (`bc-fx-corona`), and the terrace is read by
   both. This follows Bokor's rule of no black areas through the whole mission.
 - **One sun.** No sky plate paints a sun. `bc-fx-sun` is eight frames of one disc, eaten from
-  the right, and code sets the zone's frame in the upper left of the sky. From the Yard on a
-  faint rim of light round it shows what is eating it (`bc-fx-reahu-far`).
+  the right, made in code: a round black disc slides across the whole disc a little further in
+  each frame, so every bite has a curved edge and grows steadily (the painted `bc-fx-sun` sheets
+  are only a reference for the look). Code sets the zone's frame in the upper left of the sky.
+  From the Yard on a faint rim of light round it shows what is eating it (`bc-fx-reahu-far`).
 - **What the falling light does**, zone by zone, so the player feels it before he reads it:
   - the Dry Baray: nothing, and then a village dog sits up and looks at the sky, a girl points, a
     boy is given a basin of water to watch the sun in,

@@ -80,8 +80,9 @@ pass 25999.
     ("warm green-gold sunlight from high on the upper left …"), as the trees got a forest painted
     behind them on the magenta,
   - the Conduit and the well: "cool pale aqua daylight falling from openings at the upper left
-    with deep jade-teal shadows on the right sides and undersides"; the pit says "cool pale aqua
-    daylight from the upper left", as the openings got a sky painted over its top,
+    with deep jade-teal shadows on the right sides and undersides"; the pit, the well and the
+    drain's back wall say "cool pale aqua daylight from the upper left", as the openings got a sky
+    painted over the pit's top and windows cut into the walls,
   - the Island and the end door: "hard bright white-gold noon sunlight from high on the upper left
     with short crisp teal-blue shadows on the right sides and undersides",
   - things used in every zone: "soft warm white-gold daylight from high on the upper left with
@@ -90,6 +91,12 @@ pass 25999.
   The sheets that are light itself say so instead (`np-fx-glitter`, `np-fx-glare`, `np-fx-light`,
   `np-fx-flame`, `np-fx-caustics`, `np-fx-dapple`, `np-fx-boss-light`).
 
+  A light that names the sides in shadow got cast shadows painted on the magenta, and a "no
+  shadow" at the end of the prompt did not undo it. So every sheet on magenta reworded after the
+  second review says the same light with its shade put on the thing itself: "… from high on the
+  upper left, cool jade-green shading only on the item itself, no cast shadow on the background"
+  (`K_EDGE` and its siblings in `common.py`; a figure says "on the figure itself").
+
 - **Jade, turquoise and pale gold; rust-red laterite and honey sandstone.** Gold is kept for two
   things: the sun on the water, and Sovanmacha and her fish. Orange is the marigold of an
   offering. "No pink, no purple" is in all {jobs} prompts. Lotus and jasmine are cream-white:
@@ -97,7 +104,8 @@ pass 25999.
 - **No black areas.** Shade is deep jade-teal. A zone's ground palette names its own deepest
   shade, the shadow colour of that zone's light, and says "not black" after it. The Conduit is
   "mid-bright all over with no dark areas"; doorways and openings show "warm shadowed grey-brown
-  and not black"; the cormorant is "dark slate-brown and not pure black".
+  and not black", or, where that still came out black, "a warm mid grey-brown"; the cormorant is
+  "dark slate-brown and not pure black".
 - **A zone's ground comes from its one block sheet only.** `np-tile-<zone>-blocks` is one painting
   of one rounded block, and every tile of the zone is cut from it; no other job paints a piece of
   walkable ground. Each zone has a palette of five or six colour words (the table in "Tile kits")
@@ -121,7 +129,10 @@ pass 25999.
   "flat on one level water line" with "no water painted", and `np-water-plane`,
   `np-water-section` and `np-water-front` are laid under, between and over them in code, with
   their reflections mirrored. The block sheets say "no lake painted under it". Water that is keyed
-  is "solid colour that is not see-through".
+  is "solid colour that is not see-through". The water line and "the feet cut off flat on one
+  line" got painted as a band of water or ground under every piece, so a layer or sheet reworded
+  after review says "nothing under them, no ground strip, no water" instead, and the far strips
+  name no water at all.
 - **Body only.** Balaha, the rafts, the hoist, the raiders and the boss say "no water, no splash,
   no spray, no mist, no glow … nothing touching the edges of the picture".
 - **Balaha is a helper, never a target.** He is "a great powerful pure white horse of Khmer
@@ -134,11 +145,14 @@ pass 25999.
 - **Carving is plants, serpents and animals, never people.** Temple stone is "carved only with
   plain lotus petals and leaf scrolls, no human figures, no human faces". The four spouts are an
   elephant, a lion, a horse and a lotus bud ("animals and a flower only, no human heads"). The
-  figures that cling to the horse's statue are "plain smooth shapes with no faces and no details".
+  figures that cling to the horse's statue are smooth shapes, a round head, two arms and two legs,
+  "with no faces and no details".
 - **Sovanmacha is graceful and dressed.** "A fitted high-necked bodice of gold cloth with a
   jade-green sash", "calm and proud with a small smile, no weapon, no trident, no shell, no
   mirror": she is the Reamker's golden mermaid, not a monster and not a sea-queen of another
-  story.
+  story. The bodice came as a bra top over a bare midriff, so `np-boss-rest` and `np-card-boss`
+  also say it covers her "from her neck down to where her scales begin, no bare midriff, no bare
+  belly, no bra top".
 - **Nothing woven, meshed or see-through.** No net anywhere (the hoist says "no mesh, no net, no
   cage"); fences and barricades are "thick bamboo stakes … with wide gaps"; scaffolds have "wide
   gaps between the poles and no fine lattice"; baskets are "close-woven … solid with no gaps";
@@ -148,10 +162,12 @@ pass 25999.
   rows.
 - **A hiding obstacle is big and solid**: "as tall as a standing man's chest and wider than it is
   tall … solid with no holes to see through" (36 w tall and 30 w wide or more in the game).
-- **The door stands on one flat line.** Both door prompts carry, word for word: "the steps and the
+- **The door stands on one flat line.** `np-door-end` carries, word for word: "the steps and the
   building stand together on one flat level ground line along the very bottom, nothing under them,
   no roots, no rocks, no leaf piles, no slope, the bottom edge is a straight horizontal line", and
-  "no plants at its foot".
+  "no plants at its foot". `np-door-end-tall` got that ground line painted across the whole
+  picture, so it says "the feet of the steps and of the building level with one another with
+  nothing under them, no ground strip, no ground line" instead.
 - **No ladders.** The pit and the well say "no ladder"; the well adds "no rungs"; the tile sheets
   all say "no ladders".
 - **No flags, no signs, no text anywhere.** Cloth is plain tan tarp ("plain and not a flag"). The
@@ -361,6 +377,10 @@ TAIL = (
 {twin_table}
 
 `np-door-end-tall` is a third picture of the door, with a taller roof, on a seed of its own.
+
+Where review passed one seed of a twin and failed the other, only the failed one was reworded:
+`np-sanctuary` has new words and `np-sanctuary-b` keeps the old, and `np-water-plane-b` has new
+words while `np-water-plane` keeps the old (`twin_text` in `common.py`).
 
 ## The rides and crossings: what each must do
 '''

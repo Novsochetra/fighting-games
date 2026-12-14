@@ -30,13 +30,13 @@ def seed_of(name, seeds):
     return seeds[name]
 
 
-def batch_job(spec, name, seed):
+def batch_job(spec, name, seed, text):
     made = {'name': name, 'ratio': spec['ratio'], 'seed': seed}
 
     if spec['magenta']:
         made['magenta'] = True
 
-    made['text'] = spec['text']
+    made['text'] = text
 
     return made
 
@@ -51,13 +51,13 @@ def build(seeds):
 
         for spec in specs:
             seed = seed_of(spec['name'], seeds)
-            jobs.append(batch_job(spec, spec['name'], seed))
+            jobs.append(batch_job(spec, spec['name'], seed, spec['text']))
             shown = str(seed)
             risk = spec['risk']
 
             if spec['twin']:
                 second = seed_of(spec['name'] + '-b', seeds)
-                jobs.append(batch_job(spec, spec['name'] + '-b', second))
+                jobs.append(batch_job(spec, spec['name'] + '-b', second, spec['twin_text']))
                 shown = f'{seed}, {second}'
                 risk += f', second seed `{spec["name"]}-b`'
                 twins.append([f'`{spec["name"]}`', spec['twin']])
