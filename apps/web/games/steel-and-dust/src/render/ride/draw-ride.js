@@ -13,6 +13,7 @@ import { drawOpenSky } from './open-sky.js';
 import { drawJoins } from './ride-joins.js';
 import { drawPlates, drawShaft } from './shaft.js';
 import { drawRideAir } from './ride-air.js';
+import { drawRideEvents } from './ride-events.js';
 import { drawArrivingUnderside } from './underside.js';
 import { drawArrivingFronts, drawBandFronts, drawZoneBand } from './zone-band.js';
 import { arrivalRow, rideLayout, ropeSkyRow } from './ride-layout.js';
@@ -175,6 +176,7 @@ export function drawRide(painter, { view, scene }) {
   }
 
   drawRideLife(painter, { scene, ride, art, progress, colors: rideColors(scene.theme) });
+  drawRideEvents(painter, { scene, art, layout });
 
   drawRideAir(painter, { scene, art, progress, layout });
   drawShaft(painter, { art, layout, plane: 'front' });

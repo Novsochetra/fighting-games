@@ -2,6 +2,7 @@ import { VIEW_HEIGHT, VIEW_WIDTH } from '../../config.js';
 import { floorAt } from '../../sim/stage/ride.js';
 import { windState } from '../../sim/stage/wind.js';
 import { drawCarrier } from './carrier.js';
+import { drawCrackedFloor } from './cracked-floor.js';
 import { drawExitCue } from './exit-cue.js';
 import { drawBreakingFloor } from './fall.js';
 import { rideColors } from './ride-colors.js';
@@ -35,14 +36,26 @@ const lampOf = (place) => Boolean(place.lit || place.arrived);
 const holeOf = (art) =>
   art?.hole ? { picture: art.hole, rise: art.holeRise ?? 0, alone: Boolean(art.holeAlone) } : null;
 
+function drawCracks(painter, { art, place, spot, game, colors }) {
+  const ride = place.breaking;
+  if (!art?.cracked || place.arrived || (ride && ride.time >= ride.brace)) {
+    return;
+  }
+
+  drawCrackedFloor(painter, { spot, tick: game.tickCount, colors, shaking: Boolean(ride) });
+}
+
 function drawExit(painter, { game, exit, place, art, colors, kit, halo, fx }) {
   const floor = floorAt(game.terrain, place.x + exit.width / 2);
   const spot = { x: place.x, width: exit.width, floor };
   if (place.breaking) {
     drawBreakingFloor(painter, { spot, ride: place.breaking, kit, colors, hole: holeOf(art) });
+    drawCracks(painter, { art, place, spot, game, colors });
 
     return;
   }
+
+  drawCracks(painter, { art, place, spot, game, colors });
 
   if (place.arrived && exit.opening === true && !art?.openAir) {
     const deck = { x: place.x, width: exit.width };

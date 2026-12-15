@@ -22,7 +22,7 @@ function loadShaft(loaders, folder, shaft) {
     height: shaft.height,
     endsAtArrival: Boolean(shaft.endsAtArrival),
     arrivalSky: shaft.arrivalSky ?? 0,
-    seams: shaft.seams !== false,
+    seams: shaft.seams ?? true,
     plates: (shaft.plates ?? []).map((plate) =>
       typeof plate === 'string'
         ? picture(loaders, folder, plate)

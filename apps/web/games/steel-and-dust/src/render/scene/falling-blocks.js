@@ -2,6 +2,7 @@ import { VIEW_WIDTH } from '../../config.js';
 import { blockSize, blockWarning } from '../../sim/hazards/falling-blocks.js';
 import { rideColors } from '../ride/ride-colors.js';
 import { TILE, drawCell, tileHash } from '../tiles/tile-cells.js';
+import { drawBurningWarning, drawFallingGlow } from './falling-glow.js';
 
 const TRICKLE = 5;
 
@@ -92,14 +93,20 @@ function drawOne(painter, { block, game, art, kit, colors }) {
   drawHanger(painter.context, { block, art });
   if (warning) {
     drawWarning(painter, { block, colors, tick: game.tickCount });
+
+    const look = { tick: game.tickCount, colors };
+    const progress = blockWarning(block);
+    drawBurningWarning(painter, { block, fx: art.fx, name: art.names.warn, progress, look });
   }
 
   const shake = warning ? ((game.tickCount >> 1) & 1) * 2 - 1 : 0;
   drawBlock(painter, { block, art, kit, shake });
+  drawFallingGlow(painter.context, { block, fx: art.fx, name: art.names.glow, height: TILE });
 }
 
 const artOf = (backdrop, colors) => ({
   tiles: backdrop?.tiles,
+  fx: backdrop?.zoneScenes?.fx,
   names: backdrop?.fallingBlocks ?? {},
   shadow: colors.wash,
 });

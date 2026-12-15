@@ -80,7 +80,8 @@ function drawStanding(painter, { game, view, mission, backdrop, cameraX }) {
   drawCoverStir(painter, { game, tiles: backdrop?.tiles, mission });
   drawCoverTells(painter, { game, tiles: backdrop?.tiles });
   const { shallows, theme } = mission;
-  drawPools(painter, { water: game.terrain.water, shallows, theme, cameraX, tick });
+  const ripples = Boolean(backdrop?.poolRipples);
+  drawPools(painter, { water: game.terrain.water, shallows, theme, cameraX, tick, ripples });
   drawExits(painter, { game, mission, backdrop, cameraX });
   drawLakeLife(painter, { game, sheets: view.lakeSheets, cameraX });
   drawWakes(painter, { game, sheets: view.lakeSheets, cameraX });

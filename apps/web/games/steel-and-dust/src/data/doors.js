@@ -134,4 +134,15 @@ export const DOORS = {
     opening: [79, 79, 104, 159],
     steps: [0, 53],
   },
+  // Banteay Srei's sanctuary hall on the court's plinth, the last door of the game
+  // (concepts/stages/banteay-srei-20/scripts/bs_door.py)
+  banteaySreiDoor: {
+    file: 'banteay-srei',
+    width: 324,
+    feetY: 269,
+    opening: [94, 135, 118, 215],
+    steps: [0, 58],
+    // as much of the hall as the court's plinth has room for
+    shownPast: 120,
+  },
 };

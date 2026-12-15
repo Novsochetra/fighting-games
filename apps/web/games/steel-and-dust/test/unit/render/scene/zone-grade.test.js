@@ -197,3 +197,52 @@ describe('a zone grade that cools as it hands over', () => {
     expect(alphaBefore(log, index)).toBeCloseTo(0.2);
   });
 });
+
+describe('a zone grade giving way to the morning once its boss is down', () => {
+  const daybreak = { grade: { multiply: ['day', 0.1], lift: ['bright', 0.2] }, fade: 100 };
+  const backdrop = {
+    zoneScenes: { byName: { edge: { grade: { multiply: ['dusk', 0.2] }, daybreak } } },
+  };
+
+  beforeEach(() => {
+    PAINTED_THEMES[THEME] = { grade: { dusk: 'navy', day: 'gold', bright: 'white' } };
+  });
+
+  afterEach(() => {
+    delete PAINTED_THEMES[THEME];
+  });
+
+  function drawnAt(game, tickCount) {
+    game.tickCount = tickCount;
+    const { context, log } = createRecordingContext({ width: 384, height: 216 });
+    drawZoneGrade(createPainter(context), { game, mission: MISSION, backdrop, cameraX: 0 });
+
+    return log;
+  }
+
+  const strength = (log, color) => alphaBefore(log, log.indexOf(`fillStyle=${color}`));
+
+  it("weighs the zone's grade by what is left of the night and the day's by the share come", () => {
+    const game = { ...bossGame(100), lootTime: 1, clearTime: 0 };
+    drawnAt(game, 0);
+
+    const log = drawnAt(game, 50);
+
+    expect(strength(log, 'navy')).toBeCloseTo(0.1);
+    expect(strength(log, 'gold')).toBeCloseTo(0.05);
+    expect(strength(log, 'white')).toBeCloseTo(0.1);
+  });
+
+  it("lifts the shadows with the day's light laid on as a screen", () => {
+    const game = { ...bossGame(100), lootTime: 1, clearTime: 0 };
+    drawnAt(game, 0);
+
+    const log = drawnAt(game, 100);
+    const lift = log.indexOf('fillStyle=white');
+
+    expect(
+      log.slice(0, lift).findLast((call) => call.startsWith('globalCompositeOperation=')),
+    ).toBe('globalCompositeOperation=screen');
+    expect(log.includes('fillStyle=navy')).toBe(false);
+  });
+});

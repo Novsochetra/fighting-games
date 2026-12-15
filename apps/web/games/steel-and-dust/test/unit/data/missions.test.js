@@ -20,16 +20,16 @@ const bossTypes = Object.entries(ENEMY_TYPES).filter(([, type]) => type.boss);
 
 const BAYON = MISSIONS.findIndex((mission) => mission.theme === 'bayon');
 
-describe('the nineteen missions', () => {
-  it('are nineteen, each with its own name and a scene theme that exists', () => {
-    expect(MISSIONS).toHaveLength(19);
-    expect(new Set(MISSIONS.map((mission) => mission.name)).size).toBe(19);
+describe('the twenty missions', () => {
+  it('are twenty, each with its own name and a scene theme that exists', () => {
+    expect(MISSIONS).toHaveLength(20);
+    expect(new Set(MISSIONS.map((mission) => mission.name)).size).toBe(20);
     for (const mission of MISSIONS) {
       expect(PAINTED_THEMES[mission.theme], mission.name).toBeDefined();
     }
   });
 
-  it('walk through the six forests from sunrise to night, out into the desert, to the temples, across the lake, up the holy mountain, into Ta Prohm, up the cliff to the mountain temple, up the jungle pyramid, into the fog on Bokor and over to the island of Koh Rong', () => {
+  it('walk through the six forests from sunrise to night, out into the desert, to the temples, across the lake, up the holy mountain, into Ta Prohm, up the cliff to the mountain temple, up the jungle pyramid, into the fog on Bokor, over to the island of Koh Rong and into the rose-stone citadel', () => {
     expect(MISSIONS.slice(0, 6).map((mission) => mission.theme)).toEqual([
       'pineRidge',
       'oldGrove',
@@ -55,6 +55,7 @@ describe('the nineteen missions', () => {
       'kohKer',
       'bokor',
       'kohRong',
+      'banteaySrei',
     ]);
   });
 
@@ -72,7 +73,7 @@ describe('the nineteen missions', () => {
     }
   });
 
-  it('ambush from overhead on every road with trees or towers to wait on, out of the sand on the desert ones, by boat on the lake and from behind cover on the jungle pyramid, Bokor and Koh Rong', () => {
+  it('ambush from overhead on every road with trees or towers to wait on, out of the sand on the desert ones, by boat on the lake and from behind cover on the jungle pyramid, Bokor, Koh Rong and Banteay Srei', () => {
     expect(MISSIONS.flatMap(ambushesIn)).toEqual([
       ['Pine Ridge', 'drop'],
       ['Old Grove', 'drop'],
@@ -93,6 +94,7 @@ describe('the nineteen missions', () => {
       ...Array(12).fill(['Koh Ker', 'hide']),
       ...Array(11).fill(['Bokor Mountain', 'hide']),
       ...Array(13).fill(['Koh Rong', 'hide']),
+      ...Array(8).fill(['Banteay Srei', 'hide']),
     ]);
   });
 
@@ -157,13 +159,14 @@ describe('the nineteen missions', () => {
     const ownBosses = MISSIONS.map((mission) => mission.boss);
     expect(new Set(ownBosses).size).toBe(bossTypes.length);
     expect(MISSIONS[BAYON].boss).toBe('guardian');
-    expect(MISSIONS.at(-7).boss).toBe('crocKing');
-    expect(MISSIONS.at(-6).boss).toBe('khla');
-    expect(MISSIONS.at(-5).boss).toBe('neakta');
-    expect(MISSIONS.at(-4).boss).toBe('khleng');
-    expect(MISSIONS.at(-3).boss).toBe('thmor');
-    expect(MISSIONS.at(-2).boss).toBe('lamplighter');
-    expect(MISSIONS.at(-1).boss).toBe('yutthka');
+    expect(MISSIONS.at(-8).boss).toBe('crocKing');
+    expect(MISSIONS.at(-7).boss).toBe('khla');
+    expect(MISSIONS.at(-6).boss).toBe('neakta');
+    expect(MISSIONS.at(-5).boss).toBe('khleng');
+    expect(MISSIONS.at(-4).boss).toBe('thmor');
+    expect(MISSIONS.at(-3).boss).toBe('lamplighter');
+    expect(MISSIONS.at(-2).boss).toBe('yutthka');
+    expect(MISSIONS.at(-1).boss).toBe('pheh');
   });
 
   it('bring the Warden Ox back to guard the road of the Bayon', () => {

@@ -18,6 +18,7 @@ import { PREAH_VIHEAR } from './specs/16-preah-vihear.js';
 import { KOH_KER } from './specs/17-koh-ker.js';
 import { BOKOR } from './specs/18-bokor.js';
 import { KOH_RONG } from './specs/19-koh-rong.js';
+import { BANTEAY_SREI } from './specs/20-banteay-srei.js';
 
 export const MISSIONS = [
   PINE_RIDGE,
@@ -39,6 +40,7 @@ export const MISSIONS = [
   KOH_KER,
   BOKOR,
   KOH_RONG,
+  BANTEAY_SREI,
 ].map(layoutMission);
 
 export function missionAt(index) {

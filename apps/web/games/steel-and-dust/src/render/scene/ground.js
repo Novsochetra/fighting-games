@@ -3,6 +3,7 @@ import { windState } from '../../sim/stage/wind.js';
 import { drawnSurface, drawTerrainGround } from './terrain-ground.js';
 import { clipInside, clipOutside, zoneGroundStretches } from './zone-grounds.js';
 import { drawTileStretches, tileStretches } from '../tiles/tile-stretches.js';
+import { daybreakLook } from './daybreak.js';
 
 // how long after a raider bursts out of cover the road's beasts keep their heads up
 const STARTLED = 150;
@@ -28,7 +29,17 @@ function tileLook({ backdrop, tick, colors, game }) {
     flushAge: sinceFlush(game),
     startled: sinceFlush(game) < STARTLED,
     sprungAt: (game?.covers ?? []).filter((cover) => cover.leapt).map((cover) => cover.x),
+    ...weatherLook(game, backdrop),
+  };
+}
+
+function weatherLook(game, backdrop) {
+  return {
     gusting: game ? windState(game).phase === 'gusting' : false,
+    daybreak: daybreakLook(game, {
+      zoneScenes: backdrop?.zoneScenes,
+      dress: backdrop?.tiles?.dress,
+    }),
   };
 }
 

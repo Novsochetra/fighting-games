@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { tileHash } from '../../../../src/render/tiles/tile-cells.js';
 import { drawLive } from '../../../../src/render/tiles/tile-live.js';
 import { createRecordingContext } from '../../../support/recording-canvas.js';
 
@@ -79,5 +80,36 @@ describe('birds that burst out of the crowns as a raider bursts out of cover', (
     expect(drawnAt(0)).toEqual(['drawImage(wings-up,100,60)']);
     expect(drawnAt(4)).toEqual(['drawImage(wings-down,96,52)']);
     expect(drawnAt(50)).toEqual([]);
+  });
+});
+
+describe('a fire basket the morning puts out', () => {
+  const frame = { ready: true, image: { recordingId: () => 'flame' } };
+  const out = { ready: true, image: { recordingId: () => 'coals' } };
+  const basketAt = (left) => ({
+    art: { dressName: 'basket', frames: [frame], period: 6 },
+    left,
+    top: 130,
+  });
+  const lefts = Array.from({ length: 16 }, (_, i) => i * 16);
+  const firstOut = lefts.find((left) => tileHash(left, 130) % 4 === 0);
+  const lastOut = lefts.find((left) => tileHash(left, 130) % 4 === 3);
+
+  function shown(left, age) {
+    const { context, log } = createRecordingContext(null);
+    const daybreak = { pieces: ['basket'], out, stagger: 45, age };
+    drawLive(context, { live: [basketAt(left)], look: { tick: 0, daybreak } });
+
+    return log.find((call) => call.startsWith('drawImage('));
+  }
+
+  it('shows its coals once its turn comes, one whose turn is later burning on till then', () => {
+    expect(shown(firstOut, 0)).toBe(`drawImage(coals,${firstOut},130)`);
+    expect(shown(lastOut, 0)).toBe(`drawImage(flame,${lastOut},130)`);
+    expect(shown(lastOut, 135)).toBe(`drawImage(coals,${lastOut},130)`);
+  });
+
+  it('burns while the boss is still up', () => {
+    expect(shown(firstOut, -1)).toBe(`drawImage(flame,${firstOut},130)`);
   });
 });

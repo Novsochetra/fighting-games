@@ -5,6 +5,7 @@ import { insideCut, zoneCut } from './zone-cut.js';
 import { createPainter } from '../painter.js';
 import { bossTurned } from '../../sim/brains/enemy/boss-kit.js';
 import { isFightOver } from '../../sim/stage/loot-time.js';
+import { daybreakShare, quenchAir } from './daybreak.js';
 
 // the air a zone adds as its boss turns (`phaseTwo`, the storm breaking) and once he is down
 // (`afterBoss`)
@@ -17,6 +18,13 @@ function laterAir(game, zone, own) {
   const turned = bossTurned(game.boss) && game.boss.state !== 'ko' ? (own?.phaseTwo ?? []) : [];
 
   return [...turned, ...after];
+}
+
+function zoneAir(game, zone, own) {
+  const daybreak = own.daybreak;
+  const share = daybreakShare(game, daybreak);
+
+  return quenchAir([...own.ambient, ...laterAir(game, zone, own)], { daybreak, share });
 }
 
 export function zonesHaveAir(backdrop, plane) {
@@ -48,8 +56,7 @@ export function drawSceneAir(painter, { scene, colors, plane }) {
 
   mission.zones.forEach((zone, index) => {
     const own = byName[zone.scene];
-    const effects =
-      own?.ambient && airOnRide([...own.ambient, ...laterAir(game, zone, own)], riding);
+    const effects = own?.ambient && airOnRide(zoneAir(game, zone, own), riding);
     const span = sceneSpan(mission, index);
     if (!effects || span.to <= cameraX || span.from >= cameraX + VIEW_WIDTH) {
       return;

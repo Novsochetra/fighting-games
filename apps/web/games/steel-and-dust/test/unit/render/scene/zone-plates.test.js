@@ -90,3 +90,46 @@ describe("the plates either side of a zone's cut line", () => {
     expect(clipsAt(1400)).toEqual({ roof: 'rect(0,0,384,216)' });
   });
 });
+
+describe("the morning's plate over a zone whose boss is down", () => {
+  const morning = { ...plate('morning'), parallax: 0.04 };
+  const scenes = {
+    byName: {
+      yard: { plate: plate('yard') },
+      roof: { plate: plate('roof'), daybreak: { plate: morning, fade: 100 } },
+    },
+  };
+
+  function laidAt(game, tickCount) {
+    game.tickCount = tickCount;
+    const { context, log } = createRecordingContext(null);
+    drawZonePlates({ context }, () => {}, {
+      mission: MISSION,
+      zoneScenes: scenes,
+      cameraX: 1800,
+      game,
+    });
+
+    const index = log.findIndex((call) => call.startsWith('drawImage(img(morning)'));
+
+    return index < 0
+      ? null
+      : Number(
+          log
+            .slice(0, index)
+            .findLast((call) => call.startsWith('globalAlpha='))
+            .slice(12),
+        );
+  }
+
+  it("fades in over the zone's own at the share of the morning come, and not before", () => {
+    const game = { lootTime: 0, clearTime: 0 };
+
+    expect(laidAt(game, 0)).toBeNull();
+
+    game.lootTime = 1;
+    laidAt(game, 0);
+
+    expect(laidAt(game, 25)).toBeCloseTo(0.25);
+  });
+});

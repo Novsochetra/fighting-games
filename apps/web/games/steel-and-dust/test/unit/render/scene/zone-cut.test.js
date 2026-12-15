@@ -18,6 +18,20 @@ describe("a zone's scene cut on a line instead of fading", () => {
     expect(zoneCut(mission, zoneScenes, 2)).toBeNull();
   });
 
+  it('keeps a cut scene that asks for it (`cutOwnStart`) to its own stretch, the zone before uncut', () => {
+    const reached = {
+      zones: [
+        { left: 300, right: 1452, scene: 'yard' },
+        { left: 1752, right: 2520, scene: 'terrace' },
+      ],
+    };
+    const scenes = { byName: { yard: {}, terrace: { cutAt: 724, cutOwnStart: true } } };
+    const ownOff = { byName: { yard: {}, terrace: { cutAt: 724 } } };
+
+    expect(zoneCut(reached, scenes, 1)).toEqual({ from: 1602, to: 2476 });
+    expect(zoneCut(reached, ownOff, 1)).toEqual({ from: -Infinity, to: 2476 });
+  });
+
   it('draws inside the cut only, and nothing where it is off the screen', () => {
     const { context, log } = createRecordingContext(null);
     let drawn = 0;

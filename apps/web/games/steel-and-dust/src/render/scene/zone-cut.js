@@ -15,8 +15,18 @@ export const cutLine = (mission, zoneScenes, index) => {
 export const cutBlend = (mission, zoneScenes, index) =>
   zoneScenes?.byName[mission.zones[index]?.scene]?.cutBlend ?? 0;
 
+// a zone a ride reaches may keep its cut scene to its own stretch (`cutOwnStart`), so its slow far
+// layers never reach back over the zone the ride left, whose scene has no cut of its own
+function ownStart(mission, zoneScenes, index) {
+  const zone = mission.zones[index];
+  const before = mission.zones[index - 1];
+  const own = zoneScenes?.byName[zone?.scene]?.cutOwnStart;
+
+  return own && before ? (before.right + zone.left) / 2 : null;
+}
+
 export function zoneCut(mission, zoneScenes, index) {
-  const from = cutLine(mission, zoneScenes, index - 1);
+  const from = cutLine(mission, zoneScenes, index - 1) ?? ownStart(mission, zoneScenes, index);
   const to = cutLine(mission, zoneScenes, index);
   if (from === null && to === null) {
     return null;

@@ -1,3 +1,4 @@
+import { BANTEAY_SREI_SCENARIO, PHEH_SCENARIO } from './banteay-srei-scenario.js';
 import { BOKOR_SCENARIO } from './bokor-scenario.js';
 import { KOH_KER_SCENARIO } from './koh-ker-scenario.js';
 import { KOH_RONG_SCENARIO } from './koh-rong-scenario.js';
@@ -12,4 +13,6 @@ export const LATE_SCENARIOS = {
   kohKer: KOH_KER_SCENARIO,
   bokor: BOKOR_SCENARIO,
   kohRong: KOH_RONG_SCENARIO,
+  banteaySrei: BANTEAY_SREI_SCENARIO,
+  pheh: PHEH_SCENARIO,
 };

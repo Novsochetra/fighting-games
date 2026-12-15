@@ -4,6 +4,7 @@ import { bossTurned } from '../../sim/brains/enemy/boss-kit.js';
 import { clamp } from '../../lib/math.js';
 import { rideProgress } from '../../sim/stage/ride-motion.js';
 import { sceneSpan } from './zone-scenes.js';
+import { daybreakShare } from './daybreak.js';
 
 // a zone's grade (`grade` in its scene: `multiply` and `sun`, each [colour name, alpha], the
 // colour from its theme's `grade` palette) lies over the whole picture under the HUD: a wash that
@@ -68,6 +69,15 @@ function drawOne(context, { grade, colors, weight }) {
     context.fillRect(0, 0, VIEW_WIDTH, VIEW_HEIGHT);
   }
 
+  // full daylight lifts the shadows as well as warming them (`lift`, a screen wash)
+  const { lift } = grade;
+  if (lift && colors[lift[0]]) {
+    context.globalCompositeOperation = 'screen';
+    context.globalAlpha = lift[1] * weight;
+    context.fillStyle = colors[lift[0]];
+    context.fillRect(0, 0, VIEW_WIDTH, VIEW_HEIGHT);
+  }
+
   const { sun } = grade;
   if (sun && colors[sun[0]]) {
     context.globalCompositeOperation = 'lighter';
@@ -105,6 +115,21 @@ function withTurn(graded, { game, turn }) {
   });
 }
 
+function withDaybreak(graded, { game, byName, mission }) {
+  return graded.flatMap((entry) => {
+    const daybreak = byName[mission.zones[entry.index]?.scene]?.daybreak;
+    const share = daybreakShare(game, daybreak);
+    if (share <= 0) {
+      return [entry];
+    }
+
+    return [
+      { ...entry, weight: entry.weight * (1 - share) },
+      { grade: daybreak.grade, weight: entry.weight * share },
+    ];
+  });
+}
+
 const fadeTints = (graded) =>
   graded
     .filter(({ grade, weight }) => grade.fadeTint && weight < 1)
@@ -124,7 +149,8 @@ export function drawZoneGrade(painter, { game, mission, backdrop, cameraX }) {
       index,
     }))
     .filter(({ grade, weight }) => grade && weight > 0);
-  const turned = [...withTurn(graded, { game, turn: turnShare(game) }), ...fadeTints(graded)];
+  const broken = withDaybreak(graded, { game, byName, mission });
+  const turned = [...withTurn(broken, { game, turn: turnShare(game) }), ...fadeTints(graded)];
 
   const { context } = painter;
   context.save();

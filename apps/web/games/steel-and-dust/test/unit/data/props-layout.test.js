@@ -150,6 +150,17 @@ describe("a road's way out and way in", () => {
     expect(propsShown(mission, true)).toEqual([mission.props[0], mission.wayOut.broken]);
   });
 
+  it("shows the last door's sanctuary hall to its plinth's edge, its feet on the plinth", () => {
+    const mission = MISSIONS.find((road) => road.theme === 'banteaySrei');
+    const door = mission.props.at(-1);
+    const plinth = mission.zones.at(-1).left + 264;
+
+    expect(PROP_SPRITES.banteaySreiDoor.paintedRight).toBe(238);
+    expect(PROP_SPRITES.bokorDoor.paintedRight).toBe(148 + 40);
+    expect(leftEdge(door)).toBeGreaterThanOrEqual(plinth);
+    expect(door.y).toBe(GROUND_Y - 32);
+  });
+
   it("stands Phnom Kulen's log dam with its deck on the dam's walkway, between the way in and the wall", () => {
     const kulen = MISSIONS.find((mission) => mission.theme === 'phnomKulen');
     const dam = kulen.props.find((prop) => prop.kind === 'kulenDam');

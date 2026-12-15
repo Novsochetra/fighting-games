@@ -1,7 +1,9 @@
 import { VIEW_WIDTH } from '../../config.js';
 import { clamp } from '../../lib/math.js';
 import { rideProgress } from '../../sim/stage/ride-motion.js';
+import { daybreakOf, daybreakShare, thinnedBy } from './daybreak.js';
 import { drawFlow } from './layer-flows.js';
+import { drawLayerPicture } from './layer-warp.js';
 import { drawLights } from './scene-lights.js';
 import { layerShare } from './layer-share.js';
 import { drawZonePlates } from './zone-plates.js';
@@ -80,8 +82,9 @@ function drawLayer(context, placed, look) {
     return;
   }
 
-  if (veiled) {
-    context.globalAlpha = share;
+  const thin = thinnedOnLook(layer, zone, look);
+  if (veiled || thin < 1) {
+    context.globalAlpha = share * thin;
   }
 
   // a canopy hanging into the view bobs a pixel in the wind (`bob`)
@@ -89,14 +92,20 @@ function drawLayer(context, placed, look) {
   const offsetY = (layer.offsetY ?? 0) + sinkOf(layer, zone, look) + bob;
   const lights = (layer.lights ?? []).map(([x, y]) => [x, y + offsetY]);
   for (const x of driftedTiles(layer, layerTiles(layer, span, cameraX, anchored), tick)) {
-    context.drawImage(layer.image, x, offsetY);
+    drawLayerPicture(context, layer, { x, y: offsetY, tick });
     drawFlow(context, layer.flow, { x, y: offsetY, tick });
     drawLights(context, { halo, lights, x, tick });
   }
 
-  if (veiled) {
+  if (veiled || thin < 1) {
     context.globalAlpha = 1;
   }
+}
+
+function thinnedOnLook(layer, zone, look) {
+  const daybreak = daybreakOf(look.zoneScenes, zone);
+
+  return daybreak ? thinnedBy(daybreak, layer, daybreakShare(look.game, daybreak)) : 1;
 }
 
 // every zone's layers of one plane, the farthest first: near where two zones meet, a slow layer
@@ -164,12 +173,13 @@ export function drawZoneScenes(painter, setLayer, scene, plane) {
   }
 
   if (plane === 'back' && !RIDE_SHOWS[riding]) {
-    drawZonePlates(painter, setLayer, { mission, zoneScenes, cameraX });
+    drawZonePlates(painter, setLayer, { mission, zoneScenes, cameraX, game });
   }
 
   setLayer(0, true);
   const rideShare = riding === true && game.stage?.exit ? rideProgress(game.stage.exit) : 0;
-  const look = { cameraX, tick: game.tickCount, halo: zoneScenes.halo, mission, rideShare };
+  const halo = zoneScenes.halo;
+  const look = { cameraX, tick: game.tickCount, halo, mission, rideShare, game, zoneScenes };
   const placedLayers = layersOfPlane(mission, zoneScenes, plane);
   for (const placed of placedLayers.filter((each) => shownOnRide(each, riding))) {
     drawPlaced(painter.context, placed, look);

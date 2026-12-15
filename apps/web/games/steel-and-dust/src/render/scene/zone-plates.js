@@ -1,6 +1,7 @@
 import { VIEW_HEIGHT, VIEW_WIDTH } from '../../config.js';
 import { clamp } from '../../lib/math.js';
 import { cutBlend, cutLine, insideCut } from './zone-cut.js';
+import { daybreakOf, daybreakShare } from './daybreak.js';
 import { sceneSpan } from './zone-scenes.js';
 
 // how far before the end of a zone's stretch the next zone's plate starts to show through
@@ -21,17 +22,19 @@ function cutAround(mission, zoneScenes, index) {
 // the plate left runs on whole under the soft edge and the next one fades in over it, so the two
 // cross-fade with nothing from behind showing through; with a soft cut each plate also fills the
 // screen's left edge, which its drift leaves open before its stretch starts (Koh Rong's village)
-function drawCutPair(context, { mission, zoneScenes, spans, cameraX, cut }) {
+function drawCutPair(context, { mission, zoneScenes, spans, cameraX, cut, game }) {
   const sides = [
     { index: cut.left, from: -Infinity, to: cut.x + (cut.blend ?? 0) / 2 },
     { index: cut.left + 1, from: cut.x, to: Infinity, blendFrom: cut.blend },
   ];
   const fillLeft = Boolean(cut.blend);
   for (const { index, ...edges } of sides) {
-    const plate = zonePlate(zoneScenes, mission.zones[index]);
-    insideCut(context, { cut: edges, cameraX }, (target) =>
-      drawPlate(target, plate, { span: spans[index], cameraX, fillLeft }),
-    );
+    const zone = mission.zones[index];
+    const where = { span: spans[index], cameraX, fillLeft };
+    insideCut(context, { cut: edges, cameraX }, (target) => {
+      drawPlate(target, zonePlate(zoneScenes, zone), where);
+      drawDaybreakPlate(target, { zoneScenes, zone, game }, where);
+    });
   }
 }
 
@@ -87,11 +90,19 @@ function drawPlateTop(context, plate, x) {
   context.restore();
 }
 
+function drawDaybreakPlate(context, { zoneScenes, zone, game }, where) {
+  const daybreak = daybreakOf(zoneScenes, zone);
+  const alpha = daybreakShare(game, daybreak);
+  if (alpha > 0) {
+    drawPlate(context, daybreak.plate, { ...where, alpha });
+  }
+}
+
 export const zonePlate = (zoneScenes, zone) => zoneScenes?.byName[zone?.scene]?.plate ?? null;
 
 // the plate of the zone the middle of the screen is in; walking on along the road, the next
 // zone's fades in over the last of the stretch, so the far scenery changes without a seam
-export function drawZonePlates(painter, setLayer, { mission, zoneScenes, cameraX }) {
+export function drawZonePlates(painter, setLayer, { mission, zoneScenes, cameraX, game }) {
   const middle = cameraX + VIEW_WIDTH / 2;
   const count = mission.zones.length;
   const spans = mission.zones.map((_, index) => sceneSpan(mission, index));
@@ -100,7 +111,7 @@ export function drawZonePlates(painter, setLayer, { mission, zoneScenes, cameraX
   const cut = cutAround(mission, zoneScenes, index);
   if (cut) {
     setLayer(0, false);
-    drawCutPair(painter.context, { mission, zoneScenes, spans, cameraX, cut });
+    drawCutPair(painter.context, { mission, zoneScenes, spans, cameraX, cut, game });
 
     return;
   }
@@ -112,6 +123,14 @@ export function drawZonePlates(painter, setLayer, { mission, zoneScenes, cameraX
 
   setLayer(0, false);
   drawPlate(painter.context, plate, { span: spans[index], cameraX });
+  drawDaybreakPlate(
+    painter.context,
+    { zoneScenes, zone: mission.zones[index], game },
+    {
+      span: spans[index],
+      cameraX,
+    },
+  );
 
   if (index + 1 < count) {
     const alpha = clamp((middle - (spans[index].to - FADE)) / FADE, 0, 1);

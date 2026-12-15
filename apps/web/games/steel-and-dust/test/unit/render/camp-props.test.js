@@ -40,4 +40,10 @@ describe('the Raider Camp props on the road', () => {
     expect(x).toBe(100);
     expect(y).toBeGreaterThan(GROUND_Y);
   });
+
+  it("draws no campfire for burning oil, which the road's own dressing paints", () => {
+    expect(drawnAt(drawCampfires, { campfires: [{ x: 100, y: GROUND_Y, unseen: true }] })).toEqual(
+      [],
+    );
+  });
 });
