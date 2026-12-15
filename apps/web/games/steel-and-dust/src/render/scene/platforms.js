@@ -18,12 +18,21 @@ export function loadPlatformSprites({ createImage, baseUrl }) {
   return sheets;
 }
 
-// each half of the deck's last row is stretched down to the ground under its own leg
+export function legTopOf(platform, { image, sprite }) {
+  return platform.y + (image.height - sprite.topY) / RENDER_SCALE;
+}
+
+export function legLength(platform, { terrain, legX, legTop }) {
+  return groundAt(terrain, platform.x + legX) - (platform.legsUp ?? 0) - legTop;
+}
+
+// each half of the deck's last row is stretched down to the ground under its own leg, or to as far
+// over it as the deck says (`legsUp`)
 function drawLegs(context, { image, platform, sprite, terrain }) {
   const half = image.width / 2;
-  const legTop = platform.y + (image.height - sprite.topY) / RENDER_SCALE;
+  const legTop = legTopOf(platform, { image, sprite });
   sprite.legs.forEach((legX, side) => {
-    const length = groundAt(terrain, platform.x + legX) - legTop;
+    const length = legLength(platform, { terrain, legX, legTop });
     if (length > 0) {
       const destination = platform.x + (side * half) / RENDER_SCALE;
       context.drawImage(

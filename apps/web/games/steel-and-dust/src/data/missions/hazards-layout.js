@@ -11,13 +11,14 @@ import {
 import { groundAt, highestSurfaceAt } from './terrain.js';
 
 // a zone's `kegs`, `trees` and the like are offsets from its left wall, like its platforms', each
-// standing on the road
+// standing on the road, or [offset, height] raised that far over it (as the map tour sets them)
 export function layoutOnRoad(zoneSpecs, zones, { terrain, key }) {
   return zoneSpecs.flatMap((spec, index) =>
-    (spec[key] ?? []).map((offset) => {
+    (spec[key] ?? []).map((written) => {
+      const [offset, raise = 0] = typeof written === 'number' ? [written] : written;
       const x = zones[index].left + offset;
 
-      return { x, y: groundAt(terrain, x) };
+      return { x, y: groundAt(terrain, x) - raise };
     }),
   );
 }

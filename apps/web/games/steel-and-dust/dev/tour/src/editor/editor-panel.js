@@ -1,6 +1,6 @@
 import { nameOf } from './describe.js';
 import { canCopy, canStandBehind, heightPaths } from './moves.js';
-import { KINDS } from './object-kinds.js';
+import { KINDS, xPaths } from './object-kinds.js';
 import { entryAt, valueAt } from './spec-ops.js';
 
 export function findPanel(doc) {
@@ -39,10 +39,10 @@ function fill(input, value, enabled) {
   }
 }
 
-function fillFields(panel, { kind, entry, height }) {
+function fillFields(panel, { kind, ref, entry, height }) {
   const [rise] = height.paths;
-  fill(panel.fields.x, valueAt(entry, kind.x[0]) ?? 0, true);
-  fill(panel.fields.y, rise ? (valueAt(entry, rise) ?? 0) : null, Boolean(rise));
+  fill(panel.fields.x, valueAt(entry, xPaths(ref.list, entry)[0]) ?? 0, true);
+  fill(panel.fields.y, rise ? (valueAt(entry, rise) ?? 0) : 0, Boolean(rise || height.becomesList));
   fill(panel.fields.width, kind.width ? valueAt(entry, kind.width) : null, Boolean(kind.width));
   panel.yLabel.textContent = height.down ? 'Down' : 'Rise';
 }
@@ -61,7 +61,7 @@ function showPicked(panel, { spec, ref, zoneLabels }) {
   const height = heightPaths(ref, entry);
   panel.name.textContent = `${kind.label}: ${nameOf(spec, ref, zoneLabels)}`;
 
-  fillFields(panel, { kind, entry, height });
+  fillFields(panel, { kind, ref, entry, height });
 
   panel.fields.behind.disabled = !canStandBehind(spec, ref);
   panel.fields.behind.checked = ref.list === 'dress' && entry[2] === 'behind';

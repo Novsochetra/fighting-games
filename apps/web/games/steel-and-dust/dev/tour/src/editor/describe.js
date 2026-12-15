@@ -1,4 +1,4 @@
-import { KINDS } from './object-kinds.js';
+import { KINDS, xPaths } from './object-kinds.js';
 import { entryAt, valueAt } from './spec-ops.js';
 
 const WALL_FIELDS = ['from', 'to', 'top', 'bottom'];
@@ -62,7 +62,7 @@ export function describeStep(spec, ops, zoneLabels) {
   }
 
   if (first.op === 'copy') {
-    return `${where}: copied to x ${shown(valueAt(first.value, kindOf(first).x[0]))}`;
+    return `${where}: copied to x ${shown(valueAt(first.value, xPaths(first.list, first.value)[0]))}`;
   }
 
   const entry = entryAt(spec, first);
@@ -75,7 +75,7 @@ export function describeStep(spec, ops, zoneLabels) {
 export function tagOf(spec, ref) {
   const entry = entryAt(spec, ref);
   const kind = kindOf(ref);
-  const x = valueAt(entry, kind.x[0]) ?? 0;
+  const x = valueAt(entry, xPaths(ref.list, entry)[0]) ?? 0;
   const { paths, down } = kind.height(entry);
   const rise = paths[0] ? ` · ${down ? 'down' : 'rise'} ${valueAt(entry, paths[0]) ?? 0}` : '';
 

@@ -67,6 +67,16 @@ describe('a tiled zone', () => {
     expect('ceilings' in layoutTerrain([{ ground: [[0, 0]] }], [ZONE], 1400)).toBe(false);
   });
 
+  it("keeps how far over the ground a deck's legs stop", () => {
+    const terrain = layoutTerrain(
+      [{ platforms: [{ at: 10, width: 80, rise: 50, kind: 'bamboo', legsUp: 20 }] }],
+      [ZONE],
+      1400,
+    );
+
+    expect(terrain.platforms[0]).toMatchObject({ x: 310, y: GROUND_Y - 50, legsUp: 20 });
+  });
+
   it('keeps a deck depth and marks an air gap', () => {
     const terrain = layoutTerrain(
       [

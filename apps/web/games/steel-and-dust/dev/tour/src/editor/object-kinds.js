@@ -1,3 +1,5 @@
+import { PLATFORM_SPRITES } from '../../../../src/data/platform-sprites.js';
+
 // the kinds of thing a scene's editor can pick, by the list each is written in: which fields of an
 // entry are its place along the road (`x`) and which its height (`y`), rising upward unless the
 // field counts down the screen (`down`), and why one that cannot be raised cannot. A piece set on a
@@ -7,18 +9,26 @@ const dressHeight = (entry) => ({ paths: [[typeof entry[2] === 'string' ? 3 : 2]
 
 const jarHeight = (entry) => ({ paths: [[entry[2] === 'top' ? 3 : 2]] });
 
-const deckHeight = (entry) => ({ paths: [['top' in entry ? 'top' : 'rise']] });
+const hasLegs = (entry) => Boolean(PLATFORM_SPRITES[entry.kind]?.legs);
 
-const sideways = (note) => () => ({ paths: [], note });
+// a deck on legs is lifted with its legs, which keep their length (`legsUp`, platforms.js)
+const deckHeight = (entry) => ({
+  paths: [['top' in entry ? 'top' : 'rise'], ...(hasLegs(entry) ? [['legsUp']] : [])],
+});
+
+// a cover set on the highest surface keeps to it; any other is raised by its `where`
+const coverHeight = (entry) =>
+  entry[2]?.where === 'top'
+    ? { paths: [], note: 'It stands on the highest surface under it, so it only moves sideways.' }
+    : { paths: [[2, 'where']] };
+
+// a fence written as its place alone becomes [place, height] once raised (layoutOnRoad)
+const fenceHeight = (entry) =>
+  typeof entry === 'number' ? { paths: [], becomesList: true } : { paths: [[1]] };
 
 export const KINDS = {
   dress: { label: 'Dressing', x: [[0]], height: dressHeight, name: (entry) => entry[1] },
-  covers: {
-    label: 'Cover',
-    x: [[0]],
-    height: sideways('A cover is written by its kind of cover, so it only moves sideways.'),
-    name: (entry) => entry[1],
-  },
+  covers: { label: 'Cover', x: [[0]], height: coverHeight, name: (entry) => entry[1] },
   platforms: {
     label: 'Deck',
     x: [['at']],
@@ -29,8 +39,8 @@ export const KINDS = {
   breakables: { label: 'Jar', x: [[0]], height: jarHeight, name: (entry) => entry[1] },
   fences: {
     label: 'Fence',
-    x: [[]],
-    height: sideways('A fence of stakes stands on the ground; it only moves sideways.'),
+    x: (entry) => [typeof entry === 'number' ? [] : [0]],
+    height: fenceHeight,
     name: () => 'fence',
   },
   blocks: {
@@ -54,7 +64,13 @@ export const KINDS = {
 };
 
 // fields a thing need not write: set back to 0 they are taken away again
-export const UNWRITTEN_AT_ZERO = new Set(['shiftX', 'offsetY']);
+export const UNWRITTEN_AT_ZERO = new Set(['shiftX', 'offsetY', 'legsUp']);
+
+export function xPaths(list, entry) {
+  const { x } = KINDS[list];
+
+  return typeof x === 'function' ? x(entry) : x;
+}
 
 // the lists the editor picks from unless told otherwise: walls are big and stand behind
 // everything, so they would take every click on the open ground

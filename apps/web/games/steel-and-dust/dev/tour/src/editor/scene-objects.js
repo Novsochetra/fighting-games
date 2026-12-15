@@ -1,16 +1,16 @@
 import { BREAKABLE_KINDS } from '../../../../src/data/lake-hazards.js';
 import { LAKE_PROP_SETS, LAKE_SPRITES } from '../../../../src/data/lake-sprites.js';
-import { TILE } from '../../../../src/render/tiles/tile-cells.js';
 import { placeHanger } from '../../../../src/render/tiles/tile-dress.js';
 import { isLive, tilePlatforms } from '../../../../src/render/tiles/tile-stretches.js';
+import { deckBox } from './deck-box.js';
 import { KINDS } from './object-kinds.js';
 
 // the things a mission's scene shows that its zones' lists place, each with the box the game draws
 // it in and the picture that box shows (`mask`), so a click lands on what is drawn there and not on
 // the air around it; `layer` is the order the game draws them in, the highest on top
 const LAYERS = { walls: 0, behind: 1, deck: 2, dress: 3, live: 4, art: 5, breakable: 6, fence: 7 };
-// a deck the game draws by another means (a lift, a boat) is picked by its walk line
-const LINE = 6;
+
+const DECK_LAYERS = { art: LAYERS.art, line: LAYERS.deck };
 
 const refOf = (zone, list, index) => ({ zone, list, index });
 
@@ -79,22 +79,6 @@ function byZone(spec, list, laid) {
   );
 }
 
-function deckBox(deck, art) {
-  if (art?.ready && !art.ride) {
-    const left = Math.round(deck.x + (deck.width - art.image.width) / 2);
-    const box = { left, top: deck.y - art.walk, width: art.image.width, height: art.image.height };
-
-    return { box, mask: { image: art.image, sx: 0, sy: 0 }, layer: LAYERS.art };
-  }
-
-  const depth = deck.kind === 'tile' ? (deck.depth ?? TILE) : LINE;
-
-  return {
-    box: { left: deck.x, top: deck.y, width: deck.width, height: depth },
-    layer: LAYERS.deck,
-  };
-}
-
 function spriteThing(spec, { ref, laid }, { sheets, name, frame, layer }) {
   const sprite = LAKE_SPRITES[name];
   const box = {
@@ -113,7 +97,16 @@ function roadThings(spec, { mission, view, tiles }) {
   const names = LAKE_PROP_SETS[mission.lakeProps ?? 'lake'];
   const sheets = view.lakeSheets;
   const decks = byZone(spec, 'platforms', mission.terrain.platforms).map(({ ref, laid }) =>
-    thing(spec, ref, deckBox(laid, tiles?.decks?.[laid.kind])),
+    thing(
+      spec,
+      ref,
+      deckBox(laid, {
+        art: tiles?.decks?.[laid.kind],
+        sheets: view.platformSheets,
+        terrain: mission.terrain,
+        layers: DECK_LAYERS,
+      }),
+    ),
   );
   const breakables = byZone(spec, 'breakables', mission.breakables).map((found) =>
     spriteThing(spec, found, {

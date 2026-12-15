@@ -1,4 +1,4 @@
-import { COPY_STEP, KINDS, UNWRITTEN_AT_ZERO } from './object-kinds.js';
+import { COPY_STEP, KINDS, UNWRITTEN_AT_ZERO, xPaths } from './object-kinds.js';
 import { applyOp, entryAt, valueAt, withValue } from './spec-ops.js';
 
 // `ref` names an entry: { doc, zone, list, index } in a mission, or { doc, list, at } by its path in
@@ -28,12 +28,15 @@ export function heightPaths(ref, entry) {
 
 export function moveOps(spec, ref, { dx, dy }) {
   const entry = entryAt(spec, ref);
-  const kind = KINDS[ref.list];
-  const along = (dx === 0 ? [] : kind.x).map((path) =>
+  const height = heightPaths(ref, entry);
+  if (height.becomesList && dy !== 0) {
+    return [set(ref, [], [entry + dx, -dy])];
+  }
+
+  const along = (dx === 0 ? [] : xPaths(ref.list, entry)).map((path) =>
     set(ref, path, heightValue(entry, path, (valueAt(entry, path) ?? 0) + dx)),
   );
 
-  const height = heightPaths(ref, entry);
   const rise = height.down ? dy : -dy;
   const up = (dy === 0 ? [] : height.paths).map((path) =>
     set(ref, path, heightValue(entry, path, (valueAt(entry, path) ?? 0) + rise)),
@@ -43,14 +46,16 @@ export function moveOps(spec, ref, { dx, dy }) {
 }
 
 export function canCopy(ref) {
-  return !ref.at && KINDS[ref.list].x.length === 1;
+  const { x } = KINDS[ref.list];
+
+  return !ref.at && (typeof x === 'function' || x.length === 1);
 }
 
 // a copy is the entry with its place moved on, and lifted with a set of its height if it was
 // dragged up too, as the dev server writes a copy as a new entry that differs only in its place
 export function copyOps(spec, ref, { dx = COPY_STEP, dy = 0 } = {}) {
   const entry = entryAt(spec, ref);
-  const [path] = KINDS[ref.list].x;
+  const [path] = xPaths(ref.list, entry);
   const value = withValue(entry, path, valueAt(entry, path) + dx);
   const copy = { op: 'copy', ...place(ref), value };
 
@@ -89,14 +94,15 @@ export function behindOps(spec, ref) {
 export function fieldOps(spec, ref, { field, value }) {
   const entry = entryAt(spec, ref);
   if (field === 'x') {
-    const now = valueAt(entry, KINDS[ref.list].x[0]) ?? 0;
+    const now = valueAt(entry, xPaths(ref.list, entry)[0]) ?? 0;
 
     return moveOps(spec, ref, { dx: value - now, dy: 0 });
   }
 
   if (field === 'y') {
-    const { paths, down } = heightPaths(ref, entry);
-    const now = paths[0] ? (valueAt(entry, paths[0]) ?? 0) : value;
+    const { paths, down, becomesList } = heightPaths(ref, entry);
+    const unraised = becomesList ? 0 : value;
+    const now = paths[0] ? (valueAt(entry, paths[0]) ?? 0) : unraised;
 
     return moveOps(spec, ref, { dx: 0, dy: down ? value - now : now - value });
   }

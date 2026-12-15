@@ -5,6 +5,18 @@ import { layoutTerrain } from '../../../src/data/missions/terrain.js';
 
 const ZONE = { left: 300, right: 1068, waves: [{}] };
 
+describe("a zone's fences, kegs and trees", () => {
+  it('stand on the road, or raised that far over it when written as [place, height]', () => {
+    const spec = { ground: [[0, 0]], fences: [100, [200, 12]] };
+    const terrain = layoutTerrain([spec], [ZONE], 1400);
+
+    expect(layoutRoadProps([spec], [ZONE], terrain).fences).toEqual([
+      { x: 400, y: GROUND_Y },
+      { x: 500, y: GROUND_Y - 12 },
+    ]);
+  });
+});
+
 describe("a zone's breakables", () => {
   it('stand raised over the road or the deck by a number, as the map tour sets them', () => {
     const spec = {

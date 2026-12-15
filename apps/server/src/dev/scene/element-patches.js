@@ -49,7 +49,7 @@ function listElementsAround(ts, number) {
   return found;
 }
 
-function elementsAt(ts, { sources, entry }) {
+export function elementsAt(ts, { sources, entry }) {
   const wanted = namesOf(entry);
   const found = [];
   for (const [file, { tree, text }] of sources) {

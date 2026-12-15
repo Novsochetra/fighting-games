@@ -18,6 +18,10 @@ const FILES = {
     'export const MISSION_SPECS = [ROAD];',
     '',
   ],
+  'covers.js': [
+    'export const cover = (at, name) => [at, `cover-${name}`, { width: 41, height: 40 }];',
+    '',
+  ],
   'helpers.js': [
     'export const band = (name, from, count) =>',
     '  Array.from({ length: count }, (_, i) => [from + i * 32, name]);',
@@ -31,12 +35,14 @@ const FILES = {
   ],
   'specs/01-road-yard.js': [
     "import { band } from '../helpers.js';",
+    "import { cover } from '../covers.js';",
     '',
     'export const YARD = {',
     "  label: 'Yard',",
     '  screens: 2,',
     "  platforms: [{ at: 488, width: 88, top: 0, kind: 'raft' }],",
     '  fences: [300],',
+    "  covers: [cover(232, 'lintel'), cover(600, 'cart')],",
     "  breakables: [[160, 'jar'], [296, 'basket', 'top']],",
     '  dress: [',
     "    ...band('kerb', 400, 3),",
@@ -198,6 +204,22 @@ describe('saving a scene edited on the map tour under npm run dev', () => {
     });
 
     expect(response.status).toBe(404);
+  });
+});
+
+describe('saving a thing raised that its entry has no height for', () => {
+  it('writes the entry out whole in its place: a fence as [place, height], a cover made by a helper', async () => {
+    const response = await put([
+      set('fences', 0, [], [300, 5]),
+      { op: 'set', zone: 0, list: 'covers', index: 0, path: [2, 'where'], value: 6 },
+    ]);
+
+    expect(response.status).toBe(200);
+    const written = await readFile(yardFile(), 'utf8');
+    expect(written).toContain('fences: [[300, 5]],');
+    expect(written).toContain(
+      "covers: [[232, 'cover-lintel', { width: 41, height: 40, where: 6 }], cover(600, 'cart')],",
+    );
   });
 });
 

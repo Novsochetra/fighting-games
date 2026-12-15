@@ -28,12 +28,9 @@ function isEntry(value) {
 }
 
 function isSet(op) {
-  return (
-    Array.isArray(op.path) &&
-    op.path.length <= 3 &&
-    op.path.every(isPathKey) &&
-    isFieldValue(op.value)
-  );
+  const isWritable = isFieldValue(op.value) || (typeof op.value === 'object' && isEntry(op.value));
+
+  return Array.isArray(op.path) && op.path.length <= 3 && op.path.every(isPathKey) && isWritable;
 }
 
 function isStep(op) {

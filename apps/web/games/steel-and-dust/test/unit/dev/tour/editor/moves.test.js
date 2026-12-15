@@ -38,7 +38,7 @@ describe('dragging a thing in the scene', () => {
     expect(back.zones[0].dress[0]).toEqual([630, 'egret']);
   });
 
-  it('lifts a piece set behind or on a ledge by a field after its word, and a fence only sideways', () => {
+  it('lifts a piece set behind or on a ledge by a field after its word', () => {
     expect(moved('dress', 1, { dx: 4, dy: -9 }).zones[0].dress[1]).toEqual([
       28,
       'pedestal',
@@ -46,7 +46,31 @@ describe('dragging a thing in the scene', () => {
       9,
     ]);
     expect(moved('dress', 2, { dx: 4, dy: -9 }).zones[0].dress[2]).toEqual([544, 'frog', 'top', 9]);
-    expect(moved('fences', 0, { dx: -5, dy: -9 }).zones[0].fences).toEqual([295]);
+  });
+
+  it('raises a fence written as its place alone into [place, height], and moves it on from there', () => {
+    expect(moved('fences', 0, { dx: -5, dy: 0 }).zones[0].fences).toEqual([295]);
+    const raised = moved('fences', 0, { dx: -5, dy: -9 });
+    expect(raised.zones[0].fences).toEqual([[295, 9]]);
+    expect(
+      applyOps(raised, moveOps(raised, ref('fences', 0), { dx: 2, dy: -1 })).zones[0].fences,
+    ).toEqual([[297, 10]]);
+  });
+
+  it('raises a cover by its `where`, and a deck on legs with its legs', () => {
+    const spec = {
+      zones: [
+        {
+          covers: [[232, 'cover-lintel', { width: 41, height: 40 }]],
+          platforms: [{ at: 60, width: 80, rise: 30, kind: 'bamboo' }],
+        },
+      ],
+    };
+    const lift = (list) =>
+      applyOps(spec, moveOps(spec, ref(list, 0), { dx: 0, dy: -20 })).zones[0][list][0];
+
+    expect(lift('covers')).toEqual([232, 'cover-lintel', { width: 41, height: 40, where: 20 }]);
+    expect(lift('platforms')).toEqual({ at: 60, width: 80, rise: 50, kind: 'bamboo', legsUp: 20 });
   });
 
   it('moves a painted layer along and down the screen, writing no shift of 0', () => {
