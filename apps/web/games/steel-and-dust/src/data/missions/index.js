@@ -20,7 +20,8 @@ import { BOKOR } from './specs/18-bokor.js';
 import { KOH_RONG } from './specs/19-koh-rong.js';
 import { BANTEAY_SREI } from './specs/20-banteay-srei.js';
 
-export const MISSIONS = [
+// the missions as written; the map tour's editor lays an edited copy out again from these
+export const MISSION_SPECS = [
   PINE_RIDGE,
   OLD_GROVE,
   BAMBOO_PASS,
@@ -41,7 +42,9 @@ export const MISSIONS = [
   BOKOR,
   KOH_RONG,
   BANTEAY_SREI,
-].map(layoutMission);
+];
+
+export const MISSIONS = MISSION_SPECS.map(layoutMission);
 
 export function missionAt(index) {
   return MISSIONS[index] ?? MISSIONS[0];

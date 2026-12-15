@@ -31,7 +31,7 @@ function partnerFor(game, terrain) {
 
 // a road with boats, planks that give way or blocks that fall and stay gets its own set of
 // platforms for the run, as its boats move, its planks fall and its blocks land
-function terrainFor(mission, { boats, fallingPlanks, fallingBlocks }) {
+export function terrainFor(mission, { boats, fallingPlanks, fallingBlocks }) {
   const runOwn = [...boats, ...plankPlatforms(fallingPlanks)];
   if (!runOwn.length && !fallingBlocks.some((block) => block.stays)) {
     return mission.terrain;

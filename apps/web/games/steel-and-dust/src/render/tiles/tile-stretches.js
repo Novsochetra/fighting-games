@@ -38,7 +38,7 @@ export function tileStretches(mission, tiles, cameraX) {
   });
 }
 
-function tilePlatforms(terrain, { from, to }) {
+export function tilePlatforms(terrain, { from, to }) {
   return terrain.platforms
     .filter(
       (deck) => deck.kind === 'tile' && !deck.bare && deck.x < to && deck.x + deck.width > from,

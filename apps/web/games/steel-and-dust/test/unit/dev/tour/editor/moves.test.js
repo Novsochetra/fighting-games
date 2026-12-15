@@ -1,0 +1,99 @@
+import { describe, expect, it } from 'vitest';
+
+import { behindOps, copyOps, fieldOps, moveOps } from '../../../../../dev/tour/src/editor/moves.js';
+import { applyOps } from '../../../../../dev/tour/src/editor/spec-ops.js';
+
+const SPEC = {
+  zones: [
+    {
+      dress: [
+        [630, 'egret'],
+        [24, 'pedestal', 'behind'],
+        [540, 'frog', 'top'],
+        [866, 'spout', -22],
+      ],
+      platforms: [
+        { at: 488, width: 88, top: 0, kind: 'raft' },
+        { at: 100, width: 32, rise: 16, kind: 'tile' },
+      ],
+      fences: [300],
+      blocks: [[10, 60, 80, 64]],
+    },
+  ],
+};
+
+const ref = (list, index) => ({ zone: 0, list, index });
+const moved = (list, index, move) => applyOps(SPEC, moveOps(SPEC, ref(list, index), move));
+
+describe('dragging a thing in the scene', () => {
+  it('moves a piece of dressing along the road and raises it, up the screen being up', () => {
+    expect(moved('dress', 0, { dx: 25, dy: -6 }).zones[0].dress[0]).toEqual([655, 'egret', 6]);
+    expect(moved('dress', 3, { dx: 0, dy: 2 }).zones[0].dress[3]).toEqual([866, 'spout', -24]);
+  });
+
+  it('takes a height of 0 away again, so a piece dragged up and back is as it was', () => {
+    const raised = applyOps(SPEC, moveOps(SPEC, ref('dress', 0), { dx: 0, dy: -6 }));
+    const back = applyOps(raised, moveOps(raised, ref('dress', 0), { dx: 0, dy: 6 }));
+
+    expect(back.zones[0].dress[0]).toEqual([630, 'egret']);
+  });
+
+  it('only moves sideways what stands behind, on a ledge, or is a fence', () => {
+    expect(moved('dress', 1, { dx: 4, dy: -9 }).zones[0].dress[1]).toEqual([
+      28,
+      'pedestal',
+      'behind',
+    ]);
+    expect(moved('dress', 2, { dx: 4, dy: -9 }).zones[0].dress[2]).toEqual([544, 'frog', 'top']);
+    expect(moved('fences', 0, { dx: -5, dy: -9 }).zones[0].fences).toEqual([295]);
+  });
+
+  it("raises a deck by its top or its rise, and moves a block's two ends and rows together", () => {
+    const decks = moved('platforms', 0, { dx: 2, dy: -8 }).zones[0].platforms;
+    expect(decks[0]).toEqual({ at: 490, width: 88, top: 8, kind: 'raft' });
+    expect(moved('platforms', 1, { dx: 0, dy: 4 }).zones[0].platforms[1].rise).toBe(12);
+    expect(moved('blocks', 0, { dx: 5, dy: -2 }).zones[0].blocks[0]).toEqual([15, 65, 82, 66]);
+  });
+
+  it('makes no step for no move', () => {
+    expect(moveOps(SPEC, ref('dress', 0), { dx: 0, dy: 0 })).toEqual([]);
+  });
+});
+
+describe('copying, setting behind and typing in the fields', () => {
+  it('copies a piece a little to the right, or where it was dragged to and lifted', () => {
+    expect(applyOps(SPEC, copyOps(SPEC, ref('dress', 0))).zones[0].dress[1]).toEqual([
+      646,
+      'egret',
+    ]);
+    const ops = copyOps(SPEC, ref('dress', 0), { dx: 0, dy: -4 });
+    expect(ops.map((op) => op.op)).toEqual(['copy', 'set']);
+    expect(applyOps(SPEC, ops).zones[0].dress.slice(0, 2)).toEqual([
+      [630, 'egret'],
+      [630, 'egret', 4],
+    ]);
+  });
+
+  it('sets a piece on the ground behind the others and back, but not a raised one', () => {
+    expect(applyOps(SPEC, behindOps(SPEC, ref('dress', 0))).zones[0].dress[0]).toEqual([
+      630,
+      'egret',
+      'behind',
+    ]);
+    expect(applyOps(SPEC, behindOps(SPEC, ref('dress', 1))).zones[0].dress[1]).toEqual([
+      24,
+      'pedestal',
+    ]);
+    expect(behindOps(SPEC, ref('dress', 3))).toEqual([]);
+  });
+
+  it('sets the place as the zone writes it, the height and a deck width', () => {
+    const typed = (list, index, field, value) =>
+      applyOps(SPEC, fieldOps(SPEC, ref(list, index), { field, value })).zones[0][list][index];
+
+    expect(typed('dress', 0, 'x', 700)).toEqual([700, 'egret']);
+    expect(typed('dress', 3, 'y', 0)).toEqual([866, 'spout']);
+    expect(typed('platforms', 0, 'width', 64).width).toBe(64);
+    expect(fieldOps(SPEC, ref('dress', 2), { field: 'y', value: 5 })).toEqual([]);
+  });
+});

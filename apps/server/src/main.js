@@ -1,7 +1,8 @@
 import { describeServerUrl, readServerConfig } from './config.js';
 import { createArcadeServer } from './create-server.js';
 import { openStores } from './db/open-stores.js';
-import { DIST_ROOT } from './paths.js';
+import { createDevRoutes } from './dev/dev-routes.js';
+import { DIST_ROOT, GAMES_ROOT } from './paths.js';
 import { withRailwayDefaults } from './railway.js';
 import { createBuiltFiles, createDevFiles } from './routes/app-files.js';
 import { openStorage } from './storage/open-storage.js';
@@ -13,7 +14,14 @@ const files = openStorage(env);
 // npm run dev passes --dev; npm start, on Railway too, serves the build
 const isDev = process.argv.includes('--dev');
 const serveFiles = isDev ? await createDevFiles() : await createBuiltFiles({ distRoot: DIST_ROOT });
-const server = createArcadeServer({ ...stores, storage: files.storage, trustProxy, serveFiles });
+const devRoutes = isDev ? createDevRoutes({ gamesRoot: GAMES_ROOT }) : [];
+const server = createArcadeServer({
+  ...stores,
+  storage: files.storage,
+  trustProxy,
+  serveFiles,
+  devRoutes,
+});
 
 server.listen(port, host, () => {
   console.log(`Arcade running at ${describeServerUrl(host, server.address().port)}`);

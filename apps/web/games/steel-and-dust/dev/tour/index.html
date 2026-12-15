@@ -9,12 +9,22 @@
     <link rel="stylesheet" href="../../styles/tokens.css" />
     <link rel="stylesheet" href="tour.css" />
     <link rel="stylesheet" href="timeline.css" />
+    <link rel="stylesheet" href="editor.css" />
     <script type="module" src="src/main.js"></script>
   </head>
   <body>
     <main class="tour">
       <div class="tour-stage">
-        <iframe id="game" src="../../" title="Steel &amp; Dust"></iframe>
+        <div class="tour-screen">
+          <iframe id="game" src="../../" title="Steel &amp; Dust"></iframe>
+          <canvas
+            class="edit-overlay"
+            data-edit-overlay
+            tabindex="0"
+            hidden
+            aria-label="Scene editor: click a piece of the scene to pick it, drag it to move it"
+          ></canvas>
+        </div>
         <section class="timeline" aria-label="Mission timeline">
           <div class="timeline-head">
             <span data-timeline-where>Start a mission to see its road here.</span>
@@ -81,6 +91,74 @@
         <p class="tour-help">
           Autopilot off: click the game and play it yourself. The hero cannot die on the tour.
         </p>
+        <section class="edit" aria-label="Scene editor">
+          <div class="tour-row">
+            <button
+              type="button"
+              class="edit-toggle"
+              data-edit="toggle"
+              aria-pressed="false"
+              title="Edit the scene (E)"
+            >
+              Edit scene
+            </button>
+            <button type="button" data-edit="undo" title="Undo (⌘Z)" disabled>Undo</button>
+            <button type="button" data-edit="redo" title="Redo (⇧⌘Z)" disabled>Redo</button>
+          </div>
+          <div class="edit-body" data-edit-body hidden>
+            <fieldset class="edit-picks">
+              <legend>Pick</legend>
+              <label><input type="checkbox" data-pick="dress" checked /> Dressing</label>
+              <label><input type="checkbox" data-pick="covers" checked /> Covers</label>
+              <label><input type="checkbox" data-pick="platforms" checked /> Decks</label>
+              <label><input type="checkbox" data-pick="breakables" checked /> Jars</label>
+              <label><input type="checkbox" data-pick="fences" checked /> Fences</label>
+              <label><input type="checkbox" data-pick="blocks" /> Blocks</label>
+              <label><input type="checkbox" data-pick="backs" /> Back walls</label>
+              <label><input type="checkbox" data-edit-outlines checked /> Outlines</label>
+            </fieldset>
+            <div class="edit-picked">
+              <p class="edit-name" data-edit-name>Nothing picked. Click a piece of the scene.</p>
+              <div class="edit-fields" data-edit-fields hidden>
+                <label
+                  >X
+                  <input
+                    type="number"
+                    step="1"
+                    data-edit-field="x"
+                    title="From the zone's left wall"
+                /></label>
+                <label>Rise <input type="number" step="1" data-edit-field="y" /></label>
+                <label
+                  >Width <input type="number" step="1" min="1" data-edit-field="width"
+                /></label>
+                <label><input type="checkbox" data-edit-field="behind" /> Behind (B)</label>
+              </div>
+              <p class="edit-note" data-edit-note></p>
+              <div class="tour-row" data-edit-actions hidden>
+                <button type="button" data-edit="copy" title="Copy it (⌘D)">Copy</button>
+                <button type="button" data-edit="remove" title="Delete it (⌫)">Delete</button>
+              </div>
+            </div>
+            <div class="edit-changes">
+              <p data-edit-count>No changes yet.</p>
+              <ol data-edit-list></ol>
+              <div class="tour-row">
+                <button type="button" class="tour-main" data-edit="save" disabled>
+                  Save to the mission files (⌘S)
+                </button>
+                <button type="button" data-edit="discard" disabled>Discard</button>
+              </div>
+              <p class="edit-status" data-edit-status role="status"></p>
+            </div>
+            <p class="tour-help">
+              Click a piece to pick it, drag it to move it (Shift: only sideways), Alt-drag to copy
+              it. Arrows nudge it 1 px (Shift: 8). Click the same spot again to pick what is under
+              it; Tab steps through what is in view. Drag the open ground, scroll, or click the
+              timeline to look along the road.
+            </p>
+          </div>
+        </section>
       </section>
     </main>
   </body>

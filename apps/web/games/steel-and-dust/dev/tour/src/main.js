@@ -5,6 +5,7 @@ import { knockOutFoes } from './autopilot/foes.js';
 import { whenGameReady } from './game-frame.js';
 import { fillChoices, findControls, markZone, showStuck, showZones } from './panel.js';
 import { startMission } from './start-mission.js';
+import { wireEditor } from './editor/wire-editor.js';
 import { createTimeControl } from './time-control.js';
 import { zoneStartX } from './timeline/road.js';
 import { seekTo } from './timeline/seek.js';
@@ -46,14 +47,16 @@ function refreshPanel() {
   }
 }
 
+// while editing the autopilot lets the hero be, as nothing ticks to move him on
 function onFrame() {
-  if (tourFrame(tour, game)) {
+  if (!editor.editing() && tourFrame(tour, game)) {
     time.paused = true;
     refreshPause();
   }
 
   refreshPanel();
   timeline.onFrame();
+  editor.onFrame();
 }
 
 function start() {
@@ -68,8 +71,14 @@ function start() {
   refreshPause();
 }
 
-// a seek while paused runs one tick, so the game draws the spot it moved to
+// a seek while paused runs one tick, so the game draws the spot it moved to; while editing it
+// only looks there
 function seek(x) {
+  if (editor.editing()) {
+    editor.lookAlong(x);
+    return;
+  }
+
   const picked = Number(controls.mission.value);
   if (tour.mission !== picked || game.missionIndex !== picked || game.mode !== 'play') {
     start();
@@ -118,18 +127,22 @@ function wireToggles() {
   controls.stop.addEventListener('change', () => (tour.stopAtEnd = controls.stop.checked));
 }
 
-// these keys work while the page around the game has the focus; in the game they play it
-document.addEventListener('keydown', (event) => {
-  if (event.target.matches?.('select, input')) {
-    return;
-  }
-
+function tourKey(event) {
   if (event.key === 'p' || event.key === 'P') {
     togglePause();
   } else if (event.key === '.') {
     time.steps += 1;
   } else if ((event.key === 'ArrowLeft' || event.key === 'ArrowRight') && tour.mission !== null) {
     seek(game.player.x + (event.key === 'ArrowLeft' ? -VIEW_WIDTH : VIEW_WIDTH));
+  }
+}
+
+// these keys work while the page around the game has the focus; in the game they play it
+document.addEventListener('keydown', (event) => {
+  if (editor.onKey(event)) {
+    event.preventDefault();
+  } else if (!event.target.matches?.('select, input')) {
+    tourKey(event);
   }
 });
 
@@ -139,6 +152,13 @@ wireButtons();
 wireToggles();
 refreshPause();
 Object.assign(controls.start, { disabled: false, textContent: 'Start mission' });
+const editor = wireEditor({
+  doc: document,
+  handle,
+  game,
+  frame: document.getElementById('game'),
+  tour: { tour, time, controls, start, refreshPause },
+});
 
 // browser checks read the tour's clock and steering through this handle
 window.__tour = { tour, time, game };
