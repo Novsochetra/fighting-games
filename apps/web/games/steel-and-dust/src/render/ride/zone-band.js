@@ -3,6 +3,7 @@ import { createCameraTransform } from '../camera-transform.js';
 import { drawScene } from '../draw-scene.js';
 import { drawZoneScenes } from '../scene/zone-scenes.js';
 import { drawFighters } from '../draw-fighters.js';
+import { clipAboveKitLine } from './arrival-kit.js';
 
 // each zone is drawn whole, as the camera saw it, shifted down (or up) the screen and cut to its
 // own screen's height, so neither paints over the shaft between them. Under open sky (`openAir`)
@@ -10,11 +11,9 @@ import { drawFighters } from '../draw-fighters.js';
 // air, and what hangs off it a screen away still rides with it; its sky is laid apart and still
 // (open-sky.js); a ride that asks (`carryLayers`) has each band carry the layers that stand on its
 // zone's ground (`grounded`), so the zone left takes them away with it and the zone ahead brings
-// its own, and nothing comes or goes at either end of the ride
-export function drawZoneBand(
-  painter,
-  { view, scene, cameraX, offsetY, openAir, grounded, waiting = false },
-) {
+// its own, and nothing comes or goes at either end of the ride; an arriving band stops at its
+// ride's `kitLine`, the shaft's painting carrying on under it
+export function drawZoneBand(painter, { view, scene, cameraX, offsetY, openAir, ...band }) {
   if (Math.abs(offsetY) >= VIEW_HEIGHT * (openAir ? 2 : 1)) {
     return;
   }
@@ -26,16 +25,18 @@ export function drawZoneBand(
     context.beginPath();
     context.rect(0, offsetY, VIEW_WIDTH, VIEW_HEIGHT);
     context.clip();
+  } else {
+    clipAboveKitLine(context, band.kitLine ?? null);
   }
 
   const setLayer = createCameraTransform(context, scene.game, offsetY);
-  if (openAir && grounded) {
+  if (openAir && band.grounded) {
     drawZoneScenes(painter, setLayer, { ...scene, cameraX, riding: 'grounded' }, 'back');
   }
 
   const look = { riders: false, sky: !openAir };
   drawScene(painter, { view, setLayer, scene: { ...scene, cameraX }, ...look });
-  if (waiting) {
+  if (band.waiting) {
     drawWaiting(painter, { view, scene, cameraX, setLayer });
   }
 

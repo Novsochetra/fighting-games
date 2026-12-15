@@ -8,6 +8,14 @@ const BACKDROPS = join(import.meta.dirname, '../../../assets/backdrops');
 const TILE_ROADS = MISSIONS.filter((mission) => PAINTED_BACKDROPS[mission.theme].tileKits);
 const file = (folder, name) => join(BACKDROPS, folder, `${name}.png`);
 
+// a kit is one atlas of 8 x 8 cells of 16 px, an autotile kit's with rows of odd stones and edges
+function expectKitAtlas(folder, kit) {
+  const { width, height } = pngSize(file(folder, kit.file ?? `kit-${kit.name ?? kit}`));
+
+  expect(width, kit.name ?? kit).toBe(128);
+  expect(kit.autotile ? [128, 144, 176] : [128], kit.name ?? kit).toContain(height);
+}
+
 describe.skipIf(!TILE_ROADS.length)('the scenes of a road built of tiles', () => {
   it('give every zone a scene with a far plate, and a kit', () => {
     for (const mission of TILE_ROADS) {
@@ -39,10 +47,7 @@ describe.skipIf(!TILE_ROADS.length)('the scenes of a road built of tiles', () =>
         expect(pngSize(file(folder, name)).width, name).toBeGreaterThan(0);
       }
 
-      // a kit is one atlas of 8 x 8 cells of 16 px
-      for (const kit of backdrop.tileKits.map((each) => each.name ?? each)) {
-        expect(pngSize(file(folder, `kit-${kit}`)), kit).toEqual({ width: 128, height: 128 });
-      }
+      backdrop.tileKits.forEach((kit) => expectKitAtlas(folder, kit));
     }
   });
 

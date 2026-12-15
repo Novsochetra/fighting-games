@@ -1,16 +1,24 @@
-import { band, inWall, piers } from './17-koh-ker-walls.js';
+import { inWall, rideJoint } from './17-koh-ker-walls.js';
 
-// the honey walls of the terraces: kerb bands, piers (the landing's two make it a bastion),
-// niches and cracks
 export const TIERS_WALLS = [
-  ...band('tier-string', [0, 352], 20),
-  ...[26, 60].flatMap((below) =>
-    [
-      [720, 832],
-      [896, 1152],
-    ].flatMap((run) => band('tier-string', run, below)),
-  ),
-  ...piers('tier-buttress', 80, [740, 800, 930, 1030, 1130, 836, 880]),
+  // a fig tree up through the painted wall's top line over the scaffolds
+  [396, 'giant-tree', 'behind'],
+  // vines swaying under the tunnel's roof slab, grit trickling from the scaffold decks
+  [500, 'tr-vine', 'hang'],
+  [522, 'tr-vine', 'hang'],
+  [316, 'grit', 'hang'],
+  [926, 'grit', 'hang'],
+  // the hoist's shaft hands over to the terrace's wall four courses under the landing's walk line
+  ...rideJoint('ride-cornice-tier', -48, [
+    [-96, 16],
+    [-32, 16],
+    [32, 16],
+    [96, 16],
+    [160, 32],
+    [224, 24],
+    [288, 16],
+    [352, 8],
+  ]),
   ...inWall('tier-niche', [
     [760, 44],
     [980, 44],

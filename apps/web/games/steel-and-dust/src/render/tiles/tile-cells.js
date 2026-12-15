@@ -2,7 +2,7 @@
 // [row, first column, how many] for each piece, its variants side by side
 export const TILE = 16;
 
-const CELLS = {
+export const CELLS = {
   top: [0, 0, 8],
   fill: [1, 0, 8],
   // a kit whose courses differ (`fillCourses`) keeps the first course's fill apart from the second's

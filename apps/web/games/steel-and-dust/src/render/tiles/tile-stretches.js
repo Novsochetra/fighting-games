@@ -1,9 +1,9 @@
 import { VIEW_HEIGHT, VIEW_WIDTH } from '../../config.js';
 import { drawLights } from '../scene/scene-lights.js';
 import { sceneSpan } from '../scene/zone-scenes.js';
+import { drawStretchGround, loadedStretch } from './stretch-ground.js';
 import { TILE } from './tile-cells.js';
 import { dressLights, placeHanger } from './tile-dress.js';
-import { layGround } from './lay-ground.js';
 import { drawBack } from './tile-masses.js';
 import { drawDecks } from './tile-decks.js';
 import { drawLive } from './tile-live.js';
@@ -30,25 +30,12 @@ export function tileStretches(mission, tiles, cameraX) {
   }
 
   return mission.zones.flatMap((zone, index) => {
-    const kit = zone.tiles && tiles.kits[zone.tiles.kit];
-    const { from, to } = tileSpan(mission, index);
-    const inView = to > cameraX && from < cameraX + VIEW_WIDTH;
+    const span = tileSpan(mission, index);
+    const inView = span.to > cameraX && span.from < cameraX + VIEW_WIDTH;
+    const stretch = inView && loadedStretch(tiles, zone, span);
 
-    return kit?.ready && inView ? stretchesOf(kit, { from, to, zone }) : [];
+    return stretch ? [stretch] : [];
   });
-}
-
-// a block tile that failed to load leaves the kit's own cells to lay the ground, and a cap that
-// failed leaves the wall's own tile on top
-function stretchesOf(kit, { from, to, zone }) {
-  if ([kit.block, kit.cap].some((picture) => picture && !picture.settled)) {
-    return [];
-  }
-
-  const block = kit.block?.ready ? kit.block.image : null;
-  const cap = block && kit.cap?.ready ? kit.cap.image : null;
-
-  return [{ from, to, kit: kit.image, block, cap, shading: kit.shading, zone }];
 }
 
 function tilePlatforms(terrain, { from, to }) {
@@ -105,14 +92,18 @@ function piecesOf(stretch, { terrain, tiles }) {
   return { masses, placed: placedDressOf(stretch, { terrain, tiles, masses }) };
 }
 
+// an autotiled stretch carries its ground two screens on, so a ride never brings it in as a slab
+// with sky under it
+const CARRIED = VIEW_HEIGHT * 3;
+
 // the picture runs on below the screen as far as its dressing hangs (a skirt under a zone a ride
 // reaches shows on the ride, below where the zone's screen ends)
-function heightOf({ placed }) {
+function heightOf(stretch, { placed }) {
   const bottoms = placed
     .filter((piece) => !isLive(piece))
     .map(({ art, top }) => top + art.image.height);
 
-  return Math.max(VIEW_HEIGHT, ...bottoms);
+  return Math.max(stretch.atlases ? CARRIED : VIEW_HEIGHT, ...bottoms);
 }
 
 // a kit of its own material darkens toward its own shade (its `shade`, named in the road's
@@ -139,7 +130,15 @@ function layStretch(context, { stretch, terrain, tiles, shade, pieces }) {
   const still = pieces.placed.filter((piece) => !isLive(piece));
   still.filter((piece) => piece.behind).forEach(lay);
 
-  layGround(context, { stretch, terrain, masses: pieces.masses, shading });
+  const { masses } = pieces;
+  drawStretchGround(context, {
+    stretch,
+    terrain,
+    masses,
+    shading,
+    height: heightOf(stretch, pieces),
+  });
+
   still.filter((piece) => !piece.behind).forEach(lay);
 
   return { lights: dressLights(still), live: pieces.placed.filter(isLive) };
@@ -163,7 +162,7 @@ function laidStretch(tiles, terrain, { stretch, shade }) {
 
   if (!byStretch.has(stretch.from)) {
     const pieces = piecesOf(stretch, { terrain, tiles });
-    const height = heightOf(pieces);
+    const height = heightOf(stretch, pieces);
     const canvas = tiles.createCanvas(stretch.to - stretch.from, height);
     const context = canvas.getContext('2d');
     context.imageSmoothingEnabled = false;

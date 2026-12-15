@@ -7,7 +7,14 @@ export const KOH_KER = {
     sand: '#a86238',
     rock: '#2a4c58',
     grass: '#8a9448',
-    kitShades: { earth: '#3c241c', laterite: '#7a3024', honey: '#34484a', slate: '#2c4a5c' },
+    // each the darkest tone of its own kit's stone, so deep courses darken without going grey
+    kitShades: {
+      earth: '#3c241c',
+      laterite: '#7a3024',
+      sandstone: '#5a4028',
+      upper: '#5e5440',
+      summit: '#574a38',
+    },
   },
   // its own front layers stand before the fighters, so nothing more is laid there
   foreground: 'none',

@@ -41,6 +41,13 @@ describe('a piece of dressing set by hand', () => {
     expect(placeDress(dress(600, 'sky'), art(16, 40), road)).toMatchObject({ top: 0, reach: 40 });
   });
 
+  it('hangs `lift` rows up into what it hangs from when its art asks', () => {
+    const plain = placeDress(dress(420, 'hang'), art(16, 40), road);
+    const lifted = placeDress(dress(420, 'hang'), art(16, 40, { lift: 2 }), road);
+
+    expect(lifted.top).toBe(plain.top - 2);
+  });
+
   it('is not hung where nothing is overhead', () => {
     expect(placeDress(dress(600, 'hang'), art(16, 40), road)).toBeNull();
   });

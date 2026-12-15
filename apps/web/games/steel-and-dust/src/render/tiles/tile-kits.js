@@ -1,20 +1,30 @@
 import { loadBackdropImage } from '../scene/backdrop-image.js';
+import { olderLayout } from './auto-cells.js';
 
 const picture = (loaders, folder, file) => loadBackdropImage(loaders, `${folder}/${file}.png`);
+
+// an autotile kit (`autotile`, its own `file`) keeps its atlas for the autotile drawer, and lays it
+// out once as an older kit for what still asks for the older pieces (rides, falling blocks, walls)
+function loadAutoKit(loaders, folder, file) {
+  return loadBackdropImage(loaders, `${folder}/${file}.png`, (piece) => {
+    piece.atlas = piece.image;
+    piece.image = olderLayout(loaders.createCanvas, piece.atlas);
+  });
+}
 
 // a kit is its name, or { name, depthShade, depthMax, fillCourses } for how its courses are laid;
 // a kit with `blocks` lays its ground from one tile of its wall, `block-<name>.png` (block-sheet.js),
 // and one with `caps` tops it with `cap-<name>.png` (block-cap.js)
 function loadKits(loaders, spec) {
   return spec.tileKits.map((kit) => {
-    const { name, blocks, caps, ...shading } = typeof kit === 'string' ? { name: kit } : kit;
+    const { name, file, blocks, caps, ...shading } = typeof kit === 'string' ? { name: kit } : kit;
+    const piece = shading.autotile
+      ? loadAutoKit(loaders, spec.folder, file ?? `kit-${name}`)
+      : picture(loaders, spec.folder, `kit-${name}`);
     const block = blocks ? picture(loaders, spec.folder, `block-${name}`) : null;
     const cap = caps ? picture(loaders, spec.folder, `cap-${name}`) : null;
 
-    return [
-      name,
-      Object.assign(picture(loaders, spec.folder, `kit-${name}`), { shading, block, cap }),
-    ];
+    return [name, Object.assign(piece, { shading, block, cap })];
   });
 }
 
