@@ -25,8 +25,8 @@ const STORM_AIR = {
   wash: 0.03,
 };
 
-// on the pedestal the wind gets up past halfway, leaves streaming left, and the cloud flashes once
-// near the top
+// on the pedestal the wind gets up a third of the way, leaves streaming left, and the cloud flashes
+// once near the top
 const PEDESTAL_AIR = [
   {
     kind: 'leaves',
@@ -35,7 +35,7 @@ const PEDESTAL_AIR = [
     wind: -1.4,
     drift: 0,
     fleck: true,
-    during: [0.5, 1],
+    during: [0.35, 1],
   },
   { ...STORM_AIR, period: 40, alpha: 0.35, during: [0.82, 0.9] },
 ];
@@ -52,10 +52,9 @@ export const KOH_KER_RIDES = {
     },
     cue: 'light',
     openAir: true,
+    kitCourses: 4,
     carryFronts: true,
     carryLayers: true,
-    shadeUnderGround: true,
-    underside: true,
     // the moat's sky gives way to the tiers' early, before its gate and water sink past
     skyFade: [0.02, 0.22],
     shaft: {
@@ -98,10 +97,9 @@ export const KOH_KER_RIDES = {
     },
     cue: 'light',
     openAir: true,
+    kitCourses: 4,
     carryFronts: true,
     carryLayers: true,
-    shadeUnderGround: true,
-    underside: true,
     // the storm's sky (its pale foot) comes in only as the next terrace does
     skyFade: [0.8, 0.98],
     ambient: [STORM_AIR, ...PEDESTAL_AIR],
@@ -115,7 +113,11 @@ export const KOH_KER_RIDES = {
         ...wall(['shaft-low', 'shaft-low', 'shaft-high', 'shaft-high'], -120),
         rope(217, 330),
         ledge(720, 300),
-        // three swifts cross the wall toward the open air near the top
+        // halfway up a pair of swifts leaves the wall, and three more cross it near the top
+        ...[
+          [600, 300],
+          [614, 326],
+        ].map(([from, x]) => swift(from, x, { at: -40, dx: -1.4, dy: -0.5 })),
         ...[
           [924, 320],
           [936, 344],
@@ -135,10 +137,9 @@ export const KOH_KER_RIDES = {
     },
     cue: 'light',
     openAir: true,
+    kitCourses: 4,
     carryFronts: true,
     carryLayers: true,
-    shadeUnderGround: true,
-    underside: true,
     ambient: [
       STORM_AIR,
       { kind: 'rain', plane: 'front', count: 40, speed: 3.6, length: 8, drift: 0, alpha: 0.5 },

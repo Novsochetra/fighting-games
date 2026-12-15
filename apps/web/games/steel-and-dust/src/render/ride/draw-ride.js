@@ -18,6 +18,7 @@ import { drawArrivingUnderside } from './underside.js';
 import { drawArrivingFronts, drawBandFronts, drawZoneBand } from './zone-band.js';
 import { arrivalRow, rideLayout, ropeSkyRow } from './ride-layout.js';
 import { drawSkyAbove } from './band-top.js';
+import { drawArrivingSky, kitLine } from './arrival-kit.js';
 
 const kitOfZone = (scene, index) => {
   const kit = scene.backdrop.tiles?.kits[scene.mission.zones[index]?.tiles?.kit];
@@ -61,7 +62,11 @@ function drawBands(painter, { view, scene, ride, layout, art }) {
   const grounded = Boolean(art?.carryLayers);
   // the zone ahead of a ride out of a cave is drawn first, behind the shaft (drawArrivalUnder)
   const bands = skyOf(art) > 0 ? zones.slice(0, 1) : zones;
-  bands.forEach((zone) => drawZoneBand(painter, { view, scene, ...zone, openAir, grounded }));
+  const line = kitLine({ ride, art, offsetY: zones[1].offsetY });
+  bands.forEach((zone, i) => {
+    const look = { openAir, grounded, kitLine: i === 1 ? line : null };
+    drawZoneBand(painter, { view, scene, ...zone, ...look });
+  });
 
   painter.context.setTransform(RENDER_SCALE, 0, 0, RENDER_SCALE, 0, 0);
   drawArrivingUnderside(painter, { art, scene, direction, zone: zones[1] });
@@ -167,6 +172,7 @@ export function drawRide(painter, { view, scene }) {
 
   drawArrivalUnder(painter, { view, scene, ride, layout, art });
   drawShaft(painter, { art, layout, plane: 'back', below: arrivalRow(ride, art, layout) });
+  drawArrivingSky(painter, { view, scene, ride, art, progress, layout });
   const zones = drawBands(painter, { view, scene, ride, layout, art });
 
   drawRiders(painter, { view, scene, ride, art, layout });

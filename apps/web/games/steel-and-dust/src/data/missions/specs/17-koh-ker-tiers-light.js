@@ -5,7 +5,6 @@
 // puffing off the torn facing and the decks every two seconds; the tunnel's and the pit's shade and
 // the lanterns' light over it are the zone's `lights`
 const SHADE_ROWS = 12;
-const SHADE = { kind: 'wash', color: 'deepShade', blend: 'multiply' };
 
 // a shadow's top on the underside of what casts it, `under` over the ground
 const shade = (left, width, under) => [left, `shade-${width}`, under - SHADE_ROWS];
@@ -46,26 +45,21 @@ export const TIERS_DUST = [
   [928, 'dust', 34],
 ];
 
-// the tunnel's shade deepening from its mouth to the back, and the lantern's pool at the mouth
+// the tunnel's shade deepening from its mouth to the back, ending where the stair's blocks begin,
+// and the lantern's pool at the mouth; the pit's lantern has only its own soft pool and halo
 export const TIERS_LIGHTS = [
   {
     kind: 'wash',
     color: 'deepShade',
     from: 440,
-    to: 520,
+    to: 512,
     topRise: 44,
     bottomRise: 0,
     alpha: 0.12,
     alphaTo: 0.45,
     blend: 'multiply',
   },
-  // the tunnel's shade carried over the stair's first tread, thinning out over the second
-  { ...SHADE, from: 504, to: 530, topRise: 44, bottomRise: 0, alpha: 0.55 },
-  { ...SHADE, from: 530, to: 548, topRise: 44, bottomRise: 0, alpha: 0.55, alphaTo: 0.05 },
   { kind: 'wash', color: 'amber', from: 422, to: 452, topRise: 36, bottomRise: 0, alpha: 0.2 },
-  // the pit's shade and its lantern's pool
-  { ...SHADE, from: 640, to: 704, topRise: 64, bottomRise: 32, alpha: 0.3, alphaTo: 0.42 },
-  { kind: 'wash', color: 'amber', from: 670, to: 700, topRise: 56, bottomRise: 32, alpha: 0.2 },
   // the lanterns' own light over the shade: a pool on the tunnel floor and the stack's top, one in
   // the pit's niche, and a halo on each flame
   { kind: 'glow', piece: 'pool-amber', at: 424, rise: 2 },

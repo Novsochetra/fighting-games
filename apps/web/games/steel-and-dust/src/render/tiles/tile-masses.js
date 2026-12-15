@@ -1,4 +1,5 @@
 import { VIEW_HEIGHT } from '../../config.js';
+import { finishAutoBack } from './auto-backs.js';
 import { TILE, drawCell, tileHash } from './tile-cells.js';
 
 const FILL_COURSES = 2;
@@ -100,6 +101,12 @@ export function drawBack(context, kit, { back, textures, shading }) {
   const texture = textures?.[back.texture];
   if (texture?.ready) {
     drawBackTexture(context, texture, back);
+  }
+
+  if (shading?.autotile) {
+    finishAutoBack(context, kit, { back, shading });
+
+    return;
   }
 
   shadeBack(context, back, shading);

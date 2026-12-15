@@ -3,19 +3,19 @@
 // and kk_setpieces.py): the small things of each zone (`rd-` the Jungle Road, `mt-` the Moat, `tr-`
 // the Lower Tiers, `tp-` the Upper Tiers, `sm-` the Summit, `ob-` low obstacles), the covers a
 // raider hides behind and the set pieces that stand behind the fighters
+import { KOH_KER_MOTION } from './koh-ker-motion.js';
+
 const words = (text) => text.split(' ');
 
 const PIECES = [
-  ...[32, 48, 64, 80].flatMap((tall) => [`tier-buttress-${tall}`, `top-buttress-${tall}`]),
-  ...[48, 64, 80, 96].map((tall) => `moat-buttress-${tall}`),
   ...words('mt-egret mt-monitor shoring'),
-  ...words('tier-string tier-niche tier-drain top-string top-niche wall-crack-a wall-crack-b'),
+  ...words('tier-niche tier-drain top-niche wall-crack-a wall-crack-b'),
   ...words('giant-tree oxen-0 oxen-1 bale-sledge block-stack brick-stump derrick doorway'),
   ...words('drum-roped drum-stack fallen-trunk feet-pedestal fig-basin fig-blocks grand-stair'),
   ...words('hoist-foot hoist-head lattice-crane lean-to mast nest-stump red-gate roller-cart'),
   ...words('scaffold-tower sort-table spirit-house stone-planter summit-crane tarp-shelter'),
   ...words('tarped-pedestal tool-rack treadwheel tripod-crane wicker-crate'),
-  ...words('moat-drain moat-moss-a moat-moss-b moat-string'),
+  ...words('moat-drain moat-moss-a moat-moss-b'),
   ...words('cover-blocks cover-blocks-b cover-bricks cover-cart cover-crate cover-lintel'),
   ...words('cover-mound cover-shrine cover-stack cover-windbreak'),
   ...words('mt-arum mt-basin mt-bricks mt-candles mt-colonette mt-column mt-driftwood mt-drum'),
@@ -23,7 +23,7 @@ const PIECES = [
   ...words('mt-kerbstone mt-lantern mt-lotus mt-mooring mt-reeds mt-shells mt-spears mt-stone'),
   ...words('ob-barrow ob-basin ob-drums ob-stump'),
   ...words(
-    'rd-anthill rd-bricks rd-candles rd-cookfire rd-drygrass rd-fern rd-finial rd-funguslog',
+    'rd-anthill rd-bricks rd-candles rd-cookfire rd-drygrass rd-fern rd-finial rd-funguslog rd-root-shelf',
   ),
   ...words('rd-grass rd-lamp rd-leaves rd-mushrooms rd-offering rd-orchid rd-pebbles rd-post'),
   ...words('rd-pot rd-rope rd-stump rd-wheel'),
@@ -34,13 +34,14 @@ const PIECES = [
   ...words('tr-block tr-broom tr-chips tr-chisels tr-crate tr-fern tr-gourd tr-grass tr-hangtuft'),
   ...words('tr-lantern tr-leaves tr-lichen tr-mallet tr-moss tr-nest tr-poles tr-prybar tr-rope'),
   ...words('tr-sapling tr-sawhorse tr-tuft tr-weed'),
-  ...words('tier-stair top-stair gecko moat-stepcap tier-crowbar top-socket'),
-  ...['rd', 'tier', 'top', 'moat'].flatMap((kit) => [`${kit}-nose-l`, `${kit}-nose-r`]),
+  ...words('gecko tier-crowbar top-socket'),
   ...words('tier-socket-a tier-socket-b tier-lichen-a tier-lichen-b top-lichen-a top-lichen-b'),
   ...words('tier-figroots-a tier-figroots-b rd-inset-roots-a rd-inset-roots-b'),
-  ...words('rd-inset-boulder rd-inset-block rd-inset-burrow top-edge top-edge-r moat-bank'),
+  ...words('rd-inset-boulder rd-inset-block rd-inset-burrow'),
   ...words('contact-16 contact-24 contact-32 contact-48 pool-amber halo-amber'),
-  ...words('top-dentils top-drain top-niche-nest tier-dentils dapple-a dapple-b dapple-c'),
+  ...words('top-drain top-niche-nest top-cornice dapple-a dapple-b dapple-c'),
+  ...words('ride-cornice-tier ride-cornice-top ride-cornice-summit ride-roots bank-joint'),
+  ...words('ride-roots-a ride-roots-b ride-roots-c top-streak-a top-streak-b top-gap tr-vine grit'),
   ...words('gully-back'),
 ];
 
@@ -108,12 +109,22 @@ const PLACED = {
   'gully-back-end': { behind: true, anchor: 'left' },
   // the raiders' planked hatch is the Summit's step: its plank top on the step's walk line
   'sm-hatch': { sink: 6 },
+  ...KOH_KER_MOTION,
 };
 
-export const KOH_KER_DRESS = {
-  ...Object.fromEntries(PIECES.map((name) => [name, {}])),
-  ...PLACED,
-};
+// the small things of a zone carry their contact shadow in a last row of their own and blades of
+// the zone's grass over their foot (autotile/at_dress.py): they stand that row and 2 px more into
+// the grass of the autotile tops
+const GROUND_SINK = 3;
+const grounded = (name) =>
+  /^(rd|mt|tr|tp|sm)-/.test(name) &&
+  !/^(rd-inset|mt-lotus|mt-ripple|mt-foam|tr-hangtuft|sm-hatch)/.test(name);
+
+export const KOH_KER_DRESS = Object.fromEntries(
+  Object.entries({ ...Object.fromEntries(PIECES.map((name) => [name, {}])), ...PLACED }).map(
+    ([name, place]) => [name, grounded(name) ? { sink: GROUND_SINK, ...place } : place],
+  ),
+);
 
 // the decks a fighter stands on that are not the tile kit, drawn from their pictures in decks/
 // (cut by kk_decks.py) with the row their tops are walked on; a hung one gives a little underfoot

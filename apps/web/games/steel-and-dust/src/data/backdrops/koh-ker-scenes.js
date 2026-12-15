@@ -93,7 +93,7 @@ export const KOH_KER_SCENES = {
       { name: 'upper-canopy', parallax: 0.1, fade: true },
       { name: 'upper-far', parallax: 0.8, fade: true, ride: false },
     ],
-    fronts: [{ name: 'upper-front', parallax: 1.3, shiftX: -300 }],
+    fronts: [],
     ambient: [
       ...stormWind({ leaves: 14, streaks: 10, speed: 1.6 }),
       ...stormEdge(152),

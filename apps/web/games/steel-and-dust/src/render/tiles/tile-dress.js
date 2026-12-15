@@ -20,7 +20,8 @@ const FLOORS = {
 const HANGING = new Set(['hang', 'sky']);
 
 // a piece stands on its floor, centred on its spot or with its left edge there (`anchor:
-// 'left'`), `sink` rows into it; one that hangs hangs from its top centre, swaying, knowing how
+// 'left'`), `sink` rows into it; one that hangs hangs from its top centre (`lift` rows up into
+// what it hangs from), swaying, knowing how
 // far it may reach and stay clear of the floor or deck under it (`reach`), and one meant to hang
 // where nothing is overhead is not hung at all
 export function placeDress(dress, art, road) {
@@ -34,7 +35,7 @@ export function placeDress(dress, art, road) {
 
   const left = Math.round(art.anchor === 'left' ? dress.x : dress.x - width / 2);
   const hanging = HANGING.has(dress.on);
-  const top = hanging ? floor : floor - height + (art.sink ?? 0);
+  const top = hanging ? floor - (art.lift ?? 0) : floor - height + (art.sink ?? 0);
   const below = hanging ? floorBelow(road.terrain, dress.x, top + 1) : null;
   const reach = hanging ? Math.min(height, below - CLEAR - top) : height;
 

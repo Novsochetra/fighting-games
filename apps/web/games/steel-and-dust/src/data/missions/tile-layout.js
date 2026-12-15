@@ -39,11 +39,15 @@ function placeDress(zone, [offset, name, where, lift = 0]) {
   return { x, name, on, raise: lift, behind: where === 'behind' };
 }
 
+// a stretch of an autotiled zone laid in another kit's material (`materials`: [from, to, kit])
+const placeMaterial = (left, [from, to, kit]) => ({ from: left + from, to: left + to, kit });
+
 // a zone whose ground is laid from a tile kit (`tiles`, the kit's name) and the blocks, back walls
 // and dressing it sets on it, its covers among them, in the world's own columns and rows
 export function layoutZoneTiles(spec, zone) {
   return {
     kit: spec.tiles,
+    materials: (spec.materials ?? []).map((material) => placeMaterial(zone.left, material)),
     blocks: (spec.blocks ?? []).map((block) => placeBlock(zone.left, block)),
     backs: (spec.backs ?? []).map((back) => placeBack(zone.left, back)),
     dress: [...(spec.dress ?? []), ...coverDress(spec)].map((piece) => placeDress(zone, piece)),

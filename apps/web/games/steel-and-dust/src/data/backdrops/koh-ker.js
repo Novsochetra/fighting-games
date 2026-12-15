@@ -2,6 +2,17 @@ import { KOH_KER_DECKS, KOH_KER_DRESS } from './koh-ker-dress.js';
 import { KOH_KER_RIDES } from './koh-ker-rides.js';
 import { KOH_KER_SCENES } from './koh-ker-scenes.js';
 
+// `depthShade` only turns on the eased depth shade of auto-depth.js; its `depthMax` stops a third
+// of the way to the kit's darkest tone, so a cave's deep ground still reads as its own stone
+const autotileKit = (material, shading) => ({
+  name: `kk-${material}`,
+  file: `autotile/kit-auto-${material}`,
+  autotile: true,
+  depthShade: 0.16,
+  depthMax: 0.32,
+  ...shading,
+});
+
 // the jungle pyramid under a building storm: the cart road through the outer ruins in a green-gold
 // morning, the moat and the Red Gate in late morning, the lower tiers at midday level with the
 // treetops, the bare upper tiers under the storm wall, and the summit under the raiders' crane.
@@ -12,25 +23,13 @@ export const KOH_KER = {
   crossSection: false,
   layers: [],
   scenes: KOH_KER_SCENES,
-  // each kit darkens course by course toward its own material's shade, never to a blue block
+  // each kit darkens with depth toward its own stone's darkest tone, never to a grey or blue block
   tileKits: [
-    { name: 'kk-road', depthShade: 0.08, depthMax: 0.32, deepFrom: 'neighbours', shade: 'earth' },
-    {
-      name: 'kk-moat',
-      depthShade: 0.08,
-      depthMax: 0.32,
-      deepFrom: 'neighbours',
-      shade: 'laterite',
-    },
-    { name: 'kk-tier', depthShade: 0.12, depthMax: 0.45, deepFrom: 'neighbours', shade: 'honey' },
-    {
-      name: 'kk-top',
-      depthShade: 0.1,
-      depthMax: 0.4,
-      deepFrom: 'neighbours',
-      shade: 'slate',
-      fillCourses: true,
-    },
+    autotileKit('earth', { shade: 'earth', oddStones: true }),
+    autotileKit('laterite', { shade: 'laterite', oddStones: true }),
+    autotileKit('sandstone', { shade: 'sandstone', oddStones: true }),
+    autotileKit('upper', { shade: 'upper', oddStones: true }),
+    autotileKit('summit', { shade: 'summit', oddStones: true }),
   ],
   // the torn tier's red laterite core and the looters' tunnel in it
   backTextures: ['back-core', 'back-tunnel'],

@@ -1,7 +1,18 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
+import { VIEW_HEIGHT, VIEW_WIDTH } from '../../../../src/config.js';
 import { createPainter } from '../../../../src/render/painter.js';
-import { drawArrivingFronts, drawBandFronts } from '../../../../src/render/ride/zone-band.js';
+import {
+  drawArrivingFronts,
+  drawBandFronts,
+  drawZoneBand,
+} from '../../../../src/render/ride/zone-band.js';
 import { createRecordingContext } from '../../../support/recording-canvas.js';
+
+// a band's scene is the whole zone's drawing, which these tests leave out: they look at its clip
+vi.mock('../../../../src/render/draw-scene.js', async (importOriginal) => ({
+  ...(await importOriginal()),
+  drawScene: vi.fn(),
+}));
 
 const image = (name) => ({ width: 400, height: 40, recordingId: () => `img(${name})` });
 const front = (name, parallax) => ({
@@ -73,5 +84,27 @@ describe("the zone ahead's near fronts at the end of a ride", () => {
     expect(frontRows(arriving(390))).toEqual({ grass: -2 + 48 });
     expect(frontRows(arriving(405))).toEqual({ grass: -2 + 24 });
     expect(frontRows(arriving(420))).toEqual({ grass: -2 });
+  });
+});
+
+describe('an arriving band under open sky', () => {
+  it("is cut at its ride's kit line, the shaft's painting carrying on under it", () => {
+    const band = { view: {}, scene, cameraX: 0, offsetY: -40, openAir: true, kitLine: 200 };
+
+    const log = drawn((painter) => drawZoneBand(painter, band));
+
+    const clip = log.findIndex((entry) => entry === 'clip()');
+    const [, top, width, height] = log[clip - 1].slice(5, -1).split(',').map(Number);
+    expect(top + height).toBe(200);
+    expect(width).toBe(VIEW_WIDTH);
+    expect(height).toBeGreaterThan(VIEW_HEIGHT * 2);
+  });
+
+  it('is not cut at all without a kit line', () => {
+    const band = { view: {}, scene, cameraX: 0, offsetY: -40, openAir: true };
+
+    const log = drawn((painter) => drawZoneBand(painter, band));
+
+    expect(log).not.toContain('clip()');
   });
 });
