@@ -1,13 +1,14 @@
 """Front layers of dry grass for the Upper Tiers and the Summit
 (nothing in them stands on nothing), a broken left edge for the bare tiers' paving, and an earth
 face to lay over the Moat's bank, so the causeway's masonry starts as a built thing.
-Writes `out/sheets/upper-front.png`, `summit-front.png`, `out/dress/top-edge.png`, `moat-bank.png`.
+Writes `out/sheets/upper-front.png`, `summit-front.png`, `out/dress/top-edge.png`, `top-edge-r.png`
+(its mirror) and `moat-bank.png`.
 """
 import sys
 from pathlib import Path
 
 import numpy as np
-from PIL import Image, ImageDraw
+from PIL import Image
 from scipy import ndimage
 
 HERE = Path(__file__).resolve().parent
@@ -92,15 +93,25 @@ def bank(kit='kk-road', width=128, rows=4):
     return out
 
 
+def edges():
+    # cut from the kits alone, so they can be cut again without the paintings
+    edge = top_edge()
+
+    return {'top-edge': edge, 'top-edge-r': edge.transpose(Image.Transpose.FLIP_LEFT_RIGHT), 'moat-bank': bank()}
+
+
 def main():
     upper = front(2000, [(300, 'tp-grass', 50, 14), (540, 'tp-tuft', 34, 6), (830, 'tp-grass', 38, 6), (1130, 'tp-twigs', 40, 10),
                          (1400, 'tp-grass', 54, 18), (1640, 'tp-tuft', 36, 4)])
     summit = front(1100, [(250, 'tp-grass', 50, 16), (900, 'tp-tuft', 34, 6)])
     upper.save(SHEETS / 'upper-front.png')
     summit.save(SHEETS / 'summit-front.png')
-    edge, earth = top_edge(), bank()
-    edge.save(OUT / 'top-edge.png')
-    earth.save(OUT / 'moat-bank.png')
+
+    made = edges()
+    for name, piece in made.items():
+        piece.save(OUT / f'{name}.png')
+
+    edge, earth = made['top-edge'], made['moat-bank']
     sheet = Image.new('RGBA', (1000, 330), (150, 196, 222, 255))
     sheet.alpha_composite(upper.crop((250, 150, 1250, 216)), (0, 0))
     sheet.alpha_composite(edge.resize((edge.width * 3, edge.height * 3), Image.Resampling.NEAREST), (20, 90))

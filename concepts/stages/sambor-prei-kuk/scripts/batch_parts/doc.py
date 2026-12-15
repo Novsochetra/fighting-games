@@ -1,19 +1,19 @@
 # the words of prompts.md round its tables; make_batch.py fills in the counts and the tables
 HEAD = '''# Sambor Prei Kuk, round 1: the whole stage
 
-{jobs} Krea jobs in `scripts/batch1.json` (names `sp-…`, seeds 21001–{last}, one seed per job), in
-order from the back of the picture to the front, zone by zone, to run as one batch in one pod
-session: there is no test run and no later round. The {twins} riskiest prompts are in it twice, the
-second time as a `-b` job on the next seed, so the better of the two is picked without going back
-to the pod.
+{jobs} Krea jobs in `scripts/batch1.json` (names `sp-…`, seeds within 21001–{last}, one seed per
+job), in order from the back of the picture to the front, zone by zone, to run as one batch in one
+pod session: there is no test run and no later round. The {twins} riskiest prompts are in it twice,
+the second time as a `-b` job on the next seed, so the better of the two is picked without going
+back to the pod.
 
 They cover every zone of `plan.md` back to front (sky, far, middle, near, play plane, foreground),
-a tile kit of its own for every zone (top edge with its lip, end caps, fill, underside, steps,
-floating pieces, wall faces, a sheet of small dressing), the things the hero topples (a dead tree,
-two bare tower shells, a gate pier) each standing and fallen, the raft and the hoist and what
-scrolls past them, the walked crossings (boardwalk, rope bridge, scaffold, root bridge), the hiding
-obstacles, things to break, dust and light on black, things that are alive, loot, three new
-raiders, the two lions' reference pictures, the end door, and one mock screen per zone. The
+a tile kit of its own for every zone, each cut from one painting of a rounded block (see "Tile
+kits: one block painting, cut 3 × 3"), with a sheet of small dressing, the things the hero topples
+(a dead tree, two bare tower shells, a gate pier) each standing and fallen, the raft and the hoist
+and what scrolls past them, the walked crossings (boardwalk, rope bridge, scaffold, root bridge),
+the hiding obstacles, things to break, dust and light on black, things that are alive, loot, three
+new raiders, the two lions' reference pictures, the end door, and one mock screen per zone. The
 temple's own look (brick towers, an eight-sided tower, "flying palace" reliefs, sandstone lintels
 and colonettes, seated stone lions) is painted as it is; everything the raiders built is our own
 design, and no character, vehicle, logo or picture of another game is asked for.
@@ -39,9 +39,13 @@ Always set `COMFY_URL`: without it `gen.py` queues on the local ComfyUI, which i
 `scripts/gen.py`, `scripts/fetch.py` and `scripts/template.json` are Bokor's, with the output
 folder changed to `sambor-prei-kuk` and nothing else.
 
-**Seeds.** Mission 21 has the range 21001–21999. The jobs take 21001–{last} in batch order, so
-every job has a seed of its own and a `-b` twin has the seed after its first job's.
-`make_batch.py` stops with an error if the batch ever grows past 21999.
+**Seeds.** Mission 21 has the range 21001–21999. A job's seed is its name's place in
+`scripts/batch_parts/seeds.py`, which lists every name that was ever given one, so every job has a
+seed of its own and no seed moves when a job leaves the batch or joins it. The first 170 names took
+21001–21170 in batch order; the six block sheets and their second seeds took 21171–21182. The
+{retired} seeds of the cell jobs they replaced are retired and never used again. A new job is
+added at the end of that list; `make_batch.py` stops with an error for a name that is not in it,
+or for a seed past 21999.
 
 ## Rules in every prompt
 
@@ -108,8 +112,20 @@ every job has a seed of its own and a `-b` twin has the seed after its first job
   building stand together on one flat level ground line along the very bottom, nothing under them,
   no roots, no rocks, no leaf piles, no slope, the bottom edge is a straight horizontal line", and
   "no plants at its foot".
-- **No ladders.** The hoist's guide posts say "no rungs"; the scaffold is "one flight of six equal
-  low plank steps … no ladders, no rungs"; every keyed sheet says "no ladders".
+- **A zone's ground comes from its one block sheet only.** No other job paints a piece of walkable
+  ground: no top strip, cap, fill, underside, step, ledge or wall face of its own. What else is
+  stood on is a thing and not ground (pier stumps, the root bridge, a toppled tower, a deck of
+  planks): a set piece with a flat top. A block sheet asks for no grid, no numbers, no tile lines
+  and no labels, since a picture model draws them: the cutter finds the grid.
+- **One palette a zone, said word for word.** Each zone's ground has five colour words and its
+  deepest shade (the table in "Tile kits: one block painting, cut 3 × 3"). The block sheet says
+  them, and so does every other job that paints something of that ground: the zone's dressing
+  sheet, its set pieces that join the tiles (`sp-tile-moat-piers`, `sp-ride-passing`,
+  `sp-floor-break`, `sp-slab-crack`, `sp-root-burst`) and its back wall (`sp-ravine-back`,
+  `sp-dig-back`). The root pieces and the plank walks (`sp-tile-fig-roots`, `sp-dig-plank-walks`)
+  leave it out: on both seeds its brick and moss words turned roots and planks into blocks.
+- **No ladders.** The hoist's guide posts say "no rungs"; the scaffold is "six equal low steps
+  rising evenly to the right … no ladders, no rungs"; every keyed sheet says "no ladders".
 - **No text anywhere.**
 - `gen.py` adds the magenta sentence and the style line itself.
 
@@ -127,6 +143,101 @@ little over three screens tall. Every keyed sheet goes through `purekey.py` firs
 where it holds more than one thing, and the palette fold (48 colours a layer, 32 a sprite).
 Sprites then go through `match.py` with `strength=0`. The `key` scales in the tables are a start.
 Pictures on black are never keyed: they are scaled, cut by brightness and drawn additive.
+
+## Tile kits: one block painting, cut 3 × 3
+
+A zone's whole ground comes from one painting, `sp-tile-<zone>-blocks`, and its second seed
+`-b`: the zone's ground painted once as a solid block, a frame, a bar and a single block, all with
+the same soft rounded rim, and under them the strips that lie along a top or hang under an
+overhang. Cells cut from one picture share its colours, its light and its stone size, which
+separate paintings of a top strip, caps, a fill and an underside never did; the rounded rim makes
+every join clean. **No engine change is needed**: the cutter writes the 128 × 128 w kit atlas that
+`apps/web/games/steel-and-dust/src/render/tiles/tile-cells.js` reads today, eight 16 w cells to a
+row, laid out as it is there, and a zone still names its kit and gives its `ground`, `platforms`
+and `blocks`.
+
+| Zone | Block sheet | Palette words | Rim | Fill | Top lip | Fringe | Back wall |
+| ---- | ----------- | ------------- | --- | ---- | ------- | ------ | --------- |
+| Dry Forest | `sp-tile-forest-blocks` | rust-red, warm ochre, grey-brown, dry gold and pale cream | earth clods and pebbles bound by roots | packed red earth, gravel, root ends | dry leaf litter and gold grass | hanging roots and clods | the fill, darkened |
+| Moat and Causeway | `sp-tile-moat-blocks` | dark rust-red, deep red-brown, grey-buff, pale lichen grey and green-brown | worn laterite blocks with lichen | small square laterite blocks in courses | a sandstone kerb | laterite teeth, grass roots, a creeper | the fill, darkened |
+| The Ravine | `sp-tile-ravine-blocks` | bright rust-orange, brick red, tan, pale sand and dry gold | rounded lumps of pitted rock | layered rock with seams of earth and sand | two: dry grass for the rims, sand and pebbles for the bed | rock teeth and long roots | `sp-ravine-back` |
+| Fig Ruin | `sp-tile-fig-blocks` | orange-red, terracotta, pale root grey, moss olive and dry sage | worn bricks gripped by thick fig roots | thin-jointed brick in level courses | brick paving under flat roots | brick teeth and aerial roots | the fill, darkened |
+| The Dig | `sp-tile-dig-blocks` | dark red-brown, umber, weathered grey-brown, dull orange-red and pale root cream | earth clods and worn timber ends | packed earth with footing bricks and root hairs | a plank walkway | the ceiling: beam ends, fig roots, clods | `sp-dig-back` |
+| Lion Terrace | `sp-tile-terrace-blocks` | grey-buff, pale cream, sun-bleached orange, orange-red and lichen grey | sandstone edging blocks | sun-bleached brick in level courses | sandstone flagstones with a moulded lip | none: no overhang | the fill, darkened |
+
+Each palette ends "with deep blue-teal as the deepest shade and not black". They are the `PAL_…`
+constants of `scripts/batch_parts/common.py`. Neighbouring zones differ on purpose (red earth,
+dark laterite, bright rock, brick under green, brown earth, pale stone), so the ground changes
+from zone to zone while each zone stays one palette.
+
+**What is on a sheet**, set apart on flat magenta:
+
+| Piece | What it is | Resized to | What it gives |
+| ----- | ---------- | ---------- | ------------- |
+| A, the solid block | a square block, the rim on all four sides, the fill even inside | 48 × 48 w | 3 × 3 cells: four corners, four edge middles, the centre |
+| B, the frame | a square ring a little bigger than A, its wall a third of its width, a square hole of magenta, the rim round its outside and round the hole | 80 × 80 w (64 × 64 w if its wall comes thin) | more corners and straight runs from its outside; the inside corners and more straight runs from round its hole |
+| C, the bar | three times as wide as it is tall, the rim all round | 48 × 16 w | the floating ledge (left end, middle, right end) and the half block |
+| D, the single block | a third as wide as A, the rim all round | 16 × 16 w | a lone floating block or a stepping stone |
+| E, the top lip | a strip of what lies on a walkable top, rounded at both ends; the Ravine's sheet has two, rim and bed | 128 w long, about 8 w tall | laid by the cutter along every top and over the top corners |
+| F, the fringe | a strip of what hangs under the ground, flat along its top; not on the Lion Terrace's sheet | 128 × 16 w | the eight `hang` cells the engine draws under an underside |
+
+**How a sheet becomes the atlas.** The cutter is code for later; this is what it does, in order:
+
+1. `purekey`, then key the magenta. Find each piece by its bounding box: of the two squares the
+   one with an island of magenta inside is B; the bar is the box three times as wide as tall; D is
+   the small square; the long strips are, from the top, the lip (two on the Ravine's) and the
+   fringe.
+2. Quantize the whole sheet to one palette of about 24 colours before anything is cut, so every
+   cell shares it. The zone's dressing sheet, its set pieces and its back wall are folded to the
+   same colours afterwards.
+3. Resize each piece to its size in the table: a smooth downscale to twice that size, then
+   nearest-neighbour down to it, so the rim stays crisp.
+4. Cut every piece on a 16 w grid from its own box. B is cut on two grids: its outside on a grid
+   from its outer box, and the cells round its hole on a grid from the hole's box.
+5. Make the centre cell and the four edge middles tile seamlessly: wrap each by half a cell along
+   the way it repeats, heal the seam that then shows in its middle, and wrap it back. Corners are
+   not healed.
+6. Lay E: its straight run, healed the same way, over every `top` cell and two pixels down the
+   front, the walk line staying the cell's first row; its rounded left end over `capL` and its
+   right end over `capR`; and where a floor stops against a wall (`innerL`, `innerR`) the lip ends
+   in the same rounded end against it.
+7. Write the cells into the atlas rows of `tile-cells.js`:
+
+| Row | Cells | Cut from |
+| --- | ----- | -------- |
+| 0 | `top` × 8 | the top edge middles of A and B and the floor under B's hole, each under E's lip |
+| 1 | `fill` × 8 | A's centre, healed, and more crops of the insides of A and B |
+| 2 | `deep` × 8 | the `fill` cells again: `deep` is fill shaded by the kit's `depthShade`, which the engine lays on course by course |
+| 3 | `capL`, `capR`, `faceL` × 2, `faceR` × 2, `innerL`, `innerR` | A's two top corners under E's rounded ends; the left and the right edge middles of A and B; the floor cells at the lower left and lower right corners of B's hole |
+| 4 | `under` × 6, `underL`, `underR` | the bottom edge middles of A and B and the run over B's hole; A's two bottom corners |
+| 5 | `hang` × 8 | F, cut into eight cells; its flat top joins the underside above it |
+| 6 | `half` × 4, `ledgeL`, `ledgeM` × 2, `ledgeR` | the upper 8 w of C's cells with the lip on, set in the top half of a cell whose lower half is clear; C's left end, its middle (the second from the `-b` seed) and its right end, with the lip on |
+| 7 | `back` × 8 | cells cut from the zone's back wall (`sp-ravine-back`, `sp-dig-back`); where the zone has none, the `fill` cells darkened 0.35 toward the zone's shade |
+
+- **Variants** come from every straight run on the sheet (A has one of each, B's outside up to
+  three and its hole one more) and from the `-b` seed. The better of the two seeds is the kit; the
+  other is folded to its palette first and only fills variant places.
+- **What the old cell jobs were is now laid, not painted.** A jumped step is a `top` beside a cap.
+  A walked flight of 8 w steps is a run of `half` blocks. A sheer face is the edge middles. A free
+  pillar two blocks wide (the earth pillar under the lookout, a pier, a footing pier) is A's left
+  and right columns side by side, and the Ravine's rock stack is A whole. A floating shelf is C
+  with the fringe under it; the slabs hung in the Fig Ruin's roots are C with `sp-fig-hang` strands
+  drawn up from them.
+- **D and the two corners over B's hole have no cell in the atlas today.** D is saved beside the
+  kit as a piece of dressing (`dress/<kit>-block.png`) and set by hand as a stepping stone; an
+  inside corner under an overhang is laid from `under`, and those two cut corners are kept as
+  spares.
+- **The Ravine's sheet gives two atlases.** `sp-ravine` has the rim's lip of dry grass;
+  `sp-ravine-bed` is the same cells under the bed's lip of sand and pebbles, tinted 0.2 toward
+  `#3c5c6c` with the back wall, for the ground 64 w under the rims.
+- **The Dig's ceiling** is the Dig kit's `under` and `hang` rows over the whole zone, with gaps
+  where daylight falls in: `sp-fx-light` shafts fall through the gaps and `sp-fig-hang` strands
+  hang from it.
+- **Water marks are code.** Where the causeway stands in the moat its lowest 12 w are tinted
+  green-brown; the sheet's rim is the same all the way round, so no cell carries a stain.
+- **Decks are not ground.** The Dig's plank walks over the seep pool (`sp-dig-plank-walks`), the
+  boardwalk, the rope bridge, the scaffold and `sp-platforms` are timber decks with a painting of
+  their own, laid as `solid` decks.
 
 ## The jobs
 
@@ -150,7 +261,7 @@ TAIL = '''
 | Ride | What passes | Length | At about |
 | ---- | ----------- | ------ | -------- |
 | Rope ferry raft (sideways) | `sp-sky-moat` (0.03), `sp-moat-far` (0.12), `sp-moat-mid` (0.25), `sp-moat-surface` (0.6), the things of `sp-ride-passing` each once (0.8–1.0), `sp-moat-water` under the raft, lotus and reeds of `sp-moat-front` (1.3) | 1024 w of water between the two stages of `sp-raft-landings` | 64 w a second for 16 s |
-| Brick hoist (upward) | the Dig's hoist bay (216 w), `sp-tile-earth-fill` (108 w), `sp-shaft-dig` (684 w: shored earth, laterite footing under roots, brick with a niche, the flagstones edge-on), `sp-tile-brick-fill` (180 w), the head frame of `sp-hoist-gear` on the terrace | 1188 w: five and a half screens | 85 w a second for 14 s |
+| Brick hoist (upward) | the Dig's hoist bay (216 w), the Dig kit's fill (108 w), `sp-shaft-dig` (684 w: shored earth, laterite footing under roots, brick with a niche, the flagstones edge-on), the fig kit's fill (180 w), the head frame of `sp-hoist-gear` on the terrace | 1188 w: five and a half screens | 85 w a second for 14 s |
 
 - **The raft is a boat of the game's lake zones**, not a new kind of ride: the ride is a zone of
   open water with one `ferry` boat that is the play floor, and the raiders come alongside in
@@ -170,24 +281,26 @@ TAIL = '''
   into white-gold noon, the terrace floor level with the deck, the two lions still stone on their
   plinths.
 - A plate's top and bottom rows will not match the next picture's. Hide each join behind a beam of
-  `sp-tile-dig-ceiling`, a root of `sp-fig-hang`, or a band of `sp-fx-dust-low`.
+  the Dig's ceiling fringe (the lowest strip of `sp-tile-dig-blocks`), a root of `sp-fig-hang`, or
+  a band of `sp-fx-dust-low`.
 
 ## Terrain: each zone has its own ground
 
 The maps with real heights are in `plan.md`. The shapes are the game's own
 (`src/data/missions/ground-shapes.js`) and the tile terrain drawer of Ta Prohm and Preah Vihear:
 a zone names its kit (`tiles: 'sp-forest'` and so on), gives its `ground` as columns and heights,
-its `platforms` with `kind: 'tile'`, its `blocks` overhead and its `moats`. A fighter walks up a
-step of 8 w or less and jumps a taller one, up to 32 w; he jumps a gap of 40 w.
+its `platforms` with `kind: 'tile'`, its `blocks` overhead and its `moats`. Each kit is cut from
+the zone's one block sheet ("Tile kits: one block painting, cut 3 × 3"). A fighter walks up a step
+of 8 w or less and jumps a taller one, up to 32 w; he jumps a gap of 40 w.
 
 | Zone | Kit | Heights used (w) | What makes it not flat |
 | ---- | --- | ---------------- | ---------------------- |
-| Dry Forest | `sp-tile-forest-…`, `sp-tile-earth-fill` | −16 (gully), 0, +16, +32; shelves and the lookout at +48 and +64 | a root ramp, a bank, a gully 112 w wide with a cave under its overhang, crossed on a felled dead tree, a lookout deck, steps down to the landing |
-| Moat and Causeway | `sp-tile-moat-…`, `sp-tile-laterite-fill` | water, +8 (jetties), +16, +32; wall tops at +48 and +64 | a causeway in water, a broken span on two pier stumps, the gate platform, the inner arm 112 w wide crossed on a toppled tower shell with a low jetty under it, wall-top ledges |
-| The Ravine | `sp-tile-ravine-…` (two top strips: rim and bed) | −16 (bed), +16 (ledges), +48 (rims and the rock stack); shelves at +80 | two rims 64 w over a sand bed, ledges down, the tower bridge and the rope bridge 64 w over the bed, a rock stack, a cave and a seep pool under the east rim |
-| Fig Ruin | `sp-tile-fig-…`, `sp-tile-brick-fill` | 0 (the split), +32, +48, +64; slabs at +80 and +96; the enclosure wall at +96 | a heaved floor at three heights, a rubble pit under a root bridge, a split 64 w wide crossed on a toppled pier, slabs hung in aerial roots, a floor that breaks |
-| The Dig | `sp-tile-dig-…`, `sp-tile-earth-fill` | −16 (pool), 0, +16; shelf at +64; the ceiling's underside at +96, at +48 over the squeeze | a ceiling with holes, a seep pool under a broken plank walk, galleries at two heights, a low squeeze |
-| Lion Terrace | `sp-tile-terrace-…` over the fig kit's fill, faces and underside | 0, +16 (the two plinths and the porch); the gateway's lintel at +64 | two plinths, two leaning piers, a lintel out of the hero's reach (the lions' perch), the door's porch |
+| Dry Forest | `sp-forest`, from `sp-tile-forest-blocks` | −16 (gully), 0, +16, +32; shelves and the lookout at +48 and +64 | a root ramp, a bank, a gully 112 w wide with a cave under its overhang, crossed on a felled dead tree, a lookout deck, steps down to the landing |
+| Moat and Causeway | `sp-moat`, from `sp-tile-moat-blocks` | water, +8 (jetties), +16, +32; wall tops at +48 and +64 | a causeway in water, a broken span on two pier stumps, the gate platform, the inner arm 112 w wide crossed on a toppled tower shell with a low jetty under it, wall-top ledges |
+| The Ravine | `sp-ravine` and `sp-ravine-bed`, both from `sp-tile-ravine-blocks` (two top lips: rim and bed) | −16 (bed), +16 (ledges), +48 (rims and the rock stack); shelves at +80 | two rims 64 w over a sand bed, ledges down, the tower bridge and the rope bridge 64 w over the bed, a rock stack, a cave and a seep pool under the east rim |
+| Fig Ruin | `sp-fig`, from `sp-tile-fig-blocks` | 0 (the split), +32, +48, +64; slabs at +80 and +96; the enclosure wall at +96 | a heaved floor at three heights, a rubble pit under a root bridge, a split 64 w wide crossed on a toppled pier, slabs hung in aerial roots, a floor that breaks |
+| The Dig | `sp-dig`, from `sp-tile-dig-blocks` | −16 (pool), 0, +16; shelf at +64; the ceiling's underside at +96, at +48 over the squeeze | a ceiling with holes, a seep pool under a broken plank walk, galleries at two heights, a low squeeze |
+| Lion Terrace | `sp-terrace`, from `sp-tile-terrace-blocks` (its own fill and faces; no underside) | 0, +16 (the two plinths and the porch); the gateway's lintel at +64 | two plinths, two leaning piers, a lintel out of the hero's reach (the lions' perch), the door's porch |
 
 Every fight is on a flat run of seven blocks (112 w) or more. Height is for flavour, loot, short
 cuts and the raiders' perches, never a wall in the middle of a fight.

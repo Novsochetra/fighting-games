@@ -16,90 +16,38 @@ from pv_cut import resized, sheet_pieces, trimmed  # noqa: E402
 import kk_key  # noqa: E402
 from kk_dress import OUT, REVIEW, contact  # noqa: E402
 from kk_ramps import RAMPS, in_ramps, rgb  # noqa: E402
-from kk_under import CELL, toned, wall  # noqa: E402
+from kk_under import CELL, LIP, stone, toned, wall  # noqa: E402
+from kk_wall_marks import EARTH_ROOTS, burrow, crowbar, roots, streak  # noqa: E402
 
 pv_cut.keyed = kk_key.keyed
-TIMBER = [rgb(colour) for colour in RAMPS['timber']]
-EARTH_ROOTS = [rgb(colour) for colour in RAMPS['earth']] + [rgb(RAMPS['timber'][4])]
 
-def socket(core_kit, blocks, tall=8):
+
+def socket(core_kit, blocks, tall=8, face_kit='kk-tier'):
     # where a facing block was pried out: the red core showing in a hole with a dark top edge and
-    # a lit sill, a chip or two left on the sill
+    # a lit sill of the facing's own stone, a chip or two of it left on the sill
     width = blocks * CELL
     core = toned(wall(core_kit, width, CELL, 5).crop((0, 4, width, 4 + tall)), 0.8)
     out = Image.new('RGBA', (width, tall + 1))
     out.alpha_composite(core, (0, 0))
+
+    sill, chip = stone(face_kit, 0.97, LIP), stone(face_kit, 0.8)
     draw = ImageDraw.Draw(out)
     draw.line((0, 0, width - 1, 0), fill=(*rgb(RAMPS['teal'][0]), 255))
     draw.line((0, 1, width - 1, 1), fill=(*rgb(RAMPS['laterite'][0]), 255))
-    draw.line((0, tall, width - 1, tall), fill=(*rgb(RAMPS['honey'][4]), 255))
-    draw.point((3, tall - 1), fill=(*rgb(RAMPS['honey'][3]), 255))
-    draw.point((width - 5, tall - 1), fill=(*rgb(RAMPS['honey'][3]), 255))
+    draw.line((0, tall, width - 1, tall), fill=(*sill, 255))
+    draw.point((3, tall - 1), fill=(*chip, 255))
+    draw.point((width - 5, tall - 1), fill=(*chip, 255))
 
     return out
 
 
-def dark_socket(blocks, tall=10):
+def dark_socket(blocks, tall=10, face_kit='kk-top'):
     width = blocks * CELL - 2
     out = Image.new('RGBA', (width, tall))
     draw = ImageDraw.Draw(out)
     draw.rectangle((0, 0, width - 1, tall - 1), fill=(*rgb(RAMPS['slate'][0]), 255))
     draw.rectangle((1, tall - 3, width - 2, tall - 2), fill=(*rgb(RAMPS['slate'][1]), 255))
-    draw.line((0, tall - 1, width - 1, tall - 1), fill=(*rgb(RAMPS['bleached'][3]), 255))
-
-    return out
-
-
-def crowbar():
-    # a crowbar left in a joint, its bent claw up
-    out = Image.new('RGBA', (14, 12))
-    draw = ImageDraw.Draw(out)
-    draw.line((1, 11, 11, 2), fill=(*rgb(RAMPS['teal'][1]), 255))
-    draw.line((2, 11, 12, 2), fill=(*rgb('#6c7c84'), 255))
-    draw.line((12, 2, 13, 0), fill=(*rgb('#a4b4b8'), 255))
-    draw.point((11, 1), fill=(*rgb(RAMPS['teal'][1]), 255))
-
-    return out
-
-
-def streak(ramp, seed, wide=10, tall=30, shades=(0, 1)):
-    # a stain run down a wall from a joint
-    rng = np.random.default_rng(seed)
-    out = Image.new('RGBA', (wide, tall))
-    draw = ImageDraw.Draw(out)
-    for y in range(tall):
-        reach = (wide / 2) * (1 - y / tall) ** 0.6
-        for x in range(wide):
-            if abs(x - wide / 2 + rng.normal(0, 0.8)) < reach and rng.random() < 0.75 - 0.5 * y / tall:
-                draw.point((x, y), fill=(*rgb(RAMPS[ramp][shades[int(rng.integers(0, len(shades)))]]), 150))
-
-    return out
-
-
-def roots(seed, wide=26, tall=40, colours=TIMBER):
-    # roots let down a wall face: a few strands that wander and fork, lit on their left
-    rng = np.random.default_rng(seed)
-    out = Image.new('RGBA', (wide, tall))
-    draw = ImageDraw.Draw(out)
-    for start in rng.integers(3, wide - 3, 5):
-        x, length = int(start), int(rng.integers(tall // 2, tall))
-        for y in range(length):
-            x = int(np.clip(x + rng.choice((-1, 0, 0, 0, 1)), 1, wide - 2))
-            draw.point((x, y), fill=(*colours[3 if y < length * 0.6 else 2], 255))
-            draw.point((x + 1, y), fill=(*colours[1], 255))
-            if rng.random() < 0.08:
-                for step in range(int(rng.integers(3, 7))):
-                    draw.point((x - 1 - step, y + step), fill=(*colours[2], 255))
-
-    return out
-
-
-def burrow():
-    out = Image.new('RGBA', (13, 9))
-    draw = ImageDraw.Draw(out)
-    draw.ellipse((0, 0, 12, 8), fill=(*rgb(RAMPS['earth'][0]), 255))
-    draw.ellipse((2, 1, 10, 6), fill=(*rgb(RAMPS['teal'][0]), 255))
-    draw.arc((0, 0, 12, 8), 20, 160, fill=(*rgb(RAMPS['earth'][4]), 255))
+    draw.line((0, tall - 1, width - 1, tall - 1), fill=(*stone(face_kit, 0.5, LIP), 255))
 
     return out
 

@@ -1,0 +1,118 @@
+:root {
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  background: var(--color-night-deep);
+  color: var(--color-cream);
+  font-family: var(--font-display);
+  font-size: var(--font-size-sm);
+}
+
+.tour {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 22rem;
+  gap: 12px;
+  height: 100vh;
+  padding: 12px;
+  box-sizing: border-box;
+}
+
+.tour-stage {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 0;
+}
+
+#game {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: var(--color-black);
+}
+
+.tour-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow-y: auto;
+}
+
+.tour-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.tour-bar button,
+.tour-bar select {
+  padding: 6px 10px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  background: var(--color-panel);
+  color: var(--color-cream);
+  font: inherit;
+  cursor: pointer;
+}
+
+.tour-bar button:hover:not(:disabled) {
+  border-color: var(--color-amber);
+}
+
+.tour-bar button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.tour-main {
+  flex: 1;
+  background: var(--color-amber);
+  color: var(--color-ink);
+  font-weight: var(--font-weight-bold);
+}
+
+.tour-zones button[aria-current='true'] {
+  border-color: var(--color-amber);
+  color: var(--color-amber);
+}
+
+.tour-status {
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: var(--radius-md);
+  background: var(--color-panel);
+  color: var(--color-sand);
+}
+
+.tour-stuck p,
+.tour-help {
+  margin: 0;
+  color: var(--color-lilac-muted);
+  font-size: var(--font-size-xs);
+}
+
+.tour-stuck ol {
+  margin: 4px 0 0;
+  padding-left: 20px;
+}
+
+.tour-stuck button {
+  padding: 2px 6px;
+}
+
+@media (width < 900px) {
+  .tour {
+    grid-template-columns: 1fr;
+    height: auto;
+  }
+
+  #game {
+    flex: none;
+    aspect-ratio: 16 / 9;
+  }
+}

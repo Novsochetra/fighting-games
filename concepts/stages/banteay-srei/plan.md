@@ -137,7 +137,7 @@ walks on. No button, no new move.
 | sky                               | `bs-sky-moat`, then `bs-sky-morning`                                   | still; cross-faded over the ride                                              |
 | far bank and water                | `bs-moat-far`, `bs-moat-water`                                         | sink slowly                                                                   |
 | treetops and tower tops           | `bs-ride-canopy`                                                       | 0.3 downward: comes up into view as the pallet clears the wall                |
-| the wall, then the scaffold tower | `bs-shaft-wall`, `bs-tile-laterite-fill`                               | scrolls down at the ride's speed                                              |
+| the wall, then the scaffold tower | `bs-shaft-wall`, the fill cells of the Causeway's kit                  | scrolls down at the ride's speed                                              |
 | the far guide mast                | `bs-tile-hoist-masts`                                                  | with the wall                                                                 |
 | the pallet                        | `bs-hoist`                                                             | still; jolts when it starts, when the counterweight passes, and when it stops |
 | fighters                          |                                                                        |                                                                               |
@@ -239,7 +239,7 @@ tables counts blocks from the zone's left end. The maps were drawn by a script f
 every column, so the heights are real.
 
 ```
-=  top strip, the walk line     #  fill                     /  \  stair run, steps of 8 w
+=  top cells, the walk line     #  fill                     /  \  stair run, steps of 8 w
 ~  floating shelf: a bamboo platform, a stone beam, a scaffold deck on poles
 -  bridge or plank walkway      _  timber deck on posts     x  deck that breaks
 v  the underside of a lintel    w  water                    :  rope
@@ -419,32 +419,79 @@ beat 1     2              3
 
 ## Tile kit
 
-The user's reference picture shows ground built from many pieces at many heights: block
+The user's first reference picture showed ground built from many pieces at many heights: block
 platforms with a lip, steps and terraces, overhangs with things hanging under them, bridges,
-decks, things to stand on over and under each other. This batch holds that kind of kit for each
-of Banteay Srei's zones, in our own design and this stage's own earth, laterite, sandstone and
-bamboo. The reference is for the idea only; nothing of its layout or its content is copied.
+decks, things to stand on over and under each other. The maps above keep that. Their second
+reference shows how such ground is made, the classic way: a square frame of rocky ground with a
+soft, rounded, bumpy rim of the same rock all the way round, a small single block beside it, and
+under them a separate strip of grass that lies along the top of the ground. A whole map is laid
+from those few pieces and looks the same everywhere. So each zone's ground here is **one
+painting** of one rounded block, cut 3 × 3 (corner, edge, corner / edge, centre, edge / corner,
+edge, corner): every cell of a kit shares one palette, one light and one stone size, and the
+rounded rim makes every join clean. The references are for the idea only; nothing of their
+layout or their content is copied.
+
+Before, each kit was seven to nine separate paintings (a top strip, end caps, a fill, an
+underside, steps, faces), and separate paintings never agree in colour, value, stone size or
+light. Those 23 jobs are out of the batch; eight block sheets are in.
 
 **One block is 16 w** (32 s). A walked step is half a block (8 w); a jumped step is one block.
-Every built sheet says "every block the same size … on one regular pixel grid"; the earth sheets
-say "equal square units".
 
-| Piece                  | Sugar-Palm Road                                               | The Causeway (and the Moat's landings)                        | The Courts                                                 | Central Platform                                       |
-| ---------------------- | ------------------------------------------------------------- | ------------------------------------------------------------- | ---------------------------------------------------------- | ------------------------------------------------------ |
-| top strip with its lip | `-road-top` (twice): wheel ruts, dew-wet grass, fallen fronds | `-way-top` (twice): laterite paving, a rounded sandstone kerb | `-court-top` (twice): flagstones over a lotus-petal plinth | `-arena-top`: flagstones over a deep moulded base      |
-| end caps               | `-road-caps`: a slumped earth bank                            | `-way-caps`: stepped laterite                                 | `-court-caps`: a moulded plinth end                        | `-arena-caps`: the platform's corner                   |
-| fill                   | `bs-tile-earth-fill`                                          | `bs-tile-laterite-fill`                                       | `bs-tile-sandstone-fill`                                   | the Courts'                                            |
-| underside              | `-road-under`: clods, roots, a creeper                        | `-way-under`: laterite teeth, dry moss                        | `-court-ceiling`: the underside of a lintel                | —                                                      |
-| steps                  | `-road-steps`: one block, two blocks, a walked flight         | `-way-steps`: the same, in laterite                           | `-court-steps`; `bs-tile-scaffold-ramp` (twice)            | the Courts'                                            |
-| floating pieces        | `-road-ledges`: bamboo platforms between palms                | `-way-ledges`: stone beams on capitals                        | `bs-tile-scaffold-decks`                                   | the sling loads of `bs-fx-boss`, once they have fallen |
-| vertical faces         | `-road-face`                                                  | `-way-face`                                                   | `-court-face`                                              | the Courts'                                            |
-| supports and overheads | `bs-stilt-deck`, the cribs of `bs-trunk-bridge`               | `-way-pillars`, `-way-gate`                                   | `bs-tile-scaffold-posts`, `bs-low-gate`                    | `bs-arena-back`, `bs-slab-tilt`                        |
-| small dressing         | `-road-dress`                                                 | `-way-dress`                                                  | `-court-dress`                                             | `-arena-dress`                                         |
+**The block sheet** is one job per zone, in the batch twice (`bs-tile-<zone>-blocks` and its
+`-b`), on magenta, in the zone's own light. On it, set well apart and painted together:
+
+- **A, the solid block**: a square of the zone's ground with a soft rounded rim on all four
+  sides and an even fill of small stones of one size. Cut 3 × 3: four corners, four edge
+  middles, the centre.
+- **B, the frame**: a square ring of the same ground with a hole of magenta in the middle,
+  rimmed outside and round the hole. Its inside corners are the inner corners.
+- **C, the bar**: three times as wide as it is tall, rimmed all round: a floating ledge.
+- **D, the single block**: a third of A, rimmed all round: a lone block, a stepping stone.
+- **E, the top lip**: a long strip of what lies along the walkable top, with a rounded end at
+  each side. Code lays it along every top edge and over the top corners.
+- **F, the fringe**: a strip of what hangs under the ground. Code hangs it under every
+  underside. The Central Platform has none: nothing overhangs there.
+
+Each prompt says it is one single painting, every piece in the same colours and the same light,
+the rim the same on every piece, the stones one size, the fill evenly patterned. None asks for a
+grid, numbers, tile lines or labels: the cutter finds the grid. `prompts.md` ("Tile kits: one
+block painting, cut 3 × 3") says how a sheet becomes the engine's 128 × 128 atlas; the atlas
+keeps its layout, so the engine does not change.
+
+| Piece                    | Sugar-Palm Road                                                                                                           | The Causeway (and the Moat's landings)                                                                                      | The Courts                                                                                                               | Central Platform                                                                                                                 |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------- |
+| block sheet              | `-road-blocks` (twice)                                                                                                    | `-way-blocks` (twice)                                                                                                       | `-court-blocks` (twice)                                                                                                  | `-arena-blocks` (twice)                                                                                                          |
+| kit                      | `bs-road`                                                                                                                 | `bs-way`                                                                                                                    | `bs-court`                                                                                                               | `bs-arena`                                                                                                                       |
+| palette, word for word   | red-ochre, warm tan, straw-gold, dew-wet olive green and bottle green, the deepest shade a deep umber-brown and not black | rust-orange, dark red-brown, terracotta, apricot and dry sage green, the deepest shade a dark red-brown umber and not black | fired terracotta, burnt orange, apricot, charcoal-grey and olive, the deepest shade a deep red-brown umber and not black | fired terracotta, burnt orange, bright apricot, pale gold and cream sand, the deepest shade a deep red-brown umber and not black |
+| rim                      | rounded earth clods and half-buried stones                                                                                | big rounded worn laterite kerb stones                                                                                       | a rolled sandstone moulding with one row of lotus petals                                                                 | a deep moulding of two rolls with lotus petals between                                                                           |
+| fill                     | layered red-ochre earth with gravel and thin roots                                                                        | small pitted laterite blocks in level courses                                                                               | small close-fitted sandstone blocks in courses, lichen and moss                                                          | large square sandstone slabs, swept clean, sand in the joints                                                                    |
+| top lip (E)              | dew-wet grass and moss, rice straw, fallen fronds                                                                         | a row of rounded sandstone kerb stones, dry grass in the joints                                                             | flagstones with a moulded lip, dry leaves and sand                                                                       | flagstones with a deep moulded lip, a little sand                                                                                |
+| fringe (F)               | grass roots, palm roots, a creeper                                                                                        | beards of dry moss, dry grass, thin roots                                                                                   | dry moss, thin roots, a creeper: under the lintels                                                                       | —                                                                                                                                |
+| steps                    | half blocks of the kit                                                                                                    | half blocks of the kit                                                                                                      | half blocks of the kit; the raiders' `bs-tile-scaffold-ramp` (twice)                                                     | half blocks of the kit                                                                                                           |
+| made shelves, not ground | `-road-ledges`: bamboo platforms between palms                                                                            | `-way-ledges`: stone beams on capitals                                                                                      | `bs-tile-scaffold-decks`                                                                                                 | the sling loads of `bs-fx-boss`, once they have fallen                                                                           |
+| supports and overheads   | `bs-stilt-deck`, the cribs of `bs-trunk-bridge`, `bs-road-works`                                                          | `-way-pillars`, `-way-gate`, `bs-way-posts`, `bs-piers`                                                                     | `bs-tile-scaffold-posts`, `bs-low-gate`                                                                                  | `bs-arena-back`, `bs-slab-tilt`                                                                                                  |
+| small dressing           | `-road-dress`                                                                                                             | `-way-dress`                                                                                                                | `-court-dress`                                                                                                           | `-arena-dress`                                                                                                                   |
 
 (A name that starts with `-` is short for `bs-tile…`.) Each zone's pieces are painted in that
 zone's light. The Moat has no kit of its own: its floor is the three decks, and its two landings
 are the Causeway's kit under `bs-piers`.
 
+- **One palette a zone, a different one next door.** Ochre earth under green grass on the road;
+  rust and red-brown laterite on the Causeway; terracotta stone with lichen grey and olive moss
+  in the Courts; the same stone swept clean, with gold and cream sand, on the platform. The
+  Courts and the platform are one temple's stone and cannot be far apart in colour: they differ
+  by their accents, by the size of their stones (small coursed blocks, large square slabs) and
+  by their rims (one rolled moulding, two).
+- **Everything in a kit names its zone's palette, word for word**: the shelves, the supports and
+  overheads, the back walls (`bs-court-back`, `bs-arena-back`), the dressing sheet and the zone's
+  mock, and with the Causeway's also `bs-east-gate` and the wall of `bs-shaft-wall`, which is
+  laid on with the same kit's fill. A thing of timber adds its own grey-brown and golden-tan.
+- **The pink stone stays an orange red on every block sheet**: terracotta and burnt orange,
+  "never a pink, a crimson or a wine red", with warm umber shade.
+- **What is not ground.** No other job paints a piece of walkable ground. What else a fighter
+  stands on is a made thing with a picture of its own: the shelves above (deck pictures, which
+  the engine has), the stilt deck, the trunk bridge and the plank walkway, the landings, the
+  rafts, the ferry, the pallet, the raiders' ramp, and the platform's three slabs that tip.
 - **Small things on the tiles.** Four dressing sheets, `bs-moat-dress` for the water,
   `bs-dress-village` (whose road it is), `bs-dress-raiders` (who is here), `bs-dress-offerings`
   (whose temple it is), and `bs-lamps`. No run of tiles should show bare for more than three
@@ -510,17 +557,17 @@ off the sugar pan and incense at the spirit house (`bs-fx-smoke`). Mist that dri
 
 ## Hazards
 
-| Hazard          | Where                            | What it does                                                  | Art                                           |
-| --------------- | -------------------------------- | ------------------------------------------------------------- | --------------------------------------------- |
-| the sugar pan   | Sugar-Palm Road, wave 2          | burns whoever is knocked into its fire                        | the game's campfire, under `bs-dress-village` |
-| shallow water   | the sluice gap, the stream       | slow wading                                                   | `bs-road-water`                               |
-| the low lintels | the east gate, the two low gates | no high jump under them: the fight stays on the floor         | `bs-tile-court-ceiling`, `bs-low-gate`        |
-| the moat        | The Moat                         | a fall off a deck costs what a fall in a moat does            | `bs-moat-water`, `bs-fx-water`                |
-| drifting trunk  | The Moat                         | knocks down whoever stands in its way; jump it or break it    | `bs-drift-trunk`                              |
-| barricades      | the low gates                    | hold a court shut until broken                                | `bs-barricade-break`                          |
-| tilting slab    | Central Platform                 | tips and slides whoever stands on its low end                 | `bs-slab-tilt`                                |
-| falling stones  | Central Platform                 | a sling load falls where its shadow lies                      | `bs-fx-boss`, `bs-fx-dust`                    |
-| the roar        | Central Platform                 | a wave along the floor: jump it or stand behind a fallen load | `bs-fx-boss-light`                            |
+| Hazard          | Where                            | What it does                                                  | Art                                                                                  |
+| --------------- | -------------------------------- | ------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
+| the sugar pan   | Sugar-Palm Road, wave 2          | burns whoever is knocked into its fire                        | the game's campfire, under `bs-dress-village`                                        |
+| shallow water   | the sluice gap, the stream       | slow wading                                                   | `bs-road-water`                                                                      |
+| the low lintels | the east gate, the two low gates | no high jump under them: the fight stays on the floor         | `bs-tile-way-gate`, `bs-low-gate`, the under cells and the fringe of the Courts' kit |
+| the moat        | The Moat                         | a fall off a deck costs what a fall in a moat does            | `bs-moat-water`, `bs-fx-water`                                                       |
+| drifting trunk  | The Moat                         | knocks down whoever stands in its way; jump it or break it    | `bs-drift-trunk`                                                                     |
+| barricades      | the low gates                    | hold a court shut until broken                                | `bs-barricade-break`                                                                 |
+| tilting slab    | Central Platform                 | tips and slides whoever stands on its low end                 | `bs-slab-tilt`                                                                       |
+| falling stones  | Central Platform                 | a sling load falls where its shadow lies                      | `bs-fx-boss`, `bs-fx-dust`                                                           |
+| the roar        | Central Platform                 | a wave along the floor: jump it or stand behind a fallen load | `bs-fx-boss-light`                                                                   |
 
 Already in the game and used again: the campfire, the lake's drift logs (as the trunk), falling
 blocks, the shockwave and the rift (the crack that runs the floor in the boss's second phase).
@@ -587,33 +634,36 @@ of faces). His animated frames come later from another tool.
 
 The whole list, with sizes and how to cut each, is in `prompts.md`. In short:
 
-| Group                                      | Jobs | For                                                                                                                                                                                                                            |
-| ------------------------------------------ | ---- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| sky plates and cards                       | 7    | four skies (the first one twice), mission card, summary picture                                                                                                                                                                |
-| Sugar-Palm Road                            | 19   | far, middle, near, the paddy band, front; the road's tile kit (its top twice) and earth fill; the stilt house, the trunk bridge (twice), the sluice works, the water                                                           |
-| The Causeway                               | 19   | far, middle, near, the boundary posts, the east gate (twice), front; the causeway's tile kit (its top twice) and laterite fill; pillars, the gate passage, the palisade                                                        |
-| The Moat                                   | 14   | far bank, the temple across the water (twice), near, front, the water; the raft (twice), the ferry (twice), the raider boat, the landings, lotus and floats, the drifting trunk                                                |
-| The Courts                                 | 22   | back wall, near; the library (twice), the maiden wall (twice), the low gate, front; the court's tile kit (its top twice) and sandstone fill; scaffold decks, posts and ramp (twice); the scaffold and the barricade that break |
-| Central Platform                           | 13   | the three towers (twice), the back edge with its pedestals, the pediment (twice), the gantry, props, front; the platform's tiles; the tilting slab (twice)                                                                     |
-| platforms, lamps, story dressing           | 5    | used in every zone                                                                                                                                                                                                             |
-| breakables                                 | 3    | crate and tub, jar and pots, sacks and rack                                                                                                                                                                                    |
-| hiding obstacles                           | 3    | ten obstacles on three sheets                                                                                                                                                                                                  |
-| effects on magenta                         | 2    | debris; the boss's sling loads and their shadows                                                                                                                                                                               |
-| dawn, mist, dust, water and light on black | 15   | the dawn wash (twice), sun shafts, mist (twice), veil, smoke, lamp light, flames, water glitter, dust, the waking light (twice), motes, the boss's light                                                                       |
-| life                                       | 5    | mynah, egret, small animals, buffalo, leaves                                                                                                                                                                                   |
-| loot                                       | 1    | food, treasure and the bell                                                                                                                                                                                                    |
-| the hoist ride                             | 8    | the wall and tower (twice), the pallet (twice), its two stations, its gear, the guide masts, the treetops that sink past                                                                                                       |
-| end door                                   | 3    | the west gate pavilion: two seeds, and a taller one                                                                                                                                                                            |
-| raiders                                    | 2    | Pry Bar, Poler                                                                                                                                                                                                                 |
-| guardians                                  | 6    | the three statues kneeling (twice), the waking in four poses, one standing reference for each head                                                                                                                             |
-| boss                                       | 4    | idle (twice), the kneeling shake, his parts                                                                                                                                                                                    |
-| zone mocks                                 | 5    | one screen per zone: the look to build toward                                                                                                                                                                                  |
+| Group                                      | Jobs | For                                                                                                                                                                                                                     |
+| ------------------------------------------ | ---- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| sky plates and cards                       | 7    | four skies (the first one twice), mission card, summary picture                                                                                                                                                         |
+| Sugar-Palm Road                            | 14   | far, middle, near, the paddy band, front; the road's block sheet (twice), its bamboo shelves and its dressing; the stilt house, the trunk bridge (twice), the sluice works, the water                                   |
+| The Causeway                               | 14   | far, middle, near, the boundary posts, the east gate (twice), front; the causeway's block sheet (twice), its stone beams and its dressing; pillars, the gate passage, the palisade                                      |
+| The Moat                                   | 14   | far bank, the temple across the water (twice), near, front, the water; the raft (twice), the ferry (twice), the raider boat, the landings, lotus and floats, the drifting trunk                                         |
+| The Courts                                 | 17   | back wall, near; the library (twice), the maiden wall (twice), the low gate, front; the court's block sheet (twice) and its dressing; scaffold decks, posts and ramp (twice); the scaffold and the barricade that break |
+| Central Platform                           | 13   | the three towers (twice), the back edge with its pedestals, the pediment (twice), the gantry, props, front; the platform's block sheet (twice) and its dressing; the tilting slab (twice)                               |
+| platforms, lamps, story dressing           | 5    | used in every zone                                                                                                                                                                                                      |
+| breakables                                 | 3    | crate and tub, jar and pots, sacks and rack                                                                                                                                                                             |
+| hiding obstacles                           | 3    | ten obstacles on three sheets                                                                                                                                                                                           |
+| effects on magenta                         | 2    | debris; the boss's sling loads and their shadows                                                                                                                                                                        |
+| dawn, mist, dust, water and light on black | 15   | the dawn wash (twice), sun shafts, mist (twice), veil, smoke, lamp light, flames, water glitter, dust, the waking light (twice), motes, the boss's light                                                                |
+| life                                       | 5    | mynah, egret, small animals, buffalo, leaves                                                                                                                                                                            |
+| loot                                       | 1    | food, treasure and the bell                                                                                                                                                                                             |
+| the hoist ride                             | 8    | the wall and tower (twice), the pallet (twice), its two stations, its gear, the guide masts, the treetops that sink past                                                                                                |
+| end door                                   | 3    | the west gate pavilion: two seeds, and a taller one                                                                                                                                                                     |
+| raiders                                    | 2    | Pry Bar, Poler                                                                                                                                                                                                          |
+| guardians                                  | 6    | the three statues kneeling (twice), the waking in four poses, one standing reference for each head                                                                                                                      |
+| boss                                       | 4    | idle (twice), the kneeling shake, his parts                                                                                                                                                                             |
+| zone mocks                                 | 5    | one screen per zone: the look to build toward                                                                                                                                                                           |
 
-156 jobs, 23 of them second seeds.
+141 jobs, 24 of them second seeds.
 
 ## Rules kept from Kulen, Tonle Sap, Ta Prohm, Preah Vihear, Koh Ker and Bokor
 
 - **One batch, one pod session.** No test round. The risky prompts are in the batch twice.
+- **One block painting for each zone's ground**, cut 3 × 3, and always twice: it is the riskiest
+  picture of its zone. No other job paints walkable ground, and every job in a kit names the
+  zone's palette word for word. This rule is new with this mission's kits; see "Tile kit".
 - **Body only.** Rafts, the hoist, raiders, guardians and the boss say "no mist, no glow …
   nothing touching the edges".
 - **Nothing woven, meshed or see-through.** No net or cage on the hoist, no rungs on a scaffold,
@@ -632,7 +682,8 @@ The whole list, with sizes and how to cut each, is in `prompts.md`. In short:
 
 ## Round 1
 
-`scripts/batch1.json`: 156 jobs, names `bs-…`, seeds 24001–24156, every job on a seed of its own.
+`scripts/batch1.json`: 141 jobs, names `bs-…`, seeds between 24001 and 24164, every job on a seed
+of its own. The jobs that stayed keep the seeds they had; the eight block sheets take 24157–24164.
 Run it once on a pod, never on the local ComfyUI; the commands are at the top of `prompts.md`.
 Paintings land in `~/ComfyUI-Shared/output/banteay-srei/`. Nothing has been run.
 
@@ -678,6 +729,32 @@ Paintings land in `~/ComfyUI-Shared/output/banteay-srei/`. Nothing has been run.
 - **The stilt house.** The first fight is under a villager's house. Nobody is at home and
   nothing of the house breaks; the breakables on the road stand at the sugar camp and in the
   raiders' yard. Say if the house should be a raider shelter instead.
-- **Seeds.** 156 of the mission's 999 seeds are used.
+- **The block sheets.** Where one rounded block does not fit this mission, and what was done:
+  - **The Moat has no ground.** Its floor is three decks and its landings are the Causeway's kit,
+    so it has no block sheet.
+  - **The shelves are made things.** The bamboo platforms, the stone beams and the scaffold decks
+    keep their own jobs and are drawn as deck pictures. Each sheet still has its bar (C) and its
+    single block (D), which no map of this mission uses yet. Say if a shelf should be plain
+    ground instead: its job then goes.
+  - **The platform's floor is mostly the three slabs that tip**, a moving floor with a picture of
+    its own (`bs-slab-tilt`). The platform's kit lays the court at its foot, its steps, its
+    corners and its body.
+  - **The Courts and the platform are the same stone.** Their palettes share terracotta, burnt
+    orange and apricot. If the two read as one terrain, the Courts' floor could be asked for
+    older and darker, or the platform could use the Courts' kit and drop its own sheet (two
+    jobs).
+  - **A temple floor has a moulded edge, not a bumpy one.** The Courts' and the platform's sheets
+    ask for a rolled moulding with lotus petals as the rim, the same all the way round, as the
+    cut needs. A real plinth has no moulding down its sides. If petals on a side read wrong, the
+    rim can be a plain roll and the petals stay on the top lip only.
+  - **The landings.** `bs-piers` still paints the two quays with their steps down to the water,
+    in the Causeway's palette, over the kit. If the join shows, lay the quays from the kit and
+    cut `bs-piers` down to the mooring posts and the hoist's foot.
+  - **The frame** is the hardest piece for a model: its wall must be a third of its width and its
+    hole square. That is why every block sheet is in the batch twice.
+  - **The cutter is not written.** `prompts.md` says what it must do; the kit atlas keeps its
+    layout, so the game's code does not change.
+- **Seeds.** 164 of the mission's 999 seeds are taken: 141 by the batch's jobs, and 23 by the
+  cell paintings the block sheets replaced, which are not used again.
 - **The mocks** (`bs-mock-…`) are five jobs that make no game art. Cut them if the batch must be
   shorter.

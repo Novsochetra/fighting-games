@@ -23,7 +23,11 @@ def rgb(hex_colour):
     return tuple(int(hex_colour[i:i + 2], 16) for i in (1, 3, 5))
 
 
-PALETTE = np.array([rgb(colour) for ramp in RAMPS.values() for colour in ramp], dtype=float)
+def ramp(*names):
+    return np.array([rgb(colour) for name in names for colour in RAMPS[name]], dtype=float)
+
+
+PALETTE = ramp(*RAMPS)
 OLIVE = np.array([rgb(colour) for colour in RAMPS['growth'][:3]], dtype=float)
 
 
@@ -39,12 +43,12 @@ def hero_green(colours):
     return (green > red + 24) & (green > blue + 12)
 
 
-def toward_ramps(image, strength=0.45):
+def toward_ramps(image, strength=0.45, palette=PALETTE):
     values = np.asarray(image.convert('RGBA')).astype(float)
     solid = values[..., 3] > 0
     colours, inverse = np.unique(values[solid][:, :3], axis=0, return_inverse=True)
 
-    target = nearest(colours, PALETTE)
+    target = nearest(colours, palette)
     moved = colours + (target - colours) * strength
     green = hero_green(colours)
     if green.any():

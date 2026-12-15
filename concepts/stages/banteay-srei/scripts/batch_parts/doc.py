@@ -1,20 +1,22 @@
 # the words of prompts.md round its tables; make_batch.py fills in the counts and the tables
 HEAD = '''# Banteay Srei, round 1: the whole stage
 
-{jobs} Krea jobs in `scripts/batch1.json` (names `bs-…`, seeds 24001–{last}), in order from low
-risk to high risk inside each part, to run as one batch in one pod session: there is no test run
-and no later round. The {twins} riskiest prompts are in it twice, the second time as a `-b` job on
-the next seed, so the better of the two is picked without going back to the pod.
+{jobs} Krea jobs in `scripts/batch1.json` (names `bs-…`, seeds between 24001 and {last}), in order
+from low risk to high risk inside each part, to run as one batch in one pod session: there is no
+test run and no later round. The {twins} riskiest prompts are in it twice, the second time as a
+`-b` job on the next seed, so the better of the two is picked without going back to the pod.
 
 They cover every zone of `plan.md` back to front (sky, far, middle, near, play plane, foreground),
-a tile kit of its own for every zone (top edge with its lip, end caps, fill, underside, steps,
-floating pieces, wall faces, a sheet of small dressing), the things the hero crosses on (a
-palm-trunk bridge, a convoy of two rafts and a rope ferry, the raiders' stone hoist with the tall
-picture that scrolls past it, a scaffold deck that gives way), the low gates and their
-barricades, the hiding obstacles, things to break, dawn light, mist, dust and the waking light on
-black, things that are alive, loot, two new raiders, the kneeling guardians asleep and awake, the
-boss's reference pictures, the end door, and one mock screen per zone. Everything the raiders
-built is our own design, and no character, vehicle, logo or picture of another game is asked for.
+a tile kit of its own for every zone, cut from one painting of its ground (a rounded block, a
+frame, a bar, a small block, the lip that lies along every top and the fringe that hangs under
+it), with the zone's made shelves, its set pieces and a sheet of small dressing, the things the
+hero crosses on (a palm-trunk bridge, a convoy of two rafts and a rope ferry, the raiders' stone
+hoist with the tall picture that scrolls past it, a scaffold deck that gives way), the low gates
+and their barricades, the hiding obstacles, things to break, dawn light, mist, dust and the
+waking light on black, things that are alive, loot, two new raiders, the kneeling guardians
+asleep and awake, the boss's reference pictures, the end door, and one mock screen per zone.
+Everything the raiders built is our own design, and no character, vehicle, logo or picture of
+another game is asked for.
 
 No job uses `init`. `scripts/make_batch.py` wrote both `scripts/batch1.json` and this file from
 `scripts/batch_parts/`: change a prompt there and run `python3 scripts/make_batch.py` again, so
@@ -30,15 +32,19 @@ python3 scripts/fetch.py scripts/batch1.json
 python3 ../../runpod/comfy_pod.py down         # the pod bills until this runs
 ```
 
-At about 13 s a painting on the pod, the batch takes about 34 minutes. Paintings land in
+At about 13 s a painting on the pod, the batch takes about {minutes} minutes. Paintings land in
 `~/ComfyUI-Shared/output/banteay-srei/`.
 
 Always set `COMFY_URL`: without it `gen.py` queues on the local ComfyUI, which is not to be used.
 `scripts/gen.py`, `scripts/fetch.py` and `scripts/template.json` are Bokor's, with the output
 folder changed to `banteay-srei` and nothing else.
 
-**Seeds.** Mission 24 owns 24001–24999. Every job has a seed of its own, in batch order from
-24001 to {last}; a `-b` twin takes the seed after its first job's. No seed comes twice.
+**Seeds.** Mission 24 owns 24001–24999. Every job has a seed of its own and no seed comes twice;
+a `-b` twin takes the seed after its first job's. The jobs that were in the batch before the tile
+kits became block sheets keep the seeds they had (`scripts/batch_parts/seeds.py`). The 23 seeds
+of the cell paintings the block sheets replaced (24013–24018, 24020, 24034–24039, 24041,
+24068–24074, 24090 and 24091) are not used again. The eight block-sheet jobs take 24157–{last},
+the next seeds after the highest ever used.
 
 ## Rules in every prompt
 
@@ -92,12 +98,48 @@ folder changed to `banteay-srei` and nothing else.
     border and un-mixes the edge pixels), not with a fixed magenta test. Look at each cut for
     holes in lit apricot edges and in shaded joints before it is scaled. If a stray pink pixel
     survives, the palette fold pulls it to terracotta (`#c8643c`).
-  - **The riskiest stone sheets are in the batch twice**: `bs-tile-court-top`, `bs-east-gate`,
-    `bs-temple-across`, `bs-library`, `bs-devata-wall`, `bs-towers`, `bs-pediment`,
-    `bs-slab-tilt`, `bs-guard-kneel` and `bs-boss`.
+  - **The riskiest stone sheets are in the batch twice**: `bs-tile-court-blocks`,
+    `bs-tile-arena-blocks`, `bs-east-gate`, `bs-temple-across`, `bs-library`, `bs-devata-wall`,
+    `bs-towers`, `bs-pediment`, `bs-slab-tilt`, `bs-guard-kneel` and `bs-boss`.
   - **Nothing else keyed is pink either.** Lotus flowers are "cream-white", the egret is
     "cream-white … never pure white and never pink", jasmine is white, marigolds are orange, the
     raiders' krama is "brick-red and cream".
+- **A zone's ground comes from its one block sheet only.** `bs-tile-road-blocks`,
+  `bs-tile-way-blocks`, `bs-tile-court-blocks` and `bs-tile-arena-blocks` each paint the whole
+  ground of their zone as one picture ("Tile kits: one block painting, cut 3 × 3" says what is
+  on it and how it is cut), and no other job paints a piece of walkable ground. What else a
+  fighter stands on is a made thing or a set piece with a picture of its own: the bamboo shelves,
+  the stone beams and the scaffold decks (`bs-tile-road-ledges`, `bs-tile-way-ledges`,
+  `bs-tile-scaffold-decks`), the stilt deck, the trunk bridge and the plank walkway, the two
+  landings, the rafts, the ferry and the pallet, the raiders' ramp, and the three slabs that tip.
+  - **A block sheet is one painting, and says so**: "every piece is painted together in the same
+    colours … and in the same light, the rim is the same thickness and has the same rounding on
+    every piece, the … are the same size on every piece, the filling is evenly patterned so that
+    it repeats, every side is straight and every top is level between the rounded corners", with
+    "flat magenta between the pieces and in the hole of the frame, nothing touching the edges of
+    the picture, nothing standing on the pieces". No block sheet names a grid, a number, a tile
+    line or a label, because a model draws what is named: the cutter finds the grid.
+  - **Each zone's ground is one palette**, a constant of colour words that ends in its deepest
+    shade, said word for word in the zone's block sheet and in every other job that belongs to
+    its kit or paints the same earth or stone (the shelves, the set pieces, the back walls, the
+    dressing sheet, the zone's mock):
+    - Sugar-Palm Road: "{pal_road}",
+    - the Causeway, both landings of the Moat and the wall of the hoist ride: "{pal_way}",
+    - the Courts: "{pal_court}",
+    - the Central Platform: "{pal_arena}".
+  - **Neighbours differ**: ochre earth under green grass, then rust and red-brown laterite, then
+    terracotta stone with lichen grey and olive moss, then the same stone swept clean, with gold
+    and cream sand.
+  - **How a kept job says it**: "in the same colours as the ground tiles beside it" and then the
+    palette; a made thing of timber adds "beside the grey-brown, golden-tan and pale hemp of its
+    own timber, bamboo and rope", a dressing sheet "beside the plain colours of their own timber,
+    clay and iron", and a mock says "the ground all in" the palette. Things that only stand on
+    the ground (crates, carts, obstacles, breakables, fighters) keep their own colours and are
+    tinted to the zone in code.
+  - **The pink-stone rule holds in all four block sheets.** The Courts' and the Platform's carry
+    the stone sentence above word for word. The road's and the Causeway's say of their earth and
+    their laterite "the reds of it an orange red like fired clay and rust and never a pink, a
+    crimson or a wine red". All four end "no pink, no magenta, no crimson, no purple".
 - **Warm earth colours, with one cold light.** Red earth, rust laterite, terracotta stone,
   straw-gold thatch, golden-tan bamboo, grey-brown timber. "No purple" is in all {jobs} prompts;
   the skies and the pictures on black add "no violet". The only cold thing in the mission is the
@@ -168,16 +210,114 @@ folder changed to `banteay-srei` and nothing else.
 As on Bokor. **w** is a world pixel: the view is 384 × 216 w, the road's surface is row 184,
 every backdrop layer is 216 rows tall. **s** is a sprite pixel, half a world pixel: fighters,
 props, platforms and effects are stored twice as fine. The hero is 60 s tall, 30 w on screen. One
-block of the tile kit is 16 w.
+block of the tile kit is 16 w, and a kit is cut from its zone's one block sheet (see "Tile kits:
+one block painting, cut 3 × 3").
 
 A `21:9` painting is 1568 × 672, so `key 0.3214` gives 504 × 216. A `16:9` is 1368 × 768, a `1:1`
 is 1024 × 1024, and a `9:16` is 768 × 1368, which at 0.5 is 384 × 684 w: one screen wide and a
 little over three screens tall. Every keyed sheet is keyed first (`purekey` in the tables; for
 the red stone, the border-fitted key above), then `key <scale>`, `pieces` where it holds more
-than one thing, and the palette fold (48 colours a layer, 32 a sprite). Sprites then go through
+than one thing, and the palette fold (48 colours a layer, 32 a sprite, about 24 a block sheet).
+Sprites then go through
 `match` with `strength=0`. The `key` scales in the tables are a start. Pictures on black are never
 keyed: they are scaled, cut by brightness and drawn additive. A hiding obstacle is never cut
 smaller than 72 s tall and 60 s wide.
+
+## Tile kits: one block painting, cut 3 × 3
+
+Each zone's ground is one painting, `bs-tile-<zone>-blocks`, with a second seed. The engine's
+kit atlas is cut from that one picture, so every cell of a kit has one palette, one light, one
+stone size and the same rounded rim, and every join is clean. **No engine change is needed**: a
+kit stays one atlas of 128 × 128 w, eight cells of 16 × 16 w to a row, laid out as
+`apps/web/games/steel-and-dust/src/render/tiles/tile-cells.js` has it. The cutter is code for
+later; this is what it must do.
+
+| Zone | Block sheet | Kit | Palette, word for word in the prompt | On the sheet |
+| ---- | ----------- | --- | ------------------------------------ | ------------ |
+| Sugar-Palm Road | `bs-tile-road-blocks` | `bs-road` | {pal_road} | A to F |
+| The Causeway, both landings of the Moat, the wall of the hoist ride | `bs-tile-way-blocks` | `bs-way` | {pal_way} | A to F |
+| The Courts | `bs-tile-court-blocks` | `bs-court` | {pal_court} | A to F |
+| Central Platform | `bs-tile-arena-blocks` | `bs-arena` | {pal_arena} | A to E: nothing overhangs there |
+
+What is on a sheet, all of it set apart on flat magenta. The letters are for this page only; no
+prompt has them.
+
+- **A, the solid block.** A square of the zone's ground, as wide as it is tall, with a soft
+  rounded rim on all four sides and an even fill of small stones of one size. It is the 3 × 3:
+  four corners, four edge middles, the centre.
+- **B, the frame.** A square ring of the same ground, a little bigger than A, its wall a third
+  of its width, with a square hole of magenta, rimmed outside and round the hole. Its inside
+  corners are the inner corners; its straight runs are more edge variants.
+- **C, the bar.** Three times as wide as it is tall, rimmed all round: the floating ledge.
+- **D, the single block.** A third of A, rimmed all round: a lone block or a stepping stone.
+- **E, the top lip.** A long level strip of what lies along the walkable top (dew-wet grass on
+  the road, a sandstone kerb on the Causeway, flagstones with a moulded lip in the Courts and on
+  the platform), with a rounded end at each side.
+- **F, the fringe.** A long strip of what hangs under the ground (roots and a creeper, beards of
+  dry moss), flat along its top.
+
+How a sheet becomes a kit:
+
+1. **Choose the seed.** Of `…-blocks` and `…-blocks-b`, keep the one whose pieces agree best: one
+   rim thickness, one stone size, a frame with a clean square hole.
+2. **Key the magenta**, with the key that reads the ground off the border
+   (`../koh-ker/scripts/kk_key.py`), as for every red-stone sheet. Look for holes in lit apricot
+   edges and in shaded joints.
+3. **One palette first.** Quantize the whole keyed sheet, all its pieces together, to one palette
+   of about 24 colours before anything is cut or scaled, so that every cell shares it. Fold a
+   stray pink to terracotta (`#c8643c`).
+4. **Find the pieces** by their bounding boxes, and tell them apart by shape and not by where
+   they lie: the square with a hole is B, the larger solid square is A and the smaller is D, the
+   bar of 3 to 1 is C, the long strips are E and, with a flat top, F.
+5. **Resize** each piece with a smooth downscale and then nearest-neighbour onto the sheet's
+   palette: A to 48 × 48 w, B to 64 × 64 w (80 × 80 w if it came that much bigger than A), C to
+   48 × 16 w, D to 16 × 16 w, E and F to 16 w tall at their own length.
+6. **Cut on a 16 w grid.** A is 3 × 3 cells, C is 3 × 1, D is one cell. B's wall is a third of
+   its width, thicker than one cell on purpose, so that the outside rim and the rim round the
+   hole never share a cell: its outside cells are cut 16 w in from the outside edge, its inside
+   cells 16 w out from the edge of the hole. E and F are cut into stretches of 16 w along their
+   length, and the two rounded ends of E are kept apart.
+7. **Make the repeats seamless.** The centre cell must tile both ways and an edge-middle cell
+   along its edge: wrap each by half a cell, heal the seam that shows, wrap it back. A corner is
+   not healed; it is checked against the healed edge on each side of it.
+8. **Lay the lip.** A stretch of E goes over every top cell, its lowest rows hanging over the
+   rim. E's left end goes over the top left corner and its right end over the top right corner;
+   the same two ends, set against a wall, finish the inner corners.
+9. **Fill the atlas**, row by row as `tile-cells.js` names the cells:
+
+   | Row | Cells | Cut from |
+   | --- | ----- | -------- |
+   | 0 | `top` × 8 | A's top middle and the outside top run of B, each under a different stretch of E |
+   | 1 | `fill` × 8 (`fill1` × 4 and `fill2` × 4 for a kit that lays `fillCourses`) | A's centre; its other looks are the same cell wrapped half a cell sideways, half a cell down, and both |
+   | 2 | `deep` × 8 | the fill cells again: the kit's `depthShade` shades them a step darker each course on down, in code, so the deep courses are the same stones in shade |
+   | 3 | `capL`, `capR` | A's top left and top right corners under E's rounded ends |
+   | 3 | `faceL` × 2, `faceR` × 2 | A's left middle and right middle, and the outside left and right runs of B |
+   | 3 | `innerL`, `innerR` | the floor of B's hole where it meets the left wall and the right wall, E's end set against the wall |
+   | 4 | `under` × 6 | A's bottom middle, the outside bottom run of B and the roof of B's hole |
+   | 4 | `underL`, `underR` | A's bottom left and bottom right corners |
+   | 5 | `hang` × 8 | eight stretches of F; left empty for a sheet without F |
+   | 6 | `half` × 4 | the upper 8 w of C's three cells and of D, under the lip, painted in the top half of the cell: the tread of a walked step |
+   | 6 | `ledgeL`, `ledgeM` × 2, `ledgeR` | C's left end, its middle and the middle wrapped half a cell, its right end |
+   | 7 | `back` × 8 | the zone's back-wall job where it has one (the passage panel of `bs-tile-way-gate` for `bs-way`); else the fill cells two steps darker |
+
+10. **Variants** come from every straight run on the sheet (the four outside runs of B, the
+    floor and the roof of its hole, C's middle) and from the other seed, once it has been mapped
+    onto the kept seed's palette and only where its stones are the same size. A cell is never
+    mirrored: the light comes from the left on every one.
+
+What has no cell in today's atlas is saved beside it and waits on nothing: D is a 16 × 16 w
+picture a map sets by name, as dressing or as a one-block deck, and the two upper inside corners
+of B (a ceiling that meets a wall) are kept for a kit that wants them; until then such a corner
+is laid with `under`.
+
+What a kit does not hold. A jumped step is a block, one column a cell higher, and a walked
+flight is `half` cells, so no job paints steps. The shelves the maps draw as `~` are made things
+and not ground: the bamboo platforms of `bs-tile-road-ledges`, the stone beams of
+`bs-tile-way-ledges` and the scaffold decks of `bs-tile-scaffold-decks` are deck pictures (a
+platform whose `kind` names its picture in the stage's `decks`, as Bokor's are), and C's ledge
+cells are there for any plain ledge of ground a map adds. The raiders' ramp, the landings, the
+rafts and the three slabs that tip are pictures of their own too. The Moat has no kit: its two
+landings are laid from `bs-way` under `bs-piers`.
 
 ## The jobs
 
@@ -232,7 +372,7 @@ Every zone is left on something made. Two are walked, two are ridden.
   the sky is cross-faded to `bs-sky-morning`.
 - A plate's top and bottom rows will not match the next picture's. Hide the foot of
   `bs-shaft-wall` behind the west landing of `bs-piers`, the change from wall to scaffold behind
-  a row of `bs-tile-way-top`, and its top behind the head landing's deck.
+  a row of top cells of the Causeway's kit, and its top behind the head landing's deck.
 - **The fall is short.** `bs-scaffold-break` cracks, sags and gives way under the heroes when the
   Courts are clear; poles and planks of `bs-fx-debris` go down with them and lie as the heap they
   land on.
@@ -242,16 +382,19 @@ Every zone is left on something made. Two are walked, two are ridden.
 The maps with real heights are in `plan.md`. The shapes are the game's own
 (`src/data/missions/ground-shapes.js`) and the tile terrain drawer of Ta Prohm, Preah Vihear and
 Bokor: a zone names its kit (`tiles: 'bs-road'` and so on), gives its `ground` as columns and
-heights, its `platforms` with `kind: 'tile'`, its `blocks` overhead and its `moats`. A fighter
-walks up a step of 8 w or less and jumps a taller one, up to 32 w; he jumps a gap of 40 w.
+heights, its `platforms` with `kind: 'tile'`, its `blocks` overhead and its `moats`. Each kit is
+cut from its zone's one block sheet, so a zone's ground is one palette from end to end and the
+next zone's is another. A shelf that is a made thing is a platform whose `kind` names its deck
+picture. A fighter walks up a step of 8 w or less and jumps a taller one, up to 32 w; he jumps a
+gap of 40 w.
 
 | Zone | Kit | Heights used (w) | What makes it not flat |
 | ---- | --- | ---------------- | ---------------------- |
-| Sugar-Palm Road | `bs-tile-road-…`, `bs-tile-earth-fill` | −16 (the sluice bed), 0, +16, +32; the stilt deck at +32, bamboo shelves at +48 and +64 | a road on a dike between paddies: a house deck to fight under, a walked flight, a sluice gap under a plank, a jumped block, shelves between the palms, a stream under the trunk bridge, a flight down |
-| The Causeway | `bs-tile-way-…`, `bs-tile-laterite-fill` | −16 (the slumped stretch), 0, +16, +32; stone beams at +48, a shelf at +64; the gate's lintel 40 w over the floor | the gallery plinth, stone beams on pillars, a slumped stretch under raider planks, the gate terrace, the passage under the lintel, the landing steps |
-| The Moat | the Causeway's kit on both landings; the decks of `bs-raft` and `bs-ferry` | 0 on every deck and both landings; the water 12 w under them | three decks with 26 w of water between them, the gaps opening and closing on the swell; raider boats a step higher alongside |
-| The Courts | `bs-tile-court-…`, `bs-tile-sandstone-fill`, `bs-tile-scaffold-…` | 0, +16, +64 (the wall walk); scaffold decks at +32, +48 and +64; two lintels 40 w over the floor | a raider ramp of eight walked steps, three narrow courts, two low gates to pass under, the raised terrace by the library, a climb of scaffold decks |
-| Central Platform | `bs-tile-arena-…` over the Courts' fill and faces | 0 (the court), +16 (the platform); a tipped slab's ends at +8 and +24 | walked steps at both ends, thirteen flat blocks of which twelve are three slabs that tip, sling loads overhead |
+| Sugar-Palm Road | `bs-road`, all of it from `bs-tile-road-blocks`; the shelves are `bs-tile-road-ledges` | −16 (the sluice bed), 0, +16, +32; the stilt deck at +32, bamboo shelves at +48 and +64 | a road on a dike between paddies: a house deck to fight under, a walked flight, a sluice gap under a plank, a jumped block, shelves between the palms, a stream under the trunk bridge, a flight down |
+| The Causeway | `bs-way`, all of it from `bs-tile-way-blocks`; the beams are `bs-tile-way-ledges` | −16 (the slumped stretch), 0, +16, +32; stone beams at +48, a shelf at +64; the gate's lintel 40 w over the floor | the gallery plinth, stone beams on pillars, a slumped stretch under raider planks, the gate terrace, the passage under the lintel, the landing steps |
+| The Moat | the Causeway's kit `bs-way` on both landings, under `bs-piers`; the decks of `bs-raft` and `bs-ferry` | 0 on every deck and both landings; the water 12 w under them | three decks with 26 w of water between them, the gaps opening and closing on the swell; raider boats a step higher alongside |
+| The Courts | `bs-court`, all of it from `bs-tile-court-blocks`; the decks, poles and ramp are `bs-tile-scaffold-…` | 0, +16, +64 (the wall walk); scaffold decks at +32, +48 and +64; two lintels 40 w over the floor | a raider ramp of eight walked steps, three narrow courts, two low gates to pass under, the raised terrace by the library, a climb of scaffold decks |
+| Central Platform | `bs-arena`, all of it from `bs-tile-arena-blocks`; the slabs are `bs-slab-tilt` | 0 (the court), +16 (the platform); a tipped slab's ends at +8 and +24 | walked steps at both ends, thirteen flat blocks of which twelve are three slabs that tip, sling loads overhead |
 
 Every fight is on a flat run of seven blocks (112 w) or more. On the Moat the widest deck is ten
 blocks and the next deck is a jump away. Height is for flavour, loot, short cuts and the raiders'

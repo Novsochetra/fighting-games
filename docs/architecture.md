@@ -1651,6 +1651,37 @@ length.
   is not dropped through. A gap open to the air (a moat `'air'`) shows the far scenery, or its own
   picture, and swallows a body without a splash. `test/unit/data/tile-road-rules.test.js` holds a
   tile road to its grid, its lock waves to level runs and its decks to a jump.
+- A kit may also have a block tile (`blocks: true` on the kit, `block-<name>.png`; every zone of
+  Bokor): one seamless tile of its wall, 32 high, in courses one 8 px cell tall that each start on a
+  row of mortar, with every joint on a cell's first column (`src/render/tiles/block-sheet.js`). The
+  ground and every block and `tile` deck are then laid from it in one pass on 8 px cells
+  (`block-ground.js`): what is solid is read off the height table and the blocks (`solid-grid.js`),
+  the tile is laid in world space under every solid cell, so the courses run on unbroken across
+  steps and blocks, and every side of a cell that meets open air gets a 1 px line of the tile's own
+  mortar, on the same grid as the mortar inside (a top or left one on the cell's first row or
+  column, a bottom or right one on the first past it), so a step's edge runs on into the wall's
+  courses without a 1 px jog. Every brick's corners are cut back a pixel, in the tile and wherever a
+  side of the wall cuts a brick, and every corner the wall turns outward leaves its own pixel of the
+  border out, so bricks and blocks read rounded (`block-border.js`). A lone block is the tile
+  bordered all round; a wall is bordered only on its outside, with no doubled lines where cells
+  meet. A kit whose tile never loads lays its own cells as before.
+  `concepts/stages/bokor/scripts/bk_block_kit.py` paints each of Bokor's tiles in the colours of its
+  kit's own atlas (bricks 16 px long, or slabs 32 px long in a 64 px tile), and
+  `test/unit/data/bokor-block-kit.test.js` holds them to those colours, their mortar rows and every
+  zone's edges to the 8 px cells.
+- A kit with a block tile may also have a cap (`caps: true`, `cap-<name>.png`; Chapel Heath's grass,
+  the Terraces' cornice, the Roof's tiles): one row of 8 px cells, 58 wide, a middle of 32 laid in
+  world space, then a left end, a right end and a lone end, the two last a column wider as a right
+  border lies past the wall (`src/render/tiles/block-cap.js`). Every open top is laid from it in place
+  of the wall; an end paints its own outline in the tile's mortar with a rounded outer corner, so only
+  a ledge's underside is bordered, and a wall beside a capped top closes that joint as it would an
+  open side, so a cap tucks into a brick end and never into half a brick (the cap lays the line of a
+  joint on its left itself, as it is drawn after the wall there). A cap two cells tall (Heath's)
+  carries a grass block on its second row, 9 wide and outlined all round, laid over every cell of an
+  open side under the top, so the grass runs down the wall's edges, the stone beside it closed the
+  same way. A kit whose cap never loads keeps the wall's own top.
+  `concepts/stages/bokor/scripts/bk_cap_kit.py` paints the caps in the kit's colours, with a preview
+  of steps, a ledge and a column laid by the same rules.
 - A zone's scene may carry its own far plate (`plate`, cross-fading into the next zone's over the
   last half screen of its stretch, `zone-plates.js`), its own air (`ambient`, drawn over its
   stretch alone, `scene-air.js`; a shaft may stand on the world, `world`, and glow, `fade`), a grade

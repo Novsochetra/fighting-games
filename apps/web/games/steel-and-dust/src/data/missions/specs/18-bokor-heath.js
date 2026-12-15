@@ -35,13 +35,13 @@ export const CHAPEL_HEATH = {
     [928, 8],
     [944, 8],
     [944, 16],
-    [1452, 16],
+    [1456, 16],
   ],
   platforms: [
     { at: 336, width: 80, top: 32, kind: 'bkStoneBridge' },
     { at: 704, width: 64, top: 48, kind: 'bkDeckPagoda' },
     { at: 856, width: 32, top: 24, kind: 'bkDeckSlab' },
-    { at: 900, width: 48, top: 48, kind: 'tile', depth: 16 },
+    { at: 896, width: 48, top: 48, kind: 'tile', depth: 16 },
   ],
   covers: [
     [284, 'hide-fountain', cover(32, 36)],

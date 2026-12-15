@@ -12,6 +12,8 @@ Krea painted one kit's sheets in different hues and stone sizes, so each kit is 
 here: tops and the courses that show their sheets best are cut from them, and the rest is the
 same stones relit or painted plain (`kit_paint.py`). The light is from the right: left faces and
 the joints are slate, right faces the same stones in the lit ramp (build spec 0.5 and its changes).
+A kit painted as a block sheet since (`pv_blocks.py`) is cut from that one painting instead, into
+the same rows; these strips stay for a kit without one.
 """
 import numpy as np
 from PIL import Image
@@ -223,4 +225,7 @@ KIT_OPTIONS = {
 
 
 def kits():
-    return {name: make() for name, make in KITS.items()}
+    # pv_blocks reads this module's kit options, so it is imported here and not at the top
+    import pv_blocks
+
+    return {name: pv_blocks.from_sheet_or_strips(name, make) for name, make in KITS.items()}

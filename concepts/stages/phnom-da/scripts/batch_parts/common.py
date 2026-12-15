@@ -16,6 +16,8 @@ L_ALL = 'soft neutral grey daylight from the upper left with grey-green shadows 
 GREEN = 'rice-green, olive and deep grey-green leaves and no bright emerald green'
 # laterite and old brick drift to pink on a magenta ground, and pink is keyed away with it
 RED = 'the laterite dark rust-brown and deep orange-ochre and the brick burnt orange-brown, never pink and never rose'
+# a block sheet of laterite alone leaves the brick out, so no brick comes into its one painting
+RUST = 'the laterite dark rust-brown and deep orange-ochre, never pink and never rose'
 # the flood is one water all through the mission; code tints it gold on the summit
 WATER = 'opaque silty ochre-brown flood water with pale pewter-grey reflections'
 # everything keyed stands dry: the flood is its own layer, so it can rise over the picture's foot
@@ -32,6 +34,11 @@ TS = (
     'pixel art tileset sheet for a side-scrolling platform game, straight side view at eye level, '
     'flat with no perspective, only the front faces are visible and the top surfaces are not visible'
 )
+# a block sheet is not called a tileset or a sheet: those words bring grid lines and labels
+BS = (
+    'pixel art terrain pieces for a side-scrolling platform game, one single painting, straight side view at eye '
+    'level, flat with no perspective, only the front faces are visible and the top surfaces are not visible'
+)
 BLACK = 'on a flat solid pure black #000000 background, evenly spaced, not touching'
 BODY = (
     'no water, no splash, no rain, no mist, no glow, no light rays, no symbols, no letters, no text, '
@@ -39,48 +46,101 @@ BODY = (
 )
 LEAF = 'plain with no figures and no faces, any carving only leaf scrolls and lotus petals'
 
+# the end of a sheet that names its zone's palette, which says the deepest shade itself
+NOS_END = NOS.split(', ', 1)[1]
+
+# one palette a zone: the block sheet and every other job that joins the zone's ground name it word
+# for word, so what is cut from different paintings still sits together; neighbours differ clearly
+PAL_FIELDS = 'grey-brown clay, olive-brown silt, pale straw and rice-green, the deepest shade a deep grey-green and not black'
+PAL_VILLAGE = 'silver-brown timber, pale driftwood grey, straw tan and dark rope tan, the deepest shade a deep slate blue-green and not black'
+PAL_FOOT = 'dark rust-brown, deep orange-ochre, wet orange and olive moss green, the deepest shade a deep olive-brown and not black'
+PAL_CAVE = 'grey-brown rock, pale cream flowstone, rust-orange stain and warm umber, the deepest shade a deep umber and not black'
+PAL_TERRACE = 'burnt orange-brown brick, dark rust-brown laterite, grey-buff sandstone, pale grey lichen and olive moss green, the deepest shade a deep slate-green and not black'
+PAL_SUMMIT = 'dark rust-brown laterite, grey-buff sandstone, bright gold on the left edges and olive moss green, the deepest shade a deep slate-blue and not black'
+
+# `mat` and `grid` stay because the zone's landmark pieces still use those words for its stone
 ZONES = {
     'fields': {
         'light': L_FIELDS,
-        'mat': 'packed wet grey-brown rice-field clay in soft level bands with pale straw stalks, small snail shells and thin rice roots pressed into it and a row of short split-bamboo stakes holding its face',
-        'lip': 'a dike top of trodden wet clay with a thick lip of rice-green grass and young rice shoots that hangs a few pixels over the front, with small puddles, buffalo hoof prints and a few fallen straw stalks on it',
-        'grid': 'built from equal square units on one regular pixel grid so pieces fit together',
-        'hang': 'ragged teeth of wet clay of different lengths, hanging rice roots, trailing grass, thin pale tree roots and two small clay drips about to fall, wet with small water drops clinging to the tips',
+        'pal': PAL_FIELDS,
+        'place': 'a rice-field dike in a monsoon flood',
+        'ground': 'packed wet rice-field clay',
+        'rim': 'a thick soft bumpy rim of darker olive-brown clay clods bound with grass roots',
+        'fill': 'grey-brown clay in soft level bands with short pale straw stalks, small snail shells and thin rice roots pressed into it',
+        'one_size': 'the clods, the bands and the straw specks',
+        'lip': 'a low thick mat of wet rice-green grass and young rice shoots on a thin crust of trodden clay, hanging a few pixels down its front, with small puddles and a few fallen straw stalks in it',
+        'fringe': 'hanging rice roots, trailing grass, thin pale tree roots and short teeth of wet clay of different lengths, with small water drops on the tips',
+        'extra': f'{GREEN}, ',
     },
+    # a deck on posts is no solid ground: its block is a closed bay of the under-house and its frame
+    # is the open bay, whose top beam and two posts are the deck with the flood showing under it
     'village': {
         'light': L_VILLAGE,
-        'mat': 'weathered silver-brown timber of a Khmer stilt house: one heavy squared floor beam with pegged joints and under it the round tops of stout wooden posts standing at even spaces with flat magenta between the posts',
-        'lip': 'a deck edge of thick worn wet planks laid crosswise, their rounded ends hanging a few pixels over the front beam, with small puddles, a few fallen palm-thatch straws and a coil of rope on it',
-        'grid': 'every plank the same width and every post the same width and the same distance apart on one regular pixel grid',
-        'hang': 'the ends of round floor joists, and hanging from them on short cords three dried gourds, a bunch of dried fish, a coil of rope, two wooden paddles slung level and a small lidded clay pot, wet with small water drops clinging to the tips',
+        'pal': PAL_VILLAGE,
+        'place': 'the timber under the decks of a Khmer stilt village',
+        'rimmed': 'the beam',
+        'block': 'one big solid square bay of an under-house store, as wide as it is tall, with a rim of one heavy squared weathered beam pegged at the joints all the way round it, the same on all four sides, its four corners worn round like a worn pebble, and its whole inside filled evenly with stout upright round posts of one size standing close before a plain weathered plank wall, with no big feature in the middle',
+        'frame': 'beside it a square open bay of the same timber, the same size as the solid bay: the same heavy beam along its top and along its bottom and one stout round post down each side, each a quarter as thick as the bay is wide, round a square opening of flat magenta with nothing in it',
+        'bar': 'a flat level plank walkway of the same timber three times as wide as it is tall, with the same beam all round it',
+        'single': 'one small single block of a squared log, a third as wide as the big bay, its corners worn round',
+        'one_size': 'the planks, the posts and the beams',
+        'lip': 'a deck floor seen edge-on, thick worn wet planks laid crosswise with their rounded ends in one level row hanging a few pixels down the front, with small puddles and a few fallen palm-thatch straws on them',
+        'fringe': 'the ends of round floor joists, and hanging from them on short cords dried gourds, a bunch of dried fish, a coil of rope, two wooden paddles slung level and a small lidded clay pot, with small water drops on the tips',
+        'extra': 'no bright emerald green, ',
     },
     'foot': {
         'light': L_FOOT,
-        'mat': 'the wet dark rust-brown and orange-ochre laterite of an old quarry cut, pitted all over with small worm holes, cut in big square blocks and level benches with old chisel grooves and wedge holes',
-        'lip': 'a cut laterite bench edge with a worn rounded lip that hangs a few pixels over the front, with wet orange gravel, shallow rust-coloured puddles, short tufts of olive grass and a few fallen leaves on it',
-        'grid': 'every cut block the same size, square blocks on one regular pixel grid',
-        'hang': 'broken laterite teeth of different lengths, thin tree roots, a hanging fern, beards of olive moss and a few loose stones, wet and glistening with small water drops clinging to the tips',
+        'pal': PAL_FOOT,
+        'place': 'an old laterite quarry cut on a hillside',
+        'ground': 'wet cut laterite',
+        'rim': 'a thick chunky bumpy rim of worn rounded laterite lumps, a shade brighter orange-ochre than the inside',
+        'fill': 'small square cut laterite blocks of one size in level courses with tight joints, pitted all over with small worm holes, with old chisel grooves',
+        'one_size': 'the cut blocks and the worm holes',
+        'lip': 'wet orange laterite gravel on a worn rounded laterite edge, with shallow rust-coloured puddles, short tufts of olive grass and a few fallen leaves',
+        'fringe': 'broken laterite teeth of different lengths, thin tree roots, a hanging fern and beards of olive moss, wet with small water drops on the tips',
+        'extra': f'{RUST}, {GREEN}, ',
     },
     'cave': {
         'light': L_CAVE,
+        'pal': PAL_CAVE,
+        'place': 'a natural cave inside a small rocky hill',
+        'ground': 'water-worn cave rock',
+        'rim': 'a thick smooth bumpy rim of pale cream flowstone, rounded like melted wax',
+        'fill': 'grey-brown rock in small rounded level layers of one size with thin cream mineral veins, a few rust-orange stains and fine umber cracks that are not black',
+        'one_size': 'the rock layers',
+        'lip': 'a smooth pale flowstone floor with a rounded dripping front, with shallow clear puddles, pebbles and a few pale cave pearls on it',
+        'fringe': 'short blunt stalactites of different lengths, thin pale roots and ribbons of cream flowstone, wet with small water drops on the tips',
+        'extra': 'no bright emerald green, ',
         'mat': 'water-worn grey-brown cave rock in rounded level layers with pale cream flowstone streaks, rust-orange mineral stains and fine umber cracks that are not black',
-        'lip': 'a smooth water-worn rock floor edge with a rounded pale flowstone lip that hangs a few pixels over the front, with shallow clear puddles, pebbles and a few pale cave pearls on it',
         'grid': 'built from equal square units on one regular pixel grid so pieces fit together',
-        'hang': 'short blunt stalactites of different lengths, thin pale roots, ribbons of cream flowstone and a few clinging pebbles, wet with small water drops clinging to the tips',
     },
     'terrace': {
         'light': L_TERRACE,
-        'mat': 'the wall of an ancient Khmer temple terrace: two courses of big dark rust-brown laterite blocks below and above them level courses of thin old burnt orange-brown bricks laid without mortar, with dark rain streaks, pale grey lichen and olive moss in the joints',
-        'lip': 'a terrace floor edge of big worn grey-buff sandstone paving slabs with grass in the joints over a plain moulded brick plinth lip that hangs a few pixels over the front, with shallow puddles, wet fallen cream-yellow frangipani flowers and small weeds on it',
+        'pal': PAL_TERRACE,
+        'place': 'an ancient Khmer temple terrace',
+        'ground': 'old temple wall',
+        'rim': 'a thick chunky rim of big worn dark rust-brown laterite blocks with rounded edges, pale grey lichen on them and olive moss in their joints',
+        'fill': 'thin old burnt orange-brown bricks of one size in level courses laid tight without mortar, a few of them paler and a few darker and wet',
+        'one_size': 'the bricks and the laterite blocks',
+        'lip': 'big worn grey-buff sandstone paving slabs with grass in the joints over a plain rounded moulded front, with shallow puddles and a few wet fallen cream-yellow frangipani flowers on them',
+        'fringe': 'broken brick teeth of different lengths in stepped corbel courses, thin tree roots, a trailing creeper and beards of olive moss, wet with small water drops on the tips',
+        'extra': f'{RED}, no carving, {GREEN}, ',
         'grid': 'every brick course level and every laterite block the same size on one regular pixel grid',
-        'hang': 'broken brick teeth of different lengths in stepped corbel courses, thin tree roots, a trailing creeper, a hanging fern and beards of olive moss, wet with small water drops clinging to the tips',
     },
+    # the word block brings a grid of loose laterite blocks on every seed, so the summit's pieces are
+    # named as slabs of one stone with no blocks in them
     'summit': {
         'light': L_SUMMIT,
-        'mat': 'the wall of an ancient Khmer temple platform: big dark rust-brown laterite blocks pitted with small worm holes, with gold light on their left edges, pale grey lichen and olive moss in the joints',
-        'lip': 'a causeway floor edge of big worn laterite paving blocks over a rounded grey-buff sandstone kerb moulding carved with a plain row of lotus petals that hangs a few pixels over the front, wet and shining, with shallow puddles, wet leaves and a few fallen cream-yellow frangipani flowers on it',
-        'grid': 'every laterite block the same size and every petal of the moulding the same size on one regular pixel grid',
-        'hang': 'broken laterite teeth of different lengths, thin tree roots, a trailing creeper and beards of olive moss, wet with small water drops clinging to the tips',
+        'pal': PAL_SUMMIT,
+        'place': 'the causeway of an ancient Khmer temple platform',
+        'rimmed': 'the grey-buff border',
+        'block': 'one single large rounded slab of pitted dark rust-brown laterite stone, as wide as it is tall, one solid piece of stone with no gaps and no grooves, only a few faint thin joint lines on its face, round the whole slab one continuous smooth pale grey-buff rounded border, the same on all four sides, with a little olive moss along it, its four corners worn round like a worn pebble, the face of the slab rust-brown and not grey and not blue, evenly pitted all over with small worm holes, with no big feature in the middle',
+        'frame': 'beside it a square ring of the same rust-brown laterite stone as the slab, the same size as the slab, one solid unbroken ring with no gaps, its wall one third as thick as the ring is wide round a square hole of flat magenta, with the same smooth pale grey-buff rounded border round its outside and round the hole',
+        'bar': 'a flat level bar of the same rust-brown stone, one solid piece three times as wide as it is tall, with the same border all round it',
+        'single': 'one small square of the same rust-brown stone, a third as wide as the big slab, one solid piece with the same border all round it',
+        'one_size': 'the worm holes',
+        'lip': 'a rounded grey-buff sandstone kerb moulding carved with a plain row of lotus petals, every petal the same size, wet and shining, with a few wet leaves and fallen cream-yellow frangipani flowers on it',
+        'extra': f'{RUST}, {LEAF}, {GREEN}, ',
     },
 }
 
@@ -98,6 +158,18 @@ def far_layer(scene, light, extra=''):
         f'little detail, the uneven top line sits in the upper third of the image, {light}, {extra}no bright emerald '
         f'green, no pink, no purple, no people, no flags, no signs, no fog, no mist, no rain, no text, flat solid '
         f'magenta sky above the skyline, cut off flat along the bottom edge'
+    )
+
+
+# "cut off flat along the bottom edge" gets a dark ground band painted under the skyline, so a far
+# layer of the flood says that its water reaches the bottom edge
+def flooded_far(scene, light, extra=''):
+    return (
+        f'pixel art side-scrolling game far background layer, flat solid magenta sky above the skyline, straight '
+        f'side view, {scene}, flat soft shapes with little detail, the uneven top line sits in the upper third of '
+        f'the image, everything in level horizontal bands, {light}, {extra}no bright emerald green, no pink, no '
+        f'purple, no people, no flags, no signs, no fog, no mist, no rain, no text, the pale flood water reaches '
+        f'the bottom edge of the picture, no bank, no ground, no dark band, nothing dark at the bottom'
     )
 
 
@@ -131,94 +203,91 @@ def front_layer(pieces, shade, rim, light):
     )
 
 
-def tile_top(zone, extra=''):
+# one painting, so the cells share one palette, one light and one stone size (see "Tile kits" in
+# prompts.md); no grid, numbers or labels are asked for, as a picture model would draw them
+def block_pieces(words):
+    pieces = [
+        words.get('block') or (
+            f'one big solid square block of {words["ground"]}, as wide as it is tall, with the same rim all the way '
+            f'round it on all four sides, {words["rim"]}, its four corners rounded like a worn pebble, and its '
+            f'whole inside filled evenly with {words["fill"]}, quiet and low in contrast, with no big feature in the middle'
+        ),
+        words.get('frame') or (
+            'beside it a square frame of the same ground, the same size as the block, a ring whose wall is one '
+            'third as thick as the frame is wide round a square hole of flat magenta, with the same rim round '
+            'its outside and round the hole'
+        ),
+        words.get('bar') or (
+            'a flat level bar of the same ground three times as wide as it is tall, with the same rim all round it'
+        ),
+        words.get('single') or (
+            'one small single square block of the same ground, a third as wide as the big block, with the same '
+            'rim all round it'
+        ),
+        f'alone on the magenta, one long straight level strip of what lies on top of this ground, '
+        f'{words["lip"]}, with a rounded end at each side',
+    ]
+
+    if words.get('fringe'):
+        pieces.append(
+            f'alone on the magenta, one long straight level strip of what hangs under this ground, cut straight '
+            f'and flat along its top: {words["fringe"]}'
+        )
+
+    return pieces
+
+
+def tile_blocks(zone):
+    words = ZONES[zone]
+    pieces = block_pieces(words)
+    rimmed = words.get('rimmed', 'the rim')
+    strips = 'long strips one above the other' if words.get('fringe') else 'long strip'
+
+    return (
+        f'{BS}, the ground of {words["place"]} as {len(pieces)} separate pieces set well apart with wide gaps of '
+        f'flat magenta between them, the square and the flat pieces in the upper part of the picture and the '
+        f'{strips} along the lower part, every piece in the same colours, the same light '
+        f'and the same style: {"; ".join(pieces)}; {rimmed} is the same thickness and has the same rounding on '
+        f'every piece, {words["one_size"]} are the same size on every piece, the inside is evenly patterned so that '
+        f'it repeats, the sides are straight and the tops are level between the rounded corners, all of it in '
+        f'one palette of {words["pal"]}, lit by {words["light"]}, {words["extra"]}nothing standing on any piece, '
+        f'no water painted, nothing touching the edges of the picture, {NOS_END}'
+    )
+
+
+BLOCKS_SIZE = 'block 48 × 48 w, frame 64 × 64 w, bar 48 × 16 w, single block 16 × 16 w, strips 16 w tall: one 128 × 128 w atlas'
+BLOCKS_CUT = 'see "Tile kits: one block painting, cut 3 × 3": `purekey`, one palette of 24 colours for the whole sheet, each piece cut on a 16 w grid'
+BLOCKS_RISK = 'high (every piece must come in one material and one size of stone; a model may add a grid, labels or a scene)'
+
+
+def blocks_job(zone, use, show, twin):
+    return job(f'pd-tile-{zone}-blocks', R16, True, tile_blocks(zone), use, '1.0', BLOCKS_SIZE, BLOCKS_CUT, show, BLOCKS_RISK, twin)
+
+
+# what a set piece or a dressing sheet says so that it sits on its zone's tiles in the same colours
+def joins(zone, what='it joins'):
+    return f'weathered into the colours of the ground {what}, {ZONES[zone]["pal"]}'
+
+
+def dress(what, pieces, zone, extra=''):
     words = ZONES[zone]
 
-    return (
-        f'{TS}, one long top-edge terrain strip that runs perfectly level across the full width from the left edge '
-        f'to the right edge of the picture, as a band across the middle of the picture with flat magenta above it '
-        f'and below it: the walkable top line is one straight level line, on it {words["lip"]}, and under the lip '
-        f'{words["mat"]}, {words["grid"]}, the band is cut off straight and flat along its bottom so more tiles '
-        f'can go under it, the same all along so its left end matches its right end and it tiles sideways with a '
-        f'seamless edge, lit by {words["light"]}, {extra}nothing standing on it, no plants taller than the grass, '
-        f'no standing water under it, {GREEN}, {NOS}'
-    )
-
-
-def tile_caps(zone, edge):
-    words = ZONES[zone]
-
-    return (
-        f'{TS}, 2 separate end cap pieces of a raised terrain mass standing apart with a wide gap of flat magenta '
-        f'between them: on the left a left end cap whose outer side is its left side, on the right a right end cap '
-        f'whose outer side is its right side, each three blocks wide and four blocks tall with a straight level '
-        f'walkable top line and on it {words["lip"]}, each made of {words["mat"]}, {words["grid"]}, the outer side of each is '
-        f'{edge}, the inner side and the bottom of each are cut off perfectly straight and flat so it joins the next '
-        f'tile, the left cap\'s outer face is bright and the right cap\'s outer face is in deep shade, lit by '
-        f'{words["light"]}, flat magenta open air beyond each outer side, {GREEN}, {NOS}'
-    )
-
-
-def tile_under(zone, extra=''):
-    words = ZONES[zone]
-
-    return (
-        f'{TS}, one long underside strip of an overhanging terrain mass that runs level across the full width from '
-        f'the left edge to the right edge of the picture, as a band across the upper half of the picture with flat '
-        f'magenta below it: its top is cut off perfectly straight and flat so it joins the next tile because it '
-        f'hangs under other tiles, one course of {words["mat"]}, {words["grid"]}, and below that a ragged broken underside '
-        f'hanging down: {words["hang"]}, {extra}the same all along so its left end matches its right end and it tiles '
-        f'sideways with a seamless edge, lit by {words["light"]}, the light catching the left side of every hanging '
-        f'piece, the underside itself in deep shade, no falling water, no streams, {GREEN}, {NOS}'
-    )
-
-
-def tile_ledges(zone, what, under):
-    words = ZONES[zone]
-
-    return (
-        f'{TS}, 3 separate floating platform pieces standing apart with wide gaps of flat magenta, not touching: '
-        f'one block wide, two blocks wide and three blocks wide, each {what}, with a straight level walkable top '
-        f'line and on it {words["lip"]}, and {under}, {words["grid"]}, lit by {words["light"]}, flat magenta all '
-        f'around each piece, {GREEN}, {NOS}'
-    )
-
-
-def tile_face(zone, left, right, pier):
-    words = ZONES[zone]
-
-    return (
-        f'{TS}, 3 separate tall narrow vertical strips side by side with wide gaps of flat magenta between them, all '
-        f'the same height and each as tall as the picture allows without touching its edges: {left}; {right}; {pier}; '
-        f'each made of {words["mat"]}, {words["grid"]}, each strip the same from top to bottom so it tiles up and down with a '
-        f'seamless edge and is cut off flat at its top and at its bottom, lit by {words["light"]}, {NOS}'
-    )
-
-
-def tile_steps(zone, pieces):
-    words = ZONES[zone]
-
-    return (
-        f'{TS}, 3 separate step pieces standing apart on one foot line with gaps of flat magenta, each rising from '
-        f'left to right: {pieces}, each with a straight level walkable top and on it {words["lip"]}, made of '
-        f'{words["mat"]}, {words["grid"]}, solid underneath down to one flat foot line, the two sides and the bottom of '
-        f'each piece cut off perfectly straight and flat so it joins the next tile, lit by {words["light"]}, the '
-        f'risers look left and are bright, {GREEN}, {NOS}'
-    )
-
-
-def tile_fill(what, light_words, extra=''):
-    return (
-        f'pixel art seamless tileset texture for a side-scrolling platform game, {what}, equal square units, eight '
-        f'across and eight rows, {light_words}, mid-bright all over with no dark areas, flat and even all over so it '
-        f'tiles up and down and sideways with seamless edges, {extra}no figures, no faces, no sky, no water, no '
-        f'characters, no fog, no pink, no purple, no black, no text'
-    )
-
-
-def dress(what, pieces, light, extra=''):
     return (
         f'pixel art sheet of separate small set dressing sprites that sit on the terrain tiles of {what}, straight '
-        f'side view, two rows, each on its own flat foot line, each small and whole: {pieces}; lit by {light}, '
-        f'{extra}{GREEN}, {NOS}'
+        f'side view, two rows, each on its own flat foot line, each small and whole: {pieces}; lit by '
+        f'{words["light"]}, made to sit on ground painted in {words["pal"]}, and in those same colours wherever '
+        f'they are earth, stone, timber or leaf, {extra}{GREEN}, {NOS_END}'
+    )
+
+
+# a word of tiles, ground or a foot line under the items gets a patch of ground painted under each one
+def loose_dress(what, pieces, zone, extra=''):
+    words = ZONES[zone]
+
+    return (
+        f'pixel art sheet of separate small set dressing sprites, {what}, seen exactly from the side at eye level '
+        f'with no top surfaces visible, loose items in two rows set well apart, each small and whole: {pieces}; '
+        f'lit by {words["light"]}, in the colours {words["pal"]}, {extra}{GREEN}, each item stands alone on the '
+        f'flat magenta, nothing under it, no floor, no ground, no tiles, no squares, no paving, no base, no ground '
+        f'patch, no shadow, its bottom a straight cut, {NOS_END}'
     )

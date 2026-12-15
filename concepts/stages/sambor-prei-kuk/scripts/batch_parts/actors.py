@@ -1,5 +1,5 @@
 from .common import (
-    BODY, CARVE, L_DIG, L_FIG, L_FOREST, L_MOAT, L_RAVINE, L_TERRACE, LEAF, NOS, R1, R9, R16, job,
+    BODY, CARVE, L_DIG, L_FIG, L_FOREST, L_MOAT, L_RAVINE, L_TERRACE, LEAF, NOS, R1, R9, R16, R21, job,
 )
 
 DOOR_TEXT = (
@@ -81,12 +81,17 @@ RAIDERS = ('Raiders (reference pictures)', [
         'medium (thin rope and hook prongs on magenta)'),
 ])
 
+LION_FEATURES = (
+    'a big round head with a mane of rows of tight round curls like beads, bulging round amber eyes, a wide muzzle '
+    'with square stone teeth, a short thick tail curled up over its back, clearly carved stone with chisel marks, '
+    'fine cracks and worn edges'
+)
 LION = (
     'a great guardian lion statue of grey-buff sandstone come alive, carved in a very old style: a heavy barrel '
-    'body, a broad chest, thick straight legs with big square paws, a big round head with a mane of rows of tight '
-    'round curls like beads, bulging round amber eyes, a wide muzzle with square stone teeth, a short thick tail '
-    'curled up over its back, clearly carved stone with chisel marks, fine cracks and worn edges'
+    'body, a broad chest, thick straight legs with big square paws, ' + LION_FEATURES
 )
+# the barrel body and straight square-pawed legs stood the lion up on all fours in every leap painted
+LEAPER = 'a guardian lion statue of grey-buff sandstone come alive, carved in a very old style: ' + LION_FEATURES
 ROARER = 'its mouth wide open in a roar, blooms of rust-orange lichen on its mane and shoulders'
 WATCHER = 'its mouth shut with only two blunt fangs showing, dark green dry moss along its back and flanks and one ear chipped'
 LION_LIGHT = 'strong white-gold rim light from the upper left and blue-teal shade on its right side and underside'
@@ -106,11 +111,11 @@ BOSS = ('Boss: the Lion Pair (reference pictures)', [
         '`purekey`, `key 0.15`, `match` 48 colours',
         'the Watcher crouched to spring: the same lion with its mouth shut on two blunt fangs, dark moss on its back, one chipped ear; body only',
         'high (it must be the same carving as the Roarer)'),
-    job('sp-boss-pounce', R16, True,
-        f'{BOSS_SPRITE}, side view facing right, a wide leaping attack pose, one clean figure whole and complete, {LION}, {ROARER}, stretched out level in the air in a great pounce with its front legs reaching forward with the paws spread and its hind legs kicked out behind, {LION_LIGHT}, no slash arc, no motion lines, {LION_BANS}, {BODY}',
-        'boss reference, the pounce: how the heavy stone body looks stretched in a leap, for the pounce, the crossing pounce and the slam (16:9, magenta)', '1.0', 'about 220 × 100 s in a 256 × 160 s frame',
-        '`purekey`, `key 0.17`, `match` 48 colours',
-        'the same lion stretched level in a leap, front paws reaching, hind legs out behind; body only, no arc',
+    job('sp-boss-pounce', R21, True,
+        f'a stone lion flying through the air in one long flat leap, its body filling only the middle half of the picture\'s width, seen exactly from the side facing right, small in the middle of the picture with a wide margin of flat magenta on all four sides, the top of its mane well below the top edge, nothing under it, no ground strip, one clean figure whole and complete, {BOSS_SPRITE}, {LEAPER}, {ROARER}, its body long, level and stretched out, its front legs reaching straight ahead with the paws spread, its hind legs stretched straight back in line with the body, all four paws in the air and none hanging below the belly, {LION_LIGHT}, no slash arc, no motion lines, {LION_BANS}, {BODY}',
+        'boss reference, the pounce: how the heavy stone body looks stretched in a leap, for the pounce, the crossing pounce and the slam (21:9, magenta)', '1.0', 'about 220 × 100 s in a 256 × 160 s frame',
+        '`purekey`, `key 0.28`, `match` 48 colours',
+        'the same lion flying level in one long flat leap across the middle half of the picture, front paws reaching, hind legs stretched straight back; body only, no arc',
         'medium'),
     job('sp-boss-stone', R16, True,
         f'pixel art sheet of separate game sprites, straight side view, the same stone guardian lion statue on the same low square sandstone plinth with lotus-petal moulding in three states from left to right, each whole, all facing right: asleep, the statue sitting upright on its haunches with its front legs straight, its mouth open, plain blind stone eyes, dry moss and pale lichen on it and a dry leaf on its head; waking, the same statue in the same seat with fine cracks across its chest and shoulders, its eyes two bright amber dots, one front paw lifted off the plinth and its head turned a little down; at rest again, the same statue sitting whole and still with blind stone eyes, clean of moss, and a garland of orange marigolds round its neck; a sandstone statue in a very old style, a big round head with a mane of rows of tight round curls like beads, a broad chest, a short thick tail curled up its back, grey-buff sandstone lit by {L_TERRACE}, the same size and the same flat foot line in all three, {LION_BANS}, {NOS}',
@@ -140,7 +145,7 @@ MOCKS = ('Zone mocks (the look to build toward; nothing is cut from them)', [
         'red earth ground at three heights, the ox-cart, a gully under a fallen dead tree, a cave, a termite mound, a root shelf, a lookout deck, shafts of dusty light, a brick tower far off at the right',
         'medium'),
     job('sp-mock-moat', R16, False,
-        f'{MOCK}, an old laterite causeway across a wide moat of still green-brown water with lotus pads and cream-white lotus flowers, on a clear bright morning: a plank raft with a rope rail moored at a low jetty at the far left, a causeway of dark rust-red laterite blocks with a grey-buff sandstone kerb, a broken span where three square pier stumps stand in the water as stepping stones, block steps up to a higher gate platform backed by a long brick wall carved with four panels of tiny tiered palaces, a narrow arm of water crossed by a plain brick tower shell lying fallen across it as a bridge, a wide court beyond with an eight-sided brick temple tower with a stepped roof standing behind it, an upturned canoe on trestles, a floating shelf of laterite with grass hanging under it, a raider palisade gate of sharpened logs at the far right, the forest edge behind, {L_MOAT}, {MOCK_END.format(where="standing on the causeway")}',
+        f'{MOCK}, seen exactly from the side like a 16-bit platformer, no floor surface visible from above, no top-down view, no map, an old laterite causeway across a wide moat on a clear bright morning, laid out in one line from left to right: the ground blocks seen face-on in one row along the bottom, the moat\'s still green-brown water a flat level band below the causeway with lotus pads and cream-white lotus flowers along its top line; at the far left a plank raft with a rope rail at a low jetty, then a causeway of dark rust-red laterite blocks with a grey-buff sandstone kerb, then a broken span where three square pier stumps stand in the water as stepping stones, then block steps up to a higher gate platform backed by a long brick wall carved with four panels of tiny tiered palaces, then a plain brick tower shell lying fallen across a gap of water as a bridge, then a court with an upturned canoe on trestles, at the far right a raider palisade gate of sharpened logs, a floating shelf of laterite with grass hanging under it above the court, behind everything an eight-sided brick temple tower with a stepped roof and the forest edge, {L_MOAT}, {MOCK_END.format(where="standing on the causeway")}',
         'look target for the Moat and Causeway (16:9, no key)', '—', 'one screen', 'not cut',
         'the raft at the left, the laterite causeway, pier stumps in a broken span, the palace-relief wall, a fallen tower shell as a bridge, the eight-sided tower behind the court, a palisade gate at the right',
         'medium'),

@@ -19,7 +19,8 @@ import kk_key  # noqa: E402
 from kk_dress import OUT, REVIEW, contact  # noqa: E402
 from kk_paths import DECKS, SHEETS  # noqa: E402
 from kk_ramps import RAMPS, in_ramps, rgb  # noqa: E402
-from kk_under import CELL, SHADE, cells, drain, niche, toned  # noqa: E402
+from kk_under import CELL, LIP, SHADE, cells, stone, toned  # noqa: E402
+from kk_wall_marks import drain, niche  # noqa: E402
 
 pv_cut.keyed = kk_key.keyed
 TIMBER = [rgb(colour) for colour in RAMPS['timber']]
@@ -78,20 +79,22 @@ def top_cells():
 def dentils(kit='kk-top', width=32):
     # a course of small teeth under a cornice, and the shade the cornice throws on them
     out = Image.new('RGBA', (width, 9))
-    stone = np.asarray(cells(kit, 0)[1])[3, 6, :3]
+    # the kit's lit stone, not a pixel of its lip, whose first rows may be grass or moss
+    tooth, lit = stone(kit, 0.8), stone(kit, 0.97, LIP)
     draw = ImageDraw.Draw(out)
     for x in range(0, width, 4):
-        draw.rectangle((x, 0, x + 2, 3), fill=(*[int(channel) for channel in stone], 255))
-        draw.point((x, 0), fill=(*rgb(RAMPS['bleached'][4]), 255))
+        draw.rectangle((x, 0, x + 2, 3), fill=(*tooth, 255))
+        draw.point((x, 0), fill=(*lit, 255))
+
     for y, alpha in ((4, 130), (5, 100), (6, 70), (7, 45), (8, 20)):
         draw.line((0, y, width - 1, y), fill=(*SHADE, alpha))
 
     return out
 
 
-def nest_niche():
-    out = niche(RAMPS['bleached'][2], 18, 16)
-    nest = Image.open(OUT / 'tp-nest.png').convert('RGBA')
+def nest_niche(dress=OUT):
+    out = niche(stone('kk-top', 0.8), 18, 16)
+    nest = Image.open(dress / 'tp-nest.png').convert('RGBA')
     nest = nest.crop((0, 0, nest.width, nest.height)).resize((12, 6), Image.Resampling.NEAREST)
     out.alpha_composite(nest, (3, 8))
 
@@ -119,7 +122,7 @@ def winch_drum():
 def main():
     made = {'gully-back': gully_back(), 'gully-back-end': gully_back(22, 20, rooted=False),
             'top-dentils': dentils('kk-top'), 'tier-dentils': dentils('kk-tier'),
-            'top-drain': drain(RAMPS['bleached'][2]), 'top-niche-nest': nest_niche()}
+            'top-drain': drain(stone('kk-top', 0.8)), 'top-niche-nest': nest_niche()}
     for name, piece in made.items():
         piece.save(OUT / f'{name}.png')
 

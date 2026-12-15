@@ -3,8 +3,8 @@ import { drawLights } from '../scene/scene-lights.js';
 import { sceneSpan } from '../scene/zone-scenes.js';
 import { TILE } from './tile-cells.js';
 import { dressLights, placeHanger } from './tile-dress.js';
-import { drawTileGround } from './tile-ground.js';
-import { drawBack, drawMass } from './tile-masses.js';
+import { layGround } from './lay-ground.js';
+import { drawBack } from './tile-masses.js';
 import { drawDecks } from './tile-decks.js';
 import { drawLive } from './tile-live.js';
 import { groundAt } from '../../sim/stage/terrain.js';
@@ -34,8 +34,21 @@ export function tileStretches(mission, tiles, cameraX) {
     const { from, to } = tileSpan(mission, index);
     const inView = to > cameraX && from < cameraX + VIEW_WIDTH;
 
-    return kit?.ready && inView ? [{ from, to, kit: kit.image, shading: kit.shading, zone }] : [];
+    return kit?.ready && inView ? stretchesOf(kit, { from, to, zone }) : [];
   });
+}
+
+// a block tile that failed to load leaves the kit's own cells to lay the ground, and a cap that
+// failed leaves the wall's own tile on top
+function stretchesOf(kit, { from, to, zone }) {
+  if ([kit.block, kit.cap].some((picture) => picture && !picture.settled)) {
+    return [];
+  }
+
+  const block = kit.block?.ready ? kit.block.image : null;
+  const cap = block && kit.cap?.ready ? kit.cap.image : null;
+
+  return [{ from, to, kit: kit.image, block, cap, shading: kit.shading, zone }];
 }
 
 function tilePlatforms(terrain, { from, to }) {
@@ -113,8 +126,7 @@ export function stretchShading(shading, shade) {
 // back walls and pieces set behind the ground first, then the ground, the blocks and ledges over
 // it, and the dressing on them
 function layStretch(context, { stretch, terrain, tiles, shade, pieces }) {
-  const { from, to } = stretch;
-  context.translate(-from, 0);
+  context.translate(-stretch.from, 0);
 
   const { kit, zone } = stretch;
   const shading = stretchShading(stretch.shading, shade);
@@ -127,9 +139,7 @@ function layStretch(context, { stretch, terrain, tiles, shade, pieces }) {
   const still = pieces.placed.filter((piece) => !isLive(piece));
   still.filter((piece) => piece.behind).forEach(lay);
 
-  const columns = { fromColumn: Math.floor(from / TILE), toColumn: Math.ceil(to / TILE) };
-  drawTileGround(context, kit, { terrain, ...columns, shading });
-  pieces.masses.forEach((mass) => drawMass(context, kit, mass));
+  layGround(context, { stretch, terrain, masses: pieces.masses, shading });
   still.filter((piece) => !piece.behind).forEach(lay);
 
   return { lights: dressLights(still), live: pieces.placed.filter(isLive) };

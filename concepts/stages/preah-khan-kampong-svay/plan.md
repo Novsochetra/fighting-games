@@ -101,21 +101,21 @@ on its deck (Preah Vihear's `pv-fx-lift-ready`, tinted gold: no new
 art). The hero walks off the
 stage onto the deck, which is level with it. It trumpets and goes.
 
-| Layer                 | Art                                                                                          | How it moves                                 |
-| --------------------- | -------------------------------------------------------------------------------------------- | -------------------------------------------- |
-| sky                   | `pk-sky-baray`, the sun's glow from `pk-fx-light`                                            | still                                        |
-| the far bank          | `pk-baray-far`                                                                               | 0.08: it hardly moves, and then it is there  |
-| dust devils, kites    | `pk-fx-dust-devil`, `pk-life-birds`                                                          | 0.12–0.25, drifting left                     |
-| the bed's middle      | `pk-baray-mid`; `pk-thkol` once, half way                                                    | 0.25; the island 0.35                        |
-| the bed's near things | `pk-baray-near`, `pk-life-herd`                                                              | 0.6                                          |
-| dust behind           | `pk-fx-dust-low`                                                                             | 0.5                                          |
-| the bed               | `pk-tile-bed-top`, `pk-tile-bed-fill`, `pk-tile-bed-humps`, `pk-tile-bed-dress`, `pk-wallow` | 1.0                                          |
-| the carts             | `pk-oxcart`, `pk-oxcart-parts`, the oxen's trot                                              | race in, hold beside the deck, fall back     |
-| the elephant          | its walk frames (from `pk-elephant`, `pk-elephant-walk`, `pk-elephant-parts`)                | walks at the ride's speed; ears, tail, trunk |
-| the deck              | `pk-howdah-deck`                                                                             | level; bobs 1 w with each step               |
-| fighters              |                                                                                              |                                              |
-| dust in front         | `pk-fx-dust-low` over a band of the bed's haze colour, `pk-fx-dust-puffs`                    | 1.15                                         |
-| foreground            | `pk-baray-front`                                                                             | 1.4: it rushes past                          |
+| Layer                 | Art                                                                           | How it moves                                 |
+| --------------------- | ----------------------------------------------------------------------------- | -------------------------------------------- |
+| sky                   | `pk-sky-baray`, the sun's glow from `pk-fx-light`                             | still                                        |
+| the far bank          | `pk-baray-far`                                                                | 0.08: it hardly moves, and then it is there  |
+| dust devils, kites    | `pk-fx-dust-devil`, `pk-life-birds`                                           | 0.12–0.25, drifting left                     |
+| the bed's middle      | `pk-baray-mid`; `pk-thkol` once, half way                                     | 0.25; the island 0.35                        |
+| the bed's near things | `pk-baray-near`, `pk-life-herd`                                               | 0.6                                          |
+| dust behind           | `pk-fx-dust-low`                                                              | 0.5                                          |
+| the bed               | the `pk-bed` kit (`pk-tile-bed-blocks`), `pk-tile-bed-dress`, `pk-wallow`     | 1.0                                          |
+| the carts             | `pk-oxcart`, `pk-oxcart-parts`, the oxen's trot                               | race in, hold beside the deck, fall back     |
+| the elephant          | its walk frames (from `pk-elephant`, `pk-elephant-walk`, `pk-elephant-parts`) | walks at the ride's speed; ears, tail, trunk |
+| the deck              | `pk-howdah-deck`                                                              | level; bobs 1 w with each step               |
+| fighters              |                                                                               |                                              |
+| dust in front         | `pk-fx-dust-low` over a band of the bed's haze colour, `pk-fx-dust-puffs`     | 1.15                                         |
+| foreground            | `pk-baray-front`                                                              | 1.4: it rushes past                          |
 
 What happens on the way across is in the zone's map and beats below.
 
@@ -221,10 +221,10 @@ tables counts blocks from the zone's left end. The maps were drawn by a script f
 every column, so the heights are real.
 
 ```
-=  top strip, the walk line     #  fill                      /  \  stair run, steps of 8 w
+=  top cell: the walk line      #  fill                      /  \  stair run, steps of 8 w
 ~  floating shelf or perch      -  bridge, raft or elephant deck   _  timber deck   |  timber frame
 v  underside or low lintel      x  roof or slab that breaks  .  hollow     w  water    l  lilies
-o  heap of fallen blocks: a step     "  the wall's top, behind the fight   :  rope or rope post
+o  heap of small blocks: a step      "  the wall's top, behind the fight   :  rope or rope post
 A  bridge pier (behind) or the crane t  termite mound        C  loaded ox-cart       f  firewood stack
 K  crated block on a sledge     Q  pried blocks              b  hide wind-break      j  storage jars
 r  roof-stone heap              p  pediment stone            d  column drums         i  low pillar
@@ -413,38 +413,78 @@ beat 1     2             3
 
 ## Tile kit
 
-The user's reference picture shows ground built by hand from many pieces at many heights: block
-platforms with a lip of grass, steps and terraces, overhangs with things hanging under them,
-caves, piers and arches, bridges, floating shelves, and a far country seen through the gaps. This
-batch holds that kind of kit for each of Preah Khan's five grounds, in our own design and this
-place's own dry earth, laterite, sandstone and cracked mud. The reference is for the idea and for
-the list of pieces only: nothing in it is copied, and none of its things (flags, guns, turrets,
-coins, crystals, hazard stripes) is in any prompt.
+The user's reference picture is a tileset editor: a square frame of rocky ground with a soft,
+rounded, bumpy rim of the same rock all the way round, a small single block beside it, and under
+them a strip of grass that lies along the top of the ground. A whole map is laid from those few
+pieces and looks the same everywhere, because every piece came out of one painting. This batch
+builds each of Preah Khan's five grounds that way, in our own design and this place's own dry
+earth, laterite, sandstone and cracked mud. The reference is for the idea only: nothing in it is
+copied.
+
+**One painting per ground.** Each zone has one block sheet, `pk-tile-<zone>-blocks`, painted
+twice (a second seed, `-b`: it is the riskiest picture of the zone). On it, apart on flat magenta
+and all in one style: a solid square block with a rounded rim on all four sides and an even
+fill; a square ring of the same ground with a hole in it; a level bar three times as wide as it is
+tall; one small block; a strip of what lies on the walkable top; and, where the zone has
+overhangs, a strip of what hangs under the ground. A cutter in code slices the block 3 × 3
+(corner, edge, corner; edge, centre, edge; corner, edge, corner), takes the inner corners from
+the ring, the floating ledge from the bar, and lays the top strip along every top edge. So every
+cell of a kit has one palette, one light and one stone size, and the rounded rim makes every
+join clean. `prompts.md` ("Tile kits: one block painting, cut 3 × 3") says how a sheet becomes
+the engine's 128 × 128 atlas. The engine does not change.
 
 **One block is 16 w** (32 s). A walked step is half a block (8 w); a jumped step is one block.
-Every built sheet says "every laterite block the same size in level courses on one regular pixel
-grid" (or sandstone); the two natural ones say "equal square units".
 
-| Piece                  | Laterite Road                                                                      | The Dry Baray                                                 | The Outer Wall                                                               | The Fallen Galleries                                                              | The Garuda Court                                          |
-| ---------------------- | ---------------------------------------------------------------------------------- | ------------------------------------------------------------- | ---------------------------------------------------------------------------- | --------------------------------------------------------------------------------- | --------------------------------------------------------- |
-| top strip with its lip | `-road-top` (twice): packed red earth and cart ruts over a kerb of laterite blocks | `-bed-top` (twice): cracked mud plates, curled at their edges | `-wall-top` (twice): worn laterite under a sandstone coping, dry grass tufts | `-gallery-top` (twice): sandstone paving on a plinth of lotus petals              | `-court-top`: paving, a laterite kerb, sand blown over it |
-| end caps               | `-road-caps`: the embankment's stepped ends, the bridge's abutments                | the banks are `pk-stage-east` and `pk-landing-west`           | `-wall-caps`: the breach's torn sides                                        | `-gallery-caps`: a floor broken off                                               | `-court-caps`: the raised bases                           |
-| fill                   | `pk-tile-earth-fill`                                                               | `-bed-fill`: dry silt in bands                                | `pk-tile-laterite-fill`                                                      | `pk-tile-sandstone-fill`                                                          | the galleries'                                            |
-| underside              | `-road-under`: broken laterite teeth, dry roots, dead grass                        | —                                                             | `-wall-under`: corbel stones, dry roots, a dead creeper                      | `-gallery-ceiling`: the roof's underside, whole and holed                         | —                                                         |
-| a second road          | the bridge deck over the stream bed                                                | the elephant's deck (`pk-howdah-deck`)                        | the wall walk over its own foot; the rope bridge over the breach             | `-gallery-roof` (twice): curved roof stones carved like tiles, a walk line on top | his perches (`pk-court-perches`)                          |
-| steps                  | `-road-steps`: one block, two blocks, a walked flight of six                       | `-bed-humps`: hummocks and sand bars (behind the legs)        | `-wall-steps`: rubble steps, walked flights; `pk-scaffold`'s stair           | `-gallery-steps`: block heaps, walked flights                                     | —                                                         |
-| floating pieces        | `-road-ledges`: laterite shelves                                                   | the carts' stages                                             | `-wall-ledges`: corbel shelves                                               | `-gallery-ledges`: a lintel on pillar stumps, roof pieces                         | `pk-court-perches`                                        |
-| vertical faces         | `-road-face`: risers, the stream's walls, piers                                    | —                                                             | `-wall-face`: sheer ends, the gate's jamb; `pk-wall-back`                    | `-gallery-face`: wall ends, square pillars                                        | the galleries'                                            |
-| supports and openings  | `pk-bridge-laterite` (twice): piers and tall corbel arches                         | `pk-wallow`: the pool                                         | `pk-scaffold`, `pk-bridge-rope`                                              | `pk-gallery-doors`: doorways, the low lintel, false windows                       | —                                                         |
-| small dressing         | `-road-dress`                                                                      | `-bed-dress`                                                  | `-wall-dress`                                                                | `-gallery-dress`                                                                  | `-court-dress`                                            |
+| Ground               | Kit          | Sheet                    | Rim                            | Fill                                    | On its top                                        | Under it                         |
+| -------------------- | ------------ | ------------------------ | ------------------------------ | --------------------------------------- | ------------------------------------------------- | -------------------------------- |
+| Laterite Road        | `pk-road`    | `pk-tile-road-blocks`    | worn laterite cobbles          | packed red earth and gravel             | earth and gravel, dry grass tufts, big dry leaves | dry roots, laterite teeth        |
+| The Dry Baray        | `pk-bed`     | `pk-tile-bed-blocks`     | curled plates of cracked crust | dry mud in thin layers with clay bands  | cracked mud plates, reed stubs, bleached grass    | —                                |
+| The Outer Wall       | `pk-wall`    | `pk-tile-wall-blocks`    | worn laterite edge stones      | square pitted laterite blocks           | a rounded sandstone coping, sand, dry grass       | corbel stones, teeth, dry roots  |
+| The Fallen Galleries | `pk-gallery` | `pk-tile-gallery-blocks` | worn sandstone edge stones     | small sandstone blocks in courses       | paving slabs on a band of lotus petals            | a row of corbel stones, fig root |
+| The Garuda Court     | `pk-court`   | `pk-tile-court-blocks`   | worn laterite kerb stones      | sandstone paving blocks, sand in joints | ridges of blown sand over paving                  | —                                |
+
+**One palette per ground**, said word for word in its block sheet and in every stone job that
+joins its tiles, so neighbours differ and each zone stays one thing:
+
+| Ground               | Palette                                                                                                                            |
+| -------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| Laterite Road        | rust-red laterite, red-brown earth, ochre dust, straw-gold dry grass and deep dusty teal-blue shade, not black                     |
+| The Dry Baray        | pale grey-tan dry mud, chalk-white cracked crust, clay-brown bands, bleached straw and deep dusty teal shade, not black            |
+| The Outer Wall       | rust-red laterite, grey-buff sandstone, ochre sand, hot orange-gold highlights and deep dusty teal shade, not black                |
+| The Fallen Galleries | grey-buff sandstone, ochre stains, charcoal-grey lichen, warm amber highlights and cool dusty teal-green shade, not black          |
+| The Garuda Court     | ochre wind-blown sand, grey-buff sandstone, rust-red laterite kerbs, copper-orange highlights and deep umber-teal shade, not black |
+
+**What is not a tile.** Each zone keeps the built things that are its own shape, and each of
+them that is stone says its zone's palette:
+
+| Ground               | Built things, painted on their own                                                                                   | Back wall         | Small dressing   |
+| -------------------- | -------------------------------------------------------------------------------------------------------------------- | ----------------- | ---------------- |
+| Laterite Road        | `pk-bridge-laterite` (twice): piers, tall corbel arches, the broken end and its heap                                 | the bridge's run  | `-road-dress`    |
+| The Dry Baray        | `pk-wallow`: the pool; the banks are `pk-stage-east` and `pk-landing-west`; the floor is `pk-howdah-deck`            | —                 | `-bed-dress`     |
+| The Outer Wall       | `pk-landing-west` and its stair, `pk-scaffold`, `pk-bridge-rope`, `pk-gate-east` (twice), `pk-roof-break`            | `pk-wall-back`    | `-wall-dress`    |
+| The Fallen Galleries | `pk-gallery-doors`: doorways, the low lintel, false windows; `pk-slab-break`; a lintel on stumps from `pk-platforms` | `pk-gallery-back` | `-gallery-dress` |
+| The Garuda Court     | `pk-court-perches`: his perches                                                                                      | `pk-court-wall`   | `-court-dress`   |
 
 (Every short name starts with `pk-tile`.) Each zone's pieces are painted in that zone's light.
-The moat has its own three: `pk-tile-moat-bank`, `pk-moat-water`, `pk-moat-lilies`.
+The moat has its own two, `pk-moat-water` and `pk-moat-lilies`; its quays are the galleries'
+ground.
 
-- **Five grounds that cannot be mistaken for each other.** Red earth with ruts; grey-tan mud in
-  plates; rust laterite, pitted like sponge, under a pale coping; smooth grey-buff sandstone on
-  carved petals; the same sandstone under drifts of ochre sand. The lip is different each time:
-  a kerb, curled mud, a coping, a petal moulding, a kerb with sand over it.
+- **Five grounds that cannot be mistaken for each other.** Red earth in a rim of laterite
+  cobbles; grey-tan mud in curled plates; rust laterite blocks, pitted like sponge, under a pale
+  coping; grey-buff sandstone courses under paving on carved petals; paving blocks in a laterite
+  kerb under drifts of ochre sand. The lip is different each time: earth and dry grass, curled
+  mud, a coping, a petal moulding, sand.
+- **What the old pieces are now.** A step up or down is the block's own corner and face. A
+  walked stair is half blocks, 8 w a tread. An overhang's underside is the block's bottom edge
+  with the fringe under it. A floating shelf is the bar. A heap of fallen blocks is small blocks,
+  stacked. The baray's hummocks and sand bars are its bar and small block, standing on the bed
+  behind the elephant's legs.
+- **The galleries' roof is their bar.** The bar of that sheet is a fallen length of stone roof
+  with a front of rounded tile ends. A long run of it at +64 is the roof the fight goes under and
+  the roof walk on top of it, the fringe of corbel stones under it is the halls' ceiling, and
+  `pk-slab-break` is set into it.
+- **The moat's quays are the galleries' ground**, ending at the water in its rounded corner. The
+  wet band and the waterline stain are a tint in code.
 - **Small things on the tiles.** Five dressing sheets of twelve things each (dry grass, a thorn
   bush, leaf drifts, cobbles, seed pods; mussel shells, dead reeds, lotus seed heads, a cracked
   pot, an old paddle; a fallen coping stone, a nest of twigs, a coil of rope; a fallen baluster,
@@ -479,7 +519,7 @@ The moat has its own three: `pk-tile-moat-bank`, `pk-moat-water`, `pk-moat-lilie
 | The Dry Baray        | `pk-sky-baray` | `pk-baray-far` 0.08, `pk-baray-mid` 0.25, `pk-thkol` 0.35               | `pk-baray-near` 0.6, `pk-life-herd`                           | the bed kit, `pk-wallow`, the carts, the elephant, `pk-howdah-deck`                                                     | `pk-baray-front` 1.4, ground dust 1.15               |
 | The Outer Wall       | `pk-sky-wall`  | the storm 0.06, `pk-wall-far` 0.12, `pk-wall-mid` 0.25, `pk-stung` 0.25 | `pk-wall-near` 0.45; `pk-wall-back` and `pk-gate-east` at 1.0 | the wall kit, `pk-landing-west`, `pk-scaffold`, `pk-bridge-rope`, `pk-hide-wall`, `pk-barricade-break`, `pk-roof-break` | `pk-wall-front` 1.3, blown sand 1.3                  |
 | The Fallen Galleries | `pk-sky-wall`  | `pk-wall-far` 0.12, `pk-gallery-mid` 0.25                               | `pk-gallery-back` 0.6, `pk-gallery-near` 0.8                  | the gallery kit, `pk-gallery-doors`, `pk-slab-break`, `pk-hide-gallery`, `pk-barricade-break`                           | `pk-gallery-front` 1.2, light shafts 0.8 behind      |
-| the lily moat        | `pk-sky-wall`  | the storm 0.06, `pk-moat-far` 0.2                                       | lilies behind the raft                                        | `pk-tile-moat-bank`, `pk-moat-water`, `pk-ferry-raft`, `pk-ferry-posts`                                                 | `pk-moat-lilies` 1.15                                |
+| the lily moat        | `pk-sky-wall`  | the storm 0.06, `pk-moat-far` 0.2                                       | lilies behind the raft                                        | the gallery kit's quays, `pk-moat-water`, `pk-ferry-raft`, `pk-ferry-posts`                                             | `pk-moat-lilies` 1.15                                |
 | The Garuda Court     | `pk-sky-storm` | `pk-court-ruin` 0.3                                                     | `pk-court-wall` 0.6                                           | the court kit, `pk-court-props`, `pk-court-perches`, `pk-door-end`                                                      | `pk-court-front` 1.15, blown sand 1.3, the storm 1.0 |
 
 Every layer is made for side-scrolling: a clear outline, pieces standing apart with gaps, nothing
@@ -620,32 +660,39 @@ shockwaves as the stoop, and Bokor's fog tide with `pk-fx-dust-wall` as the stor
 
 The whole list, with sizes and how to cut each, is in `prompts.md`. In short:
 
-| Group                             | Jobs | For                                                                                                                                                                                                                   |
-| --------------------------------- | ---- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| sky plates and cards              | 8    | four skies (the baray's and the storm's twice), mission card, summary picture                                                                                                                                         |
-| Laterite Road                     | 17   | far, middle, near, front; the road's tile kit (its top twice), the earth fill, the bridge (twice); the stone elephants' temple; the picket gate                                                                       |
-| The Dry Baray                     | 12   | far, middle, near, front; the island temple (twice); the bed's kit (its top twice); the wallow                                                                                                                        |
-| The Outer Wall                    | 23   | far, middle, near, front; the face tower (twice); the wall from its foot (twice); the wall's kit (its top twice), the laterite fill; scaffold, rope bridge, the east gate (twice), the roof that falls, the barricade |
-| The Fallen Galleries and the moat | 22   | middle, back wall (twice), near, front; the gallery kit (floor and roof walk twice), the sandstone fill, doorways, the slab; the moat's far strip, water, lilies and banks                                            |
-| The Garuda Court                  | 11   | the Garuda wall (twice), one figure and the empty niche (twice), the fallen tower, props, front; the court's kit; his perches                                                                                         |
-| platforms, lamps, story dressing  | 6    | used in every zone: platforms, lamps and bells, the raiders' camp, their loot, their iron yard, the offerings                                                                                                         |
-| breakables                        | 3    | crate and tub, jar and pot stand, handcart and hide rack                                                                                                                                                              |
-| hiding obstacles                  | 3    | three sheets: nine obstacles                                                                                                                                                                                          |
-| effects on magenta                | 3    | debris; the boss's feathers and shadows; the tell                                                                                                                                                                     |
-| dust, light and water on black    | 14   | six kinds of dust (the ground dust and the storm front twice), blown sand, light, flame, water, sparks, boss light                                                                                                    |
-| life                              | 5    | egrets, kites and mynas, small animals, falling leaves, the buffalo and oxen                                                                                                                                          |
-| loot                              | 1    | food, treasure and the feather charm                                                                                                                                                                                  |
-| crossings                         | 15   | the elephant (twice), its walk poses, its parts, its deck; the ox-cart (twice), the trot, its parts; the two banks; the fall's shaft; the raft (twice), its posts                                                     |
-| end door                          | 3    | the stone rest house: two seeds, and a taller one                                                                                                                                                                     |
-| raiders                           | 3    | Dust Runner, Goad Lancer, Stone Hauler                                                                                                                                                                                |
-| boss                              | 6    | standing (twice), in the air (twice), the swoop, his parts                                                                                                                                                            |
-| zone mocks                        | 6    | one screen per zone and one of the moat: the look to build toward                                                                                                                                                     |
+| Group                             | Jobs | For                                                                                                                                                                                                                 |
+| --------------------------------- | ---- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| sky plates and cards              | 8    | four skies (the baray's and the storm's twice), mission card, summary picture                                                                                                                                       |
+| Laterite Road                     | 11   | far, middle, near, front; the road's block sheet (twice) and its dressing; the bridge (twice); the stone elephants' temple; the picket gate                                                                         |
+| The Dry Baray                     | 10   | far, middle, near, front; the island temple (twice); the bed's block sheet (twice) and its dressing; the wallow                                                                                                     |
+| The Outer Wall                    | 17   | far, middle, near, front; the face tower (twice); the wall from its foot (twice); the wall's block sheet (twice) and its dressing; scaffold, rope bridge, the east gate (twice), the roof that falls, the barricade |
+| The Fallen Galleries and the moat | 13   | middle, back wall (twice), near, front; the galleries' block sheet (twice) and its dressing, doorways, the slab; the moat's far strip, water and lilies                                                             |
+| The Garuda Court                  | 11   | the Garuda wall (twice), one figure and the empty niche (twice), the fallen tower, props, front; the court's block sheet (twice) and its dressing; his perches                                                      |
+| platforms, lamps, story dressing  | 6    | used in every zone: platforms, lamps and bells, the raiders' camp, their loot, their iron yard, the offerings                                                                                                       |
+| breakables                        | 3    | crate and tub, jar and pot stand, handcart and hide rack                                                                                                                                                            |
+| hiding obstacles                  | 3    | three sheets: nine obstacles                                                                                                                                                                                        |
+| effects on magenta                | 3    | debris; the boss's feathers and shadows; the tell                                                                                                                                                                   |
+| dust, light and water on black    | 14   | six kinds of dust (the ground dust and the storm front twice), blown sand, light, flame, water, sparks, boss light                                                                                                  |
+| life                              | 5    | egrets, kites and mynas, small animals, falling leaves, the buffalo and oxen                                                                                                                                        |
+| loot                              | 1    | food, treasure and the feather charm                                                                                                                                                                                |
+| crossings                         | 15   | the elephant (twice), its walk poses, its parts, its deck; the ox-cart (twice), the trot, its parts; the two banks; the fall's shaft; the raft (twice), its posts                                                   |
+| end door                          | 3    | the stone rest house: two seeds, and a taller one                                                                                                                                                                   |
+| raiders                           | 3    | Dust Runner, Goad Lancer, Stone Hauler                                                                                                                                                                              |
+| boss                              | 6    | standing (twice), in the air (twice), the swoop, his parts                                                                                                                                                          |
+| zone mocks                        | 6    | one screen per zone and one of the moat: the look to build toward                                                                                                                                                   |
 
-161 jobs, 23 of them second seeds.
+138 jobs, 23 of them second seeds.
 
 ## Rules kept from Kulen, Tonle Sap, Ta Prohm, Preah Vihear and Bokor
 
 - **One batch, one pod session.** No test round. The risky prompts are in the batch twice.
+- **One ground, one painting.** A zone's ground comes from its one block sheet only: a rounded
+  block cut 3 × 3, with its ring, bar, small block, top strip and fringe. No other job paints a
+  piece of walkable ground; what else is walked on is a built thing of its own shape (a bridge, a
+  stair that is a landmark, a scaffold, a deck, a raft). The sheet never asks for a grid, a
+  number or a label.
+- **One palette per zone, word for word**, in the block sheet and in every stone job that joins
+  its tiles: the back wall, the built set pieces, the dressing sheet.
 - **Body only.** The elephant, the carts, the raft, the raiders and the boss say "no dust … no
   glow … nothing touching the edges". The dust that is half this mission's look is never painted
   on a sprite or a plate.
@@ -673,13 +720,19 @@ The whole list, with sizes and how to cut each, is in `prompts.md`. In short:
 
 ## Round 1
 
-`scripts/batch1.json`: 161 jobs, names `pk-…`, seeds 22001–22161, every job its own seed. Run it
+`scripts/batch1.json`: 138 jobs, names `pk-…`, seeds in 22001–22171, every job its own seed. Run it
 once on a pod, never on the local ComfyUI; the commands are at the top of `prompts.md`. Paintings
 land in `~/ComfyUI-Shared/output/preah-khan-kampong-svay/`. Nothing has been run.
 
 `scripts/make_batch.py` writes both `batch1.json` and `prompts.md` from `scripts/batch_parts/`,
 so the two cannot drift apart. After running it, run the repository's formatter over the two
 files, as `npm run check` expects them formatted.
+
+A job keeps the seed it was first given: `scripts/seeds.json` holds every seed ever handed out,
+and a new job takes the one after the highest. The ten block sheets (five and their twins) came
+after the first 161 jobs and hold 22162–22171. The 33 ground jobs they replace (top strips, end
+caps, fills, undersides, steps, ledges, faces, the roof strip, the bed's humps, the moat's banks)
+are out of the batch; their seeds stay in `seeds.json` and are not used again.
 
 ## Not decided
 
@@ -725,5 +778,21 @@ files, as `npm run check` expects them formatted.
   the feather stays as plain treasure.
 - **The zone mocks** are six jobs that make no game art. They can go if the pod's time matters
   more than seeing each zone as one picture first.
+- **The tile cutter is code for later.** Nothing cuts a block sheet into a kit yet. `prompts.md`
+  says what it must do; the engine's atlas (`tile-cells.js`) stays as it is. The one open point
+  is the ring's size: painted with a wall one third of its width, it lands on the 16 w lines at
+  96 × 96 w (wall two cells, hole two); at 64 × 64 w its wall must be squeezed to one cell, at
+  80 × 80 w its hole to one, and `innerL` and `innerR` want a hole two cells wide. Choose when
+  the first sheet is in hand.
+- **The galleries' roof as the bar of their block sheet.** The roof walk had a strip of its own
+  (curved roof stones carved like tiles, twice) and the ceiling another. Both are gone: the roof
+  is now a run of the sheet's bar with the corbel fringe under it, so it matches the floor but is
+  plainer, 16 w of tile ends. If the roof should read richer, it is the one piece to give back a
+  painting of its own, in the galleries' palette.
+- **The moat's quays** were two laterite end caps with a paved top and a mooring post. They are
+  now the galleries' sandstone ground ending at the water, with the wet band as a tint in code and
+  the mooring from `pk-ferry-posts`. `pk-mock-moat` says "sandstone quay" to match.
+- **A lone small block has no cell in the atlas.** It is kept as a sprite beside the kit and set
+  like a platform sprite, so no engine change is needed for it.
 - **The "ready" ring** on the elephant's deck and the raft is Preah Vihear's
   (`pv-fx-lift-ready`), tinted gold. Say if this mission should have its own.
