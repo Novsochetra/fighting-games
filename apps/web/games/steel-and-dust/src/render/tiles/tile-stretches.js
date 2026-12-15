@@ -51,7 +51,7 @@ function stretchesOf(kit, { from, to, zone }) {
   return [{ from, to, kit: kit.image, block, cap, shading: kit.shading, zone }];
 }
 
-function tilePlatforms(terrain, { from, to }) {
+export function tilePlatforms(terrain, { from, to }) {
   return terrain.platforms
     .filter(
       (deck) => deck.kind === 'tile' && !deck.bare && deck.x < to && deck.x + deck.width > from,
