@@ -24,6 +24,38 @@ export function showMission({ handle, game }, index, spec) {
   return mission;
 }
 
+// a painted layer moved in the editor is moved in the loaded scene the game draws from, which holds
+// each layer's picture with its fields
+function showLayers(scenes, name, written) {
+  for (const plane of ['layers', 'fronts']) {
+    (written[plane] ?? []).forEach((layer, i) => {
+      const shown = scenes.byName[name]?.[plane][i];
+      if (shown) {
+        Object.assign(shown, { shiftX: layer.shiftX, offsetY: layer.offsetY });
+      }
+    });
+  }
+}
+
+export function showBackdrop({ handle }, theme, spec) {
+  const scenes = handle.view()?.backdrops[theme]?.zoneScenes;
+  if (scenes) {
+    Object.entries(spec.scenes ?? {}).forEach(([name, written]) =>
+      showLayers(scenes, name, written),
+    );
+  }
+
+  redraw(handle);
+}
+
+export function showDoc(live, doc, spec) {
+  if (typeof doc === 'number') {
+    showMission(live, doc, spec);
+  } else {
+    showBackdrop(live, doc, spec);
+  }
+}
+
 // the game draws a frame only when a tick has run; a frame drawn again shows an edit while paused
 export function redraw(handle) {
   const view = handle.view();

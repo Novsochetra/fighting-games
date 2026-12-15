@@ -35,13 +35,13 @@ export function createMasks(doc) {
 const inBox = ({ left, top, width, height }, x, y, reach = 0) =>
   x >= left - reach && x < left + width + reach && y >= top - reach && y < top + height + reach;
 
-function shows(mask, x, y) {
+function shows(mask, x, y, solid) {
   return (
     x >= 0 &&
     y >= 0 &&
     x < mask.width &&
     y < mask.height &&
-    mask.alpha[(y * mask.width + x) * 4 + 3] >= SOLID
+    mask.alpha[(y * mask.width + x) * 4 + 3] >= solid
   );
 }
 
@@ -56,7 +56,7 @@ function touches(found, point, maskOf) {
   for (let dy = -REACH; dy <= REACH; dy++) {
     for (let dx = -REACH; dx <= REACH; dx++) {
       const within = inBox(found.box, point.x + dx, point.y + dy);
-      if (within && shows(mask, x + dx, y + dy)) {
+      if (within && shows(mask, x + dx, y + dy, found.mask.solid ?? SOLID)) {
         return true;
       }
     }

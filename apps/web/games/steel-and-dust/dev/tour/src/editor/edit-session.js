@@ -1,29 +1,30 @@
 import { applyOps, specFingerprint } from './spec-ops.js';
 
-// the edits made on the tour and not saved yet: each mission's spec as edited, and the steps that
+// the edits made on the tour and not saved yet: each document's spec as edited, and the steps that
 // made it, in order, each one thing the user did (a drag, a nudge, a delete), so Undo takes back
-// one at a time across every mission
+// one at a time across every document. A document is a mission, by its index, or a road's painted
+// backdrop, by its theme's name
 export function createEditSession(originals) {
   return { originals, working: new Map(), steps: [], undone: [] };
 }
 
-export function specOf(session, mission) {
-  return session.working.get(mission) ?? session.originals[mission];
+export function specOf(session, doc) {
+  return session.working.get(doc) ?? session.originals[doc];
 }
 
-export function record(session, { mission, ops, label }) {
-  const before = specOf(session, mission);
-  session.working.set(mission, applyOps(before, ops));
-  session.steps.push({ mission, ops, label, before });
+export function record(session, { doc, ops, label }) {
+  const before = specOf(session, doc);
+  session.working.set(doc, applyOps(before, ops));
+  session.steps.push({ doc, ops, label, before });
   session.undone = [];
 
-  return specOf(session, mission);
+  return specOf(session, doc);
 }
 
 export function undo(session) {
   const step = session.steps.pop();
   if (step) {
-    session.working.set(step.mission, step.before);
+    session.working.set(step.doc, step.before);
     session.undone.push(step);
   }
 
@@ -33,61 +34,65 @@ export function undo(session) {
 export function redo(session) {
   const step = session.undone.pop();
   if (step) {
-    session.working.set(step.mission, applyOps(step.before, step.ops));
+    session.working.set(step.doc, applyOps(step.before, step.ops));
     session.steps.push(step);
   }
 
   return step ?? null;
 }
 
-export function changedMissions(session) {
-  return [...new Set(session.steps.map((step) => step.mission))];
+export function changedDocs(session) {
+  return [...new Set(session.steps.map((step) => step.doc))];
 }
 
-export function stepsOf(session, mission) {
-  return session.steps.filter((step) => step.mission === mission);
+export function stepsOf(session, doc) {
+  return session.steps.filter((step) => step.doc === doc);
 }
 
-export function saveRequest(session, mission) {
+export function docName(doc) {
+  return typeof doc === 'number' ? { mission: doc } : { backdrop: doc };
+}
+
+export function saveRequest(session, doc) {
   return {
-    mission,
-    base: specFingerprint(session.originals[mission]),
-    ops: stepsOf(session, mission).flatMap((step) => step.ops),
+    ...docName(doc),
+    base: specFingerprint(session.originals[doc]),
+    ops: stepsOf(session, doc).flatMap((step) => step.ops),
   };
 }
 
-export function forget(session, mission) {
-  session.steps = session.steps.filter((step) => step.mission !== mission);
-  session.undone = session.undone.filter((step) => step.mission !== mission);
-  session.working.delete(mission);
+export function forget(session, doc) {
+  session.steps = session.steps.filter((step) => step.doc !== doc);
+  session.undone = session.undone.filter((step) => step.doc !== doc);
+  session.working.delete(doc);
 }
 
-// kept in the tab while the tour reloads (after a save, or by accident): the steps of each mission
+// kept in the tab while the tour reloads (after a save, or by accident): the steps of each document
 // with the fingerprint of the spec they were made on
 export function storedSteps(session) {
-  return changedMissions(session).map((mission) => ({
-    mission,
-    base: specFingerprint(session.originals[mission]),
-    steps: stepsOf(session, mission).map(({ ops, label }) => ({ ops, label })),
+  return changedDocs(session).map((doc) => ({
+    doc,
+    base: specFingerprint(session.originals[doc]),
+    steps: stepsOf(session, doc).map(({ ops, label }) => ({ ops, label })),
   }));
 }
 
-// a mission's kept steps come back only onto the very spec they were made on; the missions whose
-// files have changed since are given back, so the tour can say their edits are gone
+// a document's kept steps come back only onto the very spec they were made on; the documents
+// whose files have changed since are given back, so the tour can say their edits are gone
 export function restoreSteps(session, stored) {
   const lost = [];
-  for (const { mission, base, steps } of stored) {
-    const spec = session.originals[mission];
+  for (const { doc, base, steps } of stored) {
+    const spec = session.originals[doc];
     if (!spec || specFingerprint(spec) !== base) {
-      lost.push(mission);
+      lost.push(doc);
       continue;
     }
 
     try {
-      steps.forEach(({ ops, label }) => record(session, { mission, ops, label }));
+      steps.forEach(({ ops, label }) => record(session, { doc, ops, label }));
     } catch {
-      forget(session, mission);
-      lost.push(mission);
+      forget(session, doc);
+      lost.push(doc);
     }
   }
 

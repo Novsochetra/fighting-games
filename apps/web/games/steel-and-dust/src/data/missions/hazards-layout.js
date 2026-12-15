@@ -23,21 +23,18 @@ export function layoutOnRoad(zoneSpecs, zones, { terrain, key }) {
 }
 
 // a zone's `breakables` are [offset, kind], or [offset, kind, 'top'] to stand on the deck over the
-// spot; its `fallingPlanks` are the middles of gaps they bridge, flush with the bank beside the gap
+// spot, raised that many pixels by a number in place of 'top' or after it; its `fallingPlanks` are the middles of gaps they bridge, flush with the bank beside the gap
 function layoutLakeProps(zoneSpecs, zones, terrain) {
   const at = (index, offset) => zones[index].left + offset;
   const bankBeside = (x) => groundAt(terrain, x - FALLING_PLANKS.width / 2 - 1);
 
   return {
     breakables: zoneSpecs.flatMap((spec, index) =>
-      (spec.breakables ?? []).map(([offset, kind, where]) => {
+      (spec.breakables ?? []).map(([offset, kind, where, lift = 0]) => {
         const x = at(index, offset);
+        const floor = where === 'top' ? highestSurfaceAt(terrain, x) : groundAt(terrain, x);
 
-        return {
-          x,
-          y: where === 'top' ? highestSurfaceAt(terrain, x) : groundAt(terrain, x),
-          kind,
-        };
+        return { x, y: floor - (typeof where === 'number' ? where : lift), kind };
       }),
     ),
     fences: layoutOnRoad(zoneSpecs, zones, { terrain, key: 'fences' }),

@@ -1,9 +1,10 @@
 import { MISSIONS } from '../../../../src/data/missions/index.js';
-import { holdWhenShown } from './edit-mode.js';
-import { currentSpec, missionOf, pickedTag, rebuildThings } from './editor.js';
+import { holdAgainOnStart, holdWhenShown } from './edit-mode.js';
+import { currentSpec, missionOf, notify, pickedTag, rebuildThings } from './editor.js';
 import { editedKeys } from './edited.js';
 import { drawOverlay } from './overlay-draw.js';
 import { gameBox } from './screen-map.js';
+import { valueAt } from './spec-ops.js';
 import { drawTimelineMarks } from './timeline-marks.js';
 
 // the things are found again now and then while editing, as pictures still loading come in
@@ -24,18 +25,36 @@ export function geometryOf({ overlay, frame }) {
   return gameBox(overlay, frame, frame.contentDocument?.getElementById('game') ?? frame);
 }
 
+// a painted layer drifts with the camera, so the things are found again as the view moves
 function refind(context) {
   const { editor, session } = context;
   const mission = missionOf(editor);
+  const cameraX = editor.live.game.camera.x;
   const moved = mission !== context.shownMission;
-  if (moved || editor.stale || ++context.frames % REFIND_FRAMES === 0) {
+  const looked = cameraX !== context.shownCamera;
+  if (moved || looked || editor.stale || ++context.frames % REFIND_FRAMES === 0) {
     editor.picked = moved ? null : editor.picked;
-    context.shownMission = mission;
+    Object.assign(context, { shownMission: mission, shownCamera: cameraX });
     rebuildThings(editor);
+    if (moved) {
+      notify(editor);
+    }
+
     context.edited = editedKeys(session.originals[mission], currentSpec(editor));
+    editedLayers(editor, session).forEach((key) => context.edited.add(key));
   }
 
   return mission;
+}
+
+function editedLayers(editor, session) {
+  return editor.things
+    .filter(({ ref }) => ref.at)
+    .filter(
+      ({ ref, entry }) =>
+        JSON.stringify(valueAt(session.originals[ref.doc], ref.at)) !== JSON.stringify(entry),
+    )
+    .map(({ key }) => key);
 }
 
 export function drawEditorFrame(context) {
@@ -50,6 +69,7 @@ export function drawEditorFrame(context) {
     live.handle.act('resume');
   }
 
+  holdAgainOnStart(context);
   holdWhenShown(context);
 
   const scale = sizeOverlay(overlay);

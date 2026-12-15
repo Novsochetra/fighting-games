@@ -6,6 +6,22 @@ import { layoutTerrain } from '../../../src/data/missions/terrain.js';
 const ZONE = { left: 300, right: 1068, waves: [{}] };
 
 describe("a zone's breakables", () => {
+  it('stand raised over the road or the deck by a number, as the map tour sets them', () => {
+    const spec = {
+      ground: [[0, 0]],
+      platforms: [{ at: 100, width: 64, rise: 48, kind: 'tile' }],
+      breakables: [
+        [120, 'jar', 10],
+        [120, 'jar', 'top', 4],
+      ],
+    };
+    const terrain = layoutTerrain([spec], [ZONE], 1400);
+
+    const { breakables } = layoutRoadProps([spec], [ZONE], terrain);
+
+    expect(breakables.map(({ y }) => y)).toEqual([GROUND_Y - 10, GROUND_Y - 48 - 4]);
+  });
+
   it('stand on the road, or on the deck over their spot when they say so', () => {
     const spec = {
       ground: [[0, 0]],

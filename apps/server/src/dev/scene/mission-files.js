@@ -3,8 +3,12 @@ import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { parseSource } from './source-tree.js';
 
-const MISSIONS_FOLDER = ['src', 'data', 'missions'];
-const SPECS_LIST = 'MISSION_SPECS';
+// a mission is listed by its place in missions/index.js's MISSION_SPECS, a road's painted
+// backdrop by its theme's name in backdrops/index.js's PAINTED_BACKDROPS
+const DOCUMENTS = {
+  mission: { folder: ['src', 'data', 'missions'], list: 'MISSION_SPECS' },
+  backdrop: { folder: ['src', 'data', 'backdrops'], list: 'PAINTED_BACKDROPS' },
+};
 
 function importsOf(ts, tree) {
   return tree.statements.filter(
@@ -15,17 +19,30 @@ function importsOf(ts, tree) {
   );
 }
 
-function specsListOf(ts, tree) {
+// the names a list or an object of documents gives each one, by its place or its key
+function entriesOf(ts, tree, initializer) {
+  if (ts.isArrayLiteralExpression(initializer)) {
+    return initializer.elements.map((element, i) => [i, element.getText(tree)]);
+  }
+
+  return ts.isObjectLiteralExpression(initializer)
+    ? initializer.properties
+        .filter((property) => ts.isPropertyAssignment(property))
+        .map((property) => [property.name.getText(tree), property.initializer.getText(tree)])
+    : [];
+}
+
+function documentsOf(ts, tree, listName) {
   for (const statement of tree.statements) {
     const declaration = ts.isVariableStatement(statement)
-      ? statement.declarationList.declarations.find((item) => item.name.text === SPECS_LIST)
+      ? statement.declarationList.declarations.find((item) => item.name.text === listName)
       : null;
-    if (declaration?.initializer && ts.isArrayLiteralExpression(declaration.initializer)) {
-      return declaration.initializer.elements.map((element) => element.getText(tree));
+    if (declaration?.initializer) {
+      return new Map(entriesOf(ts, tree, declaration.initializer));
     }
   }
 
-  return null;
+  return new Map();
 }
 
 function importedNames(ts, tree) {
@@ -43,14 +60,14 @@ function importedNames(ts, tree) {
   return names;
 }
 
-// a mission's spec is the export its game's missions/index.js lists at its place in MISSION_SPECS
-export async function findMissionSpec(ts, { gamesRoot, game, mission }) {
-  const folder = path.join(gamesRoot, game, ...MISSIONS_FOLDER);
+// a document is the export its folder's index.js lists for it: `{ mission }` or `{ backdrop }`
+export async function findDocument(ts, { gamesRoot, game, mission, backdrop }) {
+  const kind = DOCUMENTS[mission === undefined ? 'backdrop' : 'mission'];
+  const folder = path.join(gamesRoot, game, ...kind.folder);
   const indexFile = path.join(folder, 'index.js');
   const text = await readFile(indexFile, 'utf8').catch(() => null);
   const tree = text === null ? null : parseSource(ts, indexFile, text);
-  const list = tree && specsListOf(ts, tree);
-  const name = list?.[mission];
+  const name = tree && documentsOf(ts, tree, kind.list).get(mission ?? backdrop);
   const source = name && importedNames(ts, tree).get(name);
   if (!source?.specifier.startsWith('./')) {
     return null;

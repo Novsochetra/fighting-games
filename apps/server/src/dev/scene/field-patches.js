@@ -19,18 +19,21 @@ function propertyOf(ts, node, key) {
   );
 }
 
+function stringOf(ts, property) {
+  return property && ts.isStringLiteral(property.initializer) ? property.initializer.text : null;
+}
+
+// an object entry is found by its place (`at`, a deck) or its `name` (a painted layer), and by its
+// `kind` when it has one
 function isEntryObject(ts, node, entry) {
   const at = propertyOf(ts, node, 'at');
-  const kind = propertyOf(ts, node, 'kind');
+  const placed = at !== undefined && numberOf(ts, at.initializer) === entry.at;
+  const named =
+    typeof entry.name === 'string' && stringOf(ts, propertyOf(ts, node, 'name')) === entry.name;
+  const kinded =
+    typeof entry.kind !== 'string' || stringOf(ts, propertyOf(ts, node, 'kind')) === entry.kind;
 
-  return (
-    at !== undefined &&
-    numberOf(ts, at.initializer) === entry.at &&
-    (typeof entry.kind !== 'string' ||
-      (kind !== undefined &&
-        ts.isStringLiteral(kind.initializer) &&
-        kind.initializer.text === entry.kind))
-  );
+  return (placed || named) && kinded;
 }
 
 function listPatch({ node, tree }, key, value) {

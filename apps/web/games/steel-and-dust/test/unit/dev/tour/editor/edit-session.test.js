@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import {
-  changedMissions,
+  changedDocs,
   createEditSession,
   record,
   redo,
@@ -15,7 +15,7 @@ import { specFingerprint } from '../../../../../dev/tour/src/editor/spec-ops.js'
 
 const spec = (x) => ({ zones: [{ fences: [x] }] });
 const move = (value) => ({
-  mission: 1,
+  doc: 1,
   ops: [{ op: 'set', zone: 0, list: 'fences', index: 0, path: [], value }],
   label: `to ${value}`,
 });
@@ -31,7 +31,7 @@ describe('the edits of a tour not saved yet', () => {
     expect(specOf(session, 1).zones[0].fences).toEqual([310]);
     redo(session);
     expect(specOf(session, 1).zones[0].fences).toEqual([320]);
-    expect(changedMissions(session)).toEqual([1]);
+    expect(changedDocs(session)).toEqual([1]);
     expect(specOf(session, 0)).toEqual(spec(10));
   });
 

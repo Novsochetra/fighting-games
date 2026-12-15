@@ -47,6 +47,6 @@ describe('the words for an edit', () => {
 
   it('tags the picked thing with its place, and its height when it has one', () => {
     expect(tagOf(SPEC, ref('dress', 0))).toBe('egret · x 630 · rise 0');
-    expect(tagOf(SPEC, ref('dress', 2))).toBe('frog · x 540');
+    expect(tagOf(SPEC, ref('dress', 2))).toBe('frog · x 540 · rise 0');
   });
 });

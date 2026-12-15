@@ -3,8 +3,9 @@ import { startEditing } from './edit-mode.js';
 import { showStatus } from './editor-panel.js';
 import { keepEditor, keptEditor } from './editor-store.js';
 import { notify } from './editor.js';
-import { changedMissions, restoreSteps, specOf } from './edit-session.js';
-import { showMission } from './live-mission.js';
+import { changedDocs, restoreSteps, specOf } from './edit-session.js';
+import { docLabel } from './describe.js';
+import { showDoc } from './live-mission.js';
 import { saveEdits } from './save-edits.js';
 
 export function keep(context, notice = '') {
@@ -16,12 +17,12 @@ export function keep(context, notice = '') {
 
 export async function save(context) {
   const { panel, session, win } = context;
-  showStatus(panel, { text: 'Saving into the mission files…' });
+  showStatus(panel, { text: 'Saving into the game files…' });
   panel.save.disabled = true;
 
   const { files, failed } = await saveEdits(win.fetch.bind(win), session);
 
-  const problem = failed ? ` Mission ${failed.mission + 1} was not saved: ${failed.message}` : '';
+  const problem = failed ? ` ${docLabel(failed.doc)} was not saved: ${failed.message}` : '';
   if (!files.length) {
     showStatus(panel, { text: problem.trim(), tone: 'bad' });
     notify(context.editor);
@@ -34,9 +35,9 @@ export async function save(context) {
 }
 
 function lostNote(lost) {
-  const missions = lost.map((mission) => mission + 1).join(', ');
+  const docs = lost.map(docLabel).join(', ');
 
-  return lost.length ? ` The edits of mission ${missions} are gone: its files changed.` : '';
+  return lost.length ? ` ${docs}: the edits not saved are gone, as the files changed.` : '';
 }
 
 // after a reload the edits not saved come back onto their missions, and the editor where it was
@@ -48,9 +49,7 @@ export function restore(context) {
   }
 
   const gone = lostNote(restoreSteps(session, kept.steps));
-  changedMissions(session).forEach((mission) =>
-    showMission(live, mission, specOf(session, mission)),
-  );
+  changedDocs(session).forEach((doc) => showDoc(live, doc, specOf(session, doc)));
 
   const text = `${kept.notice ?? ''}${gone}`.trim();
   showStatus(context.panel, { text, tone: gone || text.includes('not saved') ? 'bad' : 'good' });

@@ -21,6 +21,8 @@ describe('a tiled zone', () => {
           [30, 'basket', 'top'],
           [40, 'root', 'sky'],
           [50, 'arch', 'behind'],
+          [60, 'gong', 'behind', 12],
+          [70, 'lamp', 'top', 6],
         ],
       },
       ZONE,
@@ -44,6 +46,8 @@ describe('a tiled zone', () => {
       [330, 'top', 0, false],
       [340, 'sky', 0, false],
       [350, 'ground', 0, true],
+      [360, 'ground', 12, true],
+      [370, 'top', 6, false],
     ]);
   });
 

@@ -5,7 +5,7 @@ import {
   specFingerprint,
 } from '../../../../web/games/steel-and-dust/dev/tour/src/editor/spec-ops.js';
 import { applyStep } from './apply-step.js';
-import { findMissionSpec, readMissionFiles } from './mission-files.js';
+import { findDocument, readMissionFiles } from './mission-files.js';
 import { loadParser } from './source-tree.js';
 import { openWorkbench, sameSpec } from './workbench.js';
 
@@ -42,7 +42,7 @@ async function formattedChanges({ files, texts }, format) {
 async function saveWith(ts, { bench, files, request, format }) {
   const [before] = await bench.evaluate([new Map()]);
   if (!before || specFingerprint(before) !== request.base) {
-    return refusal(409, "The mission's files changed since the tour read them. Reload the tour.");
+    return refusal(409, 'The files changed since the tour read them. Reload the tour.');
   }
 
   const made = await stepsMade(ts, { bench, files, spec: before, ops: request.ops });
@@ -67,9 +67,14 @@ async function saveWith(ts, { bench, files, request, format }) {
 // exactly the spec the tour showed
 export async function writeSceneEdits(gamesRoot, request, format = formatted) {
   const ts = await loadParser();
-  const specAt = await findMissionSpec(ts, { gamesRoot, ...request });
+  const specAt = await findDocument(ts, { gamesRoot, ...request });
   if (!specAt) {
-    return refusal(404, `${request.game} has no mission ${request.mission + 1}.`);
+    const what =
+      request.mission === undefined
+        ? `backdrop ${request.backdrop}`
+        : `mission ${request.mission + 1}`;
+
+    return refusal(404, `${request.game} has no ${what}.`);
   }
 
   const { folder, files } = await readMissionFiles(ts, specAt.file);

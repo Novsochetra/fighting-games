@@ -16,7 +16,7 @@ function storage() {
 
 const VIEW = { mission: 0, cameraX: 120, editing: true };
 const move = {
-  mission: 0,
+  doc: 0,
   ops: [{ op: 'set', zone: 0, list: 'fences', index: 0, path: [], value: 9 }],
   label: 'to 9',
 };

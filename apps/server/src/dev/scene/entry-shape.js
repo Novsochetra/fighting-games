@@ -10,7 +10,9 @@ export function namesOf(entry) {
     return entry.filter((field) => typeof field === 'string');
   }
 
-  return entry && typeof entry === 'object' && typeof entry.kind === 'string' ? [entry.kind] : [];
+  const named = entry && typeof entry === 'object' ? [entry.kind, entry.name] : [];
+
+  return named.filter((name) => typeof name === 'string');
 }
 
 const namesAny = (written, wanted) =>

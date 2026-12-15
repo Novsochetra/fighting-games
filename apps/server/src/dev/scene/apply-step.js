@@ -16,6 +16,10 @@ const refusal = (status, message) => ({ ok: false, status, message });
 
 function describe(op, entry) {
   const name = namesOf(entry)[0];
+  if (op.at) {
+    return `${name ?? 'the entry'} at ${op.at.join('/')}`;
+  }
+
   const what = name ? `${name} (${op.list} ${op.index + 1})` : `${op.list} ${op.index + 1}`;
 
   return `${what} in zone ${op.zone + 1}`;

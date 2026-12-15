@@ -11,7 +11,7 @@ function undersideAt(masses, x) {
 const CLEAR = 24;
 
 const FLOORS = {
-  ground: (dress, { terrain }) => groundAt(terrain, dress.x) - dress.raise,
+  ground: (dress, { terrain }) => groundAt(terrain, dress.x),
   top: (dress, { terrain }) => floorBelow(terrain, dress.x, -Infinity),
   hang: (dress, { masses }) => undersideAt(masses, dress.x),
   sky: () => 0,
@@ -25,10 +25,12 @@ const HANGING = new Set(['hang', 'sky']);
 // where nothing is overhead is not hung at all
 export function placeDress(dress, art, road) {
   const { width, height } = art.image;
-  const floor = FLOORS[dress.on](dress, road);
-  if (floor === null) {
+  const under = FLOORS[dress.on](dress, road);
+  if (under === null) {
     return null;
   }
+
+  const floor = under - dress.raise;
 
   const left = Math.round(art.anchor === 'left' ? dress.x : dress.x - width / 2);
   const hanging = HANGING.has(dress.on);

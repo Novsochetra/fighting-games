@@ -1,5 +1,5 @@
 import { nameOf } from './describe.js';
-import { canStandBehind, heightPaths } from './moves.js';
+import { canCopy, canStandBehind, heightPaths } from './moves.js';
 import { KINDS } from './object-kinds.js';
 import { entryAt, valueAt } from './spec-ops.js';
 
@@ -19,6 +19,7 @@ export function findPanel(doc) {
     fields: Object.fromEntries(fields),
     body: one('[data-edit-body]'),
     name: one('[data-edit-name]'),
+    yLabel: one('[data-edit-y-label]'),
     fieldBox: one('[data-edit-fields]'),
     note: one('[data-edit-note]'),
     actions: one('[data-edit-actions]'),
@@ -38,6 +39,14 @@ function fill(input, value, enabled) {
   }
 }
 
+function fillFields(panel, { kind, entry, height }) {
+  const [rise] = height.paths;
+  fill(panel.fields.x, valueAt(entry, kind.x[0]) ?? 0, true);
+  fill(panel.fields.y, rise ? (valueAt(entry, rise) ?? 0) : null, Boolean(rise));
+  fill(panel.fields.width, kind.width ? valueAt(entry, kind.width) : null, Boolean(kind.width));
+  panel.yLabel.textContent = height.down ? 'Down' : 'Rise';
+}
+
 function showPicked(panel, { spec, ref, zoneLabels }) {
   const entry = ref && entryAt(spec, ref);
   panel.fieldBox.hidden = !entry;
@@ -52,24 +61,19 @@ function showPicked(panel, { spec, ref, zoneLabels }) {
   const height = heightPaths(ref, entry);
   panel.name.textContent = `${kind.label}: ${nameOf(spec, ref, zoneLabels)}`;
 
-  fill(panel.fields.x, valueAt(entry, kind.x[0]), true);
-  fill(
-    panel.fields.y,
-    height.paths[0] ? (valueAt(entry, height.paths[0]) ?? 0) : null,
-    height.paths.length > 0,
-  );
-  fill(panel.fields.width, kind.width ? valueAt(entry, kind.width) : null, Boolean(kind.width));
+  fillFields(panel, { kind, entry, height });
 
   panel.fields.behind.disabled = !canStandBehind(spec, ref);
   panel.fields.behind.checked = ref.list === 'dress' && entry[2] === 'behind';
-  panel.copy.disabled = kind.x.length !== 1;
+  panel.copy.disabled = !canCopy(ref);
+  panel.remove.disabled = Boolean(ref.at);
 
-  panel.note.textContent = height.note;
+  panel.note.textContent = height.note ?? (ref.at ? 'A painted layer moves as one picture.' : '');
 }
 
-function showChanges(panel, { steps, undone, missions }) {
+function showChanges(panel, { steps, undone, docs }) {
   const count = steps.length;
-  const across = missions > 1 ? ` in ${missions} missions` : '';
+  const across = docs > 1 ? ` in ${docs} files` : '';
   panel.count.textContent = count
     ? `${count} change${count === 1 ? '' : 's'}${across} not saved yet.`
     : 'No changes yet.';

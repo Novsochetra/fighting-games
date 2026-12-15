@@ -1,4 +1,4 @@
-import { commitEdit, currentSpec, pickThing, showDrag, under } from './editor.js';
+import { commitEdit, pickThing, showDrag, specFor, under } from './editor.js';
 import { nextPick } from './hit-test.js';
 import { lookAt } from './live-mission.js';
 import { copyOps, canCopy, moveOps } from './moves.js';
@@ -8,6 +8,10 @@ import { pointIn, toWorld } from './screen-map.js';
 const START_DRAG = 3;
 const SAME_SPOT = 3;
 
+// the right or middle button drags the view along the road, whatever is under it, as painted
+// layers cover most of the screen
+const PAN_BUTTONS = new Set([1, 2]);
+
 const apart = (first, second) => Math.hypot(first.x - second.x, first.y - second.y);
 
 function press(context, event) {
@@ -15,9 +19,9 @@ function press(context, event) {
   const at = pointIn(overlay, event);
   const box = geometry();
   const { camera } = editor.live.game;
-  const hits = under(editor, toWorld(box, camera.x, at));
+  const hits = PAN_BUTTONS.has(event.button) ? [] : under(editor, toWorld(box, camera.x, at));
   if (!hits.length) {
-    pickThing(editor, null);
+    pickThing(editor, PAN_BUTTONS.has(event.button) ? editor.picked : null);
 
     return { kind: 'pan', from: at, box, cameraX: camera.x };
   }
@@ -33,7 +37,7 @@ function press(context, event) {
     hits,
     wasPicked: Boolean(held),
     ref: editor.picked.ref,
-    base: currentSpec(editor),
+    base: specFor(editor, editor.picked.ref.doc),
     copy: event.altKey && canCopy(editor.picked.ref),
     moving: false,
     ops: [],
@@ -56,7 +60,7 @@ function drag(context, gesture, event) {
   const dy = event.shiftKey ? 0 : Math.round((at.y - gesture.from.y) / gesture.box.scale);
   const make = gesture.copy ? copyOps : moveOps;
   gesture.ops = make(gesture.base, gesture.ref, { dx, dy });
-  showDrag(context.editor, gesture.ops);
+  showDrag(context.editor, gesture.ops, gesture.ref.doc);
 }
 
 // a click on the spot of the last one, on what is picked, picks the next thing down there
@@ -64,7 +68,7 @@ function release(context, gesture, at) {
   const { editor } = context;
   if (gesture.kind === 'move' && gesture.moving) {
     const pick = gesture.copy ? { ...gesture.ref, index: gesture.ref.index + 1 } : gesture.ref;
-    commitEdit(editor, gesture.ops, { pick });
+    commitEdit(editor, gesture.ops, { doc: gesture.ref.doc, pick });
   } else if (gesture.kind === 'move' && gesture.wasPicked && context.lastClick) {
     const again = apart(at, context.lastClick) <= SAME_SPOT;
     pickThing(editor, again ? nextPick(gesture.hits, editor.picked.key) : editor.picked);
@@ -84,9 +88,11 @@ export function installPointer({ editor, overlay, geometry }) {
   const context = { editor, overlay, geometry, gesture: null, lastClick: null };
 
   overlay.addEventListener('pointerdown', (event) => {
-    if (!editor.editing || event.button !== 0) {
+    if (!editor.editing || ![0, ...PAN_BUTTONS].includes(event.button)) {
       return;
     }
+
+    event.preventDefault();
 
     overlay.focus({ preventScroll: true });
     // a pointer already let go of (a very short tap) cannot be captured, and needs not be
@@ -121,6 +127,7 @@ export function installPointer({ editor, overlay, geometry }) {
   });
 
   overlay.addEventListener('pointerleave', () => (editor.hover = null));
+  overlay.addEventListener('contextmenu', (event) => editor.editing && event.preventDefault());
   overlay.addEventListener('lostpointercapture', () => cancel(context));
   installWheel(context);
 
@@ -132,7 +139,7 @@ function cancel(context) {
   const { gesture, editor } = context;
   context.gesture = null;
   if (gesture?.moving) {
-    showDrag(editor, []);
+    showDrag(editor, [], gesture.ref.doc);
     return true;
   }
 

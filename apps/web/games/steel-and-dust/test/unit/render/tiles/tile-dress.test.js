@@ -34,6 +34,11 @@ describe('a piece of dressing set by hand', () => {
     expect(placeDress(dress(320, 'top'), art(16, 24), road).top).toBe(GROUND_Y - 48 - 24);
   });
 
+  it('is lifted over the ledge or the hook it is set on by its raise', () => {
+    expect(placeDress(dress(320, 'top', 10), art(16, 24), road).top).toBe(GROUND_Y - 48 - 24 - 10);
+    expect(placeDress(dress(420, 'hang', 8), art(16, 20), road).top).toBe(72 - 8);
+  });
+
   it('hangs from the block over its spot or from the top of the screen, reaching clear of the floor', () => {
     const hanging = placeDress(dress(420, 'hang'), art(16, 200), road);
 

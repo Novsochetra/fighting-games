@@ -1,9 +1,9 @@
-import { changedMissions, forget, saveRequest } from './edit-session.js';
+import { changedDocs, forget, saveRequest } from './edit-session.js';
 
 export const SAVE_ADDRESS = '/api/dev/scene';
 const GAME = 'steel-and-dust';
 
-async function saveMission(fetch, request) {
+async function saveDocument(fetch, request) {
   try {
     const response = await fetch(SAVE_ADDRESS, {
       method: 'PUT',
@@ -20,18 +20,18 @@ async function saveMission(fetch, request) {
   }
 }
 
-// each mission with changes is written in turn, until one cannot be; the ones written are let go
-// of, as their files now say what they say
+// each document with changes is written in turn, until one cannot be; the ones written are let
+// go of, as their files now say what they say
 export async function saveEdits(fetch, session) {
   const files = [];
-  for (const mission of changedMissions(session)) {
-    const result = await saveMission(fetch, saveRequest(session, mission));
+  for (const doc of changedDocs(session)) {
+    const result = await saveDocument(fetch, saveRequest(session, doc));
     if (!result.saved) {
-      return { files, failed: { mission, message: result.message } };
+      return { files, failed: { doc, message: result.message } };
     }
 
     files.push(...result.files);
-    forget(session, mission);
+    forget(session, doc);
   }
 
   return { files, failed: null };

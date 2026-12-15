@@ -38,14 +38,29 @@ describe('dragging a thing in the scene', () => {
     expect(back.zones[0].dress[0]).toEqual([630, 'egret']);
   });
 
-  it('only moves sideways what stands behind, on a ledge, or is a fence', () => {
+  it('lifts a piece set behind or on a ledge by a field after its word, and a fence only sideways', () => {
     expect(moved('dress', 1, { dx: 4, dy: -9 }).zones[0].dress[1]).toEqual([
       28,
       'pedestal',
       'behind',
+      9,
     ]);
-    expect(moved('dress', 2, { dx: 4, dy: -9 }).zones[0].dress[2]).toEqual([544, 'frog', 'top']);
+    expect(moved('dress', 2, { dx: 4, dy: -9 }).zones[0].dress[2]).toEqual([544, 'frog', 'top', 9]);
     expect(moved('fences', 0, { dx: -5, dy: -9 }).zones[0].fences).toEqual([295]);
+  });
+
+  it('moves a painted layer along and down the screen, writing no shift of 0', () => {
+    const spec = { scenes: { yard: { fronts: [{ name: 'post', parallax: 1.2, offsetY: 46 }] } } };
+    const layer = { doc: 'yard', list: 'layers', at: ['scenes', 'yard', 'fronts', 0] };
+    const ops = moveOps(spec, layer, { dx: 12, dy: -6 });
+
+    expect(ops.map(({ at, path, value }) => [at, path, value])).toEqual([
+      [layer.at, ['shiftX'], 12],
+      [layer.at, ['offsetY'], 40],
+    ]);
+    const shifted = applyOps(spec, ops);
+    const back = applyOps(shifted, moveOps(shifted, layer, { dx: -12, dy: 0 }));
+    expect(back.scenes.yard.fronts[0]).toEqual({ name: 'post', parallax: 1.2, offsetY: 40 });
   });
 
   it("raises a deck by its top or its rise, and moves a block's two ends and rows together", () => {
@@ -74,7 +89,7 @@ describe('copying, setting behind and typing in the fields', () => {
     ]);
   });
 
-  it('sets a piece on the ground behind the others and back, but not a raised one', () => {
+  it('sets a piece on the ground behind the others and back, keeping its height as a lift', () => {
     expect(applyOps(SPEC, behindOps(SPEC, ref('dress', 0))).zones[0].dress[0]).toEqual([
       630,
       'egret',
@@ -84,7 +99,14 @@ describe('copying, setting behind and typing in the fields', () => {
       24,
       'pedestal',
     ]);
-    expect(behindOps(SPEC, ref('dress', 3))).toEqual([]);
+    const behind = applyOps(SPEC, behindOps(SPEC, ref('dress', 3)));
+    expect(behind.zones[0].dress[3]).toEqual([866, 'spout', 'behind', -22]);
+    expect(applyOps(behind, behindOps(behind, ref('dress', 3))).zones[0].dress[3]).toEqual([
+      866,
+      'spout',
+      -22,
+    ]);
+    expect(behindOps(SPEC, ref('dress', 2))).toEqual([]);
   });
 
   it('sets the place as the zone writes it, the height and a deck width', () => {
@@ -94,6 +116,6 @@ describe('copying, setting behind and typing in the fields', () => {
     expect(typed('dress', 0, 'x', 700)).toEqual([700, 'egret']);
     expect(typed('dress', 3, 'y', 0)).toEqual([866, 'spout']);
     expect(typed('platforms', 0, 'width', 64).width).toBe(64);
-    expect(fieldOps(SPEC, ref('dress', 2), { field: 'y', value: 5 })).toEqual([]);
+    expect(typed('dress', 2, 'y', 5)).toEqual([540, 'frog', 'top', 5]);
   });
 });

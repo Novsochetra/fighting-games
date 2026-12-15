@@ -61,7 +61,7 @@ describe('a step of a scene edit', () => {
   });
 
   it('refuses an entry that is not there', () => {
-    expect(() => applyOp(SPEC, set('dress', 9, [0], 1))).toThrow(/no dress entry 9/);
+    expect(() => applyOp(SPEC, set('dress', 9, [0], 1))).toThrow(/no entry at zones\/0\/dress\/9/);
   });
 });
 

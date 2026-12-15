@@ -4,7 +4,7 @@ import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import {
-  findMissionSpec,
+  findDocument,
   readMissionFiles,
   withOutsideImportsPinned,
 } from '../../../../src/dev/scene/mission-files.js';
@@ -22,6 +22,12 @@ beforeEach(async () => {
     path.join(specs, '..', 'index.js'),
     "import { A } from './specs/01-a.js';\nimport { B as BEE } from './specs/02-b.js';\nexport const MISSION_SPECS = [A, BEE];\n",
   );
+  const backdrops = path.join(gamesRoot, 'game', 'src', 'data', 'backdrops');
+  await mkdir(backdrops, { recursive: true });
+  await writeFile(
+    path.join(backdrops, 'index.js'),
+    "import { LAKE } from './lake.js';\nexport const PAINTED_BACKDROPS = { lake: LAKE };\n",
+  );
   await writeFile(
     path.join(specs, '02-b.js'),
     "import { YARD } from './02-b-yard.js';\nexport const B = { zones: [YARD] };\n",
@@ -38,12 +44,17 @@ describe("a mission's files", () => {
   it('are found by its place in MISSION_SPECS, by the name its file exports', async () => {
     const ts = await loadParser();
 
-    expect(await findMissionSpec(ts, { gamesRoot, game: 'game', mission: 1 })).toEqual({
+    expect(await findDocument(ts, { gamesRoot, game: 'game', mission: 1 })).toEqual({
       file: path.join(specs, '02-b.js'),
       exportName: 'B',
     });
-    expect(await findMissionSpec(ts, { gamesRoot, game: 'game', mission: 5 })).toBeNull();
-    expect(await findMissionSpec(ts, { gamesRoot, game: 'none', mission: 0 })).toBeNull();
+    expect(await findDocument(ts, { gamesRoot, game: 'game', mission: 5 })).toBeNull();
+    expect(await findDocument(ts, { gamesRoot, game: 'none', mission: 0 })).toBeNull();
+    expect(await findDocument(ts, { gamesRoot, game: 'game', backdrop: 'lake' })).toEqual({
+      file: path.join(gamesRoot, 'game', 'src', 'data', 'backdrops', 'lake.js'),
+      exportName: 'LAKE',
+    });
+    expect(await findDocument(ts, { gamesRoot, game: 'game', backdrop: 'sea' })).toBeNull();
   });
 
   it('are its spec and what it takes from its own folder, not the helpers above', async () => {

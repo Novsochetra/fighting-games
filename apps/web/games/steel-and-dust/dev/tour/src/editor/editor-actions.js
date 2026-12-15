@@ -1,34 +1,20 @@
 import { VIEW_WIDTH } from '../../../../src/config.js';
 import { startEditing, stopEditing } from './edit-mode.js';
-import {
-  commitEdit,
-  currentSpec,
-  notify,
-  pickThing,
-  rebuildThings,
-  sceneChanged,
-} from './editor.js';
-import { changedMissions, forget, redo, specOf, undo } from './edit-session.js';
-import { lookAt, showMission } from './live-mission.js';
+import { commitEdit, specFor, notify, pickThing, rebuildThings, sceneChanged } from './editor.js';
+import { changedDocs, forget, redo, undo } from './edit-session.js';
+import { lookAt } from './live-mission.js';
 import { behindOps, canCopy, copyOps, fieldOps, moveOps, removeOps } from './moves.js';
 import { inView } from './screen-map.js';
 
-// an undo may take back a step on another mission than the one in play: that mission is laid out
+// an undo may take back a step on another document than the ones in play: that one is laid out
 // again for when it is played
 function stepped(context, step) {
-  if (!step) {
-    return false;
+  if (step) {
+    sceneChanged(context.editor, step.doc);
+    notify(context.editor);
   }
 
-  if (step.mission === context.live.game.missionIndex) {
-    sceneChanged(context.editor);
-  } else {
-    showMission(context.live, step.mission, specOf(context.session, step.mission));
-  }
-
-  notify(context.editor);
-
-  return true;
+  return Boolean(step);
 }
 
 function withPicked(context, make) {
@@ -37,8 +23,9 @@ function withPicked(context, make) {
     return false;
   }
 
-  const { ops, pick } = make(currentSpec(editor), editor.picked.ref);
-  commitEdit(editor, ops, { pick });
+  const { ref } = editor.picked;
+  const { ops, pick } = make(specFor(editor, ref.doc), ref);
+  commitEdit(editor, ops, { doc: ref.doc, pick });
 
   return true;
 }
@@ -59,18 +46,16 @@ function cycle(context, direction) {
 }
 
 function discard(context) {
-  const { session, live, win } = context;
+  const { session, win } = context;
   const count = session.steps.length;
   if (!count || !win.confirm(`Discard ${count} change${count === 1 ? '' : 's'} not saved?`)) {
     return true;
   }
 
-  for (const mission of changedMissions(session)) {
-    forget(session, mission);
-    showMission(live, mission, specOf(session, mission));
+  for (const doc of changedDocs(session)) {
+    forget(session, doc);
+    sceneChanged(context.editor, doc);
   }
-
-  sceneChanged(context.editor);
 
   return true;
 }

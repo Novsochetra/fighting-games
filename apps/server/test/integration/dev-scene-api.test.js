@@ -49,6 +49,31 @@ const FILES = {
   ],
 };
 
+// a road's painted backdrop, its zone scene in a file beside it
+const BACKDROP_FILES = {
+  'index.js': [
+    "import { YARD_BACKDROP } from './yard.js';",
+    '',
+    'export const PAINTED_BACKDROPS = { yard: YARD_BACKDROP };',
+    '',
+  ],
+  'yard.js': [
+    "import { YARD_SCENES } from './yard-scenes.js';",
+    '',
+    "export const YARD_BACKDROP = { folder: 'yard', scenes: YARD_SCENES };",
+    '',
+  ],
+  'yard-scenes.js': [
+    'export const YARD_SCENES = {',
+    '  village: {',
+    "    layers: [{ name: 'village-near', parallax: 0.45 }],",
+    "    fronts: [{ name: 'village-front', parallax: 1.2, offsetY: 46, lights: [[72, 150]] }],",
+    '  },',
+    '};',
+    '',
+  ],
+};
+
 let gamesRoot;
 let server;
 let missions;
@@ -92,6 +117,13 @@ beforeEach(async () => {
   await Promise.all(
     Object.entries(FILES).map(([file, lines]) =>
       writeFile(path.join(missions, file), lines.join('\n')),
+    ),
+  );
+  const backdrops = path.join(gamesRoot, 'steel-and-dust', 'src', 'data', 'backdrops');
+  await mkdir(backdrops, { recursive: true });
+  await Promise.all(
+    Object.entries(BACKDROP_FILES).map(([file, lines]) =>
+      writeFile(path.join(backdrops, file), lines.join('\n')),
     ),
   );
   await copyFile(
@@ -166,6 +198,43 @@ describe('saving a scene edited on the map tour under npm run dev', () => {
     });
 
     expect(response.status).toBe(404);
+  });
+});
+
+describe("saving a road's painted layers moved on the map tour", () => {
+  it('writes the shift and the drop of the layer it moved, and nothing else', async () => {
+    const file = path.join(
+      gamesRoot,
+      'steel-and-dust',
+      'src',
+      'data',
+      'backdrops',
+      'yard-scenes.js',
+    );
+    const url = `${pathToFileURL(path.join(path.dirname(file), 'index.js')).href}?${Math.random()}`;
+    const { PAINTED_BACKDROPS } = await import(url);
+    const at = ['scenes', 'village', 'fronts', 0];
+    const response = await fetch(`${server.baseUrl}${DEV_SCENE_PATH}`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json', Origin: server.baseUrl },
+      body: JSON.stringify({
+        game: 'steel-and-dust',
+        backdrop: 'yard',
+        base: specFingerprint(PAINTED_BACKDROPS.yard),
+        ops: [
+          { op: 'set', at, path: ['offsetY'], value: 36 },
+          { op: 'set', at, path: ['shiftX'], value: 51 },
+        ],
+      }),
+    });
+
+    expect(response.status).toBe(200);
+    expect(await response.json()).toEqual({ saved: true, files: ['yard-scenes.js'] });
+    const written = await readFile(file, 'utf8');
+    expect(written).toContain(
+      "{ name: 'village-front', parallax: 1.2, offsetY: 36, lights: [[72, 150]], shiftX: 51 },",
+    );
+    expect(written).toContain("layers: [{ name: 'village-near', parallax: 0.45 }],");
   });
 });
 

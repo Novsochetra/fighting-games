@@ -148,5 +148,7 @@ export function sceneObjects({ spec, mission, view, picks }) {
   });
   const things = [...zoneThings, ...roadThings(spec, { mission, view, tiles })];
 
-  return things.filter((found) => picks.has(found.ref.list));
+  return things
+    .filter((found) => picks.has(found.ref.list))
+    .map((found) => ({ ...found, ref: { ...found.ref, doc: mission.index } }));
 }

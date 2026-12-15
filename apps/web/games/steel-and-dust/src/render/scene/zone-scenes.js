@@ -61,7 +61,7 @@ function driftedTiles(layer, tiles, tick) {
 
 // a layer with `sinkY` sinks that many rows as the camera crosses its zone, as far ridges do
 // while the heroes climb
-function sinkOf(layer, zone, { cameraX, rideShare }) {
+export function sinkOf(layer, zone, { cameraX, rideShare }) {
   // and one in the sky a ride leaves behind under open sky (`rideSinkY`, Koh Rong's bay under the
   // hoist) keeps sinking as the heroes rise, not frozen while the cliff goes by
   const riding = Math.round((layer.rideSinkY ?? 0) * rideShare);
@@ -110,7 +110,7 @@ function thinnedOnLook(layer, zone, look) {
 
 // every zone's layers of one plane, the farthest first: near where two zones meet, a slow layer
 // of the next zone already shows, and it must stay behind this zone's nearer one
-function layersOfPlane(mission, zoneScenes, plane) {
+export function layersOfPlane(mission, zoneScenes, plane) {
   const placed = mission.zones.flatMap((zone, index) => {
     const scene = zoneScenes.byName[zone.scene];
     if (!scene) {

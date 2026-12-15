@@ -1,17 +1,25 @@
-import { COPY_STEP, KINDS } from './object-kinds.js';
+import { COPY_STEP, KINDS, UNWRITTEN_AT_ZERO } from './object-kinds.js';
 import { applyOp, entryAt, valueAt, withValue } from './spec-ops.js';
 
-// `ref` names an entry: { zone, list, index }. A move is (dx, dy) in the world's pixels, dy down
-// the screen as the world draws it; a height rises, so it goes the other way
+// `ref` names an entry: { doc, zone, list, index } in a mission, or { doc, list, at } by its path in
+// a backdrop. A move is (dx, dy) in the world's pixels, dy down the screen as the world draws it
 
-const set = (ref, path, value) => ({ op: 'set', ...ref, path, value });
+const place = (ref) =>
+  ref.at ? { at: ref.at } : { zone: ref.zone, list: ref.list, index: ref.index };
 
-// a piece of dressing with no height of its own is on the ground; a height of 0 again is taken
-// away rather than written, so a piece moved up and back down is as it was
+const set = (ref, path, value) => ({ op: 'set', ...place(ref), path, value });
+
+// a height that was not written and is set back to 0 is taken away again, so a thing moved up and
+// back down is written as it was: a list entry's last field from the third on, a layer's shift
 function heightValue(entry, path, value) {
-  const last = Array.isArray(entry) && path.length === 1 && path[0] === entry.length - 1;
+  if (value !== 0 || path.length !== 1) {
+    return value;
+  }
 
-  return value === 0 && last && path[0] === 2 ? null : value;
+  const [key] = path;
+  const last = Array.isArray(entry) && key >= 2 && key === entry.length - 1;
+
+  return last || UNWRITTEN_AT_ZERO.has(key) ? null : value;
 }
 
 export function heightPaths(ref, entry) {
@@ -21,17 +29,21 @@ export function heightPaths(ref, entry) {
 export function moveOps(spec, ref, { dx, dy }) {
   const entry = entryAt(spec, ref);
   const kind = KINDS[ref.list];
-  const along = dx === 0 ? [] : kind.x.map((path) => set(ref, path, valueAt(entry, path) + dx));
-  const rise = dy === 0 ? [] : heightPaths(ref, entry).paths;
-  const up = rise.map((path) =>
-    set(ref, path, heightValue(entry, path, (valueAt(entry, path) ?? 0) - dy)),
+  const along = (dx === 0 ? [] : kind.x).map((path) =>
+    set(ref, path, heightValue(entry, path, (valueAt(entry, path) ?? 0) + dx)),
+  );
+
+  const height = heightPaths(ref, entry);
+  const rise = height.down ? dy : -dy;
+  const up = (dy === 0 ? [] : height.paths).map((path) =>
+    set(ref, path, heightValue(entry, path, (valueAt(entry, path) ?? 0) + rise)),
   );
 
   return [...along, ...up];
 }
 
 export function canCopy(ref) {
-  return KINDS[ref.list].x.length === 1;
+  return !ref.at && KINDS[ref.list].x.length === 1;
 }
 
 // a copy is the entry with its place moved on, and lifted with a set of its height if it was
@@ -39,7 +51,9 @@ export function canCopy(ref) {
 export function copyOps(spec, ref, { dx = COPY_STEP, dy = 0 } = {}) {
   const entry = entryAt(spec, ref);
   const [path] = KINDS[ref.list].x;
-  const copy = { op: 'copy', ...ref, value: withValue(entry, path, valueAt(entry, path) + dx) };
+  const value = withValue(entry, path, valueAt(entry, path) + dx);
+  const copy = { op: 'copy', ...place(ref), value };
+
   const copied = { ...ref, index: ref.index + 1 };
   const lifted = dy === 0 ? [] : moveOps(applyOp(spec, copy), copied, { dx: 0, dy });
 
@@ -47,14 +61,15 @@ export function copyOps(spec, ref, { dx = COPY_STEP, dy = 0 } = {}) {
 }
 
 export function removeOps(ref) {
-  return [{ op: 'remove', ...ref }];
+  return ref.at ? [] : [{ op: 'remove', ...place(ref) }];
 }
 
-// only a piece on the ground with no height of its own may stand behind the others
+// a piece of dressing on the ground may stand behind the others, keeping its height as a lift
 export function canStandBehind(spec, ref) {
   const where = entryAt(spec, ref)?.[2];
+  const onGround = where === undefined || typeof where === 'number' || where === 'behind';
 
-  return ref.list === 'dress' && (where === undefined || where === 0 || where === 'behind');
+  return ref.list === 'dress' && onGround;
 }
 
 export function behindOps(spec, ref) {
@@ -62,21 +77,28 @@ export function behindOps(spec, ref) {
     return [];
   }
 
-  const where = entryAt(spec, ref)[2];
+  const [, , where, lift] = entryAt(spec, ref);
+  if (where === 'behind') {
+    return lift ? [set(ref, [3], null), set(ref, [2], lift)] : [set(ref, [2], null)];
+  }
 
-  return [set(ref, [2], where === 'behind' ? null : 'behind')];
+  return where ? [set(ref, [2], 'behind'), set(ref, [3], where)] : [set(ref, [2], 'behind')];
 }
 
+// a field typed in the panel holds the number its entry writes
 export function fieldOps(spec, ref, { field, value }) {
   const entry = entryAt(spec, ref);
   if (field === 'x') {
-    return moveOps(spec, ref, { dx: value - valueAt(entry, KINDS[ref.list].x[0]), dy: 0 });
+    const now = valueAt(entry, KINDS[ref.list].x[0]) ?? 0;
+
+    return moveOps(spec, ref, { dx: value - now, dy: 0 });
   }
 
   if (field === 'y') {
-    const [path] = heightPaths(ref, entry).paths;
+    const { paths, down } = heightPaths(ref, entry);
+    const now = paths[0] ? (valueAt(entry, paths[0]) ?? 0) : value;
 
-    return path ? moveOps(spec, ref, { dx: 0, dy: (valueAt(entry, path) ?? 0) - value }) : [];
+    return moveOps(spec, ref, { dx: 0, dy: down ? value - now : now - value });
   }
 
   const width = KINDS[ref.list].width;

@@ -4,6 +4,10 @@ import { showStatus } from './editor-panel.js';
 import { notify } from './editor.js';
 import { lookAt, steadyCamera } from './live-mission.js';
 
+// the game shows no road to edit on its title or once the run is over; between, a mission started
+// is under way, its menus and reveal still playing out
+const IDLE_MODES = new Set(['title', 'clear']);
+
 export function startEditing(context, { cameraX = null } = {}) {
   const { editor, live, time, tour } = context;
   if (isRiding(live.game)) {
@@ -11,7 +15,7 @@ export function startEditing(context, { cameraX = null } = {}) {
     return;
   }
 
-  if (tour.mission === null || live.game.mode !== 'play') {
+  if (tour.mission === null || IDLE_MODES.has(live.game.mode)) {
     context.start();
   }
 
@@ -24,6 +28,16 @@ export function startEditing(context, { cameraX = null } = {}) {
   context.overlay.focus({ preventScroll: true });
 
   notify(editor);
+}
+
+// a mission started again while editing (Start mission) plays its reveal and is held again after
+export function holdAgainOnStart(context) {
+  const { editor } = context;
+  if (editor.editing && !context.holding && context.live.game.fadeIn > 0) {
+    context.holding = { cameraX: null };
+    editor.picked = null;
+    notify(editor);
+  }
 }
 
 // the road is held still for editing once it is on screen: a mission just started still has its

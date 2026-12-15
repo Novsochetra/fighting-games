@@ -1,8 +1,9 @@
-// an edit of a mission as it is written (its spec) is a list of steps, each on one entry of one of a
-// zone's lists: `set` one field of it (`path`, [] for an entry that is a bare number; a `null`
-// value takes the field away), `remove` it, or `copy` it (`value`, the copy, goes in after it).
-// The tour plays them on its copy of the spec and the dev server writes the same steps into the
-// mission's files, so both read them here
+// an edit of a mission as it is written (its spec), or of a road's painted backdrop, is a list of
+// steps, each on one entry: one of a zone's lists (`zone`, `list`, `index`) or any entry of the
+// backdrop by its path (`at`). A step may `set` one field of it (`path`, [] for an entry that is a
+// bare number; a `null` value takes the field away), `remove` it, or `copy` it (`value`, the copy,
+// goes in after it). The tour plays them on its copy and the dev server writes the same steps
+// into the files, so both read them here
 
 export const EDITABLE_LISTS = [
   'dress',
@@ -14,12 +15,16 @@ export const EDITABLE_LISTS = [
   'backs',
 ];
 
-export function entryAt(spec, { zone, list, index }) {
-  return spec.zones[zone]?.[list]?.[index];
-}
-
 export function valueAt(entry, path) {
   return path.reduce((value, key) => value?.[key], entry);
+}
+
+export function entryPath(op) {
+  return op.at ?? ['zones', op.zone, op.list, op.index];
+}
+
+export function entryAt(spec, op) {
+  return valueAt(spec, entryPath(op));
 }
 
 function setInArray(array, key, value) {
@@ -60,29 +65,30 @@ export function withValue(entry, path, value) {
   return Array.isArray(entry) ? setInArray(entry, key, inner) : setInObject(entry, key, inner);
 }
 
-function editedList(list, op) {
+function editedList(list, index, op) {
   const copy = [...list];
-  if (op.op === 'set') {
-    copy[op.index] = withValue(copy[op.index], op.path, op.value);
-  } else if (op.op === 'remove') {
-    copy.splice(op.index, 1);
+  if (op.op === 'remove') {
+    copy.splice(index, 1);
   } else {
-    copy.splice(op.index + 1, 0, op.value);
+    copy.splice(index + 1, 0, op.value);
   }
 
   return copy;
 }
 
 export function applyOp(spec, op) {
-  if (entryAt(spec, op) === undefined) {
-    throw new Error(`Zone ${op.zone} has no ${op.list} entry ${op.index}.`);
+  const at = entryPath(op);
+  if (valueAt(spec, at) === undefined) {
+    throw new Error(`There is no entry at ${at.join('/')}.`);
   }
 
-  const zone = spec.zones[op.zone];
-  const zones = [...spec.zones];
-  zones[op.zone] = { ...zone, [op.list]: editedList(zone[op.list], op) };
+  if (op.op === 'set') {
+    return withValue(spec, [...at, ...op.path], op.value);
+  }
 
-  return { ...spec, zones };
+  const listPath = at.slice(0, -1);
+
+  return withValue(spec, listPath, editedList(valueAt(spec, listPath), at[at.length - 1], op));
 }
 
 export function applyOps(spec, ops) {
@@ -90,7 +96,7 @@ export function applyOps(spec, ops) {
 }
 
 const sameTarget = (first, second) =>
-  ['zone', 'list', 'index'].every((key) => first[key] === second[key]) &&
+  entryPath(first).join('/') === entryPath(second).join('/') &&
   first.path.join('/') === second.path.join('/');
 
 // a run of moves of one field (a drag, then nudges) is written as its last; a step between them

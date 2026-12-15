@@ -31,6 +31,40 @@ describe('reading an edit of a scene sent to the dev server', () => {
     expect(readSceneEdits(body({ ops }))).toEqual({ ok: true, value: body({ ops }) });
   });
 
+  it("takes a backdrop's painted layers moved along and down", () => {
+    const at = ['scenes', 'village', 'fronts', 0];
+    const ops = [
+      { op: 'set', at, path: ['shiftX'], value: 51 },
+      { op: 'set', at, path: ['offsetY'], value: null },
+    ];
+    const sent = { game: 'steel-and-dust', backdrop: 'tonleSap', base: 'b', ops };
+
+    expect(readSceneEdits(sent)).toEqual({ ok: true, value: sent });
+  });
+
+  it('refuses any other step on a backdrop, and a body naming both a mission and a backdrop', () => {
+    const at = ['scenes', 'village', 'fronts', 0];
+    const backdrop = (op, extra = {}) => ({
+      game: 'steel-and-dust',
+      backdrop: 'tonleSap',
+      base: 'b',
+      ops: [op],
+      ...extra,
+    });
+    const refused = [
+      backdrop({ op: 'set', at, path: ['parallax'], value: 2 }),
+      backdrop({ op: 'set', at: ['ambient', 0], path: ['shiftX'], value: 2 }),
+      backdrop({ op: 'remove', at }),
+      backdrop({ op: 'set', at, path: ['shiftX'], value: 'far' }),
+      backdrop({ op: 'set', at, path: ['shiftX'], value: 2 }, { mission: 1 }),
+      backdrop({ op: 'set', at, path: ['shiftX'], value: 2 }, { backdrop: '../x' }),
+    ];
+
+    for (const sent of refused) {
+      expect(readSceneEdits(sent).ok).toBe(false);
+    }
+  });
+
   it('refuses a list it does not edit, a path or value it could not write, and bad names', () => {
     const refused = [
       body({ ops: [set({ list: 'waves' })] }),

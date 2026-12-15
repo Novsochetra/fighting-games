@@ -2,7 +2,17 @@ import { KINDS } from './object-kinds.js';
 import { entryAt, valueAt } from './spec-ops.js';
 
 const WALL_FIELDS = ['from', 'to', 'top', 'bottom'];
-const OBJECT_FIELDS = { at: 'x', top: 'rise', rise: 'rise', width: 'width' };
+const OBJECT_FIELDS = {
+  at: 'x',
+  top: 'rise',
+  rise: 'rise',
+  width: 'width',
+  shiftX: 'x',
+  offsetY: 'down',
+};
+
+// a step on a painted layer names it by its path, as a backdrop has no zone lists
+const kindOf = (ref) => KINDS[ref.at ? 'layers' : ref.list];
 
 function fieldName(list, path) {
   if (list === 'blocks' || list === 'backs') {
@@ -27,11 +37,20 @@ function changeOf(op, was) {
   return `${fieldName(op.list, op.path)} ${shown(was)} → ${shown(op.value)}`;
 }
 
+export function docLabel(doc) {
+  return typeof doc === 'number' ? `Mission ${doc + 1}` : `The ${doc} backdrop`;
+}
+
 // what a thing is, where: `The Moat · mt-egret`
 export function nameOf(spec, ref, zoneLabels) {
   const entry = entryAt(spec, ref);
 
-  return `${zoneLabels[ref.zone] ?? `Zone ${ref.zone + 1}`} · ${KINDS[ref.list].name(entry)}`;
+  const name = kindOf(ref).name(entry);
+  if (ref.at) {
+    return `${ref.at[1]} scene · ${name}`;
+  }
+
+  return `${zoneLabels[ref.zone] ?? `Zone ${ref.zone + 1}`} · ${name}`;
 }
 
 // one line for the list of changes, from the spec as it was before the step
@@ -43,7 +62,7 @@ export function describeStep(spec, ops, zoneLabels) {
   }
 
   if (first.op === 'copy') {
-    return `${where}: copied to x ${shown(valueAt(first.value, KINDS[first.list].x[0]))}`;
+    return `${where}: copied to x ${shown(valueAt(first.value, kindOf(first).x[0]))}`;
   }
 
   const entry = entryAt(spec, first);
@@ -55,10 +74,10 @@ export function describeStep(spec, ops, zoneLabels) {
 // the tag over the thing picked: its name and where it stands, as its zone's list writes it
 export function tagOf(spec, ref) {
   const entry = entryAt(spec, ref);
-  const kind = KINDS[ref.list];
-  const x = valueAt(entry, kind.x[0]);
-  const [height] = kind.height(entry).paths;
-  const rise = height ? ` · rise ${valueAt(entry, height) ?? 0}` : '';
+  const kind = kindOf(ref);
+  const x = valueAt(entry, kind.x[0]) ?? 0;
+  const { paths, down } = kind.height(entry);
+  const rise = paths[0] ? ` · ${down ? 'down' : 'rise'} ${valueAt(entry, paths[0]) ?? 0}` : '';
 
   return `${kind.name(entry)} · x ${x}${rise}`;
 }

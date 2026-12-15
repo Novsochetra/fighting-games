@@ -26,8 +26,9 @@ function placeBack(left, [from, to, topRise, bottomRise, texture = null, options
 // a dressing piece set by hand: on the ground under it, raised that many pixels over it (a
 // number), on the highest surface there (`'top'`, a ledge), hanging from the underside there
 // (`'hang'`) or from the top of the screen (`'sky'`), or on the ground behind the other pieces
-// (`'behind'`, in front of the back walls only)
-function placeDress(zone, [offset, name, where]) {
+// (`'behind'`, in front of the back walls only); one set by a word may be lifted that many pixels
+// more (`lift`), as the map tour's editor sets it
+function placeDress(zone, [offset, name, where, lift = 0]) {
   const x = zone.left + offset;
   if (typeof where === 'number') {
     return { x, name, on: 'ground', raise: where, behind: false };
@@ -35,7 +36,7 @@ function placeDress(zone, [offset, name, where]) {
 
   const on = where === 'behind' || where === undefined ? 'ground' : where;
 
-  return { x, name, on, raise: 0, behind: where === 'behind' };
+  return { x, name, on, raise: lift, behind: where === 'behind' };
 }
 
 // a zone whose ground is laid from a tile kit (`tiles`, the kit's name) and the blocks, back walls

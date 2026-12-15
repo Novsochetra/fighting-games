@@ -1,12 +1,13 @@
 import { VIEW_WIDTH } from '../../../../src/config.js';
+import { PAINTED_BACKDROPS } from '../../../../src/data/backdrops/index.js';
 import { MISSION_SPECS } from '../../../../src/data/missions/index.js';
 import { createActions } from './editor-actions.js';
 import { drawEditorFrame, geometryOf } from './editor-frame.js';
 import { editorKey } from './editor-keys.js';
 import { findPanel, renderPanel } from './editor-panel.js';
 import { keep, restore, save } from './editor-persist.js';
-import { createEditor, currentSpec, notify, zoneLabels } from './editor.js';
-import { changedMissions, createEditSession } from './edit-session.js';
+import { createEditor, notify, specFor, zoneLabels } from './editor.js';
+import { changedDocs, createEditSession } from './edit-session.js';
 import { installPanel } from './install-panel.js';
 import { lookAt } from './live-mission.js';
 import { readColors } from './overlay-draw.js';
@@ -16,19 +17,20 @@ import { createTimelineMarks } from './timeline-marks.js';
 function stateOf({ editor, session }) {
   return {
     editing: editor.editing,
-    spec: currentSpec(editor),
+    spec: editor.picked ? specFor(editor, editor.picked.ref.doc) : null,
     ref: editor.picked?.ref ?? null,
     zoneLabels: zoneLabels(editor),
     steps: session.steps,
     undone: session.undone.length,
-    missions: changedMissions(session).length,
+    docs: changedDocs(session).length,
   };
 }
 
 // the scene editor of the tour: `tour` is what main.js hands it of the tour (its time, controls,
 // start and pause), and it gives back what main.js calls on each frame, key and seek
 export function wireEditor({ doc, handle, game, frame, tour }) {
-  const session = createEditSession(MISSION_SPECS);
+  // the missions by their index and the painted backdrops by their theme's name
+  const session = createEditSession({ ...MISSION_SPECS, ...PAINTED_BACKDROPS });
   const live = { handle, game };
   const editor = createEditor({ doc, live, session });
 
