@@ -28,7 +28,7 @@ function loadDress(loaders, spec) {
     const awake = place.awake ? picture(loaders, spec.folder, place.awake) : null;
     const frames = (place.frames ?? []).map((file) => picture(loaders, spec.folder, file));
 
-    return [name, Object.assign(piece, place, { awake, frames })];
+    return [name, Object.assign(piece, place, { awake, frames, dressName: name })];
   });
 }
 

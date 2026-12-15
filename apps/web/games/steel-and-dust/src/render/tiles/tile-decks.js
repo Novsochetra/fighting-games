@@ -16,7 +16,20 @@ export function drawDecks(painter, { terrain, decks, cameraX, fighters }) {
     if (art?.ready && inView && !art.ride) {
       const sink = art.sink && fighters.some((fighter) => onDeck(deck, fighter)) ? art.sink : 0;
       const left = Math.round(deck.x + (deck.width - art.image.width) / 2);
-      painter.context.drawImage(art.image, left, deck.y - art.walk + sink);
+      drawDeck(painter.context, { art, left, top: deck.y - art.walk + sink, hung: deck.hung });
     }
   }
+}
+
+function drawDeck(context, { art, left, top, hung }) {
+  const { image } = art;
+  const from = hung ? Math.max(0, art.walk - hung) : 0;
+  if (!from) {
+    context.drawImage(image, left, top);
+
+    return;
+  }
+
+  const height = image.height - from;
+  context.drawImage(image, 0, from, image.width, height, left, top + from, image.width, height);
 }

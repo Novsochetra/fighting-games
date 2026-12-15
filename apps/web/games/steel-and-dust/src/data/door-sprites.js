@@ -6,7 +6,8 @@ const WAY_IN_FEET_X = 20;
 // reads as a door in a building rather than a gap at the edge
 const SHOWN_PAST_DOORWAY = 40;
 
-const screenEdgeOf = ({ width, opening }) => Math.min(width, opening[2] + SHOWN_PAST_DOORWAY);
+const screenEdgeOf = ({ width, opening, shownPast = SHOWN_PAST_DOORWAY }) =>
+  Math.min(width, opening[2] + shownPast);
 
 function turnedRound({ width, opening: [left, top, right, bottom], steps: [foot, head] }) {
   return {
@@ -42,9 +43,13 @@ function doorPair([kind, door]) {
 const BY_KIND = Object.fromEntries(Object.entries(DOORS).flatMap(doorPair));
 
 // the Bayon's building stands behind the hero at the start of the Tonle Sap in the lake's night,
-// and Koh Ker's at the start of Bokor in the mountain's mist (bokor/scripts/bk_entry_door.py)
+// Koh Ker's at the start of Bokor in the mountain's mist (bokor/scripts/bk_entry_door.py), and
+// Bokor's at the start of Koh Rong in the beach's dusk (koh-rong/scripts/), and Koh Rong's at the
+// start of Banteay Srei in the citadel's dawn
 export const DOOR_SPRITES = {
   ...BY_KIND,
   bayonDoorNightOut: { ...BY_KIND.bayonDoorOut, file: 'doors/bayon-out-night.png' },
   kohKerDoorMistOut: { ...BY_KIND.kohKerDoorOut, file: 'doors/koh-ker-out-mist.png' },
+  bokorDoorDuskOut: { ...BY_KIND.bokorDoorOut, file: 'doors/bokor-out-dusk.png' },
+  kohRongDoorDawnOut: { ...BY_KIND.kohRongDoorOut, file: 'doors/koh-rong-out-dawn.png' },
 };

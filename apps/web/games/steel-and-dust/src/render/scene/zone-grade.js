@@ -4,6 +4,7 @@ import { bossTurned } from '../../sim/brains/enemy/boss-kit.js';
 import { clamp } from '../../lib/math.js';
 import { rideProgress } from '../../sim/stage/ride-motion.js';
 import { sceneSpan } from './zone-scenes.js';
+import { daybreakShare } from './daybreak.js';
 
 // a zone's grade (`grade` in its scene: `multiply` and `sun`, each [colour name, alpha], the
 // colour from its theme's `grade` palette) lies over the whole picture under the HUD: a wash that
@@ -23,7 +24,7 @@ const SUN_ROWS = [
   [130, VIEW_HEIGHT, 0.5],
 ];
 
-function weights(game, mission, cameraX) {
+function weights(game, { mission, cameraX, byName }) {
   const ride = game.stage?.exit?.phase === 'ride' ? game.stage.exit : null;
   if (ride) {
     const progress = rideProgress(ride);
@@ -38,7 +39,8 @@ function weights(game, mission, cameraX) {
   const spans = mission.zones.map((_, index) => sceneSpan(mission, index));
   const found = spans.findIndex((span) => middle < span.to);
   const index = found < 0 ? spans.length - 1 : found;
-  const next = clamp((middle - (spans[index].to - FADE)) / FADE, 0, 1);
+  const fade = byName[mission.zones[index]?.scene]?.grade?.fadeOver ?? FADE;
+  const next = clamp((middle - (spans[index].to - fade)) / fade, 0, 1);
 
   return [
     [index, 1 - next],
@@ -64,6 +66,15 @@ function drawOne(context, { grade, colors, weight }) {
     context.globalCompositeOperation = 'multiply';
     context.globalAlpha = multiply[1] * weight;
     context.fillStyle = colors[multiply[0]];
+    context.fillRect(0, 0, VIEW_WIDTH, VIEW_HEIGHT);
+  }
+
+  // full daylight lifts the shadows as well as warming them (`lift`, a screen wash)
+  const { lift } = grade;
+  if (lift && colors[lift[0]]) {
+    context.globalCompositeOperation = 'screen';
+    context.globalAlpha = lift[1] * weight;
+    context.fillStyle = colors[lift[0]];
     context.fillRect(0, 0, VIEW_WIDTH, VIEW_HEIGHT);
   }
 
@@ -104,6 +115,26 @@ function withTurn(graded, { game, turn }) {
   });
 }
 
+function withDaybreak(graded, { game, byName, mission }) {
+  return graded.flatMap((entry) => {
+    const daybreak = byName[mission.zones[entry.index]?.scene]?.daybreak;
+    const share = daybreakShare(game, daybreak);
+    if (share <= 0) {
+      return [entry];
+    }
+
+    return [
+      { ...entry, weight: entry.weight * (1 - share) },
+      { grade: daybreak.grade, weight: entry.weight * share },
+    ];
+  });
+}
+
+const fadeTints = (graded) =>
+  graded
+    .filter(({ grade, weight }) => grade.fadeTint && weight < 1)
+    .map(({ grade, weight }) => ({ grade: { multiply: grade.fadeTint }, weight: 1 - weight }));
+
 export function drawZoneGrade(painter, { game, mission, backdrop, cameraX }) {
   const colors = PAINTED_THEMES[mission.theme]?.grade;
   const byName = backdrop?.zoneScenes?.byName;
@@ -111,14 +142,15 @@ export function drawZoneGrade(painter, { game, mission, backdrop, cameraX }) {
     return;
   }
 
-  const graded = weights(game, mission, cameraX)
+  const graded = weights(game, { mission, cameraX, byName })
     .map(([index, weight]) => ({
       grade: byName[mission.zones[index]?.scene]?.grade,
       weight,
       index,
     }))
     .filter(({ grade, weight }) => grade && weight > 0);
-  const turned = withTurn(graded, { game, turn: turnShare(game) });
+  const broken = withDaybreak(graded, { game, byName, mission });
+  const turned = [...withTurn(broken, { game, turn: turnShare(game) }), ...fadeTints(graded)];
 
   const { context } = painter;
   context.save();

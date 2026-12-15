@@ -7,7 +7,12 @@ import { groundAt } from './terrain.js';
 const ENTRY_X = 10;
 
 // a road whose light is far from the last one's lays its way in in its own light
-const ENTRY_LIGHTS = { entryAtNight: 'NightOut', entryInMist: 'MistOut' };
+const ENTRY_LIGHTS = {
+  entryAtNight: 'NightOut',
+  entryInMist: 'MistOut',
+  entryAtDusk: 'DuskOut',
+  entryAtDawn: 'DawnOut',
+};
 
 function entry(spec, { terrain }) {
   if (!spec.entry) {

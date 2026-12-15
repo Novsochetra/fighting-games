@@ -7,7 +7,8 @@ import { hiddenWaves } from './cover-waves.js';
 // the covers on the road a raider may hide behind (covers-layout.js), each with the raider hiding
 // behind it (`hider`), the wave that put him there (`claim`), the one leaping out of it (`leaper`)
 // and when and how the last one left it (`flushed`)
-const freshCover = ({ x, y, halfWidth, height, tuft = null }) => ({
+const freshCover = ({ x, y, halfWidth, height, tuft = null, rise }) => ({
+  ...(rise && { rise }),
   x,
   y,
   halfWidth,
@@ -17,6 +18,7 @@ const freshCover = ({ x, y, halfWidth, height, tuft = null }) => ({
   claim: null,
   leaper: null,
   flushed: null,
+  leapt: null,
 });
 
 export function coverBox({ x, y, halfWidth, height }) {
@@ -36,8 +38,13 @@ function coverAt(covers, x) {
   return best;
 }
 
+// a wave that may hide at any of several covers (Koh Rong) picks one each play, so the player
+// learns to watch them all; one with a single cover draws no chance and plays as it always did
+const pickCover = (cover) =>
+  Array.isArray(cover) ? cover[Math.floor(Math.random() * cover.length)] : cover;
+
 function claimCover(covers, { kind, cover, tell, zone, wave }) {
-  const spot = coverAt(covers, cover);
+  const spot = coverAt(covers, pickCover(cover));
   if (!spot || spot.hider || spot.leaper) {
     return false;
   }
@@ -69,10 +76,10 @@ export function hideBehind(game, { kind, cover, tell }) {
 }
 
 export function coverTaken(game, x) {
-  const spot = coverAt(game.covers ?? [], x);
   const { zoneIndex, waveIndex } = game.stage;
+  const spots = [x].flat().map((at) => coverAt(game.covers ?? [], at));
 
-  return Boolean(spot?.claim) && spot.claim.zone === zoneIndex && spot.claim.wave === waveIndex;
+  return spots.some((spot) => spot?.claim?.zone === zoneIndex && spot.claim.wave === waveIndex);
 }
 
 // a hidden raider whose wave has come stands in the zone as much as one on the road

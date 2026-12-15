@@ -1,6 +1,14 @@
 // the jars, stakes and planks of a road beyond the lake, drawn in the same frames as the lake's own
 // and set on the road by its mission's `lakeProps` (LAKE_PROP_SETS)
 export const ROAD_PROP_SPRITES = {
+  krBreakables: {
+    file: 'koh-rong-breakables.png',
+    frameWidth: 48,
+    frameHeight: 30,
+    frames: 8,
+    anchorX: 24,
+    anchorY: 29,
+  },
   bokorBreakables: {
     file: 'bokor-breakables.png',
     frameWidth: 48,

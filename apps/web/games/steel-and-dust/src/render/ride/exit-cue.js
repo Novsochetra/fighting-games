@@ -8,6 +8,7 @@ const PUFF_TICKS = 20;
 const ARROW_ROWS = 9;
 const PUFFS = 3;
 const HOP_TICKS = 50;
+const HALO_HEIGHT = 56;
 
 // a warm column of light stands over the deck, brightest at its foot, breathing slowly
 function drawColumn(painter, { x, width, floor, tick, colors }) {
@@ -110,13 +111,32 @@ function drawDust(painter, spot) {
   }
 }
 
-// the cue that a cleared zone's lift waits for the heroes (`light`, a column of light), or its
-// floor is about to give (`dust`)
+function drawHalo(painter, { x, width, floor, tick, halo }) {
+  if (!halo?.ready) {
+    return;
+  }
+
+  const { context } = painter;
+  context.save();
+  context.globalCompositeOperation = 'lighter';
+  context.globalAlpha = 0.55 + 0.2 * Math.sin(tick / 22);
+  const [glowWidth, glowHeight] = [width + 24, HALO_HEIGHT];
+  context.drawImage(halo.image, x - 12, floor - glowHeight + 8, glowWidth, glowHeight);
+  context.restore();
+}
+
+// the cue that a cleared zone's lift waits for the heroes (`light`, a column of light, or `halo`,
+// a soft round glow), or its floor is about to give (`dust`)
 export function drawExitCue(painter, spot) {
   if (spot.style === 'dust') {
     drawDust(painter, spot);
   } else {
-    drawColumn(painter, spot);
+    if (spot.style === 'halo') {
+      drawHalo(painter, spot);
+    } else {
+      drawColumn(painter, spot);
+    }
+
     drawMotes(painter, spot);
     drawRing(painter, spot);
   }

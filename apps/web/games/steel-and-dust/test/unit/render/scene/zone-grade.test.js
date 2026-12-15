@@ -109,3 +109,140 @@ describe("a zone grade's sun", () => {
     expect(Math.max(...left)).toBeLessThan(192);
   });
 });
+
+describe('a zone grade handing over to the next', () => {
+  const TWO = {
+    theme: THEME,
+    length: 1600,
+    zones: [
+      { left: 0, right: 768, scene: 'dusk' },
+      { left: 1068, right: 1452, scene: 'night' },
+    ],
+  };
+  const backdrop = (fadeOver) => ({
+    zoneScenes: {
+      byName: {
+        dusk: { grade: { multiply: ['dusk', 0.2], ...(fadeOver && { fadeOver }) } },
+        night: { grade: { multiply: ['blood', 0.2] } },
+      },
+    },
+  });
+
+  beforeEach(() => {
+    PAINTED_THEMES[THEME] = { grade: { dusk: 'navy', blood: 'crimson' } };
+  });
+
+  afterEach(() => {
+    delete PAINTED_THEMES[THEME];
+  });
+
+  function nightShare(fadeOver, cameraX) {
+    const { context, log } = createRecordingContext({ width: 384, height: 216 });
+    const game = { fighters: [], tickCount: 0, stage: { zoneIndex: 0 } };
+
+    drawZoneGrade(createPainter(context), {
+      game,
+      mission: TWO,
+      backdrop: backdrop(fadeOver),
+      cameraX,
+    });
+
+    const index = log.indexOf('fillStyle=crimson');
+
+    return index < 0 ? 0 : alphaBefore(log, index) / 0.2;
+  }
+
+  it('fades the next in over its last half screen, or over as long as it says', () => {
+    // the dusk's scene ends halfway between the zones, at 918; the screen's middle 192 short of it
+    const camera = 918 - 192 - 192;
+
+    expect(nightShare(undefined, camera)).toBe(0);
+    expect(nightShare(384, camera)).toBeCloseTo(0.5);
+  });
+});
+
+describe('a zone grade that cools as it hands over', () => {
+  beforeEach(() => {
+    PAINTED_THEMES[THEME] = { grade: { dusk: 'navy', blood: 'crimson', cool: 'teal' } };
+  });
+
+  afterEach(() => {
+    delete PAINTED_THEMES[THEME];
+  });
+
+  it('lays its own wash over the picture by the share already handed over', () => {
+    const mission = {
+      theme: THEME,
+      length: 1600,
+      zones: [
+        { left: 0, right: 768, scene: 'dusk' },
+        { left: 1068, right: 1452, scene: 'night' },
+      ],
+    };
+    const backdrop = {
+      zoneScenes: {
+        byName: {
+          dusk: { grade: { multiply: ['dusk', 0.2], fadeOver: 384, fadeTint: ['cool', 0.4] } },
+          night: { grade: { multiply: ['blood', 0.2] } },
+        },
+      },
+    };
+    const { context, log } = createRecordingContext({ width: 384, height: 216 });
+    const game = { fighters: [], tickCount: 0, stage: { zoneIndex: 0 } };
+
+    drawZoneGrade(createPainter(context), { game, mission, backdrop, cameraX: 918 - 192 - 192 });
+
+    const index = log.indexOf('fillStyle=teal');
+
+    expect(alphaBefore(log, index)).toBeCloseTo(0.2);
+  });
+});
+
+describe('a zone grade giving way to the morning once its boss is down', () => {
+  const daybreak = { grade: { multiply: ['day', 0.1], lift: ['bright', 0.2] }, fade: 100 };
+  const backdrop = {
+    zoneScenes: { byName: { edge: { grade: { multiply: ['dusk', 0.2] }, daybreak } } },
+  };
+
+  beforeEach(() => {
+    PAINTED_THEMES[THEME] = { grade: { dusk: 'navy', day: 'gold', bright: 'white' } };
+  });
+
+  afterEach(() => {
+    delete PAINTED_THEMES[THEME];
+  });
+
+  function drawnAt(game, tickCount) {
+    game.tickCount = tickCount;
+    const { context, log } = createRecordingContext({ width: 384, height: 216 });
+    drawZoneGrade(createPainter(context), { game, mission: MISSION, backdrop, cameraX: 0 });
+
+    return log;
+  }
+
+  const strength = (log, color) => alphaBefore(log, log.indexOf(`fillStyle=${color}`));
+
+  it("weighs the zone's grade by what is left of the night and the day's by the share come", () => {
+    const game = { ...bossGame(100), lootTime: 1, clearTime: 0 };
+    drawnAt(game, 0);
+
+    const log = drawnAt(game, 50);
+
+    expect(strength(log, 'navy')).toBeCloseTo(0.1);
+    expect(strength(log, 'gold')).toBeCloseTo(0.05);
+    expect(strength(log, 'white')).toBeCloseTo(0.1);
+  });
+
+  it("lifts the shadows with the day's light laid on as a screen", () => {
+    const game = { ...bossGame(100), lootTime: 1, clearTime: 0 };
+    drawnAt(game, 0);
+
+    const log = drawnAt(game, 100);
+    const lift = log.indexOf('fillStyle=white');
+
+    expect(
+      log.slice(0, lift).findLast((call) => call.startsWith('globalCompositeOperation=')),
+    ).toBe('globalCompositeOperation=screen');
+    expect(log.includes('fillStyle=navy')).toBe(false);
+  });
+});

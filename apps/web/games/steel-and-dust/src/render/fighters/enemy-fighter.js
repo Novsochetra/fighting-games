@@ -49,10 +49,24 @@ function drawTelegraph(painter, sheets, at) {
   painter.alpha(1);
 }
 
+const RIM = [
+  [-1, 0],
+  [1, 0],
+  [0, -1],
+];
+
+// a zone's tint may outline its raiders (`rim`, a colour): the sprite's shape in it a pixel out on
+// each side and over the head, under the sprite, so its silhouette holds against the rock behind
+function drawRim(painter, sheets, { at, rim }) {
+  for (const [dx, dy] of RIM) {
+    drawEnemyFrame(painter, sheets, { ...at, x: at.x + dx, y: at.y + dy, tint: rim });
+  }
+}
+
 function drawZoneTint(painter, sheets, { at, zoneTint }) {
   const { context } = painter;
   context.save();
-  context.globalCompositeOperation = 'multiply';
+  context.globalCompositeOperation = zoneTint.blend ?? 'multiply';
   painter.alpha(zoneTint.alpha);
   drawEnemyFrame(painter, sheets, { ...at, tint: zoneTint.color });
   context.restore();
@@ -76,6 +90,10 @@ export function drawSpriteEnemy(painter, options) {
   };
   drawMirages(painter, sheets, { fighter, frame: at.frame, tickCount });
   drawGuardianBehind(painter, sheets, { fighter, at, floor, tickCount });
+  if (zoneTint?.rim) {
+    drawRim(painter, sheets, { at, rim: zoneTint.rim });
+  }
+
   drawEnemyFrame(painter, sheets, { ...at, tint: hitTint(fighter) });
   if (zoneTint) {
     drawZoneTint(painter, sheets, { at, zoneTint });

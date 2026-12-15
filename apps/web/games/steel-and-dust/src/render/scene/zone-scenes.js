@@ -1,6 +1,9 @@
 import { VIEW_WIDTH } from '../../config.js';
 import { clamp } from '../../lib/math.js';
+import { rideProgress } from '../../sim/stage/ride-motion.js';
+import { daybreakOf, daybreakShare, thinnedBy } from './daybreak.js';
 import { drawFlow } from './layer-flows.js';
+import { drawLayerPicture } from './layer-warp.js';
 import { drawLights } from './scene-lights.js';
 import { layerShare } from './layer-share.js';
 import { drawZonePlates } from './zone-plates.js';
@@ -58,40 +61,51 @@ function driftedTiles(layer, tiles, tick) {
 
 // a layer with `sinkY` sinks that many rows as the camera crosses its zone, as far ridges do
 // while the heroes climb
-function sinkOf(layer, zone, cameraX) {
+function sinkOf(layer, zone, { cameraX, rideShare }) {
+  // and one in the sky a ride leaves behind under open sky (`rideSinkY`, Koh Rong's bay under the
+  // hoist) keeps sinking as the heroes rise, not frozen while the cliff goes by
+  const riding = Math.round((layer.rideSinkY ?? 0) * rideShare);
   if (!layer.sinkY) {
-    return 0;
+    return riding;
   }
 
   const travel = Math.max(1, zone.right - VIEW_WIDTH - zone.left);
 
-  return Math.round(layer.sinkY * clamp((cameraX - zone.left) / travel, 0, 1));
+  return riding + Math.round(layer.sinkY * clamp((cameraX - zone.left) / travel, 0, 1));
 }
 
-function drawLayer(context, placed, { cameraX, tick, halo, mission }) {
+function drawLayer(context, placed, look) {
+  const { cameraX, tick, halo, mission } = look;
   const { layer, span, zone, anchored, index } = placed;
   const { share, veiled } = layerShare(layer, { mission, index, zone, cameraX, cut: placed.cut });
   if (share <= 0) {
     return;
   }
 
-  if (veiled) {
-    context.globalAlpha = share;
+  const thin = thinnedOnLook(layer, zone, look);
+  if (veiled || thin < 1) {
+    context.globalAlpha = share * thin;
   }
 
   // a canopy hanging into the view bobs a pixel in the wind (`bob`)
   const bob = layer.bob ? Math.round(layer.bob * Math.sin(tick / 55)) : 0;
-  const offsetY = (layer.offsetY ?? 0) + sinkOf(layer, zone, cameraX) + bob;
+  const offsetY = (layer.offsetY ?? 0) + sinkOf(layer, zone, look) + bob;
   const lights = (layer.lights ?? []).map(([x, y]) => [x, y + offsetY]);
   for (const x of driftedTiles(layer, layerTiles(layer, span, cameraX, anchored), tick)) {
-    context.drawImage(layer.image, x, offsetY);
+    drawLayerPicture(context, layer, { x, y: offsetY, tick });
     drawFlow(context, layer.flow, { x, y: offsetY, tick });
     drawLights(context, { halo, lights, x, tick });
   }
 
-  if (veiled) {
+  if (veiled || thin < 1) {
     context.globalAlpha = 1;
   }
+}
+
+function thinnedOnLook(layer, zone, look) {
+  const daybreak = daybreakOf(look.zoneScenes, zone);
+
+  return daybreak ? thinnedBy(daybreak, layer, daybreakShare(look.game, daybreak)) : 1;
 }
 
 // every zone's layers of one plane, the farthest first: near where two zones meet, a slow layer
@@ -143,8 +157,8 @@ function drawPlaced(context, placed, look) {
   }
 
   if (placed.cut) {
-    insideCut(context, { cut: placed.cut, cameraX: look.cameraX }, () =>
-      drawLayer(context, placed, look),
+    insideCut(context, { cut: placed.cut, cameraX: look.cameraX }, (target) =>
+      drawLayer(target, placed, look),
     );
   } else {
     drawLayer(context, placed, look);
@@ -159,11 +173,13 @@ export function drawZoneScenes(painter, setLayer, scene, plane) {
   }
 
   if (plane === 'back' && !RIDE_SHOWS[riding]) {
-    drawZonePlates(painter, setLayer, { mission, zoneScenes, cameraX });
+    drawZonePlates(painter, setLayer, { mission, zoneScenes, cameraX, game });
   }
 
   setLayer(0, true);
-  const look = { cameraX, tick: game.tickCount, halo: zoneScenes.halo, mission };
+  const rideShare = riding === true && game.stage?.exit ? rideProgress(game.stage.exit) : 0;
+  const halo = zoneScenes.halo;
+  const look = { cameraX, tick: game.tickCount, halo, mission, rideShare, game, zoneScenes };
   const placedLayers = layersOfPlane(mission, zoneScenes, plane);
   for (const placed of placedLayers.filter((each) => shownOnRide(each, riding))) {
     drawPlaced(painter.context, placed, look);

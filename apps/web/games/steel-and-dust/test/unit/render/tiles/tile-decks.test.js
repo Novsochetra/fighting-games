@@ -33,3 +33,16 @@ describe("a lift's carrier left where it arrived", () => {
     expect(drawn).toEqual([]);
   });
 });
+
+describe('a hung deck whose ropes end at what it hangs from (`hung`)', () => {
+  it('is drawn from the row that many over its walk row down', () => {
+    const drawn = [];
+    const painter = { context: { drawImage: (...args) => drawn.push(args.slice(1)) } };
+    const pallet = { pallet: { ready: true, image: { width: 34, height: 146 }, walk: 133 } };
+    const platforms = [{ x: 0, y: 112, width: 34, kind: 'pallet', hung: 60 }];
+
+    drawDecks(painter, { terrain: { platforms }, decks: pallet, cameraX: 0, fighters: [] });
+
+    expect(drawn).toEqual([[0, 73, 34, 73, 0, 112 - 133 + 73, 34, 73]]);
+  });
+});

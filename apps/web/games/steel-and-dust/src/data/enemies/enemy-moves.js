@@ -15,6 +15,7 @@ import { MELEE_MOVES } from './moves/melee-moves.js';
 import { OX_MOVES } from './moves/ox-moves.js';
 import { NAGA_MOVES } from './moves/naga-moves.js';
 import { PHARAOH_MOVES } from './moves/pharaoh-moves.js';
+import { PHEH_MOVES } from './moves/pheh-moves.js';
 import { QUEEN_MOVES } from './moves/queen-moves.js';
 import { RAIDER_MOVES } from './moves/raider-moves.js';
 import { RANGED_MOVES } from './moves/ranged-moves.js';
@@ -39,4 +40,5 @@ export const ENEMY_MOVES = normalizeMoves({
   ...KHLENG_MOVES,
   ...JUNGLE_MOVES,
   ...CROC_KING_MOVES,
+  ...PHEH_MOVES,
 });

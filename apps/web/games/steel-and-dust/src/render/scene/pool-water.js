@@ -1,6 +1,7 @@
 import { PAINTED_THEMES } from '../../art/painted-themes/index.js';
 import { VIEW_HEIGHT, VIEW_WIDTH } from '../../config.js';
 import { POOL_LEVEL } from '../../data/missions/moats.js';
+import { drawPoolRipples } from './pool-ripples.js';
 
 // a pool's water is seen in the gaps between its piers, and along the shallows its causeway stands
 // in: a band from its level to the screen's foot, laid over the feet of what stands in it, with a
@@ -20,7 +21,7 @@ function drawGlints(painter, span, { tick, color }) {
   }
 }
 
-export function drawPools(painter, { water, shallows = [], theme, cameraX, tick }) {
+export function drawPools(painter, { water, shallows = [], theme, cameraX, tick, ripples }) {
   const colors = PAINTED_THEMES[theme]?.pool;
   if (!colors) {
     return;
@@ -38,6 +39,9 @@ export function drawPools(painter, { water, shallows = [], theme, cameraX, tick 
       painter.alpha(ALPHA).use(colors.body).rect(span.from, span.level, width, VIEW_HEIGHT);
       painter.alpha(1).use(colors.line).rect(span.from, span.level, width, 1);
       drawGlints(painter, span, { tick, color: colors.glint });
+      if (ripples) {
+        drawPoolRipples(painter, span, { tick, color: colors.line });
+      }
     }
   }
 

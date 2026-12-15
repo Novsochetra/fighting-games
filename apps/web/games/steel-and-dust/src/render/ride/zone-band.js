@@ -2,6 +2,7 @@ import { RENDER_SCALE, VIEW_HEIGHT, VIEW_WIDTH } from '../../config.js';
 import { createCameraTransform } from '../camera-transform.js';
 import { drawScene } from '../draw-scene.js';
 import { drawZoneScenes } from '../scene/zone-scenes.js';
+import { drawFighters } from '../draw-fighters.js';
 
 // each zone is drawn whole, as the camera saw it, shifted down (or up) the screen and cut to its
 // own screen's height, so neither paints over the shaft between them. Under open sky (`openAir`)
@@ -10,7 +11,10 @@ import { drawZoneScenes } from '../scene/zone-scenes.js';
 // (open-sky.js); a ride that asks (`carryLayers`) has each band carry the layers that stand on its
 // zone's ground (`grounded`), so the zone left takes them away with it and the zone ahead brings
 // its own, and nothing comes or goes at either end of the ride
-export function drawZoneBand(painter, { view, scene, cameraX, offsetY, openAir, grounded }) {
+export function drawZoneBand(
+  painter,
+  { view, scene, cameraX, offsetY, openAir, grounded, waiting = false },
+) {
   if (Math.abs(offsetY) >= VIEW_HEIGHT * (openAir ? 2 : 1)) {
     return;
   }
@@ -31,7 +35,20 @@ export function drawZoneBand(painter, { view, scene, cameraX, offsetY, openAir, 
 
   const look = { riders: false, sky: !openAir };
   drawScene(painter, { view, setLayer, scene: { ...scene, cameraX }, ...look });
+  if (waiting) {
+    drawWaiting(painter, { view, scene, cameraX, setLayer });
+  }
+
   context.restore();
+}
+
+function drawWaiting(painter, { view, scene, cameraX, setLayer }) {
+  const { game } = scene;
+  const waiting = game.fighters.filter((fighter) => fighter.side === 'enemy');
+  if (waiting.length) {
+    setLayer(-cameraX, true);
+    drawFighters(painter, { game: { ...game, fighters: waiting }, view, cameraX });
+  }
 }
 
 // what hangs in front of the zone left (its scene's fronts: leaves, a plant at the court's edge)

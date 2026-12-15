@@ -1,6 +1,7 @@
-import { VIEW_WIDTH } from '../../config.js';
+import { VIEW_HEIGHT, VIEW_WIDTH } from '../../config.js';
 import { clamp } from '../../lib/math.js';
-import { cutLine, insideCut } from './zone-cut.js';
+import { cutBlend, cutLine, insideCut } from './zone-cut.js';
+import { daybreakOf, daybreakShare } from './daybreak.js';
 import { sceneSpan } from './zone-scenes.js';
 
 // how far before the end of a zone's stretch the next zone's plate starts to show through
@@ -9,48 +10,99 @@ const FADE = VIEW_WIDTH / 2;
 function cutAround(mission, zoneScenes, index) {
   const ahead = cutLine(mission, zoneScenes, index);
   if (ahead !== null) {
-    return { left: index, x: ahead };
+    return { left: index, x: ahead, blend: cutBlend(mission, zoneScenes, index) };
   }
 
   const behind = cutLine(mission, zoneScenes, index - 1);
+  const blend = cutBlend(mission, zoneScenes, index - 1);
 
-  return behind === null ? null : { left: index - 1, x: behind };
+  return behind === null ? null : { left: index - 1, x: behind, blend };
 }
 
-function drawCutPair(context, { mission, zoneScenes, spans, cameraX, cut }) {
+// the plate left runs on whole under the soft edge and the next one fades in over it, so the two
+// cross-fade with nothing from behind showing through; with a soft cut each plate also fills the
+// screen's left edge, which its drift leaves open before its stretch starts (Koh Rong's village)
+function drawCutPair(context, { mission, zoneScenes, spans, cameraX, cut, game }) {
   const sides = [
-    { index: cut.left, from: -Infinity, to: cut.x },
-    { index: cut.left + 1, from: cut.x, to: Infinity },
+    { index: cut.left, from: -Infinity, to: cut.x + (cut.blend ?? 0) / 2 },
+    { index: cut.left + 1, from: cut.x, to: Infinity, blendFrom: cut.blend },
   ];
-  for (const { index, from, to } of sides) {
-    const plate = zonePlate(zoneScenes, mission.zones[index]);
-    insideCut(context, { cut: { from, to }, cameraX }, () =>
-      drawPlate(context, plate, { span: spans[index], cameraX }),
-    );
+  const fillLeft = Boolean(cut.blend);
+  for (const { index, ...edges } of sides) {
+    const zone = mission.zones[index];
+    const where = { span: spans[index], cameraX, fillLeft };
+    insideCut(context, { cut: edges, cameraX }, (target) => {
+      drawPlate(target, zonePlate(zoneScenes, zone), where);
+      drawDaybreakPlate(target, { zoneScenes, zone, game }, where);
+    });
   }
 }
 
+export const plateLeft = (plate, { span, cameraX }) =>
+  Math.round((span.from - cameraX) * plate.parallax) + (plate.shiftX ?? 0);
+
 // a zone's far plate (`plate` in its scene) fills the screen behind its layers, its left edge on
-// the screen's left as its stretch starts, drifting at its own `parallax`, `offsetY` rows down
-export function drawPlate(context, plate, { span, cameraX, alpha = 1 }) {
+// the screen's left as its stretch starts (or `shiftX` along), drifting at its own `parallax`,
+// `offsetY` rows down
+export function drawPlate(context, plate, { span, cameraX, alpha = 1, fillLeft = false }) {
   if (!plate?.ready || plate.image.width <= 0 || alpha <= 0) {
     return;
   }
 
   context.globalAlpha = alpha;
-  context.drawImage(
-    plate.image,
-    Math.round((span.from - cameraX) * plate.parallax),
-    plate.offsetY ?? 0,
-  );
+  const x = plateLeft(plate, { span, cameraX });
+  context.drawImage(plate.image, x, plate.offsetY ?? 0);
+  drawPlateTop(context, plate, x);
+  if (fillLeft && x > 0) {
+    drawPlateLeft(context, plate, x);
+  }
+
   context.globalAlpha = 1;
+}
+
+// a plate whose left edge stands in from the screen's left (`fillLeft`) has its first columns
+// turned over into the gap, its mirrored top rows with them, so its own sky reaches the edge
+function drawPlateLeft(context, plate, x) {
+  context.save();
+  context.beginPath();
+  context.rect(0, 0, x, VIEW_HEIGHT);
+  context.clip();
+  context.translate(2 * x, 0);
+  context.scale(-1, 1);
+  context.drawImage(plate.image, x, plate.offsetY ?? 0);
+  drawPlateTop(context, plate, x);
+  context.restore();
+}
+
+// a plate set down from the screen's top (`offsetY` over 0) has its top rows mirrored above it,
+// so its sky goes on to the screen's edge, never the road's own sky showing over it as a band
+function drawPlateTop(context, plate, x) {
+  const rows = plate.offsetY ?? 0;
+  if (rows <= 0) {
+    return;
+  }
+
+  const { width } = plate.image;
+  context.save();
+  context.translate(0, rows);
+  context.scale(1, -1);
+  context.drawImage(plate.image, 0, 0, width, rows, x, 0, width, rows);
+  context.restore();
+}
+
+function drawDaybreakPlate(context, { zoneScenes, zone, game }, where) {
+  const daybreak = daybreakOf(zoneScenes, zone);
+  const alpha = daybreakShare(game, daybreak);
+  if (alpha > 0) {
+    drawPlate(context, daybreak.plate, { ...where, alpha });
+  }
 }
 
 export const zonePlate = (zoneScenes, zone) => zoneScenes?.byName[zone?.scene]?.plate ?? null;
 
 // the plate of the zone the middle of the screen is in; walking on along the road, the next
 // zone's fades in over the last of the stretch, so the far scenery changes without a seam
-export function drawZonePlates(painter, setLayer, { mission, zoneScenes, cameraX }) {
+export function drawZonePlates(painter, setLayer, { mission, zoneScenes, cameraX, game }) {
   const middle = cameraX + VIEW_WIDTH / 2;
   const count = mission.zones.length;
   const spans = mission.zones.map((_, index) => sceneSpan(mission, index));
@@ -59,7 +111,7 @@ export function drawZonePlates(painter, setLayer, { mission, zoneScenes, cameraX
   const cut = cutAround(mission, zoneScenes, index);
   if (cut) {
     setLayer(0, false);
-    drawCutPair(painter.context, { mission, zoneScenes, spans, cameraX, cut });
+    drawCutPair(painter.context, { mission, zoneScenes, spans, cameraX, cut, game });
 
     return;
   }
@@ -71,6 +123,14 @@ export function drawZonePlates(painter, setLayer, { mission, zoneScenes, cameraX
 
   setLayer(0, false);
   drawPlate(painter.context, plate, { span: spans[index], cameraX });
+  drawDaybreakPlate(
+    painter.context,
+    { zoneScenes, zone: mission.zones[index], game },
+    {
+      span: spans[index],
+      cameraX,
+    },
+  );
 
   if (index + 1 < count) {
     const alpha = clamp((middle - (spans[index].to - FADE)) / FADE, 0, 1);

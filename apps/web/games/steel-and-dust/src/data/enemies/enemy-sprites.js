@@ -75,6 +75,21 @@ export const ENEMY_SPRITES = {
     `${bossStrips(5, 4)}, warHorn 8/5, crescentDash 10/4, tempest 12/5`,
     BOSS,
   ),
+  // Banteay Srei's raiders recoloured from the raiders whose frames they wear
+  lurker: sheet('lurker.png', 'idle 4, walk 8, attack 9/5, hurt 4, ko 9'),
+  firepot: sheet('firepot.png', 'idle 4, walk 8, attack 9/4, hurt 4, ko 9'),
+  mantlet: sheet('mantlet.png', 'idle 4, walk 8, attack 9/5, hurt 4, ko 9'),
+  breaker: sheet(
+    'breaker.png',
+    `${bossStrips(5, 5)}, chainHook 9, guardCounter 8/4, execution 12/9`,
+    BIG_BOSS,
+  ),
+  // the Ash King wears Gravel Khan's frames, burnt to ash, until his own are drawn
+  khanAsh: sheet(
+    'khan-ash.png',
+    `${bossStrips(5, 4)}, warHorn 8/5, crescentDash 10/4, tempest 12/5`,
+    BOSS,
+  ),
   ironhorn: sheet(
     'ironhorn.png',
     `${bossStrips(6, 5)}, hornRush 10/4, uppercut 8/4, dazed 6, stampede 12/6`,

@@ -1,7 +1,7 @@
 import { propsShown } from '../data/missions/props-layout.js';
 import { PROP_SPRITES } from '../data/prop-sprites.js';
 import { isFightOver } from '../sim/stage/loot-time.js';
-import { drawFighters } from './draw-fighters.js';
+import { drawFightersOnRoad } from './fighters-on-road.js';
 import { drawDebugBoxes } from './fx/debug-boxes.js';
 import { drawEffects } from './fx/effects.js';
 import { drawFloaters } from './fx/floaters.js';
@@ -10,10 +10,10 @@ import { drawParticles } from './fx/particles.js';
 import { drawSummons } from './fx/summons.js';
 import { drawBoatLanes } from './scene/boat-lanes.js';
 import { drawCoverTells } from './scene/cover-tells.js';
+import { drawCoverStir } from './scene/cover-stir.js';
 import { drawCrates } from './scene/crate.js';
 import { drawGround, floorUnderSky } from './scene/ground.js';
 import { drawLake, drawLakeFront } from './scene/lake.js';
-import { drawFighterLight } from './scene/fighter-light.js';
 import { drawLandings } from './scene/landings.js';
 import { drawLakeLife } from './scene/lake-life.js';
 import { drawLakeProps } from './scene/lake-props.js';
@@ -77,9 +77,11 @@ function drawStanding(painter, { game, view, mission, backdrop, cameraX }) {
   drawTrees(painter, view.fxSheets, { trees: game.trees, cameraX });
   drawNestTrees(painter, view.fxSheets, { nests: game.nests, backdrop, cameraX });
   drawPlatforms(painter, { cameraX, terrain: game.terrain, sheets: view.platformSheets });
+  drawCoverStir(painter, { game, tiles: backdrop?.tiles, mission });
   drawCoverTells(painter, { game, tiles: backdrop?.tiles });
   const { shallows, theme } = mission;
-  drawPools(painter, { water: game.terrain.water, shallows, theme, cameraX, tick });
+  const ripples = Boolean(backdrop?.poolRipples);
+  drawPools(painter, { water: game.terrain.water, shallows, theme, cameraX, tick, ripples });
   drawExits(painter, { game, mission, backdrop, cameraX });
   drawLakeLife(painter, { game, sheets: view.lakeSheets, cameraX });
   drawWakes(painter, { game, sheets: view.lakeSheets, cameraX });
@@ -146,8 +148,7 @@ export function drawWorld(painter, { game, view, cameraX, riders = true }) {
   drawPickups(painter, game.pickups);
   drawHazardsOnRoad(painter, { game, view, backdrop, cameraX });
   if (riders) {
-    drawFighterLight(painter, { game, backdrop, cameraX });
-    drawFighters(painter, { game, view, cameraX });
+    drawFightersOnRoad(painter, { game, view, backdrop, mission, cameraX });
   }
 
   drawLakeFront(painter, waterScene);

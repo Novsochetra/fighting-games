@@ -127,15 +127,21 @@ function moveFrame(sprite, move, moveTime) {
   return [name, Math.min(last, strike + 1 + Math.floor(recovered * (last - strike)))];
 }
 
+function drawnMove({ def, move }) {
+  const strip = def?.strips?.[move.id];
+
+  return strip ? { ...move, strip } : move;
+}
+
 // a move's tick counts on once the tick is played, so the frame drawn is the one for the tick just
 // played, the tick its hitbox and its cues (a boulder leaving his hand) were played on
 function attackFrame(fighter, sprite) {
-  return moveFrame(sprite, fighter.move, Math.max(0, fighter.moveTime - 1));
+  return moveFrame(sprite, drawnMove(fighter), Math.max(0, fighter.moveTime - 1));
 }
 
 // the frame a boss's move draws on tick `time` of it, for a cue played on that tick
 export function moveFrameAt(fighter, time) {
-  return moveFrame(ENEMY_SPRITES[fighter.def.sprite], fighter.move, time);
+  return moveFrame(ENEMY_SPRITES[fighter.def.sprite], drawnMove(fighter), time);
 }
 
 const FRAME_BY_STATE = {

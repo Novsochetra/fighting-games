@@ -28,3 +28,42 @@ describe('an effect of the ride air with `during`', () => {
     expect(airDuring([rain, late], 0.7)).toEqual([rain, late]);
   });
 });
+
+describe('ride air laid on a shaft picture (`layer`)', () => {
+  const glow = (layerName) => ({
+    kind: 'lightSprites',
+    plane: 'front',
+    ...(layerName && { layer: layerName }),
+    lights: [{ name: 'ring', x: 50, y: 20, alpha: 1, flicker: 0 }],
+  });
+  const ring = { ready: true, image: { width: 10, height: 10, recordingId: () => 'ring' } };
+  const grotto = {
+    name: 'grotto',
+    from: 100,
+    picture: { ready: true, image: { width: 384, height: 300 } },
+  };
+
+  function rowsDrawnAt(effect, scroll) {
+    const { context, log } = createRecordingContext(null);
+    const scene = {
+      theme: 'tonleSap',
+      backdrop: { zoneScenes: { fx: { ring } } },
+      game: { tickCount: 0 },
+    };
+    const art = { ambient: [effect], shaft: { layers: [grotto] } };
+    const layout = { scroll, direction: -1 };
+
+    drawRideAir(createPainter(context), { scene, art, layout });
+
+    return log.filter((call) => call.startsWith('setTransform(')).map((call) => call.split(',')[5]);
+  }
+
+  it('scrolls with that picture', () => {
+    expect(rowsDrawnAt(glow('grotto'), 300)).toEqual([`${(216 - 300 + 100) * 2})`]);
+    expect(rowsDrawnAt(glow('grotto'), 400)).toEqual([`${(216 - 400 + 100) * 2})`]);
+  });
+
+  it('stays still on the screen without one', () => {
+    expect(rowsDrawnAt(glow(null), 300)).toEqual([]);
+  });
+});

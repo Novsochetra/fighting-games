@@ -4,6 +4,12 @@ import { clamp } from '../../lib/math.js';
 // a lift rumbles, or a floor cracks, this long before the heroes go
 const BRACE = 24;
 
+const rideOptions = ({ jolt, board, standAboard }) => ({
+  ...(jolt && { jolt }),
+  ...(board && { board }),
+  ...(standAboard && { standAboard }),
+});
+
 // the carrier comes to the next zone where it stood on the screen, or on that zone's own spot for
 // it (`arriveAt`, from its left wall); the camera starts as near that as the zone lets it, and the
 // heroes drift across the screen on the way to make up the difference
@@ -15,6 +21,8 @@ function layoutExit(spec, zone, next) {
 
   return {
     kind: spec.kind,
+    down: Boolean(spec.down),
+    ...rideOptions(spec),
     x: zone.left + spec.at,
     width: spec.width,
     ride: spec.ride,

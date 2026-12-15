@@ -1367,7 +1367,7 @@ the run is posted, and one that fails is no loss: the run is on the board either
 
 ### Missions
 
-The game is eighteen missions (`src/data/missions/specs/`), each a road of its own with a painted theme,
+The game is twenty missions (`src/data/missions/specs/`), each a road of its own with a painted theme,
 a boss, the raiders that boss calls in, crate contents, its way in and its closing wall. A spec only lists its zones
 and the raider kinds in each wave; `layoutMission` (`src/data/missions/layout.js`) turns that into
 places on the road: zone walls, where each wave starts, crates, its way in and wall, and the mission's
@@ -1571,7 +1571,18 @@ length.
   `fog-tide-waves.js`), a bank of fog that rolls in from the screen's right edge over a share of the
   screen while its zone's listed wave is up and rolls back once its raiders are down; rain over one
   stretch of a zone only (`rain-span.js`, so it stops under a roof); and still water seen edge-on
-  in front of the fighters (`water-strip.js`). Bokor's ground fog, veil and sea of fog are no effect
+  in front of the fighters (`water-strip.js`); on Koh Rong the open sea, a painted strip tiled
+  along a zone in front of the fighters from a fixed waterline, so a body that falls between the
+  decks sinks behind it, its surf running up the sand and back (`swash`, `sea-strip.js`), rings of
+  light under the feet of whoever walks the wet ground (`glow-steps.js`), trails of light crossing
+  under the water, a boat's wake only while the hero comes up to its wave (`near`,
+  `sea-trails.js`) and the lighthouse's beam swinging round (`beam-sweep.js`); a painted light may
+  breathe (`pulse`) or sit on a far plate (`parallax`, `light-sprites.js`). A hiding wave may name
+  several covers (`cover: [a, b]`) and hides behind one of them, picked each play (`covers.js`);
+  a cover that `stir`s shakes as its raider gathers himself, lets him rise from behind it and
+  throws off its loose part (`sprung`, `cover-stir.js`). A grade may hand over to the next zone's
+  over a longer stretch (`fadeOver`, `zone-grade.js`).
+  Bokor's ground fog, veil and sea of fog are no effect
   but plain drifting layers: fog painted on black turned to pale paint whose cover is its
   brightness (`concepts/stages/bokor/scripts/`). Each is worked out from the tick count and the
   camera alone, never `Math.random()`, so a replay draws the same frames. In front of the fighters
@@ -1586,7 +1597,8 @@ length.
   door turned round (`Out`). The Tonle Sap closes on its gate tower over Croc's Pool, its door
   smashed in and gone into up its sill's step (`side`), and the Kulen road opens on it burst in
   (`Broken`). A road entered in another light lays its way in in its own: the Tonle Sap's at
-  night (`entryAtNight`, `NightOut`), Bokor's in the mountain's mist (`entryInMist`, `MistOut`).
+  night (`entryAtNight`, `NightOut`), Bokor's in the mountain's mist (`entryInMist`, `MistOut`),
+  Koh Rong's in the beach's dusk (`entryAtDusk`, `DuskOut`).
   `test/unit/data/props-layout.test.js` keeps every
   entry the last road's door plus `Out` or its gate plus `Broken`.
 - The roads rise and fall: a zone's spec lists its `ground` as shapes from
@@ -1709,7 +1721,19 @@ length.
   leaves (`hole`, raised `holeRise`, drawn `holeAlone` without the pit, `fall.js`) and of the shaft
   under it (`holeShaft`, `seams.js`), and leave the hole's daylight off (`holeLight: false`,
   `ride-life.js`); a lift may name the pictures of its opening (`opening`: `shaft`, `curb`), and a
-  shaft layer may drift sideways (`drift`, pixels a tick, `shaft-life.js`).
+  shaft layer may drift sideways (`drift`, pixels a tick, `shaft-life.js`). A lift may go `down`
+  (Koh Rong's lamp lift), so its picture scrolls up as a fall's does (`rideDirection`). Once the
+  boss is down the hero runs for the door by itself and jumps a raised deck in its way
+  (`gate-run.js`). A lift may jam once on its way (`jolt`, a share of the ride, `ride.js`); its
+  waiting cue may be a soft round glow (`cue: 'halo'`, `exit-cue.js`); a shaft layer's painted
+  lamps glow as they pass (`lights`, `shaft.js`); and a ride down out of a cave onto the zone
+  ahead draws that zone rising under the shaft's pictures, its far sky laid on over its top for
+  the gaps of the cave's ragged lip (`arrivalSky`, `band-top.js`). A boss
+  may wait for the heroes on his own ground (`bossWaitsAt`, `spawnWaiting`), his arena may let
+  raiders out as he turns (`turnRaiders`, `src/sim/stage/boss-deck.js`) and raise its own dust (`dust`, a
+  colour of `FX_COLORS`); a sea boss's stomped line comes up as water (`fxStyle: 'sea'`,
+  `sea-spout.js`). Leaving a zone, on foot or by ride, sets the wave index back, so the next zone's
+  hidden raiders wait for the hero.
 - Roads of tiles have hazards of their own: blocks the roots let go once the lead hero passes their
   `trigger`, one that `stays` becoming a step (`falling-blocks.js`), timber props one blow knocks out
   from under their block (`timber-props.js`), fig roots that strike through the road while a zone's

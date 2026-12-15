@@ -4,6 +4,7 @@ import { clamp } from '../../lib/math.js';
 import { shadeColor } from '../../lib/color.js';
 import { point } from '../painter.js';
 import { HEAVY_PARTICLE_DRAWS } from './heavy/index.js';
+import { SEA_PARTICLE_DRAWS } from './sea-particles.js';
 
 function spark(painter, particle) {
   const tail = point(particle.x - particle.vx * 1.5, particle.y - particle.vy * 1.5);
@@ -84,6 +85,7 @@ const DRAW_PARTICLE = {
   grit,
   firefly,
   ...HEAVY_PARTICLE_DRAWS,
+  ...SEA_PARTICLE_DRAWS,
 };
 
 export function drawParticles(painter, particles) {

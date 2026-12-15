@@ -1,8 +1,11 @@
 import { VIEW_HEIGHT, VIEW_WIDTH } from '../../config.js';
 import { drawAmbient } from './ambient/index.js';
 import { sceneSpan } from './zone-scenes.js';
+import { insideCut, zoneCut } from './zone-cut.js';
+import { createPainter } from '../painter.js';
 import { bossTurned } from '../../sim/brains/enemy/boss-kit.js';
 import { isFightOver } from '../../sim/stage/loot-time.js';
+import { daybreakShare, quenchAir } from './daybreak.js';
 
 // the air a zone adds as its boss turns (`phaseTwo`, the storm breaking) and once he is down
 // (`afterBoss`)
@@ -15,6 +18,13 @@ function laterAir(game, zone, own) {
   const turned = bossTurned(game.boss) && game.boss.state !== 'ko' ? (own?.phaseTwo ?? []) : [];
 
   return [...turned, ...after];
+}
+
+function zoneAir(game, zone, own) {
+  const daybreak = own.daybreak;
+  const share = daybreakShare(game, daybreak);
+
+  return quenchAir([...own.ambient, ...laterAir(game, zone, own)], { daybreak, share });
 }
 
 export function zonesHaveAir(backdrop, plane) {
@@ -33,6 +43,8 @@ export function zonesHaveAir(backdrop, plane) {
 export const airOnRide = (effects, riding) =>
   riding ? effects.filter((effect) => effect.ride !== false) : effects;
 
+const airBlend = (byName, zone) => byName[zone?.scene]?.airBlend ?? 0;
+
 // a zone's own air (`ambient` in its scene) moves only over its own stretch of road, laid out from
 // its left wall, so a shaft set at an offset lands on that spot of the zone
 export function drawSceneAir(painter, { scene, colors, plane }) {
@@ -44,23 +56,52 @@ export function drawSceneAir(painter, { scene, colors, plane }) {
 
   mission.zones.forEach((zone, index) => {
     const own = byName[zone.scene];
-    const effects =
-      own?.ambient && airOnRide([...own.ambient, ...laterAir(game, zone, own)], riding);
+    const effects = own?.ambient && airOnRide(zoneAir(game, zone, own), riding);
     const span = sceneSpan(mission, index);
     if (!effects || span.to <= cameraX || span.from >= cameraX + VIEW_WIDTH) {
       return;
     }
 
-    const { context } = painter;
-    context.save();
-    context.beginPath();
-    context.rect(span.from - cameraX, 0, span.to - span.from, VIEW_HEIGHT);
-    context.clip();
-
     const tick = game.tickCount;
     const sprites = backdrop.zoneScenes.fx;
-    const air = { effects, plane, tick, cameraX: cameraX - zone.left, colors, game, sprites };
-    drawAmbient(painter, air);
-    context.restore();
+    const air = { plane, tick, cameraX: cameraX - zone.left, colors, game, sprites };
+    const edges = {
+      ...span,
+      blendFrom: airBlend(byName, mission.zones[index - 1]),
+      blendTo: airBlend(byName, zone),
+    };
+
+    // what stands on a zone's far scenery (a lighthouse's beam, `withLayers`) ends where its layers
+    // do, on the scene's cut, not where its air hands over
+    const onLayers = effects.filter((effect) => effect.withLayers);
+    const inAir = effects.filter((effect) => !effect.withLayers);
+    drawInside(painter, { edges, cameraX, air: { ...air, effects: inAir } });
+
+    if (onLayers.length) {
+      const cut = zoneCut(mission, backdrop.zoneScenes, index) ?? edges;
+      drawInside(painter, { edges: cut, cameraX, air: { ...air, effects: onLayers } });
+    }
   });
+}
+
+function drawInside(painter, { edges, cameraX, air }) {
+  if (edges.blendFrom || edges.blendTo) {
+    insideCut(painter.context, { cut: edges, cameraX }, (target) =>
+      drawAmbient(painterOn(painter, target), air),
+    );
+  } else {
+    insideSpan(painter.context, { span: edges, cameraX }, () => drawAmbient(painter, air));
+  }
+}
+
+const painterOn = (painter, target) =>
+  target === painter.context ? painter : createPainter(target, null);
+
+function insideSpan(context, { span, cameraX }, draw) {
+  context.save();
+  context.beginPath();
+  context.rect(span.from - cameraX, 0, span.to - span.from, VIEW_HEIGHT);
+  context.clip();
+  draw();
+  context.restore();
 }

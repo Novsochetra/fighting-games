@@ -1,10 +1,10 @@
-import { COLORS } from '../../art/colors.js';
 import { randomBetween } from '../../lib/math.js';
 import { applyHit } from '../combat/apply-hit.js';
 import { hurtBox, overlaps } from '../combat/boxes.js';
 import { floorUnder, isFlat } from '../fighters/terrain-motion.js';
 import { shake } from '../fx/camera-fx.js';
-import { addDust } from '../fx/particles.js';
+import { addDust, dustColor } from '../fx/particles.js';
+import { addSeaSpray, addSplinters } from '../fx/sea-spray.js';
 import { breakCratesIn } from '../items/crates.js';
 import { strikeRoad } from './road-props.js';
 import { floorBelow, isWall } from '../stage/terrain.js';
@@ -24,15 +24,34 @@ export function spawnShockwave(game, fighter) {
       time: 0,
       hitTargets: new Set(),
       damage: fighter.side === 'player' ? 8 : 12,
+      ...(fighter.def?.fxStyle && { style: fighter.def.fxStyle }),
     });
   }
 
   shake(game, 3, 10);
-  addDust(game, { x: fighter.x, y: floorUnder(game.terrain, fighter), count: 10 });
+  throwUp(game, fighter);
   game.io.sfx('boom');
 }
 
+function throwUp(game, fighter) {
+  const at = { x: fighter.x, y: floorUnder(game.terrain, fighter) };
+  if (fighter.def?.fxStyle === 'sea') {
+    addSeaSpray(game, { ...at, count: 14 });
+    addSplinters(game, { ...at, count: 6 });
+
+    return;
+  }
+
+  addDust(game, { ...at, count: 10 });
+}
+
 function trailDust(game, wave) {
+  if (wave.style === 'sea') {
+    addSeaSpray(game, { x: wave.x, y: wave.y, count: 1, direction: wave.direction });
+
+    return;
+  }
+
   game.particles.push({
     kind: 'dust',
     x: wave.x,
@@ -42,7 +61,7 @@ function trailDust(game, wave) {
     life: 18,
     maxLife: 18,
     size: 2,
-    color: COLORS.dustTan,
+    color: dustColor(game),
   });
 }
 

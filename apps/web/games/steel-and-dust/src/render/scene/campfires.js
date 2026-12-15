@@ -13,9 +13,10 @@ export function campfireFrame(fire, tick) {
   return Math.floor((tick + fire.x) / ticks) % frames;
 }
 
+// a fire of burning oil (`unseen`) is painted by the road's own dressing, not drawn here
 export function drawCampfires(painter, sheets, { campfires, cameraX, tick }) {
   for (const fire of campfires) {
-    if (fire.x > cameraX - MARGIN && fire.x < cameraX + VIEW_WIDTH + MARGIN) {
+    if (!fire.unseen && fire.x > cameraX - MARGIN && fire.x < cameraX + VIEW_WIDTH + MARGIN) {
       const frame = campfireFrame(fire, tick);
 
       drawFxFrame(painter, sheets, { name: 'campfire', frame, x: fire.x, y: fire.y + SET_IN });

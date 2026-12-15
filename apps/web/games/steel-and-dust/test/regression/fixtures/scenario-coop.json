@@ -4575,7 +4575,7 @@
    "tick": 930,
    "mode": "play",
    "zone": 1,
-   "wave": 1,
+   "wave": -1,
    "arena": null,
    "score": 4816,
    "combo": [
@@ -4696,7 +4696,7 @@
    "tick": 960,
    "mode": "play",
    "zone": 1,
-   "wave": 1,
+   "wave": -1,
    "arena": null,
    "score": 4816,
    "combo": [
@@ -4817,7 +4817,7 @@
    "tick": 990,
    "mode": "play",
    "zone": 1,
-   "wave": 1,
+   "wave": -1,
    "arena": null,
    "score": 4816,
    "combo": [
@@ -4915,7 +4915,7 @@
    "tick": 1020,
    "mode": "play",
    "zone": 1,
-   "wave": 1,
+   "wave": -1,
    "arena": null,
    "score": 4816,
    "combo": [
@@ -5013,7 +5013,7 @@
    "tick": 1050,
    "mode": "play",
    "zone": 1,
-   "wave": 1,
+   "wave": -1,
    "arena": null,
    "score": 4816,
    "combo": [
@@ -5111,7 +5111,7 @@
    "tick": 1080,
    "mode": "play",
    "zone": 1,
-   "wave": 1,
+   "wave": -1,
    "arena": null,
    "score": 4866,
    "combo": [
@@ -5209,7 +5209,7 @@
    "tick": 1110,
    "mode": "play",
    "zone": 1,
-   "wave": 1,
+   "wave": -1,
    "arena": null,
    "score": 4866,
    "combo": [
@@ -5307,7 +5307,7 @@
    "tick": 1140,
    "mode": "play",
    "zone": 1,
-   "wave": 1,
+   "wave": -1,
    "arena": null,
    "score": 4866,
    "combo": [
@@ -5405,7 +5405,7 @@
    "tick": 1170,
    "mode": "play",
    "zone": 1,
-   "wave": 1,
+   "wave": -1,
    "arena": null,
    "score": 4866,
    "combo": [
@@ -12367,7 +12367,7 @@
    "tick": 2580,
    "mode": "play",
    "zone": 2,
-   "wave": 2,
+   "wave": -1,
    "arena": null,
    "score": 12640,
    "combo": [
@@ -12488,7 +12488,7 @@
    "tick": 2610,
    "mode": "play",
    "zone": 2,
-   "wave": 2,
+   "wave": -1,
    "arena": null,
    "score": 12650,
    "combo": [
@@ -12609,7 +12609,7 @@
    "tick": 2640,
    "mode": "play",
    "zone": 2,
-   "wave": 2,
+   "wave": -1,
    "arena": null,
    "score": 12650,
    "combo": [
@@ -12707,7 +12707,7 @@
    "tick": 2670,
    "mode": "play",
    "zone": 2,
-   "wave": 2,
+   "wave": -1,
    "arena": null,
    "score": 12650,
    "combo": [
@@ -12805,7 +12805,7 @@
    "tick": 2700,
    "mode": "play",
    "zone": 2,
-   "wave": 2,
+   "wave": -1,
    "arena": null,
    "score": 12700,
    "combo": [
@@ -12903,7 +12903,7 @@
    "tick": 2730,
    "mode": "play",
    "zone": 2,
-   "wave": 2,
+   "wave": -1,
    "arena": null,
    "score": 12700,
    "combo": [
@@ -13001,7 +13001,7 @@
    "tick": 2760,
    "mode": "play",
    "zone": 2,
-   "wave": 2,
+   "wave": -1,
    "arena": null,
    "score": 12700,
    "combo": [
@@ -13099,7 +13099,7 @@
    "tick": 2790,
    "mode": "play",
    "zone": 2,
-   "wave": 2,
+   "wave": -1,
    "arena": null,
    "score": 12700,
    "combo": [
@@ -24637,7 +24637,7 @@
    "tick": 5190,
    "mode": "play",
    "zone": 3,
-   "wave": 3,
+   "wave": -1,
    "arena": null,
    "score": 21977,
    "combo": [
@@ -24758,7 +24758,7 @@
    "tick": 5220,
    "mode": "play",
    "zone": 3,
-   "wave": 3,
+   "wave": -1,
    "arena": null,
    "score": 21977,
    "combo": [
@@ -24879,7 +24879,7 @@
    "tick": 5250,
    "mode": "play",
    "zone": 3,
-   "wave": 3,
+   "wave": -1,
    "arena": null,
    "score": 21977,
    "combo": [
@@ -24977,7 +24977,7 @@
    "tick": 5280,
    "mode": "play",
    "zone": 3,
-   "wave": 3,
+   "wave": -1,
    "arena": null,
    "score": 21977,
    "combo": [
@@ -25075,7 +25075,7 @@
    "tick": 5310,
    "mode": "play",
    "zone": 3,
-   "wave": 3,
+   "wave": -1,
    "arena": null,
    "score": 21977,
    "combo": [
@@ -25173,7 +25173,7 @@
    "tick": 5340,
    "mode": "play",
    "zone": 3,
-   "wave": 3,
+   "wave": -1,
    "arena": null,
    "score": 21977,
    "combo": [
@@ -25271,7 +25271,7 @@
    "tick": 5370,
    "mode": "play",
    "zone": 3,
-   "wave": 3,
+   "wave": -1,
    "arena": null,
    "score": 21977,
    "combo": [

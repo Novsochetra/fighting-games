@@ -12,6 +12,21 @@ function loadLayers(loaders, folder, layers = []) {
   );
 }
 
+// the morning's plate is loaded with the scene, so it is in before the fight it ends
+function loadDaybreak(loaders, folder, daybreak) {
+  if (!daybreak) {
+    return null;
+  }
+
+  return { ...daybreak, plate: loadLayers(loaders, folder, [daybreak.plate])[0] };
+}
+
+const tintsOf = ({ enemyTint = null, raiderTint = null, sunkTint = null }) => ({
+  enemyTint,
+  raiderTint,
+  sunkTint,
+});
+
 export function loadZoneScenes(loaders, spec) {
   if (!spec.scenes) {
     return null;
@@ -27,8 +42,12 @@ export function loadZoneScenes(loaders, spec) {
       grade: scene.grade ?? null,
       afterBoss: scene.afterBoss ?? null,
       phaseTwo: scene.phaseTwo ?? null,
+      daybreak: loadDaybreak(loaders, spec.folder, scene.daybreak),
       cutAt: scene.cutAt,
-      enemyTint: scene.enemyTint ?? null,
+      cutBlend: scene.cutBlend ?? 0,
+      cutOwnStart: Boolean(scene.cutOwnStart),
+      airBlend: scene.airBlend ?? 0,
+      ...tintsOf(scene),
     },
   ]);
 
@@ -45,7 +64,12 @@ export function zoneScenePieces(zoneScenes) {
   }
 
   const scenes = Object.values(zoneScenes.byName);
-  const layers = scenes.flatMap((scene) => [scene.plate, ...scene.layers, ...scene.fronts]);
+  const layers = scenes.flatMap((scene) => [
+    scene.plate,
+    scene.daybreak?.plate,
+    ...scene.layers,
+    ...scene.fronts,
+  ]);
   const flows = layers.map((layer) => layer?.flow).filter(Boolean);
 
   const fx = Object.values(zoneScenes.fx ?? {});

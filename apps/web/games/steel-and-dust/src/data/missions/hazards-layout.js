@@ -2,6 +2,7 @@ import { layoutConveyors } from '../conveyors.js';
 import { FALLING_PLANKS } from '../lake-hazards.js';
 import { layoutCovers } from './covers-layout.js';
 import { layoutCrumbles } from './crumbles-layout.js';
+import { layoutOilFires } from './oil-fires-layout.js';
 import {
   layoutFallingBlocks,
   layoutRootStrikes,
@@ -67,7 +68,7 @@ export function layoutRoadProps(zoneSpecs, zones, terrain) {
   return {
     kegs: onRoad('kegs'),
     trees: onRoad('trees'),
-    campfires: onRoad('campfires'),
+    campfires: [...onRoad('campfires'), ...layoutOilFires(zoneSpecs, zones, terrain)],
     hammers: onRoad('hammers'),
     conveyors: layoutConveyors(zoneSpecs, zones, terrain),
     spikeTraps: onRoad('spikeTraps'),

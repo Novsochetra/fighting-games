@@ -156,6 +156,13 @@ describe('move tables', () => {
       'deathRoll',
       'deathRollBack',
       'deathRollLast',
+      'firePot',
+      'warDrum',
+      'fireLine',
+      'ashTempest',
+      'emberCleave',
+      'crossbowBolt',
+      'burningLeap',
     ]);
   });
 

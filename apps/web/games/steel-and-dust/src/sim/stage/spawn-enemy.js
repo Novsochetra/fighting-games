@@ -65,6 +65,23 @@ function announceBoss(game, boss) {
   shake(game, 3, 20);
 }
 
+function meetBoss(game, enemy) {
+  if (enemy.def.boss) {
+    growBossHp(game, enemy);
+    game.boss = enemy;
+    announceBoss(game, enemy);
+  }
+}
+
+export function placeWaiting(game, kind, x) {
+  return spawnRaiderAt(game, kind, { x, y: groundAt(game.terrain, x) });
+}
+
+export function spawnWaiting(game, kind, x) {
+  const there = game.fighters.find((fighter) => fighter.kind === kind && fighter.state !== 'ko');
+  meetBoss(game, there ?? placeWaiting(game, kind, x));
+}
+
 export function spawnEnemy(game, kind, side) {
   const type = ENEMY_TYPES[kind];
   const from = entrySide(game, side);
@@ -78,10 +95,5 @@ export function spawnEnemy(game, kind, side) {
 
   refreshPose(enemy);
   game.fighters.push(enemy);
-
-  if (enemy.def.boss) {
-    growBossHp(game, enemy);
-    game.boss = enemy;
-    announceBoss(game, enemy);
-  }
+  meetBoss(game, enemy);
 }

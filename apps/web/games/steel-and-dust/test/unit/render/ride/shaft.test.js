@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { drawShaft } from '../../../../src/render/ride/shaft.js';
+import { drawShaft, layerTopOf } from '../../../../src/render/ride/shaft.js';
 
 const image = { width: 384, height: 216 };
 const layer = (extra = {}) => ({ name: 'vista', picture: { ready: true, image }, ...extra });
@@ -53,5 +53,30 @@ describe('a shaft that ends at the zone ahead', () => {
     drawShaft({ context }, { art, layout, plane: 'back', below: 40 });
 
     expect(calls).toEqual(['save', 'rect(0,40,384,176)', 'clip', 'draw', 'restore']);
+  });
+});
+
+describe('a shaft layer that ends after its first `rows`', () => {
+  it('lays only those rows of its picture', () => {
+    const calls = [];
+    const context = { globalAlpha: 1, drawImage: (...args) => calls.push(args.slice(1)) };
+    const layout = { progress: 0.5, scroll: 216, direction: 1, shaftHeight: 216, travel: 432 };
+    const art = { shaft: { layers: [layer({ rows: 100 })] } };
+
+    drawShaft({ context }, { art, layout, plane: 'back' });
+
+    expect(calls[0]).toEqual([0, 0, 384, 100, 0, 0, 384, 100]);
+  });
+});
+
+describe('where a shaft layer stands on the screen', () => {
+  it('is its first copy’s top, scrolled with the ride, both ways', () => {
+    const art = { shaft: { layers: [layer({ name: 'grotto', from: 100 })] } };
+    const up = { scroll: 400, direction: 1 };
+    const down = { scroll: 400, direction: -1 };
+
+    expect(layerTopOf(art, up, 'grotto')).toBe(400 - 100 - 216);
+    expect(layerTopOf(art, down, 'grotto')).toBe(216 - 400 + 100);
+    expect(layerTopOf(art, down, 'missing')).toBeNull();
   });
 });

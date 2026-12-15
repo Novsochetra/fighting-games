@@ -3,12 +3,24 @@ import { tileHash } from './tile-cells.js';
 import { drawBolting } from './tile-bolting.js';
 import { dressLights } from './tile-dress.js';
 
+const sprungUnder = ({ art, left }, look) =>
+  (look.sprungAt ?? []).some((x) => x >= left && x < left + art.image.width);
+
+function wokenOf(piece, look) {
+  const { wakes } = piece.art;
+  if (wakes === 'sprung') {
+    return sprungUnder(piece, look);
+  }
+
+  return wakes === 'flush' ? look.startled : look.bossAwake;
+}
+
 // a piece that wakes with the zone's boss (a face in the wall) is drawn each frame, lit while the
 // boss is up; one that wakes as a raider bursts out of cover (`wakes: 'flush'`, grazing oxen
 // lifting their heads) shows its waking picture a while after
 function drawAwake(context, { piece, look }) {
   const { art, left, top } = piece;
-  const woken = art.wakes === 'flush' ? look.startled : look.bossAwake;
+  const woken = wokenOf(piece, look);
   const picture = woken && art.awake?.ready ? art.awake : art;
   context.drawImage(picture.image, left, top);
 
@@ -29,9 +41,21 @@ function drawPlaying(context, { piece, look }) {
     : art.frames;
   const phase = tileHash(left, top) % (art.period * frames.length);
   const frame = frames[Math.floor((look.tick + phase) / art.period) % frames.length];
-  if (frame?.ready) {
-    context.drawImage(frame.image, left, top);
+  if (!frame?.ready) {
+    return;
   }
+
+  const doused = isDoused(piece, look.daybreak);
+  context.drawImage(doused ? look.daybreak.out.image : frame.image, left, top);
+}
+
+// every fire going out on the same tick would read as a switch thrown, not a morning coming
+function isDoused({ art, left, top }, daybreak) {
+  if (!daybreak?.out?.ready || !daybreak.pieces.includes(art.dressName) || daybreak.age < 0) {
+    return false;
+  }
+
+  return daybreak.age >= (tileHash(left, top) % 4) * daybreak.stagger;
 }
 
 // birds that burst out of the crowns as a raider bursts out of cover (`flies`: how far they go a

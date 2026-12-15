@@ -39,14 +39,23 @@ function drawGlass(painter, { lamp, alpha, screenX, colors }) {
   painter.use(colors.lamps[1]).rect(screenX - 2, lamp.head - 1, 4, 4);
 }
 
+// a lamp may carry a smaller or larger halo (`halo`, a share of the picture's size), so lamps side
+// by side do not read as one stamped disc (Koh Rong's village, round 9, row 7)
+export function haloBox(halo, lamp, screenX) {
+  const scale = lamp.halo ?? 1;
+  const width = Math.round(halo.width * scale);
+  const height = Math.round(halo.height * scale);
+
+  return { x: screenX - width / 2, y: lamp.head - height / 2, width, height };
+}
+
 function drawLamp(painter, at) {
   drawPool(painter, at);
 
   const { lamp, alpha, screenX, sprites } = at;
   const halo = sprites?.['halo-amber']?.image;
   if (halo) {
-    const box = { x: screenX - halo.width / 2, y: lamp.head - halo.height / 2 };
-    drawFx(painter, sprites, 'halo-amber', { ...box, alpha });
+    drawFx(painter, sprites, 'halo-amber', { ...haloBox(halo, lamp, screenX), alpha });
   }
 
   if (lamp.glass) {

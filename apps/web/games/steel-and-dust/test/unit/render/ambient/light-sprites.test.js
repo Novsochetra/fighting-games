@@ -57,3 +57,35 @@ describe("a zone's painted light", () => {
     expect(pool.at(-2)).toBe(44);
   });
 });
+
+describe('a light that breathes, or sits on a far plate', () => {
+  const ring = { name: 'halo-amber', x: 100, y: 150, alpha: 1 };
+  const alphas = [];
+  const context = {
+    save: () => {},
+    restore: () => {},
+
+    drawImage: (_image, ...args) =>
+      alphas.push({ x: args[4] ?? args[0], alpha: context.globalAlpha }),
+  };
+
+  it('swells and fades once every `pulse` ticks', () => {
+    alphas.length = 0;
+
+    for (const tick of [0, 25, 50, 75]) {
+      const effect = { lights: [{ ...ring, pulse: 100 }] };
+      drawLightSprites({ context }, { effect, tick, cameraX: 0, sprites });
+    }
+
+    expect(alphas.map(({ alpha }) => Math.round(alpha * 100))).toEqual([55, 100, 55, 10]);
+  });
+
+  it('moves with its plate, at its own parallax', () => {
+    alphas.length = 0;
+    const effect = { lights: [{ ...ring, parallax: 0.25 }] };
+
+    drawLightSprites({ context }, { effect, tick: 0, cameraX: 200, sprites });
+
+    expect(alphas[0].x).toBe(100 - 50 - 30);
+  });
+});

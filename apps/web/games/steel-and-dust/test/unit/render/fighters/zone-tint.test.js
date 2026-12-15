@@ -1,11 +1,12 @@
 import { describe, expect, it } from 'vitest';
+import { GROUND_Y } from '../../../../src/config.js';
 import { MISSIONS } from '../../../../src/data/missions/index.js';
-import { zoneEnemyTint } from '../../../../src/render/fighters/zone-tint.js';
+import { enemyTintOf, zoneEnemyTint } from '../../../../src/render/fighters/zone-tint.js';
 
 const mission = MISSIONS[0];
 const [zone] = mission.zones;
 const game = { missionIndex: 0 };
-const themes = { [mission.theme]: { tints: { moonlit: 'slateblue' } } };
+const themes = { [mission.theme]: { tints: { moonlit: 'slateblue', brass: 'peru' } } };
 const viewWith = (enemyTint) => ({
   backdrops: { [mission.theme]: { zoneScenes: { byName: { [zone.scene]: { enemyTint } } } } },
 });
@@ -23,5 +24,80 @@ describe("a zone's light laid over its raiders", () => {
   it('is nothing where the scene names none, or names a colour the road has not', () => {
     expect(zoneEnemyTint(game, viewWith(null), zone.left + 10, themes)).toBeNull();
     expect(zoneEnemyTint(game, viewWith(['dusk', 0.3]), zone.left + 10, themes)).toBeNull();
+  });
+
+  it('may lay its colour on keeping their shading, rather than multiply it', () => {
+    const view = viewWith(['moonlit', 0.7, 'color']);
+
+    expect(zoneEnemyTint(game, view, zone.left + 10, themes)).toEqual({
+      color: 'slateblue',
+      alpha: 0.7,
+      blend: 'color',
+    });
+  });
+});
+
+describe("a zone's raiders lit apart from its boss", () => {
+  const view = {
+    backdrops: {
+      [mission.theme]: {
+        zoneScenes: {
+          byName: {
+            [zone.scene]: {
+              enemyTint: ['brass', 0.5, 'color'],
+              raiderTint: ['moonlit', 0.35, 'screen'],
+            },
+          },
+        },
+      },
+    },
+  };
+  const at = (boss) => ({ x: zone.left + 10, def: { boss } });
+
+  it("lifts the raiders in their own tint and leaves the boss in the zone's", () => {
+    expect(enemyTintOf(game, view, at(false), themes)).toEqual({
+      color: 'slateblue',
+      alpha: 0.35,
+      blend: 'screen',
+    });
+    expect(enemyTintOf(game, view, at(true), themes)).toEqual({
+      color: 'peru',
+      alpha: 0.5,
+      blend: 'color',
+    });
+  });
+
+  it("tints raiders with the zone's own where it names none for them", () => {
+    expect(enemyTintOf(game, viewWith(['moonlit', 0.3]), at(false), themes)).toEqual({
+      color: 'slateblue',
+      alpha: 0.3,
+    });
+  });
+});
+
+describe("a zone's raiders down in its sunk places", () => {
+  const sunkTint = { tint: ['brass', 0.6], rim: 'moonlit', spans: [[100, 200]] };
+  const view = {
+    backdrops: {
+      [mission.theme]: {
+        zoneScenes: { byName: { [zone.scene]: { enemyTint: ['moonlit', 0.3], sunkTint } } },
+      },
+    },
+  };
+  const raider = (offset, y, boss = false) => ({ x: zone.left + offset, y, def: { boss } });
+
+  it('are set off the rock behind them, outlined, at or under the road line inside a span', () => {
+    const outlined = { color: 'peru', alpha: 0.6, rim: 'slateblue' };
+
+    expect(enemyTintOf(game, view, raider(150, GROUND_Y + 16), themes)).toEqual(outlined);
+    expect(enemyTintOf(game, view, raider(200, GROUND_Y), themes)).toEqual(outlined);
+  });
+
+  it("keep the zone's own tint over the span on a bridge, past it, or as its boss", () => {
+    const own = { color: 'slateblue', alpha: 0.3 };
+
+    expect(enemyTintOf(game, view, raider(150, GROUND_Y - 32), themes)).toEqual(own);
+    expect(enemyTintOf(game, view, raider(240, GROUND_Y + 16), themes)).toEqual(own);
+    expect(enemyTintOf(game, view, raider(150, GROUND_Y + 16, true), themes)).toEqual(own);
   });
 });

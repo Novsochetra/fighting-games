@@ -16005,7 +16005,7 @@
    "tick": 3960,
    "mode": "play",
    "zone": 1,
-   "wave": 3,
+   "wave": -1,
    "arena": null,
    "score": 10641,
    "combo": [
