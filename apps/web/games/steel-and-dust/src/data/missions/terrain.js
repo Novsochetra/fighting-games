@@ -37,23 +37,13 @@ function raise(heights, [fromX, fromY], [toX, toY]) {
   }
 }
 
-function raisePath(heights, points) {
-  for (let i = 1; i < points.length; i++) {
-    raise(heights, points[i - 1], points[i]);
-  }
-}
-
-function layoutHeights(zoneSpecs, zones, { length, paths }) {
+function layoutHeights(zoneSpecs, zones, length) {
   const heights = new Int16Array(length + 1).fill(GROUND_Y);
   zoneSpecs.forEach((spec, index) => {
-    raisePath(heights, spec.ground ? pointsOf(zones[index], spec) : []);
-  });
-
-  paths.forEach((path) => {
-    raisePath(
-      heights,
-      path.map(([x, rise]) => [x, GROUND_Y - rise]),
-    );
+    const points = spec.ground ? pointsOf(zones[index], spec) : [];
+    for (let i = 1; i < points.length; i++) {
+      raise(heights, points[i - 1], points[i]);
+    }
   });
 
   return heights;
@@ -70,15 +60,12 @@ function layoutPlatforms(zoneSpecs, zones, heights) {
   );
 }
 
-export function layoutTerrain(zoneSpecs, zones, length, paths = []) {
-  if (
-    paths.length === 0 &&
-    !zoneSpecs.some((spec) => spec.ground || spec.platforms || spec.moats)
-  ) {
+export function layoutTerrain(zoneSpecs, zones, length) {
+  if (!zoneSpecs.some((spec) => spec.ground || spec.platforms || spec.moats)) {
     return FLAT_TERRAIN;
   }
 
-  const heights = layoutHeights(zoneSpecs, zones, { length, paths });
+  const heights = layoutHeights(zoneSpecs, zones, length);
   const water = carveMoats(zoneSpecs, zones, heights);
 
   return { heights, platforms: layoutPlatforms(zoneSpecs, zones, heights), water };

@@ -4,9 +4,9 @@ import path from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { bundleGame } from '../../../build-steps/bundle-game.js';
 
-// Map Sandbox's src/config.js holds only constants: the bundler wrote their values into the code
-// that used them and named the module in no chunk, so the build kept it beside the bundles and in
-// the game's download for offline
+// Bug: a game's src/config.js that held only constants had their values written into the code that
+// used them and was named in no chunk, so the build kept it beside the bundles and in the game's
+// download for offline
 const GAME = {
   'index.html': '<script type="module" src="src/main.js"></script>',
   'src/main.js': "import { TILE } from './config.js';\nwindow.tile = TILE * 2;\n",

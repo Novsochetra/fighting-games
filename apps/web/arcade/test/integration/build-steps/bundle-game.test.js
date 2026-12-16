@@ -78,7 +78,7 @@ describe('Steel & Dust bundled by the build', () => {
     const files = await readdir(gameRoot, { recursive: true });
     const { files: kept } = await offlineListOf(gameRoot);
 
-    // a dev page (the map editor) keeps its bundles in a build folder beside itself
+    // a dev page keeps its bundles in a build folder beside itself
     const isBundle = (file) => /^(dev\/[^/]+\/)?build\//.test(file.split(path.sep).join('/'));
 
     expect(files.filter((file) => file.endsWith('.js') && !isBundle(file))).toEqual([]);
