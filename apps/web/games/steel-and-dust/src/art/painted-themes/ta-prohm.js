@@ -2,7 +2,14 @@
 // light from the upper left, slate in the shade, the stage's own glow amber
 export const TA_PROHM = {
   // a warm rim of the low sun along the tiled tops
-  ground: { sand: '#c8b48a', rock: '#3a485c', grass: '#7d8c3e', rim: '#ffd890' },
+  ground: {
+    sand: '#c8b48a',
+    rock: '#3a485c',
+    grass: '#7d8c3e',
+    rim: '#ffd890',
+    // the Yard's deep courses darken as laterite does, not toward the road's slate
+    kitShades: { laterite: '#2e1e24' },
+  },
   // its own front layers stand before the fighters, so nothing more is laid there
   foreground: 'none',
   // what a raider knocks loose off a ledge: sandstone, laterite and leaves

@@ -85,6 +85,16 @@ const LIT = {
   'lantern-jug': [[10, 15]],
 };
 
+// the grass that lies along the Yard's slabs, its mat over their tops and its blades above them, and
+// the roots grown through the underside of its ledges
+const YARD_GREENERY = {
+  'grass-long': { sink: 9 },
+  'grass-short': { sink: 9 },
+  'grass-plain': { sink: 9 },
+  'roots-m': {},
+  'roots-l': {},
+};
+
 const OWN_FILES = {
   // the fallen gate tower lies behind the Yard's terrace, its left edge on its spot
   gopura: { file: 'piece-gopura', anchor: 'left', behind: true },
@@ -114,5 +124,6 @@ const OWN_FILES = {
 export const TA_PROHM_DRESS = {
   ...Object.fromEntries([...PLAIN, ...HANGERS].map((name) => [name, {}])),
   ...Object.fromEntries(Object.entries(LIT).map(([name, lit]) => [name, { lit }])),
+  ...YARD_GREENERY,
   ...OWN_FILES,
 };

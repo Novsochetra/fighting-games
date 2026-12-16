@@ -11,7 +11,14 @@ export const TA_PROHM = {
   layers: [],
   scenes: TA_PROHM_SCENES,
   tileKits: [
-    { name: 'tpYard', rim: 0.35, depthShade: 0.08, depthMax: 0.32 },
+    {
+      name: 'tpYard',
+      blocks: true,
+      caps: true,
+      shade: 'laterite',
+      depthShade: 0.12,
+      depthMax: 0.48,
+    },
     { name: 'tpTunnel', backShade: 0.3, depthShade: 0.1, depthMax: 0.4 },
     { name: 'tpRoof', rim: 0.35, depthShade: 0.08, depthMax: 0.32 },
     { name: 'tpTree', rim: 0.3, depthShade: 0.08, depthMax: 0.32 },

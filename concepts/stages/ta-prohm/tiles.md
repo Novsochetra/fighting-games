@@ -1,5 +1,8 @@
 # Ta Prohm (mission 15): tile kits from block sheets
 
+The Temple Yard's ground no longer comes from this plan: it is cut from a ChatGPT picture
+(`chatgpt/prompts.md`), and the other three zones are to follow it.
+
 The four kits in the game (`kit-tpYard`, `kit-tpTunnel`, `kit-tpRoof`, `kit-tpTree`) were cut from
 many separate paintings that never agreed: the yard's sandstone tops over red laterite fill and grey
 undersides, the court's cream tops over green and teal stone. `scripts/batch-blocks.json` (written by
