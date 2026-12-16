@@ -22,9 +22,26 @@ const fromRoot = (root, file) => path.relative(root, file).split(path.sep).join(
 // code does, so the minifier never writes syntax that phones on Chrome 85 or Safari 14 can't read.
 const GAME_TARGET = 'es2021';
 
+// every module the bundles were built from: a module of constants alone has its values written into
+// the code that reads them and is named in no chunk, so the chunks alone would leave it behind
+function moduleRecorder() {
+  const recorded = { ids: [] };
+  const plugin = {
+    name: 'record-modules',
+
+    buildEnd() {
+      recorded.ids = [...this.getModuleIds()];
+    },
+  };
+
+  return { recorded, plugin };
+}
+
 async function buildBundles({ sourceRoot, outDir, entries }) {
+  const { recorded, plugin } = moduleRecorder();
   const { output } = await build({
     configFile: false,
+    plugins: [plugin],
     root: sourceRoot,
     publicDir: false,
     logLevel: 'warn',
@@ -56,9 +73,7 @@ async function buildBundles({ sourceRoot, outDir, entries }) {
       fromRoot(sourceRoot, chunk.facadeModuleId),
       `${GAME_BUILD_FOLDER}/${chunk.fileName}`,
     ]);
-  const bundled = chunks
-    .flatMap((chunk) => chunk.moduleIds)
-    .filter((id) => id.startsWith(`${sourceRoot}${path.sep}`));
+  const bundled = recorded.ids.filter((id) => id.startsWith(`${sourceRoot}${path.sep}`));
 
   return { bundles: new Map(bundles), bundled: bundled.map((id) => fromRoot(sourceRoot, id)) };
 }
