@@ -7,8 +7,8 @@ export const TA_PROHM = {
     rock: '#3a485c',
     grass: '#7d8c3e',
     rim: '#ffd890',
-    // the Yard's deep courses darken as laterite does, not toward the road's slate
-    kitShades: { laterite: '#2e1e24' },
+    // each kit's deep courses darken toward its own stone's shade, not the road's slate
+    kitShades: { laterite: '#2e1e24', gallery: '#1c2832', roof: '#2c2a2c', court: '#1e2c30' },
   },
   // its own front layers stand before the fighters, so nothing more is laid there
   foreground: 'none',

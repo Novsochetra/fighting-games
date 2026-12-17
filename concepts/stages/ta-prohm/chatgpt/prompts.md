@@ -1,8 +1,18 @@
 # Ta Prohm's ground from ChatGPT pictures
 
-Each zone's ground comes from one ChatGPT picture, cleaned with Pixelize onto its own pixels, then cut
-into the game's block tile and cap. The Temple Yard is done: `chatgpt-yard.png`, cut by
-`../scripts/chatgpt_yard.py`.
+Each zone's ground is cut from a ChatGPT picture, cleaned with Pixelize onto its own pixels, into the
+game's block tile and cap. The scripts share `../scripts/chatgpt_tiles.py`:
+
+| Zone           | Picture                                    | Script               |
+| -------------- | ------------------------------------------ | -------------------- |
+| Temple Yard    | `chatgpt-yard.png`                         | `chatgpt_yard.py`    |
+| Root Tunnels   | `chatgpt-tunnels.png`                      | `chatgpt_tunnels.py` |
+| Gallery Roof   | `chatgpt-roof.png`                         | `chatgpt_roof.py`    |
+| The Great Tree | the tunnels' stones under the roof's slabs | `chatgpt_tree.py`    |
+
+The Great Tree's prompt and the back wall's were never painted: the two pictures were enough, and the
+hall's back wall (`back-hall.png`) is built from the tunnels' own stones round a bay of
+`back-niches.png`. Both prompts stay here for a later try.
 
 What the yard taught, and the prompts below ask for:
 
@@ -30,9 +40,8 @@ No text, no grid lines, no characters, no shadows on the background.
 
 ## Root Tunnels, the back wall
 
-The hall where the heroes land (`backs` 0 to 224 in `15-ta-prohm-tunnels.js`) names no painting, so it
-shows the kit's plain dark squares. It needs a picture of its own, at least 224 x 184 px: clean this
-one with `--width 288`.
+The hall where the heroes land (`backs` 0 to 224 in `15-ta-prohm-tunnels.js`) takes a picture of
+224 x 184 px or more: clean this one with `--width 288`.
 
 ```text
 Pixel art background wall for a 2D side-scrolling game. Straight side view, flat, no perspective.

@@ -85,14 +85,22 @@ const LIT = {
   'lantern-jug': [[10, 15]],
 };
 
-// the grass that lies along the Yard's slabs, its mat over their tops and its blades above them, and
-// the roots grown through the underside of its ledges
-const YARD_GREENERY = {
+// the plants and roots cut from the pictures the zones' grounds come from: the Yard's grass lies along
+// its slabs, its mat over their tops and its blades above them
+const GROUND_GREENERY = {
   'grass-long': { sink: 9 },
   'grass-short': { sink: 9 },
   'grass-plain': { sink: 9 },
   'roots-m': {},
   'roots-l': {},
+  'tun-moss': { sink: 2 },
+  'tun-mushrooms': { sink: 2 },
+  'tun-fern': { sink: 2 },
+  'tun-roots-m': {},
+  'tun-roots-l': {},
+  'roof-moss': { sink: 2 },
+  'roof-fern': { sink: 2 },
+  'roof-leaves': { sink: 2 },
 };
 
 const OWN_FILES = {
@@ -124,6 +132,6 @@ const OWN_FILES = {
 export const TA_PROHM_DRESS = {
   ...Object.fromEntries([...PLAIN, ...HANGERS].map((name) => [name, {}])),
   ...Object.fromEntries(Object.entries(LIT).map(([name, lit]) => [name, { lit }])),
-  ...YARD_GREENERY,
+  ...GROUND_GREENERY,
   ...OWN_FILES,
 };

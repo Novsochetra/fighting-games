@@ -1,6 +1,6 @@
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
-import { TEMPLE_YARD } from '../../../src/data/missions/specs/15-ta-prohm-yard.js';
+import { TA_PROHM } from '../../../src/data/missions/specs/15-ta-prohm.js';
 import { CELL, MORTAR } from '../../../src/render/tiles/block-sheet.js';
 import { readPngAlpha } from '../../support/png-alpha.js';
 
@@ -11,8 +11,8 @@ const upTo = (count) => [...Array(count).keys()];
 const COURSE = CELL * 2;
 const CAP_ENDS = 26;
 
-describe('the Temple Yard’s block tile', () => {
-  const tile = read(`block-${TEMPLE_YARD.tiles}.png`);
+describe.each(TA_PROHM.zones)('$label’s block tile', ({ tiles }) => {
+  const tile = read(`block-${tiles}.png`);
   const mortar = tile.colorKey(...MORTAR);
 
   it('is opaque, and whole cells both ways so it repeats without a seam', () => {
@@ -45,8 +45,8 @@ describe('the Temple Yard’s block tile', () => {
   });
 });
 
-describe('the Temple Yard’s cap', () => {
-  const cap = read(`cap-${TEMPLE_YARD.tiles}.png`);
+describe.each(TA_PROHM.zones)('$label’s cap', ({ tiles }) => {
+  const cap = read(`cap-${tiles}.png`);
   const middle = cap.width - CAP_ENDS;
 
   it('is one row of cells, its middle whole cells long and opaque', () => {

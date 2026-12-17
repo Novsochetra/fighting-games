@@ -1668,16 +1668,16 @@ length.
   `concepts/stages/bokor/scripts/bk_block_kit.py` paints each of Bokor's tiles in the colours of its
   kit's own atlas (bricks 16 px long, or slabs 32 px long in a 64 px tile), and
   `test/unit/data/bokor-block-kit.test.js` holds them to those colours, their mortar rows and every
-  zone's edges to the 8 px cells. Ta Prohm's Temple Yard has one too, its bricks 24 px long in
-  courses of 16, cut with its cap, grass and roots from one picture by
-  `concepts/stages/ta-prohm/scripts/chatgpt_yard.py`.
+  zone's edges to the 8 px cells. Ta Prohm's zones have one each, their stones 24 or 32 px
+  long in courses of 16, cut with their caps and plants from pictures made in ChatGPT by
+  `concepts/stages/ta-prohm/scripts/chatgpt_<zone>.py`.
 - A kit with a block tile may also have a cap (`caps: true`, `cap-<name>.png`; Chapel Heath's grass,
   the Terraces' cornice, the Roof's tiles): one row of 8 px cells, a middle laid in world
-  space (32 long in Bokor's, 96 in Ta Prohm's yard), then 26 px of ends: a left, a right and a lone
+  space (32 long in Bokor's, 96 to 192 in Ta Prohm's), then 26 px of ends: a left, a right and a lone
   one, the two last a column wider as a right border lies past the wall
   (`src/render/tiles/block-cap.js`). Every open top is laid from it in place
-  of the wall; an end paints its own outline (the tile's mortar in Bokor's, a darker line in the
-  yard's) with a rounded outer corner, so only
+  of the wall; an end paints its own outline (the tile's mortar in Bokor's, a darker line in Ta
+  Prohm's) with a rounded outer corner, so only
   a ledge's underside is bordered, and a wall beside a capped top closes that joint as it would an
   open side, so a cap tucks into a brick end and never into half a brick (the cap lays the line of a
   joint on its left itself, as it is drawn after the wall there). A cap two cells tall (Heath's)
