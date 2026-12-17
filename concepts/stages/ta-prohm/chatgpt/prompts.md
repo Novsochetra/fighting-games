@@ -10,6 +10,19 @@ game's block tile and cap. The scripts share `../scripts/chatgpt_tiles.py`:
 | Gallery Roof   | `chatgpt-roof.png`                         | `chatgpt_roof.py`    |
 | The Great Tree | the tunnels' stones under the roof's slabs | `chatgpt_tree.py`    |
 
+Two more pictures followed the ground:
+
+| What                    | Picture                                                | Script                |
+| ----------------------- | ------------------------------------------------------ | --------------------- |
+| The road's breakables   | `chatgpt-props.png` (halved, its outlines kept)        | `chatgpt_props.py`    |
+| The Yard's middle layer | `chatgpt-yard-shrines.png`, `chatgpt-yard-gallery.png` | `chatgpt_yard_mid.py` |
+
+`yard_fall.py` builds the Yard's fall from its own ground: the hole its floor leaves, the broken
+sides of the shaft under it and the pieces that tumble past, as Bokor's and Banteay Srei's falls are
+drawn. `yard_brick_tree.py` moved the tree on its brick plinth from the Yard's trunks layer onto the road,
+so it stands still and its plinth is a ledge. The Yard's naga balustrade is `chatgpt-naga.png`,
+halved by `chatgpt_naga.py`; its prompt is below.
+
 The Great Tree's prompt and the back wall's were never painted: the two pictures were enough, and the
 hall's back wall (`back-hall.png`) is built from the tunnels' own stones round a bay of
 `back-niches.png`. Both prompts stay here for a later try.
@@ -83,4 +96,17 @@ Put these pieces far apart on a flat magenta background:
 4. Three separate ground plants, small, medium and wide: moss, grass with fallen leaves, thin pale roots lying flat. Each one has a flat bottom.
 5. Three separate hanging pieces, short, medium and wide: thick and thin pale tree roots. Each one has a flat top.
 No text, no grid lines, no characters, no shadows on the background.
+```
+
+## The Yard's naga balustrade
+
+```text
+Pixel art prop for a 2D side-scrolling game. Straight side view, flat, no perspective.
+A short old Khmer naga balustrade from a temple causeway, like at Angkor and Ta Prohm, weathered and a little mossy.
+The whole piece is visible and complete, from its left end to its right end:
+on the left, a square stone end post; in the middle, a low stone railing on 4 round balusters; on the right end, the rearing seven-headed naga serpent, its heads fanned out like a hood.
+It stands on a flat stone base with a straight bottom line. Nothing is cut by the picture edge.
+Colours: soft grey-brown sandstone, a little moss green. Calm, soft colours, not bright. Light from the upper left. Dark thin outlines.
+The piece fills about one third of the picture width. Landscape picture, 3:2. Flat magenta background.
+No ground, no plants, no characters, no text.
 ```

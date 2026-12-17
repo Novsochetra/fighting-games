@@ -77,7 +77,10 @@ describe('Ta Prohm, zone by zone', () => {
 
     const { game } = clearedZoneGame('lift');
 
-    expect(drawn(render(game, recordedView()), 'lift-lit.png')).toBe(true);
+    const lift = render(game, recordedView());
+
+    expect(drawn(lift, 'lift-lit.png')).toBe(true);
+    expect(drawn(lift, 'lift-rope.png')).toBe(true);
   });
 
   it('opens the Great Tree door of itself once the boss is down', () => {

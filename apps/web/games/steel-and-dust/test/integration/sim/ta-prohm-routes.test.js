@@ -33,7 +33,7 @@ describe('the routes of Ta Prohm', () => {
     const { game, at } = routeGame('taProhm', 0);
     startAt(game, at(380));
 
-    expect(riseOf(walkTo(game, at(440), { jumps: [at(392)] }))).toBe(80);
+    expect(riseOf(walkTo(game, at(440), { jumps: [at(392)] }))).toBe(96);
     expect(riseOf(walkTo(game, at(540)))).toBe(16);
   });
 

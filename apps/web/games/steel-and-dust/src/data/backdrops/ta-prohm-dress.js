@@ -104,6 +104,8 @@ const GROUND_GREENERY = {
 };
 
 const OWN_FILES = {
+  // the tree on its brick plinth stands in the Yard's trench, behind the road, its plinth a ledge
+  'brick-tree': { behind: true },
   // the fallen gate tower lies behind the Yard's terrace, its left edge on its spot
   gopura: { file: 'piece-gopura', anchor: 'left', behind: true },
   'prop-bare': { file: 'prop-bare' },

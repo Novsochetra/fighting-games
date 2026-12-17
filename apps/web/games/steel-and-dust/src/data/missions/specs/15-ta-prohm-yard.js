@@ -39,24 +39,31 @@ export const TEMPLE_YARD = {
   ],
   // the gopura's cornice over the squeeze, and a lip of the end wall over the breaking floor
   blocks: [
-    [416, 512, 80, 64],
+    [416, 512, 96, 80],
     [704, 752, 112, 96],
   ],
   platforms: [
-    // a lintel caught in aerial roots, the top of the cornice and a ledge over the camp
+    // the mossy doorframe's lintel, the plinth of the tree in the trench, a lintel caught in aerial
+    // roots, the fallen gopura's rubble, its stones and its cornice, the tent's ridge and the
+    // looters' hoist; the pieces draw their own tops
+    { at: -14, width: 48, top: 68, kind: 'tile', bare: true },
+    { at: 53, width: 112, top: 67, kind: 'tile', bare: true },
     { at: 192, width: 48, top: 56, kind: 'tile' },
-    { at: 416, width: 96, top: 80, kind: 'tile', bare: true },
-    { at: 560, width: 48, top: 56, kind: 'tile' },
+    { at: 276, width: 64, top: 86, kind: 'tile', bare: true },
+    { at: 368, width: 48, top: 70, kind: 'tile', bare: true },
+    { at: 416, width: 96, top: 96, kind: 'tile', bare: true },
+    { at: 560, width: 48, top: 56, kind: 'tile', bare: true },
+    { at: 620, width: 64, top: 66, kind: 'tile', bare: true },
   ],
   dress: [
     [262, 'gopura', -6],
+    [112, 'brick-tree', 'behind'],
     [-262, 'fern'],
     [-214, 'stones'],
-    [-160, 'naga-rail'],
+    [-168, 'naga-rail'],
     [-96, 'stone-lantern'],
     [-52, 'grass'],
     [10, 'doorframe'],
-    [64, 'chisels'],
     [140, 'rope-coil'],
     [152, 'pebbles'],
     [240, 'moss'],
@@ -65,7 +72,6 @@ export const TEMPLE_YARD = {
     [338, 'pediment'],
     [386, 'lotus-row'],
     [462, 'crates'],
-    [524, 'straw-crate'],
     [574, 'tent'],
     [622, 'lantern-jug'],
     [654, 'hoist'],
@@ -81,16 +87,13 @@ export const TEMPLE_YARD = {
     [254, 'grass-short'],
     [356, 'grass-plain'],
     [604, 'grass-long'],
-    [464, 'roots-l', 23],
+    [464, 'roots-l', 39],
     [728, 'roots-m', 'hang'],
   ],
   breakables: [
-    [112, 'jar'],
-    [216, 'basket', 'top'],
     [360, 'crate'],
     [446, 'crate'],
     [488, 'jar'],
-    [584, 'basket', 'top'],
     [632, 'sack'],
   ],
   waves: [

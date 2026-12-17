@@ -1,11 +1,10 @@
 import { tileHash } from '../tiles/tile-cells.js';
+import { drawExitArrow } from './exit-arrow.js';
 
 const COLUMN = 110;
 const MOTES = 7;
 const RING_PERIOD = 70;
-const BOB_PERIOD = 40;
 const PUFF_TICKS = 20;
-const ARROW_ROWS = 9;
 const PUFFS = 3;
 const HOP_TICKS = 50;
 const HALO_HEIGHT = 56;
@@ -56,29 +55,6 @@ function drawRing(painter, { x, width, floor, tick, colors }) {
   painter.alpha(1 - phase).use(colors.ring);
   painter.rect(middle - half, floor - 1, half * 2, 1);
   painter.rect(middle - half + 3, floor - 2, half * 2 - 6, 1);
-  painter.alpha(1);
-}
-
-// an arrow bobs over the deck and points down at it, outlined dark, its gold breathing
-function drawArrow(painter, { x, width, floor, tick, colors }) {
-  const middle = Math.round(x + width / 2);
-  const bob = Math.round(Math.sin((tick / BOB_PERIOD) * Math.PI * 2) * 3);
-  const top = floor - 74 + bob;
-  for (let row = 0; row < ARROW_ROWS; row++) {
-    const half = ARROW_ROWS - row;
-    painter.use(colors.arrowEdge).rect(middle - half - 1, top + row, half * 2 + 2, 1);
-    painter.use(colors.arrow).rect(middle - half + 1, top + row, Math.max(0, half * 2 - 2), 1);
-  }
-
-  painter.use(colors.arrowEdge).rect(middle - 1, top + ARROW_ROWS, 2, 1);
-  painter.use(colors.arrowEdge).rect(middle - 4, top - 6, 8, 6);
-  painter.use(colors.arrow).rect(middle - 3, top - 6, 6, 5);
-
-  const glow = 0.25 + 0.25 * Math.sin((tick / 30) * Math.PI * 2);
-  painter
-    .alpha(glow)
-    .use(colors.core)
-    .rect(middle - 5, top - 7, 10, ARROW_ROWS + 8);
   painter.alpha(1);
 }
 
@@ -141,5 +117,5 @@ export function drawExitCue(painter, spot) {
     drawRing(painter, spot);
   }
 
-  drawArrow(painter, spot);
+  drawExitArrow(painter, spot);
 }

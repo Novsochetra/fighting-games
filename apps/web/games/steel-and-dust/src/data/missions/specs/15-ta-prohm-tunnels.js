@@ -78,7 +78,6 @@ export const ROOT_TUNNELS = {
     [430, 'niche-lamp', 40],
     [510, 'niche-lamp', 40],
     [510, 'carved-pile'],
-    [620, 'prop-bare'],
     [700, 'well'],
     [740, 'tun-mushrooms'],
     [808, 'columns', 'behind'],
@@ -99,7 +98,8 @@ export const ROOT_TUNNELS = {
     [920, 'tun-moss'],
   ],
   lights: TUNNEL_LIGHTS,
-  // the block the roots let go into the lesson, which stays as the step up, and three over the squeeze
+  // the block the roots let go into the lesson, which stays as the step up, and three bricks of the
+  // squeeze's ceiling
   fallingBlocks: [
     { at: 208, trigger: 140, stays: true },
     { at: 616, trigger: 580 },
@@ -114,7 +114,6 @@ export const ROOT_TUNNELS = {
     [40, 'jar'],
     [280, 'crate'],
     [500, 'basket'],
-    [792, 'basket', 'top'],
     [900, 'jar'],
     [1000, 'sack'],
   ],

@@ -1,9 +1,9 @@
 // the fifteenth mission, Ta Prohm late in the afternoon: the Yard's tiled ground at many heights,
-// its trench, terrace and cornice, and on through the floor that breaks into the Root Tunnels if
-// the bot gets that far
+// its trench, terrace and cornice, on through the floor that breaks into the Root Tunnels and up
+// the lift to the Gallery Roof; its seed is one whose bot gets that far
 export const TA_PROHM_SCENARIO = {
   mission: 14,
-  seed: 1515,
+  seed: 1521,
   ticks: 6000,
   sampleEvery: 30,
   renderEvery: 240,

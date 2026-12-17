@@ -32,8 +32,5 @@ export const GREAT_TREE = {
     [336, 'root-hill'],
     [300, 'taken-saw'],
   ],
-  breakables: [
-    [150, 'jar'],
-    [320, 'basket', 'top'],
-  ],
+  breakables: [[150, 'jar']],
 };

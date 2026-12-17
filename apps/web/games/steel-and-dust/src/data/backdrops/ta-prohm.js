@@ -23,6 +23,8 @@ export const TA_PROHM = {
       name: 'tpTunnel',
       blocks: true,
       caps: true,
+      // the stones that come loose from the squeeze's ceiling are its own bricks
+      bricks: { width: 24, course: 16, shifts: [0, 8, 16, 8] },
       shade: 'gallery',
       backShade: 0.1,
       depthShade: 0.1,

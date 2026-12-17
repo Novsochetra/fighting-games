@@ -1686,6 +1686,11 @@ length.
   same way. A kit whose cap never loads keeps the wall's own top.
   `concepts/stages/bokor/scripts/bk_cap_kit.py` paints the caps in the kit's colours, with a preview
   of steps, a ledge and a column laid by the same rules.
+- A kit with a block tile may name its bricks (`bricks`: how wide one is, how tall its course and
+  where each course's joints start; Ta Prohm's Root Tunnels). A stone that shatters out of a ceiling
+  laid from it is then that ceiling's own brick over it, cut from the tile joint to joint and shaded
+  as deep ground, so it hangs as part of the wall and leaves a dark gap where it was
+  (`src/render/scene/wall-brick.js`).
 - A zone's scene may carry its own far plate (`plate`, cross-fading into the next zone's over the
   last half screen of its stretch, `zone-plates.js`), its own air (`ambient`, drawn over its
   stretch alone, `scene-air.js`; a shaft may stand on the world, `world`, and glow, `fade`), a grade
@@ -1729,7 +1734,10 @@ length.
   (Koh Rong's lamp lift), so its picture scrolls up as a fall's does (`rideDirection`). Once the
   boss is down the hero runs for the door by itself and jumps a raised deck in its way
   (`gate-run.js`). A lift may jam once on its way (`jolt`, a share of the ride, `ride.js`); its
-  waiting cue may be a soft round glow (`cue: 'halo'`, `exit-cue.js`); a shaft layer's painted
+  waiting cue may be a soft round glow (`cue: 'halo'`, `exit-cue.js`), and every cue's arrow is one
+  outlined piece (`exit-arrow.js`); a hanging lift's rope may be a picture of its own, a strip one
+  turn long repeated up from its knot (carrier `rope`, Ta Prohm's twisted root, `carrier.js`); a
+  shaft layer's painted
   lamps glow as they pass (`lights`, `shaft.js`); and a ride down out of a cave onto the zone
   ahead draws that zone rising under the shaft's pictures, its far sky laid on over its top for
   the gaps of the cave's ragged lip (`arrivalSky`, `band-top.js`). A boss

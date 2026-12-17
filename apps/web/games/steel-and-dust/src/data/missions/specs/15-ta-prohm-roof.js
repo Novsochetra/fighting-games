@@ -70,7 +70,7 @@ export const GALLERY_ROOF = {
     [700, 'basket'],
     [860, 'sack'],
     [920, 'jar'],
-    [960, 'basket', 'top'],
+    [956, 'basket'],
     [980, 'crate'],
     [1210, 'jar'],
   ],

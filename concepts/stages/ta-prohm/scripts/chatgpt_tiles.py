@@ -54,9 +54,9 @@ def without_magenta(red, green, blue):
     return (min(red, green + 30), green, green) if blue > green else (red, green, blue)
 
 
-def open_picture(name, grade):
+def open_picture(name, grade, scale=SCALE):
     picture = Image.open(PICTURES / f'{name}.png').convert('RGB')
-    size = (picture.width // SCALE, picture.height // SCALE)
+    size = (picture.width // scale, picture.height // scale)
     small = picture.resize(size, Image.NEAREST).convert('RGBA')
 
     small.putdata([

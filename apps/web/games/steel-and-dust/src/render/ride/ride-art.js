@@ -10,6 +10,7 @@ function loadCarrier(loaders, folder, carrier = {}) {
     ...carrier,
     picture: picture(loaders, folder, carrier.name),
     lit: picture(loaders, folder, carrier.lit),
+    rope: picture(loaders, folder, carrier.rope),
     frames: (carrier.frames ?? []).map((frame) => ({
       ...frame,
       picture: picture(loaders, folder, frame.name),
@@ -64,6 +65,7 @@ export function ridePieces(rides) {
     opening?.curb,
     carrier.picture,
     carrier.lit,
+    carrier.rope,
     ...carrier.frames.map((frame) => frame.picture),
     ...shaft.plates,
     ...shaft.layers.flatMap((layer) => [layer.picture, ...layer.frames]),

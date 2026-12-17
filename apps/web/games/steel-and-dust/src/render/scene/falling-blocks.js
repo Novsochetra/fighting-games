@@ -1,8 +1,10 @@
 import { VIEW_WIDTH } from '../../config.js';
+import { PAINTED_THEMES } from '../../art/painted-themes/index.js';
 import { blockSize, blockWarning } from '../../sim/hazards/falling-blocks.js';
 import { rideColors } from '../ride/ride-colors.js';
 import { TILE, drawCell, tileHash } from '../tiles/tile-cells.js';
 import { drawBurningWarning, drawFallingGlow } from './falling-glow.js';
+import { drawWallBrick, drawWallGap, wallBrickOf } from './wall-brick.js';
 
 const TRICKLE = 5;
 
@@ -33,6 +35,13 @@ function drawWarning(painter, { block, colors, tick }) {
 // a block that stays is the stone the roots held (seen square once it has landed, its shadow at
 // its foot), one that shatters a course of the ceiling: its own picture, or the kit's underside
 function drawBlock(painter, { block, art, kit, shake }) {
+  const brick = wallBrickOf(kit, block, art.kitShades);
+  if (brick) {
+    drawWallBrick(painter.context, brick, { dx: shake, dy: Math.round(block.y - block.ceiling) });
+
+    return;
+  }
+
   const size = blockSize(block);
   if (block.state === 'landed') {
     painter
@@ -53,7 +62,7 @@ function drawBlock(painter, { block, art, kit, shake }) {
     );
   } else if (kit) {
     const y = Math.round(block.y - size);
-    drawCell(context, kit, {
+    drawCell(context, kit.image, {
       piece: 'under',
       seed: tileHash(block.x, 0),
       x: block.x - TILE / 2 + shake,
@@ -82,7 +91,7 @@ function kitOver(backdrop, mission, block) {
   const zone = mission.zones.find((each) => block.x >= each.left && block.x < each.right);
   const kit = backdrop?.tiles?.kits[zone?.tiles?.kit];
 
-  return kit?.ready ? kit.image : null;
+  return kit?.ready ? kit : null;
 }
 
 const shown = (block, cameraX) =>
@@ -104,7 +113,18 @@ function drawOne(painter, { block, game, art, kit, colors }) {
   drawFallingGlow(painter.context, { block, fx: art.fx, name: art.names.glow, height: TILE });
 }
 
-const artOf = (backdrop, colors) => ({
+// a brick of the wall that has come loose leaves its gap, while it falls and after
+function drawGapOf(painter, { block, kit, colors, cameraX }) {
+  const loose = block.state !== 'hanging' && block.state !== 'warning';
+  const inView = loose && block.x > cameraX - 40 && block.x < cameraX + VIEW_WIDTH + 40;
+  const brick = inView && wallBrickOf(kit, block);
+  if (brick) {
+    drawWallGap(painter, brick, colors.shaft);
+  }
+}
+
+const artOf = (backdrop, colors, theme) => ({
+  kitShades: PAINTED_THEMES[theme]?.ground?.kitShades ?? {},
   tiles: backdrop?.tiles,
   fx: backdrop?.zoneScenes?.fx,
   names: backdrop?.fallingBlocks ?? {},
@@ -113,7 +133,7 @@ const artOf = (backdrop, colors) => ({
 
 // the timber props that hold blocks up: standing with their block on top, or knocked flat
 export function drawTimberProps(painter, { game, backdrop, mission, cameraX }) {
-  const art = artOf(backdrop, rideColors(mission.theme));
+  const art = artOf(backdrop, rideColors(mission.theme), mission.theme);
   for (const prop of game.timberProps ?? []) {
     const name = prop.state === 'standing' ? art.names.prop : art.names.propFallen;
     const picture = pictureOf(art.tiles, name);
@@ -130,8 +150,12 @@ export function drawTimberProps(painter, { game, backdrop, mission, cameraX }) {
 // the blocks the roots hold over the road: hanging, warning, falling, and the ones that stayed
 export function drawFallingBlocks(painter, { game, backdrop, mission, cameraX }) {
   const colors = rideColors(mission.theme);
-  const art = artOf(backdrop, colors);
-  for (const block of (game.fallingBlocks ?? []).filter((each) => shown(each, cameraX))) {
-    drawOne(painter, { block, game, art, kit: kitOver(backdrop, mission, block), colors });
+  const art = artOf(backdrop, colors, mission.theme);
+  for (const block of game.fallingBlocks ?? []) {
+    const kit = kitOver(backdrop, mission, block);
+    drawGapOf(painter, { block, kit, colors, cameraX });
+    if (shown(block, cameraX)) {
+      drawOne(painter, { block, game, art, kit, colors });
+    }
   }
 }

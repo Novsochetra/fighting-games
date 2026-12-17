@@ -16,10 +16,36 @@ function pictureOf(carrier, { lit, progress }) {
   return lit && isDrawable(carrier.lit) ? carrier.lit : carrier.picture;
 }
 
+// a rope of its own picture (`rope`, a strip one turn long) repeats up from the knot, so it meets
+// the knot on a whole turn wherever the top of the screen cuts it
+function drawRopePicture(context, { image, x, skyY, footY }) {
+  const left = Math.round(x - image.width / 2);
+  for (let top = footY - image.height; top + image.height > skyY; top -= image.height) {
+    const cut = Math.max(0, skyY - top);
+    context.drawImage(
+      image,
+      0,
+      cut,
+      image.width,
+      image.height - cut,
+      left,
+      top + cut,
+      image.width,
+      image.height - cut,
+    );
+  }
+}
+
 // a hanging carrier's ropes run from its knot up off the top of the screen
 function drawRopes(painter, { carrier, left, footY, skyY, colors, tick }) {
   (carrier.ropes ?? []).forEach((offset, index) => {
     const x = left + offset;
+    if (isDrawable(carrier.rope)) {
+      drawRopePicture(painter.context, { image: carrier.rope.image, x, skyY, footY });
+
+      return;
+    }
+
     if (carrier.ropeSway) {
       const lean = ropeLean(carrier, { tick, index });
       drawSwayingRope(painter, { x, top: skyY, foot: footY, lean, colors });

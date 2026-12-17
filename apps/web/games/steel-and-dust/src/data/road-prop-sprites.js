@@ -26,6 +26,16 @@ export const ROAD_PROP_SPRITES = {
     anchorX: 24,
     anchorY: 29,
   },
+  // Ta Prohm's own: an offering urn, a looters' crate with a carved head, an incense bowl and a
+  // cloth bundle
+  tpBreakables: {
+    file: 'tp-breakables.png',
+    frameWidth: 48,
+    frameHeight: 32,
+    frames: 8,
+    anchorX: 24,
+    anchorY: 31,
+  },
   kulenBreakables: {
     file: 'kulen-breakables.png',
     frameWidth: 48,

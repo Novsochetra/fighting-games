@@ -127,6 +127,11 @@ function followUpOnHit(game, { attacker, move }) {
 
   stopOrBounce(attacker, move, strikeEnd);
   riseWithHit(attacker, move, strikeEnd);
+
+  // an attack that lands in the air gives the hero his air dash back, so hits and dashes chain there
+  if (attacker.airborne) {
+    attacker.airDashUsed = false;
+  }
 }
 
 function resolveAttacker(game, attacker) {

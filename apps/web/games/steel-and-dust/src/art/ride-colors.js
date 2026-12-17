@@ -7,7 +7,7 @@ export const RIDE_COLORS = {
   ring: '#ffd27a',
   mote: '#fff0c8',
   arrow: '#ffd27a',
-  arrowEdge: '#3a2210',
+  arrowEdge: '#120c0c',
   rope: '#8a6a44',
   // what shows of the shaft where no picture of it is drawn, and of a floor broken through
   shaft: '#120c10',
