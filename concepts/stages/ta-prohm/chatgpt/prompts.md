@@ -110,3 +110,22 @@ Colours: soft grey-brown sandstone, a little moss green. Calm, soft colours, not
 The piece fills about one third of the picture width. Landscape picture, 3:2. Flat magenta background.
 No ground, no plants, no characters, no text.
 ```
+
+## The Tunnels' wall lights
+
+The candle shelf (`candle-shelf.png`) is drawn from above and a little from the side, so it never lay
+flat on the stones and was taken off the Tunnels' wall. These are seen straight from the front. In
+the game the shelf is about 32 x 34 px and the lamp about 26 x 30 px.
+
+```text
+Pixel art wall pieces for a 2D side-scrolling game. Exact front view at eye level, completely flat, like a drawing on paper. No perspective: no top faces, no side faces, nothing seen from above or from the side.
+Old lights on the inside wall of a dark stone gallery under an old Khmer temple.
+Colours: grey-green sandstone, cool slate, dark moss, soft amber flames. Calm, soft colours, not bright. Dark thin outlines.
+Use one set of colours and one pixel size for all pieces.
+Put these pieces far apart on a flat magenta background:
+1. A small stone wall shelf with 5 short candles of different heights. The shelf is only a thin straight stone strip, and its top is one straight horizontal line. All candles stand on that line. Under the strip, in the middle, one small carved lotus bracket. Left and right halves match.
+2. A small arched hole cut into the wall, with a flat frame of 7 stones around it. The hole is dark inside. A clay oil bowl with one small flame stands in the middle. Left and right halves match.
+3. The same arched hole with 3 small candles in place of the bowl.
+4. The shelf from piece 1 with the candles burned out and a little moss.
+Every piece is whole and has nothing behind it. No wall, no glow, no light beams, no smoke, no shadows on the background, no characters, no text, no grid lines.
+```
