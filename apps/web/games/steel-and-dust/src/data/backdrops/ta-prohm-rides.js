@@ -30,7 +30,6 @@ export const TA_PROHM_RIDES = {
     // its root cable runs up from the knot over the deck out of the view
     carrier: {
       name: 'lift',
-      lit: 'lift-lit',
       // a twisted root, as the lift's own roots are, not a line of rope
       rope: 'lift-rope',
       top: 37,

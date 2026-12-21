@@ -30,12 +30,21 @@ describe('the routes of Ta Prohm', () => {
     expect(riseOf(walkTo(game, at(700)))).toBe(16);
   });
 
-  it('goes over the Yard squeeze by the cornice and drops back to the camp', () => {
+  it('runs along the fallen gopura in the Yard and drops off its end to the camp', () => {
+    const { game, at } = routeGame('taProhm', 0);
+    startAt(game, at(356), { onDeck: true });
+
+    expect(riseOf(game.player)).toBe(66);
+    expect(riseOf(hop(game, { to: at(390) }))).toBe(80);
+    expect(riseOf(walkTo(game, at(460)))).toBe(80);
+    expect(riseOf(walkTo(game, at(540)))).toBe(16);
+  });
+
+  it('walks on under the fallen gopura, with nothing over the road', () => {
     const { game, at } = routeGame('taProhm', 0);
     startAt(game, at(380));
 
-    expect(riseOf(walkTo(game, at(440), { jumps: [at(392)] }))).toBe(96);
-    expect(riseOf(walkTo(game, at(540)))).toBe(16);
+    expect(riseOf(walkTo(game, at(480)))).toBe(16);
   });
 
   it('holds the Tunnels lesson shut until the block falls, then climbs it to the gallery', () => {

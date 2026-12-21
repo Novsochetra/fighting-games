@@ -50,6 +50,7 @@ const PLAIN = [
   'well',
   'arch',
   'altar',
+  'court-tower',
   'crate-stack',
   'hoist-roof',
   'root-arch',

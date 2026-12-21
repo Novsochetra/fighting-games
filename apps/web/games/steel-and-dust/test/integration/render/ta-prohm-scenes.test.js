@@ -145,7 +145,7 @@ describe('Ta Prohm, zone by zone', () => {
 
     const lift = render(game, recordedView());
 
-    expect(drawn(lift, 'lift-lit.png')).toBe(true);
+    expect(drawn(lift, 'lift.png')).toBe(true);
     expect(drawn(lift, 'lift-rope.png')).toBe(true);
   });
 
@@ -165,14 +165,14 @@ describe('Ta Prohm, zone by zone', () => {
     expect(drawn(opened, 'tp-door-broken.png')).toBe(true);
   });
 
-  it('draws a ride: the shaft, both zones and the heroes on their carrier, its lotus lit', () => {
+  it('draws a ride: the shaft, both zones and the heroes on their carrier', () => {
     const { game, exit } = clearedZoneGame('lift');
     stand(game, game.player, exit.x + 40);
     runTicks(game, Math.round(exit.ride / 2));
 
     const log = render(game, recordedView());
 
-    const files = ['shaft-low.png', 'shaft-high.png', 'lift-lit.png', 'shaft-front.png'];
+    const files = ['shaft-low.png', 'shaft-high.png', 'lift.png', 'shaft-front.png'];
     for (const file of [...files, 'tunnel-plate.png', 'roof-plate.png']) {
       expect(drawn(log, file), file).toBe(true);
     }

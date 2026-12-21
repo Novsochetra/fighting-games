@@ -1,8 +1,8 @@
-"""Rounds the top of the root lift's knot (lift.png, lift-lit.png).
+"""Rounds the top of the root lift's knot (lift.png).
 
 The painting ran the knot straight into its top edge, so it ended in a flat cut under the rope.
 Its top rows now narrow round the rope, outlined dark as the rest of the knot is. It reads the
-pictures as first committed, so it can run again: `python3 lift_knot.py`.
+picture as first committed, so it can run again: `python3 lift_knot.py`.
 """
 import subprocess
 from io import BytesIO
@@ -50,9 +50,8 @@ def rounded(picture):
 
 def main():
     out = HERE.parents[3] / FOLDER
-    for name in ('lift', 'lift-lit'):
-        rounded(first_picture(name)).save(out / f'{name}.png')
-        print(name)
+    rounded(first_picture('lift')).save(out / 'lift.png')
+    print('lift')
 
 
 if __name__ == '__main__':

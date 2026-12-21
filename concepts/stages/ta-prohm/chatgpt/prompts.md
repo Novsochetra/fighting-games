@@ -193,6 +193,16 @@ The whole bridge is visible and is not cut by the picture edge, and it fills mos
 No ground, no leaves in the air, no characters, no text, no grid lines, no shadows on the background.
 ```
 
+## The Great Tree's gate tower
+
+The court's painting ended on the left in a building seen from its side, cut in half by the picture's
+edge. `court_tower.py` clears that building away and cuts this whole tower (`chatgpt-court-tower.png`)
+to 108 px, in the court's own colours. Clean this one with `--colours 64`.
+
+```text
+Pixel art building for a 2D side-scrolling game. Exact front view at eye level, completely flat, like a drawing on paper. No perspective: no side faces, no top faces, nothing seen from above. One whole building: an old Khmer temple gate tower (gopura) from Ta Prohm, taller than it is wide, about 2 wide to 3 tall. From bottom to top: (1) one straight flat foot line; (2) a square stone body with one tall narrow doorway in the middle, dark inside and half filled with fallen stones, a carved stone frame, and a carved pediment over it; (3) four stepped tiers that get smaller toward the top, each with a ledge of small carved lotus teeth; (4) a worn round lotus top. The whole tower is visible and complete. Its left outline and its right outline are both whole: every stone at the edge is a whole stone with rounded corners, some ledges are broken, nothing is cut on a straight line. Two thick pale tree roots of a strangler fig grow from the second tier down over the left side of the tower to the ground, with a few thinner roots. Small ferns and moss grow on the ledges. Colours: weathered pinkish tan and warm brown sandstone in soft late afternoon light from the upper left, deep teal and blue-green shade under the ledges and on the right side, moss green, pale root tan. Calm, soft colours, not bright. One pixel size everywhere, big clean square pixels, about 130 pixels across the tower, dark blue-green thin outline around the whole piece. The tower fills most of the picture height and is not cut by the picture edge. Portrait picture, 2:3. Flat pure magenta background (#FF00FF). No ground, no sky, no other buildings, no characters, no text, no grid lines, no shadows on the background.
+```
+
 ## The Great Tree's face and crate
 
 These two are the local Krea-2's (`../krea/`), as `gen.py` queues it, on magenta. The face before was a

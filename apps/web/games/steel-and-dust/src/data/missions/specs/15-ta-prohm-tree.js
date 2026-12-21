@@ -25,6 +25,8 @@ export const GREAT_TREE = {
     { at: 296, width: 48, top: 48, kind: 'tile' },
   ],
   dress: [
+    // it stands on the court's own floor, behind the trunk's end
+    [20, 'court-tower', 'behind', -34],
     [119, 'face', 35],
     [112, 'altar'],
     [182, 'taken-helmet'],
