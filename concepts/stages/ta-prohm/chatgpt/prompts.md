@@ -113,9 +113,10 @@ No ground, no plants, no characters, no text.
 
 ## The Tunnels' wall lights
 
-The candle shelf (`candle-shelf.png`) is drawn from above and a little from the side, so it never lay
-flat on the stones and was taken off the Tunnels' wall. These are seen straight from the front. In
-the game the shelf is about 32 x 34 px and the lamp about 26 x 30 px.
+The first candle shelf and lamp were drawn from above and a little from the side, so they never lay
+flat on the stones. These are seen straight from the front (`chatgpt-wall-lights.png`), halved by
+`chatgpt_wall_lights.py`, which takes their brown stones to the wall's grey-green and keeps their
+flames. In the game the shelf is 34 x 23 px and the lamp 28 x 30 px.
 
 ```text
 Pixel art wall pieces for a 2D side-scrolling game. Exact front view at eye level, completely flat, like a drawing on paper. No perspective: no top faces, no side faces, nothing seen from above or from the side.

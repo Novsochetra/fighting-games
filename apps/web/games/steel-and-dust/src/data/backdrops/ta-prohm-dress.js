@@ -4,6 +4,7 @@
 const PLAIN = [
   'baluster',
   'block',
+  'candle-shelf-out',
   'carved-pile',
   'chisels',
   'columns-leaning',
@@ -25,7 +26,6 @@ const PLAIN = [
   'mushrooms',
   'naga-head',
   'naga-rail',
-  'niche',
   'offering',
   'pebbles',
   'pediment',
@@ -73,12 +73,13 @@ const HANGERS = ['root', 'rope', 'vine'].flatMap((kind) =>
 );
 
 const LIT = {
-  'niche-lamp': [[17, 13]],
+  'niche-lamp': [[14, 17]],
+  'niche-candles': [[13, 17]],
   'bowl-sconce': [[17, 8]],
   torch: [[14, 8]],
   'hang-lantern': [[15, 26]],
   'lantern-post': [[13, 13]],
-  'candle-shelf': [[15, 11]],
+  'candle-shelf': [[17, 5]],
   brazier: [[12, 9]],
   candles: [[15, 9]],
   'stone-lantern': [[8, 19]],

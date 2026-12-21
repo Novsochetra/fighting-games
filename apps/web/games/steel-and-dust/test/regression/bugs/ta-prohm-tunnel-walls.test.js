@@ -5,7 +5,7 @@ import { ROOT_TUNNELS } from '../../../src/data/missions/specs/15-ta-prohm-tunne
 import { pngSize } from '../../support/png-size.js';
 
 const FOLDER = new URL('../../../assets/backdrops/ta-prohm/', import.meta.url);
-const WALL_PIECES = new Set(['niche', 'niche-lamp', 'candle-shelf']);
+const WALL_PIECES = new Set(['niche-lamp', 'niche-candles', 'candle-shelf', 'candle-shelf-out']);
 const FRAME = ['lift-post-l', 'lift-post-r', 'lift-lintel'];
 const END_WALL = ROOT_TUNNELS.screens * 384;
 
