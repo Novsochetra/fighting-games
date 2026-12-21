@@ -6,6 +6,7 @@ import { whenGameReady } from './game-frame.js';
 import { fillChoices, findControls, markZone, showStuck, showZones } from './panel.js';
 import { startMission } from './start-mission.js';
 import { wireEditor } from './editor/wire-editor.js';
+import { wireNotes } from './notes/wire-notes.js';
 import { createTimeControl } from './time-control.js';
 import { zoneStartX } from './timeline/road.js';
 import { seekTo } from './timeline/seek.js';
@@ -139,9 +140,9 @@ function tourKey(event) {
 
 // these keys work while the page around the game has the focus; in the game they play it
 document.addEventListener('keydown', (event) => {
-  if (editor.onKey(event)) {
+  if (notes.onKey(event) || (!notes.isOpen() && editor.onKey(event))) {
     event.preventDefault();
-  } else if (!event.target.matches?.('select, input')) {
+  } else if (!notes.isOpen() && !event.target.matches?.('select, input, textarea')) {
     tourKey(event);
   }
 });
@@ -158,6 +159,20 @@ const editor = wireEditor({
   game,
   frame: document.getElementById('game'),
   tour: { tour, time, controls, start, refreshPause },
+});
+const notes = wireNotes({
+  doc: document,
+  game,
+  frame: document.getElementById('game'),
+  tour: { time, refreshPause },
+  piecesIn: editor.piecesIn,
+});
+
+// after a click on the game its own window has the keys, and N is not one the game plays with
+win.addEventListener('keydown', (event) => {
+  if (notes.onKey(event)) {
+    event.preventDefault();
+  }
 });
 
 // browser checks read the tour's clock and steering through this handle

@@ -1,0 +1,115 @@
+.note-layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  outline: 2px solid var(--color-amber);
+  outline-offset: -2px;
+  cursor: crosshair;
+  touch-action: none;
+  user-select: none;
+}
+
+.note-layer[hidden],
+.note-layer [hidden] {
+  display: none;
+}
+
+.note-help {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  margin: 0;
+  padding: 6px 12px;
+  border-radius: var(--radius-md);
+  background: var(--color-backdrop-strong);
+  color: var(--color-cream);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.note-box {
+  position: absolute;
+  outline: 2px solid var(--color-cream);
+  pointer-events: none;
+}
+
+.note-box::before {
+  position: absolute;
+  inset: -5px;
+  border: 3px solid var(--color-night-deep);
+  content: '';
+}
+
+.note-form {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: min(20rem, 100%);
+  padding: 10px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  box-sizing: border-box;
+  background: var(--color-panel);
+  cursor: default;
+}
+
+.note-form textarea {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+  padding: 6px 8px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  box-sizing: border-box;
+  background: var(--color-night);
+  color: var(--color-cream);
+  font: inherit;
+  resize: vertical;
+}
+
+.note-form button {
+  padding: 6px 10px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  background: var(--color-panel-raised);
+  color: var(--color-cream);
+  font: inherit;
+  cursor: pointer;
+}
+
+.note-form .tour-main {
+  background: var(--color-amber);
+  color: var(--color-ink);
+}
+
+.note-form button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.tour-bar .note-open[aria-pressed='true'] {
+  border-color: var(--color-amber);
+  color: var(--color-amber);
+}
+
+.note-problem,
+.note-status {
+  margin: 0;
+  font-size: var(--font-size-xs);
+}
+
+.note-problem:empty,
+.note-status:empty {
+  display: none;
+}
+
+.note-problem,
+.note-status[data-tone='bad'] {
+  color: var(--color-red);
+}
+
+.note-status[data-tone='good'] {
+  color: var(--color-green);
+}

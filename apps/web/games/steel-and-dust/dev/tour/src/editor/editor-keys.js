@@ -36,7 +36,7 @@ function onPicked(event, actions) {
 const PANS = { ArrowLeft: -1, ArrowRight: 1 };
 
 // a key typed into a field is the field's, but for the ⌘ ones (save, undo)
-const isTyping = (event) =>
+export const isTyping = (event) =>
   Boolean(event.target?.matches?.('select, textarea, input:not([type="checkbox"])'));
 
 function whileEditing(event, { picked, actions }) {

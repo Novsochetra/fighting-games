@@ -10,6 +10,7 @@
     <link rel="stylesheet" href="tour.css" />
     <link rel="stylesheet" href="timeline.css" />
     <link rel="stylesheet" href="editor.css" />
+    <link rel="stylesheet" href="notes.css" />
     <script type="module" src="src/main.js"></script>
   </head>
   <body>
@@ -24,6 +25,21 @@
             hidden
             aria-label="Scene editor: click a piece of the scene to pick it, drag it to move it"
           ></canvas>
+          <div class="note-layer" data-note="layer" tabindex="-1" hidden>
+            <p class="note-help" data-note="help">Draw a box on the bad part. Esc to stop.</p>
+            <div class="note-box" data-note="box" hidden></div>
+            <form class="note-form" data-note="form" hidden>
+              <label
+                >What is wrong here?
+                <textarea data-note="words" rows="2" maxlength="2000"></textarea>
+              </label>
+              <p class="note-problem" data-note="problem" role="alert"></p>
+              <div class="tour-row">
+                <button type="submit" class="tour-main" data-note="save">Save note</button>
+                <button type="button" data-note="cancel">Cancel</button>
+              </div>
+            </form>
+          </div>
         </div>
         <section class="timeline" aria-label="Mission timeline">
           <div class="timeline-head">
@@ -76,7 +92,17 @@
             <select data-do="speed"></select
           ></label>
           <button type="button" data-do="skip">Skip this fight</button>
+          <button
+            type="button"
+            class="note-open"
+            data-note="open"
+            aria-pressed="false"
+            title="Mark a bad spot and save it to the tracker (N)"
+          >
+            Note (N)
+          </button>
         </div>
+        <p class="note-status" data-note="status" role="status"></p>
         <div class="tour-row">
           <label><input type="checkbox" data-do="autopilot" checked /> Autopilot</label>
           <label><input type="checkbox" data-do="quick" /> Raiders fall at once</label>
