@@ -2,10 +2,13 @@ import json
 import sys
 from pathlib import Path
 
+sys.path.append(str(Path(__file__).resolve().parents[2]))
+
 from batch_parts import actors, causeway, courts, effects, moat, road, shared
 from batch_parts.common import PAL_ARENA, PAL_COURT, PAL_ROAD, PAL_WAY
 from batch_parts.doc import HEAD, TAIL
 from batch_parts.seeds import FIRST_NEW_SEED, KEPT
+from flat_view import flat_view
 
 HERE = Path(sys.argv[0]).resolve().parent
 LAST_SEED = 24999
@@ -44,7 +47,7 @@ def batch_job(spec, name, seed):
     if spec['magenta']:
         made['magenta'] = True
 
-    made['text'] = spec['text']
+    made['text'] = flat_view(name, spec['text']) if spec['magenta'] else spec['text']
 
     return made
 

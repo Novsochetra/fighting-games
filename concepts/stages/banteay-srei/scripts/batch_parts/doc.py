@@ -48,6 +48,13 @@ the next seeds after the highest ever used.
 
 ## Rules in every prompt
 
+- **Flat from the side, no tops.** The game's camera looks straight at the side of everything.
+  "Straight side view" alone lets the painter turn a crate or a raft until its top shows, so
+  `make_batch.py` passes every prompt through `../flat_view.py`, which adds "flat with no
+  perspective, only the front faces are visible and the top surfaces are not visible" to each prop,
+  vehicle and deck, and "flat with no perspective" to each building and background piece. The doors
+  and the boss stay a little turned on purpose. A painting that shows a top or a second side is
+  rejected.
 - **Paint it lit, and say from where.** The sun rises **behind the hero, off the left edge of the
   screen**, and climbs as he goes: level from the left on the road and the causeway, from the
   upper left by the time he stands on the platform. Shadows always fall to the right. Every

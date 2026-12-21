@@ -45,6 +45,13 @@ ground jobs they replace keep their old seeds in `seeds.json`, unused. The batch
 
 ## Rules in every prompt
 
+- **Flat from the side, no tops.** The game's camera looks straight at the side of everything.
+  "Straight side view" alone lets the painter turn a crate or a raft until its top shows, so
+  `make_batch.py` passes every prompt through `../flat_view.py`, which adds "flat with no
+  perspective, only the front faces are visible and the top surfaces are not visible" to each prop,
+  vehicle and deck, and "flat with no perspective" to each building and background piece. The doors
+  and the boss stay a little turned on purpose. A painting that shows a top or a second side is
+  rejected.
 - **Paint it lit, and say from where.** One sun, on the **right**, ahead of the hero: he walks
   west into the late afternoon, and the sun sinks as he goes. Light falls on right sides and top
   edges; shadows lie on left sides and undersides and reach to the left. Every prompt has one of

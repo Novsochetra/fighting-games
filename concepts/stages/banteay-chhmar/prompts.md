@@ -51,6 +51,13 @@ strip of the sorted rows, and the name is now the yard's block sheet, on 27207 a
 
 ## Rules in every prompt
 
+- **Flat from the side, no tops.** The game's camera looks straight at the side of everything.
+  "Straight side view" alone lets the painter turn a crate or a raft until its top shows, so
+  `make_batch.py` passes every prompt through `../flat_view.py`, which adds "flat with no
+  perspective, only the front faces are visible and the top surfaces are not visible" to each prop,
+  vehicle and deck, and "flat with no perspective" to each building and background piece. The doors
+  and the boss stay a little turned on purpose. A painting that shows a top or a second side is
+  rejected.
 - **A zone's ground comes from its one block sheet only** (`bc-tile-<zone>-blocks`); no other job
   paints a piece of walkable ground. What else is walked on is a made thing or a landmark with a
   prompt of its own (a boat, a cart, a span, a deck on legs, a bridge, a pillar's capital, a

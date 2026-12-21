@@ -46,6 +46,13 @@ twin has the seed after its first job's.
 
 ## Rules in every prompt
 
+- **Flat from the side, no tops.** The game's camera looks straight at the side of everything.
+  "Straight side view" alone lets the painter turn a crate or a raft until its top shows, so
+  `make_batch.py` passes every prompt through `../flat_view.py`, which adds "flat with no
+  perspective, only the front faces are visible and the top surfaces are not visible" to each prop,
+  vehicle and deck, and "flat with no perspective" to each building and background piece. The doors
+  and the boss stay a little turned on purpose. A painting that shows a top or a second side is
+  rejected.
 - **Paint it lit, and say from where.** The light comes from the **upper left** in every picture,
   so the hero, the raiders and every prop sit in every zone without being painted again. What
   changes from zone to zone is the light's colour and what it falls through. Every prompt has one

@@ -3,9 +3,12 @@ import sys
 import unicodedata
 from pathlib import Path
 
+sys.path.append(str(Path(__file__).resolve().parents[2]))
+
 from batch_parts import actors, causeway, effects, field, passages, roofs, shared
 from batch_parts.doc import HEAD, TAIL
 from batch_parts.seeds import SEEDS
+from flat_view import flat_view
 
 HERE = Path(sys.argv[0]).resolve().parent
 FIRST_SEED = 23001
@@ -26,7 +29,7 @@ def batch_job(spec, name, seed):
     if spec['magenta']:
         made['magenta'] = True
 
-    made['text'] = spec['text']
+    made['text'] = flat_view(name, spec['text']) if spec['magenta'] else spec['text']
 
     return made
 
