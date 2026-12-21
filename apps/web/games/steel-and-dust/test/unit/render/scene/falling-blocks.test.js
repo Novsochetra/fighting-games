@@ -1,7 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import { blockPicture, wallHoles } from '../../../../src/render/scene/falling-blocks.js';
 
-const NAMES = { block: 'stone', landed: 'stone-landed', shatter: 'stone-shatter' };
+const NAMES = {
+  block: 'stone',
+  landed: 'stone-landed',
+  shatter: 'stone-shatter',
+  propStone: 'prop',
+};
 
 describe('the picture of a block the roots hold', () => {
   it('is the stone while it hangs and falls, and the landed stone once it stays on the floor', () => {
@@ -12,6 +17,11 @@ describe('the picture of a block the roots hold', () => {
 
   it('is the shattering course for a block that does not stay', () => {
     expect(blockPicture({ stays: false, state: 'falling' }, NAMES)).toBe('stone-shatter');
+  });
+
+  it("is the prop's own stone for one a prop held, falling and at rest", () => {
+    expect(blockPicture({ propped: true, state: 'falling' }, NAMES)).toBe('prop');
+    expect(blockPicture({ propped: true, state: 'rested' }, NAMES)).toBe('prop');
   });
 });
 
@@ -45,6 +55,7 @@ describe('the holes fallen bricks leave in the wall', () => {
 
   it('are none for a stone that was no brick of the wall, or without a game', () => {
     expect(holesOf({ state: 'landed', stays: true })).toEqual([]);
+    expect(holesOf({ state: 'falling', propped: true })).toEqual([]);
     expect(wallHoles({ backdrop, mission })).toEqual([]);
   });
 });

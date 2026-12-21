@@ -133,10 +133,9 @@ Every piece is whole and has nothing behind it. No wall, no glow, no light beams
 
 ## The Tunnels' timber prop
 
-The hall's trap: one blow knocks the prop out and its stone comes down. The first one
-(`prop-loaded.png`, `prop-fallen.png`) is bright orange, clean and round, and reads as a table with a
-cube on it. In the game the standing prop is about 40 x 73 px, the fallen one about 54 x 29 px and the
-stone about 24 x 20 px.
+The hall's trap: one blow knocks the prop out, and its stone comes down and rests on the broken wood.
+The first prop was bright orange, clean and round, and read as a table with a cube on it. This one
+(`chatgpt-timber-prop.png`) is halved by `chatgpt_timber_prop.py`: 40 x 55 px standing under its stone.
 
 ```text
 Pixel art props for a 2D side-scrolling game. Exact side view at eye level, flat. No perspective: no top faces, nothing seen from above.

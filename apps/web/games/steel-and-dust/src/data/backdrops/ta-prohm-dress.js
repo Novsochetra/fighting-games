@@ -123,6 +123,7 @@ const OWN_FILES = {
   'fx-block-level': { file: 'fx-block-level' },
   'prop-loaded': { file: 'prop-loaded' },
   'prop-fallen': { file: 'prop-fallen' },
+  'prop-stone': { file: 'prop-stone' },
   // the monkeys run off when a hero comes near
   'monkey-hang': { bolts: true },
   'monkey-sit': { bolts: true },

@@ -20,10 +20,10 @@ export const ROOT_TUNNELS = {
     [752, 8],
     [768, 8],
     [768, 0],
-    [944, 0],
-    [944, 8],
+    [960, 0],
     [960, 8],
-    [960, 16],
+    [976, 8],
+    [976, 16],
     [1152, 16],
   ],
   // the stone overhead, its top above the view; the holes between let the daylight in
@@ -61,7 +61,7 @@ export const ROOT_TUNNELS = {
     [560, 'hang-vine-104', 'hang'],
     [690, 'hang-root-104', 'hang'],
     [780, 'hang-root-104', 'hang'],
-    [930, 'hang-vine-104', 'hang'],
+    [930, 'hang-vine-104', 'hang', 12],
     [1000, 'hang-root-104', 'hang'],
     [60, 'rubble-pediment'],
     [100, 'pebbles'],
@@ -102,7 +102,7 @@ export const ROOT_TUNNELS = {
     { at: 712, trigger: 680 },
   ],
   // the prop in the hall: one blow knocks it out and its block comes down on whoever is under it
-  timberProps: [{ at: 930 }],
+  timberProps: [{ at: 938 }],
   // the root curtain across the squeeze
   fences: [660],
   breakables: [

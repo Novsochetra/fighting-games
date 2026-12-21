@@ -4,6 +4,8 @@ import { MISSIONS } from '../../../src/data/missions/index.js';
 import { createView } from '../../../src/render/create-view.js';
 import { renderFrame } from '../../../src/render/render-frame.js';
 import { rideColors } from '../../../src/render/ride/ride-colors.js';
+import { updateFallingBlocks } from '../../../src/sim/hazards/falling-blocks.js';
+import { knockProp } from '../../../src/sim/hazards/timber-props.js';
 import { selectMission, startPlay } from '../../../src/sim/stage/flow.js';
 import { FakeImage } from '../../support/fake-image.js';
 import { RecordingCanvas } from '../../support/recording-canvas.js';
@@ -84,6 +86,28 @@ describe('Ta Prohm, zone by zone', () => {
     expect(others).toEqual([]);
     expect(drawn(behind.recording.log, 'back-roots.png')).toBe(true);
     expect(drawn(behind.recording.log, 'block-tpTunnel.png')).toBe(false);
+  });
+
+  it("drops the timber prop's own stone when it is knocked out, and leaves it on the broken wood", () => {
+    const game = createTestGame();
+    selectMission(game, TA_PROHM.index);
+    startPlay(game);
+    const [prop] = game.timberProps;
+    game.camera.x = prop.x - VIEW_WIDTH / 2;
+    const recorded = recordedView();
+
+    const standing = [...render(game, recorded)];
+    knockProp(game, prop);
+    const stone = game.fallingBlocks.at(-1);
+    while (stone.state === 'falling') {
+      updateFallingBlocks(game);
+    }
+
+    const broken = render(game, recorded);
+
+    const pictures = ['prop-loaded.png', 'prop-fallen.png', 'prop-stone.png'];
+    expect(pictures.map((file) => drawn(standing, file))).toEqual([true, false, false]);
+    expect(pictures.map((file) => drawn(broken, file))).toEqual([false, true, true]);
   });
 
   it('has a back wall behind every brick that can fall, so no hole opens on nothing', () => {

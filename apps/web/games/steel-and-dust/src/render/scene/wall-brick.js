@@ -8,6 +8,8 @@ const shadeOf = (kit, kitShades) => ({
   alpha: kit.shading.depthMax ?? 0,
 });
 
+const isOfTheWall = (block) => !block.stays && !block.propped;
+
 // a stone that shatters out of a ceiling laid from a kit whose block tile names its bricks
 // (`bricks`: how wide one is, how tall its course, and where each course's joints start) is the
 // brick of that ceiling's lowest course over it, cut from the tile where the wall shows it, so it
@@ -15,7 +17,7 @@ const shadeOf = (kit, kitShades) => ({
 export function wallBrickOf(kit, block, kitShades = {}) {
   const bricks = kit?.shading?.bricks;
   const tile = kit?.block?.ready ? kit.block.image : null;
-  if (!bricks || !tile || block.stays) {
+  if (!bricks || !tile || !isOfTheWall(block)) {
     return null;
   }
 

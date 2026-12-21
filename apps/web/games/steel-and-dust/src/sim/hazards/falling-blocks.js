@@ -36,6 +36,14 @@ function strike(game, block, target) {
   applyHit(game, { attacker, target, move, x: target.x, y: target.y - 16 });
 }
 
+function endOf(block) {
+  if (block.stays) {
+    return 'landed';
+  }
+
+  return block.propped ? 'rested' : 'gone';
+}
+
 // one that stays becomes a step, a deck as wide as it is, on the floor it landed on
 function land(game, block) {
   for (const target of game.fighters.slice()) {
@@ -54,7 +62,7 @@ function land(game, block) {
   shake(game, block.stays ? 4 : 2, 10);
   game.io.sfx(block.stays ? 'heavy' : 'break', false, { x: block.x });
 
-  Object.assign(block, { state: block.stays ? 'landed' : 'gone', y: block.floor });
+  Object.assign(block, { state: endOf(block), y: block.floor });
   if (block.stays) {
     const size = blockSize(block);
     game.terrain.platforms.push({

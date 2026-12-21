@@ -76,6 +76,18 @@ describe('a timber prop', () => {
     expect(game.fallingBlocks.at(-1)).toMatchObject({ x: 400, state: 'falling', reach: 36 });
   });
 
+  it('leaves its block at rest on the road where it stood, and nothing to stand on', () => {
+    const game = blockGame(false);
+    game.fallingBlocks = [];
+    game.timberProps = createTimberProps([{ x: 400, floor: 184 }]);
+
+    knockProp(game, game.timberProps[0]);
+    runBlocks(game, 60);
+
+    expect(game.fallingBlocks).toEqual([expect.objectContaining({ state: 'rested', y: 184 })]);
+    expect(game.terrain.platforms).toHaveLength(0);
+  });
+
   it('is knocked out by a blow that lands on it', () => {
     const game = blockGame(false);
     game.timberProps = createTimberProps([{ x: 400, floor: 184 }]);

@@ -56,7 +56,7 @@ function drawBlock(painter, { block, art, kit, shake }) {
   const { context } = painter;
   const name = blockPicture(block, art.names);
   const stone = pictureOf(art.tiles, name) ?? pictureOf(art.tiles, art.names.block);
-  if (stone && (block.stays || name === art.names.shatter)) {
+  if (stone) {
     context.drawImage(
       stone,
       Math.round(block.x - stone.width / 2) + shake,
@@ -74,6 +74,10 @@ function drawBlock(painter, { block, art, kit, shake }) {
 }
 
 export function blockPicture(block, names) {
+  if (block.propped) {
+    return names.propStone;
+  }
+
   if (!block.stays) {
     return names.shatter;
   }

@@ -2,9 +2,10 @@ import { FX_COLORS } from '../../art/fx-colors.js';
 import { overlaps } from '../combat/boxes.js';
 import { addDust } from '../fx/particles.js';
 
-// a timber prop is this tall, the block it holds on its top, and the road either side of it its
-// block strikes as it comes down
-const HEIGHT = 73;
+// a timber prop is this tall with the block it holds, the block's underside this far over the road,
+// and the road either side of it its block strikes as it comes down
+const HEIGHT = 55;
+const BLOCK_RISE = 40;
 const HALF_WIDTH = 10;
 const REACH = 36;
 
@@ -26,12 +27,13 @@ export function knockProp(game, prop) {
     x: prop.x,
     trigger: Infinity,
     stays: false,
+    propped: true,
     reach: REACH,
-    ceiling: prop.floor - HEIGHT,
+    ceiling: prop.floor - BLOCK_RISE,
     floor: prop.floor,
     state: 'falling',
     time: 0,
-    y: prop.floor - HEIGHT,
+    y: prop.floor - BLOCK_RISE,
   });
 }
 

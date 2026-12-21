@@ -63,6 +63,7 @@ export const TA_PROHM = {
     shatter: 'fx-block-small',
     prop: 'prop-loaded',
     propFallen: 'prop-fallen',
+    propStone: 'prop-stone',
   },
   rides: TA_PROHM_RIDES,
   ambient: [],
