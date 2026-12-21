@@ -21,7 +21,7 @@ const tour = createTour();
 const { handle, win } = await whenGameReady(document.getElementById('game'));
 const game = handle.game;
 const shown = { status: '', stuck: -1, zone: -1 };
-const time = createTimeControl(win, onFrame);
+const time = createTimeControl(win, { steer, onFrame });
 const frame = win.document.getElementById('game');
 const timeline = wireTimeline({ doc: document, game, frame, tour, seek });
 
@@ -49,12 +49,14 @@ function refreshPanel() {
 }
 
 // while editing the autopilot lets the hero be, as nothing ticks to move him on
-function onFrame() {
+function steer() {
   if (!editor.editing() && tourFrame(tour, game)) {
     time.paused = true;
     refreshPause();
   }
+}
 
+function onFrame() {
   refreshPanel();
   timeline.onFrame();
   editor.onFrame();

@@ -12,6 +12,26 @@ const freshTime = (changes = {}) => ({
   ...changes,
 });
 
+function clockAt(start) {
+  const calls = [];
+  let now = start;
+  const win = { requestAnimationFrame: (callback) => callback(now) };
+  const time = createTimeControl(win, {
+    steer: () => calls.push('steer'),
+    onFrame: () => calls.push('frame'),
+  });
+  const frame = (at) => {
+    now = at;
+    win.requestAnimationFrame((shown) => calls.push(shown));
+  };
+
+  // the first frame only sets the clock, so no game time moves in it
+  frame(start);
+  calls.length = 0;
+
+  return { calls, frame, time };
+}
+
 describe('the tour clock', () => {
   it('starts at the first frame and then keeps pace with it', () => {
     const time = freshTime();
@@ -51,13 +71,22 @@ describe('the tour clock', () => {
   });
 
   it('feeds the game the tour time and steers before each frame', () => {
-    const calls = [];
-    const win = { requestAnimationFrame: (callback) => callback(2000) };
-    const time = createTimeControl(win, () => calls.push('steer'));
+    const { calls, frame } = clockAt(2000);
+
+    frame(2010);
+
+    expect(calls).toEqual(['steer', 'frame', 2010]);
+  });
+
+  it('steers no frame of a paused tour but the one a step moves', () => {
+    const { calls, frame, time } = clockAt(2000);
     time.paused = true;
 
-    win.requestAnimationFrame((now) => calls.push(now));
+    frame(2010);
+    expect(calls).toEqual(['frame', 2000]);
 
-    expect(calls).toEqual(['steer', 2000]);
+    time.steps = 1;
+    frame(2020);
+    expect(calls.slice(2)).toEqual(['steer', 'frame', 2000 + TICK_MS]);
   });
 });

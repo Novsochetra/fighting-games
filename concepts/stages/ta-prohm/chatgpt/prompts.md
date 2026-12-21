@@ -129,3 +129,23 @@ Put these pieces far apart on a flat magenta background:
 4. The shelf from piece 1 with the candles burned out and a little moss.
 Every piece is whole and has nothing behind it. No wall, no glow, no light beams, no smoke, no shadows on the background, no characters, no text, no grid lines.
 ```
+
+## The Tunnels' timber prop
+
+The hall's trap: one blow knocks the prop out and its stone comes down. The first one
+(`prop-loaded.png`, `prop-fallen.png`) is bright orange, clean and round, and reads as a table with a
+cube on it. In the game the standing prop is about 40 x 73 px, the fallen one about 54 x 29 px and the
+stone about 24 x 20 px.
+
+```text
+Pixel art props for a 2D side-scrolling game. Exact side view at eye level, flat. No perspective: no top faces, nothing seen from above.
+A very old wooden support in a dark stone gallery under an old Khmer temple. Workers put it there long ago to hold up a heavy loose stone, like the wooden supports at Ta Prohm.
+Colours: dull grey-brown weathered wood, grey-green sandstone, cool slate, a little dark moss. Dark, calm, soft colours. No orange wood, no red wood, no bright spots. Dim cool light from the upper left. Dark thin outlines.
+Use one set of colours and one pixel size for all pieces.
+Put these 4 pieces far apart on a flat magenta background:
+1. The standing support, about twice as tall as it is wide. Two rough square wooden posts, a little crooked, with cracks. One thick short beam lies across their tops. One thin diagonal board joins the posts. Old rope is tied around the two corners. Small wedges sit under the beam. A heavy broken block of grey-green temple stone, as wide as the beam, presses down on it, and the beam bends a little under the weight. The posts stand on one flat straight ground line.
+2. The same support with no stone on it.
+3. The same support after it broke: a low flat pile of broken posts, the snapped beam, splinters and loose rope, about twice as wide as it is tall. No stone. It lies on one flat straight ground line.
+4. Only the heavy broken stone block from piece 1, with nothing under it.
+Every piece is whole. No wall, no floor, no plants around it, no shadows on the background, no characters, no text, no grid lines.
+```

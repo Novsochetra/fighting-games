@@ -10,7 +10,7 @@ export const SPEEDS = [1, 2, 3, 4];
 export function advanceTime(time, now) {
   if (time.lastReal === null) {
     Object.assign(time, { lastReal: now, virtual: now });
-    return;
+    return false;
   }
 
   const elapsed = Math.min(LONGEST_FRAME_MS, now - time.lastReal);
@@ -19,21 +19,28 @@ export function advanceTime(time, now) {
   if (time.steps > 0) {
     time.steps--;
     time.virtual += TICK_MS;
-    return;
+    return true;
   }
 
   if (!time.paused) {
     time.virtual += elapsed * time.speed;
   }
+
+  return !time.paused;
 }
 
-export function createTimeControl(win, onFrame) {
+// the autopilot counts frames to tell that the hero is stuck, so it steers only the ones in which the
+// game's time moves: on a paused tour it would step him on every few seconds
+export function createTimeControl(win, { steer, onFrame }) {
   const time = { speed: 1, paused: false, steps: 0, lastReal: null, virtual: null };
   const requestFrame = win.requestAnimationFrame.bind(win);
 
   win.requestAnimationFrame = (callback) =>
     requestFrame((now) => {
-      advanceTime(time, now);
+      if (advanceTime(time, now)) {
+        steer();
+      }
+
       onFrame();
       callback(time.virtual);
     });
