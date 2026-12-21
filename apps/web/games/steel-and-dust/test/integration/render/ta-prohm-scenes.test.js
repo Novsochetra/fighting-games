@@ -20,11 +20,17 @@ const SCENES = {
 
 const createCanvas = (width, height) => Object.assign(new RecordingCanvas(), { width, height });
 
-function recordedView() {
+function recordedView(canvases = []) {
   const screen = createCanvas(768, 432);
   const view = createView({
     context: screen.getContext('2d'),
-    createCanvas,
+
+    createCanvas: (width, height) => {
+      canvases.push(createCanvas(width, height));
+
+      return canvases.at(-1);
+    },
+
     createImage: () => new FakeImage(),
     baseUrl: '',
   });
@@ -58,6 +64,42 @@ describe('Ta Prohm, zone by zone', () => {
       expect(drawn(log, `${SCENES[zone.scene]}.png`), zone.label).toBe(true);
       expect(laidGround(log), zone.label).toBe(true);
     });
+  });
+
+  it('shows the wall behind where bricks fell out of the ceiling, no block of the ceiling', () => {
+    const game = createTestGame();
+    selectMission(game, TA_PROHM.index);
+    startPlay(game);
+    const bricks = game.fallingBlocks.filter((block) => !block.stays);
+    game.camera.x = bricks[0].x - 200;
+    const canvases = [];
+    const recorded = recordedView(canvases);
+    render(game, recorded);
+
+    const laidBefore = canvases.length;
+    bricks.forEach((block) => Object.assign(block, { state: 'gone' }));
+    render(game, recorded);
+
+    const [behind, ...others] = canvases.slice(laidBefore);
+    expect(others).toEqual([]);
+    expect(drawn(behind.recording.log, 'back-roots.png')).toBe(true);
+    expect(drawn(behind.recording.log, 'block-tpTunnel.png')).toBe(false);
+  });
+
+  it('has a back wall behind every brick that can fall, so no hole opens on nothing', () => {
+    const loose = TA_PROHM.fallingBlocks.filter((block) => !block.stays);
+    const backs = TA_PROHM.zones.flatMap((zone) => zone.tiles.backs);
+    const isBacked = ({ x, ceiling }) =>
+      backs.some(
+        (back) =>
+          back.from <= x - 24 &&
+          back.to >= x + 24 &&
+          back.top < ceiling - 8 &&
+          back.bottom > ceiling,
+      );
+
+    expect(loose.length).toBeGreaterThan(0);
+    expect(loose.filter((block) => !isBacked(block))).toEqual([]);
   });
 
   it('lights the lift and marks the floor about to give, once their zones are cleared', () => {

@@ -1689,8 +1689,8 @@ length.
 - A kit with a block tile may name its bricks (`bricks`: how wide one is, how tall its course and
   where each course's joints start; Ta Prohm's Root Tunnels). A stone that shatters out of a ceiling
   laid from it is then that ceiling's own brick over it, cut from the tile joint to joint and shaded
-  as deep ground, so it hangs as part of the wall and leaves a dark gap where it was
-  (`src/render/scene/wall-brick.js`).
+  as deep ground, so it hangs as part of the wall (`src/render/scene/wall-brick.js`), and leaves
+  a hole that shows the back wall behind it (`src/render/tiles/wall-holes.js`).
 - A zone's scene may carry its own far plate (`plate`, cross-fading into the next zone's over the
   last half screen of its stretch, `zone-plates.js`), its own air (`ambient`, drawn over its
   stretch alone, `scene-air.js`; a shaft may stand on the world, `world`, and glow, `fade`), a grade

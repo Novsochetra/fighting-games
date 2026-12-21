@@ -57,8 +57,10 @@ export function drawWallBrick(context, brick, { dx, dy }) {
   context.drawImage(tile, mortarX, mortarY, 1, 1, left + dx, top + dy + height, width, 1);
 }
 
-// the dark of the hollow behind the wall shows where the brick came out
-export function drawWallGap(painter, brick, color) {
-  const { left, top, width, height } = brick;
-  painter.use(color).rect(left + 1, top + 1, width - 2, height);
-}
+// the hole a brick leaves runs between the joints round it, and through the wall's bottom line under it
+export const holeOf = ({ left, top, width, height }) => ({
+  x: left + 1,
+  y: top + 1,
+  width: width - 2,
+  height,
+});

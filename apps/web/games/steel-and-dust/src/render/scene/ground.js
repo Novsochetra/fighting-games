@@ -4,6 +4,7 @@ import { drawnSurface, drawTerrainGround } from './terrain-ground.js';
 import { clipInside, clipOutside, zoneGroundStretches } from './zone-grounds.js';
 import { drawTileStretches, tileStretches } from '../tiles/tile-stretches.js';
 import { daybreakLook } from './daybreak.js';
+import { wallHoles } from './falling-blocks.js';
 
 // how long after a raider bursts out of cover the road's beasts keep their heads up
 const STARTLED = 150;
@@ -17,9 +18,9 @@ const sinceFlush = (game) =>
   );
 
 // what the tiled ground needs of the moment: the halo its lamps glow in, the shade of its depths,
-// who stands on its decks, whether the zone's boss is up and whether a raider just burst out of
-// cover
-function tileLook({ backdrop, tick, colors, game }) {
+// who stands on its decks, whether the zone's boss is up, whether a raider just burst out of cover
+// and the holes fallen bricks left in its walls
+function tileLook({ backdrop, tick, colors, game, mission }) {
   return {
     halo: backdrop?.zoneScenes?.halo,
     tick,
@@ -29,6 +30,7 @@ function tileLook({ backdrop, tick, colors, game }) {
     flushAge: sinceFlush(game),
     startled: sinceFlush(game) < STARTLED,
     sprungAt: (game?.covers ?? []).filter((cover) => cover.leapt).map((cover) => cover.x),
+    holes: wallHoles({ game, backdrop, mission }),
     ...weatherLook(game, backdrop),
   };
 }
@@ -92,7 +94,7 @@ export function drawGround(painter, { cameraX, colors, tick, terrain, backdrop, 
     context.restore();
   }
 
-  const look = tileLook({ backdrop, tick, colors, game });
+  const look = tileLook({ backdrop, tick, colors, game, mission });
   drawTileStretches(painter, { stretches: tiled, terrain, tiles: backdrop?.tiles, cameraX, look });
 }
 

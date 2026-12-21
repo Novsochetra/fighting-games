@@ -4,10 +4,10 @@ import { sceneSpan } from '../scene/zone-scenes.js';
 import { drawStretchGround, loadedStretch } from './stretch-ground.js';
 import { TILE } from './tile-cells.js';
 import { dressLights, placeHanger } from './tile-dress.js';
-import { drawBack } from './tile-masses.js';
 import { drawDecks } from './tile-decks.js';
 import { drawLive } from './tile-live.js';
-import { groundAt } from '../../sim/stage/terrain.js';
+import { layBehind, layPieces, stretchCanvas } from './stretch-behind.js';
+import { drawWallHoles } from './wall-holes.js';
 
 // a zone's tiled ground runs from the middle of the road before it to the middle of the road
 // after, as its scenes do; a road a ride carries the heroes over belongs wholly to the zone the
@@ -58,23 +58,6 @@ function placedDressOf(stretch, { terrain, tiles, masses }) {
     .filter(Boolean);
 }
 
-// a gap open to the air may show its own picture of what is far below (a moat's `art`), its top on
-// the bank, cut to the gap
-function drawGapArt(context, { terrain, tiles, stretch }) {
-  for (const gap of terrain.water ?? []) {
-    const art = gap.art && tiles.dress[gap.art];
-    if (art?.ready && gap.to > stretch.from && gap.from < stretch.to) {
-      context.save();
-      context.beginPath();
-      context.rect(gap.from, 0, gap.to - gap.from, VIEW_HEIGHT);
-      context.clip();
-
-      context.drawImage(art.image, gap.from, groundAt(terrain, gap.from - 1));
-      context.restore();
-    }
-  }
-}
-
 // a still piece that stands in front of a live one (a cart before its grazing oxen) is drawn live
 // too (`live`), after it, instead of being laid into the stretch's picture under it
 export const isLive = ({ art, sways }) =>
@@ -114,21 +97,11 @@ export function stretchShading(shading, shade) {
   return { ...shading, color, rimColor: shade.rim };
 }
 
-// back walls and pieces set behind the ground first, then the ground, the blocks and ledges over
-// it, and the dressing on them
 function layStretch(context, { stretch, terrain, tiles, shade, pieces }) {
-  context.translate(-stretch.from, 0);
-
-  const { kit, zone } = stretch;
   const shading = stretchShading(stretch.shading, shade);
-  drawGapArt(context, { terrain, tiles, stretch });
-  zone.tiles.backs.forEach((back) =>
-    drawBack(context, kit, { back, textures: tiles.backs, shading }),
-  );
-
-  const lay = ({ art, left, top }) => context.drawImage(art.image, left, top);
   const still = pieces.placed.filter((piece) => !isLive(piece));
-  still.filter((piece) => piece.behind).forEach(lay);
+  const behind = { stretch, terrain, tiles, shading, still };
+  layBehind(context, behind);
 
   const { masses } = pieces;
   drawStretchGround(context, {
@@ -139,9 +112,12 @@ function layStretch(context, { stretch, terrain, tiles, shade, pieces }) {
     height: heightOf(stretch, pieces),
   });
 
-  still.filter((piece) => !piece.behind).forEach(lay);
+  layPieces(
+    context,
+    still.filter((piece) => !piece.behind),
+  );
 
-  return { lights: dressLights(still), live: pieces.placed.filter(isLive) };
+  return { behind, lights: dressLights(still), live: pieces.placed.filter(isLive) };
 }
 
 // the tiles of a stretch only change with the height table and its decks (a ledge that gives way
@@ -163,9 +139,7 @@ function laidStretch(tiles, terrain, { stretch, shade }) {
   if (!byStretch.has(stretch.from)) {
     const pieces = piecesOf(stretch, { terrain, tiles });
     const height = heightOf(stretch, pieces);
-    const canvas = tiles.createCanvas(stretch.to - stretch.from, height);
-    const context = canvas.getContext('2d');
-    context.imageSmoothingEnabled = false;
+    const { canvas, context } = stretchCanvas(tiles, stretch, height);
     byStretch.set(stretch.from, {
       canvas,
       height,
@@ -189,6 +163,7 @@ export function drawTileStretches(painter, { stretches, terrain, tiles, cameraX,
     const sourceX = left - stretch.from;
 
     painter.context.drawImage(canvas, sourceX, 0, width, height, left, 0, width, height);
+    drawWallHoles(painter.context, { holes: look.holes, stretch, tiles, laid });
     drawLights(painter.context, { halo: look.halo, lights, x: 0, tick: look.tick, flicker: FLAME });
     drawLive(painter.context, { live, look });
   }

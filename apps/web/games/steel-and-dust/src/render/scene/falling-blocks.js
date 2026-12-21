@@ -4,7 +4,7 @@ import { blockSize, blockWarning } from '../../sim/hazards/falling-blocks.js';
 import { rideColors } from '../ride/ride-colors.js';
 import { TILE, drawCell, tileHash } from '../tiles/tile-cells.js';
 import { drawBurningWarning, drawFallingGlow } from './falling-glow.js';
-import { drawWallBrick, drawWallGap, wallBrickOf } from './wall-brick.js';
+import { drawWallBrick, holeOf, wallBrickOf } from './wall-brick.js';
 
 const TRICKLE = 5;
 
@@ -13,6 +13,8 @@ const pictureOf = (tiles, name) => {
 
   return piece?.ready ? piece.image : null;
 };
+
+const isLoose = (block) => block.state !== 'hanging' && block.state !== 'warning';
 
 // dust trickles from where the block hangs, and its shadow gathers on the floor under it
 function drawWarning(painter, { block, colors, tick }) {
@@ -80,8 +82,7 @@ export function blockPicture(block, names) {
 }
 
 function drawHanger(context, { block, art }) {
-  const open = block.state !== 'hanging' && block.state !== 'warning';
-  const hanger = pictureOf(art.tiles, open ? art.names.open : art.names.hanger);
+  const hanger = pictureOf(art.tiles, isLoose(block) ? art.names.open : art.names.hanger);
   if (hanger && block.stays) {
     context.drawImage(hanger, Math.round(block.x - hanger.width / 2), block.ceiling);
   }
@@ -113,14 +114,12 @@ function drawOne(painter, { block, game, art, kit, colors }) {
   drawFallingGlow(painter.context, { block, fx: art.fx, name: art.names.glow, height: TILE });
 }
 
-// a brick of the wall that has come loose leaves its gap, while it falls and after
-function drawGapOf(painter, { block, kit, colors, cameraX }) {
-  const loose = block.state !== 'hanging' && block.state !== 'warning';
-  const inView = loose && block.x > cameraX - 40 && block.x < cameraX + VIEW_WIDTH + 40;
-  const brick = inView && wallBrickOf(kit, block);
-  if (brick) {
-    drawWallGap(painter, brick, colors.shaft);
-  }
+export function wallHoles({ game, backdrop, mission }) {
+  return (game?.fallingBlocks ?? [])
+    .filter(isLoose)
+    .map((block) => wallBrickOf(kitOver(backdrop, mission, block), block))
+    .filter(Boolean)
+    .map(holeOf);
 }
 
 const artOf = (backdrop, colors, theme) => ({
@@ -152,9 +151,8 @@ export function drawFallingBlocks(painter, { game, backdrop, mission, cameraX })
   const colors = rideColors(mission.theme);
   const art = artOf(backdrop, colors, mission.theme);
   for (const block of game.fallingBlocks ?? []) {
-    const kit = kitOver(backdrop, mission, block);
-    drawGapOf(painter, { block, kit, colors, cameraX });
     if (shown(block, cameraX)) {
+      const kit = kitOver(backdrop, mission, block);
       drawOne(painter, { block, game, art, kit, colors });
     }
   }

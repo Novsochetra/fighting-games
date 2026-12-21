@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { wallBrickOf } from '../../../../src/render/scene/wall-brick.js';
+import { holeOf, wallBrickOf } from '../../../../src/render/scene/wall-brick.js';
 
 const tile = { width: 144, height: 64 };
 const kit = {
@@ -27,5 +27,13 @@ describe('a stone loose in a ceiling of bricks', () => {
   it('is no brick for a block that stays, or in a kit that names no bricks', () => {
     expect(wallBrickOf(kit, { x: 1988, ceiling: 120, stays: true })).toBeNull();
     expect(wallBrickOf({ ...kit, shading: {} }, { x: 1988, ceiling: 120 })).toBeNull();
+  });
+});
+
+describe('the hole a brick leaves', () => {
+  it('runs between the joints round it, through the line under the wall', () => {
+    const hole = holeOf({ left: 1976, top: 112, width: 25, height: 8 });
+
+    expect(hole).toEqual({ x: 1977, y: 113, width: 23, height: 8 });
   });
 });
