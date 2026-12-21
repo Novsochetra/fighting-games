@@ -17,8 +17,10 @@ function columnsOf(cameraX) {
 
 const pieceOf = (seed, course) => (course === 0 && seed % 2 ? 'fill' : 'deep');
 
+// a cell is picked by its place in the masonry, never by its row of the screen: the seam scrolls
+// with the ride, and its stones would change places every tick
 function drawCourse(painter, kit, { column, x, y, course, shade }) {
-  const seed = tileHash(column, y);
+  const seed = tileHash(column, course);
   drawCell(painter.context, kit, { piece: pieceOf(seed, course), seed, x, y });
 
   painter.alpha(DARKEN[course]).use(shade).rect(x, y, TILE, TILE);
@@ -31,15 +33,11 @@ function drawUnderColumn(painter, kit, { column, x, edge, shade }) {
   }
 
   const y = edge + COURSES * TILE;
-  drawCell(painter.context, kit, { piece: 'under', seed: tileHash(column, y), x, y });
+  drawCell(painter.context, kit, { piece: 'under', seed: tileHash(column, COURSES), x, y });
 
-  if (tileHash(column, y + 1) % 3) {
-    drawCell(painter.context, kit, {
-      piece: 'hang',
-      seed: tileHash(column, y + 2),
-      x,
-      y: y + TILE,
-    });
+  if (tileHash(column, COURSES + 1) % 3) {
+    const seed = tileHash(column, COURSES + 2);
+    drawCell(painter.context, kit, { piece: 'hang', seed, x, y: y + TILE });
   }
 }
 
@@ -57,13 +55,9 @@ function drawUnder(painter, kit, { cameraX, edge, gap, shade }) {
 function drawOver(painter, kit, { cameraX, edge }) {
   for (const column of columnsOf(cameraX)) {
     const x = column * TILE - cameraX;
-    const ragged = tileHash(column, edge) % 3 === 0 ? TILE / 2 : 0;
-    drawCell(painter.context, kit, {
-      piece: 'deep',
-      seed: tileHash(column, edge),
-      x,
-      y: edge - TILE + ragged,
-    });
+    const seed = tileHash(column, 0);
+    const ragged = seed % 3 === 0 ? TILE / 2 : 0;
+    drawCell(painter.context, kit, { piece: 'deep', seed, x, y: edge - TILE + ragged });
   }
 }
 

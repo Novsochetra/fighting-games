@@ -69,15 +69,21 @@ export function drawBandFronts(painter, { scene, cameraX, offsetY, riding = fals
 
 const RISE_TICKS = 30;
 const RISE = 48;
+const DROP = 72;
 
-// the zone ahead's would come down as a band of leaves cut off in mid-air, so its near fronts (the
-// grass at its foot) rise from under the screen's foot over the ride's last ticks instead
+// the zone ahead's would come down as a band of leaves cut off in mid-air, so over the ride's last
+// ticks its near fronts come in from the screen's own edges instead: the grass at its foot from
+// below, the leaves over it from above
 export function drawArrivingFronts(painter, { scene, ride, zone }) {
   const left = ride.length - ride.time;
   if (left > RISE_TICKS) {
     return;
   }
 
-  const offsetY = zone.offsetY + Math.round((Math.max(0, left) / RISE_TICKS) * RISE);
-  drawBandFronts(painter, { scene, cameraX: zone.cameraX, offsetY, riding: 'near' });
+  const away = Math.max(0, left) / RISE_TICKS;
+  const { cameraX, offsetY } = zone;
+  const rising = offsetY + Math.round(away * RISE);
+  const dropping = offsetY - Math.round(away * DROP);
+  drawBandFronts(painter, { scene, cameraX, offsetY: rising, riding: 'near' });
+  drawBandFronts(painter, { scene, cameraX, offsetY: dropping, riding: 'overhead' });
 }

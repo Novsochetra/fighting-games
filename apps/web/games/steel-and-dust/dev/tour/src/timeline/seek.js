@@ -8,6 +8,7 @@ const HERO_ON_SCREEN = 0.42;
 export function placeHero(game, x) {
   const hero = game.player;
   Object.assign(hero, { x, vx: 0, vy: 0, airborne: false });
+  Object.assign(hero, { state: 'idle', move: null, stateTime: 0 });
   hero.y = groundAt(game.terrain, x);
 }
 

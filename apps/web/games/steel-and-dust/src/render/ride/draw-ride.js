@@ -19,12 +19,7 @@ import { drawArrivingFronts, drawBandFronts, drawZoneBand } from './zone-band.js
 import { arrivalRow, rideLayout, ropeSkyRow } from './ride-layout.js';
 import { drawSkyAbove } from './band-top.js';
 import { drawArrivingSky, kitLine } from './arrival-kit.js';
-
-const kitOfZone = (scene, index) => {
-  const kit = scene.backdrop.tiles?.kits[scene.mission.zones[index]?.tiles?.kit];
-
-  return kit?.ready ? kit.image : null;
-};
+import { zoneOnRide } from './zone-kit.js';
 
 const skyOf = (art) => art?.shaft?.arrivalSky ?? 0;
 
@@ -52,12 +47,11 @@ function drawBands(painter, { view, scene, ride, layout, art }) {
   const { scroll, direction, travel } = layout;
   const index = scene.game.stage.zoneIndex;
   const zones = [
-    { cameraX: ride.from.cameraX, offsetY: direction * scroll, kit: kitOfZone(scene, index) },
-    {
+    zoneOnRide(scene, index, { cameraX: ride.from.cameraX, offsetY: direction * scroll }),
+    zoneOnRide(scene, index + 1, {
       cameraX: ride.to.cameraX,
       offsetY: direction * (scroll - travel),
-      kit: kitOfZone(scene, index + 1),
-    },
+    }),
   ];
   const grounded = Boolean(art?.carryLayers);
   // the zone ahead of a ride out of a cave is drawn first, behind the shaft (drawArrivalUnder)

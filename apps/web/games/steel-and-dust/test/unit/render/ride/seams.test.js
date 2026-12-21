@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { createPainter } from '../../../../src/render/painter.js';
-import { drawHoleShaft, drawLiftOpening } from '../../../../src/render/ride/seams.js';
+import { drawHoleShaft, drawLiftOpening, drawSeam } from '../../../../src/render/ride/seams.js';
 import { createRecordingContext } from '../../../support/recording-canvas.js';
 
 const colors = { shaft: '#111', wash: '#345' };
@@ -40,5 +40,25 @@ describe("a fall's own pit sides", () => {
 
     expect(log.filter((call) => call.startsWith('drawImage(pit,92,'))).toHaveLength(5);
     expect(log).toContain('drawImage(pit,92,40)');
+  });
+});
+
+// where on the kit each cell is cut from, whatever row of the screen it lands on
+const cellsOf = (log) =>
+  log.filter((call) => call.startsWith('drawImage(')).map((call) => call.split(',').slice(1, 5));
+
+describe('the masonry a kit of cells carries past a zone', () => {
+  const seamAt = (edge, below) => {
+    const { context, log } = createRecordingContext(null);
+    const kit = picture('kit', 128, 128).image;
+    drawSeam(createPainter(context), { kit, cameraX: 40, edge, below, gap: null, shade: '#345' });
+
+    return cellsOf(log);
+  };
+
+  it.each([true, false])('keeps every stone as the ride scrolls it (below: %s)', (below) => {
+    expect(seamAt(60, below).length).toBeGreaterThan(20);
+    expect(seamAt(61, below)).toEqual(seamAt(60, below));
+    expect(seamAt(93, below)).toEqual(seamAt(60, below));
   });
 });

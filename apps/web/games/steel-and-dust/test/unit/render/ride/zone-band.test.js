@@ -15,15 +15,20 @@ vi.mock('../../../../src/render/draw-scene.js', async (importOriginal) => ({
 }));
 
 const image = (name) => ({ width: 400, height: 40, recordingId: () => `img(${name})` });
-const front = (name, parallax) => ({
+const front = (name, parallax, offsetY = 176) => ({
   name,
   parallax,
-  offsetY: 176,
+  offsetY,
   ready: true,
   image: image(name),
 });
 const zoneScenes = {
-  byName: { terrace: { layers: [], fronts: [front('grass', 1.3), front('crane', 1)] } },
+  byName: {
+    terrace: {
+      layers: [],
+      fronts: [front('grass', 1.3), front('leaves', 1.2, -40), front('crane', 1)],
+    },
+  },
 };
 const mission = { length: 3000, zones: [{ left: 0, right: 1152, scene: 'terrace' }] };
 const zoom = { time: 0, duration: 1, amount: 0, x: 0, y: 0 };
@@ -56,7 +61,7 @@ describe("the zone left's fronts on a ride", () => {
   it('sink with its band, every one of them', () => {
     const log = drawn((painter) => drawBandFronts(painter, { scene, cameraX: 0, offsetY: 40 }));
 
-    expect(frontRows(log)).toEqual({ grass: 40, crane: 40 });
+    expect(frontRows(log)).toEqual({ grass: 40, leaves: 40, crane: 40 });
   });
 
   it('are not drawn once the band is two screens away', () => {
@@ -80,10 +85,10 @@ describe("the zone ahead's near fronts at the end of a ride", () => {
     expect(arriving(380).some((entry) => entry.startsWith('drawImage('))).toBe(false);
   });
 
-  it('rise from under the screen into place, the nearest only', () => {
-    expect(frontRows(arriving(390))).toEqual({ grass: -2 + 48 });
-    expect(frontRows(arriving(405))).toEqual({ grass: -2 + 24 });
-    expect(frontRows(arriving(420))).toEqual({ grass: -2 });
+  it("come in from the screen's edges, the nearest only: grass from below, leaves from above", () => {
+    expect(frontRows(arriving(390))).toEqual({ grass: -2 + 48, leaves: -2 - 72 });
+    expect(frontRows(arriving(405))).toEqual({ grass: -2 + 24, leaves: -2 - 36 });
+    expect(frontRows(arriving(420))).toEqual({ grass: -2, leaves: -2 });
   });
 });
 

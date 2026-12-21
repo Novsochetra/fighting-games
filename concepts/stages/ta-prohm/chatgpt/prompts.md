@@ -17,6 +17,9 @@ Two more pictures followed the ground:
 | The road's breakables   | `chatgpt-props.png` (halved, its outlines kept)        | `chatgpt_props.py`    |
 | The Yard's middle layer | `chatgpt-yard-shrines.png`, `chatgpt-yard-gallery.png` | `chatgpt_yard_mid.py` |
 
+`hanging_ropes.py` runs the ropes of the Roof's hanging stones up out of the view, and
+`shaft_vine_tips.py` draws the vines before the lift's shaft to points where they start and end.
+
 `yard_fall.py` builds the Yard's fall from its own ground: the hole its floor leaves, the broken
 sides of the shaft under it and the pieces that tumble past, as Bokor's and Banteay Srei's falls are
 drawn. `yard_brick_tree.py` moved the tree on its brick plinth from the Yard's trunks layer onto the road,
@@ -148,4 +151,40 @@ Put these 4 pieces far apart on a flat magenta background:
 3. The same support after it broke: a low flat pile of broken posts, the snapped beam, splinters and loose rope, about twice as wide as it is tall. No stone. It lies on one flat straight ground line.
 4. Only the heavy broken stone block from piece 1, with nothing under it.
 Every piece is whole. No wall, no floor, no plants around it, no shadows on the background, no characters, no text, no grid lines.
+```
+
+## The Gallery Roof's gallery wall
+
+The low gallery's back wall (`chatgpt-gallery-wall.png`), whole from its foot to its broken top. The
+wall before it ended in loose stones cut on a straight line. `chatgpt_gallery_wall.py` takes it to the
+shade under the roofs; it is 208 x 80 px, the width of the gallery. Clean this one with `--width 213`.
+
+```text
+Pixel art background wall for a 2D side-scrolling game. Exact front view at eye level, completely flat, like a drawing on paper. No perspective: no top faces, no side faces, no floor.
+One whole piece: the back wall of a small roofless stone gallery in an old Khmer temple (Ta Prohm), in the shade. The wall is twice as wide as it is tall. From top to bottom:
+(1) a finished top edge: one row of long pale sandstone ridge slabs with rounded ends, each slab with a dark thin outline, and under it one row of big rounded roof stones, each stone whole with rounded corners and a dark outline. The top edge is old: in one place, near the middle, two slabs are gone, so the edge steps down one row and steps up again, but each stone beside the hole is still whole and rounded.
+(2) a carved flat band of small lotus petals.
+(3) a plain wall of grey-green sandstone blocks with three dark doorways, the same size, evenly spaced, each with a simple carved stone frame; inside each doorway it is almost black, with a few fallen stones.
+(4) a straight flat bottom line.
+The left end and the right end are straight vertical ends made of whole corner stones with rounded corners and a dark outline.
+The top slabs are a little lit by warm late afternoon light from the upper left. Everything under them is in cool blue-green shade, dark and calm, low contrast, so characters in front of it are easy to see.
+Colours: grey-green sandstone, cool slate, dark moss, warm tan only on the top slabs. One pixel size everywhere, big clean square pixels, dark thin outlines.
+The wall fills most of the picture and is not cut by the picture edge. Landscape picture, 3:2. Flat pure magenta background (#FF00FF).
+No plants, no tree roots, no characters, no text, no grid lines, no shadows on the background.
+```
+
+## The Gallery Roof's root bridge
+
+The bridge before it had stone ends that lay over the road. This one (`chatgpt-root-bridge.png`) fills
+its gap from bank to bank and no more: `chatgpt_root_bridge.py` joins its two ends at a crossing of the
+roots, 64 px in all. Clean this one with `--width 98 --colours 48`.
+
+```text
+Pixel art prop for a 2D side-scrolling game. Exact side view at eye level, flat, no perspective: no top faces, nothing seen from above.
+A short living root bridge that fills a gap between two stone walls, on the roof of an old Khmer temple (Ta Prohm). The bridge is four times as wide as it is tall. 4 or 5 thick old tree roots, twisted together like a strong rope, run from the left side to the right side.
+The top line is almost flat, so a hero can walk on it; it hangs down only a very little in the middle. Three thin roots are tied around the thick ones, and a few short thin rootlets and a little moss hang under it, with natural pointed ends.
+At the left end and at the right end the roots open like the fingers of a hand and press flat against an invisible vertical wall: each end stops on one straight vertical line, and at each end the bridge is a little taller than in the middle, because some root fingers go up and some go down along that line. Do not draw the walls, no stones, no posts, no platforms.
+Colours: warm tan and grey-brown root bark, honey light on the top edge from the upper left, dark cool blue-brown shade under it, a little moss green. Calm, soft colours, not bright. One pixel size everywhere, big clean square pixels, dark thin outline around the whole piece.
+The whole bridge is visible and is not cut by the picture edge, and it fills most of the picture width. Landscape picture, 3:2. Flat pure magenta background (#FF00FF).
+No ground, no leaves in the air, no characters, no text, no grid lines, no shadows on the background.
 ```

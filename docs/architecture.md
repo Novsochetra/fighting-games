@@ -1721,7 +1721,10 @@ length.
   clock waits and no one can be hurt. `src/render/ride/draw-ride.js` draws the zone left and the zone
   ahead each whole, shifted down (or up) the screen and cut to their own screen, the shaft's tall
   layers between them (`rides` in the backdrop data), the plates cross-fading, and the heroes on
-  their carrier (a lift, or the slabs of the broken floor); `setLayer` takes the ride's offset. After
+  their carrier (a lift, or the slabs of the broken floor); `setLayer` takes the ride's offset. Past
+  the cut a zone's ground runs on into the shaft: a kit with a block tile lays that same wall on and
+  ends it in its slabs (`seam-blocks.js`), any other its cells, picked by their place in the masonry
+  and never by their row of the screen, or they would change every tick (`seams.js`). After
   the ride the camera never looks back down the road it skipped (`roadFrom`) and holds still until
   the heroes walk off the spot they landed on. A lift may set them down over open air, on a deck
   left where it arrived (a deck whose picture is `ride: true` is drawn by the ride, as its carrier).

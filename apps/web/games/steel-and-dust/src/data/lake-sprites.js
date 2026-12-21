@@ -134,10 +134,5 @@ export const LAKE_PROP_SETS = {
   kohKer: { breakables: 'kkBreakables', fence: 'fence', planks: 'planks' },
   bokor: { breakables: 'bokorBreakables', fence: 'kulenFence', planks: 'kulenPlanks' },
   kohRong: { breakables: 'krBreakables', fence: 'fence', planks: 'planks' },
-  taProhm: {
-    breakables: 'tpBreakables',
-    fence: 'tpFence',
-    planks: 'tpPlanks',
-    plankWarning: 'dust',
-  },
+  taProhm: { breakables: 'tpBreakables', fence: 'tpFence', planks: 'planks' },
 };

@@ -6,6 +6,7 @@ import { sliceShown, whereShown } from '../../../../dev/tour/src/timeline/shown.
 import { missionAt } from '../../../../src/data/missions/index.js';
 import { openExit } from '../../../../src/sim/stage/exits.js';
 import { startPlay } from '../../../../src/sim/stage/flow.js';
+import { riderDrift } from '../../../../src/sim/stage/ride-motion.js';
 import { createScenarioGame } from '../../../support/game-driver.js';
 
 const TA_PROHM = 14;
@@ -45,13 +46,14 @@ describe('what the tour timeline shows of the game', () => {
     seekRide(game, mission, { zone: LIFT, share: 0.5 });
     const stretch = rideStretches(mission).find(({ zone }) => zone === LIFT);
     const { at, from, width } = sliceShown(game, mission);
-    const { screenX } = game.stage.exit.to;
+    const { exit } = game.stage;
+    const ridersX = exit.to.screenX + riderDrift(exit);
 
     expect(whereShown(game, mission)).toBe('Lift up to Gallery Roof · 50%');
     expect(at).toBeGreaterThanOrEqual(stretch.from);
     expect(at + width).toBeLessThanOrEqual(stretch.to);
-    expect(screenX).toBeGreaterThan(from);
-    expect(screenX).toBeLessThan(from + width);
+    expect(ridersX).toBeGreaterThan(from);
+    expect(ridersX).toBeLessThan(from + width);
     expect(from + width).toBeLessThanOrEqual(VIEW);
   });
 });

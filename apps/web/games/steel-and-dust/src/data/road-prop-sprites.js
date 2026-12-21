@@ -60,14 +60,6 @@ export const ROAD_PROP_SPRITES = {
     anchorX: 33,
     anchorY: 8,
   },
-  tpPlanks: {
-    file: 'tp-planks.png',
-    frameWidth: 64,
-    frameHeight: 16,
-    frames: 3,
-    anchorX: 32,
-    anchorY: 0,
-  },
   tpFence: {
     file: 'tp-fence.png',
     frameWidth: 36,

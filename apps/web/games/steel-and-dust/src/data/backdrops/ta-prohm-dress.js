@@ -109,6 +109,7 @@ const OWN_FILES = {
   'brick-tree': { behind: true },
   // the fallen gate tower lies behind the Yard's terrace, its left edge on its spot
   gopura: { file: 'piece-gopura', anchor: 'left', behind: true },
+  'gallery-wall': { file: 'gallery-wall', anchor: 'left', behind: true },
   'prop-bare': { file: 'prop-bare' },
   'lift-post-l': { file: 'lift-post-l' },
   'lift-post-r': { file: 'lift-post-r' },

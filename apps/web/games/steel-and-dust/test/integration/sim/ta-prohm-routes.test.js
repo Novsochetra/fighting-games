@@ -85,22 +85,18 @@ describe('the routes of Ta Prohm', () => {
     expect(riseOf(walkTo(game, at(1860)))).toBe(48);
   });
 
-  it('takes both ways at the weak roof: over by the stones, or down through it and up the steps', () => {
+  it('takes both ways at the roofless gallery: over by the stones, or down into it and up the steps', () => {
     const over = routeGame('taProhm', 2);
-    startAt(over.game, over.at(830), { onDeck: true });
+    startAt(over.game, over.at(780));
 
-    expect(riseOf(hop(over.game, { to: over.at(894), settle: 0 }))).toBe(96);
-    expect(riseOf(hop(over.game, { to: over.at(958) }))).toBe(112);
+    expect(riseOf(hop(over.game, { from: over.at(790), to: over.at(856) }))).toBe(96);
+    expect(riseOf(hop(over.game, { to: over.at(928) }))).toBe(112);
     expect(riseOf(hop(over.game, { to: over.at(1040) }))).toBe(48);
 
     const under = routeGame('taProhm', 2);
-    startAt(under.game, under.at(832), { onDeck: true });
+    startAt(under.game, under.at(780));
 
-    expect(riseOf(under.game.player)).toBe(80);
-
-    step(under.game, 120);
-
-    expect(riseOf(under.game.player)).toBe(16);
+    expect(riseOf(walkTo(under.game, under.at(816)))).toBe(16);
     expect(riseOf(hop(under.game, { from: under.at(990), to: under.at(1040) }))).toBe(48);
   });
 

@@ -37,14 +37,17 @@ export const ROOT_TUNNELS = {
     [896, 960, 216, 152],
     [960, 1008, 216, 88],
   ],
+  // they go on over the view behind the holes in the stone overhead, as a hole with no wall behind
+  // it showed on the rides as a square of sky
   backs: [
-    [0, 224, 152, -32, 'back-hall'],
+    [0, 224, 216, -32, 'back-hall'],
     [224, 544, 152, 64, 'back-niches'],
+    [352, 400, 216, 152, 'back-hall'],
     [544, 752, 152, 16, 'back-roots'],
     // the hall's plain stones over the niches, which stop short of the ceiling here
-    [752, 864, 152, 122, 'back-hall'],
+    [752, 864, 216, 122, 'back-hall'],
     [752, 864, 122, 0, 'back-niches'],
-    [864, 912, 152, 72, 'back-hall'],
+    [864, 912, 216, 72, 'back-hall'],
     [912, 1008, 152, 0, 'back-niches'],
     [1008, 1152, 216, 138, 'back-hall'],
     [1008, 1152, 138, 16, 'back-niches'],
@@ -123,6 +126,10 @@ export const ROOT_TUNNELS = {
     width: 80,
     ride: 480,
     ease: [40, 50],
+    // where the camera keeps a hero, so the road does not slide away under them as they step off
+    arriveAt: 120,
+    // the lift comes up in front of the roof's own stones, with no hole cut in them
+    opening: false,
     art: 'rootLift',
   },
 };

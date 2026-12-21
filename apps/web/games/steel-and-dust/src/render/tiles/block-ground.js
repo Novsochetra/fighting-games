@@ -10,13 +10,22 @@ const LIT_BLOCKS = 2;
 const BLOCK_CELLS = 2;
 const ROWS = Math.ceil(VIEW_HEIGHT / CELL);
 
-function shadeDepth(context, { x, y, depth }, shading) {
+export function depthShadeAt(depth, shading) {
   const steps = Math.floor(depth / BLOCK_CELLS) - LIT_BLOCKS;
   if (!shading?.depthShade || !shading.color || steps <= 0) {
+    return 0;
+  }
+
+  return Math.min(shading.depthMax ?? 1, steps * shading.depthShade);
+}
+
+function shadeDepth(context, { x, y, depth }, shading) {
+  const alpha = depthShadeAt(depth, shading);
+  if (alpha <= 0) {
     return;
   }
 
-  context.globalAlpha = Math.min(shading.depthMax ?? 1, steps * shading.depthShade);
+  context.globalAlpha = alpha;
   context.fillStyle = shading.color;
   context.fillRect(x, y, CELL, CELL);
   context.globalAlpha = 1;

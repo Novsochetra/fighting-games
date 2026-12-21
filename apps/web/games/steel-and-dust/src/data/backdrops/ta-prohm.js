@@ -47,11 +47,11 @@ export const TA_PROHM = {
       depthMax: 0.42,
     },
   ],
-  backTextures: ['back-hall', 'back-niches', 'back-roots', 'back-earth', 'back-gallery'],
+  backTextures: ['back-hall', 'back-niches', 'back-roots', 'back-earth'],
   // the Roof's root bridge and hanging stones and the court's root arch: decks drawn from a picture
   decks: {
     rootBridge: { file: 'root-bridge', walk: 7 },
-    hangingStone: { file: 'hanging-stone', walk: 55, sink: 2 },
+    hangingStone: { file: 'hanging-stone', walk: 164, sink: 2 },
     rootArch: { file: 'dress/root-arch', walk: 3 },
   },
   dress: TA_PROHM_DRESS,

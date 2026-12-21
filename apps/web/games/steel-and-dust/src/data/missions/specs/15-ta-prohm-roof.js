@@ -1,53 +1,54 @@
 // Ta Prohm's Gallery Roof, on the ridges of the galleries among the crowns: out of the shaft onto
-// the roof, a fight, a root bridge over open air, a tree astride the ridge, a weak roof that drops
-// the heroes into the gallery or lets them hop on over the stones, a fight the roots join, the
-// hanging stones over the second gap, and the fallen trunk that leads to the Great Tree
+// the roof, a fight, a root bridge over open air, a tree astride the ridge, a gallery with no roof
+// left, to drop into or to cross on its hanging stones, a fight the roots join, the hanging stones
+// over the second gap, and the fallen trunk that leads to the Great Tree
 export const GALLERY_ROOF = {
   label: 'Gallery Roof',
   scene: 'roof',
   screens: 4,
   tiles: 'tpRoof',
+  // the zone starts 4 px into a tile cell, so its steps and banks stand 4 px short of a cell's edge
+  // from here, where the stones are drawn, and what joins them (the bridge, the gallery) meets them
   ground: [
     [-300, 120],
     [0, 120],
     [0, 48],
-    [576, 48],
-    [640, 64],
-    [656, 64],
-    [656, 80],
-    [800, 80],
-    [800, 16],
-    [1008, 16],
-    [1008, 32],
-    [1024, 32],
-    [1024, 48],
-    [1248, 48],
-    [1392, 48],
-    [1536, 48],
+    [572, 48],
+    [636, 64],
+    [652, 64],
+    [652, 80],
+    [796, 80],
+    [796, 16],
+    [1004, 16],
+    [1004, 32],
+    [1020, 32],
+    [1020, 48],
+    [1244, 48],
+    [1388, 48],
+    [1532, 48],
     [1836, 48],
   ],
   // two gaps open to the air, the roofless gallery far below in the first, and under the trunk
   moats: [
-    [576, 640, 'air', 'gap-deep'],
-    [1248, 1392, 'air', 'gap-deep'],
-    [1536, 1836, 'air'],
+    [572, 636, 'air', 'gap-deep'],
+    [1244, 1388, 'air', 'gap-deep'],
+    [1532, 1836, 'air'],
   ],
   platforms: [
-    { at: 576, width: 64, top: 48, kind: 'rootBridge', solid: true },
-    { at: 880, width: 32, top: 96, kind: 'hangingStone' },
-    { at: 944, width: 32, top: 112, kind: 'hangingStone' },
+    { at: 572, width: 64, top: 48, kind: 'rootBridge', solid: true },
+    { at: 840, width: 32, top: 96, kind: 'hangingStone' },
+    { at: 912, width: 32, top: 112, kind: 'hangingStone' },
     { at: 1280, width: 32, top: 48, kind: 'hangingStone' },
     { at: 1336, width: 32, top: 64, kind: 'hangingStone' },
     // the fallen trunk's deck, nobody drops through it
     { at: 1500, width: 380, top: 48, kind: 'tpTrunk', solid: true },
   ],
-  // the weak roof over the low gallery
-  fallingPlanks: [832],
-  backs: [[800, 1008, 96, 16, 'back-gallery', { cap: true }]],
   dress: [
-    [60, 'roof-fern'],
-    [130, 'monkey-sit2'],
-    [200, 'roof-leaves'],
+    [36, 'roof-fern'],
+    // clear of the lift, which lands at 120 to 200
+    [246, 'monkey-sit2'],
+    [310, 'roof-leaves'],
+    [796, 'gallery-wall', 'behind'],
     [420, 'rope-pots'],
     [540, 'stones'],
     [690, 'tree-leg-l', 'behind'],
@@ -65,7 +66,7 @@ export const GALLERY_ROOF = {
     [1110, 'roof-moss'],
   ],
   breakables: [
-    [90, 'crate'],
+    [70, 'crate'],
     [500, 'jar'],
     [700, 'basket'],
     [860, 'sack'],

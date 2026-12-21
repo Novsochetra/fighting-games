@@ -142,10 +142,15 @@ export function layersOfPlane(mission, zoneScenes, plane) {
 // under a ride's open sky a layer that stands near the road (`ride: false`: water, a wall, the
 // next tiers) is left out of the still sky, as the road it stands on scrolls away under the heroes;
 // the zone ahead's band brings its own down with it (`riding: 'grounded'`), only those
-// and as the ride ends its near fronts (`riding: 'near'`, the grass at its foot) rise into place
+// and as the ride ends its near fronts come into place: the grass at its foot (`riding: 'near'`)
+// from below, the leaves over it (`'overhead'`) from above
+const isNear = (layer) => (layer.parallax ?? 1) > 1;
+const isOverhead = (layer) => (layer.offsetY ?? 0) < 0;
+
 const RIDE_SHOWS = {
   grounded: (layer) => layer.ride === false,
-  near: (layer) => (layer.parallax ?? 1) > 1,
+  near: (layer) => isNear(layer) && !isOverhead(layer),
+  overhead: (layer) => isNear(layer) && isOverhead(layer),
 };
 
 const shownOnRide = ({ layer }, riding) =>

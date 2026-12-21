@@ -7,7 +7,7 @@ import { TONLE_SAP } from '../../support/lake-game.js';
 
 const { terrain } = TONLE_SAP;
 // Phnom Kulen sets the same jars, stakes and planks along its trail in its own art, Ta Prohm
-// its jars, its root curtain and its weak roof, Preah Vihear its own on the climb, and Koh Ker
+// its jars and its root curtain, Preah Vihear its own on the climb, and Koh Ker
 // its looters' crates, jars and sacks and the palisade in the Red Gate, Bokor and Koh Rong their
 // own on the way and Banteay Srei the raiders' crates, jars and baskets of loot
 const others = MISSIONS.filter(

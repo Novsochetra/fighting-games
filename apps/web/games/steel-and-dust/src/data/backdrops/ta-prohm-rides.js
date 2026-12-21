@@ -5,6 +5,8 @@ const FRONT = { name: 'shaft-front', parallax: 1.25, front: true };
 
 export const TA_PROHM_RIDES = {
   yardFall: {
+    // the Yard's leaves go up with it, not out in one frame
+    carryFronts: true,
     // no flat slabs: the floor falls as its own broken paving (fall-debris), out of a hole with
     // broken brick sides (fall-hole, fall-hole-shaft)
     carrier: { slabs: 0 },
@@ -23,6 +25,8 @@ export const TA_PROHM_RIDES = {
     },
   },
   rootLift: {
+    // the Roof's leaves and ferns come in as the lift lands, not in one frame after it
+    carryFronts: true,
     // its root cable runs up from the knot over the deck out of the view
     carrier: {
       name: 'lift',
@@ -39,7 +43,10 @@ export const TA_PROHM_RIDES = {
         { name: 'shaft-low', from: 0 },
         { name: 'shaft-high', from: 684 },
         { name: 'shaft-band', from: 656 },
-        { ...FRONT, parallax: 1.3, repeat: true },
+        // its vines start and end in points, never on a straight cut
+        { ...FRONT, name: 'shaft-front-tips', parallax: 1.3 },
+        { ...FRONT, parallax: 1.3, from: 228, repeat: true },
+        { ...FRONT, name: 'shaft-front-ends', parallax: 1.3, from: 228 + 684 * 2 },
       ],
     },
   },

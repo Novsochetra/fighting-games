@@ -1,5 +1,6 @@
 import { VIEW_HEIGHT } from '../../config.js';
 import { rideColors } from './ride-colors.js';
+import { drawBlockSeam } from './seam-blocks.js';
 import { drawHoleShaft, drawLiftOpening, drawSeam } from './seams.js';
 
 // how far the courses carried under a zone reach into the shaft
@@ -10,28 +11,40 @@ const holeOnScreen = (ride) => ({
   to: ride.from.screenX + ride.carrier.width,
 });
 
+function drawZoneSeam(painter, { zone, below, gap, shade, terrain }) {
+  const { kit, wall, cameraX, offsetY } = zone;
+  if (wall) {
+    drawBlockSeam(painter, wall, { cameraX, offsetY, below, gap, terrain });
+
+    return;
+  }
+
+  const edge = below ? offsetY + VIEW_HEIGHT : offsetY;
+  drawSeam(painter, { kit, cameraX, edge, below, gap, shade });
+}
+
 // the zone below may have no course of stone laid over its top (`seams: 'under'`): one under open
 // sky, where it would hang across the sky as a band, or one whose own wall goes on up as the shaft;
 // the zone above still shows its underside
-function drawSeams(painter, { ride, lower, upper, art, shade }) {
+function drawSeams(painter, { ride, lower, upper, art, shade, terrain }) {
   const seams = art?.shaft?.seams ?? true;
   if (!seams) {
     return;
   }
 
   const gap = ride.kind === 'fall' ? holeOnScreen(ride) : null;
-  const edge = upper.offsetY + VIEW_HEIGHT;
-  drawSeam(painter, { kit: upper.kit, cameraX: upper.cameraX, edge, below: true, gap, shade });
+  drawZoneSeam(painter, { zone: upper, below: true, gap, shade, terrain });
   if (seams !== 'under') {
-    drawSeam(painter, { kit: lower.kit, cameraX: lower.cameraX, edge: lower.offsetY });
+    drawZoneSeam(painter, { zone: lower, below: false });
   }
 
-  drawHoleShaft(painter, { picture: art?.holeShaft, gap, edge });
+  drawHoleShaft(painter, { picture: art?.holeShaft, gap, edge: upper.offsetY + VIEW_HEIGHT });
 }
 
 export function drawJoins(painter, { scene, ride, lower, upper, art }) {
   const colors = rideColors(scene.theme);
-  drawSeams(painter, { ride, lower, upper, art, shade: colors.wash });
+  const { terrain } = scene.game ?? {};
+  drawSeams(painter, { ride, lower, upper, art, shade: colors.wash, terrain });
 
   if (ride.kind === 'lift' && ride.opening !== false) {
     const edge = upper.offsetY + VIEW_HEIGHT;

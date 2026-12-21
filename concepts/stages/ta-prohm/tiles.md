@@ -23,4 +23,4 @@ Run it as any batch: `COMFY_URL=… python3 scripts/gen.py scripts/batch-blocks.
 
 Before the sheets reach the game, the cutter needs a Ta Prohm copy: Koh Ker's `kk_blocks.py` reads
 Koh Ker's ramps and paintings folder. The back walls (`back-niches`, `back-roots`, `back-earth`,
-`back-gallery`) and the decks are not tile kits and stay as they are.
+`gallery-wall`) and the decks are not tile kits and stay as they are.
