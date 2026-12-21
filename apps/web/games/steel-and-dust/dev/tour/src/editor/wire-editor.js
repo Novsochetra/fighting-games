@@ -11,6 +11,7 @@ import { changedDocs, createEditSession } from './edit-session.js';
 import { installPanel } from './install-panel.js';
 import { lookAt } from './live-mission.js';
 import { readColors } from './overlay-draw.js';
+import { piecesIn } from './pieces-in.js';
 import { installPointer } from './pointer.js';
 import { createTimelineMarks } from './timeline-marks.js';
 
@@ -65,6 +66,7 @@ export function wireEditor({ doc, handle, game, frame, tour }) {
     editing: () => editor.editing,
     onFrame: () => drawEditorFrame(context),
     onKey: (event) => editorKey(event, { editing: editor.editing, picked: editor.picked, actions }),
+    piecesIn: (area) => piecesIn(editor, area),
     lookAlong: (x) => lookAt(live, x - VIEW_WIDTH / 2),
   };
 }
