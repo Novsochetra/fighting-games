@@ -60,7 +60,7 @@ export const TEMPLE_YARD = {
     [112, 'brick-tree', 'behind'],
     [-262, 'fern'],
     [-214, 'stones'],
-    [-168, 'naga-rail'],
+    [-199, 'naga-rail', -3],
     [-96, 'stone-lantern'],
     [-52, 'grass'],
     [10, 'doorframe'],
