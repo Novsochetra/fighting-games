@@ -23,7 +23,7 @@ const DOORWAYS = {
 const SPRITES = {
   // the raiders' log dam on the river of Lingas: its feet are the middle of its plank deck, which
   // the dam's walkway on the road runs along
-  kulenDam: { file: 'kulen-dam.png', width: 182, paintedRight: 181, feetX: 89, feetY: 88 },
+  kulenDam: { file: 'kulen-dam.png', width: 178, paintedRight: 178, feetX: 88, feetY: 76 },
   // Preah Vihear ends at the cliff's lip over open air: its closing wall is a clear picture but
   // for a fleck of slate at its foot, standing in the air below the edge, so no gate of an older
   // road is ever seen and the scaffold ride carries nothing up into view

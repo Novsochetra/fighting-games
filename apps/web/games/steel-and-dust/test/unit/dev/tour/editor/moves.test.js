@@ -62,7 +62,7 @@ describe('dragging a thing in the scene', () => {
       zones: [
         {
           covers: [[232, 'cover-lintel', { width: 41, height: 40 }]],
-          platforms: [{ at: 60, width: 80, rise: 30, kind: 'bamboo' }],
+          platforms: [{ at: 60, width: 80, rise: 30, kind: 'oldtimber' }],
         },
       ],
     };
@@ -70,7 +70,13 @@ describe('dragging a thing in the scene', () => {
       applyOps(spec, moveOps(spec, ref(list, 0), { dx: 0, dy: -20 })).zones[0][list][0];
 
     expect(lift('covers')).toEqual([232, 'cover-lintel', { width: 41, height: 40, where: 20 }]);
-    expect(lift('platforms')).toEqual({ at: 60, width: 80, rise: 50, kind: 'bamboo', legsUp: 20 });
+    expect(lift('platforms')).toEqual({
+      at: 60,
+      width: 80,
+      rise: 50,
+      kind: 'oldtimber',
+      legsUp: 20,
+    });
   });
 
   it('moves a painted layer along and down the screen, writing no shift of 0', () => {

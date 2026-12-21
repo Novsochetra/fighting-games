@@ -20,6 +20,13 @@ describe('a lake sprite', () => {
       `drawImage(img(blast.png),${2 * frameWidth},0,${frameWidth},${frameHeight},${100 - anchorX},${50 - anchorY},${frameWidth},${frameHeight})`,
     );
   });
+
+  it('draws a sheet of a finer density as large on the road as the coarse ones', () => {
+    const { context, log } = createRecordingContext(null);
+    drawLakeFrame(context, sheets, { name: 'kulenFence', frame: 1, x: 100, y: 50 });
+
+    expect(log).toContain('drawImage(img(kulen-fence.png),80,0,80,84,80,9,40,42)');
+  });
 });
 
 describe('a lake sprite turned to face left', () => {

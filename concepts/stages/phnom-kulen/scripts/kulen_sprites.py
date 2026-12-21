@@ -1,5 +1,5 @@
-"""The Phnom Kulen sprites: breakables, barricade and bridge planks (one world pixel a pixel, the
-Tonle Sap's frame layouts), three platform decks and the stockade gate (half scale, two sprite
+"""The Phnom Kulen sprites: breakables and bridge planks (one world pixel a pixel, the Tonle
+Sap's frame layouts), two platform decks and the stockade gate (half scale, two sprite
 pixels a world pixel). Boxes are in the paintings' own pixels.
 """
 import numpy as np
@@ -9,7 +9,6 @@ from kulen_cut import cut, fold, frames, keyed_band, resized, settled
 
 # the breakables share one scale, so a jar stands as tall beside a crate as it would
 GOODS_SCALE = 0.072
-FENCE_SCALE = 0.09
 GATE_SCALE = 0.273
 # the stockade gate and its smashed twin are painted side by side, 666 pixels apart
 GATE_BOXES = ((40, 20, 652, 746), (706, 20, 1318, 746))
@@ -21,8 +20,6 @@ BARK = (93, 49, 51, 255)
 BARK_EDGE = (34, 30, 44, 255)
 # the log deck's stumps: their last rows of bark, run on once more below them
 STUMP_ROWS = 12
-# the barricade's red flag on its pole, painted over the sandbags
-FLAG = (696, 180, 846, 300)
 # the rope bridge, three spans of k3-bridge-break-b, each 454 painted pixels between its posts' outer
 # edges, scaled to the 66 columns of the Tonle Sap's planks; its planks hang from the rope on row 24
 BRIDGE_SCALE = 0.145
@@ -43,20 +40,6 @@ def breakables(painting):
     ]
 
     return fold(frames(pieces, 48, 30), 32)
-
-
-def fence(painting):
-    # whole, hit once and wrecked: the barricade, the same with its flag shot away, then its stub;
-    # the plain stakes the sheet paints first would grow into the barricade at the first blow
-    sheet = painting('k2-barricade-break')
-    barricade = (478, 190, 900, 554)
-    pieces = [
-        cut(sheet, barricade, FENCE_SCALE, main=True),
-        cut(sheet, barricade, FENCE_SCALE, drop=[FLAG], main=True),
-        cut(sheet, (946, 404, 1324, 554), FENCE_SCALE, main=True),
-    ]
-
-    return fold(frames(pieces, 40, 42), 24)
 
 
 def lifted_reds(image, gain=1.7):
@@ -112,11 +95,11 @@ def leg_runs(row_alpha):
     return sorted(sorted(runs, key=lambda run: run[0] - run[1])[:2])
 
 
-def platform(painting, box, drop=(), margin=0):
+def platform(painting, box, margin=0):
     # a deck 160 wide, `margin` clear columns at each side; its last row is redrawn as the clean
     # cross-section of its two legs, which the game stretches down to the ground
     sheet = painting('k2-platforms')
-    full = cut(sheet, box, 1, drop=drop)
+    full = cut(sheet, box, 1)
     width = PLATFORM_WIDTH - 2 * margin
     painted = resized(full, size=(width, round(full.height * width / full.width)))
     deck = Image.new('RGBA', (PLATFORM_WIDTH, painted.height))
@@ -145,7 +128,6 @@ def platforms(painting):
     log, numbers = platform(painting, (696, 40, 1320, 318), margin=2)
 
     return {
-        'bamboo': platform(painting, (62, 64, 626, 252), drop=[(206, 145, 484, 360)]),
         'logdeck': (plain_legs(log), numbers),
         'brickslab': platform(painting, (52, 436, 640, 662)),
     }
@@ -214,7 +196,6 @@ def gate_numbers(whole, broken):
 def sprites(painting):
     out = [
         ('lake/kulen-breakables.png', breakables(painting), '8 frames 48x30, anchor 24,29'),
-        ('lake/kulen-fence.png', fence(painting), '3 frames 40x42, anchor 20,41'),
         ('lake/kulen-planks.png', planks(painting), '3 frames 66x87, anchor 33,8'),
     ]
     for name, (deck, numbers) in platforms(painting).items():

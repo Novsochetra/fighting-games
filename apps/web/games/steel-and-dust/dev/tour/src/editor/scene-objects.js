@@ -81,14 +81,15 @@ function byZone(spec, list, laid) {
 
 function spriteThing(spec, { ref, laid }, { sheets, name, frame, layer }) {
   const sprite = LAKE_SPRITES[name];
+  const { density = 1 } = sprite;
   const box = {
-    left: Math.round(laid.x) - sprite.anchorX,
-    top: Math.round(laid.y) - sprite.anchorY,
-    width: sprite.frameWidth,
-    height: sprite.frameHeight,
+    left: Math.round(laid.x) - sprite.anchorX / density,
+    top: Math.round(laid.y) - sprite.anchorY / density,
+    width: sprite.frameWidth / density,
+    height: sprite.frameHeight / density,
   };
   const image = sheets?.ready[name] ? sheets.images[name] : null;
-  const mask = image ? { image, sx: frame * sprite.frameWidth, sy: 0 } : null;
+  const mask = image ? { image, sx: frame * sprite.frameWidth, sy: 0, density } : null;
 
   return thing(spec, ref, { box, mask, layer });
 }

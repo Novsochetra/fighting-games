@@ -16,11 +16,10 @@ describe("Phnom Kulen's obstacles", () => {
     for (const [role, name] of Object.entries(LAKE_PROP_SETS.kulen)) {
       const own = LAKE_SPRITES[name];
       const lake = LAKE_SPRITES[LAKE_PROP_SETS.lake[role]];
-      expect(own, role).toMatchObject({
-        frameWidth: lake.frameWidth,
-        frameHeight: lake.frameHeight,
-        frames: lake.frames,
-      });
+      const { density = 1 } = own;
+      expect(own.frameWidth / density, role).toBe(lake.frameWidth);
+      expect(own.frameHeight / density, role).toBe(lake.frameHeight);
+      expect(own.frames, role).toBe(lake.frames);
     }
   });
 

@@ -21,9 +21,11 @@ export function drawLakeFrame(context, sheets, { name, frame = 0, x, y, facing =
     return;
   }
 
-  const { frameWidth, frameHeight, anchorX, anchorY } = LAKE_SPRITES[name];
-  const left = Math.round(x) - (facing < 0 ? frameWidth - 1 - anchorX : anchorX);
-  const top = Math.round(y) - anchorY;
+  const { frameWidth, frameHeight, anchorX, anchorY, density = 1 } = LAKE_SPRITES[name];
+  const width = frameWidth / density;
+  const height = frameHeight / density;
+  const left = Math.round(x) - (facing < 0 ? width - 1 - anchorX / density : anchorX / density);
+  const top = Math.round(y) - anchorY / density;
   const image = sheets.images[name];
   if (facing >= 0) {
     context.drawImage(
@@ -34,31 +36,22 @@ export function drawLakeFrame(context, sheets, { name, frame = 0, x, y, facing =
       frameHeight,
       left,
       top,
-      frameWidth,
-      frameHeight,
+      width,
+      height,
     );
     return;
   }
 
   context.save();
-  context.translate(left + frameWidth, top);
+  context.translate(left + width, top);
   context.scale(-1, 1);
-  context.drawImage(
-    image,
-    frame * frameWidth,
-    0,
-    frameWidth,
-    frameHeight,
-    0,
-    0,
-    frameWidth,
-    frameHeight,
-  );
+  context.drawImage(image, frame * frameWidth, 0, frameWidth, frameHeight, 0, 0, width, height);
   context.restore();
 }
 
 export function lakeSpriteOnScreen(name, x, cameraX, viewWidth) {
-  const { frameWidth } = LAKE_SPRITES[name];
+  const { frameWidth, density = 1 } = LAKE_SPRITES[name];
+  const width = frameWidth / density;
 
-  return x + frameWidth > cameraX && x - frameWidth < cameraX + viewWidth;
+  return x + width > cameraX && x - width < cameraX + viewWidth;
 }

@@ -18,7 +18,7 @@ function stiltBox(deck, { sprite, image, terrain, layers }) {
   const top = Math.round(deck.y - sprite.topY / RENDER_SCALE);
   const legTop = legTopOf(deck, { image, sprite });
   const legs = sprite.legs.map((legX) => legLength(deck, { terrain, legX, legTop }));
-  const bottom = Math.max(legTop, legTop + Math.max(...legs));
+  const bottom = legTop + Math.max(...legs);
   const box = { left: deck.x, top, width: image.width / RENDER_SCALE, height: bottom - top };
 
   return { box, layer: layers.art };

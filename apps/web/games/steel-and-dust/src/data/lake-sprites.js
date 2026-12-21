@@ -1,7 +1,7 @@
 import { ROAD_PROP_SPRITES } from './road-prop-sprites.js';
 
 // made by tools/tonle_sap_sprites.py; unlike the fx strips these are drawn one pixel to one world
-// pixel, like the boats
+// pixel, like the boats, but for a sheet that says its own `density`, in sheet pixels to a world pixel
 export const LAKE_SPRITES = {
   ...ROAD_PROP_SPRITES,
   pierMarket: {

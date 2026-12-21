@@ -6,11 +6,11 @@ reads round 1 (`back`, `climb-back`), batch 2 (`k2-â€¦`) and the retries (`k3-â€
 folder (default ~/ComfyUI-Shared/output/phnom-kulen; they stay off the repository) and writes, under
 the game folder: assets/backdrops/phnom-kulen/ (the dawn plate, the trail ground with its cliff and
 deep earth, a near and a front layer for each zone and the glow halo), assets/sprites/lake/ (the
-breakables, the stake barricade and the bridge planks, one world pixel a pixel),
-assets/sprites/platforms/ (bamboo, logdeck, brickslab) and assets/sprites/props/ (the stockade gate
+breakables and the bridge planks, one world pixel a pixel),
+assets/sprites/platforms/ (logdeck, brickslab) and assets/sprites/props/ (the stockade gate
 whole and smashed). It is dawn, so nothing is tinted toward night; the hero's green is his alone.
 Every layer is checked for a piece sliced by its edge, and the numbers the game's data needs are
-printed at the end.
+printed at the end. The other decks, the barricade and the log dam are chatgpt_road_pieces.py's.
 """
 import re
 import shutil
@@ -108,10 +108,6 @@ def write_extras():
             face = [BACKDROP / f'ground-{scene}.png', BACKDROP / f'cliff-{scene}.png', str(top), '40']
             subprocess.run([sys.executable, painting_layers, 'face', *face], check=True)
             note(f'cliff-{scene}.png {Image.open(BACKDROP / f"cliff-{scene}.png").size}')
-
-    sprite, feet = kulen_extras.dam(painting)
-    save(sprite, SPRITES / 'props/kulen-dam.png', allow=('left', 'right', 'bottom', 'top'))
-    note(f'props/kulen-dam.png {sprite.size} {feet}')
 
     for name in ('boulder', 'shards'):
         brown = Image.open(GAME / f'assets/sprites/fx/{name}.png')

@@ -1,5 +1,5 @@
-"""The Phnom Kulen road's extras: a ground strip for each zone that is not jungle earth, the raiders'
-log dam on the river and the frames of the great falls pouring down the climb's cliff.
+"""The Phnom Kulen road's extras: a ground strip for each zone that is not jungle earth and the
+frames of the great falls pouring down the climb's cliff.
 
 Boxes are in the paintings' own pixels.
 """
@@ -8,17 +8,12 @@ from PIL import Image
 from scipy import ndimage
 
 from kulen_backdrops import GROUND_ROWS, GROUND_SCALE, falls_cliff
-from kulen_cut import best_period, cut, fold, hazed, resized, unmixed
+from kulen_cut import best_period, fold, hazed, resized, unmixed
 
 # each zone's ground strip and the painting it is cut from; the zones with steps get a face cut
 # from their own strip, as the trail's is from its
 ZONE_GROUNDS = {'river': 'k3-ground-river', 'summit': 'k2-ground-ruins', 'pool': 'k2-ground-pool'}
 ZONE_FACES = ('river', 'summit')
-# the dam's walkway: its middle frame in k2-dam-break, the painted row of its plank deck and the
-# deck's middle column; the deck is drawn as wide as the dam's walkway on the road (86 world px)
-DAM_BOX = (473, 115, 872, 657)
-DAM_DECK = (310, 670)
-DAM_SCALE = 86 * 2 / 380
 # the great falls in the climb's near layer: where its cliff is laid, how many frames the water
 # takes to pour one length of its texture, the rows it falls each frame (a short step, so the eye
 # follows it down) and the share of the texture in each frame
@@ -49,24 +44,6 @@ def zone_ground(painting):
     alpha = np.asarray(tile.getchannel('A'))
 
     return tile, next(y for y in range(tile.height) if alpha[y].all())
-
-
-def dam(painting):
-    # the log dam with its walkway and sluice wheel, at the props' half scale; its feet are the
-    # middle of its deck, which stands on the dam's walkway
-    sheet = painting('k2-dam-break')
-    sprite = cut(sheet, DAM_BOX, DAM_SCALE, main=True)
-    if sprite.width % 2:
-        padded = Image.new('RGBA', (sprite.width + 1, sprite.height))
-        padded.alpha_composite(sprite)
-        sprite = padded
-
-    feet = {
-        'feetX': round((DAM_DECK[1] - DAM_BOX[0]) * DAM_SCALE),
-        'feetY': round((DAM_DECK[0] - DAM_BOX[1]) * DAM_SCALE),
-    }
-
-    return fold(sprite, 32), feet
 
 
 def falls_frames(painting):

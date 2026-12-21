@@ -1,5 +1,5 @@
 // the fourteenth mission, Phnom Kulen at dawn: the trail's rope bridge that gives way over the
-// gully, its jar, crate, basket and sacks, its stake fences and its bamboo and log decks
+// gully, its jar, crate, basket and sacks, its stake fences and its timber and log decks
 export const KULEN_SCENARIO = {
   mission: 13,
   seed: 1414,

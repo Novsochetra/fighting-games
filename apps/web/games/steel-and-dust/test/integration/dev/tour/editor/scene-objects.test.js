@@ -5,6 +5,7 @@ import { sceneObjects } from '../../../../../dev/tour/src/editor/scene-objects.j
 import { MISSION_SPECS, MISSIONS } from '../../../../../src/data/missions/index.js';
 
 const KOH_KER = 16;
+const PHNOM_KULEN = 13;
 const PIECE = { width: 12, height: 20 };
 
 // every piece of the road's dressing loaded, each a 12×20 picture
@@ -58,5 +59,25 @@ describe("the things of Koh Ker's scene the editor can pick", () => {
   it('picks walls only when asked, as they stand behind everything', () => {
     expect(things().some((piece) => piece.ref.list === 'backs')).toBe(false);
     expect(things(['backs']).length).toBeGreaterThan(0);
+  });
+});
+
+describe("the things of Phnom Kulen's scene the editor can pick", () => {
+  it('boxes a fence of a finer sheet as large as the road shows it, read at its own pixels', () => {
+    const mission = MISSIONS[PHNOM_KULEN];
+    const image = { width: 240, height: 84 };
+    const view = {
+      backdrops: {},
+      lakeSheets: { ready: { kulenFence: true }, images: { kulenFence: image } },
+    };
+    const spec = MISSION_SPECS[PHNOM_KULEN];
+    const fences = sceneObjects({ spec, mission, view, picks: new Set(['fences']) });
+
+    expect(fences).toHaveLength(mission.fences.length);
+    fences.forEach(({ box, mask }, index) => {
+      const { x, y } = mission.fences[index];
+      expect(box).toEqual({ left: x - 20, top: y - 41, width: 40, height: 42 });
+      expect(mask).toMatchObject({ image, sx: 0, density: 2 });
+    });
   });
 });

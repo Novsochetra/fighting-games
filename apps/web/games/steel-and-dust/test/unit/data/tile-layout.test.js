@@ -69,7 +69,7 @@ describe('a tiled zone', () => {
 
   it("keeps how far over the ground a deck's legs stop", () => {
     const terrain = layoutTerrain(
-      [{ platforms: [{ at: 10, width: 80, rise: 50, kind: 'bamboo', legsUp: 20 }] }],
+      [{ platforms: [{ at: 10, width: 80, rise: 50, kind: 'oldtimber', legsUp: 20 }] }],
       [ZONE],
       1400,
     );

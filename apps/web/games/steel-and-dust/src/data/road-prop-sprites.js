@@ -46,11 +46,12 @@ export const ROAD_PROP_SPRITES = {
   },
   kulenFence: {
     file: 'kulen-fence.png',
-    frameWidth: 40,
-    frameHeight: 42,
+    frameWidth: 80,
+    frameHeight: 84,
     frames: 3,
-    anchorX: 20,
-    anchorY: 41,
+    anchorX: 40,
+    anchorY: 82,
+    density: 2,
   },
   kulenPlanks: {
     file: 'kulen-planks.png',

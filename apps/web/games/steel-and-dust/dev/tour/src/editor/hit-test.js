@@ -51,12 +51,13 @@ function touches(found, point, maskOf) {
   }
 
   const mask = maskOf(found.mask.image);
-  const x = Math.floor(point.x) - found.box.left + found.mask.sx;
-  const y = Math.floor(point.y) - found.box.top + found.mask.sy;
+  const { sx, sy, density = 1 } = found.mask;
+  const x = (Math.floor(point.x) - found.box.left) * density + sx;
+  const y = (Math.floor(point.y) - found.box.top) * density + sy;
   for (let dy = -REACH; dy <= REACH; dy++) {
     for (let dx = -REACH; dx <= REACH; dx++) {
       const within = inBox(found.box, point.x + dx, point.y + dy);
-      if (within && shows(mask, x + dx, y + dy, found.mask.solid ?? SOLID)) {
+      if (within && shows(mask, x + dx * density, y + dy * density, found.mask.solid ?? SOLID)) {
         return true;
       }
     }

@@ -46,7 +46,7 @@ export const PHNOM_KULEN = {
         [660, 'basket'],
       ],
       platforms: [
-        { at: 214, width: 80, rise: 30, kind: 'bamboo' },
+        { at: 214, width: 80, rise: 30, kind: 'oldtimber' },
         { at: 490, width: 80, rise: 30, kind: 'logdeck' },
       ],
       waves: [
@@ -77,8 +77,8 @@ export const PHNOM_KULEN = {
         [1040, 'jar'],
       ],
       platforms: [
-        { at: 60, width: 80, rise: 30, kind: 'bamboo' },
-        { at: 400, width: 80, rise: 32, kind: 'bamboo' },
+        { at: 60, width: 80, rise: 30, kind: 'lingaslab' },
+        { at: 400, width: 80, rise: 32, kind: 'lingaslab' },
       ],
       waves: [
         ['sling', 'knife', 'monk'],
@@ -97,10 +97,10 @@ export const PHNOM_KULEN = {
         [500, 'crate'],
       ],
       platforms: [
-        { at: 80, width: 80, rise: 30, kind: 'bamboo' },
+        { at: 80, width: 80, rise: 30, kind: 'oldtimber' },
         { at: 200, width: 80, rise: 28, kind: 'logdeck' },
-        { at: 300, width: 80, rise: 40, kind: 'bamboo' },
-        { at: 420, width: 80, rise: 30, kind: 'bamboo' },
+        { at: 300, width: 80, rise: 40, kind: 'mossledge' },
+        { at: 420, width: 80, rise: 30, kind: 'oldtimber' },
       ],
       waves: [
         ['knife', 'scrapper', 'sling'],

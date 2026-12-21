@@ -68,7 +68,7 @@ describe('Phnom Kulen, zone by zone', () => {
     });
   });
 
-  it('draws the trail gully, its stakes, crate and bamboo deck from the Kulen sheets', () => {
+  it('draws the trail gully, its stakes, crate and timber deck from the Kulen sheets', () => {
     const [trail] = mission.zones;
     const log = renderAt(trail.left + 250);
 
@@ -76,7 +76,7 @@ describe('Phnom Kulen, zone by zone', () => {
       expect(drawn(log, file), file).toBe(true);
     }
 
-    expect(drawn(log, 'bamboo.png')).toBe(true);
+    expect(drawn(log, 'oldtimber.png')).toBe(true);
     expect(drawn(log, 'breakables.png') || drawn(log, 'fence.png')).toBe(false);
   });
 

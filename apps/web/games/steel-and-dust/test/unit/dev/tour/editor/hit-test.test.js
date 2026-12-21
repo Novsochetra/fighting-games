@@ -40,6 +40,18 @@ describe('picking with the pointer', () => {
     ).toHaveLength(0);
   });
 
+  it('reads a finer picture at the pixels it is drawn from', () => {
+    const fine = { ...thing('stakes', 0, 3), box: { left: 0, top: 0, width: 40, height: 4 } };
+    fine.mask.density = 2;
+    const wide = { width: 80, height: 8, alpha: new Uint8ClampedArray(80 * 8 * 4) };
+    for (let y = 0; y < 8; y++) {
+      wide.alpha[(y * 80 + 60) * 4 + 3] = 255;
+    }
+
+    expect(thingsAt([fine], { x: 30, y: 1 }, () => wide)).toHaveLength(1);
+    expect(thingsAt([fine], { x: 15, y: 1 }, () => wide)).toHaveLength(0);
+  });
+
   it('goes round what is under the spot on clicks again', () => {
     const under = [thing('a', 0, 3), thing('b', 0, 2)];
 

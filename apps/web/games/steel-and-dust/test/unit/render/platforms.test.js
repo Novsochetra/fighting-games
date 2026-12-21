@@ -112,6 +112,27 @@ describe('platforms', () => {
     ]);
   });
 
+  it('stop a leg at the ground where the road rises under it, and leave the other whole', () => {
+    const step = (x) => (x < 390 ? GROUND_Y : GROUND_Y - 20);
+    const y = GROUND_Y - 30;
+    const terrain = terrainWith([{ x: 350, y, width: 80, kind: 'mossledge' }], step);
+    const { height } = sheets.images.mossledge;
+    const { topY } = PLATFORM_SPRITES.mossledge;
+    const top = Math.round(y - topY / 2);
+    const halves = draws(terrain).filter(([, , row]) => row === '0');
+    const reach = (rise) => (rise + topY / 2) * 2;
+
+    expect(height).toBeGreaterThan(reach(30));
+    expect(halves).toEqual([
+      ['img(mossledge.png)', '0', '0', '80', reach(30), '350', top, '40', reach(30) / 2].map(
+        String,
+      ),
+      ['img(mossledge.png)', '80', '0', '80', reach(10), '390', top, '40', reach(10) / 2].map(
+        String,
+      ),
+    ]);
+  });
+
   it('set a temple lintel on its own top row and pillars', () => {
     const { topY } = PLATFORM_SPRITES.lintel;
     const terrain = terrainWith([{ x: 350, y: 130, width: 80, kind: 'lintel' }]);
