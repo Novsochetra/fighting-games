@@ -10,6 +10,11 @@ export function rideStretches(mission) {
   });
 }
 
+// a zone a ride reaches starts on the spot the ride sets the heroes down at, as the game does
+function landingX({ x, width, shift }) {
+  return Math.round(x + width / 2 + shift);
+}
+
 const stretchAt = (mission, x) =>
   rideStretches(mission).find(({ from, to }) => x > from && x < to) ?? null;
 
@@ -33,12 +38,12 @@ export function rideLabel(mission, { zone, share }) {
   return `${rideName(left.exit)} to ${ahead.label} · ${Math.round(share * 100)}%`;
 }
 
-// where the hero can stand: a spot on a ride's stretch is the one the ride sets him down at
+// where the hero can stand: a spot on a ride's stretch is the one the ride sets the hero down at
 export function reachableX(mission, x) {
   const onRoad = Math.min(Math.max(x, STEP_IN), mission.length - STEP_IN);
   const stretch = stretchAt(mission, onRoad);
 
-  return stretch ? stretch.to + STEP_IN : onRoad;
+  return stretch ? landingX(mission.zones[stretch.zone].exit) : onRoad;
 }
 
 export function zoneIndexAt(mission, x) {
@@ -55,7 +60,13 @@ export function roadStartAt(mission, x) {
 }
 
 export function zoneStartX(mission, zoneIndex) {
-  return zoneIndex === 0 ? STEP_IN : mission.zones[zoneIndex].left + STEP_IN;
+  if (zoneIndex === 0) {
+    return STEP_IN;
+  }
+
+  const { exit } = mission.zones[zoneIndex - 1];
+
+  return exit ? landingX(exit) : mission.zones[zoneIndex].left + STEP_IN;
 }
 
 export function nameAt(mission, x) {

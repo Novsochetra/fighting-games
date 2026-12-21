@@ -20,6 +20,10 @@ Two more pictures followed the ground:
 `hanging_ropes.py` runs the ropes of the Roof's hanging stones up out of the view, and
 `shaft_vine_tips.py` draws the vines before the lift's shaft to points where they start and end.
 
+`root_fist.py` puts the stone that falls into the grip of the Tunnels' root, `pediment_top.py` gives the
+broken pediment there its peak, and `gap_mist.py` closes the mist in the Roof's gaps. They redraw parts of
+a picture as it was first committed (`first_picture.py`).
+
 `yard_fall.py` builds the Yard's fall from its own ground: the hole its floor leaves, the broken
 sides of the shaft under it and the pieces that tumble past, as Bokor's and Banteay Srei's falls are
 drawn. `yard_brick_tree.py` moved the tree on its brick plinth from the Yard's trunks layer onto the road,
@@ -187,4 +191,19 @@ At the left end and at the right end the roots open like the fingers of a hand a
 Colours: warm tan and grey-brown root bark, honey light on the top edge from the upper left, dark cool blue-brown shade under it, a little moss green. Calm, soft colours, not bright. One pixel size everywhere, big clean square pixels, dark thin outline around the whole piece.
 The whole bridge is visible and is not cut by the picture edge, and it fills most of the picture width. Landscape picture, 3:2. Flat pure magenta background (#FF00FF).
 No ground, no leaves in the air, no characters, no text, no grid lines, no shadows on the background.
+```
+
+## The Great Tree's face and crate
+
+These two are the local Krea-2's (`../krea/`), as `gen.py` queues it, on magenta. The face before was a
+head seen a little from the side, stuck on the wall; `court_face.py` keeps the stones it is carved across
+and gives it the wall's own colours. The crate before was seen from a corner, its roots in the air;
+`court_crate.py` cuts the first of this picture's three props. Seeds 27101 and 27102.
+
+```text
+pixel art piece for a side-scrolling game, exact front view, completely flat like a drawing on paper, no perspective, one single piece in the middle of the picture: a big calm smiling stone face carved in low relief into an old Khmer temple wall, like the faces of Bayon, carved across a patch of flat wall blocks, the horizontal and vertical joints of the big square sandstone blocks run straight through the face, the face looks straight at us, closed lips with a wide gentle smile, broad nose, heavy half closed eyes, a simple carved headband, long ears; the patch of wall blocks around the face has an uneven stepped outline of whole square blocks, the face lies flat in the wall and does not stick out, no neck, no head shape cut out, one thin old tree root runs down over one side of the face; all in weathered pinkish tan and grey-green sandstone with dull moss stains, soft and low in contrast, lit by soft warm light from the upper left, thin dark blue-green outlines, no text, no people, no sky
+```
+
+```text
+pixel art props for a side-scrolling platform game, exact side view at eye level, completely flat like a drawing on paper, no perspective, only the front face of each thing is visible, no top faces and no side faces, 3 separate props side by side set well apart: first an old square wooden supply crate with planks and iron corners, held by thick pale tree roots that grew over it and spread out flat on the ground at both sides; second the same crate with its lid broken and two thinner roots over it, small ferns at its foot; third a low rectangular block of carved grey-green temple stone gripped by pale tree roots that spread out flat on the ground; every prop stands level on one straight flat bottom line, roots and wood both end on that line, nothing hangs under it; dull brown weathered wood, pale tan roots, grey-green moss, calm soft colours, warm light from the upper left, thin dark outlines, no text, no people
 ```

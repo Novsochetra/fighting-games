@@ -1,5 +1,5 @@
 import { VIEW_WIDTH } from '../../../../src/config.js';
-import { groundAt } from '../../../../src/sim/stage/terrain.js';
+import { floorAt } from '../../../../src/sim/stage/ride.js';
 import { reachableX, roadStartAt, zoneIndexAt } from './road.js';
 
 // the camera keeps the hero this far into the screen, as the game's own camera does
@@ -9,7 +9,7 @@ export function placeHero(game, x) {
   const hero = game.player;
   Object.assign(hero, { x, vx: 0, vy: 0, airborne: false });
   Object.assign(hero, { state: 'idle', move: null, stateTime: 0 });
-  hero.y = groundAt(game.terrain, x);
+  hero.y = floorAt(game.terrain, x);
 }
 
 // the hero goes to x as if the road before it had been walked: the zones behind are done, the

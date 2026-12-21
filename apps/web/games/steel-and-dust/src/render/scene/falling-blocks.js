@@ -27,15 +27,15 @@ function drawWarning(painter, { block, colors, tick }) {
 
   painter.use(colors.dust);
   for (let i = 0; i < TRICKLE; i++) {
-    const y = block.ceiling + ((tick * 2 + i * 23) % Math.max(1, block.floor - block.ceiling));
+    const y = block.y + ((tick * 2 + i * 23) % Math.max(1, block.floor - block.y));
     painter.alpha(0.6).rect(block.x - 6 + ((i * 5) % 12), Math.round(y), 1, 2);
   }
 
   painter.alpha(1);
 }
 
-// a block that stays is the stone the roots held (seen square once it has landed, its shadow at
-// its foot), one that shatters a course of the ceiling: its own picture, or the kit's underside
+// a block that stays is the stone the roots held (its shadow at its foot once it has landed), one
+// that shatters a course of the ceiling: its own picture, or the kit's underside
 function drawBlock(painter, { block, art, kit, shake }) {
   const brick = wallBrickOf(kit, block, art.kitShades);
   if (brick) {
@@ -78,19 +78,13 @@ export function blockPicture(block, names) {
     return names.propStone;
   }
 
-  if (!block.stays) {
-    return names.shatter;
-  }
-
-  return block.state === 'landed' && names.landed ? names.landed : names.block;
+  return block.stays ? names.block : names.shatter;
 }
 
-function drawHanger(context, { block, art }) {
-  const hanger = pictureOf(art.tiles, isLoose(block) ? art.names.open : art.names.hanger);
-  if (hanger && block.stays) {
-    context.drawImage(hanger, Math.round(block.x - hanger.width / 2), block.ceiling);
-  }
-}
+// the root that holds a block that stays is painted with its stone in its grip, and without it once it
+// has let go
+const hangerOf = (block, art) =>
+  block.stays ? pictureOf(art.tiles, isLoose(block) ? art.names.open : art.names.hanger) : null;
 
 function kitOver(backdrop, mission, block) {
   const zone = mission.zones.find((each) => block.x >= each.left && block.x < each.right);
@@ -104,7 +98,13 @@ const shown = (block, cameraX) =>
 
 function drawOne(painter, { block, game, art, kit, colors }) {
   const warning = block.state === 'warning';
-  drawHanger(painter.context, { block, art });
+  const shake = warning ? ((game.tickCount >> 1) & 1) * 2 - 1 : 0;
+  const hanger = hangerOf(block, art);
+  if (hanger) {
+    const left = Math.round(block.x - hanger.width / 2) + shake;
+    painter.context.drawImage(hanger, left, block.ceiling);
+  }
+
   if (warning) {
     drawWarning(painter, { block, colors, tick: game.tickCount });
 
@@ -113,8 +113,10 @@ function drawOne(painter, { block, game, art, kit, colors }) {
     drawBurningWarning(painter, { block, fx: art.fx, name: art.names.warn, progress, look });
   }
 
-  const shake = warning ? ((game.tickCount >> 1) & 1) * 2 - 1 : 0;
-  drawBlock(painter, { block, art, kit, shake });
+  if (!hanger || isLoose(block)) {
+    drawBlock(painter, { block, art, kit, shake });
+  }
+
   drawFallingGlow(painter.context, { block, fx: art.fx, name: art.names.glow, height: TILE });
 }
 

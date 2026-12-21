@@ -59,14 +59,16 @@ function layoutHeights(zoneSpecs, zones, length) {
 
 // a tile deck's depth, a deck no one drops through (`solid`: a bridge, the trunk), which is afloat
 // as a boat's deck is, one drawn by the block it stands on, not by itself (`bare`), and one whose
-// legs stop that far over the ground (`legsUp`), lifted with the deck in the map tour's editor
-function deckExtras({ depth, solid, bare, hung, legsUp }) {
+// legs stop that far over the ground (`legsUp`), lifted with the deck in the map tour's editor; a
+// `roof` is a road over another, which raiders leap up onto from under it
+function deckExtras({ depth, solid, bare, hung, legsUp, roof }) {
   return {
     ...(depth && { depth }),
     ...(solid && { afloat: true }),
     ...(bare && { bare }),
     ...(hung && { hung }),
     ...(legsUp && { legsUp }),
+    ...(roof && { roof }),
   };
 }
 

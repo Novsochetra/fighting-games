@@ -1686,6 +1686,9 @@ length.
   same way. A kit whose cap never loads keeps the wall's own top.
   `concepts/stages/bokor/scripts/bk_cap_kit.py` paints the caps in the kit's colours, with a preview
   of steps, a ledge and a column laid by the same rules.
+- A kit with a block tile may also end its courses in whole stones (`wholeEnds`: the same three, Ta
+  Prohm's roof): where the wall ends, the last stone is narrowed to fit, or a sliver shared out with
+  the stone before it, so no stone is cut through (`src/render/tiles/end-stones.js`).
 - A kit with a block tile may name its bricks (`bricks`: how wide one is, how tall its course and
   where each course's joints start; Ta Prohm's Root Tunnels). A stone that shatters out of a ceiling
   laid from it is then that ceiling's own brick over it, cut from the tile joint to joint and shaded

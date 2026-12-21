@@ -8,8 +8,11 @@ import { shake } from '../fx/camera-fx.js';
 import { addDust } from '../fx/particles.js';
 import { hazardAttacker } from './hazard-attacker.js';
 
+// where a block's foot hangs: one that stays in the grip of a root, any other in the ceiling
+const hangsAt = (block) => block.ceiling + (block.stays ? FALLING_BLOCK.held : 0);
+
 export function createFallingBlocks(blocks = []) {
-  return blocks.map((block) => ({ ...block, state: 'hanging', time: 0, y: block.ceiling }));
+  return blocks.map((block) => ({ ...block, state: 'hanging', time: 0, y: hangsAt(block) }));
 }
 
 export const blockSize = (block) => (block.stays ? FALLING_BLOCK.stays : FALLING_BLOCK.shatter);
@@ -78,7 +81,7 @@ function fall(game, block) {
   block.time++;
   block.y = Math.min(
     block.floor,
-    block.ceiling + 0.5 * FALLING_BLOCK.gravity * block.time * block.time,
+    hangsAt(block) + 0.5 * FALLING_BLOCK.gravity * block.time * block.time,
   );
 
   if (block.y >= block.floor) {

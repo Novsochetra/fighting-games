@@ -12,11 +12,13 @@ import {
   zoneStartX,
 } from '../../../../../dev/tour/src/timeline/road.js';
 
-// two zones joined by a lift that carries the heroes from x 1000 to x 1400, then a boss
+const LIFT = { kind: 'lift', x: 900, width: 80, shift: 620 };
+
+// two zones joined by a lift, the road between them (x 1000 to 1400) walked by nobody, then a boss
 const MISSION = {
   length: 2400,
   zones: [
-    { label: 'Yard', left: 300, right: 1000, exit: { kind: 'lift' } },
+    { label: 'Yard', left: 300, right: 1000, exit: LIFT },
     { label: 'Roof', left: 1400, right: 2000 },
     { left: 2016, right: 2400, boss: true },
   ],
@@ -46,7 +48,7 @@ describe('the tour timeline road', () => {
   });
 
   it('sets the hero down on a ride stretch where the ride sets the heroes down', () => {
-    expect(reachableX(MISSION, 1200)).toBe(1440);
+    expect(reachableX(MISSION, 1200)).toBe(1560);
     expect(reachableX(MISSION, 700)).toBe(700);
   });
 
@@ -69,6 +71,10 @@ describe('the tour timeline road', () => {
 
   it('starts a zone a step inside its left edge, and the first at the road', () => {
     expect(zoneStartX(MISSION, 0)).toBe(40);
-    expect(zoneStartX(MISSION, 1)).toBe(1440);
+    expect(zoneStartX(MISSION, 2)).toBe(2056);
+  });
+
+  it('starts a zone a lift reaches on the lift, where the game sets the heroes down', () => {
+    expect(zoneStartX(MISSION, 1)).toBe(1560);
   });
 });

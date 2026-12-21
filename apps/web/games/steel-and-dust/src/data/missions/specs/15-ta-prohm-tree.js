@@ -1,5 +1,5 @@
 // the court of the Great Tree, one fixed picture: the trunk comes down onto the roots in three
-// hops, a stone face watches from the wall, and the Root Guardian rises on the paving
+// hops, a stone face carved in the wall watches, and the Root Guardian rises on the paving
 export const GREAT_TREE = {
   boss: 'neakta',
   label: 'The Great Tree',
@@ -25,7 +25,7 @@ export const GREAT_TREE = {
     { at: 296, width: 48, top: 48, kind: 'tile' },
   ],
   dress: [
-    [76, 'face', 62],
+    [119, 'face', 35],
     [112, 'altar'],
     [182, 'taken-helmet'],
     [252, 'taken-crate'],

@@ -34,6 +34,8 @@ export const TA_PROHM = {
       name: 'tpRoof',
       blocks: true,
       caps: true,
+      // a bank over a gap ends in whole stones, not in slivers of them
+      wholeEnds: { width: 32, course: 16, shifts: [0, 16, 8, 24] },
       shade: 'roof',
       depthShade: 0.12,
       depthMax: 0.42,
@@ -58,8 +60,7 @@ export const TA_PROHM = {
   fallingBlocks: {
     hanger: 'fx-root-fist',
     open: 'fx-root-fist-open',
-    block: 'fx-block',
-    landed: 'fx-block-level',
+    block: 'fx-block-level',
     shatter: 'fx-block-small',
     prop: 'prop-loaded',
     propFallen: 'prop-fallen',

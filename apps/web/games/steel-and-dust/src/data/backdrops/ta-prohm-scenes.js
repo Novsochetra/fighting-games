@@ -134,7 +134,7 @@ export const TA_PROHM_SCENES = {
         slope: 0.45,
         fade: [0.22, 0.1],
         shafts: [
-          { x: 7, width: 28 },
+          { x: 51, width: 28 },
           { x: 117, width: 60 },
         ],
       },

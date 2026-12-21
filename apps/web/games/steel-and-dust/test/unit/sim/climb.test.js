@@ -139,3 +139,22 @@ describe('a ranged raider', () => {
     expect(planClimb(ROAD, walker, hero({ x: 700 }))).toMatchObject({ action: 'hop' });
   });
 });
+
+describe('a hero on a roof far over a raider', () => {
+  const ROOFED = buildTerrain({
+    ground: [[0, 0]],
+    platforms: [{ at: 200, width: 200, rise: 80, kind: 'log', roof: true }],
+  });
+  const onRoof = hero({ x: 380, y: GROUND_Y - 80 });
+  const leap = { action: 'hop', toX: 230, faceX: null, rise: 80 };
+
+  it('draws every raider under it straight up through it, one who throws too', () => {
+    expect(planClimb(ROOFED, raider({ x: 230 }), onRoof)).toEqual(leap);
+    expect(planClimb(ROOFED, raider({ x: 230, def: { ranged: true } }), onRoof)).toEqual(leap);
+  });
+
+  it('leaves a raider beside it, and one up there with him, on the road', () => {
+    expect(planClimb(ROOFED, raider({ x: 150 }), onRoof)).toBeNull();
+    expect(planClimb(ROOFED, raider({ x: 230, y: GROUND_Y - 80 }), onRoof)).toBeNull();
+  });
+});

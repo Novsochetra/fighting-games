@@ -116,10 +116,10 @@ const OWN_FILES = {
   'lift-lintel': { file: 'lift-lintel' },
   // the roofless gallery far below in a gap of the Roof
   'gap-deep': { file: 'gap-deep' },
-  // the root that holds a block over the Tunnels' lesson, open once it lets go, and the block
+  // the root that holds a block over the Tunnels' lesson, painted with it, open once it lets go, and
+  // the block it drops
   'fx-root-fist': { file: 'fx-root-fist' },
   'fx-root-fist-open': { file: 'fx-root-fist-open' },
-  'fx-block': { file: 'fx-block' },
   'fx-block-small': { file: 'fx-block-small' },
   'fx-block-level': { file: 'fx-block-level' },
   'prop-loaded': { file: 'prop-loaded' },
@@ -130,8 +130,8 @@ const OWN_FILES = {
   'monkey-sit': { bolts: true },
   'monkey-sit2': { bolts: true },
   'monkey-stand': { bolts: true },
-  // the stone face in the court's wall opens its amber eye while the Root Guardian is up
-  face: { file: 'face', awake: 'face-lit', lit: [[11, 22]] },
+  // the stone face in the court's wall opens its amber eyes while the Root Guardian is up
+  face: { file: 'face', awake: 'face-lit' },
 };
 
 export const TA_PROHM_DRESS = {

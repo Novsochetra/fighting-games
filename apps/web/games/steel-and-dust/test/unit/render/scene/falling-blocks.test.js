@@ -3,16 +3,14 @@ import { blockPicture, wallHoles } from '../../../../src/render/scene/falling-bl
 
 const NAMES = {
   block: 'stone',
-  landed: 'stone-landed',
   shatter: 'stone-shatter',
   propStone: 'prop',
 };
 
 describe('the picture of a block the roots hold', () => {
-  it('is the stone while it hangs and falls, and the landed stone once it stays on the floor', () => {
+  it('is the same stone while it falls and once it stays on the floor', () => {
     expect(blockPicture({ stays: true, state: 'falling' }, NAMES)).toBe('stone');
-    expect(blockPicture({ stays: true, state: 'landed' }, NAMES)).toBe('stone-landed');
-    expect(blockPicture({ stays: true, state: 'landed' }, { block: 'stone' })).toBe('stone');
+    expect(blockPicture({ stays: true, state: 'landed' }, NAMES)).toBe('stone');
   });
 
   it('is the shattering course for a block that does not stay', () => {

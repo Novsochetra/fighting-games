@@ -13023,7 +13023,7 @@
     0,
     2991,
     0,
-    5,
+    0,
     0,
     0,
     21
@@ -13031,7 +13031,7 @@
    "camera": [
     0,
     0,
-    4
+    0
    ],
    "continues": 0,
    "banner": null,
@@ -13062,7 +13062,7 @@
    },
    "enemies": [],
    "world": {
-    "particles": "8af9aa04371f1adc",
+    "particles": "33d376883db49ca7",
     "effects": "da39a3ee5e6b4b0d",
     "floaters": "da39a3ee5e6b4b0d",
     "shockwaves": "da39a3ee5e6b4b0d",
@@ -21833,7 +21833,7 @@
     {
      "kind": "sling",
      "x": 3610.794859559046,
-     "y": 104,
+     "y": 88,
      "vx": -0.85,
      "vy": 0,
      "state": "walk",
@@ -21977,7 +21977,7 @@
     {
      "kind": "sling",
      "x": 3585.2948595590487,
-     "y": 104,
+     "y": 88,
      "vx": -0.85,
      "vy": 0,
      "state": "walk",
@@ -22121,7 +22121,7 @@
     {
      "kind": "sling",
      "x": 3559.7948595590515,
-     "y": 104,
+     "y": 88,
      "vx": -0.85,
      "vy": 0,
      "state": "walk",
@@ -22265,7 +22265,7 @@
     {
      "kind": "sling",
      "x": 3534.294859559054,
-     "y": 104,
+     "y": 88,
      "vx": -0.85,
      "vy": 0,
      "state": "walk",
@@ -22409,7 +22409,7 @@
     {
      "kind": "sling",
      "x": 3508.794859559057,
-     "y": 104,
+     "y": 88,
      "vx": -0.85,
      "vy": 0,
      "state": "walk",
@@ -23097,78 +23097,78 @@
   {
    "tick": 3360,
    "frame": {
-    "calls": 5353,
-    "digest": "95f7c052d6a20556"
+    "calls": 5352,
+    "digest": "eeae51c894c6a56c"
    }
   },
   {
    "tick": 3600,
    "frame": {
     "calls": 2753,
-    "digest": "4f20f4e929918f52"
+    "digest": "e56d869267e304d0"
    }
   },
   {
    "tick": 3840,
    "frame": {
     "calls": 3277,
-    "digest": "8d6336b45b8d2f3b"
+    "digest": "8506a6e79e39b8f7"
    }
   },
   {
    "tick": 4080,
    "frame": {
     "calls": 3071,
-    "digest": "4ecd908307fb4ef6"
+    "digest": "a943910d453e1c73"
    }
   },
   {
    "tick": 4320,
    "frame": {
     "calls": 3283,
-    "digest": "2800639f16d8b06c"
+    "digest": "41efc9357d10b97d"
    }
   },
   {
    "tick": 4560,
    "frame": {
     "calls": 3006,
-    "digest": "fb33ab4d4dabb552"
+    "digest": "ae760166b9421ec2"
    }
   },
   {
    "tick": 4800,
    "frame": {
     "calls": 4732,
-    "digest": "0edcdad45491dab8"
+    "digest": "57b4d49a173fe0f4"
    }
   },
   {
    "tick": 5040,
    "frame": {
     "calls": 5627,
-    "digest": "a13fea963ec84d32"
+    "digest": "4697eac8f5ee6dcc"
    }
   },
   {
    "tick": 5280,
    "frame": {
     "calls": 3124,
-    "digest": "5a20869161bd3472"
+    "digest": "d259e6adccfcc391"
    }
   },
   {
    "tick": 5520,
    "frame": {
-    "calls": 3881,
-    "digest": "e7fdb316c51f1952"
+    "calls": 3880,
+    "digest": "8fe1325f3a74cb06"
    }
   },
   {
    "tick": 5760,
    "frame": {
-    "calls": 4056,
-    "digest": "c8f33bb52bb08821"
+    "calls": 4071,
+    "digest": "5963de258d081af8"
    }
   }
  ]

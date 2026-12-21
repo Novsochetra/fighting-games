@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { GROUND_Y } from '../../../src/config.js';
+import { dropThrough } from '../../../src/sim/fighters/terrain-motion.js';
 import { hop, riseOf, routeGame, startAt, step, walkTo } from '../../support/route-walker.js';
 import { seededRandom } from '../../support/seeded-random.js';
 import { tap } from '../../support/test-game.js';
@@ -75,7 +76,7 @@ describe('the routes of Ta Prohm', () => {
     startAt(game, at(312));
 
     expect(riseOf(walkTo(game, at(630)))).toBe(48);
-    expect(riseOf(walkTo(game, at(760), { jumps: [at(628), at(644)] }))).toBe(80);
+    expect(riseOf(walkTo(game, at(760), { jumps: [at(628), at(644), at(660)] }))).toBe(96);
 
     startAt(game, at(1230));
 
@@ -85,19 +86,29 @@ describe('the routes of Ta Prohm', () => {
     expect(riseOf(walkTo(game, at(1860)))).toBe(48);
   });
 
-  it('takes both ways at the roofless gallery: over by the stones, or down into it and up the steps', () => {
+  it('runs over the gallery roof, then takes either way at its end: the hanging stones or down', () => {
     const over = routeGame('taProhm', 2);
     startAt(over.game, over.at(780));
 
-    expect(riseOf(hop(over.game, { from: over.at(790), to: over.at(856) }))).toBe(96);
-    expect(riseOf(hop(over.game, { to: over.at(928) }))).toBe(112);
-    expect(riseOf(hop(over.game, { to: over.at(1040) }))).toBe(48);
+    expect(riseOf(walkTo(over.game, over.at(990)))).toBe(96);
+    expect(riseOf(hop(over.game, { from: over.at(996), to: over.at(1056) }))).toBe(112);
+    expect(riseOf(hop(over.game, { to: over.at(1128) }))).toBe(120);
+    expect(riseOf(hop(over.game, { to: over.at(1180) }))).toBe(48);
 
-    const under = routeGame('taProhm', 2);
-    startAt(under.game, under.at(780));
+    const down = routeGame('taProhm', 2);
+    startAt(down.game, down.at(960), { onDeck: true });
 
-    expect(riseOf(walkTo(under.game, under.at(816)))).toBe(16);
-    expect(riseOf(hop(under.game, { from: under.at(990), to: under.at(1040) }))).toBe(48);
+    expect(riseOf(walkTo(down.game, down.at(1036)))).toBe(48);
+  });
+
+  it('drops through the gallery roof into the gallery, and climbs out by the steps', () => {
+    const { game, at } = routeGame('taProhm', 2);
+    startAt(game, at(816), { onDeck: true });
+    dropThrough(game, game.player);
+    step(game, 40);
+
+    expect(riseOf(game.player)).toBe(16);
+    expect(riseOf(hop(game, { from: at(990), to: at(1040) }))).toBe(48);
   });
 
   it('comes down off the trunk into the Great Tree court in three hops, onto its lifted slab', () => {

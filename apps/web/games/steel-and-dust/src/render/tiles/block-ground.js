@@ -2,6 +2,7 @@ import { VIEW_HEIGHT } from '../../config.js';
 import { borderRects, cappedBorderRects, roundCorners } from './block-border.js';
 import { drawCap, drawGrass, hasGrass } from './block-cap.js';
 import { CELL, MORTAR, tileSource } from './block-sheet.js';
+import { endStoneX, endsNear } from './end-stones.js';
 import { depthsDown, openSides, solidGrid } from './solid-grid.js';
 
 // the wall darkens by the kit's old 16 px blocks, as the cells it replaces did: lit for two
@@ -31,8 +32,8 @@ function shadeDepth(context, { x, y, depth }, shading) {
   context.globalAlpha = 1;
 }
 
-function drawTilePart(context, tile, { x, y, open }) {
-  const { sx, sy } = tileSource(tile, x, y);
+function drawTilePart(context, tile, { x, y, open, from = x }) {
+  const { sx, sy } = tileSource(tile, from, y);
   if (!roundCorners(open).topLeft) {
     context.drawImage(tile, sx, sy, CELL, CELL, x, y, CELL, CELL);
     return;
@@ -59,6 +60,22 @@ function wallSides(solid, { column, row }, { open, grass }) {
   return { ...open, left: open.left || joins(column - 1), right: open.right || joins(column + 1) };
 }
 
+const sidesAt = (solid, cell, cap) =>
+  wallSides(solid, cell, { open: openSides(solid, cell), grass: hasGrass(cap) });
+
+// where along the tile a cell of the wall is read from, so its courses end in whole stones
+function stoneFrom(solid, { cell, x, y, stones, cap }) {
+  if (!stones) {
+    return x;
+  }
+
+  return endStoneX(stones, {
+    x,
+    y,
+    ...endsNear((near) => sidesAt(solid, near, cap), cell, stones),
+  });
+}
+
 // a cap is drawn after the wall left of it, so it lays that joint's line itself
 function capRects(solid, { column, row }, { x, y, open }) {
   const rects = cappedBorderRects({ x, y, open });
@@ -67,8 +84,8 @@ function capRects(solid, { column, row }, { x, y, open }) {
   return joined ? [...rects, [x, y, 1, CELL]] : rects;
 }
 
-function drawWall(context, tile, { x, y, open, depth, shading }) {
-  drawTilePart(context, tile, { x, y, open });
+function drawWall(context, tile, { x, y, open, depth, shading, from }) {
+  drawTilePart(context, tile, { x, y, open, from });
   shadeDepth(context, { x, y, depth }, shading);
 
   return borderRects({ x, y, open });
@@ -80,9 +97,10 @@ function drawCellOfCappedKit(context, tile, { solid, cell, x, y, open, depth, sh
     return capRects(solid, cell, { x, y, open });
   }
 
-  const sides = wallSides(solid, cell, { open, grass: hasGrass(cap) });
+  const sides = sidesAt(solid, cell, cap);
+  const from = stoneFrom(solid, { cell, x, y, stones: shading?.wholeEnds, cap });
 
-  return drawWall(context, tile, { x, y, open: sides, depth, shading });
+  return drawWall(context, tile, { x, y, open: sides, depth, shading, from });
 }
 
 // a grass block is drawn last, so it covers the wall's border round its cell

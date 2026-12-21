@@ -1,8 +1,11 @@
 """The back wall of the Gallery Roof's low gallery, cut from ../chatgpt/chatgpt-gallery-wall.png: its
 own broken top of whole, rounded stones, its lotus band and three doorways (ChatGPT's, made to the
-game's size by `pixelize --width 213`). `python3 chatgpt_gallery_wall.py`.
+game's size by `pixelize --width 213`). Its roof is a deck the fighters run on, so its top is whole
+and laid with the road's own slabs (`cap-tpRoof.png`). `python3 chatgpt_gallery_wall.py`.
 """
-from chatgpt_tiles import OUT, open_picture
+from PIL import Image
+
+from chatgpt_tiles import CELL, OUT, open_picture
 
 WIDTH = 208
 # the gallery lies in the shade under the lit roofs: its stones sink toward the shade, deeper the
@@ -10,6 +13,12 @@ WIDTH = 208
 SHADE = (30, 42, 54)
 SLABS, UNDER_SLABS = 7, 19
 LIT, TOP_SHADE, FOOT_SHADE = 0.1, 0.34, 0.52
+# the cap's two ends and its lone piece, after its middle (block-cap.js)
+CAP_ENDS = CELL * 3 + 2
+# how far along the cap the roof starts, so neither end is left with a sliver of a slab
+CAP_FROM = 8
+# where the picture's roof is broken, and the whole stones of the same row that fill it
+BROKEN, WHOLE, ROOF_ROWS = (83, 125), (24, 66), (8, 20)
 
 
 def tinted_magenta(red, green, blue):
@@ -43,11 +52,36 @@ def shaded(wall):
     return out
 
 
+def mended(wall):
+    out = wall.copy()
+    (left, right), (first, last) = WHOLE, ROOF_ROWS
+    out.paste(wall.crop((left, first, right, last)), (BROKEN[0], first))
+
+    return out
+
+
+def capped(wall):
+    cap = Image.open(OUT / 'cap-tpRoof.png').convert('RGBA')
+    middle = cap.width - CAP_ENDS
+    slabs = Image.new('RGBA', (wall.width, CELL))
+    for left in range(-CAP_FROM, wall.width, middle):
+        slabs.paste(cap.crop((0, 0, middle, CELL)), (left, 0))
+
+    slabs.paste(cap.crop((middle, 0, middle + CELL, CELL)), (0, 0))
+    # the right end is a column wider, for its outline
+    slabs.paste(cap.crop((middle + CELL, 0, middle + CELL * 2 + 1, CELL)), (wall.width - CELL - 1, 0))
+
+    out = wall.copy()
+    out.paste(slabs, (0, 0))
+
+    return out
+
+
 def main():
     picture = open_picture('chatgpt-gallery-wall', graded, scale=1)
     wall = picture.crop(picture.getbbox())
     # its last column is only the outline's soft edge
-    wall = shaded(wall.crop((0, 0, WIDTH, wall.height)))
+    wall = capped(mended(shaded(wall.crop((0, 0, WIDTH, wall.height)))))
     wall.save(OUT / 'gallery-wall.png')
     print('gallery-wall', wall.size)
 

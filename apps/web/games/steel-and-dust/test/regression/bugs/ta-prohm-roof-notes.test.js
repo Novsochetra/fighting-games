@@ -84,7 +84,7 @@ describe('the way up to the Gallery Roof and the roof, as the notes from the map
     expect(sizeOf(BACKDROP.decks.rootBridge.file).width).toBe(to - from);
   });
 
-  it('fills the roofless gallery with one whole wall, and has no loose stones over it', () => {
+  it('fills the low gallery with one whole wall, and has no loose stones over it', () => {
     const [at] = GALLERY_ROOF.dress.find(([, name]) => name === 'gallery-wall');
     const [end] = GALLERY_ROOF.ground.find(([x]) => x > at);
 
