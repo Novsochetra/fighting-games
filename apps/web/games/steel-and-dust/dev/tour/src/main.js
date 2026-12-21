@@ -8,8 +8,8 @@ import { startMission } from './start-mission.js';
 import { wireEditor } from './editor/wire-editor.js';
 import { wireNotes } from './notes/wire-notes.js';
 import { createTimeControl } from './time-control.js';
+import { seekAlong, shownX } from './timeline/ride-preview.js';
 import { zoneStartX } from './timeline/road.js';
-import { seekTo } from './timeline/seek.js';
 import { wireTimeline } from './timeline/wire-timeline.js';
 import { createTour, describe, restartTour, tourFrame } from './tour.js';
 
@@ -87,7 +87,7 @@ function seek(x) {
     start();
   }
 
-  seekTo(game, missionAt(game.missionIndex), x);
+  seekAlong(game, missionAt(game.missionIndex), x);
   Object.assign(tour, { memory: createMemory(), ended: false });
 
   if (time.paused) {
@@ -136,7 +136,8 @@ function tourKey(event) {
   } else if (event.key === '.') {
     time.steps += 1;
   } else if ((event.key === 'ArrowLeft' || event.key === 'ArrowRight') && tour.mission !== null) {
-    seek(game.player.x + (event.key === 'ArrowLeft' ? -VIEW_WIDTH : VIEW_WIDTH));
+    const from = shownX(game, missionAt(game.missionIndex));
+    seek(from + (event.key === 'ArrowLeft' ? -VIEW_WIDTH : VIEW_WIDTH));
   }
 }
 

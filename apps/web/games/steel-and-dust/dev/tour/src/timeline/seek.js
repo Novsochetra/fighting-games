@@ -18,7 +18,7 @@ export function seekTo(game, mission, x) {
   const roadFrom = roadStartAt(mission, to);
 
   game.fighters = game.fighters.filter((fighter) => fighter.side !== 'enemy');
-  Object.assign(game, { projectiles: [], shockwaves: [], arena: null, banner: null });
+  Object.assign(game, { projectiles: [], shockwaves: [], arena: null, banner: null, boss: null });
   Object.assign(game.stage, { spawnQueue: [], exit: null, landed: null, roadFrom });
   game.stage.zoneIndex = zoneIndexAt(mission, to);
 

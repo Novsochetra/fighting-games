@@ -4,6 +4,7 @@ import path from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { wireNotes } from '../../../../../dev/tour/src/notes/wire-notes.js';
+import { missionAt } from '../../../../../src/data/missions/index.js';
 
 const PAGE = path.join(import.meta.dirname, '../../../../../dev/tour/index.html');
 const KOH_KER = 16;
@@ -59,7 +60,7 @@ beforeEach(() => {
     getBoundingClientRect: () => VIEW,
   };
 
-  game = { mode: 'play', missionIndex: KOH_KER, camera: { x: 300 } };
+  game = { mode: 'play', missionIndex: KOH_KER, camera: { x: 300 }, stage: { zoneIndex: 0 } };
   time = { paused: false };
   sent = [];
   answer = { ok: true, status: 200, json: async () => ({ key: 'SAD-8', picture: true }) };
@@ -95,6 +96,16 @@ describe('a note on the map tour', () => {
     expect(part('status').textContent).toBe('Saved as SAD-8.');
     expect(notes.isOpen()).toBe(false);
     expect(time.paused).toBe(false);
+  });
+
+  it('says which ride it is about when it is written on one', async () => {
+    const [zone] = missionAt(KOH_KER).zones.flatMap(({ exit }, i) => (exit ? [i] : []));
+    Object.assign(game.stage, { zoneIndex: zone, exit: { phase: 'ride', time: 210, length: 420 } });
+    mark();
+    await saveWith('rope is too thin');
+
+    expect(sent[0].description).toContain('50% of the way, tick 210 of 420');
+    expect(sent[0].description).not.toContain('piece at');
   });
 
   it('keeps the words when the save fails, to be saved again', async () => {

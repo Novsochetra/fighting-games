@@ -1,4 +1,4 @@
-import { rideStretches } from './road.js';
+import { rideName, rideStretches } from './road.js';
 
 // zone blocks take turns at these tones, so two zones side by side never look alike
 const TONES = 4;
@@ -29,19 +29,26 @@ function zoneBlock(timeline, zone, i) {
   return block;
 }
 
+function rideBlock(timeline, { from, to, zone }) {
+  const { zones } = timeline.mission;
+  const block = span(timeline, 'timeline-zone timeline-ride-name', from, to);
+  block.textContent = rideName(zones[zone].exit);
+  block.title = `${block.textContent} to ${zones[zone + 1].label}`;
+
+  return block;
+}
+
+// a ride's stripes lie under the strip, which covers them with its pictures as the ride plays
 export function layOut(timeline, mission, strip) {
   timeline.mission = mission;
 
   const zones = mission.zones.map((zone, i) => zoneBlock(timeline, zone, i));
-  const rides = rideStretches(mission).map(({ from, to }) => {
-    const ride = span(timeline, 'timeline-ride', from, to);
-    ride.textContent = 'ride';
+  const stretches = rideStretches(mission);
+  const rides = stretches.map((stretch) => rideBlock(timeline, stretch));
+  const stripes = stretches.map(({ from, to }) => span(timeline, 'timeline-ride', from, to));
 
-    return ride;
-  });
-
-  timeline.zones.replaceChildren(...zones);
-  timeline.film.replaceChildren(strip, ...rides);
+  timeline.zones.replaceChildren(...zones, ...rides);
+  timeline.film.replaceChildren(...stripes, strip);
 }
 
 export function markStuck(timeline, spots) {

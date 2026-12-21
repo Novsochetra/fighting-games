@@ -3,24 +3,28 @@ import { wireDrawing } from './note-drawing.js';
 import { findNotePanel, showNoteStatus } from './note-panel.js';
 import { markedPicture } from './note-picture.js';
 import { CLOSED, close, show, toggle } from './note-state.js';
-import { noteTicket } from './note-ticket.js';
+import { noteTicket, rideTicket } from './note-ticket.js';
 import { sendNote } from './send-note.js';
 
 const isNoteKey = ({ key, metaKey, ctrlKey, altKey }) =>
   (key === 'n' || key === 'N') && !metaKey && !ctrlKey && !altKey;
 
-function ticketOf(notes, words) {
-  const { area, mission, cameraX } = notes;
+function writtenTicket(notes, words) {
+  const { area, mission, cameraX, ride } = notes;
+  if (ride) {
+    return rideTicket({ mission, words, area, ride });
+  }
+
   const onRoad = { ...area, left: Math.round(cameraX) + area.left };
 
+  return noteTicket({ mission, words, area, cameraX, pieces: notes.piecesIn(onRoad) });
+}
+
+function ticketOf(notes, words) {
+  const { area } = notes;
+
   return {
-    ...noteTicket({
-      mission,
-      words,
-      area,
-      cameraX,
-      pieces: notes.piecesIn(onRoad),
-    }),
+    ...writtenTicket(notes, words),
     picture: markedPicture(notes.picture, area, notes.colors),
   };
 }

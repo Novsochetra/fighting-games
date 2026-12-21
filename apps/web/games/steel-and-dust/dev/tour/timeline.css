@@ -69,6 +69,11 @@
   border-color: var(--color-green);
 }
 
+.timeline-ride-name {
+  border-color: transparent;
+  color: var(--color-teal);
+}
+
 .timeline-film {
   position: absolute;
   inset: 26px 0 2px;
@@ -86,9 +91,6 @@
   position: absolute;
   top: 0;
   bottom: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
   background: repeating-linear-gradient(
     45deg,
     var(--color-teal-deep),
@@ -96,8 +98,6 @@
     var(--color-panel) 6px,
     var(--color-panel) 12px
   );
-  color: var(--color-teal);
-  font-size: var(--font-size-xs);
 }
 
 .timeline-stuck {

@@ -1,7 +1,11 @@
 import { describe, expect, it } from 'vitest';
 
 import {
+  nameAt,
   reachableX,
+  rideLabel,
+  rideName,
+  rideSpotAt,
   rideStretches,
   roadStartAt,
   zoneIndexAt,
@@ -12,8 +16,8 @@ import {
 const MISSION = {
   length: 2400,
   zones: [
-    { left: 300, right: 1000, exit: { kind: 'lift' } },
-    { left: 1400, right: 2000 },
+    { label: 'Yard', left: 300, right: 1000, exit: { kind: 'lift' } },
+    { label: 'Roof', left: 1400, right: 2000 },
     { left: 2016, right: 2400, boss: true },
   ],
 };
@@ -23,7 +27,25 @@ describe('the tour timeline road', () => {
     expect(rideStretches(MISSION)).toEqual([{ from: 1000, to: 1400, zone: 0 }]);
   });
 
-  it('lands a seek on a ride stretch where the ride sets the heroes down', () => {
+  it('finds how far along a ride a spot on its stretch is', () => {
+    expect(rideSpotAt(MISSION, 1100)).toEqual({ zone: 0, share: 0.25 });
+    expect(rideSpotAt(MISSION, 1000)).toBeNull();
+    expect(rideSpotAt(MISSION, 1440)).toBeNull();
+  });
+
+  it('names a ride by the way it goes and the zone it reaches', () => {
+    expect(rideName({ kind: 'fall' })).toBe('Fall');
+    expect(rideName({ kind: 'lift', down: true })).toBe('Lift down');
+    expect(rideLabel(MISSION, { zone: 0, share: 0.25 })).toBe('Lift up to Roof · 25%');
+  });
+
+  it('names a spot by its ride, or by its zone and place on the road', () => {
+    expect(nameAt(MISSION, 1100)).toBe('Lift up to Roof · 25%');
+    expect(nameAt(MISSION, 700)).toBe('Yard · x 700');
+    expect(nameAt(MISSION, 1500)).toBe('Roof · x 1500');
+  });
+
+  it('sets the hero down on a ride stretch where the ride sets the heroes down', () => {
     expect(reachableX(MISSION, 1200)).toBe(1440);
     expect(reachableX(MISSION, 700)).toBe(700);
   });

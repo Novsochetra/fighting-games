@@ -4,6 +4,7 @@ import { createMemory, drive, keepAlive } from '../../../../dev/tour/src/autopil
 import { seekTo } from '../../../../dev/tour/src/timeline/seek.js';
 import { missionAt } from '../../../../src/data/missions/index.js';
 import { startPlay } from '../../../../src/sim/stage/flow.js';
+import { spawnEnemy } from '../../../../src/sim/stage/spawn-enemy.js';
 import { tick } from '../../../../src/sim/tick.js';
 import { createScenarioGame } from '../../../support/game-driver.js';
 
@@ -45,6 +46,19 @@ describe('a seek on the tour timeline', () => {
     }
 
     expect(mission.zones[game.stage.zoneIndex].label).toBe('The Summit');
+  });
+
+  it('leaves a boss who had come behind, his health bar with him', () => {
+    const game = playing(KOH_KER);
+    const mission = missionAt(KOH_KER);
+    seekTo(game, mission, mission.length - 200);
+    spawnEnemy(game, mission.zones.at(-1).waves[0].kinds[0], 1);
+    expect(game.boss).not.toBeNull();
+
+    seekTo(game, mission, 900);
+    tick(game);
+
+    expect(game.boss).toBeNull();
   });
 
   it('goes back down the road too, after the zones ahead were played', () => {

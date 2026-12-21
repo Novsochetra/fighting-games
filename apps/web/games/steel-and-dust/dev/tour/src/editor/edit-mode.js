@@ -11,7 +11,10 @@ const IDLE_MODES = new Set(['title', 'clear']);
 export function startEditing(context, { cameraX = null } = {}) {
   const { editor, live, time, tour } = context;
   if (isRiding(live.game)) {
-    showStatus(context.panel, { text: 'Wait until the ride is over to edit.', tone: 'bad' });
+    showStatus(context.panel, {
+      text: 'A ride cannot be edited here. Pick a zone first.',
+      tone: 'bad',
+    });
     return;
   }
 

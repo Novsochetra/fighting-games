@@ -1,5 +1,5 @@
 // the road as the timeline lays it out: a ride carries the heroes over a stretch of it, which
-// nobody walks, so a seek there lands where the ride sets them down
+// nobody walks, so the timeline plays the ride's time over it
 const STEP_IN = 40;
 
 export function rideStretches(mission) {
@@ -10,9 +10,33 @@ export function rideStretches(mission) {
   });
 }
 
+const stretchAt = (mission, x) =>
+  rideStretches(mission).find(({ from, to }) => x > from && x < to) ?? null;
+
+export function rideSpotAt(mission, x) {
+  const stretch = stretchAt(mission, x);
+
+  return stretch && { zone: stretch.zone, share: (x - stretch.from) / (stretch.to - stretch.from) };
+}
+
+export function rideName({ kind, down }) {
+  if (kind === 'fall') {
+    return 'Fall';
+  }
+
+  return down ? 'Lift down' : 'Lift up';
+}
+
+export function rideLabel(mission, { zone, share }) {
+  const [left, ahead] = mission.zones.slice(zone, zone + 2);
+
+  return `${rideName(left.exit)} to ${ahead.label} · ${Math.round(share * 100)}%`;
+}
+
+// where the hero can stand: a spot on a ride's stretch is the one the ride sets him down at
 export function reachableX(mission, x) {
   const onRoad = Math.min(Math.max(x, STEP_IN), mission.length - STEP_IN);
-  const stretch = rideStretches(mission).find(({ from, to }) => onRoad > from && onRoad < to);
+  const stretch = stretchAt(mission, onRoad);
 
   return stretch ? stretch.to + STEP_IN : onRoad;
 }
@@ -32,4 +56,12 @@ export function roadStartAt(mission, x) {
 
 export function zoneStartX(mission, zoneIndex) {
   return zoneIndex === 0 ? STEP_IN : mission.zones[zoneIndex].left + STEP_IN;
+}
+
+export function nameAt(mission, x) {
+  const ride = rideSpotAt(mission, x);
+
+  return ride
+    ? rideLabel(mission, ride)
+    : `${mission.zones[zoneIndexAt(mission, x)].label} · x ${x}`;
 }

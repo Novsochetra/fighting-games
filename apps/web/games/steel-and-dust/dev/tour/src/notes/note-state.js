@@ -2,6 +2,7 @@ import { missionAt } from '../../../../src/data/missions/index.js';
 import { gameBox } from '../editor/screen-map.js';
 import { renderNote, showNoteStatus } from './note-panel.js';
 import { copyOf } from './note-picture.js';
+import { rideShown } from '../timeline/ride-preview.js';
 
 export const CLOSED = { phase: 'off', from: null, area: null, picture: null, problem: '' };
 
@@ -34,6 +35,7 @@ function open(notes) {
     picture: copyOf(notes.canvas),
     cameraX: game.camera.x,
     mission: missionAt(game.missionIndex),
+    ride: rideShown(game),
   });
   panel.layer.focus({ preventScroll: true });
 }

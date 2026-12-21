@@ -1,4 +1,4 @@
-import { zoneIndexAt } from './road.js';
+import { nameAt } from './road.js';
 
 function roadX(timeline, event) {
   const box = timeline.track.getBoundingClientRect();
@@ -9,11 +9,10 @@ function roadX(timeline, event) {
 
 function showHover(timeline, event) {
   const x = roadX(timeline, event);
-  const zone = timeline.mission.zones[zoneIndexAt(timeline.mission, x)];
 
   timeline.hover.hidden = false;
   timeline.hover.style.left = `${(x / timeline.mission.length) * 100}%`;
-  timeline.hover.firstElementChild.textContent = `${zone.label} · x ${x}`;
+  timeline.hover.firstElementChild.textContent = nameAt(timeline.mission, x);
 }
 
 // a press on the timeline moves the hero there, and a drag keeps moving him, as a playhead

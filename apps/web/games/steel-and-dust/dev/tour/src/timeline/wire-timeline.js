@@ -1,14 +1,14 @@
-import { VIEW_WIDTH } from '../../../../src/config.js';
 import { missionAt } from '../../../../src/data/missions/index.js';
 import { missionWipe } from '../../../../src/render/overlays/wipe-timing.js';
-import { exitWaiting, isRiding } from '../../../../src/sim/stage/exits.js';
 import { isFightOver } from '../../../../src/sim/stage/loot-time.js';
-import { laySlice, sliceOf, stripFor } from './film-strip.js';
+import { laySlice, stripFor } from './film-strip.js';
+import { shownX } from './ride-preview.js';
+import { sliceShown, whereShown } from './shown.js';
 import { installScrub } from './scrub.js';
 import { findTimeline, layOut, markStuck, movePlayhead, setZoom } from './timeline.js';
 
 function showsRoad(game) {
-  return game.mode === 'play' && !isRiding(game) && !missionWipe(game) && !isFightOver(game);
+  return game.mode === 'play' && !missionWipe(game) && !isFightOver(game);
 }
 
 export function wireTimeline({ doc, game, frame, tour, seek }) {
@@ -24,11 +24,7 @@ export function wireTimeline({ doc, game, frame, tour, seek }) {
 
   function keepStrip() {
     if (game.tickCount !== shown.tick && showsRoad(game)) {
-      const cameraX = Math.round(game.camera.x);
-      // a cleared zone's last screen, held for its lift, is the end of that stretch of road
-      const roadEnd = exitWaiting(game) ? cameraX + VIEW_WIDTH : missionAt(shown.mission).length;
-      const road = { roadFrom: game.stage.roadFrom ?? 0, length: roadEnd };
-      laySlice(strips.get(shown.mission), frame, { cameraX, ...sliceOf(cameraX, road) });
+      laySlice(strips.get(shown.mission), frame, sliceShown(game, missionAt(shown.mission)));
     }
 
     shown.tick = game.tickCount;
@@ -45,8 +41,8 @@ export function wireTimeline({ doc, game, frame, tour, seek }) {
 
     keepStrip();
 
-    const zone = missionAt(game.missionIndex).zones[game.stage.zoneIndex];
-    movePlayhead(timeline, game.player.x, `${zone?.label ?? ''} · x ${Math.round(game.player.x)}`);
+    const mission = missionAt(game.missionIndex);
+    movePlayhead(timeline, shownX(game, mission), whereShown(game, mission));
 
     if (tour.stuck.length !== shown.stuck) {
       markStuck(
