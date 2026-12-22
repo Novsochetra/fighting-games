@@ -42,6 +42,13 @@ describe('one stick, one burner and a list of presses', () => {
     expect(hands.flight(0)).toMatchObject({ x: 0, y: 0, burner: false });
   });
 
+  it('starts with the device of the page, so the first words are the right ones', () => {
+    const pad = { flight: () => null, menu: () => [] };
+
+    expect(new Controls(pad, { device: 'touch' }).device).toBe('touch');
+    expect(new Controls(pad).device).toBe('mouse');
+  });
+
   it('lets go of the stick and the boost of a gamepad that goes away', () => {
     const hands = controls([{ x: 1, y: 0, burner: true, presses: [] }]);
     expect(hands.flight(0)).toMatchObject({ x: 1, burner: true, device: 'pad' });

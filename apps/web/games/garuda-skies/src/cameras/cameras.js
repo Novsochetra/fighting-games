@@ -3,6 +3,7 @@ import { approach, mix, smooth } from '../lib/scalar.js';
 import { add, blendVectors, normalize, scale, subtract } from '../lib/vectors.js';
 import { drawnSpot } from '../sim/jet.js';
 import { createLag, followJet } from './follow.js';
+import { NO_LOOK } from './look-round.js';
 import { chasePose, cockpitPose, topPose } from './poses.js';
 
 export const VIEWS = ['chase', 'cockpit', 'top'];
@@ -71,9 +72,10 @@ export function createCameras(seat, { terrain, isPortrait, startView = 0 }) {
   let lag = createLag(seat.jet);
   let shake = 0;
   let watching = 0;
+  let look = NO_LOOK;
 
   const views = createViews(startView, (name) =>
-    POSES[name](seat, lag, { terrain, portrait: isPortrait() }),
+    POSES[name](seat, lag, { terrain, portrait: isPortrait(), look }),
   );
 
   const holdBesideJet = (pose) => {
@@ -87,7 +89,10 @@ export function createCameras(seat, { terrain, isPortrait, startView = 0 }) {
     pose: (time) => shaken(views.pose(), shake * 0.012 + seat.jet.burner * 0.0013, time),
     next: () => views.next(holdBesideJet),
 
-    update: (seconds) => {
+    look: () => look,
+
+    update: (seconds, wanted = NO_LOOK) => {
+      look = wanted;
       watching = Math.max(0, watching - seconds);
       shake = approach(shake, 0, 2.8, seconds);
       followJet(lag, seat.jet, { seconds, isWatching: watching > 0 });

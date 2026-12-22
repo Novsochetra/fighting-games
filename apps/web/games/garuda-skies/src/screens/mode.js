@@ -39,6 +39,8 @@ const TICKETS = [
   },
 ];
 
+const GAP = 10;
+const TALLEST = 176;
 const TONES = { mine: PAINT.orange, foe: PAINT.red, ally: PAINT.teal, gold: PAINT.gold };
 
 function drawArt(pixels, ticket, { x, y, width, height }) {
@@ -64,12 +66,12 @@ function drawPerforation(pixels, { x, y, width }, color) {
   }
 }
 
-function drawTicket(menu, ticket, { box, stub, onPress }) {
+function drawTicket(menu, ticket, { box, artShare, stub, onPress }) {
   const { pixels } = menu;
   const spot = { id: ticket.id, ...box, onPress };
   const state = menu.spot(spot);
   const plate = drawBackplate(menu, spot, { ...state, tone: ticket.tone });
-  const art = { ...plate, height: Math.round(box.height * 0.45) };
+  const art = { ...plate, height: Math.round(box.height * artShare) };
   drawArt(pixels, ticket, art);
 
   const color = state.isFocused ? PAINT.ink : PAINT.bone;
@@ -82,6 +84,39 @@ function drawTicket(menu, ticket, { box, stub, onPress }) {
   const line = plate.y + box.height - 17;
   drawPerforation(pixels, { ...plate, y: line }, withOpacity(PAINT.ink, 0.7));
   write(pixels, stub, { x: left, y: line + 6, color });
+}
+
+function ticketBoxes(area, { top, room }) {
+  const count = TICKETS.length;
+  const [columns, rows] = area.isUpright ? [1, count] : [count, 1];
+  const width = Math.floor((area.width - GAP * (columns - 1)) / columns);
+  const height = Math.min(Math.floor((room - GAP * (rows - 1)) / rows), TALLEST);
+  const y = top + Math.floor((room - (height + GAP) * rows + GAP) / 2);
+
+  return TICKETS.map((_, i) => ({
+    x: area.left + (i % columns) * (width + GAP),
+    y: y + Math.floor(i / columns) * (height + GAP),
+    width,
+    height,
+  }));
+}
+
+function drawSmallButtons(menu, app, { y, height }) {
+  const { area } = menu;
+  const width = Math.min(120, Math.floor((area.width - 16) / 3));
+  const box = { y, width, height };
+  const next = area.left + width + 8;
+  const goTo = (name) => () => app.go(name);
+  button(menu, { ...box, id: 'help', x: area.left, label: 'How to fly', onPress: goTo('help') });
+  button(menu, { ...box, id: 'settings', x: next, label: 'Settings', onPress: goTo('settings') });
+  button(menu, {
+    ...box,
+    id: 'arcade',
+    x: area.right - width,
+    label: 'Arcade',
+    cue: 'back',
+    onPress: () => app.leave(),
+  });
 }
 
 const onlineStub = (pilots) => {
@@ -99,16 +134,16 @@ export const mode = {
 
   draw(menu, app) {
     const { area } = menu;
-    const top = heading(menu, 'Choose your flight', { note: app.settings.name });
+    const note = area.isUpright ? '' : app.settings.name;
+    const top = heading(menu, 'Choose your flight', { note });
     const row = area.isPhone ? 30 : 20;
-    const width = Math.floor((area.width - 20) / 3);
     const room = area.bottom - top - row - (area.isPhone ? 10 : 26);
-    const height = Math.min(room, 176);
-    const y = top + Math.floor((room - height) / 2);
+    const boxes = ticketBoxes(area, { top, room });
 
     TICKETS.forEach((ticket, i) =>
       drawTicket(menu, ticket, {
-        box: { x: area.left + i * (width + 10), y, width, height },
+        box: boxes[i],
+        artShare: area.isUpright ? 0.38 : 0.45,
         stub:
           ticket.stub ??
           (app.choices.isServerSilent ? 'No answer. Try it' : onlineStub(app.choices.pilots)),
@@ -116,24 +151,8 @@ export const mode = {
       }),
     );
 
-    const small = { y: y + height + 8, width: Math.min(120, width), height: row };
-    button(menu, {
-      ...small,
-      id: 'help',
-      x: area.left,
-      label: 'How to fly',
-      onPress: () => app.go('help'),
-    });
-    const next = { ...small, x: area.left + small.width + 8 };
-    button(menu, { ...next, id: 'settings', label: 'Settings', onPress: () => app.go('settings') });
-    const last = { ...small, x: area.right - small.width };
-    button(menu, {
-      ...last,
-      id: 'arcade',
-      label: 'Arcade',
-      cue: 'back',
-      onPress: () => app.leave(),
-    });
+    const { y, height } = boxes[boxes.length - 1];
+    drawSmallButtons(menu, app, { y: y + height + 8, height: row });
 
     menu.listen({ back: () => app.go('title') });
     hints(menu, { accept: 'Choose', back: 'Back' });

@@ -10,6 +10,8 @@ const ROWS = [
   { id: 'join', label: 'Join with a code', note: 'A friend gave you one' },
 ];
 
+const widthFor = ({ width, isUpright }) => (isUpright ? width : Math.min(300, width * 0.6));
+
 export const online = {
   focus: 'quick',
   backdrop: 'attract',
@@ -18,7 +20,7 @@ export const online = {
     const { area } = menu;
     const top = heading(menu, 'Fly online', { onBack: () => app.go('mode') });
     const height = 40;
-    const width = Math.min(300, area.width * 0.6);
+    const width = widthFor(area);
     const actions = {
       quick: () => app.keeper.join({ role: 'quick' }),
       make: () => app.keeper.join({ role: 'make' }),
@@ -41,7 +43,7 @@ export const online = {
 function drawCallsign(menu, app, y) {
   const { area } = menu;
   const height = area.isPhone ? 28 : 20;
-  const width = Math.min(300, area.width * 0.6);
+  const width = widthFor(area);
   const call = { id: 'name', x: area.left, y, width, height, cue: 'step' };
   const onPress = () => app.choices.newCallsign();
   button(menu, { ...call, label: 'Your callsign', value: app.settings.name, onPress });

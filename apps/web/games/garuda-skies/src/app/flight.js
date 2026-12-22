@@ -107,7 +107,7 @@ export class Flight {
     controls.actions.forEach((name) => this.press(name, controls));
     this.app.keeper.net?.update(seconds);
     this.session.update(seconds, this.orders(controls)).forEach((event) => react(this, event));
-    this.cameras.update(seconds);
+    this.cameras.update(seconds, controls.look);
     this.hud.update(seconds, controls);
     this.warn();
     this.reveal = Math.min(2, this.reveal + seconds * 1.8);

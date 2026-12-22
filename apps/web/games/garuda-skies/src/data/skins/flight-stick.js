@@ -12,13 +12,13 @@ const key = (id, label, at, { size, tone = 'plain' }) => ({
 
 // The stick sits under the left thumb. Boost is the biggest key, as it is held; fire and roll lie on
 // the arc the right thumb swings through.
-const LANDSCAPE = [
+const itemsWith = (stickAt) => [
   {
     id: 'stick',
     kind: 'stick',
     inputs: STEER,
     class: 'sky-stick',
-    at: { x: 0.13, y: 0.74 },
+    at: stickAt,
     size: 124,
   },
   key('burner', 'BOOST', { x: 1, y: 1, dx: -58, dy: -56 }, { size: 88, tone: 'orange' }),
@@ -32,5 +32,8 @@ export const FLIGHT_STICK = {
   id: 'flight-stick',
   name: 'Flight stick',
   about: 'A stick on the left; boost, fire, roll and view on the right',
-  layouts: { landscape: { items: LANDSCAPE }, portrait: { items: LANDSCAPE } },
+  layouts: {
+    landscape: { items: itemsWith({ x: 0.13, y: 0.74 }) },
+    portrait: { items: itemsWith({ x: 0.22, y: 0.86 }) },
+  },
 };

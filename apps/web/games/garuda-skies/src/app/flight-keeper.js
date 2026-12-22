@@ -81,6 +81,7 @@ export class FlightKeeper {
 
   watchTheEnd() {
     if (this.now.watch.overFor > RESULTS_AFTER && this.app.isFlying()) {
+      this.app.controls.letGo();
       this.app.go('results');
     }
   }

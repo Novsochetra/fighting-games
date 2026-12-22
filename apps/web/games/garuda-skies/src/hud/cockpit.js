@@ -1,8 +1,9 @@
 import { smooth } from '../lib/scalar.js';
 import { createPixels } from '../ui/pixels.js';
-import { drawPanel } from './cockpit-panel.js';
+import { colorsOf, drawPanel, drawSill } from './cockpit-panel.js';
 import { drawDials } from './cockpit-dials.js';
 import { layoutFor } from './cockpit-layout.js';
+import { slidLayout, slideOf } from './cockpit-turn.js';
 
 const sheets = new Map();
 
@@ -28,8 +29,16 @@ export function drawCockpit(scene, flight) {
     return;
   }
 
-  pixels.lay(sheetFor(pixels, flight.you.aircraft, layout), drop);
+  const { aircraft } = flight.you;
+  const slide = slideOf(flight.cameras.look(), scene);
+  const isTurned = slide.x !== 0 || slide.y !== 0;
+  const slid = isTurned ? slidLayout(layout, { x: slide.x, y: slide.y + drop }) : layout;
+  if (isTurned) {
+    drawSill(pixels, slid, { colors: colorsOf(aircraft), wide: layout.middle });
+  }
+
+  pixels.lay(sheetFor(pixels, aircraft, layout), { across: slide.x, down: slide.y + drop });
   if (drop < 4) {
-    drawDials(scene, layout, flight);
+    drawDials(scene, slid, flight);
   }
 }

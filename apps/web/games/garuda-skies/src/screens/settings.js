@@ -32,7 +32,7 @@ export const settings = {
         id,
         label,
         value: show(app.settings),
-        wide: 120,
+        wide: Math.min(120, Math.floor(width * 0.42)),
         x: area.left,
         y: top + 6 + (i + 1) * (height + 5) + 3,
         width,

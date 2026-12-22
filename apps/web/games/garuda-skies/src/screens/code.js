@@ -8,6 +8,8 @@ import { button, hints } from '../ui/widgets.js';
 // The live service's own letters: none that look alike.
 const LETTERS = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 const ACROSS = 11;
+const ACROSS_UPRIGHT = 6;
+const ERASE_KEYS = 2;
 
 const letterOf = (code) => {
   const letter = code.replace(/^(Key|Digit|Numpad)/, '');
@@ -46,13 +48,15 @@ export const code = {
     const top = heading(menu, 'Room code', { onBack: () => app.go('online') });
     drawBoxes(menu, app, top + 4);
 
+    const across = area.isUpright ? ACROSS_UPRIGHT : ACROSS;
+    const rows = Math.ceil((LETTERS.length + ERASE_KEYS) / across);
     const room = area.bottom - (area.isPhone ? 2 : 18) - top - 42;
-    const height = Math.min(30, Math.floor(room / 3) - 4);
-    const width = Math.min(38, Math.floor(area.width / ACROSS) - 4);
-    const left = Math.round(area.middle - (ACROSS * (width + 4) - 4) / 2);
+    const height = Math.min(30, Math.floor(room / rows) - 4);
+    const width = Math.min(38, Math.floor(area.width / across) - 4);
+    const left = Math.round(area.middle - (across * (width + 4) - 4) / 2);
     const keyAt = (i) => ({
-      x: left + (i % ACROSS) * (width + 4),
-      y: top + 42 + Math.floor(i / ACROSS) * (height + 4),
+      x: left + (i % across) * (width + 4),
+      y: top + 42 + Math.floor(i / across) * (height + 4),
       height,
       align: 'center',
       cue: 'step',

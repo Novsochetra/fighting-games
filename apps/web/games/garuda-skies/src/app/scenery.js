@@ -40,7 +40,7 @@ export class Scenery {
 
     show.update?.(seconds);
     show.session.update(seconds, show.command());
-    const pose = show.pose({ aside: 0.2 });
+    const pose = show.pose({ isUpright: app.stage.area().isUpright });
     const lens = app.stage.lensFor(pose);
     const view = show.session.viewFor({ pose, lens, reflect: app.pacer.reflects });
     app.stage.renderer.draw(view);

@@ -91,6 +91,43 @@ function drawGo(menu, app, box) {
   });
 }
 
+function placesFor({ left, right, width, isPhone, isUpright }, top) {
+  const row = isPhone ? 25 : 20;
+  const seat = isPhone ? 24 : 26;
+  if (isUpright) {
+    const y = top + 18;
+
+    return {
+      row,
+      seats: { x: left, y, width, height: seat },
+      side: { x: left, y: y + (seat + 4) * 4 + 6, width, height: row },
+    };
+  }
+
+  const wide = isPhone ? 180 : 200;
+
+  return {
+    row,
+    seats: { x: left, y: top + 8, width: Math.min(300, width - wide - 20), height: seat },
+    side: { x: right - wide, y: top + 8, width: wide, height: row },
+  };
+}
+
+function drawHead(menu, room) {
+  const { pixels, area } = menu;
+  const note = 'Friends join with this code';
+  const top = heading(menu, 'Your room', area.isUpright ? {} : { note });
+  const code = { x: area.right, size: 2, gap: 2, align: 'right', color: PAINT.gold };
+  write(pixels, room.code, { ...code, y: area.top + (area.isUpright ? 0 : 13), edge: PAINT.ink });
+
+  if (area.isUpright) {
+    const place = { x: area.right, y: top, align: 'right' };
+    write(pixels, note, { ...place, color: PAINT.bone, edge: PAINT.ink });
+  }
+
+  return top;
+}
+
 export const lobby = {
   focus: 'go',
   backdrop: 'hangar',
@@ -101,17 +138,9 @@ export const lobby = {
       return;
     }
 
-    const { pixels, area } = menu;
-    const top = heading(menu, 'Your room', { note: 'Friends join with this code' });
-    const code = { x: area.right, y: area.top + 13, size: 2, gap: 2, align: 'right' };
-    write(pixels, room.code, { ...code, color: PAINT.gold, edge: PAINT.ink });
-
-    const row = area.isPhone ? 25 : 20;
-    const wide = area.isPhone ? 180 : 200;
-    const left = { x: area.left, y: top + 8, width: Math.min(300, area.width - wide - 20) };
-    drawSeats(menu, room, { ...left, height: area.isPhone ? 24 : 26 });
-
-    const side = { x: area.right - wide, y: top + 8, width: wide, height: row };
+    const { area } = menu;
+    const { row, seats, side } = placesFor(area, drawHead(menu, room));
+    drawSeats(menu, room, seats);
     drawRules(menu, room, side);
     drawGo(menu, app, { ...side, y: side.y + (row + 4) * 4 + 4, height: row + 6 });
 

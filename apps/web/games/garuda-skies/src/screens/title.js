@@ -4,7 +4,16 @@ import { PAINT } from '../ui/paint.js';
 import { drawPicture } from '../ui/pictures.js';
 import { drawLogo } from './logo.js';
 
+const LOGO_SIZES = { desk: 7, phone: 5, upright: 7 };
 const START_WORDS = { touch: 'Tap to start', pad: 'Press A to start', mouse: 'Press any key' };
+
+function logoSize({ isPhone, isUpright }) {
+  if (isUpright) {
+    return LOGO_SIZES.upright;
+  }
+
+  return isPhone ? LOGO_SIZES.phone : LOGO_SIZES.desk;
+}
 
 function drawBuilding(menu, app) {
   const { pixels, area } = menu;
@@ -50,7 +59,7 @@ export const title = {
     drawLogo(pixels, {
       x: area.middle,
       y: area.top + area.height * 0.13,
-      size: area.isPhone ? 5 : 7,
+      size: logoSize(area),
     });
     if (!isReady) {
       drawBuilding(menu, app);

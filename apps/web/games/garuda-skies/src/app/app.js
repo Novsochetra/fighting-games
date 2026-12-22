@@ -1,6 +1,5 @@
 import { WORLDS } from '../data/worlds.js';
 import { SCREENS } from '../screens/index.js';
-import { drawTurnCard } from '../screens/turn-card.js';
 import { createMenu } from '../ui/menu.js';
 import { Choices } from './choices.js';
 import { FlightKeeper } from './flight-keeper.js';
@@ -73,22 +72,11 @@ export class App {
     this.scenery.renew(SCREENS[this.screen].backdrop);
   }
 
-  isUpright() {
-    return this.stage.area().isPhone && this.stage.isPortrait();
-  }
-
   frame(milliseconds) {
     const seconds = Math.min(milliseconds / 1000, LONGEST_STEP);
     this.time += seconds;
     this.pacer.frame(milliseconds);
-
-    if (this.isUpright()) {
-      this.flights.pause();
-      drawTurnCard(this.stage.pixels, this.time);
-    } else {
-      this.drawScreen(seconds);
-    }
-
+    this.drawScreen(seconds);
     this.stage.pixels.show();
   }
 

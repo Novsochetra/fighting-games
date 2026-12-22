@@ -12,6 +12,13 @@ import { Session } from './session.js';
 
 const CUT_SECONDS = 9;
 
+// The jet stands off the middle, out from under the card: beside it, or over it where the phone is
+// held upright, and seen through a wider lens there, or its wings would not fit.
+const HANGAR_VIEWS = {
+  wide: { aside: 0.2, view: 46 * DEGREE, shift: 0 },
+  upright: { aside: 0, view: 74 * DEGREE, shift: -0.34 },
+};
+
 const lookFrom = (eye, target, rest) => ({
   eye,
   axes: axesAlong(normalize(subtract(target, eye))),
@@ -33,7 +40,7 @@ export function createAttract({ world, terrain }) {
     session,
     command: () => null,
 
-    pose: () => {
+    pose: ({ isUpright = false } = {}) => {
       const { time } = match;
       const star = seats[Math.floor(time / CUT_SECONDS) % seats.length];
       session.you = star;
@@ -45,7 +52,7 @@ export function createAttract({ world, terrain }) {
       const eye = add(add(spot, scale(away, -34)), side);
       eye[1] = Math.max(eye[1], terrain.height(eye[0], eye[2]) + 5);
 
-      return lookFrom(eye, add(spot, scale(away, 40)), { view: 58 * DEGREE });
+      return lookFrom(eye, add(spot, scale(away, 40)), { view: (isUpright ? 76 : 58) * DEGREE });
     },
   };
 }
@@ -72,8 +79,8 @@ export function createHangar({ world, terrain, look }) {
       turn.push += (0.32 - turn.push) * Math.min(1, seconds * 1.4);
     },
 
-    // `aside` moves the jet off the middle, out from under the card.
-    pose: ({ aside = 0 } = {}) => {
+    pose: ({ isUpright = false } = {}) => {
+      const { aside, ...lens } = HANGAR_VIEWS[isUpright ? 'upright' : 'wide'];
       const spot = drawnSpot(seat.jet);
       const angle = seat.jet.heading + turn.angle;
       const lift = 0.3 + Math.sin(match.time * 0.4) * 0.1;
@@ -86,7 +93,7 @@ export function createHangar({ world, terrain, look }) {
       const right = [-from[2], 0, from[0]];
       const target = add(spot, scale(right, aside * 26 * lengthOf(right)));
 
-      return lookFrom(eye, target, { view: 46 * DEGREE, shift: 0 });
+      return lookFrom(eye, target, lens);
     },
   };
 }

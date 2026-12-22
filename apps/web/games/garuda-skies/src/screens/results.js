@@ -65,16 +65,19 @@ function drawButtons(menu, app, y) {
   const height = area.isPhone ? 32 : 24;
   const wait = waitWords(app);
   const isWaiting = Boolean(app.room) && !app.room.isMaker();
-  const box = { y, width: 130, height, align: 'center' };
+  const width = Math.min(130, Math.floor(area.width / 2) - 7);
+  const box = { y, width, height, align: 'center' };
 
   if (wait || isWaiting) {
     const words = wait ?? 'Waiting for the room maker';
-    const place = { x: area.middle - 7, y: y + Math.floor(height / 2) - 3, align: 'right' };
+    const place = area.isUpright
+      ? { x: area.middle, y: y - 16, align: 'center' }
+      : { x: area.middle - 7, y: y + Math.floor(height / 2) - 3, align: 'right' };
     write(pixels, words, { ...place, color: PAINT.gold, edge: PAINT.ink });
   } else {
     const label = app.room ? 'Back to the room' : 'Fly again';
     const onPress = () => app.flights.again();
-    button(menu, { ...box, id: 'again', x: area.middle - 137, label, onPress });
+    button(menu, { ...box, id: 'again', x: area.middle - 7 - width, label, onPress });
   }
 
   const quit = { ...box, id: 'quit', x: area.middle + 7, label: 'Menu', cue: 'back' };

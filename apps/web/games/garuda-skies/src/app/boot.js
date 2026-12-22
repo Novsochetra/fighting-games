@@ -37,6 +37,9 @@ function createRumble(window, { settings, controls }) {
   };
 }
 
+const firstDevice = (window) =>
+  window.matchMedia('(pointer: coarse)').matches ? 'touch' : 'mouse';
+
 function watchPage(window, app) {
   const { document } = window;
   const worldCanvas = document.getElementById('world');
@@ -70,7 +73,7 @@ function makeParts(window, { controls, touch }) {
     audio: createAudio(window, () => settings),
     pacer: new Pacer(stage),
     pictures: loadPictures(document),
-    fullscreen: createFullscreen({ document, screen: window.screen, lockLandscape: () => true }),
+    fullscreen: createFullscreen({ document, screen: window.screen }),
     store: (value) => writeJson(storage, SETTINGS_KEY, value),
     leave: createArcadeExit({ location, history, referrer: document.referrer }),
     rumble: createRumble(window, { settings, controls }),
@@ -81,7 +84,7 @@ function makeParts(window, { controls, touch }) {
 export function boot(window) {
   const { document } = window;
   const layer = document.getElementById('touch');
-  const controls = new Controls(createPad(window.navigator));
+  const controls = new Controls(createPad(window.navigator), { device: firstDevice(window) });
   const touch = installTouch({ window, layer, controls });
   const parts = makeParts(window, { controls, touch });
 
@@ -100,7 +103,8 @@ export function boot(window) {
 
   const isFlying = () => app.isFlying();
   const surface = document.getElementById('cards');
-  installInput({ window, document, surface, controls, stage, isFlying });
+  const wakeTouch = () => touch.show(true);
+  installInput({ window, document, surface, controls, stage, isFlying, wakeTouch });
 
   watchPage(window, app);
   worlds.want(app.mapId());

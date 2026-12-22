@@ -64,11 +64,15 @@ const layers = (pixels) => ({
     }
   },
 
-  lay: (other, drop) => {
+  lay: (other, { across = 0, down = 0 }) => {
     const { width, height, dots } = pixels;
-    for (let at = 0, upto = (height - drop) * width; at < upto; at++) {
-      if (other.dots[at] !== 0) {
-        dots[at + drop * width] = other.dots[at];
+    const [first, last] = [Math.max(0, -across), Math.min(width, width - across)];
+    for (let row = Math.max(0, -down); row < Math.min(height, height - down); row++) {
+      const shift = down * width + across;
+      for (let at = row * width + first, upto = row * width + last; at < upto; at++) {
+        if (other.dots[at] !== 0) {
+          dots[at + shift] = other.dots[at];
+        }
       }
     }
   },

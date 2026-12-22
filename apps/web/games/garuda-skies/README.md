@@ -21,15 +21,19 @@ Open it from the arcade home page, or go straight to `games/garuda-skies/` on th
 - Three views, one after the other: from behind, from the cockpit, and from above with north up. In
   the view from above the jet flies to the pointer; in the other two the pointer's distance from the
   middle turns, climbs and dives.
+- A phone flies held upright or sideways, and may be turned in the middle of a flight. A finger
+  dragged over the open sky looks round: the view circles the jet, turns the pilot's head in the
+  cockpit, and pulls the land along from above. Let go, and it comes back by itself.
 
-| Action      | Mouse       | Keyboard         | Gamepad    | Touch |
-| ----------- | ----------- | ---------------- | ---------- | ----- |
-| Steer       | move        | arrows or WASD   | left stick | stick |
-| Afterburner | hold left   | Shift            | LT or RT   | Boost |
-| Barrel roll | click left  | Q, E             | A, B or LB | Roll  |
-| Missile     | right click | F, Ctrl or Enter | X or RB    | Fire  |
-| Change view |             | Space or V       | Y          | View  |
-| Pause       |             | Esc or P         | Start      | Pause |
+| Action      | Mouse       | Keyboard         | Gamepad    | Touch        |
+| ----------- | ----------- | ---------------- | ---------- | ------------ |
+| Steer       | move        | arrows or WASD   | left stick | stick        |
+| Afterburner | hold left   | Shift            | LT or RT   | Boost        |
+| Barrel roll | click left  | Q, E             | A, B or LB | Roll         |
+| Missile     | right click | F, Ctrl or Enter | X or RB    | Fire         |
+| Change view |             | Space or V       | Y          | View         |
+| Look round  |             |                  |            | drag the sky |
+| Pause       |             | Esc or P         | Start      | Pause        |
 
 ## The look
 

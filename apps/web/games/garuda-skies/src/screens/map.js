@@ -9,10 +9,27 @@ import { button, chooser, hints } from '../ui/widgets.js';
 
 const wrapTo = (value, count) => (value + count) % count;
 
-function drawStrip(menu, app, { y, width, height }) {
-  const { pixels, area } = menu;
+function placesFor({ left, right, bottom, width, isPhone, isUpright }, { top, wanted }) {
+  const base = bottom - (isPhone ? 0 : 16);
+  const beside = isPhone ? 172 : 200;
+  const wide = isUpright ? width : beside;
+  const height = Math.min(wanted, base - top - 2);
+
+  const room = isUpright ? width - 16 : width - wide - 34;
+  const each = Math.min(118, Math.floor(room / WORLDS.length));
+  const strip = { left, width: each, height: Math.round(each * 0.56) };
+  const foot = isUpright ? base - height - 12 : base;
+
+  return {
+    card: { x: right - wide, y: base - height, width: wide, height },
+    strip: { ...strip, y: foot - strip.height },
+  };
+}
+
+function drawStrip(menu, app, { left, y, width, height }) {
+  const { pixels } = menu;
   WORLDS.forEach(({ id, name }, i) => {
-    const x = area.left + i * (width + 8);
+    const x = left + i * (width + 8);
     const isChosen = app.settings.map === i;
     const spot = { id: `map${i}`, x, y: isChosen ? y - 5 : y, width, height };
     const { isFocused } = menu.spot({
@@ -90,15 +107,10 @@ export const map = {
     }
 
     const top = heading(menu, 'Choose a world', { onBack: () => app.go('mode') });
-    const wide = area.isPhone ? 172 : 200;
-    const base = area.bottom - (area.isPhone ? 0 : 16);
     const wanted = app.choices.mode === 'dogfight' ? 178 : 124;
-    const tall = Math.min(wanted, base - top - 2);
-    drawInfo(menu, app, { x: area.right - wide, y: base - tall, width: wide, height: tall });
-
-    const width = Math.min(118, Math.floor((area.width - wide - 34) / WORLDS.length));
-    const height = Math.round(width * 0.56);
-    drawStrip(menu, app, { y: base - height, width, height });
+    const { card, strip } = placesFor(area, { top, wanted });
+    drawInfo(menu, app, card);
+    drawStrip(menu, app, strip);
 
     const turn = (by) => {
       menu.cue('move');

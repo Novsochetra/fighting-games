@@ -51,7 +51,13 @@ const LESSONS = [
       touch: 'Tap VIEW: change the view',
     },
   },
+  {
+    done: ({ look }) => Math.hypot(look.x, look.y) > 0.12,
+    words: { touch: 'Drag the sky to look round' },
+  },
 ];
+
+const wordsOf = ({ words }, device) => words[device] ?? words.mouse;
 
 export class Lessons {
   constructor(flight) {
@@ -66,18 +72,23 @@ export class Lessons {
     }
 
     this.device = controls.device;
+    if (!wordsOf(lesson, this.device)) {
+      this.next();
+      return;
+    }
+
     this.shown += seconds;
     if (this.doneFor > 0 || lesson.done(controls, this.flight)) {
       this.doneFor += seconds;
     }
 
     if (this.doneFor > DONE_SECONDS || this.shown > LONGEST_SECONDS) {
-      Object.assign(this, { step: this.step + 1, shown: 0, doneFor: 0 });
-      this.finish();
+      this.next();
     }
   }
 
-  finish() {
+  next() {
+    Object.assign(this, { step: this.step + 1, shown: 0, doneFor: 0 });
     if (this.step === LESSONS.length) {
       this.isOver = true;
       this.flight.app.save({ taught: true });
@@ -86,14 +97,15 @@ export class Lessons {
 
   draw({ pixels, area }) {
     const lesson = LESSONS[this.step];
-    if (this.isOver || !lesson) {
+    const words = lesson && wordsOf(lesson, this.device);
+    if (this.isOver || !words) {
       return;
     }
 
-    const words = lesson.words[this.device] ?? lesson.words.mouse;
     const isDone = this.doneFor > 0;
     const width = widthOf(words) + 30;
-    const box = { x: area.middle - Math.round(width / 2), y: area.top + 52, width, height: 17 };
+    const y = area.top + (area.isUpright ? 74 : 52);
+    const box = { x: area.middle - Math.round(width / 2), y, width, height: 17 };
     drawCard(pixels, { ...box, line: isDone ? PAINT.teal : PAINT.gold, grid: false });
     pixels.box([box.x + 8, box.y + 6, 5, 5], isDone ? PAINT.teal : PAINT.gold);
     const color = isDone ? PAINT.teal : PAINT.bone;

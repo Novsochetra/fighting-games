@@ -1,4 +1,5 @@
 import { approach, clamp } from '../lib/scalar.js';
+import { createGlance } from './glance.js';
 import { FLIGHT_KEYS, HELD_KEYS, MENU_KEYS } from './keys.js';
 import { createMouseStick } from './pointer.js';
 
@@ -9,14 +10,15 @@ const KEY_CLIMB = 0.8;
 export const rollSide = (action, stick) => ROLLS[action] ?? (stick.x < 0 ? -1 : 1);
 
 export class Controls {
-  constructor(pad) {
+  constructor(pad, { device = 'mouse' } = {}) {
     this.pad = pad;
     this.mouse = createMouseStick();
+    this.glance = createGlance();
     this.held = new Set();
     this.keys = { x: 0, y: 0 };
     this.thumb = { x: 0, y: 0, burner: false };
     this.padStick = STILL;
-    this.device = 'mouse';
+    this.device = device;
     this.actions = [];
     this.events = [];
     this.isSteered = false;
@@ -64,12 +66,14 @@ export class Controls {
   letGo() {
     this.held.clear();
     this.mouse.rest();
+    this.glance.rest();
     Object.assign(this.thumb, { x: 0, y: 0, burner: false });
   }
 
   reset() {
     this.isSteered = false;
     this.actions = [];
+    this.glance.rest();
   }
 
   readPad() {
@@ -95,6 +99,7 @@ export class Controls {
 
   flight(seconds) {
     this.mouse.update(seconds);
+    this.glance.update(seconds);
     this.readPad();
     this.readKeys(seconds);
 
@@ -112,6 +117,7 @@ export class Controls {
       y,
       device: this.device,
       isSteered: this.isSteered,
+      look: this.glance.look,
       burner: burns.some(Boolean) || this.padStick.burner,
       actions: this.actions.splice(0),
     };

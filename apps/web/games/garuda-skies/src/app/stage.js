@@ -2,10 +2,10 @@ import { createRenderer } from '../engine/renderer.js';
 import { lensOf } from '../engine/view.js';
 import { dot } from '../lib/vectors.js';
 import { createPixels } from '../ui/pixels.js';
+import { areaOf } from './area.js';
 import { cardPixelFor, isPhoneSized, worldPixelFor } from './pixel-size.js';
 
 const COARSEST_HEIGHT = 180;
-const MARGIN = 14;
 
 // Two canvases share the window. The world may drop to bigger dots when frames get slow; the cards
 // and the dials never do.
@@ -76,22 +76,13 @@ export class Stage {
   }
 
   area() {
-    const safe = this.safeArea();
-    const toDots = (length) => Math.ceil((length * this.ratio) / this.cardDot);
-    const left = MARGIN + toDots(safe.left);
-    const top = MARGIN - 2 + toDots(safe.top);
-    const right = Math.floor(this.wide / this.cardDot) - MARGIN - toDots(safe.right);
-    const bottom = Math.floor(this.tall / this.cardDot) - MARGIN + 2 - toDots(safe.bottom);
-
-    return {
-      left,
-      top,
-      right,
-      bottom,
-      width: right - left,
-      height: bottom - top,
-      middle: Math.round((left + right) / 2),
+    return areaOf({
+      wide: this.wide,
+      tall: this.tall,
+      ratio: this.ratio,
+      dot: this.cardDot,
       isPhone: isPhoneSized(this.window),
-    };
+      safe: this.safeArea(),
+    });
   }
 }

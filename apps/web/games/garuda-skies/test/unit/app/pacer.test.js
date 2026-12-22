@@ -73,7 +73,10 @@ describe('the pacer', () => {
 
 describe('dot sizes', () => {
   it('keeps about 340 rows of world, and never less than a screen dot a dot', () => {
-    expect([100, 340, 1080, 2160].map((tall) => worldPixelFor({ tall }))).toEqual([1, 1, 3, 6]);
+    const dotFor = (tall) => worldPixelFor({ wide: tall * 1.8, tall });
+
+    expect([100, 340, 1080, 2160].map(dotFor)).toEqual([1, 1, 3, 6]);
+    expect(worldPixelFor({ wide: 1170, tall: 2532 })).toBe(3);
   });
 
   it('gives a phone cards big enough to tap', () => {
@@ -81,6 +84,7 @@ describe('dot sizes', () => {
 
     expect(isPhoneSized(phone)).toBe(true);
     expect(cardPixelFor({ wide: 2532, tall: 1170 }, true)).toBe(4);
+    expect(cardPixelFor({ wide: 1170, tall: 1980 }, true)).toBe(4);
     expect(cardPixelFor({ wide: 320, tall: 200 }, true)).toBe(1);
     expect(cardPixelFor({ wide: 1440, tall: 900 }, false)).toBe(2);
   });

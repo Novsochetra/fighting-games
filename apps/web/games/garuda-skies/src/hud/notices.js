@@ -62,12 +62,22 @@ const EDGED = { gap: 2 };
 
 const nameColor = (seat, you) => (seat === you ? PAINT.orange : PAINT.bone);
 
+// On a phone the radar has the corner: the news goes beside it, or under it where there is no room.
+function feedPlace({ right, top, isPhone, isUpright }) {
+  if (isUpright) {
+    return { right, top: top + 50 };
+  }
+
+  return { right: isPhone ? right - 102 : right, top: top + 2 };
+}
+
 export function drawFeed({ pixels, area, hud }, { you }) {
+  const corner = feedPlace(area);
   hud.feed.forEach(({ killer, seat, at }, i) => {
     const age = hud.time - at;
     const slide = Math.max(0, 1 - age * 6) * 40;
-    const y = area.top + (area.isPhone ? 26 : 2) + i * 13;
-    const right = area.right + slide;
+    const y = corner.top + i * 13;
+    const right = corner.right + slide;
     const style = { y, align: 'right', edge: PAINT.ink };
     write(pixels, seat.name, { ...style, x: right, color: nameColor(seat, you) });
     const left = right - widthOf(seat.name, EDGED) - 7;

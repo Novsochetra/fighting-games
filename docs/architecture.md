@@ -2195,6 +2195,13 @@ round them and puts each pixel on the world's palette by a 4x4 Bayer pattern. Th
 up in whole steps. The menus and the flight display are a second canvas with dots of its own size,
 so they stay sharp when the pacer makes the world's dots bigger.
 
+**On a phone** the game plays upright and sideways. `Stage.area()` (`src/app/stage.js`) says which
+(`isUpright`) and how much of the foot the thumbs cover (`thumbs`), and the menus, the flight
+display and the cockpit lay themselves out from it; the touch skin has a layout for each. The
+stick's zone stops short of the sky over it (`styles/touch.css`), where a finger looks round
+(`src/input/glance.js`). The cameras (`src/cameras/look-round.js`) and the flight display read that
+look, never the match, so looking about changes no flight.
+
 **A match** (`src/sim/match.js`) is plain data moved on in steps of 25 ms at most; what happened comes back
 as events, which the page turns into sound, shake and words (`src/app/feedback.js`). A seat is
 flown by the player, a bot or, online, another page, and all three give the same orders

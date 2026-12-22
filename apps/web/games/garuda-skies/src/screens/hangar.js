@@ -76,6 +76,22 @@ export function takeOffButton(app, label, onPress) {
   return { id: 'go', label: words, share, locked: !isReady, onPress };
 }
 
+function placesFor({ right, bottom, width, isPhone, isUpright }, top) {
+  const base = bottom - (isPhone ? 0 : 16);
+  const beside = isPhone ? 170 : 200;
+  const wide = isUpright ? width : beside;
+  const height = Math.min(base - top, isUpright ? 172 : 196);
+
+  const room = isUpright ? width + 6 : width - wide - 40;
+  const size = Math.min(46, Math.floor(room / AIRCRAFT.length) - 6);
+  const foot = isUpright ? base - height - 12 : base;
+
+  return {
+    box: { x: right - wide, y: base - height, width: wide, height },
+    strip: { y: foot - size, size },
+  };
+}
+
 export const hangar = {
   focus: 'go',
   backdrop: 'hangar',
@@ -83,17 +99,13 @@ export const hangar = {
   draw(menu, app) {
     const { area } = menu;
     const top = heading(menu, 'Choose a jet', { onBack: () => app.go('map') });
-    const wide = area.isPhone ? 170 : 200;
-    const base = area.bottom - (area.isPhone ? 0 : 16);
-    const height = Math.min(base - top, 196);
-    const box = { x: area.right - wide, y: base - height, width: wide, height };
+    const { box, strip } = placesFor(area, top);
     drawJetCard(menu, app, {
       box,
       go: takeOffButton(app, 'Take off', () => app.flights.takeOff()),
     });
 
-    const size = Math.min(46, Math.floor((area.width - wide - 40) / AIRCRAFT.length) - 6);
-    drawJetStrip(menu, app, { y: base - size, size });
+    drawJetStrip(menu, app, strip);
 
     menu.listen({
       back: () => app.go('map'),

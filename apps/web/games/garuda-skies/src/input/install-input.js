@@ -25,6 +25,18 @@ const flyingMouse = ({ window, controls }) => ({
   },
 });
 
+const flyingFinger = ({ window, controls, wakeTouch }) => ({
+  press: (event) => {
+    controls.device = 'touch';
+    wakeTouch();
+    controls.glance.press(event);
+  },
+
+  move: (event) => controls.glance.move(event, window),
+  release: (event) => controls.glance.release(event),
+  leave: (event) => controls.glance.release(event),
+});
+
 const pointing = ({ controls, stage, device }) =>
   Object.fromEntries(
     ['move', 'press', 'release'].map((type) => [
@@ -38,24 +50,25 @@ const pointing = ({ controls, stage, device }) =>
 
 const byMode = (isFlying, inFlight, inMenus) =>
   Object.fromEntries(
-    ['move', 'press', 'release'].map((type) => [
+    ['move', 'press', 'release', 'leave'].map((type) => [
       type,
       (event) => (isFlying() ? inFlight[type] : inMenus[type])?.(event),
     ]),
   );
 
-export function installInput({ window, document, surface, controls, stage, isFlying }) {
-  const letGo = () => controls.letGo();
-  const mouseMenus = pointing({ controls, stage, device: 'mouse' });
-  const fingerMenus = pointing({ controls, stage, device: 'touch' });
+export function installInput({ window, document, surface, controls, stage, isFlying, wakeTouch }) {
+  const leave = () => controls.letGo();
+  const mouse = flyingMouse({ window, controls });
+  const finger = flyingFinger({ window, controls, wakeTouch });
+  const inMenus = (device) => ({ ...pointing({ controls, stage, device }), leave });
 
   installMouse({
     window,
     document,
     surface,
-    hears: { ...byMode(isFlying, flyingMouse({ window, controls }), mouseMenus), leave: letGo },
+    hears: byMode(isFlying, { ...mouse, leave }, inMenus('mouse')),
   });
-  installFingers({ surface, hears: { ...byMode(isFlying, {}, fingerMenus), leave: letGo } });
+  installFingers({ surface, hears: byMode(isFlying, finger, inMenus('touch')) });
 
   installKeys(window, {
     press: (event) => {
@@ -67,5 +80,5 @@ export function installInput({ window, document, surface, controls, stage, isFly
     release: (event) => controls.keyUp(event),
   });
 
-  window.addEventListener('blur', letGo);
+  window.addEventListener('blur', leave);
 }

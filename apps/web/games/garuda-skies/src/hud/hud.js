@@ -75,7 +75,8 @@ export class Hud {
     const projectWay = (offset) => stage.project(offset, sight.pose.axes, sight.lens);
     const project = (spot) => projectWay(offsetBetween(sight.pose.eye, spot));
     const { pixels, area } = menu;
-    const floor = sight.inside > 0.5 ? layoutFor(pixels, area).top + 16 : pixels.height;
+    const foot = pixels.height - area.thumbs;
+    const floor = sight.inside > 0.5 ? layoutFor(pixels, area).top + 16 : foot;
     const scene = { ...sight, menu, pixels, area, hud: this, project, projectWay, floor };
     this.spotOnScreen = project(drawnSpot(flight.you.jet));
 
@@ -93,8 +94,8 @@ export class Hud {
     drawFeed(scene, flight);
     if (this.banner && this.time - this.banner.at < BANNER_SECONDS) {
       drawBanner(scene, this.banner, this.time - this.banner.at);
+    } else {
+      this.lessons.draw(scene);
     }
-
-    this.lessons.draw(scene);
   }
 }

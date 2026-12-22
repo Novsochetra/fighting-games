@@ -9,15 +9,19 @@ export function colorsOf({ id }) {
   return { dark, plain, lit, trim: packCode(trim), glow: packCode(glow) };
 }
 
-function hoodAt({ middle, top, isPhone }, x) {
-  const away = (x - middle) / middle;
+const FARTHEST_SILL = 1.1;
+
+function hoodAt({ middle, top, isPhone }, { x, wide }) {
+  const away = clamp((x - middle) / wide, -FARTHEST_SILL, FARTHEST_SILL);
 
   return Math.round(top - 8 + away * away * (isPhone ? 22 : 34));
 }
 
-function drawHood(sheet, layout, colors) {
+// `wide` is how far the hood runs from its middle to the edge of an unturned view; past it goes the
+// sill the canopy closes on, on round the pilot.
+export function drawSill(sheet, layout, { colors, wide }) {
   for (let x = 0; x < sheet.width; x++) {
-    const hood = hoodAt(layout, x);
+    const hood = hoodAt(layout, { x, wide });
     sheet.box([x, hood, 1, sheet.height - hood], colors.plain);
     sheet.box([x, hood, 1, 9], colors.dark);
     sheet.dot(x, hood, colors.lit);
@@ -110,7 +114,7 @@ export function drawPanel(sheet, layout, aircraft) {
   const colors = colorsOf(aircraft);
   drawBow(sheet, layout, colors);
   drawGlass(sheet, layout, colors);
-  drawHood(sheet, layout, colors);
+  drawSill(sheet, layout, { colors, wide: layout.middle });
   [layout.left, layout.center, layout.right].forEach((box) => drawBezel(sheet, box, colors));
   drawSwitches(sheet, layout, colors);
 }

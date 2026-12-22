@@ -7,15 +7,19 @@ import {
 } from '../../../../packages/touch-pad/src/stick-place.js';
 import { FLIGHT_STICK } from '../data/skins/flight-stick.js';
 
-const LAYOUT = FLIGHT_STICK.layouts.landscape;
+const layoutFor = ({ innerWidth, innerHeight }) =>
+  FLIGHT_STICK.layouts[innerHeight > innerWidth ? 'portrait' : 'landscape'];
 
-function placeStick(layer) {
-  const { at, size: base } = LAYOUT.items.find(({ kind }) => kind === 'stick');
+// The sky over the stick's zone is left to the finger that looks round (styles/touch.css), so the
+// zone starts lower than the layer, and the stick rests that much higher in it.
+function placeStick(layer, layout) {
+  const { at, size: base } = layout.items.find(({ kind }) => kind === 'stick');
   const size = { width: layer.clientWidth, height: layer.clientHeight };
   const { zone, rest } = customStickPlace({ stick: at, layer: size, radius: base / 2 });
-  placeStickZone(layer.querySelector('.pad-zone'), zone);
+  const stand = layer.querySelector('.pad-zone');
+  placeStickZone(stand, zone);
 
-  return rest;
+  return { x: rest.x, y: rest.y - stand.offsetTop };
 }
 
 const handlerFor = (controls) => ({
@@ -50,9 +54,10 @@ export function installTouch({ window, layer, controls }) {
   const show = () => layer.classList.toggle('is-on', isFlying && controls.device === 'touch');
 
   const fit = () => {
-    renderPad(layer, LAYOUT);
-    placePad(layer, placesOf(LAYOUT), { fromSkin: true });
-    rest = placeStick(layer);
+    const layout = layoutFor(window);
+    renderPad(layer, layout);
+    placePad(layer, placesOf(layout), { fromSkin: true });
+    rest = placeStick(layer, layout);
     pad.restStick();
   };
 

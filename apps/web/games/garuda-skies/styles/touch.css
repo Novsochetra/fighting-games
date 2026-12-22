@@ -15,6 +15,18 @@
   visibility: visible;
 }
 
+/* the touch pad gives the zone no height of its own; the sky left over it is for looking round */
+.touch .pad-zone {
+  top: 34%;
+  bottom: 0;
+}
+
+@media (orientation: portrait) {
+  .touch .pad-zone {
+    top: 58%;
+  }
+}
+
 .touch:not(.is-on) .pad-zone,
 .touch:not(.is-on) .pad-button {
   pointer-events: none;
