@@ -28,11 +28,11 @@ describe('the landings on the lake', () => {
     ]);
   });
 
-  it('lie on the Tonle Sap alone: two piers at its lake and the raft in the pool', () => {
+  it("lie on the Tonle Sap and Phnom Da's canal alone: two piers at the lake and the raft in the pool", () => {
     const withLandings = MISSIONS.filter((mission) => mission.landings.length);
     const lake = tonleSap.terrain.water.find((span) => span.lake);
 
-    expect(withLandings.map((mission) => mission.theme)).toEqual(['tonleSap']);
+    expect(withLandings.map((mission) => mission.theme)).toEqual(['tonleSap', 'phnomDa']);
     expect(tonleSap.landings.map((landing) => [landing.kind, landing.x])).toEqual([
       ['pierMarket', lake.from],
       ['pierForest', lake.to],

@@ -2,6 +2,7 @@ import { KINDS, xPaths } from './object-kinds.js';
 import { entryAt, valueAt } from './spec-ops.js';
 
 const WALL_FIELDS = ['from', 'to', 'top', 'bottom'];
+const HOLLOW_FIELDS = ['from', 'to', 'underside', 'floor'];
 const OBJECT_FIELDS = {
   at: 'x',
   top: 'rise',
@@ -15,6 +16,10 @@ const OBJECT_FIELDS = {
 const kindOf = (ref) => KINDS[ref.at ? 'layers' : ref.list];
 
 function fieldName(list, path) {
+  if (list === 'hollows') {
+    return HOLLOW_FIELDS[path[0]] ?? 'field';
+  }
+
   if (list === 'blocks' || list === 'backs') {
     return WALL_FIELDS[path[0]] ?? 'field';
   }

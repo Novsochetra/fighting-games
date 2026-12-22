@@ -19,6 +19,12 @@ export const FX_COLORS = {
   coverGlint: '#fff8dc',
   seaSpray: '#d8f4ff',
   seaSpout: ['#f0fcff', '#8fe6ff', '#2a8aa8'],
+  // the flood at Phnom Da is silt, never blue: its foam, its thin water and its body
+  floodSpout: ['#eeead8', '#b6b5a8', '#8c734c'],
+  // the picture of who wades there on the gold water, at his waist and further down
+  wadeShade: ['#6f5c3e', '#a5844e'],
+  // and the gold sky in the foam round him
+  wadeFoam: ['#fff6da', '#dcc08a'],
   deckSplinter: ['#c8925a', '#6e4426'],
   // a dry leaf falling off a hidden raider's leaf cape
   coverLeaf: '#a87838',
@@ -77,8 +83,11 @@ export const FX_COLORS = {
   rootCrack: '#1d180c',
   footDust: '#bdb592',
   foam: '#d6f6ff',
+  siltFoam: '#e8e0c6',
   canopyLeaf: '#c2d86a',
   canopyLeafDark: '#6f9a3e',
+  // the edge a boat's lamp draws round whoever fights by it in the storm
+  lampRim: '#ffc878',
   // a shadow multiplies what it lies on by this, deepening it a little toward a cool dusk
   dropShadow: '#1c1830',
   // the dark edge round a painted storm light, so a bolt still reads against a pale sky

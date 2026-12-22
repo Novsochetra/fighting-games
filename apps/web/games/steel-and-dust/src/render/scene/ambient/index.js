@@ -5,6 +5,7 @@ import { drawBraziers } from './braziers.js';
 import { drawCloudFlash } from './cloud-flash.js';
 import { drawButterflies } from './butterflies.js';
 import { drawDevil } from './devil.js';
+import { drawDropRings } from './drop-rings.js';
 import { drawEmbers } from './embers.js';
 import { drawFireflies } from './fireflies.js';
 import { drawFlames } from './flames.js';
@@ -52,6 +53,9 @@ import { drawSeaStrip } from './sea-strip.js';
 import { drawGlowSteps } from './glow-steps.js';
 import { drawBeamSweep } from './beam-sweep.js';
 import { drawSeaTrails } from './sea-trails.js';
+import { drawLoops } from './loops.js';
+import { drawSwallows } from './swallows.js';
+import { drawSwimmers } from './swimmers.js';
 
 export { wrapX } from './motion.js';
 
@@ -110,16 +114,23 @@ const AMBIENT_EFFECTS = {
   glowSteps: { draw: drawGlowSteps, color: 'seaGlow' },
   beamSweep: { draw: drawBeamSweep, color: 'seaGlow' },
   seaTrails: { draw: drawSeaTrails, color: 'seaGlow' },
+  loops: { draw: drawLoops, color: null },
+  swimmers: { draw: drawSwimmers, color: 'glints' },
+  swallows: { draw: drawSwallows, color: null },
+  dropRings: { draw: drawDropRings, color: 'rain' },
 };
 
-// an unknown kind or a forest without the effect's color is skipped rather than breaking the frame;
+const hasColor = ({ color }, colors) => color === null || Boolean(colors?.[color]);
+
+// an unknown kind or a forest without the effect's color is skipped rather than breaking the frame,
+// while pictures bring their own (`color: null`);
 // an effect may take another of its road's colors (`color`: falling fluff as leaves), and may read
 // the fight it hangs over (`game`, absent on the title) and its road's painted light (`sprites`)
 export function drawAmbientEffect(painter, air) {
   const ambient = AMBIENT_EFFECTS[air.effect.kind];
   const own = air.effect.color;
   const colors = own ? { ...air.colors, [ambient?.color]: air.colors?.[own] } : air.colors;
-  if (ambient && colors?.[ambient.color]) {
+  if (ambient && hasColor(ambient, colors)) {
     ambient.draw(painter, { ...air, colors });
   }
 }

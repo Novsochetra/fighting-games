@@ -1,7 +1,12 @@
 import { VIEW_HEIGHT } from '../../config.js';
 
 // a raiders' boat in from the right is drawn turned round
-export function drawSprite(context, image, { x, y, turned }) {
+export function drawSprite(context, image, { x, y, turned, frame, width }) {
+  if (frame !== undefined) {
+    drawFrame(context, image, { x, y, turned, frame, width });
+    return;
+  }
+
   if (!turned) {
     context.drawImage(image, x, y);
     return;
@@ -11,6 +16,15 @@ export function drawSprite(context, image, { x, y, turned }) {
   context.translate(x + image.width, y);
   context.scale(-1, 1);
   context.drawImage(image, 0, 0);
+  context.restore();
+}
+
+function drawFrame(context, image, { x, y, turned, frame, width }) {
+  const { height } = image;
+  context.save();
+  context.translate(turned ? x + width : x, y);
+  context.scale(turned ? -1 : 1, 1);
+  context.drawImage(image, frame * width, 0, width, height, 0, 0, width, height);
   context.restore();
 }
 
@@ -42,6 +56,28 @@ export function drawWaterline(painter, { place, width, tick, foam, waterline }) 
     if ((x + shift) % 5 < 3) {
       painter.rect(x, waterline - 1 + (((x + shift) >> 2) & 1), 1, 1);
     }
+  }
+
+  painter.alpha(1);
+}
+
+export function drawSinkFoam(painter, { place, width, tick, foam, waterline }) {
+  const middle = place.x + width / 2;
+  const half = width / 2 + 6;
+
+  painter.use(foam).alpha(FOAM_ALPHA);
+  for (let x = -half; x < half; x++) {
+    const churn = (x * 7 + tick) % 9;
+    if (churn < 5) {
+      painter.rect(middle + x, waterline + (churn < 2 ? -1 : 0), 1, 1);
+    }
+  }
+
+  for (let bubble = 0; bubble < 5; bubble++) {
+    const rise = (tick + bubble * 7) % 12;
+    const x =
+      middle + (((bubble * 37 + Math.floor((tick + bubble * 7) / 12) * 23) % width) - width / 2);
+    painter.alpha(FOAM_ALPHA * (1 - rise / 12)).rect(x, waterline - 1 - (rise >> 2), 1, 1);
   }
 
   painter.alpha(1);

@@ -4,7 +4,7 @@ import { isBroken } from '../../../src/sim/hazards/fences.js';
 import { dropBomb } from '../../../src/sim/hazards/gyro-bombs.js';
 import { launchGyro } from '../../../src/sim/hazards/gyro.js';
 import { updateLakeRaid } from '../../../src/sim/hazards/lake-raid.js';
-import { launchRaiderBoat } from '../../../src/sim/hazards/raider-boats.js';
+import { launchRaiderBoat } from '../../../src/sim/hazards/raider-boat-launch.js';
 import { waterAt } from '../../../src/sim/stage/terrain.js';
 import {
   createChaseGame,

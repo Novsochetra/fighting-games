@@ -10,6 +10,7 @@ import { KOH_KER } from './koh-ker.js';
 import { KOH_RONG } from './koh-rong.js';
 import { MIRAGE_TEMPLE } from './mirage-temple.js';
 import { OLD_GROVE } from './old-grove.js';
+import { PHNOM_DA } from './phnom-da.js';
 import { PHNOM_KULEN } from './phnom-kulen.js';
 import { PINE_RIDGE } from './pine-ridge.js';
 import { PREAH_VIHEAR } from './preah-vihear.js';
@@ -42,4 +43,5 @@ export const PAINTED_THEMES = {
   bokor: BOKOR,
   kohRong: KOH_RONG,
   banteaySrei: BANTEAY_SREI,
+  phnomDa: PHNOM_DA,
 };

@@ -1,3 +1,4 @@
+import { depthAt, isDeep } from '../../data/missions/floods.js';
 import {
   STEP_UP,
   floorBelow,
@@ -46,11 +47,18 @@ export function leaveGround(fighter) {
   }
 }
 
+// a deck only catches what is over it, so a `tread` no higher than a step is looked for from there
+function floorAfoot(terrain, { x, y }) {
+  const over = floorBelow(terrain, x, y - STEP_UP);
+
+  return over < y && platformUnder(terrain, x, over)?.tread ? over : floorBelow(terrain, x, y);
+}
+
 // a fighter on its feet keeps them on slopes and small steps and falls off anything taller;
 // raiders walking in from off screen stay on the ground whatever it does, and the ultimate places
 // the hero itself
 export function followFloor(terrain, fighter) {
-  if (isFlat(terrain) || fighter.airborne || fighter.state === 'ult') {
+  if (isFlat(terrain) || fighter.airborne || fighter.state === 'ult' || fighter.def?.wades) {
     return;
   }
 
@@ -59,7 +67,7 @@ export function followFloor(terrain, fighter) {
     return;
   }
 
-  const floor = floorBelow(terrain, fighter.x, fighter.y);
+  const floor = floorAfoot(terrain, fighter);
   if (floor - fighter.y > STEP_UP) {
     leaveGround(fighter);
   } else {
@@ -67,16 +75,36 @@ export function followFloor(terrain, fighter) {
   }
 }
 
+// feet stop where the flood is over their depth, unless they stand that deep already
+function sinksAt(terrain, fighter, toX) {
+  if (!terrain.floods || fighter.airborne) {
+    return false;
+  }
+
+  const floor = floorBelow(terrain, toX, fighter.y);
+
+  return (
+    isDeep(terrain, toX, floor) &&
+    depthAt(terrain, toX, floor) > depthAt(terrain, fighter.x, fighter.y)
+  );
+}
+
 // feet on the road or a deck stop at the edge of the water; only a body in the air can come down
 // in it. A deck over the water is floor like the road, and a boat moored against another or the
-// bank is walked onto. The hero can walk off a gully's edge and fall in: it has no water to warn him
+// bank is walked onto, as is a boat's deck off a roof over it. The hero can walk off a dry gully's edge
 function wadesIn(terrain, fighter, toX) {
+  if (sinksAt(terrain, fighter, toX)) {
+    return true;
+  }
+
   const water = waterAt(terrain, toX);
   if (fighter.airborne || water === null || (water.gully && fighter.side === 'player')) {
     return false;
   }
 
-  return floorBelow(terrain, toX, fighter.y) - fighter.y > STEP_UP;
+  const floor = floorBelow(terrain, toX, fighter.y);
+
+  return floor - fighter.y > STEP_UP && !platformUnder(terrain, toX, floor)?.roofs;
 }
 
 // a rise taller than a step, measured from where the feet were, or the edge of a moat sends the

@@ -71,6 +71,14 @@ export const BOSS_BODIES = {
     hurtShape: [12, 45, 26, 45],
     reach: { swipe: [2, -44, 37, 44], slam: [0, -40, 35, 40], charge: [2, -44, 26, 42] },
   },
+  // he stands in the flood behind the road: his boxes are measured from the causeway's top, which
+  // hides him under the belt
+  yeak: {
+    halfWidth: 30,
+    head: { ahead: 2, up: 41 },
+    hurtShape: [17, 48, 34, 48],
+    reach: { swipe: [0, -14, 57, 6], slam: [8, -16, 50, 16] },
+  },
   // on all fours, its tail left out: the paw strikes low and far, the slam crashes both paws down
   khla: {
     hurtShape: [22, 40, 54, 40],

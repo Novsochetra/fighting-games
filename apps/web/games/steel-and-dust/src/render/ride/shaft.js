@@ -35,12 +35,14 @@ export function layerTopOf(art, layout, name) {
   return layout.direction > 0 ? moved - near - height : VIEW_HEIGHT - moved + near;
 }
 
-function layerLefts(layer, image, tick) {
+// a layer that keeps with the deck (`drifts`, 1 for all the way, less for one further back) goes
+// across the screen as the deck does on a ride that lands elsewhere on it than it set off from
+function layerLefts(layer, image, { tick = 0, aside = 0 }) {
   if (layer.drift) {
     return driftLefts(layer, image, tick);
   }
 
-  const x = layer.x ?? 0;
+  const x = (layer.x ?? 0) + Math.round(aside * (layer.drifts ?? 0));
   const width = layer.width ?? image.width;
   const count = Math.max(1, Math.ceil(width / image.width));
 
@@ -93,7 +95,7 @@ function drawLayer(context, { layer, layout }) {
     const y = top + flight.y;
     const lights = (layer.lights ?? []).map(([lightX, lightY]) => [lightX, lightY + y]);
 
-    layerLefts(layer, image, layout.tick ?? 0).forEach((left) => {
+    layerLefts(layer, image, layout).forEach((left) => {
       drawPiece(context, { image: piece.image, rows: layer.rows, x: left + flight.x, y });
       drawLights(context, {
         halo: layout.halo,
@@ -117,10 +119,19 @@ function clipBelow(context, below) {
   context.clip();
 }
 
+// behind the zones, in front of the riders (`front`), or over the zones and behind the riders
+// (`join`), where it hides the line a zone's picture ends on
+const planeOf = ({ front, join }) => {
+  if (front) {
+    return 'front';
+  }
+
+  return join ? 'join' : 'back';
+};
+
 function drawLayers(context, { art, layout, plane }) {
   for (const layer of art?.shaft.layers ?? []) {
-    const front = Boolean(layer.front);
-    if (front === (plane === 'front') && isDrawable(layer.picture)) {
+    if (planeOf(layer) === plane && isDrawable(layer.picture)) {
       drawLayer(context, { layer, layout });
     }
   }

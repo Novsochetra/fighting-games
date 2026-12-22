@@ -28,14 +28,12 @@ function fillRows(layer, { index, from, to, tile }) {
   }
 }
 
-// the material a column is laid in: the zone's own kit (1) unless a stretch of it names another
+// the material a spot is laid in: the zone's own kit (1) unless a stretch of it names another
 // (`materials`, 2 and on)
-function materialOf(materials, column) {
-  const x = column * TILE + TILE / 2;
-  const found = materials.findIndex(({ from, to }) => x >= from && x < to);
+export const materialAt = (materials, x) =>
+  materials.findIndex(({ from, to }) => x >= from && x < to) + 2 || 1;
 
-  return found + 2 || 1;
-}
+const materialOf = (materials, column) => materialAt(materials, column * TILE + TILE / 2);
 
 function layGround(layer, { terrain, materials }) {
   for (let index = 0; index < layer.columns; index++) {
@@ -61,11 +59,40 @@ function layMass(layer, { mass, materials }) {
   }
 }
 
-export function autoLayer(terrain, { fromColumn, toColumn, height, masses = [], materials = [] }) {
+// the ground over a hollow ends in the air: its columns are open from its underside (`bottom`)
+// down to its own `floor`
+function cutHollow(layer, { from, to, bottom, floor }) {
+  for (let index = 0; index < layer.columns; index++) {
+    const x = (layer.first + index) * TILE + TILE / 2;
+    if (x >= from && x < to) {
+      const [top, foot] = [Math.round(bottom / HALF), Math.round(floor / HALF)];
+      fillRows(layer, { index, from: top, to: foot, tile: EMPTY_TILE });
+    }
+  }
+}
+
+export function autoLayer(terrain, { fromColumn, toColumn, height, ...spec }) {
+  const { masses = [], materials = [], hollows = [] } = spec;
   const layer = emptyLayer({ fromColumn, toColumn, height });
 
   layGround(layer, { terrain, materials });
+  hollows.forEach((hollow) => cutHollow(layer, hollow));
   masses.forEach((mass) => layMass(layer, { mass, materials }));
 
   return layer;
+}
+
+// a strip kit's grid is one mass whatever it is laid in, so two materials meet with no edge
+// between them: each column only knows which of them it wears (`looks`). Its courses are counted
+// from each run's own top (`ownCourses`), as its fill keeps the joints level by itself, so a cap
+// is never cut through at a half step
+export function stripLayer(terrain, spec) {
+  const layer = autoLayer(terrain, spec);
+  const looks = Array.from({ length: layer.columns }, (_, index) =>
+    materialOf(spec.materials ?? [], layer.first + index),
+  );
+
+  const data = layer.data.map((tile) => (tile === EMPTY_TILE ? EMPTY_TILE : 1));
+
+  return { ...layer, data, looks, ownCourses: true };
 }

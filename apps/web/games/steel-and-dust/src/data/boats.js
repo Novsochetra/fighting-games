@@ -1,4 +1,5 @@
 import { GROUND_Y } from '../config.js';
+import { CANAL_BOATS } from './boats-canal.js';
 
 // the lake on the Tonle Sap road: its surface shows a little under the road's own level, so a
 // boat's hull sits in it and a body that falls off a deck goes under in sight; a fall costs what a
@@ -20,7 +21,38 @@ export const BOAT_KINDS = {
   ferry: { file: 'ferry.png', width: 112, deckLeft: 4, topY: 20 },
   speedboat: { file: 'speedboat.png', width: 88, deckLeft: 44, topY: 37 },
   speedboatWreck: { file: 'speedboat-wreck.png', width: 88, deckLeft: 44, topY: 37 },
+  // hauled over on its rope (`ropeAt`, its wheel on the sprite), so it goes at a pace of its own and
+  // throws up no bow wave (`calm`)
+  // its thatch roof over the fore half is a deck of its own (`roofs`: [from the deck's left end,
+  // width, rise]), and a jump over it goes along with it (`carriesAir`)
+  pdFerry: {
+    file: 'pd-ferry-roofed.png',
+    width: 112,
+    deckLeft: 6,
+    topY: 58,
+    speed: 1,
+    calm: true,
+    ropeAt: [62, 12],
+    lights: [[54, 21]],
+    // and the rice sacks on its after deck are a step up to it
+    roofs: [
+      [66, 46, 40],
+      [2, 30, 18],
+    ],
+    carriesAir: true,
+    // its rope is heavy and wet: it falls off the wheel into the water, this far out, over a long
+    // stretch (`render/scene/ferry-rope-hang.js`)
+    rope: { hang: 720, reach: 150, under: 4 },
+    // as the storm takes the sky only her lamp still lights her
+    dusk: { kind: 'pdFerryDusk', toGo: [720, 290] },
+  },
+  pdFerryDusk: { file: 'pd-ferry-dusk.png', width: 112, deckLeft: 6, topY: 58 },
+  ...CANAL_BOATS,
 };
+
+// a sinking boat is drawn as its own wreck, and one that founders as she tips by the stern
+export const wreckOf = (kind) => `${kind}Wreck`;
+export const downOf = (kind) => `${kind}Down`;
 
 export const BOAT = {
   // world px a tick, a walk; a boat that has reached its mooring stays there

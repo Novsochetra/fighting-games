@@ -10,6 +10,7 @@ import { createTimberProps } from './timber-props.js';
 import { createCrumbles, updateCrumbles } from './crumbles.js';
 import { updateWind } from '../stage/wind.js';
 import { createFences, updateFences } from './fences.js';
+import { updateFloodDrift } from './flood-drift.js';
 import { updateFishLeap } from './fish-leaps.js';
 import { createHammers, updateHammers } from './hammers.js';
 import { createKegs, updateKegs } from './kegs.js';
@@ -18,6 +19,7 @@ import { createNests, updateNests } from './nests.js';
 import { createQuicksand, updateQuicksand } from './quicksand.js';
 import { createSlabs, updateSlabs } from './slabs.js';
 import { createSpikeTraps, updateSpikeTraps } from './spike-traps.js';
+import { updateStepBlocks } from './step-blocks.js';
 import { createTempleBoulders, updateTempleBoulders } from './temple-boulders.js';
 import { createTowers, updateTowers } from './towers.js';
 import { createTrees, updateTrees } from './trees.js';
@@ -49,6 +51,8 @@ export function createRoadHazards(mission) {
     crumbles: createCrumbles(mission.crumbles),
     covers: createCovers(mission.covers, mission.zones),
     lakeRaid: createLakeRaid(),
+    stepBlocks: [],
+    floodDrift: null,
   };
 }
 
@@ -77,4 +81,6 @@ export function updateRoadHazards(game) {
   updateCrumbles(game);
   updateCovers(game);
   updateLakeRaid(game);
+  updateStepBlocks(game);
+  updateFloodDrift(game);
 }

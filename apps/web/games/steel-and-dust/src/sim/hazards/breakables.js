@@ -7,10 +7,24 @@ import { spillPieces } from '../items/loot-pieces.js';
 
 const SHARD_COLORS = {
   jar: [LAKE_COLORS.clay, LAKE_COLORS.clayDark],
+  rainJar: [LAKE_COLORS.clay, LAKE_COLORS.clayDark],
+  finial: [LAKE_COLORS.stone, LAKE_COLORS.stoneDark],
   crate: [LAKE_COLORS.plank, LAKE_COLORS.stakeDark],
   basket: [LAKE_COLORS.wicker, LAKE_COLORS.stakeDark],
+  fishTraps: [LAKE_COLORS.wicker, LAKE_COLORS.stakeDark],
+  jarRack: [LAKE_COLORS.clay, LAKE_COLORS.stakeDark],
+  toolRack: [LAKE_COLORS.wicker, LAKE_COLORS.stakeDark],
+  trough: [LAKE_COLORS.clay, LAKE_COLORS.clayDark],
+  wedges: [LAKE_COLORS.clay, LAKE_COLORS.stakeDark],
+  charcoal: [LAKE_COLORS.wicker, LAKE_COLORS.stakeDark],
+  limeBaskets: [LAKE_COLORS.wicker, LAKE_COLORS.clay],
+  raftCrate: [LAKE_COLORS.plank, LAKE_COLORS.stakeDark],
   barrel: [LAKE_COLORS.stake, LAKE_COLORS.stakeDark],
   sack: [LAKE_COLORS.wicker, LAKE_COLORS.plank],
+  riceSacks: [LAKE_COLORS.wicker, LAKE_COLORS.plank],
+  riceRail: [LAKE_COLORS.wicker, LAKE_COLORS.stakeDark],
+  seedBaskets: [LAKE_COLORS.wicker, LAKE_COLORS.plank],
+  sackBasket: [LAKE_COLORS.wicker, LAKE_COLORS.plank],
 };
 
 export function createBreakables(breakables = []) {

@@ -4,18 +4,72 @@ import { CYCLE_WIDTH, TAU, isOnScreen, scrollX, trait, twoFrame, wrapX } from '.
 
 const SALT = 7000;
 const FALL_SPAN = VIEW_HEIGHT + 8;
+// a leaf drawn as one (`shapes`): broad, long and narrow, curled, each lying open and then on edge,
+// as [x, y, width, height] of its body, the first of them in the light
+const SHAPES = [
+  [
+    [
+      [1, 0, 2, 1],
+      [0, 1, 4, 1],
+      [1, 2, 2, 1],
+    ],
+    [[0, 1, 4, 1]],
+  ],
+  [
+    [
+      [3, 0, 1, 1],
+      [1, 1, 2, 1],
+      [0, 2, 1, 1],
+    ],
+    [[0, 1, 3, 1]],
+  ],
+  [
+    [
+      [0, 0, 1, 2],
+      [1, 1, 2, 1],
+      [3, 0, 1, 1],
+    ],
+    [[1, 0, 1, 3]],
+  ],
+];
+const SHAPE_WIDTH = 4;
+// a petal is smaller and slant, so it never reads as a fleck of dust (`shapes: 'petals'`)
+const PETALS = [
+  [
+    [
+      [0, 0, 2, 1],
+      [1, 1, 2, 1],
+    ],
+    [[1, 0, 1, 2]],
+  ],
+  [
+    [
+      [2, 0, 1, 1],
+      [0, 1, 3, 1],
+    ],
+    [
+      [1, 0, 2, 1],
+      [1, 1, 1, 1],
+    ],
+  ],
+];
+
+const shapesOf = ({ shapes }) => (shapes === 'petals' ? PETALS : SHAPES);
 
 function leafAt(i, { effect, tick, cameraX }) {
   const seed = i + SALT;
   const fall = 0.25 + trait(seed, 1) * 0.35;
   const swayRate = 0.02 + trait(seed, 2) * 0.03;
   const sway = Math.sin(tick * swayRate + trait(seed, 3) * TAU) * (2 + trait(seed, 4) * 4);
+  const shapes = shapesOf(effect);
   const baseX = trait(seed, 0) * CYCLE_WIDTH + tick * (effect.wind ?? 0) + sway;
 
   return {
     x: scrollX(baseX, { cameraX, drift: effect.drift }),
     y: wrapX(trait(seed, 5) * FALL_SPAN + tick * fall, FALL_SPAN) - 4,
     frame: twoFrame(tick + seed * 3, 7 + Math.floor(trait(seed, 6) * 8)),
+    shape: shapes[i % shapes.length],
+    isFlipped: trait(seed, 7) > 0.5,
   };
 }
 
@@ -28,12 +82,26 @@ function drawLeaf(painter, leaf, { shade, fleck }) {
   painter.use(shade.light).rect(leaf.x, leaf.y, 1, 1);
 }
 
+function drawShaped(painter, { x, y, frame, shape, isFlipped }, shade) {
+  shape[frame].forEach(([left, top, width, height], index) => {
+    const across = isFlipped ? SHAPE_WIDTH - left - width : left;
+    painter.use(index === 0 ? shade.light : shade.body).rect(x + across, y + top, width, height);
+  });
+}
+
 export function drawLeaves(painter, { effect, tick, cameraX, colors }) {
   const shades = colors.leaves.map((color) => ({ body: color, light: shadeColor(color, 0.35) }));
   for (let i = 0; i < effect.count; i++) {
     const leaf = leafAt(i, { effect, tick, cameraX });
-    if (isOnScreen(leaf.x, leaf.y, 2)) {
-      drawLeaf(painter, leaf, { shade: shades[i % shades.length], fleck: effect.fleck });
+    if (!isOnScreen(leaf.x, leaf.y, 2)) {
+      continue;
+    }
+
+    const shade = shades[i % shades.length];
+    if (effect.shapes) {
+      drawShaped(painter, leaf, shade);
+    } else {
+      drawLeaf(painter, leaf, { shade, fleck: effect.fleck });
     }
   }
 }

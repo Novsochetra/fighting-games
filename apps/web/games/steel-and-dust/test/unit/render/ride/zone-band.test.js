@@ -4,6 +4,7 @@ import { createPainter } from '../../../../src/render/painter.js';
 import {
   drawArrivingFronts,
   drawBandFronts,
+  drawRideFronts,
   drawZoneBand,
 } from '../../../../src/render/ride/zone-band.js';
 import { createRecordingContext } from '../../../support/recording-canvas.js';
@@ -111,5 +112,34 @@ describe('an arriving band under open sky', () => {
     const log = drawn((painter) => drawZoneBand(painter, band));
 
     expect(log).not.toContain('clip()');
+  });
+});
+
+describe("the fronts at a ride's two ends", () => {
+  const zones = [
+    { cameraX: 0, offsetY: 0 },
+    { cameraX: 0, offsetY: -300 },
+  ];
+  const at = (time, carryFronts) =>
+    drawn((painter) =>
+      drawRideFronts(painter, {
+        scene,
+        ride: { time, brace: 20, length: 420 },
+        art: { carryFronts },
+        zones,
+      }),
+    );
+
+  it('stay out of a ride that does not ask for them', () => {
+    expect(at(5, undefined)).toEqual([]);
+  });
+
+  it('go with the zone left', () => {
+    expect(frontRows(at(200, true))).toEqual({ grass: 0, leaves: 0, crane: 0 });
+  });
+
+  it('are shaken out of sight while the ride braces, for one that clears them', () => {
+    expect(frontRows(at(10, 'clear'))).toEqual({ grass: 30, leaves: -30 });
+    expect(frontRows(at(20, 'clear'))).toEqual({});
   });
 });

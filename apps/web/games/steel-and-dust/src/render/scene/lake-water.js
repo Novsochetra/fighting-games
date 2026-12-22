@@ -1,11 +1,13 @@
 import { VIEW_HEIGHT } from '../../config.js';
 import { LAKE } from '../../data/boats.js';
 import { BOMB, DRIFT_LOG } from '../../data/lake-hazards.js';
+import { LAKE_SPRITES } from '../../data/lake-sprites.js';
+import { washOf } from '../../data/lake-washes.js';
 import { logBob } from '../../sim/hazards/drift-logs.js';
 import { drawBombMarks } from './bomb-marks.js';
 import {
   SPRAY_ALPHA,
-  boatsUnderWay,
+  boatsWithWakes,
   onScreen,
   openWaterBetweenPiers,
   wakePoints,
@@ -17,20 +19,22 @@ const FIRE_FADE = 20;
 const WAKE_ALPHA = 0.4;
 // the spray's crest curls ahead of the log's end: it is drawn this far back from it
 const SPRAY_BACK = 30;
-// the log's own painted width, wider than the reach it strikes with
-const LOG_HALF = 45;
 // the log rides low, the swell over its lower rows, so it reads as in the water, not on it
 const LOG_DRAUGHT = 10;
 
-function drawLogs(context, sheets, { raid, cameraX, tick }) {
+const LOG = { name: 'log', frame: 0 };
+
+function drawLogs(context, sheets, { raid, cameraX, tick, spray }) {
   for (const log of raid.logs) {
     if (onScreen(log.x, cameraX, DRIFT_LOG.halfWidth + 20)) {
+      const art = log.art ?? LOG;
       const y = log.y + LOG_DRAUGHT + logBob(log);
-      drawLakeFrame(context, sheets, { name: 'log', x: log.x, y });
+      drawLakeFrame(context, sheets, { ...art, x: log.x, y });
 
-      const lead = log.x - LOG_HALF + SPRAY_BACK + ((tick >> 3) & 1);
+      // painted wider than the reach it strikes with
+      const lead = log.x - LAKE_SPRITES[art.name].frameWidth / 2 + SPRAY_BACK + ((tick >> 3) & 1);
       context.globalAlpha = SPRAY_ALPHA;
-      drawLakeFrame(context, sheets, { name: 'spray', x: lead, y: LAKE.swell + 3 });
+      drawLakeFrame(context, sheets, { name: spray, x: lead, y: LAKE.swell + 3 });
       context.globalAlpha = 1;
     }
   }
@@ -93,7 +97,8 @@ export function drawLakeWater(painter, { game, sheets, cameraX }) {
 
   const tick = game.tickCount;
   drawRings(painter.context, sheets, raid);
-  drawLogs(painter.context, sheets, { raid, cameraX, tick });
+  const { spray } = washOf(game.terrain.water);
+  drawLogs(painter.context, sheets, { raid, cameraX, tick, spray });
   drawFires(painter.context, sheets, { raid, tick });
   drawBombMarks(painter, { game, raid, sheets });
   drawSpouts(painter.context, sheets, raid);
@@ -101,18 +106,19 @@ export function drawLakeWater(painter, { game, sheets, cameraX }) {
 
 // under the boats, so the wake a boat trails runs under the hull behind it, not over its paint
 export function drawWakes(painter, { game, sheets, cameraX }) {
-  const boats = boatsUnderWay({ boats: game.boats, cameraX });
+  const boats = boatsWithWakes({ boats: game.boats, cameraX });
   if (!boats.length) {
     return;
   }
 
+  const { wake: name, wakeAlpha = WAKE_ALPHA } = washOf(game.terrain.water);
   const { context } = painter;
   context.save();
   clipToLake(context, game.terrain.water);
-  context.globalAlpha = WAKE_ALPHA;
+  context.globalAlpha = wakeAlpha;
   for (const boat of boats) {
     const { facing, stern, flicker, waterline } = wakePoints(boat, game.tickCount);
-    drawLakeFrame(context, sheets, { name: 'wake', x: stern, y: waterline + flicker, facing });
+    drawLakeFrame(context, sheets, { name, x: stern, y: waterline + flicker, facing });
   }
 
   context.restore();

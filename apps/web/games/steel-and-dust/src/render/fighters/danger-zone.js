@@ -12,7 +12,9 @@ function laneLength(fighter) {
   const move = fighter.move;
   if (move.lane === 'reach') {
     const [ahead, , width] = hitboxOf(fighter, move);
-    return (ahead + width) * fighter.scale;
+    const reach = (ahead + width) * fighter.scale;
+
+    return move.sheltered ? Math.min(reach, fighter.laneEnd ?? reach) : reach;
   }
 
   if (move.lane === 'spikes') {

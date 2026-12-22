@@ -5,7 +5,8 @@ import { shake } from '../fx/camera-fx.js';
 import { addFloatText } from '../fx/effects.js';
 import { addSparks } from '../fx/particles.js';
 import { addSplash } from '../summons/splashes.js';
-import { ridesBoat } from './boat-motion.js';
+import { standsAboard } from './boat-motion.js';
+import { takeDecks } from './boat-roofs.js';
 import { throwOverboard } from './overboard.js';
 
 export function hullBox(boat) {
@@ -17,7 +18,7 @@ export function hullBox(boat) {
   };
 }
 
-export const isSinking = (boat) => boat.state === 'sinking';
+export const isSinking = (boat) => boat.state === 'sinking' || boat.state === 'foundering';
 
 // nobody stands on a boat going down: its deck is taken away at once, and whoever was aboard
 // goes into the lake with it
@@ -26,7 +27,7 @@ export function sinkRaiderBoat(game, boat) {
     return;
   }
 
-  const aboard = game.fighters.filter((fighter) => ridesBoat(boat, fighter));
+  const aboard = game.fighters.filter((fighter) => standsAboard(boat, fighter));
   for (const raider of aboard.filter((fighter) => fighter.side === 'enemy')) {
     throwOverboard(game, raider, {
       direction: Math.sign(raider.x - boat.x - boat.width / 2) || 1,
@@ -34,11 +35,7 @@ export function sinkRaiderBoat(game, boat) {
     });
   }
 
-  const { platforms } = game.terrain;
-  if (platforms.includes(boat)) {
-    platforms.splice(platforms.indexOf(boat), 1);
-  }
-
+  takeDecks(game, boat);
   Object.assign(boat, { state: 'sinking', sink: 0 });
   game.score += BOAT_WRECK.bonus;
   addFloatText(game, {

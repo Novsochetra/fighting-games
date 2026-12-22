@@ -3,6 +3,7 @@ import { clamp } from '../../lib/math.js';
 import { rideProgress } from '../../sim/stage/ride-motion.js';
 import { daybreakOf, daybreakShare, thinnedBy } from './daybreak.js';
 import { drawFlow } from './layer-flows.js';
+import { floodShift } from './layer-float.js';
 import { drawLayerPicture } from './layer-warp.js';
 import { drawLights } from './scene-lights.js';
 import { layerShare } from './layer-share.js';
@@ -89,7 +90,8 @@ function drawLayer(context, placed, look) {
 
   // a canopy hanging into the view bobs a pixel in the wind (`bob`)
   const bob = layer.bob ? Math.round(layer.bob * Math.sin(tick / 55)) : 0;
-  const offsetY = (layer.offsetY ?? 0) + sinkOf(layer, zone, look) + bob;
+  const carried = sinkOf(layer, zone, look) + floodShift(layer, look.game, cameraX);
+  const offsetY = (layer.offsetY ?? 0) + carried + bob;
   const lights = (layer.lights ?? []).map(([x, y]) => [x, y + offsetY]);
   for (const x of driftedTiles(layer, layerTiles(layer, span, cameraX, anchored), tick)) {
     drawLayerPicture(context, layer, { x, y: offsetY, tick });

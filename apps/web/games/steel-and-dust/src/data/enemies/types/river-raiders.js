@@ -1,0 +1,57 @@
+// the raiders of the flooded country round Phnom Da: one waits under the water with a fish spear and
+// a reed to breathe through (`surfaceIn` in missions/ambushes.js), one fights and vaults with his
+// punt pole, and one stands behind the blade of a steering oar and sweeps the deck clear with it.
+// `airStrip` has two frames of their own for a hop or a fall: going up, and coming down
+export const RIVER_RAIDERS = {
+  diver: {
+    name: 'Reed Diver',
+    sprite: 'diver',
+    hp: 34,
+    speed: 1.1,
+    range: 34,
+    palette: 'cutter',
+    weapon: 'knife',
+    voicePitch: 1.12,
+    attackMove: 'fishSpear',
+    lunge: true,
+    lungeMove: 'spearRush',
+    airStrip: 'hop',
+    dives: true,
+    guardPose: { frontArm: 1.2, frontForearm: 0.2, weaponAngle: 0.1 },
+  },
+  poler: {
+    name: 'Pole Raider',
+    sprite: 'poler',
+    hp: 42,
+    speed: 0.8,
+    range: 40,
+    palette: 'slinger',
+    weapon: 'hammer',
+    voicePitch: 0.96,
+    attackMove: 'poleJab',
+    lunge: true,
+    lungeMove: 'poleVault',
+    lungeChance: 0.03,
+    airStrip: 'hop',
+    guardPose: { frontArm: 1.2, frontForearm: 0.2, weaponAngle: 0.1 },
+  },
+  oarsman: {
+    name: 'Oar Brute',
+    sprite: 'oarsman',
+    hp: 74,
+    speed: 0.55,
+    range: 32,
+    palette: 'brute',
+    weapon: 'hammer',
+    voicePitch: 0.76,
+    shield: true,
+    attackMove: 'oarSweep',
+    lunge: true,
+    lungeMove: 'oarChop',
+    // he comes on behind his blade, and only now and then heaves it over his head
+    lungeChance: 0.012,
+    airStrip: 'hop',
+    scale: 1.12,
+    guardPose: { frontArm: 0.6, frontForearm: -0.9, weaponAngle: -1.57 },
+  },
+};

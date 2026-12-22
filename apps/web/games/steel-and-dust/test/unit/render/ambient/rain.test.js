@@ -33,3 +33,34 @@ describe("a storm's heavier rain", () => {
     expect(alphasOf({ ...rain, count: 60 })).toEqual([0.25, 0.5]);
   });
 });
+
+describe('a storm out of the left', () => {
+  const streaksOf = (effect, tick) => {
+    const rects = rectsOf(effect, { tick, cameraX: 0 });
+
+    return Array.from({ length: effect.count }, (_, i) => rects.slice(i * 3, i * 3 + 3));
+  };
+
+  it('slants its rain down to the right, where a plain one falls down to the left', () => {
+    const slope = ([top, middle]) => Math.sign(middle.x - top.x);
+
+    expect(streaksOf({ ...rain, lean: 1 }, 90).every((streak) => slope(streak) === 1)).toBe(true);
+    expect(streaksOf(rain, 90).every((streak) => slope(streak) === -1)).toBe(true);
+  });
+
+  it('carries its drops to the right as they fall', () => {
+    const effect = { ...rain, lean: 1 };
+    const [before, after] = [90, 92].map((tick) => streaksOf(effect, tick).map(([top]) => top));
+    const falling = before.map((top, i) => [top, after[i]]).filter(([top, next]) => next.y > top.y);
+    const right = falling.filter(([top, next]) => next.x > top.x);
+
+    expect(falling.length).toBeGreaterThan(10);
+    expect(right.length).toBeGreaterThan(falling.length * 0.8);
+  });
+
+  it('is the rain it always was without a lean', () => {
+    expect(rectsOf({ ...rain, lean: -1 }, { tick: 77, cameraX: 40 })).toEqual(
+      rectsOf(rain, { tick: 77, cameraX: 40 }),
+    );
+  });
+});

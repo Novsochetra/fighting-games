@@ -26,6 +26,15 @@ const coverHeight = (entry) =>
 const fenceHeight = (entry) =>
   typeof entry === 'number' ? { paths: [], becomesList: true } : { paths: [[1]] };
 
+// a wall's heights are always written, a rise of 0 too
+const wallHeight = () => ({ paths: [[2], [3]], written: true });
+
+// a hollow is its underside's rise, and its floor's if it has one of its own
+const hollowHeight = (entry) => ({
+  paths: entry.length > 3 ? [[2], [3]] : [[2]],
+  written: true,
+});
+
 export const KINDS = {
   dress: { label: 'Dressing', x: [[0]], height: dressHeight, name: (entry) => entry[1] },
   covers: { label: 'Cover', x: [[0]], height: coverHeight, name: (entry) => entry[1] },
@@ -46,13 +55,19 @@ export const KINDS = {
   blocks: {
     label: 'Block',
     x: [[0], [1]],
-    height: () => ({ paths: [[2], [3]] }),
+    height: wallHeight,
     name: () => 'block',
+  },
+  hollows: {
+    label: 'Hollow',
+    x: [[0], [1]],
+    height: hollowHeight,
+    name: () => 'hollow',
   },
   backs: {
     label: 'Back wall',
     x: [[0], [1]],
-    height: () => ({ paths: [[2], [3]] }),
+    height: wallHeight,
     name: (entry) => (typeof entry[4] === 'string' ? entry[4] : 'back wall'),
   },
   layers: {

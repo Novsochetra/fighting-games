@@ -102,6 +102,25 @@ describe('the water and the decks under the raid', () => {
     );
   });
 
+  it('draw what a flood carries by its own picture, the spray at the leading end of that', () => {
+    const { game } = createChaseGame();
+    game.boats = [];
+    const x = Math.round(game.camera.x) + 200;
+    const art = { name: 'pdCanalDrift', frame: 2 };
+    game.lakeRaid.logs.push({ x, y: 184, time: 0, struck: [], art });
+    const log = record(game);
+    const { frameWidth, frameHeight, anchorX, anchorY } = LAKE_SPRITES.pdCanalDrift;
+    const lead = x - frameWidth / 2 + 30 - LAKE_SPRITES.spray.anchorX;
+
+    expect(draws(log, 'log.png')).toBe(0);
+    expect(log).toContain(
+      `drawImage(img(pd-drift-canal.png),${2 * frameWidth},0,${frameWidth},${frameHeight},${x - anchorX},${184 + 10 - anchorY},${frameWidth},${frameHeight})`,
+    );
+    expect(log.find((line) => line.startsWith('drawImage(img(spray.png)')).split(',')[5]).toBe(
+      String(lead),
+    );
+  });
+
   it('trail a wake on the lake only, never across the pier a boat casts off from', () => {
     const { game } = createChaseGame();
     const lake = game.terrain.water.find((span) => span.lake);

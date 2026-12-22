@@ -1,3 +1,4 @@
+import { drownedSpan } from '../../hazards/flood-shore.js';
 import { STEP_UP, floorBelow, waterAt } from '../../stage/terrain.js';
 import { leap } from './hop.js';
 
@@ -29,7 +30,7 @@ export function planLeap(terrain, raider, targetX) {
 
   const side = raider.facing;
   const ahead = raider.x + side * LEAP_LOOKAHEAD;
-  const water = waterAt(terrain, ahead);
+  const water = waterAt(terrain, ahead) ?? drownedSpan(terrain, ahead);
 
   if (!water || hasFloor(terrain, ahead, raider.y)) {
     return null;

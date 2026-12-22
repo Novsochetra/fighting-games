@@ -1,6 +1,7 @@
 import { VIEW_WIDTH } from '../../config.js';
 import { lastOf } from '../../lib/lists.js';
 import { layoutExits, reachedByRide } from './exits.js';
+import { layoutFlood } from './floods.js';
 import { layoutRoadProps } from './hazards-layout.js';
 import { layoutLandings } from './landings.js';
 import { layoutBoats } from './lakes.js';
@@ -40,25 +41,34 @@ function spreadWaves(waves, { left, from, to }) {
       waves.length > 1 ? Math.round(from + ((to - from) * i) / (waves.length - 1)) : from;
 
     const cover = wave.cover === undefined ? {} : { cover: coverOn(wave.cover, left) };
+    const spots = wave.spots ? { spots: wave.spots.map((at) => left + at) } : {};
 
     return {
       ...wave,
       ...cover,
+      ...spots,
       at: wave.at === undefined ? spread : left + wave.at,
       lock: i === waves.length - 1,
     };
   });
 }
 
+const KEPT = ['dust', 'ambience', 'raiderBoat', 'crateAt', 'posted'];
+const keptOf = (spec) =>
+  Object.fromEntries(KEPT.filter((key) => spec[key]).map((key) => [key, spec[key]]));
+
 function zoneExtras(spec, left) {
   return {
+    ...keptOf(spec),
     ...(spec.tiles && { tiles: layoutZoneTiles(spec, { left }) }),
     ...(spec.lights && { lights: layoutZoneLights(spec.lights, left) }),
     ...(spec.wind && { wind: layoutWind(spec.wind, left) }),
-    ...(spec.dust && { dust: spec.dust }),
+    ...(spec.flood && { flood: layoutFlood(spec.flood, left) }),
     ...(spec.turnRaiders && {
       turnRaiders: spec.turnRaiders.map(([kind, at]) => [kind, left + at]),
     }),
+    ...(spec.pedestal && { pedestal: { ...spec.pedestal, x: left + spec.pedestal.at } }),
+    ...(spec.lookout && { lookout: { ...spec.lookout, x: left + spec.lookout.at } }),
     ...(spec.bossBounds && { bossBounds: spec.bossBounds.map((at) => left + at) }),
   };
 }
@@ -83,7 +93,7 @@ function layoutZone(spec, { left, label }) {
     label: spec.label ?? label,
     boss: spec.boss ?? null,
     lake: Boolean(spec.lake),
-    drift: Boolean(spec.drift),
+    drift: spec.drift ?? false,
     gyro: Boolean(spec.gyro),
     scene: spec.scene ?? null,
     waves: spreadWaves(waves, { left, from: at, to: lastAt }),
@@ -109,7 +119,7 @@ function layoutCrates(zones, items, terrain) {
   const spots = zones.flatMap((zone, index) => {
     const before = reachedByRide(zones, index) ? [] : [zone.left - 120];
 
-    return zone.screens > 1 ? [...before, zone.left + VIEW_WIDTH + 60] : before;
+    return zone.screens > 1 ? [...before, zone.left + (zone.crateAt ?? VIEW_WIDTH + 60)] : before;
   });
 
   return spots

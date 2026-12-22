@@ -43,9 +43,8 @@ describe("the Ash King's kit", () => {
     Math.random = originalRandom;
   });
 
-  it("is the last road's own boss", () => {
+  it("is his own road's boss", () => {
     expect(MISSIONS[CITADEL].boss).toBe('pheh');
-    expect(CITADEL).toBe(MISSIONS.length - 1);
   });
 
   it('cuts at a hero near him, rolls at one further off, then shoots and lobs fire pots', () => {

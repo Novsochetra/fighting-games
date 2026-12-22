@@ -80,3 +80,32 @@ describe('where a shaft layer stands on the screen', () => {
     expect(layerTopOf(art, down, 'missing')).toBeNull();
   });
 });
+
+// the left edges and the planes a layer is laid at, the deck `aside` px from where it will land
+function laidLefts(shaftLayer, { aside = 0, plane = 'back' } = {}) {
+  const lefts = [];
+  const context = { drawImage: (_image, x) => lefts.push(x) };
+  const layout = { progress: 0.5, scroll: 216, direction: 1, shaftHeight: 216, travel: 432, aside };
+  drawShaft({ context }, { art: { shaft: { layers: [shaftLayer] } }, layout, plane });
+
+  return lefts;
+}
+
+describe('a shaft layer that keeps with the deck', () => {
+  it('goes across the screen as the deck does, or a share of it', () => {
+    expect(laidLefts(layer({ x: 10, drifts: 1 }), { aside: 100 })).toEqual([110]);
+    expect(laidLefts(layer({ x: 10, drifts: 0.5 }), { aside: 100 })).toEqual([60]);
+    expect(laidLefts(layer({ x: 10 }), { aside: 100 })).toEqual([10]);
+  });
+});
+
+describe('a shaft layer that hides the line a zone ends on', () => {
+  it('is laid on a plane of its own, over the zones and behind the riders', () => {
+    const joining = layer({ join: true });
+
+    expect(laidLefts(joining, { plane: 'join' })).toEqual([0]);
+    expect(laidLefts(joining, { plane: 'back' })).toEqual([]);
+    expect(laidLefts(joining, { plane: 'front' })).toEqual([]);
+    expect(laidLefts(layer({ front: true }), { plane: 'front' })).toEqual([0]);
+  });
+});

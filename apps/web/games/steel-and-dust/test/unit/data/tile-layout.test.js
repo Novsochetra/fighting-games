@@ -51,6 +51,25 @@ describe('a tiled zone', () => {
     ]);
   });
 
+  it('places its hollows by their undersides, closed again under the screen or on a floor', () => {
+    const { hollows } = layoutZoneTiles(
+      {
+        tiles: 'kit',
+        hollows: [
+          [16, 64, 24],
+          [80, 96, 32, 0],
+        ],
+      },
+      ZONE,
+    );
+
+    expect(hollows).toEqual([
+      { from: 316, to: 364, bottom: GROUND_Y - 24, floor: GROUND_Y + 56 },
+      { from: 380, to: 396, bottom: GROUND_Y - 32, floor: GROUND_Y },
+    ]);
+    expect(layoutZoneTiles({ tiles: 'kit' }, ZONE).hollows).toEqual([]);
+  });
+
   it('gives the terrain a ceiling only for its solid blocks, and none to a road without', () => {
     const zoneSpec = {
       ground: [[0, 0]],

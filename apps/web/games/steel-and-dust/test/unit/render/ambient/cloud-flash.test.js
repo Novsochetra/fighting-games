@@ -25,6 +25,14 @@ describe('sheet lightning in the storm cloud', () => {
     expect(lit.filter(Boolean)).toHaveLength(10);
   });
 
+  it('strikes near once in so many flashes, on the tick the far one would come', () => {
+    const near = { ...FLASH, every: 4 };
+    const starts = flashStarts(360 * 16);
+    const struck = starts.filter((tick) => cloudFlashAt(near, tick)?.age === 0);
+
+    expect(struck).toEqual(starts.filter((_, i) => i % 4 === 0));
+  });
+
   it('lights the cloud and, on its first tick only, washes the screen faintly', () => {
     const [start] = flashStarts(360);
     const logAt = (tick) => {
@@ -39,5 +47,33 @@ describe('sheet lightning in the storm cloud', () => {
     expect(logAt(start)).toContain('fillRect(0,0,384,216)');
     expect(logAt(start + 1)).not.toContain('fillRect(0,0,384,216)');
     expect(logAt(start + 7)).toEqual([]);
+  });
+});
+
+describe('lightning far off behind the rain', () => {
+  const soft = { ...FLASH, soft: true };
+
+  it('comes at the moment a sharp one would, swells and dies away without a dark tick', () => {
+    const [start] = flashStarts(360);
+    const strengths = Array.from(
+      { length: 40 },
+      (_, age) => cloudFlashAt(soft, start + age)?.strength ?? 0,
+    );
+    const lit = strengths.filter((strength) => strength > 0);
+
+    expect(strengths[0]).toBeGreaterThan(0);
+    expect(Math.max(...strengths)).toBe(1);
+    expect(lit).toEqual(strengths.slice(0, lit.length));
+    expect(lit[lit.length - 1]).toBeLessThan(0.1);
+  });
+
+  it('may light a picture of its own', () => {
+    const [start] = flashStarts(360);
+    const { context, log } = createRecordingContext(null);
+    const effect = { ...soft, sprite: 'cloud-lit' };
+    const sprites = fakeFx(['cloud-lit']);
+    drawCloudFlash(createPainter(context), { effect, tick: start + 2, colors, sprites });
+
+    expect(drawnPieces(log)).toEqual(['cloud-lit']);
   });
 });

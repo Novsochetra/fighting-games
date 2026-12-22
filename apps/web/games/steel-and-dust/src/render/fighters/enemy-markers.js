@@ -6,7 +6,7 @@ import { drawText } from '../text/draw-text.js';
 // raiders flash a "!" during the wind-up so the player can react
 export function drawWindupWarning(painter, fighter, tickCount) {
   const move = fighter.move;
-  if (fighter.state !== 'attack' || fighter.moveTime >= Math.min(12, move.startup)) {
+  if (fighter.state !== 'attack' || move.calm || fighter.moveTime >= Math.min(12, move.startup)) {
     return;
   }
 

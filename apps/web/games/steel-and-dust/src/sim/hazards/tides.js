@@ -32,10 +32,28 @@ export function releaseTide(game, boss) {
   game.io.sfx('tide', false, { x, dir: boss.facing });
 }
 
-// it rides the road up and down its steps, and breaks where a rise too tall stops it
+// where a causeway ends in open water, and where a tread climbs out of it: past either there is no
+// paving at `level` for the flood to run along
+const DROPS = 8;
+const CLIMBS = 4;
+
+export function leavesCauseway(terrain, level, x) {
+  const drop = groundAt(terrain, x) - level;
+
+  return drop > DROPS || drop < -CLIMBS;
+}
+
+function isStopped(terrain, tide) {
+  const ahead = tide.x + tide.direction * 8;
+
+  return isWall(terrain, ahead, tide.y) || (tide.look && leavesCauseway(terrain, tide.y, ahead));
+}
+
+// it rides the road up and down its steps, and breaks where a rise too tall stops it; a wave of the
+// flood (`look`) keeps to its causeway, and swells before it breaks on a tread it was sent up against
 export function rollTide(game, tide) {
-  if (tide.time < tide.breakAt && isWall(game.terrain, tide.x + tide.direction * 8, tide.y)) {
-    tide.breakAt = tide.time;
+  if (tide.time < tide.breakAt && isStopped(game.terrain, tide)) {
+    tide.breakAt = tide.look ? Math.max(tide.time, TIDE_RISE) : tide.time;
   }
 
   const rolling = tide.time >= TIDE_RISE && tide.time < tide.breakAt;
@@ -43,7 +61,8 @@ export function rollTide(game, tide) {
   tide.y = groundAt(game.terrain, tide.x);
   if (rolling && tide.time % 5 === 0) {
     const x = tide.x - tide.direction * 10;
-    addSparks(game, { x, y: tide.y - 4, count: 1, color: FX_COLORS.foam, speed: 1 });
+    const color = tide.look ? FX_COLORS.siltFoam : FX_COLORS.foam;
+    addSparks(game, { x, y: tide.y - 4, count: 1, color, speed: 1 });
   }
 
   tide.dead = tide.time >= tide.breakAt + TIDE_BREAK;

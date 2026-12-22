@@ -1,4 +1,5 @@
 import { isRiding } from '../../../../src/sim/stage/exits.js';
+import { rideProgress } from '../../../../src/sim/stage/ride-motion.js';
 import { startRide } from '../../../../src/sim/stage/ride.js';
 import { runTick } from '../../../../src/sim/tick.js';
 import { rideSpotAt, rideStretches } from './road.js';
@@ -20,6 +21,22 @@ function playUnheard(game, ticks) {
   game.io = io;
 }
 
+// a ride that raiders come aboard stops until they are beaten, so it is played to its spot without
+// them; the ones due further on still come once the tour goes on
+function playPastFights(game, ticks) {
+  const ride = game.stage.exit;
+  const { fights } = ride;
+  if (!fights) {
+    playUnheard(game, ticks);
+
+    return;
+  }
+
+  ride.fights = [];
+  playUnheard(game, ticks);
+  ride.fights = fights.filter(({ at }) => at > rideProgress(ride));
+}
+
 // the heroes ride out of the zone as if they had just boarded, `share` of the way through
 export function seekRide(game, mission, { zone, share }) {
   const { exit } = mission.zones[zone];
@@ -28,7 +45,7 @@ export function seekRide(game, mission, { zone, share }) {
   game.camera.x = exit.fromCameraX;
 
   startRide(game, exit);
-  playUnheard(game, Math.min(Math.round(share * exit.ride), exit.ride - LAST_TICKS));
+  playPastFights(game, Math.min(Math.round(share * exit.ride), exit.ride - LAST_TICKS));
 }
 
 export function seekAlong(game, mission, x) {

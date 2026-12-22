@@ -143,16 +143,23 @@ function drawFallLife(painter, { ride, colors, progress, holeLight }) {
 export function drawRideLife(painter, { scene, ride, art = null, progress, colors }) {
   painter.context.setTransform(RENDER_SCALE, 0, 0, RENDER_SCALE, 0, 0);
   if (ride.kind === 'lift') {
-    drawTrail(painter, { ride, colors });
+    // a lift hauled up by ropes glows with no lotus, so it asks for none (`lotus`), and one that
+    // comes up under its own painted sky asks for no `daylight` either
+    if (art?.lotus !== false) {
+      drawTrail(painter, { ride, colors });
+    }
+
     drawLeaves(painter, { scene, ride, progress });
-    drawDaylight(painter, { colors, progress });
+    if (art?.daylight !== false) {
+      drawDaylight(painter, { colors, progress });
+    }
   } else if (ride.time >= ride.brace) {
     drawFallLife(painter, { ride, colors, progress, holeLight: art?.holeLight !== false });
   }
 }
 
-export function drawUnderRiders(painter, { ride, colors }) {
-  if (ride.kind === 'lift') {
+export function drawUnderRiders(painter, { ride, art = null, colors }) {
+  if (ride.kind === 'lift' && art?.lotus !== false) {
     drawDeckGlow(painter, { ride, colors });
   }
 }

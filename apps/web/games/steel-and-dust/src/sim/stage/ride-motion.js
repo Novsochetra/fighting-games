@@ -55,10 +55,25 @@ export function riderFloor(ride) {
   return Math.round(lerp(midFloor, to.floor, (time - (total - easeOut)) / Math.max(1, easeOut)));
 }
 
+// the share of their way across the screen the heroes have gone: all along the ride, or, for one that
+// asks (`driftOver`, [from, to], shares of the ride), eased between the two, so they go straight up
+// out of the zone left and straight up into the zone ahead
+function shareAcross(ride) {
+  const progress = rideProgress(ride);
+  if (!ride.driftOver) {
+    return progress;
+  }
+
+  const [from, to] = ride.driftOver;
+  const share = Math.min(1, Math.max(0, (progress - from) / (to - from)));
+
+  return share * share * (3 - 2 * share);
+}
+
 // how far the heroes stand from where they will land, across the screen: a ride that lands them
 // elsewhere on the screen than they left carries them over on the way
 export function riderDrift(ride) {
   const { from, to } = ride;
 
-  return Math.round((from.screenX - to.screenX) * (1 - rideProgress(ride)));
+  return Math.round((from.screenX - to.screenX) * (1 - shareAcross(ride)));
 }

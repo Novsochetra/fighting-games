@@ -15,6 +15,18 @@ function placeBlock(left, [from, to, topRise, bottomRise, { solid = false } = {}
   return { ...rowsOf(left, [from, to, topRise, bottomRise]), solid };
 }
 
+// where the ground ends in the air (`hollows`: [from, to, underside's rise]): it is drawn down to
+// that underside only, its fighters' floor as solid as ever; the ground closes again on the
+// hollow's own `floor`, or under the screen, where a ride may show it
+const HOLLOW_FLOOR = -56;
+
+const placeHollow = (left, [from, to, bottomRise, floorRise = HOLLOW_FLOOR]) => ({
+  from: left + from,
+  to: left + to,
+  bottom: GROUND_Y - bottomRise,
+  floor: GROUND_Y - floorRise,
+});
+
 // a back wall, with its own painting over its stones if it names one (`texture`), and a broken
 // course along its top where it stands open to the sky (`cap`)
 function placeBack(left, [from, to, topRise, bottomRise, texture = null, options = {}]) {
@@ -24,10 +36,10 @@ function placeBack(left, [from, to, topRise, bottomRise, texture = null, options
 }
 
 // a dressing piece set by hand: on the ground under it, raised that many pixels over it (a
-// number), on the highest surface there (`'top'`, a ledge), hanging from the underside there
-// (`'hang'`) or from the top of the screen (`'sky'`), or on the ground behind the other pieces
-// (`'behind'`, in front of the back walls only); one set by a word may be lifted that many pixels
-// more (`lift`), as the map tour's editor sets it
+// number), on the highest surface there (`'top'`, a ledge), hanging from the lowest underside
+// there, a hollow's among them (`'hang'`), or from the top of the screen (`'sky'`), or on the
+// ground behind the other pieces (`'behind'`, in front of the back walls only); one set by a word
+// may be lifted that many pixels more (`lift`), as the map tour's editor sets it
 function placeDress(zone, [offset, name, where, lift = 0]) {
   const x = zone.left + offset;
   if (typeof where === 'number') {
@@ -42,13 +54,14 @@ function placeDress(zone, [offset, name, where, lift = 0]) {
 // a stretch of an autotiled zone laid in another kit's material (`materials`: [from, to, kit])
 const placeMaterial = (left, [from, to, kit]) => ({ from: left + from, to: left + to, kit });
 
-// a zone whose ground is laid from a tile kit (`tiles`, the kit's name) and the blocks, back walls
-// and dressing it sets on it, its covers among them, in the world's own columns and rows
+// a zone whose ground is laid from a tile kit (`tiles`, the kit's name) and the blocks, hollows,
+// back walls and dressing it sets on it, its covers among them, in the world's own columns and rows
 export function layoutZoneTiles(spec, zone) {
   return {
     kit: spec.tiles,
     materials: (spec.materials ?? []).map((material) => placeMaterial(zone.left, material)),
     blocks: (spec.blocks ?? []).map((block) => placeBlock(zone.left, block)),
+    hollows: (spec.hollows ?? []).map((hollow) => placeHollow(zone.left, hollow)),
     backs: (spec.backs ?? []).map((back) => placeBack(zone.left, back)),
     dress: [...(spec.dress ?? []), ...coverDress(spec)].map((piece) => placeDress(zone, piece)),
   };

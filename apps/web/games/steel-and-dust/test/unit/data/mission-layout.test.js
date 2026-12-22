@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { GROUND_Y, VIEW_WIDTH } from '../../../src/config.js';
-import { burrowIn, dropIn } from '../../../src/data/missions/ambushes.js';
+import { burrowIn, dropIn, surfaceIn } from '../../../src/data/missions/ambushes.js';
 import { layoutMission } from '../../../src/data/missions/layout.js';
 import { groundAt } from '../../../src/sim/stage/terrain.js';
 
@@ -75,6 +75,16 @@ describe('laying out a mission', () => {
     ]);
   });
 
+  it('finds the spots of a wave that comes up out of the water on the road, and leaves them out where it names none', () => {
+    const zones = [
+      { screens: 2, waves: [surfaceIn(['diver'], [40, 90]), surfaceIn(['diver', 'knife'])] },
+    ];
+    const [zone] = layoutMission({ ...SPEC, zones }, 0).zones;
+    expect(zone.waves[0].spots).toEqual([zone.left + 40, zone.left + 90]);
+    expect(zone.waves[1]).toMatchObject({ ambush: 'surface', lock: true });
+    expect(zone.waves[1].spots).toBeUndefined();
+  });
+
   it('puts crates before every zone and inside the wide ones, leaves the weapon ones out, and the wall at the end', () => {
     const [first, wide, , camp] = mission.zones;
     expect(mission.crates.map((crate) => [crate.x, crate.item])).toEqual([
@@ -83,6 +93,14 @@ describe('laying out a mission', () => {
       [camp.left - 120, 'ration'],
     ]);
     expect(mission.props).toEqual([{ kind: 'poolDoor', x: mission.length - 99, y: GROUND_Y }]);
+  });
+
+  it('puts the crate inside a wide zone where the zone asks for it', () => {
+    const zones = [{ ...SPEC.zones[1], crateAt: 500 }];
+    const own = layoutMission({ ...SPEC, zones, crates: ['ration'] }, 4);
+    const [zone] = own.zones;
+
+    expect(own.crates.map((crate) => crate.x)).toEqual([zone.left - 120, zone.left + 500]);
   });
 
   it('stands every crate and prop on the ground of a hilly road', () => {

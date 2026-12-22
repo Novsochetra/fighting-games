@@ -86,6 +86,28 @@ describe('a fighter on its feet', () => {
     expect(walker).toMatchObject({ airborne: true, state: 'air' });
   });
 
+  it('steps up from a deck onto a tread of it, and down again, but never onto a plain deck', () => {
+    const deckAt = (at, rise, extra) => ({ at, width: 20, rise, kind: 'planks', ...extra });
+    const trunk = buildTerrain({
+      platforms: [
+        deckAt(400, 40),
+        deckAt(412, 46, { tread: true }),
+        deckAt(424, 53, { tread: true }),
+        deckAt(436, 59),
+      ],
+    });
+    const walker = fighter({ x: 411, y: LOG_TOP, state: 'walk' });
+    const riseAfter = (x) => {
+      walker.x = x;
+      followFloor(trunk, walker);
+
+      return GROUND_Y - walker.y;
+    };
+
+    expect([411, 413, 425, 437, 423, 411].map(riseAfter)).toEqual([40, 46, 53, 53, 46, 40]);
+    expect(walker.airborne).toBe(false);
+  });
+
   it('keeps a raider walking in from off screen on the ground, whatever it rises to', () => {
     const raider = fighter({ x: 310, entering: true, state: 'walk' });
     followFloor(ROAD, raider);

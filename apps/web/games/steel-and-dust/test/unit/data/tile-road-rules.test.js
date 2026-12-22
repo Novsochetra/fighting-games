@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { GROUND_Y } from '../../../src/config.js';
+import { BOAT_KINDS } from '../../../src/data/boats.js';
 import { MISSIONS } from '../../../src/data/missions/index.js';
 import { PAINTED_BACKDROPS } from '../../../src/data/backdrops/index.js';
 import { PLATFORM_SPRITES } from '../../../src/data/platform-sprites.js';
@@ -35,8 +36,20 @@ function levelRunAround(mission, x) {
   return to - from;
 }
 
-// the highest footing within reach of a deck's ends: the ground there, or a lower deck beside it,
-// a deck of planks that give way among them
+// over a lake he comes by on a boat of the convoy: its deck and the roofs over it
+function sailsBy(mission, deck) {
+  const lake = mission.terrain.water.find(
+    (span) => span.lake && deck.x > span.from && deck.x + deck.width < span.to,
+  );
+  const boats = lake ? mission.boats.filter(({ x }) => x >= lake.from && x < lake.to) : [];
+
+  return boats.flatMap(({ y, kind }) =>
+    [0, ...(BOAT_KINDS[kind].roofs ?? []).map(([, , rise]) => rise)].map((rise) => y - rise),
+  );
+}
+
+// the highest footing within reach of a deck's ends: the ground there, a boat that sails by, or a
+// lower deck beside it, a deck of planks that give way among them
 function highestBeside(mission, deck) {
   const { terrain } = mission;
   const ground = [deck.x - REACH, deck.x + deck.width + REACH, deck.x].map((x) =>
@@ -51,7 +64,7 @@ function highestBeside(mission, deck) {
     other.x + other.width > deck.x - REACH;
   const decks = [...terrain.platforms, ...planks].filter(near);
 
-  return Math.min(...ground, ...decks.map((other) => other.y));
+  return Math.min(...ground, ...sailsBy(mission, deck), ...decks.map((other) => other.y));
 }
 
 // the zones walked on foot, without the road a ride carries the heroes over
@@ -77,10 +90,11 @@ describe.skipIf(!TILE_ROADS.length)('the terrain of every road built of tiles', 
     }
   });
 
-  // a zone's last wave locks the screen, so the fight it starts stays where it starts
+  // a zone's last wave locks the screen, so the fight it starts stays where it starts; on a lake it
+  // is fought on a boat's deck
   it('starts every lock wave on a level run wide enough to fight on', () => {
     for (const mission of TILE_ROADS) {
-      for (const zone of mission.zones.filter(({ boss }) => !boss)) {
+      for (const zone of mission.zones.filter(({ boss, lake }) => !boss && !lake)) {
         for (const wave of zone.waves.filter(({ lock }) => lock)) {
           const label = `${mission.name} ${zone.label} wave at ${wave.at}`;
           expect(levelRunAround(mission, wave.at), label).toBeGreaterThanOrEqual(FIGHT_RUN);

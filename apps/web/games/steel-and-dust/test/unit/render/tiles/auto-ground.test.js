@@ -16,13 +16,20 @@ const terrain = buildTerrain({
 const top = GROUND_Y - 32;
 const kit = { name: 'kit' };
 
-function lay({ shading, masses, oddStones = false, edgePieces = false, ground = terrain } = {}) {
+function lay({
+  shading,
+  masses,
+  hollows,
+  oddStones = false,
+  edgePieces = false,
+  ground = terrain,
+} = {}) {
   const calls = [];
   const context = {
     drawImage: (atlas, ...args) => calls.push(['image', atlas.name, ...args]),
     fillRect: (...args) => calls.push(['shade', context.globalAlpha, ...args]),
   };
-  const layer = autoLayer(ground, { fromColumn: 2, toColumn: 10, height: 216, masses });
+  const layer = autoLayer(ground, { fromColumn: 2, toColumn: 10, height: 216, masses, hollows });
 
   drawAutoGround(context, {
     layer,
@@ -120,5 +127,20 @@ describe('autotiled ground', () => {
 
     expect(riser(true)).toEqual([160]);
     expect(riser(false)).toEqual([16]);
+  });
+
+  it('ends its shade with its ground where a hollow opens under it', () => {
+    const hollows = [{ from: 64, to: 96, bottom: 200, floor: 240 }];
+    const shading = { depthShade: 0.16, depthMax: 0.32, color: 'shade' };
+    const deepest = (x, spec) =>
+      Math.max(
+        ...lay({ shading, ...spec })
+          .filter((call) => call[0] === 'shade' && call[2] === x)
+          .map((call) => call[3] + call[5]),
+      );
+
+    expect(deepest(64, { hollows })).toBe(200);
+    expect(deepest(96, { hollows })).toBe(216);
+    expect(deepest(64)).toBe(216);
   });
 });

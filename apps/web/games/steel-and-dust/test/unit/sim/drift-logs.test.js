@@ -91,3 +91,31 @@ describe('a log drifting down on the convoy', () => {
     expect(raider.state).toBe('ko');
   });
 });
+
+describe('what a flood carries down', () => {
+  const flotsam = { sheet: 'pdCanalDrift', frames: [0, 1, 2] };
+
+  it('comes with pictures of its own, one after another', () => {
+    const { game } = createChaseGame();
+    for (const count of [0, 1, 2, 3]) {
+      launchDriftLog(game, { flotsam, count });
+    }
+
+    expect(game.lakeRaid.logs.map((log) => log.art)).toEqual([
+      { name: 'pdCanalDrift', frame: 0 },
+      { name: 'pdCanalDrift', frame: 1 },
+      { name: 'pdCanalDrift', frame: 2 },
+      { name: 'pdCanalDrift', frame: 0 },
+    ]);
+  });
+
+  it('never starts where the far landing stands', () => {
+    const { game } = createChaseGame();
+    game.camera.x = game.terrain.water.find((span) => span.lake).to - 300;
+    launchDriftLog(game, { flotsam });
+    expect(game.lakeRaid.logs).toEqual([]);
+
+    launchDriftLog(game);
+    expect(game.lakeRaid.logs[0].art).toBeUndefined();
+  });
+});

@@ -17,10 +17,13 @@ export function spoutHeight(time) {
   return falling < 0 ? TALL : Math.round(clamp(TALL * (1 - falling / FALL), 0, TALL));
 }
 
+// a boss of another water (`fxStyle`) throws up his own
+const waterOf = ({ style = 'sea' }) => FX_COLORS[`${style}Spout`];
+
 const halfAt = (share, wobble) => Math.max(1, Math.round(HALF * (1 - share * 0.5) + wobble));
 
-function drawColumn(painter, { x, y, height, time }) {
-  const [foam, glow, body] = FX_COLORS.seaSpout;
+function drawColumn(painter, { x, y, height, time, water }) {
+  const [foam, glow, body] = water;
   for (let row = 0; row < height; row++) {
     const wobble = Math.sin(row * 0.55 + time * 0.8 + x) * 0.8;
     const width = halfAt(row / height, wobble);
@@ -45,8 +48,8 @@ function drawColumn(painter, { x, y, height, time }) {
   }
 }
 
-function drawCrown(painter, { x, top, time }) {
-  const [foam, glow] = FX_COLORS.seaSpout;
+function drawCrown(painter, { x, top, time, water }) {
+  const [foam, glow] = water;
   const spill = Math.min(4, Math.floor(time / 3));
 
   painter
@@ -65,8 +68,8 @@ function drawCrown(painter, { x, top, time }) {
 // where a spout meets the deck the water spreads out in a broken skirt of foam: laid column by
 // column, some left out, each one or two rows, foam and glow mixed, the outer ones falling away as
 // drops, so it never reads as a bar
-function drawFoot(painter, { x, y, time }) {
-  const [foam, glow] = FX_COLORS.seaSpout;
+function drawFoot(painter, { x, y, time, water }) {
+  const [foam, glow] = water;
   const spread = 7 + Math.min(4, time >> 2);
   for (let i = -spread; i < spread; i++) {
     const seed = hashInt(x + i + (time >> 2));
@@ -87,9 +90,10 @@ export function drawSeaSpout(painter, spike) {
   }
 
   const { x, y, time } = spike;
-  drawColumn(painter, { x, y, height, time });
-  drawFoot(painter, { x, y, time });
-  drawCrown(painter, { x, top: y - height, time });
+  const water = waterOf(spike);
+  drawColumn(painter, { x, y, height, time, water });
+  drawFoot(painter, { x, y, time, water });
+  drawCrown(painter, { x, top: y - height, time, water });
   painter.alpha(1);
 }
 
@@ -99,8 +103,8 @@ const CREST_LOW = 20;
 // a speck of the splash, the same on every play of the same tick
 const speck = (x, row, time) => hashInt(x * 7919 + row * 131 + time * 31) % 100;
 
-function drawFan(painter, { x, y, height, time, lean }) {
-  const [foam, glow, body] = FX_COLORS.seaSpout;
+function drawFan(painter, { x, y, height, time, lean, water }) {
+  const [foam, glow, body] = water;
   for (let row = 0; row < height; row++) {
     const share = row / height;
     const middle = Math.round(x + lean * share * 5 + Math.sin(row * 0.6 + time * 0.9) * 0.8);
@@ -141,13 +145,14 @@ function drawSpray(painter, { x, top, time, foam }) {
 }
 
 export function drawSprayCrest(painter, wave) {
+  const water = waterOf(wave);
   const fresh = 1 - clamp(wave.time / CREST_LIFE, 0, 1);
   for (let peak = 0; peak < 3; peak++) {
     const height = CREST_LOW + Math.round(10 * fresh) + (2 - peak) * 3;
     const x = Math.round(wave.x - wave.direction * peak * 8);
     const time = wave.time + peak * 3;
-    drawFan(painter, { x, y: wave.y, height, time, lean: wave.direction });
-    drawFoot(painter, { x, y: wave.y, time });
+    drawFan(painter, { x, y: wave.y, height, time, lean: wave.direction, water });
+    drawFoot(painter, { x, y: wave.y, time, water });
   }
 
   painter.alpha(1);

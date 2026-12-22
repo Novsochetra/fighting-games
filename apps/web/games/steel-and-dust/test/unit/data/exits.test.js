@@ -80,3 +80,16 @@ describe('a lift that goes down', () => {
     expect(up.zones[0].exit.down).toBe(false);
   });
 });
+
+describe('a ride of its own kind', () => {
+  it('keeps the fights its raiders come aboard for and where it crosses the screen', () => {
+    const fights = [{ at: 0.4, kinds: ['knife'], from: 'water' }];
+    const lift = { kind: 'lift', at: 672, width: 80, ride: 200 };
+    const [zone] = missionWith({ ...lift, fights, driftOver: [0.2, 0.8] }).zones;
+    const [plain] = missionWith(lift).zones;
+
+    expect(zone.exit).toMatchObject({ fights, driftOver: [0.2, 0.8] });
+    expect(plain.exit).not.toHaveProperty('fights');
+    expect(plain.exit).not.toHaveProperty('driftOver');
+  });
+});

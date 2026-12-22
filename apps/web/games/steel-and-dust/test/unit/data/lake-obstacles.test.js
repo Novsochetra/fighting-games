@@ -9,7 +9,8 @@ const { terrain } = TONLE_SAP;
 // Phnom Kulen sets the same jars, stakes and planks along its trail in its own art, Ta Prohm
 // its jars and its root curtain, Preah Vihear its own on the climb, and Koh Ker
 // its looters' crates, jars and sacks and the palisade in the Red Gate, Bokor and Koh Rong their
-// own on the way and Banteay Srei the raiders' crates, jars and baskets of loot
+// own on the way, Banteay Srei the raiders' crates, jars and baskets of loot and Phnom Da the
+// village's jars and pots
 const others = MISSIONS.filter(
   (mission) =>
     ![
@@ -21,15 +22,16 @@ const others = MISSIONS.filter(
       'Bokor Mountain',
       'Koh Rong',
       'Banteay Srei',
+      'Phnom Da',
     ].includes(mission.name),
 );
 const zoneOf = (x) => TONLE_SAP.zones.find((zone) => x >= zone.left && x < zone.right);
 
 describe("the Tonle Sap's obstacles", () => {
-  it('lie on the Tonle Sap, Phnom Kulen, Ta Prohm, Preah Vihear, Koh Ker, Bokor, Koh Rong and Banteay Srei alone, with the logs and gyrocopter on the lake only', () => {
+  it('lie on the Tonle Sap, Phnom Kulen, Ta Prohm, Preah Vihear, Koh Ker, Bokor, Koh Rong, Banteay Srei and Phnom Da alone, with the logs on a lake only and the gyrocopter on the Tonle Sap', () => {
     for (const mission of MISSIONS.filter((item) => item !== TONLE_SAP)) {
       expect(
-        mission.zones.some((zone) => zone.drift || zone.gyro),
+        mission.zones.some((zone) => zone.gyro || (zone.drift && !zone.lake)),
         mission.name,
       ).toBe(false);
     }

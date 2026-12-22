@@ -8,7 +8,8 @@ const RISE_GRACE = 150;
 
 function knockBackNearby(game, hero) {
   for (const enemy of game.fighters) {
-    if (enemy.side !== 'enemy' || enemy.state === 'ko' || Math.abs(enemy.x - hero.x) >= 90) {
+    const stays = enemy.side !== 'enemy' || enemy.state === 'ko' || enemy.def?.wades;
+    if (stays || Math.abs(enemy.x - hero.x) >= 90) {
       continue;
     }
 

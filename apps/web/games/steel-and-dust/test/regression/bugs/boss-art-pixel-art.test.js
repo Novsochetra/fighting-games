@@ -23,6 +23,15 @@ const BOSS_EFFECTS = {
   naga: ['tide', 'splash', 'serpentRise', 'spiritNaga', 'rainbowOrb', 'nagaBolt'],
   khla: ['howl', 'stars'],
   crocKing: [],
+  yeak: [
+    'floodSplash',
+    'floodSpout',
+    'floodBoil',
+    'floodDrift',
+    'yeakSweep',
+    'yeakSlam',
+    'laterite',
+  ],
 };
 const MOST_SHEET_COLORS = 100;
 const MOST_EFFECT_COLORS = 32;

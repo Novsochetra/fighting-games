@@ -40,7 +40,39 @@ describe("a carrier's own lamp", () => {
     expect(glowsDrawn(carrier, { fx: { lamp }, lit: false })).toEqual([]);
   });
 
+  it('or burns low from the start, where the ride says so', () => {
+    const low = { ...carrier, alight: 0.5 };
+
+    expect(glowsDrawn(low, { fx: { lamp }, lit: false })).toHaveLength(1);
+  });
+
   it('draws nothing while the light is not loaded', () => {
     expect(glowsDrawn(carrier, { fx: {}, lit: true })).toEqual([]);
+  });
+});
+
+describe('the picture a carrier shows', () => {
+  const piece = (name) => ({ ready: true, image: { ...image, name } });
+  const carrier = {
+    picture: piece('whole'),
+    lit: piece('wet'),
+    braced: piece('sagging'),
+    frames: [{ at: 0.01, picture: piece('gone') }],
+  };
+
+  function shown(look) {
+    const drawn = [];
+    const painter = { context: { drawImage: (picture) => drawn.push(picture.name) } };
+    const spot = { x: 0, width: 88, floor: 100 };
+    drawCarrier(painter, { carrier, spot, look: { progress: 0, ...look }, colors: {} });
+
+    return drawn;
+  }
+
+  it('is a cover whole on the road, wet as it waits, sagging as it braces, and gone', () => {
+    expect(shown({ lit: false })).toEqual(['whole']);
+    expect(shown({ lit: true })).toEqual(['wet']);
+    expect(shown({ lit: true, bracing: true })).toEqual(['sagging']);
+    expect(shown({ lit: true, progress: 0.02 })).toEqual(['gone']);
   });
 });

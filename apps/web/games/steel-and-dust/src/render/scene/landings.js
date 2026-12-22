@@ -32,10 +32,17 @@ function drawLandingFlames(context, { landing, sheets, tick }) {
   });
 }
 
+function frameNow(kind, tick) {
+  const { frames = 1, period = 1 } = LAKE_SPRITES[kind];
+
+  return Math.floor(tick / period) % frames;
+}
+
 export function drawLandings(painter, { landings, cameraX, sheets, tick, halo }) {
   for (const landing of landings ?? []) {
     if (lakeSpriteOnScreen(landing.kind, landing.x, cameraX, VIEW_WIDTH)) {
-      drawLakeFrame(painter.context, sheets, { name: landing.kind, x: landing.x, y: landing.y });
+      const { kind, x, y } = landing;
+      drawLakeFrame(painter.context, sheets, { name: kind, frame: frameNow(kind, tick), x, y });
       drawLandingFlames(painter.context, { landing, sheets, tick });
       drawLandingLights(painter.context, { landing, halo, tick });
     }

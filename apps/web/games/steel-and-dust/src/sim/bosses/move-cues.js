@@ -41,6 +41,7 @@ import { castCurse, curseReleases, cursingNow, releaseCurse, watchJars } from '.
 import { cleave, spinWhirl, whirlsAt, whoosh, whooshesAt } from './executioner.js';
 import { raiseGuard } from './guard-counter.js';
 import { blowWarHorn } from './war-horn.js';
+import { YEAK_CUES } from './yeak-cues.js';
 
 // the blade drawn back behind him, his head, and the size of what sparkles there, in his own units
 const BLADE_BEHIND = { ahead: -18, up: 14 };
@@ -141,6 +142,7 @@ const CUES = [
   [atStrike('cleave'), cleave],
   ...BAYON_CUES,
   ...KULEN_CUES,
+  ...YEAK_CUES,
 ];
 
 export function playMoveCues(game, fighter, move, time) {

@@ -1,6 +1,7 @@
 import { COLORS } from '../../art/colors.js';
 import { CHARGE_LEVEL1, CHARGE_MAX, CHARGE_TAP, DASH_TICKS } from '../../config.js';
 import { randomBetween } from '../../lib/math.js';
+import { updateYielding } from '../bosses/yield.js';
 import { commitScore } from '../combat/combo.js';
 import { saveFall } from '../stage/checkpoint.js';
 import { loseLife } from '../stage/lives.js';
@@ -65,6 +66,11 @@ function updateKnockedOut(game, fighter) {
   }
 
   fighter.stateTime++;
+  if (fighter.yielding) {
+    updateYielding(game, fighter);
+    return;
+  }
+
   if (fighter.side === 'enemy' && fighter.stateTime > 70) {
     fighter.removed = true;
   }

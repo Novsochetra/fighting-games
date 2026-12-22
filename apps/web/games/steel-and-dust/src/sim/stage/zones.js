@@ -2,6 +2,7 @@ import { COLORS } from '../../art/colors.js';
 import { VIEW_WIDTH } from '../../config.js';
 import { ENEMY_TYPES } from '../../data/enemies/enemy-types.js';
 import { showBanner } from '../fx/effects.js';
+import { isPosted, postRaiders } from '../hazards/posts.js';
 import { pendingAmbushes, startAmbush } from './ambush.js';
 import { openExit, updateExit } from './exits.js';
 import { keepBossOnDeck, updateTurnRaiders } from './boss-deck.js';
@@ -17,7 +18,7 @@ const WAVE_PAUSE = 45;
 const SIDES = { left: -1, right: 1 };
 
 // a raider still in the trees or under the sand stands in the zone as much as one on the road
-function standingEnemies(game) {
+export function standingEnemies(game) {
   const standing = game.fighters.filter(
     (fighter) => fighter.side === 'enemy' && fighter.state !== 'ko',
   ).length;
@@ -55,6 +56,8 @@ function releaseWave(game, wave) {
       cover: wave.cover,
       tell: wave.tell,
       ...(wave.waitsAt !== undefined && { waitsAt: wave.waitsAt }),
+      ...(wave.spots && { spots: wave.spots }),
+      ...(wave.boat && { boat: wave.boat }),
       slot: i,
     });
   });
@@ -70,6 +73,7 @@ function enterZone(game) {
   }
 
   game.arena = { left: zone.left, right: zone.right };
+  postRaiders(game, zone);
   // a first wave placed further in (its own `at`) waits for the hero to walk up to it, as the
   // later waves do
   if (zone.waves[0].at > zone.at) {
@@ -127,8 +131,9 @@ function leaveZone(game, zone) {
 // left; on a single screen the field has to be clear
 function nextWaveReady(game, zone, standing) {
   const wave = zone.waves[game.stage.waveIndex + 1];
+  const fighting = standing - game.fighters.filter(isPosted).length;
 
-  return wave && leadHero(game).x >= wave.at && standing <= (zone.screens > 1 ? 1 : 0);
+  return wave && leadHero(game).x >= wave.at && fighting <= (zone.screens > 1 ? 1 : 0);
 }
 
 function advanceWaves(game, zone) {

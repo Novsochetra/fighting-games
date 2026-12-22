@@ -8,12 +8,16 @@ const EDGE_OFFSETS = [
   [0, 1],
 ];
 
+// a picture named with its folder (`dress/duck-0`) comes from there: what stands about the road may
+// swim or play in its air as well
+export const fxPath = (folder, name) => `${folder}/${name.includes('/') ? '' : 'fx/'}${name}.png`;
+
 export function loadFx(loaders, spec) {
   const names = spec.fx ?? [];
 
   return Object.fromEntries(
     names.map((name) => {
-      const path = `${spec.folder}/fx/${name}.png`;
+      const path = fxPath(spec.folder, name);
 
       return [name, loadBackdropImage(loaders, path, (piece) => shadeFx(loaders, piece))];
     }),

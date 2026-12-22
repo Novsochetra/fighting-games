@@ -2,6 +2,7 @@ import { VIEW_HEIGHT } from '../../config.js';
 import { rideColors } from './ride-colors.js';
 import { drawBlockSeam } from './seam-blocks.js';
 import { drawHoleShaft, drawLiftOpening, drawSeam } from './seams.js';
+import { drawStripSeam } from './strip-seam.js';
 
 // how far the courses carried under a zone reach into the shaft
 const SEAM_DEPTH = 64;
@@ -12,7 +13,7 @@ const holeOnScreen = (ride) => ({
 });
 
 function drawZoneSeam(painter, { zone, below, gap, shade, terrain }) {
-  const { kit, wall, cameraX, offsetY } = zone;
+  const { kit, wall, strip, cameraX, offsetY } = zone;
   if (wall) {
     drawBlockSeam(painter, wall, { cameraX, offsetY, below, gap, terrain });
 
@@ -20,6 +21,12 @@ function drawZoneSeam(painter, { zone, below, gap, shade, terrain }) {
   }
 
   const edge = below ? offsetY + VIEW_HEIGHT : offsetY;
+  if (strip) {
+    drawStripSeam(painter, strip, { cameraX, edge, below, gap });
+
+    return;
+  }
+
   drawSeam(painter, { kit, cameraX, edge, below, gap, shade });
 }
 

@@ -1367,7 +1367,7 @@ the run is posted, and one that fails is no loss: the run is on the board either
 
 ### Missions
 
-The game is twenty missions (`src/data/missions/specs/`), each a road of its own with a painted theme,
+The game is twenty-one missions (`src/data/missions/specs/`), each a road of its own with a painted theme,
 a boss, the raiders that boss calls in, crate contents, its way in and its closing wall. A spec only lists its zones
 and the raider kinds in each wave; `layoutMission` (`src/data/missions/layout.js`) turns that into
 places on the road: zone walls, where each wave starts, crates, its way in and wall, and the mission's
@@ -1379,7 +1379,7 @@ length.
   pins the camera to the screen it starts on (`src/sim/stage/zones.js`).
 - `screenEdges` (`src/sim/fighters/arena-bounds.js`) is the part of the road a fight happens in: the
   locked screen, or what the camera shows of a wide zone. Raiders walk in from just past it.
-- A wave in a spec may be an ambush instead (`dropIn`, `burrowIn`, `boatIn` or `hideIn`,
+- A wave in a spec may be an ambush instead (`dropIn`, `burrowIn`, `boatIn`, `hideIn` or `surfaceIn`,
   `src/data/missions/ambushes.js`;
   timings in `src/data/ambush.js`), whose raiders come in mid-screen (`src/sim/stage/ambush.js`).
   A drop waits overhead for `warn` ticks while its shadow gathers on the road, then falls with its
@@ -1466,6 +1466,17 @@ length.
   and lands stabbing (`dropSlam`, `src/sim/hazards/cover-leap.js`); a blow, shot or shockwave on
   the cover before that knocks him out tumbling, to lie dazed. Once the rest of his wave is down he
   leaps out by himself `HIDE.alone` ticks later.
+
+  Out of the water (`surfaceIn(kinds, spots)`, any wave of a zone with a flood or a `pool` moat): each
+  raider whose type `dives` (Phnom Da's Reed Diver) waits under a reed at the wave's free spot nearest
+  to the hero, or by him where the wave names none, and the rest walk in. The reed stands on the water
+  from the start of the road where the spots are named (`src/render/fx/lurkers.js`); once the wave has
+  come it bubbles for `SURFACE.warn` ticks, a fish leaps away `SURFACE.fish` ticks before the end, and
+  he bursts up in a splash, over the edge of the floor, and lands striking on the footing on the hero's
+  side (`src/sim/hazards/lurkers.js`, `water-spots.js`). The reed rides a flood as it rises; a blow on
+  it brings him up early and dazed; and a raider whose spot has left the screen, or whose water has
+  gone, walks in. Until he is over the edge the shot carries him and no fighter is in the water, so
+  the water's own rules never take him.
 
 - A mission ends when its own boss falls (`isMissionBoss` in `src/sim/stage/mission.js`); a boss met
   earlier on its road is a mid-boss and only opens the road. The score, clock, continues, lives and
@@ -1597,8 +1608,9 @@ length.
   door turned round (`Out`). The Tonle Sap closes on its gate tower over Croc's Pool, its door
   smashed in and gone into up its sill's step (`side`), and the Kulen road opens on it burst in
   (`Broken`). A road entered in another light lays its way in in its own: the Tonle Sap's at
-  night (`entryAtNight`, `NightOut`), Bokor's in the mountain's mist (`entryInMist`, `MistOut`),
-  Koh Rong's in the beach's dusk (`entryAtDusk`, `DuskOut`).
+  night (`entryAtNight`, `NightOut`), Bokor's in the mountain's mist and Phnom Da's under the
+  flooded fields' grey sky (`entryInMist`, `MistOut`), Koh Rong's in the beach's dusk
+  (`entryAtDusk`, `DuskOut`).
   `test/unit/data/props-layout.test.js` keeps every
   entry the last road's door plus `Out` or its gate plus `Broken`.
 - The roads rise and fall: a zone's spec lists its `ground` as shapes from
@@ -1671,6 +1683,21 @@ length.
   zone's edges to the 8 px cells. Ta Prohm's zones have one each, their stones 24 or 32 px
   long in courses of 16, cut with their caps and plants from pictures made in ChatGPT by
   `concepts/stages/ta-prohm/scripts/chatgpt_<zone>.py`.
+- An autotile kit (`autotile: true`: Koh Ker, Phnom Da) lays ground, blocks and `tile` decks as one
+  grid of half blocks and picks each cell's piece from its neighbours (`auto-grid.js`,
+  `auto-pieces.js`), so a cave, a step and a ledge come out of the same stone. A strip kit (`strip`,
+  every zone of Phnom Da) has clear rims: its material is one tile (`fill-<name>.png`) laid in the
+  world's own pixels under them, its variants are painted runs taken by their place, and `fringe`
+  hangs one strip (`fringe-<name>.png`) under every underside, growing in from open ends and stopping
+  clear of a head (`strip-ground.js`, `strip-rims.js`, `strip-fringe.js`). A zone's `hollows`
+  (`[from, to, underside's rise, floor's rise]`) end the ground's picture in the air, never the ground:
+  the height table is as solid as ever, so `test/support/solid-picture.js` checks that nothing a
+  fighter walks into looks open and nothing he walks through looks solid
+  (`test/unit/data/hollow-rules.test.js`). Two materials, or two zones, meet in stones that reach into
+  each other (`strip-joins.js`, `strip-neighbours.js`), a back wall ends in the ground or in a rim of
+  its own, paler where it is fought against and dark in a hollow (`strip-backs.js`,
+  `strip-back-shade.js`), and on a ride the ground goes on past the cut from the same strips
+  (`src/render/ride/strip-seam.js`).
 - A kit with a block tile may also have a cap (`caps: true`, `cap-<name>.png`; Chapel Heath's grass,
   the Terraces' cornice, the Roof's tiles): one row of 8 px cells, a middle laid in world
   space (32 long in Bokor's, 96 to 192 in Ta Prohm's), then 26 px of ends: a left, a right and a lone
@@ -1694,13 +1721,56 @@ length.
   laid from it is then that ceiling's own brick over it, cut from the tile joint to joint and shaded
   as deep ground, so it hangs as part of the wall (`src/render/scene/wall-brick.js`), and leaves
   a hole that shows the back wall behind it (`src/render/tiles/wall-holes.js`).
+- At Phnom Da the rain blows out of the left (`lean`, `rain.js`), thickens as one walks (`feather`,
+  `rain-span.js`) and spreads in rings where it meets the flood, a pool or a lake (`rain-rings.js`).
+  Pictures play on their spot (`loops.js`), and one with a `fall` runs down for ever and ends in its
+  foam on its floor or on the flood, wherever that stands (`falling-water.js`, `water-row.js`);
+  ducks, a buffalo and drift swim on the same water, a brood behind its mother and none piling up
+  where she turns (`swimmers.js`, `swim-path.js`). Air on the `road` plane lies over the road's tiles
+  and under its lights and fighters, and goes with the ground on a ride (`road-air.js`). A bird
+  among the dressing (`bolts` on a piece with `frames`) takes off as a hero comes near
+  (`src/render/tiles/tile-taking-off.js`). A storm's edge may overtake the heroes (a `rainSpan` with a
+  `parallax` under 0), a loop may ride on their boat (`aboard`), and swallows hunt low over the water
+  (`swallows.js`). Air on the `near` plane drifts on the flood nearest the viewer, under the plants at
+  the screen's foot. Where a floor gives way under the flood (a ride's carrier that is `sunk`), it
+  stays under it till then, the water turning over it (`braces`), and the rock beside it comes out
+  before the water from there outward (`opens`, `ride-opening.js`).
+- A zone may be flooded (`flood`, Phnom Da). Its `levels` are the water's rises at the start and after
+  each of its waves (`src/data/missions/floods.js`): a crest runs in from the left, and the water
+  climbs behind it (`src/sim/hazards/flood-rise.js`, `flood-target.js`), never more than ankle-deep
+  over a floor still to be fought on. Wading slows a fighter (`src/data/flood.js`); out of his depth a
+  hero is set down on the nearest shore, a little hurt, and a raider is swept off (`flood.js`,
+  `flood-shore.js`). A platform that `floats` rides the water, and one that `sinks` goes under a while
+  after it is stood on (`flood-decks.js`); a gap has no water of its own there. Where two flooded
+  zones meet on foot the higher water runs down to the lower. `floodLevelAt`
+  (`src/sim/stage/flood-level.js`) tells everything else where it stands, `src/render/scene/flood/`
+  draws it before the road, over the feet of what stands in it, and
+  `test/unit/data/flood-rules.test.js` holds every zone's levels to dry floors and to a way on no
+  wider than a jump. The water has a look for each zone's `scene` (the theme's `floodLooks`): one
+  picture, `fx/water-<look>.png`, with its strips and marks in it (`water-sheet.js`), and it turns
+  into the next zone's as the sky does (`flood-looks.js`).
+- Phnom Da's old canal is a `lake` crossed on a rope ferry (`boats: ['pdFerry']`, at a `speed` of its
+  own and with no bow wave, `calm`; its `rope` hangs from its wheel to a landing's post, or falls off
+  both into the water over a long stretch, `src/render/scene/ferry-rope.js`). The zone names its
+  raiders' boats (`raiderBoat`: one, or the one from behind and the one from ahead, with their
+  `crew`), and a wave its own (`boatIn`'s second argument); a list for either side is taken in turn by
+  the boats that lie side by side. A boat's `roofs` are decks over its deck, sailing with it
+  (`src/sim/hazards/boat-roofs.js`), and a poled boat left empty fills and goes down
+  (`founder.js`). The zone names too the colour of what is thrown up (`wash`,
+  `src/data/lake-washes.js`), what drifts down on it (`drift`) and how far its egrets are seen
+  (`egrets`). Planks written `[middle, rise]` end to end are one bridge
+  (`src/data/missions/planks-layout.js`): it is drawn as one and comes down place by place behind
+  whoever walks it (`src/sim/hazards/bridge-planks.js`), and a gap marked `'onward'` sets whoever
+  falls in it down on the far bank.
 - A zone's scene may carry its own far plate (`plate`, cross-fading into the next zone's over the
   last half screen of its stretch, `zone-plates.js`), its own air (`ambient`, drawn over its
   stretch alone, `scene-air.js`; a shaft may stand on the world, `world`, and glow, `fade`), a grade
   over the whole picture (`grade`: a multiply wash and a low sun along the right edge,
   `zone-grade.js`), and layers that `fade` with it, sink as the camera crosses the zone (`sinkY`),
-  stop at its wall (`inZone`), stand on it (`anchor: 'zone'`) or give way within it (`fadeOut`,
-  the camera's offset into the zone, `layer-share.js`). Its air may change as its boss turns
+  go with its flood (`floods`: a moored boat lifts, reeds go under, `layer-float.js`),
+  stop at its wall (`inZone`), stand on it (`anchor: 'zone'`), give way within it (`fadeOut`,
+  the camera's offset into the zone, `layer-share.js`) or come in on the way (`fadeIn`: a lamp lit as
+  the storm darkens). Its air may change as its boss turns
   (`phaseTwo`) and once he is down (`afterBoss`), and may play over the fronts (plane `over`, drawn
   only on a road where some zone has it). A road's painted light (`fx` in its backdrop, pictures
   in `fx/` on black turned clear) reaches its air as `sprites` (`ambient/fx-sprite.js`): added onto
@@ -1749,7 +1819,8 @@ length.
   the gaps of the cave's ragged lip (`arrivalSky`, `band-top.js`). A boss
   may wait for the heroes on his own ground (`bossWaitsAt`, `spawnWaiting`), his arena may let
   raiders out as he turns (`turnRaiders`, `src/sim/stage/boss-deck.js`) and raise its own dust (`dust`, a
-  colour of `FX_COLORS`); a sea boss's stomped line comes up as water (`fxStyle: 'sea'`,
+  colour of `FX_COLORS`), and the first raider he calls may leap in onto boards over the road
+  (`lookout`, `src/sim/stage/lookout.js`); a sea boss's stomped line comes up as water (`fxStyle: 'sea'`,
   `sea-spout.js`). Leaving a zone, on foot or by ride, sets the wave index back, so the next zone's
   hidden raiders wait for the hero.
 - Roads of tiles have hazards of their own: blocks the roots let go once the lead hero passes their
@@ -2012,6 +2083,10 @@ Long sessions must not grow:
   (`src/audio/live/one-shot.js`), and bank voices release themselves the same way: when the last
   source ends, every node it built is disconnected. Safari keeps connected nodes in the audio graph,
   so anything left connected piles up run after run until the sound stutters and stops.
+- A zone may name its weather sound (`ambience`: `rain`, `water`, `cave`, `thunder`;
+  `src/audio/live/weather.js`). Its few loops are made once, one by one as the road starts, eased by
+  where the screen is between two zones, silent out of play and let go on the title or on a road
+  without any; thunder answers the `cloudFlash` of the same `period`.
 - Flashes, glows and afterimages tint one frame at a time into a small least-recently-used cache
   (`src/render/fighters/tint.js`), never a whole sprite sheet.
 - `test/regression/bugs/audio-node-leak.test.js`, `tint-memory.test.js`,

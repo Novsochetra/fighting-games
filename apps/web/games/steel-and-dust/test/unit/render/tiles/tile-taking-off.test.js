@@ -1,0 +1,127 @@
+import { describe, expect, it } from 'vitest';
+import { drawLive } from '../../../../src/render/tiles/tile-live.js';
+import {
+  drawTakingOff,
+  flightFrame,
+  flightPath,
+} from '../../../../src/render/tiles/tile-taking-off.js';
+import { pictureRecorder } from '../../../support/picture-recorder.js';
+
+const frame = (name) => ({ ready: true, image: { name, width: 40 } });
+const heron = (bolts = true) => ({
+  art: {
+    image: frame('stand').image,
+    frames: ['stand', 'crouch', 'up', 'down'].map(frame),
+    period: 5,
+    bolts,
+  },
+  left: 100,
+  top: 120,
+});
+const hero = (x) => ({ side: 'player', x });
+const lookAt = (tick, ...fighters) => ({ tick, fighters });
+
+function drawnWith(piece, look) {
+  const { painter, drawn } = pictureRecorder();
+  // two numbers are a picture's own place, as tiles lay it
+  const context = {
+    ...painter.context,
+    drawImage: (image, x, y) => drawn.push([image.name, x, y]),
+  };
+  drawTakingOff(context, { piece, look });
+
+  return drawn[0];
+}
+
+describe('a bird about the road', () => {
+  it('stands till a hero comes near, and lets raiders pass', () => {
+    const bird = heron();
+
+    expect(drawnWith(bird, lookAt(0, hero(400)))).toEqual(['stand', 100, 120]);
+    expect(drawnWith(bird, lookAt(1, hero(400), { side: 'enemy', x: 120 }))[0]).toBe('stand');
+  });
+
+  it('leaps, then flies up and away from the hero, faster as it goes', () => {
+    const bird = heron();
+    const coming = hero(60);
+    const path = Array.from({ length: 90 }, (_, tick) => drawnWith(bird, lookAt(tick, coming)));
+    const steps = [20, 40, 60].map((tick) => path[tick + 8][1] - path[tick][1]);
+
+    expect(path[0]).toEqual(['crouch', 100, 120]);
+    expect(path[60][1]).toBeGreaterThan(160);
+    expect(path[60][2]).toBeLessThan(90);
+    expect(steps[1]).toBeGreaterThan(steps[0]);
+    expect(new Set(path.slice(10).map(([name]) => name))).toEqual(new Set(['up', 'down']));
+  });
+
+  it('flies back over the road from a hero who comes from its right', () => {
+    const bird = heron();
+    const coming = hero(170);
+    drawnWith(bird, lookAt(0, coming));
+
+    expect(bird.away).toBe(-1);
+    expect(drawnWith(bird, lookAt(60, coming))[2]).toBeLessThan(90);
+  });
+
+  it('is gone for the run once it has flown, and stands there again on the next', () => {
+    const bird = heron({ ticks: 80 });
+    const [first, next] = [hero(60), hero(600)];
+    drawnWith(bird, lookAt(0, first));
+
+    expect(drawnWith(bird, lookAt(80, first))).toBeUndefined();
+    expect(drawnWith(bird, lookAt(900, first))).toBeUndefined();
+    expect(drawnWith(bird, lookAt(901, next))).toEqual(['stand', 100, 120]);
+  });
+
+  it('flies from a giant who comes up beside it too, and stays gone once he has fallen', () => {
+    const bird = heron({ ticks: 80 });
+    const far = hero(500);
+    const giant = { side: 'enemy', x: 70, def: { wades: true } };
+
+    expect(drawnWith(bird, lookAt(0, far, giant))[0]).toBe('crouch');
+    expect(bird.away).toBe(1);
+    expect(drawnWith(bird, lookAt(900, far))).toBeUndefined();
+  });
+
+  it('comes home, if it is one that does, once the giant is stone and nobody stands there', () => {
+    const bird = heron({ ticks: 80, comesBack: 60 });
+    const giant = { side: 'enemy', x: 70, def: { wades: true } };
+    const stone = { ...giant, yielding: { phase: 'rest' } };
+    drawnWith(bird, lookAt(0, hero(500), giant));
+    const [far, near] = [hero(500), hero(130)];
+    bird.startledBy = far;
+
+    expect(drawnWith(bird, lookAt(400, far, giant))).toBeUndefined();
+    expect(drawnWith(bird, lookAt(500, far, near, stone))).toBeUndefined();
+
+    drawnWith(bird, lookAt(600, far, stone));
+    const [, x, y] = drawnWith(bird, lookAt(610, far, stone));
+    expect(x).toBeGreaterThan(140);
+    expect(y).toBeLessThan(100);
+    expect(drawnWith(bird, lookAt(660, far, stone))).toEqual(['stand', 100, 120]);
+  });
+
+  it('may keep more than one frame for its rest', () => {
+    const flight = { frames: 5, period: 5, rests: 2, restPeriod: 30, wings: 2 };
+    const shown = [0, 30, 60].map((tick) => flightFrame(flight, { tick, since: null }));
+
+    expect(shown).toEqual([0, 1, 0]);
+    expect(flightFrame(flight, { tick: 0, since: 0 })).toBe(2);
+    expect(flightFrame(flight, { tick: 0, since: 5 })).toBe(3);
+  });
+
+  it('does not slide while it still crouches', () => {
+    expect(flightPath({ speed: 2, rise: 1 }, -3)).toEqual({ across: 0, up: 0 });
+  });
+
+  it('is drawn among the live pieces, before those that only play their frames', () => {
+    const { painter, drawn } = pictureRecorder();
+    const names = [];
+    const context = { ...painter.context, drawImage: (image) => names.push(image.name) };
+    const look = lookAt(0, hero(60));
+    drawLive(context, { live: [heron()], look });
+
+    expect(names).toEqual(['crouch']);
+    expect(drawn).toEqual([]);
+  });
+});

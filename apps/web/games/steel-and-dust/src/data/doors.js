@@ -134,7 +134,7 @@ export const DOORS = {
     opening: [79, 79, 104, 159],
     steps: [0, 53],
   },
-  // Banteay Srei's sanctuary hall on the court's plinth, the last door of the game
+  // Banteay Srei's sanctuary hall on the court's plinth
   // (concepts/stages/banteay-srei-20/scripts/bs_door.py)
   banteaySreiDoor: {
     file: 'banteay-srei',
@@ -144,5 +144,17 @@ export const DOORS = {
     steps: [0, 58],
     // as much of the hall as the court's plinth has room for
     shownPast: 120,
+  },
+  // Phnom Da's tower on its hill, the last door of the game
+  // (concepts/stages/phnom-da/scripts/pd_door.py)
+  phnomDaDoor: {
+    file: 'phnom-da',
+    width: 242,
+    // its porch's sill: the road climbs its stair as ground, so the porch is set on the road
+    feetY: 228,
+    opening: [70, 156, 89, 227],
+    steps: [1, 33],
+    // the whole tower, its plinth running on past the screen's edge
+    shownPast: 143,
   },
 };

@@ -138,10 +138,27 @@ export function drawSummons(painter, summons, sheets) {
   }
 }
 
-export function drawBehindBursts(painter, summons, sheets) {
-  for (const summon of summons) {
-    if (summon.kind === 'burst' && summon.behind && summon.time > 0) {
-      drawBurst(painter, sheets, summon);
+function drawBursts(painter, bursts, sheets) {
+  for (const burst of bursts) {
+    if (burst.kind === 'burst' && burst.time > 0) {
+      drawBurst(painter, sheets, burst);
     }
   }
+}
+
+export function drawBehindBursts(painter, summons, sheets) {
+  drawBursts(
+    painter,
+    summons.filter(({ behind, beyond }) => behind && !beyond),
+    sheets,
+  );
+}
+
+// those in the water at the road's back, which the road then hides the foot of
+export function drawBeyondBursts(painter, summons, sheets) {
+  drawBursts(
+    painter,
+    summons.filter(({ beyond }) => beyond),
+    sheets,
+  );
 }

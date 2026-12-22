@@ -11,6 +11,7 @@ const SPEC = {
         [540, 'frog', 'top'],
       ],
       blocks: [[10, 60, 80, 64]],
+      hollows: [[16, 64, 24]],
     },
   ],
 };
@@ -36,6 +37,9 @@ describe('the words for an edit', () => {
     );
     expect(describeStep(SPEC, [set('blocks', 0, [0], 15), set('blocks', 0, [1], 65)], LABELS)).toBe(
       'The Moat · block: from 10 → 15, to 60 → 65',
+    );
+    expect(describeStep(SPEC, [set('hollows', 0, [2], 16)], LABELS)).toBe(
+      'The Moat · hollow: underside 24 → 16',
     );
     expect(describeStep(SPEC, [{ op: 'remove', ...ref('dress', 0) }], LABELS)).toBe(
       'The Moat · egret: deleted',

@@ -53,3 +53,16 @@ describe('the way a ride scrolls its picture', () => {
     expect(rideDirection(ride(0, { down: true }))).toBe(-1);
   });
 });
+
+describe('a ride that crosses the screen only part of the way', () => {
+  const between = (time) => riderDrift(ride(time, { driftOver: [0.25, 0.75] }));
+
+  it('goes straight up out of the zone left and into the zone ahead, and eases between', () => {
+    const drifts = Array.from({ length: 201 }, (_, time) => between(time));
+
+    expect(between(40)).toBe(208);
+    expect(between(180)).toBe(0);
+    expect(between(110)).toBe(104);
+    drifts.slice(1).forEach((drift, i) => expect(drift).toBeLessThanOrEqual(drifts[i]));
+  });
+});

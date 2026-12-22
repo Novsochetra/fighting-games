@@ -11,4 +11,8 @@ describe('a wind-up telegraph', () => {
   it('stays clear while a boss raises a guard, whose own tell is its gold glint', () => {
     expect(isTelegraphing(windingUp({ startup: 24, guard: { glintAt: 24 } }), 2)).toBe(false);
   });
+
+  it('stays clear for a move that strikes nobody', () => {
+    expect(isTelegraphing(windingUp({ startup: 24, calm: true }), 2)).toBe(false);
+  });
 });

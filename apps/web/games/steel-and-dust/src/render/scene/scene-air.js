@@ -64,7 +64,8 @@ export function drawSceneAir(painter, { scene, colors, plane }) {
 
     const tick = game.tickCount;
     const sprites = backdrop.zoneScenes.fx;
-    const air = { plane, tick, cameraX: cameraX - zone.left, colors, game, sprites };
+    const place = { cameraX: cameraX - zone.left, zoneLeft: zone.left };
+    const air = { plane, tick, ...place, colors, game, sprites };
     const edges = {
       ...span,
       blendFrom: airBlend(byName, mission.zones[index - 1]),

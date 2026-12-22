@@ -1,6 +1,7 @@
 import { VIEW_WIDTH } from '../../../../src/config.js';
 import { MISSIONS } from '../../../../src/data/missions/index.js';
 import { layoutMission } from '../../../../src/data/missions/layout.js';
+import { settleFloods } from '../../../../src/sim/hazards/flood-rise.js';
 import { createRoadHazards } from '../../../../src/sim/hazards/road-hazards.js';
 import { terrainFor } from '../../../../src/sim/reset-run.js';
 import { seekTo } from '../timeline/seek.js';
@@ -17,6 +18,7 @@ export function showMission({ handle, game }, index, spec) {
     const { breakables, fences, covers } = createRoadHazards(mission);
     const terrain = terrainFor(mission, game);
     Object.assign(game, { breakables, fences, covers, terrain });
+    settleFloods(game, game.player.x);
   }
 
   redraw(handle);

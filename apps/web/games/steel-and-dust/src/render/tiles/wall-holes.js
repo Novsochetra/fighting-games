@@ -1,4 +1,5 @@
-import { layBehind, stretchCanvas } from './stretch-behind.js';
+import { layBehind } from './stretch-behind.js';
+import { stretchCanvas } from './stretch-canvas.js';
 
 // what is behind a stretch's ground, on its own: laid only once a brick falls out and shows it
 function behindOf(tiles, laid) {

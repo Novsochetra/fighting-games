@@ -6,7 +6,9 @@ import { drawDropMark, drawMound } from './ambush-hazards.js';
 import { drawBolt, drawBomb, drawFire, drawSand, drawVenom } from './enemy-shots.js';
 import { drawPillarMark, drawRootMark } from './bayon-hazards.js';
 import { BOSS_HAZARD_DRAWERS } from './boss-hazards.js';
+import { drawSpoutMark } from './flood-hazards.js';
 import { drawFxFrame } from './fx-sheets.js';
+import { drawReed, drawRisingDiver } from './lurkers.js';
 import { drawLandingShadow } from './rock-hazards.js';
 import { drawSprayCrest } from './sea-spout.js';
 import { drawStoneFaceLight } from './stone-face-draw.js';
@@ -40,7 +42,7 @@ function drawShockRidge(painter, wave) {
 
 export function drawShockwaves(painter, shockwaves) {
   for (const wave of shockwaves) {
-    if (wave.style === 'sea') {
+    if (wave.style) {
       drawSprayCrest(painter, wave);
     } else {
       drawShockRidge(painter, wave);
@@ -109,6 +111,7 @@ const DRAW_SHOT = {
   pounceMark: drawPounceMark,
   dropMark: drawDropMark,
   mound: drawMound,
+  lurker: drawReed,
   ...BOSS_HAZARD_DRAWERS,
 };
 
@@ -128,6 +131,9 @@ const GROUND_MARK = {
   serpentRise: drawStrikeMark,
   gazePillar: drawPillarMark,
   figRoot: drawRootMark,
+  spout: drawSpoutMark,
+  // under the fighters and the water before the road, which hide what of him is still below
+  lurker: drawRisingDiver,
 };
 
 // the light a thing on the road throws is drawn over the fighters, with what flies
@@ -151,6 +157,6 @@ export function drawGroundHazards(painter, projectiles, fxSheets, road) {
       DRAW_SHOT[shot.kind](painter, shot, fxSheets, road);
     }
 
-    GROUND_MARK[shot.kind]?.(painter, shot);
+    GROUND_MARK[shot.kind]?.(painter, shot, fxSheets, road);
   }
 }

@@ -1,5 +1,7 @@
 import { isFlat } from '../../../../src/sim/fighters/terrain-motion.js';
+import { drownedBetween } from '../../../../src/sim/hazards/flood-shore.js';
 import { exitWaiting, isRiding } from '../../../../src/sim/stage/exits.js';
+import { isFightingRide } from '../../../../src/sim/stage/ride-fights.js';
 import { isWall, waterAt } from '../../../../src/sim/stage/terrain.js';
 import { nearestFoe } from './foes.js';
 
@@ -23,7 +25,11 @@ function wallAhead(game) {
 
   const aheadX = player.x + player.facing * LOOK_AHEAD;
 
-  return isWall(terrain, aheadX, player.y) || waterAt(terrain, aheadX) !== null;
+  return (
+    isWall(terrain, aheadX, player.y) ||
+    waterAt(terrain, aheadX) !== null ||
+    drownedBetween(terrain, aheadX, aheadX)
+  );
 }
 
 function fight(game, foe) {
@@ -68,14 +74,20 @@ function walkOn(game, memory, direction = 1) {
   return intent;
 }
 
+const onlyRides = (game) => isRiding(game) && !isFightingRide(game);
+
 export function steer(game, memory, zone) {
-  if (game.mode !== 'play' || isRiding(game) || game.player.state === 'ko') {
+  if (game.mode !== 'play' || onlyRides(game) || game.player.state === 'ko') {
     return idle();
   }
 
   const foe = nearestFoe(game);
   if (foe) {
     return fight(game, foe);
+  }
+
+  if (isRiding(game)) {
+    return idle();
   }
 
   if (exitWaiting(game) && zone?.exit) {

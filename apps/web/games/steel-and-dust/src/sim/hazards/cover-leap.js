@@ -1,16 +1,12 @@
 import { PAINTED_THEMES } from '../../art/painted-themes/index.js';
 import { HIDE } from '../../data/ambush.js';
-import { startMove } from '../fighters/actions.js';
 import { GRAVITY } from '../fighters/physics.js';
-import { shake } from '../fx/camera-fx.js';
-import { burstLeaves, puffSoil } from '../fx/canopy-fx.js';
+import { burstLeaves } from '../fx/canopy-fx.js';
 import { burstGrit } from '../fx/grit-fx.js';
 import { heroNear } from '../coop/heroes.js';
 import { missionOf } from '../stage/mission.js';
 import { spawnRaiderAt } from '../stage/spawn-enemy.js';
-
-// a raider knocked about in the air never lands his stab
-const FALLING = new Set(['air', 'idle', 'walk']);
+import { strikeAsHeLands } from './leap-down.js';
 
 const roadOf = (game) => PAINTED_THEMES[missionOf(game).theme];
 
@@ -67,21 +63,7 @@ export function leapOut(game, cover, { dazed }) {
 }
 
 export function landFromCover(game, cover) {
-  const raider = cover.leaper;
-
-  if (raider.removed || !FALLING.has(raider.state)) {
-    raider.dropping = false;
+  if (strikeAsHeLands(game, cover.leaper)) {
     cover.leaper = null;
-    return;
   }
-
-  if (raider.airborne) {
-    return;
-  }
-
-  raider.dropping = false;
-  cover.leaper = null;
-  startMove(game, raider, 'dropSlam');
-  puffSoil(game, { x: raider.x, y: raider.y, soil: roadOf(game).ground.sand });
-  shake(game, 1, 6);
 }

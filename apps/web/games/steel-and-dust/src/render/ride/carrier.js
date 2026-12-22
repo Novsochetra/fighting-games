@@ -3,9 +3,18 @@ import { isDrawable } from './ride-art.js';
 import { drawLights } from '../scene/scene-lights.js';
 import { drawFx } from '../scene/ambient/fx-sprite.js';
 
-// the picture a carrier shows: the last of its `frames` the ride has reached, its lit picture
-// while it waits for the heroes, or its own
-function pictureOf(carrier, { lit, progress }) {
+// a floor that lies under water (`sunk`) gives way there: until it has, it is drawn with the zone, the
+// flood before it, and only then with the heroes it lets fall
+export const bracesInZone = (art, ride) => Boolean(art?.carrier.sunk) && ride.time <= ride.brace;
+
+// the picture a carrier shows: its `braced` one while the ride gathers itself to go (a cover
+// sagging under the heroes), the last of its `frames` the ride has reached, its lit picture while it
+// waits for the heroes, or its own
+function pictureOf(carrier, { lit, bracing, progress }) {
+  if (bracing && isDrawable(carrier.braced)) {
+    return carrier.braced;
+  }
+
   const frames = carrier.frames.filter(
     (frame) => progress >= frame.at && isDrawable(frame.picture),
   );
@@ -66,12 +75,13 @@ function drawGlow(painter, { carrier, left, topY, look }) {
   }
 
   // its painted lamp lights only once its zone is cleared (`lamp`, or else `lit`, as it waits for
-  // the heroes and rides)
-  const glows = (look.lamp ?? look.lit) ? (carrier.glows ?? []) : [];
+  // the heroes and rides), or burns low till then (`alight`, that share of its light)
+  const share = (look.lamp ?? look.lit) ? 1 : (carrier.alight ?? 0);
+  const glows = share ? (carrier.glows ?? []) : [];
   glows.forEach(({ name, at, size, alpha }, index) => {
     const [width, height] = size;
     const box = { x: left + at[0] - width / 2, y: topY + at[1] - height / 2, width, height };
-    const strength = alpha * (0.9 + 0.1 * Math.sin(tick * 0.07 + index * 1.7));
+    const strength = share * alpha * (0.9 + 0.1 * Math.sin(tick * 0.07 + index * 1.7));
     drawFx(painter, look.fx, name, { ...box, alpha: strength });
   });
 }

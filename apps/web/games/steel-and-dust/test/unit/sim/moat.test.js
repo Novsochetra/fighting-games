@@ -218,3 +218,13 @@ describe('the edge of a gully', () => {
     expect(hero.hp).toBe(health - MOAT.heroDamage);
   });
 });
+
+describe('a gully whose way back is gone', () => {
+  it('lets the hero out on its far bank, whichever way he faces and however near the other is', () => {
+    const { game } = moatGame(buildTerrain({ gullies: [[FROM, TO, 'pool', 'onward']] }));
+    Object.assign(fallingIn(game.player, FROM + 4), { facing: -1 });
+    updateMoat(game);
+
+    expect(game.player.x).toBe(TO + MOAT.bankIn);
+  });
+});

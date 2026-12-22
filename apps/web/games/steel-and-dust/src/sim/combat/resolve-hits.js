@@ -13,6 +13,7 @@ import { shatterIceOn } from '../summons/ice.js';
 import { applyHit } from './apply-hit.js';
 import { crateBox, hurtBox, knifeBox, overlapCenter, overlaps, swingBox } from './boxes.js';
 import { useDurability } from './durability.js';
+import { isSheltered } from './shelter.js';
 import { addUltMeter } from './ult-bar.js';
 
 const DEFLECT_SPEED = 4.6;
@@ -36,7 +37,7 @@ function hitFighters(game, { attacker, move }, area) {
     }
 
     const body = hurtBox(target);
-    if (!body || !overlaps(area, body)) {
+    if (!body || !overlaps(area, body) || isSheltered(game.terrain, attacker, target)) {
       continue;
     }
 

@@ -1,4 +1,5 @@
 import { ENEMY_SPRITES } from '../data/enemies/enemy-sprites.js';
+import { wadingFrame } from './bosses/wading.js';
 
 // the ko strip: frame 0 stands, 1-4 fly backward, the rest land and lie still
 const FIRST_GROUND_FRAME = 5;
@@ -43,6 +44,10 @@ function hopFrame(fighter, sprite) {
     return play(fighter, sprite, [fighter.def.dropStrip, 8, true]);
   }
 
+  if (fighter.def?.airStrip) {
+    return [fighter.def.airStrip, fighter.vy < 0 ? 0 : 1];
+  }
+
   if (fighter.dropping) {
     return ['attack', DROP_FRAME];
   }
@@ -64,7 +69,7 @@ function getupFrame(fighter, sprite) {
 }
 
 function walkFrame(fighter, sprite) {
-  const frame = play(fighter, sprite, ['walk', 6, true]);
+  const frame = play(fighter, sprite, ['walk', sprite.pace?.walk ?? 6, true]);
   if (fighter.walkDirection < 0) {
     frame[1] = lastFrame(sprite, 'walk') - frame[1];
   }
@@ -145,7 +150,7 @@ export function moveFrameAt(fighter, time) {
 }
 
 const FRAME_BY_STATE = {
-  idle: (fighter, sprite) => play(fighter, sprite, ['idle', 9, true]),
+  idle: (fighter, sprite) => play(fighter, sprite, ['idle', sprite.pace?.idle ?? 9, true]),
   walk: walkFrame,
   attack: attackFrame,
   hurt: (fighter, sprite) => play(fighter, sprite, ['hurt', 4, false]),
@@ -160,9 +165,10 @@ const FRAME_BY_STATE = {
 
 // [strip name, frame] for an enemy drawn from a sprite sheet
 export function enemyAnimation(fighter, sprite) {
+  const own = fighter.def?.wades ? wadingFrame(fighter) : null;
   const frameFor = FRAME_BY_STATE[fighter.state] || FRAME_BY_STATE.idle;
 
-  return frameFor(fighter, sprite);
+  return own ?? frameFor(fighter, sprite);
 }
 
 export function enemySpriteFrame(fighter) {

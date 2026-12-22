@@ -4,10 +4,12 @@ import { missionAt } from '../data/missions/index.js';
 import { createFighter } from './fighters/create-fighter.js';
 import { takeOwnWeapon } from './fighters/loadout.js';
 import { plankPlatforms } from './hazards/falling-planks.js';
+import { floatingDecks } from './hazards/flood-decks.js';
 import { createRoadHazards } from './hazards/road-hazards.js';
 import { createCrates } from './items/crates.js';
 import { refreshPose } from './pose/refresh-pose.js';
 import { attachScarf } from './pose/scarf.js';
+import { createFloods, hasFlood } from './stage/create-floods.js';
 import { groundAt } from './stage/terrain.js';
 import { createPartner, partnerStart } from './coop/partner.js';
 
@@ -30,14 +32,26 @@ function partnerFor(game, terrain) {
 }
 
 // a road with boats, planks that give way or blocks that fall and stay gets its own set of
-// platforms for the run, as its boats move, its planks fall and its blocks land
+// platforms for the run, as its boats move, its planks fall and its blocks land, and one with a
+// flood its own waters, as they rise
 export function terrainFor(mission, { boats, fallingPlanks, fallingBlocks }) {
-  const runOwn = [...boats, ...plankPlatforms(fallingPlanks)];
+  const terrain = hasFlood(mission)
+    ? {
+        ...mission.terrain,
+        platforms: floatingDecks(mission.terrain.platforms),
+        floods: createFloods(mission),
+      }
+    : mission.terrain;
+  const runOwn = [
+    ...boats,
+    ...boats.flatMap(({ roofs = [] }) => roofs),
+    ...plankPlatforms(fallingPlanks),
+  ];
   if (!runOwn.length && !fallingBlocks.some((block) => block.stays)) {
-    return mission.terrain;
+    return terrain;
   }
 
-  return { ...mission.terrain, platforms: [...mission.terrain.platforms, ...runOwn] };
+  return { ...terrain, platforms: [...terrain.platforms, ...runOwn] };
 }
 
 function resetWorld(game, player, missionIndex) {

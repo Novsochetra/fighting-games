@@ -1,6 +1,7 @@
 import { VIEW_WIDTH } from '../../../config.js';
 import { highestSurfaceAt } from '../../../data/missions/terrain.js';
 import { trait } from './motion.js';
+import { drawRainRings, openWaterAt } from './rain-rings.js';
 
 const SALT = 41000;
 const FRAME_TICKS = 3;
@@ -51,7 +52,8 @@ export function drawRainSplashes(painter, { effect, tick, cameraX, colors, game 
 
   const worldLeft = Math.round(game.camera.x);
   const wet = { rain: colors.rain, wet: colors.trickle?.[1] };
-  for (const spot of splashSpots({ effect, tick, cameraX })) {
+  const spots = splashSpots({ effect, tick, cameraX });
+  for (const spot of spots.filter(({ x }) => openWaterAt(game, worldLeft + x) === null)) {
     drawSplash(painter, {
       ...spot,
       y: highestSurfaceAt(game.terrain, worldLeft + spot.x),
@@ -59,5 +61,6 @@ export function drawRainSplashes(painter, { effect, tick, cameraX, colors, game 
     });
   }
 
+  drawRainRings(painter, { effect, tick, cameraX, colors, game });
   painter.alpha(1);
 }

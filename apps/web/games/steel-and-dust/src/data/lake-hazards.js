@@ -33,14 +33,43 @@ export const FENCE = {
   shake: 8,
 };
 
+const JAR = { hits: 1, halfWidth: 9, height: 26, loot: ['coin', 'coin', 'coin'] };
+const SACK = { hits: 1, halfWidth: 12, height: 18, loot: ['apple', 'coin', 'coin'] };
+const BASKET = { hits: 1, halfWidth: 15, height: 22, loot: ['coin', 'coin', 'apple'] };
+
 // `frame` is the whole one in breakables.png; the broken one follows it
 export const BREAKABLE_KINDS = {
-  jar: { frame: 0, hits: 1, halfWidth: 9, height: 26, loot: ['coin', 'coin', 'coin'] },
+  jar: { frame: 0, ...JAR },
+  // the same jar out in the rain, wet and dull; only Phnom Da's sheet has it
+  rainJar: { frame: 8, ...JAR },
+  // a lotus bud of stone off the old canal's pier; only Phnom Da's sheet has it
+  finial: { frame: 22, ...JAR, halfWidth: 8, height: 22 },
   crate: { frame: 2, hits: 1, halfWidth: 15, height: 24, loot: ['apple', 'coin', 'coin'] },
-  basket: { frame: 4, hits: 1, halfWidth: 15, height: 22, loot: ['coin', 'coin', 'apple'] },
+  basket: { frame: 4, ...BASKET },
+  // bottle traps of split bamboo and a net heaped by them; only Phnom Da's sheet has them
+  fishTraps: { frame: 12, ...BASKET },
+  // three jars of three makes in smoked bamboo, for the cave; only Phnom Da's sheet has it
+  jarRack: { frame: 14, ...BASKET },
+  // the quarry's own, only on Phnom Da's sheet: a rack of saws, wedges and rope, a trough cut from
+  // one block, a splitter's wedges on their slab and the smith's charcoal
+  toolRack: { frame: 24, ...BASKET },
+  trough: { frame: 26, ...JAR, halfWidth: 14, height: 15 },
+  wedges: { frame: 28, ...JAR, halfWidth: 12, height: 18 },
+  charcoal: { frame: 30, ...SACK, halfWidth: 11 },
+  // the terraces' masons': raw bricks, their mould and two baskets of lime; only Phnom Da's sheet has them
+  limeBaskets: { frame: 32, ...BASKET },
+  // the crate on its bamboo raft in the cave's sump; only Phnom Da's sheet has it
+  raftCrate: { frame: 16, hits: 1, halfWidth: 14, height: 26, loot: ['apple', 'coin', 'coin'] },
   barrel: { frame: 6, hits: 2, halfWidth: 9, height: 22, loot: ['coin', 'coin', 'coin', 'gem'] },
   // the rice sack sits where a road's own sheet has the barrel
-  sack: { frame: 6, hits: 1, halfWidth: 12, height: 18, loot: ['apple', 'coin', 'coin'] },
+  sack: { frame: 6, ...SACK },
+  // the raiders' own, their cloth dyed in bands; only Phnom Da's sheet has them
+  riceSacks: { frame: 10, ...SACK },
+  // sheaves of ripe rice and gourds hung over the fields' watch rail; only Phnom Da's sheet has it
+  riceRail: { frame: 34, ...BASKET },
+  // the raiders' camp in the fields: seed baskets and a rolled mat, two sacks beside a basket
+  seedBaskets: { frame: 18, ...BASKET },
+  sackBasket: { frame: 20, ...SACK, halfWidth: 14 },
 };
 
 export const BREAKABLE = { cooldown: 10, shake: 8, score: 50 };

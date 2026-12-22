@@ -60,8 +60,10 @@ function layoutHeights(zoneSpecs, zones, length) {
 // a tile deck's depth, a deck no one drops through (`solid`: a bridge, the trunk), which is afloat
 // as a boat's deck is, one drawn by the block it stands on, not by itself (`bare`), and one whose
 // legs stop that far over the ground (`legsUp`), lifted with the deck in the map tour's editor; a
-// `roof` is a road over another, which raiders leap up onto from under it
-function deckExtras({ depth, solid, bare, hung, legsUp, roof }) {
+// `roof` is a road over another, which raiders leap up onto from under it, and one that `floats`
+// rides its zone's flood, that many pixels over it (sim/hazards/flood-decks.js); feet on a deck
+// step up onto a `tread` beside it, as they do on the ground's own (a leaning trunk)
+function deckExtras({ depth, solid, bare, hung, legsUp, roof, floats, sinks, tread }) {
   return {
     ...(depth && { depth }),
     ...(solid && { afloat: true }),
@@ -69,6 +71,9 @@ function deckExtras({ depth, solid, bare, hung, legsUp, roof }) {
     ...(hung && { hung }),
     ...(legsUp && { legsUp }),
     ...(roof && { roof }),
+    ...(floats !== undefined && { floats }),
+    ...(sinks && { sinks }),
+    ...(tread && { tread }),
   };
 }
 

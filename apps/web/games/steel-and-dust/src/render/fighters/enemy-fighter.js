@@ -63,6 +63,18 @@ function drawRim(painter, sheets, { at, rim }) {
   }
 }
 
+// red or gold washed over a giant's teal skin turns all of him a dead brown or olive, so his wind-up
+// and a blow his armour takes show as an edge of that colour, his own left as they are
+function rimOf(fighter, { zoneTint, tickCount }) {
+  if (fighter.def.wades && isTelegraphing(fighter, tickCount)) {
+    return FX_COLORS.telegraph;
+  }
+
+  const isArmoured = fighter.def.wades && hitTint(fighter) === COLORS.gold;
+
+  return isArmoured ? COLORS.gold : (zoneTint?.rim ?? null);
+}
+
 function drawZoneTint(painter, sheets, { at, zoneTint }) {
   const { context } = painter;
   context.save();
@@ -72,9 +84,31 @@ function drawZoneTint(painter, sheets, { at, zoneTint }) {
   context.restore();
 }
 
+// a blow turns a whole raider white or gold; over a giant the white is only a flash of light, or it
+// would blot him out for most of the fight
+const GIANT_FLASH = 0.38;
+
+function drawBody(painter, sheets, { fighter, at }) {
+  const tint = hitTint(fighter);
+  if (!tint || !fighter.def.wades) {
+    drawEnemyFrame(painter, sheets, { ...at, tint });
+
+    return;
+  }
+
+  drawEnemyFrame(painter, sheets, at);
+  if (tint === COLORS.gold) {
+    return;
+  }
+
+  painter.alpha(GIANT_FLASH);
+  drawEnemyFrame(painter, sheets, { ...at, tint });
+  painter.alpha(1);
+}
+
 export function drawSpriteEnemy(painter, options) {
   const { sheets, fighter, shakeX, tickCount, floor, zoneTint = null } = options;
-  if (isBossWindingUp(fighter)) {
+  if (isBossWindingUp(fighter) && !fighter.def.wades) {
     drawDangerZone(painter, fighter, tickCount, floor);
   }
 
@@ -90,17 +124,18 @@ export function drawSpriteEnemy(painter, options) {
   };
   drawMirages(painter, sheets, { fighter, frame: at.frame, tickCount });
   drawGuardianBehind(painter, sheets, { fighter, at, floor, tickCount });
-  if (zoneTint?.rim) {
-    drawRim(painter, sheets, { at, rim: zoneTint.rim });
+  const rim = rimOf(fighter, { zoneTint, tickCount });
+  if (rim) {
+    drawRim(painter, sheets, { at, rim });
   }
 
-  drawEnemyFrame(painter, sheets, { ...at, tint: hitTint(fighter) });
+  drawBody(painter, sheets, { fighter, at });
   if (zoneTint) {
     drawZoneTint(painter, sheets, { at, zoneTint });
   }
 
   drawGuardianOver(painter, { fighter, tickCount });
-  if (isTelegraphing(fighter, tickCount)) {
+  if (isTelegraphing(fighter, tickCount) && !fighter.def.wades) {
     drawTelegraph(painter, sheets, at);
   }
 

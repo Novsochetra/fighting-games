@@ -37,6 +37,14 @@ describe('enemyAnimation', () => {
     expect(enemyAnimation(enemy, SPRITE)).toEqual(['idle', 1]);
   });
 
+  it('goes up and comes down on frames of its own where its type names a strip for the air', () => {
+    const up = fighter({ state: 'air', vy: -3, def: { airStrip: 'horn' } });
+    expect(enemyAnimation(up, SPRITE)).toEqual(['horn', 0]);
+    expect(enemyAnimation({ ...up, vy: 2 }, SPRITE)).toEqual(['horn', 1]);
+    expect(enemyAnimation({ ...up, vy: 2, dropping: true }, SPRITE)).toEqual(['horn', 1]);
+    expect(enemyAnimation({ ...up, def: {} }, SPRITE)).toEqual(['walk', 1]);
+  });
+
   it('plays the walk backwards while backing off', () => {
     const enemy = fighter({ state: 'walk', walkDirection: -1 });
     expect(enemyAnimation(enemy, SPRITE)).toEqual(['walk', 7]);

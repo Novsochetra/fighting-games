@@ -163,6 +163,20 @@ describe('move tables', () => {
       'emberCleave',
       'crossbowBolt',
       'burningLeap',
+      'fishSpear',
+      'spearRush',
+      'poleJab',
+      'poleVault',
+      'oarSweep',
+      'oarChop',
+      'guardianRoar',
+      'clubSlam',
+      'floodWave',
+      'clubSweep',
+      'floodStamp',
+      'blockThrow',
+      'highWater',
+      'churning',
     ]);
   });
 

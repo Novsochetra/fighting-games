@@ -31,3 +31,14 @@ describe('the enemies a mission can call onto its road', () => {
     });
   });
 });
+
+describe('the raiders who come aboard a ride', () => {
+  const aboard = (mission) => mission.zones.flatMap(({ exit }) => exit?.fights ?? []);
+
+  it('are among the enemies of its mission', () => {
+    const index = MISSIONS.findIndex((mission) => aboard(mission).length > 0);
+    const kinds = aboard(MISSIONS[index]).flatMap((fight) => fight.kinds);
+
+    expect([...missionEnemyKinds(index)]).toEqual(expect.arrayContaining(kinds));
+  });
+});

@@ -1,6 +1,7 @@
 import { COLORS } from '../../art/colors.js';
 import { LOOT_TIME } from '../../data/loot.js';
 import { commitScore, endCombo } from '../combat/combo.js';
+import { isYielding } from '../bosses/yield.js';
 import { knockOut } from '../combat/knock-out.js';
 import { screenEdges } from '../fighters/arena-bounds.js';
 import { showBanner } from '../fx/effects.js';
@@ -24,7 +25,7 @@ export function startLootTime(game, boss) {
     }
   }
 
-  const text = `${boss.def.name} down`;
+  const text = boss.def.yields?.banner ?? `${boss.def.name} down`;
   showBanner(game, { text, sub: 'Grab the loot', color: COLORS.gold, time: 120 });
   endCombo(game);
   commitScore(game);
@@ -42,7 +43,7 @@ function isBare(game) {
 
 // with the road bare, every piece taken or blinked out, the loot time runs on only a short beat
 function shortenWhenBare(game) {
-  if (isBare(game)) {
+  if (isBare(game) && !isYielding(game)) {
     game.lootTime = Math.max(game.lootTime, LOOT_TIME.limit - LOOT_TIME.settle);
   }
 }

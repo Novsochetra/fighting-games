@@ -1,3 +1,5 @@
+import { WADING_BOSS, YEAK_STRIPS } from './wading-sheet.js';
+
 const REGULAR = { frameWidth: 128, frameHeight: 80, feetX: 64, feetY: 76 };
 const BOSS = { frameWidth: 192, frameHeight: 112, feetX: 96, feetY: 108 };
 // a boss whose own moves reach high (a boulder held overhead) keeps its old frames 48px lower
@@ -14,6 +16,9 @@ const HUGE_BOSS = { frameWidth: 384, frameHeight: 240, feetX: 192, feetY: 236, d
 const TIGER_BOSS = { frameWidth: 320, frameHeight: 192, feetX: 160, feetY: 186, density: 1.5 };
 // the Boulder Thrower heaves his rock high over his head
 const TALL_RAIDER = { frameWidth: 128, frameHeight: 96, feetX: 64, feetY: 92 };
+const REACHING_RAIDER = { frameWidth: 160, frameHeight: 96, feetX: 72, feetY: 92 };
+// the Pole Raider's pole hangs down under his feet as he goes over on it
+const VAULTING_RAIDER = { frameWidth: 176, frameHeight: 128, feetX: 80, feetY: 96 };
 // the Crocodile King's sheet too, so his eye, teeth and scale rows survive: long and low
 const LONG_BOSS = { frameWidth: 404, frameHeight: 168, feetX: 202, feetY: 162, density: 1.5 };
 
@@ -141,9 +146,21 @@ export const ENEMY_SPRITES = {
     `${bossStrips(3, 4)}, stoneGaze 8/4, figRoots 8/3, fourFaces 12/5, crumble 8`,
     BIG_BOSS,
   ),
+  yeak: sheet('yeak.png', YEAK_STRIPS, WADING_BOSS),
   vineman: sheet('vineman.png', 'idle 4, walk 8, attack 8/3, hurt 4, ko 9, rope 4'),
   roller: sheet('roller.png', 'idle 4, walk 8, attack 10/8, hurt 4, ko 9', TALL_RAIDER),
   macaque: sheet('macaque.png', 'idle 4, walk 8, attack 9/4, hurt 4, ko 9, steal 5'),
+  // the river raiders reach out with a spear, a pole and an oar, and hold them high
+  diver: sheet('diver.png', 'idle 4, walk 8, attack 9/4, hurt 4, ko 9, hop 2', REACHING_RAIDER),
+  poler: sheet(
+    'poler.png',
+    'idle 4, walk 8, attack 9/4, hurt 4, ko 9, hop 2, vault 10/7',
+    VAULTING_RAIDER,
+  ),
+  oarsman: sheet('oarsman.png', 'idle 4, walk 8, attack 9/4, hurt 4, ko 9, hop 2, chop 9/5', {
+    ...REACHING_RAIDER,
+    feetX: 68,
+  }),
   khla: sheet(
     'khla.png',
     'idle 4, walk 8, attack 8/3, hurt 4, ko 9, slam 8/5, pounce 13, roar 9, charge 8, leap 9, dive 6',

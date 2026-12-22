@@ -36,6 +36,24 @@ export const ROAD_PROP_SPRITES = {
     anchorX: 24,
     anchorY: 31,
   },
+  // Phnom Da's own, whole and broken in turn: lake-hazards.js names each by its frame
+  pdBreakables: {
+    file: 'pd-breakables.png',
+    frameWidth: 48,
+    frameHeight: 30,
+    frames: 36,
+    anchorX: 24,
+    anchorY: 29,
+  },
+  // a boat on its side, rice sacks, a door and bamboo stakes: whole, broken through, a low heap
+  pdFence: {
+    file: 'pd-fence.png',
+    frameWidth: 96,
+    frameHeight: 42,
+    frames: 3,
+    anchorX: 48,
+    anchorY: 41,
+  },
   kulenBreakables: {
     file: 'kulen-breakables.png',
     frameWidth: 48,

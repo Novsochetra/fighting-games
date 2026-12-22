@@ -41,9 +41,9 @@ const runsFree = (game, fighter) =>
   (fighter === game.player && game.gateRun?.free) || Boolean(fighter.aboard);
 
 // a raider on a lake is held to the zone, not the screen, whose edge scrolls on with the boats
-// and would push it off its deck
-function onLake(game, fighter) {
-  return fighter.side === 'enemy' && Boolean(game.arena) && waterAt(game.terrain, fighter.x)?.lake;
+// and would push it off its deck, or off a perch he is posted on far ahead of them
+function onLake(game, { side, x, post }) {
+  return side === 'enemy' && Boolean(game.arena) && Boolean(post || waterAt(game.terrain, x)?.lake);
 }
 
 function edgeMargin(fighter) {
@@ -52,7 +52,7 @@ function edgeMargin(fighter) {
 
 // a long boss walks in until all of him is inside, or the screen's edge would throw him on
 function endEntranceOnceInside(fighter, { left, right }) {
-  if (fighter.surfacing > 0) {
+  if (fighter.surfacing > 0 || fighter.swims) {
     return;
   }
 

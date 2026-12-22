@@ -13,7 +13,8 @@ export function surfaceSpot(game, { halfWidth, scale }) {
 }
 
 export function startSurfacing(game, enemy) {
-  Object.assign(enemy, { surfacing: SURFACE_TICKS, state: 'idle', facing: -1 });
+  const surfacing = enemy.def?.surfaces?.ticks ?? SURFACE_TICKS;
+  Object.assign(enemy, { surfacing, state: 'idle', facing: -1 });
   game.io.sfx('splash', false, { x: enemy.x });
 }
 

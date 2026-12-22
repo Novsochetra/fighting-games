@@ -1,6 +1,7 @@
 import { drawLights } from '../scene/scene-lights.js';
 import { tileHash } from './tile-cells.js';
 import { drawBolting } from './tile-bolting.js';
+import { drawTakingOff } from './tile-taking-off.js';
 import { dressLights } from './tile-dress.js';
 
 const sprungUnder = ({ art, left }, look) =>
@@ -85,6 +86,8 @@ export function drawLive(context, { live, look }) {
   for (const piece of live) {
     if (piece.art.flies) {
       drawFlying(context, { piece, look });
+    } else if (piece.art.bolts && piece.art.frames.length) {
+      drawTakingOff(context, { piece, look });
     } else if (piece.art.frames.length) {
       drawPlaying(context, { piece, look });
     } else if (piece.sways) {

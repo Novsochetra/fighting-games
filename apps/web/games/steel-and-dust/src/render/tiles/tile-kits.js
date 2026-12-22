@@ -1,32 +1,52 @@
 import { loadBackdropImage } from '../scene/backdrop-image.js';
 import { olderLayout } from './auto-cells.js';
+import { layFilled } from './strip-older.js';
 
 const picture = (loaders, folder, file) => loadBackdropImage(loaders, `${folder}/${file}.png`);
 
 // an autotile kit (`autotile`, its own `file`) keeps its atlas for the autotile drawer, and lays it
-// out once as an older kit for what still asks for the older pieces (rides, falling blocks, walls)
-function loadAutoKit(loaders, folder, file) {
+// out once as an older kit for what still asks for the older pieces (rides, falling blocks, walls);
+// a strip kit's clear rims are laid there over its own fill cells
+function loadAutoKit(loaders, folder, { file, strip }) {
   return loadBackdropImage(loaders, `${folder}/${file}.png`, (piece) => {
     piece.atlas = piece.image;
-    piece.image = olderLayout(loaders.createCanvas, piece.atlas);
+    piece.image = olderLayout(loaders.createCanvas, piece.atlas, strip ? layFilled : undefined);
   });
 }
 
 // a kit is its name, or { name, depthShade, depthMax, fillCourses } for how its courses are laid;
 // a kit with `blocks` lays its ground from one tile of its wall, `block-<name>.png` (block-sheet.js),
-// and one with `caps` tops it with `cap-<name>.png` (block-cap.js)
+// and one with `caps` tops it with `cap-<name>.png` (block-cap.js); an autotile kit with `strip`
+// is laid over one tile of its material, `fill-<name>.png` (strip-ground.js), and one with
+// `fringe` hangs `fringe-<name>.png` under its undersides (strip-fringe.js); `tops` lays its tops
+// from the long `top-<name>.png` (strip-rims.js)
 function loadKits(loaders, spec) {
   return spec.tileKits.map((kit) => {
     const { name, file, blocks, caps, ...shading } = typeof kit === 'string' ? { name: kit } : kit;
-    const piece = shading.autotile
-      ? loadAutoKit(loaders, spec.folder, file ?? `kit-${name}`)
+    const { autotile, strip, fringe, tops } = shading;
+    const own = { file: file ?? `kit-${name}`, strip };
+    const piece = autotile
+      ? loadAutoKit(loaders, spec.folder, own)
       : picture(loaders, spec.folder, `kit-${name}`);
-    const block = blocks ? picture(loaders, spec.folder, `block-${name}`) : null;
-    const cap = caps ? picture(loaders, spec.folder, `cap-${name}`) : null;
+    const besides = (part, asked) =>
+      asked ? picture(loaders, spec.folder, `${part}-${name}`) : null;
 
-    return [name, Object.assign(piece, { shading, block, cap })];
+    return [
+      name,
+      Object.assign(piece, {
+        shading,
+        block: besides('block', blocks),
+        cap: besides('cap', caps),
+        fill: besides('fill', strip),
+        fringe: besides('fringe', fringe),
+        tops: besides('top', tops),
+      }),
+    ];
   });
 }
+
+export const kitPictures = (kit) =>
+  [kit.block, kit.cap, kit.fill, kit.fringe, kit.tops].filter(Boolean);
 
 // a piece of dressing may wake (`awake`, its picture while the zone's boss is up, or a while after
 // a raider bursts out of cover with `wakes: 'flush'`) or play
@@ -81,7 +101,7 @@ export function tilePieces(tiles) {
   }
 
   const awake = Object.values(tiles.dress).flatMap((piece) => [piece.awake, ...piece.frames]);
-  const blocks = Object.values(tiles.kits).flatMap((kit) => [kit.block, kit.cap]);
+  const blocks = Object.values(tiles.kits).flatMap(kitPictures);
   const tables = [tiles.kits, tiles.dress, tiles.backs, tiles.decks];
 
   const pieces = [...tables.flatMap((table) => Object.values(table)), ...awake, ...blocks];

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { drawFx, shadeFx } from '../../../../src/render/scene/ambient/fx-sprite.js';
+import { drawFx, fxPath, shadeFx } from '../../../../src/render/scene/ambient/fx-sprite.js';
 import { createPainter } from '../../../../src/render/painter.js';
 import { RecordingCanvas, createRecordingContext } from '../../../support/recording-canvas.js';
 import { drawnPieces, fakeFx } from './fx-fakes.js';
@@ -38,6 +38,11 @@ describe('painted light', () => {
 
     expect(shown).toBe(false);
     expect(log).toEqual([]);
+  });
+
+  it("comes from the road's fx, or from the folder its name gives", () => {
+    expect(fxPath('assets/road', 'halo')).toBe('assets/road/fx/halo.png');
+    expect(fxPath('assets/road', 'dress/duck-0')).toBe('assets/road/dress/duck-0.png');
   });
 
   it('makes its dark edge once, as it loads', () => {

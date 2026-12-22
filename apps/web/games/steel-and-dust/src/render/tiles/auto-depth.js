@@ -1,3 +1,4 @@
+import { EMPTY_TILE } from '../../../../../packages/map/src/tile-grid.js';
 import { TILE } from './tile-cells.js';
 import { surfaceOf } from './tile-ground.js';
 
@@ -6,6 +7,7 @@ import { surfaceOf } from './tile-ground.js';
 const RAMP_FROM = 24;
 const RAMP_TO = 72;
 const BAND = 2;
+const HALF = TILE / 2;
 
 // how deep a column's ground is is measured from its surface smoothed with its neighbours' (six
 // either side, nearer ones counting more), so a stair or a pit never shades in rectangles or steps
@@ -31,7 +33,7 @@ export function depthAlpha(depth, depthMax = 1) {
   return depthMax * eased;
 }
 
-function shadeColumn(context, { x, surface, base, bottom, depthMax }) {
+export function shadeColumn(context, { x, surface, base, bottom, depthMax }) {
   for (let y = Math.max(surface, Math.ceil(base + RAMP_FROM)); y < bottom; y += BAND) {
     const alpha = depthAlpha(y - base, depthMax);
     context.globalAlpha = alpha;
@@ -42,8 +44,18 @@ function shadeColumn(context, { x, surface, base, bottom, depthMax }) {
       return;
     }
 
-    context.fillRect(x, y, TILE, BAND);
+    context.fillRect(x, y, TILE, Math.min(BAND, bottom - y));
   }
+}
+
+// a column's ground ends in the air over a hollow, else at the grid's own foot
+function footOf(layer, index, surface) {
+  let row = Math.round(surface / HALF);
+  while (row < layer.rows && layer.data[row * layer.columns + index] !== EMPTY_TILE) {
+    row++;
+  }
+
+  return row * HALF;
 }
 
 export function drawDepthShade(context, { layer, terrain, shading }) {
@@ -55,13 +67,13 @@ export function drawDepthShade(context, { layer, terrain, shading }) {
     surfaceOf(terrain, layer.first + i),
   );
 
-  const bottom = layer.rows * (TILE / 2);
   context.fillStyle = shading.color;
   for (let index = 1; index < layer.columns - 1; index++) {
     const surface = surfaces[index];
     if (Number.isFinite(surface)) {
       const base = smoothedSurface(surfaces, index);
       const x = (layer.first + index) * TILE;
+      const bottom = footOf(layer, index, surface);
       shadeColumn(context, { x, surface, base, bottom, depthMax: shading.depthMax ?? 1 });
     }
   }

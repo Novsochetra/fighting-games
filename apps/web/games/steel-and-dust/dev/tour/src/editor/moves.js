@@ -10,9 +10,10 @@ const place = (ref) =>
 const set = (ref, path, value) => ({ op: 'set', ...place(ref), path, value });
 
 // a height that was not written and is set back to 0 is taken away again, so a thing moved up and
-// back down is written as it was: a list entry's last field from the third on, a layer's shift
-function heightValue(entry, path, value) {
-  if (value !== 0 || path.length !== 1) {
+// back down is written as it was: a list entry's last field from the third on, a layer's shift; one
+// that is always written (a wall's) stays
+function heightValue(entry, path, value, written = false) {
+  if (value !== 0 || path.length !== 1 || written) {
     return value;
   }
 
@@ -39,7 +40,7 @@ export function moveOps(spec, ref, { dx, dy }) {
 
   const rise = height.down ? dy : -dy;
   const up = (dy === 0 ? [] : height.paths).map((path) =>
-    set(ref, path, heightValue(entry, path, (valueAt(entry, path) ?? 0) + rise)),
+    set(ref, path, heightValue(entry, path, (valueAt(entry, path) ?? 0) + rise, height.written)),
   );
 
   return [...along, ...up];

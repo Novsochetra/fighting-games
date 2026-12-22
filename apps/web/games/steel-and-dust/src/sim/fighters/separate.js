@@ -6,6 +6,7 @@ const SOLID_STATES = new Set(['idle', 'walk', 'run', 'attack', 'hurt', 'charge',
 function isSolid(fighter) {
   return (
     !fighter.airborne &&
+    !fighter.def?.wades &&
     !fighter.entering &&
     SOLID_STATES.has(fighter.state) &&
     !isOutOfReach(fighter)

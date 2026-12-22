@@ -12,6 +12,7 @@ export const EDITABLE_LISTS = [
   'breakables',
   'fences',
   'blocks',
+  'hollows',
   'backs',
 ];
 

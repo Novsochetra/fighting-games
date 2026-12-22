@@ -18,10 +18,11 @@ import { drawHeroFighter } from './hero-fighter.js';
 import { isBossWindingUp, isTelegraphing } from './windup.js';
 
 // knocked-out raiders blink out; the hero blinks while invincible after a hit
-function isBlinkedOut(fighter, tickCount) {
+export function isBlinkedOut(fighter, tickCount) {
   if (
     fighter.state === 'ko' &&
     !fighter.airborne &&
+    !fighter.yielding &&
     fighter.stateTime > 30 &&
     (fighter.stateTime >> 2) % 2
   ) {
@@ -104,7 +105,7 @@ function drawUnder(painter, fighter, floor) {
     drawDropRope(painter, fighter);
   }
 
-  if (!isOutOfReach(fighter) && !fighter.dropping) {
+  if (!isOutOfReach(fighter) && !fighter.dropping && !fighter.def?.wades) {
     drawShadow(painter, fighter, floor);
   }
 }

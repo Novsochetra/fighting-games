@@ -38,3 +38,29 @@ describe('the hole a floor leaves', () => {
     expect(log.some((call) => call.includes('kit'))).toBe(false);
   });
 });
+
+describe('a floor under a cover of its own', () => {
+  const picture = { ready: true, image: { width: 80, recordingId: () => 'hole' } };
+  const bracing = { time: 5, brace: 20 };
+
+  function braced(hole) {
+    const { context, log } = createRecordingContext(null);
+    drawBreakingFloor(createPainter(context), { spot, ride: bracing, kit: null, colors, hole });
+
+    return log;
+  }
+
+  it('shows its hole from the brace on, behind the cover, and none of its own cracks', () => {
+    const log = braced({ picture, rise: 0, alone: true, covered: true });
+
+    expect(log).toContain('drawImage(hole,92,150)');
+    expect(log.some((entry) => entry.startsWith('fillRect('))).toBe(false);
+  });
+
+  it('cracks as ever without one', () => {
+    const log = braced({ picture, rise: 0, alone: true, covered: false });
+
+    expect(log).not.toContain('drawImage(hole,92,150)');
+    expect(log.some((entry) => entry.startsWith('fillRect('))).toBe(true);
+  });
+});

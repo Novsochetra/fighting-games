@@ -1,0 +1,104 @@
+import { describe, expect, it } from 'vitest';
+import {
+  CLIMB_TICKS,
+  STONE_LASTS,
+  acrossFlood,
+  climbAt,
+  isInGold,
+  yieldingFrame,
+} from '../../../src/sim/bosses/yield-frames.js';
+import { ENEMY_SPRITES } from '../../../src/data/enemies/enemy-sprites.js';
+import { isYielding } from '../../../src/sim/bosses/yield.js';
+
+const PEDESTAL = { x: 200, row: 100, foot: 140 };
+const { strips } = ENEMY_SPRITES.yeak;
+
+describe('the climb onto his pedestal', () => {
+  it('starts out of sight under the water and never sinks back', () => {
+    const heights = Array.from({ length: CLIMB_TICKS + 1 }, (_, time) => climbAt(time).under);
+
+    expect(PEDESTAL.row + heights[0] - 94).toBeGreaterThanOrEqual(PEDESTAL.foot - 4);
+    expect(heights).toEqual([...heights].sort((first, second) => second - first));
+    expect(heights.at(-1)).toBe(0);
+    expect(climbAt(CLIMB_TICKS).aside).toBe(0);
+  });
+
+  it('sets a foot on it twice', () => {
+    const steps = Array.from({ length: CLIMB_TICKS }, (_, time) => climbAt(time).steps);
+
+    expect(steps.filter(Boolean)).toHaveLength(2);
+  });
+});
+
+describe('the gold he climbs in', () => {
+  const inGold = (time) => isInGold({ phase: 'climb', time });
+
+  it('hides him from the water up to the cap, where he then stands in his own colours', () => {
+    const climbing = Array.from({ length: CLIMB_TICKS }, (_, time) => time).filter(
+      (time) => climbAt(time).under > 0,
+    );
+    const own = ['climb', strips.climb.frames - 1];
+
+    expect(climbing.every(inGold)).toBe(true);
+    expect(inGold(CLIMB_TICKS - 1)).toBe(false);
+    expect(yieldingFrame({ phase: 'climb', time: CLIMB_TICKS - 1 })).toEqual(own);
+    expect(climbing.map((time) => yieldingFrame({ phase: 'climb', time }))).not.toContainEqual(own);
+  });
+
+  it('is on him only as he climbs', () => {
+    expect(isInGold({ phase: 'wade', time: 1 })).toBe(false);
+    expect(isInGold({ phase: 'stone', time: 1 })).toBe(false);
+  });
+});
+
+describe('where he is drawn once he yields', () => {
+  it('is at the causeway until he has gone under, then across the flood', () => {
+    for (const phase of ['bow', 'wade', 'sink']) {
+      expect(acrossFlood({ phase, time: 5 }, PEDESTAL), phase).toBeNull();
+    }
+
+    expect(acrossFlood({ phase: 'climb', time: 0 }, PEDESTAL)).toMatchObject({
+      facing: 1,
+      line: PEDESTAL.foot,
+    });
+  });
+
+  it('is on the cap and turned to his twin as he turns to stone', () => {
+    for (const phase of ['stone', 'rest']) {
+      expect(acrossFlood({ phase, time: 3 }, PEDESTAL)).toEqual({
+        x: PEDESTAL.x,
+        y: PEDESTAL.row,
+        facing: 1,
+        line: null,
+      });
+    }
+  });
+});
+
+describe('the frames of his yielding', () => {
+  it('all exist on his sheet, whatever the tick', () => {
+    for (const phase of ['bow', 'wade', 'sink', 'climb', 'stone', 'rest']) {
+      for (let time = 0; time < 260; time++) {
+        const [strip, frame] = yieldingFrame({ phase, time });
+        expect(frame, `${phase} ${time}`).toBeGreaterThanOrEqual(0);
+        expect(frame, `${phase} ${time}`).toBeLessThan(strips[strip].frames);
+      }
+    }
+  });
+
+  it('end on the stone he stays', () => {
+    const last = ['stone', strips.stone.frames - 1];
+
+    expect(yieldingFrame({ phase: 'stone', time: STONE_LASTS })).toEqual(last);
+    expect(yieldingFrame({ phase: 'rest', time: 0 })).toEqual(last);
+  });
+});
+
+describe('isYielding', () => {
+  it('holds until he rests, and for no other boss', () => {
+    expect(isYielding({ boss: { yielding: { phase: 'climb' } } })).toBe(true);
+    expect(isYielding({ boss: { yielding: { phase: 'rest' } } })).toBe(false);
+    expect(isYielding({ boss: {} })).toBe(false);
+    expect(isYielding({ boss: null })).toBe(false);
+  });
+});

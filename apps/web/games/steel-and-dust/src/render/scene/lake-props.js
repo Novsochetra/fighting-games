@@ -2,9 +2,10 @@ import { COLORS } from '../../art/colors.js';
 import { FX_COLORS } from '../../art/fx-colors.js';
 import { VIEW_WIDTH } from '../../config.js';
 import { BREAKABLE_KINDS, FALLING_PLANKS, FENCE } from '../../data/lake-hazards.js';
-import { LAKE_PROP_SETS } from '../../data/lake-sprites.js';
+import { LAKE_PROP_SETS, LAKE_SPRITES } from '../../data/lake-sprites.js';
 import { missionOf } from '../../sim/stage/mission.js';
 import { plankDrop } from '../../sim/hazards/falling-planks.js';
+import { drawBridgePlace } from './bridge-places.js';
 import { drawLakeFrame, lakeSpriteOnScreen } from './lake-sprites.js';
 
 const PLANK_FRAMES = { whole: 0, shaking: 1, falling: 2 };
@@ -73,15 +74,23 @@ function drawPlank(painter, sheets, { plank, tick, name }) {
   }
 }
 
-export function drawLakeProps(painter, { game, sheets, cameraX }) {
+function drawPlanks(painter, sheets, { game, cameraX, name }) {
   const tick = game.tickCount;
-  const names = LAKE_PROP_SETS[missionOf(game).lakeProps ?? 'lake'];
-  for (const plank of game.fallingPlanks ?? []) {
-    if (plank.state !== 'gone' && lakeSpriteOnScreen(names.planks, plank.x, cameraX, VIEW_WIDTH)) {
-      drawPlank(painter, sheets, { plank, tick, name: names.planks });
+  const bridge = Boolean(LAKE_SPRITES[name].places);
+  const near = (plank) => lakeSpriteOnScreen(name, plank.x, cameraX, VIEW_WIDTH);
+  for (const plank of (game.fallingPlanks ?? []).filter(near)) {
+    if (bridge) {
+      const { terrain } = game;
+      drawBridgePlace(painter.context, sheets, { plank, name, tick, terrain });
+    } else if (plank.state !== 'gone') {
+      drawPlank(painter, sheets, { plank, tick, name });
     }
   }
+}
 
+export function drawLakeProps(painter, { game, sheets, cameraX }) {
+  const names = LAKE_PROP_SETS[missionOf(game).lakeProps ?? 'lake'];
+  drawPlanks(painter, sheets, { game, cameraX, name: names.planks });
   drawFences(painter.context, sheets, { game, cameraX, names });
   drawBreakables(painter.context, sheets, { game, cameraX, names });
 }

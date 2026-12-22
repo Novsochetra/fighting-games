@@ -1,8 +1,10 @@
 import { LAKE_SPRITES } from '../../data/lake-sprites.js';
+import { washOf } from '../../data/lake-washes.js';
 import {
   SPRAY_ALPHA,
   boatsUnderWay,
   openWaterBetweenPiers,
+  throwsSpray,
   wakePoints,
 } from './boats-under-way.js';
 import { drawLakeFrame } from './lake-sprites.js';
@@ -37,17 +39,18 @@ function sprayAlpha(spray, ends) {
 // nothing, not even a reset alpha
 export function drawBowSprays(painter, { game, sheets, cameraX, raiders }) {
   const lane = (game.boats ?? []).filter((boat) => Boolean(boat.raiders) === raiders);
-  const underWay = boatsUnderWay({ boats: lane, cameraX });
+  const underWay = boatsUnderWay({ boats: lane, cameraX }).filter(throwsSpray);
   if (!underWay.length) {
     return;
   }
 
   const ends = openWaterBetweenPiers(game.terrain.water);
+  const name = washOf(game.terrain.water).spray;
   const { context } = painter;
   for (const boat of underWay) {
     const spray = sprayOf(boat, game.tickCount);
     context.globalAlpha = sprayAlpha(spray, ends);
-    drawLakeFrame(context, sheets, { name: 'spray', ...spray });
+    drawLakeFrame(context, sheets, { name, ...spray });
   }
 
   context.globalAlpha = 1;

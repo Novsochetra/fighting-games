@@ -56,6 +56,42 @@ describe("the things of Koh Ker's scene the editor can pick", () => {
     expect(jar.box.left + jar.box.width).toBeGreaterThan(zone.left + offset);
   });
 
+  it('boxes a hollow as the air under its ground, down to the screen’s foot or its floor', () => {
+    const [zone] = MISSIONS[KOH_KER].zones;
+    const hollows = [
+      { from: 316, to: 364, bottom: 160, floor: 240 },
+      { from: 380, to: 396, bottom: 152, floor: 184 },
+    ];
+    const mission = {
+      ...MISSIONS[KOH_KER],
+      zones: [{ ...zone, tiles: { ...zone.tiles, blocks: [], backs: [], dress: [], hollows } }],
+      terrain: { ...MISSIONS[KOH_KER].terrain, platforms: [] },
+      breakables: [],
+      fences: [],
+    };
+    const spec = {
+      zones: [
+        {
+          hollows: [
+            [16, 64, 24],
+            [80, 96, 32, 0],
+          ],
+        },
+      ],
+    };
+    const found = sceneObjects({
+      spec,
+      mission,
+      view: viewOf(mission),
+      picks: new Set(['hollows']),
+    });
+
+    expect(found.map(({ box }) => box)).toEqual([
+      { left: 316, top: 160, width: 48, height: 56 },
+      { left: 380, top: 152, width: 16, height: 32 },
+    ]);
+  });
+
   it('picks walls only when asked, as they stand behind everything', () => {
     expect(things().some((piece) => piece.ref.list === 'backs')).toBe(false);
     expect(things(['backs']).length).toBeGreaterThan(0);

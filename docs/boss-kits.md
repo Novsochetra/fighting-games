@@ -318,3 +318,24 @@ What came back for Khan, and what the cleaning had to fix (worth asking for in t
     and dust the model painted over its body were peeled off, every frame stood on its feet line and
     every frame off the ground (the pounce, the dive) kept where its body stood, as the leap itself
     carries it. Its `charge` strip, which only the shared brain would play, is its walk.
+14. **Yeak Phnom Da** (យក្សភ្នំដា, Phnom Da, mission 21): done, after the twelve, the giant who
+    guards the tower's door, woken by the flood. He wades beside the causeway the hero fights on
+    (`wades`: he stands on the hero's own floor line in the simulation and is drawn behind the road,
+    cut off by it or by the water, so every blow lands on what is seen), and nothing throws him about.
+    He rises out of the flood streaming water, roars once (the kit's `greeting`), keeps his club's
+    length away (`slither`) and takes a moment to come round (`turns`). Up close a **Club Sweep** at
+    chest height (`sheltered`: a stone between them stops it and ends its red lane; or jump it, dash
+    under it, stand out of its reach), a **Club Slam**, a ring of water running out both ways from
+    the club's head, or a **Flood Stamp**, which he uses from further off too: three spouts burst up
+    where rings boil, one after another. From further off a **Flood Wave** down the causeway (jump
+    it; a stone breaks it, and so do the tower's steps, which no ring climbs either) and a **Block
+    Throw**: a laterite block comes down where its shadow gathers and stands for 15 seconds as a step
+    and a shelter. At half health **High Water**: he strikes the flood, it rises to the ankles (the
+    zone's `flood.turned`) and drift crosses the causeway; his waves come in pairs. His ultimate, the
+    **Churning of the Flood**, is three slams with a wave each way from every one and room for a jump
+    between, and leaves him spent. Beaten he is not killed (`yields`): he lets the club's head sink,
+    bows, wades off under the flood, climbs his empty pedestal beside the door (the zone's
+    `pedestal`) in gold light, which hides that he is smaller there, is himself on it for a moment,
+    and gold runs over him and leaves him stone. His sheet is twenty ChatGPT poses cut to
+    game pixels by `concepts/stages/phnom-da/scripts/pd_yeak.py`, the frames between them whole-pixel
+    shifts; his water, light and block strips are drawn by `pd_yeak_fx.py` in the flood's colours.

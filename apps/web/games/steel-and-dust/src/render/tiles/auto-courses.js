@@ -19,11 +19,13 @@ function runTopOf(layer, column, row) {
 
 // a grid row is half a block, as heights step by half a block; a column is laid in whole courses
 // on the world's own grid of blocks (rows of the layer's `phase`), so the joints run on level
-// across a stair of half steps, its top course only half a block tall where its top is off it
+// across a stair of half steps, its top course only half a block tall where its top is off it; or,
+// for a strip kit (`ownCourses`), from the column's own top
 export function courseOf(layer, column, row) {
   const tile = tileAt(layer, column, row);
   const runTop = runTopOf(layer, column, row);
-  const starts = (at) => at === runTop || (at - layer.phase) % 2 === 0;
+  const phase = layer.ownCourses ? runTop : layer.phase;
+  const starts = (at) => at === runTop || (at - phase) % 2 === 0;
   const top = starts(row) ? row : row - 1;
   const rows = !starts(top + 1) && meets(layer, column, top + 1, tile) ? 2 : 1;
 

@@ -60,4 +60,16 @@ describe('the landings drawn on the road', () => {
   it('skip a landing out of sight', () => {
     expect(record([{ kind: 'pierForest', x: 2000, y: GROUND_Y }], 0)).toEqual([]);
   });
+
+  it('play the frames of a landing with a flame painted on it, one each period', () => {
+    const { frameWidth, period } = LAKE_SPRITES.pdStageFar;
+    const frames = [0, 1, 4].map((turn) => {
+      const log = record([{ kind: 'pdStageFar', x: 40, y: GROUND_Y }], 0, turn * period);
+      const draw = log.find((call) => call.startsWith('drawImage(img(pd-stage-far-lashed.png)'));
+
+      return Number(draw.split(',')[1]) / frameWidth;
+    });
+
+    expect(frames).toEqual([0, 1, 0]);
+  });
 });

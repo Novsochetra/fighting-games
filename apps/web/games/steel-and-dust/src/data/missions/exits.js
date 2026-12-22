@@ -4,10 +4,12 @@ import { clamp } from '../../lib/math.js';
 // a lift rumbles, or a floor cracks, this long before the heroes go
 const BRACE = 24;
 
-const rideOptions = ({ jolt, board, standAboard }) => ({
+const rideOptions = ({ jolt, board, standAboard, fights, driftOver }) => ({
   ...(jolt && { jolt }),
   ...(board && { board }),
   ...(standAboard && { standAboard }),
+  ...(fights && { fights }),
+  ...(driftOver && { driftOver }),
 });
 
 // the carrier comes to the next zone where it stood on the screen, or on that zone's own spot for

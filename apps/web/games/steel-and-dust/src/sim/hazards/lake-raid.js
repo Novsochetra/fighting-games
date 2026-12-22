@@ -37,8 +37,9 @@ const due = (clock, { first, every }) => clock >= first && (clock - first) % eve
 function launch(game, zone) {
   const raid = game.lakeRaid;
   raid.clock++;
-  if (zone.drift && due(raid.clock, DRIFT_LOG)) {
-    launchDriftLog(game);
+  const drift = { ...DRIFT_LOG, ...zone.drift };
+  if (zone.drift && due(raid.clock, drift)) {
+    launchDriftLog(game, { flotsam: drift, count: (raid.clock - drift.first) / drift.every });
   }
 
   if (zone.gyro && !raid.gyro && due(raid.clock, GYRO)) {

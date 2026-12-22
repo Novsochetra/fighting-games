@@ -100,3 +100,36 @@ describe('a ride previewed from the tour timeline', () => {
     expect(game.player.x).toBeGreaterThan(landing + 80);
   });
 });
+
+describe('a ride that raiders come aboard, previewed', () => {
+  const index = MISSIONS.findIndex(({ zones }) => zones.some(({ exit }) => exit?.fights));
+  const zone = MISSIONS[index].zones.findIndex(({ exit }) => exit?.fights);
+
+  it('is shown at the spot asked for with nobody aboard, the fights further on still to come', () => {
+    const { game, mission } = playing(index);
+    const { fights } = mission.zones[zone].exit;
+    seekRide(game, mission, { zone, share: 0.45 });
+
+    expect(rideShown(game).share).toBeCloseTo(0.45, 1);
+    expect(game.fighters.filter((fighter) => fighter.onRide)).toEqual([]);
+    expect(game.stage.exit.fights).toEqual(fights.slice(1));
+
+    seekRide(game, mission, { zone, share: 0.95 });
+    expect(game.stage.exit.fights).toEqual([]);
+  });
+
+  it('plays on: the autopilot beats the raiders and the lift comes to its top', () => {
+    const { game, mission } = playing(index);
+    const memory = createMemory();
+    seekRide(game, mission, { zone, share: 0.1 });
+
+    for (let i = 0; i < 6000 && isRiding(game); i++) {
+      keepAlive(game);
+      drive(game, memory, { quickFights: false });
+      tick(game);
+    }
+
+    expect(isRiding(game)).toBe(false);
+    expect(game.stage.zoneIndex).toBe(zone + 1);
+  });
+});

@@ -1,7 +1,7 @@
 import { VIEW_HEIGHT, VIEW_WIDTH } from '../../config.js';
 import { floorAt } from '../../sim/stage/ride.js';
 import { windState } from '../../sim/stage/wind.js';
-import { drawCarrier } from './carrier.js';
+import { bracesInZone, drawCarrier } from './carrier.js';
 import { drawCrackedFloor } from './cracked-floor.js';
 import { drawExitCue } from './exit-cue.js';
 import { drawBreakingFloor } from './fall.js';
@@ -31,10 +31,25 @@ function placeOf(stage, exit, index) {
 // once it has set the heroes down its ropes end at the pulley it hangs from (`ropeTop`)
 const restingSky = (art, place) => (place.arrived ? (art.carrier.ropeTop ?? 0) : 0);
 
+// and it hangs there in the wind: a whole pixel either way (`restSway`), its ropes with it
+function restingLean({ carrier }, place, tick) {
+  const { amount = 0, period = 1 } = (place.arrived && carrier.restSway) || {};
+
+  return Math.round(amount * Math.sin((tick / period) * Math.PI * 2));
+}
+
 const lampOf = (place) => Boolean(place.lit || place.arrived);
 
+// under a cover of its own (a `carrier` picture) the hole is already there as the floor braces
 const holeOf = (art) =>
-  art?.hole ? { picture: art.hole, rise: art.holeRise ?? 0, alone: Boolean(art.holeAlone) } : null;
+  art?.hole
+    ? {
+        picture: art.hole,
+        rise: art.holeRise ?? 0,
+        alone: Boolean(art.holeAlone),
+        covered: Boolean(art.carrier.picture),
+      }
+    : null;
 
 function drawCracks(painter, { art, place, spot, game, colors }) {
   const ride = place.breaking;
@@ -45,12 +60,21 @@ function drawCracks(painter, { art, place, spot, game, colors }) {
   drawCrackedFloor(painter, { spot, tick: game.tickCount, colors, shaking: Boolean(ride) });
 }
 
+function drawBreaking(painter, { game, place, spot, art, colors, kit }) {
+  const ride = place.breaking;
+  drawBreakingFloor(painter, { spot, ride, kit, colors, hole: holeOf(art) });
+  drawCracks(painter, { art, place, spot, game, colors });
+  if (bracesInZone(art, ride)) {
+    const look = { lit: true, bracing: true, progress: 0, skyY: 0, tick: game.tickCount };
+    drawCarrier(painter, { carrier: art.carrier, spot, look, colors });
+  }
+}
+
 function drawExit(painter, { game, exit, place, art, colors, kit, halo, fx }) {
   const floor = floorAt(game.terrain, place.x + exit.width / 2);
   const spot = { x: place.x, width: exit.width, floor };
   if (place.breaking) {
-    drawBreakingFloor(painter, { spot, ride: place.breaking, kit, colors, hole: holeOf(art) });
-    drawCracks(painter, { art, place, spot, game, colors });
+    drawBreaking(painter, { game, place, spot, art, colors, kit });
 
     return;
   }
@@ -75,7 +99,8 @@ function drawExit(painter, { game, exit, place, art, colors, kit, halo, fx }) {
       halo,
       fx,
     };
-    drawCarrier(painter, { carrier: art.carrier, spot, look, colors });
+    const hung = { ...spot, x: spot.x + restingLean(art, place, game.tickCount) };
+    drawCarrier(painter, { carrier: art.carrier, spot: hung, look, colors });
   }
 
   if (place.lit) {

@@ -3,7 +3,7 @@ import { LAKE_SPRITES } from '../../../../src/data/lake-sprites.js';
 import { createPainter } from '../../../../src/render/painter.js';
 import { drawBowSprays } from '../../../../src/render/scene/bow-sprays.js';
 import { loadLakeSprites } from '../../../../src/render/scene/lake-sprites.js';
-import { launchRaiderBoat } from '../../../../src/sim/hazards/raider-boats.js';
+import { launchRaiderBoat } from '../../../../src/sim/hazards/raider-boat-launch.js';
 import { FakeImage } from '../../../support/fake-image.js';
 import { convoyOf, createChaseGame } from '../../../support/lake-game.js';
 import { createRecordingContext } from '../../../support/recording-canvas.js';

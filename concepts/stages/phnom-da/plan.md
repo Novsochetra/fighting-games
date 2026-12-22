@@ -1,7 +1,9 @@
-# Mission 20: Phnom Da (draft)
+# Mission 21: Phnom Da
 
-Steel & Dust 2, the hill in the flood. From the island of Koh Rong the road comes back to the
-mainland and up the old canals of the south, into the widest, flattest rice country there is. In
+The plan it was painted from. Where `direction.md` differs, that file wins.
+
+Steel & Dust 2, the hill in the flood. From the citadel of Banteay Srei the road runs down
+to the old canals of the south, into the widest, flattest rice country there is. In
 the middle of it stands one small rocky hill, Phnom Da (ភ្នំដា), and on its top one tower: laterite
 below, old brick above, built before Angkor was thought of, when the walled city across the plain
 was a capital and boats came up the canals from the sea. It is the height of the monsoon. Every
@@ -81,7 +83,7 @@ material and shape, and its own light.
 | Brick Terraces    | 3               | sandstone paving on brick over laterite: three terraces, three stairs, a collapsed section          | the raiders' gate breaks; he climbs their **bamboo scaffold** | the drowned plain far below; the cloud tears |
 | The Tower's Court | boss            | a laterite causeway just above the flood, between a stair head and the tower's plinth               | the Yeak; then the tower's door, the end door                 | a boss who wades; gold light                 |
 
-Phnom Da starts on Koh Rong's end door turned round, on the landing dike at the left end of the
+Phnom Da starts on Banteay Srei's end door turned round, on the landing dike at the left end of the
 Drowned Fields; it is tinted to the fields' pewter light in code. Phnom Da's own end door is the
 tower's doorway at the right end of the court (`pd-door-end`).
 
@@ -283,7 +285,7 @@ g  stalagmites   q  cargo sledge    p  fallen gable (terraces), empty pedestal (
 J  the hanging jar   T  the bridge's head   N  candle niche   S  the cave's cell   A  culvert or drain arch
 o  rubble, or a loose block that rolls          s  a slinger on a perch
 *  lamp, candles, torch, incense or fire   B  breakable   L  loot   E  the gate (closes the fight)
-D  a door (Koh Rong's at the start, the tower at the end)   P  the stone guardian   Y  where the Yeak wades
+D  a door (Banteay Srei's at the start, the tower at the end)   P  the stone guardian   Y  where the Yeak wades
 W1  where a wave is fought
 ```
 
@@ -329,7 +331,7 @@ beat 1     2            3     4            5   6     7               8
 
 | Beat | Where | What happens                                                                                                                                                                                                                                                        | What the player feels                                    |
 | ---- | ----- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------- |
-| 1    | 0–5   | Koh Rong's door behind, on the landing dike. The plain is a lake under a low pewter sky, sugar palms standing in it; far to the right, one small hill with a tower on it. Incense at a spirit house. Ducks. The water is 8 w under the dike.                        | Flat, wide, quiet. And that hill.                        |
+| 1    | 0–5   | Banteay Srei's door behind, on the landing dike. The plain is a lake under a low pewter sky, sugar palms standing in it; far to the right, one small hill with a tower on it. Incense at a spirit house. Ducks. The water is 8 w under the dike.                    | Flat, wide, quiet. And that hill.                        |
 | 2    | 6–18  | Wave 1 on the long dike, thirteen flat blocks. A pond heron on the hay rick (12–13) flies off; a raider leaps from behind it. Bubbles and a reed beside the dike: the first Reed Diver bursts up out of the paddy.                                                  | Two new rules at once: look at cover, look at the water. |
 | 3    | 19–24 | The breach: the dike is washed out for four blocks. Over the bed of a half-sunk ox-cart (20–21), or down and wade (8 w deep; loot at 22). Then two walked earth steps up to the road dike. The first surge runs past: the long dike is awash.                       | The water moves.                                         |
 | 4    | 25–37 | Wave 2 on the road dike, thirteen flat blocks. A stranded boat (31–33): only a boat. A slinger stands on a bamboo watch platform two blocks up (34–36). Behind, the first dike is gone.                                                                             | Pressure from above, and from behind.                    |
@@ -763,7 +765,7 @@ A job of the first list keeps the seed it had; the 39 seeds of the cell painting
 sheets replaced are not used again; the twelve block sheets have 20171–20182
 (`scripts/batch_parts/seeds.py`). Run it once on a pod, never on the local ComfyUI; the commands
 are at the top of `prompts.md`.
-Paintings land in `~/ComfyUI-Shared/output/phnom-da/`. Nothing has been run.
+Paintings land in `~/ComfyUI-Shared/output/phnom-da/`.
 
 ## Not decided
 
@@ -784,11 +786,8 @@ Paintings land in `~/ComfyUI-Shared/output/phnom-da/`. Nothing has been run.
 - **Brick over laterite.** The terraces' wall was brick above two courses of laterite. A block
   with the same rim all round cannot have a different foot, so the laterite is now the rim: it
   frames the brick on every edge, face and underside.
-- **The start door.** Mission 19, Koh Rong, is being designed at the same time, so its end door is
-  not known. Phnom Da starts on it turned round, with no new art, on the landing dike at the left
-  end of the Drowned Fields, tinted to the fields' pewter light. If an island's door reads wrong on
-  a rice-field dike, set it back a little, in the near layer, or stand it on a short plank landing
-  as if a boat had left the hero at it.
+- **The start door.** Decided: Banteay Srei's sanctuary hall turned round, in the fields' pewter
+  light, on the landing dike at the left end of the Drowned Fields.
 - **The boss's name.** "Yeak" (យក្ស) is the word for the guardian giant; "Yeak Phnom Da"
   (យក្សភ្នំដា, "the Yeak of Phnom Da") is a guess at good Khmer for him: check both, and the hill's
   name (ភ្នំដា). In English he is the Yeak.

@@ -1,7 +1,12 @@
+import { VIEW_HEIGHT } from '../../../../src/config.js';
 import { BREAKABLE_KINDS } from '../../../../src/data/lake-hazards.js';
 import { LAKE_PROP_SETS, LAKE_SPRITES } from '../../../../src/data/lake-sprites.js';
 import { placeHanger } from '../../../../src/render/tiles/tile-dress.js';
-import { isLive, tilePlatforms } from '../../../../src/render/tiles/tile-stretches.js';
+import {
+  isLive,
+  tilePlatforms,
+  undersidesOf,
+} from '../../../../src/render/tiles/tile-stretches.js';
 import { deckBox } from './deck-box.js';
 import { KINDS } from './object-kinds.js';
 
@@ -55,15 +60,17 @@ function dressOf(spec, { zone, zoneIndex, road }) {
   });
 }
 
+const WALL_BOXES = {
+  blocks: ({ top, bottom }) => ({ top, height: bottom - top }),
+  backs: ({ top, bottom }) => ({ top, height: bottom - top }),
+  // the air under a hollow's underside, as far down as the screen shows it
+  hollows: ({ bottom, floor }) => ({ top: bottom, height: Math.min(floor, VIEW_HEIGHT) - bottom }),
+};
+
 function wallsOf(spec, { zone, zoneIndex }) {
-  return ['blocks', 'backs'].flatMap((list) =>
+  return Object.entries(WALL_BOXES).flatMap(([list, boxOf]) =>
     zone.tiles[list].map((wall, i) => {
-      const box = {
-        left: wall.from,
-        top: wall.top,
-        width: wall.to - wall.from,
-        height: wall.bottom - wall.top,
-      };
+      const box = { left: wall.from, width: wall.to - wall.from, ...boxOf(wall) };
 
       return thing(spec, refOf(zoneIndex, list, i), { box, layer: LAYERS.walls });
     }),
@@ -134,7 +141,7 @@ export function sceneObjects({ spec, mission, view, picks }) {
 
     const road = {
       terrain: mission.terrain,
-      masses: [...zone.tiles.blocks, ...masses],
+      masses: undersidesOf(zone, [...zone.tiles.blocks, ...masses]),
       pieces: tiles.dress,
     };
 

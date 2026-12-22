@@ -68,6 +68,26 @@ describe('a raider hiding behind his cover', () => {
     expect(calls.filter((call) => call[1] === 'edge').length).toBeGreaterThan(5);
   });
 
+  it('stands behind a cover that comes to a point, his straw falling on a plane of its own', () => {
+    const drawn = (part, ready) => {
+      const { painter, calls } = recorder();
+      const game = { camera: { x: 0 }, tickCount: 0, covers: [cover({ hider: { ready } })] };
+      drawHideTell(painter, { tick: 0, colors, game, sprites, effect: { part } });
+
+      return calls;
+    };
+    const man = drawn('man', HIDE.ready);
+    const rowsOf = (calls, colour) =>
+      calls.filter((call) => call[1] === colour).map(([, , , y]) => y);
+
+    expect(man.some(([kind]) => kind === 'clip')).toBe(false);
+    // the hat's first row to his last one, with no row of air under him down past the cover's top
+    expect(Math.max(...rowsOf(man, 'edge'))).toBeGreaterThan(148 + 8);
+    expect(rowsOf(man, 'b')).toEqual([]);
+    expect(rowsOf(drawn('straw', HIDE.ready), 'straw')).toEqual([]);
+    expect(rowsOf(drawn('straw', HIDE.ready), 'b').length).toBe(3);
+  });
+
   it('bursts the cover as he leaps, not when the crow fled', () => {
     const fled = { tell: { flees: true }, tick: 0 };
     const quiet = recorder();

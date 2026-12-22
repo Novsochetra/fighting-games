@@ -20,16 +20,16 @@ const bossTypes = Object.entries(ENEMY_TYPES).filter(([, type]) => type.boss);
 
 const BAYON = MISSIONS.findIndex((mission) => mission.theme === 'bayon');
 
-describe('the twenty missions', () => {
-  it('are twenty, each with its own name and a scene theme that exists', () => {
-    expect(MISSIONS).toHaveLength(20);
-    expect(new Set(MISSIONS.map((mission) => mission.name)).size).toBe(20);
+describe('the twenty-one missions', () => {
+  it('are twenty-one, each with its own name and a scene theme that exists', () => {
+    expect(MISSIONS).toHaveLength(21);
+    expect(new Set(MISSIONS.map((mission) => mission.name)).size).toBe(21);
     for (const mission of MISSIONS) {
       expect(PAINTED_THEMES[mission.theme], mission.name).toBeDefined();
     }
   });
 
-  it('walk through the six forests from sunrise to night, out into the desert, to the temples, across the lake, up the holy mountain, into Ta Prohm, up the cliff to the mountain temple, up the jungle pyramid, into the fog on Bokor, over to the island of Koh Rong and into the rose-stone citadel', () => {
+  it('walk through the six forests from sunrise to night, out into the desert, to the temples, across the lake, up the holy mountain, into Ta Prohm, up the cliff to the mountain temple, up the jungle pyramid, into the fog on Bokor, over to the island of Koh Rong, into the rose-stone citadel and through the flood to Phnom Da', () => {
     expect(MISSIONS.slice(0, 6).map((mission) => mission.theme)).toEqual([
       'pineRidge',
       'oldGrove',
@@ -56,6 +56,7 @@ describe('the twenty missions', () => {
       'bokor',
       'kohRong',
       'banteaySrei',
+      'phnomDa',
     ]);
   });
 
@@ -73,7 +74,7 @@ describe('the twenty missions', () => {
     }
   });
 
-  it('ambush from overhead on every road with trees or towers to wait on, out of the sand on the desert ones, by boat on the lake and from behind cover on the jungle pyramid, Bokor, Koh Rong and Banteay Srei', () => {
+  it('ambush from overhead on every road with trees or towers to wait on, out of the sand on the desert ones, by boat on the lake and the old canal, out of the flood, and from behind cover on the jungle pyramid, Bokor, Koh Rong, Banteay Srei and Phnom Da', () => {
     expect(MISSIONS.flatMap(ambushesIn)).toEqual([
       ['Pine Ridge', 'drop'],
       ['Old Grove', 'drop'],
@@ -95,6 +96,15 @@ describe('the twenty missions', () => {
       ...Array(11).fill(['Bokor Mountain', 'hide']),
       ...Array(13).fill(['Koh Rong', 'hide']),
       ...Array(8).fill(['Banteay Srei', 'hide']),
+      // the fields, the canal, the village, the cut, the cave and the terraces, zone by zone
+      ...[
+        ...['hide', 'surface', 'surface'],
+        ...['boat', 'boat', 'boat'],
+        ...['hide', 'surface'],
+        ...['hide', 'surface', 'hide'],
+        ...['hide', 'surface', 'hide', 'surface'],
+        ...['surface', 'hide'],
+      ].map((ambush) => ['Phnom Da', ambush]),
     ]);
   });
 
@@ -115,7 +125,7 @@ describe('the twenty missions', () => {
         const byBoat = zone.waves.filter((wave) => wave.ambush === 'boat');
         expect(zone.boss && ambushes.length, mission.name).toBeFalsy();
         expect(
-          ambushes.some((wave) => wave.lock && !['boat', 'hide'].includes(wave.ambush)),
+          ambushes.some((wave) => wave.lock && !['boat', 'hide', 'surface'].includes(wave.ambush)),
           mission.name,
         ).toBe(false);
         expect(byBoat.length, mission.name).toBe(zone.lake ? zone.waves.length : 0);
@@ -159,14 +169,15 @@ describe('the twenty missions', () => {
     const ownBosses = MISSIONS.map((mission) => mission.boss);
     expect(new Set(ownBosses).size).toBe(bossTypes.length);
     expect(MISSIONS[BAYON].boss).toBe('guardian');
-    expect(MISSIONS.at(-8).boss).toBe('crocKing');
-    expect(MISSIONS.at(-7).boss).toBe('khla');
-    expect(MISSIONS.at(-6).boss).toBe('neakta');
-    expect(MISSIONS.at(-5).boss).toBe('khleng');
-    expect(MISSIONS.at(-4).boss).toBe('thmor');
-    expect(MISSIONS.at(-3).boss).toBe('lamplighter');
-    expect(MISSIONS.at(-2).boss).toBe('yutthka');
-    expect(MISSIONS.at(-1).boss).toBe('pheh');
+    expect(MISSIONS.at(-9).boss).toBe('crocKing');
+    expect(MISSIONS.at(-8).boss).toBe('khla');
+    expect(MISSIONS.at(-7).boss).toBe('neakta');
+    expect(MISSIONS.at(-6).boss).toBe('khleng');
+    expect(MISSIONS.at(-5).boss).toBe('thmor');
+    expect(MISSIONS.at(-4).boss).toBe('lamplighter');
+    expect(MISSIONS.at(-3).boss).toBe('yutthka');
+    expect(MISSIONS.at(-2).boss).toBe('pheh');
+    expect(MISSIONS.at(-1).boss).toBe('yeak');
   });
 
   it('bring the Warden Ox back to guard the road of the Bayon', () => {
@@ -204,7 +215,7 @@ describe('the twenty missions', () => {
     }
   });
 
-  it('get longer zones as they go, with wide zones in every mission and the Bayon longest', () => {
+  it('get longer zones as they go, with wide zones in every mission and the last road longest', () => {
     for (const mission of MISSIONS) {
       expect(
         mission.zones.some((zone) => zone.screens >= 2),
@@ -212,8 +223,7 @@ describe('the twenty missions', () => {
       ).toBe(true);
     }
 
-    expect(MISSIONS.at(-1).length).toBeGreaterThan(MISSIONS[0].length);
-    expect(MISSIONS[BAYON].length).toBe(Math.max(...MISSIONS.map((mission) => mission.length)));
+    expect(MISSIONS.at(-1).length).toBe(Math.max(...MISSIONS.map((mission) => mission.length)));
   });
 
   it('fill their crates with rations only, while weapon crates are off', () => {

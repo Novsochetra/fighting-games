@@ -7,9 +7,12 @@ import { dimForBossUltimate, isBossUltimate } from './fighters/boss-ultimate.js'
 import { drawInDoorway, drawWallOverHero } from './fighters/doorway.js';
 import { drawFighter } from './fighters/draw-fighter.js';
 import { heroSheetFor } from './fighters/hero-sheets.js';
+import { drawRoadDusk } from './fighters/road-dusk.js';
 import { drawSinking } from './fighters/sinking.js';
 import { drawSurfacing } from './fighters/surfacing.js';
 import { drawTrail } from './fighters/trail.js';
+import { drawWaderMark } from './fighters/wader-mark.js';
+import { wades } from './fighters/wading.js';
 import { enemyTintOf } from './fighters/zone-tint.js';
 import { drawCarvings } from './fx/carvings.js';
 import { drawEchoes } from './fx/echoes.js';
@@ -49,6 +52,13 @@ function drawBehindFighters(painter, { game, view }) {
 
 // each hero is drawn from their own Shade's strips; a raider's sheet comes from enemySheets
 function drawOne(painter, { game, view, fighter, cameraX }) {
+  if (wades(fighter)) {
+    drawRoadDusk(painter, { game, view, fighter });
+    drawWaderMark(painter, { game, fighter });
+
+    return;
+  }
+
   if (isBossUltimate(fighter)) {
     dimForBossUltimate(painter, fighter, cameraX);
   }

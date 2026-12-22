@@ -18,6 +18,10 @@ const SPEC = {
       ],
       fences: [300],
       blocks: [[10, 60, 80, 64]],
+      hollows: [
+        [16, 64, 8],
+        [80, 96, 32, 0],
+      ],
     },
   ],
 };
@@ -29,6 +33,12 @@ describe('dragging a thing in the scene', () => {
   it('moves a piece of dressing along the road and raises it, up the screen being up', () => {
     expect(moved('dress', 0, { dx: 25, dy: -6 }).zones[0].dress[0]).toEqual([655, 'egret', 6]);
     expect(moved('dress', 3, { dx: 0, dy: 2 }).zones[0].dress[3]).toEqual([866, 'spout', -24]);
+  });
+
+  it('moves a hollow with its floor, and always writes the rise of a wall, 0 too', () => {
+    expect(moved('hollows', 0, { dx: 16, dy: 8 }).zones[0].hollows[0]).toEqual([32, 80, 0]);
+    expect(moved('hollows', 1, { dx: 0, dy: -8 }).zones[0].hollows[1]).toEqual([80, 96, 40, 8]);
+    expect(moved('blocks', 0, { dx: 0, dy: 64 }).zones[0].blocks[0]).toEqual([10, 60, 16, 0]);
   });
 
   it('takes a height of 0 away again, so a piece dragged up and back is as it was', () => {

@@ -7,6 +7,7 @@ import { placeOnGround } from '../fighters/terrain-motion.js';
 import { refreshPose } from '../pose/refresh-pose.js';
 import { attachScarf, updateScarf } from '../pose/scarf.js';
 import { waterAt } from '../../data/missions/moats.js';
+import { deckArena, holdForRaiders, rideFights } from './ride-fights.js';
 import { rideProgress } from './ride-motion.js';
 import { missionOf } from './mission.js';
 import { placeWaiting } from './spawn-enemy.js';
@@ -48,6 +49,8 @@ function rideOf(game, exit) {
     down: exit.down,
     ...(exit.standAboard && { standAboard: true }),
     ...(exit.jolt && { jolt: exit.jolt, jolted: false }),
+    ...rideFights(exit),
+    ...(exit.driftOver && { driftOver: exit.driftOver }),
     art: exit.art,
     opening: exit.opening,
     time: 0,
@@ -78,8 +81,9 @@ export function startRide(game, exit) {
   game.stage.exit = rideOf(game, exit);
   placeWaitingBoss(game);
 
-  // the rest of this tick holds the heroes to what the camera shows, now the zone ahead
-  game.arena = null;
+  // the rest of this tick holds the heroes to what the camera shows, now the zone ahead; a ride
+  // that fights holds everyone to its deck all the way
+  game.arena = deckArena(exit);
   game.stage.roadFrom = exit.toCameraX;
   game.camera.x = exit.toCameraX;
 
@@ -103,8 +107,9 @@ function arrive(game, ride) {
   stage.landed = leadHero(game).x;
   game.arena = null;
 
+  // a hero caught in a jump on a deck that fights comes down by himself
   for (const hero of heroesOf(game)) {
-    if (hero.airborne) {
+    if (hero.airborne && !ride.fights) {
       Object.assign(hero, { airborne: false, vy: 0 });
       land(game, hero, hero.y);
     }
@@ -131,7 +136,8 @@ function standAboard(game, ride) {
 // a boss who waits in the zone ahead stands at ease there as the ride shows him: the tick the
 // heroes board he was already stepped toward them once, so he is stood still again
 function stepWaiting(game, ride) {
-  for (const waiting of game.fighters.filter((fighter) => fighter.side === 'enemy')) {
+  const ahead = game.fighters.filter(({ side, onRide }) => side === 'enemy' && !onRide);
+  for (const waiting of ahead) {
     if (ride.time === 1) {
       Object.assign(waiting, { state: 'idle', vx: 0 });
     }
@@ -141,15 +147,23 @@ function stepWaiting(game, ride) {
   }
 }
 
-export function stepRide(game) {
-  const ride = game.stage.exit;
-  ride.time++;
-  standAboard(game, ride);
-
+function poseHeroes(game) {
   for (const hero of heroesOf(game).filter((each) => !each.away)) {
     hero.animTime++;
     refreshPose(hero);
     updateScarf(hero, game.tickCount);
+  }
+}
+
+// on a ride that fights the world goes on around the heroes (step.js), so nothing here moves them
+export function stepRide(game) {
+  const ride = game.stage.exit;
+  ride.time += holdForRaiders(game, ride) ? 0 : 1;
+  standAboard(game, ride);
+
+  const isPicture = !ride.fights;
+  if (isPicture) {
+    poseHeroes(game);
   }
 
   stepWaiting(game, ride);
@@ -168,5 +182,7 @@ export function stepRide(game) {
     arrive(game, ride);
   }
 
-  updateEffects(game);
+  if (isPicture) {
+    updateEffects(game);
+  }
 }

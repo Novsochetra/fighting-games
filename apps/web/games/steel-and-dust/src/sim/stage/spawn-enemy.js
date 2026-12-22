@@ -5,6 +5,7 @@ import { createFighter } from '../fighters/create-fighter.js';
 import { screenEdges } from '../fighters/arena-bounds.js';
 import { shake } from '../fx/camera-fx.js';
 import { showBanner } from '../fx/effects.js';
+import { drownedBetween } from '../hazards/flood-shore.js';
 import { refreshPose } from '../pose/refresh-pose.js';
 import { isFinalBoss, isMissionBoss } from './mission.js';
 import { startSurfacing, surfaceSpot } from './surfacing.js';
@@ -51,7 +52,9 @@ function entrySide(game, side) {
   const path = ENTRY_OUTSIDE + ENTRY_INSIDE;
   const [from, to] = side < 0 ? [x, x + path] : [x - path, x];
 
-  return waterBetween(game.terrain, from, to) ? -side : side;
+  const wet = waterBetween(game.terrain, from, to) || drownedBetween(game.terrain, from, to);
+
+  return wet ? -side : side;
 }
 
 function announceBoss(game, boss) {
@@ -79,7 +82,12 @@ export function placeWaiting(game, kind, x) {
 
 export function spawnWaiting(game, kind, x) {
   const there = game.fighters.find((fighter) => fighter.kind === kind && fighter.state !== 'ko');
-  meetBoss(game, there ?? placeWaiting(game, kind, x));
+  const boss = there ?? placeWaiting(game, kind, x);
+  if (!there && boss.def.wades) {
+    startSurfacing(game, boss);
+  }
+
+  meetBoss(game, boss);
 }
 
 export function spawnEnemy(game, kind, side) {

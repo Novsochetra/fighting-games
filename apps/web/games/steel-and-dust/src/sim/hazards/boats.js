@@ -1,16 +1,16 @@
 import { BOAT } from '../../data/boats.js';
 import { heroesOf } from '../coop/heroes.js';
-import { isConvoy, paceOf, ridesBoat, sail } from './boat-motion.js';
+import { carries, isConvoy, paceOf, sail } from './boat-motion.js';
+import { roofed } from './boat-roofs.js';
 import { updateRaiderBoat } from './raider-boats.js';
 
-export function createBoats(boats = []) {
-  return boats.map((boat) => ({ ...boat, sailing: false }));
-}
+export const createBoats = (boats = []) =>
+  boats.map((boat) => ({ ...roofed(boat), sailing: false }));
 
 // the convoy casts off once a hero is aboard any of its boats, and never waits again
 function castOff(game) {
   const convoy = game.boats.filter(isConvoy);
-  const boarded = convoy.some((boat) => heroesOf(game).some((hero) => ridesBoat(boat, hero)));
+  const boarded = convoy.some((boat) => heroesOf(game).some((hero) => carries(boat, hero)));
 
   if (boarded) {
     convoy.forEach((boat) => {

@@ -33,6 +33,26 @@ palette of its own. Run it again after changing a cut-out.
 | `egret.png` | 4 × 23×22 | an egret flapping, a flock crossing the lake's sky | `r4/r4-life-egret.png`, cut at fixed columns (its frames touch) |
 | `fish.png` | 4 × 26×27 | a fish leaping from a ring of water and diving back, between the hulls | `r4/r4-life-fish.png` |
 
+Phnom Da's pieces come out of `concepts/stages/phnom-da/scripts/`, and
+`src/data/crossing-sprites.js` gives their frames (`src/data/road-prop-sprites.js` those of the
+breakables and the fence). `pd_crossings.py` cuts `pd-bridge.png`,
+`pd-wake.png`, `pd-fish.png`, `pd-egret.png` and `../fx/siltSplash.png`, and the bare ferry, boats
+and landings, kept beside the scripts in `pieces/`; from those `pd_zone_canal_ferry.py` makes what
+the game draws: `pd-stage-near-lashed.png`, `pd-stage-far-lashed.png`, `pd-spray-curl.png` and every
+`../boats/pd-*.png`. `pd-breakables.png` (a water jar, a raiders' crate of bronze bowls, a rack of
+palm-sugar pots, rice sacks) and `pd-fence.png` (the boat barricade) are cut by `pd_dress_water.py`;
+the raiders' rice sacks with their dyed bands, the jar again wet and dull in the rain, the
+canal's fish traps with their net and its pier's stone lotus bud, and the cave's rack of three jars and its roped crate on a bamboo raft, two frames each, are added
+after them by `pd_zone_fields_sackpile.py`, then `pd_zone_canal_breakables.py`, then
+`pd_zone_cave_rack.py`, then `pd_zone_cave_raft.py`, then `pd_zone_fields_loads.py`, which draws the
+loads of the raiders' camp in the fields (seed baskets with a rolled mat, two sacks beside a basket),
+and `pd_zone_fields_rail.py`, the watch stage's rail of rice sheaves and gourds.
+`pd_zone_cut_wares.py` adds the quarry's own: a tool rack, a stone trough, wedges and charcoal.
+`pd_zone_terraces_lime.py` adds the terraces' masons' after those: raw bricks with their mould, and two
+baskets of lime.
+`pd-drift-canal.png` (a log, a snag, a dugout keel up, 80×36 each) is drawn by
+`pd_zone_canal_hazards.py`.
+
 The tool also builds `../boats/speedboat-wreck.png` from `../boats/speedboat.png` itself: the
 raiders' engine boat with its planks burnt in patches, two ragged holes knocked in its side, its
 flag's fly end torn away and the deck fire's flame on its engine, in the same frame, drawn where a

@@ -1,9 +1,19 @@
 import { describe, expect, it } from 'vitest';
-import { BOAT_DECK_Y, BOAT_KINDS, LAKE, RAIDER_LANE } from '../../../../src/data/boats.js';
+import { FX_COLORS } from '../../../../src/art/fx-colors.js';
+import {
+  BOAT_DECK_Y,
+  BOAT_KINDS,
+  LAKE,
+  RAIDER_LANE,
+  downOf,
+  wreckOf,
+} from '../../../../src/data/boats.js';
+import { washNamed } from '../../../../src/data/lake-washes.js';
 import { createPainter } from '../../../../src/render/painter.js';
 import { drawBoats, loadBoatSprites } from '../../../../src/render/scene/boats.js';
 import { FakeImage } from '../../../support/fake-image.js';
 import { createRecordingContext } from '../../../support/recording-canvas.js';
+import { boundsOf, drawnRects } from '../fx/fx-recorder.js';
 
 const sheets = loadBoatSprites({ createImage: () => new FakeImage(), baseUrl: '' });
 const convoyBoat = { kind: 'longboat', x: 100, y: BOAT_DECK_Y, width: 168 };
@@ -16,9 +26,9 @@ const raiderBoat = {
   raiders: [],
 };
 
-function record(boats, cameraX = 0) {
+function record(boats, cameraX = 0, wash = undefined) {
   const { context, log } = createRecordingContext(null);
-  drawBoats(createPainter(context), { boats, cameraX, sheets, tick: 0 });
+  drawBoats(createPainter(context), { boats, cameraX, sheets, tick: 0, wash });
 
   return log;
 }
@@ -70,5 +80,47 @@ describe('the boats on the lake', () => {
     expect(wreck).toBeGreaterThan(-1);
     expect(log.slice(0, wreck)).toContain('clip()');
     expect(log.some((call) => call.startsWith('drawImage(img(speedboat.png)'))).toBe(false);
+  });
+});
+
+describe('the foam round a hull', () => {
+  const foamOf = (boat, name) => {
+    const wash = washNamed(name);
+
+    return drawnRects(record([boat], 0, wash)).filter(
+      ({ color }) => color === FX_COLORS[wash.foam],
+    );
+  };
+  const boatOf = (kind) => ({ ...raiderBoat, kind, width: BOAT_KINDS[kind].width, side: -1 });
+  const hullOf = (kind) => {
+    const { deckLeft, frames = 1 } = BOAT_KINDS[kind];
+    const left = raiderBoat.x - deckLeft;
+
+    return { left, right: left + sheets.images[kind].width / frames };
+  };
+
+  it.each([
+    ['clear', 'speedboat', 'sinking', wreckOf],
+    ['silt', 'pdPunt', 'sinking', wreckOf],
+    ['silt', 'pdPunt', 'foundering', downOf],
+  ])(
+    'on %s water breaks past both ends of a %s only once she is %s',
+    (wash, kind, state, pictureOf) => {
+      const afloat = boundsOf(foamOf(boatOf(kind), wash));
+      expect(afloat.left).toBeGreaterThanOrEqual(hullOf(kind).left);
+      expect(afloat.right).toBeLessThanOrEqual(hullOf(kind).right);
+
+      const down = boundsOf(foamOf({ ...boatOf(kind), state, sink: 12 }, wash));
+      expect(down.left).toBeLessThan(hullOf(pictureOf(kind)).left);
+      expect(down.right).toBeGreaterThan(hullOf(pictureOf(kind)).right);
+    },
+  );
+
+  it('is drops over a hull going down in clear water, and level strokes in silt', () => {
+    const longest = (kind, wash) =>
+      Math.max(...foamOf({ ...boatOf(kind), state: 'sinking' }, wash).map(({ width }) => width));
+
+    expect(longest('speedboat', 'clear')).toBe(1);
+    expect(longest('pdPunt', 'silt')).toBeGreaterThan(4);
   });
 });

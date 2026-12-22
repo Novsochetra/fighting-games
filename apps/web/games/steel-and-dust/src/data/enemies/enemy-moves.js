@@ -19,6 +19,8 @@ import { PHEH_MOVES } from './moves/pheh-moves.js';
 import { QUEEN_MOVES } from './moves/queen-moves.js';
 import { RAIDER_MOVES } from './moves/raider-moves.js';
 import { RANGED_MOVES } from './moves/ranged-moves.js';
+import { YEAK_MOVES } from './moves/yeak-moves.js';
+import { RIVER_MOVES } from './moves/river-moves.js';
 
 export const ENEMY_MOVES = normalizeMoves({
   ...RAIDER_MOVES,
@@ -41,4 +43,6 @@ export const ENEMY_MOVES = normalizeMoves({
   ...JUNGLE_MOVES,
   ...CROC_KING_MOVES,
   ...PHEH_MOVES,
+  ...RIVER_MOVES,
+  ...YEAK_MOVES,
 });

@@ -1,8 +1,8 @@
 import { layoutConveyors } from '../conveyors.js';
-import { FALLING_PLANKS } from '../lake-hazards.js';
 import { layoutCovers } from './covers-layout.js';
 import { layoutCrumbles } from './crumbles-layout.js';
 import { layoutOilFires } from './oil-fires-layout.js';
+import { layoutFallingPlanks } from './planks-layout.js';
 import {
   layoutFallingBlocks,
   layoutRootStrikes,
@@ -24,10 +24,10 @@ export function layoutOnRoad(zoneSpecs, zones, { terrain, key }) {
 }
 
 // a zone's `breakables` are [offset, kind], or [offset, kind, 'top'] to stand on the deck over the
-// spot, raised that many pixels by a number in place of 'top' or after it; its `fallingPlanks` are the middles of gaps they bridge, flush with the bank beside the gap
+// spot, raised that many pixels by a number in place of 'top' or after it; planks-layout.js lays its
+// `fallingPlanks`
 function layoutLakeProps(zoneSpecs, zones, terrain) {
   const at = (index, offset) => zones[index].left + offset;
-  const bankBeside = (x) => groundAt(terrain, x - FALLING_PLANKS.width / 2 - 1);
 
   return {
     breakables: zoneSpecs.flatMap((spec, index) =>
@@ -39,12 +39,7 @@ function layoutLakeProps(zoneSpecs, zones, terrain) {
       }),
     ),
     fences: layoutOnRoad(zoneSpecs, zones, { terrain, key: 'fences' }),
-    fallingPlanks: zoneSpecs.flatMap((spec, index) =>
-      (spec.fallingPlanks ?? []).map((offset) => ({
-        x: at(index, offset),
-        y: bankBeside(at(index, offset)),
-      })),
-    ),
+    fallingPlanks: layoutFallingPlanks(zoneSpecs, zones, terrain),
   };
 }
 

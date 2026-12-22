@@ -3,13 +3,24 @@ import { BOAT_DECK_Y } from '../../data/boats.js';
 import { DRIFT_LOG } from '../../data/lake-hazards.js';
 import { applyHit } from '../combat/apply-hit.js';
 import { jump } from '../fighters/actions.js';
+import { airBoatUnder } from './air-boats.js';
 import { hazardAttacker } from './hazard-attacker.js';
+import { waterAt } from '../stage/terrain.js';
 import { isRaider, throwOverboard } from './overboard.js';
 
-export function launchDriftLog(game) {
-  const x = game.camera.x + VIEW_WIDTH + DRIFT_LOG.halfWidth + 30;
+// what comes down the lake: a log, or in a flood whatever it has carried off, each of its pictures
+// (`sheet`, `frames`) in turn
+const artOf = ({ sheet, frames }, count) =>
+  sheet ? { art: { name: sheet, frame: frames[count % frames.length] } } : {};
 
-  game.lakeRaid.logs.push({ x, y: BOAT_DECK_Y, time: 0, struck: [] });
+export function launchDriftLog(game, { flotsam = {}, count = 0 } = {}) {
+  const x = game.camera.x + VIEW_WIDTH + DRIFT_LOG.halfWidth + 30;
+  // with the far landing on screen it would come floating through its deck
+  if (flotsam.sheet && !waterAt(game.terrain, x)?.lake) {
+    return;
+  }
+
+  game.lakeRaid.logs.push({ x, y: BOAT_DECK_Y, time: 0, struck: [], ...artOf(flotsam, count) });
   game.io.sfx('splash', false, { x });
 }
 
@@ -70,7 +81,9 @@ function drift(game, log) {
     if (!log.struck.includes(fighter) && inItsWay(log, fighter)) {
       strike(game, log, fighter);
     } else if (seesItComing(log, fighter)) {
-      const vx = -Math.sign(DRIFT_LOG.speed) * DRIFT_LOG.hopSpeed;
+      // a boat that takes him along in the air meets the log for him, and a hop on would end past its prow
+      const speed = airBoatUnder(game, fighter) ? 0 : DRIFT_LOG.hopSpeed;
+      const vx = -Math.sign(DRIFT_LOG.speed) * speed;
       jump(game, fighter, { vy: DRIFT_LOG.hopVy, vx });
     }
   }

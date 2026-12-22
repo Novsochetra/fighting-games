@@ -1,4 +1,5 @@
 import { VIEW_WIDTH } from '../../../../src/config.js';
+import { settleFloods } from '../../../../src/sim/hazards/flood-rise.js';
 import { floorAt } from '../../../../src/sim/stage/ride.js';
 import { reachableX, roadStartAt, zoneIndexAt } from './road.js';
 
@@ -24,6 +25,7 @@ export function seekTo(game, mission, x) {
   game.stage.zoneIndex = zoneIndexAt(mission, to);
 
   placeHero(game, to);
+  settleFloods(game, to);
 
   const cameraX = to - VIEW_WIDTH * HERO_ON_SCREEN;
   game.camera.x = Math.min(Math.max(cameraX, roadFrom), mission.length - VIEW_WIDTH);

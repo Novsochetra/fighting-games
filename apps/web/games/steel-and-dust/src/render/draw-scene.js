@@ -2,6 +2,7 @@ import { drawWorld } from './draw-world.js';
 import { drawAmbient } from './scene/ambient/index.js';
 import { drawCanopyRustle } from './scene/canopy-rustle.js';
 import { drawCrownCover } from './scene/crown-cover.js';
+import { drawFloodBack } from './scene/flood/draw-flood.js';
 import { drawForeground } from './scene/foreground/index.js';
 import { drawPaintedBackdrop, drawPaintedFronts } from './scene/painted-backdrop.js';
 import { drawZoneScenes } from './scene/zone-scenes.js';
@@ -18,9 +19,18 @@ function drawAir(painter, setLayer, scene, plane) {
   drawSceneAir(painter, { scene, colors, plane });
 }
 
+// what drifts on the water nearest the viewer (air on the `near` plane): over that water, under the
+// plants at the screen's foot
+function drawNearAir(painter, setLayer, scene) {
+  if (zonesHaveAir(scene.backdrop, 'near')) {
+    drawAir(painter, setLayer, scene, 'near');
+  }
+}
+
 // what hangs between the fight and the viewer: the road's and the zone's fronts, the light that
 // plays over them (air on the `over` plane: a bolt on a mast that stands in front) and the rubble
 function drawFronts(painter, setLayer, scene) {
+  drawNearAir(painter, setLayer, scene);
   drawPaintedFronts(painter, setLayer, scene);
   drawZoneScenes(painter, setLayer, scene, 'front');
   if (zonesHaveAir(scene.backdrop, 'over')) {
@@ -32,11 +42,19 @@ function drawFronts(painter, setLayer, scene) {
   drawForeground(painter, cameraX, scenePalette(theme).rubble, game.tickCount);
 }
 
+function drawFarFlood(painter, setLayer, scene) {
+  if (scene.backdrop.flood) {
+    setLayer(0, true);
+    drawFloodBack(painter, { ...scene, art: scene.backdrop.flood });
+  }
+}
+
 // everything behind the road: its far plates and layers, the zone's own, and the air among them
 export function drawSky(painter, setLayer, scene) {
   drawPaintedBackdrop(painter, setLayer, scene);
   drawZoneScenes(painter, setLayer, scene, 'back');
   drawCanopyRustle(painter, setLayer, scene);
+  drawFarFlood(painter, setLayer, scene);
   drawAir(painter, setLayer, scene, 'back');
 }
 
@@ -54,6 +72,11 @@ export function drawScene(painter, { view, setLayer, scene, riders = true, sky =
   drawWorld(painter, { game, view, cameraX, riders });
 
   drawCrownCover(painter, setLayer, scene);
+  // on a ride the rock laid bare before the water hides what drifts on it
+  if (!riders) {
+    drawNearAir(painter, setLayer, scene);
+  }
+
   drawAir(painter, setLayer, scene, 'front');
 
   if (riders) {

@@ -2,11 +2,16 @@ import { VIEW_HEIGHT, VIEW_WIDTH } from '../../config.js';
 import { drawLights } from '../scene/scene-lights.js';
 import { sceneSpan } from '../scene/zone-scenes.js';
 import { drawStretchGround, loadedStretch } from './stretch-ground.js';
+import { stretchShading } from './stretch-shading.js';
+import { stripLooks } from './strip-looks.js';
+import { roadMaterials } from './strip-neighbours.js';
+import { drawStripStretch } from './strip-stretch.js';
 import { TILE } from './tile-cells.js';
 import { dressLights, placeHanger } from './tile-dress.js';
 import { drawDecks } from './tile-decks.js';
 import { drawLive } from './tile-live.js';
-import { layBehind, layPieces, stretchCanvas } from './stretch-behind.js';
+import { layBehind, layPieces } from './stretch-behind.js';
+import { stretchCanvas } from './stretch-canvas.js';
 import { drawWallHoles } from './wall-holes.js';
 
 // a zone's tiled ground runs from the middle of the road before it to the middle of the road
@@ -32,11 +37,14 @@ export function tileStretches(mission, tiles, cameraX) {
   return mission.zones.flatMap((zone, index) => {
     const span = tileSpan(mission, index);
     const inView = span.to > cameraX && span.from < cameraX + VIEW_WIDTH;
-    const stretch = inView && loadedStretch(tiles, zone, span);
+    const materials = roadMaterials(mission, index, { span, kits: tiles.kits });
+    const stretch = inView && loadedStretch(tiles, zone, { ...span, materials });
 
     return stretch ? [stretch] : [];
   });
 }
+
+export { stretchShading };
 
 export function tilePlatforms(terrain, { from, to }) {
   return terrain.platforms
@@ -51,7 +59,9 @@ export function tilePlatforms(terrain, { from, to }) {
     }));
 }
 
-function placedDressOf(stretch, { terrain, tiles, masses }) {
+export const undersidesOf = (zone, masses) => [...masses, ...(zone.tiles.hollows ?? [])];
+
+function placedDressOf(stretch, { terrain, tiles, undersides: masses }) {
   return stretch.zone.tiles.dress
     .filter((dress) => tiles.dress[dress.name]?.ready)
     .map((dress) => placeHanger(dress, { terrain, masses, pieces: tiles.dress }))
@@ -71,8 +81,9 @@ function piecesOf(stretch, { terrain, tiles }) {
       !(terrain.gone ?? []).some((gone) => gone.from === block.from && gone.top === block.top),
   );
   const masses = [...standing, ...tilePlatforms(terrain, stretch)];
+  const undersides = undersidesOf(stretch.zone, masses);
 
-  return { masses, placed: placedDressOf(stretch, { terrain, tiles, masses }) };
+  return { masses, placed: placedDressOf(stretch, { terrain, tiles, undersides }) };
 }
 
 // an autotiled stretch carries its ground two screens on, so a ride never brings it in as a slab
@@ -89,28 +100,20 @@ function heightOf(stretch, { placed }) {
   return Math.max(stretch.atlases ? CARRIED : VIEW_HEIGHT, ...bottoms);
 }
 
-// a kit of its own material darkens toward its own shade (its `shade`, named in the road's
-// `kitShades`), not the road's
-export function stretchShading(shading, shade) {
-  const color = shade.kits?.[shading?.shade] ?? shade.color;
-
-  return { ...shading, color, rimColor: shade.rim };
-}
-
 function layStretch(context, { stretch, terrain, tiles, shade, pieces }) {
   const shading = stretchShading(stretch.shading, shade);
   const still = pieces.placed.filter((piece) => !isLive(piece));
-  const behind = { stretch, terrain, tiles, shading, still };
+  const looks = stretch.shading?.strip ? stripLooks(stretch.worn, shade) : null;
+  const { masses } = pieces;
+  const behind = { stretch, terrain, tiles, shading, looks, masses, still };
   layBehind(context, behind);
 
-  const { masses } = pieces;
-  drawStretchGround(context, {
-    stretch,
-    terrain,
-    masses,
-    shading,
-    height: heightOf(stretch, pieces),
-  });
+  const ground = { stretch, terrain, masses, shading, height: heightOf(stretch, pieces) };
+  if (looks) {
+    drawStripStretch(context, { ...ground, looks, tiles });
+  } else {
+    drawStretchGround(context, ground);
+  }
 
   layPieces(
     context,

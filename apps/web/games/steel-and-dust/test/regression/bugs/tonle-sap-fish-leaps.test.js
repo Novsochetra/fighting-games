@@ -5,7 +5,7 @@ import { createPainter } from '../../../src/render/painter.js';
 import { drawLakeLife } from '../../../src/render/scene/lake-life.js';
 import { loadLakeSprites } from '../../../src/render/scene/lake-sprites.js';
 import { fishLeapX } from '../../../src/sim/hazards/fish-leaps.js';
-import { launchRaiderBoat } from '../../../src/sim/hazards/raider-boats.js';
+import { launchRaiderBoat } from '../../../src/sim/hazards/raider-boat-launch.js';
 import { FakeImage } from '../../support/fake-image.js';
 import { createChaseGame } from '../../support/lake-game.js';
 import { createRecordingContext } from '../../support/recording-canvas.js';
@@ -17,12 +17,12 @@ const RAID_EVERY = 240;
 const FISH_HALF_WIDTH = 13;
 // the piers' art reaches this far out over the lake's ends
 const PIER_OVERHANG = 20;
+const sheets = loadLakeSprites({ createImage: () => new FakeImage(), baseUrl: '' });
 
 // where a leaping fish is drawn: the spot it is moved to when turned round, else where its frame
 // lands on the canvas
 function fishX(game) {
   const { context, log } = createRecordingContext(null);
-  const sheets = loadLakeSprites({ createImage: () => new FakeImage(), baseUrl: '' });
   drawLakeLife(createPainter(context), { game, sheets, cameraX: game.camera.x });
   const fish = log.findIndex((call) => call.includes('fish.png'));
   if (fish < 0) {

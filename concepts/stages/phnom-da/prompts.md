@@ -31,13 +31,13 @@ python3 ../../runpod/comfy_pod.py down         # the pod bills until this runs
 ```
 
 At about 13 s a painting on the pod, the batch takes about 30 minutes. Paintings land in
-`~/ComfyUI-Shared/output/phnom-da/`. Nothing has been run.
+`~/ComfyUI-Shared/output/phnom-da/`.
 
 Always set `COMFY_URL`: without it `gen.py` queues on the local ComfyUI, which is not to be used.
 `scripts/gen.py`, `scripts/fetch.py` and `scripts/template.json` are Bokor's, with the output
 folder changed to `phnom-da` and nothing else.
 
-**Seeds.** Mission 20 has the range 20001–20999. Every job's seed is written down by its name in
+**Seeds.** Phnom Da has the range 20001–20999. Every job's seed is written down by its name in
 `scripts/batch_parts/seeds.py`, and no seed comes twice. The first list ran 20001–20170 in batch
 order, and a job from it keeps the seed it had. The 39 seeds of the cell paintings that the block
 sheets replaced are not used again. The twelve block sheets took the next free seeds, 20171–20182,

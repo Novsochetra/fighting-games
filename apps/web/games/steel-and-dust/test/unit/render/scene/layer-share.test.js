@@ -17,4 +17,13 @@ describe("a layer's share of the picture", () => {
     expect(at(pyramid, 870).share).toBeCloseTo(0.5);
     expect(at(pyramid, 960).share).toBe(0);
   });
+
+  it('comes in across its `fadeIn` stretch, and may give way again further on', () => {
+    const curtain = { name: 'curtain', fadeIn: [100, 300], fadeOut: [500, 700] };
+
+    expect(at(curtain, 60)).toEqual({ share: 0, veiled: true });
+    expect(at(curtain, 200).share).toBeCloseTo(0.5);
+    expect(at(curtain, 400).share).toBe(1);
+    expect(at(curtain, 600).share).toBeCloseTo(0.5);
+  });
 });

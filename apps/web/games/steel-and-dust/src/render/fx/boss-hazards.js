@@ -1,4 +1,5 @@
 import { drawFigRoot, drawGazePillar } from './bayon-hazards.js';
+import { drawSpout } from './flood-hazards.js';
 import { drawBlaze, drawFlameLance, drawLavaPool, drawSlagPot } from './forge-hazards.js';
 import {
   drawNagaBolt,
@@ -45,4 +46,5 @@ export const BOSS_HAZARD_DRAWERS = {
   spiritNaga: drawSpiritNaga,
   serpentRise: drawSerpentRise,
   rainbowOrb: drawRainbowOrb,
+  spout: drawSpout,
 };

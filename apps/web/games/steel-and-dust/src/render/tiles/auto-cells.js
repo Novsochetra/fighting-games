@@ -93,7 +93,12 @@ const OLDER_PIECES = {
   back: 'c',
 };
 
-export function olderLayout(createCanvas, atlas) {
+export const layCell = (context, atlas, { piece, variant, x, y }) => {
+  const { sx, sy } = autoCellOf(piece, variant);
+  context.drawImage(atlas, sx, sy, TILE, TILE, x, y, TILE, TILE);
+};
+
+export function olderLayout(createCanvas, atlas, lay = layCell) {
   const canvas = createCanvas(atlas.width, atlas.height);
   const context = canvas.getContext('2d');
   context.imageSmoothingEnabled = false;
@@ -101,9 +106,7 @@ export function olderLayout(createCanvas, atlas) {
   for (const [older, piece] of Object.entries(OLDER_PIECES)) {
     const [row, first, count] = CELLS[older];
     for (let variant = 0; variant < count; variant++) {
-      const { sx, sy } = autoCellOf(piece, variant);
-      const [x, y] = [(first + variant) * TILE, row * TILE];
-      context.drawImage(atlas, sx, sy, TILE, TILE, x, y, TILE, TILE);
+      lay(context, atlas, { piece, variant, x: (first + variant) * TILE, y: row * TILE });
     }
   }
 

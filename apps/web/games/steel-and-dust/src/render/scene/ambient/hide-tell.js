@@ -1,40 +1,15 @@
 import { VIEW_WIDTH } from '../../../config.js';
 import { HIDE } from '../../../data/ambush.js';
+import { lastOf } from '../../../lib/lists.js';
 import { drawFx } from './fx-sprite.js';
+import { BODY, drawHat, drawShoulders } from './hide-tell-man.js';
 
 const BURST_TICKS = 16;
-
-function drawHat(painter, { x, y, colors }) {
-  const [straw, shade, edge] = colors.hat;
-  const rows = [
-    [7, 2, 0],
-    [5, 6, 2],
-    [3, 10, 3],
-    [1, 14, 5],
-  ];
-  rows.forEach(([dx, width, shaded], row) => {
-    painter.use(straw).rect(x + dx, y + row, width - shaded, 1);
-    painter.use(shade).rect(x + dx + width - shaded, y + row, shaded, 1);
-  });
-  painter.use(edge).rect(x, y + rows.length, 16, 1);
-}
-
-const BODY = [
-  [6, 4],
-  [6, 4],
-  [6, 4],
-  [4, 8],
-  [2, 12],
-  [1, 14],
-  [1, 14],
-];
-
-function drawShoulders(painter, { x, y, colors }) {
-  BODY.forEach(([dx, width], row) => {
-    painter.use(colors.hat[2]).rect(x + dx, y + 5 + row, width, 1);
-    painter.use(colors.hat[1]).rect(x + dx, y + 5 + row, 1, 1);
-  });
-}
+// under a cover that comes to a point he stands behind it (`part: 'man'`, on the plane behind the
+// road): this much lower, so its tip hides the middle of his hat, his head broader under it where the
+// light of the sky is round it, and his back going on down behind the straw
+const SUNK = 5;
+const STANDING = [[5, 6], [5, 6], [5, 6], ...BODY.slice(3), ...Array(14).fill(lastOf(BODY))];
 
 function riseOf(share) {
   if (share > 0.75) {
@@ -44,28 +19,47 @@ function riseOf(share) {
   return share < 0.4 ? 5 : 8;
 }
 
-function drawGathering(painter, { cover, left, top, tick, colors }) {
-  const share = Math.min(1, cover.hider.ready / HIDE.ready);
-  const x = Math.round(left + cover.halfWidth * 0.6);
-  const y = Math.round(top - riseOf(share) - (Math.floor(tick / 8) % 2));
+const gathered = (cover) => Math.min(1, cover.hider.ready / HIDE.ready);
+
+function hatSpot({ cover, left, top, tick }) {
+  return {
+    x: Math.round(left + cover.halfWidth * 0.6),
+    y: Math.round(top - riseOf(gathered(cover)) - (Math.floor(tick / 8) % 2)),
+  };
+}
+
+function drawBehind(painter, spot) {
+  const { x, y } = hatSpot(spot);
+  const place = { x, y: y + SUNK, colors: spot.colors };
+
+  drawShoulders(painter, { ...place, rows: STANDING });
+  drawHat(painter, place);
+}
+
+function drawOver(painter, spot) {
+  const { x, y } = hatSpot(spot);
+  const { context } = painter;
 
   // the cover hides all of him below its top
-  const { context } = painter;
   context.save();
   context.beginPath();
-  context.rect(0, 0, VIEW_WIDTH, top);
+  context.rect(0, 0, VIEW_WIDTH, spot.top);
   context.clip();
-  if (share > 0.75) {
-    drawShoulders(painter, { x, y, colors });
+  if (gathered(spot.cover) > 0.75) {
+    drawShoulders(painter, { x, y, colors: spot.colors });
   }
 
-  drawHat(painter, { x, y, colors });
+  drawHat(painter, { x, y, colors: spot.colors });
   context.restore();
+}
 
-  painter.use(colors.bird);
+function drawStraw(painter, spot) {
+  const { x } = hatSpot(spot);
+
+  painter.use(spot.colors.bird);
   for (let i = 0; i < 3; i++) {
-    const fall = (tick * 0.8 + i * 7) % 10;
-    painter.alpha(0.6).rect(x - 3 + i * 6, top + Math.round(fall), 1, 1);
+    const fall = (spot.tick * 0.8 + i * 7) % 10;
+    painter.alpha(0.6).rect(x - 3 + i * 6, spot.top + Math.round(fall), 1, 1);
   }
 
   painter.alpha(1);
@@ -98,15 +92,31 @@ function sinceLeap(cover, tick) {
   return struck ? tick - cover.flushed.tick : BURST_TICKS;
 }
 
-export function drawHideTell(painter, { tick, colors, game, sprites }) {
+function drawGathering(painter, { part, ...spot }) {
+  if (part === 'man') {
+    drawBehind(painter, spot);
+
+    return;
+  }
+
+  if (part !== 'straw') {
+    drawOver(painter, spot);
+  }
+
+  drawStraw(painter, spot);
+}
+
+export function drawHideTell(painter, { tick, colors, game, sprites, effect = {} }) {
+  const { part } = effect;
+
   for (const cover of game?.covers ?? []) {
     const left = cover.x - cover.halfWidth - game.camera.x;
     const top = cover.y - cover.height;
     if (cover.hider?.ready) {
-      drawGathering(painter, { cover, left, top, tick, colors });
+      drawGathering(painter, { part, cover, left, top, tick, colors });
     }
 
-    const since = sinceLeap(cover, game.tickCount);
+    const since = part === 'man' ? BURST_TICKS : sinceLeap(cover, game.tickCount);
     if (since < BURST_TICKS) {
       drawBurst(painter, { sprites, cover, left, top, since });
     }

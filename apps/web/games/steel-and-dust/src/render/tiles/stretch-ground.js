@@ -1,19 +1,20 @@
 import { autoLayer } from './auto-grid.js';
 import { drawAutoGround } from './auto-ground.js';
 import { TILE } from './tile-cells.js';
+import { kitPictures } from './tile-kits.js';
 import { layGround } from './lay-ground.js';
 
 // an atlas tall enough for rows 9 and 10 has the edge pieces
 const EDGE_ROWS = 11;
 
+const kitsOf = (kits, { kit, materials }) =>
+  [kit, ...materials.map((material) => material.kit)].map((name) => kits[name]);
+
 // the atlases an autotiled zone lays its grid in, by the grid's tile: its own kit's (1), then its
 // materials' (2 on), each knowing whether it has odd stones and edge pieces; none until every one
 // of them has loaded, as the stretch is laid only once
 export function autoAtlases(kits, zoneTiles) {
-  const used = [zoneTiles.kit, ...zoneTiles.materials.map(({ kit }) => kit)].map(
-    (name) => kits[name],
-  );
-
+  const used = kitsOf(kits, zoneTiles);
   const atlasOf = (kit) => ({
     image: kit.atlas,
     oddStones: Boolean(kit.shading?.oddStones),
@@ -32,8 +33,8 @@ function blockPictures(kit) {
   return { block, cap };
 }
 
-// a block or cap still loading holds the stretch back, as a stretch is laid only once
-const settled = (kit) => [kit.block, kit.cap].every((picture) => !picture || picture.settled);
+// a picture of a kit still loading holds the stretch back, as a stretch is laid only once
+const settled = (kit) => kitPictures(kit).every((picture) => picture.settled);
 
 export function loadedStretch(tiles, zone, span) {
   const kit = zone.tiles && tiles.kits[zone.tiles.kit];
@@ -47,8 +48,11 @@ export function loadedStretch(tiles, zone, span) {
   }
 
   const atlases = autoAtlases(tiles.kits, zone.tiles);
+  const { materials = zone.tiles.materials } = span;
+  const worn = kitsOf(tiles.kits, { kit: zone.tiles.kit, materials });
+  const isReady = atlases && worn.every((other) => other.ready && settled(other));
 
-  return atlases && { ...stretch, atlases };
+  return isReady ? { ...stretch, atlases, worn } : null;
 }
 
 // an autotiled stretch lays its ground, blocks and ledges as one grid, so a cave, a step and a
@@ -60,10 +64,15 @@ export function drawStretchGround(context, { stretch, terrain, masses, shading, 
     return;
   }
 
-  const fromColumn = Math.floor(stretch.from / TILE);
-  const toColumn = Math.ceil(stretch.to / TILE);
-  const { materials } = stretch.zone.tiles;
-  const layer = autoLayer(terrain, { fromColumn, toColumn, height, masses, materials });
+  const { materials, hollows } = stretch.zone.tiles;
+  const layer = autoLayer(terrain, {
+    fromColumn: Math.floor(stretch.from / TILE),
+    toColumn: Math.ceil(stretch.to / TILE),
+    height,
+    masses,
+    materials,
+    hollows,
+  });
 
   drawAutoGround(context, { layer, terrain, atlases: stretch.atlases, shading });
 }

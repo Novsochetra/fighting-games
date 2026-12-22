@@ -6,6 +6,7 @@ import { PIECES as cobra } from './cobra.js';
 import { PIECES as colossus } from './colossus.js';
 import { PIECES as crocKing } from './crocKing.js';
 import { PIECES as cutter } from './cutter.js';
+import { PIECES as diver } from './diver.js';
 import { PIECES as djinn } from './djinn.js';
 import { PIECES as furnace } from './furnace.js';
 import { PIECES as ghoul } from './ghoul.js';
@@ -20,8 +21,10 @@ import { PIECES as khla } from './khla.js';
 import { PIECES as macaque } from './macaque.js';
 import { PIECES as monk } from './monk.js';
 import { PIECES as naga } from './naga.js';
+import { PIECES as oarsman } from './oarsman.js';
 import { PIECES as ox } from './ox.js';
 import { PIECES as pharaoh } from './pharaoh.js';
+import { PIECES as poler } from './poler.js';
 import { PIECES as queen } from './queen.js';
 import { PIECES as raider } from './raider.js';
 import { PIECES as roller } from './roller.js';
@@ -35,6 +38,7 @@ import { PIECES as tombguard } from './tombguard.js';
 import { PIECES as vineman } from './vineman.js';
 import { PIECES as vulture } from './vulture.js';
 import { PIECES as witch } from './witch.js';
+import { PIECES as yeak } from './yeak.js';
 
 export const ENEMY_ATLAS = {
   assassin,
@@ -44,6 +48,7 @@ export const ENEMY_ATLAS = {
   colossus,
   crocKing,
   cutter,
+  diver,
   djinn,
   // the greyed copy keeps the Storm Djinn's frame layout
   djinnFog: djinn,
@@ -66,8 +71,10 @@ export const ENEMY_ATLAS = {
   macaque,
   monk,
   naga,
+  oarsman,
   ox,
   pharaoh,
+  poler,
   queen,
   raider,
   roller,
@@ -81,4 +88,5 @@ export const ENEMY_ATLAS = {
   vineman,
   vulture,
   witch,
+  yeak,
 };

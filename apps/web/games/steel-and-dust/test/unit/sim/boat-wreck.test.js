@@ -3,7 +3,8 @@ import { LAKE } from '../../../src/data/boats.js';
 import { BOAT_WRECK } from '../../../src/data/lake-hazards.js';
 import { hitRaiderBoat, sinkRaiderBoat } from '../../../src/sim/hazards/boat-wreck.js';
 import { dropBomb, updateBombs } from '../../../src/sim/hazards/gyro-bombs.js';
-import { launchRaiderBoat, updateRaiderBoat } from '../../../src/sim/hazards/raider-boats.js';
+import { launchRaiderBoat } from '../../../src/sim/hazards/raider-boat-launch.js';
+import { updateRaiderBoat } from '../../../src/sim/hazards/raider-boats.js';
 import { createChaseGame } from '../../support/lake-game.js';
 
 function boatAlongside() {

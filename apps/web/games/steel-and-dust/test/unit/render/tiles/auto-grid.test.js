@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { tileAt } from '../../../../../../packages/map/src/tile-grid.js';
 import { GROUND_Y } from '../../../../src/config.js';
-import { autoLayer } from '../../../../src/render/tiles/auto-grid.js';
+import { courseOf } from '../../../../src/render/tiles/auto-courses.js';
+import { autoLayer, materialAt, stripLayer } from '../../../../src/render/tiles/auto-grid.js';
 import { buildTerrain } from '../../../support/terrain-game.js';
 
 // a bank 32 high between x 64 and 128, a tread 8 high from 160 to 176
@@ -54,5 +55,53 @@ describe('the grid of an autotiled stretch', () => {
     expect([12, 13, 14].map((column) => tile(column, 96))).toEqual([1, 1, 1]);
     expect([tile(12, 88), tile(12, 112), tile(15, 96)]).toEqual([0, 0, 0]);
     expect([tile(3, GROUND_Y), tile(4, GROUND_Y - 32), tile(7, GROUND_Y)]).toEqual([1, 2, 2]);
+  });
+
+  it('leaves a hollow open from its underside to its floor, and lays a block in it', () => {
+    const laid = autoLayer(terrain, {
+      fromColumn: 2,
+      toColumn: 12,
+      height: 216,
+      hollows: [{ from: 80, to: 112, bottom: GROUND_Y - 8, floor: 208 }],
+      masses: [{ from: 80, to: 96, top: GROUND_Y + 8, bottom: GROUND_Y + 16 }],
+    });
+    const rowsOf = (column) =>
+      Array.from({ length: 8 }, (_, i) =>
+        tileAt(laid, column - laid.first, row(GROUND_Y - 32) + i),
+      );
+
+    expect(rowsOf(4)).toEqual([1, 1, 1, 1, 1, 1, 1, 1]);
+    expect(rowsOf(5)).toEqual([1, 1, 1, 0, 0, 1, 0, 1]);
+    expect(rowsOf(6)).toEqual([1, 1, 1, 0, 0, 0, 0, 1]);
+  });
+});
+
+describe('the grid of a strip kit', () => {
+  const materials = [{ from: 64, to: 128, kit: 'brick' }];
+  const layer = stripLayer(terrain, { fromColumn: 2, toColumn: 12, height: 216, materials });
+
+  it('is one mass whatever it is laid in, each column knowing what it wears', () => {
+    expect(new Set(layer.data)).toEqual(new Set([0, 1]));
+    expect(layer.looks).toEqual([1, 1, 1, 2, 2, 2, 2, 1, 1, 1, 1, 1]);
+  });
+
+  it('counts its courses from each run’s own top, so a cap is whole at a half step', () => {
+    const tread = 10 - layer.first;
+
+    expect(courseOf(layer, tread, row(GROUND_Y - 8))).toMatchObject({ rows: 2 });
+    expect(courseOf({ ...layer, ownCourses: false }, tread, row(GROUND_Y - 8))).toMatchObject({
+      rows: 1,
+    });
+  });
+});
+
+describe('the material of a spot', () => {
+  it('is the first stretch of another kit there, or the zone’s own', () => {
+    const materials = [
+      { from: 0, to: 32 },
+      { from: 16, to: 64 },
+    ];
+
+    expect([-1, 0, 20, 40, 64].map((x) => materialAt(materials, x))).toEqual([1, 2, 2, 3, 1]);
   });
 });

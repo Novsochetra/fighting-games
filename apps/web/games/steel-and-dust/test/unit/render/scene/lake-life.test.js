@@ -44,6 +44,15 @@ describe('life on the open lake', () => {
     expect(draws(pastTheLake, 'fish.png')).toBe(0);
   });
 
+  it("keeps a road's egrets to its lake where the lake says how far they are seen", () => {
+    const water = [{ ...lake[0], egrets: 200, wash: 'silt' }];
+    const at = (cameraX) => record(LAKE_LIFE.flockEvery * 3 + 200, { water, cameraX });
+
+    expect(draws(at(1900), 'pd-egret.png')).toBe(LAKE_LIFE.flockSize);
+    expect(at(2100)).toContain('globalAlpha=0.5');
+    expect(at(2200)).toEqual([]);
+  });
+
   it('has a fish leap for a moment, then the water is still until the next', () => {
     const leaping = [0, LAKE_LIFE.leapTicks * 3, LAKE_LIFE.leapTicks * 4].map((age) =>
       draws(record(LEAP_START + age), 'fish.png'),

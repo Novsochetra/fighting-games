@@ -17,6 +17,14 @@ describe('a lake on the road', () => {
     expect(heights[1900]).toBe(184);
   });
 
+  it('keeps the color of its water and the reach of its egrets, where the zone names them', () => {
+    const heights = new Int16Array(2000);
+    const spec = { ...SPEC, wash: 'silt', egrets: 240 };
+    const [span] = carveLakes([spec], [ZONE], heights);
+
+    expect(span).toMatchObject({ wash: 'silt', egrets: 240 });
+  });
+
   it('moors its boats in a row from the near bank, each sailing as far as the lead boat must', () => {
     const [longboat, ferry] = layoutBoats([SPEC], [ZONE]);
     const travel = 840 - BOAT_KINDS.longboat.width - BOAT_KINDS.ferry.width - CONVOY_GAP;
@@ -27,10 +35,10 @@ describe('a lake on the road', () => {
     expect(ferry.mooring + ferry.width).toBe(1900);
   });
 
-  it('lies on the Tonle Sap alone, its boats on decks level with the road', () => {
+  it('lies on the Tonle Sap and the old canal of Phnom Da alone, its boats on decks level with the road', () => {
     const lakes = MISSIONS.filter((mission) => mission.terrain.water.some((span) => span.lake));
 
-    expect(lakes.map((mission) => mission.theme)).toEqual(['tonleSap']);
+    expect(lakes.map((mission) => mission.theme)).toEqual(['tonleSap', 'phnomDa']);
     expect(lakes[0].boats.length).toBeGreaterThan(1);
   });
 });

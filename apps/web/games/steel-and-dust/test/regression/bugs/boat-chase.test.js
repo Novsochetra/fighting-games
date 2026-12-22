@@ -7,7 +7,7 @@ import { MISSIONS } from '../../../src/data/missions/index.js';
 import { arenaBounds } from '../../../src/sim/fighters/arena-bounds.js';
 import { createFighter } from '../../../src/sim/fighters/create-fighter.js';
 import { dropThrough, placeOnGround } from '../../../src/sim/fighters/terrain-motion.js';
-import { launchRaiderBoat } from '../../../src/sim/hazards/raider-boats.js';
+import { launchRaiderBoat } from '../../../src/sim/hazards/raider-boat-launch.js';
 import { selectMission, startPlay } from '../../../src/sim/stage/flow.js';
 import { waterAt } from '../../../src/sim/stage/terrain.js';
 import { pngSize } from '../../support/png-size.js';

@@ -87,3 +87,37 @@ export function drawArrivingFronts(painter, { scene, ride, zone }) {
   drawBandFronts(painter, { scene, cameraX, offsetY: rising, riding: 'near' });
   drawBandFronts(painter, { scene, cameraX, offsetY: dropping, riding: 'overhead' });
 }
+
+const CLEAR = 120;
+
+// a fall takes the zone left up past the heroes, and what grows at the screen's foot would end on a
+// straight line under it: it is shaken down out of sight while the floor braces instead, and the
+// leaves overhead up
+function drawClearingFronts(painter, { scene, ride, zone }) {
+  const gone = ride.time / ride.brace;
+  if (gone >= 1) {
+    return;
+  }
+
+  const away = Math.round(gone * gone * CLEAR);
+  const { cameraX, offsetY } = zone;
+  drawBandFronts(painter, { scene, cameraX, offsetY: offsetY + away, riding: 'near' });
+  drawBandFronts(painter, { scene, cameraX, offsetY: offsetY - away, riding: 'overhead' });
+}
+
+// the fronts of the zones at a ride's two ends, for a ride that asks (`carryFronts`: true, or
+// 'clear' to have the zone left's out of the way before it sets off)
+export function drawRideFronts(painter, { scene, ride, art, zones }) {
+  if (!art?.carryFronts) {
+    return;
+  }
+
+  const [left, ahead] = zones;
+  if (art.carryFronts === 'clear') {
+    drawClearingFronts(painter, { scene, ride, zone: left });
+  } else {
+    drawBandFronts(painter, { scene, ...left });
+  }
+
+  drawArrivingFronts(painter, { scene, ride, zone: ahead });
+}

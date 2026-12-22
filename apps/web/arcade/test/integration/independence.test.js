@@ -54,17 +54,15 @@ const targetOf = (file, reference) =>
     : path.resolve(path.dirname(file), reference);
 
 async function referencesLeaving(files, isInside) {
-  const leaving = [];
-  for (const file of files) {
-    for (const reference of await relativeReferences(file)) {
-      const target = targetOf(file, reference.split(/[?#]/)[0]);
-      if (!isInside(target)) {
-        leaving.push(`${path.relative(WEB_ROOT, file)} -> ${reference}`);
-      }
-    }
-  }
+  const leavingOf = async (file) => {
+    const references = await relativeReferences(file);
 
-  return leaving;
+    return references
+      .filter((reference) => !isInside(targetOf(file, reference.split(/[?#]/)[0])))
+      .map((reference) => `${path.relative(WEB_ROOT, file)} -> ${reference}`);
+  };
+
+  return (await Promise.all(files.map(leavingOf))).flat();
 }
 
 const isWithin = (root) => (target) => target === root || target.startsWith(`${root}${path.sep}`);

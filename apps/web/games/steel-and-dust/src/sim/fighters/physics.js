@@ -87,11 +87,26 @@ function hitTerrainWall(game, fighter, from) {
   }
 }
 
+// one who wades beside the road keeps his height whatever the road does: only the arena holds him
+function wade(game, fighter) {
+  fighter.x += fighter.vx;
+  applyFriction(fighter);
+  stayInBounds(game, fighter);
+  if (fighter.dripping > 0) {
+    fighter.dripping--;
+  }
+}
+
 // the ultimate places the hero itself; the floor is measured from where the fighter was, so a
 // platform only catches what comes down onto it from above. The screen edge moves the fighter
 // before the landing check, or a scrolling camera drags a falling body into a slope.
 export function applyPhysics(game, fighter) {
   if (fighter.state === 'ult') {
+    return;
+  }
+
+  if (fighter.def?.wades) {
+    wade(game, fighter);
     return;
   }
 

@@ -1,5 +1,6 @@
 import { PAINTED_BACKDROPS } from '../../data/backdrops/index.js';
 import { MISSIONS, missionAt } from '../../data/missions/index.js';
+import { floodPieces } from './flood/flood-art.js';
 import { loadPaintedBackdrop } from './painted-backdrop.js';
 import { zoneScenePieces } from './zone-scenes.js';
 import { ridePieces } from '../ride/ride-art.js';
@@ -43,6 +44,7 @@ export function backdropPieces(backdrop) {
     ...zoneScenePieces(zoneScenes),
     ...ridePieces(rides),
     ...tilePieces(tiles),
+    ...floodPieces(backdrop.flood),
   ].filter(Boolean);
 }
 

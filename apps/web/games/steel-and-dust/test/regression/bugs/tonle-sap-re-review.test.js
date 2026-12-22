@@ -4,7 +4,7 @@ import { createPainter } from '../../../src/render/painter.js';
 import { drawBoatLanes } from '../../../src/render/scene/boat-lanes.js';
 import { loadBoatSprites } from '../../../src/render/scene/boats.js';
 import { loadLakeSprites } from '../../../src/render/scene/lake-sprites.js';
-import { launchRaiderBoat } from '../../../src/sim/hazards/raider-boats.js';
+import { launchRaiderBoat } from '../../../src/sim/hazards/raider-boat-launch.js';
 import { selectMission, startPlay } from '../../../src/sim/stage/flow.js';
 import { waterAt } from '../../../src/sim/stage/terrain.js';
 import { FakeImage } from '../../support/fake-image.js';

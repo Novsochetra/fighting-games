@@ -5,6 +5,7 @@ import { GROUND_Y, RENDER_SCALE, VIEW_WIDTH } from '../../../src/config.js';
 import { WALL_DEBRIS } from '../../../src/art/wall-debris.js';
 import { MISSIONS } from '../../../src/data/missions/index.js';
 import { doorwayOf, propsShown } from '../../../src/data/missions/props-layout.js';
+import { groundAt } from '../../../src/data/missions/terrain.js';
 import { DOOR_SPRITES } from '../../../src/data/door-sprites.js';
 import { PROP_SPRITES } from '../../../src/data/prop-sprites.js';
 import { readPngAlpha } from '../../support/png-alpha.js';
@@ -150,7 +151,7 @@ describe("a road's way out and way in", () => {
     expect(propsShown(mission, true)).toEqual([mission.props[0], mission.wayOut.broken]);
   });
 
-  it("shows the last door's sanctuary hall to its plinth's edge, its feet on the plinth", () => {
+  it("shows Banteay Srei's sanctuary hall to its plinth's edge, its feet on the plinth", () => {
     const mission = MISSIONS.find((road) => road.theme === 'banteaySrei');
     const door = mission.props.at(-1);
     const plinth = mission.zones.at(-1).left + 264;
@@ -159,6 +160,32 @@ describe("a road's way out and way in", () => {
     expect(PROP_SPRITES.bokorDoor.paintedRight).toBe(148 + 40);
     expect(leftEdge(door)).toBeGreaterThanOrEqual(plinth);
     expect(door.y).toBe(GROUND_Y - 32);
+  });
+
+  it("ends Phnom Da at its tower, its sill on the road's own top step, its plinth run past the road's end", () => {
+    const mission = MISSIONS.find((road) => road.theme === 'phnomDa');
+    const door = mission.props.at(-1);
+    const { paintedRight, width } = PROP_SPRITES.phnomDaDoor;
+    const stair = Array.from({ length: 9 }, (_, i) =>
+      groundAt(mission.terrain, leftEdge(door) + 2 + i * 5),
+    );
+
+    expect(door.kind).toBe('phnomDaDoor');
+    expect(leftEdge(door)).toBe(mission.length - paintedRight / RENDER_SCALE);
+    expect(paintedRight).toBeGreaterThan(width - 16);
+    expect(stair.at(-1)).toBe(door.y);
+    expect(stair.every((y, i) => i === 0 || [0, 8].includes(stair[i - 1] - y))).toBe(true);
+    expect(groundAt(mission.terrain, mission.length)).toBe(door.y);
+  });
+
+  it("opens Phnom Da on Banteay Srei's door turned round, in the flooded fields' grey light", () => {
+    const mission = MISSIONS.find((road) => road.theme === 'phnomDa');
+    const { file, ...grey } = PROP_SPRITES[mission.props[0].kind];
+    const { file: sunny, ...turned } = PROP_SPRITES.banteaySreiDoorOut;
+
+    expect(file).toBe('doors/banteay-srei-out-mist.png');
+    expect(sunny).toBe('doors/banteay-srei-out.png');
+    expect(grey).toEqual(turned);
   });
 
   it("stands Phnom Kulen's log dam with its deck on the dam's walkway, between the way in and the wall", () => {

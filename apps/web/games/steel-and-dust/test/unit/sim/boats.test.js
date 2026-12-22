@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { BOAT } from '../../../src/data/boats.js';
+import { BOAT, BOAT_KINDS } from '../../../src/data/boats.js';
 import {
   nearestConvoyBoat,
   paceOf,
@@ -56,5 +56,15 @@ describe("a raider's leap on a lake", () => {
   it('never leaps out over open water with no deck in reach', () => {
     expect(planLeap(terrain, raider(296, 1), 600)).toBeNull();
     expect(planLeap(terrain, raider(104, -1), 0)).toBeNull();
+  });
+});
+
+describe('a boat with a pace of its own', () => {
+  it('swells about it as the others do about theirs', () => {
+    const paceAt = (kind, tickCount) => paceOf({ tickCount }, { kind, phase: 0 });
+
+    expect(paceAt('pdFerry', 0)).toBe(BOAT_KINDS.pdFerry.speed);
+    expect(paceAt('ferry', 0)).toBe(BOAT.speed);
+    expect(paceAt('pdFerry', 130)).toBeCloseTo(paceAt('ferry', 130) / BOAT.speed);
   });
 });

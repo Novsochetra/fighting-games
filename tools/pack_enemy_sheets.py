@@ -1,6 +1,8 @@
 """Pack each enemy's grid sheet into a small sheet of its painted pieces, the one the game loads.
 
-    python3 tools/pack_enemy_sheets.py
+    python3 tools/pack_enemy_sheets.py             # every sheet, and the atlas's index
+    python3 tools/pack_enemy_sheets.py diver poler # these alone; a new one's two lines in the index
+                                                   # are written by hand, as its recoloured copies are
 
 The grid sheets in assets/sprites/enemies/ stay the source the art is drawn in: one row per strip
 and one cell per frame, laid out as src/data/enemies/enemy-sprites.js says. Most of a cell is empty
@@ -59,30 +61,34 @@ def index_text(ids):
         f'  {i},\n' for i in ids) + '};\n'
 
 
+def pack(sprite_id, file, frame_width, frame_height):
+    sheet = Image.open(os.path.join(SHEETS, file))
+    atlas, (grid_pixels, packed_pixels) = pack_sheet(
+        sheet, frame_width, frame_height, os.path.join(PACKED, file))
+    path = os.path.join(ATLAS, f'{sprite_id}.js')
+    with open(path, 'w') as out:
+        out.write(module_text(file, atlas))
+    print(f'{file:16s} {grid_pixels * 4 / 2**20:5.1f} MB -> {packed_pixels * 4 / 2**20:4.1f} MB')
+
+    return path, grid_pixels, packed_pixels
+
+
 def main():
     os.makedirs(PACKED, exist_ok=True)
     os.makedirs(ATLAS, exist_ok=True)
     sprites = read_sprites()
-    written = []
-    before = after = 0
-    for sprite_id, file, frame_width, frame_height in sprites:
-        sheet = Image.open(os.path.join(SHEETS, file))
-        atlas, (grid_pixels, packed_pixels) = pack_sheet(
-            sheet, frame_width, frame_height, os.path.join(PACKED, file))
-        path = os.path.join(ATLAS, f'{sprite_id}.js')
-        with open(path, 'w') as out:
-            out.write(module_text(file, atlas))
-        written.append(path)
-        before, after = before + grid_pixels, after + packed_pixels
-        print(f'{file:16s} {grid_pixels * 4 / 2**20:5.1f} MB -> {packed_pixels * 4 / 2**20:4.1f} MB')
-    ids = sorted(sprite_id for sprite_id, *_ in sprites)
-    index = os.path.join(ATLAS, 'index.js')
-    with open(index, 'w') as out:
-        out.write(index_text(ids))
-    written.append(index)
+    chosen = [sprite for sprite in sprites if not sys.argv[1:] or sprite[0] in sys.argv[1:]]
+    packed = [pack(*sprite) for sprite in chosen]
+    written = [path for path, *_ in packed]
+    if len(chosen) == len(sprites):
+        index = os.path.join(ATLAS, 'index.js')
+        with open(index, 'w') as out:
+            out.write(index_text(sorted(sprite_id for sprite_id, *_ in sprites)))
+        written.append(index)
     # the written modules are laid out as the repo's Prettier lays them out, so a check passes
     subprocess.run(['npx', 'prettier', '--write', '--log-level', 'warn', *written], cwd=ROOT, check=True)
-    print(f'all sheets unpacked: {before * 4 / 2**20:.0f} MB -> {after * 4 / 2**20:.0f} MB')
+    before, after = (sum(sizes) * 4 / 2**20 for sizes in zip(*(sizes for _, *sizes in packed)))
+    print(f'unpacked: {before:.0f} MB -> {after:.0f} MB')
 
 
 if __name__ == '__main__':

@@ -51,3 +51,27 @@ describe('the autopilot', () => {
     expect(steer(game, createMemory(), { exit })).toMatchObject({ move: 0, jump: false });
   });
 });
+
+describe('the autopilot on a ride', () => {
+  const riding = (extra) => {
+    const game = playing();
+    game.stage.exit = { phase: 'ride', ...extra };
+
+    return game;
+  };
+
+  it('stands still, even with a boss waiting in the zone ahead', () => {
+    const game = riding();
+    game.fighters.push(raiderAt(game, 60));
+
+    expect(steer(game, createMemory(), null)).toMatchObject({ move: 0, light: false });
+  });
+
+  it('fights the raiders who come aboard one that fights, and stands still between them', () => {
+    const game = riding({ fights: [] });
+    expect(steer(game, createMemory(), null)).toMatchObject({ move: 0 });
+
+    game.fighters.push(raiderAt(game, 60));
+    expect(steer(game, createMemory(), null)).toMatchObject({ move: 1 });
+  });
+});

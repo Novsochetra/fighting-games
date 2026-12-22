@@ -14,6 +14,7 @@ import { NAGA_KIT } from './naga.js';
 import { PHARAOH_KIT } from './pharaoh.js';
 import { PHEH_KIT } from './pheh.js';
 import { QUEEN_KIT } from './queen.js';
+import { YEAK_KIT } from './yeak.js';
 import { YUTTHKA_KIT } from './yutthka.js';
 
 // each boss with a kit of its own skills and ultimate; a boss without one swipes, slams and charges
@@ -40,4 +41,5 @@ export const BOSS_KITS = {
   lamplighter: DJINN_KIT,
   yutthka: YUTTHKA_KIT,
   pheh: PHEH_KIT,
+  yeak: YEAK_KIT,
 };

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { arrivalRow, ropeSkyRow } from '../../../../src/render/ride/ride-layout.js';
+import { arrivalRow, rideCameras, ropeSkyRow } from '../../../../src/render/ride/ride-layout.js';
 
 const ride = { to: { floor: 152 } };
 const layout = (direction) => ({ scroll: 1000, travel: 1416, direction });
@@ -30,5 +30,28 @@ describe("a hanging carrier's ropes on a ride", () => {
     expect(ropeSkyRow(carrier, { layout: rising(500), offsetY: 10 })).toBe(-18);
     expect(ropeSkyRow(carrier, { layout: rising(1296), offsetY: 0 })).toBe(20);
     expect(ropeSkyRow(carrier, { layout: rising(1290), offsetY: 4 })).toBe(10);
+  });
+});
+
+describe("the zones' cameras on a ride", () => {
+  const across = {
+    kind: 'lift',
+    time: 0,
+    length: 100,
+    brace: 0,
+    from: { cameraX: 1000, screenX: 300 },
+    to: { cameraX: 2000, screenX: 60 },
+  };
+
+  it('stand still while the heroes go across the screen', () => {
+    expect(rideCameras(across, {})).toEqual([1000, 2000]);
+    expect(rideCameras({ ...across, time: 100 }, null)).toEqual([1000, 2000]);
+  });
+
+  it('turn after them on a ride that is panned, so the deck never slides along its wall', () => {
+    const panned = { panned: true };
+
+    expect(rideCameras(across, panned)).toEqual([1000, 2000 - 240]);
+    expect(rideCameras({ ...across, time: 100 }, panned)).toEqual([1000 + 240, 2000]);
   });
 });

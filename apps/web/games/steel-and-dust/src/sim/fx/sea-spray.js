@@ -2,7 +2,8 @@ import { FX_COLORS } from '../../art/fx-colors.js';
 import { randomBetween } from '../../lib/math.js';
 import { floorBelow } from '../stage/terrain.js';
 
-export function addSeaSpray(game, { x, y, count, direction = 0 }) {
+export function addSeaSpray(game, { x, y, count, direction = 0, style = 'sea' }) {
+  const water = FX_COLORS[`${style}Spout`];
   for (let i = 0; i < count; i++) {
     game.particles.push({
       kind: 'drop',
@@ -12,7 +13,7 @@ export function addSeaSpray(game, { x, y, count, direction = 0 }) {
       vy: -randomBetween(1.6, 3.4),
       life: 30,
       maxLife: 30,
-      color: i % 3 ? FX_COLORS.seaSpout[1] : FX_COLORS.seaSpout[0],
+      color: i % 3 ? water[1] : water[0],
     });
   }
 }

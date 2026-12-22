@@ -9,6 +9,7 @@ import { breakCratesIn } from '../items/crates.js';
 import { strikeRoad } from './road-props.js';
 import { floorBelow, isWall } from '../stage/terrain.js';
 import { hazardAttacker } from './hazard-attacker.js';
+import { leavesCauseway } from './tides.js';
 
 const SHOCK_HIT = { knockback: [2.5, -3.5], knockdown: true, hitstop: 5, hitstun: 20 };
 
@@ -46,8 +47,9 @@ function throwUp(game, fighter) {
 }
 
 function trailDust(game, wave) {
-  if (wave.style === 'sea') {
-    addSeaSpray(game, { x: wave.x, y: wave.y, count: 1, direction: wave.direction });
+  if (wave.style) {
+    const { x, y, direction, style } = wave;
+    addSeaSpray(game, { x, y, count: 1, direction, style });
 
     return;
   }
@@ -84,6 +86,9 @@ function strike(game, wave, area) {
   }
 }
 
+// a ring of the flood has a `level`, the paving it was thrown on, and no water past that
+const runsDry = (terrain, { level, x }) => level !== undefined && leavesCauseway(terrain, level, x);
+
 // a shockwave runs along the floor it started on, up and down slopes and small steps, and
 // breaks on the face of anything taller
 export function rideFloor(terrain, wave) {
@@ -91,7 +96,7 @@ export function rideFloor(terrain, wave) {
     return;
   }
 
-  if (isWall(terrain, wave.x, wave.y)) {
+  if (isWall(terrain, wave.x, wave.y) || runsDry(terrain, wave)) {
     wave.broken = true;
     return;
   }

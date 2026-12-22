@@ -53,6 +53,13 @@ describe('a piece of dressing set by hand', () => {
     expect(lifted.top).toBe(plain.top - 2);
   });
 
+  it('hangs from a hollow in the ground, down to the hollow’s own floor', () => {
+    const hollow = { from: 64, to: 128, bottom: GROUND_Y - 8, floor: GROUND_Y + 56 };
+    const hung = placeDress(dress(96, 'hang'), art(16, 60), { terrain, masses: [hollow] });
+
+    expect(hung).toMatchObject({ top: GROUND_Y - 8, sways: true, reach: 40 });
+  });
+
   it('is not hung where nothing is overhead', () => {
     expect(placeDress(dress(600, 'hang'), art(16, 40), road)).toBeNull();
   });

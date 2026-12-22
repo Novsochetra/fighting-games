@@ -44,3 +44,32 @@ describe('a floor that will give way, at its exit', () => {
     expect(cracksDrawn({ zoneIndex: hoist + 1, exit: null }, hoist)).toBe(0);
   });
 });
+
+describe('a lift that has set its heroes down', () => {
+  const picture = { ready: true, image: { width: 58, height: 82 } };
+  const deckAt = (restSway, tickCount) => {
+    const { context, log } = createRecordingContext(null);
+    const game = {
+      terrain: mission.terrain,
+      tickCount,
+      stage: { zoneIndex: hoist + 1, exit: null },
+      missionIndex: mission.index,
+    };
+    const carrier = { picture, frames: [], restSway };
+    const { x, shift } = mission.zones[hoist].exit;
+    const backdrop = { rides: { bsHoist: { openAir: true, carrier } } };
+    drawExits(createPainter(context), { game, mission, backdrop, cameraX: x + shift - 100 });
+    const [, left] = log.find((entry) => entry.startsWith('drawImage(')).match(/, ?(-?[\d.]+),/);
+
+    return Number(left);
+  };
+
+  it('hangs in the wind by a whole pixel where it says so, and still where it does not', () => {
+    const sway = { amount: 1, period: 100 };
+    const still = deckAt(undefined, 25);
+
+    expect(deckAt(sway, 0)).toBe(still);
+    expect(deckAt(sway, 25)).toBe(still + 1);
+    expect(deckAt(sway, 75)).toBe(still - 1);
+  });
+});

@@ -1,6 +1,8 @@
 import { VIEW_WIDTH } from '../../config.js';
 import { LAKE } from '../../data/boats.js';
 import { LAKE_LIFE } from '../../data/lake-life.js';
+import { washNamed } from '../../data/lake-washes.js';
+import { clamp } from '../../lib/math.js';
 import { fishLeapX } from '../../sim/hazards/fish-leaps.js';
 import { trait } from './ambient/motion.js';
 import { drawLakeFrame } from './lake-sprites.js';
@@ -11,7 +13,7 @@ const FISH_FRAMES = 4;
 const lakeOnScreen = (water, cameraX) =>
   water.some((span) => span.lake && span.to > cameraX && span.from < cameraX + VIEW_WIDTH);
 
-function drawFlock(context, sheets, { tick, cameraX }) {
+function drawFlock(context, sheets, { tick, cameraX, name }) {
   const period = Math.floor(tick / LAKE_LIFE.flockEvery);
   const age = tick - period * LAKE_LIFE.flockEvery;
   const [top, bottom] = LAKE_LIFE.flockY;
@@ -22,11 +24,11 @@ function drawFlock(context, sheets, { tick, cameraX }) {
     const x = cameraX + lead + i * 18;
     const y = height - i * 6;
     const frame = Math.floor(age / LAKE_LIFE.flapTicks + i * 1.5) % 4;
-    drawLakeFrame(context, sheets, { name: 'egret', frame, x, y });
+    drawLakeFrame(context, sheets, { name, frame, x, y });
   }
 }
 
-function drawLeap(context, sheets, { game, tick }) {
+function drawLeap(context, sheets, { game, tick, name }) {
   const leap = game.fishLeap;
   const period = Math.floor(tick / LAKE_LIFE.leapEvery);
   const frame = Math.floor((tick - period * LAKE_LIFE.leapEvery) / LAKE_LIFE.leapTicks);
@@ -36,7 +38,7 @@ function drawLeap(context, sheets, { game, tick }) {
 
   const x = fishLeapX(game, leap);
   drawLakeFrame(context, sheets, {
-    name: 'fish',
+    name,
     frame,
     x,
     y: LAKE.surface + 6,
@@ -44,18 +46,47 @@ function drawLeap(context, sheets, { game, tick }) {
   });
 }
 
+function drawFadedFlock(context, sheets, { share, ...where }) {
+  if (share === 1) {
+    drawFlock(context, sheets, where);
+    return;
+  }
+
+  context.globalAlpha = share;
+  drawFlock(context, sheets, where);
+  context.globalAlpha = 1;
+}
+
+// the egrets of a road that goes on to other places keep to its lake (`egrets`, how far past it they
+// are still seen), thinning out as it falls behind; a lake whose scene flies its own has none
+// (`egrets: false`)
+function flockShare({ from, to, egrets }, cameraX) {
+  if (egrets === false) {
+    return 0;
+  }
+
+  const past = Math.max(from - cameraX - VIEW_WIDTH, cameraX - to, 0);
+
+  return egrets ? clamp(1 - past / egrets, 0, 1) : 1;
+}
+
 // the egrets cross the sky over the whole stage, the piers and the pool too, or they would blink
 // out mid-flight as the lake's last stretch leaves the screen
 export function drawLakeLife(painter, { game, sheets, cameraX }) {
   const water = game.terrain.water ?? [];
-  if (!water.some((span) => span.lake)) {
+  const lake = water.find((span) => span.lake);
+  if (!lake) {
     return;
   }
 
+  const wash = washNamed(lake.wash);
   const tick = game.tickCount;
   if (lakeOnScreen(water, cameraX)) {
-    drawLeap(painter.context, sheets, { game, tick });
+    drawLeap(painter.context, sheets, { game, tick, name: wash.fish });
   }
 
-  drawFlock(painter.context, sheets, { tick, cameraX });
+  const share = flockShare(lake, cameraX);
+  if (share > 0) {
+    drawFadedFlock(painter.context, sheets, { tick, cameraX, share, name: wash.egret });
+  }
 }

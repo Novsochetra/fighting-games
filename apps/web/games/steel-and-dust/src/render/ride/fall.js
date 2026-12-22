@@ -94,6 +94,16 @@ export function drawBreakingFloor(painter, { spot, ride, kit, colors, hole = nul
     return;
   }
 
+  if (hole?.covered && hole.picture?.ready) {
+    drawOwnHole(painter, { spot, hole });
+
+    return;
+  }
+
+  drawCrackingFloor(painter, { spot, ride, kit, colors });
+}
+
+function drawCrackingFloor(painter, { spot, ride, kit, colors }) {
   const { x, width, floor } = spot;
   const sag = ride.time >= ride.brace * SAG_AT ? SAG : 0;
   if (sag && kit) {

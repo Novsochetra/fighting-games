@@ -5,7 +5,8 @@ const LAKE_BED = LAKE.level + 120;
 // the boats of a convoy lie this far apart, a jump from one deck to the next
 export const CONVOY_GAP = 26;
 
-// a zone's `lake` is [from, to], offsets from its left wall: open water from bank to bank
+// a zone's `lake` is [from, to], offsets from its left wall: open water from bank to bank. Its `wash`
+// is the color of the water (lake-washes.js), its `egrets` how far past the lake they are still seen
 export function carveLakes(zoneSpecs, zones, heights) {
   return zoneSpecs.flatMap((spec, index) => {
     if (!spec.lake) {
@@ -14,7 +15,14 @@ export function carveLakes(zoneSpecs, zones, heights) {
 
     const left = zones[index].left;
     const [from, to] = spec.lake;
-    const span = { from: left + from, to: left + to, level: LAKE.level, lake: true };
+    const span = {
+      from: left + from,
+      to: left + to,
+      level: LAKE.level,
+      lake: true,
+      ...(spec.wash && { wash: spec.wash }),
+      ...(spec.egrets !== undefined && { egrets: spec.egrets }),
+    };
 
     heights.fill(LAKE_BED, span.from, span.to);
 

@@ -1,10 +1,13 @@
 import { BURROW, DROP } from '../../data/ambush.js';
+import { ENEMY_TYPES } from '../../data/enemies/enemy-types.js';
 import { onScreen, screenEdges } from '../fighters/arena-bounds.js';
 import { markDrop } from '../hazards/drop-marks.js';
-import { launchRaiderBoat } from '../hazards/raider-boats.js';
+import { launchRaiderBoat } from '../hazards/raider-boat-launch.js';
 import { burrowAt } from '../hazards/mounds.js';
 import { coverTaken, hideBehind, hidersWaiting } from '../hazards/covers.js';
+import { lurkBy } from '../hazards/lurkers.js';
 import { findPerch, perchesOf, perchX } from '../hazards/drop-perches.js';
+import { overFooting } from '../hazards/flood-shore.js';
 import { nextTurn, perchesTaken } from '../hazards/perch-turns.js';
 import { spawnEnemy } from './spawn-enemy.js';
 import { leadHero } from '../coop/heroes.js';
@@ -18,14 +21,14 @@ const DROP_SPOTS = [-1, 1, 0, -2, 2];
 export function dropSpot(game, slot) {
   const gaps = DROP_SPOTS[slot % DROP_SPOTS.length];
 
-  return onScreen(game, leadHero(game).x + gaps * DROP.gap, DROP_MARGIN);
+  return overFooting(game, onScreen(game, leadHero(game).x + gaps * DROP.gap, DROP_MARGIN));
 }
 
 // where the `slot`-th raider of a wave digs in, at the screen's edges in turn
 export function burrowSpot(game, slot) {
   const { left, right } = screenEdges(game);
 
-  return slot % 2 ? right - BURROW.inset : left + BURROW.inset;
+  return overFooting(game, slot % 2 ? right - BURROW.inset : left + BURROW.inset);
 }
 
 // a road with perches has its raiders wait on the place nearest their spot with room for them,
@@ -60,22 +63,32 @@ function hideIn(game, { kind, slot, side, cover, tell }) {
   }
 }
 
-export function startAmbush(game, { kind, ambush, slot, side, cover, tell }) {
-  if (ambush === 'hide') {
+function surfaceIn(game, { kind, side, spots }) {
+  if (!ENEMY_TYPES[kind].dives || !lurkBy(game, { kind, spots })) {
+    spawnEnemy(game, kind, side);
+  }
+}
+
+export function startAmbush(game, { kind, ambush, slot, side, cover, tell, spots, boat }) {
+  if (ambush === 'surface') {
+    surfaceIn(game, { kind, side, spots });
+  } else if (ambush === 'hide') {
     hideIn(game, { kind, slot, side, cover, tell });
   } else if (ambush === 'drop') {
     dropIn(game, { kind, slot });
   } else if (ambush === 'boat') {
-    launchRaiderBoat(game, { kind, side });
+    launchRaiderBoat(game, { kind, side, boat });
   } else {
     burrowAt(game, { kind, x: burrowSpot(game, slot) });
   }
 }
 
 const isWaiting = (shot) =>
-  (shot.kind === 'dropMark' && !shot.raider) || (shot.kind === 'mound' && !shot.eruptAt);
+  (shot.kind === 'dropMark' && !shot.raider) ||
+  (shot.kind === 'mound' && !shot.eruptAt) ||
+  (shot.kind === 'lurker' && !shot.raider);
 
-// raiders still in the trees, under the sand or behind a cover
+// raiders still in the trees, under the sand or the water, or behind a cover
 export function pendingAmbushes(game) {
   return game.projectiles.filter(isWaiting).length + hidersWaiting(game);
 }
