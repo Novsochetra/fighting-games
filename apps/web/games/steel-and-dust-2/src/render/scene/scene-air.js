@@ -4,16 +4,13 @@ import { sceneSpan } from './zone-scenes.js';
 import { insideCut, zoneCut } from './zone-cut.js';
 import { createPainter } from '../painter.js';
 import { bossTurned } from '../../sim/brains/enemy/boss-kit.js';
+import { hushAir } from './boss-hush.js';
 import { isFightOver } from '../../sim/stage/loot-time.js';
 import { daybreakShare, quenchAir } from './daybreak.js';
 
 // the air a zone adds as its boss turns (`phaseTwo`, the storm breaking) and once he is down
 // (`afterBoss`)
-function laterAir(game, zone, own) {
-  if (!zone.boss) {
-    return [];
-  }
-
+function laterAir(game, own) {
   const after = isFightOver(game) ? (own?.afterBoss ?? []) : [];
   const turned = bossTurned(game.boss) && game.boss.state !== 'ko' ? (own?.phaseTwo ?? []) : [];
 
@@ -23,19 +20,34 @@ function laterAir(game, zone, own) {
 function zoneAir(game, zone, own) {
   const daybreak = own.daybreak;
   const share = daybreakShare(game, daybreak);
+  const later = zone.boss ? hushAir(laterAir(game, own), game) : [];
 
-  return quenchAir([...own.ambient, ...laterAir(game, zone, own)], { daybreak, share });
+  return quenchAir([...own.ambient, ...later], { daybreak, share });
 }
 
-export function zonesHaveAir(backdrop, plane) {
-  const scenes = Object.values(backdrop?.zoneScenes?.byName ?? {});
-  const effects = scenes.flatMap((own) => [
+function airPlanes({ byName }) {
+  const effects = Object.values(byName).flatMap((own) => [
     ...(own.ambient ?? []),
     ...(own.phaseTwo ?? []),
     ...(own.afterBoss ?? []),
   ]);
 
-  return effects.some((effect) => effect.plane === plane);
+  return new Set(effects.map(({ plane }) => plane));
+}
+
+const planesOf = new WeakMap();
+
+export function zonesHaveAir(backdrop, plane) {
+  const zoneScenes = backdrop?.zoneScenes;
+  if (!zoneScenes?.byName) {
+    return false;
+  }
+
+  if (!planesOf.has(zoneScenes)) {
+    planesOf.set(zoneScenes, airPlanes(zoneScenes));
+  }
+
+  return planesOf.get(zoneScenes).has(plane);
 }
 
 // on a ride under open sky the zone left's sky stays still while its ground sinks away, so what

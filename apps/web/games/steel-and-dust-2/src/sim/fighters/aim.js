@@ -1,9 +1,16 @@
+import { isStone } from '../bosses/stone.js';
+
 const AIM_RANGE = 120;
 const AIM_HEIGHT = 60;
 
+// nothing turns the hero to a lion that is stone, which no blow hurts
 function canBeAimedAt(fighter) {
   return (
-    fighter.side === 'enemy' && fighter.state !== 'ko' && !fighter.removed && !fighter.entering
+    fighter.side === 'enemy' &&
+    fighter.state !== 'ko' &&
+    !fighter.removed &&
+    !fighter.entering &&
+    !isStone(fighter)
   );
 }
 

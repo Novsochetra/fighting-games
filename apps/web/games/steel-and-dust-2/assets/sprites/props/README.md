@@ -13,7 +13,9 @@ of and down. Each door's `opening` marks its doorway in its pixels, its sill on 
 redrawn. `tools/side_doors.py` cuts them from Krea paintings (`concepts/stages/side-doors/`) and
 prints those numbers; the Bayon's twin is also drawn in the Tonle Sap's night. Phnom Da's tower is
 taken apart and built again shorter, so the whole of it stands on the screen round a doorway of the
-usual height, by `concepts/stages/phnom-da/scripts/pd_door.py`.
+usual height, by `concepts/stages/phnom-da/scripts/pd_door.py`. Sambor Prei Kuk's is cut from a painting of its
+own batch (`OWN_PAINTINGS`), its indigo turned to the terrace's slate by
+`concepts/stages/sambor-prei-kuk/scripts/sp_zone_terrace_slate.py`.
 
 The Tonle Sap closes on the gate tower over Croc's Pool, which stands whole on screen at its end
 until the hero smashes its door in, goes up its sill's step and in behind its far jamb; the Kulen

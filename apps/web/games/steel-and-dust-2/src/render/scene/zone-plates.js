@@ -1,6 +1,6 @@
 import { VIEW_HEIGHT, VIEW_WIDTH } from '../../config.js';
 import { clamp } from '../../lib/math.js';
-import { cutBlend, cutLine, insideCut } from './zone-cut.js';
+import { cutBlend, cutLine, endsOnItsOwn, insideCut } from './zone-cut.js';
 import { daybreakOf, daybreakShare } from './daybreak.js';
 import { sceneSpan } from './zone-scenes.js';
 
@@ -100,6 +100,17 @@ function drawDaybreakPlate(context, { zoneScenes, zone, game }, where) {
 
 export const zonePlate = (zoneScenes, zone) => zoneScenes?.byName[zone?.scene]?.plate ?? null;
 
+function drawNextPlate(context, { mission, zoneScenes, spans, index, cameraX }) {
+  const next = zonePlate(zoneScenes, mission.zones[index + 1]);
+  if (!next) {
+    return;
+  }
+
+  const middle = cameraX + VIEW_WIDTH / 2;
+  const alpha = clamp((middle - (spans[index].to - FADE)) / FADE, 0, 1);
+  drawPlate(context, next, { span: spans[index + 1], cameraX, alpha });
+}
+
 // the plate of the zone the middle of the screen is in; walking on along the road, the next
 // zone's fades in over the last of the stretch, so the far scenery changes without a seam
 export function drawZonePlates(painter, setLayer, { mission, zoneScenes, cameraX, game }) {
@@ -112,6 +123,10 @@ export function drawZonePlates(painter, setLayer, { mission, zoneScenes, cameraX
   if (cut) {
     setLayer(0, false);
     drawCutPair(painter.context, { mission, zoneScenes, spans, cameraX, cut, game });
+    // past the line, a zone that ends on its own gives way to the next as one with no cut does
+    if (cut.left < index && endsOnItsOwn(mission, zoneScenes, index)) {
+      drawNextPlate(painter.context, { mission, zoneScenes, spans, index, cameraX });
+    }
 
     return;
   }
@@ -132,11 +147,7 @@ export function drawZonePlates(painter, setLayer, { mission, zoneScenes, cameraX
     },
   );
 
-  if (index + 1 < count) {
-    const alpha = clamp((middle - (spans[index].to - FADE)) / FADE, 0, 1);
-    const next = zonePlate(zoneScenes, mission.zones[index + 1]);
-    drawPlate(painter.context, next, { span: spans[index + 1], cameraX, alpha });
-  }
+  drawNextPlate(painter.context, { mission, zoneScenes, spans, index, cameraX });
 }
 
 // how much of a zone's own scenery shows with the screen's middle at `cameraX`, as its plate does:

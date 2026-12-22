@@ -1,5 +1,6 @@
 import { ENEMY_SPRITES } from '../data/enemies/enemy-sprites.js';
 import { wadingFrame } from './bosses/wading.js';
+import { hopOf, restStrip } from './bosses/pair-home.js';
 
 // the ko strip: frame 0 stands, 1-4 fly backward, the rest land and lie still
 const FIRST_GROUND_FRAME = 5;
@@ -149,6 +150,23 @@ export function moveFrameAt(fighter, time) {
   return moveFrame(ENEMY_SPRITES[fighter.def.sprite], drawnMove(fighter), time);
 }
 
+function restFrame(fighter, sprite) {
+  const { resting } = fighter;
+  const hop = hopOf(resting);
+
+  return hop
+    ? [hop.strip, timelineFrame(hop, resting.time)]
+    : play(fighter, sprite, restStrip(resting));
+}
+
+function fallenFrame(fighter, sprite) {
+  if (fighter.resting) {
+    return restFrame(fighter, sprite);
+  }
+
+  return fighter.airborne ? airFrame(fighter, sprite) : groundFrame(fighter, sprite);
+}
+
 const FRAME_BY_STATE = {
   idle: (fighter, sprite) => play(fighter, sprite, ['idle', sprite.pace?.idle ?? 9, true]),
   walk: walkFrame,
@@ -159,8 +177,7 @@ const FRAME_BY_STATE = {
   down: groundFrame,
   getup: getupFrame,
 
-  ko: (fighter, sprite) =>
-    fighter.airborne ? airFrame(fighter, sprite) : groundFrame(fighter, sprite),
+  ko: fallenFrame,
 };
 
 // [strip name, frame] for an enemy drawn from a sprite sheet

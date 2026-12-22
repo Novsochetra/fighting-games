@@ -78,11 +78,13 @@ const drawsOf = (canvas) =>
     .filter(({ args }) => args.length === 8);
 
 function draw(cameraX) {
-  const canvases = [];
+  // a sheet has no size once it is let go, so the one it was made with is kept
+  const made = [];
   const createCanvas = (width, height) => {
-    canvases.push(Object.assign(new RecordingCanvas(), { width, height }));
+    const canvas = Object.assign(new RecordingCanvas(), { width, height });
+    made.push({ canvas, height });
 
-    return canvases.at(-1);
+    return canvas;
   };
   const tiles = loadTileKits(
     { createImage: () => new FakeImage(), createCanvas, baseUrl: '' },
@@ -98,9 +100,10 @@ function draw(cameraX) {
   const look = { shade: { color: 'grey', kits: {} }, tick: 0, fighters: [], holes: [] };
   drawTileStretches({ context }, { stretches, terrain, tiles, cameraX, look });
 
-  const ground = canvases.filter(
-    (canvas) => canvas.height > VIEW_HEIGHT * 2 && drawsOf(canvas).some(({ args }) => args[3] <= 8),
-  );
+  const ground = made
+    .filter(({ height }) => height > VIEW_HEIGHT * 2)
+    .map(({ canvas }) => canvas)
+    .filter((canvas) => drawsOf(canvas).some(({ args }) => args[3] <= 8));
 
   return {
     stretches,
@@ -160,6 +163,7 @@ describe('two zones of two strip kits', () => {
     const line = 1216;
 
     expect(stretches).toHaveLength(2);
+    expect(sheets).toHaveLength(2);
     sheets.forEach((sheet) => {
       const near = sheet.filter(({ args }) => Math.abs(args[4] - line) <= 16);
       const files = new Set(near.map(({ file }) => file));

@@ -1,5 +1,6 @@
 import { BOSS_KITS } from '../../../data/enemies/boss-kits/index.js';
 import { startMove } from '../../fighters/actions.js';
+import { holdsForTwin, standsReady } from '../../bosses/pair-director.js';
 import { hasMirages } from '../../bosses/mirage.js';
 import { isMissionBoss } from '../../stage/mission.js';
 import { BOSS_MOVEMENT } from './boss-movement.js';
@@ -119,22 +120,36 @@ function attackOrMove(game, boss, context) {
 
   if (distance < kit.close.range) {
     const moves = kit.close.moves;
-    startMove(game, boss, moves[(Math.random() * moves.length) | 0]);
+    const picked = moves[(Math.random() * moves.length) | 0];
+    startMove(game, boss, phase.swaps?.[picked] ?? picked);
     return;
   }
 
   BOSS_MOVEMENT[kit.movement](boss, { game, distance, pace: phase.pace });
 }
 
+function waitForTwin(boss, movement) {
+  if (standsReady(boss)) {
+    standStill(boss);
+  } else {
+    BOSS_MOVEMENT.stalker(boss, movement);
+  }
+}
+
 // a boss with a kit of its own picks from its skills by range and cooldown, and moves its own way
 export function thinkKitBoss(game, boss, { kit, distance }) {
-  const state = kitState(boss);
   const phase = phaseOf(boss, kit);
-  const player = heroNear(game, boss.x);
+  if (holdsForTwin(game, boss)) {
+    waitForTwin(boss, { distance, pace: phase.pace });
+    return;
+  }
+
+  const state = kitState(boss);
   if (tryGreeting(game, boss, { kit, state }) || tryOpener(game, boss, { kit, state })) {
     return;
   }
 
+  const player = heroNear(game, boss.x);
   if (state.chain && player.state !== 'down' && player.state !== 'getup') {
     continueChain(game, boss, state);
     return;

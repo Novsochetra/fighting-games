@@ -6,7 +6,7 @@ const REINFORCEMENT_EVERY = 420;
 // the boss calls one of the mission's raiders every few seconds while fewer than two are left
 export function callReinforcements(game) {
   const boss = game.boss;
-  if (!boss || boss.state === 'ko' || boss.entering) {
+  if (!boss || boss.state === 'ko' || boss.entering || boss.def?.fightsAlone) {
     return;
   }
 

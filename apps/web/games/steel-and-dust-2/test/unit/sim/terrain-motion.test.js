@@ -165,6 +165,26 @@ describe('dropping through a platform', () => {
   });
 });
 
+describe('a fallen tower, a solid deck that is a road of its own', () => {
+  const DECK = { x: 400, y: GROUND_Y - 64, width: 128, kind: 'spTowerBridge', afloat: true };
+  const roadWith = (deck) => ({ terrain: { ...FLAT_TERRAIN, platforms: [deck] } });
+  const standingOn = ({ y }, side) => fighter({ x: 460, y, side });
+
+  it('holds a hero, while a raider comes down through it as he leapt up it', () => {
+    const game = roadWith({ ...DECK, roof: true });
+
+    expect(dropThrough(game, standingOn(DECK, 'player'))).toBe(false);
+    expect(dropThrough(game, standingOn(DECK, 'enemy'))).toBe(true);
+  });
+
+  it('holds everyone where it is a boat, with nothing but water under it', () => {
+    const game = roadWith(DECK);
+
+    expect(dropThrough(game, standingOn(DECK, 'player'))).toBe(false);
+    expect(dropThrough(game, standingOn(DECK, 'enemy'))).toBe(false);
+  });
+});
+
 describe('a teleport', () => {
   it('lands on the ground of its new spot', () => {
     const blinker = fighter({ x: 330 });

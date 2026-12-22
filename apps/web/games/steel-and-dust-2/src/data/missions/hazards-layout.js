@@ -9,6 +9,7 @@ import {
   layoutTimberProps,
 } from './root-hazards-layout.js';
 import { groundAt, highestSurfaceAt } from './terrain.js';
+import { layoutTopples } from './topples-layout.js';
 
 // a zone's `kegs`, `trees` and the like are offsets from its left wall, like its platforms', each
 // standing on the road, or [offset, height] raised that far over it (as the map tour sets them)
@@ -75,6 +76,7 @@ export function layoutRoadProps(zoneSpecs, zones, terrain) {
     rootStrikes: layoutRootStrikes(zoneSpecs, zones),
     timberProps: layoutTimberProps(zoneSpecs, zones, terrain),
     crumbles: layoutCrumbles(zoneSpecs, zones, terrain),
+    topples: layoutTopples(zoneSpecs, zones, terrain),
     covers: layoutCovers(zoneSpecs, zones, terrain),
     shallows: layoutShallows(zoneSpecs, zones),
     ...layoutLakeProps(zoneSpecs, zones, terrain),

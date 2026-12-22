@@ -25,7 +25,8 @@ export function startLootTime(game, boss) {
     }
   }
 
-  const text = boss.def.yields?.banner ?? `${boss.def.name} down`;
+  const { name, yields, fallText } = boss.def;
+  const text = yields?.banner ?? fallText ?? `${name} down`;
   showBanner(game, { text, sub: 'Grab the loot', color: COLORS.gold, time: 120 });
   endCombo(game);
   commitScore(game);

@@ -40,10 +40,13 @@ function bankBeside(game, water, { x, facing }) {
   return { x: bankX, y: groundAt(game.terrain, bankX), side };
 }
 
+// in the shallows before a lake's far bank a body is out on that bank
+const isLanding = (water, x) => Boolean(water.landing) && x >= water.to - water.landing;
+
 // on the lake the hero is hauled back up onto the deck of the nearest boat
 function shoreFor(game, water, body) {
   const { x } = body;
-  const boat = water.lake ? nearestConvoyBoat(game, x) : null;
+  const boat = water.lake && !isLanding(water, x) ? nearestConvoyBoat(game, x) : null;
   if (!boat) {
     return bankBeside(game, water, body);
   }
@@ -74,7 +77,8 @@ function plunge(game, fighter, water) {
   }
 
   if (fighter.side === 'player' || fighter.def.boss) {
-    climbOut(game, fighter, shoreFor(game, water, fighter));
+    const unhurt = isLanding(water, fighter.x);
+    climbOut(game, fighter, { ...shoreFor(game, water, fighter), unhurt });
   } else {
     const shore = shoreFor(game, water, { x: fighter.x });
     ringOut(game, fighter, { level: water.level, shore });

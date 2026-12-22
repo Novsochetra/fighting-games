@@ -2,6 +2,7 @@ import { drawCarrierDust, drawSwayingRope, ropeLean } from './carrier-life.js';
 import { isDrawable } from './ride-art.js';
 import { drawLights } from '../scene/scene-lights.js';
 import { drawFx } from '../scene/ambient/fx-sprite.js';
+import { lightLeft } from './open-day.js';
 
 // a floor that lies under water (`sunk`) gives way there: until it has, it is drawn with the zone, the
 // flood before it, and only then with the heroes it lets fall
@@ -45,8 +46,9 @@ function drawRopePicture(context, { image, x, skyY, footY }) {
   }
 }
 
-// a hanging carrier's ropes run from its knot up off the top of the screen
-function drawRopes(painter, { carrier, left, footY, skyY, colors, tick }) {
+// a hanging carrier's ropes run from its knot up off the top of the screen, or to a pulley in sight
+// (`held`), where one that `ropeStills` hangs straight down
+function drawRopes(painter, { carrier, left, footY, skyY, held, colors, tick }) {
   (carrier.ropes ?? []).forEach((offset, index) => {
     const x = left + offset;
     if (isDrawable(carrier.rope)) {
@@ -56,7 +58,7 @@ function drawRopes(painter, { carrier, left, footY, skyY, colors, tick }) {
     }
 
     if (carrier.ropeSway) {
-      const lean = ropeLean(carrier, { tick, index });
+      const lean = held && carrier.ropeStills ? 0 : ropeLean(carrier, { tick, index });
       drawSwayingRope(painter, { x, top: skyY, foot: footY, lean, colors });
 
       return;
@@ -67,16 +69,21 @@ function drawRopes(painter, { carrier, left, footY, skyY, colors, tick }) {
   });
 }
 
+// once it has arrived there is no ride left to tell how far its lamp has paled
+const lampShare = ({ daylight }, { progress, arrived }) =>
+  daylight && arrived ? 0 : lightLeft(daylight, progress);
+
 function drawGlow(painter, { carrier, left, topY, look }) {
   const tick = look.tick ?? 0;
-  if (carrier.glow && look.halo) {
+  const day = lampShare(carrier, look);
+  if (carrier.glow && look.halo && day > 0.5) {
     const lights = [[carrier.glow[0], topY + carrier.glow[1]]];
     drawLights(painter.context, { halo: look.halo, lights, x: left, tick });
   }
 
   // its painted lamp lights only once its zone is cleared (`lamp`, or else `lit`, as it waits for
   // the heroes and rides), or burns low till then (`alight`, that share of its light)
-  const share = (look.lamp ?? look.lit) ? 1 : (carrier.alight ?? 0);
+  const share = day * ((look.lamp ?? look.lit) ? 1 : (carrier.alight ?? 0));
   const glows = share ? (carrier.glows ?? []) : [];
   glows.forEach(({ name, at, size, alpha }, index) => {
     const [width, height] = size;
@@ -101,7 +108,8 @@ export function drawCarrier(painter, { carrier, spot, look, colors }) {
   const tick = look.tick ?? 0;
 
   // the ropes end at the top of the carrier's picture, where its knot or its rings are
-  drawRopes(painter, { carrier, left, footY: topY + 2, skyY: look.skyY, colors, tick });
+  const ropes = { footY: topY + 2, skyY: look.skyY, held: look.held };
+  drawRopes(painter, { carrier, left, ...ropes, colors, tick });
 
   painter.context.drawImage(image, left, topY);
   drawGlow(painter, { carrier, left, topY, look });

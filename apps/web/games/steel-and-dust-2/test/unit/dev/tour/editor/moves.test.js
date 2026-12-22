@@ -1,6 +1,12 @@
 import { describe, expect, it } from 'vitest';
 
-import { behindOps, copyOps, fieldOps, moveOps } from '../../../../../dev/tour/src/editor/moves.js';
+import {
+  behindOps,
+  canCopy,
+  copyOps,
+  fieldOps,
+  moveOps,
+} from '../../../../../dev/tour/src/editor/moves.js';
 import { applyOps } from '../../../../../dev/tour/src/editor/spec-ops.js';
 
 const SPEC = {
@@ -65,6 +71,26 @@ describe('dragging a thing in the scene', () => {
     expect(
       applyOps(raised, moveOps(raised, ref('fences', 0), { dx: 2, dy: -1 })).zones[0].fences,
     ).toEqual([[297, 10]]);
+  });
+
+  it('moves a thing to fell with every shore that holds it, and never copies it without them', () => {
+    const tower = { at: 288, top: 48, look: 'tower', shores: [{ at: 328 }, { at: 376 }] };
+    const tree = { at: 500, top: 32, look: 'tree' };
+    const spec = { zones: [{ topples: [tower, tree] }] };
+    const drag = (index) =>
+      applyOps(spec, moveOps(spec, ref('topples', index), { dx: 16, dy: -8 })).zones[0].topples[
+        index
+      ];
+
+    expect(drag(0)).toEqual({
+      at: 304,
+      top: 56,
+      look: 'tower',
+      shores: [{ at: 344 }, { at: 392 }],
+    });
+    expect(drag(1)).toEqual({ at: 516, top: 40, look: 'tree' });
+    expect(canCopy(ref('topples', 0))).toBe(false);
+    expect(canCopy(ref('platforms', 0))).toBe(true);
   });
 
   it('raises a cover by its `where`, and a deck on legs with its legs', () => {

@@ -15,6 +15,7 @@ import { PHNOM_KULEN } from './phnom-kulen.js';
 import { PINE_RIDGE } from './pine-ridge.js';
 import { PREAH_VIHEAR } from './preah-vihear.js';
 import { RAIDER_CAMP } from './raider-camp.js';
+import { SAMBOR_PREI_KUK } from './sambor-prei-kuk.js';
 import { SANDSTORM_PASS } from './sandstorm-pass.js';
 import { TA_PROHM } from './ta-prohm.js';
 import { TONLE_SAP } from './tonle-sap.js';
@@ -51,4 +52,5 @@ export const PAINTED_BACKDROPS = {
   kohRong: KOH_RONG,
   banteaySrei: BANTEAY_SREI,
   phnomDa: PHNOM_DA,
+  samborPreiKuk: SAMBOR_PREI_KUK,
 };

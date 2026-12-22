@@ -3,11 +3,11 @@ import { drawLayerPicture } from '../../../../src/render/scene/layer-warp.js';
 
 const image = { width: 100, height: 40 };
 
-function drawsOf(layer, tick) {
+function drawsOf(layer, tick, turn) {
   const draws = [];
   const context = { drawImage: (...args) => draws.push(args) };
 
-  drawLayerPicture(context, { image, ...layer }, { x: 10, y: 5, tick });
+  drawLayerPicture(context, { image, ...layer }, { x: 10, y: 5, tick, turn });
 
   return draws;
 }
@@ -38,5 +38,33 @@ describe('a layer that moves within itself', () => {
     expect(above[5]).toBe(10);
     expect(Math.max(...shifts.map(Math.abs))).toBe(1);
     expect(new Set(shifts).size).toBeGreaterThan(1);
+  });
+
+  it('holds hanging roots where they grow and swings them further the lower they hang', () => {
+    const hang = { from: 4, to: 40, amount: 6, period: 200 };
+    const shifts = (tick) =>
+      rowsAt(drawsOf({ hang }, tick))
+        .filter((draw) => draw[2] >= 4)
+        .map((draw) => draw[5] - 10);
+    const swung = shifts(75);
+
+    expect(swung[0]).toBe(0);
+    expect(swung.at(-1)).toBeGreaterThanOrEqual(3);
+    expect(swung).toEqual([...swung].sort((first, second) => first - second));
+    expect(shifts(175).at(-1)).toBeLessThanOrEqual(-3);
+  });
+
+  it('shakes what hangs harder and faster once its boss has turned', () => {
+    const hang = { from: 4, to: 40, amount: 2, period: 400, turned: { amount: 8, period: 80 } };
+    const reach = (turn) =>
+      Math.max(
+        ...Array.from({ length: 80 }, (_, tick) =>
+          Math.abs(rowsAt(drawsOf({ hang }, tick, turn)).at(-1)[5] - 10),
+        ),
+      );
+
+    expect(reach(undefined)).toBe(reach(0));
+    expect(reach(0.5)).toBeGreaterThan(reach(0));
+    expect(reach(1)).toBeGreaterThan(reach(0.5));
   });
 });

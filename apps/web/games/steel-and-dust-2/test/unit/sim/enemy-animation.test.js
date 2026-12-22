@@ -117,6 +117,24 @@ describe('enemyAnimation', () => {
     expect(enemyAnimation(fighter({ state: 'getup', stateTime: 15 }), SPRITE)).toEqual(['ko', 5]);
   });
 
+  it('walks a beaten lion home on its feet, and leaves it stone with its garland on', () => {
+    const lion = { ...SPRITE, strips: { ...SPRITE.strips, stone: { row: 7, frames: 7 } } };
+    const enemy = fighter({ state: 'ko', animTime: 0, resting: { step: 'walk' } });
+    expect(enemyAnimation(enemy, lion)[0]).toBe('walk');
+
+    enemy.resting = { step: 'hop', time: 0 };
+    expect(enemyAnimation(enemy, lion)).toEqual(['pounce', 1]);
+
+    enemy.resting.time = 20;
+    expect(enemyAnimation(enemy, lion)).toEqual(['pounce', 6]);
+
+    enemy.resting = { step: 'sit' };
+    expect(enemyAnimation(enemy, lion)).toEqual(['stone', 0]);
+
+    enemy.animTime = 500;
+    expect(enemyAnimation(enemy, lion)).toEqual(['stone', 6]);
+  });
+
   it("plays a move's own strip on its timeline, holding each frame until the next one starts", () => {
     const move = { id: 'horn', startup: 10, active: 30, recovery: 10, frameAt: [0, 5, 10, 40] };
     const frameAt = (moveTime) =>

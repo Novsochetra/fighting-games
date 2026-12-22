@@ -17,12 +17,18 @@ describe('a lake on the road', () => {
     expect(heights[1900]).toBe(184);
   });
 
-  it('keeps the color of its water and the reach of its egrets, where the zone names them', () => {
+  it('keeps the color of its water, the reach of its egrets and its shallows, where the zone names them', () => {
     const heights = new Int16Array(2000);
-    const spec = { ...SPEC, wash: 'silt', egrets: 240 };
-    const [span] = carveLakes([spec], [ZONE], heights);
+    const named = [
+      { wash: 'silt', egrets: 240 },
+      { wash: 'teal', egrets: 0, landing: 72 },
+    ];
 
-    expect(span).toMatchObject({ wash: 'silt', egrets: 240 });
+    for (const more of named) {
+      const [span] = carveLakes([{ ...SPEC, ...more }], [ZONE], heights);
+
+      expect(span).toMatchObject(more);
+    }
   });
 
   it('moors its boats in a row from the near bank, each sailing as far as the lead boat must', () => {
@@ -35,10 +41,11 @@ describe('a lake on the road', () => {
     expect(ferry.mooring + ferry.width).toBe(1900);
   });
 
-  it('lies on the Tonle Sap and the old canal of Phnom Da alone, its boats on decks level with the road', () => {
+  it('lies on the Tonle Sap, the old canal of Phnom Da and round Sambor Prei Kuk alone, its boats on decks level with the road', () => {
     const lakes = MISSIONS.filter((mission) => mission.terrain.water.some((span) => span.lake));
 
-    expect(lakes.map((mission) => mission.theme)).toEqual(['tonleSap', 'phnomDa']);
+    expect(lakes.map((mission) => mission.theme)).toEqual(['tonleSap', 'phnomDa', 'samborPreiKuk']);
     expect(lakes[0].boats.length).toBeGreaterThan(1);
+    expect(lakes[2].boats.length).toBeGreaterThan(1);
   });
 });

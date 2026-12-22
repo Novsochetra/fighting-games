@@ -2,6 +2,7 @@ import { CHARACTER_PALETTES } from '../../art/character-palettes.js';
 import { GROUND_Y } from '../../config.js';
 import { ENEMY_TYPES } from '../../data/enemies/enemy-types.js';
 import { PLAYER_TYPE } from '../../data/player.js';
+import { randomBetween } from '../../lib/math.js';
 
 function startingWeapon(side, def) {
   return side === 'player' ? { id: 'fists', durability: Infinity } : { id: def.weapon };
@@ -54,7 +55,7 @@ export function createFighter(side, kind, x, y = GROUND_Y) {
   const def = side === 'player' ? PLAYER_TYPE : ENEMY_TYPES[kind];
   const animTime = (Math.random() * 60) | 0;
   const cooldown = 30 + ((Math.random() * 40) | 0);
-  const spacing = 46 + Math.random() * 34;
+  const spacing = randomBetween(...(def.spacing ?? [46, 80]));
 
   return {
     side,

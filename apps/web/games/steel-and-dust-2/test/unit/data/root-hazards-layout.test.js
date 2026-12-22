@@ -52,6 +52,49 @@ describe('the hazards the roots hold over a tiled zone', () => {
     ]);
   });
 
+  it('keeps which block comes down in crumbs and dust, and the look of a prop', () => {
+    const spec = {
+      fallingBlocks: [{ at: 400, crumbs: true }],
+      timberProps: [{ at: 500, crumbs: true, look: 'b' }],
+    };
+
+    expect(layoutFallingBlocks([spec], [ZONE], terrain)[0]).toMatchObject({ crumbs: true });
+    expect(layoutTimberProps([spec], [ZONE], terrain)).toEqual([
+      { x: 800, floor: GROUND_Y, crumbs: true, look: 'b' },
+    ]);
+  });
+
+  it('never lets go by itself a block without a trigger', () => {
+    const [block] = layoutFallingBlocks([{ fallingBlocks: [{ at: 400 }] }], [ZONE], terrain);
+
+    expect(block.trigger).toBe(Infinity);
+  });
+
+  it('keeps a prop whose block stays, and how big it is', () => {
+    const spec = { timberProps: [{ at: 500, stays: true, size: [28, 24] }] };
+
+    expect(layoutTimberProps([spec], [ZONE], terrain)).toEqual([
+      { x: 800, floor: GROUND_Y, stays: true, size: [28, 24] },
+    ]);
+  });
+
+  it('keeps the wave a root strike names, that it waits for the boss to turn, and its own strip', () => {
+    const beat = { at: 600, every: 120, first: 30 };
+    const spec = {
+      rootStrikes: [
+        { ...beat, wave: 0 },
+        { ...beat, turned: true },
+        { ...beat, sprite: 'spRoot' },
+      ],
+    };
+    const [named, turned, ownRoot] = layoutRootStrikes([spec], [ZONE]);
+
+    expect(named).toMatchObject({ wave: 0, lastWave: 2 });
+    expect(turned).toMatchObject({ turned: true });
+    expect(turned).not.toHaveProperty('wave');
+    expect(ownRoot).toMatchObject({ sprite: 'spRoot' });
+  });
+
   it("sets each root strike's beat to the zone's last wave, its glow gold unless it names one", () => {
     const strikes = layoutRootStrikes([SPEC], [ZONE]);
 

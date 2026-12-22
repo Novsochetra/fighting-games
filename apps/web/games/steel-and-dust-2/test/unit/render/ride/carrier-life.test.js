@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { createPainter } from '../../../../src/render/painter.js';
+import { drawCarrier } from '../../../../src/render/ride/carrier.js';
 import {
   drawCarrierDust,
   drawSwayingRope,
@@ -69,5 +70,22 @@ describe('a swaying rope', () => {
 
     expect(Math.abs(leans[0])).toBeLessThanOrEqual(2);
     expect(leans[0]).not.toBeCloseTo(leans[1]);
+  });
+
+  it('hangs straight down from a pulley in sight where its carrier says so (`ropeStills`)', () => {
+    const picture = { ready: true, image: { width: 80, height: 60 } };
+    const carrier = { picture, frames: [], top: 60, ropes: [40], ropeSway: 2 };
+    const look = { tick: 15, skyY: 0, held: true };
+    const spot = { x: 100, width: 80, floor: 150 };
+    const columnsOf = (options) => {
+      const rects = rectsOf((painter) =>
+        drawCarrier(painter, { carrier: { ...carrier, ...options }, spot, look, colors: COLORS }),
+      );
+
+      return new Set(rects.filter(({ color }) => color === 'sienna').map(({ x }) => x));
+    };
+
+    expect(columnsOf({ ropeStills: true })).toEqual(new Set([140]));
+    expect(columnsOf({}).size).toBeGreaterThan(1);
   });
 });

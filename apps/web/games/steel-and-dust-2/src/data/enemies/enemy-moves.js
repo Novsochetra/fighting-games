@@ -14,13 +14,16 @@ import { KHLENG_MOVES } from './moves/khleng-moves.js';
 import { MELEE_MOVES } from './moves/melee-moves.js';
 import { OX_MOVES } from './moves/ox-moves.js';
 import { NAGA_MOVES } from './moves/naga-moves.js';
+import { PAIR_MOVES } from './moves/pair-moves.js';
 import { PHARAOH_MOVES } from './moves/pharaoh-moves.js';
 import { PHEH_MOVES } from './moves/pheh-moves.js';
 import { QUEEN_MOVES } from './moves/queen-moves.js';
 import { RAIDER_MOVES } from './moves/raider-moves.js';
 import { RANGED_MOVES } from './moves/ranged-moves.js';
-import { YEAK_MOVES } from './moves/yeak-moves.js';
 import { RIVER_MOVES } from './moves/river-moves.js';
+import { SINGHA_MOVES } from './moves/singha-moves.js';
+import { TEMPLE_MOVES } from './moves/temple-moves.js';
+import { YEAK_MOVES } from './moves/yeak-moves.js';
 
 export const ENEMY_MOVES = normalizeMoves({
   ...RAIDER_MOVES,
@@ -41,8 +44,11 @@ export const ENEMY_MOVES = normalizeMoves({
   ...KHLA_MOVES,
   ...KHLENG_MOVES,
   ...JUNGLE_MOVES,
+  ...TEMPLE_MOVES,
   ...CROC_KING_MOVES,
   ...PHEH_MOVES,
   ...RIVER_MOVES,
   ...YEAK_MOVES,
+  ...SINGHA_MOVES,
+  ...PAIR_MOVES,
 });

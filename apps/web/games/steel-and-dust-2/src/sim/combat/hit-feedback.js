@@ -76,7 +76,7 @@ export function showDamageNumber(game, hit, { direction, damage }) {
   const playerHit = isPlayer(hit.attacker);
   game.floaters.push({
     x: hit.x + randomBetween(-3, 3),
-    y: hit.y - 6,
+    y: (hit.numberY ?? hit.y) - 6,
     text: String(Math.round(damage)),
     color: damageNumberColor(hit.attacker, damage),
     time: 0,

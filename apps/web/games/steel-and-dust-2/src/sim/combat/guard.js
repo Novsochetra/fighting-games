@@ -1,4 +1,5 @@
 import { isParrying } from '../bosses/guard-counter.js';
+import { isStone } from '../bosses/stone.js';
 
 export function isGuarding(fighter) {
   if (fighter.airborne) {
@@ -31,6 +32,10 @@ function breaksGuard(move) {
 
 // a boss's guard turns every blow from the front but an ultimate (guard-counter.js)
 export function blocksHit(attacker, target, move) {
+  if (isStone(target)) {
+    return true;
+  }
+
   if (isParrying(target)) {
     return !move.ultimate && isFacing(target, attacker);
   }

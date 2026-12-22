@@ -1,4 +1,5 @@
 import { COLORS } from '../../art/colors.js';
+import { isStone } from '../bosses/stone.js';
 import { floorUnder } from '../fighters/terrain-motion.js';
 import { releaseToken } from '../fighters/tokens.js';
 import { shake } from '../fx/camera-fx.js';
@@ -6,10 +7,12 @@ import { addSparks } from '../fx/particles.js';
 
 const RISE_GRACE = 150;
 
+const isMovable = (enemy) =>
+  enemy.side === 'enemy' && enemy.state !== 'ko' && !isStone(enemy) && !enemy.def?.wades;
+
 function knockBackNearby(game, hero) {
   for (const enemy of game.fighters) {
-    const stays = enemy.side !== 'enemy' || enemy.state === 'ko' || enemy.def?.wades;
-    if (stays || Math.abs(enemy.x - hero.x) >= 90) {
+    if (!isMovable(enemy) || Math.abs(enemy.x - hero.x) >= 90) {
       continue;
     }
 

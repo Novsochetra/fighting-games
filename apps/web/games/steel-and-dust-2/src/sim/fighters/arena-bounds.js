@@ -35,10 +35,10 @@ export function onScreen(game, x, margin) {
   return clamp(x, left + margin, right - margin);
 }
 
-// between two roads the hero runs off screen and back on, and a raider stays aboard its engine
-// boat until the boat is alongside
+// between two roads the hero runs off screen and back on, a raider stays aboard its engine boat until
+// the boat is alongside, and one on a wall top (stage/posts.js) at his post until his wave comes
 const runsFree = (game, fighter) =>
-  (fighter === game.player && game.gateRun?.free) || Boolean(fighter.aboard);
+  (fighter === game.player && game.gateRun?.free) || Boolean(fighter.aboard || fighter.posted);
 
 // a raider on a lake is held to the zone, not the screen, whose edge scrolls on with the boats
 // and would push it off its deck, or off a perch he is posted on far ahead of them

@@ -32,6 +32,23 @@ describe("a zone's scene cut on a line instead of fading", () => {
     expect(zoneCut(reached, ownOff, 1)).toEqual({ from: -Infinity, to: 2476 });
   });
 
+  it('ends a scene that asks for it (`cutOwnEnd`) with its own stretch, the zone after uncut', () => {
+    const ridden = {
+      zones: [
+        { left: 300, right: 1452, scene: 'rim' },
+        { left: 1752, right: 2520, scene: 'ruin' },
+        { left: 2820, right: 3780, scene: 'cellar' },
+      ],
+    };
+    const ruin = { cutOwnEnd: true };
+    const scenes = { byName: { rim: { cutAt: 1304 }, ruin, cellar: {} } };
+    const ownOff = { byName: { rim: { cutAt: 1304 }, ruin: {}, cellar: {} } };
+
+    expect(zoneCut(ridden, scenes, 1)).toEqual({ from: 1604, to: 2670 });
+    expect(zoneCut(ridden, scenes, 2)).toBeNull();
+    expect(zoneCut(ridden, ownOff, 1)).toEqual({ from: 1604, to: Infinity });
+  });
+
   it('draws inside the cut only, and nothing where it is off the screen', () => {
     const { context, log } = createRecordingContext(null);
     let drawn = 0;

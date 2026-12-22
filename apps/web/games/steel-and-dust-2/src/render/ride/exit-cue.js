@@ -102,8 +102,15 @@ function drawHalo(painter, { x, width, floor, tick, halo }) {
 }
 
 // the cue that a cleared zone's lift waits for the heroes (`light`, a column of light, or `halo`,
-// a soft round glow), or its floor is about to give (`dust`)
+// a soft round glow), or its floor is about to give (`dust`, or `arrow` alone over one that has dust
+// of its own)
 export function drawExitCue(painter, spot) {
+  if (spot.style === 'arrow') {
+    drawExitArrow(painter, spot);
+
+    return;
+  }
+
   if (spot.style === 'dust') {
     drawDust(painter, spot);
   } else {

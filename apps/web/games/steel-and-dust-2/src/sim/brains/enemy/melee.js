@@ -1,7 +1,13 @@
+import { randomBetween } from '../../../lib/math.js';
 import { startMove } from '../../fighters/actions.js';
 import { onOneLevel } from '../../fighters/terrain-motion.js';
 import { ledgeBehind } from './climb.js';
+import { loiter } from './loiter.js';
 import { standStill, walk } from './movement.js';
+import { tryTug } from './tug.js';
+
+const LUNGE_RANGE = [40, 72];
+const SPACING = [40, 84];
 
 // how often, a tick, a raider just out of reach lunges, unless its type has a chance of its own
 const LUNGE = 0.04;
@@ -17,7 +23,9 @@ function tryAttack(game, fighter, distance) {
     return true;
   }
 
-  if (def.lunge && distance > 40 && distance < 72 && Math.random() < (def.lungeChance ?? LUNGE)) {
+  const [near, far] = def.lungeRange ?? LUNGE_RANGE;
+  const isInReach = distance > near && distance < far;
+  if (def.lunge && isInReach && Math.random() < (def.lungeChance ?? LUNGE)) {
     startMove(game, fighter, def.lungeMove || 'lunge');
     return true;
   }
@@ -38,9 +46,21 @@ function isReady(game, fighter, playerDown) {
   );
 }
 
+function actsAtOnce(game, fighter, { distance, playerDown }) {
+  if (fighter.def.tugMove && tryTug(game, fighter, { playerDown })) {
+    return true;
+  }
+
+  if (isReady(game, fighter, playerDown) && tryAttack(game, fighter, distance)) {
+    return true;
+  }
+
+  return Boolean(fighter.def.loiters) && !fighter.hasToken && loiter(game, fighter);
+}
+
 // a raider holding an attack token closes in; the rest circle at their own distance
 export function thinkMelee(game, fighter, { distance, playerDown }) {
-  if (isReady(game, fighter, playerDown) && tryAttack(game, fighter, distance)) {
+  if (actsAtOnce(game, fighter, { distance, playerDown })) {
     return;
   }
 
@@ -52,7 +72,7 @@ export function thinkMelee(game, fighter, { distance, playerDown }) {
   } else {
     standStill(fighter);
     if (Math.random() < 0.01) {
-      fighter.ai.spacing = 40 + Math.random() * 44;
+      fighter.ai.spacing = randomBetween(...(fighter.def.spacing ?? SPACING));
     }
   }
 }

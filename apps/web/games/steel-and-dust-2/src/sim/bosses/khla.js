@@ -30,14 +30,19 @@ const SPRING_VY = -12;
 const LEDGE_Y = -90;
 const DIVE_FROM = { behind: 60, up: 170 };
 
-export function warnOfRoar(game, boss) {
+export function warnOfRoar(game, boss, move) {
   const hero = heroNear(game, boss.x);
   const color = BOSS_ULT_COLORS[boss.kind].title;
-  addFloatText(game, { x: hero.x, y: hero.y - 48, text: 'Jump!', color });
+  addFloatText(game, { x: hero.x, y: hero.y - 48, text: move.roar.text ?? 'Jump!', color });
 }
 
 export function roarRing(game, boss, move, time) {
-  addBurst(game, { sprite: 'howl', ...bodyPoint(boss, MOUTH), scale: bodySize(boss, RING_SIZE) });
+  const from = bodyPoint(boss, boss.def?.mouth ?? MOUTH);
+  addBurst(game, {
+    sprite: boss.def?.ringLook ?? 'howl',
+    ...from,
+    scale: bodySize(boss, RING_SIZE),
+  });
   if (time === move.roar.rings[0] && !move.roar.at) {
     game.io.sfx('roar', false, { x: boss.x });
   }
@@ -89,11 +94,13 @@ export function markDive(game, boss, move) {
   // it comes down out of the side of the arena with more room, so it never starts past a wall
   const side = x > (bounds.min + bounds.max) / 2 ? 1 : -1;
 
-  boss.ai.dive = {
-    to: { x, y },
-    from: { x: x - side * DIVE_FROM.behind, y: y - DIVE_FROM.up },
-  };
-  boss.facing = side;
+  // one already waiting overhead (a lion on its lintel) drops from where it is
+  const from = move.skyDive.fromHere
+    ? { x: boss.x, y: boss.y }
+    : { x: x - side * DIVE_FROM.behind, y: y - DIVE_FROM.up };
+
+  boss.ai.dive = { to: { x, y }, from };
+  boss.facing = move.skyDive.fromHere ? Math.sign(x - boss.x) || boss.facing : side;
 
   markPounce(game, { x, y, side: boss.side, life: move.startup - move.skyDive.markAt });
 }

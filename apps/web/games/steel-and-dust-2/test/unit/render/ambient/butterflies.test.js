@@ -87,6 +87,28 @@ describe('ambient butterflies', () => {
     });
   });
 
+  it('beat through four poses with darker margins on their wings, where a scene asks', () => {
+    const colors = (tick) =>
+      new Set(
+        rectsOf({ ...oneButterfly, margined: true }, { tick, cameraX: 200 }).map(
+          (rect) => rect.color,
+        ),
+      );
+    const shapes = (margined) =>
+      new Set(
+        ticksUpTo(600, 1).map((tick) => {
+          const rects = rectsOf({ ...oneButterfly, margined }, { tick, cameraX: 200 });
+          const { x, y } = corner(rects);
+
+          return JSON.stringify(rects.map((rect) => [rect.x - x, rect.y - y, rect.color]));
+        }),
+      );
+
+    expect(colors(0).size).toBe(3);
+    expect(shapes(false).size).toBe(2);
+    expect(shapes(true).size).toBe(4);
+  });
+
   it('move with the camera by their drift and wrap sideways', () => {
     const still = rectsOf(oneButterfly, { tick: 90, cameraX: 200 });
     expect(still.length).toBeGreaterThan(0);

@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { blockPicture, wallHoles } from '../../../../src/render/scene/falling-blocks.js';
+import { createPainter } from '../../../../src/render/painter.js';
+import {
+  blockPicture,
+  drawFallingBlocks,
+  wallHoles,
+} from '../../../../src/render/scene/falling-blocks.js';
+import { createRecordingContext } from '../../../support/recording-canvas.js';
 
 const NAMES = {
   block: 'stone',
@@ -20,6 +26,11 @@ describe('the picture of a block the roots hold', () => {
   it("is the prop's own stone for one a prop held, falling and at rest", () => {
     expect(blockPicture({ propped: true, state: 'falling' }, NAMES)).toBe('prop');
     expect(blockPicture({ propped: true, state: 'rested' }, NAMES)).toBe('prop');
+    expect(blockPicture({ propped: true, stays: true, state: 'landed' }, NAMES)).toBe('prop');
+  });
+
+  it("is a prop's own look where it has one", () => {
+    expect(blockPicture({ propped: true, look: 'b', state: 'falling' }, NAMES)).toBe('prop-b');
   });
 });
 
@@ -55,5 +66,33 @@ describe('the holes fallen bricks leave in the wall', () => {
     expect(holesOf({ state: 'landed', stays: true })).toEqual([]);
     expect(holesOf({ state: 'falling', propped: true })).toEqual([]);
     expect(wallHoles({ backdrop, mission })).toEqual([]);
+  });
+});
+
+describe('how far off the screen a block is still drawn', () => {
+  const stone = { ready: true, image: { width: 32, height: 32, recordingId: () => 'stone' } };
+  const isDrawn = (block) => {
+    const { context, log } = createRecordingContext(null);
+    const landed = { ceiling: 40, floor: 184, y: 184, stays: true, state: 'landed', ...block };
+    drawFallingBlocks(createPainter(context), {
+      game: { tickCount: 0, fallingBlocks: [landed] },
+      backdrop: { tiles: { dress: { stone }, kits: {} }, fallingBlocks: { block: 'stone' } },
+      mission: { theme: 'taProhm', zones: [] },
+      cameraX: 1000,
+    });
+
+    return log.some((entry) => entry.startsWith('drawImage(stone'));
+  };
+
+  it('is as far as its own picture reaches', () => {
+    expect(isDrawn({ x: 970 })).toBe(true);
+    expect(isDrawn({ x: 950 })).toBe(false);
+    expect(isDrawn({ x: 1384 + 50 })).toBe(false);
+  });
+
+  it('is as far as its dust rolls where it comes down in crumbs', () => {
+    expect(isDrawn({ x: 950, crumbs: true })).toBe(true);
+    expect(isDrawn({ x: 1384 + 80, crumbs: true })).toBe(true);
+    expect(isDrawn({ x: 900, crumbs: true })).toBe(false);
   });
 });

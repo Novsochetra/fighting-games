@@ -30,6 +30,13 @@ export function createRecordingContext(canvas) {
   const log = [];
   const state = { fillStyle: '#000000', globalAlpha: 1 };
   const methods = {
+    // clear pixels, as a stretch's lamps and shades read the stone they fall on
+    getImageData: (x, y, width, height) => {
+      log.push(`getImageData(${[x, y, width, height].join(',')})`);
+
+      return { width, height, data: new Uint8ClampedArray(width * height * 4) };
+    },
+
     createRadialGradient: (...args) => {
       log.push(`createRadialGradient(${args.join(',')})`);
 

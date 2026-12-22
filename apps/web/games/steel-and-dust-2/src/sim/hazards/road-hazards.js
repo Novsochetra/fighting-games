@@ -6,7 +6,7 @@ import { createConveyors, updateConveyors } from './conveyors.js';
 import { createFallingBlocks, updateFallingBlocks } from './falling-blocks.js';
 import { createFallingPlanks, updateFallingPlanks } from './falling-planks.js';
 import { createRootStrikes, updateRootStrikes } from './root-strikes.js';
-import { createTimberProps } from './timber-props.js';
+import { createTimberProps, updateTimberProps } from './timber-props.js';
 import { createCrumbles, updateCrumbles } from './crumbles.js';
 import { updateWind } from '../stage/wind.js';
 import { createFences, updateFences } from './fences.js';
@@ -21,6 +21,7 @@ import { createSlabs, updateSlabs } from './slabs.js';
 import { createSpikeTraps, updateSpikeTraps } from './spike-traps.js';
 import { updateStepBlocks } from './step-blocks.js';
 import { createTempleBoulders, updateTempleBoulders } from './temple-boulders.js';
+import { createTopples, updateTopples } from './topples.js';
 import { createTowers, updateTowers } from './towers.js';
 import { createTrees, updateTrees } from './trees.js';
 import { createVents, updateVents } from './vents.js';
@@ -49,6 +50,7 @@ export function createRoadHazards(mission) {
     rootStrikes: createRootStrikes(mission.rootStrikes),
     timberProps: createTimberProps(mission.timberProps),
     crumbles: createCrumbles(mission.crumbles),
+    topples: createTopples(mission.topples),
     covers: createCovers(mission.covers, mission.zones),
     lakeRaid: createLakeRaid(),
     stepBlocks: [],
@@ -75,10 +77,12 @@ export function updateRoadHazards(game) {
   updateBreakables(game);
   updateFences(game);
   updateFallingPlanks(game);
+  updateTimberProps(game);
   updateFallingBlocks(game);
   updateRootStrikes(game);
   updateWind(game);
   updateCrumbles(game);
+  updateTopples(game);
   updateCovers(game);
   updateLakeRaid(game);
   updateStepBlocks(game);

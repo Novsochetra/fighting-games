@@ -5,6 +5,7 @@ import { exitWaiting, isRiding } from '../../../../src/sim/stage/exits.js';
 import { currentZone } from '../../../../src/sim/stage/mission.js';
 import { placeHero } from '../timeline/seek.js';
 import { foesHealth, knockOutFoes, standingFoes } from './foes.js';
+import { toppleComing } from './shores.js';
 import { steer } from './steer.js';
 
 const PROGRESS = 6;
@@ -17,13 +18,14 @@ const STALL_TICKS = 600;
 const EDGE = 40;
 
 export function createMemory() {
-  return { bestX: null, still: 0, stall: 0, health: 0, jumpHeld: 0 };
+  return { bestX: null, still: 0, stall: 0, health: 0, jumpHeld: 0, leftUp: new Set() };
 }
 
-// only the road counts: a fight, or a wait for a lift, holds the hero on purpose
+// only the road counts: a fight, or a wait for a lift or a falling bridge, holds the hero on purpose
 function trackProgress(game, memory) {
   const hero = game.player;
-  const held = standingFoes(game).length > 0 || exitWaiting(game) || isRiding(game);
+  const waits = exitWaiting(game) || isRiding(game) || Boolean(toppleComing(game));
+  const held = standingFoes(game).length > 0 || waits;
   if (
     held ||
     memory.bestX === null ||
@@ -59,10 +61,13 @@ export function keepAlive(game) {
   game.lives = Math.max(game.lives, 2);
 }
 
+// a zone with a way down in it is closed behind that: he waits there for raiders he outran
+const isPastExit = ({ exit }, x) => Boolean(exit) && x > exit.x + exit.width;
+
 function stepPast(game, memory) {
   const hero = game.player;
   const atEdge = game.arena && hero.x > game.arena.right - EDGE;
-  if (atEdge) {
+  if (atEdge || isPastExit(currentZone(game), hero.x)) {
     return null;
   }
 
@@ -97,7 +102,10 @@ export function drive(game, memory, { quickFights }) {
   }
 
   trackProgress(game, memory);
-  trackFight(game, memory, quickFights);
+  // a boss who waits at a ride's end is on the screen all the way up to him
+  if (!isRiding(game)) {
+    trackFight(game, memory, quickFights);
+  }
 
   const intent = steer(game, memory, currentZone(game));
   const stuckAt = intent.nudge ? stepPast(game, memory) : null;

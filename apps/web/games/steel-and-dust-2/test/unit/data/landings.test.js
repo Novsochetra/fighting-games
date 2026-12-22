@@ -28,11 +28,15 @@ describe('the landings on the lake', () => {
     ]);
   });
 
-  it("lie on the Tonle Sap and Phnom Da's canal alone: two piers at the lake and the raft in the pool", () => {
+  it('lie at each lake, two on its banks, and one more in the pool of the Tonle Sap', () => {
     const withLandings = MISSIONS.filter((mission) => mission.landings.length);
     const lake = tonleSap.terrain.water.find((span) => span.lake);
 
-    expect(withLandings.map((mission) => mission.theme)).toEqual(['tonleSap', 'phnomDa']);
+    expect(withLandings.map((mission) => mission.theme)).toEqual([
+      'tonleSap',
+      'phnomDa',
+      'samborPreiKuk',
+    ]);
     expect(tonleSap.landings.map((landing) => [landing.kind, landing.x])).toEqual([
       ['pierMarket', lake.from],
       ['pierForest', lake.to],
@@ -53,7 +57,13 @@ describe('the landing sprites', () => {
   // the road's boards start one row over the line a fighter's feet stand on, and so does a
   // landing's deck; a post or a lamp may stand up over the boards
   it("have a landing's deck boards start one row over its anchor beside the anchor", () => {
-    const decks = { pierMarket: [-40, -1], pierForest: [1, 120], poolRaft: [-150, 150] };
+    const decks = {
+      pierMarket: [-40, -1],
+      pierForest: [1, 120],
+      poolRaft: [-150, 150],
+      spStageNear: [-90, -1],
+      spStageFar: [1, 46],
+    };
     const solidShare = (image, y, [from, to], anchorX) => {
       let solid = 0;
       for (let x = anchorX + from; x <= anchorX + to; x++) {
@@ -73,7 +83,7 @@ describe('the landing sprites', () => {
   });
 
   it('never end a piece flush with the edge of its frame, where it would look sliced off', () => {
-    for (const name of ['pierMarket', 'pierForest', 'poolRaft']) {
+    for (const name of ['pierMarket', 'pierForest', 'poolRaft', 'spStageNear', 'spStageFar']) {
       const image = art(name);
       for (let y = 0; y < image.height; y++) {
         expect(image.alpha(image.width - 1, y), `${name} right edge, row ${y}`).toBe(0);

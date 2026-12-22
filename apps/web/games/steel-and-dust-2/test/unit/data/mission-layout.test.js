@@ -63,6 +63,14 @@ describe('laying out a mission', () => {
     ]);
   });
 
+  it('keeps where a boss waits for the hero, and how long he sleeps on once met', () => {
+    const wavesOf = (gate) => layoutMission({ ...SPEC, zones: [gate] }, 0).zones[0].waves;
+    const gate = { boss: 'colossus', label: 'Gate', bossWaitsAt: 250 };
+
+    expect(wavesOf({ ...gate, bossWakes: 90 })[0]).toMatchObject({ waitsAt: 550, wakes: 90 });
+    expect(wavesOf(gate)[0]).not.toHaveProperty('wakes');
+  });
+
   it('keeps the way a wave ambushes the hero, and lays out its raiders as any wave', () => {
     const zones = [
       { screens: 2, waves: [['grunt'], dropIn(['knife', 'grunt']), burrowIn(['ghoul'])] },

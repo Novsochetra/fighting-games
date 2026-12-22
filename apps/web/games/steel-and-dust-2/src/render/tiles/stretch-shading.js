@@ -5,3 +5,9 @@ export function stretchShading(shading, shade) {
 
   return { ...shading, color, rimColor: shade.rim };
 }
+
+export const groundShade = ({ shadow, rim, kitShades }) => ({
+  color: shadow,
+  rim,
+  kits: kitShades,
+});

@@ -17749,7 +17749,7 @@
     0
    ],
    "continues": 0,
-   "banner": "All clear",
+   "banner": "Mission complete",
    "hint": null,
    "boss": null,
    "player": {
@@ -17835,7 +17835,7 @@
     0
    ],
    "continues": 0,
-   "banner": "All clear",
+   "banner": "Mission complete",
    "hint": null,
    "boss": null,
    "player": {
@@ -17921,7 +17921,7 @@
     0
    ],
    "continues": 0,
-   "banner": "All clear",
+   "banner": "Mission complete",
    "hint": null,
    "boss": null,
    "player": {
@@ -18007,7 +18007,7 @@
     0
    ],
    "continues": 0,
-   "banner": "All clear",
+   "banner": "Mission complete",
    "hint": null,
    "boss": null,
    "player": {
@@ -18093,7 +18093,7 @@
     0
    ],
    "continues": 0,
-   "banner": "All clear",
+   "banner": "Mission complete",
    "hint": null,
    "boss": null,
    "player": {
@@ -18179,7 +18179,7 @@
     0
    ],
    "continues": 0,
-   "banner": "All clear",
+   "banner": "Mission complete",
    "hint": null,
    "boss": null,
    "player": {
@@ -18265,7 +18265,7 @@
     0
    ],
    "continues": 0,
-   "banner": "All clear",
+   "banner": "Mission complete",
    "hint": null,
    "boss": null,
    "player": {
@@ -18351,7 +18351,7 @@
     0
    ],
    "continues": 0,
-   "banner": "All clear",
+   "banner": "Mission complete",
    "hint": null,
    "boss": null,
    "player": {
@@ -18437,7 +18437,7 @@
     0
    ],
    "continues": 0,
-   "banner": "All clear",
+   "banner": "Mission complete",
    "hint": null,
    "boss": null,
    "player": {
@@ -18523,7 +18523,7 @@
     0
    ],
    "continues": 0,
-   "banner": "All clear",
+   "banner": "Mission complete",
    "hint": null,
    "boss": null,
    "player": {
@@ -18609,7 +18609,7 @@
     0
    ],
    "continues": 0,
-   "banner": "All clear",
+   "banner": "Mission complete",
    "hint": null,
    "boss": null,
    "player": {
@@ -18658,20 +18658,17 @@
   },
   {
    "tick": 4770,
-   "mode": "clear",
+   "mode": "play",
    "zone": 0,
    "wave": -1,
-   "arena": [
-    300,
-    1452
-   ],
+   "arena": null,
    "score": 25766,
    "combo": [
     0,
     0,
     0
    ],
-   "camX": 614.0263124265209,
+   "camX": 0,
    "meter": 8.400000000000002,
    "tokens": 2,
    "timers": [
@@ -18681,13 +18678,13 @@
     0,
     0,
     0,
-    338,
+    0,
     3584,
     0,
     0,
     0,
     0,
-    0
+    36
    ],
    "camera": [
     0,
@@ -18695,51 +18692,66 @@
     0
    ],
    "continues": 0,
-   "banner": "All clear",
+   "banner": "Mission 22",
    "hint": null,
    "boss": null,
    "player": {
     "kind": "player",
-    "x": 775.3063124265209,
-    "y": 120,
+    "x": 71.75,
+    "y": 184,
     "vx": 0,
     "vy": 0,
-    "state": "win",
-    "stateTime": 3,
-    "hp": 57,
+    "state": "idle",
+    "stateTime": 0,
+    "hp": 100,
     "facing": 1,
-    "weapon": "spear",
-    "durability": 7,
+    "weapon": "sword",
+    "durability": null,
     "airborne": false,
     "move": null,
-    "moveTime": 19,
+    "moveTime": 0,
     "juggle": 0,
     "invincible": 0,
     "hitstop": 0,
     "token": false,
     "entering": false,
-    "cooldown": 64,
-    "spacing": 63.14198277750984
+    "cooldown": 57,
+    "spacing": 49.9937458592467
    },
-   "floods": [
-    187.68444444444444,
-    196,
-    192,
-    192,
-    196,
-    200,
-    200
+   "enemies": [
+    {
+     "kind": "grunt",
+     "x": 824,
+     "y": 200,
+     "vx": 0,
+     "vy": 0,
+     "state": "idle",
+     "stateTime": 0,
+     "hp": 36,
+     "facing": -1,
+     "weapon": "none",
+     "airborne": false,
+     "move": null,
+     "moveTime": 0,
+     "juggle": 0,
+     "invincible": 0,
+     "hitstop": 0,
+     "token": false,
+     "entering": false,
+     "cooldown": 56,
+     "spacing": 51.82558277109638
+    }
    ],
-   "enemies": [],
    "world": {
-    "particles": "bcbcebc84be587a2",
+    "particles": "c9d58992f941fe1b",
     "effects": "da39a3ee5e6b4b0d",
     "floaters": "da39a3ee5e6b4b0d",
     "shockwaves": "da39a3ee5e6b4b0d",
     "projectiles": "da39a3ee5e6b4b0d",
     "summons": "da39a3ee5e6b4b0d",
-    "pickups": "8a3c2752663c012b",
-    "crates": "d2c9b760fd715627"
+    "pickups": "da39a3ee5e6b4b0d",
+    "crates": "48c970d3fe7cdfa7",
+    "topples": "81c2e2563541d215"
    }
   }
  ],
@@ -18755,7 +18767,7 @@
    "tick": 120,
    "frame": {
     "calls": 3124,
-    "digest": "af1a65771b310072"
+    "digest": "1006bc388c33d258"
    }
   },
   {
@@ -18832,126 +18844,126 @@
    "tick": 1440,
    "frame": {
     "calls": 3429,
-    "digest": "2c83bdf7f3c389c6"
+    "digest": "f58935b1036da908"
    }
   },
   {
    "tick": 1560,
    "frame": {
     "calls": 3309,
-    "digest": "ca2d7c9f62a99e07"
+    "digest": "a109e1f252067e8d"
    }
   },
   {
    "tick": 1680,
    "frame": {
     "calls": 3101,
-    "digest": "048b5ada72811daf"
+    "digest": "9e2daf4ba529385d"
    }
   },
   {
    "tick": 1800,
    "frame": {
     "calls": 3978,
-    "digest": "a2737ac2b2e82d16"
+    "digest": "da2f5ec5081e6a43"
    }
   },
   {
    "tick": 1920,
    "frame": {
     "calls": 3102,
-    "digest": "bb6546ac39e624c4"
+    "digest": "963b54a6adc0a8c8"
    }
   },
   {
    "tick": 2040,
    "frame": {
     "calls": 3812,
-    "digest": "a7f6ac0102d16d1d"
+    "digest": "f180508fb93a4867"
    }
   },
   {
    "tick": 2160,
    "frame": {
     "calls": 3039,
-    "digest": "3ff41d7091da9a04"
+    "digest": "e85b8719fa70a64e"
    }
   },
   {
    "tick": 2280,
    "frame": {
     "calls": 3009,
-    "digest": "6a790d98e8245a4f"
+    "digest": "5192bb73e57997cc"
    }
   },
   {
    "tick": 2400,
    "frame": {
     "calls": 3097,
-    "digest": "c834373e8653ff48"
+    "digest": "29d38288df5e68fa"
    }
   },
   {
    "tick": 2520,
    "frame": {
     "calls": 3308,
-    "digest": "d9998a9a3a25b814"
+    "digest": "7c1816d9f5aa9d41"
    }
   },
   {
    "tick": 2640,
    "frame": {
     "calls": 3022,
-    "digest": "75acddb631a187f3"
+    "digest": "25c83b7d24dbab6b"
    }
   },
   {
    "tick": 2760,
    "frame": {
     "calls": 2932,
-    "digest": "d5b128effb567f8e"
+    "digest": "8ab0a71a16751434"
    }
   },
   {
    "tick": 2880,
    "frame": {
     "calls": 2873,
-    "digest": "c67a51ffc748f378"
+    "digest": "5cc9eccb538c8336"
    }
   },
   {
    "tick": 3000,
    "frame": {
     "calls": 3934,
-    "digest": "e03d0a88f86939cb"
+    "digest": "3eaa8855d3a91dfd"
    }
   },
   {
    "tick": 3120,
    "frame": {
     "calls": 2909,
-    "digest": "4689905d39025f58"
+    "digest": "9bc980717c415286"
    }
   },
   {
    "tick": 3240,
    "frame": {
     "calls": 3314,
-    "digest": "0abcda7186021dfb"
+    "digest": "dc9dd5e1ba66a202"
    }
   },
   {
    "tick": 3360,
    "frame": {
     "calls": 2856,
-    "digest": "e6644649ca910ed4"
+    "digest": "c43009bbcef12fcb"
    }
   },
   {
    "tick": 3480,
    "frame": {
     "calls": 3059,
-    "digest": "dce3d0923b9f51f0"
+    "digest": "36ff986cc68bd97c"
    }
   },
   {
@@ -18993,7 +19005,7 @@
    "tick": 4200,
    "frame": {
     "calls": 3003,
-    "digest": "bd67e744dcc217a8"
+    "digest": "91887c1071161bc7"
    }
   },
   {
@@ -19013,15 +19025,15 @@
   {
    "tick": 4560,
    "frame": {
-    "calls": 3185,
-    "digest": "f440f5ea21d2827c"
+    "calls": 3451,
+    "digest": "b16fb283361d0439"
    }
   },
   {
    "tick": 4680,
    "frame": {
-    "calls": 3188,
-    "digest": "7cc75ed9afbdff2f"
+    "calls": 3454,
+    "digest": "5e8ca71600185011"
    }
   }
  ]

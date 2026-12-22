@@ -1,9 +1,11 @@
+import { toppleSpan } from '../../../../src/data/topples.js';
 import { isFlat } from '../../../../src/sim/fighters/terrain-motion.js';
 import { drownedBetween } from '../../../../src/sim/hazards/flood-shore.js';
 import { exitWaiting, isRiding } from '../../../../src/sim/stage/exits.js';
 import { isFightingRide } from '../../../../src/sim/stage/ride-fights.js';
 import { isWall, waterAt } from '../../../../src/sim/stage/terrain.js';
 import { nearestFoe } from './foes.js';
+import { shoreToStrike, toppleComing } from './shores.js';
 
 const REACH = 26;
 const LOOK_AHEAD = 6;
@@ -14,6 +16,11 @@ const NUDGE_AFTER = 300;
 const ATTACK_EVERY = 8;
 // a raider this far over the hero's head is on a ledge: the hero jumps to strike it
 const HIGH_ABOVE = 40;
+// how near a shore he strikes it from, and how far past its ends he stands clear of a falling one
+const SHORE_REACH = 20;
+const CLEAR = 14;
+// a shore he cannot get at in this long is left up, and he goes on without the bridge
+const GIVE_UP_AFTER = 420;
 
 const idle = () => ({ move: 0, jump: false, light: false, nudge: false });
 
@@ -74,6 +81,48 @@ function walkOn(game, memory, direction = 1) {
   return intent;
 }
 
+function keepClear(game, topple) {
+  const { from, to } = toppleSpan(topple);
+  const { x } = game.player;
+  const intent = idle();
+  if (x > from - CLEAR && x < to + CLEAR) {
+    intent.move = x < (from + to) / 2 ? -1 : 1;
+    intent.jump = wallAhead(game);
+  }
+
+  return intent;
+}
+
+function fellShore(game, memory, shore) {
+  const hero = game.player;
+  const gap = shore.x - hero.x;
+  if (Math.abs(gap) > SHORE_REACH) {
+    return walkOn(game, memory, Math.sign(gap));
+  }
+
+  const intent = idle();
+  intent.move = gap && Math.sign(gap) !== hero.facing ? Math.sign(gap) : 0;
+  intent.light = game.tickCount % ATTACK_EVERY === 0;
+  intent.jump = hero.y - shore.y > HIGH_ABOVE;
+
+  return intent;
+}
+
+function steerBridge(game, memory) {
+  const coming = toppleComing(game);
+  if (coming) {
+    return keepClear(game, coming);
+  }
+
+  const shore = shoreToStrike(game, memory.leftUp);
+  if (shore && memory.still > GIVE_UP_AFTER) {
+    memory.leftUp.add(shore);
+    memory.still = 0;
+  }
+
+  return shore && fellShore(game, memory, shore);
+}
+
 const onlyRides = (game) => isRiding(game) && !isFightingRide(game);
 
 export function steer(game, memory, zone) {
@@ -88,6 +137,11 @@ export function steer(game, memory, zone) {
 
   if (isRiding(game)) {
     return idle();
+  }
+
+  const felling = steerBridge(game, memory);
+  if (felling) {
+    return felling;
   }
 
   if (exitWaiting(game) && zone?.exit) {

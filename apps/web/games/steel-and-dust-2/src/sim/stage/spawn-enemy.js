@@ -1,6 +1,7 @@
 import { COLORS } from '../../art/colors.js';
-import { bossHpOn } from '../../data/boss-toughness.js';
+import { PAIR_HP_SHARE, bossHpOn } from '../../data/boss-toughness.js';
 import { ENEMY_TYPES } from '../../data/enemies/enemy-types.js';
+import { giveTwin, layToSleep, wakeLead } from '../bosses/pair.js';
 import { createFighter } from '../fighters/create-fighter.js';
 import { screenEdges } from '../fighters/arena-bounds.js';
 import { shake } from '../fx/camera-fx.js';
@@ -25,7 +26,8 @@ function bossTitle(game, boss) {
 }
 
 function growBossHp(game, boss) {
-  const hp = bossHpOn(game.missionIndex, boss.def.hp);
+  const { hp: ownHp, twin } = boss.def;
+  const hp = bossHpOn(game.missionIndex, twin ? ownHp * PAIR_HP_SHARE : ownHp);
   Object.assign(boss, { hp, maxHp: hp, hpLag: hp });
 }
 
@@ -71,13 +73,18 @@ function announceBoss(game, boss) {
 function meetBoss(game, enemy) {
   if (enemy.def.boss) {
     growBossHp(game, enemy);
+    giveTwin(game, enemy);
+    wakeLead(game, enemy);
     game.boss = enemy;
     announceBoss(game, enemy);
   }
 }
 
 export function placeWaiting(game, kind, x) {
-  return spawnRaiderAt(game, kind, { x, y: groundAt(game.terrain, x) });
+  const waiting = spawnRaiderAt(game, kind, { x, y: groundAt(game.terrain, x) });
+  layToSleep(game, waiting);
+
+  return waiting;
 }
 
 export function spawnWaiting(game, kind, x) {

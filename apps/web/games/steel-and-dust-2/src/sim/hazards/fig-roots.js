@@ -17,8 +17,8 @@ export function rootLineReach(fighter, { count, gap }) {
 }
 
 // a root that bursts up through the road at `x` once `delay` ticks are up, its spot cracking and
-// glowing first if it is `marked`
-export function plantRoot(game, { x, delay, marked, direction, side, glow }) {
+// glowing first if it is `marked`, drawn from a road's own strip if it names one (`sprite`)
+export function plantRoot(game, { x, delay, marked, direction, side, glow, sprite }) {
   game.projectiles.push({
     kind: 'figRoot',
     x,
@@ -29,6 +29,7 @@ export function plantRoot(game, { x, delay, marked, direction, side, glow }) {
     time: -delay,
     marked,
     glow,
+    ...(sprite && { sprite }),
     damage: ROOT_DAMAGE,
     hitTargets: new Set(),
   });
@@ -40,6 +41,7 @@ const plantBossRoot = (game, boss, spot) =>
     direction: boss.facing,
     side: boss.side,
     glow: boss.def?.rootGlow ?? null,
+    sprite: boss.def?.rootSprite,
   });
 
 function rootLine(game, boss, { count, gap, every }, direction) {

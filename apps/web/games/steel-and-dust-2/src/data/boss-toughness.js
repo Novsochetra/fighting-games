@@ -5,6 +5,9 @@ export const BOSS_ULT_SHARE = 0.5;
 // again on a later road is tougher too
 export const BOSS_HP_GROWTH = 0.04;
 
+// two bodies with one health are struck twice wherever they stand together, so it is that much more
+export const PAIR_HP_SHARE = 1.25;
+
 export function bossHpOn(missionIndex, baseHp) {
   return Math.round(baseHp * (1 + BOSS_HP_GROWTH * missionIndex));
 }

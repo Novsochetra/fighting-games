@@ -56,7 +56,11 @@ function highestBeside(mission, deck) {
     groundAt(terrain, x),
   );
 
-  const planks = (mission.fallingPlanks ?? []).map(({ x, y }) => ({ x: x - 32, y, width: 64 }));
+  const planks = (mission.fallingPlanks ?? []).map(({ x, y, width = 64 }) => ({
+    x: x - width / 2,
+    y,
+    width,
+  }));
   const near = (other) =>
     other !== deck &&
     other.y > deck.y &&

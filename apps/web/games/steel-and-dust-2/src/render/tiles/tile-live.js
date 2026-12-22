@@ -1,7 +1,10 @@
 import { drawLights } from '../scene/scene-lights.js';
 import { tileHash } from './tile-cells.js';
 import { drawBolting } from './tile-bolting.js';
+import { dartOf } from './tile-darting.js';
 import { drawTakingOff } from './tile-taking-off.js';
+import { drawFleeing } from './tile-fleeing.js';
+import { hoverOf } from './tile-hover.js';
 import { dressLights } from './tile-dress.js';
 
 const sprungUnder = ({ art, left }, look) =>
@@ -32,11 +35,12 @@ function drawAwake(context, { piece, look }) {
 }
 
 // a piece that plays its frames (a tuft of grass, a flame, a strip of cloth), each piece on a beat of
-// its own; one that bends in the wind (`wind`) plays its later half while a gust blows
+// its own; one that bends in the wind (`wind`) plays its later half while a gust blows, or from when its
+// zone's boss turns (`wind: 'turned'`)
 function drawPlaying(context, { piece, look }) {
   const { art, left, top } = piece;
   const half = Math.ceil(art.frames.length / 2);
-  const gusting = art.wind && look.gusting;
+  const gusting = art.wind === 'turned' ? look.turned : look.gusting;
   const frames = art.wind
     ? art.frames.slice(gusting ? half : 0, gusting ? undefined : half)
     : art.frames;
@@ -47,7 +51,9 @@ function drawPlaying(context, { piece, look }) {
   }
 
   const doused = isDoused(piece, look.daybreak);
-  context.drawImage(doused ? look.daybreak.out.image : frame.image, left, top);
+  const [dx, dy] = hoverOf(piece, look.tick);
+  const y = top + dy - dartOf(piece, look);
+  context.drawImage(doused ? look.daybreak.out.image : frame.image, left + dx, y);
 }
 
 // every fire going out on the same tick would read as a switch thrown, not a morning coming
@@ -88,6 +94,8 @@ export function drawLive(context, { live, look }) {
       drawFlying(context, { piece, look });
     } else if (piece.art.bolts && piece.art.frames.length) {
       drawTakingOff(context, { piece, look });
+    } else if (piece.art.flees) {
+      drawFleeing(context, { piece, look });
     } else if (piece.art.frames.length) {
       drawPlaying(context, { piece, look });
     } else if (piece.sways) {

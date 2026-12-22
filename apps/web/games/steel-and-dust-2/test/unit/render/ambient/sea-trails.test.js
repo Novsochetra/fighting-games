@@ -53,3 +53,57 @@ describe('a trail that warns of a wave', () => {
     expect(trailRuns(FISH, { game: null, cameraX: 100 })).toBe(true);
   });
 });
+
+describe('a painted bird that flies across', () => {
+  const bird = { ...FISH, sprite: undefined, frames: ['up', 'down'], period: 10 };
+  const picture = (name) => ({ ready: true, image: { width: 30, height: 6, name } });
+  const sprites = { up: picture('up'), down: picture('down') };
+  const draws = [];
+  const context = {
+    save: () => {},
+    restore: () => {},
+
+    drawImage: (image, ...args) =>
+      draws.push({
+        name: image.name,
+        x: args[4],
+        y: args[5],
+        blend: context.globalCompositeOperation,
+        alpha: context.globalAlpha,
+      }),
+  };
+
+  function drawAt(trail, { tick, cameraX = 0 }) {
+    draws.length = 0;
+    drawSeaTrails({ context }, { effect: { trails: [trail] }, tick, cameraX, sprites });
+
+    return draws[0];
+  }
+
+  it('beats its wings, a frame every `period` ticks', () => {
+    expect(drawAt(bird, { tick: 45 }).name).toBe('up');
+    expect(drawAt(bird, { tick: 55 }).name).toBe('down');
+  });
+
+  it('is laid on as it is painted when it says so, and added as light when it does not', () => {
+    expect(drawAt({ ...bird, blend: 'source-over' }, { tick: 45 }).blend).toBe('source-over');
+    expect(drawAt(bird, { tick: 45 }).blend).toBe('lighter');
+  });
+
+  it('is whole from the first wing beat when it comes in from off the screen (`solid`)', () => {
+    expect(drawAt(bird, { tick: 3 }).alpha).toBeLessThan(0.2);
+    expect(drawAt({ ...bird, solid: true }, { tick: 3 }).alpha).toBe(1);
+  });
+
+  it("keeps to its plate's pace", () => {
+    expect(drawAt({ ...bird, parallax: 0.25 }, { tick: 50, cameraX: 200 }).x).toBe(100 - 50 - 15);
+  });
+
+  it('comes down as it goes where it is a leaf (`falls`), and flies level where it is not', () => {
+    const leaf = { ...bird, falls: 90 };
+
+    expect(drawAt(leaf, { tick: 0 }).y).toBe(200);
+    expect(drawAt(leaf, { tick: 75 }).y).toBe(245);
+    expect(drawAt(bird, { tick: 75 }).y).toBe(200);
+  });
+});

@@ -1,8 +1,11 @@
 import { COLORS } from '../../art/colors.js';
+import { activeEnd } from '../../data/moves/define-move.js';
+import { clamp } from '../../lib/math.js';
 import { startMove } from '../fighters/actions.js';
-import { placeOnGround } from '../fighters/terrain-motion.js';
+import { isFlat } from '../fighters/terrain-motion.js';
 import { shake } from '../fx/camera-fx.js';
 import { addSparks } from '../fx/particles.js';
+import { STEP_UP, floorBelow } from '../stage/terrain.js';
 import { fistOf } from './chain-fist.js';
 
 // the hook bites a hero at the chest and holds them where his chop lands (ox-moves.js): his own
@@ -16,6 +19,9 @@ const HOOK_BITE = 14;
 const RING_LEAD = 3;
 const HELD = 999;
 const PULL_SPEED = 6;
+// up onto the deck he stands on, or down off one over him: more than a step a tick, or the floor under
+// the hero's feet would take them back each time (terrain-motion.js)
+const LIFT_SPEED = STEP_UP * 1.5;
 // let go as he raises the hammer, a hero stays reeling till the chop comes down
 const LET_GO_STUN = 18;
 
@@ -24,7 +30,7 @@ const LET_GO_STUN = 18;
 function pinHook(hook, hero) {
   const boss = hook.owner;
   const toward = Math.sign(boss.x - hero.x) || -boss.facing;
-  const ring = hero.x + toward * HOOK_BITE * boss.scale;
+  const ring = hero.x + toward * (boss.def.hook?.bite ?? HOOK_BITE) * boss.scale;
   const lead = fistOf(boss).x + boss.facing * RING_LEAD * boss.scale;
   hook.x = (ring - lead) * boss.facing < 0 ? lead : ring;
   hook.y = hero.y - CHEST;
@@ -42,14 +48,27 @@ export function grab(game, hook) {
   game.io.sfx('blunt', false, { x: hook.x });
 }
 
-// the hero is dragged along the ground to the spot his chop lands on
+// a caught hero is brought to the level he stands on himself, a deck as much as the road; over a gap
+// the line holds them up
+function level(terrain, hero, boss) {
+  if (isFlat(terrain)) {
+    return;
+  }
+
+  const floor = floorBelow(terrain, hero.x, boss.y - STEP_UP);
+  const to = Math.min(floor, Math.max(hero.y, boss.y));
+  hero.y += clamp(to - hero.y, -LIFT_SPEED, LIFT_SPEED);
+  Object.assign(hero, { vy: 0, airborne: false });
+}
+
+// the hero is dragged along the ground to the spot his chop lands on, reeling all the way
 export function dragIn(game, hook) {
   const { owner: boss, chop } = hook;
   const { hero } = hook;
   const gap = boss.x + boss.facing * HOLD_AT * boss.scale - hero.x;
   hero.x += Math.sign(gap) * Math.min(PULL_SPEED, Math.abs(gap));
-  hero.vx = 0;
-  placeOnGround(game.terrain, hero);
+  Object.assign(hero, { vx: 0, stateTime: HELD });
+  level(game.terrain, hero, boss);
   pinHook(hook, hero);
   if (Math.abs(gap) <= PULL_SPEED) {
     hook.state = 'held';
@@ -57,17 +76,29 @@ export function dragIn(game, hook) {
   }
 }
 
+export const isCaught = ({ state }) => state === 'pull' || state === 'held';
+
 export function letGo(game, hook) {
   hook.dead = true;
   const { hero } = hook;
-  if (hook.state === 'pull' || hook.state === 'held') {
+  if (isCaught(hook) && hero.state === 'hurt') {
     hero.stateTime = Math.min(hero.stateTime, LET_GO_STUN);
+  }
+}
+
+// a hero who slips off the hook leaves him nothing to pull, and he stands down
+export function loseHero(game, hook) {
+  const { owner } = hook;
+  letGo(game, hook);
+  if (owner.move?.hook) {
+    owner.moveTime = Math.max(owner.moveTime, activeEnd(owner.move));
   }
 }
 
 export function holdHero(game, hook) {
   const { hero } = hook;
   hero.vx = 0;
+  level(game.terrain, hero, hook.owner);
   pinHook(hook, hero);
   if (hook.owner.moveTime >= hook.owner.move.letGoAt) {
     letGo(game, hook);

@@ -53,6 +53,14 @@ baskets of lime.
 `pd-drift-canal.png` (a log, a snag, a dugout keel up, 80×36 each) is drawn by
 `pd_zone_canal_hazards.py`.
 
+Sambor Prei Kuk's pieces come out of `concepts/stages/sambor-prei-kuk/scripts/`, and
+`src/data/sambor-lake-sprites.js` gives their frames. `sp_rides.py` makes `sp-stage-near.png`,
+`sp-stage-far.png`, `sp-wake.png`, `sp-egret.png` and every `../boats/sp-*.png`. `sp_breakables.py`
+packs `sambor-prei-kuk-breakables.png` (a water jar, a crate, a basket of bricks, rice sacks, a resin
+pot, a rack of gourds, whole and then broken), `sambor-prei-kuk-fence.png` (the raiders' palisade,
+drawn by `sp_zone_moat_palisade.py`) and `sambor-prei-kuk-planks.png` (a loose length of the rope
+bridge, drawn by `sp_zone_ravine_bridge.py`).
+
 The tool also builds `../boats/speedboat-wreck.png` from `../boats/speedboat.png` itself: the
 raiders' engine boat with its planks burnt in patches, two ragged holes knocked in its side, its
 flag's fly end torn away and the deck fire's flame on its engine, in the same frame, drawn where a

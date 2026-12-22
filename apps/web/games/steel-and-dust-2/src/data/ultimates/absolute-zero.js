@@ -11,7 +11,14 @@ export const ABSOLUTE_ZERO = {
   sheathTicks: 4,
   shatterAt: 122,
   end: 152,
-  cut: { damage: 4, knockback: [0, 0], hitstop: 3, hitstun: 90, ultimate: true },
+  cut: {
+    damage: 4,
+    knockback: [0, 0],
+    hitstop: 3,
+    hitstun: 90,
+    ultimate: true,
+    inTurn: true,
+  },
   shatter: {
     damage: 26,
     knockback: [2.4, -6.4],

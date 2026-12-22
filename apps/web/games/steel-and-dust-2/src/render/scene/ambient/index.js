@@ -56,6 +56,7 @@ import { drawSeaTrails } from './sea-trails.js';
 import { drawLoops } from './loops.js';
 import { drawSwallows } from './swallows.js';
 import { drawSwimmers } from './swimmers.js';
+import { drawBoatMirrors } from './boat-mirrors.js';
 
 export { wrapX } from './motion.js';
 
@@ -118,6 +119,7 @@ const AMBIENT_EFFECTS = {
   swimmers: { draw: drawSwimmers, color: 'glints' },
   swallows: { draw: drawSwallows, color: null },
   dropRings: { draw: drawDropRings, color: 'rain' },
+  boatMirrors: { draw: drawBoatMirrors, color: 'glints' },
 };
 
 const hasColor = ({ color }, colors) => color === null || Boolean(colors?.[color]);

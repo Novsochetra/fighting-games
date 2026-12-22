@@ -14,6 +14,7 @@ import { NAGA_KIT } from './naga.js';
 import { PHARAOH_KIT } from './pharaoh.js';
 import { PHEH_KIT } from './pheh.js';
 import { QUEEN_KIT } from './queen.js';
+import { SINGHA_KIT, SINGHA_MOSS_KIT } from './singha.js';
 import { YEAK_KIT } from './yeak.js';
 import { YUTTHKA_KIT } from './yutthka.js';
 
@@ -42,4 +43,6 @@ export const BOSS_KITS = {
   yutthka: YUTTHKA_KIT,
   pheh: PHEH_KIT,
   yeak: YEAK_KIT,
+  singha: SINGHA_KIT,
+  singhaMoss: SINGHA_MOSS_KIT,
 };

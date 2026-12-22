@@ -29,13 +29,14 @@ describe('a boss who is beaten', () => {
   const seenAt = (kind, fields) =>
     ticks.filter((stateTime) => drawn(kind, { state: 'ko', stateTime, ...fields }).isSeen);
 
-  it('blinks out where he fell, but not one who yields', () => {
+  it('blinks out where he fell, but not one who yields or goes home', () => {
     const blinking = seenAt('khan');
     expect(blinking.length).toBeGreaterThan(0);
     expect(blinking.length).toBeLessThan(ticks.length);
 
     expect(seenAt('yeak')).toEqual(blinking);
     expect(seenAt('yeak', { yielding: { phase: 'bow', time: 40, sunk: 0 } })).toEqual(ticks);
+    expect(seenAt('singha', { resting: { step: 'shake', time: 40 } })).toEqual(ticks);
   });
 });
 

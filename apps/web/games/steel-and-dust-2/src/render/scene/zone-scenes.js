@@ -4,9 +4,11 @@ import { rideProgress } from '../../sim/stage/ride-motion.js';
 import { daybreakOf, daybreakShare, thinnedBy } from './daybreak.js';
 import { drawFlow } from './layer-flows.js';
 import { floodShift } from './layer-float.js';
+import { laidWith, layerStrength } from './layer-laying.js';
 import { drawLayerPicture } from './layer-warp.js';
 import { drawLights } from './scene-lights.js';
 import { layerShare } from './layer-share.js';
+import { turnShare } from './boss-turn.js';
 import { drawZonePlates } from './zone-plates.js';
 import { insideCut, zoneCut } from './zone-cut.js';
 
@@ -83,25 +85,20 @@ function drawLayer(context, placed, look) {
     return;
   }
 
-  const thin = thinnedOnLook(layer, zone, look);
-  if (veiled || thin < 1) {
-    context.globalAlpha = share * thin;
-  }
+  const alpha = share * thinnedOnLook(layer, zone, look) * layerStrength(layer, look.game);
 
   // a canopy hanging into the view bobs a pixel in the wind (`bob`)
   const bob = layer.bob ? Math.round(layer.bob * Math.sin(tick / 55)) : 0;
   const carried = sinkOf(layer, zone, look) + floodShift(layer, look.game, cameraX);
   const offsetY = (layer.offsetY ?? 0) + carried + bob;
   const lights = (layer.lights ?? []).map(([x, y]) => [x, y + offsetY]);
-  for (const x of driftedTiles(layer, layerTiles(layer, span, cameraX, anchored), tick)) {
-    drawLayerPicture(context, layer, { x, y: offsetY, tick });
-    drawFlow(context, layer.flow, { x, y: offsetY, tick });
-    drawLights(context, { halo, lights, x, tick });
-  }
-
-  if (veiled || thin < 1) {
-    context.globalAlpha = 1;
-  }
+  laidWith(context, { alpha, veiled, blend: layer.blend }, () => {
+    for (const x of driftedTiles(layer, layerTiles(layer, span, cameraX, anchored), tick)) {
+      drawLayerPicture(context, layer, { x, y: offsetY, tick, turn: look.turn });
+      drawFlow(context, layer.flow, { x, y: offsetY, tick });
+      drawLights(context, { halo, lights, x, tick });
+    }
+  });
 }
 
 function thinnedOnLook(layer, zone, look) {
@@ -110,9 +107,7 @@ function thinnedOnLook(layer, zone, look) {
   return daybreak ? thinnedBy(daybreak, layer, daybreakShare(look.game, daybreak)) : 1;
 }
 
-// every zone's layers of one plane, the farthest first: near where two zones meet, a slow layer
-// of the next zone already shows, and it must stay behind this zone's nearer one
-export function layersOfPlane(mission, zoneScenes, plane) {
+function placedLayers(mission, zoneScenes, plane) {
   const placed = mission.zones.flatMap((zone, index) => {
     const scene = zoneScenes.byName[zone.scene];
     if (!scene) {
@@ -141,11 +136,26 @@ export function layersOfPlane(mission, zoneScenes, plane) {
   return placed.sort((first, second) => depth(first) - depth(second));
 }
 
+// a road's layers never change places while it is played, and every frame asks for them
+const placedOn = new WeakMap();
+
+// every zone's layers of one plane, the farthest first: near where two zones meet, a slow layer
+// of the next zone already shows, and it must stay behind this zone's nearer one
+export function layersOfPlane(mission, zoneScenes, plane) {
+  const known = placedOn.get(mission);
+  const planes = known?.zoneScenes === zoneScenes ? known.planes : {};
+  planes[plane] ??= placedLayers(mission, zoneScenes, plane);
+  placedOn.set(mission, { zoneScenes, planes });
+
+  return planes[plane];
+}
+
 // under a ride's open sky a layer that stands near the road (`ride: false`: water, a wall, the
 // next tiers) is left out of the still sky, as the road it stands on scrolls away under the heroes;
 // the zone ahead's band brings its own down with it (`riding: 'grounded'`), only those
 // and as the ride ends its near fronts come into place: the grass at its foot (`riding: 'near'`)
-// from below, the leaves over it (`'overhead'`) from above
+// from below, the leaves over it (`'overhead'`) from above; a zone left can sink away with only
+// what stands in it (`'standing'`), as roots cut to hang off the screen's top would show the cut
 const isNear = (layer) => (layer.parallax ?? 1) > 1;
 const isOverhead = (layer) => (layer.offsetY ?? 0) < 0;
 
@@ -153,6 +163,7 @@ const RIDE_SHOWS = {
   grounded: (layer) => layer.ride === false,
   near: (layer) => isNear(layer) && !isOverhead(layer),
   overhead: (layer) => isNear(layer) && isOverhead(layer),
+  standing: (layer) => isNear(layer) && !layer.hang,
 };
 
 const shownOnRide = ({ layer }, riding) =>
@@ -186,9 +197,10 @@ export function drawZoneScenes(painter, setLayer, scene, plane) {
   setLayer(0, true);
   const rideShare = riding === true && game.stage?.exit ? rideProgress(game.stage.exit) : 0;
   const halo = zoneScenes.halo;
-  const look = { cameraX, tick: game.tickCount, halo, mission, rideShare, game, zoneScenes };
-  const placedLayers = layersOfPlane(mission, zoneScenes, plane);
-  for (const placed of placedLayers.filter((each) => shownOnRide(each, riding))) {
+  const [tick, turn] = [game.tickCount, turnShare(game)];
+  const look = { cameraX, tick, turn, halo, mission, rideShare, game, zoneScenes };
+  const layers = layersOfPlane(mission, zoneScenes, plane);
+  for (const placed of layers.filter((each) => shownOnRide(each, riding))) {
     drawPlaced(painter.context, placed, look);
   }
 }

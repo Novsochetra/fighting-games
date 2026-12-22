@@ -19,14 +19,19 @@ function calledIn(kind) {
   return kit ? kitMoves(kit).flatMap((id) => ENEMY_MOVES[id].packKind ?? []) : [];
 }
 
-const waveKinds = ({ waves, exit }) =>
-  [...waves, ...(exit?.fights ?? [])].flatMap(({ kinds }) => kinds);
+// a boss of two bodies brings his twin
+const bodiesOf = (kind) => [kind, ENEMY_TYPES[kind].twin ?? []].flat();
+
+// a wave's raiders and the ones it has standing about from the start
+const kindsOf = ({ kinds, standing = [] }) => [...kinds, ...standing.map(({ kind }) => kind)];
+
+const waveKinds = ({ waves, exit }) => [...waves, ...(exit?.fights ?? [])].flatMap(kindsOf);
 
 // every kind that can walk onto a mission's road: its waves (its mid-bosses and boss among them)
 // and those who come aboard its rides, the reinforcements its raiders and a war horn call, and a pack a boss howls in
 export function missionEnemyKinds(index) {
   const mission = missionAt(index);
-  const waves = mission.zones.flatMap(waveKinds);
+  const waves = mission.zones.flatMap(waveKinds).flatMap(bodiesOf);
   const kinds = new Set([...waves, ...mission.reinforcements]);
   for (const kind of [...kinds]) {
     calledIn(kind).forEach((called) => kinds.add(called));

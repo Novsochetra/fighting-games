@@ -3,9 +3,11 @@ import { EDGE, EMPTY_TILE, tileAt } from '../../../../../packages/map/src/tile-g
 import { breakIntoRubble } from './auto-backs.js';
 import { stripLayer } from './auto-grid.js';
 import { lipOf } from './auto-pieces.js';
-import { stretchCanvas } from './stretch-canvas.js';
+import { letGoCanvas, stretchCanvas } from './stretch-canvas.js';
 import { castShade, shadeWalls } from './strip-back-shade.js';
 import { layWorldTile } from './strip-cells.js';
+import { layCrest } from './strip-crest.js';
+import { breakReturns } from './strip-returns.js';
 import { cellAt, drawLips, drawRims, fillBoxOf } from './strip-rims.js';
 import { TILE } from './tile-cells.js';
 
@@ -93,8 +95,8 @@ function layTexture(context, texture, back) {
 }
 
 // the back walls of a strip zone, on a sheet of their own, so their shade falls on them alone
-export function drawStripBacks(context, { stretch, terrain, tiles, looks, masses }) {
-  const { backs } = stretch.zone.tiles;
+export function* stripBackSteps(context, { stretch, terrain, tiles, looks, masses }) {
+  const { backs, hollows } = stretch.zone.tiles;
   if (!backs.length) {
     return;
   }
@@ -105,16 +107,24 @@ export function drawStripBacks(context, { stretch, terrain, tiles, looks, masses
     height: HEIGHT,
     masses,
     materials: stretch.materials,
-    hollows: stretch.zone.tiles.hollows,
+    hollows,
   };
   const road = { terrain, backs };
   const sheet = stretchCanvas(tiles, stretch, HEIGHT);
 
   layWalls(sheet.context, { road, looks, spec });
+  yield;
+
   shadeWalls(sheet.context, looks, spec);
   backs.forEach((back) => layTexture(sheet.context, tiles.backs[back.texture], back));
   castShade(sheet.context, looks, spec);
+  yield;
+
+  backs.forEach((back) => layCrest(sheet.context, looks, { ...spec, back }));
+  backs.forEach((back) => breakReturns(sheet.context, looks, { ...spec, back }));
   backs.forEach((back) => breakIntoRubble(sheet.context, back));
+  yield;
 
   context.drawImage(sheet.canvas, stretch.from, 0);
+  letGoCanvas(sheet.canvas);
 }

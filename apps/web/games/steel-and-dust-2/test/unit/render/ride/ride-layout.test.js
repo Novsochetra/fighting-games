@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { arrivalRow, rideCameras, ropeSkyRow } from '../../../../src/render/ride/ride-layout.js';
+import {
+  arrivalRow,
+  rideCameras,
+  ropeHeld,
+  ropeSkyRow,
+  swayOf,
+} from '../../../../src/render/ride/ride-layout.js';
 
 const ride = { to: { floor: 152 } };
 const layout = (direction) => ({ scroll: 1000, travel: 1416, direction });
@@ -30,6 +36,22 @@ describe("a hanging carrier's ropes on a ride", () => {
     expect(ropeSkyRow(carrier, { layout: rising(500), offsetY: 10 })).toBe(-18);
     expect(ropeSkyRow(carrier, { layout: rising(1296), offsetY: 0 })).toBe(20);
     expect(ropeSkyRow(carrier, { layout: rising(1290), offsetY: 4 })).toBe(10);
+  });
+
+  it('are held by that pulley once it is in sight', () => {
+    const heldAt = (scroll, offsetY) =>
+      ropeHeld(ropeSkyRow({ ropeTop: 20 }, { layout: rising(scroll), offsetY }), offsetY);
+
+    expect([heldAt(500, 10), heldAt(1290, 4), heldAt(1296, 0)]).toEqual([false, true, true]);
+  });
+});
+
+describe("a carrier's sway", () => {
+  it('swings as far as it is given to each side, and not at all where it is given none', () => {
+    const carrier = { sway: { amount: 3, period: 80 } };
+
+    expect([0, 20, 40, 60].map((tick) => swayOf(carrier, tick) + 0)).toEqual([0, 3, 0, -3]);
+    expect(swayOf(undefined, 20)).toBe(0);
   });
 });
 

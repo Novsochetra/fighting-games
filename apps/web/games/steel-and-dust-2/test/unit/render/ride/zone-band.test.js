@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import { VIEW_HEIGHT, VIEW_WIDTH } from '../../../../src/config.js';
+import { drawFighters } from '../../../../src/render/draw-fighters.js';
 import { createPainter } from '../../../../src/render/painter.js';
 import {
   drawArrivingFronts,
@@ -13,6 +14,11 @@ import { createRecordingContext } from '../../../support/recording-canvas.js';
 vi.mock('../../../../src/render/draw-scene.js', async (importOriginal) => ({
   ...(await importOriginal()),
   drawScene: vi.fn(),
+}));
+
+vi.mock('../../../../src/render/draw-fighters.js', async (importOriginal) => ({
+  ...(await importOriginal()),
+  drawFighters: vi.fn(),
 }));
 
 const image = (name) => ({ width: 400, height: 40, recordingId: () => `img(${name})` });
@@ -35,6 +41,13 @@ const mission = { length: 3000, zones: [{ left: 0, right: 1152, scene: 'terrace'
 const zoom = { time: 0, duration: 1, amount: 0, x: 0, y: 0 };
 const camera = { shakeTime: 0, kickX: 0, kickY: 0, zoom };
 const scene = { game: { tickCount: 0, camera }, backdrop: { zoneScenes }, mission };
+
+function sceneWithHangingRoots() {
+  const roots = { ...front('roots', 1.2), hang: { to: 110, amount: 4, period: 440 } };
+  const byName = { terrace: { layers: [], fronts: [front('grass', 1.3), roots] } };
+
+  return { ...scene, backdrop: { zoneScenes: { byName } } };
+}
 
 function drawn(draw) {
   const { context, log } = createRecordingContext(null);
@@ -63,6 +76,13 @@ describe("the zone left's fronts on a ride", () => {
     const log = drawn((painter) => drawBandFronts(painter, { scene, cameraX: 0, offsetY: 40 }));
 
     expect(frontRows(log)).toEqual({ grass: 40, leaves: 40, crane: 40 });
+  });
+
+  it('leave the hanging ones out where only what stands is to sink', () => {
+    const band = { scene: sceneWithHangingRoots(), cameraX: 0, offsetY: 40, riding: 'standing' };
+    const log = drawn((painter) => drawBandFronts(painter, band));
+
+    expect(frontRows(log)).toEqual({ grass: 40 });
   });
 
   it('are not drawn once the band is two screens away', () => {
@@ -115,15 +135,33 @@ describe('an arriving band under open sky', () => {
   });
 });
 
+describe('who waits in the zone ahead', () => {
+  const boss = { side: 'enemy' };
+  const fighters = [{ side: 'player' }, { side: 'enemy', onRide: true }, boss];
+  const band = { view: {}, cameraX: 0, offsetY: -40, openAir: true, waiting: true };
+
+  it('is drawn in its band, without whoever rides or a second copy of the loot', () => {
+    const game = { ...scene.game, fighters, loot: [1], chests: [2] };
+    drawn((painter) => drawZoneBand(painter, { ...band, scene: { ...scene, game } }));
+
+    expect(drawFighters).toHaveBeenCalledTimes(1);
+    expect(drawFighters.mock.calls[0][1].game).toMatchObject({
+      fighters: [boss],
+      loot: [],
+      chests: [],
+    });
+  });
+});
+
 describe("the fronts at a ride's two ends", () => {
   const zones = [
     { cameraX: 0, offsetY: 0 },
     { cameraX: 0, offsetY: -300 },
   ];
-  const at = (time, carryFronts) =>
+  const at = (time, carryFronts, shown = scene) =>
     drawn((painter) =>
       drawRideFronts(painter, {
-        scene,
+        scene: shown,
         ride: { time, brace: 20, length: 420 },
         art: { carryFronts },
         zones,
@@ -136,6 +174,11 @@ describe("the fronts at a ride's two ends", () => {
 
   it('go with the zone left', () => {
     expect(frontRows(at(200, true))).toEqual({ grass: 0, leaves: 0, crane: 0 });
+  });
+
+  it('go with the zone left but for what hangs, for one that carries only what stands', () => {
+    expect(frontRows(at(200, true, sceneWithHangingRoots()))).toEqual({ grass: 0, roots: 0 });
+    expect(frontRows(at(200, 'standing', sceneWithHangingRoots()))).toEqual({ grass: 0 });
   });
 
   it('are shaken out of sight while the ride braces, for one that clears them', () => {

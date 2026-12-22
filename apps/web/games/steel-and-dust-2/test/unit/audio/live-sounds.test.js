@@ -102,6 +102,8 @@ describe('live sounds', () => {
         'hammerSlam',
         'spikeTrap',
         'boulderRoll',
+        'towerGroan',
+        'towerFall',
       ].sort(),
     );
   });

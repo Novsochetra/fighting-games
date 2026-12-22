@@ -339,3 +339,17 @@ What came back for Khan, and what the cleaning had to fix (worth asking for in t
     and gold runs over him and leaves him stone. His sheet is twenty ChatGPT poses cut to
     game pixels by `concepts/stages/phnom-da/scripts/pd_yeak.py`, the frames between them whole-pixel
     shifts; his water, light and block strips are drawn by `pd_yeak_fx.py` in the flood's colours.
+15. **Lion Pair** (Singha, Sambor Prei Kuk, mission 22): done, after the twelve, the two stone
+    lions of the terrace, two bodies with one health (`twin`, `src/sim/bosses/pair.js`). Above half
+    health one is stone, and blows ring off it, while the other fights; below half both are awake,
+    and never wind up at one hero at once but in what they do together (`pair-director.js`). Each has
+    a **Stone Paw**, a **Temple Slam** and a **Stone Pounce** from afar. The Roarer walks at the hero
+    and never steps back, and sends a **Lion Roar** along the floor (jump it, or stand behind a
+    pier). The Watcher paces at the edge of its pounce and leaps to the gateway's lintel
+    (**Watcher**), to come down on the hero in a **Lintel Drop**, its shadow on the floor first.
+    Below half health the Roarer opens with a **Waking Roar** and its slam becomes a **Root Slam**,
+    which wakes the fig tree's roots under the flags. Below 40% comes the ultimate, the **Trial of
+    the Stair**: both roar and leap three times over. Two piers on shores can be brought down on
+    them. Beaten they are not broken (`rests`): both walk home, leap onto their plinths and turn to
+    stone (`pair-home.js`). Their sheets are made by
+    `concepts/stages/sambor-prei-kuk/scripts/sp_lions.py`.

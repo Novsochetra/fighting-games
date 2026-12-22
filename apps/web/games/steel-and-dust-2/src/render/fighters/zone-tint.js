@@ -13,9 +13,9 @@ function sceneOf(mission, view, zone) {
 const tintColor = (mission, themes, name) => (name && themes[mission.theme]?.tints?.[name]) || null;
 
 function tintFrom(mission, entry, themes, rimName = null) {
-  const [name, alpha, blend] = entry ?? [];
+  const [name, alpha, blend, ownRim = rimName] = entry ?? [];
   const color = tintColor(mission, themes, name);
-  const rim = tintColor(mission, themes, rimName);
+  const rim = tintColor(mission, themes, ownRim);
 
   return color ? { color, alpha, ...(blend && { blend }), ...(rim && { rim }) } : null;
 }

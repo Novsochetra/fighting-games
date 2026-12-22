@@ -69,6 +69,7 @@ describe('the Tonle Sap stage, as the second Fable review found it', () => {
       cameraX: game.camera.x,
       boatSheets: loadBoatSprites(images),
       lakeSheets: loadLakeSprites(images),
+      drawRider: () => {},
     });
 
     const drawn = (file) => log.flatMap((line, i) => (line.includes(`img(${file})`) ? [i] : []));

@@ -24,6 +24,13 @@ export const fightersAboard = (game, ride) => [
   ...(ride.boarders ?? []).filter(({ wait }) => wait === 0).map(({ raider }) => raider),
 ];
 
+// the loot about lies in a zone's band, which draws it, but for what a fight leaves on the deck
+export const gameAboard = (game, ride) => ({
+  ...game,
+  fighters: fightersAboard(game, ride),
+  ...(!ride.fights && { loot: [], chests: [] }),
+});
+
 export function drawFightOver(painter, { game, view, ride }) {
   if (ride.fights) {
     drawInFront(painter, { game, view, riders: false });

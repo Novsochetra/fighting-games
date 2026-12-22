@@ -151,4 +151,13 @@ describe('the water and the decks under the raid', () => {
 
     expect(record(game)).toEqual([]);
   });
+
+  it('trail the wake of the water they are on', () => {
+    const { game } = createChaseGame();
+    const water = game.terrain.water.map((span) => ({ ...span, wash: 'teal' }));
+    const log = recordWakes({ ...game, terrain: { ...game.terrain, water } });
+
+    expect(draws(log, 'sp-wake.png')).toBeGreaterThan(0);
+    expect(draws(log, 'wake.png')).toBe(0);
+  });
 });

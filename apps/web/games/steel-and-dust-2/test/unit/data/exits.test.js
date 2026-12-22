@@ -43,6 +43,14 @@ describe('a zone that ends in a ride', () => {
     expect(exit.fromScreenX).toBe(672 - VIEW_WIDTH);
   });
 
+  it('says of a lift that carries on that it is the same one there', () => {
+    const on = missionWith({ kind: 'lift', at: 672, width: 80, ride: 200, carriesOn: true });
+    const off = missionWith({ kind: 'lift', at: 672, width: 80, ride: 200 });
+
+    expect(on.zones[0].exit.carriesOn).toBe(true);
+    expect('carriesOn' in off.zones[0].exit).toBe(false);
+  });
+
   it('leaves zones without one as they were, and puts no crate on the road a ride skips', () => {
     const plain = missionWith(undefined);
     const riding = missionWith({ kind: 'lift', at: 672, width: 80, ride: 200 });

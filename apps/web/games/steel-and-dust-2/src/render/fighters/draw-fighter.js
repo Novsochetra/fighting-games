@@ -4,7 +4,6 @@ import {
   ICE_PALETTE,
   TELEGRAPH_PALETTE,
 } from '../../art/tinted-palettes.js';
-import { BODY_ART } from '../../art/weapon-art.js';
 import { isOutOfReach } from '../../sim/combat/boxes.js';
 import { isPlayer } from '../../sim/fighters/loadout.js';
 import { drawSkeletonAfterimages } from './afterimages.js';
@@ -14,15 +13,19 @@ import { drawDropRope } from './drop-rope.js';
 import { drawEnemyHealth, drawWindupWarning } from './enemy-markers.js';
 import { drawSpriteEnemy } from './enemy-fighter.js';
 import { enemySheetReady } from './enemy-sheets.js';
+import { drawShadow } from './fighter-shadow.js';
 import { drawHeroFighter } from './hero-fighter.js';
 import { isBossWindingUp, isTelegraphing } from './windup.js';
+
+// beaten, one who yields and lions that go home stay whole in sight
+const staysInSight = ({ resting, yielding }) => Boolean(resting || yielding);
 
 // knocked-out raiders blink out; the hero blinks while invincible after a hit
 export function isBlinkedOut(fighter, tickCount) {
   if (
     fighter.state === 'ko' &&
     !fighter.airborne &&
-    !fighter.yielding &&
+    !staysInSight(fighter) &&
     fighter.stateTime > 30 &&
     (fighter.stateTime >> 2) % 2
   ) {
@@ -32,16 +35,6 @@ export function isBlinkedOut(fighter, tickCount) {
   const blinking = isPlayer(fighter) && fighter.state !== 'dash' && fighter.state !== 'ult';
 
   return fighter.invincible > 0 && blinking && (tickCount >> 2) % 2;
-}
-
-function drawShadow(painter, fighter, floor) {
-  const height = floor - fighter.y;
-  const width = Math.max(6, Math.round(14 * fighter.scale - height * 0.12));
-  painter
-    .alpha(0.35)
-    .use(BODY_ART.shadow)
-    .rect(fighter.x - width / 2, floor, width, 2);
-  painter.alpha(1);
 }
 
 function hitShakeOffset(fighter) {

@@ -1,4 +1,3 @@
-import { VIEW_HEIGHT } from '../../../../src/config.js';
 import { BREAKABLE_KINDS } from '../../../../src/data/lake-hazards.js';
 import { LAKE_PROP_SETS, LAKE_SPRITES } from '../../../../src/data/lake-sprites.js';
 import { placeHanger } from '../../../../src/render/tiles/tile-dress.js';
@@ -6,14 +5,25 @@ import {
   isLive,
   tilePlatforms,
   undersidesOf,
-} from '../../../../src/render/tiles/tile-stretches.js';
+} from '../../../../src/render/tiles/stretch-pieces.js';
 import { deckBox } from './deck-box.js';
 import { KINDS } from './object-kinds.js';
+import { WALL_BOXES } from './wall-boxes.js';
 
 // the things a mission's scene shows that its zones' lists place, each with the box the game draws
 // it in and the picture that box shows (`mask`), so a click lands on what is drawn there and not on
 // the air around it; `layer` is the order the game draws them in, the highest on top
-const LAYERS = { walls: 0, behind: 1, deck: 2, dress: 3, live: 4, art: 5, breakable: 6, fence: 7 };
+const LAYERS = {
+  walls: 0,
+  behind: 1,
+  deck: 2,
+  dress: 3,
+  live: 4,
+  art: 5,
+  breakable: 6,
+  fence: 7,
+  topple: 8,
+};
 
 const DECK_LAYERS = { art: LAYERS.art, line: LAYERS.deck };
 
@@ -60,13 +70,6 @@ function dressOf(spec, { zone, zoneIndex, road }) {
   });
 }
 
-const WALL_BOXES = {
-  blocks: ({ top, bottom }) => ({ top, height: bottom - top }),
-  backs: ({ top, bottom }) => ({ top, height: bottom - top }),
-  // the air under a hollow's underside, as far down as the screen shows it
-  hollows: ({ bottom, floor }) => ({ top: bottom, height: Math.min(floor, VIEW_HEIGHT) - bottom }),
-};
-
 function wallsOf(spec, { zone, zoneIndex }) {
   return Object.entries(WALL_BOXES).flatMap(([list, boxOf]) =>
     zone.tiles[list].map((wall, i) => {
@@ -100,6 +103,22 @@ function spriteThing(spec, { ref, laid }, { sheets, name, frame, layer }) {
 
   return thing(spec, ref, { box, mask, layer });
 }
+
+// one that falls left is drawn turned round, which its mask is not, so a click anywhere in its box
+// picks it
+function toppleThing(spec, { ref, laid }, topples) {
+  const { frame, foot, piece } = topples[laid.look];
+  const left = laid.direction < 0 ? laid.x - frame[0] + foot[0] : laid.x - foot[0];
+  const box = { left, top: laid.y - foot[1], width: frame[0], height: frame[1] };
+  const mask = piece.ready && laid.direction > 0 ? { image: piece.image, sx: 0, sy: 0 } : null;
+
+  return thing(spec, ref, { box, mask, layer: LAYERS.topple });
+}
+
+const toppleThings = (spec, { mission, topples }) =>
+  byZone(spec, 'topples', mission.topples ?? [])
+    .filter(({ laid }) => topples?.[laid.look])
+    .map((found) => toppleThing(spec, found, topples));
 
 function roadThings(spec, { mission, view, tiles }) {
   const names = LAKE_PROP_SETS[mission.lakeProps ?? 'lake'];
@@ -147,7 +166,12 @@ export function sceneObjects({ spec, mission, view, picks }) {
 
     return [...dressOf(spec, { zone, zoneIndex, road }), ...wallsOf(spec, { zone, zoneIndex })];
   });
-  const things = [...zoneThings, ...roadThings(spec, { mission, view, tiles })];
+  const { topples } = view?.backdrops[mission.theme] ?? {};
+  const things = [
+    ...zoneThings,
+    ...roadThings(spec, { mission, view, tiles }),
+    ...toppleThings(spec, { mission, topples }),
+  ];
 
   return things
     .filter((found) => picks.has(found.ref.list))

@@ -3,7 +3,9 @@ import { COLORS } from '../../art/colors.js';
 import { clamp } from '../../lib/math.js';
 import { shadeColor } from '../../lib/color.js';
 import { point } from '../painter.js';
+import { DEADWOOD_PARTICLE_DRAWS } from './deadwood-particles.js';
 import { HEAVY_PARTICLE_DRAWS } from './heavy/index.js';
+import { RUBBLE_PARTICLE_DRAWS } from './rubble-particles.js';
 import { SEA_PARTICLE_DRAWS } from './sea-particles.js';
 
 function spark(painter, particle) {
@@ -86,6 +88,8 @@ const DRAW_PARTICLE = {
   firefly,
   ...HEAVY_PARTICLE_DRAWS,
   ...SEA_PARTICLE_DRAWS,
+  ...RUBBLE_PARTICLE_DRAWS,
+  ...DEADWOOD_PARTICLE_DRAWS,
 };
 
 export function drawParticles(painter, particles) {

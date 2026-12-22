@@ -1,21 +1,27 @@
 import { FX_COLORS } from '../../art/fx-colors.js';
 import { FALLING_BLOCK } from '../../data/falling-blocks.js';
 import { STONE_HIT } from '../../data/towers.js';
+import { pinUnder } from '../bosses/pinned.js';
 import { applyHit } from '../combat/apply-hit.js';
 import { hurtBox, overlaps } from '../combat/boxes.js';
 import { leadHero } from '../coop/heroes.js';
 import { shake } from '../fx/camera-fx.js';
+import { shedCrumbs } from '../fx/block-fx.js';
 import { addDust } from '../fx/particles.js';
 import { hazardAttacker } from './hazard-attacker.js';
 
-// where a block's foot hangs: one that stays in the grip of a root, any other in the ceiling
-const hangsAt = (block) => block.ceiling + (block.stays ? FALLING_BLOCK.held : 0);
+// where a block's foot hangs: one that stays in the grip of a root, any other in the ceiling or on
+// the prop under it
+const hangsAt = (block) => block.ceiling + (block.stays && !block.propped ? FALLING_BLOCK.held : 0);
 
 export function createFallingBlocks(blocks = []) {
   return blocks.map((block) => ({ ...block, state: 'hanging', time: 0, y: hangsAt(block) }));
 }
 
 export const blockSize = (block) => (block.stays ? FALLING_BLOCK.stays : FALLING_BLOCK.shatter);
+
+// [width, height] of the step it leaves
+const stepOf = (block) => block.size ?? [blockSize(block), blockSize(block)];
 
 const warnTicks = (block) => (block.stays ? FALLING_BLOCK.warnStays : FALLING_BLOCK.warn);
 
@@ -36,7 +42,9 @@ function strike(game, block, target) {
   );
   const move = hero ? STONE_HIT.hero : STONE_HIT.raider;
 
-  applyHit(game, { attacker, target, move, x: target.x, y: target.y - 16 });
+  if (applyHit(game, { attacker, target, move, x: target.x, y: target.y - 16 }) && !hero) {
+    pinUnder(game, target);
+  }
 }
 
 function endOf(block) {
@@ -66,12 +74,16 @@ function land(game, block) {
   game.io.sfx(block.stays ? 'heavy' : 'break', false, { x: block.x });
 
   Object.assign(block, { state: endOf(block), y: block.floor });
+  if (block.crumbs) {
+    shedCrumbs(game, block);
+  }
+
   if (block.stays) {
-    const size = blockSize(block);
+    const [width, height] = stepOf(block);
     game.terrain.platforms.push({
-      x: block.x - size / 2,
-      y: block.floor - size,
-      width: size,
+      x: block.x - width / 2,
+      y: block.floor - height,
+      width,
       kind: 'fallenBlock',
     });
   }

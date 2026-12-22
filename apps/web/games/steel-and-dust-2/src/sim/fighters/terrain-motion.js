@@ -138,8 +138,11 @@ export function nudge(terrain, fighter, distance) {
   }
 }
 
-// stepping off the top of a platform: one pixel below it, the floor under it takes over. A boat's
-// deck is no platform to step off: under it is the lake
+// a boat's deck is no platform to step off: under it is the lake. A fallen tower holds its heroes too,
+// while raiders come down through that roof as they leapt up it
+const holdsUp = ({ afloat, roof }, { side }) => Boolean(afloat) && !(roof && side === 'enemy');
+
+// stepping off the top of a platform: one pixel below it, the floor under it takes over
 export function dropThrough(game, fighter) {
   const { terrain } = game;
   if (!terrain.platforms.length || fighter.airborne) {
@@ -147,7 +150,7 @@ export function dropThrough(game, fighter) {
   }
 
   const platform = platformUnder(terrain, fighter.x, fighter.y);
-  if (!platform || platform.afloat) {
+  if (!platform || holdsUp(platform, fighter)) {
     return false;
   }
 

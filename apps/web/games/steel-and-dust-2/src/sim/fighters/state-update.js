@@ -2,6 +2,7 @@ import { COLORS } from '../../art/colors.js';
 import { CHARGE_LEVEL1, CHARGE_MAX, CHARGE_TAP, DASH_TICKS } from '../../config.js';
 import { randomBetween } from '../../lib/math.js';
 import { updateYielding } from '../bosses/yield.js';
+import { walkHome } from '../bosses/pair-home.js';
 import { commitScore } from '../combat/combo.js';
 import { saveFall } from '../stage/checkpoint.js';
 import { loseLife } from '../stage/lives.js';
@@ -61,6 +62,11 @@ function heroLostTheFall(game, hero) {
 }
 
 function updateKnockedOut(game, fighter) {
+  if (fighter.resting) {
+    walkHome(game, fighter);
+    return;
+  }
+
   if (fighter.airborne) {
     return;
   }

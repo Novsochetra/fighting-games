@@ -5,19 +5,21 @@ import { settleFloods } from '../../../../src/sim/hazards/flood-rise.js';
 import { createRoadHazards } from '../../../../src/sim/hazards/road-hazards.js';
 import { terrainFor } from '../../../../src/sim/reset-run.js';
 import { seekTo } from '../timeline/seek.js';
+import { settleTopples } from '../timeline/settle-topples.js';
 
 // an edited spec is laid out as the game lays out its missions and put in the game's list, and
 // in the tour's own (the frame's modules are not the page's); the run on that mission takes its
-// new ground, decks, jars, fences and covers at once, keeping its boats and planks
+// new ground, decks, jars, fences, covers and towers to fell at once, keeping its boats and planks
 export function showMission({ handle, game }, index, spec) {
   const mission = layoutMission(spec, index);
   MISSIONS[index] = mission;
   handle.missions[index] = mission;
 
   if (game.missionIndex === index) {
-    const { breakables, fences, covers } = createRoadHazards(mission);
-    const terrain = terrainFor(mission, game);
-    Object.assign(game, { breakables, fences, covers, terrain });
+    const { breakables, fences, covers, topples } = createRoadHazards(mission);
+    Object.assign(game, { breakables, fences, covers, topples });
+    game.terrain = terrainFor(mission, game);
+    settleTopples(game, mission, game.player.x);
     settleFloods(game, game.player.x);
   }
 

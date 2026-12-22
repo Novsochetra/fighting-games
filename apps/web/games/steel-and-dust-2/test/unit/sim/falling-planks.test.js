@@ -30,6 +30,29 @@ describe('the planks over a gap', () => {
 
     expect(plank.platform).toMatchObject({ x: AT - 32, y: 184, width: FALLING_PLANKS.width });
     expect(plank.platform.afloat).toBe(true);
+    expect(plank.platform.roof).toBeUndefined();
+  });
+
+  it('are a road over the one under them once they lie raised over it', () => {
+    const [plank] = createFallingPlanks([{ x: AT, y: 120, roof: true }]);
+
+    expect(plank.platform).toMatchObject({ y: 120, afloat: true, roof: true });
+  });
+
+  it('span as much of the road as they are written, and are stood on to their ends', () => {
+    const { game } = bridgeGame();
+    game.fallingPlanks = createFallingPlanks([{ x: AT, y: game.player.y, width: 32 }]);
+    const [plank] = game.fallingPlanks;
+
+    expect(plank.platform).toMatchObject({ x: AT - 16, width: 32 });
+
+    game.player.x = AT + 20;
+    run(game, 5);
+    expect(plank.state).toBe('whole');
+
+    game.player.x = AT + 16;
+    run(game, 1);
+    expect(plank.state).toBe('shaking');
   });
 
   it('lie still while nobody stands on them', () => {

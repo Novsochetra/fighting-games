@@ -1,26 +1,13 @@
 import { EDGE } from '../../../../../packages/map/src/tile-grid.js';
 import { HALF } from './auto-grid.js';
 import { halfPieces } from './auto-pieces.js';
-import { insetBox, layWorldTile, stripCellOf, wrap } from './strip-cells.js';
+import { insetBox, layWorldTile } from './strip-cells.js';
+import { runCellOf } from './strip-tops.js';
 import { TILE } from './tile-cells.js';
 
 // a pillar one block wide is its two sides, each on a course of its own, so it never repeats like
 // a stack of one block
 const SIDES_OF = { colM: ['l', 'r'] };
-
-// a kit with `tops` lays its walked turf from one long picture by the world's own columns, its lip in
-// the first cell and its top in the second, so no stretch of road shows a cell of it twice
-const LONG_ROWS = { lip: 0, t: TILE };
-
-function sourceOf(look, piece, { column, top }) {
-  if (look.tops && piece in LONG_ROWS) {
-    const { image, width } = look.tops;
-
-    return { image, sx: wrap(column * TILE, width), sy: LONG_ROWS[piece] };
-  }
-
-  return { image: look.atlas, ...stripCellOf(piece, { column, top }) };
-}
 
 function drawRim(context, look, { cell, piece, side }) {
   if (piece === 'c') {
@@ -30,7 +17,7 @@ function drawRim(context, look, { cell, piece, side }) {
   const { pieces, column, x, y } = cell;
   const laid = SIDES_OF[piece]?.[side] ?? piece;
   const top = pieces.course.top + (laid === 'r' ? 2 : 0);
-  const { image, sx, sy } = sourceOf(look, laid, { column, top });
+  const { image, sx, sy } = runCellOf(look, laid, { column, top });
   const [across, down] = [side * HALF, pieces.lower ? HALF : 0];
 
   context.drawImage(image, sx + across, sy + down, HALF, HALF, x + across, y, HALF, HALF);
@@ -72,7 +59,7 @@ export function drawStripCell(context, look, cell) {
 
 export function drawLips(context, lips) {
   lips.forEach(({ cell, look, piece }) => {
-    const { image, sx, sy } = sourceOf(look, piece, { column: cell.column, top: 0 });
+    const { image, sx, sy } = runCellOf(look, piece, { column: cell.column, top: 0 });
     context.drawImage(image, sx, sy, TILE, TILE, cell.x, cell.y - TILE, TILE, TILE);
   });
 }

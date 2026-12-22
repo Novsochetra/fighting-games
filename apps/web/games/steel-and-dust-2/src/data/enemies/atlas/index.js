@@ -12,6 +12,8 @@ import { PIECES as furnace } from './furnace.js';
 import { PIECES as ghoul } from './ghoul.js';
 import { PIECES as gnoll } from './gnoll.js';
 import { PIECES as guardian } from './guardian.js';
+import { PIECES as hauler } from './hauler.js';
+import { PIECES as hodman } from './hodman.js';
 import { PIECES as hound } from './hound.js';
 import { PIECES as ironhorn } from './ironhorn.js';
 import { PIECES as jackal } from './jackal.js';
@@ -31,6 +33,9 @@ import { PIECES as roller } from './roller.js';
 import { PIECES as scavenger } from './scavenger.js';
 import { PIECES as scorpion } from './scorpion.js';
 import { PIECES as sentry } from './sentry.js';
+import { PIECES as shorer } from './shorer.js';
+import { PIECES as singha } from './singha.js';
+import { PIECES as singhaMoss } from './singhaMoss.js';
 import { PIECES as slinger } from './slinger.js';
 import { PIECES as spitter } from './spitter.js';
 import { PIECES as stoker } from './stoker.js';
@@ -62,6 +67,8 @@ export const ENEMY_ATLAS = {
   ghoul,
   gnoll,
   guardian,
+  hauler,
+  hodman,
   hound,
   ironhorn,
   jackal,
@@ -81,6 +88,9 @@ export const ENEMY_ATLAS = {
   scavenger,
   scorpion,
   sentry,
+  shorer,
+  singha,
+  singhaMoss,
   slinger,
   spitter,
   stoker,

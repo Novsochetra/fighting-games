@@ -87,4 +87,11 @@ describe("a boat's bow spray", () => {
       record({ ...game, boats: convoyOf(game) }, false).join(),
     );
   });
+
+  it('is not thrown by a raft on its rope or a canoe', () => {
+    const { game } = createChaseGame();
+    game.boats.forEach((boat) => Object.assign(boat, { kind: 'spRaft' }));
+
+    expect(record(game)).toEqual([]);
+  });
 });

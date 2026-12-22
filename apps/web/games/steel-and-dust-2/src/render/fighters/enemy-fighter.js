@@ -2,6 +2,7 @@ import { COLORS } from '../../art/colors.js';
 import { FX_COLORS } from '../../art/fx-colors.js';
 import { ENEMY_SPRITES } from '../../data/enemies/enemy-sprites.js';
 import { enemyAnimation } from '../../sim/enemy-animation.js';
+import { crushedLook } from './crushed-look.js';
 import { drawDangerZone } from './danger-zone.js';
 import { drawEnemyHealth, drawWindupWarning } from './enemy-markers.js';
 import { drawEnemyFrame, spriteSize } from './enemy-sprites.js';
@@ -58,6 +59,10 @@ const RIM = [
 // a zone's tint may outline its raiders (`rim`, a colour): the sprite's shape in it a pixel out on
 // each side and over the head, under the sprite, so its silhouette holds against the rock behind
 function drawRim(painter, sheets, { at, rim }) {
+  if (!rim) {
+    return;
+  }
+
   for (const [dx, dy] of RIM) {
     drawEnemyFrame(painter, sheets, { ...at, x: at.x + dx, y: at.y + dy, tint: rim });
   }
@@ -88,8 +93,7 @@ function drawZoneTint(painter, sheets, { at, zoneTint }) {
 // would blot him out for most of the fight
 const GIANT_FLASH = 0.38;
 
-function drawBody(painter, sheets, { fighter, at }) {
-  const tint = hitTint(fighter);
+function drawBody(painter, sheets, { fighter, at, tint }) {
   if (!tint || !fighter.def.wades) {
     drawEnemyFrame(painter, sheets, { ...at, tint });
 
@@ -124,12 +128,10 @@ export function drawSpriteEnemy(painter, options) {
   };
   drawMirages(painter, sheets, { fighter, frame: at.frame, tickCount });
   drawGuardianBehind(painter, sheets, { fighter, at, floor, tickCount });
-  const rim = rimOf(fighter, { zoneTint, tickCount });
-  if (rim) {
-    drawRim(painter, sheets, { at, rim });
-  }
 
-  drawBody(painter, sheets, { fighter, at });
+  const crushed = crushedLook(fighter, tickCount);
+  drawRim(painter, sheets, { at, rim: crushed.rim ?? rimOf(fighter, { zoneTint, tickCount }) });
+  drawBody(painter, sheets, { fighter, at, tint: crushed.tint ?? hitTint(fighter) });
   if (zoneTint) {
     drawZoneTint(painter, sheets, { at, zoneTint });
   }

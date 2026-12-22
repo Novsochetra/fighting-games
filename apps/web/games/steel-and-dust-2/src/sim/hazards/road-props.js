@@ -3,6 +3,7 @@ import { lightKegsIn } from './kegs.js';
 import { strikeLakeProps } from './lake-strikes.js';
 import { flushLurkersIn } from './lurkers.js';
 import { knockNestsIn } from './nests.js';
+import { strikeShoresIn } from './topples.js';
 import { crackTowersIn } from './towers.js';
 import { fellTreesIn } from './trees.js';
 
@@ -15,6 +16,7 @@ export function strikeRoad(game, area, direction, struck = null) {
   fellTreesIn(game, area, direction);
   crackTowersIn(game, area, direction);
   knockNestsIn(game, area);
+  strikeShoresIn(game, area);
   strikeCoversIn(game, area);
   flushLurkersIn(game, area);
 }

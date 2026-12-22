@@ -28,6 +28,7 @@ export function createView({ context, createCanvas, createImage, baseUrl }) {
     shownCoins: 0,
     loadingFrames: 0,
     drawnTick: null,
+    laidRoad: null,
     vignette: null,
     diamonds: new Map(),
     mosaic: null,

@@ -5,6 +5,8 @@ export const LAKE_LIFE = {
   flockSize: 3,
   flockSpeed: 0.8,
   flockY: [62, 96],
+  // how far each bird flies behind the one ahead, and how much higher
+  flockStep: [18, 6],
   flapTicks: 7,
   leapEvery: 150,
   leapTicks: 6,

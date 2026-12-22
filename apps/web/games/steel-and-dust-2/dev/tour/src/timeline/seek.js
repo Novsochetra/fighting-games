@@ -2,6 +2,7 @@ import { VIEW_WIDTH } from '../../../../src/config.js';
 import { settleFloods } from '../../../../src/sim/hazards/flood-rise.js';
 import { floorAt } from '../../../../src/sim/stage/ride.js';
 import { reachableX, roadStartAt, zoneIndexAt } from './road.js';
+import { settleTopples } from './settle-topples.js';
 
 // the camera keeps the hero this far into the screen, as the game's own camera does
 const HERO_ON_SCREEN = 0.42;
@@ -24,6 +25,7 @@ export function seekTo(game, mission, x) {
   Object.assign(game.stage, { spawnQueue: [], exit: null, landed: null, roadFrom });
   game.stage.zoneIndex = zoneIndexAt(mission, to);
 
+  settleTopples(game, mission, to);
   placeHero(game, to);
   settleFloods(game, to);
 

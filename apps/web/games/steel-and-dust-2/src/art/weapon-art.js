@@ -19,4 +19,5 @@ export const BODY_ART = {
   pauldronGlow: '#e05a4a',
   bullNostril: '#5a2a1a',
   shadow: '#3a1a2a',
+  stoneShadow: '#122c38',
 };

@@ -3,7 +3,7 @@ import { BOSS_BODIES } from '../boss-bodies.js';
 const GUARD = { frontArm: 1.35, frontForearm: -0.95, weaponAngle: -2.4 };
 
 // until his own frames are drawn the Ash King (Sdach Pheh, ស្ដេចផេះ) fights in Gravel Khan's body
-// burnt to ash; met on the last road, he is the hardest of all to fell
+// burnt to ash
 export const CITADEL_BOSSES = {
   pheh: {
     name: 'Sdach Pheh',

@@ -32,10 +32,11 @@ export function flight({ x, top, side }, age) {
   };
 }
 
-function drawShake(context, { cover, piece }) {
-  const { hider } = cover;
-  if (hider?.ready > 0) {
-    drawPiece(context, piece, { x: cover.x + shakeOffset(hider.ready), y: cover.y });
+// one laid in `front` is drawn here at rest too, so it stays before a deck's legs as it shakes
+function drawShake(context, { cover, laid, piece }) {
+  const ready = cover.hider?.ready ?? 0;
+  if (ready > 0 || laid.front) {
+    drawPiece(context, piece, { x: cover.x + (ready > 0 ? shakeOffset(ready) : 0), y: cover.y });
   }
 }
 
@@ -58,7 +59,7 @@ const stirring = (game, mission) =>
 
 export function drawCoverStir(painter, { game, tiles, mission }) {
   for (const { cover, laid } of stirring(game, mission)) {
-    drawShake(painter.context, { cover, piece: tiles?.dress[laid.piece] });
+    drawShake(painter.context, { cover, laid, piece: tiles?.dress[laid.piece] });
     if (tiles) {
       drawSprung(painter.context, { cover, sprung: laid.sprung, tiles, tick: game.tickCount });
     }

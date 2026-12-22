@@ -1,5 +1,6 @@
 import { emitterSpots } from './emitters.js';
 import { fillClipped, wrapX } from './motion.js';
+import { drawSift } from './sift.js';
 
 const GRAINS = 7;
 const FALL_TICKS = 40;
@@ -80,10 +81,19 @@ function drawStream(painter, spot, { tick, fall, colors }) {
   fillClipped(painter, { x: spot.x - 1, y: spot.y + fall, width: 3, height: 1 });
 }
 
+function drawOf({ drops, sifts }) {
+  if (sifts) {
+    return drawSift;
+  }
+
+  return drops ? drawDrip : drawStream;
+}
+
+// sand off a ledge, or water in `drops`, or dry earth that `sifts` out of a crack in loose grains
 export function drawTrickle(painter, { effect, tick, cameraX, colors }) {
+  const draw = drawOf(effect);
   for (const spot of emitterSpots(effect, cameraX)) {
     const fall = effect.emitters[spot.index].fall;
-    const draw = effect.drops ? drawDrip : drawStream;
     draw(painter, spot, { tick, fall, colors: colors.trickle });
   }
 

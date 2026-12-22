@@ -2,6 +2,7 @@ import { RENDER_SCALE, VIEW_WIDTH } from '../../config.js';
 import { riderDrift, riderFloor } from '../../sim/stage/ride-motion.js';
 import { drawAmbient } from '../scene/ambient/index.js';
 import { scenePalette } from '../scene/scene-palette.js';
+import { lightLeft } from './open-day.js';
 
 const MOTES = 14;
 const TRAIL = 70;
@@ -65,9 +66,11 @@ function drawDeckGlow(painter, { ride, colors }) {
 }
 
 // daylight grows from the top of the screen as the lift nears the roof, row by row, its rows
-// broken into a checker where they meet so no band edge shows
-function drawDaylight(painter, { colors, progress }) {
-  const share = (progress - DAYLIGHT_FROM) / (1 - DAYLIGHT_FROM);
+// broken into a checker where they meet so no band edge shows, but whole where it `pales` into a
+// sky, on whose flat blue a checker shows as dots
+function drawDaylight(painter, { colors, progress, pales }) {
+  const grown = (progress - DAYLIGHT_FROM) / (1 - DAYLIGHT_FROM);
+  const share = grown * lightLeft(pales, progress);
   if (share <= 0) {
     return;
   }
@@ -78,8 +81,8 @@ function drawDaylight(painter, { colors, progress }) {
 
   painter.use(colors.core);
   for (let y = 0; y < DAYLIGHT_ROWS; y += 2) {
-    painter.alpha(0.16 * share * (1 - y / DAYLIGHT_ROWS)).rect(0, y, VIEW_WIDTH, 1);
-    for (let x = (y >> 1) % 2; x < VIEW_WIDTH; x += 2) {
+    painter.alpha(0.16 * share * (1 - y / DAYLIGHT_ROWS)).rect(0, y, VIEW_WIDTH, pales ? 2 : 1);
+    for (let x = (y >> 1) % 2; x < VIEW_WIDTH && !pales; x += 2) {
       painter.rect(x, y + 1, 1, 1);
     }
   }
@@ -151,7 +154,7 @@ export function drawRideLife(painter, { scene, ride, art = null, progress, color
 
     drawLeaves(painter, { scene, ride, progress });
     if (art?.daylight !== false) {
-      drawDaylight(painter, { colors, progress });
+      drawDaylight(painter, { colors, progress, pales: art?.daylight });
     }
   } else if (ride.time >= ride.brace) {
     drawFallLife(painter, { ride, colors, progress, holeLight: art?.holeLight !== false });

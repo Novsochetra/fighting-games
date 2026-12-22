@@ -3,7 +3,9 @@ import { describe, expect, it } from 'vitest';
 import { createMemory, drive, keepAlive } from '../../../../../dev/tour/src/autopilot/drive.js';
 import { startPlay } from '../../../../../src/sim/stage/flow.js';
 import { spawnRaiderAt } from '../../../../../src/sim/stage/spawn-enemy.js';
+import { currentZone } from '../../../../../src/sim/stage/mission.js';
 import { createScenarioGame } from '../../../../support/game-driver.js';
+import { toppleGame } from '../../../../support/topple-game.js';
 
 function withRaider() {
   const game = createScenarioGame('moss', 0);
@@ -39,6 +41,48 @@ describe('the autopilot in a fight', () => {
     drive(game, createMemory(), { quickFights: true });
 
     expect(raider.state).toBe('ko');
+  });
+});
+
+describe('the autopilot on a ride', () => {
+  it('leaves the boss who waits at its end alone, though he is on the screen all the way', () => {
+    const { game, raider } = withRaider();
+    game.stage.exit = { phase: 'ride', time: 40, length: 400 };
+
+    drive(game, createMemory(), { quickFights: true });
+
+    expect(raider.state).not.toBe('ko');
+
+    game.stage.exit = null;
+    drive(game, createMemory(), { quickFights: true });
+
+    expect(raider.state).toBe('ko');
+  });
+});
+
+describe('the autopilot stuck on the road', () => {
+  const STUCK = 301;
+
+  function stuckAt(offset) {
+    const { game, at, restore } = toppleGame({ topples: [] });
+    currentZone(game).exit = { x: at(500), width: 80 };
+    game.player.x = at(offset);
+    const memory = { ...createMemory(), bestX: at(offset), still: STUCK };
+    const steppedFrom = drive(game, memory, { quickFights: true });
+    restore();
+
+    return { steppedFrom, x: at(offset), now: game.player.x };
+  }
+
+  it('is set down a step further on', () => {
+    const { steppedFrom, x, now } = stuckAt(300);
+
+    expect(steppedFrom).toBe(x);
+    expect(now).toBeGreaterThan(x);
+  });
+
+  it('waits past the way down that ends a zone, for raiders he outran', () => {
+    expect(stuckAt(600).steppedFrom).toBeNull();
   });
 });
 

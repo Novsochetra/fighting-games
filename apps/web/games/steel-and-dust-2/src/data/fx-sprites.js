@@ -1,5 +1,6 @@
 import { RENDER_SCALE } from '../config.js';
 import { HEAVY_FX_SPRITES } from './heavy-fx-sprites/index.js';
+import { TOPPLE_FX_SPRITES } from './topple-fx-sprites.js';
 
 // PixelLab effect strips in assets/sprites/fx/: one row of frames, drawn at the hero sprites'
 // resolution; anchor = the pixel that sits on the effect's point (ground or centre)
@@ -22,6 +23,10 @@ export const FX_SPRITES = {
   // the Colossus's boulder and its burst, turned to the Boulder Thrower's grey stone
   stoneBoulder: { frameWidth: 56, frameHeight: 56, frames: 4, ticks: 4, anchorX: 28, anchorY: 28 },
   stoneShards: { frameWidth: 64, frameHeight: 64, frames: 6, ticks: 4, anchorX: 32, anchorY: 63 },
+  brick: { frameWidth: 20, frameHeight: 20, frames: 4, ticks: 3, anchorX: 10, anchorY: 10 },
+  brickShards: { frameWidth: 56, frameHeight: 36, frames: 6, ticks: 3, anchorX: 28, anchorY: 35 },
+  figFruit: { frameWidth: 16, frameHeight: 16, frames: 4, ticks: 4, anchorX: 8, anchorY: 8 },
+  figPulp: { frameWidth: 48, frameHeight: 28, frames: 6, ticks: 3, anchorX: 24, anchorY: 27 },
   spike: { frameWidth: 64, frameHeight: 96, frames: 8, ticks: 4, anchorX: 32, anchorY: 95 },
   bamboo: { frameWidth: 160, frameHeight: 168, frames: 4, ticks: 6, anchorX: 40, anchorY: 166 },
   stars: { frameWidth: 56, frameHeight: 32, frames: 4, ticks: 4, anchorX: 28, anchorY: 16 },
@@ -33,6 +38,7 @@ export const FX_SPRITES = {
   eruption: { frameWidth: 144, frameHeight: 144, frames: 6, ticks: 3, anchorX: 72, anchorY: 143 },
   mound: { frameWidth: 96, frameHeight: 58, frames: 4, ticks: 5, anchorX: 52, anchorY: 56 },
   howl: { frameWidth: 112, frameHeight: 112, frames: 6, ticks: 3, anchorX: 56, anchorY: 56 },
+  lionHowl: { frameWidth: 112, frameHeight: 112, frames: 6, ticks: 3, anchorX: 56, anchorY: 56 },
   bones: { frameWidth: 144, frameHeight: 72, frames: 6, ticks: 3, anchorX: 72, anchorY: 71 },
   redeye: { frameWidth: 56, frameHeight: 16, frames: 4, ticks: 3, anchorX: 15, anchorY: 8 },
   zap: { frameWidth: 120, frameHeight: 56, frames: 4, ticks: 3, anchorX: 114, anchorY: 28 },
@@ -46,6 +52,19 @@ export const FX_SPRITES = {
   steam: { frameWidth: 80, frameHeight: 128, frames: 6, ticks: 4, anchorX: 40, anchorY: 126 },
   gazePillar: { frameWidth: 104, frameHeight: 210, frames: 8, ticks: 4, anchorX: 52, anchorY: 204 },
   figRoot: { frameWidth: 96, frameHeight: 104, frames: 8, ticks: 4, anchorX: 48, anchorY: 98 },
+  // the same in the bark of the fig on the Lion Terrace, only its tip alight (sp_zone_terrace_root.py)
+  spLionRoot: { frameWidth: 96, frameHeight: 104, frames: 8, ticks: 4, anchorX: 48, anchorY: 98 },
+  // the pale fig root of Sambor Prei Kuk's floor (sp_zone_fig_root.py), struck as `figRoot` is,
+  // the paving heaving over it first instead of a crack of light
+  spRootStrike: {
+    frameWidth: 56,
+    frameHeight: 104,
+    frames: 8,
+    ticks: 4,
+    anchorX: 28,
+    anchorY: 100,
+    tell: 'heave',
+  },
   rockBurst: { frameWidth: 104, frameHeight: 140, frames: 8, ticks: 4, anchorX: 52, anchorY: 134 },
   stoneFace: { frameWidth: 144, frameHeight: 216, frames: 8, ticks: 8, anchorX: 72, anchorY: 206 },
   scarab: { frameWidth: 48, frameHeight: 24, frames: 4, ticks: 3, anchorX: 24, anchorY: 19 },
@@ -61,6 +80,10 @@ export const FX_SPRITES = {
   reedFish: { frameWidth: 56, frameHeight: 40, frames: 9, ticks: 3, anchorX: 10, anchorY: 35 },
   // the same splash out of a flood's ochre silt
   siltSplash: { frameWidth: 78, frameHeight: 99, frames: 7, ticks: 3, anchorX: 39, anchorY: 96 },
+  // the same in Sambor Prei Kuk's green seep water (sp_zone_fig_fx.py), thrown up by what falls in it
+  spSplash: { frameWidth: 78, frameHeight: 99, frames: 7, ticks: 3, anchorX: 39, anchorY: 96 },
+  // and in the teal of its old moat (sp_zone_raft_spray.py)
+  spMoatSplash: { frameWidth: 78, frameHeight: 99, frames: 7, ticks: 3, anchorX: 39, anchorY: 96 },
   serpentRise: {
     frameWidth: 192,
     frameHeight: 195,
@@ -85,6 +108,9 @@ export const FX_SPRITES = {
   axeWhirl: { frameWidth: 176, frameHeight: 144, frames: 6, ticks: 3, anchorX: 88, anchorY: 72 },
   hook: { frameWidth: 56, frameHeight: 32, frames: 1, ticks: 1, anchorX: 3, anchorY: 21 },
   chain: { frameWidth: 48, frameHeight: 12, frames: 1, ticks: 1, anchorX: 0, anchorY: 6 },
+  // the Rope Hauler's hook on its rope, drawn as the Warden Ox's on its chain
+  grapple: { frameWidth: 24, frameHeight: 20, frames: 1, ticks: 1, anchorX: 3, anchorY: 9 },
+  rope: { frameWidth: 48, frameHeight: 12, frames: 1, ticks: 1, anchorX: 0, anchorY: 6 },
   pounce: { frameWidth: 202, frameHeight: 127, frames: 8, ticks: 3, anchorX: 101, anchorY: 99 },
   strike: { frameWidth: 67, frameHeight: 53, frames: 7, ticks: 2, anchorX: 33, anchorY: 27 },
   awaken: { frameWidth: 60, frameHeight: 100, frames: 10, ticks: 3, anchorX: 30, anchorY: 86 },
@@ -108,6 +134,7 @@ export const FX_SPRITES = {
   faceTower: { frameWidth: 92, frameHeight: 128, frames: 4, ticks: 1, anchorX: 45, anchorY: 127 },
   campfire: { frameWidth: 52, frameHeight: 96, frames: 6, ticks: 5, anchorX: 26, anchorY: 95 },
   deadTree: { frameWidth: 169, frameHeight: 117, frames: 4, ticks: 1, anchorX: 38, anchorY: 116 },
+  ...TOPPLE_FX_SPRITES,
   ...HEAVY_FX_SPRITES,
 };
 

@@ -4,17 +4,23 @@ import { shake } from '../fx/camera-fx.js';
 import { addDust } from '../fx/particles.js';
 import { pulledDown, splashDown } from './bridge-planks.js';
 
-const HALF = FALLING_PLANKS.width / 2;
-
-// the planks are a deck flush with the road over a gap, never one to drop through
+// the planks are a deck flush with the road over a gap, never one a hero drops through; raised over a
+// road (`roof`), raiders leap up onto them and come down
 export function createFallingPlanks(planks = []) {
-  return planks.map(({ x, y, place }) => ({
+  return planks.map(({ x, y, place, width = FALLING_PLANKS.width, roof }) => ({
     x,
     y,
     ...(place !== undefined && { place }),
     state: 'whole',
     time: 0,
-    platform: { x: x - HALF, y, width: FALLING_PLANKS.width, kind: 'fallingPlanks', afloat: true },
+    platform: {
+      x: x - width / 2,
+      y,
+      width,
+      kind: 'fallingPlanks',
+      afloat: true,
+      ...(roof && { roof }),
+    },
   }));
 }
 
@@ -29,7 +35,7 @@ function standsOn(plank, fighter) {
     !fighter.removed &&
     fighter.state !== 'ult' &&
     fighter.y === plank.y &&
-    Math.abs(fighter.x - plank.x) <= HALF
+    Math.abs(fighter.x - plank.x) <= plank.platform.width / 2
   );
 }
 
@@ -43,7 +49,8 @@ function giveWay(game, plank) {
   platforms.splice(platforms.indexOf(plank.platform), 1);
   Object.assign(plank, { state: 'falling', time: 0 });
 
-  for (let x = plank.x - HALF; x <= plank.x + HALF; x += 16) {
+  const half = plank.platform.width / 2;
+  for (let x = plank.x - half; x <= plank.x + half; x += 16) {
     addDust(game, { x, y: plank.y, count: 3, color: FX_COLORS.rootDust });
   }
 

@@ -3,6 +3,7 @@ import { drawInFront } from '../../../../src/render/draw-world.js';
 import {
   drawFightOver,
   fightersAboard,
+  gameAboard,
   sceneWithoutFight,
 } from '../../../../src/render/ride/ride-fight.js';
 
@@ -25,6 +26,18 @@ describe('who is drawn on a ride deck', () => {
     ];
 
     expect(fightersAboard({ fighters: [hero] }, { boarders })).toEqual([hero, leaping]);
+  });
+});
+
+describe('the loot about as a ride goes', () => {
+  const game = { fighters: [hero, boss], loot: [1], chests: [2], tickCount: 7 };
+
+  it('is left to the band of the zone it lies in', () => {
+    expect(gameAboard(game, {})).toEqual({ fighters: [hero], loot: [], chests: [], tickCount: 7 });
+  });
+
+  it('is drawn with the deck where a fight left it there', () => {
+    expect(gameAboard(game, { fights: [] })).toEqual({ ...game, fighters: [hero] });
   });
 });
 

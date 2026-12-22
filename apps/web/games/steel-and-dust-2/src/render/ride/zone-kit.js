@@ -1,5 +1,5 @@
 import { scenePalette } from '../scene/scene-palette.js';
-import { stretchShading } from '../tiles/tile-stretches.js';
+import { groundShade, stretchShading } from '../tiles/stretch-shading.js';
 
 function loadedKit(scene, index) {
   const kit = scene.backdrop.tiles?.kits[scene.mission.zones[index]?.tiles?.kit];
@@ -7,11 +7,7 @@ function loadedKit(scene, index) {
   return kit?.ready ? kit : null;
 }
 
-function shadeOf(scene) {
-  const { shadow, rim, kitShades } = scenePalette(scene.theme).ground;
-
-  return { color: shadow, rim, kits: kitShades };
-}
+const shadeOf = (scene) => groundShade(scenePalette(scene.theme).ground);
 
 function wallOf(kit, scene) {
   if (!kit?.block?.ready) {

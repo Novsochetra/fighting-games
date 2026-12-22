@@ -1,6 +1,7 @@
 import { BOAT_KINDS } from '../../data/boats.js';
 import { washOf } from '../../data/lake-washes.js';
 import { drawBoats } from './boats.js';
+import { ridersInside } from './boat-riders.js';
 import { drawBowSprays } from './bow-sprays.js';
 import { drawFerryRope } from './ferry-rope.js';
 import { drawLights } from './scene-lights.js';
@@ -14,8 +15,10 @@ function drawBoatLights(context, { boats, halo, tick }) {
 }
 
 // the raiders' far lane first, its spray with it, then the convoy's hulls over both: a raider's
-// spray lies under the decks in front of it, never on them
-export function drawBoatLanes(painter, { game, cameraX, boatSheets, lakeSheets, landings, halo }) {
+// spray lies under the decks in front of it, never on them. Whoever stands inside a boat is drawn
+// before its hull (`drawRider`)
+export function drawBoatLanes(painter, { game, cameraX, ...looks }) {
+  const { boatSheets, lakeSheets, landings, halo, drawRider } = looks;
   const tick = game.tickCount;
   const wash = washOf(game.terrain?.water);
   for (const raiders of [true, false]) {
@@ -24,7 +27,14 @@ export function drawBoatLanes(painter, { game, cameraX, boatSheets, lakeSheets, 
       drawFerryRope(painter, { boats, landings, cameraX, tick });
     }
 
-    drawBoats(painter, { boats, cameraX, sheets: boatSheets, tick, wash });
+    for (const boat of boats) {
+      for (const rider of ridersInside(game, boat)) {
+        drawRider(rider);
+      }
+
+      drawBoats(painter, { boats: [boat], cameraX, sheets: boatSheets, tick, wash });
+    }
+
     drawBowSprays(painter, { game, sheets: lakeSheets, cameraX, raiders });
     drawBoatLights(painter.context, { boats, halo, tick });
   }

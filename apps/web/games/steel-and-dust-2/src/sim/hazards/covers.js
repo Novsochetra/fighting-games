@@ -104,7 +104,26 @@ const heroComes = (game, cover) =>
 const leftAlone = (game, cover) =>
   wavesCome(game, cover) &&
   !game.stage.spawnQueue.length &&
-  !game.fighters.some((fighter) => fighter.side === 'enemy' && fighter.state !== 'ko');
+  !game.fighters.some(
+    (fighter) => fighter.side === 'enemy' && fighter.state !== 'ko' && !fighter.posted,
+  );
+
+function takeFright(game, cover) {
+  const { hider } = cover;
+  if (hider?.tell?.flees && !hider.fled) {
+    hider.fled = true;
+    cover.flushed = { tell: hider.tell, tick: game.tickCount };
+  }
+}
+
+// a bird on a cover something great is coming down on does not wait for it
+export function startleTells(game, { from, to }) {
+  for (const cover of game.covers ?? []) {
+    if (cover.x >= from && cover.x <= to) {
+      takeFright(game, cover);
+    }
+  }
+}
 
 // once he has seen a hero come he gathers himself, and goes however far the hero has gone again;
 // left alone in the zone he goes by himself. A tell that takes fright (`flees`: a bird on the
@@ -118,9 +137,8 @@ function wait(game, cover) {
     hider.ready++;
   }
 
-  if (hider.ready === 1 && hider.tell?.flees) {
-    hider.fled = true;
-    cover.flushed = { tell: hider.tell, tick: game.tickCount };
+  if (hider.ready === 1) {
+    takeFright(game, cover);
   }
 
   if (hider.ready >= HIDE.ready || hider.alone >= HIDE.alone) {

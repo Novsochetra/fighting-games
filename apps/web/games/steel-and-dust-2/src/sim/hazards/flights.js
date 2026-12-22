@@ -3,10 +3,12 @@ import { swingHook } from './chain-hook.js';
 import { standJar } from './canopic-jars.js';
 import { followHero } from './curse-marks.js';
 import { flyBoulder } from './boulders.js';
+import { flyBrick } from './bricks.js';
 import { skimGround } from './crescents.js';
 import { spinDustDevil } from './dust-devils.js';
 import { holdDropMark } from './drop-marks.js';
 import { flyBomb } from './enemy-shots.js';
+import { flyFig } from './fig-fruit.js';
 import { growRoot } from './fig-roots.js';
 import { runLance } from './flame-lances.js';
 import { burnPillar } from './gaze-pillars.js';
@@ -26,6 +28,8 @@ import { rollTide } from './tides.js';
 import { burstSpout } from './spouts.js';
 import { spinOrb } from './rainbow-orb.js';
 import { fadeMark } from './pounce-mark.js';
+import { followHeroBelow } from './perch-shadow.js';
+import { runRoarWave } from './roar-waves.js';
 import { flyWasp } from './wasps.js';
 
 // shots that fly their own way, and find their own floor, instead of running straight
@@ -34,6 +38,8 @@ export const FLIGHT = {
   crescent: skimGround,
   shard: skimGround,
   boulder: flyBoulder,
+  brick: flyBrick,
+  figFruit: flyFig,
   spike: riseSpike,
   glob: flyGlob,
   puddle: soakPuddle,
@@ -63,4 +69,6 @@ export const FLIGHT = {
   mound: tunnelMound,
   lurker: lieInWait,
   spout: burstSpout,
+  roarWave: runRoarWave,
+  perchShadow: followHeroBelow,
 };

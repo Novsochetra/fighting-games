@@ -74,9 +74,22 @@ function leafAt(i, { effect, tick, cameraX }) {
 }
 
 // a leaf turns as it falls, a fleck of two by one; a road with bigger leaves (`fleck`) turns
-// three by two
-function drawLeaf(painter, leaf, { shade, fleck }) {
-  const [long, short] = fleck ? [3, 2] : [2, 1];
+// three by two, and one with chaff on the wind (`fleck: 'chaff'`) a few of those among the small
+const LEAF = [2, 1];
+const BIG = [3, 2];
+const CRUMB = [1, 1];
+const CHAFF = [BIG, CRUMB, LEAF, CRUMB, LEAF];
+
+function sizeOf(fleck, i) {
+  if (fleck === 'chaff') {
+    return CHAFF[i % CHAFF.length];
+  }
+
+  return fleck ? BIG : LEAF;
+}
+
+function drawLeaf(painter, leaf, { shade, size }) {
+  const [long, short] = size;
   const [width, height] = leaf.frame ? [short, long] : [long, short];
   painter.use(shade.body).rect(leaf.x, leaf.y, width, height);
   painter.use(shade.light).rect(leaf.x, leaf.y, 1, 1);
@@ -101,7 +114,7 @@ export function drawLeaves(painter, { effect, tick, cameraX, colors }) {
     if (effect.shapes) {
       drawShaped(painter, leaf, shade);
     } else {
-      drawLeaf(painter, leaf, { shade, fleck: effect.fleck });
+      drawLeaf(painter, leaf, { shade, size: sizeOf(effect.fleck, i) });
     }
   }
 }

@@ -8,17 +8,25 @@ import { bracesInZone, drawCarrier } from './carrier.js';
 import { drawCounterweight } from './counterweight.js';
 import { rideColors } from './ride-colors.js';
 import { drawSlabs } from './fall.js';
+import { drawDroppedFloor } from './broken-floor.js';
 import { drawRideLife, drawUnderRiders } from './ride-life.js';
 import { drawOpenSky } from './open-sky.js';
 import { drawJoins } from './ride-joins.js';
 import { drawPlates, drawShaft } from './shaft.js';
 import { drawRideAir } from './ride-air.js';
 import { drawRideEvents } from './ride-events.js';
-import { drawFightOver, fightersAboard, sceneWithoutFight } from './ride-fight.js';
+import { drawFightOver, gameAboard, sceneWithoutFight } from './ride-fight.js';
 import { drawArrivingUnderside } from './underside.js';
 import { drawRideFronts, drawZoneBand } from './zone-band.js';
 import { drawWash } from './ride-wash.js';
-import { arrivalRow, rideCameras, rideLayout, ropeSkyRow } from './ride-layout.js';
+import {
+  arrivalRow,
+  rideCameras,
+  rideLayout,
+  ropeHeld,
+  ropeSkyRow,
+  swayOf,
+} from './ride-layout.js';
 import { drawSkyAbove } from './band-top.js';
 import { drawArrivingSky, kitLine } from './arrival-kit.js';
 import { zoneOnRide } from './zone-kit.js';
@@ -51,10 +59,7 @@ function drawBands(painter, { view, scene, ride, layout, art }) {
   const [fromX, toX] = rideCameras(ride, art);
   const zones = [
     zoneOnRide(scene, index, { cameraX: fromX, offsetY: direction * scroll }),
-    zoneOnRide(scene, index + 1, {
-      cameraX: toX,
-      offsetY: direction * (scroll - travel),
-    }),
+    zoneOnRide(scene, index + 1, { cameraX: toX, offsetY: direction * (scroll - travel) }),
   ];
   const grounded = Boolean(art?.carryLayers);
   // the zone ahead of a ride out of a cave is drawn first, behind the shaft (drawArrivalUnder)
@@ -62,7 +67,8 @@ function drawBands(painter, { view, scene, ride, layout, art }) {
   const line = kitLine({ ride, art, offsetY: zones[1].offsetY });
   bands.forEach((zone, i) => {
     const look = { openAir, grounded, kitLine: i === 1 ? line : null };
-    drawZoneBand(painter, { view, scene, ...zone, ...look });
+    // a boss who waits in the zone ahead is seen there as it comes
+    drawZoneBand(painter, { view, scene, ...zone, ...look, waiting: i === 1 });
   });
 
   painter.context.setTransform(RENDER_SCALE, 0, 0, RENDER_SCALE, 0, 0);
@@ -74,14 +80,9 @@ function drawBands(painter, { view, scene, ride, layout, art }) {
   }
 
   drawCounterweight(painter, { art, progress: layout.progress, colors: rideColors(scene.theme) });
+  drawDroppedFloor(painter, { scene, ride, art, zone: zones[0], scroll });
 
   return zones;
-}
-
-function swayOf(carrier, tick) {
-  const { amount = 0, period = 90 } = carrier?.sway ?? {};
-
-  return Math.round(amount * Math.sin((tick / period) * Math.PI * 2));
 }
 
 const ridesCarrier = (art, ride) => Boolean(art) && !bracesInZone(art, ride);
@@ -95,13 +96,15 @@ function drawRidingCarrier(painter, { scene, ride, art, layout, offsetY }) {
     ...ride.carrier,
     floor: ride.to.floor + (ride.kind === 'fall' ? Math.round(progress * 30) : 0),
   };
+  const skyY = ropeSkyRow(art.carrier, { layout, offsetY });
   const look = {
     halo: scene.backdrop.zoneScenes?.halo ?? null,
     fx: scene.backdrop.zoneScenes?.fx ?? null,
     lit: true,
     bracing: ride.time <= ride.brace,
     progress,
-    skyY: ropeSkyRow(art.carrier, { layout, offsetY }),
+    skyY,
+    held: ropeHeld(skyY, offsetY),
     tick: game.tickCount,
     gusting: windState(game).phase === 'gusting',
   };
@@ -136,8 +139,7 @@ function drawRiders(painter, { view, scene, ride, art, layout }) {
 
   // a fight's dimmed world and its loot are laid by the screen's own edges, wherever the deck is
   const cameraX = ride.to.cameraX - (ride.fights ? aside : 0);
-  const riders = fightersAboard(game, ride);
-  drawFighters(painter, { game: { ...game, fighters: riders }, view, cameraX });
+  drawFighters(painter, { game: gameAboard(game, ride), view, cameraX });
   drawFightOver(painter, { game, view, ride });
   drawPlayerTags(painter, game);
 }

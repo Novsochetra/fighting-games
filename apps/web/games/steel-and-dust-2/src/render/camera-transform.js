@@ -22,10 +22,11 @@ function zoomOf(camera) {
   return { scale, x: zoom.x * (1 - scale), y: zoom.y * (1 - scale) };
 }
 
-// a mission that asks (`shakeOverscan`) widens its shaken layers by the shake around the screen's
-// middle, so a shaken frame never shows a line of the still backdrop along the screen's edges
+// a mission that asks (`shakeOverscan: true`) widens its shaken layers by the shake around the
+// screen's middle, so a shaken frame never shows a line of the still backdrop along the screen's
+// edges; one that asks for `'edges'` has them covered with nothing stretched (shake-edges.js)
 function overscanOf(game, shake) {
-  if ((!shake.x && !shake.y) || !missionOf(game)?.shakeOverscan) {
+  if ((!shake.x && !shake.y) || missionOf(game)?.shakeOverscan !== true) {
     return null;
   }
 

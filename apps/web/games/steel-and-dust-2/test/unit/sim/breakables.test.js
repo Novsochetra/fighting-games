@@ -27,6 +27,20 @@ describe('a breakable in the market', () => {
     expect(soundKeys(sounds)).toContain('break');
   });
 
+  it.each(Object.keys(BREAKABLE_KINDS))(
+    'breaks up, if it is a %s, into shards of its own',
+    (kind) => {
+      const { game, thing } = marketGame(kind);
+      thing.hits = BREAKABLE_KINDS[kind].hits - 1;
+
+      strikeBreakable(game, thing);
+
+      const shards = game.particles.filter((particle) => particle.kind === 'chunk');
+      expect(thing.broken).toBe(true);
+      expect(new Set(shards.map(({ color }) => color)).size).toBe(2);
+    },
+  );
+
   it('takes a barrel two blows, the first only knocking it', () => {
     const { game, sounds, thing } = marketGame('barrel');
 

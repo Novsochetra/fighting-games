@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { cloudFlashAt } from '../../../../src/render/scene/ambient/cloud-flash.js';
 import { drawLightSprites } from '../../../../src/render/scene/ambient/light-sprites.js';
+import { tileHash } from '../../../../src/render/tiles/tile-cells.js';
 import { ROAD_GLOW } from '../../../../src/data/backdrops/bokor-lights.js';
 
 function recorder() {
@@ -109,6 +110,17 @@ describe('a light that breathes, or sits on a far plate', () => {
     expect(lit).toEqual([1, 0.5, 0]);
   });
 
+  it('never sinks further than its `depth`, as a shaft of dust in the sun', () => {
+    alphas.length = 0;
+
+    for (const tick of [25, 75]) {
+      const effect = { lights: [{ ...ring, pulse: 100, depth: 0.2 }] };
+      drawLightSprites({ context }, { effect, tick, cameraX: 0, sprites });
+    }
+
+    expect(alphas.map(({ alpha }) => Math.round(alpha * 100))).toEqual([100, 60]);
+  });
+
   it('moves with its plate, at its own parallax', () => {
     alphas.length = 0;
     const effect = { lights: [{ ...ring, parallax: 0.25 }] };
@@ -116,5 +128,62 @@ describe('a light that breathes, or sits on a far plate', () => {
     drawLightSprites({ context }, { effect, tick: 0, cameraX: 200, sprites });
 
     expect(alphas[0].x).toBe(100 - 50 - 30);
+  });
+
+  it('sways from side to side as the leaves it comes through do', () => {
+    alphas.length = 0;
+    const effect = { lights: [{ ...ring, sway: { reach: 4, period: 100 } }] };
+
+    for (const tick of [0, 25, 75]) {
+      drawLightSprites({ context }, { effect, tick, cameraX: 0, sprites });
+    }
+
+    expect(alphas.map(({ x }) => x)).toEqual([70, 74, 66]);
+  });
+
+  it('swings with the lantern it comes from, on the beat that lantern keeps (`hangs`)', () => {
+    alphas.length = 0;
+    const period = 96;
+    const [left, top, zoneLeft] = [180, 48, 7512];
+    const sway = { reach: 4, period, hangs: [left, top] };
+    const effect = { lights: [{ ...ring, sway }] };
+    // the first tick of the lantern's first frame, by the beat its picture starts on (tile-live.js)
+    const first = period - (tileHash(zoneLeft + left, top) % period);
+
+    for (const tick of [first + 8, first + 8 + period / 4, first + 8 + (period * 3) / 4]) {
+      drawLightSprites({ context }, { effect, tick, cameraX: 0, zoneLeft, sprites });
+    }
+
+    expect(alphas.map(({ x }) => Math.round(x))).toEqual([70, 74, 66]);
+  });
+
+  it('comes up over the second a fight turns in, where it belongs to that turn (`turns`)', () => {
+    const effect = { turns: true, lights: [{ ...ring, flicker: 0 }] };
+    const boss = { kind: 'djinn', hp: 40, maxHp: 100 };
+    const game = { boss, fighters: [boss] };
+    const strengths = [100, 130, 160].map((tickCount) => {
+      alphas.length = 0;
+      game.tickCount = tickCount;
+      drawLightSprites({ context }, { effect, tick: 0, cameraX: 0, sprites, game });
+
+      return alphas[0]?.alpha ?? 0;
+    });
+
+    expect(strengths).toEqual([0, 0.5, 1]);
+  });
+
+  it('thickens as a tower comes down (`stirs`) and eases back', () => {
+    alphas.length = 0;
+    const effect = { stirs: 2, lights: [{ ...ring, alpha: 0.2, flicker: 0 }] };
+    const game = { tickCount: 1000, topples: [{ landedAt: null }, { landedAt: 1000 }] };
+
+    drawLightSprites({ context }, { effect, tick: 0, cameraX: 0, sprites, game });
+    drawLightSprites(
+      { context },
+      { effect, tick: 0, cameraX: 0, sprites, game: { ...game, tickCount: 1120 } },
+    );
+    drawLightSprites({ context }, { effect, tick: 0, cameraX: 0, sprites });
+
+    expect(alphas.map(({ alpha }) => Math.round(alpha * 100))).toEqual([40, 30, 20]);
   });
 });

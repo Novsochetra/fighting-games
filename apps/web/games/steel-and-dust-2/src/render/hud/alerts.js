@@ -6,6 +6,7 @@ import { currentZone } from '../../sim/stage/mission.js';
 import { BANNER_FOREVER } from '../../sim/stage/stage-clear.js';
 import { drawText } from '../text/draw-text.js';
 import { drawBar } from './bar.js';
+import { drawPairHeads } from './pair-heads.js';
 import { drawTitleCard } from './title-card.js';
 
 export function drawBossBar(painter, boss) {
@@ -28,6 +29,9 @@ export function drawBossBar(painter, boss) {
     lag: boss.hpLag / boss.maxHp,
     color: COLORS.red,
   });
+  if (boss.twin) {
+    drawPairHeads(painter, boss);
+  }
 }
 
 export function drawGoArrow(painter, game) {
@@ -79,7 +83,7 @@ export function drawOffscreenArrows(painter, game) {
   }
 
   for (const enemy of game.fighters) {
-    if (enemy.side === 'enemy' && enemy.state !== 'ko') {
+    if (enemy.side === 'enemy' && enemy.state !== 'ko' && !enemy.posted) {
       drawEdgeArrow(painter, game, enemy);
     }
   }
@@ -104,12 +108,14 @@ export function drawBanner(painter, game) {
   }
 
   const slide = age < 6 ? (6 - age) * 10 : 0;
+  const edged = game.boss?.def.edgedText;
   drawText(painter, banner.text, {
     x: VIEW_WIDTH / 2 + slide,
     y: 78,
     color: banner.color,
     scale: 3,
     align: 'center',
+    edged,
   });
   if (banner.sub) {
     drawText(painter, banner.sub, {
@@ -117,6 +123,7 @@ export function drawBanner(painter, game) {
       y: 70,
       color: COLORS.sand,
       align: 'center',
+      edged,
     });
   }
 }

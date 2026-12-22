@@ -11,7 +11,9 @@ import { TrackedImage } from '../../support/tracked-image.js';
 // much memory as painted ones: too much for a phone.
 const GAME_ROOT = join(import.meta.dirname, '../../../');
 const MEGABYTE = 1024 * 1024;
-const MOST_MEGABYTES = 64;
+// every road's sheets together, which no run holds at once (enemy-sheets-per-mission.test.js keeps that
+// at 24): the last raise was for Phnom Da's raiders and Sambor Prei Kuk's two lions coming in together
+const MOST_MEGABYTES = 74;
 const LEAST_PAINTED = 0.25;
 
 // every sheet the game can load, whichever road asks for it

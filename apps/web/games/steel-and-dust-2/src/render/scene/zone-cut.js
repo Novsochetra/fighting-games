@@ -15,19 +15,37 @@ export const cutLine = (mission, zoneScenes, index) => {
 export const cutBlend = (mission, zoneScenes, index) =>
   zoneScenes?.byName[mission.zones[index]?.scene]?.cutBlend ?? 0;
 
+const between = (before, after) => (before.right + after.left) / 2;
+
 // a zone a ride reaches may keep its cut scene to its own stretch (`cutOwnStart`), so its slow far
-// layers never reach back over the zone the ride left, whose scene has no cut of its own
+// layers never reach back over the zone the ride left, whose scene has no cut of its own; and one a
+// ride leaves may end there (`cutOwnEnd`), so they never stand in the sky of the zones after it
 function ownStart(mission, zoneScenes, index) {
   const zone = mission.zones[index];
   const before = mission.zones[index - 1];
-  const own = zoneScenes?.byName[zone?.scene]?.cutOwnStart;
 
-  return own && before ? (before.right + zone.left) / 2 : null;
+  return zoneScenes?.byName[zone?.scene]?.cutOwnStart && before ? between(before, zone) : null;
 }
 
+export const endsOnItsOwn = (mission, zoneScenes, index) =>
+  Boolean(zoneScenes?.byName[mission.zones[index]?.scene]?.cutOwnEnd);
+
+function ownEnd(mission, zoneScenes, index) {
+  const zone = mission.zones[index];
+  const after = mission.zones[index + 1];
+
+  return endsOnItsOwn(mission, zoneScenes, index) && after ? between(zone, after) : null;
+}
+
+const startOf = (mission, zoneScenes, index) =>
+  cutLine(mission, zoneScenes, index - 1) ?? ownStart(mission, zoneScenes, index);
+
+const endOf = (mission, zoneScenes, index) =>
+  cutLine(mission, zoneScenes, index) ?? ownEnd(mission, zoneScenes, index);
+
 export function zoneCut(mission, zoneScenes, index) {
-  const from = cutLine(mission, zoneScenes, index - 1) ?? ownStart(mission, zoneScenes, index);
-  const to = cutLine(mission, zoneScenes, index);
+  const from = startOf(mission, zoneScenes, index);
+  const to = endOf(mission, zoneScenes, index);
   if (from === null && to === null) {
     return null;
   }

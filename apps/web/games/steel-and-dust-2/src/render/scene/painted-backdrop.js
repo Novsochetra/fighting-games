@@ -5,6 +5,7 @@ import { loadZoneScenes } from './zone-scenes.js';
 import { loadFlood } from './flood/flood-art.js';
 import { loadRides } from '../ride/ride-art.js';
 import { loadTileKits } from '../tiles/tile-kits.js';
+import { loadTopples } from './topple-art.js';
 
 const DIRECTORY = 'assets/backdrops/';
 
@@ -42,8 +43,9 @@ function loadDeep(loaders, folder, { from, faces = false }) {
 
 // a road over a lake paints its water from two strips: the surface behind the boats and the swell
 // in front of them
-function loadLake(loaders, folder) {
+function loadLake(loaders, folder, { laps = false }) {
   return {
+    laps,
     water: loadLayer(loaders, folder, { name: 'lake', parallax: 1 }),
     front: loadLayer(loaders, folder, { name: 'lake-front', parallax: 1 }),
   };
@@ -67,6 +69,7 @@ function loadTileRoad(loaders, spec) {
     rides: loadRides(loaders, spec),
     tiles: loadTileKits(loaders, spec),
     fallingBlocks: spec.fallingBlocks ?? null,
+    topples: loadTopples(loaders, spec),
   };
 }
 
@@ -80,7 +83,7 @@ export function loadPaintedBackdrop(loaders, spec) {
     cliff: spec.cliff ? loadCliff(loaders, spec.folder) : null,
     canopy: spec.canopy ?? null,
     deep: spec.deep ? loadDeep(loaders, spec.folder, spec.deep) : null,
-    lake: spec.lake ? loadLake(loaders, spec.folder) : null,
+    lake: spec.lake ? loadLake(loaders, spec.folder, spec.lake) : null,
     moat: spec.moat ?? 'water',
     gully:
       spec.moat === 'gully'
@@ -92,6 +95,7 @@ export function loadPaintedBackdrop(loaders, spec) {
     flood: loadFlood(loaders, spec),
     nestTree: spec.nestTree,
     fighterLight: spec.fighterLight ?? false,
+    propsInLight: spec.propsInLight ?? false,
     ...loadTileRoad(loaders, spec),
   };
 }

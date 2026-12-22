@@ -82,6 +82,24 @@ export const FX_COLORS = {
   rootDust: '#8f8a5a',
   rootCrack: '#1d180c',
   footDust: '#bdb592',
+  // the old city's brick coming down: its dust, its lumps and a dead trunk's splinters (lit, body,
+  // shade), and the dry forest's leaves shaken loose by the blow
+  brickDust: '#e8c890',
+  brickDebris: ['#d0a070', '#96643f', '#4c3a3a'],
+  deadwoodDebris: ['#f2e3b6', '#b8a47c', '#706a52'],
+  // lit and in shade, off three depths of its bleached wood
+  deadwoodSplinters: [
+    ['#f2e3b6', '#a0906c'],
+    ['#cfbb8e', '#706a52'],
+    ['#b8a47c', '#5c5a48'],
+  ],
+  dryLeaves: ['#c8a050', '#a8783a', '#8a8a48'],
+  // paving a fig root heaves before it bursts: the split's lit lip, the slabs, their dust, the warning
+  heaveLip: '#e6d2a0',
+  heaveSlab: '#b4a274',
+  heaveDust: '#d8ccaa',
+  heaveWarn: '#c8503a',
+  figPulp: '#e08a50',
   foam: '#d6f6ff',
   siltFoam: '#e8e0c6',
   canopyLeaf: '#c2d86a',

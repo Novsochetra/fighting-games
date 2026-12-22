@@ -1,7 +1,8 @@
 import { VIEW_WIDTH } from '../../config.js';
 import { FX_COLORS } from '../../art/fx-colors.js';
-import { BOAT_KINDS, LAKE, BOAT_DECK_Y, downOf, wreckOf } from '../../data/boats.js';
+import { BOAT_KINDS, LAKE, BOAT_DECK_Y, downOf, emptyOf, wreckOf } from '../../data/boats.js';
 import { washNamed } from '../../data/lake-washes.js';
+import { ridesBoat } from '../../sim/hazards/boat-motion.js';
 import { duskShare } from './boat-dusk.js';
 import { drawFlecks, drawFounderFoam } from './boat-flecks.js';
 import { drawReflection, drawSinkFoam, drawSprite, drawWaterline } from './boat-water.js';
@@ -23,7 +24,17 @@ export function loadBoatSprites({ createImage, baseUrl }) {
 }
 
 const DRAWN_AS = { sinking: wreckOf, foundering: downOf };
-const kindDrawn = ({ kind, state }) => DRAWN_AS[state]?.(kind) ?? kind;
+const isManned = (boat) =>
+  boat.raiders?.some((raider) => raider.aboard === boat || ridesBoat(boat, raider));
+
+function kindDrawn(boat) {
+  const { kind, state } = boat;
+  if (DRAWN_AS[state]) {
+    return DRAWN_AS[state](kind);
+  }
+
+  return BOAT_KINDS[kind].inside && !isManned(boat) ? emptyOf(kind) : kind;
+}
 
 // where the sprite lies, and which frame of one that tips as she goes down: a raiders' boat in from
 // the right is turned round, its deck with it
@@ -77,18 +88,25 @@ function drawDusk(context, { boat, sheets, place, waterline }) {
 
 const goesDown = ({ state }) => state === 'sinking' || state === 'foundering';
 
+// the water churns over her as she goes, but for one that never threw any up (`calm`)
+function drawGoingDown(painter, { image, hull, wash }) {
+  drawAfloat(painter.context, { image, place: hull.place, waterline: hull.waterline });
+  if (!hull.calm) {
+    const drawFoam = wash.flecks ? drawFounderFoam : drawSinkFoam;
+    drawFoam(painter, hull);
+  }
+}
+
 function drawBoat(painter, { boat, sheets, tick, wash }) {
   const image = sheets.images[kindDrawn(boat)];
   const place = placeOf(image, boat);
   // a boat in the raiders' lane, further off, meets the water as much higher as its deck is
   const waterline = LAKE.swell - (BOAT_DECK_Y - boat.y);
   const { width } = place;
-  const hull = { boat, place, width, tick, foam: FX_COLORS[wash.foam], waterline };
+  const { calm } = BOAT_KINDS[boat.kind];
+  const hull = { boat, place, width, tick, foam: FX_COLORS[wash.foam], waterline, calm };
   if (goesDown(boat)) {
-    drawAfloat(painter.context, { image, place, waterline });
-    const drawDown = wash.flecks ? drawFounderFoam : drawSinkFoam;
-    drawDown(painter, hull);
-
+    drawGoingDown(painter, { image, hull, wash });
     return;
   }
 

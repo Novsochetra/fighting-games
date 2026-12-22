@@ -1,0 +1,57 @@
+// four frames each of what the moat gives back of the ferry
+const RAFT_FRAMES = ['raft-mirror-log', 'raft-mirror-brick', 'raft-wake'].flatMap((name) =>
+  [0, 1, 2, 3].map((frame) => `${name}-${frame}`),
+);
+// and what it moves: its bow waves, the drops off its rope, the slap on a stump
+const SPRAY_FRAMES = [
+  ...[0, 1, 2].flatMap((frame) => [`raft-bow-${frame}`, `raft-slap-${frame}`]),
+  ...[0, 1, 2, 3].map((frame) => `raft-drops-${frame}`),
+];
+
+// the air of the forest, the raft, the moat and the ravine
+export const WEST_FX = [
+  'shaft-wide',
+  'shaft-thin',
+  'dapple-long',
+  'dapple-short',
+  'hornbill-0',
+  'hornbill-1',
+  'hornbill-2',
+  'egret-fly-0',
+  'egret-fly-1',
+  'egret-fly-2',
+  'egret-fly-3',
+  'ra-glow',
+  'ra-glow-small',
+  'ra-glow-flame',
+  'raft-torch',
+  'raft-torch-small',
+  'raft-amber-a',
+  'raft-amber-b',
+  ...RAFT_FRAMES,
+  ...SPRAY_FRAMES,
+  'mo-wade-moat',
+  'mo-wade-moat-mend',
+  'mo-shore-foot-a',
+  'mo-shore-foot-b',
+  'mo-wade-deep',
+  'mo-shell-shade',
+  'mo-shell-stands',
+  'mo-shell-lies',
+  'mo-wade-marsh',
+  'mo-wade-marsh-mend',
+  'mo-wade-ripple',
+  'mo-bank-landing',
+  'mo-bank-court',
+  'mo-bank-marsh-a',
+  'mo-bank-marsh-b',
+  'mo-deck-shade',
+  'mo-arch-light-a',
+  'mo-arch-light-b',
+  'mo-vault-light-a',
+  'mo-vault-light-b',
+  'mo-skein-0',
+  'mo-skein-1',
+  'mo-skein-2',
+  'mo-skein-3',
+];

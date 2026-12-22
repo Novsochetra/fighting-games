@@ -6,7 +6,7 @@ import { startPlay } from '../../../../src/sim/stage/flow.js';
 import { tick } from '../../../../src/sim/tick.js';
 import { createScenarioGame } from '../../../support/game-driver.js';
 
-const NEW_MISSIONS = [12, 13, 14, 15, 16, 17, 20];
+const NEW_MISSIONS = [12, 13, 14, 15, 16, 17, 20, 21];
 const LIMIT = 60 * 60 * 8;
 
 // the autopilot plays a mission from its way in until the boss's zone, with nobody at the keys

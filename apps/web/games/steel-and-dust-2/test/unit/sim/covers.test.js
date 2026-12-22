@@ -7,6 +7,7 @@ import {
   createCovers,
   hideBehind,
   hidersWaiting,
+  startleTells,
   strikeCoversIn,
   updateCovers,
 } from '../../../src/sim/hazards/covers.js';
@@ -273,5 +274,19 @@ describe('a tell that takes fright', () => {
 
     expect(raiders(game)).toHaveLength(1);
     expect(game.covers[0].flushed).toBe(fled);
+  });
+
+  it('is off at once from under something great coming down, and not from beside it', () => {
+    const bird = { ...TELL, sprite: 'bird', flush: 'bird-off', flees: true };
+    const { game } = coverGame(20);
+    hideBehind(game, { kind: 'assassin', cover: 300, tell: bird });
+    game.tickCount = 50;
+
+    startleTells(game, { from: 320, to: 460 });
+    expect(game.covers[0].flushed).toBeNull();
+
+    startleTells(game, { from: 200, to: 340 });
+    expect(game.covers[0].flushed).toEqual({ tell: bird, tick: 50 });
+    expect(game.covers[0].hider.fled).toBe(true);
   });
 });

@@ -55,3 +55,24 @@ describe("a zone's breakables", () => {
     ]);
   });
 });
+
+describe("a zone's planks that give way", () => {
+  const spec = {
+    ground: [
+      [0, 0],
+      [400, 0],
+      [400, -16],
+      [768, -16],
+    ],
+    fallingPlanks: [300, [500, 64], [600, 64, 32]],
+  };
+  const terrain = layoutTerrain([spec], [ZONE], 1400);
+
+  it('lie flush with the bank beside them, or at a rise of their own, as wide as they are written', () => {
+    expect(layoutRoadProps([spec], [ZONE], terrain).fallingPlanks).toEqual([
+      { x: 600, y: GROUND_Y },
+      { x: 800, y: GROUND_Y - 64, place: 0 },
+      { x: 900, y: GROUND_Y - 64, width: 32, roof: true, place: 0 },
+    ]);
+  });
+});

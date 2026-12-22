@@ -1,9 +1,9 @@
 import { PAINTED_THEMES } from '../../art/painted-themes/index.js';
 import { VIEW_HEIGHT, VIEW_WIDTH } from '../../config.js';
-import { bossTurned } from '../../sim/brains/enemy/boss-kit.js';
 import { clamp } from '../../lib/math.js';
 import { rideProgress } from '../../sim/stage/ride-motion.js';
 import { sceneSpan } from './zone-scenes.js';
+import { turnShare } from './boss-turn.js';
 import { daybreakShare } from './daybreak.js';
 
 // a zone's grade (`grade` in its scene: `multiply` and `sun`, each [colour name, alpha], the
@@ -14,8 +14,6 @@ import { daybreakShare } from './daybreak.js';
 // the heroes are in turns (`phaseTwo`, a grade of its own, fading in over a second as the boss
 // falls under its kit's `phaseTwo.below` share of health)
 const FADE = VIEW_WIDTH / 2;
-const TURN_FADE = 60;
-const turnedAt = new WeakMap();
 const SUN_WIDTH = 180;
 const SUN_STEP = 12;
 const SUN_ROWS = [
@@ -60,6 +58,22 @@ function drawSun(context, { color, alpha, side }) {
   }
 }
 
+// over a smooth sky the steps of that glow show as squares: a grade may ask for one round fall of
+// light instead (`sun`'s fourth entry, 'round')
+const SUN_REACH = 236;
+const SUN_MIDDLE = 95;
+
+function drawRoundSun(context, { color, alpha, side }) {
+  const x = side === 'left' ? 0 : VIEW_WIDTH;
+  const glow = context.createRadialGradient(x, SUN_MIDDLE, 0, x, SUN_MIDDLE, SUN_REACH);
+  glow.addColorStop(0, color);
+  glow.addColorStop(0.5, `${color}50`);
+  glow.addColorStop(1, `${color}00`);
+  context.fillStyle = glow;
+  context.globalAlpha = alpha;
+  context.fillRect(0, 0, VIEW_WIDTH, VIEW_HEIGHT);
+}
+
 function drawOne(context, { grade, colors, weight }) {
   const { multiply } = grade;
   if (multiply && colors[multiply[0]]) {
@@ -81,23 +95,9 @@ function drawOne(context, { grade, colors, weight }) {
   const { sun } = grade;
   if (sun && colors[sun[0]]) {
     context.globalCompositeOperation = 'lighter';
-    drawSun(context, { color: colors[sun[0]], alpha: sun[1] * weight, side: sun[2] });
+    const drawGlow = sun[3] === 'round' ? drawRoundSun : drawSun;
+    drawGlow(context, { color: colors[sun[0]], alpha: sun[1] * weight, side: sun[2] });
   }
-}
-
-function turnShare(game) {
-  const boss = game.boss;
-  if (!bossTurned(boss) || !game.fighters.includes(boss)) {
-    turnedAt.delete(boss);
-
-    return 0;
-  }
-
-  if (!turnedAt.has(boss)) {
-    turnedAt.set(boss, game.tickCount);
-  }
-
-  return clamp((game.tickCount - turnedAt.get(boss)) / TURN_FADE, 0, 1);
 }
 
 // the zone the heroes are in shows its phase-two grade as its boss turns, in place of its own

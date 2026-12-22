@@ -25,6 +25,8 @@ const SHARD_COLORS = {
   riceRail: [LAKE_COLORS.wicker, LAKE_COLORS.stakeDark],
   seedBaskets: [LAKE_COLORS.wicker, LAKE_COLORS.plank],
   sackBasket: [LAKE_COLORS.wicker, LAKE_COLORS.plank],
+  pot: [LAKE_COLORS.clay, LAKE_COLORS.clayDark],
+  gourds: [LAKE_COLORS.wicker, LAKE_COLORS.stakeDark],
 };
 
 export function createBreakables(breakables = []) {

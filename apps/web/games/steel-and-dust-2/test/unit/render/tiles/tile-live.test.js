@@ -113,3 +113,59 @@ describe('a fire basket the morning puts out', () => {
     expect(shown(firstOut, -1)).toBe(`drawImage(flame,${firstOut},130)`);
   });
 });
+
+describe('a thing that hovers on its wings', () => {
+  const frame = { ready: true, image: image('dragonfly') };
+  const dragonfly = {
+    art: {
+      image: image('dragonfly'),
+      frames: [frame],
+      period: 3,
+      hover: { reach: [6, 3], period: 150 },
+    },
+    left: 40,
+    top: 60,
+  };
+
+  function spot(tick) {
+    const { context, log } = createRecordingContext(null);
+    drawLive(context, { live: [dragonfly], look: { tick } });
+    const [x, y] = log
+      .find((call) => call.startsWith('drawImage('))
+      .slice(10, -1)
+      .split(',')
+      .slice(1);
+
+    return [Number(x) - dragonfly.left, Number(y) - dragonfly.top];
+  }
+
+  it('drifts about its spot, never further than its reach, and not as a still picture', () => {
+    const spots = Array.from({ length: 150 }, (_, tick) => spot(tick));
+
+    expect(spots.every(([x, y]) => Math.abs(x) <= 6 && Math.abs(y) <= 3)).toBe(true);
+    expect(new Set(spots.map(String)).size).toBeGreaterThan(8);
+  });
+});
+
+describe('a cloth that bends in the wind', () => {
+  const frame = (name) => ({ ready: true, image: { recordingId: () => name } });
+  const clothIn = (wind) => ({
+    art: { image: null, frames: [frame('hanging'), frame('streaming')], period: 4, wind },
+    left: 100,
+    top: 60,
+  });
+
+  function shown(wind, look) {
+    const { context, log } = createRecordingContext(null);
+    drawLive(context, { live: [clothIn(wind)], look: { tick: 0, ...look } });
+
+    return log.find((call) => call.startsWith('drawImage('));
+  }
+
+  it("streams while a gust blows, or, on a boss's road, from when he turns", () => {
+    expect(shown(true, { gusting: true })).toBe('drawImage(streaming,100,60)');
+    expect(shown(true, { turned: true })).toBe('drawImage(hanging,100,60)');
+    expect(shown('turned', { turned: true })).toBe('drawImage(streaming,100,60)');
+    expect(shown('turned', { gusting: true })).toBe('drawImage(hanging,100,60)');
+  });
+});

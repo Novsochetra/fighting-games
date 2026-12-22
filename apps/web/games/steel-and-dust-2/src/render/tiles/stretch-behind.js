@@ -1,6 +1,7 @@
 import { VIEW_HEIGHT } from '../../config.js';
+import { finishSteps } from '../../lib/steps.js';
 import { groundAt } from '../../sim/stage/terrain.js';
-import { drawStripBacks } from './strip-backs.js';
+import { stripBackSteps } from './strip-backs.js';
 import { drawBack } from './tile-masses.js';
 
 // a gap open to the air may show its own picture of what is far below (a moat's `art`), its top on
@@ -20,12 +21,25 @@ function drawGapArt(context, { terrain, tiles, stretch }) {
   }
 }
 
-export const layPieces = (context, pieces) =>
-  pieces.forEach(({ art, left, top }) => context.drawImage(art.image, left, top));
+// a shade painted for a wall (`glaze`) lies on the stone behind it alone, never on the air beside it
+function layPiece(context, { art, left, top }) {
+  if (!art.glaze) {
+    context.drawImage(art.image, left, top);
 
-function layBacks(context, behind) {
+    return;
+  }
+
+  context.save();
+  context.globalCompositeOperation = 'source-atop';
+  context.drawImage(art.image, left, top);
+  context.restore();
+}
+
+export const layPieces = (context, pieces) => pieces.forEach((piece) => layPiece(context, piece));
+
+function* backSteps(context, behind) {
   if (behind.looks) {
-    drawStripBacks(context, behind);
+    yield* stripBackSteps(context, behind);
 
     return;
   }
@@ -36,13 +50,16 @@ function layBacks(context, behind) {
   );
 }
 
-export function layBehind(context, behind) {
+export function* behindSteps(context, behind) {
   const { stretch, terrain, tiles, still } = behind;
   drawGapArt(context, { terrain, tiles, stretch });
-  layBacks(context, behind);
+  yield* backSteps(context, behind);
+  yield;
 
   layPieces(
     context,
     still.filter((piece) => piece.behind),
   );
 }
+
+export const layBehind = (context, behind) => finishSteps(behindSteps(context, behind));

@@ -20,6 +20,7 @@ import { addBurst } from '../summons/bursts.js';
 import { announceBossUltimate } from './announce.js';
 import { BAYON_CUES } from './bayon-cues.js';
 import { KULEN_CUES } from './kulen-cues.js';
+import { SAMBOR_CUES } from './sambor-cues.js';
 import {
   digIn,
   erupt,
@@ -143,6 +144,7 @@ const CUES = [
   ...BAYON_CUES,
   ...KULEN_CUES,
   ...YEAK_CUES,
+  ...SAMBOR_CUES,
 ];
 
 export function playMoveCues(game, fighter, move, time) {

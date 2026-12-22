@@ -75,7 +75,22 @@ function drawTiles(painter, { effect, tiles, surface, height, cameraX, sprites }
   }
 }
 
+// what a thing the hero fells gives back in the water: one strip while it stands, another once it is down
+export function givenBack({ topple }, game) {
+  if (!topple) {
+    return true;
+  }
+
+  const down = game?.topples?.some(({ look, state }) => look === topple.look && state === 'down');
+
+  return Boolean(down) === topple.down;
+}
+
 export function drawSeaStrip(painter, { effect, tick, cameraX, sprites, game }) {
+  if (!givenBack(effect, game)) {
+    return;
+  }
+
   const image = sprites?.[effect.sprite]?.image;
   const width = image?.width ?? 0;
   const height = image?.height ?? 0;

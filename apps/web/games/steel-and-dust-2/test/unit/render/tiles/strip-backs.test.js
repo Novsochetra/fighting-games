@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { GROUND_Y } from '../../../../src/config.js';
-import { drawStripBacks } from '../../../../src/render/tiles/strip-backs.js';
+import { finishSteps } from '../../../../src/lib/steps.js';
+import { stripBackSteps } from '../../../../src/render/tiles/strip-backs.js';
 import { RecordingCanvas } from '../../../support/recording-canvas.js';
 import { drawnBy, stripLook } from '../../../support/strip-kit.js';
 import { buildTerrain } from '../../../support/terrain-game.js';
@@ -25,11 +26,13 @@ const wall = (from, to, topRise, extra = {}) => ({
 
 function drawnBacks(backs, { hollows = [], masses = [], textures = {} } = {}) {
   let sheet = null;
+  const sizes = [];
   const tiles = {
     backs: textures,
 
     createCanvas: (width, height) => {
       sheet = Object.assign(new RecordingCanvas(), { width, height });
+      sizes.push([width, height]);
 
       return sheet;
     },
@@ -38,14 +41,14 @@ function drawnBacks(backs, { hollows = [], masses = [], textures = {} } = {}) {
   const stretch = { from: 32, to: 480, zone, materials: [] };
   const looks = [null, stripLook()];
   const { log } = drawnBy((context) =>
-    drawStripBacks(context, { stretch, terrain, tiles, looks, masses }),
+    finishSteps(stripBackSteps(context, { stretch, terrain, tiles, looks, masses })),
   );
   const draws = (sheet?.recording.log ?? [])
     .map((call) => call.match(/^drawImage\(([\w-]+),(.*)\)$/))
     .filter(Boolean)
     .map(([, name, args]) => [name, ...args.split(',').map(Number)]);
 
-  return { log, draws, sheet };
+  return { log, draws, sheet, sizes };
 }
 
 const rims = ({ draws }) => draws.filter(([name]) => name === 'kit');
@@ -96,10 +99,11 @@ describe('the back walls of a strip kit', () => {
     expect(log.indexOf(laid[0])).toBeGreaterThan(shade);
   });
 
-  it('are laid on a sheet of their own, and not at all where there are none', () => {
-    const { log, sheet } = drawnBacks([wall(128, 256, 48)]);
+  it('are laid on a sheet of their own, let go once laid, and not at all where there are none', () => {
+    const { log, sheet, sizes } = drawnBacks([wall(128, 256, 48)]);
 
-    expect([sheet.width, sheet.height]).toEqual([448, 248]);
+    expect(sizes).toEqual([[448, 248]]);
+    expect([sheet.width, sheet.height]).toEqual([0, 0]);
     expect(log).toHaveLength(1);
     expect(drawnBacks([]).log).toEqual([]);
   });

@@ -3,6 +3,7 @@ import { PAINTED_THEMES } from '../../../../src/art/painted-themes/index.js';
 import { MISSIONS } from '../../../../src/data/missions/index.js';
 import { createPainter } from '../../../../src/render/painter.js';
 import { drawExits } from '../../../../src/render/ride/exits.js';
+import { FakeImage } from '../../../support/fake-image.js';
 import { createRecordingContext } from '../../../support/recording-canvas.js';
 
 const mission = MISSIONS.find((road) => road.theme === 'banteaySrei');
@@ -71,5 +72,82 @@ describe('a lift that has set its heroes down', () => {
     expect(deckAt(sway, 0)).toBe(still);
     expect(deckAt(sway, 25)).toBe(still + 1);
     expect(deckAt(sway, 75)).toBe(still - 1);
+  });
+});
+
+describe('a lift that carries on from the zone it lands in', () => {
+  const road = MISSIONS.find((one) => one.theme === 'samborPreiKuk');
+  const first = road.zones.findIndex((zone) => zone.exit?.carriesOn);
+  const src = 'assets/backdrops/sambor-prei-kuk/sp-hoist.png';
+  const picture = { image: Object.assign(new FakeImage(), { src }), ready: true };
+  const carrier = { picture, frames: [], top: 0 };
+  const art = { brickHoistLow: { carrier }, brickHoist: { carrier } };
+
+  function hoistsDrawn(zoneIndex, atZone) {
+    const { context, log } = createRecordingContext(null);
+    const stage = { zoneIndex, exit: null };
+    const game = { terrain: road.terrain, tickCount: 0, stage, missionIndex: road.index };
+    const cameraX = road.zones[atZone].exit.x - 100;
+    drawExits(createPainter(context), { game, mission: road, backdrop: { rides: art }, cameraX });
+
+    return log.filter((call) => call.startsWith('drawImage(img(sp-hoist.png)')).length;
+  }
+
+  it('stands at its own zone, and never at the next before it has come there', () => {
+    expect(hoistsDrawn(first, first)).toBe(1);
+    expect(hoistsDrawn(first, first + 1)).toBe(0);
+  });
+
+  it('is one hoist there, not two, and rests at the top once it has gone all the way', () => {
+    expect(hoistsDrawn(first + 1, first + 1)).toBe(1);
+    expect(hoistsDrawn(first + 2, first + 1)).toBe(0);
+  });
+});
+
+describe('a floor that breaks into pieces of its own', () => {
+  const road = MISSIONS.find((one) => one.theme === 'samborPreiKuk');
+  const index = road.zones.findIndex((zone) => zone.exit?.art === 'figFall');
+  const { exit } = road.zones[index];
+  const pictured = (name) => {
+    const src = `assets/backdrops/sambor-prei-kuk/${name}`;
+
+    return { image: Object.assign(new FakeImage(), { src }), ready: true };
+  };
+  const piece = { picture: pictured('fall-floor-1.png'), x: -10, rise: 2 };
+  const breaks = {
+    pieces: [{ ...piece, from: 0.2, sinks: 6, tilt: 0, falls: 1 }],
+    puffs: [],
+  };
+  const art = { breaks, hole: pictured('fall-hole.png'), holeRise: 8, carrier: { frames: [] } };
+
+  function drawnOf(name, ride) {
+    const { context, log } = createRecordingContext(null);
+    const stage = { zoneIndex: index, exit: ride };
+    const hero = { x: exit.x + exit.shift, side: 'player' };
+    const game = {
+      ...{ terrain: road.terrain, tickCount: 0, stage, missionIndex: road.index },
+      ...{ player: hero, fighters: [hero] },
+    };
+    const backdrop = { rides: { figFall: art } };
+    drawExits(createPainter(context), { game, mission: road, backdrop, cameraX: exit.x - 100 });
+
+    return log.filter((call) => call.startsWith(`drawImage(img(${name})`)).length;
+  }
+
+  const riding = (time) => ({
+    ...{ phase: 'ride', time, brace: exit.brace },
+    carrier: { x: exit.x + exit.shift },
+  });
+
+  it('lies there whole, gives over its hole, and is handed to the ride once it drops', () => {
+    expect([drawnOf('fall-floor-1.png', null), drawnOf('fall-hole.png', null)]).toEqual([1, 0]);
+
+    const giving = riding(exit.brace - 1);
+    expect([drawnOf('fall-floor-1.png', giving), drawnOf('fall-hole.png', giving)]).toEqual([1, 1]);
+
+    const dropped = riding(exit.brace + 1);
+    expect([drawnOf('fall-floor-1.png', dropped), drawnOf('fall-hole.png', dropped)]).toEqual([
+      0, 1,
+    ]);
   });
 });

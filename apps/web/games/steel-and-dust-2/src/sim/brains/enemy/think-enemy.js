@@ -11,6 +11,7 @@ import { tryLeap } from './leap.js';
 import { thinkMelee } from './melee.js';
 import { standStill, walk } from './movement.js';
 import { paceIn } from './outrun.js';
+import { keepsPost } from '../../stage/posts.js';
 import { riseFromWater } from '../../stage/surfacing.js';
 import { thinkSlinger } from './slinger.js';
 import { thinkThief } from './thief.js';
@@ -31,6 +32,16 @@ function walkIntoArena(game, fighter) {
   tryLeap(game, fighter, middle);
 }
 
+function standsAtPost(game, fighter) {
+  if (!keepsPost(game, fighter)) {
+    return false;
+  }
+
+  standStill(fighter);
+
+  return true;
+}
+
 function stillComingIn(game, fighter) {
   if (riseFromWater(fighter)) {
     if (fighter.def.wades) {
@@ -45,7 +56,7 @@ function stillComingIn(game, fighter) {
     return true;
   }
 
-  return holdPost(game, fighter);
+  return holdPost(game, fighter) || standsAtPost(game, fighter);
 }
 
 function fightIsOff(game) {

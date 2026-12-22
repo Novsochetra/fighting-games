@@ -1,5 +1,6 @@
 import { VIEW_WIDTH } from '../../config.js';
 import { LAKE } from '../../data/boats.js';
+import { drawLaps } from './lake-laps.js';
 
 const BACK_DRIFT = 0.15;
 const FRONT_DRIFT = 0.35;
@@ -65,10 +66,18 @@ function drawBanks(context, layer, span, { cameraX, y, drift }) {
 
 const lakesOf = (water) => (water ?? []).filter((span) => span.lake);
 
+// where the swell laps past the banks the water behind it does too, or the far scenery shows through
+// between a landing's last leg and the lake's own end
+const underPiers = ({ from, to }, lake) => {
+  const reach = lake?.laps ? BANK_REACH : 0;
+
+  return { from: from - reach, to: to + reach };
+};
+
 export function drawLake(painter, { water, lake, cameraX, tick }) {
   for (const span of lakesOf(water)) {
     const strip = { cameraX, y: LAKE.surface, drift: tick * BACK_DRIFT };
-    drawStrip(painter.context, lake?.water, span, strip);
+    drawStrip(painter.context, lake?.water, underPiers(span, lake), strip);
   }
 }
 
@@ -76,7 +85,8 @@ export function drawLake(painter, { water, lake, cameraX, tick }) {
 export function drawLakeFront(painter, { water, lake, cameraX, tick }) {
   for (const span of lakesOf(water)) {
     const strip = { cameraX, y: LAKE.swell, drift: tick * FRONT_DRIFT };
+    const drawEnds = lake?.laps ? drawLaps : drawBanks;
     drawStrip(painter.context, lake?.front, span, strip);
-    drawBanks(painter.context, lake?.front, span, strip);
+    drawEnds(painter.context, lake?.front, span, { ...strip, tick });
   }
 }

@@ -4,20 +4,28 @@ import { drawCarrier } from '../../../../src/render/ride/carrier.js';
 const image = { width: 88, height: 84 };
 const lamp = { ready: true, image: { width: 31, height: 31 } };
 
-function glowsDrawn(carrier, look) {
+function picturesDrawn(carrier, look) {
   const drawn = [];
   const context = {
     save: () => {},
     restore: () => {},
-    drawImage: (piece, ...args) => drawn.push([piece === image ? 'carrier' : 'glow', ...args]),
+
+    drawImage(piece, ...args) {
+      drawn.push({ glow: piece !== image, args, alpha: this.globalAlpha });
+    },
   };
   const painter = { context, alpha: () => painter, use: () => painter, rect: () => painter };
   const spot = { x: 100, width: 96, floor: 150 };
 
   drawCarrier(painter, { carrier, spot, look: { tick: 0, ...look }, colors: {} });
 
-  return drawn.filter(([kind]) => kind === 'glow');
+  return drawn.filter(({ glow }) => glow);
 }
+
+const glowsDrawn = (carrier, look) =>
+  picturesDrawn(carrier, look).map(({ args }) => ['glow', ...args]);
+
+const glowStrength = (carrier, look) => picturesDrawn(carrier, look)[0].alpha;
 
 describe("a carrier's own lamp", () => {
   const carrier = {
@@ -44,6 +52,15 @@ describe("a carrier's own lamp", () => {
     const low = { ...carrier, alight: 0.5 };
 
     expect(glowsDrawn(low, { fx: { lamp }, lit: false })).toHaveLength(1);
+  });
+
+  it('pales on its way up into the open day (`daylight`), and is out once it has arrived', () => {
+    const climbing = { ...carrier, daylight: [0.6, 0.8] };
+    const strengthAt = (progress) => glowStrength(climbing, { fx: { lamp }, lit: true, progress });
+
+    expect(strengthAt(0.5)).toBeCloseTo(0.45);
+    expect(strengthAt(0.7)).toBeCloseTo(0.225);
+    expect(glowsDrawn(climbing, { fx: { lamp }, lamp: true, arrived: true })).toEqual([]);
   });
 
   it('draws nothing while the light is not loaded', () => {

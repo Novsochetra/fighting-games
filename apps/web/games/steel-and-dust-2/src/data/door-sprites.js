@@ -17,7 +17,7 @@ function turnedRound({ width, opening: [left, top, right, bottom], steps: [foot,
 }
 
 function doorPair([kind, door]) {
-  const { file, width, feetY, opening, steps } = door;
+  const { file, width, feetY, baseY = feetY, opening, steps } = door;
   const [left, , right] = opening;
   const closing = {
     file: `doors/${file}.png`,
@@ -31,6 +31,7 @@ function doorPair([kind, door]) {
     ...closing,
     file: `doors/${file}-out.png`,
     feetX: WAY_IN_FEET_X + width - screenEdgeOf(door),
+    feetY: baseY,
     doorway: { ...turnedRound(door), dark: true },
   };
 

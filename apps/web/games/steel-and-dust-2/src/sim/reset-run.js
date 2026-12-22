@@ -7,6 +7,7 @@ import { takeOwnWeapon } from './fighters/loadout.js';
 import { plankPlatforms } from './hazards/falling-planks.js';
 import { floatingDecks } from './hazards/flood-decks.js';
 import { createRoadHazards } from './hazards/road-hazards.js';
+import { toppleDecks } from './hazards/topples.js';
 import { createCrates } from './items/crates.js';
 import { refreshPose } from './pose/refresh-pose.js';
 import { attachScarf } from './pose/scarf.js';
@@ -32,10 +33,15 @@ function partnerFor(game, terrain) {
   return game.coop ? createPartner(game, terrain, partnerStart(START_X)) : null;
 }
 
-// a road with boats, planks that give way or blocks that fall and stay gets its own set of
-// platforms for the run, as its boats move, its planks fall and its blocks land, and one with a
-// flood its own waters, as they rise
-export function terrainFor(mission, { boats, fallingPlanks, fallingBlocks }) {
+// blocks that fall and stay, and towers that come down as bridges, become decks as the run goes on
+const gainsDecks = ({ fallingBlocks, timberProps = [], topples = [] }) =>
+  [...fallingBlocks, ...timberProps].some((block) => block.stays) ||
+  topples.some((topple) => topple.deck);
+
+// a road with boats, planks that give way or things that fall and stay gets its own set of
+// platforms for the run, as its boats move, its planks fall and its blocks and towers land, and one
+// with a flood its own waters, as they rise
+export function terrainFor(mission, hazards) {
   const terrain = hasFlood(mission)
     ? {
         ...mission.terrain,
@@ -43,12 +49,15 @@ export function terrainFor(mission, { boats, fallingPlanks, fallingBlocks }) {
         floods: createFloods(mission),
       }
     : mission.terrain;
+
+  const { boats, fallingPlanks, topples } = hazards;
   const runOwn = [
     ...boats,
     ...boats.flatMap(({ roofs = [] }) => roofs),
     ...plankPlatforms(fallingPlanks),
+    ...toppleDecks(topples),
   ];
-  if (!runOwn.length && !fallingBlocks.some((block) => block.stays)) {
+  if (!runOwn.length && !gainsDecks(hazards)) {
     return terrain;
   }
 

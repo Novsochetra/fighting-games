@@ -1400,7 +1400,7 @@ the run is posted, and one that fails is no loss: the run is on the board either
 
 ### Missions
 
-The second game is twenty-one missions (`src/data/missions/specs/`), of which players get the released ones, each a road of its own with a painted theme,
+The second game is twenty-two missions (`src/data/missions/specs/`), of which players get the released ones, each a road of its own with a painted theme,
 a boss, the raiders that boss calls in, crate contents, its way in and its closing wall. A spec only lists its zones
 and the raider kinds in each wave; `layoutMission` (`src/data/missions/layout.js`) turns that into
 places on the road: zone walls, where each wave starts, crates, its way in and wall, and the mission's
@@ -1622,7 +1622,10 @@ length.
   under the water, a boat's wake only while the hero comes up to its wave (`near`,
   `sea-trails.js`) and the lighthouse's beam swinging round (`beam-sweep.js`); a painted light may
   breathe (`pulse`) or sit on a far plate (`parallax`, `light-sprites.js`). A hiding wave may name
-  several covers (`cover: [a, b]`) and hides behind one of them, picked each play (`covers.js`);
+  several covers (`cover: [a, b]`) and hides behind one of them, picked each play (`covers.js`), and
+  any wave the ticks each raider comes in after the one before him (`gaps`, `zones.js`) and raiders
+  who stand at their posts from before the zone comes into view (`standing`,
+  `src/sim/stage/posts.js`);
   a cover that `stir`s shakes as its raider gathers himself, lets him rise from behind it and
   throws off its loose part (`sprung`, `cover-stir.js`). A grade may hand over to the next zone's
   over a longer stretch (`fadeOver`, `zone-grade.js`).
@@ -1689,7 +1692,9 @@ length.
   zone's `blocks` (overhangs and ceilings, `solid` ones stopping a rising head, `ceilings.js`),
   `backs` (cave walls, with a painting of their own), `tile` decks and hand-set `dress` (on the
   ground, raised, on a deck, hanging, from the sky, or behind) are laid with it, and the whole
-  stretch is drawn once into a picture of its own and kept (`tile-stretches.js`); lamps glow in the
+  stretch is drawn into a picture of its own (`tile-stretches.js`): a step of it a frame while it is
+  still ahead (`road-ahead.js`), the rest at once if it comes into view first, and let go once it is
+  far off or another mission is played (`laid-stretches.js`); lamps glow in the
   scene's halo, a face wakes with the zone's boss and monkeys bolt from a hero (`tile-bolting.js`).
   Decks drawn from a picture (`decks`: a root bridge, hanging stones that sink under a fighter) sit
   on their walk row (`tile-decks.js`); a deck with `top` stands at a rise of its own and a `solid` one
@@ -1716,10 +1721,11 @@ length.
   zone's edges to the 8 px cells. Ta Prohm's zones have one each, their stones 24 or 32 px
   long in courses of 16, cut with their caps and plants from pictures made in ChatGPT by
   `concepts/stages/ta-prohm/scripts/chatgpt_<zone>.py`.
-- An autotile kit (`autotile: true`: Koh Ker, Phnom Da) lays ground, blocks and `tile` decks as one
-  grid of half blocks and picks each cell's piece from its neighbours (`auto-grid.js`,
+- An autotile kit (`autotile: true`: Koh Ker, Phnom Da, Sambor Prei Kuk) lays ground, blocks and
+  `tile` decks as one grid of half blocks and picks each cell's piece from its neighbours (`auto-grid.js`,
   `auto-pieces.js`), so a cave, a step and a ledge come out of the same stone. A strip kit (`strip`,
-  every zone of Phnom Da) has clear rims: its material is one tile (`fill-<name>.png`) laid in the
+  every zone of Phnom Da and Sambor Prei Kuk) has clear rims: its material is one tile
+  (`fill-<name>.png`) laid in the
   world's own pixels under them, its variants are painted runs taken by their place, and `fringe`
   hangs one strip (`fringe-<name>.png`) under every underside, growing in from open ends and stopping
   clear of a head (`strip-ground.js`, `strip-rims.js`, `strip-fringe.js`). A zone's `hollows`
@@ -1838,7 +1844,9 @@ length.
   carry air of its own (`ambient`, `ride-air.js`); a fall may name its own picture of the hole it
   leaves (`hole`, raised `holeRise`, drawn `holeAlone` without the pit, `fall.js`) and of the shaft
   under it (`holeShaft`, `seams.js`), and leave the hole's daylight off (`holeLight: false`,
-  `ride-life.js`); a lift may name the pictures of its opening (`opening`: `shaft`, `curb`), and a
+  `ride-life.js`), as a lift out into the open day lets the light that grows over the top of the screen
+  pale before it lands (`daylight`, the shares of the ride it pales between); a lift may name the
+  pictures of its opening (`opening`: `shaft`, `curb`), and a
   shaft layer may drift sideways (`drift`, pixels a tick, `shaft-life.js`). A lift may go `down`
   (Koh Rong's lamp lift), so its picture scrolls up as a fall's does (`rideDirection`). Once the
   boss is down the hero runs for the door by itself and jumps a raised deck in its way
@@ -1849,19 +1857,32 @@ length.
   shaft layer's painted
   lamps glow as they pass (`lights`, `shaft.js`); and a ride down out of a cave onto the zone
   ahead draws that zone rising under the shaft's pictures, its far sky laid on over its top for
-  the gaps of the cave's ragged lip (`arrivalSky`, `band-top.js`). A boss
-  may wait for the heroes on his own ground (`bossWaitsAt`, `spawnWaiting`), his arena may let
+  the gaps of the cave's ragged lip (`arrivalSky`, `band-top.js`). A lift that `carriesOn` is the next
+  zone's own: Sambor Prei Kuk's brick hoist stops at a gallery for a fight and goes on, so it is
+  drawn there once, never twice (`exits.js`). A boss
+  may wait for the heroes on his own ground (`bossWaitsAt`, `spawnWaiting`), and is seen there as a
+  ride brings them up to him; his arena may let
   raiders out as he turns (`turnRaiders`, `src/sim/stage/boss-deck.js`) and raise its own dust (`dust`, a
   colour of `FX_COLORS`), and the first raider he calls may leap in onto boards over the road
   (`lookout`, `src/sim/stage/lookout.js`); a sea boss's stomped line comes up as water (`fxStyle: 'sea'`,
   `sea-spout.js`). Leaving a zone, on foot or by ride, sets the wave index back, so the next zone's
   hidden raiders wait for the hero.
+- A zone may be open water (`lake`, `src/data/missions/lakes.js`), crossed on boats that sail by
+  themselves (`boats`, `src/data/boats.js`), its raiders racing in on a boat of their own
+  (`raiderBoat`, an engine boat unless the zone names another, as Sambor Prei Kuk's canoes, with
+  their own wreck and `speed`). A boat that is hauled or paddled is `calm`: no spray, and a slow
+  wake. The wake, the splashes, the birds and the fish are the Tonle Sap's unless the zone's water
+  has its own (`wash`, Phnom Da's `silt`, Sambor Prei Kuk's `teal`).
 - Roads of tiles have hazards of their own: blocks the roots let go once the lead hero passes their
   `trigger`, one that `stays` becoming a step (`falling-blocks.js`), timber props one blow knocks out
   from under their block (`timber-props.js`), fig roots that strike through the road while a zone's
   last wave fights (`rootStrikes`, `root-strikes.js`), wind that pushes whoever stands in the open
-  (`wind`, `src/sim/stage/wind.js`), and a ledge that gives way in a boss's second phase
-  (`crumble`, `src/sim/hazards/crumbles.js`: its deck leaves the run's terrain and its stones fall).
+  (`wind`, `src/sim/stage/wind.js`), a ledge that gives way in a boss's second phase
+  (`crumble`, `src/sim/hazards/crumbles.js`: its deck leaves the run's terrain and its stones fall),
+  and things to fell (`topples`, `src/data/topples.js`, `src/sim/hazards/topples.js`): a tower, a
+  pier or a dead tree held up by timber shores, or by its own trunk. One shore struck out makes it
+  lean, the last brings it down on everyone under it (`topple-crush.js`), and one with a `deck` lies
+  there as the way across from then on.
 
 Fighters are drawn from PixelLab sprite sheets in `assets/sprites/`: one folder of strips per playable
 Shade (`src/data/heroes.js`; only the picked Shade's are kept, `keepPickedHero` in
@@ -2075,25 +2096,40 @@ would, but a parry: the striker reels and he answers with `guardStrike`; his Exe
 spins him with a red `whirl` that follows his body (a burst with `follow`, `src/sim/summons/bursts.js`)
 and ends in a `cleave` (`src/sim/bosses/executioner.js`) whose crack runs off both ways at a steady
 pace, each running end a `rift` read from the same reach as the drawn fissure (`rifts.js`; rules in
-`warden-rules.js`). The Kulen Tiger's beats are in `src/sim/bosses/khla.js` (gathered with Phnom
+`warden-rules.js`). Sambor Prei Kuk's Rope Hauler throws the same hook on his rope, its look, its
+bite and its sound his own (`hook` on his type), or tugs loose brick down over a hero with it
+(`block-hook.js`). The Kulen Tiger's beats are in `src/sim/bosses/khla.js` (gathered with Phnom
 Kulen's raiders' in `kulen-cues.js`): its pounce is the Gnoll's `leapAt`; its roar rings out of its
 jaws and holds a hero standing on the ground within its reach `hurt` for a while, stars round their
 head (a hero in the air or far off goes free, and a "Jump!" warns of it); its Ledge Ambush springs
 it straight up off the screen's top, holds it there out of reach (`ledge`, `vanish`), marks the
 spot under the hero and drops it onto the mark along a line from above the side of the arena with
 more room (`skyDive`), three
-times through `then`, the last leaving it crouched and spent. They are all projectiles,
+times through `then`, the last leaving it crouched and spent. The Lion Pair of Sambor Prei Kuk is a
+boss of two bodies: the leader's type names its `twin`, whose health is the leader's own
+(`src/sim/bosses/pair.js`), so either lion wounds the one bar and the last blow on either ends the
+fight. One mind directs the two (`pair-director.js`, `pair-plan.js`, `pair-orders.js`): above half
+health one is stone while the other fights, below it both are awake, never two winding up at one hero
+but in what they do together (a crossing pounce, a roar as the other drops off its `perch`). A move is
+`asStone` while no blow reaches it (`stone.js`): blows ring off, and aim, fireflies and ultimates
+pass it over. An ultimate's blow that finds everyone is halved between the two, one dealt to a raider
+at a time (`inTurn`) is not. A boss that `rests` is never broken: both walk home and sit down as
+stone (`pair-home.js`). Their zone's `pair` lays the plinths and the perch, and `bossWakes` lets them
+sleep on for that many ticks; the shores of the zone's piers hold until two seconds after that (`KEPT`,
+`src/data/topples.js`), so no pier is spent before its use is seen. They are all projectiles,
 drawn from the `fx/` strips (`src/render/fx/rock-hazards.js`, `venom-hazards.js`,
 `wasp-hazards.js`, `storm-hazards.js`, `forge-hazards.js`, `temple-hazards.js`, `moat-hazards.js`,
 `bayon-hazards.js`, `stone-face-draw.js`, `warden-hazards.js`, gathered in
-`boss-hazards.js`; the copies are drawn with the boss in `src/render/fighters/mirages.js`); a
+`boss-hazards.js`; the lions' roar and the shadow of the one on its perch are drawn in code,
+`sambor-hazards.js`; the copies are drawn with the boss in `src/render/fighters/mirages.js`); a
 puddle, a lava pool, a jar or a stone face, standing on the
 road, is drawn under the fighters' feet, and so is the mark of a lightning strike, while the strike
 itself is drawn over them. The Bayon Guardian's light is drawn in code, a screen pixel at a time
 (`fine-pixels.js`, its stars and halos in `light-star.js`): the gaze's ray and the flares at his
 eyes and where it lands (`gaze-ray.js`, `gaze-flares.js`), the ring of runes it marks and the
 pillar's shock ring (`rune-ring.js`, `pillar-burst.js`), the crack a root opens in the road
-(`root-crack.js` along `crack-path.js`), and a face's beam (`face-beam.js`, `beam-flares.js`) and
+(`root-crack.js` along `crack-path.js`; a root whose strip has `tell: 'heave'` lifts the paving
+instead, `root-heave.js`), and a face's beam (`face-beam.js`, `beam-flares.js`) and
 the light it gathers first (`mouth-gather.js`), which is drawn over the fighters and over his
 ultimate's dim. His footfalls' dust, the light of his reforming, and once reformed his gold rim
 and the motes rising off him are drawn with his sprite (`src/render/fighters/guardian-light.js`).

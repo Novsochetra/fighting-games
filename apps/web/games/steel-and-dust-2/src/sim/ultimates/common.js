@@ -1,10 +1,12 @@
 import { VIEW_WIDTH } from '../../config.js';
+import { isStone } from '../bosses/stone.js';
 import { applyHit } from '../combat/apply-hit.js';
 import { playUltStrike } from '../combat/hit-sound.js';
 import { shake } from '../fx/camera-fx.js';
 
 const POSE_LAST_FRAME = 8;
 
+// a lion that is stone is none of them: the blows meant for it go to the one awake
 export function ultTargets(game) {
   const left = game.camera.x - 8;
   const right = game.camera.x + VIEW_WIDTH + 8;
@@ -15,6 +17,7 @@ export function ultTargets(game) {
       fighter.state !== 'ko' &&
       !fighter.removed &&
       !fighter.entering &&
+      !isStone(fighter) &&
       fighter.x > left &&
       fighter.x < right,
   );

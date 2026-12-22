@@ -14,7 +14,7 @@ raft, fights along the causeway of the south group, knocks the timbers from unde
 so that it falls across a ravine and walks over it, fights through the fig-bound ruin of the
 central group until the roots give way under him, comes up out of the raiders' dig on their brick
 hoist, and steps out at white noon on the terrace of the main sanctuary, where the two stone lions
-have had enough: the Lion Pair (Singha Kou, សិង្ហគូ).
+have had enough: the Lion Pair (Singha, សិង្ហ).
 
 The mission is new for the game in four ways:
 
@@ -325,7 +325,7 @@ beat  1    2            3     4          5        6  7              8
 | 1    | 0–4   | Off the raft onto the jetty and up a short ramp. Open sky after the forest; lotus on both sides.                                                                                                                                                                                                                                      | Light and room.                                            |
 | 2    | 5–17  | Wave 1 on the causeway, thirteen flat blocks over water. A fallen sandstone door frame (11–12) hides a raider. A fighter knocked off wades back to a ramp.                                                                                                                                                                            | Fighting on a narrow thing with water either side.         |
 | 3    | 18–23 | The broken span: two pier stumps to jump (19, 22), loot on the second.                                                                                                                                                                                                                                                                | A small test of the jump.                                  |
-| 4    | 24–34 | Up to the gate platform: wave 2 in front of the long wall of flying palaces. An upturned canoe (31–32) hides a raider; a Brick Hod stands on the wall top (28–30). The first Shore Man guards a leaning shell at the platform's edge (35), propped by two shores.                                                                     | The place's own carving, close; and a big man with a beam. |
+| 4    | 24–34 | Up to the gate platform: wave 2 in front of the long wall of flying palaces. An upturned canoe (31–32) hides a raider; a Brick Hod stands on the raiders' bamboo stage over it (28–30), never on the wall. The first Shore Man guards a leaning shell at the platform's edge (35), propped by two shores.                             | The place's own carving, close; and a big man with a beam. |
 | 5    | 35–43 | The inner arm of the moat, 112 w: too wide to jump. Knock out both shores: the shell falls across (37–43) and its top goes into the water with a great splash. A low jetty under the bridge (38–39) holds loot.                                                                                                                       | "I made that."                                             |
 | 6    | 44–46 | Over the shell and down a step into the court.                                                                                                                                                                                                                                                                                        | —                                                          |
 | 7    | 47–61 | Wave 3 in the court, fifteen flat blocks, the eight-sided tower standing behind (57–59), candles on its steps. Brick stacks (54–55) hide a raider; loose brickwork on the court's wall (60) falls on its shadow when a Rope Hauler's hook pulls it; wall-top ledges hold loot. A palisade (62) closes the way until the wave is down. | The landmark, reached.                                     |
@@ -615,7 +615,7 @@ frames are drawn each uses an existing kind.
 | `hauler` | Rope Hauler   | `vineman`                | 64 × 64        | throws a grappling hook that drags a fighter to him, or pulls loose brick down from above                                 |
 | `singha` | the Lion Pair | `khla` (its body), twice | 256 × 160 each | boss: two stone lions that fight as a team                                                                                |
 
-### The boss: the Lion Pair (Singha Kou, សិង្ហគូ)
+### The boss: the Lion Pair (Singha, សិង្ហ)
 
 Two seated lions of grey-buff sandstone guard the sanctuary's stair, as lions guard the stair of
 the real city's central temple. They are carved in the old way: a heavy barrel body, a broad
@@ -758,15 +758,14 @@ in `~/ComfyUI-Shared/output/sambor-prei-kuk/`. Nothing has been run.
 - **A boss of two bodies with one health bar is new engine work.** A boss zone holds one boss
   today. Until it exists: one lion fights at a time on the `khla` body while the other sits as
   `sp-boss-stone`, and they change places with the `djinn`'s vanish; the team moves wait.
-- **Is toppling a bare shell of a real temple acceptable?** Only uncarved, roofless, propped
+- **Is toppling a bare shell of a real temple acceptable?** Yes (the user, 2026-12-23). Only uncarved, roofless, propped
   shells fall, and a dead tree. If even that is too much for a real place, the shells become the
   raiders' own bamboo-and-timber hauling towers: the same play, one changed phrase in three
   prompts (`sp-tower-topple`, `sp-tower-bridge`, `sp-tower-topple-moat`), and the pier becomes a
   timber derrick.
-- **The boss's name.** "Singha Kou" (សិង្ហគូ, "lion pair") is a guess at good Khmer: check it.
-  Such statues are often simply called តោ (tao); "Tao Kou" (តោគូ) may be the more natural name.
-  The place name is written here សំបូរព្រៃគុក; check that too.
-- **Lions that wake at a real temple.** They are guardians, they are not hurt, and they end whole
+- **The names** are settled (the user, 2026-12-23): the boss is Singha (សិង្ហ), and the place name
+  is written សំបូរព្រៃគុក.
+- **Lions that wake at a real temple** are accepted (the user, 2026-12-23). They are guardians, they are not hurt, and they end whole
   on their plinths. If the user would rather the real pair were left out of it, the two can be
   the raiders' own tamed beasts instead, at the cost of the mission's best picture.
 - **Phnom Da's door at the start** is a brick tower, which suits this city; it stands at the left

@@ -1,4 +1,7 @@
 import { VIEW_WIDTH } from '../../../config.js';
+import { tileHash } from '../../tiles/tile-cells.js';
+import { turnShare } from '../boss-turn.js';
+import { stirOf } from '../last-fall.js';
 import { cloudFlashAt } from './cloud-flash.js';
 import { drawFx } from './fx-sprite.js';
 import { shareShown } from './loops.js';
@@ -12,9 +15,10 @@ function strengthAt(light, { tick, index }) {
   }
 
   if (light.pulse) {
+    const depth = light.depth ?? 0.45;
     const breath = Math.sin((tick / light.pulse) * Math.PI * 2 + index * 1.7);
 
-    return light.alpha * (0.55 + 0.45 * breath);
+    return light.alpha * (1 - depth + depth * breath);
   }
 
   const swing = light.flicker ?? 0.12;
@@ -24,12 +28,32 @@ function strengthAt(light, { tick, index }) {
 
 const onPlate = (light, cameraX) => cameraX * (light.parallax ?? 1);
 
+// half a frame of a lantern's swing, which its light is in the middle of
+const HALF_BEAT = 8;
+
+// a lamp that swings on its rope starts on a beat of its own (tiles/tile-live.js), by where its
+// picture stands (`hangs`: its left side from the zone's, and its top)
+function startOf({ hangs, period }, { index, zoneLeft = 0 }) {
+  if (!hangs) {
+    return (index * 1.7) / (Math.PI * 2);
+  }
+
+  const [left, top] = hangs;
+
+  return ((tileHash(zoneLeft + left, top) % period) - HALF_BEAT) / period;
+}
+
+// light that comes through leaves moves with them (`sway`: how far to each side, and how often)
+const swayOf = ({ sway }, look) =>
+  sway ? sway.reach * Math.sin((look.tick / sway.period + startOf(sway, look)) * Math.PI * 2) : 0;
+
 const burns = (light, game) => !light.whenReady || Boolean(game?.stage?.exit);
 
-function boxOf(light, { cameraX, sprites }) {
-  const image = sprites?.[light.name]?.image;
+function boxOf({ light, index }, air) {
+  const image = air.sprites?.[light.name]?.image;
   const width = light.width ?? image?.width ?? 0;
-  const x = light.x - onPlate(light, cameraX) - width / 2;
+  const swayed = light.x + swayOf(light, { ...air, index });
+  const x = swayed - onPlate(light, air.cameraX) - width / 2;
 
   return { x, y: light.y, width, height: light.height ?? image?.height };
 }
@@ -41,19 +65,21 @@ function shareLit(light, { game, zoneLeft = 0 }) {
   return line === null ? 1 : shareShown(light, line);
 }
 
-function drawLight(painter, { light, index }, air) {
-  const { tick, cameraX, sprites } = air;
-  const box = boxOf(light, { cameraX, sprites });
-  const alpha = strengthAt(light, { tick, index }) * shareLit(light, air);
+function drawLight(painter, { light, index, stir }, air) {
+  const box = boxOf({ light, index }, air);
+  const alpha = strengthAt(light, { tick: air.tick, index }) * shareLit(light, air) * stir;
   if (alpha > 0 && box.x < VIEW_WIDTH && box.x + box.width > 0) {
-    drawFx(painter, sprites, light.name, { ...box, alpha });
+    drawFx(painter, air.sprites, light.name, { ...box, alpha });
   }
 }
 
+// the light a fight's turn brings (`turns`) comes up with the rest of it, not all at once
 export function drawLightSprites(painter, air) {
-  air.effect.lights.forEach((light, index) => {
-    if (burns(light, air.game)) {
-      drawLight(painter, { light, index }, air);
+  const { effect, game } = air;
+  const stir = stirOf(effect.stirs, game) * (effect.turns ? turnShare(game) : 1);
+  effect.lights.forEach((light, index) => {
+    if (burns(light, game)) {
+      drawLight(painter, { light, index, stir }, air);
     }
   });
 }

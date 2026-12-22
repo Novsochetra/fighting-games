@@ -32,6 +32,8 @@ const BOSS_EFFECTS = {
     'yeakSlam',
     'laterite',
   ],
+  singha: ['lionHowl'],
+  singhaMoss: [],
 };
 const MOST_SHEET_COLORS = 100;
 const MOST_EFFECT_COLORS = 32;

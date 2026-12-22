@@ -33,6 +33,24 @@ function record(boats, cameraX = 0, wash = undefined) {
   return log;
 }
 
+function foamRunLengths(log) {
+  const columns = log.flatMap((call) => {
+    const pixel = call.match(/^fillRect\((-?\d+),\d+,1,1\)$/);
+
+    return pixel ? [Number(pixel[1])] : [];
+  });
+  const starts = columns.filter((x) => !columns.includes(x - 1));
+
+  return starts.map((start) => {
+    let end = start;
+    while (columns.includes(end)) {
+      end += 1;
+    }
+
+    return end - start;
+  });
+}
+
 const firstDraw = (log, file) => log.findIndex((call) => call.startsWith(`drawImage(img(${file})`));
 
 describe('the boats on the lake', () => {
@@ -56,6 +74,15 @@ describe('the boats on the lake', () => {
     expect(record([{ ...raiderBoat, side: -1 }])).not.toContain('scale(-1,1)');
   });
 
+  it('lap a towed raft in uneven runs of foam, and an engine boat in even dashes', () => {
+    const [raft, longboat] = ['spRaft', 'longboat'].map((kind) =>
+      foamRunLengths(record([{ ...convoyBoat, kind }])),
+    );
+
+    expect(new Set(raft.slice(1, -1)).size).toBeGreaterThan(2);
+    expect(new Set(longboat.slice(1, -1))).toEqual(new Set([3]));
+  });
+
   it('mirror each hull faintly under its waterline, a lane boat higher up, with foam along it', () => {
     const log = record([convoyBoat, raiderBoat]);
     const lane = LAKE.swell - RAIDER_LANE;
@@ -66,6 +93,18 @@ describe('the boats on the lake', () => {
     expect(log.some((call) => call.startsWith(`rect(`) && call.includes(`,${lane},`))).toBe(true);
     expect(log).toContain('globalAlpha=0.28');
     expect(log.filter((call) => call.startsWith('fillRect(')).length).toBeGreaterThan(20);
+  });
+
+  it("draw a zone's own raiders' boat, and its own wreck as it goes down", () => {
+    const canoe = { ...raiderBoat, kind: 'spCanoe' };
+    const manned = { ...canoe, raiders: [{}] };
+    manned.raiders[0].aboard = manned;
+
+    expect(firstDraw(record([manned]), 'sp-canoe.png')).toBeGreaterThan(-1);
+    expect(firstDraw(record([canoe]), 'sp-canoe-empty.png')).toBeGreaterThan(-1);
+    expect(
+      firstDraw(record([{ ...canoe, state: 'sinking', sink: 8 }]), 'sp-canoe-wreck.png'),
+    ).toBeGreaterThan(-1);
   });
 
   it('draw nothing for boats off screen', () => {
@@ -122,5 +161,9 @@ describe('the foam round a hull', () => {
 
     expect(longest('speedboat', 'clear')).toBe(1);
     expect(longest('pdPunt', 'silt')).toBeGreaterThan(4);
+  });
+
+  it('is none over a canoe going down, which threw none up on its way in', () => {
+    expect(foamOf({ ...boatOf('spCanoe'), state: 'sinking', sink: 12 }, 'teal')).toEqual([]);
   });
 });

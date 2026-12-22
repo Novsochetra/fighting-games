@@ -7,22 +7,31 @@ import { ENEMY_TYPES } from '../../../src/data/enemies/enemy-types.js';
 import { moveLength } from '../../../src/data/moves/define-move.js';
 import { BOSS_MOVEMENT } from '../../../src/sim/brains/enemy/boss-movement.js';
 
-// a kit's moves, and every move a rush turns into at the wall
+// a kit's moves, and every move one of them turns into, at the wall or by itself
 function kitMoves(kit) {
   const moves = [
     ...kit.close.moves,
     ...kit.skills.map((skill) => skill.move),
     ...Object.values(kit.phaseTwo?.swaps ?? {}),
     ...(kit.ultimate ? [kit.ultimate.move] : []),
+    ...(kit.phaseTwo?.opener ? [kit.phaseTwo.opener] : []),
   ];
   for (const id of moves) {
-    const next = ENEMY_MOVES[id]?.wallNext?.move;
-    if (next && !moves.includes(next)) {
-      moves.push(next);
-    }
+    const next = [ENEMY_MOVES[id]?.wallNext?.move, ENEMY_MOVES[id]?.then].filter(Boolean);
+    moves.push(...next.filter((each) => !moves.includes(each)));
   }
 
   return moves;
+}
+
+const stepsOf = (move) => move.frameOrder ?? move.frameAt.map((_, frame) => frame);
+const stripOf = (id) => ENEMY_MOVES[id].strip ?? id;
+
+// a kit's moves may share a strip, and between them play it to its last frame
+function framesPlayed(kit, strip) {
+  const sharing = kitMoves(kit).filter((id) => ENEMY_MOVES[id].frameAt && stripOf(id) === strip);
+
+  return Math.max(...sharing.flatMap((id) => stepsOf(ENEMY_MOVES[id]))) + 1;
 }
 
 describe('the boss kits', () => {
@@ -40,10 +49,9 @@ describe('the boss kits', () => {
         const move = ENEMY_MOVES[id];
         expect(move, `${kind} ${id}`).toBeDefined();
         if (move.frameAt) {
-          const steps = move.frameOrder ?? move.frameAt.map((_, frame) => frame);
-          expect(steps, `${kind} ${id}`).toHaveLength(move.frameAt.length);
-          expect(sprite.strips[move.strip ?? id].frames, `${kind} ${id}`).toBe(
-            Math.max(...steps) + 1,
+          expect(stepsOf(move), `${kind} ${id}`).toHaveLength(move.frameAt.length);
+          expect(sprite.strips[stripOf(id)].frames, `${kind} ${id}`).toBe(
+            framesPlayed(kit, stripOf(id)),
           );
           expect(move.frameAt[0], `${kind} ${id}`).toBe(0);
           expect(

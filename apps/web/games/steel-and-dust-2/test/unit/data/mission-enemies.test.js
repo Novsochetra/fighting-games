@@ -21,6 +21,16 @@ describe('the enemies a mission can call onto its road', () => {
     expect(kinds).toContain('hound');
   });
 
+  it('are also the raiders who stand about from the start, and the twin of a boss of two bodies', () => {
+    const index = MISSIONS.findIndex(({ theme }) => theme === 'samborPreiKuk');
+    const waves = MISSIONS[index].zones.flatMap((zone) => zone.waves);
+    const standing = waves.flatMap((wave) => wave.standing ?? []).map(({ kind }) => kind);
+    const kinds = [...missionEnemyKinds(index)];
+
+    expect(standing.length).toBeGreaterThan(0);
+    expect(kinds).toEqual(expect.arrayContaining([...standing, 'singha', 'singhaMoss']));
+  });
+
   it('are known enemies, each drawn from a sheet', () => {
     MISSIONS.forEach((mission, index) => {
       for (const kind of missionEnemyKinds(index)) {

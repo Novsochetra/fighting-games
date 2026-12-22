@@ -1,7 +1,7 @@
 # Effect sprites
 
 The Shades' signature and ultimate effects, made with PixelLab, and the bosses' effects. Each PNG is one row of frames, drawn
-at the hero sprites' resolution; `src/data/fx-sprites.js` gives each strip's frame size, frame count,
+at the hero sprites' resolution; `src/data/fx-sprites.js` (what a falling tower throws up in `src/data/topple-fx-sprites.js`) gives each strip's frame size, frame count,
 ticks per frame and anchor (the pixel that sits on the ground, or on the effect's centre).
 
 The bosses' effects are pixel art too: the ones an image model drew, shrunk to thousands of colors,
@@ -73,6 +73,23 @@ colors.
 | `thunder.png` | 8 × 232×352 | Storm Djinn: the Eye of the Storm's lightning striking a marked spot, then the sand it throws up | ChatGPT image, shrunk and cut into frames, folded to 255 colors |
 | `hook.png` | 1 × 56×32 | Warden Ox: the Chain Hook's hook, its ring on the anchor; turned along the chain as it flies, level round a caught hero | ChatGPT image on real transparency, shrunk to his frames' scale |
 | `chain.png` | 1 × 48×12 | Warden Ox: four links of the chain, laid end to end from his fist to the hook | cut from the chain in his own throwing frame, shrunk so it repeats every 12 px |
+| `grapple.png` | 1 × 24×20 | Rope Hauler: his hook in flight, its eye on the anchor, drawn as the Warden Ox's | `concepts/stages/sambor-prei-kuk/scripts/sp_raiders_fx.py`, as his sheet's own |
+| `rope.png` | 1 × 48×12 | Rope Hauler: his rope, laid end to end from his fist to the hook | the same script |
+| `brick.png` | 4 × 20×20 | Brick Hod: a thrown brick, half a tumble that repeats | the same script |
+| `brickShards.png` | 6 × 56×36 | Brick Hod: a brick bursting, its foot on the anchor | the same script |
+| `figFruit.png` | 4 × 16×16 | Fig Monkey: a thrown fig, half a tumble that repeats | `concepts/stages/sambor-prei-kuk/scripts/sp_zone_fig_fruit.py` |
+| `figPulp.png` | 6 × 48×28 | Fig Monkey: a fig bursting, its foot on the anchor | the same script |
+| `toppleDust.png` | 12 × 96×96 | Sambor Prei Kuk: the wall of brick dust a felled tower throws up, its foot on the anchor, drawn behind the fighters and at twice the sprites' density | `concepts/stages/sambor-prei-kuk/scripts/sp_topples.py fx`, after the billows of `sp-fx-dust-burst` |
+| `toppleRoll.png` | 12 × 96×40 | Sambor Prei Kuk: the low roll of the same dust over the fighters' feet | the same script |
+| `toppleDoves.png` | 14 × 170×104 | Sambor Prei Kuk: a handful of doves startled up by the fall | the same script |
+| `deadwoodPlume.png` | 11 × 112×104 | Sambor Prei Kuk: the dead tree's own dust, straw and rot, the plume where its crown lands | `concepts/stages/sambor-prei-kuk/scripts/sp_zone_forest_dust.py` |
+| `deadwoodPuff.png` | 11 × 72×56 | Sambor Prei Kuk: a lower cloud of it, back along the trunk and off the gully's floor | the same script |
+| `deadwoodWisp.png` | 11 × 64×28 | Sambor Prei Kuk: a rag of it that runs along the ground | the same script |
+| `spRootStrike.png` | 8 × 56×104 | Sambor Prei Kuk: a fig root bursting up through the paving it heaved first, its foot on the anchor | drawn by `concepts/stages/sambor-prei-kuk/scripts/sp_zone_fig_root.py` |
+| `spSplash.png` | 7 × 78×99 | Sambor Prei Kuk: whatever falls into the green water of a seep | `splash.png` recoloured by `concepts/stages/sambor-prei-kuk/scripts/sp_zone_fig_fx.py` |
+| `spMoatSplash.png` | 7 × 78×99 | Sambor Prei Kuk: whatever falls into the old moat | the same splash in the moat's colours, by `concepts/stages/sambor-prei-kuk/scripts/sp_zone_raft_spray.py` |
+| `lionHowl.png` | 6 × 112×112 | Lion Pair: the Pack Call's rings in amber, from the Roarer's jaws | `howl.png` recoloured by `concepts/stages/sambor-prei-kuk/scripts/sp_lion_howl.py` |
+| `spLionRoot.png` | 8 × 96×104 | Lion Pair: the fig's roots their slam wakes, dry bark with only the tip alight | `figRoot.png` recoloured by `concepts/stages/sambor-prei-kuk/scripts/sp_zone_terrace_root.py` |
 | `parry.png` | 4 × 96×96 | Warden Ox: the gold burst of a parried blow; small, the glint on his hammer as he sets his guard | ChatGPT image, the painted checker keyed out, shrunk and cut into frames |
 | `axeWhirl.png` | 6 × 176×144 | Warden Ox: the red whirl round him in the Executioner's Round, winding up (0), spinning (1-4, a loop) and dying away (5), drawn behind him | ChatGPT image, the painted checker and the axe at its middle keyed out, shrunk and cut into frames; the steel and white edges the axe left, and loose fragments inside the ring, were taken out |
 | `keg.png` | 3 × 39×62 | Raider Camp: a powder keg, unlit (0), its fuse burning (1) and flashing white just before it blows (2), drawn 5 px down into the road's grass | ChatGPT image on magenta, baked with `tools/bake_magenta_sheet.py --colors 32 --groups 2,1` |

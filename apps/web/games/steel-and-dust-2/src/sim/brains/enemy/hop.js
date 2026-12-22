@@ -46,6 +46,9 @@ export function hopSpeed({ travel, faceGap, rise }) {
   return Math.sign(travel) * Math.min(HOP_SPEED, Math.abs(travel) / land, overFace);
 }
 
+// the furthest a leap goes and still comes down at the height it left from
+export const LEAP_REACH = LEAP_SPEED * hopTimes(0).land;
+
 export function isResting(raider) {
   return raider.ai.hopWait > 0;
 }

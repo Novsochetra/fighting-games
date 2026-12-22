@@ -7,3 +7,10 @@ export function stretchCanvas(tiles, { from, to }, height) {
 
   return { canvas, context };
 }
+
+// a phone gives a canvas's memory back at once when it has no size, else only when it gets round to it
+export function letGoCanvas(canvas) {
+  if (canvas) {
+    Object.assign(canvas, { width: 0, height: 0 });
+  }
+}

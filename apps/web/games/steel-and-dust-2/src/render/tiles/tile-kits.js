@@ -19,7 +19,7 @@ function loadAutoKit(loaders, folder, { file, strip }) {
 // and one with `caps` tops it with `cap-<name>.png` (block-cap.js); an autotile kit with `strip`
 // is laid over one tile of its material, `fill-<name>.png` (strip-ground.js), and one with
 // `fringe` hangs `fringe-<name>.png` under its undersides (strip-fringe.js); `tops` lays its tops
-// from the long `top-<name>.png` (strip-rims.js)
+// from the long `top-<name>.png` (strip-tops.js)
 function loadKits(loaders, spec) {
   return spec.tileKits.map((kit) => {
     const { name, file, blocks, caps, ...shading } = typeof kit === 'string' ? { name: kit } : kit;
@@ -74,7 +74,7 @@ function loadNamed(loaders, spec, table = {}) {
 // `file`, with its `anchor`, `sink`, `lit` flames and whether it stands `behind` the ground) and
 // the decks drawn from a picture (`decks`: its `file`, the `walk` row its surface is on, how far
 // it `sink`s under a fighter); the ground each zone lays from them is drawn once into a picture of
-// its own and kept (tile-stretches.js)
+// its own and kept (laid-stretches.js)
 export function loadTileKits(loaders, spec) {
   if (!spec.tileKits) {
     return null;
@@ -91,7 +91,7 @@ export function loadTileKits(loaders, spec) {
     dress: Object.fromEntries(loadDress(loaders, spec)),
     decks: Object.fromEntries(loadNamed(loaders, spec, spec.decks)),
     createCanvas: loaders.createCanvas,
-    laid: new WeakMap(),
+    laid: new Map(),
   };
 }
 

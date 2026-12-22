@@ -22,6 +22,23 @@ describe('backdrop loading', () => {
     expect(backdropSettled({ ...settled, ground: piece(false) })).toBe(false);
   });
 
+  it('looks through its pictures no more once every one of them is in', () => {
+    let looks = 0;
+    const watched = {
+      get settled() {
+        looks += 1;
+
+        return looks > 1;
+      },
+    };
+    const backdrop = { layers: [watched], fronts: [], ground: null, cliff: null };
+
+    expect(backdropSettled(backdrop)).toBe(false);
+    expect(backdropSettled(backdrop)).toBe(true);
+    expect(backdropSettled(backdrop)).toBe(true);
+    expect(looks).toBe(2);
+  });
+
   it("waits for a lake's two strips and every layer and halo of its zone scenes too", () => {
     const settled = { layers: [piece(true)], fronts: [], ground: piece(true), cliff: null };
     const lake = { water: piece(true), front: piece(true) };

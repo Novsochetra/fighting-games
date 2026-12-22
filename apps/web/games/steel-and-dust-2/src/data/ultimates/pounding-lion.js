@@ -73,6 +73,7 @@ export const POUNDING_LION = {
     hitstop: 3,
     hitstun: 30,
     ultimate: true,
+    inTurn: true,
   },
   // the elbow drives the last raider into the ground, and it bounces up for the pride
   drop: {
@@ -82,6 +83,7 @@ export const POUNDING_LION = {
     hitstop: 7,
     hitstun: 30,
     ultimate: true,
+    inTurn: true,
   },
   echo: {
     damage: 2,
@@ -90,6 +92,7 @@ export const POUNDING_LION = {
     hitstop: 3,
     hitstun: 30,
     ultimate: true,
+    inTurn: true,
   },
   lion: {
     damage: 3,

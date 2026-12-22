@@ -76,6 +76,8 @@ export function createBot(driver, scheduled) {
     }
   }
 
+  // a gully holds the bot up for good until a bridge is felled over it, so, with no raider about,
+  // it goes for a shore that holds one up
   function fight(tick, view) {
     if (bot.events.length) {
       runEvents(tick);
@@ -87,7 +89,7 @@ export function createBot(driver, scheduled) {
       return;
     }
 
-    const target = nearestEnemy(view);
+    const target = nearestEnemy(view) ?? view.shore;
     if (!target) {
       walkToward(1, view);
       return;

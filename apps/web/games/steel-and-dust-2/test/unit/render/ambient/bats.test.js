@@ -41,4 +41,16 @@ describe('ambient bats', () => {
     );
     expect(Math.max(...tops) - Math.min(...tops)).toBeGreaterThan(4);
   });
+
+  it('show a body and filled wings where they come near, on the same way across', () => {
+    const near = { ...bats, look: 'broad' };
+    const areaOf = (rects) => rects.reduce((sum, { width, height }) => sum + width * height, 0);
+
+    for (const tick of ticksUpTo(16, 4)) {
+      const [small, broad] = [bats, near].map((effect) => rectsOf(effect, { tick: 300 + tick }));
+
+      expect(areaOf(broad)).toBeGreaterThan(areaOf(small) * 3);
+      expect(Math.abs(meanX(broad) - meanX(small))).toBeLessThan(6);
+    }
+  });
 });

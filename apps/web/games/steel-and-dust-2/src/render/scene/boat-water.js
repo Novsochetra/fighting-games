@@ -33,6 +33,10 @@ const REFLECTION_ALPHA = 0.28;
 const FOAM_INSET = 0.12;
 const FOAM_ALPHA = 0.7;
 
+const dashed = (x) => x % 5 < 3;
+// a hull drawn along on a rope stirs the water so little that even dashes read as a stitched seam
+const lapped = (x) => Math.sin(x * 0.37) + Math.sin(x * 0.23 + 1) > 0.5;
+
 export function drawReflection(context, image, place, waterline) {
   context.save();
   context.beginPath();
@@ -46,15 +50,17 @@ export function drawReflection(context, image, place, waterline) {
 }
 
 // broken dashes of foam where the hull meets the water, slipping along it as the water laps
-export function drawWaterline(painter, { place, width, tick, foam, waterline }) {
+export function drawWaterline(painter, { place, width, tick, foam, waterline, calm = false }) {
   const from = place.x + Math.round(width * FOAM_INSET);
   const to = place.x + Math.round(width * (1 - FOAM_INSET));
   const shift = Math.floor(tick / 6);
+  const foams = calm ? lapped : dashed;
+  const rowBits = calm ? 4 : 2;
 
   painter.use(foam).alpha(FOAM_ALPHA);
   for (let x = from; x < to; x++) {
-    if ((x + shift) % 5 < 3) {
-      painter.rect(x, waterline - 1 + (((x + shift) >> 2) & 1), 1, 1);
+    if (foams(x + shift)) {
+      painter.rect(x, waterline - 1 + (((x + shift) >> rowBits) & 1), 1, 1);
     }
   }
 

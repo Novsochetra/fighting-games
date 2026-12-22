@@ -13,18 +13,19 @@ const FISH_FRAMES = 4;
 const lakeOnScreen = (water, cameraX) =>
   water.some((span) => span.lake && span.to > cameraX && span.from < cameraX + VIEW_WIDTH);
 
-function drawFlock(context, sheets, { tick, cameraX, name }) {
+function drawFlock(context, sheets, { tick, cameraX, wash }) {
   const period = Math.floor(tick / LAKE_LIFE.flockEvery);
   const age = tick - period * LAKE_LIFE.flockEvery;
-  const [top, bottom] = LAKE_LIFE.flockY;
+  const [top, bottom] = wash.flockY ?? LAKE_LIFE.flockY;
   const lead = VIEW_WIDTH + 20 - age * LAKE_LIFE.flockSpeed;
   const height = top + trait(period + FLOCK_SALT, 0) * (bottom - top);
 
+  const [behind, higher] = wash.flockStep ?? LAKE_LIFE.flockStep;
   for (let i = 0; i < LAKE_LIFE.flockSize; i++) {
-    const x = cameraX + lead + i * 18;
-    const y = height - i * 6;
+    const x = cameraX + lead + i * behind;
+    const y = height - i * higher;
     const frame = Math.floor(age / LAKE_LIFE.flapTicks + i * 1.5) % 4;
-    drawLakeFrame(context, sheets, { name, frame, x, y });
+    drawLakeFrame(context, sheets, { name: wash.egret, frame, x, y });
   }
 }
 
@@ -67,7 +68,7 @@ function flockShare({ from, to, egrets }, cameraX) {
 
   const past = Math.max(from - cameraX - VIEW_WIDTH, cameraX - to, 0);
 
-  return egrets ? clamp(1 - past / egrets, 0, 1) : 1;
+  return egrets === undefined || past === 0 ? 1 : clamp(1 - past / egrets, 0, 1);
 }
 
 // the egrets cross the sky over the whole stage, the piers and the pool too, or they would blink
@@ -81,12 +82,12 @@ export function drawLakeLife(painter, { game, sheets, cameraX }) {
 
   const wash = washNamed(lake.wash);
   const tick = game.tickCount;
-  if (lakeOnScreen(water, cameraX)) {
+  if (wash.fish && lakeOnScreen(water, cameraX)) {
     drawLeap(painter.context, sheets, { game, tick, name: wash.fish });
   }
 
   const share = flockShare(lake, cameraX);
   if (share > 0) {
-    drawFadedFlock(painter.context, sheets, { tick, cameraX, share, name: wash.egret });
+    drawFadedFlock(painter.context, sheets, { tick, cameraX, share, wash });
   }
 }

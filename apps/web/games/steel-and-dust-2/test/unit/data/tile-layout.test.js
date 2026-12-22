@@ -51,6 +51,16 @@ describe('a tiled zone', () => {
     ]);
   });
 
+  it('keeps which end of a back wall is broken stone by stone', () => {
+    const wall = [0, 64, 96, 0, 'back-earth'];
+    const { backs } = layoutZoneTiles(
+      { tiles: 'kit', backs: [[...wall, { ragged: 'right' }], wall] },
+      ZONE,
+    );
+
+    expect(backs.map(({ ragged }) => ragged)).toEqual(['right', null]);
+  });
+
   it('places its hollows by their undersides, closed again under the screen or on a floor', () => {
     const { hollows } = layoutZoneTiles(
       {

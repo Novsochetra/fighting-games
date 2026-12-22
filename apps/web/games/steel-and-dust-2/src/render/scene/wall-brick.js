@@ -8,7 +8,7 @@ const shadeOf = (kit, kitShades) => ({
   alpha: kit.shading.depthMax ?? 0,
 });
 
-const isOfTheWall = (block) => !block.stays && !block.propped;
+export const isOfTheWall = (block) => !block.stays && !block.propped;
 
 // a stone that shatters out of a ceiling laid from a kit whose block tile names its bricks
 // (`bricks`: how wide one is, how tall its course, and where each course's joints start) is the

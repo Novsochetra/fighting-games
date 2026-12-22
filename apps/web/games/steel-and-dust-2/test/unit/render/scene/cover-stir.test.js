@@ -32,6 +32,20 @@ describe('a cover giving its raider up', () => {
     expect(drawn).toEqual([[48, 101 - 24, 144]]);
   });
 
+  it('is drawn at rest too when it stands in front of a deck, and in the one place', () => {
+    const inFront = { covers: [{ piece: 'hide-hut', stir: true, front: true }] };
+    const drawnFor = (cover, laid) => {
+      const { painter, drawn } = recorder();
+      drawCoverStir(painter, { game: gameWith(cover, 0), tiles, mission: laid });
+
+      return drawn;
+    };
+
+    expect(drawnFor({ x: 100, y: 184 }, inFront)).toEqual([[48, 76, 144]]);
+    expect(drawnFor({ x: 100, y: 184, hider: { ready: 0 } }, inFront)).toEqual([[48, 76, 144]]);
+    expect(drawnFor({ x: 100, y: 184 }, mission)).toEqual([]);
+  });
+
   it('is drawn over him for his first ticks out, so he rises from behind it', () => {
     const cover = { x: 100, y: 184, leaper: {}, leapt: { tell: TELL, tick: 10, side: 1 } };
 

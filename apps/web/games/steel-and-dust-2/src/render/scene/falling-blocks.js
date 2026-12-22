@@ -3,18 +3,18 @@ import { PAINTED_THEMES } from '../../art/painted-themes/index.js';
 import { blockSize, blockWarning } from '../../sim/hazards/falling-blocks.js';
 import { rideColors } from '../ride/ride-colors.js';
 import { TILE, drawCell, tileHash } from '../tiles/tile-cells.js';
+import { drawCollapse } from './collapse-dust.js';
 import { drawBurningWarning, drawFallingGlow } from './falling-glow.js';
+import { drawOnWall, isLoose, scarOf, seamOf } from './loose-lump.js';
 import { drawWallBrick, holeOf, wallBrickOf } from './wall-brick.js';
 
 const TRICKLE = 5;
 
-const pictureOf = (tiles, name) => {
+export const pictureOf = (tiles, name) => {
   const piece = name && tiles?.dress[name];
 
   return piece?.ready ? piece.image : null;
 };
-
-const isLoose = (block) => block.state !== 'hanging' && block.state !== 'warning';
 
 // dust trickles from where the block hangs, and its shadow gathers on the floor under it
 function drawWarning(painter, { block, colors, tick }) {
@@ -73,18 +73,23 @@ function drawBlock(painter, { block, art, kit, shake }) {
   }
 }
 
+// one with a face of its own (`look`) has pictures of its own, named after the others'
+export const lookOf = (name, look) => (look ? `${name}-${look}` : name);
+
 export function blockPicture(block, names) {
   if (block.propped) {
-    return names.propStone;
+    return lookOf(names.propStone, block.look);
   }
 
   return block.stays ? names.block : names.shatter;
 }
 
 // the root that holds a block that stays is painted with its stone in its grip, and without it once it
-// has let go
+// has let go; one a prop held never hung
 const hangerOf = (block, art) =>
-  block.stays ? pictureOf(art.tiles, isLoose(block) ? art.names.open : art.names.hanger) : null;
+  block.stays && !block.propped
+    ? pictureOf(art.tiles, isLoose(block) ? art.names.open : art.names.hanger)
+    : null;
 
 function kitOver(backdrop, mission, block) {
   const zone = mission.zones.find((each) => block.x >= each.left && block.x < each.right);
@@ -93,8 +98,12 @@ function kitOver(backdrop, mission, block) {
   return kit?.ready ? kit : null;
 }
 
-const shown = (block, cameraX) =>
-  block.state !== 'gone' && block.x > cameraX - 40 && block.x < cameraX + VIEW_WIDTH + 40;
+// one that comes down in crumbs rolls its dust onto the screen from further off
+function inView(block, cameraX) {
+  const margin = block.crumbs ? 90 : 40;
+
+  return block.x > cameraX - margin && block.x < cameraX + VIEW_WIDTH + margin;
+}
 
 function drawOne(painter, { block, game, art, kit, colors }) {
   const warning = block.state === 'warning';
@@ -113,7 +122,9 @@ function drawOne(painter, { block, game, art, kit, colors }) {
     drawBurningWarning(painter, { block, fx: art.fx, name: art.names.warn, progress, look });
   }
 
-  if (!hanger || isLoose(block)) {
+  const seam = pictureOf(art.tiles, seamOf(block, art.names));
+  drawOnWall(painter.context, seam, { block, shake });
+  if (!seam && (!hanger || isLoose(block))) {
     drawBlock(painter, { block, art, kit, shake });
   }
 
@@ -128,7 +139,7 @@ export function wallHoles({ game, backdrop, mission }) {
     .map(holeOf);
 }
 
-const artOf = (backdrop, colors, theme) => ({
+export const artOf = (backdrop, colors, theme) => ({
   kitShades: PAINTED_THEMES[theme]?.ground?.kitShades ?? {},
   tiles: backdrop?.tiles,
   fx: backdrop?.zoneScenes?.fx,
@@ -136,30 +147,17 @@ const artOf = (backdrop, colors, theme) => ({
   shadow: colors.wash,
 });
 
-// the timber props that hold blocks up: standing with their block on top, or knocked flat
-export function drawTimberProps(painter, { game, backdrop, mission, cameraX }) {
-  const art = artOf(backdrop, rideColors(mission.theme), mission.theme);
-  for (const prop of game.timberProps ?? []) {
-    const name = prop.state === 'standing' ? art.names.prop : art.names.propFallen;
-    const picture = pictureOf(art.tiles, name);
-    if (picture && prop.x > cameraX - 60 && prop.x < cameraX + VIEW_WIDTH + 60) {
-      painter.context.drawImage(
-        picture,
-        Math.round(prop.x - picture.width / 2),
-        prop.floor - picture.height,
-      );
-    }
-  }
-}
-
 // the blocks the roots hold over the road: hanging, warning, falling, and the ones that stayed
 export function drawFallingBlocks(painter, { game, backdrop, mission, cameraX }) {
   const colors = rideColors(mission.theme);
   const art = artOf(backdrop, colors, mission.theme);
-  for (const block of game.fallingBlocks ?? []) {
-    if (shown(block, cameraX)) {
+  for (const block of (game.fallingBlocks ?? []).filter((each) => inView(each, cameraX))) {
+    drawOnWall(painter.context, pictureOf(art.tiles, scarOf(block, art.names)), { block });
+    if (block.state !== 'gone') {
       const kit = kitOver(backdrop, mission, block);
       drawOne(painter, { block, game, art, kit, colors });
     }
+
+    drawCollapse(painter, { block, game, fx: art.fx, colors });
   }
 }

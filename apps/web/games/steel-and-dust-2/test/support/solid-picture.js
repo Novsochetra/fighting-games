@@ -1,6 +1,6 @@
 import { EMPTY_TILE, tileAt } from '../../../../packages/map/src/tile-grid.js';
 import { stripLayer } from '../../src/render/tiles/auto-grid.js';
-import { tilePlatforms } from '../../src/render/tiles/tile-stretches.js';
+import { tilePlatforms } from '../../src/render/tiles/stretch-pieces.js';
 import { surfaceOf } from '../../src/render/tiles/tile-ground.js';
 import { STEP_UP } from '../../src/sim/stage/terrain.js';
 

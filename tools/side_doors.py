@@ -61,6 +61,7 @@ PICKS = {
 OWN_PAINTINGS = {
     'koh-ker-in': ('koh-ker', 'kk-door-entry', (384, 597), True, None),
     'koh-ker': ('koh-ker', 'kk-door-end', (382, 545, 445, 732), False, 935),
+    'sambor-prei-kuk': ('sambor-prei-kuk', 'sp-door-end-b', (371, 417, 441, 684), False, None),
 }
 
 

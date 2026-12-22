@@ -86,7 +86,7 @@ export function autoLayer(terrain, { fromColumn, toColumn, height, ...spec }) {
 // between them: each column only knows which of them it wears (`looks`). Its courses are counted
 // from each run's own top (`ownCourses`), as its fill keeps the joints level by itself, so a cap
 // is never cut through at a half step
-export function stripLayer(terrain, spec) {
+export function stripLayer(terrain, { openTreads = false, ...spec }) {
   const layer = autoLayer(terrain, spec);
   const looks = Array.from({ length: layer.columns }, (_, index) =>
     materialOf(spec.materials ?? [], layer.first + index),
@@ -94,5 +94,5 @@ export function stripLayer(terrain, spec) {
 
   const data = layer.data.map((tile) => (tile === EMPTY_TILE ? EMPTY_TILE : 1));
 
-  return { ...layer, data, looks, ownCourses: true };
+  return { ...layer, data, looks, ownCourses: true, openTreads };
 }

@@ -4,7 +4,7 @@ import { BREAKABLE_KINDS } from '../../../../src/data/lake-hazards.js';
 import { COLORS } from '../../../../src/art/colors.js';
 import { MISSIONS } from '../../../../src/data/missions/index.js';
 import { createPainter } from '../../../../src/render/painter.js';
-import { drawLakeProps } from '../../../../src/render/scene/lake-props.js';
+import { drawLakeProps, drawLakePropsOn } from '../../../../src/render/scene/lake-props.js';
 import { loadLakeSprites } from '../../../../src/render/scene/lake-sprites.js';
 import { FakeImage } from '../../../support/fake-image.js';
 import { createRecordingContext } from '../../../support/recording-canvas.js';
@@ -67,6 +67,22 @@ describe('the lake props drawn on the road', () => {
     expect(record({ fallingPlanks: [{ ...plank, state: 'gone' }] })).toEqual([]);
   });
 
+  it('draw planks of their own length from the same boards, cut or laid side by side', () => {
+    const plank = (width) => ({ x: 200, y: 136, state: 'whole', time: 0, platform: { width } });
+    const boards = (width) => {
+      const log = record({ fallingPlanks: [plank(width)] });
+      const count = log.filter((line) => line.startsWith('drawImage(img(planks.png)')).length;
+
+      return [count, log.some((line) => line.startsWith('clip'))];
+    };
+
+    expect([64, 32, 96].map(boards)).toEqual([
+      [1, false],
+      [1, true],
+      [2, true],
+    ]);
+  });
+
   it("draw Phnom Kulen's obstacles from its own sheets, never the lake's", () => {
     const sack = { x: 100, y: 184, kind: 'sack', broken: false, shake: 0 };
     const kulen = (props) => record({ missionIndex: KULEN.index, ...props });
@@ -85,5 +101,21 @@ describe('the lake props drawn on the road', () => {
     expect(kulenFrameOf(kulen({ breakables: [sack] }), 'breakables')).toBe(
       BREAKABLE_KINDS.sack.frame + 1,
     );
+  });
+
+  it('stand under the zones’ light, or before it in a mission that asks', () => {
+    const planesOf = (backdrop) =>
+      ['road', 'light'].filter((plane) => {
+        const { context, log } = createRecordingContext(null);
+        const breakables = [{ x: 60, y: 184, kind: 'jar', broken: false, shake: 0 }];
+        const game = { tickCount: 0, breakables, fences: [], fallingPlanks: [] };
+        const scene = { game, view: { lakeSheets: sheets }, backdrop, cameraX: 0 };
+        drawLakePropsOn(plane, createPainter(context), scene);
+
+        return log.some((call) => call.startsWith('drawImage('));
+      });
+
+    expect(planesOf(undefined)).toEqual(['road']);
+    expect(planesOf({ propsInLight: true })).toEqual(['light']);
   });
 });

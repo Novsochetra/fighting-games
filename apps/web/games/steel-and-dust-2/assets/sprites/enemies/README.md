@@ -115,4 +115,23 @@ slash arcs, speed lines and dust the model drew peeled off.
 | -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `vineman.png`  | the Vine Raider: `idle` 4, `walk` 8, `attack` 8 (machete chop; the image's frame 3, all slash arc, is left out), `hurt` 4, `ko` 9, `rope` 4 (hangs from his rope, swaying; the game draws the rope on above his hand) |
 | `roller.png`   | the Boulder Thrower, in 128×96 frames with the feet at y = 92 for the rock heaved over his head: `idle` 4, `walk` 8, `attack` 10 (lifts a rock, heaves it overhead, throws, 8 the release; the flying rock is the boulder effect), `hurt` 4, `ko` 9 |
-| `macaque.png`  | the Thief Monkey, a 32-pixel monkey on all fours: `idle` 4, `walk` 8, `attack` 9 (rears up and claws), `hurt` 4, `ko` 9, `steal` 5 (snatches loot off the road)                                                |
+| `macaque.png`  | the Thief Monkey, a 32-pixel monkey on all fours: `idle` 4, `walk` 8, `attack` 9 (rears up and claws), `hurt` 4, `ko` 9, `steal` 5 (snatches loot off the road); the Fig Monkey of Sambor Prei Kuk wears it too and throws figs on `attack`                                                |
+| `hodman.png`   | the Brick Hod of Sambor Prei Kuk, in 128×96 frames with the feet at y = 92: `idle` 4, `walk` 8, `attack` 7 (stance, back to the basket, a brick drawn up, over, 4 lets go, through, back; the volley plays 1 to 5 three times), `hurt` 4, `ko` 9 |
+| `shorer.png`   | the Shore Man, in 160×104 frames with the feet at x = 80, y = 100 for his timber: `idle` 4, `walk` 8, `attack` 9 (heaves it over his shoulder, 4 the swing), `hurt` 4, `ko` 9, `ram` 9 (levels it, runs 2 to 7, digs in) |
+| `hauler.png`   | the Rope Hauler, in 128×112 frames with the feet at y = 108 for the hook whirled over his head: `idle` 4, `walk` 8, `attack` 9 (rakes with the hook), `hurt` 4, `ko` 9, `throw` 11 (1, 2, 9 the whirl, 3 thrown, 4, 5 hauling in, 6 to 8 the rake, 10 thrown up at loose brick; the game draws the rope and hook in flight) |
+| `singha.png`, `singha-moss.png` | the two stone lions of Sambor Prei Kuk, the Roarer (orange lichen) and the Watcher (moss), in 256×160 frames drawn half as fine again (`density` 1.5) with the feet at x = 128, y = 154: `idle` 4, `walk` 8 (holds the ground at 0.58 px a tick), `attack` 8 (3 the paw struck out), `hurt` 4, `ko` 9, `slam` 8 (rears to 4, 5 the crash), `pounce` 12 (0 to 3 crouched, 4 the push, 5 to 8 in the air, 9 lands), `roar` 9 (3 to 7 with its jaws wide), `stone` 7 (0 alive, the grey climbs to 5, a statue; 6 the statue with a garland), `dazed` 4, `dive` 6 (0 to 2 falling, 3 lands, 5 crouched and panting) |
+
+## Sambor Prei Kuk's raiders
+
+`hodman.png`, `shorer.png` and `hauler.png` are put together by
+`concepts/stages/sambor-prei-kuk/scripts/sp_raiders.py` out of one painting each: head, body, arms and
+load are cut from it at full size and turned and set down frame by frame, over the legs of the monk's
+walk and the knock-outs of the Boulder Thrower, the Furnace Stoker and the Vine Raider, recoloured. The
+poses are the tables at the top of `sp_raiders_<name>.py`. `sp_raiders_pack.py` packs these three alone.
+
+## Sambor Prei Kuk's lions
+
+`concepts/stages/sambor-prei-kuk/scripts/sp_lions.py` draws and packs `singha.png` and
+`singha-moss.png`. A standing lion is cut from its painting into parts (`sp_lions_cuts.py`), what each
+part hid is painted in, and every frame bends them on bones (`sp_lions_poses.py` holds the poses);
+the leap is one painting bent. `sp_lions_view.py <folder>` shows every strip large and playing.

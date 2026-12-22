@@ -14,11 +14,17 @@ function ownShare({ fadeIn, fadeOut }, zone, cameraX) {
   return come * (1 - gone);
 }
 
+// a zone whose one cut lies behind it is walked out of over an open end, where its layers give way as
+// its plate does; a ride takes the zone away whole
+const isOpenAhead = ({ cut, zone, cameraX }) =>
+  cut.to === Infinity && !zone.exit && cameraX > zone.left;
+
 // how much of a layer shows, and whether it is veiled at all: a layer with `fade` shows as much as
 // its zone's plate does, so a slow layer whose one copy is still on screen past its zone fades out
 // with it; one cut to its stretch (`cut`, zone-cut.js) shows whole
 export function layerShare(layer, { mission, index, zone, cameraX, cut = null }) {
-  const plate = layer.fade && !cut ? zoneShare(mission, index, cameraX) : 1;
+  const fades = layer.fade && (!cut || isOpenAhead({ cut, zone, cameraX }));
+  const plate = fades ? zoneShare(mission, index, cameraX) : 1;
 
   return {
     share: plate * ownShare(layer, zone, cameraX),

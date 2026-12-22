@@ -46,6 +46,8 @@ export function loadZoneScenes(loaders, spec) {
       cutAt: scene.cutAt,
       cutBlend: scene.cutBlend ?? 0,
       cutOwnStart: Boolean(scene.cutOwnStart),
+      cutOwnEnd: Boolean(scene.cutOwnEnd),
+      frontsDim: Boolean(scene.frontsDim),
       airBlend: scene.airBlend ?? 0,
       roadDusk: scene.roadDusk ?? null,
       ...tintsOf(scene),

@@ -38,8 +38,12 @@ export function arrivalRow(ride, art, { scroll, travel, direction }) {
   return scroll - travel + ride.to.floor;
 }
 
+const OVER_SCREEN = 8;
+
+const skyRow = (offsetY) => -offsetY - OVER_SCREEN;
+
 export function ropeSkyRow(carrier, { layout, offsetY }) {
-  const sky = -offsetY - 8;
+  const sky = skyRow(offsetY);
   if (!Number.isFinite(carrier?.ropeTop)) {
     return sky;
   }
@@ -47,4 +51,13 @@ export function ropeSkyRow(carrier, { layout, offsetY }) {
   const ahead = layout.direction * (layout.scroll - layout.travel);
 
   return Math.max(sky, ahead + carrier.ropeTop - offsetY);
+}
+
+// whether the pulley a rope hangs from has come into sight
+export const ropeHeld = (skyY, offsetY) => skyY > skyRow(offsetY);
+
+export function swayOf(carrier, tick) {
+  const { amount = 0, period = 90 } = carrier?.sway ?? {};
+
+  return Math.round(amount * Math.sin((tick / period) * Math.PI * 2));
 }

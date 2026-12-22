@@ -16,20 +16,24 @@ const ambushesIn = (mission) =>
   mission.zones
     .flatMap((zone) => zone.waves.filter((wave) => wave.ambush))
     .map((wave) => [mission.name, wave.ambush]);
-const bossTypes = Object.entries(ENEMY_TYPES).filter(([, type]) => type.boss);
+// the second body of a boss of two is his own road's too, though no wave names it
+const twins = new Set(Object.values(ENEMY_TYPES).flatMap((type) => type.twin ?? []));
+const bossTypes = Object.entries(ENEMY_TYPES).filter(
+  ([kind, type]) => type.boss && !twins.has(kind),
+);
 
 const BAYON = MISSIONS.findIndex((mission) => mission.theme === 'bayon');
 
-describe('the twenty-one missions', () => {
-  it('are twenty-one, each with its own name and a scene theme that exists', () => {
-    expect(MISSIONS).toHaveLength(21);
-    expect(new Set(MISSIONS.map((mission) => mission.name)).size).toBe(21);
+describe('the twenty-two missions', () => {
+  it('are twenty-two, each with its own name and a scene theme that exists', () => {
+    expect(MISSIONS).toHaveLength(22);
+    expect(new Set(MISSIONS.map((mission) => mission.name)).size).toBe(22);
     for (const mission of MISSIONS) {
       expect(PAINTED_THEMES[mission.theme], mission.name).toBeDefined();
     }
   });
 
-  it('walk through the six forests from sunrise to night, out into the desert, to the temples, across the lake, up the holy mountain, into Ta Prohm, up the cliff to the mountain temple, up the jungle pyramid, into the fog on Bokor, over to the island of Koh Rong, into the rose-stone citadel and through the flood to Phnom Da', () => {
+  it('walk through the six forests from sunrise to night, out into the desert, to the temples, across the lake, up the holy mountain, into Ta Prohm, up the cliff to the mountain temple, up the jungle pyramid, into the fog on Bokor, over to the island of Koh Rong, into the rose-stone citadel, through the flood to Phnom Da and up through the brick city', () => {
     expect(MISSIONS.slice(0, 6).map((mission) => mission.theme)).toEqual([
       'pineRidge',
       'oldGrove',
@@ -57,6 +61,7 @@ describe('the twenty-one missions', () => {
       'kohRong',
       'banteaySrei',
       'phnomDa',
+      'samborPreiKuk',
     ]);
   });
 
@@ -74,7 +79,7 @@ describe('the twenty-one missions', () => {
     }
   });
 
-  it('ambush from overhead on every road with trees or towers to wait on, out of the sand on the desert ones, by boat on the lake and the old canal, out of the flood, and from behind cover on the jungle pyramid, Bokor, Koh Rong, Banteay Srei and Phnom Da', () => {
+  it('ambush from overhead on every road with trees or towers to wait on, out of the sand on the desert ones, by boat on the lake and the old canal, out of the flood, and from behind cover on the roads from the jungle pyramid on', () => {
     expect(MISSIONS.flatMap(ambushesIn)).toEqual([
       ['Pine Ridge', 'drop'],
       ['Old Grove', 'drop'],
@@ -105,6 +110,9 @@ describe('the twenty-one missions', () => {
         ...['hide', 'surface', 'hide', 'surface'],
         ...['surface', 'hide'],
       ].map((ambush) => ['Phnom Da', ambush]),
+      ...Array(3).fill(['Sambor Prei Kuk', 'hide']),
+      ...Array(3).fill(['Sambor Prei Kuk', 'boat']),
+      ...Array(10).fill(['Sambor Prei Kuk', 'hide']),
     ]);
   });
 
@@ -157,7 +165,7 @@ describe('the twenty-one missions', () => {
   });
 
   it('meet every enemy type somewhere on the way', () => {
-    expect([...allKinds].sort()).toEqual(Object.keys(ENEMY_TYPES).sort());
+    expect([...allKinds, ...twins].sort()).toEqual(Object.keys(ENEMY_TYPES).sort());
   });
 
   it('each end on their own boss, a different one every road, the Bayon Guardian at the Bayon', () => {
@@ -169,15 +177,18 @@ describe('the twenty-one missions', () => {
     const ownBosses = MISSIONS.map((mission) => mission.boss);
     expect(new Set(ownBosses).size).toBe(bossTypes.length);
     expect(MISSIONS[BAYON].boss).toBe('guardian');
-    expect(MISSIONS.at(-9).boss).toBe('crocKing');
-    expect(MISSIONS.at(-8).boss).toBe('khla');
-    expect(MISSIONS.at(-7).boss).toBe('neakta');
-    expect(MISSIONS.at(-6).boss).toBe('khleng');
-    expect(MISSIONS.at(-5).boss).toBe('thmor');
-    expect(MISSIONS.at(-4).boss).toBe('lamplighter');
-    expect(MISSIONS.at(-3).boss).toBe('yutthka');
-    expect(MISSIONS.at(-2).boss).toBe('pheh');
-    expect(MISSIONS.at(-1).boss).toBe('yeak');
+    expect(MISSIONS.slice(BAYON + 1).map((mission) => mission.boss)).toEqual([
+      'crocKing',
+      'khla',
+      'neakta',
+      'khleng',
+      'thmor',
+      'lamplighter',
+      'yutthka',
+      'pheh',
+      'yeak',
+      'singha',
+    ]);
   });
 
   it('bring the Warden Ox back to guard the road of the Bayon', () => {
@@ -250,7 +261,8 @@ describe('the enemy sprite sheets', () => {
   });
 
   it('give every boss a slam and a charge strip', () => {
-    for (const [, type] of bossTypes) {
+    // the lions have moves of their own only, and rush at no one
+    for (const [, type] of bossTypes.filter(([, each]) => each.reach)) {
       expect(ENEMY_SPRITES[type.sprite].strips.slam, type.name).toBeDefined();
       expect(ENEMY_SPRITES[type.sprite].strips.charge, type.name).toBeDefined();
     }

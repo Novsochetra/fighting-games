@@ -5,6 +5,7 @@ import { applyOps } from '../../../../../dev/tour/src/editor/spec-ops.js';
 import { MISSION_SPECS, MISSIONS } from '../../../../../src/data/missions/index.js';
 import { startPlay } from '../../../../../src/sim/stage/flow.js';
 import { createScenarioGame } from '../../../../support/game-driver.js';
+import { TOWER, toppleGame, toppleSpec } from '../../../../support/topple-game.js';
 
 const KOH_KER = 16;
 const MOAT = 1;
@@ -56,5 +57,25 @@ describe('an edited mission shown in the game while it runs', () => {
     expect(game.camera.x).toBe(1408);
     expect(game.player.x).toBeGreaterThan(1408);
     expect(game.player.x).toBeLessThan(1408 + 384);
+  });
+});
+
+describe('a bridge to fell on an edited mission', () => {
+  it('moves with its shores in the run, down if the hero is past it, up if he is not', () => {
+    const { game, at, restore } = toppleGame();
+    const handle = { missions: [...MISSIONS], view: () => null };
+    const moved = { ...TOWER, shores: [{ at: 470 }] };
+    game.player.x = at(200);
+    showMission({ handle, game }, 0, toppleSpec({ topples: [moved] }));
+
+    expect(game.topples[0]).toMatchObject({ state: 'standing', shores: [{ x: at(470) }] });
+    expect(game.terrain.platforms).toEqual([]);
+
+    game.player.x = at(720);
+    showMission({ handle, game }, 0, toppleSpec({ topples: [moved] }));
+
+    expect(game.topples[0].state).toBe('down');
+    expect(game.terrain.platforms).toHaveLength(1);
+    restore();
   });
 });

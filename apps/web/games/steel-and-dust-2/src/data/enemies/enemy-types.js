@@ -12,8 +12,10 @@ import { LAKE_BOSSES } from './types/lake-bosses.js';
 import { RANGED } from './types/ranged.js';
 import { RIVER_RAIDERS } from './types/river-raiders.js';
 import { SKY_BOSSES } from './types/sky-bosses.js';
+import { STONE_BOSSES } from './types/stone-bosses.js';
 import { SUMMIT_BOSSES } from './types/summit-bosses.js';
 import { TEMPLE_BOSSES } from './types/temple-bosses.js';
+import { TEMPLE_RAIDERS } from './types/temple-raiders.js';
 import { WARLORD_BOSSES } from './types/warlord-bosses.js';
 
 export const ENEMY_TYPES = {
@@ -34,4 +36,6 @@ export const ENEMY_TYPES = {
   ...CITADEL_RAIDERS,
   ...FLOOD_BOSSES,
   ...RIVER_RAIDERS,
+  ...TEMPLE_RAIDERS,
+  ...STONE_BOSSES,
 };

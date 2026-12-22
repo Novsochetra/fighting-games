@@ -6,6 +6,7 @@ import { layoutRoadProps } from './hazards-layout.js';
 import { layoutLandings } from './landings.js';
 import { layoutBoats } from './lakes.js';
 import { waterAt } from './moats.js';
+import { layoutPair } from './pair-layout.js';
 import { layoutProps, layoutWayIn, layoutWayOut } from './props-layout.js';
 import { groundAt, layoutTerrain } from './terrain.js';
 import { layoutZoneTiles } from './tile-layout.js';
@@ -31,6 +32,14 @@ const waveOf = (spec) =>
 const coverOn = (cover, left) =>
   Array.isArray(cover) ? cover.map((at) => left + at) : left + cover;
 
+// a raider of the wave who stands somewhere from the start: [kind, offset], on the top of whatever is
+// there, or [kind, offset, raise], on the first surface no higher than `raise` over the road
+const postOn = ([kind, at, raise], left) => ({
+  kind,
+  x: left + at,
+  ...(raise !== undefined && { raise }),
+});
+
 // a wave may name its own place, `at` from the zone's left wall, so it fights on the run it was
 // drawn for; the others are spread evenly from the zone's start to its last screen. A hiding
 // wave's cover is found on the road by its place too
@@ -47,6 +56,7 @@ function spreadWaves(waves, { left, from, to }) {
       ...wave,
       ...cover,
       ...spots,
+      ...(wave.standing && { standing: wave.standing.map((post) => postOn(post, left)) }),
       at: wave.at === undefined ? spread : left + wave.at,
       lock: i === waves.length - 1,
     };
@@ -70,11 +80,15 @@ function zoneExtras(spec, left) {
     ...(spec.pedestal && { pedestal: { ...spec.pedestal, x: left + spec.pedestal.at } }),
     ...(spec.lookout && { lookout: { ...spec.lookout, x: left + spec.lookout.at } }),
     ...(spec.bossBounds && { bossBounds: spec.bossBounds.map((at) => left + at) }),
+    ...(spec.pair && { pair: layoutPair(spec.pair, left) }),
   };
 }
 
-const bossWave = ({ boss, bossWaitsAt }, left) =>
-  bossWaitsAt === undefined ? [boss] : { kinds: [boss], waitsAt: left + bossWaitsAt };
+// a boss may sleep on (`bossWakes`, ticks) before he is met
+const bossWave = ({ boss, bossWaitsAt, bossWakes }, left) =>
+  bossWaitsAt === undefined
+    ? [boss]
+    : { kinds: [boss], waitsAt: left + bossWaitsAt, ...(bossWakes && { wakes: bossWakes }) };
 
 function layoutZone(spec, { left, label }) {
   const screens = spec.boss ? 1 : spec.screens;

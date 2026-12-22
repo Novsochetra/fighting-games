@@ -40,4 +40,11 @@ describe('ambient heat shimmer', () => {
     const next = rectsOf(heat, { tick: 3 }).map((rect) => `${rect.x},${rect.y}`);
     expect(next).not.toEqual(first);
   });
+
+  it('is as strong as its scenery asks', () => {
+    const strongest = (effect) =>
+      Math.max(...rectsOf(effect, { tick: 0 }).map(({ alpha }) => alpha));
+
+    expect(strongest({ ...heat, alpha: 0.56 })).toBeCloseTo(strongest(heat) * 2);
+  });
 });

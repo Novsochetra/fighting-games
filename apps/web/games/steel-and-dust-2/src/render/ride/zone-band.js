@@ -43,12 +43,14 @@ export function drawZoneBand(painter, { view, scene, cameraX, offsetY, openAir, 
   context.restore();
 }
 
+// the loot is left out, as the zone's own scene has drawn it, and so are the raiders who came aboard,
+// as they are drawn with the heroes they ride with
 function drawWaiting(painter, { view, scene, cameraX, setLayer }) {
   const { game } = scene;
-  const waiting = game.fighters.filter((fighter) => fighter.side === 'enemy');
-  if (waiting.length) {
+  const fighters = game.fighters.filter(({ side, onRide }) => side === 'enemy' && !onRide);
+  if (fighters.length) {
     setLayer(-cameraX, true);
-    drawFighters(painter, { game: { ...game, fighters: waiting }, view, cameraX });
+    drawFighters(painter, { game: { ...game, fighters, loot: [], chests: [] }, view, cameraX });
   }
 }
 
@@ -105,8 +107,9 @@ function drawClearingFronts(painter, { scene, ride, zone }) {
   drawBandFronts(painter, { scene, cameraX, offsetY: offsetY - away, riding: 'overhead' });
 }
 
-// the fronts of the zones at a ride's two ends, for a ride that asks (`carryFronts`: true, or
-// 'clear' to have the zone left's out of the way before it sets off)
+// the fronts of the zones at a ride's two ends, for a ride that asks (`carryFronts`: true, 'standing'
+// to have the zone left take only what stands in it, or 'clear' to have its own out of the way before
+// it sets off)
 export function drawRideFronts(painter, { scene, ride, art, zones }) {
   if (!art?.carryFronts) {
     return;
@@ -116,7 +119,8 @@ export function drawRideFronts(painter, { scene, ride, art, zones }) {
   if (art.carryFronts === 'clear') {
     drawClearingFronts(painter, { scene, ride, zone: left });
   } else {
-    drawBandFronts(painter, { scene, ...left });
+    const riding = art.carryFronts === 'standing' && 'standing';
+    drawBandFronts(painter, { scene, ...left, riding });
   }
 
   drawArrivingFronts(painter, { scene, ride, zone: ahead });

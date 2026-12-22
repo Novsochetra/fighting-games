@@ -67,6 +67,18 @@ describe('ambient leaves', () => {
     expect(drawn.size).toBeGreaterThanOrEqual(4);
   });
 
+  it('come in three sizes as chaff on the wind, few of them big', () => {
+    const areas = ticksUpTo(120, 4).flatMap((tick) =>
+      rectsOf({ ...leaves, count: 15, fleck: 'chaff' }, { tick })
+        .filter((_, i) => i % 2 === 0)
+        .map(({ width, height }) => width * height),
+    );
+    const share = (area) => areas.filter((one) => one === area).length / areas.length;
+
+    expect([...new Set(areas)].sort()).toEqual([1, 2, 6]);
+    expect(share(6)).toBeLessThan(0.35);
+  });
+
   it('cycle through the forest leaf colors', () => {
     const emberWoods = PAINTED_THEMES.emberWoods.ambient;
     const bodies = new Set();

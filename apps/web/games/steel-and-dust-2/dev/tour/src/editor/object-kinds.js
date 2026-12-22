@@ -52,6 +52,14 @@ export const KINDS = {
     height: fenceHeight,
     name: () => 'fence',
   },
+  // it moves with the shores that hold it up, so a copy would leave its own behind
+  topples: {
+    label: 'Topple',
+    x: (entry) => [['at'], ...(entry.shores ?? []).map((_, i) => ['shores', i, 'at'])],
+    height: () => ({ paths: [['top']] }),
+    name: (entry) => entry.look,
+    copies: false,
+  },
   blocks: {
     label: 'Block',
     x: [[0], [1]],
@@ -89,7 +97,15 @@ export function xPaths(list, entry) {
 
 // the lists the editor picks from unless told otherwise: walls are big and stand behind
 // everything, so they would take every click on the open ground
-export const PICKED_AT_FIRST = ['dress', 'covers', 'platforms', 'breakables', 'fences', 'layers'];
+export const PICKED_AT_FIRST = [
+  'dress',
+  'covers',
+  'platforms',
+  'breakables',
+  'fences',
+  'topples',
+  'layers',
+];
 
 // a copy goes this far to the right of what it was copied from, so it is seen apart from it
 export const COPY_STEP = 16;

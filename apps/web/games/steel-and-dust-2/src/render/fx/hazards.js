@@ -124,6 +124,7 @@ const ON_GROUND = new Set([
   'lavaPool',
   'canopic',
   'stoneFace',
+  'perchShadow',
 ]);
 // what strikes from above has its spot marked on the road under the fighters, and itself over them
 const GROUND_MARK = {

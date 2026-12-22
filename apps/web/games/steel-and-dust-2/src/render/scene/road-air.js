@@ -1,17 +1,18 @@
 import { drawSceneAir, zonesHaveAir } from './scene-air.js';
 import { scenePalette } from './scene-palette.js';
 
-// what runs down the road's own walls or swims before them (air on the `road` plane) lies over its
-// tiles and under its lights and fighters; drawn on the world, so it goes with the ground on a ride
-export function drawRoadAir(painter, { game, backdrop, mission, cameraX }) {
-  if (!zonesHaveAir(backdrop, 'road')) {
+// air that belongs to the road itself, drawn on the world, so it goes with the ground on a ride: what
+// runs down its walls or swims before them (the `road` plane), over its tiles and under its lights,
+// and lamplight that never bleaches who stands before the lamp (`behind`), under the fighters
+export function drawRoadAir(painter, scene, plane) {
+  if (!zonesHaveAir(scene.backdrop, plane)) {
     return;
   }
 
   const { context } = painter;
-  const colors = scenePalette(mission.theme).ambient;
+  const colors = scenePalette(scene.mission.theme).ambient;
   context.save();
-  context.translate(cameraX, 0);
-  drawSceneAir(painter, { scene: { game, backdrop, mission, cameraX }, colors, plane: 'road' });
+  context.translate(scene.cameraX, 0);
+  drawSceneAir(painter, { scene, colors, plane });
   context.restore();
 }

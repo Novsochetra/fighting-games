@@ -37,6 +37,19 @@ describe("a zone's light laid over its raiders", () => {
   });
 });
 
+describe('a zone whose light takes the outline off its raiders', () => {
+  it('gives it back in a colour of its own', () => {
+    const view = viewWith(['moonlit', 0.3, 'screen', 'brass']);
+
+    expect(zoneEnemyTint(game, view, zone.left + 10, themes)).toEqual({
+      color: 'slateblue',
+      alpha: 0.3,
+      blend: 'screen',
+      rim: 'peru',
+    });
+  });
+});
+
 describe("a zone's raiders lit apart from its boss", () => {
   const view = {
     backdrops: {

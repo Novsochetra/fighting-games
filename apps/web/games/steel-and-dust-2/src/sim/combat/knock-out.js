@@ -1,4 +1,5 @@
 import { COLORS } from '../../art/colors.js';
+import { restPair } from '../bosses/pair.js';
 import { punch } from '../fx/camera-fx.js';
 import { addFloatText, addRing, showBanner } from '../fx/effects.js';
 import { buzz } from '../fx/haptics.js';
@@ -14,7 +15,10 @@ import { shout } from './sounds.js';
 function flashFall(game, enemy) {
   const y = enemy.y - 16 * enemy.scale;
   const count = enemy.def.boss ? 24 : 12;
-  shout(game, enemy, 'die');
+  if (!enemy.def.rests) {
+    shout(game, enemy, 'die');
+  }
+
   addRing(game, { x: enemy.x, y, color: COLORS.gold, big: true });
   addSparks(game, { x: enemy.x, y, count, color: COLORS.gold, speed: 3.6 });
 }
@@ -47,7 +51,7 @@ function knockOutEnemy(game, enemy, direction) {
   buzz(game, boss ? 'bossKnockOut' : 'knockOut');
   dropLoot(game, enemy);
   const standing = game.fighters.filter(
-    (fighter) => fighter.side === 'enemy' && fighter.state !== 'ko',
+    (fighter) => fighter.side === 'enemy' && fighter.state !== 'ko' && !fighter.posted,
   );
   if (standing.length === 0 && !game.stage.spawnQueue.length) {
     game.slowMotion = Math.max(game.slowMotion, 42);
@@ -75,7 +79,15 @@ function knockOutPlayer(game, player) {
   endCombo(game);
 }
 
-export function knockOut(game, fighter, direction) {
+// a pair falls through its leader whichever of the two took the last blow, and neither is thrown
+export function knockOut(game, struck, direction) {
+  const fighter = struck.lead ?? struck;
+  if (fighter.def.rests) {
+    restPair(game, fighter);
+    knockOutEnemy(game, fighter, direction);
+    return;
+  }
+
   fighter.state = 'ko';
   fighter.airborne = true;
   fighter.vy = -3.6;

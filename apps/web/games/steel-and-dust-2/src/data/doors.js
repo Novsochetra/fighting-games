@@ -145,16 +145,29 @@ export const DOORS = {
     // as much of the hall as the court's plinth has room for
     shownPast: 120,
   },
-  // Phnom Da's tower on its hill, the last door of the game
+  // Phnom Da's tower on its hill
   // (concepts/stages/phnom-da/scripts/pd_door.py)
   phnomDaDoor: {
     file: 'phnom-da',
     width: 242,
     // its porch's sill: the road climbs its stair as ground, so the porch is set on the road
     feetY: 228,
+    // turned round on the next road it stands on its own base, and the hero comes down that stair
+    baseY: 260,
     opening: [70, 156, 89, 227],
     steps: [1, 33],
     // the whole tower, its plinth running on past the screen's edge
     shownPast: 143,
+  },
+  // Sambor Prei Kuk's gate pavilion on the lions' terrace, the last door of the game
+  // (tools/side_doors.py --own)
+  samborPreiKukDoor: {
+    file: 'sambor-prei-kuk',
+    width: 276,
+    feetY: 230,
+    opening: [97, 87, 118, 167],
+    steps: [0, 63],
+    // as much of the pavilion as stands clear of the pier that leans before it
+    shownPast: 54,
   },
 };

@@ -26,6 +26,19 @@ describe('bitmap text', () => {
     ]);
   });
 
+  it('sets `edged` letters on a dark edge, a pixel past them on every side', () => {
+    const boxes = (log) =>
+      log
+        .filter((call) => call.startsWith('fillRect('))
+        .map((call) => call.slice(9, -1).split(',').map(Number));
+    const [edge, letters] = draw('I', { edged: true, shadow: null, scale: 3 })
+      .join(' ')
+      .split('fillStyle=gold');
+    const dark = boxes(edge.split(' '));
+    const lit = boxes(letters.split(' '));
+    expect(dark).toEqual(lit.map(([x, y, width, height]) => [x - 1, y - 1, width + 2, height + 2]));
+  });
+
   it('centers and right-aligns on x', () => {
     const left = (log) =>
       Math.min(

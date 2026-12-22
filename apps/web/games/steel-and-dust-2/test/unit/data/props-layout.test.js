@@ -188,6 +188,20 @@ describe("a road's way out and way in", () => {
     expect(grey).toEqual(turned);
   });
 
+  it("opens Sambor Prei Kuk on Phnom Da's tower, standing on its base, so that the hero comes down its stair", () => {
+    const mission = MISSIONS.find((road) => road.theme === 'samborPreiKuk');
+    const [tower] = mission.props;
+    const { steps, right } = mission.wayIn;
+    const { feetY: end } = PROP_SPRITES.phnomDaDoor;
+    const { feetY: base } = PROP_SPRITES.phnomDaDoorOut;
+
+    expect(tower).toMatchObject({ kind: 'phnomDaDoorOut', y: GROUND_Y });
+    expect(base - end).toBe(16 * RENDER_SCALE);
+    expect(steps.rise).toBe(16.5);
+    expect(steps.head).toBeGreaterThan(right);
+    expect(steps.foot).toBe(steps.head + 16);
+  });
+
   it("stands Phnom Kulen's log dam with its deck on the dam's walkway, between the way in and the wall", () => {
     const kulen = MISSIONS.find((mission) => mission.theme === 'phnomKulen');
     const dam = kulen.props.find((prop) => prop.kind === 'kulenDam');

@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { GROUND_Y } from '../../../../src/config.js';
-import { drawStripGround, layStripMass } from '../../../../src/render/tiles/strip-ground.js';
+import { finishSteps } from '../../../../src/lib/steps.js';
+import { layStripMass, stripGroundSteps } from '../../../../src/render/tiles/strip-ground.js';
+import { createRecordingContext } from '../../../support/recording-canvas.js';
 import { drawnBy, gridOf, stripLook } from '../../../support/strip-kit.js';
 import { buildTerrain } from '../../../support/terrain-game.js';
 
@@ -20,13 +22,31 @@ const looks = [null, stripLook()];
 const lay = (spec = {}) =>
   drawnBy((context) => {
     const layer = gridOf(terrain, spec);
-    drawStripGround(context, { layer, terrain, looks, masses: spec.masses ?? [] });
+    finishSteps(stripGroundSteps(context, { layer, terrain, looks, masses: spec.masses ?? [] }));
   });
 
 const at = (draws, name, x, y) =>
   draws.filter((draw) => draw[0] === name && draw[5] === x && draw[6] === y);
 
 describe('ground laid from a strip kit', () => {
+  it('goes down a few columns a step, and comes out as it does laid at once', () => {
+    const { context, log } = createRecordingContext(null);
+    const steps = stripGroundSteps(context, { layer: gridOf(terrain), terrain, looks, masses: [] });
+    const columnsAt = () =>
+      new Set(
+        log.filter((call) => /^drawImage\(kit-fill/.test(call)).map((call) => call.split(',')[5]),
+      );
+    const columns = [];
+    for (let done = false; !done; columns.push(columnsAt().size)) {
+      done = steps.next().done;
+    }
+
+    expect(columns[0]).toBeGreaterThan(0);
+    expect(columns[1]).toBeGreaterThan(columns[0]);
+    expect(columns.at(-1)).toBeGreaterThan(columns[0]);
+    expect(log).toEqual(lay().log);
+  });
+
   it('lays its material on the world’s own pixels, clear of its open sides', () => {
     const { draws } = lay();
     const fills = draws.filter(([name]) => name === 'kit-fill');

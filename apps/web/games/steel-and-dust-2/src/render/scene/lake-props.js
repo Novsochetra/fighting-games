@@ -48,29 +48,49 @@ function drawFences(context, sheets, { game, cameraX, names }) {
 }
 
 // shaking planks blink red over their boards, like every floor about to give way
-function drawPlankWarning(painter, plank, tick) {
+function drawPlankWarning(painter, { plank, width, tick }) {
   const progress = (plank.time + 1) / FALLING_PLANKS.shake;
-  const x = plank.x - FALLING_PLANKS.width / 2;
+  const x = plank.x - width / 2;
 
   painter.alpha(0.25 + 0.35 * progress * ((tick >> 2) & 1 ? 1 : 0.5));
-  painter.use(COLORS.red).rect(x, plank.y - 3, FALLING_PLANKS.width, 4);
-  painter.use(FX_COLORS.dangerLight).rect(x, plank.y - 3, FALLING_PLANKS.width, 1);
+  painter.use(COLORS.red).rect(x, plank.y - 3, width, 4);
+  painter.use(FX_COLORS.dangerLight).rect(x, plank.y - 3, width, 1);
   painter.alpha(1);
 }
 
+// the sheet has boards of one length only, so a stretch of another is laid from them and cut to it
+function drawBoards(context, sheets, { width, ...frame }) {
+  if (width === FALLING_PLANKS.width) {
+    drawLakeFrame(context, sheets, frame);
+
+    return;
+  }
+
+  const { x, y } = frame;
+  const { frameHeight } = LAKE_SPRITES[frame.name];
+  const count = Math.ceil(width / FALLING_PLANKS.width);
+
+  context.save();
+  context.beginPath();
+  context.rect(x - width / 2, y - frameHeight, width, frameHeight * 2);
+  context.clip();
+  for (let i = 0; i < count; i++) {
+    const middle = x + (i - (count - 1) / 2) * FALLING_PLANKS.width;
+    drawLakeFrame(context, sheets, { ...frame, x: middle });
+  }
+
+  context.restore();
+}
+
 function drawPlank(painter, sheets, { plank, tick, name }) {
+  const width = plank.platform?.width ?? FALLING_PLANKS.width;
   const shaking = plank.state === 'shaking';
   const x = plank.x + (shaking ? ((tick >> 1) & 1) * 2 - 1 : 0);
   const y = plank.y + plankDrop(plank);
 
-  drawLakeFrame(painter.context, sheets, {
-    name,
-    frame: PLANK_FRAMES[plank.state],
-    x,
-    y,
-  });
+  drawBoards(painter.context, sheets, { name, frame: PLANK_FRAMES[plank.state], x, y, width });
   if (shaking) {
-    drawPlankWarning(painter, plank, tick);
+    drawPlankWarning(painter, { plank, width, tick });
   }
 }
 
@@ -93,4 +113,12 @@ export function drawLakeProps(painter, { game, sheets, cameraX }) {
   drawPlanks(painter, sheets, { game, cameraX, name: names.planks });
   drawFences(painter.context, sheets, { game, cameraX, names });
   drawBreakables(painter.context, sheets, { game, cameraX, names });
+}
+
+// they stand on the road, under its zones' light, or in a mission that asks (`propsInLight`) before
+// it, as the fighters do; both planes are asked in turn, and one draws them
+export function drawLakePropsOn(plane, painter, { game, view, backdrop, cameraX }) {
+  if (plane === (backdrop?.propsInLight ? 'light' : 'road')) {
+    drawLakeProps(painter, { game, sheets: view.lakeSheets, cameraX });
+  }
 }

@@ -26,4 +26,27 @@ describe("a layer's share of the picture", () => {
     expect(at(curtain, 400).share).toBe(1);
     expect(at(curtain, 600).share).toBeCloseTo(0.5);
   });
+
+  describe('in a zone with a cut behind it and none before it', () => {
+    const next = { left: 2700, right: 4000 };
+    const far = { name: 'far', fade: true };
+    const share = (cameraX, { cut, exit } = {}) => {
+      const own = { ...zone, exit };
+      const mission = { zones: [{ left: 0, right: 700 }, own, next] };
+
+      return layerShare(far, { mission, index: 1, zone: own, cameraX, cut }).share;
+    };
+    const behind = { from: 760, to: Infinity };
+
+    it('is whole from the cut on, and gives way to the zone it is walked out into', () => {
+      expect(share(600, { cut: behind })).toBe(1);
+      expect(share(1500, { cut: behind })).toBe(1);
+      expect(share(next.left, { cut: behind })).toBe(0);
+    });
+
+    it('stays whole where a ride takes it away, or a cut of its own', () => {
+      expect(share(next.left, { cut: behind, exit: { kind: 'fall' } })).toBe(1);
+      expect(share(next.left, { cut: { from: 760, to: 2500 } })).toBe(1);
+    });
+  });
 });

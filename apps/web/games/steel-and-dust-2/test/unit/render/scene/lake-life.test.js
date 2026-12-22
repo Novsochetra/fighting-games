@@ -53,6 +53,27 @@ describe('life on the open lake', () => {
     expect(at(2200)).toEqual([]);
   });
 
+  it('keeps them over the water alone, not a step past it, where that reach is nothing', () => {
+    const water = [{ ...lake[0], from: 400, egrets: 0 }];
+    const at = (cameraX) =>
+      draws(record(LAKE_LIFE.flockEvery * 3 + 200, { water, cameraX }), 'egret.png');
+
+    expect([15, 17, 1999, 2001].map(at)).toEqual([0, 3, 3, 0]);
+  });
+
+  it("flies an old moat's own birds, strung out as far and as high as they ask, with no fish", () => {
+    const water = [{ ...lake[0], wash: 'teal' }];
+    const flock = record(LAKE_LIFE.flockEvery * 3 + 200, { water });
+    const [first, second] = flock
+      .filter((call) => call.startsWith('drawImage(img(sp-egret.png)'))
+      .map((call) => call.split(',').slice(5, 7).map(Number));
+
+    expect(draws(flock, 'sp-egret.png')).toBe(LAKE_LIFE.flockSize);
+    expect(draws(flock, 'egret.png')).toBe(0);
+    expect([second[0] - first[0], first[1] - second[1]]).toEqual([26, 7]);
+    expect(draws(record(LEAP_START, { water }), 'fish.png')).toBe(0);
+  });
+
   it('has a fish leap for a moment, then the water is still until the next', () => {
     const leaping = [0, LAKE_LIFE.leapTicks * 3, LAKE_LIFE.leapTicks * 4].map((age) =>
       draws(record(LEAP_START + age), 'fish.png'),

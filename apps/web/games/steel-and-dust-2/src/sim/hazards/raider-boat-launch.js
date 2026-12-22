@@ -23,10 +23,11 @@ function raiderKind(game, { side, wanted, berth }) {
 function planFrom(game, { target, side, wanted }) {
   const berth = berthsTaken(game, target, side);
   const kind = raiderKind(game, { side, wanted, berth });
-  const { width } = BOAT_KINDS[kind];
+  const { width, alone } = BOAT_KINDS[kind];
   const y = BOAT_DECK_Y - RAIDER_LANE;
+  const lane = { target, side, berth: alone ? 0 : berth };
 
-  return { kind, y, width, target, side, berth, state: 'racing', wait: 0, afloat: true };
+  return { kind, y, width, ...lane, state: 'racing', wait: 0, afloat: true };
 }
 
 // a boat due alongside a deck by the bank, or in from a side where a pier is, comes in on the
@@ -37,7 +38,22 @@ function planRaiderBoat(game, due) {
   return openWater(game, near) ? near : planFrom(game, { ...due, side: -due.side });
 }
 
-const crewOf = (boat) => BOAT_KINDS[boat.kind].crew ?? 1;
+// the rest of a wave that is due in from the same side comes along in a boat that is `alone` there,
+// as many as it has room for, so it comes in full, with every seat taken
+function wholeCrew(game, { kind, plan }) {
+  const { crew = 1, alone } = BOAT_KINDS[plan.kind];
+  if (!alone) {
+    return { crew: [kind], seats: crew };
+  }
+
+  const comesToo = ({ ambush, side, boat: wanted }) =>
+    ambush === 'boat' &&
+    planRaiderBoat(game, { target: plan.target, side, wanted }).side === plan.side;
+  const along = game.stage.spawnQueue.filter(comesToo).slice(0, crew - 1);
+  game.stage.spawnQueue = game.stage.spawnQueue.filter((next) => !along.includes(next));
+
+  return { crew: [kind, ...along.map((next) => next.kind)], seats: along.length + 1 };
+}
 
 // a boat on its way in with room on it still takes the next raider due in from its side
 const boatWithRoom = (game, { target, side }) =>
@@ -46,7 +62,7 @@ const boatWithRoom = (game, { target, side }) =>
       boat.state === 'racing' &&
       boat.target === target &&
       boat.side === side &&
-      boat.raiders.length < crewOf(boat),
+      boat.raiders.length < boat.seats,
   );
 
 // a crew stands spread along the deck, the first aboard at the end that comes alongside; on a roofed
@@ -58,7 +74,7 @@ function placeAboard(boat) {
     return { x: roof.x + roof.width / 2, y: roof.y };
   }
 
-  const share = (onDeck + 0.5) / crewOf(boat);
+  const share = (onDeck + 0.5) / boat.seats;
 
   return { x: boat.x + boat.width * (boat.side < 0 ? 1 - share : share), y: boat.y };
 }
@@ -85,8 +101,9 @@ export function launchRaiderBoat(game, { kind, side, boat: wanted }) {
     return;
   }
 
-  const boat = roofed({ ...plan, x: offScreenStart(game, plan), raiders: [] });
-  board(game, boat, kind);
+  const { crew, seats } = wholeCrew(game, { kind, plan });
+  const boat = roofed({ ...plan, x: offScreenStart(game, plan), raiders: [], seats });
+  crew.forEach((one) => board(game, boat, one));
   game.boats.push(boat);
   game.terrain.platforms.push(...decksOf(boat));
 }

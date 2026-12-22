@@ -61,6 +61,15 @@ function worldSnapshot(game) {
       game.pickups.flatMap((pickup) => [pickup.item, pickup.x, pickup.y, pickup.time]),
     ),
     crates: digest(game.crates.map((crate) => crate.broken)),
+    ...(game.topples?.length && {
+      topples: digest(
+        game.topples.flatMap(({ state, time, shores }) => [
+          state,
+          time,
+          ...shores.map(({ standing }) => standing),
+        ]),
+      ),
+    }),
   };
 }
 

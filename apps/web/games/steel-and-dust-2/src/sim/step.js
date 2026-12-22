@@ -2,6 +2,7 @@ import { isLastMission } from '../data/missions/road.js';
 import { clamp } from '../lib/math.js';
 import { commitScore, endCombo } from './combat/combo.js';
 import { updateMirages } from './bosses/mirage-run.js';
+import { directPairs } from './bosses/pair-director.js';
 import { resolveHits } from './combat/resolve-hits.js';
 import { arenaBounds } from './fighters/arena-bounds.js';
 import { separateFighters } from './fighters/separate.js';
@@ -50,6 +51,7 @@ function updateWorld(game) {
   }
 
   updateMirages(game);
+  directPairs(game);
   updateSummons(game);
   updatePickups(game);
   updateLoot(game);

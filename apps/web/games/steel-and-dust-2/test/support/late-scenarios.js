@@ -4,6 +4,7 @@ import { KOH_KER_SCENARIO } from './koh-ker-scenario.js';
 import { KOH_RONG_SCENARIO } from './koh-rong-scenario.js';
 import { KULEN_SCENARIO } from './kulen-scenario.js';
 import { PHNOM_DA_SCENARIO, YEAK_SCENARIO } from './phnom-da-scenario.js';
+import { SAMBOR_PREI_KUK_SCENARIO, SINGHA_SCENARIO } from './sambor-prei-kuk-scenario.js';
 import { TA_PROHM_SCENARIO } from './ta-prohm-scenario.js';
 import { TONLE_SAP_SCENARIO } from './tonle-sap-scenario.js';
 
@@ -18,4 +19,6 @@ export const LATE_SCENARIOS = {
   pheh: PHEH_SCENARIO,
   phnomDa: PHNOM_DA_SCENARIO,
   yeak: YEAK_SCENARIO,
+  samborPreiKuk: SAMBOR_PREI_KUK_SCENARIO,
+  singha: SINGHA_SCENARIO,
 };

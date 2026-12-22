@@ -2,35 +2,40 @@ import { floorBelow, groundAt } from '../../sim/stage/terrain.js';
 import { windState } from '../../sim/stage/wind.js';
 import { drawnSurface, drawTerrainGround } from './terrain-ground.js';
 import { clipInside, clipOutside, zoneGroundStretches } from './zone-grounds.js';
+import { groundShade } from '../tiles/stretch-shading.js';
 import { drawTileStretches, tileStretches } from '../tiles/tile-stretches.js';
 import { daybreakLook } from './daybreak.js';
+import { turnShare } from './boss-turn.js';
 import { wallHoles } from './falling-blocks.js';
+import { fallsOf, sinceFall } from './last-fall.js';
 
-// how long after a raider bursts out of cover the road's beasts keep their heads up
+// how long after a raider bursts out of cover, or a tower comes down, the road's beasts keep their
+// heads up
 const STARTLED = 150;
 
 const sinceFlush = (game) =>
   Math.min(
-    Infinity,
+    sinceFall(game),
     ...(game?.covers ?? [])
       .filter((cover) => cover.flushed)
       .map((cover) => game.tickCount - cover.flushed.tick),
   );
 
 // what the tiled ground needs of the moment: the halo its lamps glow in, the shade of its depths,
-// who stands on its decks, whether the zone's boss is up, whether a raider just burst out of cover
-// and the holes fallen bricks left in its walls
+// who stands on its decks, whether the zone's boss is up, whether a raider just burst out of cover,
+// the holes fallen bricks left in its walls and the towers coming down on it
 function tileLook({ backdrop, tick, colors, game, mission }) {
   return {
     halo: backdrop?.zoneScenes?.halo,
     tick,
-    shade: { color: colors.shadow, rim: colors.rim, kits: colors.kitShades },
+    shade: groundShade(colors),
     fighters: game?.fighters ?? [],
     bossAwake: Boolean(game?.boss) && game.boss.state !== 'ko',
     flushAge: sinceFlush(game),
     startled: sinceFlush(game) < STARTLED,
     sprungAt: (game?.covers ?? []).filter((cover) => cover.leapt).map((cover) => cover.x),
     holes: wallHoles({ game, backdrop, mission }),
+    falls: fallsOf(game),
     ...weatherLook(game, backdrop),
   };
 }
@@ -38,6 +43,7 @@ function tileLook({ backdrop, tick, colors, game, mission }) {
 function weatherLook(game, backdrop) {
   return {
     gusting: game ? windState(game).phase === 'gusting' : false,
+    turned: turnShare(game) > 0,
     daybreak: daybreakLook(game, {
       zoneScenes: backdrop?.zoneScenes,
       dress: backdrop?.tiles?.dress,

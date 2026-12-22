@@ -4,6 +4,7 @@ import { MISSIONS } from '../../../src/data/missions/index.js';
 import { createCameraTransform } from '../../../src/render/camera-transform.js';
 
 const kohKer = MISSIONS.find((mission) => mission.theme === 'kohKer');
+const sambor = MISSIONS.find((mission) => mission.theme === 'samborPreiKuk');
 
 function kickedGame(missionIndex) {
   const camera = {
@@ -52,5 +53,9 @@ describe('the camera on a shaken frame', () => {
     expect(right).toBeGreaterThanOrEqual(VIEW_WIDTH);
     expect(bottom).toBeGreaterThanOrEqual(VIEW_HEIGHT);
     expect(transformOf(kickedGame(kohKer.index), false)).toEqual(transformOf(kickedGame(0), false));
+  });
+
+  it("stretches nothing in a mission that has its shaken screen's edges covered instead", () => {
+    expect(transformOf(kickedGame(sambor.index), true)).toEqual(transformOf(kickedGame(0), true));
   });
 });

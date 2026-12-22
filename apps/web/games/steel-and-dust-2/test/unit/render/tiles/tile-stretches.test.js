@@ -1,9 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import {
-  isLive,
-  stretchShading,
-  tileStretches,
-} from '../../../../src/render/tiles/tile-stretches.js';
+import { stretchShading } from '../../../../src/render/tiles/stretch-shading.js';
+import { isLive } from '../../../../src/render/tiles/stretch-pieces.js';
+import { tileStretches } from '../../../../src/render/tiles/tile-stretches.js';
 
 const tiles = { kits: { stone: { ready: true, image: 'atlas', shading: {} } } };
 const zone = (left, extra = {}) => ({ left, right: left + 768, tiles: { kit: 'stone' }, ...extra });

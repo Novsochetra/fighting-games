@@ -16,9 +16,12 @@ export const exitWaiting = (game) => game.stage.exit?.phase === 'wait';
 
 export const isRiding = (game) => game.stage.exit?.phase === 'ride';
 
+// how far in from either end of the deck a hero must stand: one number, or its own for each end
+const insetsOf = ({ board = 0 }) => (Array.isArray(board) ? board : [board, board]);
+
 function standsOn(hero, exit) {
-  const inset = exit.board ?? 0;
-  const aboard = hero.x >= exit.x + inset && hero.x <= exit.x + exit.width - inset;
+  const [left, right] = insetsOf(exit);
+  const aboard = hero.x >= exit.x + left && hero.x <= exit.x + exit.width - right;
 
   return !hero.airborne && ON_FOOT.has(hero.state) && aboard;
 }

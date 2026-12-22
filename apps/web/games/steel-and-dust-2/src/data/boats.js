@@ -1,5 +1,6 @@
 import { GROUND_Y } from '../config.js';
 import { CANAL_BOATS } from './boats-canal.js';
+import { MOAT_BOATS } from './boats-moat.js';
 
 // the lake on the Tonle Sap road: its surface shows a little under the road's own level, so a
 // boat's hull sits in it and a body that falls off a deck goes under in sight; a fall costs what a
@@ -48,11 +49,14 @@ export const BOAT_KINDS = {
   },
   pdFerryDusk: { file: 'pd-ferry-dusk.png', width: 112, deckLeft: 6, topY: 58 },
   ...CANAL_BOATS,
+  ...MOAT_BOATS,
 };
 
-// a sinking boat is drawn as its own wreck, and one that founders as she tips by the stern
+// a sinking boat is drawn as its own wreck, one that founders as she tips by the stern, and one they
+// stand inside, once nobody does, as she floats empty
 export const wreckOf = (kind) => `${kind}Wreck`;
 export const downOf = (kind) => `${kind}Down`;
+export const emptyOf = (kind) => `${kind}Empty`;
 
 export const BOAT = {
   // world px a tick, a walk; a boat that has reached its mooring stays there
@@ -61,6 +65,10 @@ export const BOAT = {
   // close: the most its pace changes, and how fast it swells
   surge: 0.18,
   surgeRate: 0.012,
+  // how fast a hauled boat's pace grows and falls, as a share of its own, and how far off its mooring
+  // it starts to slow
+  pullStep: 0.04,
+  slowsIn: 45,
   // the raiders' engine boat races in from off the screen and slows to come alongside
   raceSpeed: 3,
   dockSlow: 40,

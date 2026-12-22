@@ -159,7 +159,7 @@ the same soft rounded rim, and under them the strips that lie along a top or han
 overhang. Cells cut from one picture share its colours, its light and its stone size, which
 separate paintings of a top strip, caps, a fill and an underside never did; the rounded rim makes
 every join clean. **No engine change is needed**: the cutter writes the 128 × 128 w kit atlas that
-`apps/web/games/steel-and-dust/src/render/tiles/tile-cells.js` reads today, eight 16 w cells to a
+`apps/web/games/steel-and-dust-2/src/render/tiles/tile-cells.js` reads today, eight 16 w cells to a
 row, laid out as it is there, and a zone still names its kit and gives its `ground`, `platforms`
 and `blocks`.
 

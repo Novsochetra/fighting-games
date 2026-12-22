@@ -1,11 +1,20 @@
 import { ultDamageToBoss } from '../../data/boss-toughness.js';
 import { difficultyOf } from '../../data/difficulty.js';
+import { isStone } from '../bosses/stone.js';
 import { isPlayer } from '../fighters/loadout.js';
+
+// an ultimate clears the whole screen, so its blow finds both bodies of a pair, whose health is one;
+// the blows it deals to one raider at a time (`inTurn`) are only shared out between them
+const bodiesStruck = ({ twin }, { inTurn }) => (twin && !inTurn && !isStone(twin) ? 2 : 1);
 
 function enemyDamage(target, move) {
   const damage = move.damage * (target.move?.exposed ? 2 : 1);
 
-  return move.ultimate && target.def.boss ? ultDamageToBoss(damage) : damage;
+  if (!move.ultimate || !target.def.boss) {
+    return damage;
+  }
+
+  return ultDamageToBoss(damage) / bodiesStruck(target, move);
 }
 
 export function damageOf(game, target, move) {

@@ -1,6 +1,7 @@
 import { propsShown } from '../data/missions/props-layout.js';
 import { PROP_SPRITES } from '../data/prop-sprites.js';
 import { isFightOver } from '../sim/stage/loot-time.js';
+import { drawOneFighter } from './draw-fighters.js';
 import { drawWaders } from './fighters/wading.js';
 import { drawFightersOnRoad } from './fighters-on-road.js';
 import { drawDebugBoxes } from './fx/debug-boxes.js';
@@ -21,7 +22,7 @@ import { drawRoadAir } from './scene/road-air.js';
 import { drawLake, drawLakeFront } from './scene/lake.js';
 import { drawLandings } from './scene/landings.js';
 import { drawLakeLife } from './scene/lake-life.js';
-import { drawLakeProps } from './scene/lake-props.js';
+import { drawLakePropsOn } from './scene/lake-props.js';
 import { drawLakeWater, drawWakes } from './scene/lake-water.js';
 import { drawLakeRaid } from './fx/lake-raid.js';
 import { drawMoats } from './scene/moats.js';
@@ -40,7 +41,8 @@ import { drawPlayerTags } from './fighters/player-tags.js';
 import { drawExits } from './ride/exits.js';
 import { drawZoneLights } from './lights/zone-lights.js';
 import { drawCrumbles } from './scene/crumbles.js';
-import { drawFallingBlocks, drawTimberProps } from './scene/falling-blocks.js';
+import { drawFallingBlocks } from './scene/falling-blocks.js';
+import { drawTimberProps } from './scene/timber-props.js';
 
 // a drop spot's shadow falls on whatever is under the open sky in each column: a deck, or the turf
 function drawHazardsOnRoad(painter, { game, view, backdrop, cameraX }) {
@@ -98,9 +100,10 @@ function drawStanding(painter, { game, view, mission, backdrop, cameraX }) {
     lakeSheets: view.lakeSheets,
     landings,
     halo,
+    drawRider: (fighter) => drawOneFighter(painter, { game, view, fighter, cameraX }),
   });
   drawLakeWater(painter, { game, sheets: view.lakeSheets, cameraX });
-  drawLakeProps(painter, { game, sheets: view.lakeSheets, cameraX });
+  drawLakePropsOn('road', painter, { game, view, backdrop, cameraX });
 }
 
 export function drawInFront(painter, { game, view, riders }) {
@@ -111,7 +114,7 @@ export function drawInFront(painter, { game, view, riders }) {
   drawParticles(painter, game.particles);
   drawEffects(painter, game.effects);
   drawLootSparkles(painter, { game, sheets: view.lootSheets });
-  drawFloaters(painter, game.floaters);
+  drawFloaters(painter, game.floaters, { edged: game.boss?.def.edgedText });
   if (riders) {
     drawPlayerTags(painter, game);
   }
@@ -133,24 +136,25 @@ export function drawWorld(painter, { game, view, cameraX, riders = true }) {
   drawWater(painter, { game, view, palette, waterScene, flooded, riders });
   drawGround(painter, { cameraX, colors: palette.ground, tick, terrain, backdrop, mission, game });
   drawFloodOnWalls(painter, flooded);
-  drawRoadAir(painter, { game, backdrop, mission, cameraX });
+
+  const air = { game, backdrop, mission, cameraX };
+  drawRoadAir(painter, air, 'road');
   drawStanding(painter, { game, view, mission, backdrop, cameraX });
   drawZoneLights(painter, { game, mission, cameraX, pieces: backdrop?.tiles?.dress });
+  drawLakePropsOn('light', painter, { game, view, backdrop, cameraX });
   drawTimberProps(painter, { game, backdrop, mission, cameraX });
   drawCrumbles(painter, { game, mission, cameraX });
   drawFallingBlocks(painter, { game, backdrop, mission, cameraX });
-  drawCrates(painter, game.crates, cameraX);
-  drawRoadProps(painter, { game, view, cameraX });
+  drawCrates(painter, game.crates, cameraX, palette.crate);
+  drawRoadProps(painter, { game, view, backdrop, cameraX });
   drawPickups(painter, game.pickups);
   drawHazardsOnRoad(painter, { game, view, backdrop, cameraX });
-  if (riders) {
-    drawFightersOnRoad(painter, { game, view, backdrop, mission, cameraX });
-  }
-
+  drawRoadAir(painter, air, 'behind');
+  drawFightersOnRoad(painter, { game, view, backdrop, mission, cameraX, riders });
   drawLakeFront(painter, waterScene);
   drawFloodBefore(painter, flooded);
   drawFerryRipples(painter, { boats: game.boats, landings: mission.landings, cameraX, tick });
   drawReedsAhead(painter, { game, mission, sheets: view.fxSheets, cameraX });
-  drawOverheadProps(painter, { game, view, cameraX });
+  drawOverheadProps(painter, { game, view, backdrop, cameraX });
   drawInFront(painter, { game, view, riders });
 }

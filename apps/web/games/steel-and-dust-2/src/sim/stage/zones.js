@@ -9,6 +9,7 @@ import { keepBossOnDeck, updateTurnRaiders } from './boss-deck.js';
 import { cameraTarget } from './camera.js';
 import { isFightOver } from './loot-time.js';
 import { currentZone } from './mission.js';
+import { manPosts, relievePosts } from './posts.js';
 import { callReinforcements } from './reinforcements.js';
 import { spawnEnemy, spawnWaiting } from './spawn-enemy.js';
 import { leadHero } from '../coop/heroes.js';
@@ -20,7 +21,7 @@ const SIDES = { left: -1, right: 1 };
 // a raider still in the trees or under the sand stands in the zone as much as one on the road
 export function standingEnemies(game) {
   const standing = game.fighters.filter(
-    (fighter) => fighter.side === 'enemy' && fighter.state !== 'ko',
+    (fighter) => fighter.side === 'enemy' && fighter.state !== 'ko' && !fighter.posted,
   ).length;
 
   return standing + pendingAmbushes(game);
@@ -37,13 +38,15 @@ function lockScreen(game) {
   game.arena = { left, right: left + VIEW_WIDTH };
 }
 
-// a boss waiting on his own ground is there the moment his zone is entered
+// a boss waiting on his own ground is there the moment his zone is entered, or a while after if he
+// sleeps there. A wave may keep its raiders further apart (`gaps`, the ticks each comes in after the
+// one before him)
 const delayOf = (wave, i) => {
   if (wave.waitsAt !== undefined) {
-    return 1;
+    return wave.wakes ?? 1;
   }
 
-  return i === 0 ? 20 : 28;
+  return wave.gaps?.[i] ?? (i === 0 ? 20 : 28);
 };
 
 function releaseWave(game, wave) {
@@ -164,6 +167,9 @@ export function updateZones(game) {
     updateExit(game, currentZone(game));
     return;
   }
+
+  manPosts(game);
+  relievePosts(game);
 
   if (!game.arena) {
     enterZone(game);

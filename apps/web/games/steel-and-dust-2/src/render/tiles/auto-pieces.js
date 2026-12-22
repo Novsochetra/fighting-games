@@ -41,13 +41,21 @@ function quarterPiece(layer, { column, row, tile, mask, lower }, across) {
   return pieceOfMask(mask);
 }
 
+const SIDES = { [-1]: 'l', 1: 'r' };
+
+const innerOr = (quarter, piece) => (quarter.startsWith('inner') ? quarter : piece);
+
 // each side of a column's top course by how far the ground beside it drops from its top: a block
 // or more, its corner; half a block, its riser (`riserL`, `riserR`, the whole course); none, the
 // plain top, unless an inner corner is cut there
-function topQuarter(layer, { column, tile, course }, across, quarter) {
+function topQuarter(layer, { column, tile, course, lower }, across, quarter) {
   const open = (row) => !meets(layer, column + across, row, tile);
   if (!open(course.top)) {
-    return quarter.startsWith('inner') ? quarter : 't';
+    // a tread half a block tall meets the course's upper half only: under it the side is open, and
+    // shown so on a grid with `openTreads`; the roads laid before that keep the plain top they had
+    const bare = layer.openTreads && lower && open(course.top + 1);
+
+    return bare ? SIDES[across] : innerOr(quarter, 't');
   }
 
   if (!open(course.top + 1)) {

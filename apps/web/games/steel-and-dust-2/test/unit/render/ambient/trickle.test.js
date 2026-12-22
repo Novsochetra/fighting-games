@@ -49,3 +49,32 @@ describe('ambient sand trickles', () => {
     expect(moved).toEqual(still.map((rect) => ({ ...rect, x: rect.x - 40 })));
   });
 });
+
+describe('dry earth that sifts out of a crack', () => {
+  const sifting = { ...ledge, sifts: true };
+  const frames = ticksUpTo(1200, 7).map((tick) => rectsOf(sifting, { tick }));
+
+  it('comes down in loose grains, never in an unbroken line', () => {
+    const tallest = Math.max(...frames.flat().map(({ height }) => height));
+
+    expect(tallest).toBeLessThanOrEqual(3);
+  });
+
+  it('spreads on its way down onto the little heap it has made', () => {
+    const wide = (rects) => new Set(rects.map(({ x }) => x)).size;
+    const all = frames.flat();
+    const [top, foot] = [all.filter(({ y }) => y < 90), all.filter(({ y }) => y > 115)];
+
+    expect(wide(foot)).toBeGreaterThan(wide(top));
+    expect(frames.every((rects) => rects.some(({ y, width }) => y === 130 && width > 1))).toBe(
+      true,
+    );
+  });
+
+  it('thins and thickens, and never lands under its floor', () => {
+    const counts = frames.map((rects) => rects.length);
+
+    expect(Math.max(...counts)).toBeGreaterThan(Math.min(...counts) * 1.5);
+    expect(frames.flat().every(({ y, height }) => y + height <= 131)).toBe(true);
+  });
+});

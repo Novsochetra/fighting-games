@@ -2,7 +2,9 @@ import { describe, expect, it } from 'vitest';
 
 import { PICKED_AT_FIRST } from '../../../../../dev/tour/src/editor/object-kinds.js';
 import { sceneObjects } from '../../../../../dev/tour/src/editor/scene-objects.js';
+import { layoutMission } from '../../../../../src/data/missions/layout.js';
 import { MISSION_SPECS, MISSIONS } from '../../../../../src/data/missions/index.js';
+import { TOWER, toppleSpec } from '../../../../support/topple-game.js';
 
 const KOH_KER = 16;
 const PHNOM_KULEN = 13;
@@ -115,5 +117,34 @@ describe("the things of Phnom Kulen's scene the editor can pick", () => {
       expect(box).toEqual({ left: x - 20, top: y - 41, width: 40, height: 42 });
       expect(mask).toMatchObject({ image, sx: 0, density: 2 });
     });
+  });
+});
+
+describe('a thing to fell in the scene', () => {
+  const art = { frame: [214, 198], foot: [54, 152], piece: { ready: true, image: {} } };
+  const pick = (topple) => {
+    const spec = toppleSpec({ topples: [topple] });
+    const mission = layoutMission(spec, 0);
+    const view = { ...viewOf(mission), backdrops: { pineRidge: { topples: { tower: art } } } };
+    const [found] = sceneObjects({ spec, mission, view, picks: new Set(['topples']) });
+
+    return { found, left: mission.zones[0].left };
+  };
+
+  it('is picked where its first frame stands, by its look, turned round if it falls left', () => {
+    const { found, left } = pick(TOWER);
+
+    expect(found.name).toBe('tower');
+    expect(found.box).toEqual({
+      left: left + TOWER.at - 54,
+      top: 136 - 152,
+      width: 214,
+      height: 198,
+    });
+    expect(pick({ ...TOWER, direction: -1 }).found.box.left).toBe(left + TOWER.at - 214 + 54);
+  });
+
+  it('is nothing where the road has no picture of it', () => {
+    expect(pick({ ...TOWER, look: 'unpainted' }).found).toBeUndefined();
   });
 });

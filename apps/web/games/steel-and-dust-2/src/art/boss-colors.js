@@ -21,4 +21,6 @@ export const BOSS_ULT_COLORS = {
   yutthka: { dim: '#08161e', title: '#e8b860', ring: '#b8f4ff' },
   yeak: { dim: '#1a130a', title: '#ffd27a', ring: '#efe6cc' },
   pheh: { dim: '#1a0a04', title: '#ffb04a', ring: '#ffe4b0' },
+  singha: { dim: '#160e06', title: '#ffb84a', ring: '#fff0c8' },
+  singhaMoss: { dim: '#160e06', title: '#ffb84a', ring: '#fff0c8' },
 };

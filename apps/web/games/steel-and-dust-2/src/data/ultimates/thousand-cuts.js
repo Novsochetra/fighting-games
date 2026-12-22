@@ -45,6 +45,7 @@ export const THOUSAND_CUTS = {
     hitstop: 2,
     hitstun: 120,
     ultimate: true,
+    inTurn: true,
   },
   sever: {
     damage: 7,
@@ -53,6 +54,7 @@ export const THOUSAND_CUTS = {
     hitstop: 6,
     hitstun: 30,
     ultimate: true,
+    inTurn: true,
   },
   split: {
     damage: 26,

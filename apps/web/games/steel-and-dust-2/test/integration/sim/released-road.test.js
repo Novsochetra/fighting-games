@@ -9,10 +9,10 @@ import { sanitizeSavedRun } from '../../../src/data/saved-run.js';
 import { quitToTitle, resumeCheckpoint, selectMission } from '../../../src/sim/stage/flow.js';
 import { missionOf } from '../../../src/sim/stage/mission.js';
 import { endRun } from '../../../src/sim/stage/run-end.js';
-import { stageClear } from '../../../src/sim/stage/stage-clear.js';
+import { CLEAR_TICKS, stageClear } from '../../../src/sim/stage/stage-clear.js';
 import { continueSavedLabel, overNoteHtml } from '../../../src/ui/menus/menu-text.js';
 import { reachedLine } from '../../../src/ui/share/share-text.js';
-import { createPlayingGame, createTestGame } from '../../support/test-game.js';
+import { createPlayingGame, createTestGame, runTicks } from '../../support/test-game.js';
 
 beforeEach(() => openReleasedRoad());
 afterEach(openWholeRoad);
@@ -31,6 +31,19 @@ describe('a run on the released road', () => {
     quitToTitle(game);
 
     expect(missionOf(game).theme).toBe(RELEASED[0]);
+  });
+
+  it('goes on from each mission to the next, called by its place', () => {
+    const game = createPlayingGame();
+
+    RELEASED.slice(1).forEach((theme, i) => {
+      stageClear(game);
+      expect(game.banner.text).toBe('Mission complete');
+      runTicks(game, CLEAR_TICKS + 1);
+
+      expect(missionOf(game).theme).toBe(theme);
+      expect(game.banner.text).toBe(`Mission ${i + 2}`);
+    });
   });
 
   it('is all clear once its last mission is, and goes on the board by its place', () => {

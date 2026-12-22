@@ -1,15 +1,18 @@
+import { isStone } from '../bosses/stone.js';
 import { isOutOfReach } from '../combat/boxes.js';
 import { nudge, onOneLevel } from './terrain-motion.js';
 
 const SOLID_STATES = new Set(['idle', 'walk', 'run', 'attack', 'hurt', 'charge', 'squat']);
 
+// a lion that is stone sits back on its plinth, and the fight goes by in front of it
 function isSolid(fighter) {
   return (
     !fighter.airborne &&
     !fighter.def?.wades &&
     !fighter.entering &&
     SOLID_STATES.has(fighter.state) &&
-    !isOutOfReach(fighter)
+    !isOutOfReach(fighter) &&
+    !isStone(fighter)
   );
 }
 

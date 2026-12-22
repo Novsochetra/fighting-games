@@ -46,6 +46,23 @@ describe('the covers a zone stands on its road', () => {
   });
 });
 
+describe('a cover that stirs before its raider', () => {
+  const zones = [{ left: 300, right: 1068 }];
+  const terrain = layoutTerrain([ZONE_SPEC], zones, 1068);
+  const coverOf = (options) =>
+    layoutCovers(
+      [{ covers: [[120, 'cart', { width: 44, height: 40, ...options }]] }],
+      zones,
+      terrain,
+    )[0];
+
+  it("keeps that it stands before a deck's legs, which one that never stirs does not", () => {
+    expect(coverOf({ stir: true, front: true })).toMatchObject({ stir: true, front: true });
+    expect(coverOf({ stir: true })).not.toHaveProperty('front');
+    expect(coverOf({ front: true })).not.toHaveProperty('front');
+  });
+});
+
 describe('a mission with a hiding wave', () => {
   const mission = layoutMission(
     {

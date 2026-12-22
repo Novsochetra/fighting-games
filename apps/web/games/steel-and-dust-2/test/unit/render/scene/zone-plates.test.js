@@ -91,6 +91,38 @@ describe("the plates either side of a zone's cut line", () => {
   });
 });
 
+describe('a zone after a cut line, which has none ahead', () => {
+  const mission = {
+    length: 4000,
+    zones: [...MISSION.zones, { left: 2436, right: 3204, scene: 'hill' }],
+  };
+
+  // how the hill's plate is laid a quarter screen before the roof's own end, or null
+  function hillAlpha(roof) {
+    const scenes = {
+      byName: {
+        yard: { plate: plate('yard'), cutAt: 700 },
+        roof: { plate: plate('roof'), ...roof },
+        hill: { plate: plate('hill') },
+      },
+    };
+    const { context, log } = createRecordingContext(null);
+    const cameraX = sceneSpan(mission, 1).to - (VIEW_WIDTH * 3) / 4;
+    drawZonePlates({ context }, () => {}, { mission, zoneScenes: scenes, cameraX });
+    const hill = log.findIndex((call) => call.startsWith('drawImage(img(hill)'));
+
+    return hill < 0 ? null : log.slice(0, hill).findLast((call) => call.startsWith('globalAlpha='));
+  }
+
+  it("fades the next zone's plate in over its last half screen if it ends on its own", () => {
+    expect(hillAlpha({ cutOwnEnd: true })).toBe('globalAlpha=0.5');
+  });
+
+  it('keeps its own plate alone to its end if it does not', () => {
+    expect(hillAlpha({})).toBeNull();
+  });
+});
+
 describe("the morning's plate over a zone whose boss is down", () => {
   const morning = { ...plate('morning'), parallax: 0.04 };
   const scenes = {

@@ -6,6 +6,7 @@ import { loadPaintedBackdrop } from './painted-backdrop.js';
 import { zoneScenePieces } from './zone-scenes.js';
 import { ridePieces } from '../ride/ride-art.js';
 import { tilePieces } from '../tiles/tile-kits.js';
+import { topplePieces } from './topple-art.js';
 
 // each mission's painted layers are loaded once: ahead of time while the mission before it is
 // fought, or the first time the mission is drawn
@@ -28,6 +29,7 @@ export function backdropPieces(backdrop) {
     zoneGrounds,
     rides,
     tiles,
+    topples,
   } = backdrop;
 
   return [
@@ -46,11 +48,19 @@ export function backdropPieces(backdrop) {
     ...ridePieces(rides),
     ...tilePieces(tiles),
     ...floodPieces(backdrop.flood),
+    ...topplePieces(topples),
   ].filter(Boolean);
 }
 
+const allIn = new WeakSet();
+
+// every frame asks, and a road may have over a thousand pictures, none of which ever comes unsettled
 export function backdropSettled(backdrop) {
-  return backdropPieces(backdrop).every((piece) => piece.settled);
+  if (!allIn.has(backdrop) && backdropPieces(backdrop).every((piece) => piece.settled)) {
+    allIn.add(backdrop);
+  }
+
+  return allIn.has(backdrop);
 }
 
 // a mission is drawn and its clock runs only once its own road is in; then the next mission's road

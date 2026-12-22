@@ -47,9 +47,9 @@ export function moveOps(spec, ref, { dx, dy }) {
 }
 
 export function canCopy(ref) {
-  const { x } = KINDS[ref.list];
+  const { x, copies = true } = KINDS[ref.list];
 
-  return !ref.at && (typeof x === 'function' || x.length === 1);
+  return !ref.at && copies && (typeof x === 'function' || x.length === 1);
 }
 
 // a copy is the entry with its place moved on, and lifted with a set of its height if it was

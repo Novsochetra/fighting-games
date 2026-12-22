@@ -1,3 +1,4 @@
+import { shoreToStrike } from '../../dev/tour/src/autopilot/shores.js';
 import { defaultSettings } from '../../src/data/settings.js';
 import { canAffordHeavy } from '../../src/sim/combat/ult-bar.js';
 import { createGame } from '../../src/sim/create-game.js';
@@ -93,6 +94,7 @@ export function createGameDriver(game, renderFrame) {
         .filter((fighter) => fighter.side === 'enemy')
         .map((fighter) => ({ x: fighter.x, state: fighter.state })),
       wallAhead: wallAhead(game),
+      shore: shoreToStrike(game),
     }),
 
     snapshot: () => snapshotGame(game),

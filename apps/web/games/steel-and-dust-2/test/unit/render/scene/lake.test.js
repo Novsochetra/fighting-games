@@ -34,6 +34,17 @@ describe('the lake', () => {
     expect(draws.at(-1)[0]).toBeLessThan(534);
   });
 
+  it('runs its water on under both piers of a lake whose swell laps past its banks', () => {
+    const lake = { ...LAKE_STRIPS, laps: true };
+
+    expect(record(drawLake, { water: [OPEN], cameraX: 150, lake })).toContain(
+      `rect(184,${LAKE.surface},350,48)`,
+    );
+    expect(record(drawLake, { water: [OPEN], cameraX: 800, lake })).toContain(
+      `rect(800,${LAKE.surface},116,48)`,
+    );
+  });
+
   it('lays its near swell over the boats on its own row', () => {
     const draws = drawsOf(record(drawLakeFront, { water: [OPEN], cameraX: 300 }), 'lake-front.png');
 
@@ -54,6 +65,16 @@ describe('the lake', () => {
     ]);
     expect(fading).toEqual([...fading].sort((left, right) => right - left));
     expect(log.at(-1)).toBe('globalAlpha=1');
+  });
+
+  it('laps past each bank in whole rows, none of them thinned, where a lake asks (`laps`)', () => {
+    const lake = { ...LAKE_STRIPS, laps: true };
+    const log = record(drawLakeFront, { water: [OPEN], cameraX: 100, lake });
+    const past = drawsOf(log, 'lake-front.png').filter(([, , , , x]) => x < OPEN.from);
+
+    expect(past.length).toBeGreaterThan(0);
+    expect(past.every(([, , , rows]) => rows === 1)).toBe(true);
+    expect(log.some((call) => call.startsWith('globalAlpha='))).toBe(false);
   });
 
   it('paints nothing over a moat, off screen, or before its strips load', () => {

@@ -9,6 +9,8 @@ import { readPngAlpha } from '../../support/png-alpha.js';
 const BACKDROPS = join(import.meta.dirname, '../../../assets/backdrops');
 const TILE = 16;
 const FILL_ROW = 3;
+// a long top is its lips and tops alone, or every run and both sides below them (strip-tops.js)
+const LONG_TOPS = [TILE * 2, TILE * 6];
 
 const STRIP_KITS = Object.entries(PAINTED_BACKDROPS).flatMap(([theme, { folder, tileKits }]) =>
   (tileKits ?? [])
@@ -71,7 +73,8 @@ describe.each(STRIP_KITS)('the strip kit $name', ({ theme, shade, backTone, tops
       return;
     }
 
-    expect([turf.width % TILE, turf.height]).toEqual([0, TILE * 2]);
+    expect(turf.width % TILE).toBe(0);
+    expect(LONG_TOPS).toContain(turf.height);
     expect(isOpaque(turf, { x: 0, y: TILE + 1, width: turf.width, height: 1 })).toBe(true);
   });
 

@@ -4,6 +4,7 @@ import { drawCanopyRustle } from './scene/canopy-rustle.js';
 import { drawCrownCover } from './scene/crown-cover.js';
 import { drawFloodBack } from './scene/flood/draw-flood.js';
 import { drawForeground } from './scene/foreground/index.js';
+import { drawUnderDims } from './scene/front-dim.js';
 import { drawPaintedBackdrop, drawPaintedFronts } from './scene/painted-backdrop.js';
 import { drawZoneScenes } from './scene/zone-scenes.js';
 import { scenePalette } from './scene/scene-palette.js';
@@ -72,14 +73,16 @@ export function drawScene(painter, { view, setLayer, scene, riders = true, sky =
   drawWorld(painter, { game, view, cameraX, riders });
 
   drawCrownCover(painter, setLayer, scene);
-  // on a ride the rock laid bare before the water hides what drifts on it
-  if (!riders) {
-    drawNearAir(painter, setLayer, scene);
-  }
+  drawUnderDims(painter, setLayer, scene, (front, setFront) => {
+    // on a ride the rock laid bare before the water hides what drifts on it
+    if (!riders) {
+      drawNearAir(front, setFront, scene);
+    }
 
-  drawAir(painter, setLayer, scene, 'front');
+    drawAir(front, setFront, scene, 'front');
 
-  if (riders) {
-    drawFronts(painter, setLayer, scene);
-  }
+    if (riders) {
+      drawFronts(front, setFront, scene);
+    }
+  });
 }

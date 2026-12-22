@@ -4,15 +4,39 @@ import { sinkAway } from './boat-wreck.js';
 import { sail, standsAboard } from './boat-motion.js';
 import { takeDecks } from './boat-roofs.js';
 import { founder } from './founder.js';
-import { berthX, overLake } from './raider-boat-berths.js';
+import { berthX, offScreenStart, openWater, overLake } from './raider-boat-berths.js';
 
-// the engine boat races in and slows as it comes alongside the deck it makes for, which has already
+const raceSpeedOf = ({ kind }) => BOAT_KINDS[kind].speed ?? BOAT.raceSpeed;
+
+// a boat that is `alone` on its side lies off the screen until the one that came in there before it
+// is gone
+function waitsItsTurn(game, boat) {
+  const before = game.boats.slice(0, game.boats.indexOf(boat));
+
+  return (
+    Boolean(BOAT_KINDS[boat.kind].alone) &&
+    before.some((other) => other.raiders && other.side === boat.side && !other.gone)
+  );
+}
+
+function lieOff(game, boat) {
+  boat.side = openWater(game, boat) ? boat.side : -boat.side;
+  sail(game, boat, offScreenStart(game, boat) - boat.x);
+}
+
+// the boat races in and slows as it comes alongside the deck it makes for, which has already
 // sailed on this tick, and lets its raiders off
 function raceIn(game, boat) {
+  if (waitsItsTurn(game, boat)) {
+    lieOff(game, boat);
+    return;
+  }
+
+  const raceSpeed = raceSpeedOf(boat);
   const berth = berthX(game, boat);
   const gap = berth - boat.x;
-  const slowing = (Math.abs(gap) * BOAT.raceSpeed) / BOAT.dockSlow;
-  const speed = Math.min(BOAT.raceSpeed, Math.max(BOAT.speed * 2, slowing));
+  const slowing = (Math.abs(gap) * raceSpeed) / BOAT.dockSlow;
+  const speed = Math.min(raceSpeed, Math.max(BOAT.speed * 2, slowing));
 
   sail(game, boat, Math.sign(gap) * Math.min(speed, Math.abs(gap)));
   if (Math.abs(berth - boat.x) < 0.5) {
@@ -35,7 +59,7 @@ function closeUp(game, boat) {
   boat.berth = Math.min(boat.berth, game.boats.filter(sameSide).length);
   const gap = berthX(game, boat) - boat.x;
 
-  return Math.sign(gap) * Math.min(BOAT.raceSpeed, Math.abs(gap));
+  return Math.sign(gap) * Math.min(raceSpeedOf(boat), Math.abs(gap));
 }
 
 // a poled boat waits while anybody at all stands on it, so a raider crossing it from a boat further
@@ -66,7 +90,7 @@ function raceAway(game, boat) {
   const crew = (fighter) => boat.raiders.includes(fighter);
   boat.away ??= wayOut(game, boat);
 
-  sail(game, boat, boat.away * BOAT.raceSpeed, crew);
+  sail(game, boat, boat.away * raceSpeedOf(boat), crew);
   boat.gone = boat.x > right + BOAT.offScreen || boat.x + boat.width < left - BOAT.offScreen;
   if (boat.gone) {
     takeDecks(game, boat);

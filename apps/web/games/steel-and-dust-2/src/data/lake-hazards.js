@@ -70,6 +70,9 @@ export const BREAKABLE_KINDS = {
   // the raiders' camp in the fields: seed baskets and a rolled mat, two sacks beside a basket
   seedBaskets: { frame: 18, ...BASKET },
   sackBasket: { frame: 20, ...SACK, halfWidth: 14 },
+  // on Sambor Prei Kuk's sheet alone
+  pot: { frame: 8, hits: 1, halfWidth: 11, height: 22, loot: ['coin', 'coin', 'coin'] },
+  gourds: { frame: 10, hits: 1, halfWidth: 16, height: 28, loot: ['apple', 'apple', 'coin'] },
 };
 
 export const BREAKABLE = { cooldown: 10, shake: 8, score: 50 };

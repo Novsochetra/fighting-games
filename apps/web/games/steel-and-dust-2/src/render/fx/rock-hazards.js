@@ -24,9 +24,7 @@ export function drawLandingShadow(painter, rock) {
 const RUST = [FX_COLORS.rockDark, FX_COLORS.rock, FX_COLORS.rockLight];
 const STONE = [FX_COLORS.greyStoneDark, FX_COLORS.greyStone, FX_COLORS.greyStoneLight];
 
-export function drawBoulder(painter, rock, sheets) {
-  drawLandingShadow(painter, rock);
-  const name = sheetOf(rock, 'boulder');
+function drawTumbling(painter, sheets, { rock, name, scale }) {
   const { frames, ticks } = FX_SPRITES[name];
   const frame = Math.floor(rock.time / ticks) % frames;
   drawFxFrame(painter, sheets, {
@@ -34,9 +32,25 @@ export function drawBoulder(painter, rock, sheets) {
     frame,
     x: rock.x,
     y: rock.y,
-    scale: rock.size,
+    scale,
     facing: rock.direction,
   });
+}
+
+export function drawBoulder(painter, rock, sheets) {
+  drawLandingShadow(painter, rock);
+  drawTumbling(painter, sheets, { rock, name: sheetOf(rock, 'boulder'), scale: rock.size });
+}
+
+// a thrown brick is as big as the one in the Brick Hod's hand
+export function drawBrick(painter, brick, sheets) {
+  drawLandingShadow(painter, brick);
+  drawTumbling(painter, sheets, { rock: brick, name: 'brick', scale: 1 });
+}
+
+export function drawFigFruit(painter, fig, sheets) {
+  drawLandingShadow(painter, fig);
+  drawTumbling(painter, sheets, { rock: fig, name: 'figFruit', scale: 1 });
 }
 
 export function drawShard(painter, shard) {

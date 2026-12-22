@@ -16,8 +16,8 @@ function strandAt(spot, { strand, tick, effect }) {
   return { y, wobble, seed, fade: 1 - climbed / effect.height };
 }
 
-function drawStrand(painter, spot, { y, wobble, seed, fade }, width) {
-  painter.alpha(0.28 * fade);
+function drawStrand(painter, spot, { y, wobble, seed, fade }, { width, alpha = 0.28 }) {
+  painter.alpha(alpha * fade);
   for (let dash = 0; dash < DASHES; dash++) {
     const length = 3 + Math.floor(trait(seed, dash + 2) * 5);
     const left = spot.x - width / 2 + ((dash + trait(seed, dash + 6)) * width) / DASHES + wobble;
@@ -32,7 +32,7 @@ export function drawShimmer(painter, { effect, tick, cameraX, colors }) {
   painter.use(colors.shimmer);
   for (const spot of emitterSpots(effect, cameraX)) {
     for (let strand = 0; strand < STRANDS; strand++) {
-      drawStrand(painter, spot, strandAt(spot, { strand, tick, effect }), effect.width);
+      drawStrand(painter, spot, strandAt(spot, { strand, tick, effect }), effect);
     }
   }
 

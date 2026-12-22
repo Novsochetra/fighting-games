@@ -19,6 +19,16 @@ function loadCarrier(loaders, folder, carrier = {}) {
   };
 }
 
+// a floor that gives in pieces of its own, and the puffs of dust out of its cracks
+const loadBreaks = (loaders, folder, breaks) =>
+  breaks && {
+    pieces: breaks.pieces.map((piece) => ({
+      ...piece,
+      picture: picture(loaders, folder, piece.name),
+    })),
+    puffs: breaks.puffs.map((name) => picture(loaders, folder, name)),
+  };
+
 function loadShaft(loaders, folder, shaft) {
   return {
     height: shaft.height,
@@ -47,6 +57,7 @@ export function loadRides(loaders, spec) {
       carrier: loadCarrier(loaders, spec.folder, ride.carrier),
       hole: picture(loaders, spec.folder, ride.hole),
       holeShaft: picture(loaders, spec.folder, ride.holeShaft),
+      breaks: loadBreaks(loaders, spec.folder, ride.breaks),
       opening: ride.opening && {
         shaft: picture(loaders, spec.folder, ride.opening.shaft),
         curb: picture(loaders, spec.folder, ride.opening.curb),
@@ -59,19 +70,22 @@ export function loadRides(loaders, spec) {
 }
 
 export function ridePieces(rides) {
-  return Object.values(rides ?? {}).flatMap(({ carrier, shaft, hole, holeShaft, opening }) => [
-    hole,
-    holeShaft,
-    opening?.shaft,
-    opening?.curb,
-    carrier.picture,
-    carrier.lit,
-    carrier.braced,
-    carrier.rope,
-    ...carrier.frames.map((frame) => frame.picture),
-    ...shaft.plates,
-    ...shaft.layers.flatMap((layer) => [layer.picture, ...layer.frames]),
-  ]);
+  return Object.values(rides ?? {}).flatMap(
+    ({ carrier, shaft, hole, holeShaft, breaks, opening }) => [
+      hole,
+      holeShaft,
+      ...(breaks ? [...breaks.pieces.map((piece) => piece.picture), ...breaks.puffs] : []),
+      opening?.shaft,
+      opening?.curb,
+      carrier.picture,
+      carrier.lit,
+      carrier.braced,
+      carrier.rope,
+      ...carrier.frames.map((frame) => frame.picture),
+      ...shaft.plates,
+      ...shaft.layers.flatMap((layer) => [layer.picture, ...layer.frames]),
+    ],
+  );
 }
 
 export const isDrawable = (piece) => Boolean(piece?.ready && piece.image.width > 0);

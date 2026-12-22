@@ -1,14 +1,17 @@
 import { describe, expect, it } from 'vitest';
 import { FALLING_BLOCK } from '../../../src/data/falling-blocks.js';
+import { FX_SPRITES } from '../../../src/data/fx-sprites.js';
 import {
   createFallingBlocks,
   updateFallingBlocks,
 } from '../../../src/sim/hazards/falling-blocks.js';
 import { createRootStrikes, updateRootStrikes } from '../../../src/sim/hazards/root-strikes.js';
 import {
+  PROP_WARN,
   createTimberProps,
   knockProp,
   timberPropsIn,
+  updateTimberProps,
 } from '../../../src/sim/hazards/timber-props.js';
 import { strikeLakeProps } from '../../../src/sim/hazards/lake-strikes.js';
 import { groundAt } from '../../../src/sim/stage/terrain.js';
@@ -76,6 +79,20 @@ describe('a timber prop', () => {
     expect(game.fallingBlocks.at(-1)).toMatchObject({ x: 400, state: 'falling', reach: 36 });
   });
 
+  it('gives its block its own look, and crumbs and dust if it says so', () => {
+    const game = { ...blockGame(false), fxSeed: 3 };
+    game.fallingBlocks = [];
+    game.timberProps = createTimberProps([{ x: 400, floor: 184, look: 'b', crumbs: true }]);
+
+    knockProp(game, game.timberProps[0]);
+    runBlocks(game, 60);
+
+    const [block] = game.fallingBlocks;
+    expect(block.look).toBe('b');
+    expect(Number.isFinite(block.landedAt)).toBe(true);
+    expect(game.particles.some(({ kind }) => kind === 'lump')).toBe(true);
+  });
+
   it('leaves its block at rest on the road where it stood, and nothing to stand on', () => {
     const game = blockGame(false);
     game.fallingBlocks = [];
@@ -86,6 +103,27 @@ describe('a timber prop', () => {
 
     expect(game.fallingBlocks).toEqual([expect.objectContaining({ state: 'rested', y: 184 })]);
     expect(game.terrain.platforms).toHaveLength(0);
+  });
+
+  it('leaves a block that stays as a step where it stood, its own size, held by no root', () => {
+    const game = blockGame(false);
+    game.fallingBlocks = [];
+    game.timberProps = createTimberProps([
+      { x: 400, floor: 184, stays: true, size: [28, 24] },
+      { x: 500, floor: 184, stays: true },
+    ]);
+
+    game.timberProps.forEach((prop) => knockProp(game, prop));
+
+    expect(game.fallingBlocks[0].y).toBe(144);
+
+    runBlocks(game, 60);
+
+    expect(game.fallingBlocks.map(({ state }) => state)).toEqual(['landed', 'landed']);
+    expect(game.terrain.platforms).toEqual([
+      { x: 386, y: 160, width: 28, kind: 'fallenBlock' },
+      { x: 484, y: 152, width: 32, kind: 'fallenBlock' },
+    ]);
   });
 
   it('is knocked out by a blow that lands on it', () => {
@@ -101,6 +139,68 @@ describe('a timber prop', () => {
 
     expect(game.timberProps[0].state).not.toBe('standing');
     expect(game.fallingBlocks).toHaveLength(blocks + 1);
+  });
+});
+
+describe('a timber prop that warns before its block comes down', () => {
+  const warnedGame = (prop = {}) => {
+    const sounds = [];
+    const game = blockGame(false);
+    game.io = { ...game.io, sfx: (key) => sounds.push(key) };
+    game.fallingBlocks = [];
+    game.timberProps = createTimberProps([{ x: 400, floor: 184, warns: true, ...prop }]);
+    knockProp(game, game.timberProps[0]);
+
+    return { game, sounds };
+  };
+
+  const runProps = (game, ticks) => {
+    for (let i = 0; i < ticks; i++) {
+      updateTimberProps(game);
+      updateFallingBlocks(game);
+    }
+  };
+
+  it('creaks and leans with its block still on it, then lets it go', () => {
+    const { game, sounds } = warnedGame();
+    runProps(game, PROP_WARN - 1);
+
+    expect(game.timberProps[0].state).toBe('giving');
+    expect(game.fallingBlocks).toEqual([]);
+    expect(sounds).toEqual(['creak']);
+
+    runProps(game, 1);
+
+    expect(game.timberProps[0].state).toBe('fallen');
+    expect(game.fallingBlocks).toEqual([expect.objectContaining({ x: 400, state: 'falling' })]);
+    expect(sounds).toEqual(['creak', 'timber']);
+  });
+
+  it('takes no second blow while it gives', () => {
+    const { game } = warnedGame();
+    runProps(game, 5);
+
+    expect(timberPropsIn(game, { x: 390, y: 150, width: 20, height: 20 })).toEqual([]);
+  });
+
+  it('gives a hero on foot the time to walk out from under it', () => {
+    const { game } = warnedGame({ stays: true, size: [40, 32] });
+    game.player.x = 400;
+    runProps(game, PROP_WARN);
+    game.player.x = 400 + 20 + 16;
+    runProps(game, 60);
+
+    expect(game.fallingBlocks[0].state).toBe('landed');
+    expect(game.player.hp).toBe(game.player.maxHp);
+  });
+
+  it('strikes no wider than the block it holds, and still strikes who stays under it', () => {
+    const { game } = warnedGame({ stays: true, size: [40, 32] });
+    game.player.x = 400;
+    runProps(game, PROP_WARN + 60);
+
+    expect(game.fallingBlocks[0].reach).toBe(20);
+    expect(game.player.hp).toBeLessThan(game.player.maxHp);
   });
 });
 
@@ -126,6 +226,7 @@ describe('roots that strike through the road', () => {
     }
 
     const roots = game.projectiles.filter((shot) => shot.kind === 'figRoot');
+
     expect(roots).toHaveLength(3);
     expect(roots[0]).toMatchObject({
       x: 300,
@@ -133,5 +234,54 @@ describe('roots that strike through the road', () => {
       marked: true,
       glow: 'amber',
     });
+  });
+
+  const rootsOf = (strike, { waveIndex, arena = null, boss = null }) => {
+    const game = createTerrainGame({ ground: [[0, 0]] });
+    const beat = { x: 300, every: 100, first: 20, zone: 0, lastWave: 2 };
+    game.rootStrikes = createRootStrikes([{ ...beat, ...strike }]);
+    Object.assign(game.stage, { zoneIndex: 0, waveIndex });
+    Object.assign(game, { arena, boss });
+    game.fighters.push({ ...game.player, side: 'enemy', state: 'idle' });
+    for (let i = 0; i < 50; i++) {
+      updateRootStrikes(game);
+    }
+
+    return game.projectiles.filter((shot) => shot.kind === 'figRoot').length;
+  };
+
+  it('burst in the wave they name instead, though the camera is not locked on it', () => {
+    expect(rootsOf({ wave: 0 }, { waveIndex: 0 })).toBe(1);
+    expect(rootsOf({ wave: 0 }, { waveIndex: 2, arena: { left: 0, right: 384 } })).toBe(0);
+    expect(rootsOf({}, { waveIndex: 0 })).toBe(0);
+  });
+
+  it('wait for the boss to turn when they say so', () => {
+    const fighting = { waveIndex: 2, arena: { left: 0, right: 384 } };
+    const neakta = (hp) => ({ kind: 'neakta', hp, maxHp: 100 });
+
+    expect(rootsOf({ turned: true }, { ...fighting, boss: neakta(90) })).toBe(0);
+    expect(rootsOf({ turned: true }, { ...fighting, boss: neakta(10) })).toBe(1);
+    expect(rootsOf({ turned: true }, fighting)).toBe(0);
+  });
+
+  it("are drawn from the road's own strip when they name one, and the Bayon's when not", () => {
+    const game = createTerrainGame({ ground: [[0, 0]] });
+    const beat = { every: 100, first: 20, zone: 0, lastWave: 0 };
+    game.rootStrikes = createRootStrikes([
+      { ...beat, x: 200, sprite: 'spRootStrike' },
+      { ...beat, x: 300 },
+    ]);
+    Object.assign(game.stage, { zoneIndex: 0, waveIndex: 0 });
+    game.arena = { left: 0, right: 384 };
+    game.fighters.push({ ...game.player, side: 'enemy', state: 'idle' });
+    for (let i = 0; i < 25; i++) {
+      updateRootStrikes(game);
+    }
+
+    const roots = game.projectiles.filter((shot) => shot.kind === 'figRoot');
+
+    expect(roots.map((root) => root.sprite)).toEqual(['spRootStrike', undefined]);
+    expect(FX_SPRITES.spRootStrike.frames).toBe(FX_SPRITES.figRoot.frames);
   });
 });

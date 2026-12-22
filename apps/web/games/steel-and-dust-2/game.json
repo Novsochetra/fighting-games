@@ -2,7 +2,7 @@
   "id": "steel-and-dust-2",
   "title": "Steel & Dust 2",
   "tagline": "Pixel brawler",
-  "description": "Fight through the monsoon flood to the old brick tower on Phnom Da. Pick one of seven heroes and cross drowned fields, a sunken canal, a stilt village and a dark cave to the boss waiting in the tower's court, alone or with a friend beside you on one screen. More missions are on the way.",
+  "description": "Fight through the monsoon flood to the old brick tower on Phnom Da, then up through Sambor Prei Kuk, a city of brick older than Angkor. Pick one of seven heroes and cross drowned fields, a stilt village, an old moat and a ruin held up by fig roots to the boss at the end of each road, alone or with a friend beside you on one screen. More missions are on the way.",
   "genre": "Beat 'em up",
   "players": "1-2 players",
   "year": 2026,
@@ -21,7 +21,7 @@
       { "id": "bokator", "name": "Bokator" },
       { "id": "angkor", "name": "Angkor Warrior" }
     ],
-    "missions": 1,
+    "missions": 2,
     "difficulties": ["Easy", "Normal", "Hard"],
     "maxPointsPerSecond": 1000
   }

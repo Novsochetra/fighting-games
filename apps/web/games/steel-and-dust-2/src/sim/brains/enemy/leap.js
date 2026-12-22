@@ -1,20 +1,46 @@
+import { BOAT, BOAT_KINDS } from '../../../data/boats.js';
 import { drownedSpan } from '../../hazards/flood-shore.js';
-import { STEP_UP, floorBelow, waterAt } from '../../stage/terrain.js';
-import { leap } from './hop.js';
+import { STEP_UP, floorBelow, platformUnder, waterAt } from '../../stage/terrain.js';
+import { LEAP_REACH, hopTimes, leap } from './hop.js';
 
 // a raider leaps from no further back from the water than this, and comes down this far past it
 const LEAP_LOOKAHEAD = 12;
 const LAND_IN = 10;
 // the widest stretch of open water between two decks a raider leaps
 const DECK_LEAP = 64;
+// how far a boat sails on, to the right, while a raider is in the air
+const SAILS_ON = BOAT.speed * hopTimes(0).land;
 
 const hasFloor = (terrain, x, y) => floorBelow(terrain, x, y) - y <= STEP_UP;
+
+// one deck of a slow convoy, a raft that a fight slows (`laden`) or the canoe beside it (`alone`): a
+// raider who leaps for it has to catch it up
+const slowDeck = (terrain, x, y) => {
+  const deck = platformUnder(terrain, x, floorBelow(terrain, x, y));
+  const { laden, alone } = BOAT_KINDS[deck?.kind] ?? {};
+
+  return laden || alone ? deck : null;
+};
+
+// a canoe on its way in or out is gone again before he comes down
+const isPassing = (deck) => Boolean(deck?.raiders) && deck.state !== 'docked';
+
+// his leap is thrown to where the deck will be, and waits until that is near enough
+function catchUp(x, landing) {
+  const spot = landing > x ? landing + SAILS_ON : landing;
+
+  return Math.abs(spot - x) <= LEAP_REACH ? spot : null;
+}
 
 // on a lake it leaps from deck to deck: to the next one within reach, or not at all
 function nextDeck(terrain, { x, y }, side) {
   for (let step = LEAP_LOOKAHEAD; step <= LEAP_LOOKAHEAD + DECK_LEAP; step++) {
-    if (hasFloor(terrain, x + side * step, y)) {
-      return x + side * (step + LAND_IN);
+    const deckX = x + side * step;
+    const slow = slowDeck(terrain, deckX, y);
+    if (hasFloor(terrain, deckX, y) && !isPassing(slow)) {
+      const landing = deckX + side * LAND_IN;
+
+      return slow ? catchUp(x, landing) : landing;
     }
   }
 

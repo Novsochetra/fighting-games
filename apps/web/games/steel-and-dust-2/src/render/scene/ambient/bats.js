@@ -1,36 +1,24 @@
 import { VIEW_WIDTH } from '../../../config.js';
 import { hashInt } from '../../../lib/math.js';
-import { isOnScreen, trait, twoFrame } from './motion.js';
+import { BAT_SHAPES } from './bat-shapes.js';
+import { isOnScreen, trait } from './motion.js';
 
 const SALT = 19000;
 const CROSS_TICKS = 640;
 const BAT_WIDTH = 7;
+const BEAT_TICKS = 4;
 const SPREAD = 40;
 const TRAVEL = VIEW_WIDTH + SPREAD + BAT_WIDTH * 2;
-const WING_FRAMES = [
-  [
-    [0, 0, 1, 1],
-    [6, 0, 1, 1],
-    [1, 1, 2, 1],
-    [4, 1, 2, 1],
-    [3, 1, 1, 2],
-  ],
-  [
-    [3, 0, 1, 1],
-    [1, 1, 5, 1],
-    [0, 2, 1, 1],
-    [6, 2, 1, 1],
-  ],
-];
 
-function drawBat(painter, { x, y, frame }) {
-  if (!isOnScreen(x, y, BAT_WIDTH)) {
+function drawBat(painter, { x, y, beats, shape }) {
+  if (!isOnScreen(x, y, shape.width)) {
     return;
   }
 
   const left = Math.round(x);
   const top = Math.round(y);
-  for (const [offsetX, offsetY, width, height] of WING_FRAMES[frame]) {
+  const pose = shape.poses[shape.beat[beats % shape.beat.length]];
+  for (const [offsetX, offsetY, width, height] of pose) {
     painter.rect(left + offsetX, top + offsetY, width, height);
   }
 }
@@ -54,7 +42,7 @@ function batAt(colony, { i, progress, tick }) {
   const x = colony.heading > 0 ? along + dart : VIEW_WIDTH - along + dart;
   const bob = Math.sin(tick * 0.13 + i * 1.3) * 3 + Math.sin(tick * 0.031 + i) * 7;
 
-  return { x, y: colony.lift + i * 5 + bob, frame: twoFrame(tick + i * 2, 4) };
+  return { x, y: colony.lift + i * 5 + bob, beats: Math.floor((tick + i * 2) / BEAT_TICKS) };
 }
 
 export function drawBats(painter, { effect, tick, colors }) {
@@ -65,10 +53,11 @@ export function drawBats(painter, { effect, tick, colors }) {
     return;
   }
 
+  const shape = BAT_SHAPES[effect.look ?? 'small'];
   const colony = colonyOf(crossing);
   painter.use(colors.bat);
   for (let i = 0; i < colony.size; i++) {
     const bat = batAt(colony, { i, progress: elapsed / crossTicks, tick });
-    drawBat(painter, { ...bat, y: effect.y + bat.y });
+    drawBat(painter, { ...bat, y: effect.y + bat.y, shape });
   }
 }

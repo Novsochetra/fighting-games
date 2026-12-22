@@ -1,6 +1,7 @@
 import { VIEW_HEIGHT, VIEW_WIDTH } from '../../config.js';
 import { floorAt } from '../../sim/stage/ride.js';
 import { windState } from '../../sim/stage/wind.js';
+import { drawBrokenFloor, feetOn } from './broken-floor.js';
 import { bracesInZone, drawCarrier } from './carrier.js';
 import { drawCrackedFloor } from './cracked-floor.js';
 import { drawExitCue } from './exit-cue.js';
@@ -26,6 +27,15 @@ function placeOf(stage, exit, index) {
   }
 
   return exit.kind === 'fall' ? { x: exit.x, breaking: stage.exit } : null;
+}
+
+// a lift that carries on is the next zone's from there: its own picture goes as it lands, and the
+// next zone's never hangs there before it has come
+function isElsewhere(stage, zones, index) {
+  const ahead = stage.zoneIndex < index && zones[index - 1]?.exit?.carriesOn;
+  const gone = stage.zoneIndex > index && zones[index].exit.carriesOn;
+
+  return Boolean(ahead || gone);
 }
 
 // once it has set the heroes down its ropes end at the pulley it hangs from (`ropeTop`)
@@ -60,11 +70,23 @@ function drawCracks(painter, { art, place, spot, game, colors }) {
   drawCrackedFloor(painter, { spot, tick: game.tickCount, colors, shaking: Boolean(ride) });
 }
 
-function drawBreaking(painter, { game, place, spot, art, colors, kit }) {
-  const ride = place.breaking;
-  drawBreakingFloor(painter, { spot, ride, kit, colors, hole: holeOf(art) });
+// a floor about to give, or giving under the heroes: in the zone's own stone, or in pieces of its own
+function drawGiving(painter, { art, place, spot, game, kit, colors }) {
+  const [ride, hole] = [place.breaking, holeOf(art)];
+  if (art?.breaks) {
+    const look = { lit: place.lit, tick: game.tickCount, colors };
+    const feet = feetOn(game, { x: place.x, ride });
+    drawBrokenFloor(painter, { breaks: art.breaks, hole, spot, ride, feet, look });
+
+    return;
+  }
+
+  if (ride) {
+    drawBreakingFloor(painter, { spot, ride, kit, colors, hole });
+  }
+
   drawCracks(painter, { art, place, spot, game, colors });
-  if (bracesInZone(art, ride)) {
+  if (ride && bracesInZone(art, ride)) {
     const look = { lit: true, bracing: true, progress: 0, skyY: 0, tick: game.tickCount };
     drawCarrier(painter, { carrier: art.carrier, spot, look, colors });
   }
@@ -73,13 +95,10 @@ function drawBreaking(painter, { game, place, spot, art, colors, kit }) {
 function drawExit(painter, { game, exit, place, art, colors, kit, halo, fx }) {
   const floor = floorAt(game.terrain, place.x + exit.width / 2);
   const spot = { x: place.x, width: exit.width, floor };
+  drawGiving(painter, { art, place, spot, game, kit, colors });
   if (place.breaking) {
-    drawBreaking(painter, { game, place, spot, art, colors, kit });
-
     return;
   }
-
-  drawCracks(painter, { art, place, spot, game, colors });
 
   if (place.arrived && exit.opening === true && !art?.openAir) {
     const deck = { x: place.x, width: exit.width };
@@ -92,8 +111,10 @@ function drawExit(painter, { game, exit, place, art, colors, kit, halo, fx }) {
     const look = {
       lit: place.lit,
       lamp: lampOf(place),
+      arrived: place.arrived,
       progress: 0,
       skyY: restingSky(art, place),
+      held: restingSky(art, place) > 0,
       tick: game.tickCount,
       gusting,
       halo,
@@ -121,7 +142,8 @@ export function drawExits(painter, { game, mission, backdrop, cameraX }) {
   const fx = backdrop?.zoneScenes?.fx ?? null;
   mission.zones.forEach((zone, index) => {
     const exit = zone.exit;
-    const place = exit ? placeOf(game.stage, exit, index) : null;
+    const shown = exit && !isElsewhere(game.stage, mission.zones, index);
+    const place = shown ? placeOf(game.stage, exit, index) : null;
     if (place && place.x < cameraX + VIEW_WIDTH && place.x + exit.width > cameraX) {
       const art = backdrop?.rides?.[exit.art] ?? null;
       drawExit(painter, { game, exit, place, art, colors, kit: kitOf(backdrop, exit), halo, fx });

@@ -1,11 +1,13 @@
 import { CROSSING_SPRITES } from './crossing-sprites.js';
 import { ROAD_PROP_SPRITES } from './road-prop-sprites.js';
+import { SAMBOR_LAKE_SPRITES } from './sambor-lake-sprites.js';
 
 // made by tools/tonle_sap_sprites.py; unlike the fx strips these are drawn one pixel to one world
 // pixel, like the boats, but for a sheet that says its own `density`, in sheet pixels to a world pixel
 export const LAKE_SPRITES = {
   ...ROAD_PROP_SPRITES,
   ...CROSSING_SPRITES,
+  ...SAMBOR_LAKE_SPRITES,
   pierMarket: {
     file: 'pier-market.png',
     frameWidth: 280,
@@ -138,4 +140,5 @@ export const LAKE_PROP_SETS = {
   kohRong: { breakables: 'krBreakables', fence: 'fence', planks: 'planks' },
   taProhm: { breakables: 'tpBreakables', fence: 'tpFence', planks: 'planks' },
   phnomDa: { breakables: 'pdBreakables', fence: 'pdFence', planks: 'pdBridge' },
+  sambor: { breakables: 'spBreakables', fence: 'spFence', planks: 'spPlanks' },
 };

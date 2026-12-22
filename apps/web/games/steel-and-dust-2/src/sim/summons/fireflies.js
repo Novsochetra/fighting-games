@@ -1,5 +1,6 @@
 import { FX_COLORS } from '../../art/fx-colors.js';
 import { randomBetween } from '../../lib/math.js';
+import { isStone } from '../bosses/stone.js';
 import { addSparks } from '../fx/particles.js';
 import { strikeTarget } from './strike.js';
 
@@ -32,7 +33,11 @@ export function releaseFirefly(game, { x, y, angle, hit, stings, target, life, o
 
 function isHuntable(fighter) {
   return (
-    fighter.side === 'enemy' && fighter.state !== 'ko' && !fighter.removed && !fighter.entering
+    fighter.side === 'enemy' &&
+    fighter.state !== 'ko' &&
+    !fighter.removed &&
+    !fighter.entering &&
+    !isStone(fighter)
   );
 }
 

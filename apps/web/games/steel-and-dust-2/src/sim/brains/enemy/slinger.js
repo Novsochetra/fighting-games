@@ -5,6 +5,15 @@ import { thinkPerch } from './perch.js';
 import { heroNear } from '../../coop/heroes.js';
 
 const DEFAULT_KEEP_AWAY = [64, 125];
+// how far over or under a hero he still throws; one who throws off wall tops (`throwsDown`) reaches
+// further down
+const LEVELS = 50;
+
+function inLine(game, slinger) {
+  const under = heroNear(game, slinger.x).y - slinger.y;
+
+  return under > -LEVELS && under < (slinger.def.throwsDown ?? LEVELS);
+}
 
 function canThrow(game, slinger, { distance, playerDown }) {
   return (
@@ -13,7 +22,7 @@ function canThrow(game, slinger, { distance, playerDown }) {
     !playerDown &&
     distance > 30 &&
     distance < slinger.def.range + 40 &&
-    Math.abs(heroNear(game, slinger.x).y - slinger.y) < 50
+    inLine(game, slinger)
   );
 }
 

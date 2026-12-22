@@ -28,11 +28,12 @@ const placeHollow = (left, [from, to, bottomRise, floorRise = HOLLOW_FLOOR]) => 
 });
 
 // a back wall, with its own painting over its stones if it names one (`texture`), and a broken
-// course along its top where it stands open to the sky (`cap`)
+// course along its top where it stands open to the sky (`cap`), and its end in the open broken stone
+// by stone (`ragged`: 'left', 'right' or 'both')
 function placeBack(left, [from, to, topRise, bottomRise, texture = null, options = {}]) {
-  const { cap = false, broken = false } = options;
+  const { cap = false, broken = false, ragged = null } = options;
 
-  return { ...rowsOf(left, [from, to, topRise, bottomRise]), texture, cap, broken };
+  return { ...rowsOf(left, [from, to, topRise, bottomRise]), texture, cap, broken, ragged };
 }
 
 // a dressing piece set by hand: on the ground under it, raised that many pixels over it (a

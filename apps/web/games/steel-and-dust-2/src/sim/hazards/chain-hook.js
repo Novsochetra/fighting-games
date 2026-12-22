@@ -1,10 +1,10 @@
 import { activeEnd } from '../../data/moves/define-move.js';
 import { hurtBox, overlaps } from '../combat/boxes.js';
 import { canBeHit } from '../combat/guard.js';
-import { bodyPoint } from '../fighters/body-point.js';
 import { groundAt } from '../stage/terrain.js';
-import { FIST_ON_FRAME, fistOf } from './chain-fist.js';
-import { dragIn, grab, holdHero, letGo } from './chain-pull.js';
+import { flyUp, tugLoose } from './block-hook.js';
+import { fistAt, fistOf } from './chain-fist.js';
+import { dragIn, grab, holdHero, isCaught, letGo, loseHero } from './chain-pull.js';
 import { heroNear } from '../coop/heroes.js';
 
 // it flies at a hero's waist, in pixels off the ground, low enough to jump as it comes
@@ -18,7 +18,7 @@ export const hookArea = (hook) => ({ x: hook.x - 5, y: hook.y - 5, width: 10, he
 
 // the hook leaves his fist for the hero's waist where the hero stands as he throws
 export function throwHook(game, boss, move) {
-  const fist = bodyPoint(boss, FIST_ON_FRAME[3]);
+  const fist = fistAt(boss, 3);
   const hero = heroNear(game, boss.x);
   const dx = Math.max(24, Math.abs(hero.x - fist.x));
   const dy = hero.y - AIM - fist.y;
@@ -40,7 +40,7 @@ export function throwHook(game, boss, move) {
     damage: 0,
     hitTargets: new Set(),
   });
-  game.io.sfx('chainHook', false, { x: boss.x, dir: boss.facing });
+  game.io.sfx(boss.def.hook?.sound ?? 'chainHook', false, { x: boss.x, dir: boss.facing });
 }
 
 function stepToward(hook, to, speed) {
@@ -85,14 +85,30 @@ function reelBack(_game, hook) {
   }
 }
 
-const STEPS = { out: flyOut, back: reelBack, pull: dragIn, held: holdHero };
+const STEPS = {
+  out: flyOut,
+  back: reelBack,
+  pull: dragIn,
+  held: holdHero,
+  up: (game, hook) => flyUp(game, hook, stepToward),
+  tug: tugLoose,
+};
 
 // a boss knocked out of his throw, or of his chop before he lets go, drops the hook
-const swings = (boss) => boss.state === 'attack' && Boolean(boss.move.hook || boss.move.letGoAt);
+const swings = ({ state, move }) =>
+  state === 'attack' && Boolean(move.hook || move.letGoAt || move.tug);
+
+// thrown off their feet by somebody else's blow, or a partner gone off the road
+const slipsOff = (hero) => hero.state !== 'hurt' || hero.removed;
 
 export function swingHook(game, hook) {
   if (!swings(hook.owner)) {
     letGo(game, hook);
+    return;
+  }
+
+  if (isCaught(hook) && slipsOff(hook.hero)) {
+    loseHero(game, hook);
     return;
   }
 

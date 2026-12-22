@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   drawSeaStrip,
+  givenBack,
   seaTiles,
   shoreAt,
   surfaceAt,
@@ -127,5 +128,31 @@ describe('a swell that lifts the sea (`rise`)', () => {
     const swell = { surface: 196, swash: { reach: 4, period: 160, rise: 4 } };
 
     expect([0, 40, 80, 120].map((tick) => surfaceAt(swell, tick))).toEqual([192, 196, 192, 188]);
+  });
+});
+
+describe('what a thing the hero fells gives back in the water (`topple`)', () => {
+  const stands = { topple: { look: 'shell', down: false } };
+  const lies = { topple: { look: 'shell', down: true } };
+  const roadWith = (state) => ({
+    topples: [
+      { look: 'tree', state: 'down' },
+      { look: 'shell', state },
+    ],
+  });
+
+  it('shows the upright one until it is down, also where no game is on', () => {
+    expect(givenBack(stands, null)).toBe(true);
+    expect(givenBack(stands, roadWith('leaning'))).toBe(true);
+    expect(givenBack(lies, roadWith('falling'))).toBe(false);
+  });
+
+  it('changes to the other once it lies there', () => {
+    expect(givenBack(stands, roadWith('down'))).toBe(false);
+    expect(givenBack(lies, roadWith('down'))).toBe(true);
+  });
+
+  it('leaves a strip with no such thing alone', () => {
+    expect(givenBack({}, roadWith('down'))).toBe(true);
   });
 });

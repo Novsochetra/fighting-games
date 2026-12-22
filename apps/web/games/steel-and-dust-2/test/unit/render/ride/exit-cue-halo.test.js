@@ -33,3 +33,13 @@ describe("a waiting lift's cue", () => {
     expect(glowing.some(([kind, , , , height]) => kind === 'rect' && height === 110)).toBe(false);
   });
 });
+
+describe("a floor in pieces' cue", () => {
+  it('is the arrow alone: its pieces breathe dust of their own', () => {
+    const [bare, dusty] = [cue('arrow'), cue('dust')];
+
+    expect(bare.length).toBeGreaterThan(0);
+    expect(dusty.slice(-bare.length)).toEqual(bare);
+    expect(dusty.length).toBeGreaterThan(bare.length);
+  });
+});
