@@ -1,23 +1,11 @@
 import { createRateLimiter } from '@arcade/server/src/security/rate-limit.js';
+import { closeWith, sendTo } from '../sockets/talk.js';
 import { padLink, qrImageOf } from './pad-link.js';
 import { readHostMessage, readPhoneMessage } from './pad-messages.js';
 
 // a thumb on a pad changes it a few times a second; this is far past any thumb
 const MESSAGES_PER_WINDOW = 300;
 const WINDOW_MS = 10_000;
-
-// the word in the close is all a page is told; each game turns it into its own words
-const CLOSE_CODES = { 'no-room': 4404, full: 4409, 'slow-down': 4429, closed: 4000 };
-
-export function closeWith(socket, reason) {
-  socket.close(CLOSE_CODES[reason] ?? 4000, reason);
-}
-
-export function sendTo(socket, message) {
-  if (socket.readyState === socket.OPEN) {
-    socket.send(JSON.stringify(message));
-  }
-}
 
 function onMessages(socket, { read, handle, now }) {
   const allow = createRateLimiter({ limit: MESSAGES_PER_WINDOW, windowMs: WINDOW_MS, now });

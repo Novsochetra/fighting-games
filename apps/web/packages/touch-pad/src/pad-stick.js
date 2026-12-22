@@ -11,10 +11,11 @@ function centerOf(rect) {
 // the stick steers: each of its directions holds the input the skin maps it to. `mode()` is fixed
 // (a thumb must land on or near it), float (it comes under the thumb) or hidden (its side is left
 // to a gamepad player); `restAt()` is where it stands, in px of its zone. The pad is looked up on
-// each touch, as a new skin or a turn of the phone draws it again
+// each touch, as a new skin or a turn of the phone draws it again. A game that steers by how far
+// the stick is pushed also hears `lean(x, y)`, each -1 to 1 and y down, and 0, 0 as it is let go
 export class PadStick {
-  constructor({ layer, steer, mode, restAt }) {
-    Object.assign(this, { layer, steer, mode, restAt });
+  constructor({ layer, steer, lean = () => {}, mode, restAt }) {
+    Object.assign(this, { layer, steer, lean, mode, restAt });
     this.pointerId = null;
     this.center = { x: 0, y: 0 };
     this.directions = { ...NO_DIRECTION };
@@ -66,6 +67,7 @@ export class PadStick {
 
     knob.style.transform = `translate(${offset.x}px,${offset.y}px)`;
     this.setDirections(stickDirections(dx / radius, dy / radius, this.directions));
+    this.lean(offset.x / radius, offset.y / radius);
   }
 
   // where a floating stick comes under the thumb, kept whole in its zone
@@ -152,6 +154,7 @@ export class PadStick {
     this.pointerId = null;
     this.parts()?.base.classList.remove('on');
     this.setDirections(NO_DIRECTION);
+    this.lean(0, 0);
     this.rest();
   }
 }

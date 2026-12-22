@@ -1,0 +1,31 @@
+import { mapColors, unit } from './colors.js';
+
+export const EFFECT_COLORS = mapColors(
+  {
+    smokeLit: '#fffaf0',
+    smokePale: '#ede3e0',
+    smokeDim: '#c7bdcc',
+    smokeDark: '#9991b3',
+    flameWhite: '#fffadb',
+    flameYellow: '#ffdb73',
+    flameOrange: '#fc9e3d',
+    flameRed: '#d95233',
+    flameAsh: '#733045',
+    flameChar: '#3d2e4d',
+    sootGlow: '#ed6b38',
+    sootPale: '#b39ea8',
+    sootDim: '#80708a',
+    sootDark: '#594f6e',
+    sootBlack: '#3b3352',
+    sparkHot: '#ffdb73',
+    sparkCold: '#ed6b33',
+    flashWhite: '#fff7db',
+    tracerGold: '#ffdb73',
+    trailWhite: '#fffaf2',
+    emberCold: '#db4024',
+    emberHot: '#ffc252',
+    shockWhite: '#fff2d1',
+    hitWhite: '#fff7e6',
+  },
+  unit,
+);

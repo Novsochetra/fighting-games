@@ -224,11 +224,13 @@ project, from the same repo, set in `.railway/railway.ts` (`@arcade/live`): it d
    LIVEKIT_API_KEY=<the key>
    LIVEKIT_API_SECRET=<the secret>
    ALLOWED_ORIGINS=https://morodokangkor.com,https://www.morodokangkor.com,https://khmerarcade.games,https://www.khmerarcade.games
-   LIVE_GAMES=morodok-angkor,steel-and-dust
+   LIVE_GAMES=morodok-angkor,steel-and-dust,garuda-skies
    ```
 
    The key and secret are the voice server's (`/etc/livekit/keys.yaml` on it: the key before the
    `:`, the secret after). Copy them straight from there into Railway, never into a file or a chat.
+   `LIVE_GAMES` names every game that may ask: one left out is refused (Garuda Skies then plays
+   offline only, and its Online screen says the server does not answer).
    `ROOM_PREFIX` (empty by default) keeps a test service's voice rooms apart, e.g. `test-`.
 
 2. **Settings → Networking → Generate Domain**, port `8766`. A game is told this address.
@@ -239,7 +241,8 @@ arcade's dev server (`http://localhost:8765`) in, and finds the Mac's Wi-Fi addr
 sets it by hand), which it prints. A phone pad on the Mac: start both with `HOST=0.0.0.0` (the
 arcade's `npm run dev` too) and `LIVE_GAMES=steel-and-dust`, open the game on `localhost`, and the
 QR code sends a phone on the same Wi-Fi to the Mac's address, never to `localhost`, which on a phone
-is the phone itself. macOS may ask once to let Node take connections.
+is the phone itself. Garuda Skies online on the Mac: `LIVE_GAMES=garuda-skies`, and a second window
+for the second pilot. macOS may ask once to let Node take connections.
 
 ## Rolling back
 

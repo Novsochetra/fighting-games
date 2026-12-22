@@ -1,5 +1,6 @@
+import { installAudioUnlock } from '../../../../packages/audio/src/install-unlock.js';
 import { createArcadeExit } from '../../../../packages/host/src/arcade-exit.js';
-import { installAudioUnlock } from '../audio/install-unlock.js';
+import { startLoop } from '../../../../packages/screen/src/frame-loop.js';
 import { installInput } from '../input/install-input.js';
 import { loadSave } from '../platform/save.js';
 import { createSettingsView } from '../ui/settings-view.js';
@@ -8,10 +9,12 @@ import { createActions } from './actions.js';
 import { drainGame, openStall, tick } from './flow.js';
 import { drawFrame } from './frame.js';
 import { createGame } from './game.js';
-import { startLoop } from './loop.js';
 import { present } from './present.js';
 import { createSettingsChanged } from './settings-changed.js';
 import { createStage } from './stage.js';
+
+// a tab left and come back to hands over one long frame; the run must not lose that time
+const LONGEST_FRAME_MS = 100;
 
 // reading localStorage itself throws where site data is blocked
 function storageOf(window) {
@@ -62,11 +65,13 @@ export function boot(window) {
 
   installPage(stage);
   openStall(game, window.Date.now() >>> 0);
-  startLoop(window, (ms) => {
+
+  const step = (ms) => {
     tick(game, ms);
     present(stage, drainGame(game));
     drawFrame(stage, ms);
-  });
+  };
+  startLoop(window, step, { longestFrameMs: LONGEST_FRAME_MS });
 
   return { game, stage };
 }

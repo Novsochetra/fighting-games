@@ -1,15 +1,6 @@
+import { liveUrlFor } from '../../host/src/live-url.js';
 import { startPadHost } from './pad-host.js';
 import { createPhonePads, withPhonePads } from './virtual-pads.js';
-
-const DEV_LIVE_PORT = 8766;
-
-// a page served over plain http is the dev server on a Mac, whose live service (`npm run live`)
-// answers on the same host, so a phone on the Wi-Fi reaches both by the Mac's address
-export function liveUrlFor(location, productionUrl) {
-  return location.protocol === 'http:'
-    ? `http://${location.hostname}:${DEV_LIVE_PORT}`
-    : productionUrl;
-}
 
 // what a game holds for phones: `navigator` reads them with its own pads from the start, and the
 // room opens only when the player asks for it (`open`), again after it closed

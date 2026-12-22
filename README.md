@@ -8,10 +8,11 @@ It runs on Railway, with Postgres for the supporters list (`docs/deploy-railway.
 
 ## Games
 
-| Game                              | Folder                                                                      |
-| --------------------------------- | --------------------------------------------------------------------------- |
-| Steel & Dust, a pixel-art brawler | [`apps/web/games/steel-and-dust/`](apps/web/games/steel-and-dust/README.md) |
-| គិតលុយ (Kit Luy), riel counting   | [`apps/web/games/kit-luy/`](apps/web/games/kit-luy/README.md)               |
+| Game                               | Folder                                                                      |
+| ---------------------------------- | --------------------------------------------------------------------------- |
+| Garuda Skies, a pixel jet dogfight | [`apps/web/games/garuda-skies/`](apps/web/games/garuda-skies/README.md)     |
+| Steel & Dust, a pixel-art brawler  | [`apps/web/games/steel-and-dust/`](apps/web/games/steel-and-dust/README.md) |
+| គិតលុយ (Kit Luy), riel counting    | [`apps/web/games/kit-luy/`](apps/web/games/kit-luy/README.md)               |
 
 ## Run it
 
@@ -39,7 +40,7 @@ apps/web/            everything the browser loads, in three folders side by side
                      sitemap.xml, sent as they are) and src/ (one folder per screen, and the parts
                      the screens share)
   games/             the games, each its own app with its own tokens
-  packages/          code more than one game uses (input, touch-pad, screen)
+  packages/          code more than one game uses (input, touch-pad, screen, audio)
 tools/               the project's own ESLint rules, Claude Code hooks and art tools
 docs/                architecture notes
 ```

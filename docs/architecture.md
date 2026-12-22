@@ -30,6 +30,8 @@ apps/
     src/
       parties/            the party book in memory: codes, checks, members
       voice/              tickets and LiveKit rooms
+      pads/, arena/       the WebSocket relays: phones as a game's pad, and online matches
+      sockets/            what the two share: their paths on one server, refusals, the heartbeat
       http/, routes/      the answer to each request, CORS for the games' own sites, the routes
     test/{unit,integration}
   web/                    everything the browser loads: the arcade, the games and the packages
@@ -72,8 +74,9 @@ apps/
     packages/
       <name>/             code more than one game uses (input: the gamepad, keys, rumble;
                           touch-pad: the touch controls drawn from a skin; screen: the stage fit,
-                          folds, notches, gesture guards, full screen; host: the way back to the
-                          arcade, JSON kept in storage; phone-pad: a phone as a game's pad;
+                          folds, notches, gesture guards, full screen, the frame loop; audio: Web
+                          Audio opened and unlocked; host: the way back to the arcade, JSON kept in
+                          storage, the live service's address; phone-pad: a phone as a game's pad;
                           qr-scan: a QR code read with the camera; map: the one map format of
                           every game's roads and levels; map-editor: the editor of those maps),
                           which knows no game;
@@ -146,9 +149,10 @@ so every layout comes out to the pixel as it did before the package, checked ove
 screens. `viewport-segments.js` reads a half-folded phone's halves (`readHinge`, `onFoldChange`),
 `safe-area.js` the notch and home bar insets, `gesture-guards.js` cancels iPhone Safari's pinch and
 double-tap zoom, long-press callouts and selection, and `fullscreen.js` goes full screen and locks a
-phone to landscape where the browser allows. A skin's `frame` (`arrangeView`, `framed`) keeps
-the stage inside it, clear of the controls beside or under it, unless a fold or the touch controls
-being off says otherwise. Steel & Dust passes its 768x432 view and its controls' height
+phone to landscape where the browser allows. `frame-loop.js` (`startLoop`) steps a game once a
+frame with the time since the last, cut to the `longestFrameMs` the game passes. A skin's `frame`
+(`arrangeView`, `framed`) keeps the stage inside it, clear of the controls beside or under it, unless
+a fold or the touch controls being off says otherwise. Steel & Dust passes its 768x432 view and its controls' height
 (`src/ui/screen/stage-layout.js`), and keeps where the stick rests, the menus' box on a fold and
 the pause plaque, which are its own.
 
@@ -160,6 +164,18 @@ the arcade opened the game, so the arcade comes back as it was left, else the ar
 (`../../`). `json-storage.js` (`readJson`, `writeJson`) reads and writes JSON in a storage that may
 be missing, blocked or hold bad data, giving a fallback instead of throwing. Steel & Dust and
 គិតលុយ both use them; each keeps its own keys and its own checks of what it reads back.
+`live-url.js` (`liveUrlFor`) is where a page finds the live service: the production address the
+game passes, or port 8766 of the computer serving a page over plain http.
+
+### Audio
+
+`packages/audio/` is what a game needs before it can make a sound with Web Audio. `open-context.js`
+(`openContext`) makes the context, has an iPhone play it through the silent switch and hands it to
+the game, which builds its own graph on it; it gives `null` where there is no Web Audio or the
+browser refuses, and the game goes on in silence. `noise-buffer.js` (`noiseBuffer`) is a stretch of
+noise of the length the game asks for. `install-unlock.js` (`installAudioUnlock`) unlocks the sound
+on a tap, click or key, as phones ask, and rests it while the page is hidden. Garuda Skies and
+គិតលុយ use them.
 
 ### Touch pad and skins
 
@@ -260,9 +276,9 @@ mode, below. A phone presses buttons of the standard pad by name (`a`, `b`, `x`,
 - **Put away:** a phone hidden lets go of everything, so the game never sees a button stuck down,
   and it asks the screen to stay lit while it is the pad.
 - **Addresses:** the game names its page and the live service's address on Railway; a page on
-  plain http is the dev server, whose live service is the Mac's own (`liveUrlFor`, port 8766). Off
-  Railway the live service puts the Mac's Wi-Fi address in a pad link in place of `localhost`
-  (`src/pads/lan-address.js`), which on a phone would be the phone.
+  plain http is the dev server, whose live service is the Mac's own (`liveUrlFor`,
+  `packages/host`, port 8766). Off Railway the live service puts the Mac's Wi-Fi address in a pad
+  link in place of `localhost` (`src/pads/lan-address.js`), which on a phone would be the phone.
 - **Home screen:** on Android, Chrome opens a scanned link in the game or the arcade on the home
   screen, as the link lies in its scope (`launch_handler` in each manifest takes it into one already
   open). iPhone always opens it in Safari, so on a phone the game's Phone as pad panel scans the QR
@@ -2145,6 +2161,51 @@ roneat-like wooden bars with a cart's bell; a rubber stamp; two knocks on wood f
 megaphone call in each customer's own two pitches as they sit; a rubber band's twang for new
 bundles; the shutter coming down. No music track: the money is the melody.
 
+## Game: Garuda Skies
+
+Garuda Skies (`games/garuda-skies/`) is a jet dogfight drawn with WebGL 2 at a low resolution:
+offline against bots, or online over the live service's arena (see "Live service").
+
+| Folder                                | Job                                                                    | May touch the DOM or audio? |
+| ------------------------------------- | ---------------------------------------------------------------------- | --------------------------- |
+| `src/data/`                           | aircraft, worlds, rules, settings, sounds, tunes, the touch skin       | no                          |
+| `src/art/`                            | every colour: the worlds, their palettes, aircraft, effects, interface | no                          |
+| `src/lib/`                            | numbers, axes, the wrapped world's distances, the seeded random source | no                          |
+| `src/sim/`                            | a match: flying, bots, gun, missiles, falls, score                     | no                          |
+| `src/worldgen/`                       | a world from its recipe, in workers                                    | workers only                |
+| `src/models/`                         | the aircraft and everything that stands on the land, as code           | no                          |
+| `src/engine/`                         | the renderer: textures, passes, shaders                                | WebGL only                  |
+| `src/effects/`, `src/cameras/`        | trails, smoke, blasts and scorch; the three views and their blend      | no                          |
+| `src/scene/`                          | what of a match the renderer is given each frame                       | no                          |
+| `src/online/`                         | the room, the server's clock, the other pilots' jets                   | WebSocket only              |
+| `src/ui/`, `src/screens/`, `src/hud/` | the pixel letters and cards, the menus, the flight display             | a canvas only               |
+| `src/input/`, `src/audio/`            | mouse, keys, gamepad, touch; the synthesized sound                     | yes                         |
+| `src/app/`                            | the flow between screens and the pacer                                 | yes                         |
+
+**The world** is a height map of 2048 by 2048 cells of 6 m that repeats every 12,288 m, so a jet
+flies on for ever and never meets an edge; every distance in the game is measured the short way
+round (`src/lib/wrapped.js`). A recipe (`src/worldgen/recipes/<id>/`) gives its outline, relief,
+shore, plants, colours and props; `build-world.js` runs the steps over a pool of workers. The
+recipes use only sums, products, square roots and rounding for the land, so every machine makes the
+same land: online, each page builds its own.
+
+**The picture:** the land is found by marching a ray for each pixel over levels of the height map,
+the aircraft and props are flat-shaded meshes drawn over it, and the last pass draws a dark outline
+round them and puts each pixel on the world's palette by a 4x4 Bayer pattern. The canvas is scaled
+up in whole steps. The menus and the flight display are a second canvas with dots of its own size,
+so they stay sharp when the pacer makes the world's dots bigger.
+
+**A match** (`src/sim/match.js`) is plain data moved on in steps of 25 ms at most; what happened comes back
+as events, which the page turns into sound, shake and words (`src/app/feedback.js`). A seat is
+flown by the player, a bot or, online, another page, and all three give the same orders
+(`src/sim/orders.js`). No jet can crash: `look-ahead.js` reads the land ahead and `assist.js` pulls
+up in time. Most hits wins, then fewest falls; nobody wins without a hit, or level on both.
+
+**Online** each page flies its own jet and tells the room where it is 20 times a second; the
+others draw it a moment in the past, between two states they know (`src/online/track.js`). The room's
+maker flies the bots. A page alone decides that its own jet is hit, and the service keeps the tally.
+If the maker leaves, the next pilot's page takes the bots over.
+
 ## Live service
 
 `apps/live/` lets players of any game in its list meet and talk: Morodok Angkor's New Year's Eve
@@ -2175,8 +2236,20 @@ service"), so a push to the arcade never restarts it and a busy night never slow
   Mac's Wi-Fi address in place of `localhost`, `LAN_ADDRESS` or found); it closes a socket with a word
   (`no-room`, `full`, `slow-down`, `closed`). A room lives as long as the game's socket, a phone
   that misses a 30 s ping is let go, and a socket may send 300 messages in 10 s.
+- **Arena:** a WebSocket at `/api/arena` (`src/arena/`) relays matches of up to 8 pilots. It knows
+  no game: a game sends numbers, and the service checks their bounds, rebuilds each message field by
+  field and passes it on. It owns the rooms, seats, phases, clock and tally. A page connects with
+  `role=make|join|quick&game=<id>&name=<name>&look=<0..15>` (and `code` to join): `make` opens a
+  private room with a lobby, `quick` takes a seat in any public room, which never waits and flies
+  the next map 12 s after a match. People are pilots 1 to 8, bots 11 to 17; the maker's browser
+  flies the bots, so it alone may speak for them, and only a jet's owner is believed that it went
+  down, so nobody can claim points. The newest state of each pilot goes out 20 times a second
+  (`skies`). A refused socket is closed with a word (`bad-name`, `no-room`, `full`, `slow-down`,
+  `busy`, `closed`); a socket may send 60 messages a second for each pilot it flies and 1 KB each,
+  an address may hold 4 sockets, the service 200 rooms, and a lobby left silent for 20 minutes
+  closes. `GET /api/arena/status?game=<id>` answers `{ pilots, rooms }`, for a menu.
 - **Limits:** 40 calls in 10 s and 6 parties made a minute per address (the server's rate limit);
-  a pad room opened counts as a party made.
+  a pad room opened, or an arena asked to `make` or `quick`, counts as a party made.
 
 ## Tests
 

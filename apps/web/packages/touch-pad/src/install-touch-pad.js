@@ -42,10 +42,12 @@ function release(event, { handler, stick, dpad }) {
 
 // one set of listeners on the layer serves whatever skin is drawn on it (renderPad), since a new
 // skin or a turn of the phone draws the pad again. `handler` hears the inputs: press and release
-// for a button, steer for the stick and the d-pad, which hold their inputs while a thumb is on them
+// for a button, steer for the stick and the d-pad, which hold their inputs while a thumb is on them,
+// and lean, where the game has it, for how far the stick is pushed
 export function installTouchPad(layer, { handler, stickMode, stickRest }) {
-  const stick = new PadStick({ layer, steer: handler.steer, mode: stickMode, restAt: stickRest });
-  const dpad = new PadDpad({ steer: handler.steer });
+  const { steer, lean } = handler;
+  const stick = new PadStick({ layer, steer, lean, mode: stickMode, restAt: stickRest });
+  const dpad = new PadDpad({ steer });
   const parts = { handler, stick, dpad };
 
   layer.addEventListener('pointerdown', (event) => press(event, parts));
