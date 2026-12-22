@@ -40,7 +40,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from tonle_sap_sprites import connected_parts, scaled, solid, trimmed, without_specks  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
-BACKDROPS = ROOT / 'apps/web/games/steel-and-dust/assets/backdrops/tonle-sap'
+BACKDROPS = ROOT / 'apps/web/games/steel-and-dust-2/assets/backdrops/tonle-sap'
 CONCEPTS = ROOT / 'concepts/stages/tonle-sap/game-size/r4'
 
 

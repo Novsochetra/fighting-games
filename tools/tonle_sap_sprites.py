@@ -3,7 +3,7 @@
     python3 tools/tonle_sap_sprites.py [<concepts> [<out>]]
 
 reads the keyed game-size cut-outs in concepts/stages/tonle-sap/game-size/ and writes
-apps/web/games/steel-and-dust/assets/sprites/lake/: the two piers, the boss raft, the drifting
+apps/web/games/steel-and-dust-2/assets/sprites/lake/: the two piers, the boss raft, the drifting
 log, the stake fence, the breakables, the collapsing planks, the gyrocopter and its bomb, and the
 blast, water blast, fire, ring, warning ring, torch and spray strips. Each piece is cut from its sheet, scaled with hard edges,
 tinted toward the stage's night (warm lamp and fire colours keep their own light), folded to a
@@ -17,7 +17,7 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parent.parent
 CONCEPTS = ROOT / 'concepts/stages/tonle-sap/game-size'
-OUT = ROOT / 'apps/web/games/steel-and-dust/assets/sprites/lake'
+OUT = ROOT / 'apps/web/games/steel-and-dust-2/assets/sprites/lake'
 OUTLINE = (4, 0, 0, 255)
 # the stage's night: what the raiders and boats were tinted with
 NIGHT_MUL = (0.74, 0.80, 0.96)

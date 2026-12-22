@@ -16,31 +16,20 @@ export function rootLineReach(fighter, { count, gap }) {
   return FIRST_GAP * fighter.scale + (count - 1) * gap + ROOT_HALF;
 }
 
-// a root that bursts up through the road at `x` once `delay` ticks are up, its spot cracking and
-// glowing first if it is `marked`
-export function plantRoot(game, { x, delay, marked, direction, side, glow }) {
+function plantRoot(game, boss, { x, delay, marked }) {
   game.projectiles.push({
     kind: 'figRoot',
     x,
     y: groundAt(game.terrain, x),
-    direction,
+    direction: boss.facing,
     speed: 0,
-    side,
+    side: boss.side,
     time: -delay,
     marked,
-    glow,
     damage: ROOT_DAMAGE,
     hitTargets: new Set(),
   });
 }
-
-const plantBossRoot = (game, boss, spot) =>
-  plantRoot(game, {
-    ...spot,
-    direction: boss.facing,
-    side: boss.side,
-    glow: boss.def?.rootGlow ?? null,
-  });
 
 function rootLine(game, boss, { count, gap, every }, direction) {
   let floor = groundAt(game.terrain, boss.x);
@@ -51,7 +40,7 @@ function rootLine(game, boss, { count, gap, every }, direction) {
     }
 
     floor = groundAt(game.terrain, x);
-    plantBossRoot(game, boss, { x, delay: 2 + i * every, marked: false });
+    plantRoot(game, boss, { x, delay: 2 + i * every, marked: false });
   }
 }
 
@@ -65,7 +54,7 @@ export function burstRoots(game, boss, move) {
     rootLine(game, boss, roots, direction);
   }
 
-  plantBossRoot(game, boss, { x: heroNear(game, boss.x).x, delay: roots.underHero, marked: true });
+  plantRoot(game, boss, { x: heroNear(game, boss.x).x, delay: roots.underHero, marked: true });
   shake(game, 3, 12);
   game.io.sfx('roots', false, { x: boss.x });
 }

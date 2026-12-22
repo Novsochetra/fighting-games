@@ -12,9 +12,4 @@ export const PLATFORM_SPRITES = {
   rampart: { file: 'rampart.png', width: 80, topY: 5, legs: [9, 71] },
   slab: { file: 'slab.png', width: 80, topY: 2, legs: [37, 43] },
   lintel: { file: 'lintel.png', width: 80, topY: 3, legs: [12, 67] },
-  oldtimber: { file: 'oldtimber.png', width: 80, topY: 6, legs: [9, 70] },
-  lingaslab: { file: 'lingaslab.png', width: 80, topY: 5, legs: [9, 70] },
-  mossledge: { file: 'mossledge.png', width: 80, topY: 12, legs: [10, 69] },
-  logdeck: { file: 'logdeck.png', width: 80, topY: 24, legs: [20, 60] },
-  brickslab: { file: 'brickslab.png', width: 80, topY: 2, legs: [17, 63] },
 };

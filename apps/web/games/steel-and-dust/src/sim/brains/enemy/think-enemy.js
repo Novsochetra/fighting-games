@@ -1,8 +1,5 @@
 import { screenEdges } from '../../fighters/arena-bounds.js';
 import { takeToken } from '../../fighters/tokens.js';
-import { playRise } from '../../bosses/rising.js';
-import { turnTo } from '../../bosses/wading.js';
-import { holdPost } from '../../hazards/posts.js';
 import { isFightOver } from '../../stage/loot-time.js';
 import { tryBlink } from './blink.js';
 import { thinkBoss } from './boss.js';
@@ -10,10 +7,7 @@ import { tryClimb } from './climb.js';
 import { tryLeap } from './leap.js';
 import { thinkMelee } from './melee.js';
 import { standStill, walk } from './movement.js';
-import { paceIn } from './outrun.js';
-import { riseFromWater } from '../../stage/surfacing.js';
 import { thinkSlinger } from './slinger.js';
-import { thinkThief } from './thief.js';
 import { allHeroesDown, heroNear } from '../../coop/heroes.js';
 
 function arenaMiddle(game) {
@@ -27,25 +21,8 @@ function walkIntoArena(game, fighter) {
   const middle = arenaMiddle(game);
 
   fighter.facing = middle >= fighter.x ? 1 : -1;
-  walk(fighter, 1, paceIn(game, fighter));
+  walk(fighter, 1, 1);
   tryLeap(game, fighter, middle);
-}
-
-function stillComingIn(game, fighter) {
-  if (riseFromWater(fighter)) {
-    if (fighter.def.wades) {
-      playRise(game, fighter);
-    }
-
-    return true;
-  }
-
-  if (fighter.entering) {
-    walkIntoArena(game, fighter);
-    return true;
-  }
-
-  return holdPost(game, fighter);
 }
 
 function fightIsOff(game) {
@@ -58,12 +35,7 @@ function isPlayerDown(player) {
 
 function faceThePlayer(game, fighter) {
   const dx = heroNear(game, fighter.x).x - fighter.x;
-  if (fighter.def.turns) {
-    turnTo(fighter, dx);
-  } else {
-    fighter.facing = dx >= 0 ? 1 : -1;
-  }
-
+  fighter.facing = dx >= 0 ? 1 : -1;
   if (fighter.ai.cooldown > 0) {
     fighter.ai.cooldown--;
   }
@@ -77,26 +49,18 @@ function maybeTakeToken(game, fighter, playerDown) {
   }
 }
 
-function thinkRaider(game, fighter, situation) {
-  if (fighter.def.thief && thinkThief(game, fighter)) {
-    return;
-  }
-
-  const think = fighter.def.ranged ? thinkSlinger : thinkMelee;
-  think(game, fighter, situation);
-}
-
 export function thinkEnemy(game, fighter) {
   if (fighter.state !== 'idle' && fighter.state !== 'walk') {
     return;
   }
 
-  if (stillComingIn(game, fighter)) {
+  if (fighter.entering) {
+    walkIntoArena(game, fighter);
     return;
   }
 
   const distance = faceThePlayer(game, fighter);
-  if (fightIsOff(game) || fighter.turning > 0) {
+  if (fightIsOff(game)) {
     standStill(fighter);
     return;
   }
@@ -116,5 +80,6 @@ export function thinkEnemy(game, fighter) {
     return;
   }
 
-  thinkRaider(game, fighter, { distance, playerDown });
+  const think = fighter.def.ranged ? thinkSlinger : thinkMelee;
+  think(game, fighter, { distance, playerDown });
 }

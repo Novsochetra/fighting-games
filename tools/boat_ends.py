@@ -3,7 +3,7 @@
     python3 tools/boat_ends.py
 
 reads each boat as it was first cut to game size, from concepts/stages/tonle-sap/game-size/, and
-writes it to apps/web/games/steel-and-dust/assets/sprites/boats/. The paintings ran the longboat's
+writes it to apps/web/games/steel-and-dust-2/assets/sprites/boats/. The paintings ran the longboat's
 naga snout and stern curl, and the engine boat's bow cap, off their edges, so each ended on a
 straight cut: each cut row runs on a few pixels in its own colour, shorter toward the top and bottom
 of the cut so the end rounds off, and closes on the boat's dark outline. The frame grows to hold
@@ -15,7 +15,7 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parent.parent
 CUTS = ROOT / 'concepts/stages/tonle-sap/game-size'
-BOATS = ROOT / 'apps/web/games/steel-and-dust/assets/sprites/boats'
+BOATS = ROOT / 'apps/web/games/steel-and-dust-2/assets/sprites/boats'
 OUTLINE = (40, 21, 27, 255)
 # each boat's padding left and right, and its cut rows with how far each runs on before its outline:
 # the longboat's snout rows 7-13 (row 17 is its jaw, cut too) and its stern curl's rows 26-28, the

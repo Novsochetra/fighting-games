@@ -13,7 +13,6 @@ import { shatterIceOn } from '../summons/ice.js';
 import { applyHit } from './apply-hit.js';
 import { crateBox, hurtBox, knifeBox, overlapCenter, overlaps, swingBox } from './boxes.js';
 import { useDurability } from './durability.js';
-import { isSheltered } from './shelter.js';
 import { addUltMeter } from './ult-bar.js';
 
 const DEFLECT_SPEED = 4.6;
@@ -37,7 +36,7 @@ function hitFighters(game, { attacker, move }, area) {
     }
 
     const body = hurtBox(target);
-    if (!body || !overlaps(area, body) || isSheltered(game.terrain, attacker, target)) {
+    if (!body || !overlaps(area, body)) {
       continue;
     }
 
@@ -128,11 +127,6 @@ function followUpOnHit(game, { attacker, move }) {
 
   stopOrBounce(attacker, move, strikeEnd);
   riseWithHit(attacker, move, strikeEnd);
-
-  // an attack that lands in the air gives the hero his air dash back, so hits and dashes chain there
-  if (attacker.airborne) {
-    attacker.airDashUsed = false;
-  }
 }
 
 function resolveAttacker(game, attacker) {
@@ -144,7 +138,7 @@ function resolveAttacker(game, attacker) {
   }
 
   hitCrates(game, attacker, area);
-  strikeRoad(game, area, attacker.facing, attacker.hitTargets);
+  strikeRoad(game, area, attacker.facing);
   strikePharaohSpells(game, attacker, area);
   deflectKnives(game, attacker, area);
   if (connected) {

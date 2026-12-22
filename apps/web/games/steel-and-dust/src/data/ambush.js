@@ -38,39 +38,3 @@ export const BURROW = {
   eruptDamage: 10,
   hopVy: -3.8,
 };
-
-// a raider under the water beside the floor of a wave breathes through a reed: `warn` ticks of it and
-// its bubbles, a fish that takes fright `fish` ticks before the end, then he bursts up and comes down
-// on the nearest footing: no more than `reach` over the water and `across` from his spot, `clear` of
-// its edge each way, the top of his leap `over` it. With no spots of its own to come up at, a wave
-// tries these gaps from the hero, and no spot this close to the screen's edge (`margin`) serves
-export const SURFACE = {
-  warn: 84,
-  fish: 30,
-  reach: 56,
-  across: 44,
-  clear: 6,
-  landIn: 12,
-  over: 24,
-  gaps: [-56, 56, -80, 80, -104, 104, -32, 32, -128, 128],
-  margin: 20,
-  // two divers are never nearer to each other than this
-  room: 24,
-};
-
-// a raider hidden behind a cover on the road (covers.js) gathers himself once a hero comes within
-// `reach` of the cover's middle and leaps out over its top `ready` ticks later; a blow that lands
-// on the cover first knocks him out of hiding dazed instead. Once the rest of his wave is down he
-// leaps out by himself `alone` ticks later, so a zone never waits on a raider nobody found
-export const HIDE = {
-  reach: 70,
-  ready: 22,
-  alone: 90,
-  leapVy: -3.4,
-  leapVx: 1.3,
-  dazedVy: -2.2,
-  dazedVx: 0.9,
-  // the tell's glints blink this far apart and this often, unless a tell gives its own range
-  glintRange: 120,
-  glintEvery: 24,
-};

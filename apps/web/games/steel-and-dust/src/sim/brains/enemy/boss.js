@@ -3,7 +3,6 @@ import { startMove } from '../../fighters/actions.js';
 import { thinkKitBoss } from './boss-kit.js';
 import { standStill, walk } from './movement.js';
 import { heroNear } from '../../coop/heroes.js';
-import { holdAtDeckEnd } from '../../stage/boss-deck.js';
 
 function chooseAttack(game, boss, distance) {
   if (distance < 46) {
@@ -22,8 +21,6 @@ export function thinkBoss(game, boss, distance) {
   const kit = BOSS_KITS[boss.kind];
   if (kit) {
     thinkKitBoss(game, boss, { kit, distance });
-    holdAtDeckEnd(game, boss);
-
     return;
   }
 

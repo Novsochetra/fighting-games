@@ -42,7 +42,7 @@ export function choosePerch(terrain, raider, hero, [near, far]) {
   const view = { terrain, raider, hero, near, far };
   let best = null;
   let bestGap = Infinity;
-  for (const platform of terrain.platforms.filter(({ afloat }) => !afloat)) {
+  for (const platform of terrain.platforms) {
     const spot = perchSpot(platform, raider.x);
     const gap = Math.abs(spot - raider.x);
     if (gap < bestGap && canReach(view, platform, spot) && keepsHeroInRange(view, platform, spot)) {
@@ -75,10 +75,6 @@ function climbTo(game, raider, platform) {
   return 'moving';
 }
 
-// on a roof with the hero a raider fights as on the road, and never drops off to keep its distance
-const sharesRoof = ({ roof, x, y, width }, hero) =>
-  Boolean(roof) && hero.y === y && hero.x >= x && hero.x <= x + width;
-
 // 'moving' when the raider walked, hopped or dropped; 'perched' when it should hold still and
 // throw; null to fight as on a flat road. A hero who walks out of range takes it off its perch
 export function thinkPerch(game, raider, distance, keepAway) {
@@ -87,9 +83,8 @@ export function thinkPerch(game, raider, distance, keepAway) {
     return null;
   }
 
-  const perch = platformUnder(terrain, raider.x, raider.y);
-  if (perch) {
-    return sharesRoof(perch, player) ? null : holdPerch(game, raider, distance, keepAway);
+  if (platformUnder(terrain, raider.x, raider.y)) {
+    return holdPerch(game, raider, distance, keepAway);
   }
 
   if (isResting(raider)) {

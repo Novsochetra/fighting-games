@@ -23,7 +23,7 @@ from PIL import Image
 from sheet_packing import pack_sheet
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-GAME = os.path.join(ROOT, 'apps', 'web', 'games', 'steel-and-dust')
+GAME = os.path.join(ROOT, 'apps', 'web', 'games', 'steel-and-dust-2')
 SHEETS = os.path.join(GAME, 'assets', 'sprites', 'enemies')
 PACKED = os.path.join(SHEETS, 'packed')
 ATLAS = os.path.join(GAME, 'src', 'data', 'enemies', 'atlas')

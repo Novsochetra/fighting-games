@@ -122,7 +122,6 @@ export function createMenuActions(services) {
     }
 
     startPlay(game);
-    menus.forgetMode();
   };
   const actions = {
     ...heroActions(services, begin),

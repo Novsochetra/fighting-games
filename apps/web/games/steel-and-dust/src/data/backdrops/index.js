@@ -1,23 +1,14 @@
 import { ANGKOR_WAT } from './angkor-wat.js';
 import { BAMBOO_PASS } from './bamboo-pass.js';
-import { BANTEAY_SREI } from './banteay-srei.js';
 import { BAYON } from './bayon.js';
-import { BOKOR } from './bokor.js';
 import { EMBER_WOODS } from './ember-woods.js';
 import { FIREFLY_HOLLOW } from './firefly-hollow.js';
 import { IRON_WORKS } from './iron-works.js';
-import { KOH_KER } from './koh-ker.js';
-import { KOH_RONG } from './koh-rong.js';
 import { MIRAGE_TEMPLE } from './mirage-temple.js';
 import { OLD_GROVE } from './old-grove.js';
-import { PHNOM_DA } from './phnom-da.js';
-import { PHNOM_KULEN } from './phnom-kulen.js';
 import { PINE_RIDGE } from './pine-ridge.js';
-import { PREAH_VIHEAR } from './preah-vihear.js';
 import { RAIDER_CAMP } from './raider-camp.js';
 import { SANDSTORM_PASS } from './sandstorm-pass.js';
-import { TA_PROHM } from './ta-prohm.js';
-import { TONLE_SAP } from './tonle-sap.js';
 import { WARDEN_FORTRESS } from './warden-fortress.js';
 
 // the painted forests: the layers in assets/backdrops/<folder>/, how fast each one scrolls with
@@ -42,13 +33,4 @@ export const PAINTED_BACKDROPS = {
   mirageTemple: MIRAGE_TEMPLE,
   angkorWat: ANGKOR_WAT,
   bayon: BAYON,
-  tonleSap: TONLE_SAP,
-  phnomKulen: PHNOM_KULEN,
-  taProhm: TA_PROHM,
-  preahVihear: PREAH_VIHEAR,
-  kohKer: KOH_KER,
-  bokor: BOKOR,
-  kohRong: KOH_RONG,
-  banteaySrei: BANTEAY_SREI,
-  phnomDa: PHNOM_DA,
 };

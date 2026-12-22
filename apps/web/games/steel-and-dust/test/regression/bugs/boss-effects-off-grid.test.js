@@ -43,8 +43,6 @@ const MISSION_OF = {
   brute: 9,
   naga: 10,
   guardian: 11,
-  khla: 13,
-  yeak: 20,
 };
 const PLAY_TICKS = 260;
 // off the screen-pixel grid on purpose, as fighters and the effects they leave mostly are
@@ -56,10 +54,7 @@ function movesOf(kit) {
   const opener = kit.phaseTwo?.opener ? [kit.phaseTwo.opener] : [];
   const skills = kit.skills.map((skill) => skill.move);
 
-  // a kit may have no ultimate (the Anchor Chief, who fights without the Colossus's rockfall)
-  const ultimate = kit.ultimate ? [kit.ultimate.move] : [];
-
-  return [...new Set([...kit.close.moves, ...skills, ...swaps, ...ultimate, ...opener])];
+  return [...new Set([...kit.close.moves, ...skills, ...swaps, kit.ultimate.move, ...opener])];
 }
 
 function bossArena(kind) {

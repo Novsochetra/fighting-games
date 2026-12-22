@@ -32,7 +32,6 @@ describe('prop sprites', () => {
   });
 
   it('tell sprite props from the drawn ones', () => {
-    expect(isSpriteProp('poolDoor')).toBe(true);
     expect(isSpriteProp('bayonDoor')).toBe(true);
     expect(isSpriteProp('barrel')).toBe(false);
   });
@@ -48,7 +47,7 @@ describe('prop sprites', () => {
   });
 
   it('draw nothing until the sprite has loaded', () => {
-    const sheets = { images: { poolDoor: new FakeImage() }, ready: {} };
-    expect(drawCalls(sheets, { kind: 'poolDoor', x: 500, y: 184 })).toEqual([]);
+    const sheets = { images: { bayonDoor: new FakeImage() }, ready: {} };
+    expect(drawCalls(sheets, { kind: 'bayonDoor', x: 500, y: 184 })).toEqual([]);
   });
 });

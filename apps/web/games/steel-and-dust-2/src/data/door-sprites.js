@@ -1,0 +1,60 @@
+import { DOORS } from './doors.js';
+
+// the way in stands at the start of the road, cut by the road's edge as the way out is by its end
+const WAY_IN_FEET_X = 20;
+// the doorway's far frame and a strip of the wall beyond it stay on screen, so the black hole still
+// reads as a door in a building rather than a gap at the edge
+const SHOWN_PAST_DOORWAY = 40;
+
+const screenEdgeOf = ({ width, opening, shownPast = SHOWN_PAST_DOORWAY }) =>
+  Math.min(width, opening[2] + shownPast);
+
+function turnedRound({ width, opening: [left, top, right, bottom], steps: [foot, head] }) {
+  return {
+    opening: [width - right, top, width - left, bottom],
+    steps: [width - foot, width - head],
+  };
+}
+
+function doorPair([kind, door]) {
+  const { file, width, feetY, opening, steps } = door;
+  const [left, , right] = opening;
+  const closing = {
+    file: `doors/${file}.png`,
+    width,
+    paintedRight: screenEdgeOf(door),
+    feetX: (left + right) / 2,
+    feetY,
+    doorway: { opening, steps, dark: true },
+  };
+  const wayIn = {
+    ...closing,
+    file: `doors/${file}-out.png`,
+    feetX: WAY_IN_FEET_X + width - screenEdgeOf(door),
+    doorway: { ...turnedRound(door), dark: true },
+  };
+
+  return [
+    [kind, closing],
+    [`${kind}Out`, wayIn],
+  ];
+}
+
+const BY_KIND = Object.fromEntries(Object.entries(DOORS).flatMap(doorPair));
+
+// the Bayon's building stands behind the hero at the start of the Tonle Sap in the lake's night,
+// Koh Ker's at the start of Bokor in the mountain's mist (bokor/scripts/bk_entry_door.py),
+// Bokor's at the start of Koh Rong in the beach's dusk (koh-rong/scripts/), Koh Rong's at the start
+// of Banteay Srei in the citadel's dawn, and Banteay Srei's at the start of Phnom Da under the
+// flooded fields' grey sky (phnom-da/scripts/pd_entry_door.py)
+export const DOOR_SPRITES = {
+  ...BY_KIND,
+  bayonDoorNightOut: { ...BY_KIND.bayonDoorOut, file: 'doors/bayon-out-night.png' },
+  kohKerDoorMistOut: { ...BY_KIND.kohKerDoorOut, file: 'doors/koh-ker-out-mist.png' },
+  bokorDoorDuskOut: { ...BY_KIND.bokorDoorOut, file: 'doors/bokor-out-dusk.png' },
+  kohRongDoorDawnOut: { ...BY_KIND.kohRongDoorOut, file: 'doors/koh-rong-out-dawn.png' },
+  banteaySreiDoorMistOut: {
+    ...BY_KIND.banteaySreiDoorOut,
+    file: 'doors/banteay-srei-out-mist.png',
+  },
+};

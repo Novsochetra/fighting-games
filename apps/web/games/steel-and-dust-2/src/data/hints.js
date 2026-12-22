@@ -1,0 +1,37 @@
+export const HINTS = {
+  move: {
+    keys: 'A D or arrows move   J attack   K heavy',
+    touch: 'stick moves   ATTACK fights   HEAVY hits hard',
+    dpad: 'd-pad moves   ATTACK fights   HEAVY hits hard',
+  },
+  crate: {
+    keys: 'break crates for food',
+    touch: 'break crates for food',
+  },
+  weapon: {
+    keys: 'weapons break after a number of hits',
+    touch: 'weapons break after a number of hits',
+  },
+  ult: { keys: 'ULT ready! press L', touch: 'ULT ready! tap ULT' },
+  launch: {
+    keys: 'down or up + K launches raiders',
+    touch: 'stick up or down + HEAVY launches',
+    dpad: 'd-pad up or down + HEAVY launches',
+  },
+  dash: {
+    keys: 'shift or double tap to dash through hits',
+    touch: 'DASH: you cannot be hit while dashing',
+  },
+  shield: {
+    keys: 'bulwarks block light hits: use K heavy or hit them from behind',
+    touch: 'Bulwarks block light hits: use HEAVY or get behind them',
+  },
+  heavyBar: {
+    keys: 'light hits fill the bar: each heavy uses a little, a ULT uses half',
+    touch: 'ATTACK hits fill the bar: each HEAVY uses a little, a ULT uses half',
+  },
+  sling: {
+    keys: 'jump or dash over thrown knives, or hit them back',
+    touch: 'JUMP or DASH over thrown knives, or hit them back',
+  },
+};

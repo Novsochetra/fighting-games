@@ -1,0 +1,69 @@
+import { PAINTED_BACKDROPS } from '../../data/backdrops/index.js';
+import { missionAt } from '../../data/missions/index.js';
+import { nextMission } from '../../data/missions/road.js';
+import { floodPieces } from './flood/flood-art.js';
+import { loadPaintedBackdrop } from './painted-backdrop.js';
+import { zoneScenePieces } from './zone-scenes.js';
+import { ridePieces } from '../ride/ride-art.js';
+import { tilePieces } from '../tiles/tile-kits.js';
+
+// each mission's painted layers are loaded once: ahead of time while the mission before it is
+// fought, or the first time the mission is drawn
+export function backdropFor(view, themeId) {
+  view.backdrops[themeId] ||= loadPaintedBackdrop(view.loaders, PAINTED_BACKDROPS[themeId]);
+
+  return view.backdrops[themeId];
+}
+
+export function backdropPieces(backdrop) {
+  const {
+    layers,
+    fronts,
+    ground,
+    cliff,
+    deep,
+    lake,
+    gully,
+    zoneScenes,
+    zoneGrounds,
+    rides,
+    tiles,
+  } = backdrop;
+
+  return [
+    ...layers,
+    ...fronts,
+    ground,
+    cliff,
+    deep,
+    deep?.face,
+    deep?.breach,
+    lake?.water,
+    lake?.front,
+    gully,
+    ...Object.values(zoneGrounds ?? {}).flatMap((strip) => [strip, strip.cliff]),
+    ...zoneScenePieces(zoneScenes),
+    ...ridePieces(rides),
+    ...tilePieces(tiles),
+    ...floodPieces(backdrop.flood),
+  ].filter(Boolean);
+}
+
+export function backdropSettled(backdrop) {
+  return backdropPieces(backdrop).every((piece) => piece.settled);
+}
+
+// a mission is drawn and its clock runs only once its own road is in; then the next mission's road
+// starts loading, so walking on to it rarely has to wait
+export function missionRoadLoaded(view, missionIndex) {
+  if (!backdropSettled(backdropFor(view, missionAt(missionIndex).theme))) {
+    return false;
+  }
+
+  const next = nextMission(missionIndex);
+  if (next !== undefined) {
+    backdropFor(view, missionAt(next).theme);
+  }
+
+  return true;
+}

@@ -7,9 +7,8 @@ function kitMoves(kit) {
   const skills = kit.skills.map((skill) => skill.move);
   const swaps = Object.values(kit.phaseTwo?.swaps ?? {});
   const opener = kit.phaseTwo?.opener ? [kit.phaseTwo.opener] : [];
-  const ultimate = kit.ultimate ? [kit.ultimate.move] : [];
 
-  return [...kit.close.moves, ...skills, ...swaps, ...ultimate, ...opener];
+  return [...kit.close.moves, ...skills, ...swaps, kit.ultimate.move, ...opener];
 }
 
 // the raiders a boss calls onto the road itself, as the Gnoll Packlord's howls bring hounds
@@ -19,14 +18,11 @@ function calledIn(kind) {
   return kit ? kitMoves(kit).flatMap((id) => ENEMY_MOVES[id].packKind ?? []) : [];
 }
 
-const waveKinds = ({ waves, exit }) =>
-  [...waves, ...(exit?.fights ?? [])].flatMap(({ kinds }) => kinds);
-
-// every kind that can walk onto a mission's road: its waves (its mid-bosses and boss among them)
-// and those who come aboard its rides, the reinforcements its raiders and a war horn call, and a pack a boss howls in
+// every kind that can walk onto a mission's road: its waves (its mid-bosses and boss among them),
+// the reinforcements its raiders and a war horn call, and a pack a boss howls in
 export function missionEnemyKinds(index) {
   const mission = missionAt(index);
-  const waves = mission.zones.flatMap(waveKinds);
+  const waves = mission.zones.flatMap((zone) => zone.waves.flatMap((wave) => wave.kinds));
   const kinds = new Set([...waves, ...mission.reinforcements]);
   for (const kind of [...kinds]) {
     calledIn(kind).forEach((called) => kinds.add(called));

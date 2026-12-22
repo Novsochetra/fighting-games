@@ -37,14 +37,6 @@ describe('enemyAnimation', () => {
     expect(enemyAnimation(enemy, SPRITE)).toEqual(['idle', 1]);
   });
 
-  it('goes up and comes down on frames of its own where its type names a strip for the air', () => {
-    const up = fighter({ state: 'air', vy: -3, def: { airStrip: 'horn' } });
-    expect(enemyAnimation(up, SPRITE)).toEqual(['horn', 0]);
-    expect(enemyAnimation({ ...up, vy: 2 }, SPRITE)).toEqual(['horn', 1]);
-    expect(enemyAnimation({ ...up, vy: 2, dropping: true }, SPRITE)).toEqual(['horn', 1]);
-    expect(enemyAnimation({ ...up, def: {} }, SPRITE)).toEqual(['walk', 1]);
-  });
-
   it('plays the walk backwards while backing off', () => {
     const enemy = fighter({ state: 'walk', walkDirection: -1 });
     expect(enemyAnimation(enemy, SPRITE)).toEqual(['walk', 7]);
@@ -62,14 +54,6 @@ describe('enemyAnimation', () => {
   it("uses a move's own strip when the sheet has one", () => {
     const enemy = fighter({ state: 'attack', move: { ...MOVE, id: 'slam' }, moveTime: after(20) });
     expect(enemyAnimation(enemy, SPRITE)).toEqual(['slam', 5]);
-  });
-
-  it('plays a move on the strip its body names for it instead (`strips`)', () => {
-    const move = { ...MOVE, id: 'slam' };
-    const def = { strips: { slam: 'horn' } };
-    const enemy = fighter({ state: 'attack', def, move, moveTime: after(20) });
-
-    expect(enemyAnimation(enemy, SPRITE)).toEqual(['horn', 2]);
   });
 
   it('cycles the charge strip for as long as the rush lasts', () => {

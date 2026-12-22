@@ -37,15 +37,6 @@ export const BOSS_BODIES = {
     hurtShape: [10, 41, 21, 41],
     reach: { swipe: [5, -39, 26, 39], slam: [0, -24, 18, 24] },
   },
-  // long and low over his four feet, his snout and tail far out to either side: the screen's edge
-  // keeps all of him in sight
-  crocKing: {
-    halfWidth: 67,
-    // his head, far ahead of his feet, where the wind-up's warning belongs
-    head: { ahead: 46, up: 22 },
-    hurtShape: [50, 24, 100, 24],
-    reach: { swipe: [34, -18, 23, 18], slam: [36, -18, 22, 18] },
-  },
   // her humanoid body stands over her feet and her scorpion's body runs back from them
   queen: {
     hurtShape: [12, 42, 31, 42],
@@ -70,18 +61,5 @@ export const BOSS_BODIES = {
   ox: {
     hurtShape: [12, 45, 26, 45],
     reach: { swipe: [2, -44, 37, 44], slam: [0, -40, 35, 40], charge: [2, -44, 26, 42] },
-  },
-  // he stands in the flood behind the road: his boxes are measured from the causeway's top, which
-  // hides him under the belt
-  yeak: {
-    halfWidth: 30,
-    head: { ahead: 2, up: 41 },
-    hurtShape: [17, 48, 34, 48],
-    reach: { swipe: [0, -14, 57, 6], slam: [8, -16, 50, 16] },
-  },
-  // on all fours, its tail left out: the paw strikes low and far, the slam crashes both paws down
-  khla: {
-    hurtShape: [22, 40, 54, 40],
-    reach: { swipe: [4, -28, 37, 28], slam: [0, -30, 34, 30] },
   },
 };

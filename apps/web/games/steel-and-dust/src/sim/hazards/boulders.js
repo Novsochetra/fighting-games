@@ -7,7 +7,6 @@ import { floorBelow } from '../stage/terrain.js';
 import { addBurst } from '../summons/bursts.js';
 import { hitArea } from './shot-hits.js';
 import { heroNear } from '../coop/heroes.js';
-import { sheetOf } from '../../data/fx-sprites.js';
 
 const GRAVITY = 0.18;
 const LOB_LIFT = -4.2;
@@ -33,17 +32,14 @@ function addBoulder(game, fields) {
   });
 }
 
-const COLOSSUS_LOB = { release: RELEASE, size: BOULDER_SIZE, damage: BOULDER_DAMAGE };
-
-// the boulder leaves his fist and comes down where the hero stands now; a raider's rock leaves its
-// own hands at its own size (`lob`)
-export function lobBoulder(game, fighter, lob = COLOSSUS_LOB) {
-  const { x, y } = bodyPoint(fighter, lob.release);
+// the boulder leaves his fist and comes down where the hero stands now
+export function lobBoulder(game, fighter) {
+  const { x, y } = bodyPoint(fighter, RELEASE);
   const drop = floorUnder(game.terrain, heroNear(game, fighter.x)) - y;
   const flight = (-LOB_LIFT + Math.sqrt(LOB_LIFT * LOB_LIFT + 2 * GRAVITY * drop)) / GRAVITY;
   const speed = clamp(Math.abs(heroNear(game, fighter.x).x - x) / flight, 0.6, 3.6);
   const direction = fighter.facing;
-  const size = bodySize(fighter, lob.size);
+  const size = bodySize(fighter, BOULDER_SIZE);
   addBoulder(game, {
     x,
     y,
@@ -53,8 +49,6 @@ export function lobBoulder(game, fighter, lob = COLOSSUS_LOB) {
     side: fighter.side,
     shards: true,
     size,
-    damage: lob.damage,
-    look: lob.look ?? null,
   });
   game.io.sfx('swingAxeBig', false, { x: fighter.x, dir: direction });
 }
@@ -73,7 +67,6 @@ function scatterShards(game, rock) {
       direction,
       speed: SHARD_SPEED,
       side: rock.side,
-      look: rock.look,
       time: 0,
       damage: 6,
       hitTargets: new Set(),
@@ -83,7 +76,7 @@ function scatterShards(game, rock) {
 
 function shatter(game, rock) {
   rock.dead = true;
-  addBurst(game, { sprite: sheetOf(rock, 'shards'), x: rock.x, y: rock.floor, scale: rock.size });
+  addBurst(game, { sprite: 'shards', x: rock.x, y: rock.floor, scale: rock.size });
   addDust(game, { x: rock.x, y: rock.floor, count: 8 });
   shake(game, 3, 10);
   game.io.sfx('break', false, { x: rock.x });

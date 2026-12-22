@@ -18,7 +18,7 @@ import numpy as np
 import soundfile
 from kokoro_onnx import Kokoro
 
-OUT = Path(__file__).parent.parent / 'apps/web/games/steel-and-dust/assets/audio/announcer'
+OUT = Path(__file__).parent.parent / 'apps/web/games/steel-and-dust-2/assets/audio/announcer'
 RATE = 44100
 NUMBERS = 'one two three four five six seven eight nine ten eleven twelve thirteen'.split()
 # a word's name, then a beat, then the call: the beat is what makes it an announcer

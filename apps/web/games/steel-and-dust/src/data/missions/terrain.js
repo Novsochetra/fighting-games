@@ -1,7 +1,5 @@
 import { GROUND_Y } from '../../config.js';
-import { carveLakes } from './lakes.js';
 import { carveMoats } from './moats.js';
-import { layoutCeilings } from './tile-layout.js';
 
 // a flat road has no height table at all, so every flat mission keeps the old arithmetic exactly
 export const FLAT_TERRAIN = Object.freeze({
@@ -23,12 +21,6 @@ export function groundAt(terrain, x) {
   }
 
   return column < heights.length ? heights[column] : heights[heights.length - 1];
-}
-
-export function highestSurfaceAt(terrain, x) {
-  const decks = (terrain.platforms ?? []).filter((deck) => x >= deck.x && x <= deck.x + deck.width);
-
-  return Math.min(groundAt(terrain, x), ...decks.map((deck) => deck.y));
 }
 
 // a zone's `ground` is [offset from its left wall, rise above the road] points joined by straight
@@ -57,56 +49,24 @@ function layoutHeights(zoneSpecs, zones, length) {
   return heights;
 }
 
-// a tile deck's depth, a deck no one drops through (`solid`: a bridge, the trunk), which is afloat
-// as a boat's deck is, one drawn by the block it stands on, not by itself (`bare`), and one whose
-// legs stop that far over the ground (`legsUp`), lifted with the deck in the map tour's editor; a
-// `roof` is a road over another, which raiders leap up onto from under it, and one that `floats`
-// rides its zone's flood, that many pixels over it (sim/hazards/flood-decks.js); feet on a deck
-// step up onto a `tread` beside it, as they do on the ground's own (a leaning trunk)
-function deckExtras({ depth, solid, bare, hung, legsUp, roof, floats, sinks, tread }) {
-  return {
-    ...(depth && { depth }),
-    ...(solid && { afloat: true }),
-    ...(bare && { bare }),
-    ...(hung && { hung }),
-    ...(legsUp && { legsUp }),
-    ...(roof && { roof }),
-    ...(floats !== undefined && { floats }),
-    ...(sinks && { sinks }),
-    ...(tread && { tread }),
-  };
-}
-
-// a platform's rise is measured from the ground under its left end, or its `top` from the road
+// a platform's rise is measured from the ground under its left end
 function layoutPlatforms(zoneSpecs, zones, heights) {
   return zoneSpecs.flatMap((spec, index) =>
-    (spec.platforms ?? []).map(({ at, width, rise, kind, ...deck }) => {
+    (spec.platforms ?? []).map(({ at, width, rise, kind }) => {
       const x = zones[index].left + at;
-      const y = deck.top === undefined ? heights[x] - rise : GROUND_Y - deck.top;
 
-      return { x, y, width, kind, ...deckExtras(deck) };
+      return { x, y: heights[x] - rise, width, kind };
     }),
   );
 }
 
 export function layoutTerrain(zoneSpecs, zones, length) {
-  if (
-    !zoneSpecs.some(
-      (spec) => spec.ground || spec.platforms || spec.moats || spec.gullies || spec.lake,
-    )
-  ) {
+  if (!zoneSpecs.some((spec) => spec.ground || spec.platforms || spec.moats)) {
     return FLAT_TERRAIN;
   }
 
   const heights = layoutHeights(zoneSpecs, zones, length);
-  const water = [
-    ...carveMoats(zoneSpecs, zones, heights),
-    ...carveLakes(zoneSpecs, zones, heights),
-  ];
+  const water = carveMoats(zoneSpecs, zones, heights);
 
-  const platforms = layoutPlatforms(zoneSpecs, zones, heights);
-  const ceilings = layoutCeilings(zoneSpecs, zones);
-
-  // a road with no solid blocks over it keeps the terrain it always had
-  return ceilings.length ? { heights, platforms, water, ceilings } : { heights, platforms, water };
+  return { heights, platforms: layoutPlatforms(zoneSpecs, zones, heights), water };
 }

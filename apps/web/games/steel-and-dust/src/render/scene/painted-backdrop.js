@@ -1,10 +1,4 @@
 import { VIEW_WIDTH } from '../../config.js';
-import { loadCliff } from './backdrop-image.js';
-import { loadZoneGrounds } from './zone-grounds.js';
-import { loadZoneScenes } from './zone-scenes.js';
-import { loadFlood } from './flood/flood-art.js';
-import { loadRides } from '../ride/ride-art.js';
-import { loadTileKits } from '../tiles/tile-kits.js';
 
 const DIRECTORY = 'assets/backdrops/';
 
@@ -28,6 +22,22 @@ function loadLayer({ createImage, baseUrl }, folder, { name, parallax, once = fa
   return layer;
 }
 
+// the face of a step whose high ground is on the left; its mirror image is made once, on load,
+// for the faces that look the other way
+function loadCliff({ createImage, createCanvas, baseUrl }, folder, name = 'cliff') {
+  const cliff = { image: createImage(), mirrored: null, ready: false, settled: false };
+  watchLoad(cliff, () => {
+    const { width, height } = cliff.image;
+    cliff.mirrored = createCanvas(width, height);
+    const context = cliff.mirrored.getContext('2d');
+    context.setTransform(-1, 0, 0, 1, width, 0);
+    context.drawImage(cliff.image, 0, 0);
+  });
+  cliff.image.src = `${baseUrl}${DIRECTORY}${folder}/${name}.png`;
+
+  return cliff;
+}
+
 // the road's body under its paving, laid level along the world's rows from the cross-section's row
 // `from` down, and, where it is built of courses, their ends where a step or a breach cuts through
 function loadDeep(loaders, folder, { from, faces = false }) {
@@ -40,38 +50,11 @@ function loadDeep(loaders, folder, { from, faces = false }) {
   });
 }
 
-// a road over a lake paints its water from two strips: the surface behind the boats and the swell
-// in front of them
-function loadLake(loaders, folder) {
-  return {
-    water: loadLayer(loaders, folder, { name: 'lake', parallax: 1 }),
-    front: loadLayer(loaders, folder, { name: 'lake-front', parallax: 1 }),
-  };
-}
-
-// the image marks this same object ready when it loads, so the surface row goes onto it too; a
-// road laid wholly from tile kits has no cross-section (`crossSection: false`)
-function loadGround(loaders, spec) {
-  if (spec.crossSection === false) {
-    return null;
-  }
-
-  const ground = loadLayer(loaders, spec.folder, { name: 'ground', parallax: 1 });
-
-  return Object.assign(ground, { top: spec.groundTop });
-}
-
-// what a road builds its rides between zones and its tiled ground from
-function loadTileRoad(loaders, spec) {
-  return {
-    rides: loadRides(loaders, spec),
-    tiles: loadTileKits(loaders, spec),
-    fallingBlocks: spec.fallingBlocks ?? null,
-  };
-}
-
 export function loadPaintedBackdrop(loaders, spec) {
-  const ground = loadGround(loaders, spec);
+  // the image marks this same object ready when it loads, so the surface row goes onto it too
+  const ground = Object.assign(loadLayer(loaders, spec.folder, { name: 'ground', parallax: 1 }), {
+    top: spec.groundTop,
+  });
 
   return {
     layers: spec.layers.map((layer) => loadLayer(loaders, spec.folder, layer)),
@@ -80,19 +63,8 @@ export function loadPaintedBackdrop(loaders, spec) {
     cliff: spec.cliff ? loadCliff(loaders, spec.folder) : null,
     canopy: spec.canopy ?? null,
     deep: spec.deep ? loadDeep(loaders, spec.folder, spec.deep) : null,
-    lake: spec.lake ? loadLake(loaders, spec.folder) : null,
-    moat: spec.moat ?? 'water',
-    gully:
-      spec.moat === 'gully'
-        ? loadLayer(loaders, spec.folder, { name: 'gully', parallax: 1 })
-        : null,
-    zoneScenes: loadZoneScenes(loaders, spec),
-    zoneGrounds: loadZoneGrounds(loaders, spec.folder, spec.zoneGrounds),
     ambient: spec.ambient,
-    flood: loadFlood(loaders, spec),
     nestTree: spec.nestTree,
-    fighterLight: spec.fighterLight ?? false,
-    ...loadTileRoad(loaders, spec),
   };
 }
 

@@ -8,7 +8,6 @@ import { installUi } from './boot/install-ui.js';
 import { installPadScreen } from './pad/pad-screen.js';
 import { isPadMode, startPadMode } from './pad/pad-mode.js';
 import { TICK_MS } from './config.js';
-import { MISSIONS } from './data/missions/index.js';
 import { drawChangedFrame } from './render/draw-changed-frame.js';
 import { missionWait, sceneLoaded } from './render/scene-loaded.js';
 import { canAffordHeavy, ultReady } from './sim/combat/ult-bar.js';
@@ -130,7 +129,4 @@ window.__steelAndDust = {
   audio: audio.debugState,
   menus: () => menus.state.stack.slice(),
   gamepad,
-  // the map tour's editor reads the art drawn and lays edited missions into the list played
-  view: () => view,
-  missions: MISSIONS,
 };

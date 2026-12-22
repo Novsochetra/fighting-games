@@ -49,66 +49,8 @@ function drawTelegraph(painter, sheets, at) {
   painter.alpha(1);
 }
 
-const RIM = [
-  [-1, 0],
-  [1, 0],
-  [0, -1],
-];
-
-// a zone's tint may outline its raiders (`rim`, a colour): the sprite's shape in it a pixel out on
-// each side and over the head, under the sprite, so its silhouette holds against the rock behind
-function drawRim(painter, sheets, { at, rim }) {
-  for (const [dx, dy] of RIM) {
-    drawEnemyFrame(painter, sheets, { ...at, x: at.x + dx, y: at.y + dy, tint: rim });
-  }
-}
-
-// red or gold washed over a giant's teal skin turns all of him a dead brown or olive, so his wind-up
-// and a blow his armour takes show as an edge of that colour, his own left as they are
-function rimOf(fighter, { zoneTint, tickCount }) {
-  if (fighter.def.wades && isTelegraphing(fighter, tickCount)) {
-    return FX_COLORS.telegraph;
-  }
-
-  const isArmoured = fighter.def.wades && hitTint(fighter) === COLORS.gold;
-
-  return isArmoured ? COLORS.gold : (zoneTint?.rim ?? null);
-}
-
-function drawZoneTint(painter, sheets, { at, zoneTint }) {
-  const { context } = painter;
-  context.save();
-  context.globalCompositeOperation = zoneTint.blend ?? 'multiply';
-  painter.alpha(zoneTint.alpha);
-  drawEnemyFrame(painter, sheets, { ...at, tint: zoneTint.color });
-  context.restore();
-}
-
-// a blow turns a whole raider white or gold; over a giant the white is only a flash of light, or it
-// would blot him out for most of the fight
-const GIANT_FLASH = 0.38;
-
-function drawBody(painter, sheets, { fighter, at }) {
-  const tint = hitTint(fighter);
-  if (!tint || !fighter.def.wades) {
-    drawEnemyFrame(painter, sheets, { ...at, tint });
-
-    return;
-  }
-
-  drawEnemyFrame(painter, sheets, at);
-  if (tint === COLORS.gold) {
-    return;
-  }
-
-  painter.alpha(GIANT_FLASH);
-  drawEnemyFrame(painter, sheets, { ...at, tint });
-  painter.alpha(1);
-}
-
-export function drawSpriteEnemy(painter, options) {
-  const { sheets, fighter, shakeX, tickCount, floor, zoneTint = null } = options;
-  if (isBossWindingUp(fighter) && !fighter.def.wades) {
+export function drawSpriteEnemy(painter, { sheets, fighter, shakeX, tickCount, floor }) {
+  if (isBossWindingUp(fighter)) {
     drawDangerZone(painter, fighter, tickCount, floor);
   }
 
@@ -124,18 +66,9 @@ export function drawSpriteEnemy(painter, options) {
   };
   drawMirages(painter, sheets, { fighter, frame: at.frame, tickCount });
   drawGuardianBehind(painter, sheets, { fighter, at, floor, tickCount });
-  const rim = rimOf(fighter, { zoneTint, tickCount });
-  if (rim) {
-    drawRim(painter, sheets, { at, rim });
-  }
-
-  drawBody(painter, sheets, { fighter, at });
-  if (zoneTint) {
-    drawZoneTint(painter, sheets, { at, zoneTint });
-  }
-
+  drawEnemyFrame(painter, sheets, { ...at, tint: hitTint(fighter) });
   drawGuardianOver(painter, { fighter, tickCount });
-  if (isTelegraphing(fighter, tickCount) && !fighter.def.wades) {
+  if (isTelegraphing(fighter, tickCount)) {
     drawTelegraph(painter, sheets, at);
   }
 

@@ -15,19 +15,6 @@ export const FX_COLORS = {
   mirageLight: '#d8fff6',
   sunGold: '#ffc83a',
   sunWhite: '#fff4c4',
-  // the eyes of a raider hiding behind a cover, catching the light
-  coverGlint: '#fff8dc',
-  seaSpray: '#d8f4ff',
-  seaSpout: ['#f0fcff', '#8fe6ff', '#2a8aa8'],
-  // the flood at Phnom Da is silt, never blue: its foam, its thin water and its body
-  floodSpout: ['#eeead8', '#b6b5a8', '#8c734c'],
-  // the picture of who wades there on the gold water, at his waist and further down
-  wadeShade: ['#6f5c3e', '#a5844e'],
-  // and the gold sky in the foam round him
-  wadeFoam: ['#fff6da', '#dcc08a'],
-  deckSplinter: ['#c8925a', '#6e4426'],
-  // a dry leaf falling off a hidden raider's leaf cape
-  coverLeaf: '#a87838',
   scarabSand: '#e0b45a',
   orbBlue: '#5ab8ff',
   venom: '#8fe03a',
@@ -38,10 +25,6 @@ export const FX_COLORS = {
   rock: '#a4562a',
   rockDark: '#5a2a14',
   rockLight: '#d88a4c',
-  // the Boulder Thrower's grey stone
-  greyStone: '#7e8286',
-  greyStoneDark: '#3a3c42',
-  greyStoneLight: '#c2c6ca',
   crack: '#2a140a',
   boltShaft: '#8a5a2c',
   boltFletch: '#e0533d',
@@ -72,9 +55,6 @@ export const FX_COLORS = {
   gazeGold: '#ffd84a',
   gazeWhite: '#fff6c8',
   gazeEmber: '#ff9f2a',
-  // the Root Guardian's roots glow amber, the stage's own glow, not the Bayon's gold
-  amberGold: '#ffb347',
-  amberEmber: '#e07b1a',
   gazeDeep: '#c8561c',
   guardianGlow: '#ffcf4a',
   stoneSkin: '#9c9a88',
@@ -83,14 +63,9 @@ export const FX_COLORS = {
   rootCrack: '#1d180c',
   footDust: '#bdb592',
   foam: '#d6f6ff',
-  siltFoam: '#e8e0c6',
   canopyLeaf: '#c2d86a',
   canopyLeafDark: '#6f9a3e',
-  // the edge a boat's lamp draws round whoever fights by it in the storm
-  lampRim: '#ffc878',
   // a shadow multiplies what it lies on by this, deepening it a little toward a cool dusk
   dropShadow: '#1c1830',
-  // the dark edge round a painted storm light, so a bolt still reads against a pale sky
-  fxEdge: '#000000',
   rainbow: ['#ff5a6e', '#ffa63a', '#ffe45a', '#6aff8a', '#4ad8ff', '#6a7aff', '#d27aff'],
 };

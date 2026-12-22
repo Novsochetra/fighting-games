@@ -47,20 +47,16 @@ describe('the Naga Raja', () => {
 });
 
 describe('the temple bosses', () => {
-  // the Root Guardian of Ta Prohm stands in the Bayon Guardian's sheet until it has frames of its own
-  it('are bosses, each drawn from its own sheet or a stand-in', () => {
-    const standIns = { neakta: 'guardian' };
-
+  it('are bosses, each drawn from its own sheet', () => {
     for (const [kind, type] of Object.entries(TEMPLE_BOSSES)) {
       expect(ENEMY_TYPES[kind], kind).toBe(type);
       expect(type.boss, kind).toBe(true);
-      expect(ENEMY_SPRITES[type.sprite].file, kind).toBe(`${standIns[kind] ?? kind}.png`);
+      expect(ENEMY_SPRITES[type.sprite].file, kind).toBe(`${kind}.png`);
     }
   });
 
-  // a giant who wades is always in reach of a blade and never on his guard, so he has more to lose
-  it('make the Bayon Guardian the strongest boss of all who stand on the road', () => {
-    const others = bosses.filter((type) => type !== TEMPLE_BOSSES.guardian && !type.wades);
+  it('end the game on the Bayon Guardian, the strongest boss of all', () => {
+    const others = bosses.filter((type) => type !== TEMPLE_BOSSES.guardian);
     expect(TEMPLE_BOSSES.guardian.hp).toBeGreaterThan(Math.max(...others.map((type) => type.hp)));
   });
 

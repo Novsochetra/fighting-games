@@ -3,9 +3,6 @@ import { onOneLevel } from '../../fighters/terrain-motion.js';
 import { ledgeBehind } from './climb.js';
 import { standStill, walk } from './movement.js';
 
-// how often, a tick, a raider just out of reach lunges, unless its type has a chance of its own
-const LUNGE = 0.04;
-
 function basicAttack(fighter) {
   return fighter.def.attackMove || (fighter.def.weapon === 'knife' ? 'stab' : 'punch');
 }
@@ -17,7 +14,7 @@ function tryAttack(game, fighter, distance) {
     return true;
   }
 
-  if (def.lunge && distance > 40 && distance < 72 && Math.random() < (def.lungeChance ?? LUNGE)) {
+  if (def.lunge && distance > 40 && distance < 72 && Math.random() < 0.04) {
     startMove(game, fighter, def.lungeMove || 'lunge');
     return true;
   }

@@ -1,26 +1,19 @@
 import { normalizeMoves } from '../moves/define-move.js';
 import { COBRA_MOVES } from './moves/cobra-moves.js';
 import { COLOSSUS_MOVES } from './moves/colossus-moves.js';
-import { CROC_KING_MOVES } from './moves/croc-king-moves.js';
 import { DJINN_MOVES } from './moves/djinn-moves.js';
 import { FURNACE_MOVES } from './moves/furnace-moves.js';
 import { GNOLL_MOVES } from './moves/gnoll-moves.js';
 import { GUARDIAN_MOVES } from './moves/guardian-moves.js';
 import { IRONHORN_MOVES } from './moves/ironhorn-moves.js';
-import { JUNGLE_MOVES } from './moves/jungle-moves.js';
 import { KHAN_MOVES } from './moves/khan-moves.js';
-import { KHLA_MOVES } from './moves/khla-moves.js';
-import { KHLENG_MOVES } from './moves/khleng-moves.js';
 import { MELEE_MOVES } from './moves/melee-moves.js';
 import { OX_MOVES } from './moves/ox-moves.js';
 import { NAGA_MOVES } from './moves/naga-moves.js';
 import { PHARAOH_MOVES } from './moves/pharaoh-moves.js';
-import { PHEH_MOVES } from './moves/pheh-moves.js';
 import { QUEEN_MOVES } from './moves/queen-moves.js';
 import { RAIDER_MOVES } from './moves/raider-moves.js';
 import { RANGED_MOVES } from './moves/ranged-moves.js';
-import { YEAK_MOVES } from './moves/yeak-moves.js';
-import { RIVER_MOVES } from './moves/river-moves.js';
 
 export const ENEMY_MOVES = normalizeMoves({
   ...RAIDER_MOVES,
@@ -38,11 +31,4 @@ export const ENEMY_MOVES = normalizeMoves({
   ...OX_MOVES,
   ...GUARDIAN_MOVES,
   ...NAGA_MOVES,
-  ...KHLA_MOVES,
-  ...KHLENG_MOVES,
-  ...JUNGLE_MOVES,
-  ...CROC_KING_MOVES,
-  ...PHEH_MOVES,
-  ...RIVER_MOVES,
-  ...YEAK_MOVES,
 });

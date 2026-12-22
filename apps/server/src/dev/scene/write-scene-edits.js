@@ -3,7 +3,7 @@ import path from 'node:path';
 import {
   joinSteps,
   specFingerprint,
-} from '../../../../web/games/steel-and-dust/dev/tour/src/editor/spec-ops.js';
+} from '../../../../web/games/steel-and-dust-2/dev/tour/src/editor/spec-ops.js';
 import { applyStep } from './apply-step.js';
 import { findDocument, readMissionFiles } from './mission-files.js';
 import { loadParser } from './source-tree.js';

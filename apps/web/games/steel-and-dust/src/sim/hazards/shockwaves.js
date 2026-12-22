@@ -1,22 +1,20 @@
+import { COLORS } from '../../art/colors.js';
 import { randomBetween } from '../../lib/math.js';
 import { applyHit } from '../combat/apply-hit.js';
 import { hurtBox, overlaps } from '../combat/boxes.js';
 import { floorUnder, isFlat } from '../fighters/terrain-motion.js';
 import { shake } from '../fx/camera-fx.js';
-import { addDust, dustColor } from '../fx/particles.js';
-import { addSeaSpray, addSplinters } from '../fx/sea-spray.js';
+import { addDust } from '../fx/particles.js';
 import { breakCratesIn } from '../items/crates.js';
 import { strikeRoad } from './road-props.js';
 import { floorBelow, isWall } from '../stage/terrain.js';
 import { hazardAttacker } from './hazard-attacker.js';
-import { leavesCauseway } from './tides.js';
 
 const SHOCK_HIT = { knockback: [2.5, -3.5], knockdown: true, hitstop: 5, hitstun: 20 };
 
 export function spawnShockwave(game, fighter) {
   for (const direction of [-1, 1]) {
-    // a long body sends its waves out from its ends, not up through its own belly
-    const x = fighter.x + direction * (fighter.def?.halfWidth ?? 12) * fighter.scale;
+    const x = fighter.x + direction * 12 * fighter.scale;
     game.shockwaves.push({
       x,
       y: floorBelow(game.terrain, x, fighter.y),
@@ -25,35 +23,15 @@ export function spawnShockwave(game, fighter) {
       time: 0,
       hitTargets: new Set(),
       damage: fighter.side === 'player' ? 8 : 12,
-      ...(fighter.def?.fxStyle && { style: fighter.def.fxStyle }),
     });
   }
 
   shake(game, 3, 10);
-  throwUp(game, fighter);
+  addDust(game, { x: fighter.x, y: floorUnder(game.terrain, fighter), count: 10 });
   game.io.sfx('boom');
 }
 
-function throwUp(game, fighter) {
-  const at = { x: fighter.x, y: floorUnder(game.terrain, fighter) };
-  if (fighter.def?.fxStyle === 'sea') {
-    addSeaSpray(game, { ...at, count: 14 });
-    addSplinters(game, { ...at, count: 6 });
-
-    return;
-  }
-
-  addDust(game, { ...at, count: 10 });
-}
-
 function trailDust(game, wave) {
-  if (wave.style) {
-    const { x, y, direction, style } = wave;
-    addSeaSpray(game, { x, y, count: 1, direction, style });
-
-    return;
-  }
-
   game.particles.push({
     kind: 'dust',
     x: wave.x,
@@ -63,7 +41,7 @@ function trailDust(game, wave) {
     life: 18,
     maxLife: 18,
     size: 2,
-    color: dustColor(game),
+    color: COLORS.dustTan,
   });
 }
 
@@ -86,9 +64,6 @@ function strike(game, wave, area) {
   }
 }
 
-// a ring of the flood has a `level`, the paving it was thrown on, and no water past that
-const runsDry = (terrain, { level, x }) => level !== undefined && leavesCauseway(terrain, level, x);
-
 // a shockwave runs along the floor it started on, up and down slopes and small steps, and
 // breaks on the face of anything taller
 export function rideFloor(terrain, wave) {
@@ -96,7 +71,7 @@ export function rideFloor(terrain, wave) {
     return;
   }
 
-  if (isWall(terrain, wave.x, wave.y) || runsDry(terrain, wave)) {
+  if (isWall(terrain, wave.x, wave.y)) {
     wave.broken = true;
     return;
   }

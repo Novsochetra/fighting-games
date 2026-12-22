@@ -17,10 +17,6 @@ function groundColors(ground) {
   const { sand } = ground;
 
   return {
-    // the warm rim the sun lays along a tiled road's tops, if the road has one, and the shades its
-    // tile kits of their own materials darken toward
-    rim: ground.rim ?? null,
-    kitShades: ground.kitShades ?? null,
     sand,
     edge: shade(sand, 0.35),
     lip: shade(sand, 0.15),
@@ -51,7 +47,6 @@ function buildPalette(theme) {
   return {
     ground: groundColors(theme.ground),
     rubble: foregroundColors(theme),
-    gully: { earth: theme.ground.rock, shade: shade(theme.ground.rock, -0.4) },
     ambient: theme.ambient,
   };
 }

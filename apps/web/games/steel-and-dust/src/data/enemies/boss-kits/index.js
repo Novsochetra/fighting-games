@@ -1,21 +1,15 @@
 import { COBRA_KIT } from './cobra.js';
 import { COLOSSUS_KIT } from './colossus.js';
-import { CROC_KING_KIT } from './croc-king.js';
 import { DJINN_KIT } from './djinn.js';
 import { FURNACE_KIT } from './furnace.js';
 import { GNOLL_KIT } from './gnoll.js';
 import { GUARDIAN_KIT } from './guardian.js';
 import { IRONHORN_KIT } from './ironhorn.js';
 import { KHAN_KIT } from './khan.js';
-import { KHLA_KIT } from './khla.js';
-import { KHLENG_KIT } from './khleng.js';
 import { OX_KIT } from './ox.js';
 import { NAGA_KIT } from './naga.js';
 import { PHARAOH_KIT } from './pharaoh.js';
-import { PHEH_KIT } from './pheh.js';
 import { QUEEN_KIT } from './queen.js';
-import { YEAK_KIT } from './yeak.js';
-import { YUTTHKA_KIT } from './yutthka.js';
 
 // each boss with a kit of its own skills and ultimate; a boss without one swipes, slams and charges
 export const BOSS_KITS = {
@@ -30,16 +24,5 @@ export const BOSS_KITS = {
   pharaoh: PHARAOH_KIT,
   brute: OX_KIT,
   guardian: GUARDIAN_KIT,
-  neakta: GUARDIAN_KIT,
   naga: NAGA_KIT,
-  khla: KHLA_KIT,
-  crocKing: CROC_KING_KIT,
-  khleng: KHLENG_KIT,
-  // Me Thmor fights with the Rust Colossus's kit until his own moves are made
-  thmor: COLOSSUS_KIT,
-  // the Lamplighter fights with the Storm Djinn's kit until his own moves are made
-  lamplighter: DJINN_KIT,
-  yutthka: YUTTHKA_KIT,
-  pheh: PHEH_KIT,
-  yeak: YEAK_KIT,
 };

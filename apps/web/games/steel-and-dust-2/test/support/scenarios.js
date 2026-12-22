@@ -1,0 +1,146 @@
+import { BOSS_SCENARIOS } from './boss-scenarios.js';
+import { COOP_SCENARIO } from './coop-scenario.js';
+import { LATE_SCENARIOS } from './late-scenarios.js';
+
+export const SCENARIOS = {
+  campaign: {
+    seed: 1234,
+    ticks: 7200,
+    sampleEvery: 30,
+    renderEvery: 240,
+    scheduled: {
+      600: ['mute'],
+      640: ['mute'],
+      900: ['pause'],
+      1200: ['w2'],
+      2000: ['fill'],
+      2400: ['w3'],
+      3000: ['debug'],
+      3300: ['debug'],
+      3600: ['w4'],
+      4800: ['w1'],
+      6000: ['w2'],
+    },
+  },
+  boss: {
+    seed: 99,
+    ticks: 4000,
+    sampleEvery: 30,
+    renderEvery: 200,
+    spawnBossAt: 30,
+    scheduled: { 400: ['w4'], 1400: ['w3'], 2400: ['w2'], 3200: ['fill'] },
+  },
+  ...BOSS_SCENARIOS,
+  // the other Shades: their own fighting style on every weapon and their own ultimate
+  firefly: {
+    hero: 'firefly',
+    seed: 314,
+    ticks: 2400,
+    sampleEvery: 30,
+    renderEvery: 240,
+    scheduled: { 500: ['fill'], 900: ['w2'], 1500: ['w3'], 1700: ['fill'] },
+  },
+  antler: {
+    hero: 'antler',
+    seed: 2718,
+    ticks: 2400,
+    sampleEvery: 30,
+    renderEvery: 240,
+    scheduled: { 500: ['fill'], 900: ['w4'], 1500: ['w2'], 1700: ['fill'] },
+  },
+  blue: {
+    hero: 'blue',
+    seed: 1618,
+    ticks: 2400,
+    sampleEvery: 30,
+    renderEvery: 240,
+    scheduled: { 500: ['fill'], 900: ['w2'], 1500: ['w1'], 1700: ['fill'] },
+  },
+  ember: {
+    hero: 'ember',
+    seed: 2468,
+    ticks: 2400,
+    sampleEvery: 30,
+    renderEvery: 240,
+    scheduled: { 500: ['fill'], 900: ['w3'], 1500: ['w4'], 1700: ['fill'] },
+  },
+  // the Bokator fighter: lion finishers with his own bare-hand moves, then the sword, then his ultimate
+  bokator: {
+    hero: 'bokator',
+    seed: 1357,
+    ticks: 2400,
+    sampleEvery: 30,
+    renderEvery: 240,
+    scheduled: { 500: ['fill'], 900: ['w2'], 1700: ['fill'] },
+  },
+  // the Angkor Warrior: carved soldiers out of the stone on his finishers with his dav, his fists,
+  // the spear and the axe, and his ultimate twice
+  angkor: {
+    hero: 'angkor',
+    seed: 1181,
+    ticks: 2400,
+    sampleEvery: 30,
+    renderEvery: 240,
+    scheduled: { 500: ['fill'], 700: ['w1'], 1100: ['w3'], 1500: ['w4'], 1700: ['fill'] },
+  },
+  // the wide, scrolling zones of the fourth mission: spitters, hounds and shield bearers
+  bazaar: {
+    mission: 3,
+    seed: 4242,
+    ticks: 4800,
+    sampleEvery: 30,
+    renderEvery: 240,
+    scheduled: { 600: ['fill'], 1200: ['w2'], 2400: ['w3'], 3000: ['fill'], 3600: ['w4'] },
+  },
+  // the second mission's grove, into its ambush: three raiders dropping out of the trees round the
+  // hero, each onto a shadow grown on the road first
+  grove: {
+    mission: 1,
+    seed: 9,
+    ticks: 3600,
+    sampleEvery: 30,
+    renderEvery: 240,
+    scheduled: { 1500: ['fill'] },
+  },
+  // the third mission's hills: stairs, banks and plank decks the bot climbs, drops and fights on
+  hills: {
+    mission: 2,
+    seed: 2024,
+    ticks: 4800,
+    sampleEvery: 30,
+    renderEvery: 240,
+    scheduled: { 600: ['fill'], 1200: ['w2'], 2400: ['w4'], 3000: ['fill'], 3600: ['w3'] },
+  },
+  // the Naga Causeway at Angkor Wat: raiders leap the breach down to the moat, and the bot jumps
+  // it and knocks them in
+  causeway: {
+    mission: 10,
+    seed: 1110,
+    ticks: 2400,
+    sampleEvery: 30,
+    renderEvery: 240,
+    scheduled: { 600: ['fill'], 1200: ['w3'] },
+  },
+  // the seventh mission, the painted canyon in a sandstorm: blinking witches and assassins,
+  // slings, bombers and sentries on wide zones over dunes, rock ledges and scaffolds
+  sandstorm: {
+    mission: 6,
+    seed: 777,
+    ticks: 4800,
+    sampleEvery: 30,
+    renderEvery: 240,
+    scheduled: { 600: ['fill'], 1200: ['w3'], 2400: ['w2'], 3000: ['fill'], 3600: ['w4'] },
+  },
+  // the last mission, the Bayon: root mounds, stone terraces and ledges, and the temple's own air,
+  // bats, flames in the fire bowls and the canopy drawn over the fight
+  bayon: {
+    mission: 11,
+    seed: 1212,
+    ticks: 4800,
+    sampleEvery: 30,
+    renderEvery: 240,
+    scheduled: { 600: ['fill'], 1200: ['w4'], 2400: ['w2'], 3000: ['fill'], 3600: ['w3'] },
+  },
+  ...LATE_SCENARIOS,
+  coop: COOP_SCENARIO,
+};

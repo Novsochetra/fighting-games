@@ -11,7 +11,6 @@ import { growRoot } from './fig-roots.js';
 import { runLance } from './flame-lances.js';
 import { burnPillar } from './gaze-pillars.js';
 import { tunnelMound } from './mounds.js';
-import { lieInWait } from './lurkers.js';
 import { crawlScarabs } from './scarabs.js';
 import { coolLava, flySlagPot } from './slag-pots.js';
 import { riseSpike } from './spikes.js';
@@ -23,7 +22,6 @@ import { flyGlob, soakPuddle } from './venom-globs.js';
 import { flyNagaBolt } from './naga-bolts.js';
 import { burstSerpent, sweepSpirit } from './spirit-nagas.js';
 import { rollTide } from './tides.js';
-import { burstSpout } from './spouts.js';
 import { spinOrb } from './rainbow-orb.js';
 import { fadeMark } from './pounce-mark.js';
 import { flyWasp } from './wasps.js';
@@ -61,6 +59,4 @@ export const FLIGHT = {
   rainbowOrb: spinOrb,
   dropMark: holdDropMark,
   mound: tunnelMound,
-  lurker: lieInWait,
-  spout: burstSpout,
 };

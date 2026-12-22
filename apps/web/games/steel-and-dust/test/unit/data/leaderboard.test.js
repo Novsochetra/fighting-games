@@ -5,7 +5,6 @@ import {
   rankRun,
   sanitizeLeaderboard,
 } from '../../../src/data/leaderboard.js';
-import { MISSIONS } from '../../../src/data/missions/index.js';
 
 const entry = (score, more = {}) => ({
   score,
@@ -58,9 +57,9 @@ describe('the leaderboard', () => {
   it('loads a saved board best first, without the runs it cannot show', () => {
     const stored = [
       entry(900),
-      entry(4000, { cleared: true, mission: MISSIONS.length }),
+      entry(4000, { cleared: true, mission: 12 }),
       entry(0),
-      entry(300, { mission: MISSIONS.length + 1 }),
+      entry(300, { mission: 13 }),
       entry(300, { difficulty: 3 }),
       entry(300, { hero: 7 }),
       entry(300, { at: 'today' }),
@@ -69,7 +68,7 @@ describe('the leaderboard', () => {
     ];
     const board = sanitizeLeaderboard(stored);
     expect(scores(board)).toEqual([4000, 2500, 900]);
-    expect(board[0]).toMatchObject({ cleared: true, mission: MISSIONS.length });
+    expect(board[0]).toMatchObject({ cleared: true, mission: 12 });
     expect(board[1]).toEqual(entry(2500));
   });
 

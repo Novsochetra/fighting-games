@@ -11,18 +11,8 @@ import { MIRAGE_TEMPLE } from './specs/09-mirage-temple.js';
 import { WARDEN_FORTRESS } from './specs/10-warden-fortress.js';
 import { ANGKOR_WAT } from './specs/11-angkor-wat.js';
 import { BAYON } from './specs/12-bayon.js';
-import { TONLE_SAP } from './specs/13-tonle-sap.js';
-import { PHNOM_KULEN } from './specs/14-phnom-kulen.js';
-import { TA_PROHM } from './specs/15-ta-prohm.js';
-import { PREAH_VIHEAR } from './specs/16-preah-vihear.js';
-import { KOH_KER } from './specs/17-koh-ker.js';
-import { BOKOR } from './specs/18-bokor.js';
-import { KOH_RONG } from './specs/19-koh-rong.js';
-import { BANTEAY_SREI } from './specs/20-banteay-srei.js';
-import { PHNOM_DA } from './specs/21-phnom-da.js';
 
-// the missions as written; the map tour's editor lays an edited copy out again from these
-export const MISSION_SPECS = [
+export const MISSIONS = [
   PINE_RIDGE,
   OLD_GROVE,
   BAMBOO_PASS,
@@ -35,18 +25,7 @@ export const MISSION_SPECS = [
   WARDEN_FORTRESS,
   ANGKOR_WAT,
   BAYON,
-  TONLE_SAP,
-  PHNOM_KULEN,
-  TA_PROHM,
-  PREAH_VIHEAR,
-  KOH_KER,
-  BOKOR,
-  KOH_RONG,
-  BANTEAY_SREI,
-  PHNOM_DA,
-];
-
-export const MISSIONS = MISSION_SPECS.map(layoutMission);
+].map(layoutMission);
 
 export function missionAt(index) {
   return MISSIONS[index] ?? MISSIONS[0];

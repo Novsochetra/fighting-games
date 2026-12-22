@@ -1,4 +1,4 @@
-import { EDITABLE_LISTS } from '../../../../web/games/steel-and-dust/dev/tour/src/editor/spec-ops.js';
+import { EDITABLE_LISTS } from '../../../../web/games/steel-and-dust-2/dev/tour/src/editor/spec-ops.js';
 
 const GAME_ID = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 const KEY = /^[A-Za-z]+$/;

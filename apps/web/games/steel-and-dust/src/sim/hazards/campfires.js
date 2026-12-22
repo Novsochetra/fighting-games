@@ -5,7 +5,7 @@ import { igniteTarget } from '../summons/burn.js';
 import { hazardAttacker } from './hazard-attacker.js';
 
 export function createCampfires(campfires) {
-  return campfires.map(({ x, y, unseen }) => ({ x, y, singe: 0, ...(unseen && { unseen }) }));
+  return campfires.map(({ x, y }) => ({ x, y, singe: 0 }));
 }
 
 export function flameBox(fire) {

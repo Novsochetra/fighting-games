@@ -15,7 +15,7 @@ from PIL import Image
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from tonle_sap_sprites import CONCEPTS, save, without_specks  # noqa: E402
 
-PROPS = Path(__file__).resolve().parent.parent / 'apps/web/games/steel-and-dust/assets/sprites/props'
+PROPS = Path(__file__).resolve().parent.parent / 'apps/web/games/steel-and-dust-2/assets/sprites/props'
 CUT_OUT = 'r8/r8b-door-side-s2808.png'
 # a wall and its broken twin are drawn on even columns of the screen, two sprite pixels to each
 WIDTH = 218

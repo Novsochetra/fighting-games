@@ -5,7 +5,7 @@
 reads the Krea paintings of concepts/stages/side-doors/scripts/batch3.json (by default from
 ~/ComfyUI-Shared/output/side-doors/), keys each picked one off its magenta, scales it so its doorway
 stands DOOR_HEIGHT sprite pixels tall, folds it to a palette of its own and writes it and its
-turned-round twin, the next road's way in, to apps/web/games/steel-and-dust/assets/sprites/props/doors/;
+turned-round twin, the next road's way in, to apps/web/games/steel-and-dust-2/assets/sprites/props/doors/;
 the Bayon's twin also in the Tonle Sap's night. It prints each door's numbers for
 src/data/doors.js: the doorway, the columns its steps climb and its feet.
 
@@ -27,7 +27,7 @@ from kulen_cut import fold, main_part, resized, unmixed  # noqa: E402
 from tonle_sap_sprites import night  # noqa: E402
 
 PAINTINGS = Path.home() / 'ComfyUI-Shared/output/side-doors'
-OUT = ROOT / 'apps/web/games/steel-and-dust/assets/sprites/props/doors'
+OUT = ROOT / 'apps/web/games/steel-and-dust-2/assets/sprites/props/doors'
 # the hero stands about 60 sprite pixels tall: a doorway a third again leaves room over its head
 DOOR_HEIGHT = 80
 # a building stands on the road at GROUND_Y 184 and no taller than the screen above it, the

@@ -3,24 +3,11 @@
 The pieces set on a painted road, one PNG per kind in `src/data/prop-sprites.js`, drawn at half
 scale like the fighters; `feetX`, `feetY` is the pixel set on the road.
 
-Every road but the Tonle Sap's ends at a door in `doors/` (`src/data/door-sprites.js`): a building
+Every road ends at a door in `doors/` (`src/data/door-sprites.js`): a building
 seen three-quarters on from the left, steps rising from the road to a black doorway in its left
 wall, which faces them and stands open, and its long wall turning away to the right with no door in
 it. The hero climbs the steps and runs straight into the doorway, fading into the dark, and
 the next road starts on the same building turned round (`<name>-out.png`), which the hero comes out
 of and down. Each door's `opening` marks its doorway in its pixels, its sill on the porch, and
 `steps` the columns its steps climb, from the road to the porch; measure them again when a door is
-redrawn. `tools/side_doors.py` cuts them from Krea paintings (`concepts/stages/side-doors/`) and
-prints those numbers; the Bayon's twin is also drawn in the Tonle Sap's night. Phnom Da's tower is
-taken apart and built again shorter, so the whole of it stands on the screen round a doorway of the
-usual height, by `concepts/stages/phnom-da/scripts/pd_door.py`.
-
-The Tonle Sap closes on the gate tower over Croc's Pool, which stands whole on screen at its end
-until the hero smashes its door in, goes up its sill's step and in behind its far jamb; the Kulen
-road starts on it burst in, its left edge on the road's edge. A tower and its broken sprite must stay
-the same width, as the broken one is drawn over the same columns when the door is smashed.
-
-| Sprite | Where | `feetX`, `feetY` | Made with |
-| --- | --- | --- | --- |
-| `pool-door.png` | closes Tonle Sap, at the end of Croc's Pool | 20, 383 | Krea on the RunPod pod, `r8b-door-side-s2808` (`concepts/stages/tonle-sap/scripts/batch22.json`): a Khmer gate tower seen from the side, its door in a porch turned to the hero over one low step, cut by `tools/tonle_sap_round8.py` at 0.44 through the plinth's top course, so it stands on its own stone down to the water, and folded and tinted to the night by `tools/pool_door.py`, which runs its right edge on 8 pixels past the stage's end, mirrored (`bleed`), so a shake never bares the sky beside it. It is 192 screen pixels tall above the road, so its top, which Krea painted off the picture's edge, rises past the screen's top. The hero strikes it at the door's jamb (`face` 56), not at the step's end, and goes up its sill's step and in behind its far jamb (`side`) |
-| `pool-door-broken.png` | the same door burst in | 20, 383 | Built by `tools/pool_door.py` from `pool-door.png`'s own pixels: the leaves between the jambs turned to the doorway's darkest colour, splintered stubs left at each jamb and a few lit plank ends thrown on the step, the stone untouched, so it stands on the same pixels when drawn over the whole one |
+redrawn. The last road's door has no turned-round twin, as no road comes after it.

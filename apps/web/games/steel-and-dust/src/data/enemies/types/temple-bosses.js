@@ -1,8 +1,7 @@
 import { BOSS_BODIES } from '../boss-bodies.js';
 
-// the bosses of the temple roads: the Naga Raja guards Angkor Wat at dawn, the Bayon Guardian, the
-// strongest of them all, wakes at dusk, and the Root Guardian of Ta Prohm, the neak ta of the Great
-// Tree, stands in his stone and roots until it has frames of its own
+// the bosses of the temple roads: the Naga Raja guards Angkor Wat at dawn, and the Bayon Guardian,
+// the strongest of them all, wakes at dusk to end the game
 const GUARD = { frontArm: 1.35, frontForearm: -0.95, weaponAngle: -2.4 };
 
 export const TEMPLE_BOSSES = {
@@ -40,12 +39,4 @@ export const TEMPLE_BOSSES = {
     boss: true,
     guardPose: GUARD,
   },
-};
-
-// a little less tough than the Bayon Guardian, the strongest of them all
-TEMPLE_BOSSES.neakta = {
-  ...TEMPLE_BOSSES.guardian,
-  name: 'Root Guardian',
-  hp: 330,
-  rootGlow: 'amber',
 };

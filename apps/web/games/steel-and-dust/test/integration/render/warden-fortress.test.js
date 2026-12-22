@@ -75,9 +75,9 @@ describe("the Warden's Fortress road", () => {
   it("shows the keep on the last screen, cut by the road's end, standing on the hall floor's lip", () => {
     const lastCamera = fortress.length - VIEW_WIDTH;
     const [[x, y, , height]] = drawsOf(renderAt(lastCamera), 'warden-fortress.png');
-    const { feetY, paintedRight } = PROP_SPRITES.wardenFortressDoor;
+    const { feetY, screenEdge } = PROP_SPRITES.wardenFortressDoor;
     expect(x).toBeGreaterThanOrEqual(lastCamera);
-    expect(Math.abs(x + paintedRight / 2 - fortress.length)).toBeLessThanOrEqual(0.5);
+    expect(Math.abs(x + screenEdge / 2 - fortress.length)).toBeLessThanOrEqual(0.5);
     expect(y + height).toBe(GROUND_Y - 17);
     expect(Math.abs(y + feetY / 2 - (GROUND_Y - 16))).toBeLessThanOrEqual(0.5);
   });

@@ -3,7 +3,7 @@
     python3 tools/croc_king_sheet.py
 
 reads the keyed poses in concepts/stages/tonle-sap/game-size/r6/, r7/ and r8/ and writes
-apps/web/games/steel-and-dust/assets/sprites/enemies/croc-king.png, one row per strip in the
+apps/web/games/steel-and-dust-2/assets/sprites/enemies/croc-king.png, one row per strip in the
 order src/data/enemies/enemy-sprites.js lists them; tools/pack_enemy_sheets.py then packs it.
 
 Round 6 gave him on his back; round 7 painted the moves themselves: his bite with his bands and the
@@ -24,7 +24,7 @@ from tonle_sap_sprites import outlined, save, trimmed  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 POSES = ROOT / 'concepts/stages/tonle-sap/game-size'
-OUT = ROOT / 'apps/web/games/steel-and-dust/assets/sprites/enemies/croc-king.png'
+OUT = ROOT / 'apps/web/games/steel-and-dust-2/assets/sprites/enemies/croc-king.png'
 # his feet on row FEET_Y of the cell, his body centred on FEET_X; the sheet is drawn half as fine
 # again as the fighters' (`density` 1.5 in enemy-sprites.js), so the poses keep the eye, teeth and
 # scale rows they were painted with, 360 px from snout to tail tip, 120 world px at scale 1; a

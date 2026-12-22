@@ -10,7 +10,6 @@ import { isPlayer } from '../../sim/fighters/loadout.js';
 import { drawSkeletonAfterimages } from './afterimages.js';
 import { drawBody } from './body.js';
 import { drawDangerZone } from './danger-zone.js';
-import { drawDropRope } from './drop-rope.js';
 import { drawEnemyHealth, drawWindupWarning } from './enemy-markers.js';
 import { drawSpriteEnemy } from './enemy-fighter.js';
 import { enemySheetReady } from './enemy-sheets.js';
@@ -18,11 +17,10 @@ import { drawHeroFighter } from './hero-fighter.js';
 import { isBossWindingUp, isTelegraphing } from './windup.js';
 
 // knocked-out raiders blink out; the hero blinks while invincible after a hit
-export function isBlinkedOut(fighter, tickCount) {
+function isBlinkedOut(fighter, tickCount) {
   if (
     fighter.state === 'ko' &&
     !fighter.airborne &&
-    !fighter.yielding &&
     fighter.stateTime > 30 &&
     (fighter.stateTime >> 2) % 2
   ) {
@@ -98,31 +96,22 @@ function drawSkeletonFighter(painter, { fighter, shakeX, tickCount, floor }) {
   }
 }
 
-// a raider dropping from overhead has its shadow drawn on the spot it falls on (drop-shadow.js),
-// and one coming down on a rope hangs from it
-function drawUnder(painter, fighter, floor) {
-  if (fighter.dropping && fighter.def.dropStrip) {
-    drawDropRope(painter, fighter);
-  }
-
-  if (!isOutOfReach(fighter) && !fighter.dropping && !fighter.def?.wades) {
-    drawShadow(painter, fighter, floor);
-  }
-}
-
 // the floor is the surface under the fighter, worked out by the caller from the terrain
-export function drawFighter(painter, { fighter, sheet, enemySheets, tickCount, floor, zoneTint }) {
+export function drawFighter(painter, { fighter, sheet, enemySheets, tickCount, floor }) {
   if (!fighter.joints || isBlinkedOut(fighter, tickCount)) {
     return;
   }
 
-  drawUnder(painter, fighter, floor);
+  // a raider dropping from overhead has its shadow drawn on the spot it falls on (drop-shadow.js)
+  if (!isOutOfReach(fighter) && !fighter.dropping) {
+    drawShadow(painter, fighter, floor);
+  }
 
   const shakeX = hitShakeOffset(fighter);
   if (isPlayer(fighter) && sheet.ready) {
     drawHeroFighter(painter, { sheet, fighter, shakeX, tickCount });
   } else if (!isPlayer(fighter) && enemySheetReady(enemySheets, fighter.def.sprite)) {
-    drawSpriteEnemy(painter, { sheets: enemySheets, fighter, shakeX, tickCount, floor, zoneTint });
+    drawSpriteEnemy(painter, { sheets: enemySheets, fighter, shakeX, tickCount, floor });
   } else {
     drawSkeletonFighter(painter, { fighter, shakeX, tickCount, floor });
   }

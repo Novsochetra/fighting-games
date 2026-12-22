@@ -11,16 +11,12 @@ const ENTRY_OUTSIDE = 18;
 const ENTRY_INSIDE = 10;
 const BANK = MOAT.bankIn + 8;
 
-// a gap open to the air on a road of tiles is crossed on its decks (tile-road-rules.test.js), and so
-// is a pool between piers, whose water is seen (pool-rules below)
 const moatsOf = (mission) =>
-  mission.terrain.water
-    .filter((span) => !span.lake && !span.air && !span.pool)
-    .map((span) => ({
-      span,
-      zone: mission.zones.find((zone) => span.from >= zone.left && span.to <= zone.right),
-      label: `${mission.name} moat at ${span.from}`,
-    }));
+  mission.terrain.water.map((span) => ({
+    span,
+    zone: mission.zones.find((zone) => span.from >= zone.left && span.to <= zone.right),
+    label: `${mission.name} moat at ${span.from}`,
+  }));
 const level = (mission, from, to) =>
   new Set(Array.from({ length: to - from }, (_, i) => groundAt(mission.terrain, from + i))).size;
 
@@ -52,12 +48,8 @@ describe('the moats of every mission', () => {
     }
   });
 
-  it('are on the Angkor causeway, between the boardwalks and rafts of the Tonle Sap and in the Kulen gully', () => {
+  it('are on the Angkor causeway', () => {
     const moats = MISSIONS.flatMap(moatsOf).map(({ label }) => label.replace(/ at .*/, ''));
-    expect(moats).toEqual([
-      'Angkor Wat moat',
-      ...Array(3).fill('Tonle Sap moat'),
-      'Phnom Kulen moat',
-    ]);
+    expect(moats).toEqual(['Angkor Wat moat']);
   });
 });

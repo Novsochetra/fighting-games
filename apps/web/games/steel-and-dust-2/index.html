@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"
+    />
+    <title>Steel &amp; Dust 2 · A free pixel-art brawler through the flood to Phnom Da</title>
+    <link rel="preload" href="assets/ui/loading/bg.png" as="image" fetchpriority="high" />
+    <link rel="preload" href="assets/ui/loading/bokator-run.png" as="image" fetchpriority="high" />
+    <link rel="preload" href="assets/ui/loading/naga-tail.png" as="image" fetchpriority="high" />
+    <link rel="preload" href="assets/ui/loading/naga-body.png" as="image" fetchpriority="high" />
+    <link rel="preload" href="assets/ui/loading/naga-head.png" as="image" fetchpriority="high" />
+    <link rel="preload" href="assets/ui/loading/dust.png" as="image" fetchpriority="high" />
+    <meta
+      name="description"
+      content="A side-scrolling pixel-art brawler. Pick one of seven heroes, chain combos and fight through the monsoon flood to the old brick tower on Phnom Da: drowned fields, a stilt village, a dark cave and the boss waiting in the tower's court. More missions are on the way."
+    />
+    <link rel="canonical" href="https://www.khmerarcade.games/games/steel-and-dust-2/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Retro Arcade" />
+    <meta property="og:title" content="Steel &amp; Dust 2 · A free pixel-art brawler" />
+    <meta
+      property="og:description"
+      content="Pick one of seven heroes and fight through the monsoon flood to the old brick tower on Phnom Da. More missions are on the way. Free to play in your browser."
+    />
+    <meta property="og:url" content="https://www.khmerarcade.games/games/steel-and-dust-2/" />
+    <meta
+      property="og:image"
+      content="https://www.khmerarcade.games/games/steel-and-dust-2/assets/social/phnom-da.jpg"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="A fighter punches a raider at the edge of the water in a blue cave, by a campfire and a beam of light"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#0c0910" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Steel &amp; Dust 2" />
+    <link rel="manifest" href="assets/manifest.webmanifest" />
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/icon-32.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png" />
+    <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" />
+    <link
+      rel="preload"
+      href="assets/fonts/silkscreen-400-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="assets/fonts/silkscreen-700-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="styles/fonts.css" />
+    <link rel="stylesheet" href="styles/tokens.css" />
+    <link rel="stylesheet" href="styles/page.css" />
+    <link rel="stylesheet" href="styles/menus.css" />
+    <link rel="stylesheet" href="styles/panels.css" />
+    <link rel="stylesheet" href="styles/settings.css" />
+    <link rel="stylesheet" href="styles/phone-pair.css" />
+    <link rel="stylesheet" href="styles/qr-scan.css" />
+    <link rel="stylesheet" href="styles/join.css" />
+    <link rel="stylesheet" href="styles/phone-pad.css" />
+    <link rel="stylesheet" href="styles/help.css" />
+    <link rel="stylesheet" href="styles/leaderboard.css" />
+    <link rel="stylesheet" href="styles/post.css" />
+    <link rel="stylesheet" href="styles/credits.css" />
+    <link rel="stylesheet" href="styles/results.css" />
+    <link rel="stylesheet" href="styles/stone.css" />
+    <link rel="stylesheet" href="styles/stone-menus.css" />
+    <link rel="stylesheet" href="styles/heroes.css" />
+    <link rel="stylesheet" href="styles/hero-cards.css" />
+    <link rel="stylesheet" href="styles/hero-frames.css" />
+    <link rel="stylesheet" href="styles/hero-scene.css" />
+    <link rel="stylesheet" href="styles/touch.css" />
+    <link rel="stylesheet" href="styles/touch-buttons.css" />
+    <link rel="stylesheet" href="styles/skin-dusk.css" />
+    <link rel="stylesheet" href="styles/skin-clear.css" />
+    <link rel="stylesheet" href="styles/skin-pixel.css" />
+    <link rel="stylesheet" href="styles/skin-sandstone.css" />
+    <link rel="stylesheet" href="styles/skin-retro.css" />
+    <link rel="stylesheet" href="styles/skin-picker.css" />
+    <link rel="stylesheet" href="styles/layout-editor.css" />
+    <link rel="stylesheet" href="styles/loading.css" />
+    <link rel="stylesheet" href="styles/loading-naga.css" />
+    <script type="module" src="src/boot/boot-watch.js"></script>
+    <script type="module" src="src/boot/boot-loading.js"></script>
+    <script type="module" src="src/main.js"></script>
+  </head>
+  <body>
+    <div class="loader" id="loader">
+      <div class="loader-scene" aria-hidden="true"></div>
+      <div class="loader-stage">
+        <div
+          class="loader-track"
+          role="progressbar"
+          aria-label="Loading"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow="0"
+        >
+          <div class="naga" aria-hidden="true">
+            <i class="naga-tail"></i><i class="naga-body"></i><i class="naga-head"></i>
+          </div>
+          <div class="naga naga-gold" aria-hidden="true">
+            <i class="naga-tail"></i><i class="naga-body"></i><i class="naga-head"></i>
+          </div>
+          <span class="loader-runner" aria-hidden="true">
+            <span class="loader-dust"></span><span class="loader-hero"></span>
+          </span>
+        </div>
+        <p class="loader-caption" aria-hidden="true">
+          <span>Loading</span><span class="loader-percent">0%</span>
+        </p>
+      </div>
+    </div>
+
+    <div id="app">
+      <div class="shell" id="shell" aria-hidden="true"></div>
+      <div id="stage">
+        <canvas
+          id="game"
+          width="768"
+          height="432"
+          tabindex="0"
+          aria-label="Steel and Dust 2 game screen"
+        ></canvas>
+        <div class="pad-screen" id="padScreen" hidden>
+          <p class="pad-screen-title">Phone pad</p>
+          <p class="pad-screen-status" id="padScreenStatus" role="status"></p>
+          <div class="pad-screen-keys">
+            <button class="pad-key stone-btn" data-pad-key="start" type="button">Start</button>
+          </div>
+          <button class="pad-screen-menu stone-btn" id="padMenuBtn" type="button">Menu</button>
+        </div>
+      </div>
+
+      <div class="touch live" id="touch" aria-hidden="true">
+        <button class="tb-pause" id="pauseBtn" tabindex="-1" aria-label="Pause">II</button>
+      </div>
+
+      <div id="menus">
+        <div class="menu-scene" id="menuScene" aria-hidden="true">
+          <canvas id="titleScene" width="384" height="216"></canvas>
+        </div>
+        <div class="menu-dim" aria-hidden="true"></div>
+
+        <section class="menu" id="m-title" aria-label="Main menu">
+          <h1 class="logo">Steel &amp; Dust 2<span>pixel brawler</span></h1>
+          <div class="mlist">
+            <button class="mbtn primary" data-act="continueSaved" id="continueSavedBtn" hidden>
+              Continue
+            </button>
+            <button class="mbtn primary" data-act="play" id="playBtn">Play</button>
+            <button class="mbtn" data-act="twoPlayers">2 Players</button>
+            <button class="mbtn" data-act="leaderboard">Leaderboard</button>
+            <button class="mbtn" data-act="help">How to play</button>
+            <button class="mbtn" data-act="settings">Settings</button>
+            <button class="mbtn" data-act="phone">Phone as pad</button>
+            <button class="mbtn" data-act="fullscreen" data-fs>Full screen</button>
+            <button class="mbtn" data-act="arcade">Back to arcade</button>
+          </div>
+          <p class="mnote" id="titleNote"></p>
+          <p class="rotate" id="rotateHint">↻ turn your phone sideways for a bigger view</p>
+        </section>
+
+        <section class="menu" id="m-padmenu" aria-label="Phone pad">
+          <h2 class="mtitle">Phone pad</h2>
+          <p class="mnote pad-menu-status" id="padMenuStatus" role="status"></p>
+          <div class="mlist">
+            <button class="mbtn primary" data-act="padResume">Back to the pad</button>
+            <button class="mbtn" data-act="padAgain" id="padAgain" hidden>Join again</button>
+            <button class="mbtn" data-act="skins">Skin and layout</button>
+            <button class="mbtn" data-act="settings">Settings</button>
+            <button class="mbtn" data-act="padLeave">Play Steel &amp; Dust 2 here</button>
+          </div>
+        </section>
+
+        <section class="menu" id="m-pause" aria-label="Paused">
+          <h2 class="mtitle">Paused</h2>
+          <div class="mlist">
+            <button class="mbtn primary" data-act="resume">Resume</button>
+            <button class="mbtn" data-act="help">How to play</button>
+            <button class="mbtn" data-act="settings">Settings</button>
+            <button class="mbtn" data-act="phone">Phone as pad</button>
+            <button class="mbtn" data-act="weapon" id="weaponBtn" hidden>Weapon: Fists</button>
+            <button class="mbtn" data-act="fullscreen" data-fs>Full screen</button>
+            <button class="mbtn" data-act="restart">Restart</button>
+            <button class="mbtn" data-act="quit">Quit to title</button>
+          </div>
+        </section>
+
+        <section class="menu" id="m-over" aria-label="Defeated">
+          <h2 class="mtitle bad" id="overTitle">You fell</h2>
+          <p class="mnote" id="overNote"></p>
+          <div class="mlist">
+            <button class="mbtn primary" data-act="again" id="startOverBtn" hidden>
+              Start from mission 1
+            </button>
+            <button class="mbtn primary" data-act="continue" id="continueBtn">Continue</button>
+            <button class="mbtn" data-act="restart" id="restartMissionBtn">Restart mission</button>
+            <button class="mbtn" data-act="post" id="overPostBtn" hidden>Post score online</button>
+            <button class="mbtn" data-act="share" id="overShareBtn" hidden>Share</button>
+            <button class="mbtn" data-act="leaderboard" id="overBoardBtn" hidden>
+              Leaderboard
+            </button>
+            <button class="mbtn" data-act="quit">Quit to title</button>
+          </div>
+        </section>
+
+        <section class="menu" id="m-clear" aria-label="All missions clear">
+          <h2 class="mtitle good">All missions clear</h2>
+          <div class="results">
+            <div class="results-card" id="clearStats"></div>
+            <div class="mlist">
+              <button class="mbtn primary" data-act="again">Play again</button>
+              <button class="mbtn" data-act="post" id="clearPostBtn" hidden>
+                Post score online
+              </button>
+              <button class="mbtn" data-act="share" id="clearShareBtn" hidden>Share</button>
+              <button class="mbtn" data-act="leaderboard">Leaderboard</button>
+              <button class="mbtn" data-act="credits">Credits</button>
+              <button class="mbtn" data-act="quit">Title</button>
+              <button class="mbtn" data-act="arcade">Back to arcade</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="menu credits" id="m-credits" aria-label="Credits">
+          <div class="credits-window"></div>
+          <button class="xbtn stone-btn credits-skip" data-act="back">Skip</button>
+        </section>
+
+        <section class="menu sub" id="m-settings" aria-label="Settings">
+          <div class="box stone-panel">
+            <header>
+              <h2>Settings</h2>
+              <button class="xbtn stone-btn" data-act="back">Back</button>
+            </header>
+            <div class="scroll" id="settingsSections"></div>
+          </div>
+        </section>
+
+        <section class="menu sub" id="m-section" aria-labelledby="sectionTitle">
+          <div class="box stone-panel">
+            <header>
+              <h2 id="sectionTitle">Settings</h2>
+              <button class="xbtn stone-btn" data-act="back">Back</button>
+            </header>
+            <div class="scroll" id="sectionRows"></div>
+          </div>
+        </section>
+
+        <section class="menu sub heroes" id="m-heroes" aria-label="Choose your hero">
+          <div class="box">
+            <header>
+              <h2>Choose your hero</h2>
+              <button class="xbtn stone-btn" data-act="back">Back</button>
+            </header>
+            <div class="hero-stage" id="heroStage">
+              <button class="hero-step" data-step="-1" aria-label="Previous hero"></button>
+              <div class="hero-carousel" id="heroList"></div>
+              <button class="hero-step" data-step="1" aria-label="Next hero"></button>
+            </div>
+          </div>
+        </section>
+
+        <section class="menu sub" id="m-join" aria-label="Player 2">
+          <div class="box stone-panel">
+            <header>
+              <h2>Player 2</h2>
+              <button class="xbtn stone-btn" data-act="back">Back</button>
+            </header>
+            <div class="scroll join-panel">
+              <p class="join-call">Player 2, press START on your pad</p>
+              <p class="mnote">A phone linked as a pad joins the same way, with its START.</p>
+              <div class="mlist">
+                <button class="mbtn" data-act="phone">Link a phone as pad</button>
+                <button class="mbtn" data-act="shareKeys">Share this keyboard</button>
+              </div>
+              <p class="mnote">
+                Sharing a keyboard, Player 2 moves with the arrows: <kbd>,</kbd> attack,
+                <kbd>.</kbd> heavy, <kbd>/</kbd> ULT, <kbd>Enter</kbd> jump and right
+                <kbd>Shift</kbd> dash (or the number pad: 1, 2, 3, 0 and .).
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section class="menu sub" id="m-phone" aria-label="Phone as pad">
+          <div class="box stone-panel">
+            <header>
+              <h2>Phone as pad</h2>
+              <button class="xbtn stone-btn" data-act="back">Back</button>
+            </header>
+            <div class="scroll phone-pair" id="phonePair"></div>
+          </div>
+        </section>
+
+        <section class="menu sub" id="m-help" aria-label="How to play">
+          <div class="box stone-panel">
+            <header>
+              <h2>How to play</h2>
+              <button class="xbtn stone-btn" data-act="back">Back</button>
+            </header>
+            <div class="scroll">
+              <div class="tabs" role="tablist" id="helpTabs"></div>
+              <div id="helpBody"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="menu sub" id="m-leaderboard" aria-label="Leaderboard">
+          <div class="box stone-panel">
+            <header>
+              <h2>Leaderboard</h2>
+              <button class="xbtn stone-btn" data-act="back">Back</button>
+            </header>
+            <div class="scroll" id="leaderboardList"></div>
+          </div>
+        </section>
+
+        <section class="menu sub" id="m-post" aria-label="Post your score">
+          <div class="box stone-panel">
+            <header>
+              <h2>Post your score</h2>
+              <button class="xbtn stone-btn" data-act="back">Back</button>
+            </header>
+            <div class="scroll" id="postPanel"></div>
+          </div>
+        </section>
+
+        <section class="menu sub" id="m-skins" aria-label="Skins"></section>
+      </div>
+    </div>
+  </body>
+</html>

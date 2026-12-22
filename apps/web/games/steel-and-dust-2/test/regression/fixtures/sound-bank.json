@@ -1,0 +1,624 @@
+{
+ "swingFists": [
+  {
+   "length": 6175,
+   "digest": "b866909603a8389a"
+  },
+  {
+   "length": 6175,
+   "digest": "3e31d1d566dec8ff"
+  },
+  {
+   "length": 6175,
+   "digest": "40bb64b8296ba8b7"
+  },
+  {
+   "length": 6175,
+   "digest": "506191e61a9ee9a3"
+  }
+ ],
+ "swingFistsBig": [
+  {
+   "length": 9261,
+   "digest": "04fd684605916994"
+  },
+  {
+   "length": 9261,
+   "digest": "96cad57164db6073"
+  },
+  {
+   "length": 9261,
+   "digest": "a87d5985126bf32f"
+  },
+  {
+   "length": 9261,
+   "digest": "845b66c2b5e4d336"
+  }
+ ],
+ "swingSword": [
+  {
+   "length": 7056,
+   "digest": "d72717788326f89c"
+  },
+  {
+   "length": 7056,
+   "digest": "525b8137ac939a9b"
+  },
+  {
+   "length": 7056,
+   "digest": "9c3b732275be5f9a"
+  },
+  {
+   "length": 7056,
+   "digest": "365be4ada18130f7"
+  }
+ ],
+ "swingSwordBig": [
+  {
+   "length": 10143,
+   "digest": "cbcd7221f32bb1b9"
+  },
+  {
+   "length": 10143,
+   "digest": "b1f558bfa3be7d2b"
+  },
+  {
+   "length": 10143,
+   "digest": "1cfc6cac4843f85e"
+  },
+  {
+   "length": 10143,
+   "digest": "bb20d5e981a748d5"
+  }
+ ],
+ "swingSpear": [
+  {
+   "length": 5733,
+   "digest": "d1a623f83e45d357"
+  },
+  {
+   "length": 5733,
+   "digest": "63614b8933e3af00"
+  },
+  {
+   "length": 5733,
+   "digest": "7714037bd2c68fe7"
+  },
+  {
+   "length": 5733,
+   "digest": "08681641fbb3aa26"
+  }
+ ],
+ "swingSpearBig": [
+  {
+   "length": 9261,
+   "digest": "a239dc5afaeae408"
+  },
+  {
+   "length": 9261,
+   "digest": "db19c435ab542a67"
+  },
+  {
+   "length": 9261,
+   "digest": "38d4c1f77f5ea35e"
+  },
+  {
+   "length": 9261,
+   "digest": "ec9958ab477e8c1f"
+  }
+ ],
+ "swingAxe": [
+  {
+   "length": 11466,
+   "digest": "b67fd848da03b2dd"
+  },
+  {
+   "length": 11466,
+   "digest": "de6e70253153b326"
+  },
+  {
+   "length": 11466,
+   "digest": "0fd9e343abaaaa73"
+  },
+  {
+   "length": 11466,
+   "digest": "b81e0cdf00016e20"
+  }
+ ],
+ "swingAxeBig": [
+  {
+   "length": 14995,
+   "digest": "a5b46324ecdd06f0"
+  },
+  {
+   "length": 14995,
+   "digest": "91b853d858203020"
+  },
+  {
+   "length": 14995,
+   "digest": "3419e74fe8ac74d8"
+  },
+  {
+   "length": 14995,
+   "digest": "424594557ce1f8d0"
+  }
+ ],
+ "blunt": [
+  {
+   "length": 15435,
+   "digest": "12dc13943955eed2"
+  },
+  {
+   "length": 15435,
+   "digest": "0f2a5cb5105c09d7"
+  },
+  {
+   "length": 15435,
+   "digest": "c34e27301bff4e8e"
+  },
+  {
+   "length": 15435,
+   "digest": "fde0cda94f807ec4"
+  }
+ ],
+ "bluntBig": [
+  {
+   "length": 26460,
+   "digest": "41882f55025a5637"
+  },
+  {
+   "length": 26460,
+   "digest": "79aa28c7a0929768"
+  },
+  {
+   "length": 26460,
+   "digest": "5717f465fe2f078c"
+  },
+  {
+   "length": 26460,
+   "digest": "d67b120919d75359"
+  }
+ ],
+ "blade": [
+  {
+   "length": 35280,
+   "digest": "7a38aa866875ed80"
+  },
+  {
+   "length": 35280,
+   "digest": "9369c74062e895d3"
+  },
+  {
+   "length": 35280,
+   "digest": "f1e82c259100e213"
+  },
+  {
+   "length": 35280,
+   "digest": "b7d9a9c2e03400c5"
+  }
+ ],
+ "bladeBig": [
+  {
+   "length": 47628,
+   "digest": "fa1df24fe2e1a3b0"
+  },
+  {
+   "length": 47628,
+   "digest": "d9eae6122af8954d"
+  },
+  {
+   "length": 47628,
+   "digest": "86fc68118084e40a"
+  },
+  {
+   "length": 47628,
+   "digest": "8930c9ed5c00de05"
+  }
+ ],
+ "pierce": [
+  {
+   "length": 26460,
+   "digest": "ff344497eb4e8362"
+  },
+  {
+   "length": 26460,
+   "digest": "498f59e15c02e430"
+  },
+  {
+   "length": 26460,
+   "digest": "f02f56e933d4a1ce"
+  },
+  {
+   "length": 26460,
+   "digest": "6f45521c9ab9c722"
+  }
+ ],
+ "pierceBig": [
+  {
+   "length": 35721,
+   "digest": "469963d0b3cebddd"
+  },
+  {
+   "length": 35721,
+   "digest": "c4e85986986dabb0"
+  },
+  {
+   "length": 35721,
+   "digest": "e5613a7a956a782b"
+  },
+  {
+   "length": 35721,
+   "digest": "20619d830bfdc32d"
+  }
+ ],
+ "heavy": [
+  {
+   "length": 35280,
+   "digest": "b2a56e91027bd152"
+  },
+  {
+   "length": 35280,
+   "digest": "7144e9262d3da59a"
+  },
+  {
+   "length": 35280,
+   "digest": "d089b41ff05a7f5b"
+  },
+  {
+   "length": 35280,
+   "digest": "cb9b5122f75ef1a3"
+  }
+ ],
+ "heavyBig": [
+  {
+   "length": 47628,
+   "digest": "8f00d8d4d405fc82"
+  },
+  {
+   "length": 47628,
+   "digest": "580b3f0da7bd4aff"
+  },
+  {
+   "length": 47628,
+   "digest": "d2e8576e62b96094"
+  },
+  {
+   "length": 47628,
+   "digest": "9943803250a42a28"
+  }
+ ],
+ "armor": [
+  {
+   "length": 26460,
+   "digest": "2487d41affdb0e18"
+  },
+  {
+   "length": 26460,
+   "digest": "8772cad2b35ff080"
+  },
+  {
+   "length": 26460,
+   "digest": "7fd81c7a9572bd16"
+  }
+ ],
+ "jump": [
+  {
+   "length": 5733,
+   "digest": "c9a66a11fdb6f968"
+  },
+  {
+   "length": 5733,
+   "digest": "9bbd657b54503199"
+  }
+ ],
+ "land": [
+  {
+   "length": 7056,
+   "digest": "b05ad4a3b6dc5b6a"
+  },
+  {
+   "length": 7056,
+   "digest": "31f03334439acff4"
+  },
+  {
+   "length": 7056,
+   "digest": "a597f097f8bfab05"
+  }
+ ],
+ "dash": [
+  {
+   "length": 14995,
+   "digest": "d3b23566e06b53ee"
+  },
+  {
+   "length": 14995,
+   "digest": "6abed35bd41081b5"
+  },
+  {
+   "length": 14995,
+   "digest": "c82fe56672f2eefc"
+  },
+  {
+   "length": 14995,
+   "digest": "70ebe4d87c811682"
+  }
+ ],
+ "dashAir": [
+  {
+   "length": 14995,
+   "digest": "ec302ff570ccf41d"
+  },
+  {
+   "length": 14995,
+   "digest": "887eb2e6f609a160"
+  },
+  {
+   "length": 14995,
+   "digest": "66830fc6eca4c6e8"
+  },
+  {
+   "length": 14995,
+   "digest": "0f373c5c446c8108"
+  }
+ ],
+ "warp": [
+  {
+   "length": 5733,
+   "digest": "6704279227437751"
+  },
+  {
+   "length": 5733,
+   "digest": "524c7ea9e7b16eff"
+  }
+ ],
+ "release": [
+  {
+   "length": 14112,
+   "digest": "448d401918995670"
+  },
+  {
+   "length": 14112,
+   "digest": "5a4f0b632fcdcdce"
+  }
+ ],
+ "break": [
+  {
+   "length": 14112,
+   "digest": "05ef876753fcc06c"
+  },
+  {
+   "length": 14112,
+   "digest": "13914e3342e56209"
+  }
+ ],
+ "shatter": [
+  {
+   "length": 26460,
+   "digest": "2d682bfed4f9c09c"
+  }
+ ],
+ "ko": [
+  {
+   "length": 24256,
+   "digest": "436589f6a9b04eff"
+  },
+  {
+   "length": 24256,
+   "digest": "1d47a6fac06bfded"
+  },
+  {
+   "length": 24256,
+   "digest": "1d3e2667c473f98c"
+  }
+ ],
+ "boom": [
+  {
+   "length": 37485,
+   "digest": "d419224cadba135f"
+  },
+  {
+   "length": 37485,
+   "digest": "6728dcf492285484"
+  }
+ ],
+ "voiceHurt": [
+  {
+   "length": 11907,
+   "digest": "0817533f00f9866a"
+  },
+  {
+   "length": 11907,
+   "digest": "b0e78a0caf942cc7"
+  },
+  {
+   "length": 11907,
+   "digest": "d30a308e13b52128"
+  },
+  {
+   "length": 11907,
+   "digest": "82a9d6618f7b6631"
+  },
+  {
+   "length": 11907,
+   "digest": "c538cf3e0c5b7b39"
+  },
+  {
+   "length": 11907,
+   "digest": "f62c2398b9b215b1"
+  }
+ ],
+ "voiceDie": [
+  {
+   "length": 39690,
+   "digest": "72750df2199a8ef1"
+  },
+  {
+   "length": 39690,
+   "digest": "1b28225bacbb733c"
+  },
+  {
+   "length": 39690,
+   "digest": "5f0a20a0605a98ad"
+  },
+  {
+   "length": 39690,
+   "digest": "db68b16b657921e5"
+  },
+  {
+   "length": 39690,
+   "digest": "fe27f6ec6bff8931"
+  }
+ ],
+ "voiceHero": [
+  {
+   "length": 10584,
+   "digest": "7182ba267dce11b8"
+  },
+  {
+   "length": 10584,
+   "digest": "146d9ae9443e7081"
+  },
+  {
+   "length": 10584,
+   "digest": "cf6095455d92e119"
+  }
+ ],
+ "voiceBoss": [
+  {
+   "length": 17640,
+   "digest": "7e78da58920855b5"
+  },
+  {
+   "length": 17640,
+   "digest": "fd5a0a1a669322a4"
+  }
+ ],
+ "voiceBossKo": [
+  {
+   "length": 55125,
+   "digest": "7e5df907cc61b810"
+  }
+ ],
+ "ult": [
+  {
+   "length": 19845,
+   "digest": "c90890fb40bbe672"
+  },
+  {
+   "length": 19845,
+   "digest": "7478c9c08fe8a4b5"
+  }
+ ],
+ "ultHit": [
+  {
+   "length": 28665,
+   "digest": "867d75fd6951aa77"
+  },
+  {
+   "length": 28665,
+   "digest": "278225bf875e69c6"
+  },
+  {
+   "length": 28665,
+   "digest": "4a0aacb158c98076"
+  },
+  {
+   "length": 28665,
+   "digest": "d3e09f6a55b91d68"
+  }
+ ],
+ "ultHitBig": [
+  {
+   "length": 38698,
+   "digest": "66a80ce567aea11a"
+  },
+  {
+   "length": 38698,
+   "digest": "6a573193f41dfd6f"
+  },
+  {
+   "length": 38698,
+   "digest": "9d08a9fbfef5f5ce"
+  },
+  {
+   "length": 38698,
+   "digest": "259f61cd1a30bde0"
+  }
+ ],
+ "step": [
+  {
+   "length": 4410,
+   "digest": "dabb03eadc38feaf"
+  },
+  {
+   "length": 4410,
+   "digest": "d7ed752c14a36399"
+  },
+  {
+   "length": 4410,
+   "digest": "5b7c297d623a53e9"
+  },
+  {
+   "length": 4410,
+   "digest": "2fc8c8b9e14ac7f7"
+  }
+ ],
+ "coin": [
+  {
+   "length": 17640,
+   "digest": "868b2be9cf669f23"
+  }
+ ],
+ "clink": [
+  {
+   "length": 4410,
+   "digest": "5f920dfdd94d9bda"
+  },
+  {
+   "length": 4410,
+   "digest": "3db2861201b10ee8"
+  },
+  {
+   "length": 4410,
+   "digest": "8e4705e7b81451d7"
+  }
+ ],
+ "gem": [
+  {
+   "length": 30870,
+   "digest": "a84b507bc1f94078"
+  },
+  {
+   "length": 30870,
+   "digest": "31dabc83534b837f"
+  }
+ ],
+ "appleBite": [
+  {
+   "length": 6175,
+   "digest": "1c50f1c421848d54"
+  },
+  {
+   "length": 6175,
+   "digest": "1eca07645a396e3d"
+  }
+ ],
+ "chestLand": [
+  {
+   "length": 19845,
+   "digest": "0d3e15619bc77446"
+  }
+ ],
+ "chestRattle": [
+  {
+   "length": 14112,
+   "digest": "628a95c27b604fad"
+  }
+ ],
+ "chestOpen": [
+  {
+   "length": 50715,
+   "digest": "c305433efeb31b7b"
+  }
+ ]
+}

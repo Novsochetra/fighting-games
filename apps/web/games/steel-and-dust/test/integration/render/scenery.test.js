@@ -36,11 +36,6 @@ function renderMission(index, ticks = 2) {
   return { view, log, game, mission: MISSIONS[index] };
 }
 
-// roads laid from tile kits have zone plates and kits in place of a road's far plate and cross-section
-const PAINTED = MISSIONS.filter(
-  (mission) => PAINTED_BACKDROPS[mission.theme].crossSection !== false,
-);
-
 describe('the scenery of each mission', () => {
   it('paints every road with layers of its own, loaded once', () => {
     const { view } = recordedView();
@@ -59,12 +54,11 @@ describe('the scenery of each mission', () => {
   });
 
   it('draws every layer of a painted road, far plate first, before the fighters', () => {
-    for (const mission of PAINTED) {
+    for (const mission of MISSIONS) {
       const { log } = renderMission(mission.index);
       const { folder } = PAINTED_BACKDROPS[mission.theme];
-      // a road of zone scenes has a near layer of each zone's own, named for it
       const layerCalls = log.filter(
-        (call) => call.includes('img(back.png)') || /img\([\w-]*near\.png\)/.test(call),
+        (call) => call.includes('img(back.png)') || call.includes('img(near.png)'),
       );
       expect(layerCalls.length, mission.name).toBeGreaterThanOrEqual(2);
       expect(layerCalls[0], `${mission.name} in ${folder}`).toContain('img(back.png)');
@@ -92,28 +86,6 @@ describe('the scenery of each mission', () => {
     expect(log.some((call) => call.includes('img(sandstorm-pass.png)'))).toBe(false);
   });
 
-  it('paints a road of tiles from each zone own plate and kit', () => {
-    for (const mission of MISSIONS.filter((one) => !PAINTED.includes(one))) {
-      const { log } = renderMission(mission.index);
-      const { scenes, tileKits } = PAINTED_BACKDROPS[mission.theme];
-      const plate = scenes[mission.zones[0].scene].plate.name;
-      const kit = mission.zones[0].tiles.kit;
-
-      expect(
-        log.some((call) => call.includes(`img(${plate}.png)`)),
-        mission.name,
-      ).toBe(true);
-      expect(
-        tileKits.map((each) => each.name ?? each),
-        mission.name,
-      ).toContain(kit);
-      expect(
-        log.some((call) => call.includes('img(ground.png)')),
-        mission.name,
-      ).toBe(false);
-    }
-  });
-
   it('closes the canyon at its outpost and lets the forest fall behind', () => {
     const canyon = MISSIONS.find((mission) => mission.theme === 'sandstormPass');
     const { view, log, game } = renderMission(canyon.index);
@@ -125,7 +97,7 @@ describe('the scenery of each mission', () => {
   });
 
   it('lays every road from its painted cross-section', () => {
-    for (const mission of PAINTED) {
+    for (const mission of MISSIONS) {
       expect(
         renderMission(mission.index).log.some((call) => call.includes('img(ground.png)')),
         mission.name,

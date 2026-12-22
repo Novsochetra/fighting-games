@@ -3,7 +3,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { specFingerprint } from '../../../web/games/steel-and-dust/dev/tour/src/editor/spec-ops.js';
+import { specFingerprint } from '../../../web/games/steel-and-dust-2/dev/tour/src/editor/spec-ops.js';
 import { createDevRoutes, DEV_SCENE_PATH } from '../../src/dev/dev-routes.js';
 import { startTestServer } from '../support/test-server.js';
 
@@ -94,7 +94,7 @@ async function currentSpec() {
 
 async function put(ops, { base, headers = {} } = {}) {
   const body = {
-    game: 'steel-and-dust',
+    game: 'steel-and-dust-2',
     mission: 0,
     base: base ?? specFingerprint(await currentSpec()),
     ops,
@@ -118,14 +118,14 @@ const set = (list, index, field, value) => ({
 
 beforeEach(async () => {
   gamesRoot = await mkdtemp(path.join(os.tmpdir(), 'arcade-scene-'));
-  missions = path.join(gamesRoot, 'steel-and-dust', 'src', 'data', 'missions');
+  missions = path.join(gamesRoot, 'steel-and-dust-2', 'src', 'data', 'missions');
   await mkdir(path.join(missions, 'specs'), { recursive: true });
   await Promise.all(
     Object.entries(FILES).map(([file, lines]) =>
       writeFile(path.join(missions, file), lines.join('\n')),
     ),
   );
-  const backdrops = path.join(gamesRoot, 'steel-and-dust', 'src', 'data', 'backdrops');
+  const backdrops = path.join(gamesRoot, 'steel-and-dust-2', 'src', 'data', 'backdrops');
   await mkdir(backdrops, { recursive: true });
   await Promise.all(
     Object.entries(BACKDROP_FILES).map(([file, lines]) =>
@@ -196,7 +196,12 @@ describe('saving a scene edited on the map tour under npm run dev', () => {
   });
 
   it('says so for a mission the game does not have', async () => {
-    const body = { game: 'steel-and-dust', mission: 4, base: 'x', ops: [set('dress', 0, [0], 1)] };
+    const body = {
+      game: 'steel-and-dust-2',
+      mission: 4,
+      base: 'x',
+      ops: [set('dress', 0, [0], 1)],
+    };
     const response = await fetch(`${server.baseUrl}${DEV_SCENE_PATH}`, {
       method: 'PUT',
       headers: { 'Content-Type': 'application/json', Origin: server.baseUrl },
@@ -227,7 +232,7 @@ describe("saving a road's painted layers moved on the map tour", () => {
   it('writes the shift and the drop of the layer it moved, and nothing else', async () => {
     const file = path.join(
       gamesRoot,
-      'steel-and-dust',
+      'steel-and-dust-2',
       'src',
       'data',
       'backdrops',
@@ -240,7 +245,7 @@ describe("saving a road's painted layers moved on the map tour", () => {
       method: 'PUT',
       headers: { 'Content-Type': 'application/json', Origin: server.baseUrl },
       body: JSON.stringify({
-        game: 'steel-and-dust',
+        game: 'steel-and-dust-2',
         backdrop: 'yard',
         base: specFingerprint(PAINTED_BACKDROPS.yard),
         ops: [

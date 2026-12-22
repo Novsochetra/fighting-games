@@ -1,4 +1,3 @@
-import { BOSS_KITS } from '../../../data/enemies/boss-kits/index.js';
 import { startMove } from '../../fighters/actions.js';
 import { hasMirages } from '../../bosses/mirage.js';
 import { isMissionBoss } from '../../stage/mission.js';
@@ -16,12 +15,6 @@ function kitState(boss) {
 
 function healthShare(boss) {
   return boss.hp / boss.maxHp;
-}
-
-export function bossTurned(boss) {
-  const below = boss && BOSS_KITS[boss.kind]?.phaseTwo?.below;
-
-  return Boolean(below) && healthShare(boss) <= below;
 }
 
 // below half health a boss moves quicker, uses its skills more often and may chain them
@@ -59,16 +52,6 @@ function tryOpener(game, boss, { kit, state }) {
   state.opened = true;
 
   return startMove(game, boss, opener);
-}
-
-function tryGreeting(game, boss, { kit, state }) {
-  if (!kit.greeting || state.greeted) {
-    return false;
-  }
-
-  state.greeted = true;
-
-  return startMove(game, boss, kit.greeting);
 }
 
 // a mid-boss met on a later road fights with its skills but keeps its ultimate for its own road
@@ -131,7 +114,7 @@ export function thinkKitBoss(game, boss, { kit, distance }) {
   const state = kitState(boss);
   const phase = phaseOf(boss, kit);
   const player = heroNear(game, boss.x);
-  if (tryGreeting(game, boss, { kit, state }) || tryOpener(game, boss, { kit, state })) {
+  if (tryOpener(game, boss, { kit, state })) {
     return;
   }
 

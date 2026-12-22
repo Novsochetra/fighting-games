@@ -19,7 +19,6 @@ import { releaseWasp, slamPincers, waspAt } from '../hazards/wasps.js';
 import { addBurst } from '../summons/bursts.js';
 import { announceBossUltimate } from './announce.js';
 import { BAYON_CUES } from './bayon-cues.js';
-import { KULEN_CUES } from './kulen-cues.js';
 import {
   digIn,
   erupt,
@@ -41,7 +40,6 @@ import { castCurse, curseReleases, cursingNow, releaseCurse, watchJars } from '.
 import { cleave, spinWhirl, whirlsAt, whoosh, whooshesAt } from './executioner.js';
 import { raiseGuard } from './guard-counter.js';
 import { blowWarHorn } from './war-horn.js';
-import { YEAK_CUES } from './yeak-cues.js';
 
 // the blade drawn back behind him, his head, and the size of what sparkles there, in his own units
 const BLADE_BEHIND = { ahead: -18, up: 14 };
@@ -76,7 +74,7 @@ const CUES = [
   [whileDazed, circleStars],
   [atStrike('horn'), (game, fighter, move) => blowWarHorn(game, fighter, move.horn)],
   [(move, time) => move.crescents?.includes(time), spawnCrescent],
-  [atStrike('boulder'), (game, fighter) => lobBoulder(game, fighter)],
+  [atStrike('boulder'), lobBoulder],
   [atStrike('spikes'), (game, fighter, move) => raiseSpikes(game, fighter, move.spikes)],
   [(move, time) => move.quakes?.includes(time), quake],
   [atStrike('globs'), (game, fighter, move) => spitVenom(game, fighter, move.globs)],
@@ -141,8 +139,6 @@ const CUES = [
   [whooshesAt, whoosh],
   [atStrike('cleave'), cleave],
   ...BAYON_CUES,
-  ...KULEN_CUES,
-  ...YEAK_CUES,
 ];
 
 export function playMoveCues(game, fighter, move, time) {

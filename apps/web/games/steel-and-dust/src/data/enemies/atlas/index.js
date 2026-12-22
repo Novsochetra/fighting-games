@@ -4,9 +4,7 @@ import { PIECES as bomber } from './bomber.js';
 import { PIECES as bulwark } from './bulwark.js';
 import { PIECES as cobra } from './cobra.js';
 import { PIECES as colossus } from './colossus.js';
-import { PIECES as crocKing } from './crocKing.js';
 import { PIECES as cutter } from './cutter.js';
-import { PIECES as diver } from './diver.js';
 import { PIECES as djinn } from './djinn.js';
 import { PIECES as furnace } from './furnace.js';
 import { PIECES as ghoul } from './ghoul.js';
@@ -17,17 +15,12 @@ import { PIECES as ironhorn } from './ironhorn.js';
 import { PIECES as jackal } from './jackal.js';
 import { PIECES as juggernaut } from './juggernaut.js';
 import { PIECES as khan } from './khan.js';
-import { PIECES as khla } from './khla.js';
-import { PIECES as macaque } from './macaque.js';
 import { PIECES as monk } from './monk.js';
 import { PIECES as naga } from './naga.js';
-import { PIECES as oarsman } from './oarsman.js';
 import { PIECES as ox } from './ox.js';
 import { PIECES as pharaoh } from './pharaoh.js';
-import { PIECES as poler } from './poler.js';
 import { PIECES as queen } from './queen.js';
 import { PIECES as raider } from './raider.js';
-import { PIECES as roller } from './roller.js';
 import { PIECES as scavenger } from './scavenger.js';
 import { PIECES as scorpion } from './scorpion.js';
 import { PIECES as sentry } from './sentry.js';
@@ -35,10 +28,8 @@ import { PIECES as slinger } from './slinger.js';
 import { PIECES as spitter } from './spitter.js';
 import { PIECES as stoker } from './stoker.js';
 import { PIECES as tombguard } from './tombguard.js';
-import { PIECES as vineman } from './vineman.js';
 import { PIECES as vulture } from './vulture.js';
 import { PIECES as witch } from './witch.js';
-import { PIECES as yeak } from './yeak.js';
 
 export const ENEMY_ATLAS = {
   assassin,
@@ -46,18 +37,8 @@ export const ENEMY_ATLAS = {
   bulwark,
   cobra,
   colossus,
-  crocKing,
   cutter,
-  diver,
   djinn,
-  // the greyed copy keeps the Storm Djinn's frame layout
-  djinnFog: djinn,
-  // the Ash King's recoloured copy keeps Gravel Khan's frame layout, his raiders' theirs
-  khanAsh: khan,
-  lurker: assassin,
-  firepot: bomber,
-  mantlet: bulwark,
-  breaker: ox,
   furnace,
   ghoul,
   gnoll,
@@ -67,17 +48,12 @@ export const ENEMY_ATLAS = {
   jackal,
   juggernaut,
   khan,
-  khla,
-  macaque,
   monk,
   naga,
-  oarsman,
   ox,
   pharaoh,
-  poler,
   queen,
   raider,
-  roller,
   scavenger,
   scorpion,
   sentry,
@@ -85,8 +61,6 @@ export const ENEMY_ATLAS = {
   spitter,
   stoker,
   tombguard,
-  vineman,
   vulture,
   witch,
-  yeak,
 };

@@ -205,7 +205,7 @@ describe('a fight, with every system running', () => {
   function felledBoss(game, kind) {
     spawnEnemy(game, kind, 1);
     const boss = game.boss;
-    Object.assign(boss, { entering: false, surfacing: 0, x: 200, hp: 1 });
+    Object.assign(boss, { entering: false, x: 200, hp: 1 });
     game.player.x = boss.x - 20;
     game.player.facing = 1;
     game.ultMeter = ULT_MAX;
@@ -243,18 +243,17 @@ describe('a fight, with every system running', () => {
     expect(game.terrain).toBe(MISSIONS[10].terrain);
   });
 
-  it("clears the whole game when the last mission's boss falls", () => {
-    const lastIndex = MISSIONS.length - 1;
+  it('clears the whole game when the Bayon Guardian falls in the last mission', () => {
     const game = createPlayingGame();
-    selectMission(game, lastIndex);
+    selectMission(game, 11);
     startPlay(game);
-    const boss = felledBoss(game, MISSIONS.at(-1).boss);
+    const boss = felledBoss(game, 'guardian');
     expect(boss.state).toBe('ko');
     expect(game.lootTime).toBeGreaterThan(0);
     runTicks(game, TO_NEXT_MISSION);
     expect(game.banner.text).toBe('All clear');
     expect(game.mode).toBe('clear');
-    expect(game.missionIndex).toBe(lastIndex);
+    expect(game.missionIndex).toBe(11);
     expect(game.records).toMatchObject({ bestScore: game.score });
   });
 });

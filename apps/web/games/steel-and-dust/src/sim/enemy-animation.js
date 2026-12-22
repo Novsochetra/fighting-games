@@ -1,5 +1,4 @@
 import { ENEMY_SPRITES } from '../data/enemies/enemy-sprites.js';
-import { wadingFrame } from './bosses/wading.js';
 
 // the ko strip: frame 0 stands, 1-4 fly backward, the rest land and lie still
 const FIRST_GROUND_FRAME = 5;
@@ -38,16 +37,7 @@ function airFrame(fighter, sprite) {
   return ['ko', Math.min(lastFrame(sprite, 'ko'), match ? match[1] : 4)];
 }
 
-// a raider that drops in on a rope hangs from it, swaying, all the way down
-function hopFrame(fighter, sprite) {
-  if (fighter.dropping && fighter.def.dropStrip) {
-    return play(fighter, sprite, [fighter.def.dropStrip, 8, true]);
-  }
-
-  if (fighter.def?.airStrip) {
-    return [fighter.def.airStrip, fighter.vy < 0 ? 0 : 1];
-  }
-
+function hopFrame(fighter) {
   if (fighter.dropping) {
     return ['attack', DROP_FRAME];
   }
@@ -69,7 +59,7 @@ function getupFrame(fighter, sprite) {
 }
 
 function walkFrame(fighter, sprite) {
-  const frame = play(fighter, sprite, ['walk', sprite.pace?.walk ?? 6, true]);
+  const frame = play(fighter, sprite, ['walk', 6, true]);
   if (fighter.walkDirection < 0) {
     frame[1] = lastFrame(sprite, 'walk') - frame[1];
   }
@@ -132,25 +122,19 @@ function moveFrame(sprite, move, moveTime) {
   return [name, Math.min(last, strike + 1 + Math.floor(recovered * (last - strike)))];
 }
 
-function drawnMove({ def, move }) {
-  const strip = def?.strips?.[move.id];
-
-  return strip ? { ...move, strip } : move;
-}
-
 // a move's tick counts on once the tick is played, so the frame drawn is the one for the tick just
 // played, the tick its hitbox and its cues (a boulder leaving his hand) were played on
 function attackFrame(fighter, sprite) {
-  return moveFrame(sprite, drawnMove(fighter), Math.max(0, fighter.moveTime - 1));
+  return moveFrame(sprite, fighter.move, Math.max(0, fighter.moveTime - 1));
 }
 
 // the frame a boss's move draws on tick `time` of it, for a cue played on that tick
 export function moveFrameAt(fighter, time) {
-  return moveFrame(ENEMY_SPRITES[fighter.def.sprite], drawnMove(fighter), time);
+  return moveFrame(ENEMY_SPRITES[fighter.def.sprite], fighter.move, time);
 }
 
 const FRAME_BY_STATE = {
-  idle: (fighter, sprite) => play(fighter, sprite, ['idle', sprite.pace?.idle ?? 9, true]),
+  idle: (fighter, sprite) => play(fighter, sprite, ['idle', 9, true]),
   walk: walkFrame,
   attack: attackFrame,
   hurt: (fighter, sprite) => play(fighter, sprite, ['hurt', 4, false]),
@@ -165,10 +149,9 @@ const FRAME_BY_STATE = {
 
 // [strip name, frame] for an enemy drawn from a sprite sheet
 export function enemyAnimation(fighter, sprite) {
-  const own = fighter.def?.wades ? wadingFrame(fighter) : null;
   const frameFor = FRAME_BY_STATE[fighter.state] || FRAME_BY_STATE.idle;
 
-  return own ?? frameFor(fighter, sprite);
+  return frameFor(fighter, sprite);
 }
 
 export function enemySpriteFrame(fighter) {

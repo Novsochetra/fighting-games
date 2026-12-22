@@ -1119,6 +1119,20 @@ back, which plays nothing else; with reduced motion none of it plays.
 
 ## Game: Steel & Dust
 
+Steel & Dust is two games: `games/steel-and-dust/` is the first, twelve missions and finished, and
+`games/steel-and-dust-2/` the second, which new missions, art and engine work go into. The second
+started as a copy of the first, as each game stands alone, and keeps its saves under names of its own
+(`sd2_`, where the first has `sd_`). This section tells of the second; what it says of the split, the
+menus, the fights and the first twelve missions holds for both.
+
+**Released missions.** The second game holds missions still being made. `RELEASED`
+(`src/data/missions/road.js`) names those players get, in the order they are fought: they are
+numbered from 1, the last one ends the run, and a run saved on any other mission is dropped. A
+mission keeps its index in `MISSIONS`, which its boss's health and its loot go by, so it plays as it
+does in the map tour. `openRoad` (`src/boot/open-road.js`) opens the released road before anything
+else starts; the map tour (`dev/tour/`) frames the game with `?missions=all`, which opens every
+mission. The board's rules in `game.json` count the released missions only.
+
 The game keeps a strict split:
 
 | Folder        | Job                                                                    | May touch the DOM, canvas or audio? |
@@ -1139,7 +1153,9 @@ the painting up from the title into Settings or the hero select; the menus thems
 On that layer a canvas (`src/ui/screen/title-scene.js`, drawn by `src/render/title/`, effects in
 `src/data/title-scene.js`, colors in `src/art/title-scene.js`) redraws the painting at its own pixel
 size and brings the dusk to life: the moat's reflection ripples, the sun glows and throws rays, and
-the roads' ambient effects drift through. It draws only while the painting is shown.
+the roads' ambient effects drift through. It draws only while the painting is shown. Steel & Dust 2
+stands before Ta Prohm at first light instead: beams fall through its canopy (`beams.js`), oil lamps
+flicker (`lamps.js`), the leaves drip on the pool (`drips.js`) and the vines swing (`sway.js`).
 
 A loading screen (`#loader` in `index.html`, `src/ui/loading/`, styles in `styles/loading*.css`) is
 up from the first paint: Bokator runs along a naga balustrade before Angkor Wat at dusk, the stone
@@ -1367,7 +1383,7 @@ the run is posted, and one that fails is no loss: the run is on the board either
 
 ### Missions
 
-The game is twenty-one missions (`src/data/missions/specs/`), each a road of its own with a painted theme,
+The second game is twenty-one missions (`src/data/missions/specs/`), of which players get the released ones, each a road of its own with a painted theme,
 a boss, the raiders that boss calls in, crate contents, its way in and its closing wall. A spec only lists its zones
 and the raider kinds in each wave; `layoutMission` (`src/data/missions/layout.js`) turns that into
 places on the road: zone walls, where each wave starts, crates, its way in and wall, and the mission's
@@ -1481,7 +1497,7 @@ length.
 - A mission ends when its own boss falls (`isMissionBoss` in `src/sim/stage/mission.js`); a boss met
   earlier on its road is a mid-boss and only opens the road. The score, clock, continues, lives and
   ULT bar carry into the next mission (`enterNextMission`); the hero starts it fresh. A new run
-  starts at mission 1; there is no mission select.
+  starts at the released road's first mission; there is no mission select.
 - A run starts with five hearts (`START_HEARTS` in `src/data/player.js`) on the hero's panel
   (`src/render/hud/lives.js`). A heart is a life still to come, as a spare life is in an arcade, so
   a run has six lives (`START_LIVES`): the hearts and the one being played (`heartsLeft` in
@@ -1494,7 +1510,7 @@ length.
   a new run with five hearts, Post score online (while the run holds its ticket), Share, the
   Leaderboard and Quit.
 - A run is saved as each mission starts (`saveCheckpoint`, `src/sim/stage/checkpoint.js`, kept in
-  `localStorage` as `sd_run`): the mission and what the run carries into it, the score, clock,
+  `localStorage` as `sd2_run`): the mission and what the run carries into it, the score, clock,
   continues, lives and ULT bar. Closing the game costs at most the mission being played, and never
   hands back the points scored on it; a fall saves the life it cost (`saveFall`). With a run saved,
   the title leads with Continue mission N, which sets that road up behind the Shade list

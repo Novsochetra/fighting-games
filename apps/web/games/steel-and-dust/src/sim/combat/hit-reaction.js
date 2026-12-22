@@ -62,8 +62,7 @@ export function reactToHit(game, target, reaction) {
     target.trail.length = 0;
   }
 
-  // one who wades beside the road is too big to be thrown about: a launcher only makes him flinch
-  if (target.def?.wades || !launchOrKnock(target, reaction)) {
+  if (!launchOrKnock(target, reaction)) {
     flinch(target, reaction);
   }
 

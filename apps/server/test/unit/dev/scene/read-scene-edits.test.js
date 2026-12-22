@@ -11,7 +11,7 @@ const set = (extra = {}) => ({
   ...extra,
 });
 const body = (extra = {}) => ({
-  game: 'steel-and-dust',
+  game: 'steel-and-dust-2',
   mission: 16,
   base: '22817-1a2b',
   ops: [set()],
@@ -37,7 +37,7 @@ describe('reading an edit of a scene sent to the dev server', () => {
       { op: 'set', at, path: ['shiftX'], value: 51 },
       { op: 'set', at, path: ['offsetY'], value: null },
     ];
-    const sent = { game: 'steel-and-dust', backdrop: 'tonleSap', base: 'b', ops };
+    const sent = { game: 'steel-and-dust-2', backdrop: 'tonleSap', base: 'b', ops };
 
     expect(readSceneEdits(sent)).toEqual({ ok: true, value: sent });
   });
@@ -45,7 +45,7 @@ describe('reading an edit of a scene sent to the dev server', () => {
   it('refuses any other step on a backdrop, and a body naming both a mission and a backdrop', () => {
     const at = ['scenes', 'village', 'fronts', 0];
     const backdrop = (op, extra = {}) => ({
-      game: 'steel-and-dust',
+      game: 'steel-and-dust-2',
       backdrop: 'tonleSap',
       base: 'b',
       ops: [op],

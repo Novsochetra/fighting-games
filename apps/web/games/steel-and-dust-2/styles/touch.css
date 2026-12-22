@@ -1,0 +1,178 @@
+.touch {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  display: none;
+}
+
+/* a skin's shell stands behind the stage whenever the touch controls are on, paused too, as the
+   stage stays in its frame */
+.shell {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  display: none;
+}
+
+body.touch-on .shell {
+  display: block;
+}
+
+body.touch-on .touch.live {
+  display: block;
+}
+
+:root {
+  --pad-scale: var(--btn);
+}
+
+/* the touch pad (packages/touch-pad) stands and sizes the controls: 128px for a stick, a skin's
+   own size for the rest, times --pad-scale (the Button size) and a custom layout's --pad-size. A
+   stick the skin does not place keeps the left 48% of the screen as its zone */
+.pad-zone {
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 48%;
+}
+
+body.stick-hidden .touch .pad-zone {
+  display: none;
+}
+
+.classic-stick {
+  border-radius: var(--radius-round);
+  background: radial-gradient(circle, var(--color-stick-fill) 0 55%, var(--color-stick-ring) 56%);
+  border: 2px solid var(--color-stick-border);
+  transition: opacity var(--duration-quick);
+  opacity: 0.55;
+}
+
+.classic-stick.on {
+  opacity: 1;
+  transition: none;
+}
+
+body.stick-fixed .classic-stick {
+  opacity: 0.85;
+}
+
+/* the knob follows the thumb exactly, and springs home when it lets go */
+.classic-stick .pad-knob {
+  border-radius: var(--radius-round);
+  background: var(--color-stick-knob);
+  border: 2px solid var(--color-accent);
+  box-shadow: var(--shadow-knob);
+  transition: transform var(--duration-normal) var(--easing-overshoot);
+}
+
+.classic-stick.on .pad-knob {
+  background: var(--color-stick-knob-active);
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .classic-stick .pad-knob {
+    transition: none;
+  }
+}
+
+/* over a stage that stands above the touch buttons, the pause button stands in the HUD's top row
+   (src/ui/screen/pause-place.js) */
+.tb-pause {
+  position: absolute;
+  top: var(--pause-top, calc(8px + var(--sat)));
+  right: var(--pause-right, calc(8px + var(--sar)));
+  width: 44px;
+  height: 44px;
+  pointer-events: auto;
+  font-family: var(--font-display);
+  font-size: var(--font-size-sm);
+  background: var(--color-touch-pause);
+  border: 2px solid var(--color-touch-pause-border);
+  border-radius: var(--radius-xl);
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.tb-pause:active {
+  background: var(--color-accent);
+  color: var(--color-ink);
+}
+
+/* in the HUD's top row the pause button is one more of its plaques, drawn as the canvas draws them
+   (src/render/hud/hud-frames.js) in the game's own pixels (--pause-pixel): a dark plate 2 pixels in,
+   the score's carved frame, and two bars in the clock's sand over the HUD text's dark shadow. Only
+   its reach (::after) takes a thumb's 44px, past its edges, where nothing else answers a tap */
+.pause-in-hud .tb-pause {
+  --pause-plate: var(--color-hud-plate);
+  --pause-bars: var(--color-text);
+  --pause-bar-size: calc(3 * var(--pause-pixel)) calc(10 * var(--pause-pixel));
+  --pause-bar-left: calc(50% - 2.5 * var(--pause-pixel));
+  --pause-bar-right: calc(50% + 2.5 * var(--pause-pixel));
+  --pause-shade: var(--pause-pixel);
+
+  width: var(--pause-size);
+  height: var(--pause-size);
+  border: 0;
+  border-radius: 0;
+  color: var(--color-clear);
+  background-color: var(--color-clear);
+  background-image:
+    linear-gradient(var(--pause-bars) 0 0), linear-gradient(var(--pause-bars) 0 0),
+    linear-gradient(var(--color-hud-shadow) 0 0), linear-gradient(var(--color-hud-shadow) 0 0),
+    linear-gradient(var(--pause-plate) 0 0);
+  background-repeat: no-repeat;
+  background-position:
+    var(--pause-bar-left) 50%,
+    var(--pause-bar-right) 50%,
+    calc(var(--pause-bar-left) + var(--pause-shade)) calc(50% + var(--pause-shade)),
+    calc(var(--pause-bar-right) + var(--pause-shade)) calc(50% + var(--pause-shade)),
+    50% 50%;
+  background-size:
+    var(--pause-bar-size),
+    var(--pause-bar-size),
+    var(--pause-bar-size),
+    var(--pause-bar-size),
+    calc(100% - 4 * var(--pause-pixel)) calc(100% - 4 * var(--pause-pixel));
+}
+
+.pause-in-hud .tb-pause::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: solid var(--color-clear);
+  border-width: calc(5.5 * var(--pause-pixel)) calc(6 * var(--pause-pixel));
+  border-image: url('../assets/ui/hud/score-frame.png') 11 12 round;
+  image-rendering: pixelated;
+}
+
+.pause-in-hud .tb-pause::after {
+  content: '';
+  position: absolute;
+  inset: min(0px, (var(--pause-size) - 44px) / 2);
+}
+
+.pause-in-hud .tb-pause:active {
+  --pause-plate: var(--color-accent);
+  --pause-bars: var(--color-ink);
+}
+
+.rotate {
+  display: none;
+}
+
+/* the hint follows the title's note in the column rather than sitting on the bottom edge, where a
+   note that wraps on a narrow phone ran into it */
+@media (orientation: portrait) {
+  body.touch-on .rotate {
+    display: block;
+    max-width: 30ch;
+    margin: 4px 0 0;
+    text-align: center;
+    font-family: var(--font-display);
+    font-size: var(--font-size-xs);
+    color: var(--color-text-muted);
+    pointer-events: none;
+  }
+}

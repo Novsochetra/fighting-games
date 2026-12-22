@@ -14,7 +14,8 @@ import {
 import { waitUntil } from '../../../support/render-arcade.tsx';
 
 const templeBoard = { ...sampleBoard(), week: [run('Vanna', 77000, { hero: 'moss' })] };
-const twoGames = () => boardFetch({ second: true, boards: { [SECOND_GAME.id]: templeBoard } });
+const twoGames = () =>
+  boardFetch({ only: 'steel-and-dust', second: true, boards: { [SECOND_GAME.id]: templeBoard } });
 
 const chips = () => [...document.querySelectorAll('#board-games .game-picker__game')];
 const picked = () => chips().find((chip) => chip.getAttribute('aria-pressed') === 'true');
@@ -66,7 +67,7 @@ describe('a leaderboard for each game', () => {
   });
 
   it('shows no row to pick from while only one game has a board', async () => {
-    const { fetchFn } = boardFetch();
+    const { fetchFn } = boardFetch({ only: 'steel-and-dust' });
     await openLeaderboard(fetchFn);
     await boardShows('Sok Dara');
     expect(byId('board-games')).toBeNull();

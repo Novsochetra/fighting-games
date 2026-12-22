@@ -1,19 +1,17 @@
 import { COLORS } from '../../art/colors.js';
 import { HUD_COLORS } from '../../art/hud-colors.js';
-import { bodyPoint } from '../../sim/fighters/body-point.js';
 import { drawText } from '../text/draw-text.js';
 
 // raiders flash a "!" during the wind-up so the player can react
 export function drawWindupWarning(painter, fighter, tickCount) {
   const move = fighter.move;
-  if (fighter.state !== 'attack' || move.calm || fighter.moveTime >= Math.min(12, move.startup)) {
+  if (fighter.state !== 'attack' || fighter.moveTime >= Math.min(12, move.startup)) {
     return;
   }
 
-  const head = fighter.def.head ? bodyPoint(fighter, fighter.def.head) : fighter.joints.head;
   drawText(painter, '!', {
-    x: head.x,
-    y: head.y - 12 * fighter.scale,
+    x: fighter.joints.head.x,
+    y: fighter.joints.head.y - 12 * fighter.scale,
     color: (tickCount >> 1) & 1 ? COLORS.gold : COLORS.red,
     scale: fighter.def.boss ? 2 : 1,
     align: 'center',

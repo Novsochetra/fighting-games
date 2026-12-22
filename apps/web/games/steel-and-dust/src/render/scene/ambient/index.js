@@ -2,17 +2,14 @@ import { drawAsh } from './ash.js';
 import { drawBats } from './bats.js';
 import { drawBirds } from './birds.js';
 import { drawBraziers } from './braziers.js';
-import { drawCloudFlash } from './cloud-flash.js';
 import { drawButterflies } from './butterflies.js';
 import { drawDevil } from './devil.js';
-import { drawDropRings } from './drop-rings.js';
 import { drawEmbers } from './embers.js';
 import { drawFireflies } from './fireflies.js';
 import { drawFlames } from './flames.js';
 import { drawGlints } from './glints.js';
 import { drawGlow } from './glow.js';
 import { drawGusts } from './gusts.js';
-import { drawWindCurl } from './wind-curl.js';
 import { drawLeaves } from './leaves.js';
 import { drawLightning } from './lightning.js';
 import { drawMirage } from './mirage.js';
@@ -25,37 +22,12 @@ import { drawSandDrift } from './sand-drift.js';
 import { drawShafts } from './shafts.js';
 import { drawShimmer } from './shimmer.js';
 import { drawSmoke } from './smoke.js';
-import { drawSplashes } from './splashes.js';
 import { drawSparks } from './sparks.js';
 import { drawSteam } from './steam.js';
-import { drawSheen } from './sheen.js';
-import { drawStrike } from './strike.js';
 import { drawTrickle } from './trickle.js';
 import { drawTumbleweeds } from './tumbleweeds.js';
 import { drawVeil } from './veil.js';
 import { drawVultures } from './vultures.js';
-import { drawRain } from './rain.js';
-import { drawFogTide } from './fog-tide.js';
-import { drawRainSpan } from './rain-span.js';
-import { drawRainSplashes } from './rain-splashes.js';
-import { drawLampIntro } from './lamp-intro.js';
-import { drawGhostLights } from './ghost-lights.js';
-import { drawWaterStrip } from './water-strip.js';
-import { drawLightSprites } from './light-sprites.js';
-import { drawSteamPuffs } from './steam-puffs.js';
-import { drawHideTell } from './hide-tell.js';
-import { drawFogDevils } from './fog-devils.js';
-import { drawLanternArcs } from './lantern-arcs.js';
-import { drawConeMotes } from './cone-motes.js';
-import { drawSteamWisps } from './steam-wisps.js';
-import { drawPuddleRings } from './puddle-rings.js';
-import { drawSeaStrip } from './sea-strip.js';
-import { drawGlowSteps } from './glow-steps.js';
-import { drawBeamSweep } from './beam-sweep.js';
-import { drawSeaTrails } from './sea-trails.js';
-import { drawLoops } from './loops.js';
-import { drawSwallows } from './swallows.js';
-import { drawSwimmers } from './swimmers.js';
 
 export { wrapX } from './motion.js';
 
@@ -69,7 +41,6 @@ const AMBIENT_EFFECTS = {
   embers: { draw: drawEmbers, color: 'embers' },
   smoke: { draw: drawSmoke, color: 'smoke' },
   gusts: { draw: drawGusts, color: 'gusts' },
-  windCurl: { draw: drawWindCurl, color: 'windCurl' },
   veil: { draw: drawVeil, color: 'veil' },
   plumes: { draw: drawPlumes, color: 'plume' },
   devil: { draw: drawDevil, color: 'devil' },
@@ -91,54 +62,20 @@ const AMBIENT_EFFECTS = {
   sandDrift: { draw: drawSandDrift, color: 'sandDrift' },
   glints: { draw: drawGlints, color: 'glints' },
   butterflies: { draw: drawButterflies, color: 'butterflies' },
-  rain: { draw: drawRain, color: 'rain' },
-  strike: { draw: drawStrike, color: 'strike' },
-  sheen: { draw: drawSheen, color: 'rain' },
-  splashes: { draw: drawSplashes, color: 'rain' },
-  cloudFlash: { draw: drawCloudFlash, color: 'strike' },
-  fogTide: { draw: drawFogTide, color: 'fogTide' },
-  rainSpan: { draw: drawRainSpan, color: 'rain' },
-  rainSplashes: { draw: drawRainSplashes, color: 'rain' },
-  lampIntro: { draw: drawLampIntro, color: 'lamps' },
-  ghostLights: { draw: drawGhostLights, color: 'ghostLights' },
-  waterStrip: { draw: drawWaterStrip, color: 'cisternWater' },
-  lightSprites: { draw: drawLightSprites, color: 'shaft' },
-  steamPuffs: { draw: drawSteamPuffs, color: 'steam' },
-  hideTell: { draw: drawHideTell, color: 'bird' },
-  fogDevils: { draw: drawFogDevils, color: 'steam' },
-  lanternArcs: { draw: drawLanternArcs, color: 'lamps' },
-  coneMotes: { draw: drawConeMotes, color: 'mote' },
-  steamWisps: { draw: drawSteamWisps, color: 'steam' },
-  puddleRings: { draw: drawPuddleRings, color: 'glints' },
-  seaStrip: { draw: drawSeaStrip, color: 'seaGlow' },
-  glowSteps: { draw: drawGlowSteps, color: 'seaGlow' },
-  beamSweep: { draw: drawBeamSweep, color: 'seaGlow' },
-  seaTrails: { draw: drawSeaTrails, color: 'seaGlow' },
-  loops: { draw: drawLoops, color: null },
-  swimmers: { draw: drawSwimmers, color: 'glints' },
-  swallows: { draw: drawSwallows, color: null },
-  dropRings: { draw: drawDropRings, color: 'rain' },
 };
 
-const hasColor = ({ color }, colors) => color === null || Boolean(colors?.[color]);
-
-// an unknown kind or a forest without the effect's color is skipped rather than breaking the frame,
-// while pictures bring their own (`color: null`);
-// an effect may take another of its road's colors (`color`: falling fluff as leaves), and may read
-// the fight it hangs over (`game`, absent on the title) and its road's painted light (`sprites`)
+// an unknown kind or a forest without the effect's color is skipped rather than breaking the frame
 export function drawAmbientEffect(painter, air) {
   const ambient = AMBIENT_EFFECTS[air.effect.kind];
-  const own = air.effect.color;
-  const colors = own ? { ...air.colors, [ambient?.color]: air.colors?.[own] } : air.colors;
-  if (ambient && hasColor(ambient, colors)) {
-    ambient.draw(painter, { ...air, colors });
+  if (ambient && air.colors?.[ambient.color]) {
+    ambient.draw(painter, air);
   }
 }
 
-export function drawAmbient(painter, { effects, plane, ...air }) {
+export function drawAmbient(painter, { effects, plane, tick, cameraX, colors }) {
   for (const effect of effects ?? []) {
     if (effect.plane === plane) {
-      drawAmbientEffect(painter, { game: null, ...air, effect });
+      drawAmbientEffect(painter, { effect, tick, cameraX, colors });
     }
   }
 }

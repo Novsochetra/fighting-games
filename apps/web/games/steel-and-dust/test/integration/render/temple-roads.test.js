@@ -49,10 +49,10 @@ function drawsOf(log, name) {
 }
 
 describe('the temple roads', () => {
-  it("walk on from Warden's Fortress, Angkor Wat at dawn and then the Bayon at dusk, on to the lake", () => {
+  it("walk on from Warden's Fortress, Angkor Wat at dawn and then the Bayon at dusk", () => {
     expect([angkor.number, bayon.number]).toEqual([11, 12]);
     expect(MISSIONS[angkor.index - 1].theme).toBe('wardenFortress');
-    expect(MISSIONS[bayon.index + 1].theme).toBe('tonleSap');
+    expect(bayon).toBe(MISSIONS.at(-1));
   });
 
   for (const temple of [angkor, bayon]) {
@@ -74,11 +74,11 @@ describe('the temple roads', () => {
     it(`show ${temple.name}'s temple door on the last screen, cut by the road's end`, () => {
       const lastCamera = temple.length - VIEW_WIDTH;
       const door = temple.props.at(-1);
-      const { file, feetY, paintedRight } = PROP_SPRITES[door.kind];
+      const { file, feetY, screenEdge } = PROP_SPRITES[door.kind];
       expect(door.kind).toBe(`${temple.theme}Door`);
       const [[x, y]] = drawsOf(renderAt(temple, lastCamera), file.split('/').at(-1));
       expect(x).toBeGreaterThanOrEqual(lastCamera);
-      expect(Math.abs(x + paintedRight / 2 - temple.length)).toBeLessThanOrEqual(0.5);
+      expect(Math.abs(x + screenEdge / 2 - temple.length)).toBeLessThanOrEqual(0.5);
       expect(Math.abs(y + feetY / 2 - door.y)).toBeLessThanOrEqual(0.5);
     });
   }

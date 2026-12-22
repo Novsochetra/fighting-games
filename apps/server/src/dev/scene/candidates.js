@@ -1,7 +1,7 @@
 import {
   valueAt,
   withValue,
-} from '../../../../web/games/steel-and-dust/dev/tour/src/editor/spec-ops.js';
+} from '../../../../web/games/steel-and-dust-2/dev/tour/src/editor/spec-ops.js';
 import { elementPatches, elementsAt } from './element-patches.js';
 import { namesOf, nearness } from './entry-shape.js';
 import { fieldPatches } from './field-patches.js';

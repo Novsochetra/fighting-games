@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest';
 import { RUN_SPEED, VIEW_WIDTH } from '../../../src/config.js';
-import { HEROES } from '../../../src/data/heroes.js';
 import { MISSIONS } from '../../../src/data/missions/index.js';
 import { FADE_TICKS, liftOn, startOf } from '../../../src/sim/brains/player/doorway-steps.js';
 import { followFloor } from '../../../src/sim/fighters/terrain-motion.js';
@@ -13,7 +12,7 @@ import { createTestGame, press, runTicks } from '../../support/test-game.js';
 // every sound the game sends out kept with the tick it went on
 function clearedAt(missionIndex, { offset = 200, hero = 'moss' } = {}) {
   const heard = [];
-  const io = { sfx: (key, _, where) => heard.push({ tick: game.tickCount, key, x: where?.x }) };
+  const io = { sfx: (key) => heard.push({ tick: game.tickCount, key }) };
   const game = createTestGame({ settings: { hero }, io });
   selectMission(game, missionIndex);
   startPlay(game);
@@ -42,8 +41,6 @@ function runUntil(game, done, limit = 1500) {
   return ticks;
 }
 
-const smashed = (game) => game.wallSmashed;
-const TONLE_SAP = MISSIONS.findIndex((mission) => mission.theme === 'tonleSap');
 const gone = (game) => game.gateRun?.phase === 'gone';
 
 describe('the hero leaving a cleared road', () => {
@@ -56,10 +53,7 @@ describe('the hero leaving a cleared road', () => {
     expect(game.player.facing).toBe(1);
   });
 
-  // every road but the last two closes on a door; the Tonle Sap's gate has its own case below
-  const doors = MISSIONS.slice(0, -1).filter((mission) => mission.wayOut.standsOpen);
-
-  for (const mission of doors) {
+  for (const mission of MISSIONS.slice(0, -1)) {
     it(`walks up ${mission.name}'s steps and into its door, smashing nothing`, () => {
       const { doorway } = mission.wayOut;
 
@@ -74,10 +68,7 @@ describe('the hero leaving a cleared road', () => {
         expect(game.gateRun.alpha).toBe(0);
         expect(game.player.x).toBeGreaterThan(doorway.left);
         expect(game.player.x).toBeLessThan(doorway.right + RUN_SPEED);
-        expect(game.wallSmashed).toBe(false);
-        // blocks on the road behind, which the hero was put past, still fall as he goes
-        const atDoor = (sound) => (sound.x ?? Infinity) >= mission.zones.at(-1).left;
-        expect(heard.some((sound) => sound.key === 'break' && atDoor(sound))).toBe(false);
+        expect(heard.some((sound) => sound.key === 'break')).toBe(false);
         runUntil(game, () => game.missionIndex === mission.index + 1);
       }
     });
@@ -98,25 +89,10 @@ describe('the hero leaving a cleared road', () => {
     expect(lifts.at(-1)).toBe(rise);
   });
 
-  it("goes up the step into the Tonle Sap's tower door at the end of its road", () => {
-    const { game } = clearedAt(TONLE_SAP);
-    const { doorway, face } = MISSIONS[TONLE_SAP].wayOut;
-
-    runUntil(game, smashed);
-    expect(game.player.x).toBeLessThan(face);
-    expect(face).toBeLessThan(doorway.left);
-
-    runUntil(game, gone);
-    expect(doorway.dark).toBe(true);
-    expect(game.gateRun.alpha).toBe(0);
-    expect(game.player.x).toBeGreaterThan(doorway.left);
-  });
-
   it("steps into a door's black hole and fades into the dark a little at a time", () => {
     const { game } = clearedAt(8);
     runUntil(game, () => game.gateRun?.phase === 'enter');
     const { doorway } = game.gateRun;
-    expect(doorway.dark).toBe(true);
     expect(game.player.x).toBeGreaterThanOrEqual(doorway.left);
     const shown = [];
 
@@ -131,22 +107,13 @@ describe('the hero leaving a cleared road', () => {
     expect(game.player.state).toBe('idle');
   });
 
-  it('lands the heavy blow on the gate with every Shade, whatever their weapon', () => {
-    for (const { id } of HEROES) {
-      const { game } = clearedAt(TONLE_SAP, { hero: id });
-      runUntil(game, smashed);
-      expect(game.player.move.id).toBe('K1');
-      expect(game.player.hitboxActive).toBe(true);
-    }
-  });
-
-  it('holds the summary until the hero is gone, and sounds the smash and the summary once each', () => {
-    const { game, heard } = clearedAt(TONLE_SAP, { offset: 30 });
+  it('holds the summary until the hero is gone, and sounds the summary once', () => {
+    const { game, heard } = clearedAt(0, { offset: 30 });
     runUntil(game, () => game.gateRun?.phase === 'through');
     expect(game.clearTime).toBe(WAY_OUT_AT);
-    runUntil(game, () => game.missionIndex === TONLE_SAP + 1);
+    runUntil(game, () => game.missionIndex === 1);
     const count = (key) => heard.filter((sound) => sound.key === key).length;
-    expect([count('break'), count('ko'), count('tallyOpen'), count('wipe')]).toEqual([1, 1, 1, 1]);
+    expect([count('break'), count('tallyOpen'), count('wipe')]).toEqual([0, 1, 1]);
   });
 
   it('lets go of a charge still held as the clear began, to run for the door', () => {
@@ -165,20 +132,24 @@ describe('the hero leaving a cleared road', () => {
     expect(game.player.x).toBeGreaterThan(MISSIONS[5].wayOut.doorway.left);
   });
 
-  it('goes on with the hero in triumph when the clear comes short of the closing wall', () => {
+  it('goes on with the hero in triumph when the clear comes short of the door', () => {
     const { game } = clearedAt(4);
     game.player.x = 300;
     game.camera.x = 0;
     game.arena = null;
-    runUntil(game, () => game.missionIndex === 5);
-    expect(game.wallSmashed).toBe(false);
+    let ranOut = false;
+    runUntil(game, () => {
+      ranOut ||= game.gateRun?.way === 'out';
+
+      return game.missionIndex === 5;
+    });
+    expect(ranOut).toBe(false);
   });
 
   it('keeps the hero in triumph at the end of the last road, with no next one to run to', () => {
     const { game } = clearedAt(MISSIONS.length - 1);
     runUntil(game, () => game.mode === 'clear');
     expect(game.gateRun).toBeNull();
-    expect(game.wallSmashed).toBe(false);
     expect(game.player.state).toBe('win');
   });
 });
@@ -209,18 +180,8 @@ describe('the hero coming onto the next road', () => {
     expect(game.player.state).toBe('idle');
   });
 
-  it("comes onto the Kulen road out of the Tonle Sap's tower door, burst in", () => {
-    const { game } = clearedAt(TONLE_SAP);
-    runUntil(game, () => game.missionIndex === TONLE_SAP + 1);
-    const { wayIn } = MISSIONS[TONLE_SAP + 1];
-    expect(wayIn.wall.kind).toBe('poolDoorBroken');
-    expect(game.gateRun.doorway).toBe(wayIn);
-    runUntil(game, () => !game.gateRun);
-    expect(game.player.x).toBeGreaterThan(wayIn.right);
-  });
-
   it('comes out of the doorway of every wall a road starts on', () => {
-    for (const mission of MISSIONS.slice(0, -2)) {
+    for (const mission of MISSIONS.slice(0, -1)) {
       const { game } = clearedAt(mission.index);
       runUntil(game, () => game.missionIndex === mission.index + 1);
       expect(game.gateRun.doorway).toBe(MISSIONS[mission.index + 1].wayIn);

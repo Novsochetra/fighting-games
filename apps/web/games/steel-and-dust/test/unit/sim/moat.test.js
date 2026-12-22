@@ -12,7 +12,6 @@ import { buildTerrain, useTerrain } from '../../support/terrain-game.js';
 const [FROM, TO] = [200, 244];
 const ROAD = buildTerrain({ moats: [[FROM, TO]] });
 const WIDE_ROAD = buildTerrain({ moats: [[FROM, FROM + 200]] });
-const GULLY_ROAD = buildTerrain({ gullies: [[FROM, TO]] });
 
 function moatGame(road = ROAD) {
   const { game, sounds } = createLootGame();
@@ -40,12 +39,6 @@ describe('the edge of a moat', () => {
     expect(walker.x).toBe(FROM - 1);
     expect(blockWall(ROAD, jumper, { x: FROM - 1, y: GROUND_Y - 20 })).toBe(0);
     expect(jumper.x).toBe(FROM + 1);
-  });
-
-  it("stops the hero's feet too", () => {
-    const hero = { x: FROM + 1, y: GROUND_Y, airborne: false, side: 'player' };
-
-    expect(blockWall(ROAD, hero, { x: FROM - 1, y: GROUND_Y })).toBe(1);
   });
 
   it('stops a push at the edge', () => {
@@ -162,15 +155,6 @@ describe('the hero or a boss in the moat', () => {
     expect(hero.invincible).toBe(MOAT.heroInvincible);
   });
 
-  it('sets a hero hauled out of a gap open to the air well back from its edge', () => {
-    const { game } = moatGame(buildTerrain({ moats: [[FROM, TO, 'air']] }));
-    const hero = fallingIn(game.player, FROM + 6);
-
-    updateMoat(game);
-
-    expect(hero).toMatchObject({ x: FROM - 40, y: GROUND_Y, airborne: false });
-  });
-
   it('hauls a boss out unharmed rather than ringing it out', () => {
     const { game } = moatGame();
     const boss = fallingIn(spawnEnemy(game, 'naga', FROM + 6), FROM + 6);
@@ -193,38 +177,5 @@ describe('loot over the moat', () => {
     updateMoat(game);
 
     expect(game.loot).toEqual([ashore]);
-  });
-});
-
-describe('the edge of a gully', () => {
-  it("lets the hero's feet walk off it, and stops a raider's", () => {
-    const hero = { x: FROM + 1, y: GROUND_Y, airborne: false, side: 'player' };
-    const raider = { x: FROM + 1, y: GROUND_Y, airborne: false, side: 'enemy' };
-
-    expect(blockWall(GULLY_ROAD, hero, { x: FROM - 1, y: GROUND_Y })).toBe(0);
-    expect(hero.x).toBe(FROM + 1);
-    expect(blockWall(GULLY_ROAD, raider, { x: FROM - 1, y: GROUND_Y })).toBe(1);
-  });
-
-  it('lets the hero climb out on the side he faces, though the bank behind him is nearer', () => {
-    const { game } = moatGame(GULLY_ROAD);
-    const hero = fallingIn(game.player, FROM + 2);
-    hero.facing = 1;
-    const health = hero.hp;
-
-    updateMoat(game);
-
-    expect(hero.x).toBe(TO + MOAT.bankIn);
-    expect(hero.hp).toBe(health - MOAT.heroDamage);
-  });
-});
-
-describe('a gully whose way back is gone', () => {
-  it('lets the hero out on its far bank, whichever way he faces and however near the other is', () => {
-    const { game } = moatGame(buildTerrain({ gullies: [[FROM, TO, 'pool', 'onward']] }));
-    Object.assign(fallingIn(game.player, FROM + 4), { facing: -1 });
-    updateMoat(game);
-
-    expect(game.player.x).toBe(TO + MOAT.bankIn);
   });
 });

@@ -4,7 +4,6 @@ import { BOLT_WARN } from '../../sim/hazards/naga-bolts.js';
 import { ORB_GROW } from '../../sim/hazards/rainbow-orb.js';
 import { SPIRIT_HEAD_UP, SWEEP_WARN } from '../../sim/hazards/spirit-nagas.js';
 import { TIDE_BREAK, TIDE_RISE } from '../../sim/hazards/tides.js';
-import { sheetOf } from '../../data/fx-sprites.js';
 import { drawText } from '../text/draw-text.js';
 import { drawFxFrame, fxFrameAt } from './fx-sheets.js';
 
@@ -27,11 +26,10 @@ function tideFrame(tide) {
 
 export function drawTide(painter, tide, sheets) {
   drawFxFrame(painter, sheets, {
-    name: sheetOf(tide, 'tide'),
+    name: 'tide',
     frame: tideFrame(tide),
     x: tide.x,
     y: tide.y,
-    scale: tide.size,
     facing: tide.direction,
   });
 }

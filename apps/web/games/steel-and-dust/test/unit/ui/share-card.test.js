@@ -1,6 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
 import { HERO_THEMES } from '../../../src/art/hero-themes.js';
-import { MISSIONS } from '../../../src/data/missions/index.js';
 import { CARD_SIZE, drawShareCard } from '../../../src/ui/share/share-card.js';
 import { cardWords, shareText } from '../../../src/ui/share/share-text.js';
 
@@ -20,9 +19,8 @@ describe('the words a run is shared with', () => {
     expect(shareText(run(), null)).toBe(
       'I reached mission 8 of Steel & Dust as Bokator with 48,210 points. Can you beat me?',
     );
-    const cleared = run({ cleared: true, mission: MISSIONS.length, hero: 'angkor' });
-    expect(shareText(cleared, { week: 2 })).toBe(
-      `I cleared all ${MISSIONS.length} missions of Steel & Dust as Angkor Warrior with 48,210 points, #2 on this week's board. Can you beat me?`,
+    expect(shareText(run({ cleared: true, mission: 12, hero: 'angkor' }), { week: 2 })).toBe(
+      "I cleared all 12 missions of Steel & Dust as Angkor Warrior with 48,210 points, #2 on this week's board. Can you beat me?",
     );
   });
 
@@ -35,7 +33,7 @@ describe('the words a run is shared with', () => {
       player: '',
     });
     expect(cardWords(run({ cleared: true }), null)).toMatchObject({
-      reached: `All ${MISSIONS.length} missions clear!`,
+      reached: 'All 12 missions clear!',
       rank: '',
     });
   });

@@ -135,12 +135,6 @@ export class MenuController {
     }
   }
 
-  // a run begun from the Shades lays the menus out for play on the next sync, even when a run was
-  // already under way (the map tour starts one mission from another, play to play)
-  forgetMode() {
-    this.state.mode = null;
-  }
-
   // returns true when the mode changed, so the caller can show or hide the touch controls
   sync() {
     if (this.game.mode === this.state.mode) {

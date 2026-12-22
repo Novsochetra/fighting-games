@@ -1,4 +1,3 @@
-import { leapOntoLookout } from './lookout.js';
 import { missionOf } from './mission.js';
 
 const REINFORCEMENT_EVERY = 420;
@@ -18,7 +17,7 @@ export function callReinforcements(game) {
   const helpers = game.fighters.filter(
     (fighter) => fighter.side === 'enemy' && !fighter.def.boss && fighter.state !== 'ko',
   );
-  if (helpers.length < 2 && !leapOntoLookout(game)) {
+  if (helpers.length < 2) {
     const kinds = missionOf(game).reinforcements;
     const kind = kinds[(Math.random() * kinds.length) | 0];
     game.stage.spawnQueue.push({ kind, side: Math.random() < 0.5 ? -1 : 1, delay: 1 });

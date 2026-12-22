@@ -15,7 +15,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from painting_layers import column_cost  # noqa: E402
 from tonle_sap_sprites import CONCEPTS, fold  # noqa: E402
 
-GAME = Path(__file__).resolve().parent.parent / 'apps/web/games/steel-and-dust/assets'
+GAME = Path(__file__).resolve().parent.parent / 'apps/web/games/steel-and-dust-2/assets'
 BACKDROPS = GAME / 'backdrops/tonle-sap'
 # the first row of the chop painting's crests, at the scale tonle_sap_round5.py cut it
 CHOP_TOP = 124

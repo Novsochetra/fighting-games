@@ -11,18 +11,11 @@ export function isBossUltimate(fighter) {
   );
 }
 
-// how far the world dims behind a boss loosing its ultimate, deepest while it gathers itself
-export function ultimateDim(fighter) {
-  if (!isBossUltimate(fighter)) {
-    return 0;
-  }
-
-  return fighter.moveTime < fighter.move.startup ? 0.5 : 0.3;
-}
-
+// the world dims behind a boss loosing its ultimate, deepest while it gathers itself
 export function dimForBossUltimate(painter, fighter, cameraX) {
+  const gathering = fighter.moveTime < fighter.move.startup;
   painter
-    .alpha(ultimateDim(fighter))
+    .alpha(gathering ? 0.5 : 0.3)
     .use(BOSS_ULT_COLORS[fighter.kind].dim)
     .rect(cameraX - 8, -8, VIEW_WIDTH + 16, VIEW_HEIGHT + 16);
   painter.alpha(1);

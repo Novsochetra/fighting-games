@@ -8,10 +8,11 @@ It runs on Railway, with Postgres for the supporters list (`docs/deploy-railway.
 
 ## Games
 
-| Game                              | Folder                                                                      |
-| --------------------------------- | --------------------------------------------------------------------------- |
-| Steel & Dust, a pixel-art brawler | [`apps/web/games/steel-and-dust/`](apps/web/games/steel-and-dust/README.md) |
-| គិតលុយ (Kit Luy), riel counting   | [`apps/web/games/kit-luy/`](apps/web/games/kit-luy/README.md)               |
+| Game                              | Folder                                                                          |
+| --------------------------------- | ------------------------------------------------------------------------------- |
+| Steel & Dust, a pixel-art brawler | [`apps/web/games/steel-and-dust/`](apps/web/games/steel-and-dust/README.md)     |
+| Steel & Dust 2, its next missions | [`apps/web/games/steel-and-dust-2/`](apps/web/games/steel-and-dust-2/README.md) |
+| គិតលុយ (Kit Luy), riel counting   | [`apps/web/games/kit-luy/`](apps/web/games/kit-luy/README.md)                   |
 
 ## Run it
 

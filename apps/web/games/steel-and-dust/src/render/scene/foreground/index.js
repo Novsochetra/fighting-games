@@ -6,10 +6,8 @@ import { drawScrap } from './scrap.js';
 import { drawScrub } from './scrub.js';
 import { drawSpikes } from './spikes.js';
 
-// a painted theme names its kind; the drawn desert roads have none and lie in rubble, and a road
-// whose own front layers stand before the fighters lays nothing more there (`none`)
+// a painted theme names its kind; the drawn desert roads have none and lie in rubble
 const FOREGROUND_KINDS = {
-  none: () => {},
   ferns: drawFern,
   rubble: drawRubble,
   scrub: drawScrub,
@@ -20,10 +18,6 @@ const FOREGROUND_KINDS = {
 
 // what lies in front of the fighters scrolls faster than the world, for depth
 export function drawForeground(painter, cameraX, colors, tick) {
-  if (colors.kind === 'none') {
-    return;
-  }
-
   const draw = FOREGROUND_KINDS[colors.kind] ?? drawRubble;
   const offset = cameraX * 1.25;
   const first = Math.floor(offset / 170) - 1;

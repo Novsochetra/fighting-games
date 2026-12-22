@@ -3,13 +3,10 @@ import { START_LIVES } from '../data/player.js';
 import { missionAt } from '../data/missions/index.js';
 import { createFighter } from './fighters/create-fighter.js';
 import { takeOwnWeapon } from './fighters/loadout.js';
-import { plankPlatforms } from './hazards/falling-planks.js';
-import { floatingDecks } from './hazards/flood-decks.js';
 import { createRoadHazards } from './hazards/road-hazards.js';
 import { createCrates } from './items/crates.js';
 import { refreshPose } from './pose/refresh-pose.js';
 import { attachScarf } from './pose/scarf.js';
-import { createFloods, hasFlood } from './stage/create-floods.js';
 import { groundAt } from './stage/terrain.js';
 import { createPartner, partnerStart } from './coop/partner.js';
 
@@ -31,33 +28,9 @@ function partnerFor(game, terrain) {
   return game.coop ? createPartner(game, terrain, partnerStart(START_X)) : null;
 }
 
-// a road with boats, planks that give way or blocks that fall and stay gets its own set of
-// platforms for the run, as its boats move, its planks fall and its blocks land, and one with a
-// flood its own waters, as they rise
-export function terrainFor(mission, { boats, fallingPlanks, fallingBlocks }) {
-  const terrain = hasFlood(mission)
-    ? {
-        ...mission.terrain,
-        platforms: floatingDecks(mission.terrain.platforms),
-        floods: createFloods(mission),
-      }
-    : mission.terrain;
-  const runOwn = [
-    ...boats,
-    ...boats.flatMap(({ roofs = [] }) => roofs),
-    ...plankPlatforms(fallingPlanks),
-  ];
-  if (!runOwn.length && !fallingBlocks.some((block) => block.stays)) {
-    return terrain;
-  }
-
-  return { ...terrain, platforms: [...terrain.platforms, ...runOwn] };
-}
-
 function resetWorld(game, player, missionIndex) {
   const mission = missionAt(missionIndex);
   const partner = partnerFor(game, mission.terrain);
-  const hazards = createRoadHazards(mission);
   Object.assign(game, {
     fighters: partner ? [player, partner] : [player],
     player,
@@ -75,8 +48,8 @@ function resetWorld(game, player, missionIndex) {
     lootFx: [],
     lootSeed: lootSeedFor(missionIndex),
     crates: createCrates(mission.crates),
-    ...hazards,
-    terrain: terrainFor(mission, hazards),
+    ...createRoadHazards(mission),
+    terrain: mission.terrain,
     arena: null,
     missionIndex,
   });
@@ -106,7 +79,6 @@ function resetScore(game) {
     lootTime: 0,
     clearTime: 0,
     gateRun: null,
-    wallSmashed: false,
     continues: 0,
     lives: START_LIVES,
     combo: { count: 0, timer: 0, damage: 0, bump: 0 },

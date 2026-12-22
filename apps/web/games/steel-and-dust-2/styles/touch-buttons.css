@@ -1,0 +1,172 @@
+/* the classic skin places nothing (src/data/skins/classic.js), so its buttons stand here, each
+   centred on its point from the cluster's bottom right corner */
+.pad-controls {
+  right: calc(14px + var(--sar));
+  bottom: calc(14px + var(--sab));
+  width: calc(258px * var(--btn));
+  height: calc(232px * var(--btn));
+}
+
+.tb {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-round);
+  cursor: pointer;
+  font-family: var(--font-display);
+  font-size: calc(var(--font-size-2xs) * var(--btn) * var(--pad-size, 1));
+  letter-spacing: var(--tracking-wide);
+  color: var(--color-white);
+  text-shadow: var(--text-shadow-pixel-xs);
+  background: var(--color-touch-button);
+  border: 2px solid var(--color-touch-border);
+  box-shadow: var(--shadow-touch-button);
+  translate: 50% 50%;
+  transition: scale var(--duration-normal) var(--easing-overshoot);
+}
+
+/* a press sinks at once under the thumb and lights up, and the release springs back a touch past
+   full size; only the size moves, which the compositor runs without painting the button again */
+.tb.on {
+  background: var(--color-touch-pressed);
+  border-color: var(--color-amber-pale);
+  color: var(--color-ink);
+  text-shadow: none;
+  scale: 0.93;
+  transition-duration: var(--duration-instant);
+}
+
+/* each press pops a ring out of the button: the touch pad flips data-pulse on every press, so a
+   quick tap, or the next press before it ends, plays it afresh */
+.tb::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border: 2px solid var(--color-touch-ring);
+  border-radius: var(--radius-round);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.tb[data-pulse='a']::after {
+  animation: touch-pop-a var(--duration-touch-pop) var(--easing-out);
+}
+
+.tb[data-pulse='b']::after {
+  animation: touch-pop-b var(--duration-touch-pop) var(--easing-out);
+}
+
+@keyframes touch-pop-a {
+  from {
+    opacity: 0.8;
+    scale: 0.9;
+  }
+
+  to {
+    opacity: 0;
+    scale: 1.4;
+  }
+}
+
+@keyframes touch-pop-b {
+  from {
+    opacity: 0.8;
+    scale: 0.9;
+  }
+
+  to {
+    opacity: 0;
+    scale: 1.4;
+  }
+}
+
+.tb-atk {
+  --pad-base: 96px;
+
+  right: calc(52px * var(--btn));
+  bottom: calc(52px * var(--btn));
+  font-size: calc(var(--font-size-caption) * var(--btn) * var(--pad-size, 1));
+  background: var(--color-touch-attack);
+  border-color: var(--color-touch-attack-border);
+}
+
+.tb-heavy {
+  --pad-base: 78px;
+
+  right: calc(146px * var(--btn));
+  bottom: calc(40px * var(--btn));
+  background: var(--color-touch-heavy);
+  border-color: var(--color-touch-heavy-border);
+}
+
+.tb-jump {
+  --pad-base: 76px;
+
+  right: calc(46px * var(--btn));
+  bottom: calc(150px * var(--btn));
+  background: var(--color-touch-jump);
+  border-color: var(--color-touch-jump-border);
+}
+
+.tb-dash {
+  --pad-base: 62px;
+
+  right: calc(130px * var(--btn));
+  bottom: calc(128px * var(--btn));
+}
+
+.tb-ult {
+  --pad-base: 56px;
+
+  right: calc(214px * var(--btn));
+  bottom: calc(112px * var(--btn));
+  color: var(--color-text-muted);
+}
+
+.tb-ult.ready {
+  color: var(--color-ink);
+  background: var(--color-touch-ult-ready);
+  border-color: var(--color-cream);
+  text-shadow: none;
+  animation: ult-ready var(--duration-pulse) var(--easing-step-2) infinite;
+}
+
+/* heavy spends the bar: with too little left it greys out, as the press would do nothing */
+.tb-heavy.empty {
+  color: var(--color-text-muted);
+  background: var(--color-touch-button);
+  border-color: var(--color-touch-border);
+}
+
+@keyframes ult-ready {
+  50% {
+    box-shadow: var(--shadow-ult-ready);
+  }
+}
+
+/* upright phones are narrow: ULT moves up between JUMP and DASH so the cluster clears the stick */
+@media (orientation: portrait) {
+  .pad-controls {
+    height: calc(256px * var(--btn));
+  }
+
+  .tb-ult {
+    right: calc(100px * var(--btn));
+    bottom: calc(212px * var(--btn));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tb-ult.ready {
+    animation: none;
+    box-shadow: var(--shadow-ult-ready-still);
+  }
+
+  .tb {
+    transition: none;
+  }
+
+  .tb[data-pulse]::after {
+    animation: none;
+  }
+}

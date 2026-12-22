@@ -1,0 +1,72 @@
+/* the camera a phone scans the computer's QR code with (src/ui/phone/phone-scan.js), drawn by
+   packages/qr-scan/src/scan-view.js over the whole game, notch and home bar included */
+.qr-scan {
+  position: fixed;
+  inset: 0;
+  z-index: var(--layer-overlay);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: calc(var(--sat) + 12px) calc(var(--sar) + 12px) calc(var(--sab) + 16px)
+    calc(var(--sal) + 12px);
+  overflow: hidden;
+  background: var(--color-black);
+}
+
+.qr-scan-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* the square to put the code in; the rest of the picture dims round it, so the eye goes there */
+.qr-scan-frame {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(56vmin, 260px);
+  aspect-ratio: 1;
+  border: 3px solid var(--color-accent);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-scan-dim);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.qr-scan-hint,
+.qr-scan-cancel {
+  position: relative;
+}
+
+.qr-scan-hint {
+  max-width: 40ch;
+  margin: 0;
+  padding: 6px 12px;
+  border-radius: var(--radius-md);
+  background: var(--color-backdrop-strong);
+  font-size: var(--font-size-sm);
+  text-align: center;
+  text-shadow: var(--text-shadow-pixel-xs);
+}
+
+.qr-scan-cancel {
+  padding: 11px 22px;
+  border: 2px solid var(--color-border);
+  border-radius: 0;
+  background: var(--color-panel);
+  box-shadow: var(--shadow-pixel-md);
+  color: var(--color-text);
+  font-family: var(--font-display);
+  font-size: var(--font-size-game-button);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.qr-scan-cancel:active {
+  transform: translate(2px, 2px);
+  box-shadow: var(--shadow-pixel-sm);
+}

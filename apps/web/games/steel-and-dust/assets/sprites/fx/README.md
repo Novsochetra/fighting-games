@@ -92,16 +92,6 @@ colors.
 | `templeBoulder.png` | 4 × 94×91 | Mirage Temple: a carved boulder rolling, a quarter turn a frame | ChatGPT image on magenta, baked with `tools/bake_magenta_sheet.py --common-grid` |
 | `crackedFloor.png` | 4 × 102×58 | Bayon: a gallery floor slab whole (0), cracking (1), breaking up (2) and fallen through (3) | ChatGPT image on magenta, baked with `tools/bake_magenta_sheet.py --common-grid` |
 | `faceTower.png` | 4 × 92×128 | Bayon: a face tower standing (0), cracking (1), coming apart (2), and one falling stone of it (3) | ChatGPT image on magenta, baked with `tools/bake_magenta_sheet.py --common-grid` |
-| `reedTell.png` | 24 × 40×28 | Reed Diver: the reed he breathes through under the water, in three makes, 8 frames each: quiet (0-3) and with his bubbles round it (4-7); its row 21 lies on the water, a game pixel to each of its own | `concepts/stages/phnom-da/scripts/pd_raider_water.py`, from the flood's own small pictures |
-| `reedFish.png` | 9 × 56×40 | the fish that leaps away half a second before he bursts up; its row 35 lies on the water | Same |
-| `siltSplash.png` | 7 × 78×99 | Phnom Da: whoever goes into its silty water, or bursts out of it | `splash.png` in the flood's ochre, by `concepts/stages/phnom-da/scripts/pd_crossings.py` |
-| `floodSplash.png` | 8 × 112×60 | Yeak: the crown of water where his club lands, and where he or a raider breaks out of the flood | `concepts/stages/phnom-da/scripts/pd_yeak_fx.py`, in the flood's colours, a game pixel to each of its own |
-| `floodBoil.png` | 6 × 44×18 | Yeak: the rings and bubbles that warn of a spout (loops) | Same |
-| `floodSpout.png` | 10 × 64×78 | Yeak: a spout of the Flood Stamp up out of the paving and falling apart | Same |
-| `floodDrift.png` | 3 × 76×40 | Yeak: what High Water carries over the causeway: a log, a thatch, a door | Same |
-| `yeakSweep.png` | 4 × 244×56 | Yeak: the air his Club Sweep cuts, round before him | Same |
-| `yeakSlam.png` | 4 × 136×110 | Yeak: the air his club cuts over his head and down | Same |
-| `laterite.png` | 8 × 48×48 | Yeak: the block he throws, turning (0-5), standing (6) and cracked before it goes (7) | Same |
 
 The workbench effects are saved in the PixelLab account's My effects under those ids, so they can be
 opened, retuned with their sliders and exported again. The lion's leap frames play once over every bound, from push-off to

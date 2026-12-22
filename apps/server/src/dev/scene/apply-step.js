@@ -1,7 +1,7 @@
 import {
   applyOp,
   entryAt,
-} from '../../../../web/games/steel-and-dust/dev/tour/src/editor/spec-ops.js';
+} from '../../../../web/games/steel-and-dust-2/dev/tour/src/editor/spec-ops.js';
 import { candidatePatches } from './candidates.js';
 import { namesOf } from './entry-shape.js';
 import { parseSource } from './source-tree.js';

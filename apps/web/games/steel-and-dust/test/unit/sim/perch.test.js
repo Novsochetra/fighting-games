@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { GROUND_Y } from '../../../src/config.js';
-import { choosePerch, perchSpot, thinkPerch } from '../../../src/sim/brains/enemy/perch.js';
+import { choosePerch, perchSpot } from '../../../src/sim/brains/enemy/perch.js';
 import { buildTerrain } from '../../support/terrain-game.js';
 
 const KEEP_AWAY = [64, 125];
@@ -70,24 +70,5 @@ describe('the platform a ranged raider throws from', () => {
     });
     const chosen = choosePerch(terrain, raider(100), hero(330), [64, 200]);
     expect(chosen).toBe(terrain.platforms[0]);
-  });
-});
-
-describe('a ranged raider up on a deck with the hero close by him', () => {
-  const thinkOn = (deck) => {
-    const terrain = buildTerrain({ platforms: [{ ...LOG, ...deck }] });
-    const y = terrain.platforms[0].y;
-    const thrower = { ...raider(220), y, airborne: false, state: 'idle', ai: { hopWait: 0 } };
-    const thought = thinkPerch({ terrain, player: hero(250, y) }, thrower, 30, KEEP_AWAY);
-
-    return { thought, dropped: thrower.airborne };
-  };
-
-  it('drops off a perch to get his distance back', () => {
-    expect(thinkOn({})).toEqual({ thought: 'moving', dropped: true });
-  });
-
-  it('stays on a roof, where he fights as on the road', () => {
-    expect(thinkOn({ roof: true })).toEqual({ thought: null, dropped: false });
   });
 });

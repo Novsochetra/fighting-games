@@ -10,19 +10,14 @@ const LEAP_SPEED = 2.2;
 // the hop peaks 53px up; anything taller than this is left alone so a raider never hops at a
 // ledge it cannot land on
 export const HOP_REACH = 48;
-// a leap up onto a roof higher than that peaks this far over it
-const OVER_ROOF = 5;
 // thinking ticks between two changes of level, so a raider never hops back and forth
 export const HOP_WAIT = 50;
-
-const liftFor = (rise) =>
-  rise > HOP_REACH ? Math.sqrt(2 * GRAVITY * (rise + OVER_ROOF)) : -HOP_VY;
 
 // the tick a hop has risen far enough to pass over a face `rise` tall (its top within a step),
 // and the tick it comes back down to that height
 export function hopTimes(rise) {
   let height = 0;
-  let lift = liftFor(rise);
+  let lift = -HOP_VY;
   let ticks = 0;
   let clear = 0;
   while (lift > 0 || height > rise) {
@@ -54,7 +49,7 @@ export function isResting(raider) {
 export function hop(game, raider, { toX, faceX, rise }) {
   const travel = toX - raider.x;
   const faceGap = faceX === null ? null : Math.abs(faceX - raider.x);
-  jump(game, raider, { vy: -liftFor(rise), vx: hopSpeed({ travel, faceGap, rise }) });
+  jump(game, raider, { vy: HOP_VY, vx: hopSpeed({ travel, faceGap, rise }) });
   raider.ai.hopWait = HOP_WAIT;
 }
 

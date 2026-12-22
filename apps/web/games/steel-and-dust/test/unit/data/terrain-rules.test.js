@@ -16,9 +16,6 @@ const isLevel = (mission, from, to) => new Set(heightsBetween(mission, from, to)
 const roadBetween = (mission, from, to) =>
   heightsBetween(mission, from, to).filter((_, i) => !waterAt(mission.terrain, from + i));
 const lockScreen = (zone) => [zone.right - VIEW_WIDTH, zone.right];
-// a road built of tiles keeps rules of its own (tile-road-rules.test.js)
-const isTileRoad = (mission) => mission.zones.some((zone) => zone.tiles);
-const PAINTED = MISSIONS.filter((mission) => !isTileRoad(mission));
 
 describe('the terrain of every mission', () => {
   it('keeps the start of the road level, where the title screen stands', () => {
@@ -29,7 +26,7 @@ describe('the terrain of every mission', () => {
   });
 
   it('rises at most 40px, with no wall taller than 24px', () => {
-    for (const mission of PAINTED) {
+    for (const mission of MISSIONS) {
       const heights = roadBetween(mission, 0, mission.length);
       expect(Math.min(...heights), mission.name).toBeGreaterThanOrEqual(GROUND_Y - MAX_RISE);
       expect(Math.max(...heights), mission.name).toBe(GROUND_Y);
@@ -43,7 +40,7 @@ describe('the terrain of every mission', () => {
   });
 
   it('keeps boss arenas flat and every zone wall on level ground', () => {
-    for (const mission of PAINTED) {
+    for (const mission of MISSIONS) {
       for (const zone of mission.zones) {
         const label = `${mission.name} ${zone.label}`;
         expect(isLevel(mission, zone.left - ZONE_PAD, zone.left + ZONE_PAD), label).toBe(true);
@@ -55,10 +52,9 @@ describe('the terrain of every mission', () => {
     }
   });
 
-  // a zone on a lake locks no screen: the boats carry the fight on down it
   it('keeps the screen a zone locks on gentle: low hills and no walls', () => {
-    for (const mission of PAINTED) {
-      for (const zone of mission.zones.filter(({ lake }) => !lake)) {
+    for (const mission of MISSIONS) {
+      for (const zone of mission.zones) {
         const [from, to] = lockScreen(zone);
         const heights = heightsBetween(mission, from, to);
         const label = `${mission.name} ${zone.label}`;
@@ -82,7 +78,7 @@ describe('the terrain of every mission', () => {
   });
 
   it('builds platforms from their sprites, within jumping reach and clear of the zone walls', () => {
-    for (const mission of PAINTED) {
+    for (const mission of MISSIONS) {
       for (const platform of mission.terrain.platforms) {
         const label = `${mission.name} ${platform.kind} at ${platform.x}`;
         const sprite = PLATFORM_SPRITES[platform.kind];

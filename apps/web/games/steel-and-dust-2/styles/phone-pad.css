@@ -1,0 +1,81 @@
+/* a phone that is another game's pad (src/pad/): its stage shows no fight, only how the pad is
+   linked, which a handheld skin frames as its screen */
+body.pad-mode #game,
+body.pad-mode .tb-pause {
+  visibility: hidden;
+}
+
+.pad-screen {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px;
+  background: linear-gradient(
+    var(--color-loader-sky-top),
+    var(--color-loader-sky) 60%,
+    var(--color-loader-sky-low)
+  );
+  color: var(--color-sand);
+  text-align: center;
+}
+
+.pad-screen[hidden] {
+  display: none;
+}
+
+.pad-screen p {
+  margin: 0;
+}
+
+.pad-screen-title {
+  font-size: var(--font-size-sm);
+  letter-spacing: var(--tracking-wider);
+  color: var(--color-amber-light);
+  text-shadow: var(--text-shadow-pixel-sm);
+}
+
+.pad-screen-status,
+.pad-menu-status {
+  font-size: var(--font-size-xs);
+  letter-spacing: var(--tracking-wide);
+  text-shadow: var(--text-shadow-pixel-xs);
+}
+
+.pad-screen-status[data-way='direct'],
+.pad-menu-status[data-way='direct'] {
+  color: var(--color-mint-light);
+}
+
+.pad-screen-status[data-status='closed'],
+.pad-menu-status[data-status='closed'] {
+  color: var(--color-coral);
+}
+
+.pad-screen-keys {
+  display: flex;
+  gap: 12px;
+}
+
+/* START, the pill in the middle of any pad */
+.pad-key {
+  min-width: 86px;
+  padding: 8px 14px;
+  border-radius: var(--radius-pill);
+  font-size: var(--font-size-xs);
+  letter-spacing: var(--tracking-wide);
+  transition: scale var(--duration-instant);
+}
+
+.pad-key.on {
+  scale: 0.92;
+  color: var(--color-amber-light);
+}
+
+.pad-screen-menu {
+  padding: 6px 16px;
+  font-size: var(--font-size-2xs);
+}

@@ -1,0 +1,28 @@
+{
+  "id": "steel-and-dust-2",
+  "title": "Steel & Dust 2",
+  "tagline": "Pixel brawler",
+  "description": "Fight through the monsoon flood to the old brick tower on Phnom Da. Pick one of seven heroes and cross drowned fields, a sunken canal, a stilt village and a dark cave to the boss waiting in the tower's court, alone or with a friend beside you on one screen. More missions are on the way.",
+  "genre": "Beat 'em up",
+  "players": "1-2 players",
+  "year": 2026,
+  "controls": ["Keyboard", "Gamepad", "Touch"],
+  "cover": "assets/icons/icon-512.png",
+  "banner": "assets/ui/select/bg-landscape.png",
+  "poster": "assets/ui/select/bg-portrait.png",
+  "screenshot": "assets/screenshots/phnom-da.png",
+  "leaderboard": {
+    "heroes": [
+      { "id": "moss", "name": "Moss Shade" },
+      { "id": "firefly", "name": "Firefly Shade" },
+      { "id": "antler", "name": "Antler Spirit Shade" },
+      { "id": "blue", "name": "Blue Shade" },
+      { "id": "ember", "name": "Ember Shade" },
+      { "id": "bokator", "name": "Bokator" },
+      { "id": "angkor", "name": "Angkor Warrior" }
+    ],
+    "missions": 1,
+    "difficulties": ["Easy", "Normal", "Hard"],
+    "maxPointsPerSecond": 1000
+  }
+}

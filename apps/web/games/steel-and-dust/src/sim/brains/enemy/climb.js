@@ -50,17 +50,6 @@ function hopUp(terrain, raider, hero) {
   return { action: 'hop', toX: landingX(raider.x, edge.edgeX, side), faceX: edge.faceX, rise };
 }
 
-// a roof (`roof`) is a road of its own: whoever stands under it leaps up through it, from however far
-// down, so a hero up there never leaves his raiders waiting below
-function leapToRoof(terrain, raider, hero) {
-  const roof = platformUnder(terrain, hero.x, hero.y);
-  const isUnder = roof?.roof && raider.x > roof.x && raider.x < roof.x + roof.width;
-
-  return isUnder && raider.y > roof.y
-    ? { action: 'hop', toX: raider.x, faceX: null, rise: raider.y - roof.y }
-    : null;
-}
-
 function dropDown(terrain, raider, hero) {
   const onPlatform = platformUnder(terrain, raider.x, raider.y) !== null;
 
@@ -97,16 +86,10 @@ export function ledgeBehind(terrain, raider) {
   return floorBelow(terrain, behindX, raider.y) - raider.y > STEP_UP;
 }
 
-// melee raiders follow the hero up and down; ranged ones keep their distance and perch instead, but
-// for a roof
+// melee raiders follow the hero up and down; ranged ones keep their distance and perch instead
 function changeLevel(terrain, raider, hero) {
-  if (hero.airborne || onOneLevel(terrain, raider, hero)) {
+  if (raider.def.ranged || hero.airborne || onOneLevel(terrain, raider, hero)) {
     return null;
-  }
-
-  const roofward = leapToRoof(terrain, raider, hero);
-  if (roofward || raider.def.ranged) {
-    return roofward;
   }
 
   return raider.y > hero.y ? hopUp(terrain, raider, hero) : dropDown(terrain, raider, hero);

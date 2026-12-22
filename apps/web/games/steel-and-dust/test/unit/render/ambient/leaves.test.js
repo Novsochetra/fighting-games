@@ -44,29 +44,6 @@ describe('ambient leaves', () => {
     expect([...shapes].sort()).toEqual(['1x2', '2x1']);
   });
 
-  it('are petals where a road asks for them, never a level dash', () => {
-    for (const tick of ticksUpTo(120, 4)) {
-      const rects = rectsOf({ ...oneLeaf, shapes: 'petals' }, { tick });
-      const rows = rects.map(({ y, height }) => [y, y + height]).flat();
-      const tall = rects.length ? Math.max(...rows) - Math.min(...rows) : 2;
-      expect(tall).toBe(2);
-    }
-  });
-
-  it('are drawn in shapes of their own, turned either way, where a road asks for them', () => {
-    const drawn = new Set();
-    for (const tick of ticksUpTo(120, 4)) {
-      for (let seen = 1; seen <= 3; seen++) {
-        const one = (count) => rectsOf({ ...oneLeaf, count, shapes: true }, { tick });
-        const own = one(seen).slice(one(seen - 1).length);
-        const [first] = own;
-        drawn.add(own.map((rect) => `${rect.x - first.x},${rect.y - first.y}`).join(' '));
-      }
-    }
-
-    expect(drawn.size).toBeGreaterThanOrEqual(4);
-  });
-
   it('cycle through the forest leaf colors', () => {
     const emberWoods = PAINTED_THEMES.emberWoods.ambient;
     const bodies = new Set();

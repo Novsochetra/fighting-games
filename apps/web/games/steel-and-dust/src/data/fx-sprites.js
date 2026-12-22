@@ -19,9 +19,6 @@ export const FX_SPRITES = {
   crescent: { frameWidth: 96, frameHeight: 64, frames: 6, ticks: 3, anchorX: 88, anchorY: 62 },
   boulder: { frameWidth: 56, frameHeight: 56, frames: 4, ticks: 4, anchorX: 28, anchorY: 28 },
   shards: { frameWidth: 64, frameHeight: 64, frames: 6, ticks: 4, anchorX: 32, anchorY: 63 },
-  // the Colossus's boulder and its burst, turned to the Boulder Thrower's grey stone
-  stoneBoulder: { frameWidth: 56, frameHeight: 56, frames: 4, ticks: 4, anchorX: 28, anchorY: 28 },
-  stoneShards: { frameWidth: 64, frameHeight: 64, frames: 6, ticks: 4, anchorX: 32, anchorY: 63 },
   spike: { frameWidth: 64, frameHeight: 96, frames: 8, ticks: 4, anchorX: 32, anchorY: 95 },
   bamboo: { frameWidth: 160, frameHeight: 168, frames: 4, ticks: 6, anchorX: 40, anchorY: 166 },
   stars: { frameWidth: 56, frameHeight: 32, frames: 4, ticks: 4, anchorX: 28, anchorY: 16 },
@@ -55,12 +52,6 @@ export const FX_SPRITES = {
   mirageBolt: { frameWidth: 48, frameHeight: 24, frames: 4, ticks: 3, anchorX: 37, anchorY: 12 },
   tide: { frameWidth: 95, frameHeight: 99, frames: 8, ticks: 4, anchorX: 42, anchorY: 96 },
   splash: { frameWidth: 78, frameHeight: 99, frames: 7, ticks: 3, anchorX: 39, anchorY: 96 },
-  // the reed a diver breathes through, in three makes, each quiet (0-3) and with his bubbles (4-7),
-  // and the fish he startles, a game pixel to each of theirs (scale 2)
-  reedTell: { frameWidth: 40, frameHeight: 28, frames: 24, ticks: 9, anchorX: 20, anchorY: 21 },
-  reedFish: { frameWidth: 56, frameHeight: 40, frames: 9, ticks: 3, anchorX: 10, anchorY: 35 },
-  // the same splash out of a flood's ochre silt
-  siltSplash: { frameWidth: 78, frameHeight: 99, frames: 7, ticks: 3, anchorX: 39, anchorY: 96 },
   serpentRise: {
     frameWidth: 192,
     frameHeight: 195,
@@ -72,14 +63,6 @@ export const FX_SPRITES = {
   spiritNaga: { frameWidth: 134, frameHeight: 108, frames: 7, ticks: 4, anchorX: 91, anchorY: 43 },
   rainbowOrb: { frameWidth: 104, frameHeight: 104, frames: 8, ticks: 4, anchorX: 52, anchorY: 52 },
   nagaBolt: { frameWidth: 65, frameHeight: 53, frames: 4, ticks: 3, anchorX: 44, anchorY: 21 },
-  // the Yeak's water, light and stone, a game pixel to each of theirs (scale 2)
-  floodSplash: { frameWidth: 112, frameHeight: 60, frames: 8, ticks: 4, anchorX: 56, anchorY: 58 },
-  floodSpout: { frameWidth: 64, frameHeight: 78, frames: 10, ticks: 4, anchorX: 32, anchorY: 76 },
-  floodBoil: { frameWidth: 44, frameHeight: 18, frames: 6, ticks: 5, anchorX: 22, anchorY: 16 },
-  floodDrift: { frameWidth: 76, frameHeight: 40, frames: 3, ticks: 1, anchorX: 38, anchorY: 36 },
-  yeakSweep: { frameWidth: 244, frameHeight: 56, frames: 4, ticks: 3, anchorX: 106, anchorY: 26 },
-  yeakSlam: { frameWidth: 136, frameHeight: 110, frames: 4, ticks: 3, anchorX: 24, anchorY: 96 },
-  laterite: { frameWidth: 48, frameHeight: 48, frames: 8, ticks: 6, anchorX: 24, anchorY: 46 },
   glint: { frameWidth: 32, frameHeight: 32, frames: 4, ticks: 4, anchorX: 16, anchorY: 16 },
   parry: { frameWidth: 96, frameHeight: 96, frames: 4, ticks: 3, anchorX: 48, anchorY: 48 },
   axeWhirl: { frameWidth: 176, frameHeight: 144, frames: 6, ticks: 3, anchorX: 88, anchorY: 72 },
@@ -118,9 +101,4 @@ export function fxLength(name) {
   const sprite = FX_SPRITES[name];
 
   return sprite.frames * sprite.ticks;
-}
-
-// a rock of another look (the Boulder Thrower's grey stone) has sheets of its own, named for it
-export function sheetOf(rock, name) {
-  return rock.look ? `${rock.look}${name[0].toUpperCase()}${name.slice(1)}` : name;
 }

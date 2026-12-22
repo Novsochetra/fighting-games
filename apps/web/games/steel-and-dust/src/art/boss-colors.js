@@ -12,13 +12,4 @@ export const BOSS_ULT_COLORS = {
   brute: { dim: '#120404', title: '#ff4a3a', ring: '#ffb09a' },
   guardian: { dim: '#0d0818', title: '#ffd85a', ring: '#fff3c0' },
   naga: { dim: '#02101a', title: '#7ff0ff', ring: '#e6fbff' },
-  khla: { dim: '#0a1206', title: '#ffb43a', ring: '#ffe2a8' },
-  crocKing: { dim: '#040e08', title: '#e4c25a', ring: '#f0e2b0' },
-  neakta: { dim: '#0d0a06', title: '#ffd27a', ring: '#fff3c4' },
-  khleng: { dim: '#1c0a08', title: '#ffb050', ring: '#ffe6a8' },
-  thmor: { dim: '#0c141a', title: '#f8e8a0', ring: '#dcd8c0' },
-  lamplighter: { dim: '#0e1c22', title: '#ffc860', ring: '#d6f6ee' },
-  yutthka: { dim: '#08161e', title: '#e8b860', ring: '#b8f4ff' },
-  yeak: { dim: '#1a130a', title: '#ffd27a', ring: '#efe6cc' },
-  pheh: { dim: '#1a0a04', title: '#ffb04a', ring: '#ffe4b0' },
 };

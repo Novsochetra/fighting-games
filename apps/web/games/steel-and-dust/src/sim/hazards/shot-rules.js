@@ -5,7 +5,6 @@ import { FORGE_RULES } from './forge-rules.js';
 import { MOAT_RULES } from './moat-rules.js';
 import { STORM_RULES } from './storm-rules.js';
 import { TEMPLE_RULES } from './temple-rules.js';
-import { SPOUT_RULES } from './spouts.js';
 import { WARDEN_RULES } from './warden-rules.js';
 
 const KNIFE_HIT = { knockback: [1.6, 0], hitstop: 4, hitstun: 16 };
@@ -149,7 +148,6 @@ export const SHOT_RULES = {
   ...WARDEN_RULES,
   ...BAYON_RULES,
   ...MOAT_RULES,
-  ...SPOUT_RULES,
 };
 
 export function isDeflectable(shot) {

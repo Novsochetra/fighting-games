@@ -3,7 +3,6 @@ import { punch } from '../fx/camera-fx.js';
 import { addFloatText, addRing, showBanner } from '../fx/effects.js';
 import { buzz } from '../fx/haptics.js';
 import { addSparks } from '../fx/particles.js';
-import { startYielding } from '../bosses/yield.js';
 import { releaseToken } from '../fighters/tokens.js';
 import { dropLoot } from '../items/loot-drops.js';
 import { isMissionBoss } from '../stage/mission.js';
@@ -11,26 +10,15 @@ import { isFightOver, startLootTime } from '../stage/loot-time.js';
 import { endCombo } from './combo.js';
 import { shout } from './sounds.js';
 
-function flashFall(game, enemy) {
-  const y = enemy.y - 16 * enemy.scale;
-  const count = enemy.def.boss ? 24 : 12;
-  shout(game, enemy, 'die');
-  addRing(game, { x: enemy.x, y, color: COLORS.gold, big: true });
-  addSparks(game, { x: enemy.x, y, count, color: COLORS.gold, speed: 3.6 });
-}
-
 function knockOutEnemy(game, enemy, direction) {
   const boss = enemy.def.boss;
   const points = boss ? 5000 : 300;
+  const y = enemy.y - 16 * enemy.scale;
   game.score += points;
   game.io.sfx('ko', false, { x: enemy.x });
-  // one who yields is only stopped: nothing bursts off him
-  if (enemy.def.yields) {
-    startYielding(enemy);
-  } else {
-    flashFall(game, enemy);
-  }
-
+  shout(game, enemy, 'die');
+  addRing(game, { x: enemy.x, y, color: COLORS.gold, big: true });
+  addSparks(game, { x: enemy.x, y, count: boss ? 24 : 12, color: COLORS.gold, speed: 3.6 });
   addFloatText(game, {
     x: enemy.x,
     y: enemy.y - 40 * enemy.scale,
@@ -82,10 +70,6 @@ export function knockOut(game, fighter, direction) {
   fighter.vx = direction * 2.4;
   fighter.stateTime = 0;
   fighter.koBounced = false;
-  if (fighter.def?.wades) {
-    Object.assign(fighter, { airborne: false, vx: 0, vy: 0 });
-  }
-
   fighter.move = null;
   fighter.hitboxActive = false;
   releaseToken(game, fighter);

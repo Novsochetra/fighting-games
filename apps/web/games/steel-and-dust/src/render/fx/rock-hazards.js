@@ -1,9 +1,8 @@
 import { COLORS } from '../../art/colors.js';
 import { FX_COLORS } from '../../art/fx-colors.js';
-import { FX_SPRITES, sheetOf } from '../../data/fx-sprites.js';
+import { FX_SPRITES } from '../../data/fx-sprites.js';
 import { clamp } from '../../lib/math.js';
 import { drawFxFrame, fxFrameAt } from './fx-sheets.js';
-import { drawSeaSpout } from './sea-spout.js';
 
 const SHARD_BOUNCE = [0, 1, 2, 3, 2, 1];
 
@@ -21,16 +20,12 @@ export function drawLandingShadow(painter, rock) {
   painter.alpha(1);
 }
 
-const RUST = [FX_COLORS.rockDark, FX_COLORS.rock, FX_COLORS.rockLight];
-const STONE = [FX_COLORS.greyStoneDark, FX_COLORS.greyStone, FX_COLORS.greyStoneLight];
-
 export function drawBoulder(painter, rock, sheets) {
   drawLandingShadow(painter, rock);
-  const name = sheetOf(rock, 'boulder');
-  const { frames, ticks } = FX_SPRITES[name];
+  const { frames, ticks } = FX_SPRITES.boulder;
   const frame = Math.floor(rock.time / ticks) % frames;
   drawFxFrame(painter, sheets, {
-    name,
+    name: 'boulder',
     frame,
     x: rock.x,
     y: rock.y,
@@ -41,10 +36,9 @@ export function drawBoulder(painter, rock, sheets) {
 
 export function drawShard(painter, shard) {
   const y = Math.round(shard.y - 3 - SHARD_BOUNCE[shard.time % SHARD_BOUNCE.length]);
-  const [dark, rock, light] = shard.look === 'stone' ? STONE : RUST;
-  painter.use(dark).rect(shard.x - 2, y - 1, 4, 4);
-  painter.use(rock).rect(shard.x - 1, y, 2, 2);
-  painter.use(light).rect(shard.x - 1, y, 1, 1);
+  painter.use(FX_COLORS.rockDark).rect(shard.x - 2, y - 1, 4, 4);
+  painter.use(FX_COLORS.rock).rect(shard.x - 1, y, 2, 2);
+  painter.use(FX_COLORS.rockLight).rect(shard.x - 1, y, 1, 1);
 }
 
 // before it bursts up, a spike shows as a crack widening in the road
@@ -71,11 +65,6 @@ export function drawBamboo(painter, stalk, sheets) {
 export function drawSpike(painter, spike, sheets) {
   if (spike.time < 0) {
     drawCrack(painter, spike);
-    return;
-  }
-
-  if (spike.style === 'sea') {
-    drawSeaSpout(painter, spike);
     return;
   }
 

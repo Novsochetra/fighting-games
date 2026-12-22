@@ -37,7 +37,7 @@ export function isOutOfReach(fighter) {
 }
 
 export function hurtBox(fighter) {
-  if (fighter.removed || fighter.state === 'ko' || fighter.surfacing > 0 || isOutOfReach(fighter)) {
+  if (fighter.removed || fighter.state === 'ko' || isOutOfReach(fighter)) {
     return null;
   }
 

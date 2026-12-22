@@ -7,13 +7,8 @@ import { dimForBossUltimate, isBossUltimate } from './fighters/boss-ultimate.js'
 import { drawInDoorway, drawWallOverHero } from './fighters/doorway.js';
 import { drawFighter } from './fighters/draw-fighter.js';
 import { heroSheetFor } from './fighters/hero-sheets.js';
-import { drawRoadDusk } from './fighters/road-dusk.js';
 import { drawSinking } from './fighters/sinking.js';
-import { drawSurfacing } from './fighters/surfacing.js';
 import { drawTrail } from './fighters/trail.js';
-import { drawWaderMark } from './fighters/wader-mark.js';
-import { wades } from './fighters/wading.js';
-import { enemyTintOf } from './fighters/zone-tint.js';
 import { drawCarvings } from './fx/carvings.js';
 import { drawEchoes } from './fx/echoes.js';
 import { drawSoldiers } from './fx/soldiers.js';
@@ -52,13 +47,6 @@ function drawBehindFighters(painter, { game, view }) {
 
 // each hero is drawn from their own Shade's strips; a raider's sheet comes from enemySheets
 function drawOne(painter, { game, view, fighter, cameraX }) {
-  if (wades(fighter)) {
-    drawRoadDusk(painter, { game, view, fighter });
-    drawWaderMark(painter, { game, fighter });
-
-    return;
-  }
-
   if (isBossUltimate(fighter)) {
     dimForBossUltimate(painter, fighter, cameraX);
   }
@@ -66,16 +54,13 @@ function drawOne(painter, { game, view, fighter, cameraX }) {
   const sheet = heroSheetFor(view, heroIdOf(game, fighter.side === 'player' ? fighter : null));
   drawInDoorway(painter, { game, fighter }, () => {
     drawSinking(painter, fighter, () =>
-      drawSurfacing(painter, fighter, () =>
-        drawFighter(painter, {
-          fighter,
-          sheet,
-          enemySheets: view.enemySheets,
-          tickCount: game.tickCount,
-          floor: floorBelow(game.terrain, fighter.x, fighter.y),
-          zoneTint: fighter.side === 'player' ? null : enemyTintOf(game, view, fighter),
-        }),
-      ),
+      drawFighter(painter, {
+        fighter,
+        sheet,
+        enemySheets: view.enemySheets,
+        tickCount: game.tickCount,
+        floor: floorBelow(game.terrain, fighter.x, fighter.y),
+      }),
     );
     drawTrail(painter, { fighter, sheet });
   });
@@ -116,11 +101,4 @@ export function drawFighters(painter, { game, view, cameraX }) {
   }
 
   drawWallOverHero(painter, { game, sheets: view.propSheets });
-}
-
-// the hero always stands in front of the raiders, so he is drawn again over a cover laid over one
-export function drawHeroesOver(painter, { game, view, cameraX }) {
-  for (const fighter of game.fighters.filter((each) => each.side === 'player')) {
-    drawOne(painter, { game, view, fighter, cameraX });
-  }
 }

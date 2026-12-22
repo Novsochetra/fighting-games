@@ -29,14 +29,10 @@ describe("a door's steps", () => {
 
 describe("the start of the hero's way through a doorway", () => {
   it("is a few steps short of a wide door's middle", () => {
-    expect(startOf({ dark: true, left: 100, right: 130 })).toBe(110.5);
+    expect(startOf({ left: 100, right: 130 })).toBe(110.5);
   });
 
   it("is a narrow door's own edge, never short of it", () => {
-    expect(startOf({ dark: true, left: 100, right: 107 })).toBe(100);
-  });
-
-  it("is a jump short of a fence's gap", () => {
-    expect(startOf({ dark: false, left: 100, right: 130 })).toBe(58);
+    expect(startOf({ left: 100, right: 107 })).toBe(100);
   });
 });
