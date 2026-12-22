@@ -23,14 +23,15 @@ const fromRoot = (root, file) => path.relative(root, file).split(path.sep).join(
 const GAME_TARGET = 'es2021';
 
 // every module the bundles were built from: a module of constants alone has its values written into
-// the code that reads them and is named in no chunk, so the chunks alone would leave it behind
+// the code that reads them and is named in no chunk, so the chunks alone would leave it behind; a
+// worker is built on its own, so it is recorded beside the page's code
 function moduleRecorder() {
-  const recorded = { ids: [] };
+  const recorded = new Set();
   const plugin = {
     name: 'record-modules',
 
     buildEnd() {
-      recorded.ids = [...this.getModuleIds()];
+      [...this.getModuleIds()].forEach((id) => recorded.add(id));
     },
   };
 
@@ -42,7 +43,10 @@ async function buildBundles({ sourceRoot, outDir, entries }) {
   const { output } = await build({
     configFile: false,
     plugins: [plugin],
+    worker: { plugins: () => [plugin] },
     root: sourceRoot,
+    // a game's worker is found beside the bundle that starts it, wherever the game is served from
+    base: './',
     publicDir: false,
     logLevel: 'warn',
     build: {
@@ -73,7 +77,7 @@ async function buildBundles({ sourceRoot, outDir, entries }) {
       fromRoot(sourceRoot, chunk.facadeModuleId),
       `${GAME_BUILD_FOLDER}/${chunk.fileName}`,
     ]);
-  const bundled = recorded.ids.filter((id) => id.startsWith(`${sourceRoot}${path.sep}`));
+  const bundled = [...recorded].filter((id) => id.startsWith(`${sourceRoot}${path.sep}`));
 
   return { bundles: new Map(bundles), bundled: bundled.map((id) => fromRoot(sourceRoot, id)) };
 }

@@ -21,6 +21,8 @@ export default defineConfig({
     ],
   },
   test: {
+    // whole matches played in a test take seconds, and far longer while the computer is busy
+    testTimeout: 30000,
     projects: [suite('unit'), suite('integration'), suite('regression')],
   },
 });

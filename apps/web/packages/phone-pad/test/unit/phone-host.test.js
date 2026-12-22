@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { padCodeOf } from '../../src/pad-phone.js';
-import { createPhoneHost, liveUrlFor } from '../../src/phone-host.js';
+import { createPhoneHost } from '../../src/phone-host.js';
 
 const PRODUCTION = 'https://arcadelive-production.up.railway.app';
 
@@ -44,20 +44,6 @@ function hostOn(href) {
     productionUrl: PRODUCTION,
   });
 }
-
-describe('the live service a page talks to', () => {
-  it('is the one on Railway for the arcade on https', () => {
-    expect(liveUrlFor(new URL('https://www.khmerarcade.games/games/x/'), PRODUCTION)).toBe(
-      PRODUCTION,
-    );
-  });
-
-  it('is the Mac’s own for the dev server, by the address the page was opened at', () => {
-    expect(liveUrlFor(new URL('http://192.168.1.20:8765/games/x/'), PRODUCTION)).toBe(
-      'http://192.168.1.20:8766',
-    );
-  });
-});
 
 describe('the code a pad page joins with', () => {
   it('is in its address, or none', () => {

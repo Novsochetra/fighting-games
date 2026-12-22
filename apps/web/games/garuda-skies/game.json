@@ -1,0 +1,14 @@
+{
+  "id": "garuda-skies",
+  "title": "Garuda Skies",
+  "tagline": "Five jets, three worlds, one sky",
+  "description": "A pixel jet dogfight. Pick one of five aircraft and fight over tropical islands, frozen fjords or the temples of Angkor, from above, from behind or from the cockpit. Fly offline against bots, or online against up to seven other pilots in a private room or a quick match.",
+  "genre": "Air combat",
+  "players": "1 to 8 players",
+  "year": 2026,
+  "controls": ["Mouse", "Keyboard", "Gamepad", "Touch"],
+  "cover": "assets/icons/icon-512.png",
+  "banner": "assets/key-art/banner.png",
+  "poster": "assets/key-art/poster.png",
+  "screenshot": "assets/screenshots/over-angkor.png"
+}

@@ -1,0 +1,72 @@
+/* the touch keys (src/data/skins/flight-stick.js): dark glass with a pale rim; a press lights a key
+   at once and only its size eases back, as eased colours cost a flight frames on a phone */
+
+/* the layer keeps its size while it is hidden, so the stick's zone can be measured; only the keys
+   and the stick take touches, so a tap anywhere else still reaches the cards */
+.touch {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.touch.is-on {
+  visibility: visible;
+}
+
+/* the touch pad gives the zone no height of its own; the sky left over it is for looking round */
+.touch .pad-zone {
+  top: 34%;
+  bottom: 0;
+}
+
+@media (orientation: portrait) {
+  .touch .pad-zone {
+    top: 58%;
+  }
+}
+
+.touch:not(.is-on) .pad-zone,
+.touch:not(.is-on) .pad-button {
+  pointer-events: none;
+}
+
+.sky-key,
+.sky-stick,
+.sky-stick .pad-knob {
+  border: 3px solid var(--color-key-line);
+  border-radius: var(--radius-round);
+  background: var(--color-key);
+}
+
+.sky-key {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-bone);
+  font-family: var(--font-plain);
+  font-size: var(--font-size-key);
+  font-weight: var(--font-weight-key);
+  transition: scale var(--duration-quick) ease-out;
+}
+
+.sky-orange,
+.sky-stick .pad-knob {
+  border-color: var(--color-orange);
+}
+
+.sky-red {
+  border-color: var(--color-red);
+}
+
+.sky-teal {
+  border-color: var(--color-teal);
+}
+
+.sky-key.on,
+.sky-stick.on .pad-knob {
+  background: var(--color-key-on);
+  color: var(--color-night);
+  scale: 0.92;
+}

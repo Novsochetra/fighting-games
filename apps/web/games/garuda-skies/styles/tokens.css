@@ -1,0 +1,20 @@
+:root {
+  --color-night: #0a1024;
+  --color-bone: #f4ecd8;
+  --color-mist: #a9b4cf;
+  --color-orange: #ff9a3c;
+  --color-red: #e8424a;
+  --color-teal: #3fd0b8;
+  --color-key: rgb(12 20 44 / 42%);
+  --color-key-line: rgb(244 236 216 / 62%);
+  --color-key-on: rgb(255 154 60 / 82%);
+
+  --font-plain: ui-monospace, menlo, consolas, monospace;
+  --font-size-key: 15px;
+  --font-size-note: 15px;
+  --font-weight-key: 700;
+  --leading-note: 1.5;
+
+  --radius-round: 50%;
+  --duration-quick: 120ms;
+}

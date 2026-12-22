@@ -1,5 +1,5 @@
+import { liveUrlFor } from '../../../../packages/host/src/live-url.js';
 import { padCodeOf, startPhonePad } from '../../../../packages/phone-pad/src/pad-phone.js';
-import { liveUrlFor } from '../../../../packages/phone-pad/src/phone-host.js';
 import { GAME_ID } from '../online/board-api.js';
 import { LIVE_SERVICE_URL } from '../online/live-service.js';
 

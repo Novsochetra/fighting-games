@@ -7,7 +7,7 @@ const HEALTH_PATH = '/api/health';
 
 export async function answer({ request, response, live }) {
   const headers = corsHeaders(request.headers, live.origins);
-  const { pathname } = new URL(request.url ?? '/', 'http://live');
+  const { pathname, searchParams } = new URL(request.url ?? '/', 'http://live');
 
   if (request.method === 'OPTIONS') {
     response.writeHead(204, headers).end();
@@ -23,17 +23,29 @@ export async function answer({ request, response, live }) {
     return;
   }
 
-  const refusal = refusalOf({ request, pathname, live });
+  const route = routeOf({ request, pathname, searchParams, live });
+  const refusal = refusalOf({ request, pathname, route, live });
   if (refusal) {
     sendLiveError(response, { ...refusal, headers });
     return;
   }
 
-  await runRoute({ request, response, route: live.routes[pathname], headers });
+  await runRoute({ response, route, headers });
 }
 
-function refusalOf({ request, pathname, live }) {
-  if (request.method !== 'POST' || !live.routes[pathname]) {
+function routeOf({ request, pathname, searchParams, live }) {
+  const read = request.method === 'GET' && live.reads[pathname];
+  if (read) {
+    return async () => read(searchParams);
+  }
+
+  const post = request.method === 'POST' && live.routes[pathname];
+
+  return post ? async () => post(await readJson(request)) : null;
+}
+
+function refusalOf({ request, pathname, route, live }) {
+  if (!route) {
     return { status: 404, reason: 'not-found' };
   }
 
@@ -48,9 +60,9 @@ function refusalOf({ request, pathname, live }) {
   return null;
 }
 
-async function runRoute({ request, response, route, headers }) {
+async function runRoute({ response, route, headers }) {
   try {
-    const json = await route(await readJson(request));
+    const json = await route();
     sendLiveJson(response, { status: 200, json, headers });
   } catch (error) {
     if (!(error instanceof PartyError)) {
