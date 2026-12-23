@@ -9,15 +9,8 @@ function element(document, tag, className, text) {
   return node;
 }
 
-function button(document, className, text) {
-  const node = element(document, 'button', `mbtn ${className}`, text);
-  node.type = 'button';
-
-  return node;
-}
-
 function codeInput(document) {
-  const input = element(document, 'input', 'phone-join-code');
+  const input = element(document, 'input', 'stone-slot phone-join-code');
   Object.assign(input, { name: 'code', maxLength: 8, autocomplete: 'off', spellcheck: false });
   input.setAttribute('autocapitalize', 'characters');
   input.setAttribute('aria-label', JOIN_WORDS.label);
@@ -25,43 +18,62 @@ function codeInput(document) {
   return input;
 }
 
-// the camera opens over the game, and what it says when it closes without a code (the camera off,
-// none there) shows under the button
-function scanParts(document, scan) {
+function noteLine(document) {
   const note = element(document, 'p', 'phone-join-note');
   note.setAttribute('role', 'status');
 
-  const open = button(document, 'primary phone-join-scan', SCAN_WORDS.open);
-  open.addEventListener('click', () => scan((said) => (note.textContent = said)));
+  return note;
+}
 
-  return [open, note];
+function scanButton(document, scan, say) {
+  const open = element(document, 'button', 'mbtn primary phone-join-scan', SCAN_WORDS.open);
+  open.type = 'button';
+  open.addEventListener('click', () => scan(say));
+
+  const list = element(document, 'div', 'mlist');
+  list.append(open);
+
+  return list;
+}
+
+function codeRow(document, input) {
+  const submit = element(document, 'button', 'stone-btn phone-join-go', JOIN_WORDS.join);
+  submit.type = 'submit';
+
+  const row = element(document, 'div', 'phone-join-row');
+  row.append(input, submit);
+
+  return row;
 }
 
 // iPhone opens a scanned link in Safari, never in the game on the home screen, so on a phone the
 // panel scans the computer's QR code itself where it has a camera (`scan`), or lets the player type
 // the code, and they stay in the game they opened
-export function joinForm(document, { join, showRoom, scan }) {
+export function joinForm(document, { join, scan }) {
   const form = element(document, 'form', 'phone-join');
   const input = codeInput(document);
-
-  const submit = element(document, 'button', 'mbtn phone-join-go', JOIN_WORDS.join);
-  submit.type = 'submit';
-  submit.classList.toggle('primary', !scan);
-
-  const instead = button(document, 'phone-join-instead', JOIN_WORDS.showCode);
+  const note = noteLine(document);
+  const say = (said) => (note.textContent = said);
 
   form.addEventListener('submit', (event) => {
     event.preventDefault();
     const code = tidyCode(input.value);
-    input.classList.toggle('is-wrong', !isRoomCode(code));
-    if (isRoomCode(code)) {
+    const right = isRoomCode(code);
+
+    input.classList.toggle('is-wrong', !right);
+    say(right ? '' : JOIN_WORDS.wrong);
+    if (right) {
       join(code);
     }
   });
-  instead.addEventListener('click', showRoom);
 
-  const ask = element(document, 'p', 'phone-join-ask', scan ? JOIN_WORDS.orType : JOIN_WORDS.ask);
-  form.append(...(scan ? scanParts(document, scan) : []), ask, input, submit, instead);
+  form.append(
+    element(document, 'p', 'phone-join-how', JOIN_WORDS.how),
+    ...(scan ? [scanButton(document, scan, say)] : []),
+    element(document, 'p', 'phone-join-ask', scan ? JOIN_WORDS.orType : JOIN_WORDS.ask),
+    codeRow(document, input),
+    note,
+  );
 
   return form;
 }

@@ -30,8 +30,6 @@ describe('game menus on the real page', () => {
 
   it('moves the highlight with the arrow keys and opens How to play with Enter', () => {
     key('ArrowDown');
-    expect(selected().textContent).toBe('2 Players');
-    key('ArrowDown');
     expect(selected().textContent).toBe('Leaderboard');
     key('ArrowDown');
     expect(selected().textContent).toBe('How to play');
@@ -43,7 +41,6 @@ describe('game menus on the real page', () => {
   });
 
   it('opens each section of Settings on a screen of its own, and changes a setting with the keys', () => {
-    key('ArrowDown');
     key('ArrowDown');
     key('ArrowDown');
     key('ArrowDown');
@@ -98,6 +95,7 @@ describe('game menus on the real page', () => {
 
   it('asks which hero to play, then starts the run with the one picked', () => {
     key('Enter');
+    key('Enter');
     expect(openMenu().id).toBe('m-heroes');
     const cards = [...document.querySelectorAll('.hero-card')];
     expect(cards.map((card) => card.dataset.hero)).toEqual([
@@ -128,8 +126,11 @@ describe('game menus on the real page', () => {
     expect(page.game.mode).toBe('play');
   });
 
-  it('goes back from the hero list to the title', () => {
+  it('goes back from the hero list to who plays, then to the title', () => {
     page.act('play');
+    page.act('startPlayers');
+    key('Escape');
+    expect(openMenu().id).toBe('m-players');
     key('Escape');
     expect(openMenu().id).toBe('m-title');
     expect(page.game.mode).toBe('title');
@@ -173,6 +174,7 @@ describe('game menus on the real page', () => {
     expect(document.getElementById('m-missions')).toBeNull();
     selectMission(page.game, 6);
     page.act('play');
+    page.act('startPlayers');
     expect(openMenu().id).toBe('m-heroes');
     page.act('hero-moss');
     expect(page.game.mode).toBe('play');
@@ -241,6 +243,7 @@ describe('game menus on the real page', () => {
 
   it('highlights the Shade played last when the list opens from the title', () => {
     page.game.settings.hero = 'blue';
+    key('Enter');
     key('Enter');
     expect(openMenu().querySelector('h2').textContent).toBe('Choose your hero');
     expect(selected().dataset.hero).toBe('blue');

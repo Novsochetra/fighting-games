@@ -212,6 +212,7 @@ describe('posting a run to the online board', () => {
     };
     const page = openPage({ storage, checkpoint });
     page.act('continueSaved');
+    page.act('startPlayers');
     page.act('hero-moss');
     expect(page.boardApi.requestTicket).not.toHaveBeenCalled();
     Object.assign(page.game.player, { hp: 0, state: 'ko', stateTime: 80, airborne: false });

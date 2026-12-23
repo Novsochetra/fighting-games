@@ -19,7 +19,7 @@ import { installTitleScene } from './ui/screen/title-scene.js';
 
 openRoad(window.location);
 const elements = findElements(document);
-const { game, audio, ui, online, phones, seat } = createSession({ window });
+const { game, audio, ui, online, phones, seats } = createSession({ window });
 const padMode = startPadMode({ window, game });
 const pad = { connected: false };
 const { layout, fullscreen, menus, act, supporters } = installUi({
@@ -31,7 +31,7 @@ const { layout, fullscreen, menus, act, supporters } = installUi({
   pad,
   online,
   phones,
-  seat,
+  seats,
 });
 const { touchPad, gamepad } = installInput({
   window,
@@ -43,7 +43,7 @@ const { touchPad, gamepad } = installInput({
   menus,
   phones,
   padMode,
-  seat,
+  seats,
 });
 layout.onFit = () => touchPad.restStick();
 if (padMode) {

@@ -5,13 +5,24 @@ import { createTestGame } from '../../support/test-game.js';
 class QuietSocket extends EventTarget {
   static OPEN = 1;
   static urls = [];
+  static last = null;
+
+  readyState = 1;
+  sent = [];
 
   constructor(url) {
     super();
     QuietSocket.urls.push(url);
+    QuietSocket.last = this;
   }
 
-  send() {}
+  send(text) {
+    this.sent.push(JSON.parse(text));
+  }
+
+  say(message) {
+    this.dispatchEvent(Object.assign(new Event('message'), { data: JSON.stringify(message) }));
+  }
 
   close() {}
 }
@@ -43,5 +54,42 @@ describe('pad mode', () => {
     expect(url.searchParams.get('role')).toBe('phone');
     expect(url.searchParams.get('code')).toBe('ABCDEF');
     expect(heard).toEqual(['joining']);
+  });
+
+  it('asks who the player is when the game has no seat for it, and again when the seat goes', () => {
+    const game = createTestGame();
+    const padMode = startPadMode({
+      window: windowAt('https://www.khmerarcade.games/games/steel-and-dust/?code=ABCDEF'),
+      game,
+    });
+    const socket = QuietSocket.last;
+    expect(game.mode).toBe('pad');
+
+    socket.say({ type: 'joined', slot: 1 });
+    expect(game.mode).toBe('pad');
+    socket.say({ type: 'seat', seat: 0 });
+    expect(game.mode).toBe('padSeat');
+
+    padMode.beSeat(2);
+    expect(game.mode).toBe('pad');
+    expect(socket.sent).toContainEqual({ type: 'seat', seat: 2 });
+
+    socket.say({ type: 'seat', seat: 0 });
+    expect(game.mode).toBe('padSeat');
+
+    socket.dispatchEvent(Object.assign(new Event('close'), { reason: 'closed' }));
+    expect(game.mode).toBe('pad');
+  });
+
+  it('asks nothing of a phone the game seats as it joins', () => {
+    const game = createTestGame();
+    startPadMode({
+      window: windowAt('https://www.khmerarcade.games/games/steel-and-dust/?code=ABCDEF'),
+      game,
+    });
+    QuietSocket.last.say({ type: 'joined', slot: 1 });
+    QuietSocket.last.say({ type: 'seat', seat: 2 });
+
+    expect(game.mode).toBe('pad');
   });
 });

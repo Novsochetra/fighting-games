@@ -56,7 +56,10 @@ const PAD_ROWS = [
 ];
 
 const TWO_PLAYER_ROWS = [
-  ['Join', '2 Players on the title, then START on a second pad or a phone linked as a pad'],
+  [
+    'Join',
+    'on Who plays?, after Play: pick Use a phone and scan the code, press START on a gamepad or share the keyboard',
+  ],
   [
     'One keyboard',
     `Player 2 runs with ${key('←')} ${key('→')}, jumps with ${key('↑')} or ${key('Enter')}, attacks with ${key(',')} ${key('.')} ${key('/')} and dashes with right ${key('Shift')}`,

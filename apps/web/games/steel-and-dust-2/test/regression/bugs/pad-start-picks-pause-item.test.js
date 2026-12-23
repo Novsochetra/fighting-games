@@ -20,8 +20,8 @@ describe('START on a pad in the pause menu', () => {
 
   beforeEach(() => {
     page = openPage();
-    const { game, menus, ui, phones, seat } = page;
-    reader = createGamepadReader({ navigator: phones.navigator, game, menus, ui, seat });
+    const { game, menus, ui, phones, seats } = page;
+    reader = createGamepadReader({ navigator: phones.navigator, game, menus, ui, seats });
     page.act('hero-moss');
     game.mode = 'pause';
     menus.sync();

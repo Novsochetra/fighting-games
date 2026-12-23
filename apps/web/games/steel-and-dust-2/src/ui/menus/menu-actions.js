@@ -1,15 +1,12 @@
 import { HEROES } from '../../data/heroes.js';
-import { firstMission } from '../../data/missions/road.js';
-import { coopActions, pickCoopHero, playAlone } from '../coop/coop-actions.js';
+import { createRunStart } from '../players/run-start.js';
 import {
   continueAs,
   cycleWeapon,
   playFromStart,
   quitToTitle,
   restartRun,
-  resumeCheckpoint,
   resumePlay,
-  selectMission,
   startPlay,
 } from '../../sim/stage/flow.js';
 
@@ -20,58 +17,31 @@ const QUIET_ACTIONS = new Set([
   'settings',
   'skins',
   'phone',
+  'join',
   'leaderboard',
   'post',
   'credits',
   'play',
   'continue',
   'continueSaved',
-  'twoPlayers',
+  'startPlayers',
 ]);
 
 // the same Shade list starts a run from the title, picks both Shades of a run for two and brings a
 // fallen hero back as any Shade
-function heroActions({ game, menus, seat }, begin) {
+function heroActions({ game }, { runStart, begin }) {
   const actions = {};
   for (const hero of HEROES) {
     actions[`hero-${hero.id}`] = () => {
       if (game.mode === 'over') {
         continueAs(game, hero.id);
-        return;
+      } else if (runStart.pick(hero.id)) {
+        begin();
       }
-
-      if (seat.picking) {
-        pickCoopHero(game, { menus, seat, begin }, hero.id);
-        return;
-      }
-
-      game.settings.hero = hero.id;
-      game.io.saveSettings(game.settings);
-      begin();
     };
   }
 
   return actions;
-}
-
-// a new run starts at the first mission and a saved one where it was saved: its road is set up
-// behind the menu, then the Shade is chosen
-function playAction({ game, menus, seat }) {
-  return () => {
-    playAlone(game, seat);
-    selectMission(game, firstMission());
-    menus.open('heroes');
-  };
-}
-
-function continueSavedAction({ game, menus, seat }) {
-  return () => {
-    if (game.checkpoint) {
-      playAlone(game, seat);
-      resumeCheckpoint(game);
-      menus.open('heroes');
-    }
-  };
 }
 
 // the board opens on the tab the run that just ended is on; posting opens with the name last used
@@ -100,6 +70,7 @@ function panelActions(menus) {
     settings: () => menus.open('settings'),
     skins: () => menus.open('skins'),
     phone: () => menus.open('phone'),
+    join: () => menus.open('join'),
     continue: () => menus.open('heroes'),
     back: () => menus.back(),
   };
@@ -108,6 +79,7 @@ function panelActions(menus) {
 function padActions({ game, exits }) {
   return {
     padMenu: () => (game.mode = 'padMenu'),
+    padSeat: () => (game.mode = 'padSeat'),
     padResume: () => (game.mode = 'pad'),
     // the page's address still holds the room's code, so a reload joins the same room
     padAgain: () => exits.reload(),
@@ -125,11 +97,10 @@ export function createMenuActions(services) {
     startPlay(game);
     menus.forgetMode();
   };
+  const runStart = createRunStart(services);
   const actions = {
-    ...heroActions(services, begin),
-    play: playAction(services),
-    continueSaved: continueSavedAction(services),
-    ...coopActions(services),
+    ...heroActions(services, { runStart, begin }),
+    ...runStart.actions,
     ...onlineActions(services),
     ...panelActions(menus),
     again: () => playFromStart(game),

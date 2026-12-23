@@ -38,6 +38,7 @@ function fall(game) {
 // the saved run is continued as the Moss Shade and played until its last life goes
 function loseSavedRun(page) {
   page.act('continueSaved');
+  page.act('startPlayers');
   page.act('hero-moss');
   fall(page.game);
   page.menus.sync();
@@ -46,12 +47,14 @@ function loseSavedRun(page) {
 describe('a run saved on an earlier visit', () => {
   it('is offered first on the title, with a new game under it', () => {
     openPage({ checkpoint: SAVED });
-    expect(visibleButtons().slice(0, 3)).toEqual(['Continue mission 5', 'New game', '2 Players']);
+    expect(visibleButtons().slice(0, 3)).toEqual(['Continue mission 5', 'New game', 'Leaderboard']);
     expect(document.querySelectorAll('#m-title .mbtn.primary:not([hidden])')).toHaveLength(1);
   });
 
   it('picks up at the start of its mission with what it carried there', () => {
     const page = openPage({ checkpoint: SAVED });
+    page.key('Enter');
+    expect(openMenu().id).toBe('m-players');
     page.key('Enter');
     expect(openMenu().id).toBe('m-heroes');
     page.key('Enter');
@@ -75,6 +78,7 @@ describe('a run saved on an earlier visit', () => {
     page.key('Escape');
     expect(visibleButtons()[0]).toBe('Continue mission 5');
     page.act('play');
+    page.act('startPlayers');
     page.act('hero-moss');
     expect(page.game).toMatchObject({ mode: 'play', missionIndex: 0, score: 0, lives: 6 });
     expect(page.game.checkpoint).toMatchObject({ mission: 0, score: 0, lives: 6 });
@@ -93,7 +97,7 @@ describe('a run saved on an earlier visit', () => {
     ]);
     page.act('quit');
     page.menus.sync();
-    expect(visibleButtons().slice(0, 2)).toEqual(['Play', '2 Players']);
+    expect(visibleButtons().slice(0, 2)).toEqual(['Play', 'Leaderboard']);
   });
 });
 
@@ -134,6 +138,7 @@ describe('the leaderboard', () => {
   it('places a run that clears the last mission', () => {
     const page = openPage({ checkpoint: { ...SAVED, mission: MISSIONS.length - 1 } });
     page.act('continueSaved');
+    page.act('startPlayers');
     page.act('hero-moss');
     page.game.clearTime = CLEAR_TICKS;
     tick(page.game);

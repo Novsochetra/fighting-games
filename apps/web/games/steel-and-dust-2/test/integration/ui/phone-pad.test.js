@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { withButton } from '../../../../../packages/phone-pad/src/buttons.js';
 import { createGamepadReader } from '../../../src/input/gamepad.js';
 import { openMenu, openPage } from '../../support/menu-page.js';
-import { createPartnerSeat } from '../../../src/input/partner-seat.js';
+import { createPlayerSeats } from '../../../src/input/player-seats.js';
 
 const ROOM = {
   code: 'ABCDEF',
@@ -19,7 +19,7 @@ describe('a phone as the pad, on the real page', () => {
     page = openPage();
   });
 
-  it('opens Phone as pad from the title, and shows the room as it opens and closes', () => {
+  it('opens Connect a phone, and shows the room as it opens and closes', () => {
     page.act('phone');
 
     expect(openMenu().id).toBe('m-phone');
@@ -49,7 +49,7 @@ describe('a phone as the pad, on the real page', () => {
     expect(openMenu().id).toBe('m-title');
   });
 
-  it('opens Phone as pad from the pause menu too', () => {
+  it('opens Connect a phone from the pause menu', () => {
     page.act('hero-moss');
     page.game.mode = 'pause';
     page.menus.sync();
@@ -60,18 +60,13 @@ describe('a phone as the pad, on the real page', () => {
     expect(openMenu().id).toBe('m-pause');
   });
 
-  it('asks a phone for the code of a room to join, or shows a code of its own', () => {
+  it('shows the code on any touch device too, as each can be the screen others play on', () => {
     page.game.device.coarsePointer = true;
     page.act('phone');
-    const input = document.querySelector('.phone-join-code');
-
-    expect(input).not.toBeNull();
-    expect(page.phones.opened).toBe(0);
-
-    document.querySelector('.phone-join-instead').click();
 
     expect(page.phones.opened).toBe(1);
     expect(pairText()).toContain('Opening a room');
+    expect(document.querySelector('#m-phone .phone-join-code')).toBeNull();
   });
 
   it('plays a phone’s presses through the game’s own gamepad reader', () => {
@@ -81,7 +76,7 @@ describe('a phone as the pad, on the real page', () => {
       game,
       menus,
       ui,
-      seat: createPartnerSeat(),
+      seats: createPlayerSeats(),
     });
     page.act('hero-moss');
     menus.sync();

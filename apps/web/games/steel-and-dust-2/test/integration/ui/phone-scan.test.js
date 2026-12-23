@@ -35,14 +35,14 @@ function openScan(seen) {
   const page = openPage();
   const assign = vi.spyOn(window.location, 'assign').mockImplementation(() => {});
   page.game.device.coarsePointer = true;
-  page.act('phone');
+  page.act('join');
   document.querySelector('.phone-join-scan').click();
   playFrames(document.querySelector('.qr-scan-video'));
 
   return { page, camera, assign };
 }
 
-describe('a phone scanning the computer’s QR code in the game', () => {
+describe('a phone scanning the big screen’s QR code in the game', () => {
   beforeEach(() => {
     window.happyDOM.setURL(GAME);
     vi.useFakeTimers();
@@ -92,7 +92,7 @@ describe('a phone scanning the computer’s QR code in the game', () => {
     const page = openPage();
     page.game.device.coarsePointer = true;
 
-    page.act('phone');
+    page.act('join');
 
     expect(document.querySelector('.phone-join-code')).not.toBeNull();
     expect(document.querySelector('.phone-join-scan')).toBeNull();

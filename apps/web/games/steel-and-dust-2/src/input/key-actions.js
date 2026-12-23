@@ -53,8 +53,8 @@ export function actionForKey(code) {
   return KEY_ACTIONS[code] ?? null;
 }
 
-export function keyTarget(code, { game, seat }) {
-  const shared = seat.usesKeys() && game.coop;
+export function keyTarget(code, { game, seats }) {
+  const shared = seats.usesKeys() && game.coop;
   if (shared && PARTNER_KEY_ACTIONS[code]) {
     return { input: game.coop.input, action: PARTNER_KEY_ACTIONS[code] };
   }

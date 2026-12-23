@@ -1,7 +1,7 @@
 // what the pad page and the game's Phone pad panel say, from the live service's words
 // (apps/live/src/pads/pad-sessions.js) and the way a phone's presses go
 const CLOSED = {
-  'no-room': 'No game has that code. Check it on the computer',
+  'no-room': 'No game has that code. Check it on the big screen',
   full: 'Four phones are in already',
   'slow-down': 'Too many presses at once. Join again',
   closed: 'The game closed its room',
@@ -20,7 +20,13 @@ export function phoneStatusWords(state) {
     return closedWords(state.reason);
   }
 
-  return state.status === 'playing' ? `Player ${state.slot} · ${WAY_WORDS[state.way]}` : 'Joining…';
+  if (state.status !== 'playing') {
+    return 'Joining…';
+  }
+
+  const who = state.seat ? `Player ${state.seat}` : `Phone ${state.slot}`;
+
+  return `${who} · ${WAY_WORDS[state.way]}`;
 }
 
 export const PAIR_WORDS = {
@@ -33,19 +39,29 @@ export const PAIR_WORDS = {
   closed: (reason) => `${closedWords(reason)}. Open this again to try again`,
 };
 
+// a player's box on the players screen has room for less
+export const SEAT_PAIR_WORDS = {
+  ...PAIR_WORDS,
+  opening: 'Getting a code…',
+  scan: 'Scan with your phone',
+  typeCode: 'Code',
+  closed: () => 'No phones right now. Check your connection, then try again',
+};
+
 export const JOIN_WORDS = {
-  ask: 'Type the code the computer shows',
-  orType: 'Or type the code the computer shows',
+  how: 'On the big screen, open this game and press Play, then Use a phone.',
+  ask: 'Type the code under it',
+  orType: 'or type the code under it',
   label: 'Room code',
-  join: 'Be the pad',
-  showCode: 'Show a code here instead',
+  join: 'Join',
+  wrong: 'A code is 6 letters and numbers. Look at the big screen again',
 };
 
 export const SCAN_WORDS = {
-  open: 'Scan the QR code',
-  title: 'Scan the computer’s QR code',
-  hint: 'Point the camera at the QR code on the computer',
-  notThis: 'That QR code is not a Steel & Dust 2 room. Point at the one on the computer',
+  open: 'Scan QR code',
+  title: 'Scan the QR code',
+  hint: 'Point the camera at the QR code on the big screen',
+  notThis: 'That QR code is not a Steel & Dust 2 room. Point at the one on the big screen',
   cancel: 'Cancel',
   closed: {
     cancelled: '',
