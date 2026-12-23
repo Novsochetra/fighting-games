@@ -1,5 +1,6 @@
 import { randomBetween } from '../../../lib/math.js';
 import { bed, bubble, drop, swells } from './beds.js';
+import { frogs, insects } from './creatures.js';
 
 function scatter(track, { perSecond, play, ...sound }) {
   const seconds = track.samples.length / track.sampleRate;
@@ -30,6 +31,11 @@ function stream(track) {
 function hum(track) {
   bed(track, { low: 60, high: 130, level: 2, swell: swells(0.5, [0.11, 0.19]) });
   bed(track, { low: 170, high: 270, level: 0.6, swell: swells(0.8, [0.13, 0.23]) });
+}
+
+function gusts(track) {
+  bed(track, { low: 140, high: 420, level: 1.2, swell: swells(0.8, [0.13, 0.27]) });
+  bed(track, { low: 600, high: 1500, level: 0.3, swell: swells(0.95, [0.13, 0.4]) });
 }
 
 function clapsOver(seconds) {
@@ -69,5 +75,8 @@ export const PAINTS = {
   downpour: { paint: downpour, seconds: 5.1, rate: FULL },
   stream: { paint: stream, seconds: 6.7, rate: FULL },
   hum: { paint: hum, seconds: 7.9, rate: DULL },
+  gusts: { paint: gusts, seconds: 8.3, rate: DULL },
+  frogs: { paint: frogs, seconds: 7.1, rate: DULL },
+  insects: { paint: insects, seconds: 5.3, rate: FULL },
   thunder: { paint: thunder, seconds: 5.5, rate: DULL, once: true },
 };

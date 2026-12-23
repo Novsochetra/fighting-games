@@ -5,6 +5,7 @@ const PARAM_METHODS = [
   'linearRampToValueAtTime',
   'exponentialRampToValueAtTime',
   'setTargetAtTime',
+  'cancelScheduledValues',
 ];
 
 function createParam(value) {

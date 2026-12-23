@@ -5,6 +5,7 @@ import { resumeAudio, suspendAudio, unlockAudio } from './context/unlock.js';
 import { createWeather, updateWeather } from './live/weather.js';
 import { createMusicState, updateMusic } from './music/music-player.js';
 import { playSound } from './play-sound.js';
+import { createScore, updateScore } from './score/score-player.js';
 
 export { SOUND_TAKES } from './bank/definitions.js';
 export { synthesizeTake } from './bank/synthesize.js';
@@ -23,7 +24,7 @@ function describeState(audio) {
 }
 
 // game is only read: camera.x, muted, settings.music, settings.sfx, mode, lootTime, clearTime,
-// boss, missionIndex, tickCount, stage
+// boss, missionIndex, tickCount, stage, fighters, combo, ultFreeze
 export function createAudio(game) {
   const audio = {
     context: null,
@@ -34,6 +35,7 @@ export function createAudio(game) {
     liveStarts: {},
     tickOffset: 0,
     music: createMusicState(),
+    score: createScore(),
     weather: createWeather(),
     ducked: null,
   };
@@ -56,6 +58,7 @@ export function createAudio(game) {
 
     update: () => {
       updateMusic(audio, game);
+      updateScore(audio, game);
       updateWeather(audio, game);
       preloadCalls(audio, announcer, game);
     },

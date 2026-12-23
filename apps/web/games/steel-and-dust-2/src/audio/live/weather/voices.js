@@ -7,6 +7,9 @@ const GAINS = {
   downpour: ({ rain }) => 0.1 * rain * rain,
   stream: ({ water }) => 0.09 * water,
   hum: ({ cave }) => 0.1 * cave,
+  gusts: ({ wind }) => 0.12 * wind,
+  frogs: ({ frogs }) => 0.09 * frogs,
+  insects: ({ insects }) => 0.05 * insects,
 };
 
 const LOOP_NAMES = Object.keys(GAINS);

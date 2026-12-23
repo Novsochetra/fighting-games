@@ -2204,10 +2204,23 @@ Long sessions must not grow:
   (`src/audio/live/one-shot.js`), and bank voices release themselves the same way: when the last
   source ends, every node it built is disconnected. Safari keeps connected nodes in the audio graph,
   so anything left connected piles up run after run until the sound stutters and stops.
+- A road of Steel & Dust 2 may have music of its own (`score` in its spec, `src/data/scores/`), in
+  place of the title, battle and boss songs. A score has a song for each zone (by its `scene`), for
+  the boss and for the loot after him (`songOf`): up to three MP3 loops of one song, made of real
+  instruments in Strudel (strudel.cc), each heard at some heat of the fight (0 nobody about, 1 a
+  fight, 2 its worst), which howler.js (`src/vendor/howler/`, inside the game's own audio context)
+  starts together and only turns up and down (`src/audio/score/tape/`). `mood.js` reads the song, the
+  heat and the tone off the game, and counts only raiders the player can see, so the music never
+  gives an ambush away; `conductor.js` counts the beat and changes songs on a bar; `reactions.js`
+  answers combos, raiders down and a wave beaten with clips on the next sixteenth. The next zone's
+  song is loaded while this one plays, and the one before it leaves memory once it has faded, so no
+  more than three are ever held. All songs of a road share a key, as they share the answers.
 - A zone may name its weather sound (`ambience`: `rain`, `water`, `cave`, `thunder`;
-  `src/audio/live/weather.js`). Its few loops are made once, one by one as the road starts, eased by
-  where the screen is between two zones, silent out of play and let go on the title or on a road
-  without any; thunder answers the `cloudFlash` of the same `period`.
+  `src/audio/live/weather.js`). In Steel & Dust 2 it may also name `wind`, `frogs`, `insects`,
+  `echo` (how much of every blow the walls give back) and `calls` (bats, a bell, a creaking boat, each
+  about every so many seconds, hushed in a fight). Its few loops are made once, one by one as the
+  road starts, eased by where the screen is between two zones, silent out of play and let go on the
+  title or on a road without any; thunder answers the `cloudFlash` of the same `period`.
 - Flashes, glows and afterimages tint one frame at a time into a small least-recently-used cache
   (`src/render/fighters/tint.js`), never a whole sprite sheet.
 - `test/regression/bugs/audio-node-leak.test.js`, `tint-memory.test.js`,

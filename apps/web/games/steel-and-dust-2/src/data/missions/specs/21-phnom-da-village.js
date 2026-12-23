@@ -22,7 +22,13 @@ export const STILT_VILLAGE = {
   scene: 'village',
   screens: 3,
   tiles: 'pd-village',
-  ambience: { rain: 0.8, water: 0.35, thunder: 1500 },
+  ambience: {
+    rain: 0.8,
+    water: 0.35,
+    thunder: 1500,
+    wind: 0.3,
+    calls: { creak: 11 },
+  },
   ground: floors({ from: 0, to: 1152 }, [
     [-2, 8],
     [-1, 16],

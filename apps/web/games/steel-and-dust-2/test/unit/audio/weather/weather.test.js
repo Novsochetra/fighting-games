@@ -118,6 +118,26 @@ describe("the sound of a zone's weather", () => {
     expect(audio.weather.voices).toEqual({});
   });
 
+  it('gives blows back from the walls of a zone with an echo, and none in a pause or on the title', () => {
+    zone.ambience = { echo: 0.4 };
+    const audio = runningAudio();
+    const { effectsBus } = audio.chain;
+    playOn(audio, gameIn());
+    const { blows, room } = audio.chain.hall;
+    const echo = () => blows.gain.events.at(-1)[1];
+
+    expect(reaches(effectsBus, room)).toBe(true);
+    expect(reaches(room, audio.context.destination)).toBe(true);
+    expect(echo()).toBe(0.4);
+
+    playOn(audio, gameIn('pause'));
+    expect(echo()).toBe(0);
+    playOn(audio, gameIn());
+    expect(echo()).toBe(0.4);
+    playOn(audio, gameIn('title'));
+    expect(echo()).toBe(0);
+  });
+
   it('waits for the first tap', () => {
     zone.ambience = { rain: 1 };
     const audio = runningAudio();

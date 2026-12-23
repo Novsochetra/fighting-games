@@ -55,6 +55,12 @@ export const OLD_CANAL = {
   screens: 3,
   tiles: 'pd-fields',
   ambience: {
+    frogs: [
+      [200, 0.22],
+      [800, 0.08],
+    ],
+    wind: 0.25,
+    calls: { creak: 9 },
     water: 0.4,
     rain: [
       [100, 0.1],

@@ -4,7 +4,7 @@ import { findLast, lastOf } from '../../../lib/lists.js';
 import { clamp } from '../../../lib/math.js';
 import { rideProgress } from '../../../sim/stage/ride-motion.js';
 
-const WEATHER = ['rain', 'water', 'cave'];
+const WEATHER = ['rain', 'water', 'cave', 'wind', 'frogs', 'insects', 'echo'];
 
 const mix = (from, to, share) => from + (to - from) * share;
 
@@ -59,7 +59,7 @@ export const loudestWeather = (zones) =>
 export function weatherAt(game) {
   const silence = Object.fromEntries(WEATHER.map((kind) => [kind, 0]));
   if (game.mode !== 'play' || !missionWeather(game).length) {
-    return { ...silence, thunder: null };
+    return { ...silence, thunder: null, calls: null };
   }
 
   const heard = zonesHeard(game, missionAt(game.missionIndex).zones);
@@ -70,5 +70,9 @@ export function weatherAt(game) {
   ]);
   const nearer = share < 0.5 ? from : to;
 
-  return { ...Object.fromEntries(levels), thunder: nearer.ambience?.thunder ?? null };
+  return {
+    ...Object.fromEntries(levels),
+    thunder: nearer.ambience?.thunder ?? null,
+    calls: nearer.ambience?.calls ?? null,
+  };
 }

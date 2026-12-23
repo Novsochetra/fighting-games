@@ -48,7 +48,7 @@ describe('how loud a weather sound is along a zone', () => {
       { ambience: { water: 0.3 } },
     ];
 
-    expect(loudestWeather(wet)).toEqual({ rain: 0.7, water: 0.3, cave: 0 });
+    expect(loudestWeather(wet)).toMatchObject({ rain: 0.7, water: 0.3, cave: 0, frogs: 0 });
   });
 });
 
@@ -85,6 +85,15 @@ describe('the weather heard now', () => {
     }
 
     expect(weatherAt(gameAt(zones[0].left)).thunder).toBe(900);
+  });
+
+  it('calls with the animals of the nearer zone, in play alone', () => {
+    zones[0].ambience = { calls: { koel: 9 } };
+    zones[1].ambience = { calls: { bell: 14 } };
+
+    expect(weatherAt(gameAt(zones[0].left + 50)).calls).toEqual({ koel: 9 });
+    expect(weatherAt(gameAt(zones[1].left + 9)).calls).toEqual({ bell: 14 });
+    expect(weatherAt(gameAt(zones[0].left, { mode: 'pause' })).calls).toBeNull();
   });
 
   it('holds the last zone past its end', () => {

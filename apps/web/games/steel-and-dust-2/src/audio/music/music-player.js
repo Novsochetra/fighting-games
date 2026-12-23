@@ -1,5 +1,6 @@
 import { applyVolumes, isDucked } from '../context/volumes.js';
 import { playOneShot } from '../live/one-shot.js';
+import { hasScore } from '../score/score-player.js';
 import { playStep } from './sequencer.js';
 import { songFor } from './song-for.js';
 import { SONGS } from './songs.js';
@@ -47,9 +48,8 @@ export function tickMusic(audio) {
   }
 }
 
-// once per sim tick: pick the song, duck the music in pause and game over, run the sequencer
 export function updateMusic(audio, game) {
-  selectSong(audio, songFor(game));
+  selectSong(audio, hasScore(game) ? null : songFor(game));
   const ducked = isDucked(game);
   if (ducked !== audio.ducked) {
     audio.ducked = ducked;

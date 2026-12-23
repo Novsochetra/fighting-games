@@ -35,6 +35,12 @@ export const BRICK_TERRACES = {
       [900, 0],
     ],
     water: 0.2,
+    insects: [
+      [500, 0],
+      [1000, 0.3],
+    ],
+    wind: 0.2,
+    calls: { bell: 20 },
   },
   ground: floors({ from: 32, to: 1152 }, [
     [10, 40],

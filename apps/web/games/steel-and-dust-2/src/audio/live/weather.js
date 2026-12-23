@@ -1,4 +1,6 @@
 import { playOneShot } from './one-shot.js';
+import { hallOf } from '../context/hall.js';
+import { callsNow, createCalls, playCall, readyCall } from './weather/calls.js';
 import {
   closeCues,
   dripNow,
@@ -13,9 +15,18 @@ import { startNext, steerVoices, stopVoices } from './weather/voices.js';
 
 // making a sound takes a phone a good part of a frame, so they are made one by one as a road starts
 const MAKE_GAP = 0.3;
+const ECHO_EASE = 0.4;
 
 export function createWeather() {
-  return { voices: {}, cues: null, nextDrip: 0, nextMade: 0, thunder: null };
+  return {
+    voices: {},
+    cues: null,
+    nextDrip: 0,
+    nextMade: 0,
+    thunder: null,
+    calls: createCalls(),
+    echo: 0,
+  };
 }
 
 function makeSounds(audio, zones) {
@@ -26,7 +37,7 @@ function makeSounds(audio, zones) {
 
   weather.nextMade = context.currentTime + MAKE_GAP;
   const made = startNext(audio, weather.voices, loudestWeather(zones));
-  if (!made && zones.some(({ ambience }) => ambience.thunder)) {
+  if (!made && !readyCall(audio, zones) && zones.some(({ ambience }) => ambience.thunder)) {
     readyThunder(audio);
   }
 }
@@ -39,21 +50,33 @@ function playCues(audio, game, levels) {
     playOneShot(audio, (live) => playDrip(live, { destination, start, level: levels.cave }));
   }
 
+  for (const name of callsNow(weather, { game, every: levels.calls, now: start })) {
+    playOneShot(audio, (live) => playCall(live, { audio, name, destination, start }));
+  }
+
   const buffer = weather.thunder;
   if (buffer && levels.thunder && thunderNow(levels.thunder, game.tickCount)) {
     playOneShot(audio, (live) => playThunder(live, { destination, buffer, start }));
   }
 }
 
-function silence(weather) {
+function steerEcho(audio, echo) {
+  const { weather, context } = audio;
+  if (Math.abs(echo - weather.echo) > 0.01 || (!echo && weather.echo)) {
+    weather.echo = echo;
+    hallOf(audio).blows.gain.setTargetAtTime(echo, context.currentTime, ECHO_EASE);
+  }
+}
+
+function silence(audio) {
+  const { weather } = audio;
+  steerEcho(audio, 0);
   stopVoices(weather.voices);
   closeCues(weather);
   weather.voices = {};
 }
 
-// once a tick: the sound of the zone's weather (`ambience`: rain, running water, a cave's hum and
-// drips, thunder), through the effects' own bus, so their volume and mute rule it too. A road that
-// names none builds nothing
+// through the effects' own bus, so their volume and mute rule the weather too
 export function updateWeather(audio, game) {
   const { context, weather } = audio;
   if (!context || context.state !== 'running') {
@@ -62,7 +85,7 @@ export function updateWeather(audio, game) {
 
   const zones = game.mode === 'title' ? [] : missionWeather(game);
   if (!zones.length) {
-    silence(weather);
+    silence(audio);
 
     return;
   }
@@ -72,6 +95,7 @@ export function updateWeather(audio, game) {
     makeSounds(audio, zones);
     steerVoices(weather.voices, levels, context.currentTime);
     playCues(audio, game, levels);
+    steerEcho(audio, levels.echo);
   } catch {
     // a node the browser refuses must not stop the game
   }

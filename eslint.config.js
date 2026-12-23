@@ -53,7 +53,7 @@ const layout = {
 
 export default [
   // .claude/ holds Claude Code's own worktrees, copies of this repo it lints on its own; a package's
-  // src/vendor/ holds another project's code, copied as it ships (tools/vendor/)
+  // or a game's src/vendor/ holds another project's code, copied as it ships (tools/vendor/)
   {
     ignores: [
       'node_modules/',
@@ -62,6 +62,7 @@ export default [
       '**/assets/**',
       '.claude/',
       'apps/web/packages/*/src/vendor/',
+      'apps/web/games/*/src/vendor/',
     ],
   },
   js.configs.recommended,

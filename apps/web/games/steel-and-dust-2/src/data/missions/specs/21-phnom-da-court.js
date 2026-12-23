@@ -24,7 +24,7 @@ export const TOWERS_COURT = {
   label: "The Tower's Court",
   scene: 'court',
   tiles: 'pd-court',
-  ambience: { water: 0.3 },
+  ambience: { water: 0.3, wind: 0.3, insects: 0.15, echo: 0.1, calls: { bell: 22 } },
   // the gold water at the causeway's back, where he wades from the start
   flood: { levels: [-8, -16], turned: 35, behind: 41 },
   // the raiders' landing in the open water under their stage, a step up to the causeway's pier over

@@ -41,6 +41,8 @@ export const THE_CAVE = {
   crateAt: at(51) + 8,
   ambience: {
     cave: 1,
+    echo: 0.4,
+    calls: { bats: 14 },
     water: [
       [600, 0.3],
       [860, 0.7],

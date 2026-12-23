@@ -9,6 +9,7 @@ import { STILT_VILLAGE } from './21-phnom-da-village.js';
 export const PHNOM_DA = {
   name: 'Phnom Da',
   theme: 'phnomDa',
+  score: 'phnomDa',
   boss: 'yeak',
   reinforcements: ['diver', 'poler', 'knife'],
   crates: ['ration', 'sword', 'ration', 'spear', 'ration', 'axe'],

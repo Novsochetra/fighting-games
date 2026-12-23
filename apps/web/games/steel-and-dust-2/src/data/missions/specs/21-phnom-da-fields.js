@@ -15,6 +15,9 @@ export const DROWNED_FIELDS = {
   screens: 3,
   tiles: 'pd-fields',
   ambience: {
+    frogs: 0.22,
+    insects: 0.12,
+    wind: 0.2,
     // loudest by the sluice
     water: [
       [300, 0.22],

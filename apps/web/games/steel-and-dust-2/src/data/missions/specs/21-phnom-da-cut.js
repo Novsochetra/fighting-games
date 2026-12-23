@@ -24,7 +24,7 @@ export const LATERITE_CUT = {
   scene: 'cut',
   screens: 3,
   tiles: 'pd-cut',
-  ambience: { rain: 1, water: 0.3, thunder: 450 },
+  ambience: { rain: 1, water: 0.3, thunder: 450, wind: 0.5, echo: 0.12, calls: { creak: 17 } },
   ground: floors({ from: 48, to: 1152 }, [
     [4, 64],
     [14, 80],
