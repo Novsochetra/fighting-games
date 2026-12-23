@@ -84,6 +84,7 @@ export const FX_SPRITES = {
   spSplash: { frameWidth: 78, frameHeight: 99, frames: 7, ticks: 3, anchorX: 39, anchorY: 96 },
   // and in the teal of its old moat (sp_zone_raft_spray.py)
   spMoatSplash: { frameWidth: 78, frameHeight: 99, frames: 7, ticks: 3, anchorX: 39, anchorY: 96 },
+  bmSplash: { frameWidth: 98, frameHeight: 72, frames: 8, ticks: 3, anchorX: 48, anchorY: 69 },
   serpentRise: {
     frameWidth: 192,
     frameHeight: 195,

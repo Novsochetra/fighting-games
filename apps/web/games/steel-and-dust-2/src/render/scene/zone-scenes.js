@@ -95,7 +95,7 @@ function drawLayer(context, placed, look) {
   laidWith(context, { alpha, veiled, blend: layer.blend }, () => {
     for (const x of driftedTiles(layer, layerTiles(layer, span, cameraX, anchored), tick)) {
       drawLayerPicture(context, layer, { x, y: offsetY, tick, turn: look.turn });
-      drawFlow(context, layer.flow, { x, y: offsetY, tick });
+      drawFlow(context, layer.flow, { x, y: offsetY, tick, cameraX: cameraX - zone.left });
       drawLights(context, { halo, lights, x, tick });
     }
   });

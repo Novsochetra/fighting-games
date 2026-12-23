@@ -1,6 +1,9 @@
 import { isParrying } from '../bosses/guard-counter.js';
 import { isStone } from '../bosses/stone.js';
 
+// how far his feet are over a shield bearer's own to strike over its top
+const OVER_TOP = 8;
+
 export function isGuarding(fighter) {
   if (fighter.airborne) {
     return false;
@@ -30,6 +33,10 @@ function breaksGuard(move) {
   );
 }
 
+// a hurdle held upright hides nothing from one who comes down over its top
+const comesOver = (attacker, target) =>
+  Boolean(target.def.openAbove && attacker.airborne) && attacker.y < target.y - OVER_TOP;
+
 // a boss's guard turns every blow from the front but an ultimate (guard-counter.js)
 export function blocksHit(attacker, target, move) {
   if (isStone(target)) {
@@ -44,7 +51,7 @@ export function blocksHit(attacker, target, move) {
     return false;
   }
 
-  if (breaksGuard(move)) {
+  if (breaksGuard(move) || comesOver(attacker, target)) {
     return false;
   }
 

@@ -1,3 +1,4 @@
+import { AP_KIT } from './ap.js';
 import { COBRA_KIT } from './cobra.js';
 import { COLOSSUS_KIT } from './colossus.js';
 import { CROC_KING_KIT } from './croc-king.js';
@@ -45,4 +46,5 @@ export const BOSS_KITS = {
   yeak: YEAK_KIT,
   singha: SINGHA_KIT,
   singhaMoss: SINGHA_MOSS_KIT,
+  ap: AP_KIT,
 };

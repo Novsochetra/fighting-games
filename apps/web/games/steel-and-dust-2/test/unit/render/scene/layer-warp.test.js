@@ -19,6 +19,14 @@ describe('a layer that moves within itself', () => {
     expect(drawsOf({}, 0)).toEqual([[image, 10, 5]]);
   });
 
+  it("shows only down to its shore's water while it comes up from behind it", () => {
+    const until = 30;
+
+    expect(drawsOf({ until }, 0)).toEqual([[image, 0, 0, 100, 25, 10, 5, 100, 25]]);
+    expect(drawsOf({ until: 200 }, 0)).toEqual([[image, 0, 0, 100, 40, 10, 5, 100, 40]]);
+    expect(drawsOf({ until: 4 }, 0)).toEqual([]);
+  });
+
   it("holds a smoke column's foot on its fire while its top leans and sways", () => {
     const plume = { foot: 30, lean: 6, sway: 2, period: 120 };
     const shiftOf = (tick, row) =>

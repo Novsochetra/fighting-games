@@ -9,7 +9,7 @@ const CRATE = { x: 100, y: 184 };
 
 function recorded(crates, look) {
   const { context, log } = createRecordingContext(null);
-  drawCrates(createPainter(context), crates, 0, look);
+  drawCrates(createPainter(context), crates, { cameraX: 0, look });
 
   return log.join('\n');
 }

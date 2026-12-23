@@ -32,6 +32,14 @@ describe("a zone's scene cut on a line instead of fading", () => {
     expect(zoneCut(reached, ownOff, 1)).toEqual({ from: -Infinity, to: 2476 });
   });
 
+  it('has both scenes that meet on it fade at their other ends where it says so (`cutFades`)', () => {
+    const scenes = { byName: { road: { cutAt: 1004, cutFades: true }, moat: {}, tiers: {} } };
+
+    expect(zoneCut(mission, scenes, 0)).toEqual({ from: -Infinity, to: 1304, fades: true });
+    expect(zoneCut(mission, scenes, 1)).toEqual({ from: 1304, to: Infinity, fades: true });
+    expect(zoneCut(mission, scenes, 2)).toBeNull();
+  });
+
   it('ends a scene that asks for it (`cutOwnEnd`) with its own stretch, the zone after uncut', () => {
     const ridden = {
       zones: [

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { GROUND_Y } from '../../../src/config.js';
+import { carveLakes } from '../../../src/data/missions/lakes.js';
 import { FLAT_TERRAIN } from '../../../src/data/missions/terrain.js';
 import { ledgeBehind, planClimb, tryClimb } from '../../../src/sim/brains/enemy/climb.js';
 import { buildTerrain } from '../../support/terrain-game.js';
@@ -81,6 +82,17 @@ describe('a hero standing below a raider', () => {
     const onLog = raider({ x: 240, y: LOG_TOP });
     expect(planClimb(ROAD, onLog, hero({ x: 300 }))).toEqual({ action: 'drop' });
     expect(planClimb(ROAD, onLog, hero({ x: 330 }))).toBeNull();
+  });
+
+  it('draws nobody off stones that stand alone in a lake, only off a perch over any other', () => {
+    const heights = new Int16Array(1200).fill(GROUND_Y);
+    const [span] = carveLakes([{ lake: [100, 600] }], [{ left: 0 }], heights);
+    const onLog = raider({ x: 240, y: LOG_TOP });
+    const lake = { ...ROAD, heights, water: [span] };
+    const stones = { ...lake, water: [{ ...span, loneStones: true }] };
+
+    expect(planClimb(lake, onLog, hero({ x: 260 }))).toEqual({ action: 'drop' });
+    expect(planClimb(stones, onLog, hero({ x: 260 }))).toBeNull();
   });
 
   it('leaves a raider on a bank to walk off its edge', () => {

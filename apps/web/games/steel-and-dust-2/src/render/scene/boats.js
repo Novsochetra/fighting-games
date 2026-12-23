@@ -1,11 +1,18 @@
 import { VIEW_WIDTH } from '../../config.js';
 import { FX_COLORS } from '../../art/fx-colors.js';
-import { BOAT_KINDS, LAKE, BOAT_DECK_Y, downOf, emptyOf, wreckOf } from '../../data/boats.js';
+import { BOAT_KINDS, downOf, emptyOf, wreckOf } from '../../data/boats.js';
 import { washNamed } from '../../data/lake-washes.js';
 import { ridesBoat } from '../../sim/hazards/boat-motion.js';
 import { duskShare } from './boat-dusk.js';
 import { drawFlecks, drawFounderFoam } from './boat-flecks.js';
-import { drawReflection, drawSinkFoam, drawSprite, drawWaterline } from './boat-water.js';
+import {
+  drawReflection,
+  drawSinkFoam,
+  drawSprite,
+  drawUnderWay,
+  drawWaterline,
+} from './boat-water.js';
+import { sailing, waterlineOf } from './boats-under-way.js';
 
 const DIRECTORY = 'assets/sprites/boats/';
 
@@ -38,7 +45,7 @@ function kindDrawn(boat) {
 
 // where the sprite lies, and which frame of one that tips as she goes down: a raiders' boat in from
 // the right is turned round, its deck with it
-function placeOf(image, boat) {
+export function placeOf(image, boat) {
   const sprite = BOAT_KINDS[kindDrawn(boat)];
   const { frames } = sprite;
   const width = image.width / (frames ?? 1);
@@ -86,14 +93,27 @@ function drawDusk(context, { boat, sheets, place, waterline }) {
   context.restore();
 }
 
-const goesDown = ({ state }) => state === 'sinking' || state === 'foundering';
+// flecks part and slip on their own under a hull that sails; in clear water she shows it otherwise
+function drawFoam(painter, hull, wash) {
+  if (wash.flecks) {
+    drawFlecks(painter, hull);
+    return;
+  }
+
+  drawWaterline(painter, hull);
+  if (BOAT_KINDS[hull.boat.kind].calm && sailing(hull.boat)) {
+    drawUnderWay(painter, hull);
+  }
+}
+
+export const goesDown = ({ state }) => state === 'sinking' || state === 'foundering';
 
 // the water churns over her as she goes, but for one that never threw any up (`calm`)
 function drawGoingDown(painter, { image, hull, wash }) {
   drawAfloat(painter.context, { image, place: hull.place, waterline: hull.waterline });
   if (!hull.calm) {
-    const drawFoam = wash.flecks ? drawFounderFoam : drawSinkFoam;
-    drawFoam(painter, hull);
+    const drawChurn = wash.flecks ? drawFounderFoam : drawSinkFoam;
+    drawChurn(painter, hull);
   }
 }
 
@@ -101,7 +121,7 @@ function drawBoat(painter, { boat, sheets, tick, wash }) {
   const image = sheets.images[kindDrawn(boat)];
   const place = placeOf(image, boat);
   // a boat in the raiders' lane, further off, meets the water as much higher as its deck is
-  const waterline = LAKE.swell - (BOAT_DECK_Y - boat.y);
+  const waterline = waterlineOf(boat);
   const { width } = place;
   const { calm } = BOAT_KINDS[boat.kind];
   const hull = { boat, place, width, tick, foam: FX_COLORS[wash.foam], waterline, calm };
@@ -110,7 +130,10 @@ function drawBoat(painter, { boat, sheets, tick, wash }) {
     return;
   }
 
-  drawReflection(painter.context, image, place, waterline);
+  if (!BOAT_KINDS[boat.kind].likeness) {
+    drawReflection(painter.context, image, place, waterline);
+  }
+
   if (wash.opaque) {
     drawAfloat(painter.context, { image, place, waterline });
   } else {
@@ -118,9 +141,7 @@ function drawBoat(painter, { boat, sheets, tick, wash }) {
   }
 
   drawDusk(painter.context, { boat, sheets, place, waterline });
-
-  const drawFoam = wash.flecks ? drawFlecks : drawWaterline;
-  drawFoam(painter, hull);
+  drawFoam(painter, hull, wash);
 }
 
 export function drawBoats(painter, { boats, cameraX, sheets, tick, wash = washNamed() }) {

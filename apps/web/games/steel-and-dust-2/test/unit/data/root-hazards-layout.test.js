@@ -43,6 +43,12 @@ describe('the hazards the roots hold over a tiled zone', () => {
     ]);
   });
 
+  it('keeps the picture a block names for itself', () => {
+    const spec = { fallingBlocks: [{ at: 220, trigger: 100, stone: 'long-stone' }] };
+
+    expect(layoutFallingBlocks([spec], [ZONE], terrain)[0].stone).toBe('long-stone');
+  });
+
   it('stands each timber prop on the road under its spot', () => {
     const props = layoutTimberProps([SPEC], [ZONE], terrain);
 

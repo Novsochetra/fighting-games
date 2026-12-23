@@ -60,6 +60,11 @@ export function shout(game, fighter, kind) {
   }
 
   fighter.lastShoutAt = game.tickCount;
+  if (fighter.def.hushed) {
+    game.io.sfx('apHurt', false, { x: fighter.x });
+    return;
+  }
+
   game.io.sfx(voiceKey(fighter.def.boss, dying), false, {
     rate: fighter.def.voicePitch || 1,
     x: fighter.x,

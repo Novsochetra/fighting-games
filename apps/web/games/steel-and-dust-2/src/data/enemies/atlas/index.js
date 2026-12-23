@@ -1,4 +1,5 @@
 // written by tools/pack_enemy_sheets.py: run it again after adding an enemy sheet
+import { PIECES as ap } from './ap.js';
 import { PIECES as assassin } from './assassin.js';
 import { PIECES as bomber } from './bomber.js';
 import { PIECES as bulwark } from './bulwark.js';
@@ -30,6 +31,7 @@ import { PIECES as poler } from './poler.js';
 import { PIECES as queen } from './queen.js';
 import { PIECES as raider } from './raider.js';
 import { PIECES as roller } from './roller.js';
+import { PIECES as sawyer } from './sawyer.js';
 import { PIECES as scavenger } from './scavenger.js';
 import { PIECES as scorpion } from './scorpion.js';
 import { PIECES as sentry } from './sentry.js';
@@ -39,13 +41,16 @@ import { PIECES as singhaMoss } from './singhaMoss.js';
 import { PIECES as slinger } from './slinger.js';
 import { PIECES as spitter } from './spitter.js';
 import { PIECES as stoker } from './stoker.js';
+import { PIECES as thornman } from './thornman.js';
 import { PIECES as tombguard } from './tombguard.js';
+import { PIECES as vaulter } from './vaulter.js';
 import { PIECES as vineman } from './vineman.js';
 import { PIECES as vulture } from './vulture.js';
 import { PIECES as witch } from './witch.js';
 import { PIECES as yeak } from './yeak.js';
 
 export const ENEMY_ATLAS = {
+  ap,
   assassin,
   bomber,
   bulwark,
@@ -85,6 +90,7 @@ export const ENEMY_ATLAS = {
   queen,
   raider,
   roller,
+  sawyer,
   scavenger,
   scorpion,
   sentry,
@@ -94,7 +100,9 @@ export const ENEMY_ATLAS = {
   slinger,
   spitter,
   stoker,
+  thornman,
   tombguard,
+  vaulter,
   vineman,
   vulture,
   witch,

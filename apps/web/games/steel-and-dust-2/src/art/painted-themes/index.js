@@ -2,6 +2,7 @@ import { ANGKOR_WAT } from './angkor-wat.js';
 import { BAMBOO_PASS } from './bamboo-pass.js';
 import { BANTEAY_SREI } from './banteay-srei.js';
 import { BAYON } from './bayon.js';
+import { BENG_MEALEA } from './beng-mealea.js';
 import { BOKOR } from './bokor.js';
 import { EMBER_WOODS } from './ember-woods.js';
 import { FIREFLY_HOLLOW } from './firefly-hollow.js';
@@ -46,4 +47,5 @@ export const PAINTED_THEMES = {
   banteaySrei: BANTEAY_SREI,
   phnomDa: PHNOM_DA,
   samborPreiKuk: SAMBOR_PREI_KUK,
+  bengMealea: BENG_MEALEA,
 };

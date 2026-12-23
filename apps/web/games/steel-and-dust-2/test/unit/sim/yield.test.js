@@ -9,6 +9,8 @@ import {
 } from '../../../src/sim/bosses/yield-frames.js';
 import { ENEMY_SPRITES } from '../../../src/data/enemies/enemy-sprites.js';
 import { isYielding } from '../../../src/sim/bosses/yield.js';
+import { knockOut } from '../../../src/sim/combat/knock-out.js';
+import { createLootGame, soundKeys, spawnEnemy } from '../../support/loot-game.js';
 
 const PEDESTAL = { x: 200, row: 100, foot: 140 };
 const { strips } = ENEMY_SPRITES.yeak;
@@ -91,6 +93,34 @@ describe('the frames of his yielding', () => {
 
     expect(yieldingFrame({ phase: 'stone', time: STONE_LASTS })).toEqual(last);
     expect(yieldingFrame({ phase: 'rest', time: 0 })).toEqual(last);
+  });
+});
+
+describe('a boss who yields', () => {
+  function beatenGame() {
+    const { game, sounds } = createLootGame();
+    const boss = spawnEnemy(game, 'khan', game.player.x + 90);
+    boss.def = { ...boss.def, yields: { banner: 'The guardian yields' } };
+    game.boss = boss;
+    knockOut(game, boss, 1);
+
+    return { game, boss, sounds };
+  }
+
+  it('stands where he is, thrown by nothing, and nothing bursts off him', () => {
+    const { game, boss, sounds } = beatenGame();
+
+    expect(boss).toMatchObject({ state: 'ko', airborne: false, vx: 0, vy: 0 });
+    expect(boss.yielding).toMatchObject({ phase: 'bow', time: 0 });
+    expect(game.effects.filter(({ kind }) => kind === 'ring')).toEqual([]);
+    expect(soundKeys(sounds)).toContain('ko');
+  });
+
+  it('ends the fight all the same, under a banner of his own', () => {
+    const { game } = beatenGame();
+
+    expect(game.lootTime).toBe(1);
+    expect(game.banner).toMatchObject({ text: 'The guardian yields', sub: 'Grab the loot' });
   });
 });
 

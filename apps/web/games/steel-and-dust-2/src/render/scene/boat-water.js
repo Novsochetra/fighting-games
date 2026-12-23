@@ -88,3 +88,25 @@ export function drawSinkFoam(painter, { place, width, tick, foam, waterline }) {
 
   painter.alpha(1);
 }
+
+// a hull hauled through still water pushes a low ripple off its stem and leaves broken foam behind
+// its stern, slipping back as it goes; at rest the water only laps it
+export function drawUnderWay(painter, { place, width, tick, foam, waterline }) {
+  const bow = place.x + width - 3;
+  const lap = (tick >> 2) % 4;
+
+  painter.use(foam).alpha(FOAM_ALPHA);
+  painter.rect(bow, waterline - 2, 2, 1).rect(bow + 1, waterline - 1, 3, 1);
+  painter.alpha(FOAM_ALPHA * 0.6).rect(bow + 4 + (lap >> 1), waterline, 3, 1);
+  for (const [back, length] of [
+    [6, 5],
+    [15, 3],
+  ]) {
+    const x = place.x - back - lap * 2;
+    painter
+      .alpha(FOAM_ALPHA * (1 - lap / 6))
+      .rect(x, waterline - 1 + (back > 10 ? 1 : 0), length, 1);
+  }
+
+  painter.alpha(1);
+}

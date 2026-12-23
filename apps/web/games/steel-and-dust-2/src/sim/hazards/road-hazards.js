@@ -3,12 +3,16 @@ import { createBreakables, updateBreakables } from './breakables.js';
 import { createCampfires, updateCampfires } from './campfires.js';
 import { createCovers, updateCovers } from './covers.js';
 import { createConveyors, updateConveyors } from './conveyors.js';
+import { createDerricks, updateDerricks } from './derrick-swing.js';
 import { createFallingBlocks, updateFallingBlocks } from './falling-blocks.js';
 import { createFallingPlanks, updateFallingPlanks } from './falling-planks.js';
 import { createRootStrikes, updateRootStrikes } from './root-strikes.js';
 import { createTimberProps, updateTimberProps } from './timber-props.js';
 import { createCrumbles, updateCrumbles } from './crumbles.js';
 import { updateWind } from '../stage/wind.js';
+import { createLamps, updateLamps } from '../stage/lamps.js';
+import { createLures, updateLures } from '../stage/lure.js';
+import { createLuresBelow, updateLuresBelow } from '../stage/lure-below.js';
 import { createFences, updateFences } from './fences.js';
 import { updateFloodDrift } from './flood-drift.js';
 import { updateFishLeap } from './fish-leaps.js';
@@ -22,9 +26,11 @@ import { createSpikeTraps, updateSpikeTraps } from './spike-traps.js';
 import { updateStepBlocks } from './step-blocks.js';
 import { createTempleBoulders, updateTempleBoulders } from './temple-boulders.js';
 import { createTopples, updateTopples } from './topples.js';
+import { updateThornPricks } from './thorn-pricks.js';
 import { createTowers, updateTowers } from './towers.js';
 import { createTrees, updateTrees } from './trees.js';
 import { createVents, updateVents } from './vents.js';
+import { createWading, updateWading } from './wading.js';
 
 // a fresh set of the mission's road hazards for a run, from where its layout put them
 export function createRoadHazards(mission) {
@@ -55,6 +61,11 @@ export function createRoadHazards(mission) {
     lakeRaid: createLakeRaid(),
     stepBlocks: [],
     floodDrift: null,
+    derricks: createDerricks(mission.derricks),
+    wading: createWading(mission.shallows),
+    lures: createLures(mission.lures),
+    luresBelow: createLuresBelow(mission.luresBelow),
+    lamps: createLamps(mission.lamps),
   };
 }
 
@@ -75,6 +86,7 @@ export function updateRoadHazards(game) {
   updateBoats(game);
   updateFishLeap(game);
   updateBreakables(game);
+  updateThornPricks(game);
   updateFences(game);
   updateFallingPlanks(game);
   updateTimberProps(game);
@@ -87,4 +99,9 @@ export function updateRoadHazards(game) {
   updateLakeRaid(game);
   updateStepBlocks(game);
   updateFloodDrift(game);
+  updateDerricks(game);
+  updateWading(game);
+  updateLures(game);
+  updateLuresBelow(game);
+  updateLamps(game);
 }

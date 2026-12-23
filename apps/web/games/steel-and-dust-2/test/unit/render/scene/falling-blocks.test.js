@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { FALLING_BLOCK } from '../../../../src/data/falling-blocks.js';
 import { createPainter } from '../../../../src/render/painter.js';
 import {
   blockPicture,
@@ -19,8 +20,31 @@ describe('the picture of a block the roots hold', () => {
     expect(blockPicture({ stays: true, state: 'landed' }, NAMES)).toBe('stone');
   });
 
+  it('keeps the light of the lamp it hung by for the first rows of its fall', () => {
+    const names = {
+      ...NAMES,
+      blockLit: [
+        [10, 'stone-lit'],
+        [30, 'stone-dim'],
+      ],
+    };
+    const fallen = (rows) =>
+      blockPicture({ stays: true, ceiling: 40, y: 40 + FALLING_BLOCK.held + rows }, names);
+
+    expect([0, 10, 11, 30, 31].map(fallen)).toEqual([
+      ...['stone-lit', 'stone-lit', 'stone-dim', 'stone-dim'],
+      'stone',
+    ]);
+  });
+
   it('is the shattering course for a block that does not stay', () => {
     expect(blockPicture({ stays: false, state: 'falling' }, NAMES)).toBe('stone-shatter');
+  });
+
+  it('is its own stone for one that names it', () => {
+    const block = { stays: false, state: 'hanging', stone: 'long-stone' };
+
+    expect(blockPicture(block, NAMES)).toBe('long-stone');
   });
 
   it("is the prop's own stone for one a prop held, falling and at rest", () => {

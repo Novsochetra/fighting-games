@@ -8,18 +8,20 @@ function ceilingOver(spec, offset) {
   return over.length ? Math.max(...over.map(([, , , bottom]) => GROUND_Y - bottom)) : 0;
 }
 
-// a zone's `fallingBlocks`: [{ at, trigger, stays, crumbs }] from its left wall, each let go once the
-// lead hero passes `trigger`, or with none only when a Rope Hauler pulls it down; one that `stays` is
-// left on the floor as a step, and one with `crumbs` comes down in bricks and rolling dust
+// a zone's `fallingBlocks`: [{ at, trigger, stays, stone, crumbs }] from its left wall, each let go once
+// the lead hero passes `trigger`, or with none only when a Rope Hauler pulls it down; one that `stays`
+// is left on the floor as a step, one may have a picture of its own (`stone`), and one with `crumbs`
+// comes down in bricks and rolling dust
 export function layoutFallingBlocks(zoneSpecs, zones, terrain) {
   return zoneSpecs.flatMap((spec, index) =>
-    (spec.fallingBlocks ?? []).map(({ at, trigger = Infinity, stays = false, crumbs }) => {
+    (spec.fallingBlocks ?? []).map(({ at, trigger = Infinity, stays = false, stone, crumbs }) => {
       const x = zones[index].left + at;
 
       return {
         x,
         trigger: zones[index].left + trigger,
         stays,
+        ...(stone && { stone }),
         ceiling: ceilingOver(spec, at),
         floor: groundAt(terrain, x),
         ...(crumbs && { crumbs }),

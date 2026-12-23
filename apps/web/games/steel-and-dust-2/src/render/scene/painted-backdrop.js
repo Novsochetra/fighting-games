@@ -1,5 +1,5 @@
 import { VIEW_WIDTH } from '../../config.js';
-import { loadCliff } from './backdrop-image.js';
+import { loadCliff, settleOnLoad } from './backdrop-image.js';
 import { loadZoneGrounds } from './zone-grounds.js';
 import { loadZoneScenes } from './zone-scenes.js';
 import { loadFlood } from './flood/flood-art.js';
@@ -9,22 +9,9 @@ import { loadTopples } from './topple-art.js';
 
 const DIRECTORY = 'assets/backdrops/';
 
-// a file that fails to load settles too, so a missing layer leaves the plain road in its place
-// instead of holding the loading screen up forever
-function watchLoad(piece, prepare = () => {}) {
-  piece.image.onload = () => {
-    prepare();
-    Object.assign(piece, { ready: true, settled: true });
-  };
-  piece.image.onerror = () => {
-    piece.settled = true;
-  };
-}
-
 function loadLayer({ createImage, baseUrl }, folder, { name, parallax, once = false }) {
   const layer = { name, image: createImage(), parallax, once, ready: false, settled: false };
-  watchLoad(layer);
-  layer.image.src = `${baseUrl}${DIRECTORY}${folder}/${name}.png`;
+  settleOnLoad(layer, `${baseUrl}${DIRECTORY}${folder}/${name}.png`);
 
   return layer;
 }

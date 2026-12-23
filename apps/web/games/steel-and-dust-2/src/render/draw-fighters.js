@@ -1,5 +1,6 @@
 import { heroIdOf } from '../sim/coop/heroes.js';
-import { floorBelow } from '../sim/stage/terrain.js';
+import { missionOf } from '../sim/stage/mission.js';
+import { floorBelow, groundAt } from '../sim/stage/terrain.js';
 import { dimForBossUltimate, isBossUltimate } from './fighters/boss-ultimate.js';
 import { drawInDoorway, drawWallOverHero } from './fighters/doorway.js';
 import { drawFighter } from './fighters/draw-fighter.js';
@@ -31,7 +32,7 @@ function drawBehindFighters(painter, { game, view }) {
 }
 
 // each hero is drawn from their own Shade's strips; a raider's sheet comes from enemySheets
-export function drawOneFighter(painter, { game, view, fighter, cameraX }) {
+export function drawOneFighter(painter, { game, view, fighter, cameraX, shade = 1 }) {
   if (wades(fighter)) {
     drawRoadDusk(painter, { game, view, fighter });
     drawWaderMark(painter, { game, fighter });
@@ -53,7 +54,10 @@ export function drawOneFighter(painter, { game, view, fighter, cameraX }) {
           enemySheets: view.enemySheets,
           tickCount: game.tickCount,
           floor: floorBelow(game.terrain, fighter.x, fighter.y),
+          shade,
+          ground: groundAt(game.terrain, fighter.x),
           zoneTint: fighter.side === 'player' ? null : enemyTintOf(game, view, fighter),
+          fx: view.backdrops?.[missionOf(game).theme]?.zoneScenes?.fx,
         }),
       ),
     );
@@ -69,7 +73,7 @@ export function drawLootOnRoad(painter, { game, view, cameraX }) {
 
 // what stands behind the fighters stands there, but in the ultimate it stands in the hero's light,
 // over the dimmed world
-export function drawFighters(painter, { game, view, cameraX }) {
+export function drawFighters(painter, { game, view, cameraX, shade }) {
   const caster = castingHero(game);
   if (!caster) {
     drawBehindFighters(painter, { game, view });
@@ -88,7 +92,7 @@ export function drawFighters(painter, { game, view, cameraX }) {
       drawBehindFighters(painter, { game, view });
     }
 
-    drawOneFighter(painter, { game, view, fighter, cameraX });
+    drawOneFighter(painter, { game, view, fighter, cameraX, shade });
   }
 
   if (!lootDrawn) {

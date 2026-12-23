@@ -70,7 +70,7 @@ function drawPiece(context, source, { across, down, x, y, facing }) {
 export function drawEnemyFrame(
   painter,
   sheets,
-  { id, frame: [name, index], x, y, facing, tint, size = 1 },
+  { id, frame: [name, index], x, y, facing, tint, recolour, size = 1 },
 ) {
   const sprite = ENEMY_SPRITES[id];
   // [x, y, width, height, left, top]: the piece in the packed sheet and where it sat in its frame
@@ -84,6 +84,7 @@ export function drawEnemyFrame(
     image: sheets.images[id],
     key: id,
     color: tint,
+    recolour,
     sx,
     sy,
     width,

@@ -3,7 +3,7 @@ import { MISSIONS, missionAt } from './index.js';
 
 // the missions ready for players, by theme, in the order they are fought; the rest are still being
 // made, and only the map tour opens them
-export const RELEASED = ['phnomDa', 'samborPreiKuk'];
+export const RELEASED = ['phnomDa', 'samborPreiKuk', 'bengMealea'];
 
 const indexOfTheme = (theme) => MISSIONS.findIndex((mission) => mission.theme === theme);
 

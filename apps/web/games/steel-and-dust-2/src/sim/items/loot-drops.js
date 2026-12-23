@@ -29,6 +29,11 @@ export function chestContents({ coins, gems, apples }) {
 
 // a raider spills its coins where it falls; a boss leaves a chest that bursts open
 export function dropLoot(game, enemy) {
+  // one who ran from her light has let go of it all already (brains/enemy/spooked.js)
+  if (enemy.emptied) {
+    return;
+  }
+
   const middleY = enemy.y - 16 * enemy.scale;
   if (enemy.def.boss) {
     const drop = isMissionBoss(game, enemy) ? CHEST_DROP.missionBoss : CHEST_DROP.midBoss;

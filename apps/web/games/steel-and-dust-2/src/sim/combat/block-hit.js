@@ -80,7 +80,7 @@ export function blockHit(game, hit) {
     bladed: false,
     direction: -target.facing,
   });
-  game.io.sfx('armor', false, { x });
+  game.io.sfx(target.def.blockSound ?? 'armor', false, { x });
   bounceOff(attacker);
 
   game.floaters.push({ x, y: y - 8, text: 'block', color: COLORS.ice, time: 0 });

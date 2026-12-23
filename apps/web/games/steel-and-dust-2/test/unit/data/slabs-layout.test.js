@@ -8,9 +8,11 @@ const SOLID = SLAB.halfWidth + SLAB.edgeIn + 4;
 // a lintel this close would catch a dive meant for the slab
 const CLEAR_OF_PLATFORMS = SLAB.halfWidth + 8;
 
-const placed = MISSIONS.flatMap((mission) =>
+const all = MISSIONS.flatMap((mission) =>
   mission.slabs.map((slab) => ({ mission, slab, label: `${mission.name} slab at ${slab.x}` })),
 );
+const placed = all.filter(({ slab }) => !slab.art);
+const roofStones = all.filter(({ slab }) => slab.art);
 
 const zoneOf = (mission, x) => mission.zones.find((zone) => x > zone.left && x < zone.right);
 
@@ -55,6 +57,28 @@ describe('the cracked slabs in the galleries', () => {
         others.filter((other) => near(other.x, SOLID * 2)),
         label,
       ).toEqual([]);
+    }
+  });
+});
+
+describe('the weak stones of a roof', () => {
+  // a fall worth the name, with room to fight under it
+  const DROP = 48;
+
+  it('join the decks either side of them, level, over a bay with a floor', () => {
+    for (const { mission, slab, label } of roofStones) {
+      const { terrain } = mission;
+      const half = slab.halfWidth ?? SLAB.halfWidth;
+      const joins = (x) =>
+        groundAt(terrain, x) === slab.y ||
+        terrain.platforms.some(
+          (deck) => deck.y === slab.y && x >= deck.x && x <= deck.x + deck.width,
+        );
+
+      expect([joins(slab.x - half - 1), joins(slab.x + half + 1)], label).toEqual([true, true]);
+      for (let x = slab.x - half + 1; x < slab.x + half; x++) {
+        expect(groundAt(terrain, x) - slab.y, `${label}, ${x}`).toBeGreaterThanOrEqual(DROP);
+      }
     }
   });
 });

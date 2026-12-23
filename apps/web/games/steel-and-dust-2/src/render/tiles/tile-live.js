@@ -2,6 +2,7 @@ import { drawLights } from '../scene/scene-lights.js';
 import { tileHash } from './tile-cells.js';
 import { drawBolting } from './tile-bolting.js';
 import { dartOf } from './tile-darting.js';
+import { drawStirring } from './tile-stirring.js';
 import { drawTakingOff } from './tile-taking-off.js';
 import { drawFleeing } from './tile-fleeing.js';
 import { hoverOf } from './tile-hover.js';
@@ -96,6 +97,8 @@ export function drawLive(context, { live, look }) {
       drawTakingOff(context, { piece, look });
     } else if (piece.art.flees) {
       drawFleeing(context, { piece, look });
+    } else if (piece.art.stirs) {
+      drawStirring(context, { piece, look });
     } else if (piece.art.frames.length) {
       drawPlaying(context, { piece, look });
     } else if (piece.sways) {

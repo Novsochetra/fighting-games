@@ -10,6 +10,11 @@ function loadCarrier(loaders, folder, carrier = {}) {
     ...carrier,
     picture: picture(loaders, folder, carrier.name),
     lit: picture(loaders, folder, carrier.lit),
+    rested: picture(loaders, folder, carrier.rested),
+    swings: carrier.swings && {
+      ...carrier.swings,
+      pictures: carrier.swings.names.map((name) => picture(loaders, folder, name)),
+    },
     braced: picture(loaders, folder, carrier.braced),
     rope: picture(loaders, folder, carrier.rope),
     frames: (carrier.frames ?? []).map((frame) => ({
@@ -79,6 +84,8 @@ export function ridePieces(rides) {
       opening?.curb,
       carrier.picture,
       carrier.lit,
+      carrier.rested,
+      ...(carrier.swings?.pictures ?? []),
       carrier.braced,
       carrier.rope,
       ...carrier.frames.map((frame) => frame.picture),

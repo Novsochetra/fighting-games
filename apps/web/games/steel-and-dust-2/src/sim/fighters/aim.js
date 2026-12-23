@@ -1,4 +1,5 @@
 import { isStone } from '../bosses/stone.js';
+import { isOutOfReach } from '../combat/boxes.js';
 
 const AIM_RANGE = 120;
 const AIM_HEIGHT = 60;
@@ -14,6 +15,10 @@ function canBeAimedAt(fighter) {
   );
 }
 
+// one who floats is in his aim however high she hangs, but not while her light is out
+const isLevelWith = (player, enemy) =>
+  enemy.def.floats ? !isOutOfReach(enemy) : Math.abs(enemy.y - player.y) < AIM_HEIGHT;
+
 export function autoFace(game, player) {
   if (!game.settings.aim) {
     return;
@@ -27,11 +32,7 @@ export function autoFace(game, player) {
     }
 
     const distance = Math.abs(enemy.x - player.x);
-    if (
-      distance < bestDistance &&
-      distance < AIM_RANGE &&
-      Math.abs(enemy.y - player.y) < AIM_HEIGHT
-    ) {
+    if (distance < bestDistance && distance < AIM_RANGE && isLevelWith(player, enemy)) {
       bestDistance = distance;
       best = enemy;
     }

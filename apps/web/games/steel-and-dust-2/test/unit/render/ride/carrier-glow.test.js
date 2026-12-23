@@ -77,11 +77,12 @@ describe('the picture a carrier shows', () => {
     frames: [{ at: 0.01, picture: piece('gone') }],
   };
 
-  function shown(look) {
+  function shown(look, own = {}) {
     const drawn = [];
     const painter = { context: { drawImage: (picture) => drawn.push(picture.name) } };
     const spot = { x: 0, width: 88, floor: 100 };
-    drawCarrier(painter, { carrier, spot, look: { progress: 0, ...look }, colors: {} });
+    const wears = { ...carrier, ...own };
+    drawCarrier(painter, { carrier: wears, spot, look: { progress: 0, ...look }, colors: {} });
 
     return drawn;
   }
@@ -91,5 +92,13 @@ describe('the picture a carrier shows', () => {
     expect(shown({ lit: true })).toEqual(['wet']);
     expect(shown({ lit: true, bracing: true })).toEqual(['sagging']);
     expect(shown({ lit: true, progress: 0.02 })).toEqual(['gone']);
+  });
+
+  it('is one of its own where it set the heroes down, if it has one', () => {
+    const own = { rested: piece('at rest') };
+
+    expect(shown({ arrived: true }, own)).toEqual(['at rest']);
+    expect(shown({}, own)).toEqual(['whole']);
+    expect(shown({ arrived: true })).toEqual(['whole']);
   });
 });

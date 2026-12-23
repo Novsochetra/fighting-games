@@ -1,4 +1,5 @@
 import { COLORS } from '../../art/colors.js';
+import { hairShare } from '../bosses/ap-hair.js';
 import { isPlayer } from '../fighters/loadout.js';
 import { addFloatText } from '../fx/effects.js';
 import { isFightOver } from '../stage/loot-time.js';
@@ -124,7 +125,7 @@ export function applyHit(game, hit) {
 
   announceGuardBreak(game, hit);
   const direction = hitDirection(hit);
-  const damage = damageOf(game, target, move);
+  const damage = damageOf(game, target, move) * hairShare(game, hit);
   const { big, knockdown, knockback } = landHit(game, hit, damage, direction);
   if (target.hp <= 0) {
     target.hp = 0;

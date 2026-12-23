@@ -1,5 +1,6 @@
 import { VIEW_HEIGHT } from '../../../config.js';
 import { shadeColor } from '../../../lib/color.js';
+import { drawFx } from './fx-sprite.js';
 import { CYCLE_WIDTH, TAU, isOnScreen, scrollX, trait, twoFrame, wrapX } from './motion.js';
 
 const SALT = 7000;
@@ -102,11 +103,28 @@ function drawShaped(painter, { x, y, frame, shape, isFlipped }, shade) {
   });
 }
 
-export function drawLeaves(painter, { effect, tick, cameraX, colors }) {
+// how long a painted leaf keeps a side to us, and how far one is ahead of the next
+const TURN = 7;
+const AHEAD = 17;
+
+// a road may let leaves painted for it fall (`pictures`, each a leaf frame by frame as it tumbles)
+function drawPainted(painter, leaf, { frames, tick, i, sprites }) {
+  const name = frames[Math.floor((tick + i * AHEAD) / TURN) % frames.length];
+
+  return drawFx(painter, sprites, name, { x: leaf.x, y: leaf.y, blend: 'source-over' });
+}
+
+export function drawLeaves(painter, { effect, tick, cameraX, colors, sprites }) {
+  const { pictures } = effect;
   const shades = colors.leaves.map((color) => ({ body: color, light: shadeColor(color, 0.35) }));
   for (let i = 0; i < effect.count; i++) {
     const leaf = leafAt(i, { effect, tick, cameraX });
     if (!isOnScreen(leaf.x, leaf.y, 2)) {
+      continue;
+    }
+
+    const frames = pictures?.[i % pictures.length];
+    if (frames && drawPainted(painter, leaf, { frames, tick, i, sprites })) {
       continue;
     }
 

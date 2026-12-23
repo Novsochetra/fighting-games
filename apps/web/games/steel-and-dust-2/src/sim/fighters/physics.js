@@ -1,3 +1,4 @@
+import { applyFloat } from '../bosses/ap-flight.js';
 import { shake } from '../fx/camera-fx.js';
 import { addDust } from '../fx/particles.js';
 import { floorBelow } from '../stage/terrain.js';
@@ -107,6 +108,11 @@ export function applyPhysics(game, fighter) {
 
   if (fighter.def?.wades) {
     wade(game, fighter);
+    return;
+  }
+
+  if (fighter.def?.floats) {
+    applyFloat(game, fighter);
     return;
   }
 

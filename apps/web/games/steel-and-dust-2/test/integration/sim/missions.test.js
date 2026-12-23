@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { GROUND_Y, VIEW_WIDTH } from '../../../src/config.js';
+import { AP_ARRIVAL } from '../../../src/data/ap.js';
 import { MISSIONS } from '../../../src/data/missions/index.js';
 import { knockOut } from '../../../src/sim/combat/knock-out.js';
 import {
@@ -14,6 +15,8 @@ import { seededRandom } from '../../support/seeded-random.js';
 import { createTestGame, runTicks } from '../../support/test-game.js';
 
 const originalRandom = Math.random;
+// a boss let in at the screen's edge is on it by then
+const COMES_IN = 120;
 const standing = (game) =>
   game.fighters.filter((fighter) => fighter.side === 'enemy' && fighter.state !== 'ko');
 
@@ -136,7 +139,12 @@ describe('missions and their zones', () => {
 
     const last = playMission(MISSIONS.length - 1);
     spawnEnemy(last, MISSIONS.at(-1).boss, 1);
-    expect(last.banner.sub).toBe('Final boss');
+    // the Ap is announced only once she has come down out of the trees
+    for (let i = 0; i < COMES_IN + AP_ARRIVAL.card && last.banner?.sub !== 'Final boss'; i++) {
+      runTicks(last, 1);
+    }
+
+    expect(last.banner).toMatchObject({ text: 'The Ap', sub: 'Final boss' });
   });
 
   it('climbs the Bakan to a sanctuary above the road, where the Naga Raja fights', () => {

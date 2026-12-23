@@ -7,7 +7,8 @@ export const CONVOY_GAP = 26;
 
 // a zone's `lake` is [from, to], offsets from its left wall: open water from bank to bank. Its `wash`
 // is the color of the water (lake-washes.js), its `egrets` how far past the lake they are still seen,
-// and its `landing` how near the far bank a hero who steps off early wades ashore unhurt
+// how near the far bank a hero who steps off early wades ashore unhurt (`landing`), and `loneStones`
+// says its decks stand alone, with no way off them but a boat (left-behind.js)
 export function carveLakes(zoneSpecs, zones, heights) {
   return zoneSpecs.flatMap((spec, index) => {
     if (!spec.lake) {
@@ -24,6 +25,7 @@ export function carveLakes(zoneSpecs, zones, heights) {
       ...(spec.wash && { wash: spec.wash }),
       ...(spec.egrets !== undefined && { egrets: spec.egrets }),
       ...(spec.landing && { landing: spec.landing }),
+      ...(spec.loneStones && { loneStones: true }),
     };
 
     heights.fill(LAKE_BED, span.from, span.to);

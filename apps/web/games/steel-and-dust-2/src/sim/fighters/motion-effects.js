@@ -1,6 +1,7 @@
 import { WEAPONS } from '../../data/weapons/index.js';
 import { randomBetween } from '../../lib/math.js';
 import { enemySpriteFrame } from '../enemy-animation.js';
+import { wadeStep } from '../hazards/wading.js';
 import { addDust } from '../fx/particles.js';
 import { RUN_STRIDE_TICKS, heroAnimation } from '../hero-animation.js';
 import { isPlayer } from './loadout.js';
@@ -52,19 +53,33 @@ function addWindLine(game, fighter) {
   });
 }
 
+function footfall(game, fighter, { back, count }) {
+  if (fighter.wading) {
+    wadeStep(game, fighter);
+    return;
+  }
+
+  const y = floorUnder(game.terrain, fighter);
+  addDust(game, { x: fighter.x - fighter.facing * back, y, count });
+}
+
 // a run kicks dust up and sounds a footstep with each stride, and streams the air past the hero
 function addRunEffects(game, fighter) {
   const strideTime = fighter.animTime - fighter.spriteStart;
   if (strideTime % RUN_STRIDE_TICKS === 0) {
-    const y = floorUnder(game.terrain, fighter);
-    addDust(game, { x: fighter.x - fighter.facing * 6, y, count: 2 });
-    game.io.sfx('step', false, { x: fighter.x });
+    footfall(game, fighter, { back: 6, count: 2 });
+    if (!fighter.wading) {
+      game.io.sfx('step', false, { x: fighter.x });
+    }
   }
 
   if (fighter.animTime % RUN_WIND_TICKS === 0) {
     addWindLine(game, fighter);
   }
 }
+
+const isTreading = (fighter) =>
+  fighter.state === 'walk' && !fighter.entering && !fighter.def?.floats;
 
 export function addMotionEffects(game, fighter) {
   if (wantsAfterimage(fighter)) {
@@ -75,9 +90,8 @@ export function addMotionEffects(game, fighter) {
     addWindLine(game, fighter);
   }
 
-  if (fighter.state === 'walk' && !fighter.entering && fighter.animTime % 14 === 0) {
-    const y = floorUnder(game.terrain, fighter);
-    addDust(game, { x: fighter.x - fighter.facing * 5, y, count: 1 });
+  if (isTreading(fighter) && fighter.animTime % 14 === 0) {
+    footfall(game, fighter, { back: 5, count: 1 });
   }
 
   if (fighter.state === 'run') {

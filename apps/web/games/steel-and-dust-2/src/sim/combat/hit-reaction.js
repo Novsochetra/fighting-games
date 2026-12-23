@@ -1,3 +1,4 @@
+import { swayBack } from '../bosses/ap-flight.js';
 import { releaseToken } from '../fighters/tokens.js';
 
 function launchOrKnock(target, { move, direction, knockback, knockdown }) {
@@ -55,6 +56,11 @@ export function absorbsHit(target, move, damage) {
 }
 
 export function reactToHit(game, target, reaction) {
+  if (target.def?.floats) {
+    swayBack(game, target, reaction);
+    return;
+  }
+
   releaseToken(game, target);
   if (target.state === 'attack') {
     target.move = null;

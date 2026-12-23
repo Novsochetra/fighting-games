@@ -1,6 +1,7 @@
 import { depthAt, isDeep } from '../../data/missions/floods.js';
 import {
   STEP_UP,
+  bridgeAt,
   floorBelow,
   footingNear,
   groundAt,
@@ -47,6 +48,13 @@ export function leaveGround(fighter) {
   }
 }
 
+// one who comes in over a gap keeps to its bridge (stage/entry-spots.js)
+function entryFloor(terrain, { x, y, byBridge }) {
+  const bridge = byBridge ? bridgeAt(terrain, x, y) : null;
+
+  return bridge?.y ?? groundAt(terrain, x);
+}
+
 // a deck only catches what is over it, so a `tread` no higher than a step is looked for from there
 function floorAfoot(terrain, { x, y }) {
   const over = floorBelow(terrain, x, y - STEP_UP);
@@ -54,16 +62,19 @@ function floorAfoot(terrain, { x, y }) {
   return over < y && platformUnder(terrain, x, over)?.tread ? over : floorBelow(terrain, x, y);
 }
 
+// a boss who wades or floats minds no floor either
+const keepsOwnHeight = ({ state, def }) => state === 'ult' || Boolean(def?.wades || def?.floats);
+
 // a fighter on its feet keeps them on slopes and small steps and falls off anything taller;
 // raiders walking in from off screen stay on the ground whatever it does, and the ultimate places
 // the hero itself
 export function followFloor(terrain, fighter) {
-  if (isFlat(terrain) || fighter.airborne || fighter.state === 'ult' || fighter.def?.wades) {
+  if (isFlat(terrain) || fighter.airborne || keepsOwnHeight(fighter)) {
     return;
   }
 
   if (fighter.entering) {
-    fighter.y = groundAt(terrain, fighter.x);
+    fighter.y = entryFloor(terrain, fighter);
     return;
   }
 

@@ -16,3 +16,14 @@ export const LAKE_COLORS = {
   ropeWet: '#54402f',
   ropeEdge: '#2c2628',
 };
+
+// a ferry's rope in inks of its own (its `rope`'s `inks` in data/boats.js), and the scrap of red cloth tied on it
+export const ROPE_INKS = {
+  moat: {
+    light: '#e5c480',
+    body: '#946f3f',
+    edge: '#664a2e',
+    rag: ['#f36d3d', '#d63e28', '#a2271f'],
+    drip: '#fbe9a4',
+  },
+};

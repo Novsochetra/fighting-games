@@ -67,7 +67,7 @@ describe("a lift's own light", () => {
   };
   const lift = (art) => {
     const { context, log } = createRecordingContext(null);
-    const look = { ride: rising, art, progress: 0.9, colors };
+    const look = { ride: rising, art, progress: 0.9, colors: { ...colors, dawn: '#abcdef' } };
     const scene = {
       game: { stage: { zoneIndex: 0 }, tickCount: 0 },
       mission: { zones: [{}, {}] },
@@ -87,5 +87,12 @@ describe("a lift's own light", () => {
   it('comes down from the top as daylight, unless its art asks for none', () => {
     expect(lift({ lotus: false })).toContain('fillStyle=#fff');
     expect(lift({ lotus: false, daylight: false })).not.toContain('fillStyle=#fff');
+  });
+
+  it('comes down in the ride color its art names', () => {
+    const named = lift({ lotus: false, daylight: 'dawn' });
+
+    expect(named).toContain('fillStyle=#abcdef');
+    expect(named).not.toContain('fillStyle=#fff');
   });
 });

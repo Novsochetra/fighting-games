@@ -66,6 +66,18 @@ describe("a moat's seen water", () => {
     expect(bodies(rects)).toEqual([['jade', 120, POOL_LEVEL, 180, 216]]);
   });
 
+  it('has a line in lengths, none past its end, where it is a little standing water', () => {
+    const { painter, rects } = recorder();
+    const lake = { shallows: [{ from: 100, to: 184, dashed: true }], theme: THEME, cameraX: 0 };
+    drawPools(painter, { ...lake, tick: 0 });
+
+    const lengths = rects.filter(([color, , , width]) => color === 'pale' && width < 84);
+    const gaps = lengths.slice(1).map(([, x], turn) => x - lengths[turn][1] - lengths[turn][3]);
+    expect(lengths.length).toBeGreaterThan(5);
+    expect(Math.min(...gaps)).toBeGreaterThan(0);
+    expect(Math.max(...lengths.map(([, x, , width]) => x + width))).toBeLessThanOrEqual(184);
+  });
+
   it('is left out of sight and on a road with no pool colours', () => {
     const far = recorder();
     drawPools(far.painter, {

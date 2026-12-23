@@ -8,10 +8,21 @@ import { lightLeft } from './open-day.js';
 // flood before it, and only then with the heroes it lets fall
 export const bracesInZone = (art, ride) => Boolean(art?.carrier.sunk) && ride.time <= ride.brace;
 
+// what hangs in a carrier may still swing once it has set the heroes down: `swings`, its pictures in turn
+function swungTo({ rested, swings }, tick) {
+  const swung = swings?.pictures[Math.floor(tick / swings.period) % swings.pictures.length];
+
+  return isDrawable(swung) ? swung : rested;
+}
+
 // the picture a carrier shows: its `braced` one while the ride gathers itself to go (a cover
 // sagging under the heroes), the last of its `frames` the ride has reached, its lit picture while it
-// waits for the heroes, or its own
-function pictureOf(carrier, { lit, bracing, progress }) {
+// waits for the heroes, the one it has where it set them down (`rested`), or its own
+function pictureOf(carrier, { lit, bracing, progress, arrived, tick = 0 }) {
+  if (arrived && isDrawable(carrier.rested)) {
+    return swungTo(carrier, tick);
+  }
+
   if (bracing && isDrawable(carrier.braced)) {
     return carrier.braced;
   }
@@ -107,8 +118,9 @@ export function drawCarrier(painter, { carrier, spot, look, colors }) {
   const topY = spot.floor - (carrier.top ?? 0);
   const tick = look.tick ?? 0;
 
-  // the ropes end at the top of the carrier's picture, where its knot or its rings are
-  const ropes = { footY: topY + 2, skyY: look.skyY, held: look.held };
+  // the ropes end at the top of the carrier's picture, where its knot or its rings are, or on the row of
+  // its `knot`
+  const ropes = { footY: topY + (carrier.knot ?? 2), skyY: look.skyY, held: look.held };
   drawRopes(painter, { carrier, left, ...ropes, colors, tick });
 
   painter.context.drawImage(image, left, topY);

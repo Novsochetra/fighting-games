@@ -1,7 +1,15 @@
 import { describe, expect, it } from 'vitest';
 import { PAINTED_THEMES } from '../../../../src/art/painted-themes/index.js';
 import { VIEW_HEIGHT } from '../../../../src/config.js';
-import { SAMPLE_EFFECTS, rectsOf, recordEffect, ticksUpTo } from './ambient-recorder.js';
+import { drawAmbient } from '../../../../src/render/scene/ambient/index.js';
+import { pictureRecorder, picturesOf } from '../../../support/picture-recorder.js';
+import {
+  ALL_COLORS,
+  SAMPLE_EFFECTS,
+  rectsOf,
+  recordEffect,
+  ticksUpTo,
+} from './ambient-recorder.js';
 
 const leaves = SAMPLE_EFFECTS.leaves;
 const oneLeaf = { kind: 'leaves', plane: 'front', count: 1, drift: 0, wind: 0 };
@@ -42,6 +50,29 @@ describe('ambient leaves', () => {
     }
 
     expect([...shapes].sort()).toEqual(['1x2', '2x1']);
+  });
+
+  it("fall as a road's own painted leaves, tumbling frame by frame", () => {
+    const pictures = [
+      ['gold-0', 'gold-1', 'gold-2'],
+      ['red-0', 'red-1', 'red-2'],
+    ];
+    const sprites = picturesOf(Object.fromEntries(pictures.flat().map((name) => [name, [4, 3]])));
+    const effects = [{ ...leaves, count: 6, pictures }];
+    const drawnAt = (tick) => {
+      const recorder = pictureRecorder();
+      const air = { effects, plane: 'front', tick, cameraX: 0, colors: ALL_COLORS, sprites };
+      drawAmbient(recorder.painter, air);
+      expect(recorder.rects).toEqual([]);
+
+      return recorder.drawn;
+    };
+    const names = new Set(
+      ticksUpTo(120, 4).flatMap((tick) => drawnAt(tick).map(({ name }) => name)),
+    );
+
+    expect([...names].sort()).toEqual(pictures.flat().sort());
+    expect(drawnAt(0).every(({ blend }) => blend === 'source-over')).toBe(true);
   });
 
   it('are petals where a road asks for them, never a level dash', () => {

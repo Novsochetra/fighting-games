@@ -18,6 +18,33 @@ describe("a layer's share of the picture", () => {
     expect(at(pyramid, 960).share).toBe(0);
   });
 
+  // the road between two zones is 300 wide and their scenes meet on its middle, at 2550
+  describe('beside a cut in the middle of the road (`cutFades`)', () => {
+    const zones = [
+      { left: 300, right: 1200 },
+      { left: 1500, right: 2400 },
+      { left: 2700, right: 3600 },
+      { left: 3900, right: 4800 },
+    ];
+    const shareOf = (index, cut, cameraX) =>
+      layerShare({ fade: true }, { mission: { zones }, index, zone: zones[index], cameraX, cut })
+        .share;
+    const before = { from: -Infinity, to: 2550, fades: true };
+    const after = { from: 2550, to: Infinity, fades: true };
+
+    it('fades in and out where the road goes on, and is whole up to the cut', () => {
+      expect(shareOf(1, before, 700)).toBe(0);
+      expect(shareOf(1, before, 1062)).toBeCloseTo(0.5);
+      expect(shareOf(1, before, 2500)).toBe(1);
+      expect(shareOf(2, after, 2100)).toBe(1);
+      expect(shareOf(2, after, 3462)).toBeCloseTo(0.5);
+    });
+
+    it('is whole from its start to a cut that does not ask for it', () => {
+      expect(shareOf(1, { from: -Infinity, to: 2550 }, 700)).toBe(1);
+    });
+  });
+
   it('comes in across its `fadeIn` stretch, and may give way again further on', () => {
     const curtain = { name: 'curtain', fadeIn: [100, 300], fadeOut: [500, 700] };
 

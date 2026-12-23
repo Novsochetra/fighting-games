@@ -1400,7 +1400,7 @@ the run is posted, and one that fails is no loss: the run is on the board either
 
 ### Missions
 
-The second game is twenty-two missions (`src/data/missions/specs/`), of which players get the released ones, each a road of its own with a painted theme,
+The second game is twenty-three missions (`src/data/missions/specs/`), of which players get the released ones, each a road of its own with a painted theme,
 a boss, the raiders that boss calls in, crate contents, its way in and its closing wall. A spec only lists its zones
 and the raider kinds in each wave; `layoutMission` (`src/data/missions/layout.js`) turns that into
 places on the road: zone walls, where each wave starts, crates, its way in and wall, and the mission's
@@ -1510,6 +1510,29 @@ length.
   it brings him up early and dazed; and a raider whose spot has left the screen, or whose water has
   gone, walks in. Until he is over the edge the shot carries him and no fighter is in the water, so
   the water's own rules never take him.
+
+- A wave may also have raiders who stand somewhere from the start (`standing`: [kind, offset] on the
+  top of what is there, or [kind, offset, raise] on the first surface no higher). They are at their
+  posts before the hero has the zone in view, watch him come and fight once their wave comes or a blow
+  finds them; until then they count as nobody left in the zone (`src/sim/stage/posts.js`).
+
+- A raider walks in from the side of the screen he is due from (`from` in a wave: 'left', 'right' or a
+  list with one for each raider, else in turn). A mission may ask for more (`entersDry`, as Beng Mealea
+  does): where water he cannot leap or a thorn fence that still stands lies between, he comes from the
+  other side, and with water at both edges he starts on the bank beyond it
+  (`src/sim/stage/entry-spots.js`). The decks of a lake may stand alone (`loneStones` in its zone): a
+  raider left there comes down as the heroes' boat goes by (`src/sim/brains/enemy/left-behind.js`), so
+  nobody stays where no hero can get at him. One who throws may walk and climb to where he has a throw
+  (`throwersClimb` on the mission, `get-in-line.js`), and raiders hop over a hurdle, or a fence of the
+  road's with a way over it (`ownFloor`), that holds the hero (`stakes.js`).
+
+- A raider may have a trade of his own, a field of his type he follows before he climbs or fights
+  (`src/sim/brains/enemy/own-ways.js`): Beng Mealea's Pole Vaulter goes over gaps and heroes
+  (`vaults`), its Sawyer cuts through old spans (`sawMove`, `src/sim/hazards/sawn-spans.js`), and its
+  Thorn Bearer leads behind a hurdle and comes round slowly (`slowTurn`), leaving it standing as a
+  fence where he falls (`src/sim/hazards/hurdles.js`). A fence whose picture says `thorns` pricks
+  whoever is thrown into it (`thorn-pricks.js`), and a span whose picture says `lands` crashes down
+  on dry ground, on whoever is under it (`dropped-spans.js`).
 
 - A mission ends when its own boss falls (`isMissionBoss` in `src/sim/stage/mission.js`); a boss met
   earlier on its road is a mid-boss and only opens the road. The score, clock, continues, lives and
@@ -1801,6 +1824,12 @@ length.
   (`src/data/missions/planks-layout.js`): it is drawn as one and comes down place by place behind
   whoever walks it (`src/sim/hazards/bridge-planks.js`), and a gap marked `'onward'` sets whoever
   falls in it down on the far bank.
+- Beng Mealea's moat is crossed the same way on a raft whose rope is light (`rope.slack`): it hangs
+  in one bow, in inks of its own (`inks`), behind all that stands in the water (`behind`, drawn by
+  `drawBehindDecks` in `boat-lanes.js`). Its raiders' dugouts are poled away in sight when they are
+  left empty (`sailsOff`, `src/sim/hazards/sail-off.js`). A sprite that crosses the air on a round of
+  its own (`sea-trails.js`) may beat its wings through `frames`, and a scene's layer may be thinned
+  (`alpha`) or added as light (`blend`, `layer-laying.js`).
 - A zone's scene may carry its own far plate (`plate`, cross-fading into the next zone's over the
   last half screen of its stretch, `zone-plates.js`), its own air (`ambient`, drawn over its
   stretch alone, `scene-air.js`; a shaft may stand on the world, `world`, and glow, `fade`), a grade
@@ -1842,7 +1871,9 @@ length.
   left where it arrived (a deck whose picture is `ride: true` is drawn by the ride, as its carrier).
   Under open sky a ride may lay the arriving zone's kit underside along its cut (`underside`) and
   carry air of its own (`ambient`, `ride-air.js`); a fall may name its own picture of the hole it
-  leaves (`hole`, raised `holeRise`, drawn `holeAlone` without the pit, `fall.js`) and of the shaft
+  leaves (`hole`, raised `holeRise`, drawn `holeAlone` without the pit, opening over its first
+  `holeOpens` ticks once the ground goes, `fall.js`), show the raiders who wait in the zone ahead on the
+  way down (`waiting`, `zone-band.js`), name its picture of the shaft
   under it (`holeShaft`, `seams.js`), and leave the hole's daylight off (`holeLight: false`,
   `ride-life.js`), as a lift out into the open day lets the light that grows over the top of the screen
   pale before it lands (`daylight`, the shares of the ride it pales between); a lift may name the
@@ -1859,7 +1890,13 @@ length.
   ahead draws that zone rising under the shaft's pictures, its far sky laid on over its top for
   the gaps of the cave's ragged lip (`arrivalSky`, `band-top.js`). A lift that `carriesOn` is the next
   zone's own: Sambor Prei Kuk's brick hoist stops at a gallery for a fight and goes on, so it is
-  drawn there once, never twice (`exits.js`). A boss
+  drawn there once, never twice (`exits.js`). Raiders may come aboard a lift
+  (`fights`: at a share of the way it stops until they are beaten, `src/sim/stage/ride-fights.js`,
+  the heroes held to its deck, the road's hazards asleep and a boss ahead not yet there); the deck may
+  cross the screen only between two shares of the ride (`driftOver`), the zones turning with it
+  (`panned`) and a shaft layer keeping with it (`drifts`) or hiding the line a zone's picture ends on
+  (`join`); a carrier may sag as it braces (`braced`), and the fronts of the zone left may be shaken
+  down out of sight first (`carryFronts: 'clear'`). A boss
   may wait for the heroes on his own ground (`bossWaitsAt`, `spawnWaiting`), and is seen there as a
   ride brings them up to him; his arena may let
   raiders out as he turns (`turnRaiders`, `src/sim/stage/boss-deck.js`) and raise its own dust (`dust`, a
@@ -1883,6 +1920,18 @@ length.
   pier or a dead tree held up by timber shores, or by its own trunk. One shore struck out makes it
   lean, the last brings it down on everyone under it (`topple-crush.js`), and one with a `deck` lies
   there as the way across from then on.
+- A roped block may swing over the road from its wave on (`derricks`, `src/sim/hazards/derrick-swing.js`):
+  it strikes whoever it comes at once a pass, and only hangs at its ends. Shallows with a `wade` hold back
+  whoever walks in them (`src/sim/hazards/wading.js`), their water drawn half behind and half over the
+  fighters. A zone's `slabs` with a `slabArt` are decks of the run's own over an open bay, which drop
+  whoever stands on them to the floor below (`roof-slabs.js`): under a dive, a raider thrown on them or
+  a hero who stays (`SLAB.holds`).
+- A light may lead the heroes through a zone (`lure`, `src/sim/stage/lure.js`): it keeps ahead of the
+  first of them who can still fight, in one eased motion (`lure-steer.js`), waits at its stops, behind the
+  zone's pillars where one says so, and goes out by a wall. An ordinary raider who sees it may run
+  (`src/sim/brains/enemy/spooked.js`), and at a stop made for that two always do. A zone's `lamps` burn low near it and, in a
+  court (`lampsOut`), go out one by one; the lights and loops of a scene that name a `lamp` burn as it
+  does (`src/sim/stage/lamps.js`, `src/render/scene/ambient/lamp-glow.js`).
 
 Fighters are drawn from PixelLab sprite sheets in `assets/sprites/`: one folder of strips per playable
 Shade (`src/data/heroes.js`; only the picked Shade's are kept, `keepPickedHero` in
@@ -2025,6 +2074,9 @@ stops to watch), swings its
 a mid-boss) looses its `ultimate` below a share of its health, again every so often. Below half
 health its `phaseTwo` moves quicker, shortens the cooldowns, may chain a skill and may `swap` one for
 a stronger one, and its `opener` (the Bayon Guardian's crumbling) plays once as it crosses the line.
+A `greeting` in its kit is the one move it opens the fight with; a move that strikes nobody is `calm`
+and gives no red warning, and one that is `sheltered` stops at a stone between it and its target, its
+lane marked only as far (`src/sim/combat/shelter.js`, `src/sim/bosses/yeak-cues.js`).
 Its moves live with the other enemy moves (`src/data/enemies/moves/khan-moves.js`,
 `colossus-moves.js`, `ironhorn-moves.js`, `cobra-moves.js`, `queen-moves.js`, `gnoll-moves.js`,
 `djinn-moves.js`, `furnace-moves.js`, `pharaoh-moves.js`, `naga-moves.js`, `guardian-moves.js`) and each plays a strip of its name (or the one its `strip` names) in its sheet on
@@ -2185,7 +2237,9 @@ rolls all over the arena (`loot-chest.js`). When the mission's own boss falls, t
 (`src/sim/stage/loot-time.js`, `game.lootTime`): every raider left falls with it, none come after,
 the clock stops, the music goes quiet, nothing left on the road can hurt the hero (`applyHit`) and
 no ultimate starts, and the hero walks about fetching the loot. It ends a short beat after the last
-piece on screen is taken or has blinked out, and never runs past `LOOT_TIME.limit`. Only then does the clear start (`stageClear`). What the
+piece on screen is taken or has blinked out, and never runs past `LOOT_TIME.limit`. Only then does the clear start (`stageClear`). A boss
+whose type `yields` is beaten, not killed: they stand where they are and play their own `yield` strip,
+under a `banner` of their own, and the loot time waits for them (`src/sim/bosses/yield.js`). What the
 hero took on the road is counted in `game.missionLoot` (`addToPurse`) for the clear's summary. The
 purse (`game.coins`) carries into the next mission with the score, is saved
 with the run as each mission starts (`saveCheckpoint`; a save from before the purse loads with an

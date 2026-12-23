@@ -1,4 +1,4 @@
-import { join } from 'node:path';
+import { basename, join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { ENEMY_SPRITES } from '../../../src/data/enemies/enemy-sprites.js';
 import { enemySheetReady, loadEnemySprites } from '../../../src/render/fighters/enemy-sheets.js';
@@ -12,9 +12,12 @@ import { TrackedImage } from '../../support/tracked-image.js';
 const GAME_ROOT = join(import.meta.dirname, '../../../');
 const MEGABYTE = 1024 * 1024;
 // every road's sheets together, which no run holds at once (enemy-sheets-per-mission.test.js keeps that
-// at 24): the last raise was for Phnom Da's raiders and Sambor Prei Kuk's two lions coming in together
-const MOST_MEGABYTES = 74;
+// at 24): the last raise was for the Ap and her three raiders, coming in after Sambor Prei Kuk's lions
+const MOST_MEGABYTES = 80;
 const LEAST_PAINTED = 0.25;
+// the Pole Vaulter's pole is longer than he is tall and nearly always aslant, so even the tightest box
+// round him is mostly air; his whole sheet unpacks to about a megabyte
+const LEAST_OF = { 'vaulter.png': 0.2 };
 
 // every sheet the game can load, whichever road asks for it
 function loadedSheets() {
@@ -42,7 +45,8 @@ describe('the enemy sheets the game loads', () => {
 
   it('are mostly painted, with the empty space round each frame cut away', () => {
     for (const image of loadedSheets()) {
-      expect(paintedShare(image.path), image.path).toBeGreaterThan(LEAST_PAINTED);
+      const least = LEAST_OF[basename(image.path)] ?? LEAST_PAINTED;
+      expect(paintedShare(image.path), image.path).toBeGreaterThan(least);
     }
   });
 });

@@ -1,4 +1,5 @@
 import { COLORS } from '../../art/colors.js';
+import { sweepOff } from '../bosses/ap-flight.js';
 import { isStone } from '../bosses/stone.js';
 import { floorUnder } from '../fighters/terrain-motion.js';
 import { releaseToken } from '../fighters/tokens.js';
@@ -10,16 +11,24 @@ const RISE_GRACE = 150;
 const isMovable = (enemy) =>
   enemy.side === 'enemy' && enemy.state !== 'ko' && !isStone(enemy) && !enemy.def?.wades;
 
+function throwBack(game, enemy, side) {
+  releaseToken(game, enemy);
+  if (enemy.def?.floats) {
+    sweepOff(game, enemy, side);
+    return;
+  }
+
+  Object.assign(enemy, { move: null, state: 'juggle', airborne: true, vy: -3 });
+  enemy.vx = side * 3;
+}
+
 function knockBackNearby(game, hero) {
   for (const enemy of game.fighters) {
     if (!isMovable(enemy) || Math.abs(enemy.x - hero.x) >= 90) {
       continue;
     }
 
-    const side = enemy.x < hero.x ? -1 : 1;
-    Object.assign(enemy, { move: null, state: 'juggle', airborne: true, vy: -3 });
-    enemy.vx = side * 3;
-    releaseToken(game, enemy);
+    throwBack(game, enemy, enemy.x < hero.x ? -1 : 1);
   }
 }
 

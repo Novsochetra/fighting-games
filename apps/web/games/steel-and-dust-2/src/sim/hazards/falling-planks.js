@@ -3,6 +3,8 @@ import { FALLING_PLANKS } from '../../data/lake-hazards.js';
 import { shake } from '../fx/camera-fx.js';
 import { addDust } from '../fx/particles.js';
 import { pulledDown, splashDown } from './bridge-planks.js';
+import { landBoards, spillRaiders } from './dropped-spans.js';
+import { propArt } from './prop-art.js';
 
 // the planks are a deck flush with the road over a gap, never one a hero drops through; raised over a
 // road (`roof`), raiders leap up onto them and come down
@@ -39,15 +41,16 @@ function standsOn(plank, fighter) {
   );
 }
 
-function startShaking(game, plank) {
+export function startShaking(game, plank) {
   Object.assign(plank, { state: 'shaking', time: 0 });
   game.io.sfx('creak', false, { x: plank.x });
 }
 
 function giveWay(game, plank) {
   const { platforms } = game.terrain;
+  spillRaiders(game, plank);
   platforms.splice(platforms.indexOf(plank.platform), 1);
-  Object.assign(plank, { state: 'falling', time: 0 });
+  Object.assign(plank, { state: 'falling', time: 0, fellAt: game.tickCount });
 
   const half = plank.platform.width / 2;
   for (let x = plank.x - half; x <= plank.x + half; x += 16) {
@@ -58,23 +61,27 @@ function giveWay(game, plank) {
   game.io.sfx('crumble', false, { x: plank.x });
 }
 
+const hasCrashed = (game, plank, row) =>
+  landBoards(game, plank, row) || plank.time >= FALLING_PLANKS.gone;
+
 function advance(game, plank) {
   const before = plank.y + plankDrop(plank);
   plank.time++;
+  const now = plank.y + plankDrop(plank);
   if (plank.place !== undefined) {
-    splashDown(game, plank, { before, now: plank.y + plankDrop(plank) });
+    splashDown(game, plank, { before, now });
   }
 
   if (plank.state === 'shaking' && plank.time >= FALLING_PLANKS.shake) {
     giveWay(game, plank);
-  } else if (plank.state === 'falling' && plank.time >= FALLING_PLANKS.gone) {
+  } else if (plank.state === 'falling' && hasCrashed(game, plank, now)) {
     plank.state = 'gone';
   }
 }
 
 const givesWay = (game, plank) =>
   game.fighters.some((fighter) => standsOn(plank, fighter)) ||
-  pulledDown(game.fallingPlanks, plank);
+  pulledDown(game.fallingPlanks, plank, game.tickCount - (propArt(game, 'planks').after ?? 0));
 
 export function updateFallingPlanks(game) {
   for (const plank of game.fallingPlanks) {

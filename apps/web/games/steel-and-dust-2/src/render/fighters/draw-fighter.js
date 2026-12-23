@@ -93,29 +93,32 @@ function drawSkeletonFighter(painter, { fighter, shakeX, tickCount, floor }) {
 
 // a raider dropping from overhead has its shadow drawn on the spot it falls on (drop-shadow.js),
 // and one coming down on a rope hangs from it
-function drawUnder(painter, fighter, floor) {
+function drawUnder(painter, fighter, under) {
   if (fighter.dropping && fighter.def.dropStrip) {
     drawDropRope(painter, fighter);
   }
 
-  if (!isOutOfReach(fighter) && !fighter.dropping && !fighter.def?.wades) {
-    drawShadow(painter, fighter, floor);
+  const { def } = fighter;
+  if (!isOutOfReach(fighter) && !fighter.dropping && !def?.wades && !def?.floats) {
+    drawShadow(painter, fighter, under);
   }
 }
 
-// the floor is the surface under the fighter, worked out by the caller from the terrain
-export function drawFighter(painter, { fighter, sheet, enemySheets, tickCount, floor, zoneTint }) {
+// the floor is the surface under the fighter, a deck or the `ground` itself, both worked out by the
+// caller from the terrain
+export function drawFighter(painter, options) {
+  const { fighter, sheet, enemySheets: sheets, tickCount, floor } = options;
   if (!fighter.joints || isBlinkedOut(fighter, tickCount)) {
     return;
   }
 
-  drawUnder(painter, fighter, floor);
+  drawUnder(painter, fighter, options);
 
   const shakeX = hitShakeOffset(fighter);
   if (isPlayer(fighter) && sheet.ready) {
     drawHeroFighter(painter, { sheet, fighter, shakeX, tickCount });
-  } else if (!isPlayer(fighter) && enemySheetReady(enemySheets, fighter.def.sprite)) {
-    drawSpriteEnemy(painter, { sheets: enemySheets, fighter, shakeX, tickCount, floor, zoneTint });
+  } else if (!isPlayer(fighter) && enemySheetReady(sheets, fighter.def.sprite)) {
+    drawSpriteEnemy(painter, { ...options, sheets, shakeX });
   } else {
     drawSkeletonFighter(painter, { fighter, shakeX, tickCount, floor });
   }

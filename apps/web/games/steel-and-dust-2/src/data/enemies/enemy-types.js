@@ -4,7 +4,9 @@ import { CITADEL_BOSSES } from './types/citadel-bosses.js';
 import { CITADEL_RAIDERS } from './types/citadel-raiders.js';
 import { FLOOD_BOSSES } from './types/flood-bosses.js';
 import { FOOT_SOLDIERS } from './types/foot-soldiers.js';
+import { GHOST_BOSSES } from './types/ghost-bosses.js';
 import { HEAVIES } from './types/heavies.js';
+import { HEAP_RAIDERS } from './types/heap-raiders.js';
 import { HILL_BOSSES } from './types/hill-bosses.js';
 import { ISLAND_BOSSES } from './types/island-bosses.js';
 import { JUNGLE_RAIDERS } from './types/jungle-raiders.js';
@@ -38,4 +40,6 @@ export const ENEMY_TYPES = {
   ...RIVER_RAIDERS,
   ...TEMPLE_RAIDERS,
   ...STONE_BOSSES,
+  ...HEAP_RAIDERS,
+  ...GHOST_BOSSES,
 };

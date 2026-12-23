@@ -15,6 +15,15 @@ describe("a zone's fences, kegs and trees", () => {
       { x: 500, y: GROUND_Y - 12 },
     ]);
   });
+
+  it('keep what else is written of them', () => {
+    const spec = { ground: [[0, 0]], fences: [[100, 0, { ownFloor: true }]] };
+    const terrain = layoutTerrain([spec], [ZONE], 1400);
+
+    expect(layoutRoadProps([spec], [ZONE], terrain).fences).toEqual([
+      { x: 400, y: GROUND_Y, ownFloor: true },
+    ]);
+  });
 });
 
 describe("a zone's breakables", () => {
@@ -32,6 +41,15 @@ describe("a zone's breakables", () => {
     const { breakables } = layoutRoadProps([spec], [ZONE], terrain);
 
     expect(breakables.map(({ y }) => y)).toEqual([GROUND_Y - 10, GROUND_Y - 48 - 4]);
+  });
+
+  it('keep the sheet of their own they name', () => {
+    const spec = { ground: [[0, 0]], breakables: [[120, 'jar', 0, 0, 'bmFinds']] };
+    const terrain = layoutTerrain([spec], [ZONE], 1400);
+
+    const { breakables } = layoutRoadProps([spec], [ZONE], terrain);
+
+    expect(breakables).toEqual([{ x: 420, y: GROUND_Y, kind: 'jar', sheet: 'bmFinds' }]);
   });
 
   it('stand on the road, or on the deck over their spot when they say so', () => {

@@ -1,0 +1,39 @@
+// the doors of the roads the second game adds, from Phnom Da on, laid out as DOORS says (doors.js)
+export const NEW_ROAD_DOORS = {
+  // Phnom Da's tower on its hill
+  // (concepts/stages/phnom-da/scripts/pd_door.py)
+  phnomDaDoor: {
+    file: 'phnom-da',
+    width: 242,
+    // its porch's sill: the road climbs its stair as ground, so the porch is set on the road
+    feetY: 228,
+    // turned round on the next road it stands on its own base, and the hero comes down that stair
+    baseY: 260,
+    opening: [70, 156, 89, 227],
+    steps: [1, 33],
+    // the whole tower, its plinth running on past the screen's edge
+    shownPast: 143,
+  },
+  // Sambor Prei Kuk's gate pavilion on the lions' terrace, the last door of its road
+  // (tools/side_doors.py --own)
+  samborPreiKukDoor: {
+    file: 'sambor-prei-kuk',
+    width: 276,
+    feetY: 230,
+    opening: [97, 87, 118, 167],
+    steps: [0, 63],
+    // as much of the pavilion as stands clear of the pier that leans before it
+    shownPast: 54,
+  },
+  // Beng Mealea's last standing gate, on the court's right shoulder, the last door of its road
+  // (concepts/stages/beng-mealea/scripts/bm_door.py)
+  bengMealeaDoor: {
+    file: 'beng-mealea',
+    width: 264,
+    feetY: 276,
+    opening: [114, 168, 146, 248],
+    steps: [0, 24],
+    // its whole gable, and the pillar on the doorway's far side
+    shownPast: 54,
+  },
+};

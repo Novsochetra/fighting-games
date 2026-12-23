@@ -5,6 +5,15 @@ import { drawZoneScenes } from '../scene/zone-scenes.js';
 import { drawFighters } from '../draw-fighters.js';
 import { clipAboveKitLine } from './arrival-kit.js';
 
+// how a ride's art draws the zone left and the zone ahead: whoever waits in the zone ahead is seen as it
+// comes, or he would be there all at once where the ride ends
+export const bandLook = (art, { isAhead, kitLine }) => ({
+  openAir: Boolean(art?.openAir),
+  grounded: Boolean(art?.carryLayers),
+  kitLine: isAhead ? kitLine : null,
+  waiting: isAhead,
+});
+
 // each zone is drawn whole, as the camera saw it, shifted down (or up) the screen and cut to its
 // own screen's height, so neither paints over the shaft between them. Under open sky (`openAir`)
 // a band carries only what stands on its ground, uncut, so nothing ends on a straight line in the

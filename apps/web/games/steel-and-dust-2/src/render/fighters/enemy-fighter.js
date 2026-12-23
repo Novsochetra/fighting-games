@@ -2,25 +2,17 @@ import { COLORS } from '../../art/colors.js';
 import { FX_COLORS } from '../../art/fx-colors.js';
 import { ENEMY_SPRITES } from '../../data/enemies/enemy-sprites.js';
 import { enemyAnimation } from '../../sim/enemy-animation.js';
+import { drawApBehind, isGone } from './ap-light.js';
+import { drawApOver } from './ap-over.js';
 import { crushedLook } from './crushed-look.js';
 import { drawDangerZone } from './danger-zone.js';
 import { drawEnemyHealth, drawWindupWarning } from './enemy-markers.js';
 import { drawEnemyFrame, spriteSize } from './enemy-sprites.js';
 import { drawGuardianBehind, drawGuardianOver } from './guardian-light.js';
+import { drawHair } from './hair-at-stone.js';
+import { hitTint, washOf } from './hit-wash.js';
 import { drawMirages } from './mirages.js';
 import { isBossWindingUp, isTelegraphing } from './windup.js';
-
-function hitTint(fighter) {
-  if (fighter.flashTime > 0) {
-    return COLORS.white;
-  }
-
-  if (fighter.frozen) {
-    return FX_COLORS.iceBody;
-  }
-
-  return fighter.armorFlash > 0 ? COLORS.gold : null;
-}
 
 function drawAfterimages(painter, sheets, fighter) {
   for (const image of fighter.afterimages) {
@@ -89,30 +81,36 @@ function drawZoneTint(painter, sheets, { at, zoneTint }) {
   context.restore();
 }
 
-// a blow turns a whole raider white or gold; over a giant the white is only a flash of light, or it
-// would blot him out for most of the fight
-const GIANT_FLASH = 0.38;
-
 function drawBody(painter, sheets, { fighter, at, tint }) {
-  if (!tint || !fighter.def.wades) {
+  const wash = washOf(fighter.def, tint);
+  if (!tint || wash === 1) {
     drawEnemyFrame(painter, sheets, { ...at, tint });
 
     return;
   }
 
   drawEnemyFrame(painter, sheets, at);
-  if (tint === COLORS.gold) {
+  if (wash === 0) {
     return;
   }
 
-  painter.alpha(GIANT_FLASH);
+  painter.alpha(wash);
   drawEnemyFrame(painter, sheets, { ...at, tint });
   painter.alpha(1);
 }
 
+function drawFigure(painter, options, at) {
+  const { sheets, fighter, tickCount, zoneTint = null } = options;
+  const crushed = crushedLook(fighter, tickCount);
+  const tint = crushed.tint ?? hitTint(fighter);
+
+  drawRim(painter, sheets, { at, rim: crushed.rim ?? rimOf(fighter, { zoneTint, tickCount }) });
+  drawHair(painter, options, () => drawBody(painter, sheets, { fighter, at, tint }));
+}
+
 export function drawSpriteEnemy(painter, options) {
   const { sheets, fighter, shakeX, tickCount, floor, zoneTint = null } = options;
-  if (isBossWindingUp(fighter) && !fighter.def.wades) {
+  if (isBossWindingUp(fighter) && !fighter.def.wades && !fighter.def.ownTells) {
     drawDangerZone(painter, fighter, tickCount, floor);
   }
 
@@ -128,15 +126,19 @@ export function drawSpriteEnemy(painter, options) {
   };
   drawMirages(painter, sheets, { fighter, frame: at.frame, tickCount });
   drawGuardianBehind(painter, sheets, { fighter, at, floor, tickCount });
+  drawApBehind(painter, options);
+  if (isGone(fighter)) {
+    painter.alpha(1);
+    return;
+  }
 
-  const crushed = crushedLook(fighter, tickCount);
-  drawRim(painter, sheets, { at, rim: crushed.rim ?? rimOf(fighter, { zoneTint, tickCount }) });
-  drawBody(painter, sheets, { fighter, at, tint: crushed.tint ?? hitTint(fighter) });
+  drawFigure(painter, options, at);
   if (zoneTint) {
     drawZoneTint(painter, sheets, { at, zoneTint });
   }
 
   drawGuardianOver(painter, { fighter, tickCount });
+  drawApOver(painter, { ...options, at });
   if (isTelegraphing(fighter, tickCount) && !fighter.def.wades) {
     drawTelegraph(painter, sheets, at);
   }

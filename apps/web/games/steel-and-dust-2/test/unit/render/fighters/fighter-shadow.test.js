@@ -11,7 +11,7 @@ function shadowOf(fighter) {
   const context = {
     fillRect: (x, y, width) => rows.push({ y, width }),
   };
-  drawShadow(createPainter(context, null), { scale: 1.5, ...fighter }, FLOOR);
+  drawShadow(createPainter(context, null), { scale: 1.5, ...fighter }, { floor: FLOOR });
 
   return rows;
 }

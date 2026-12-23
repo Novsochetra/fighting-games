@@ -13,6 +13,25 @@ export const LAKE = {
   swell: GROUND_Y + 12,
 };
 
+// what it throws on the water is painted in the moat's own inks (`likeness`), never its hull mirrored.
+// The old stones stand between the far lane and the raft: it lies this side of them, its deck a row
+// over the raft's (`lane`) and its foot as deep in the water (`draught`, rows under the lake's swell)
+const DUGOUT = {
+  width: 88,
+  lane: 1,
+  draught: 7,
+  deckLeft: 2,
+  topY: 34,
+  poled: true,
+  bowOver: 4,
+  sailsOff: true,
+  likeness: true,
+};
+
+// their likeness on the near water, and what they throw on it from `inset` columns inside their ends, as those are
+// raised out of it (`render/scene/boat-mirrors.js`)
+const mirrorOf = (hull) => ({ hull, bow: 'bmDugoutBow', wake: 'bmDugoutWake', inset: 9 });
+
 // the boats' decks: as wide as a fighter walks on, starting `deckLeft` columns into the sprite, on
 // its row `topY`. A sprite is drawn one pixel to one world pixel, like the road's paintings
 // (assets/sprites/boats/), its prow to the right; the raiders' boat from the right is turned round
@@ -50,6 +69,37 @@ export const BOAT_KINDS = {
   pdFerryDusk: { file: 'pd-ferry-dusk.png', width: 112, deckLeft: 6, topY: 58 },
   ...CANAL_BOATS,
   ...MOAT_BOATS,
+  // Beng Mealea's work raft, hauled over on its rope (`ropeAt`, its pulley on the sprite): it goes at a
+  // pace of its own and throws up no bow wave (`calm`), and a jump over it goes along (`carriesAir`)
+  bmRaft: {
+    file: 'bm-raft.png',
+    width: 144,
+    deckLeft: 2,
+    topY: 54,
+    speed: 1,
+    calm: true,
+    ropeAt: [76, 7],
+    carriesAir: true,
+    likeness: true,
+    // the carved stones roped on its stern, up which a hero gets over a balk that sweeps the deck, and
+    // the boards tied in a stack toward its bow
+    roofs: [
+      [10, 27, 24],
+      [96, 30, 16],
+    ],
+    // its rope is light: it hangs in one bow however long it is (`slack`), behind all that stands in
+    // the moat (`behind`), in inks of its own (`render/scene/ferry-rope-hang.js`)
+    rope: { slack: 1.5, behind: true, inks: 'moat' },
+  },
+  // the raiders' dugouts there go as they came, in sight till the screen's edge (`sailsOff`)
+  bmDugout: { file: 'bm-dugout.png', ...DUGOUT, mirror: mirrorOf('bmDugoutMirror') },
+  bmDugoutWreck: { file: 'bm-dugout-wreck.png', width: 88, deckLeft: 4, topY: 5 },
+  bmDugoutOld: { file: 'bm-dugout-old.png', ...DUGOUT, mirror: mirrorOf('bmDugoutOldMirror') },
+  bmDugoutOldWreck: { file: 'bm-dugout-old-wreck.png', width: 88, deckLeft: 4, topY: 5 },
+  bmDugoutMirror: { file: 'bm-dugout-mirror.png', width: 88, frames: 4 },
+  bmDugoutOldMirror: { file: 'bm-dugout-old-mirror.png', width: 88, frames: 4 },
+  bmDugoutBow: { file: 'bm-dugout-bow.png', width: 20, frames: 4 },
+  bmDugoutWake: { file: 'bm-dugout-wake.png', width: 70, frames: 3 },
 };
 
 // a sinking boat is drawn as its own wreck, one that founders as she tips by the stern, and one they

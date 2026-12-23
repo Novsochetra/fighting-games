@@ -63,6 +63,13 @@ describe('a bird about the road', () => {
     expect(drawnWith(bird, lookAt(60, coming))[2]).toBeLessThan(90);
   });
 
+  it('is not turned round if it only stirs where it is', () => {
+    const lying = heron({ speed: 0, rise: 0, ticks: Infinity, turns: false });
+
+    expect(drawnWith(lying, lookAt(0, hero(170)))).toEqual(['crouch', 100, 120]);
+    expect(drawnWith(lying, lookAt(500, hero(170))).slice(1)).toEqual([100, 120]);
+  });
+
   it('is gone for the run once it has flown, and stands there again on the next', () => {
     const bird = heron({ ticks: 80 });
     const [first, next] = [hero(60), hero(600)];

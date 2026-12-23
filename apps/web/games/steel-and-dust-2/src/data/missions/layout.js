@@ -63,13 +63,23 @@ function spreadWaves(waves, { left, from, to }) {
   });
 }
 
-const KEPT = ['dust', 'ambience', 'raiderBoat', 'crateAt', 'posted'];
+// what a zone keeps just as its spec says it
+const KEPT = ['dust', 'ambience', 'raiderBoat', 'crateAt', 'posted', 'throwsDown'];
 const keptOf = (spec) =>
   Object.fromEntries(KEPT.filter((key) => spec[key]).map((key) => [key, spec[key]]));
+
+// lists of places in a zone: how far its boss may go (`bossBounds`), and what stands behind the road
+// and still stops the Ap's hair (`pillars`, ap-lash.js)
+const PLACES = ['bossBounds', 'pillars'];
+const placesOf = (spec, left) =>
+  Object.fromEntries(
+    PLACES.filter((key) => spec[key]).map((key) => [key, spec[key].map((at) => left + at)]),
+  );
 
 function zoneExtras(spec, left) {
   return {
     ...keptOf(spec),
+    ...placesOf(spec, left),
     ...(spec.tiles && { tiles: layoutZoneTiles(spec, { left }) }),
     ...(spec.lights && { lights: layoutZoneLights(spec.lights, left) }),
     ...(spec.wind && { wind: layoutWind(spec.wind, left) }),
@@ -79,7 +89,6 @@ function zoneExtras(spec, left) {
     }),
     ...(spec.pedestal && { pedestal: { ...spec.pedestal, x: left + spec.pedestal.at } }),
     ...(spec.lookout && { lookout: { ...spec.lookout, x: left + spec.lookout.at } }),
-    ...(spec.bossBounds && { bossBounds: spec.bossBounds.map((at) => left + at) }),
     ...(spec.pair && { pair: layoutPair(spec.pair, left) }),
   };
 }

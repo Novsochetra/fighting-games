@@ -8,7 +8,9 @@ vi.mock('../../../src/render/draw-fighters.js', () => ({
   drawFighters: () => drawn.push('fighters'),
   drawHeroesOver: () => drawn.push('heroes'),
 }));
+vi.mock('../../../src/render/fighters/ap-on-stone.js', () => ({ drawApOnStone: () => {} }));
 vi.mock('../../../src/render/scene/fighter-light.js', () => ({ drawFighterLight: () => {} }));
+vi.mock('../../../src/render/fighters/ap-thorn-light.js', () => ({ drawApThornLight: () => {} }));
 vi.mock('../../../src/render/scene/cover-stir.js', () => ({
   drawCoversOver: (_painter, { game }) => drawn.push('cover') && game.coverRising,
 }));

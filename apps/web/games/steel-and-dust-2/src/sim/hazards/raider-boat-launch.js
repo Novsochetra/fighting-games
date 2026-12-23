@@ -23,11 +23,11 @@ function raiderKind(game, { side, wanted, berth }) {
 function planFrom(game, { target, side, wanted }) {
   const berth = berthsTaken(game, target, side);
   const kind = raiderKind(game, { side, wanted, berth });
-  const { width, alone } = BOAT_KINDS[kind];
-  const y = BOAT_DECK_Y - RAIDER_LANE;
-  const lane = { target, side, berth: alone ? 0 : berth };
+  const { width, alone, lane = RAIDER_LANE } = BOAT_KINDS[kind];
+  const y = BOAT_DECK_Y - lane;
+  const place = { target, side, berth: alone ? 0 : berth };
 
-  return { kind, y, width, ...lane, state: 'racing', wait: 0, afloat: true };
+  return { kind, y, width, ...place, state: 'racing', wait: 0, afloat: true };
 }
 
 // a boat due alongside a deck by the bank, or in from a side where a pier is, comes in on the

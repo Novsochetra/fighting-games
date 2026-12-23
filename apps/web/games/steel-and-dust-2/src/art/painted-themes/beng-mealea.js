@@ -1,0 +1,122 @@
+// one day from washed morning to the blue hour: jade and green-gold on the moat, leaf gold under the
+// trees, amber on the roofs, slate-blue under them, blue-jade in the heap. Every tone is an ink of
+// concepts/stages/beng-mealea/scripts/bm_inks.py. Amber is a raider's lamp; pale jade is hers
+export const BENG_MEALEA = {
+  ground: {
+    sand: '#5b8790',
+    rock: '#163a3c',
+    grass: '#a9b34b',
+    rim: '#f4e7a0',
+    // each the darkest tone of its own kit, so deep ground darkens without going grey
+    kitShades: {
+      bmBank: '#2b1b19',
+      bmCause: '#163a3c',
+      bmDeck: '#3b2417',
+      bmRubble: '#122e26',
+      bmRoof: '#1c344a',
+      bmPass: '#182638',
+      bmHeap: '#0e2c36',
+      // the back walls a fight is seen against, paler and flatter than the ground in front
+      bmBankBack: '#b08247',
+      bmCauseBack: '#98b49e',
+      bmDeckBack: '#c29a57',
+      bmRubbleBack: '#939255',
+      bmRoofBack: '#74a0bf',
+      bmPassBack: '#74a0bf',
+      bmHeapBack: '#4b918b',
+    },
+  },
+  // its own front layers stand before the fighters
+  foreground: 'none',
+  crate: {
+    outline: '#3b2417',
+    wood: '#cf8429',
+    inner: '#9c5a1d',
+    brace: '#f0ad3e',
+    braceShade: '#68391a',
+    rim: '#ffd268',
+    dark: '#68391a',
+    sheets: { passages: 'bmPassRation' },
+  },
+  debris: ['#98b49e', '#5b8790', '#a9b34b', '#f0ad3e'],
+  ambient: {
+    mist: '#cfe0bd',
+    trickle: ['#d5e9ec', '#3b7f97'],
+    glints: ['#fffbe0', '#fbe9a4', '#d5d68a'],
+    // deep, under the surface, surface line, glint
+    cisternWater: ['#0f3438', '#207070', '#8bb692', '#fbe9a4'],
+    steam: '#eaf7ef',
+    smoke: '#a9b9b6',
+    shaft: '#fbe678',
+    mote: '#fff096',
+    bird: '#1d4a4c',
+    bat: '#16222f',
+    leaves: ['#a8bd30', '#e2cf47', '#6e8f22', '#d63e28'],
+    dryLeaves: ['#f0c14d', '#c49836', '#877c31'],
+    butterflies: ['#ffed96', '#fffef2', '#f8edc6'],
+    // straw, shade, brim edge
+    hat: ['#c9a64c', '#98793a', '#3b2f21'],
+    // flame, hot heart
+    lamps: ['#f8b040', '#fff6cc'],
+    flame: ['#e35a17', '#ffc844', '#fff096'],
+    glow: '#d27f1f',
+    fireflies: ['#fff096', '#a2c79d'],
+    ghostLights: ['#98d9b4', '#1f6b63', '#f5ffee'],
+    herLight: '#98d9b4',
+    embers: ['#fff096', '#fb9324', '#a5320f'],
+    sparks: ['#fff096', '#ffc844', '#e35a17'],
+    liftDust: ['#a8cadb', '#48749f', '#5b8790', '#d5e9ec'],
+  },
+  pool: { body: '#207070', line: '#d5d68a', glint: '#fffbe0' },
+  // the rain water in the passages
+  flood: { body: '#215c75', line: '#b9dcd9', glint: '#f3fbf0' },
+  // the moat a hand deep over the causeway's sunken slabs
+  shoal: { body: '#86bfb8', line: '#dce8c9', glint: '#fffbe0' },
+  tints: {
+    morning: '#fbf3bd',
+    noon: '#fbe678',
+    gold: '#ffd67a',
+    slate: '#8fb6c6',
+    blue: '#5f9fa0',
+  },
+  // each zone's wash, and the light along the screen's left edge
+  grade: {
+    morning: '#e8ebc2',
+    noon: '#ddd07a',
+    gold: '#fddb7c',
+    slate: '#a8cadb',
+    blue: '#82c0ae',
+    lampless: '#3d6a84',
+    morningRim: '#fbf3bd',
+    noonRim: '#fbe678',
+    goldRim: '#ffd67a',
+    slateRim: '#d5e9ec',
+    blueRim: '#c9efdd',
+  },
+  lights: {
+    cone: '#e4f3ee',
+    dark: '#182638',
+    shade: '#122e26',
+    slate: '#203950',
+    amber: '#f8b040',
+    herLight: '#98d9b4',
+    mote: '#fff6cc',
+  },
+  ride: {
+    glow: '#8c4a17',
+    core: '#d27f1f',
+    ring: '#f8b040',
+    mote: '#fff6cc',
+    arrow: '#f8b040',
+    arrowEdge: '#3b2417',
+    rope: '#946f3f',
+    ropeEdge: '#3c2a20',
+    shaft: '#182638',
+    crack: '#16222f',
+    dust: '#a8cadb',
+    wash: '#16222f',
+    // the day down the fall's hole, and the last of it over the hoist's
+    daylight: '#d5e9ec',
+    dusk: '#70b2ab',
+  },
+};

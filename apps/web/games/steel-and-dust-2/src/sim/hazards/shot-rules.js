@@ -1,5 +1,6 @@
 import { knifeBox } from '../combat/boxes.js';
 import { AMBUSH_RULES } from './ambush-rules.js';
+import { AP_RULES } from './ap-rules.js';
 import { BAYON_RULES } from './bayon-rules.js';
 import { FORGE_RULES } from './forge-rules.js';
 import { MOAT_RULES } from './moat-rules.js';
@@ -152,6 +153,7 @@ export const SHOT_RULES = {
   ...MOAT_RULES,
   ...SPOUT_RULES,
   ...SAMBOR_RULES,
+  ...AP_RULES,
 };
 
 export function isDeflectable(shot) {

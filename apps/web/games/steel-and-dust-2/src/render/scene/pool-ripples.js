@@ -25,7 +25,7 @@ export function drawPoolRipples(painter, span, { tick, color }) {
 
   ROWS.forEach((below, index) => {
     const row = span.level + below;
-    if (row < VIEW_HEIGHT) {
+    if (row < (span.foot ?? VIEW_HEIGHT)) {
       rippleRow(painter, span, { row, index, tick });
     }
   });

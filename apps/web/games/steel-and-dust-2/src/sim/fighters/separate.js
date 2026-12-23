@@ -4,12 +4,15 @@ import { nudge, onOneLevel } from './terrain-motion.js';
 
 const SOLID_STATES = new Set(['idle', 'walk', 'run', 'attack', 'hurt', 'charge', 'squat']);
 
-// a lion that is stone sits back on its plinth, and the fight goes by in front of it
+// a lion that is stone sits back on its plinth, and the fight goes by in front of it; one who runs from
+// her light (`spooked`) slips past whoever is in his way
 function isSolid(fighter) {
   return (
     !fighter.airborne &&
     !fighter.def?.wades &&
     !fighter.entering &&
+    !fighter.def?.floats &&
+    !fighter.spooked &&
     SOLID_STATES.has(fighter.state) &&
     !isOutOfReach(fighter) &&
     !isStone(fighter)
@@ -30,6 +33,17 @@ function halfBody(fighter, apart) {
   return shape ? (shape[2] / 2) * BOSS_BODY_KEPT * fighter.scale : apart * fighter.scale;
 }
 
+// one on his knee at a span keeps his saw on its boards, so others make way for him; but a raider on
+// the walk goes on by, or he would shut the span's end to all of them
+const isBraced = ({ move }) => Boolean(move?.saws);
+const isPassing = ({ side, state }) => side === 'enemy' && state === 'walk';
+
+function push(terrain, fighter, { from, distance }) {
+  if (!isBraced(fighter) && !(isBraced(from) && isPassing(fighter))) {
+    nudge(terrain, fighter, distance);
+  }
+}
+
 function pushApart(terrain, first, second) {
   const apart = first.side === second.side ? 5 : 7;
   const minimum = halfBody(first, apart) + halfBody(second, apart);
@@ -38,10 +52,10 @@ function pushApart(terrain, first, second) {
     return;
   }
 
-  const push = Math.min(1.2, (minimum - Math.abs(dx)) / 2);
   const side = dx === 0 ? randomSide() : Math.sign(dx);
-  nudge(terrain, first, -push * side);
-  nudge(terrain, second, push * side);
+  const distance = side * Math.min(1.2, (minimum - Math.abs(dx)) / 2);
+  push(terrain, first, { from: second, distance: -distance });
+  push(terrain, second, { from: first, distance });
 }
 
 // two heroes of a run for two pass through each other, so neither blocks the other's way

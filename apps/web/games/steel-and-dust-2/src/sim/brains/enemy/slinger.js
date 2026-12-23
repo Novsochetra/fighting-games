@@ -1,18 +1,21 @@
 import { startMove } from '../../fighters/actions.js';
 import { arenaBounds } from '../../fighters/arena-bounds.js';
+import { currentZone } from '../../stage/mission.js';
 import { standStill, walk } from './movement.js';
 import { thinkPerch } from './perch.js';
 import { heroNear } from '../../coop/heroes.js';
 
 const DEFAULT_KEEP_AWAY = [64, 125];
-// how far over or under a hero he still throws; one who throws off wall tops (`throwsDown`) reaches
-// further down
+// how far over or under a hero he still throws; one who throws off wall tops (`throwsDown`, his
+// type's or his zone's) reaches further down
 const LEVELS = 50;
+export const NEAREST_THROW = 30;
 
-function inLine(game, slinger) {
+export function inLine(game, slinger) {
   const under = heroNear(game, slinger.x).y - slinger.y;
+  const down = slinger.def.throwsDown ?? currentZone(game)?.throwsDown ?? LEVELS;
 
-  return under > -LEVELS && under < (slinger.def.throwsDown ?? LEVELS);
+  return under > -LEVELS && under < down;
 }
 
 function canThrow(game, slinger, { distance, playerDown }) {
@@ -20,7 +23,7 @@ function canThrow(game, slinger, { distance, playerDown }) {
     slinger.hasToken &&
     slinger.ai.cooldown <= 0 &&
     !playerDown &&
-    distance > 30 &&
+    distance > NEAREST_THROW &&
     distance < slinger.def.range + 40 &&
     inLine(game, slinger)
   );

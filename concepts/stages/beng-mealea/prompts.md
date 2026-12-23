@@ -186,7 +186,7 @@ that ground's kit is cut from it, the way a hand-made tileset is built from one 
 3 × 3 (corner, edge, corner / edge, centre, edge / corner, edge, corner). Every cell then shares
 one palette, one light and one stone size, and the rounded rim makes every join clean. Nothing has
 been cut: this is what the cutter, code for later, has to do. **No engine change is needed.** The
-atlas stays as `apps/web/games/steel-and-dust/src/render/tiles/tile-cells.js` has it: 128 × 128 w,
+atlas stays as `apps/web/games/steel-and-dust-2/src/render/tiles/tile-cells.js` has it: 128 × 128 w,
 eight rows of eight 16 w cells, one atlas a kit (`kit-bm-bank.png`, `-cause`, `-deck`, `-rubble`,
 `-roof`, `-pass`, `-heap`).
 

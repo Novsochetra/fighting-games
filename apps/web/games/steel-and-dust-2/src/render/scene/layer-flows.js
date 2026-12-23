@@ -1,3 +1,4 @@
+import { clamp } from '../../lib/math.js';
 import { loadBackdropImage } from './backdrop-image.js';
 
 // water painted into a layer can pour: its frames, side by side in a sheet of their own, are laid
@@ -11,13 +12,27 @@ export function flowFrame(flow, tick) {
   return Math.floor(tick / flow.period) % flow.frames;
 }
 
-export function drawFlow(context, flow, { x, y, tick }) {
+// what the heroes near grows (`along`, two places of the camera in its zone): its frames are the one
+// thing from ever nearer, and the camera leafs through them on its way from the first to the second
+export function grownFrame(flow, cameraX) {
+  const [from, to] = flow.along;
+
+  return Math.round(clamp((cameraX - from) / (to - from), 0, 1) * (flow.frames - 1));
+}
+
+// a sheet too long for one row has `rows` of them
+export function drawFlow(context, flow, { x, y, tick, cameraX }) {
   if (!flow?.ready) {
     return;
   }
 
-  const width = flow.image.width / flow.frames;
-  const height = flow.image.height;
-  const sourceX = flowFrame(flow, tick) * width;
-  context.drawImage(flow.image, sourceX, 0, width, height, x + flow.x, y + flow.y, width, height);
+  const rows = flow.rows ?? 1;
+  const perRow = flow.frames / rows;
+  const width = flow.image.width / perRow;
+  const height = flow.image.height / rows;
+
+  const frame = flow.along ? grownFrame(flow, cameraX) : flowFrame(flow, tick);
+  const [sourceX, sourceY] = [(frame % perRow) * width, Math.floor(frame / perRow) * height];
+  const [left, top] = [x + flow.x, y + flow.y];
+  context.drawImage(flow.image, sourceX, sourceY, width, height, left, top, width, height);
 }

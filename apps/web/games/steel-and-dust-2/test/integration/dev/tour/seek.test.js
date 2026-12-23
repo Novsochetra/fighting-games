@@ -3,11 +3,13 @@ import { describe, expect, it } from 'vitest';
 import { createMemory, drive, keepAlive } from '../../../../dev/tour/src/autopilot/drive.js';
 import { zoneStartX } from '../../../../dev/tour/src/timeline/road.js';
 import { seekTo } from '../../../../dev/tour/src/timeline/seek.js';
-import { missionAt } from '../../../../src/data/missions/index.js';
+import { MISSIONS, missionAt } from '../../../../src/data/missions/index.js';
+import { SLAB } from '../../../../src/data/slabs.js';
+import { crackSlab, updateSlabs } from '../../../../src/sim/hazards/slabs.js';
 import { isRiding, openExit } from '../../../../src/sim/stage/exits.js';
 import { startPlay } from '../../../../src/sim/stage/flow.js';
 import { spawnEnemy } from '../../../../src/sim/stage/spawn-enemy.js';
-import { groundAt } from '../../../../src/sim/stage/terrain.js';
+import { floorBelow, groundAt } from '../../../../src/sim/stage/terrain.js';
 import { tick } from '../../../../src/sim/tick.js';
 import { createScenarioGame } from '../../../support/game-driver.js';
 
@@ -98,5 +100,50 @@ describe('a seek on the tour timeline', () => {
 
     expect(mission.zones[game.stage.zoneIndex].label).toBe('Jungle Road');
     expect(game.stage.roadFrom).toBe(0);
+  });
+
+  it('puts back what plays once on the road, wherever the tour had come to with it', () => {
+    const mission = MISSIONS.find(({ theme }) => theme === 'bengMealea');
+    const game = playing(mission.index);
+    const zone = mission.zones.find(({ scene }) => scene === 'passages');
+    const goPast = () =>
+      Object.assign(game.lures[0], { state: 'gone', x: game.lures[0].out, stop: 2 });
+
+    seekTo(game, mission, zone.right - 200);
+    goPast();
+    game.lamps.forEach((lamp) => Object.assign(lamp, { lit: 0, out: 9 }));
+    game.derricks[0].state = 'hung';
+    const [stone] = game.slabs;
+    const decks = game.terrain.platforms.length;
+    crackSlab(game, stone);
+    for (let i = 0; i < SLAB.crack + 40; i++) {
+      updateSlabs(game);
+    }
+
+    expect(stone.state).toBe('broken');
+    expect(floorBelow(game.terrain, stone.x, 0)).toBeGreaterThan(stone.y);
+
+    const roofs = mission.zones.find(({ scene }) => scene === 'roofs');
+    seekTo(game, mission, roofs.left + 200);
+    expect(game.lures[0]).toMatchObject({ state: 'unlit', stop: 0, x: game.lures[0].from });
+    expect(game.lamps.filter(({ place }) => place !== 'gate').every(({ lit }) => lit === 1)).toBe(
+      true,
+    );
+    expect(game.derricks[0].state).toBe('still');
+    expect(game.slabs[0].state).toBe('whole');
+    expect(floorBelow(game.terrain, stone.x, 0)).toBe(stone.y);
+    expect(game.terrain.platforms).toHaveLength(decks);
+    expect(game.terrain.platforms).toContain(game.slabs[0].deck);
+  });
+
+  it('keeps the decks it has, and the ground laid with them, while none of them has gone', () => {
+    const mission = MISSIONS.find(({ theme }) => theme === 'bengMealea');
+    const game = playing(mission.index);
+    const { terrain } = game;
+    seekTo(game, mission, 3000);
+    seekTo(game, mission, 900);
+
+    expect(game.terrain).toBe(terrain);
+    expect(game.terrain.platforms).toContain(game.slabs[0].deck);
   });
 });

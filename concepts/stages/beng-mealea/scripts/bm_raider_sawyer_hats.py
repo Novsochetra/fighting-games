@@ -1,0 +1,121 @@
+"""The Sawyer's straw hat on his back as he bends into a hack and as he goes over: one hat turned with him, its crown and
+red band out behind him."""
+from bm_raider_sawyer_heads import KEY
+from bm_raider_sawyer_parts import STAGE
+
+# by how far he leans, ahead first
+HATS = dict(
+    bent='''
+....ttt......tt.
+..ttlllr...ttltb
+.tllllrr.ttlltbh
+.tlllrrtttlltbh.
+tllllrrtllltbh..
+tlllrrtllltbh...
+tllrrtllltbh....
+.trrtllltbh.....
+..btllltbh......
+..tllltbh.......
+.tllltbh........
+.tlltbh.........
+.tttbb..........
+..bb............
+''',
+    stooping='''
+..........ttt
+.........tltb
+...ttt..tlltb
+.ttlllr.tlltb
+.tlllrrtlltbh
+tllllrrtlltbh
+tllllrrtltbh.
+tlllrrtlltbh.
+tlllrrtlltb..
+.tllrrtltbh..
+.ttrrtlltbh..
+..bbbtlltb...
+....tlltbh...
+....tlltb....
+....tttb.....
+.....bb......
+''',
+    leaning='''
+..........tt
+.........tllb
+........tlltb
+........tlltbh
+...ttt..tlltbh
+..tllrr.tltbbh
+.tlllrrtlltbh.
+.tlllrrtlltbh.
+tllltrrtlltbh.
+tllltrrtltbhh.
+tlltrrrtlltbh.
+.tlttrrtlltbh.
+.ttbrr.tlltb..
+..bbb..tlltb..
+.......tltb...
+.......tttb...
+........bb....
+''',
+    falling='''
+.......tt...
+......tllb..
+......tltbh.
+......tltbh.
+......tlltbh
+..tt..tlltbh
+.tlrr.tlltbh
+tllrrrtlltbh
+tlltrrtlltbh
+tlltrrtlltbh
+tlltrrtlltbh
+tlltrrrtlltb
+.tlttrrtlltb
+..ttbrrtlltb
+....bb.tlltb
+.......tlltb
+........tltb
+........tttb
+.........bb.
+''',
+    over='''
+..tt..........
+.tllb.........
+.tlltb........
+.tlltbh.......
+..tlltbh......
+..tllltbh.....
+...tlltbbh....
+.trrtlltbbh...
+.lrrrtlltbh...
+tllrrtllltbh..
+tlltrrtlltbh..
+tllttrrtlltbh.
+.tlltrrtllltb.
+.tlllttrtlltb.
+..ttllttbtlltb
+...tttbb.tlltb
+..........tttb
+...........bb.
+''',
+    under='''
+.ttbb............
+tllltbb..........
+.tllltbbh........
+..tllllttbbh.....
+...ttllllttbbh...
+....rrtlllltttbb.
+...lrrrtttllllltb
+..tllrrrrtttllltb
+..tlllttrrrrtttb.
+..tllllttttrrb...
+...tlllllttttb...
+....ttlllltbb....
+......ttttbb.....
+''',
+)
+
+
+def slung(name, left, top):
+    return STAGE.painted(HATS[name], left, top, KEY)

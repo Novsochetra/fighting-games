@@ -15,8 +15,10 @@ import { spawnEnemy, spawnWaiting } from './spawn-enemy.js';
 import { leadHero } from '../coop/heroes.js';
 
 const WAVE_PAUSE = 45;
-// a wave may come in from one edge only (`from`), where the other is closed to it
+// a wave may come in from one edge only (`from`), where the other is closed to it, or each of its
+// raiders from an edge of his own (a list)
 const SIDES = { left: -1, right: 1 };
+const sideOf = ({ from }, i) => SIDES[[from].flat()[i] ?? from] ?? (i % 2 ? 1 : -1);
 
 // a raider still in the trees or under the sand stands in the zone as much as one on the road
 export function standingEnemies(game) {
@@ -53,7 +55,7 @@ function releaseWave(game, wave) {
   wave.kinds.forEach((kind, i) => {
     game.stage.spawnQueue.push({
       kind,
-      side: SIDES[wave.from] ?? (i % 2 ? 1 : -1),
+      side: sideOf(wave, i),
       delay: delayOf(wave, i),
       ambush: wave.ambush,
       cover: wave.cover,

@@ -1,3 +1,5 @@
+import { HEAP_FX } from './heap-colors.js';
+
 export const FX_COLORS = {
   enemyTrail: '#ffe6c8',
   dangerLight: '#ffb09a',
@@ -102,6 +104,10 @@ export const FX_COLORS = {
   figPulp: '#e08a50',
   foam: '#d6f6ff',
   siltFoam: '#e8e0c6',
+  bmFoam: '#fbe9a4',
+  // the capping stones of a roof that gives way, light first
+  roofDebris: ['#e8d8a6', '#a8946a', '#4c4a3e'],
+  ...HEAP_FX,
   canopyLeaf: '#c2d86a',
   canopyLeafDark: '#6f9a3e',
   // the edge a boat's lamp draws round whoever fights by it in the storm

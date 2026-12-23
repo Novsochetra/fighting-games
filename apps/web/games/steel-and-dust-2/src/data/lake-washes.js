@@ -1,8 +1,8 @@
 // the pictures of what is thrown up on a lake and lives on it, by the color of its water: the Tonle
-// Sap's clear blue at night, a flood's ochre silt by day (a zone's `wash`), which nothing under
-// its surface is seen through (`opaque`), whose foam lies along a hull in flecks (`flecks`), or an old
-// moat's still teal by day, where no fish leaps and the egrets fly at their own height (`flockY`) in a
-// line drawn out as far as they ask (`flockStep`)
+// Sap's clear blue at night, or a zone's `wash`: a flood's ochre silt by day, which nothing under its
+// surface is seen through (`opaque`), whose foam lies along a hull in flecks (`flecks`), an old moat's
+// still teal by day, where no fish leaps and the egrets fly at their own height (`flockY`) in a line
+// drawn out as far as they ask (`flockStep`), or a moat
 const CLEAR = {
   wake: 'wake',
   spray: 'spray',
@@ -33,6 +33,14 @@ const LAKE_WASHES = {
     splash: 'spMoatSplash',
     flockY: [84, 90],
     flockStep: [26, 7],
+  },
+  // Beng Mealea's moat by day: gold on jade. The egrets over it are its scene's own (`egrets: false`)
+  moat: {
+    wake: 'bmWake',
+    spray: 'bmSpray',
+    fish: 'bmFish',
+    splash: 'bmSplash',
+    foam: 'bmFoam',
   },
 };
 

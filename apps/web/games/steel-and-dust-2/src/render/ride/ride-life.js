@@ -65,10 +65,14 @@ function drawDeckGlow(painter, { ride, colors }) {
   painter.alpha(1);
 }
 
+// a ride's `daylight` names a colour of its own, or the stretch it pales over (open-day.js)
+const daylightOf = ({ daylight }, colors) =>
+  typeof daylight === 'string' ? { ink: colors[daylight] } : { ink: colors.core, pales: daylight };
+
 // daylight grows from the top of the screen as the lift nears the roof, row by row, its rows
 // broken into a checker where they meet so no band edge shows, but whole where it `pales` into a
 // sky, on whose flat blue a checker shows as dots
-function drawDaylight(painter, { colors, progress, pales }) {
+function drawDaylight(painter, { ink, progress, pales }) {
   const grown = (progress - DAYLIGHT_FROM) / (1 - DAYLIGHT_FROM);
   const share = grown * lightLeft(pales, progress);
   if (share <= 0) {
@@ -79,7 +83,7 @@ function drawDaylight(painter, { colors, progress, pales }) {
   context.save();
   context.globalCompositeOperation = 'lighter';
 
-  painter.use(colors.core);
+  painter.use(ink);
   for (let y = 0; y < DAYLIGHT_ROWS; y += 2) {
     painter.alpha(0.16 * share * (1 - y / DAYLIGHT_ROWS)).rect(0, y, VIEW_WIDTH, pales ? 2 : 1);
     for (let x = (y >> 1) % 2; x < VIEW_WIDTH && !pales; x += 2) {
@@ -147,14 +151,15 @@ export function drawRideLife(painter, { scene, ride, art = null, progress, color
   painter.context.setTransform(RENDER_SCALE, 0, 0, RENDER_SCALE, 0, 0);
   if (ride.kind === 'lift') {
     // a lift hauled up by ropes glows with no lotus, so it asks for none (`lotus`), and one that
-    // comes up under its own painted sky asks for no `daylight` either
+    // comes up under its own painted sky asks for no `daylight` either, or names its own among the
+    // ride's colors
     if (art?.lotus !== false) {
       drawTrail(painter, { ride, colors });
     }
 
     drawLeaves(painter, { scene, ride, progress });
     if (art?.daylight !== false) {
-      drawDaylight(painter, { colors, progress, pales: art?.daylight });
+      drawDaylight(painter, { progress, ...daylightOf(art ?? {}, colors) });
     }
   } else if (ride.time >= ride.brace) {
     drawFallLife(painter, { ride, colors, progress, holeLight: art?.holeLight !== false });

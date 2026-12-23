@@ -5,6 +5,7 @@ import { sail, standsAboard } from './boat-motion.js';
 import { takeDecks } from './boat-roofs.js';
 import { founder } from './founder.js';
 import { berthX, offScreenStart, openWater, overLake } from './raider-boat-berths.js';
+import { sailOff } from './sail-off.js';
 
 const raceSpeedOf = ({ kind }) => BOAT_KINDS[kind].speed ?? BOAT.raceSpeed;
 
@@ -66,13 +67,23 @@ function closeUp(game, boat) {
 // out is never left standing over open water as it goes
 const keptBy = (game, boat) => (BOAT_KINDS[boat.kind].poled ? game.fighters : boat.raiders);
 
+// how an empty boat goes: an engine boat races off, and one poled over founders, or is seen off over
+// clear water (`sailsOff`)
+function goingOf({ poled, sailsOff }) {
+  if (!poled) {
+    return 'leaving';
+  }
+
+  return sailsOff ? 'sailingOff' : 'foundering';
+}
+
 function waitAlongside(game, boat) {
   const crewed = keptBy(game, boat).some((fighter) => standsAboard(boat, fighter));
 
   sail(game, boat, closeUp(game, boat));
   boat.wait = crewed ? 0 : boat.wait + 1;
   if (boat.wait > BOAT.emptyWait) {
-    boat.state = BOAT_KINDS[boat.kind].poled ? 'foundering' : 'leaving';
+    boat.state = goingOf(BOAT_KINDS[boat.kind]);
   }
 }
 
@@ -102,6 +113,7 @@ const STATES = {
   docked: waitAlongside,
   leaving: raceAway,
   foundering: founder,
+  sailingOff: sailOff,
   sinking: sinkAway,
 };
 

@@ -1,4 +1,5 @@
 import { bossStrips, sheet } from './enemy-sheet.js';
+import { HEAP_SHEETS } from './heap-sheets.js';
 import { WADING_BOSS, YEAK_STRIPS } from './wading-sheet.js';
 
 const BOSS = { frameWidth: 192, frameHeight: 112, feetX: 96, feetY: 108 };
@@ -161,4 +162,5 @@ export const ENEMY_SPRITES = {
   ),
   singha: sheet('singha.png', LION_STRIPS, LION_BOSS),
   singhaMoss: sheet('singha-moss.png', LION_STRIPS, LION_BOSS),
+  ...HEAP_SHEETS,
 };

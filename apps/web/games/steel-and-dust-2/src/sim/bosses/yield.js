@@ -5,6 +5,7 @@ import { addRing } from '../fx/effects.js';
 import { floodSplash, goldMotes } from '../fx/flood-fx.js';
 import { addSparks } from '../fx/particles.js';
 import { currentZone } from '../stage/mission.js';
+import { endOfAp } from './ap-end.js';
 import { BREAKS_AT, CLIMB_TICKS, STONE_LASTS, climbAt, isInGold } from './yield-frames.js';
 
 const BOW_TICKS = 124;
@@ -117,10 +118,19 @@ function turnToStone(game, boss, { time }) {
 
 const PHASES = { bow, wade, sink, climb, stone: turnToStone, rest: () => {} };
 
+// an end of another kind than his, by the name the type gives it (`ends`)
+const OWN_ENDS = { ap: endOfAp };
+
 // beaten, he is not killed: he bows to the hero, wades to the pedestal he came down from, climbs it
 // and is stone again; a road with no pedestal of his takes him back under the flood
 export function updateYielding(game, boss) {
   const { yielding } = boss;
+  const ownEnd = OWN_ENDS[boss.def.yields.ends];
+  if (ownEnd) {
+    ownEnd(game, boss);
+    return;
+  }
+
   yielding.time++;
   PHASES[yielding.phase](game, boss, yielding);
 }

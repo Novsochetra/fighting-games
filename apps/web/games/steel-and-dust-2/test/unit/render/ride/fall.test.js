@@ -57,6 +57,26 @@ describe('a floor under a cover of its own', () => {
     expect(log.some((entry) => entry.startsWith('fillRect('))).toBe(false);
   });
 
+  // Bug: the pool under the gate of the Gallery Roofs was gone the tick the hero stood on the ridge, long
+  // before anything broke
+  it('keeps what is under it until it goes, for a hole that opens then, and lets that go in a few ticks', () => {
+    const hole = { picture, rise: 0, alone: true, covered: true, opens: 8 };
+    const shareAt = (time) => {
+      let share = 0;
+      const context = {
+        globalAlpha: 1,
+        fillRect: () => {},
+        drawImage: () => (share = context.globalAlpha),
+      };
+      const look = { spot, ride: { time, brace: 20 }, kit: null, colors, hole };
+      drawBreakingFloor(createPainter(context), look);
+
+      return share;
+    };
+
+    expect([5, 19, 20, 22, 24, 28, 40].map(shareAt)).toEqual([0, 0, 0, 0.25, 0.5, 1, 1]);
+  });
+
   it('cracks as ever without one', () => {
     const log = braced({ picture, rise: 0, alone: true, covered: false });
 

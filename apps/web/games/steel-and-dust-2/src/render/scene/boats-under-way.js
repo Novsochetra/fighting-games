@@ -18,19 +18,33 @@ export function sailing(boat) {
     : !['docked', 'sinking', 'foundering'].includes(boat.state);
 }
 
+// a raiders' boat comes in prow first; one poled off in sight goes stern first, its wake behind that
+function headingOf({ state, side, away }) {
+  if (state === 'sailingOff') {
+    return away;
+  }
+
+  return side > 0 ? -1 : 1;
+}
+
+export const waterlineOf = ({ kind, y }) =>
+  LAKE.swell - (BOAT_DECK_Y - y) + (BOAT_KINDS[kind]?.draught ?? 0);
+
 export function wakePoints(boat, tick) {
-  const facing = boat.side > 0 ? -1 : 1;
+  const facing = headingOf(boat);
 
   return {
     facing,
     bow: facing > 0 ? boat.x + boat.width + 14 : boat.x - 14,
     stern: facing > 0 ? boat.x - 6 : boat.x + boat.width + 6,
     flicker: (tick >> 3) & 1,
-    waterline: LAKE.swell + 1 - (BOAT_DECK_Y - boat.y),
+    waterline: waterlineOf(boat) + 1,
   };
 }
 
 const isSeen = (boat, cameraX) => onScreen(boat.x + boat.width / 2, cameraX, boat.width);
+
+export const boatsOnScreen = ({ boats, cameraX }) => boats.filter((boat) => isSeen(boat, cameraX));
 
 export function boatsUnderWay({ boats, cameraX }) {
   return boats.filter((boat) => sailing(boat) && isSeen(boat, cameraX));
@@ -47,8 +61,8 @@ export function boatsWithWakes({ boats, cameraX }) {
   return boats.filter((boat) => (sailing(boat) || isDrawnAlong(boat)) && isSeen(boat, cameraX));
 }
 
-// a boat hauled over on a rope leaves a wake, and no wave at its bow
-export const throwsSpray = (boat) => !BOAT_KINDS[boat.kind]?.calm;
+// a boat hauled over on a rope leaves a wake, and no wave at its bow, nor does one poled off
+export const throwsSpray = (boat) => !BOAT_KINDS[boat.kind]?.calm && boat.state !== 'sailingOff';
 
 export function openWaterBetweenPiers(water) {
   const lake = (water ?? []).find((span) => span.lake);

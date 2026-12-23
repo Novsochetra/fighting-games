@@ -6,21 +6,24 @@ import { createPainter } from '../painter.js';
 import { bossTurned } from '../../sim/brains/enemy/boss-kit.js';
 import { hushAir } from './boss-hush.js';
 import { isFightOver } from '../../sim/stage/loot-time.js';
+import { isCourtLit } from '../../sim/stage/lamps.js';
 import { daybreakShare, quenchAir } from './daybreak.js';
 
-// the air a zone adds as its boss turns (`phaseTwo`, the storm breaking) and once he is down
-// (`afterBoss`)
-function laterAir(game, own) {
+const litAir = (game, zone, own) => (own?.whileLit && isCourtLit(game, zone) ? own.whileLit : []);
+
+// the air a zone adds while its court's lamps burn (`whileLit`), as its boss turns (`phaseTwo`, the
+// storm breaking) and once he is down (`afterBoss`)
+function laterAir(game, zone, own) {
   const after = isFightOver(game) ? (own?.afterBoss ?? []) : [];
   const turned = bossTurned(game.boss) && game.boss.state !== 'ko' ? (own?.phaseTwo ?? []) : [];
 
-  return [...turned, ...after];
+  return [...litAir(game, zone, own), ...turned, ...after];
 }
 
 function zoneAir(game, zone, own) {
   const daybreak = own.daybreak;
   const share = daybreakShare(game, daybreak);
-  const later = zone.boss ? hushAir(laterAir(game, own), game) : [];
+  const later = zone.boss ? hushAir(laterAir(game, zone, own), game) : [];
 
   return quenchAir([...own.ambient, ...later], { daybreak, share });
 }
@@ -28,6 +31,7 @@ function zoneAir(game, zone, own) {
 function airPlanes({ byName }) {
   const effects = Object.values(byName).flatMap((own) => [
     ...(own.ambient ?? []),
+    ...(own.whileLit ?? []),
     ...(own.phaseTwo ?? []),
     ...(own.afterBoss ?? []),
   ]);

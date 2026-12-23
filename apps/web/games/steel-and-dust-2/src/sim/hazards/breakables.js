@@ -30,10 +30,11 @@ const SHARD_COLORS = {
 };
 
 export function createBreakables(breakables = []) {
-  return breakables.map(({ x, y, kind }) => ({
+  return breakables.map(({ x, y, kind, sheet }) => ({
     x,
     y,
     kind,
+    ...(sheet && { sheet }),
     hits: 0,
     broken: false,
     cooldown: 0,

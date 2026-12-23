@@ -31,6 +31,14 @@ describe('a lake on the road', () => {
     }
   });
 
+  it('says so where its stones stand alone, as the old causeway does before Beng Mealea', () => {
+    const [span] = carveLakes([{ ...SPEC, loneStones: true }], [ZONE], new Int16Array(2000));
+    const alone = MISSIONS.filter(({ terrain }) => terrain.water.some((one) => one.loneStones));
+
+    expect(span.loneStones).toBe(true);
+    expect(alone.map(({ theme }) => theme)).toEqual(['bengMealea']);
+  });
+
   it('moors its boats in a row from the near bank, each sailing as far as the lead boat must', () => {
     const [longboat, ferry] = layoutBoats([SPEC], [ZONE]);
     const travel = 840 - BOAT_KINDS.longboat.width - BOAT_KINDS.ferry.width - CONVOY_GAP;
@@ -41,10 +49,12 @@ describe('a lake on the road', () => {
     expect(ferry.mooring + ferry.width).toBe(1900);
   });
 
-  it('lies on the Tonle Sap, the old canal of Phnom Da and round Sambor Prei Kuk alone, its boats on decks level with the road', () => {
+  it('lies on the Tonle Sap, the old canal of Phnom Da, round Sambor Prei Kuk and before Beng Mealea alone, its boats on decks level with the road', () => {
     const lakes = MISSIONS.filter((mission) => mission.terrain.water.some((span) => span.lake));
 
-    expect(lakes.map((mission) => mission.theme)).toEqual(['tonleSap', 'phnomDa', 'samborPreiKuk']);
+    expect(lakes.map((mission) => mission.theme)).toEqual([
+      ...['tonleSap', 'phnomDa', 'samborPreiKuk', 'bengMealea'],
+    ]);
     expect(lakes[0].boats.length).toBeGreaterThan(1);
     expect(lakes[2].boats.length).toBeGreaterThan(1);
   });

@@ -18,7 +18,9 @@ import { releaseTide } from '../hazards/tides.js';
 import { releaseWasp, slamPincers, waspAt } from '../hazards/wasps.js';
 import { addBurst } from '../summons/bursts.js';
 import { announceBossUltimate } from './announce.js';
+import { AP_CUES } from './ap-cues.js';
 import { BAYON_CUES } from './bayon-cues.js';
+import { HEAP_CUES } from './heap-cues.js';
 import { KULEN_CUES } from './kulen-cues.js';
 import { SAMBOR_CUES } from './sambor-cues.js';
 import {
@@ -145,6 +147,8 @@ const CUES = [
   ...KULEN_CUES,
   ...YEAK_CUES,
   ...SAMBOR_CUES,
+  ...AP_CUES,
+  ...HEAP_CUES,
 ];
 
 export function playMoveCues(game, fighter, move, time) {

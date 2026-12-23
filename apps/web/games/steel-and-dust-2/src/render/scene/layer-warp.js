@@ -54,8 +54,20 @@ function drawRows(context, image, { from, to, x, y }) {
   }
 }
 
+// one that comes up from behind a far shore (`sinkY`) shows only down to that shore's water (`until`,
+// a row of the screen), or its feet would lie on the water before it
+function drawDown(context, { image, until }, { x, y }) {
+  drawRows(context, image, { from: 0, to: Math.min(image.height, until - y), x, y });
+}
+
 export function drawLayerPicture(context, layer, { x, y, tick, turn = 0 }) {
   const bend = bendOf(layer);
+  if (layer.until !== undefined) {
+    drawDown(context, layer, { x, y });
+
+    return;
+  }
+
   if (!bend) {
     context.drawImage(layer.image, x, y);
 

@@ -36,6 +36,7 @@ describe('the landings on the lake', () => {
       'tonleSap',
       'phnomDa',
       'samborPreiKuk',
+      'bengMealea',
     ]);
     expect(tonleSap.landings.map((landing) => [landing.kind, landing.x])).toEqual([
       ['pierMarket', lake.from],

@@ -1,4 +1,6 @@
+import { BENG_MEALEA_SPRITES } from './beng-mealea-sprites.js';
 import { CROSSING_SPRITES } from './crossing-sprites.js';
+import { HEAP_PROP_SPRITES } from './heap-prop-sprites.js';
 import { ROAD_PROP_SPRITES } from './road-prop-sprites.js';
 import { SAMBOR_LAKE_SPRITES } from './sambor-lake-sprites.js';
 
@@ -8,6 +10,8 @@ export const LAKE_SPRITES = {
   ...ROAD_PROP_SPRITES,
   ...CROSSING_SPRITES,
   ...SAMBOR_LAKE_SPRITES,
+  ...BENG_MEALEA_SPRITES,
+  ...HEAP_PROP_SPRITES,
   pierMarket: {
     file: 'pier-market.png',
     frameWidth: 280,
@@ -141,4 +145,12 @@ export const LAKE_PROP_SETS = {
   taProhm: { breakables: 'tpBreakables', fence: 'tpFence', planks: 'planks' },
   phnomDa: { breakables: 'pdBreakables', fence: 'pdFence', planks: 'pdBridge' },
   sambor: { breakables: 'spBreakables', fence: 'spFence', planks: 'spPlanks' },
+  // its `hurdle` is what a Thorn Bearer leaves standing; a road without one shows half a fence for it
+  bengMealea: {
+    breakables: 'bmBreakables',
+    stores: 'bmStores',
+    fence: 'bmThornFence',
+    planks: 'bmOldSpan',
+    hurdle: 'bmHurdle',
+  },
 };

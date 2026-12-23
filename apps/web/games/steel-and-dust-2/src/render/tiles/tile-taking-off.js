@@ -6,6 +6,7 @@ const FLIGHT = {
   rests: 1,
   restPeriod: 40,
   wings: 2,
+  turns: true,
 };
 // a bird gathers pace over this many ticks after it leaves the ground
 const GATHER = 24;
@@ -113,7 +114,8 @@ function drawTurned(context, image, { x, y, isTurned }) {
 
 // a bird about the road (`bolts` on a piece with `frames`) sits till a hero (or a giant) comes near, then takes
 // off away from them, up and out of the picture, and is not seen there again this run (unless it
-// `comesBack`); its frames are painted facing right
+// `comesBack`); its frames are painted facing right, and turned round for one that goes to the left, unless
+// it stays where it is and only stirs (`turns: false`)
 export function drawTakingOff(context, { piece, look }) {
   const { art, left, top } = piece;
   const flight = flightOf(art);
@@ -134,7 +136,7 @@ export function drawTakingOff(context, { piece, look }) {
 
   const leap = (art.frames.length - flight.rests - flight.wings) * flight.period;
   const { across, up } = flightPath(flight, since === null ? 0 : since - leap);
-  const isTurned = (piece.away === -1) !== Boolean(piece.homeAt);
+  const isTurned = flight.turns && (piece.away === -1) !== Boolean(piece.homeAt);
   const place = { x: left + (piece.away ?? 1) * across, y: top - up, isTurned };
 
   const seenFor = piece.homeAt ? flight.comesBack : flight.ticks;

@@ -1,6 +1,7 @@
 import { toppleSpan } from '../../../../src/data/topples.js';
 import { isFlat } from '../../../../src/sim/fighters/terrain-motion.js';
 import { drownedBetween } from '../../../../src/sim/hazards/flood-shore.js';
+import { isBroken } from '../../../../src/sim/hazards/fences.js';
 import { exitWaiting, isRiding } from '../../../../src/sim/stage/exits.js';
 import { isFightingRide } from '../../../../src/sim/stage/ride-fights.js';
 import { isWall, waterAt } from '../../../../src/sim/stage/terrain.js';
@@ -39,6 +40,25 @@ function wallAhead(game) {
   );
 }
 
+// on a deck that leads over the fence (`ownFloor`) his blows would not reach it
+const isOverFence = ({ ownFloor, y }, hero) => Boolean(ownFloor) && y - hero.y > HIGH_ABOVE;
+
+function isInWay({ player }, fence, direction) {
+  const ahead = (fence.x - player.x) * direction;
+
+  return !isBroken(fence) && ahead > 0 && ahead < REACH;
+}
+
+const isFencedIn = (game, direction) =>
+  game.fences.some(
+    (fence) => !fence.low && !isOverFence(fence, game.player) && isInWay(game, fence, direction),
+  );
+
+const hasToJump = (game, direction) =>
+  wallAhead(game) || game.fences.some((fence) => fence.low && isInWay(game, fence, direction));
+
+const strikesNow = (game) => game.tickCount % ATTACK_EVERY === 0;
+
 function fight(game, foe) {
   const hero = game.player;
   const gap = foe.x - hero.x;
@@ -46,7 +66,8 @@ function fight(game, foe) {
 
   if (Math.abs(gap) > REACH) {
     intent.move = Math.sign(gap);
-    intent.jump = wallAhead(game);
+    intent.jump = hasToJump(game, intent.move);
+    intent.light = isFencedIn(game, intent.move) && strikesNow(game);
     return intent;
   }
 
@@ -54,7 +75,7 @@ function fight(game, foe) {
     intent.move = Math.sign(gap);
   }
 
-  intent.light = game.tickCount % ATTACK_EVERY === 0;
+  intent.light = strikesNow(game);
   intent.jump = hero.y - foe.y > HIGH_ABOVE;
 
   return intent;
@@ -73,9 +94,10 @@ function boardExit(game, memory, exit) {
 function walkOn(game, memory, direction = 1) {
   const intent = idle();
   intent.move = direction;
-  intent.jump = wallAhead(game) || memory.still % JUMP_EVERY === JUMP_EVERY - 1;
-  // a strike breaks a wall a jump cannot clear
-  intent.light = memory.still > SMASH_AFTER && game.tickCount % ATTACK_EVERY === 0;
+  intent.jump = hasToJump(game, direction) || memory.still % JUMP_EVERY === JUMP_EVERY - 1;
+  // a strike breaks a wall a jump cannot clear, and stakes or thorns across the way
+  const strikes = memory.still > SMASH_AFTER || isFencedIn(game, direction);
+  intent.light = strikes && strikesNow(game);
   intent.nudge = memory.still > NUDGE_AFTER && direction > 0;
 
   return intent;

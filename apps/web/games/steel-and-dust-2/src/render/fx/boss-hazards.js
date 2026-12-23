@@ -1,3 +1,4 @@
+import { AP_HAZARD_DRAWERS } from './ap-hazards.js';
 import { drawFigRoot, drawGazePillar } from './bayon-hazards.js';
 import { drawSpout } from './flood-hazards.js';
 import { drawBlaze, drawFlameLance, drawLavaPool, drawSlagPot } from './forge-hazards.js';
@@ -59,4 +60,5 @@ export const BOSS_HAZARD_DRAWERS = {
   spout: drawSpout,
   roarWave: drawRoarWave,
   perchShadow: drawPerchShadow,
+  ...AP_HAZARD_DRAWERS,
 };

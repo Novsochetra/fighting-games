@@ -1,15 +1,17 @@
-import { LAKE_COLORS } from '../../art/lake-colors.js';
+import { LAKE_COLORS, ROPE_INKS } from '../../art/lake-colors.js';
 import { VIEW_WIDTH } from '../../config.js';
 import { BOAT_KINDS, LAKE } from '../../data/boats.js';
 import { LAKE_SPRITES } from '../../data/lake-sprites.js';
 import { isConvoy } from '../../sim/hazards/boat-motion.js';
 import { entriesOf, hangingRow, hangOf } from './ferry-rope-hang.js';
 import { drawRopeRipples } from './ferry-rope-ripples.js';
+import { drawRopeRags } from './rope-rags.js';
 
 const CREAK_TICKS = 11;
 const WET_ROWS = 6;
-const DRY = { light: LAKE_COLORS.ropeLight, body: LAKE_COLORS.rope };
-const WET = { light: LAKE_COLORS.ropeWetLight, body: LAKE_COLORS.ropeWet };
+const EDGE = LAKE_COLORS.ropeEdge;
+const DRY = { light: LAKE_COLORS.ropeLight, body: LAKE_COLORS.rope, edge: EDGE };
+const WET = { light: LAKE_COLORS.ropeWetLight, body: LAKE_COLORS.ropeWet, edge: EDGE };
 
 const onPost = (thing, { ropeAt, left, top }) => ({
   x: Math.round(thing.x) - left + ropeAt[0],
@@ -39,37 +41,46 @@ function stretchesOf({ boats, landings, tick }) {
   const hauled = isHauled(ferry);
   const sway = hauled ? Math.sin(tick / CREAK_TICKS) * 0.8 : 0;
 
-  return posts
-    .slice(1)
-    .map((to, i) => ({ hang: hangOf({ from: posts[i], to, rope, sway }), hauled, tick }));
+  return posts.slice(1).map((to, i) => {
+    const hang = hangOf({ from: posts[i], to, rope, sway });
+
+    return { hang, rope, near: posts[0].x, hauled, tick };
+  });
 }
 
 // a column of it, its strands lit in turns; where it falls steeply it is as tall as it falls
-function drawColumn(painter, { x, row, last }) {
+function drawColumn(painter, { x, row, last, inks }) {
   const top = Math.min(row, last < row ? last + 1 : row);
-  const tones = row > LAKE.level - WET_ROWS ? WET : DRY;
+  const tones = inks ?? (row > LAKE.level - WET_ROWS ? WET : DRY);
 
-  painter.use(LAKE_COLORS.ropeEdge).rect(x, row + 1, 1, 1);
+  painter.use(tones.edge).rect(x, row + 1, 1, 1);
   painter.use(x % 4 < 2 ? tones.light : tones.body).rect(x, top, 1, row - top + 1);
 }
 
-function drawStretch(painter, { hang, cameraX }) {
+function drawStretch(painter, { hang, rope, near, tick, cameraX }) {
+  const inks = ROPE_INKS[rope.inks];
   const start = Math.max(hang.from.x, cameraX);
   const end = Math.min(hang.to.x, cameraX + VIEW_WIDTH);
   let last = hangingRow(hang, start);
   for (let x = start; x < end; x++) {
     const row = hangingRow(hang, x);
     if (row <= LAKE.level) {
-      drawColumn(painter, { x, row, last });
+      drawColumn(painter, { x, row, last, inks });
     }
 
     last = row;
   }
+
+  if (inks?.rag && start < end) {
+    drawRopeRags(painter, { near, ...hang, rowAt: (x) => hangingRow(hang, x), tick, inks });
+  }
 }
 
-export function drawFerryRope(painter, { cameraX, ...scene }) {
-  for (const { hang } of stretchesOf(scene)) {
-    drawStretch(painter, { hang, cameraX: Math.floor(cameraX) });
+// it lies over what stands on the water, or under all of it (`behind` on the kind's `rope`)
+export function drawFerryRope(painter, { cameraX, behind = false, ...scene }) {
+  const isHere = ({ rope }) => Boolean(rope.behind) === behind;
+  for (const stretch of stretchesOf(scene).filter(isHere)) {
+    drawStretch(painter, { ...stretch, cameraX: Math.floor(cameraX) });
   }
 }
 

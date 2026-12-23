@@ -3,6 +3,7 @@ import { ULT_MAX } from '../../../src/config.js';
 import { LOOT_TIME } from '../../../src/data/loot.js';
 import { MISSIONS } from '../../../src/data/missions/index.js';
 import { heroMoves } from '../../../src/data/styles/index.js';
+import { knockOut } from '../../../src/sim/combat/knock-out.js';
 import { movesetOf, setWeapon } from '../../../src/sim/fighters/loadout.js';
 import {
   continueAs,
@@ -248,8 +249,11 @@ describe('a fight, with every system running', () => {
     const game = createPlayingGame();
     selectMission(game, lastIndex);
     startPlay(game);
-    const boss = felledBoss(game, MISSIONS.at(-1).boss);
-    expect(boss.state).toBe('ko');
+    // the last boss floats over the reach of a blow from the road
+    spawnEnemy(game, MISSIONS.at(-1).boss, 1);
+    game.boss.entering = false;
+    knockOut(game, game.boss, 1);
+    runTicks(game, 60);
     expect(game.lootTime).toBeGreaterThan(0);
     runTicks(game, TO_NEXT_MISSION);
     expect(game.banner.text).toBe('All clear');

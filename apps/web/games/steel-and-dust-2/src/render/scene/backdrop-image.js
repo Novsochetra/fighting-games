@@ -1,18 +1,30 @@
 const DIRECTORY = 'assets/backdrops/';
+// a request a busy server or a weak line drops is made again, or a zone is drawn with a lamp or its
+// whole wall missing and nothing says so
+const TRIES = 3;
 
-// one picture of a road's backdrop, under assets/backdrops/: it settles once it has loaded or
-// failed, so a missing file leaves the road without it instead of holding the loading screen up;
-// `prepare` runs on load, before the picture counts as ready
-export function loadBackdropImage({ createImage, baseUrl }, path, prepare = () => {}) {
-  const piece = { image: createImage(), ready: false, settled: false };
+// a picture settles once it has loaded or failed for good, so a missing file leaves the road without it
+// instead of holding the loading screen up forever; `prepare` runs on load, before it counts as ready
+export function settleOnLoad(piece, url, prepare = () => {}) {
+  let left = TRIES;
   piece.image.onload = () => {
     prepare(piece);
     Object.assign(piece, { ready: true, settled: true });
   };
   piece.image.onerror = () => {
-    piece.settled = true;
+    left--;
+    if (left > 0) {
+      piece.image.src = url;
+    } else {
+      piece.settled = true;
+    }
   };
-  piece.image.src = `${baseUrl}${DIRECTORY}${path}`;
+  piece.image.src = url;
+}
+
+export function loadBackdropImage({ createImage, baseUrl }, path, prepare) {
+  const piece = { image: createImage(), ready: false, settled: false };
+  settleOnLoad(piece, `${baseUrl}${DIRECTORY}${path}`, prepare);
 
   return piece;
 }

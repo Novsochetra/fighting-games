@@ -30,8 +30,15 @@ export function createLateImages() {
       arriving.forEach(({ load }) => load());
     },
 
-    failAll() {
+    // a picture may be asked for again as it fails
+    failOnce() {
       waiting.splice(0).forEach(({ image }) => image.onerror?.());
+    },
+
+    failAll() {
+      while (waiting.length) {
+        this.failOnce();
+      }
     },
   };
 }

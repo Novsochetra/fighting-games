@@ -1,12 +1,15 @@
 import { describe, expect, it } from 'vitest';
 
 import { createMemory, drive, keepAlive } from '../../../../dev/tour/src/autopilot/drive.js';
-import { missionAt } from '../../../../src/data/missions/index.js';
+import { MISSIONS, missionAt } from '../../../../src/data/missions/index.js';
 import { startPlay } from '../../../../src/sim/stage/flow.js';
 import { tick } from '../../../../src/sim/tick.js';
+import { THICKETS, apCourt } from '../../../support/ap-court.js';
 import { createScenarioGame } from '../../../support/game-driver.js';
+import { stand } from '../../../support/ride-game.js';
 
-const NEW_MISSIONS = [12, 13, 14, 15, 16, 17, 20, 21];
+const BENG_MEALEA = MISSIONS.findIndex(({ theme }) => theme === 'bengMealea');
+const NEW_MISSIONS = [12, 13, 14, 15, 16, 17, 20, 21, BENG_MEALEA];
 const LIMIT = 60 * 60 * 8;
 
 // the autopilot plays a mission from its way in until the boss's zone, with nobody at the keys
@@ -39,5 +42,28 @@ describe('the tour autopilot', () => {
 
   it.each(NEW_MISSIONS)('fights mission %i through to its boss', (mission) => {
     expect(tourTo(mission, { quickFights: false })).toMatchObject({ reached: true });
+  });
+
+  it('comes at the Ap over the thorns of her court, and leaves them standing', () => {
+    const { game, left, leave } = apCourt();
+    while (!game.boss?.shown) {
+      tick(game);
+    }
+
+    const [, thicket] = THICKETS;
+    stand(game, game.player, left + thicket - 50);
+    game.boss.x = left + thicket + 80;
+
+    const memory = createMemory();
+    let furthest = 0;
+    for (let i = 0; i < 60; i++) {
+      drive(game, memory, { quickFights: false });
+      tick(game);
+      furthest = Math.max(furthest, game.player.x - left);
+    }
+
+    leave();
+    expect(furthest).toBeGreaterThan(thicket + 10);
+    expect(game.fences.map(({ hits }) => hits)).toEqual([0, 0]);
   });
 });

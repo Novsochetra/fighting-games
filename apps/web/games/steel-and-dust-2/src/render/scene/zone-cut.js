@@ -15,6 +15,13 @@ export const cutLine = (mission, zoneScenes, index) => {
 export const cutBlend = (mission, zoneScenes, index) =>
   zoneScenes?.byName[mission.zones[index]?.scene]?.cutBlend ?? 0;
 
+// a cut in the middle of a road (`cutFades`, beside `cutAt`): the two scenes that meet on it still
+// fade where their other ends meet a zone with no cut
+const fading = (mission, zoneScenes, index) =>
+  [index - 1, index].some((at) => zoneScenes?.byName[mission.zones[at]?.scene]?.cutFades)
+    ? { fades: true }
+    : {};
+
 const between = (before, after) => (before.right + after.left) / 2;
 
 // a zone a ride reaches may keep its cut scene to its own stretch (`cutOwnStart`), so its slow far
@@ -56,6 +63,7 @@ export function zoneCut(mission, zoneScenes, index) {
   return {
     from: from ?? -Infinity,
     to: to ?? Infinity,
+    ...fading(mission, zoneScenes, index),
     ...(blendFrom && { blendFrom }),
     ...(blendTo && { blendTo }),
   };

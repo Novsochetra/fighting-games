@@ -203,6 +203,23 @@ describe('move tables', () => {
       'lionWake',
       'lionStunned',
       'lionSpent',
+      'farJab',
+      'vaultIn',
+      'poleHop',
+      'sawHack',
+      'sawPost',
+      'thornShove',
+      'apArrives',
+      'apSwoop',
+      'hairLash',
+      'hairLashTwice',
+      'apWisps',
+      'lightsOut',
+      'stoneFall',
+      'falseLights',
+      'apCaught',
+      'apFound',
+      'apTurns',
     ]);
   });
 

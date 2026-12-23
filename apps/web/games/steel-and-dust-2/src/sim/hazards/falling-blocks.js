@@ -12,7 +12,8 @@ import { hazardAttacker } from './hazard-attacker.js';
 
 // where a block's foot hangs: one that stays in the grip of a root, any other in the ceiling or on
 // the prop under it
-const hangsAt = (block) => block.ceiling + (block.stays && !block.propped ? FALLING_BLOCK.held : 0);
+export const hangsAt = (block) =>
+  block.ceiling + (block.stays && !block.propped ? FALLING_BLOCK.held : 0);
 
 export function createFallingBlocks(blocks = []) {
   return blocks.map((block) => ({ ...block, state: 'hanging', time: 0, y: hangsAt(block) }));

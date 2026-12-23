@@ -3,6 +3,7 @@ import { VIEW_HEIGHT, VIEW_WIDTH } from '../../../../src/config.js';
 import { drawFighters } from '../../../../src/render/draw-fighters.js';
 import { createPainter } from '../../../../src/render/painter.js';
 import {
+  bandLook,
   drawArrivingFronts,
   drawBandFronts,
   drawRideFronts,
@@ -70,6 +71,21 @@ function frontRows(log) {
 
   return rows;
 }
+
+const ZONES = [false, true];
+
+describe('the zones at the two ends of a ride', () => {
+  const looks = (art) => ZONES.map((isAhead) => bandLook(art, { isAhead, kitLine: 40 }));
+
+  it("cut only the zone ahead at the line of the ride's own stone", () => {
+    expect(looks({}).map(({ kitLine }) => kitLine)).toEqual([null, 40]);
+  });
+
+  // Bug: the raider on the bed rolls under the Gallery Roofs was there all at once as the hero landed
+  it('show who waits in the zone ahead on the way to it', () => {
+    expect(looks(null).map(({ waiting }) => waiting)).toEqual([false, true]);
+  });
+});
 
 describe("the zone left's fronts on a ride", () => {
   it('sink with its band, every one of them', () => {

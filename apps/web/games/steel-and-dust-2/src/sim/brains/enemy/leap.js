@@ -2,6 +2,7 @@ import { BOAT, BOAT_KINDS } from '../../../data/boats.js';
 import { drownedSpan } from '../../hazards/flood-shore.js';
 import { STEP_UP, floorBelow, platformUnder, waterAt } from '../../stage/terrain.js';
 import { LEAP_REACH, hopTimes, leap } from './hop.js';
+import { vaultAcross } from './vault.js';
 
 // a raider leaps from no further back from the water than this, and comes down this far past it
 const LEAP_LOOKAHEAD = 12;
@@ -72,6 +73,10 @@ export function planLeap(terrain, raider, targetX) {
 }
 
 export function tryLeap(game, raider, targetX) {
+  if (raider.def.vaults) {
+    return vaultAcross(game, raider, targetX);
+  }
+
   const toX = planLeap(game.terrain, raider, targetX);
 
   if (toX === null) {

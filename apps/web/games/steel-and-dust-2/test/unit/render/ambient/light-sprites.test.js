@@ -82,6 +82,28 @@ describe('a light that breathes, or sits on a far plate', () => {
     expect(alphas.map(({ alpha }) => Math.round(alpha * 100))).toEqual([55, 100, 55, 10]);
   });
 
+  it('never sinks further than its `depth`, as a shaft of dust in the sun', () => {
+    alphas.length = 0;
+
+    for (const tick of [25, 75]) {
+      const effect = { lights: [{ ...ring, pulse: 100, depth: 0.2 }] };
+      drawLightSprites({ context }, { effect, tick, cameraX: 0, sprites });
+    }
+
+    expect(alphas.map(({ alpha }) => Math.round(alpha * 100))).toEqual([100, 60]);
+  });
+
+  it('sways from side to side as the leaves it comes through do', () => {
+    alphas.length = 0;
+    const effect = { lights: [{ ...ring, sway: { reach: 4, period: 100 } }] };
+
+    for (const tick of [0, 25, 75]) {
+      drawLightSprites({ context }, { effect, tick, cameraX: 0, sprites });
+    }
+
+    expect(alphas.map(({ x }) => x)).toEqual([70, 74, 66]);
+  });
+
   it('shows a rim of lightning only while its cloud flashes, as bright as the flash', () => {
     alphas.length = 0;
     const flash = { period: 300, soft: true };

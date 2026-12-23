@@ -4,6 +4,7 @@ import { isConvoy } from '../../../sim/hazards/boat-motion.js';
 import { sailing } from '../boats-under-way.js';
 import { drawFall } from './falling-water.js';
 import { drawFx } from './fx-sprite.js';
+import { byLamp } from './lamp-glow.js';
 import { playingFrame } from './playing-frame.js';
 import { bracingShare, drawOpening, openedBy } from './ride-opening.js';
 import { waterRowAt } from './water-row.js';
@@ -68,7 +69,8 @@ function whereNow(loop, { game, zoneLeft = 0 }) {
 
 const onScreen = ({ x, width }) => x < VIEW_WIDTH && x + width > 0;
 
-function drawLoop(painter, loop, air) {
+function drawLoop(painter, placed, air) {
+  const { loop, share } = byLamp(placed, air);
   const name = playingFrame(loop, air.tick);
   const piece = air.sprites?.[name];
   const line = lineUnder(loop, air);
@@ -96,7 +98,8 @@ function drawLoop(painter, loop, air) {
   }
 
   const shown = shareShown(loop, line) * shareCome(loop, air.cameraX);
-  const alpha = (loop.alpha ?? 1) * shown * bracingShare(loop, air.game);
+  const lit = bracingShare(loop, air.game) * share;
+  const alpha = (loop.alpha ?? 1) * shown * lit;
   const look = { alpha, blend: loop.blend ?? 'source-over', flip: loop.flip };
   drawFx(painter, air.sprites, name, { ...box, ...look });
 }

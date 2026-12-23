@@ -121,6 +121,21 @@ describe("the raiders' own boats on a lake", () => {
     expect(boat.sink).toBeGreaterThan(boat.y - boat.roofs[0].y);
   });
 
+  it('are poled away in sight, no deck for anybody any more, where their kind is seen off', () => {
+    const game = chaseWith('bmDugout');
+    launch(game, 1);
+    const [boat] = boatsOf(game);
+    game.fighters = game.fighters.filter((fighter) => fighter !== boat.raiders[0]);
+    Object.assign(boat, { state: 'docked', wait: BOAT.emptyWait });
+    run(game, boat, 1);
+    const { x } = boat;
+    expect(boat.state).toBe('sailingOff');
+
+    run(game, boat, 30);
+    expect(boat.x).toBeLessThan(x);
+    expect(game.terrain.platforms).not.toContain(boat);
+  });
+
   it('take nobody more once they are alongside', () => {
     const game = chaseWith('pdLongboat');
     launch(game, 1);

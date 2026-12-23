@@ -1,7 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { FX_SCALE, FX_SPRITES } from '../../../src/data/fx-sprites.js';
 import { NAGA_MOVES } from '../../../src/data/enemies/moves/naga-moves.js';
-import { enemySpriteFrame, timelineFrame } from '../../../src/sim/enemy-animation.js';
+import { enemySpriteFrame } from '../../../src/sim/enemy-animation.js';
+import { timelineFrame } from '../../../src/sim/strip-play.js';
 import { startMove } from '../../../src/sim/fighters/actions.js';
 import { HEAD_MOUTHS } from '../../../src/sim/hazards/naga-bolts.js';
 import { spawnEnemy } from '../../../src/sim/stage/spawn-enemy.js';

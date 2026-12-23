@@ -1,6 +1,7 @@
 import { VIEW_WIDTH } from '../../../../src/config.js';
 import { settleFloods } from '../../../../src/sim/hazards/flood-rise.js';
 import { floorAt } from '../../../../src/sim/stage/ride.js';
+import { putBack } from './put-back.js';
 import { reachableX, roadStartAt, zoneIndexAt } from './road.js';
 import { settleTopples } from './settle-topples.js';
 
@@ -24,6 +25,7 @@ export function seekTo(game, mission, x) {
   Object.assign(game, { projectiles: [], shockwaves: [], arena: null, banner: null, boss: null });
   Object.assign(game.stage, { spawnQueue: [], exit: null, landed: null, roadFrom });
   game.stage.zoneIndex = zoneIndexAt(mission, to);
+  putBack(game, mission);
 
   settleTopples(game, mission, to);
   placeHero(game, to);

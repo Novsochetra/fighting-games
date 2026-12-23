@@ -117,6 +117,27 @@ describe('enemyAnimation', () => {
     expect(enemyAnimation(fighter({ state: 'getup', stateTime: 15 }), SPRITE)).toEqual(['ko', 5]);
   });
 
+  it('springs as he falls dead no further back than the frame his sheet names for it', () => {
+    const dead = fighter({ state: 'ko', airborne: true, vy: -1.8 });
+    const sprung = { ...dead, koBounced: true };
+    const sheet = { ...SPRITE, springFrame: 2 };
+
+    expect(enemyAnimation(dead, sheet)).toEqual(['ko', 1]);
+    expect(enemyAnimation(sprung, sheet)).toEqual(['ko', 2]);
+    expect(enemyAnimation({ ...sprung, vy: 2 }, sheet)).toEqual(['ko', 4]);
+    expect(enemyAnimation(sprung, SPRITE)).toEqual(['ko', 1]);
+  });
+
+  it('gets up through every frame of the landing and then the crouches its sheet names', () => {
+    const sheet = { ...SPRITE, rise: ['attack', 3, 1] };
+    const played = Array.from({ length: 16 }, (_, stateTime) =>
+      enemyAnimation(fighter({ state: 'getup', stateTime }), sheet).join(' '),
+    );
+
+    expect([...new Set(played)]).toEqual(['ko 8', 'ko 7', 'ko 6', 'ko 5', 'attack 3', 'attack 1']);
+    expect(played.slice(-6)).toEqual([...Array(3).fill('attack 3'), ...Array(3).fill('attack 1')]);
+  });
+
   it('walks a beaten lion home on its feet, and leaves it stone with its garland on', () => {
     const lion = { ...SPRITE, strips: { ...SPRITE.strips, stone: { row: 7, frames: 7 } } };
     const enemy = fighter({ state: 'ko', animTime: 0, resting: { step: 'walk' } });

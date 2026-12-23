@@ -481,7 +481,7 @@ block. On each sheet, set apart on magenta and painted together in one palette a
   `bm-deck-break`).
 - **How a sheet is cut** into the engine's 128 × 128 w atlas is in `prompts.md`, "Tile kits: one
   block painting, cut 3 × 3". The atlas stays as
-  `apps/web/games/steel-and-dust/src/render/tiles/tile-cells.js` has it: no engine change.
+  `apps/web/games/steel-and-dust-2/src/render/tiles/tile-cells.js` has it: no engine change.
 - **The boardwalk is not a block**, and the raft and the hoist are no ground at all: see "Not
   decided".
 - **Small things on the tiles.** Six dressing sheets (leaves, puddles, ferns, mushrooms, loose

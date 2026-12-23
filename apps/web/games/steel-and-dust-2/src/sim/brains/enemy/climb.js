@@ -1,5 +1,12 @@
 import { isFlat, onOneLevel } from '../../fighters/terrain-motion.js';
-import { STEP_UP, faceAhead, floorBelow, groundAt, platformUnder } from '../../stage/terrain.js';
+import {
+  STEP_UP,
+  faceAhead,
+  floorBelow,
+  groundAt,
+  platformUnder,
+  waterAt,
+} from '../../stage/terrain.js';
 import { HOP_REACH, drop, hop, isResting } from './hop.js';
 import { tryLeap } from './leap.js';
 import { heroNear } from '../../coop/heroes.js';
@@ -61,10 +68,18 @@ function leapToRoof(terrain, raider, hero) {
     : null;
 }
 
-function dropDown(terrain, raider, hero) {
-  const onPlatform = platformUnder(terrain, raider.x, raider.y) !== null;
+// stones that stand alone in a lake (`loneStones`) are left only for a deck passing under them
+const isOverOpenLake = (terrain, { x, y }) =>
+  Boolean(waterAt(terrain, x)?.loneStones) &&
+  floorBelow(terrain, x, y + 1) === groundAt(terrain, x);
 
-  return onPlatform && Math.abs(hero.x - raider.x) < DROP_RANGE ? DROP : null;
+function dropDown(terrain, raider, hero) {
+  const platform = platformUnder(terrain, raider.x, raider.y);
+  if (!platform || Math.abs(hero.x - raider.x) >= DROP_RANGE) {
+    return null;
+  }
+
+  return !platform.afloat && isOverOpenLake(terrain, raider) ? null : DROP;
 }
 
 // only a raider walking at the hero hops a face; one backing away stops at it, as at a screen edge

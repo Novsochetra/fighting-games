@@ -52,7 +52,8 @@ function layerLefts(layer, image, { tick = 0, aside = 0 }) {
 }
 
 // a layer with `fade` ([in from, in to, out from, out to], shares of the ride) comes in and goes
-// out again over the ride, so it is not on screen as the ride starts or ends
+// out again over the ride, so it is not on screen as the ride starts or ends; one that is nothing but
+// light says how it is laid on (`blend`)
 function fadeOf(layer, progress) {
   if (!layer.fade) {
     return 1;
@@ -89,6 +90,10 @@ function drawLayer(context, { layer, layout }) {
     context.globalAlpha = alpha;
   }
 
+  if (layer.blend) {
+    context.globalCompositeOperation = layer.blend;
+  }
+
   for (const top of layerTops(layer, { image, ...layout })) {
     const flight = flightOf(layer, { top, direction: layout.direction });
     const piece = layerPicture(layer, { tick: layout.tick ?? 0, flying: flight.flying });
@@ -104,6 +109,10 @@ function drawLayer(context, { layer, layout }) {
         tick: layout.tick ?? 0,
       });
     });
+  }
+
+  if (layer.blend) {
+    context.globalCompositeOperation = 'source-over';
   }
 
   if (layer.fade) {

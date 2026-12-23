@@ -34,6 +34,7 @@ const BOSS_EFFECTS = {
   ],
   singha: ['lionHowl'],
   singhaMoss: [],
+  ap: [],
 };
 const MOST_SHEET_COLORS = 100;
 const MOST_EFFECT_COLORS = 32;

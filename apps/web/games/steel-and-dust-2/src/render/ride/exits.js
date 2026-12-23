@@ -58,6 +58,7 @@ const holeOf = (art) =>
         rise: art.holeRise ?? 0,
         alone: Boolean(art.holeAlone),
         covered: Boolean(art.carrier.picture),
+        opens: art.holeOpens,
       }
     : null;
 

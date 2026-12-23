@@ -1,6 +1,9 @@
 import { drawFighters, drawHeroesOver, drawLootOnRoad } from './draw-fighters.js';
 import { drawFloodDrift, drawFlyingBlocks, drawStandingBlocks } from './fx/flood-hazards.js';
 import { drawLampRims } from './fighters/lamp-rim.js';
+import { drawApOnStone } from './fighters/ap-on-stone.js';
+import { drawApThornLight } from './fighters/ap-thorn-light.js';
+import { drawCourtDusk } from './scene/court-dusk.js';
 import { drawCoversOver } from './scene/cover-stir.js';
 import { drawFighterLight } from './scene/fighter-light.js';
 
@@ -15,6 +18,9 @@ export function drawFightersOnRoad(painter, { riders = true, ...scene }) {
     return;
   }
 
+  drawCourtDusk(painter, { game, backdrop, mission, cameraX });
+  drawApOnStone(painter, { game, backdrop, mission });
+  drawApThornLight(painter, { game, sheets: view.lakeSheets });
   drawFighterLight(painter, { game, backdrop, cameraX });
   drawFloodDrift(painter, { game, sheets: view.fxSheets });
   drawStandingBlocks(painter, { game, sheets: view.fxSheets });

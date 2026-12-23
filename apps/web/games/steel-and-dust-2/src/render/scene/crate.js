@@ -2,9 +2,11 @@ import { COLORS } from '../../art/colors.js';
 import { CRATE_COLORS as CRATE } from '../../art/scene-colors.js';
 import { VIEW_WIDTH } from '../../config.js';
 import { point } from '../painter.js';
+import { drawLakeFrame } from './lake-sprites.js';
+import { sceneAt } from './span-art.js';
 
 // weathered boards in a frame with one brace, lit from the upper left, for a mission whose own crates
-// look so (`crate` of its painted theme)
+// look so (`crate` of its painted theme, with a `board`); one with colors only has the plain crate in them
 function drawBoarded(painter, { x, y, look }) {
   painter
     .use(look.outline)
@@ -45,34 +47,45 @@ function drawBoarded(painter, { x, y, look }) {
   }
 }
 
-function drawCrate(painter, crate, look) {
-  const x = Math.round(crate.x - 8);
-  const y = crate.y - 15;
-  if (look) {
-    drawBoarded(painter, { x, y, look });
-    return;
-  }
-
-  painter.use(COLORS.outline).rect(x - 1, y - 1, 18, 16);
-  painter.use(CRATE.wood).rect(x, y, 16, 15);
-  painter.use(CRATE.inner).rect(x + 1, y + 1, 14, 13);
-  painter.use(CRATE.brace).line(point(x + 2, y + 2), point(x + 13, y + 12), 2);
-  painter.use(CRATE.braceShade).line(point(x + 13, y + 2), point(x + 2, y + 12), 1);
-  painter.use(CRATE.rim).rect(x, y, 16, 1);
-  painter.use(CRATE.dark).rect(x, y + 7, 16, 1);
+function drawPlain(painter, { x, y, colors }) {
+  painter.use(colors.outline ?? COLORS.outline).rect(x - 1, y - 1, 18, 16);
+  painter.use(colors.wood).rect(x, y, 16, 15);
+  painter.use(colors.inner).rect(x + 1, y + 1, 14, 13);
+  painter.use(colors.brace).line(point(x + 2, y + 2), point(x + 13, y + 12), 2);
+  painter.use(colors.braceShade).line(point(x + 13, y + 2), point(x + 2, y + 12), 1);
+  painter.use(colors.rim).rect(x, y, 16, 1);
+  painter.use(colors.dark).rect(x, y + 7, 16, 1);
   for (const [dx, dy] of [
     [1, 1],
     [13, 1],
     [1, 12],
     [13, 12],
   ]) {
-    painter.use(CRATE.dark).rect(x + dx, y + dy, 2, 2);
+    painter.use(colors.dark).rect(x + dx, y + dy, 2, 2);
   }
 }
 
-export function drawCrates(painter, crates, cameraX, look = null) {
+function drawCrate(painter, crate, look) {
+  const x = Math.round(crate.x - 8);
+  const y = crate.y - 15;
+  if (look?.board) {
+    drawBoarded(painter, { x, y, look });
+  } else {
+    drawPlain(painter, { x, y, colors: { ...CRATE, ...look } });
+  }
+}
+
+// a zone whose light its road's crates do not suit has a picture of its own (`sheets`, by scene)
+export function drawCrates(painter, crates, { cameraX, look = null, game, sheets }) {
   for (const crate of crates) {
-    if (!crate.broken && crate.x > cameraX - 20 && crate.x < cameraX + VIEW_WIDTH + 20) {
+    if (crate.broken || crate.x <= cameraX - 20 || crate.x >= cameraX + VIEW_WIDTH + 20) {
+      continue;
+    }
+
+    const name = look?.sheets?.[sceneAt(game, crate.x)];
+    if (sheets?.ready[name]) {
+      drawLakeFrame(painter.context, sheets, { name, x: crate.x, y: crate.y });
+    } else {
       drawCrate(painter, crate, look);
     }
   }

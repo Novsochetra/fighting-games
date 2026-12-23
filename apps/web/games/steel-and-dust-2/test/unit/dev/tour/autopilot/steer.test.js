@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import { createMemory } from '../../../../../dev/tour/src/autopilot/drive.js';
 import { steer } from '../../../../../dev/tour/src/autopilot/steer.js';
+import { FENCE } from '../../../../../src/data/lake-hazards.js';
 import { startPlay } from '../../../../../src/sim/stage/flow.js';
 import { createScenarioGame } from '../../../../support/game-driver.js';
 
@@ -41,6 +42,47 @@ describe('the autopilot', () => {
     const game = playing();
     expect(steer(game, { ...createMemory(), still: 23 }, null).jump).toBe(true);
     expect(steer(game, { ...createMemory(), still: 301 }, null).nudge).toBe(true);
+  });
+
+  it('strikes at stakes across his way, but not at ones already down', () => {
+    const game = playing();
+    const fence = { x: game.player.x + 14, hits: 0 };
+    Object.assign(game, { fences: [fence], tickCount: 16 });
+    expect(steer(game, createMemory(), null)).toMatchObject({ move: 1, light: true });
+
+    fence.hits = FENCE.hits;
+    expect(steer(game, createMemory(), null).light).toBe(false);
+  });
+
+  it('strikes at stakes between him and a raider out of reach', () => {
+    const game = playing();
+    game.fighters.push(raiderAt(game, 120));
+    const fence = { x: game.player.x + 14, hits: 0 };
+    Object.assign(game, { fences: [fence], tickCount: 16 });
+
+    expect(steer(game, createMemory(), null)).toMatchObject({ move: 1, light: true });
+    fence.x = game.player.x - 14;
+    expect(steer(game, createMemory(), null).light).toBe(false);
+  });
+
+  it('runs on over thorns on the floor under him', () => {
+    const game = playing();
+    const fence = { x: game.player.x + 14, y: game.player.y + 48, hits: 0, ownFloor: true };
+    Object.assign(game, { fences: [fence], tickCount: 16 });
+
+    expect(steer(game, createMemory(), null)).toMatchObject({ move: 1, light: false });
+  });
+
+  it('jumps thorns trodden low, and leaves them standing', () => {
+    const game = playing();
+    const fence = { x: game.player.x + 14, hits: 0, low: true };
+    Object.assign(game, { fences: [fence], tickCount: 16 });
+    expect(steer(game, createMemory(), null)).toMatchObject({ jump: true, light: false });
+
+    game.fighters.push(raiderAt(game, 120));
+    expect(steer(game, createMemory(), null)).toMatchObject({ jump: true, light: false });
+    fence.hits = FENCE.hits;
+    expect(steer(game, createMemory(), null).jump).toBe(false);
   });
 
   it('stands still on a waiting lift', () => {

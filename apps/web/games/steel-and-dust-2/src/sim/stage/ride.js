@@ -67,7 +67,13 @@ function rideOf(game, exit) {
   };
 }
 
-function placeWaitingBoss(game) {
+// on a ride that fights the world goes on, and a boss with it: unseen in the zone ahead, one who flies or
+// throws would strike the heroes on the deck. There they meet the boss once they are off it
+function placeWaitingBoss(game, { fights }) {
+  if (fights) {
+    return;
+  }
+
   const wave = missionOf(game).zones[game.stage.zoneIndex + 1]?.waves[0];
   if (wave?.waitsAt !== undefined) {
     placeWaiting(game, wave.kinds[0], wave.waitsAt);
@@ -82,7 +88,7 @@ export function startRide(game, exit) {
 
   heroesOf(game).forEach((hero) => carryOver(game, hero, exit.shift));
   game.stage.exit = rideOf(game, exit);
-  placeWaitingBoss(game);
+  placeWaitingBoss(game, exit);
   manPosts(game, game.stage.zoneIndex + 1);
 
   // the rest of this tick holds the heroes to what the camera shows, now the zone ahead; a ride

@@ -1,6 +1,6 @@
 import { FX_COLORS } from '../../art/fx-colors.js';
 import { addSparks } from '../fx/particles.js';
-import { timelineFrame } from '../enemy-animation.js';
+import { timelineFrame } from '../strip-play.js';
 import { groundAt } from '../stage/terrain.js';
 
 const BOLT_SPEED = 3.4;

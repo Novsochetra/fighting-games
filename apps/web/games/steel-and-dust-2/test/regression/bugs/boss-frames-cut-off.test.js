@@ -23,6 +23,7 @@ const CHECKED = [
   'yeak',
   'singha',
   'singhaMoss',
+  'ap',
 ];
 
 function edgePixels(sheet, { left, top, width, height }) {

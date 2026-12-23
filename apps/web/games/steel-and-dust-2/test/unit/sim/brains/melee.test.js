@@ -35,5 +35,6 @@ describe('a raider with his turn to strike', () => {
     expect(thinking('oarsman', { distance: 60, roll: 0.011 })).toBe('oarChop');
     expect(thinking('oarsman', { distance: 60, roll: 0.029 })).toBe(null);
     expect(thinking('jackal', { distance: 60, roll: 0.039 })).toBe('pounce');
+    expect(thinking('jackal', { distance: 60, roll: 0.041 })).toBe(null);
   });
 });

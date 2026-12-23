@@ -6,14 +6,16 @@ import { holdPost } from '../../hazards/posts.js';
 import { isFightOver } from '../../stage/loot-time.js';
 import { tryBlink } from './blink.js';
 import { thinkBoss } from './boss.js';
-import { tryClimb } from './climb.js';
 import { tryLeap } from './leap.js';
+import { goesAboard } from './left-behind.js';
 import { thinkMelee } from './melee.js';
 import { standStill, walk } from './movement.js';
 import { paceIn } from './outrun.js';
+import { takeOwnWay } from './own-ways.js';
 import { keepsPost } from '../../stage/posts.js';
 import { riseFromWater } from '../../stage/surfacing.js';
 import { thinkSlinger } from './slinger.js';
+import { overStakes } from './stakes.js';
 import { thinkThief } from './thief.js';
 import { allHeroesDown, heroNear } from '../../coop/heroes.js';
 
@@ -29,7 +31,9 @@ function walkIntoArena(game, fighter) {
 
   fighter.facing = middle >= fighter.x ? 1 : -1;
   walk(fighter, 1, paceIn(game, fighter));
-  tryLeap(game, fighter, middle);
+  if (!overStakes(game, fighter)) {
+    tryLeap(game, fighter, middle);
+  }
 }
 
 function standsAtPost(game, fighter) {
@@ -56,7 +60,7 @@ function stillComingIn(game, fighter) {
     return true;
   }
 
-  return holdPost(game, fighter) || standsAtPost(game, fighter);
+  return holdPost(game, fighter) || goesAboard(game, fighter) || standsAtPost(game, fighter);
 }
 
 function fightIsOff(game) {
@@ -71,7 +75,8 @@ function faceThePlayer(game, fighter) {
   const dx = heroNear(game, fighter.x).x - fighter.x;
   if (fighter.def.turns) {
     turnTo(fighter, dx);
-  } else {
+  } else if (!fighter.def.floats) {
+    // one who floats turns her head in her own time (bosses/ap-turning.js)
     fighter.facing = dx >= 0 ? 1 : -1;
   }
 
@@ -123,7 +128,7 @@ export function thinkEnemy(game, fighter) {
     return;
   }
 
-  if (tryClimb(game, fighter)) {
+  if (takeOwnWay(game, fighter, { distance, playerDown })) {
     return;
   }
 

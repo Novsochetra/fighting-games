@@ -2,6 +2,7 @@ import { COLORS } from '../../art/colors.js';
 import { FX_COLORS } from '../../art/fx-colors.js';
 import { randomBetween } from '../../lib/math.js';
 import { currentZone } from '../stage/mission.js';
+import { waterRound } from '../stage/waded-water.js';
 
 const zoneDust = (game) => (game.stage ? (FX_COLORS[currentZone(game)?.dust] ?? null) : null);
 
@@ -25,6 +26,11 @@ export function addSparks(game, { x, y, count, color, speed }) {
 }
 
 export function addDust(game, { x, y, count, color }) {
+  // none rises off a floor under water
+  if (game.wading?.spans.length && waterRound(game.wading.spans, { x, y })) {
+    return;
+  }
+
   for (let i = 0; i < count; i++) {
     game.particles.push({
       kind: 'dust',

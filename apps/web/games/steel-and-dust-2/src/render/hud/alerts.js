@@ -2,15 +2,17 @@ import { COLORS } from '../../art/colors.js';
 import { VIEW_HEIGHT, VIEW_WIDTH } from '../../config.js';
 import { cardAge } from '../../data/mission-handoff.js';
 import { clamp } from '../../lib/math.js';
-import { currentZone } from '../../sim/stage/mission.js';
+import { currentZone, missionOf } from '../../sim/stage/mission.js';
 import { BANNER_FOREVER } from '../../sim/stage/stage-clear.js';
 import { drawText } from '../text/draw-text.js';
 import { drawBar } from './bar.js';
 import { drawPairHeads } from './pair-heads.js';
 import { drawTitleCard } from './title-card.js';
 
+const isUnseen = (boss) => boss.entering || Boolean(boss.def.comesLate && !boss.shown);
+
 export function drawBossBar(painter, boss) {
-  if (!boss || boss.state === 'ko' || boss.entering) {
+  if (!boss || boss.state === 'ko' || isUnseen(boss)) {
     return;
   }
 
@@ -89,6 +91,14 @@ export function drawOffscreenArrows(painter, game) {
   }
 }
 
+function drawNames(painter, { banner, slide, edged }) {
+  const { text, sub, color, x = VIEW_WIDTH / 2 } = banner;
+  drawText(painter, text, { x: x + slide, y: 78, color, scale: 3, align: 'center', edged });
+  if (sub) {
+    drawText(painter, sub, { x: x - slide, y: 70, color: COLORS.sand, align: 'center', edged });
+  }
+}
+
 export function drawBanner(painter, game) {
   const { banner } = game;
   if (!banner) {
@@ -107,23 +117,9 @@ export function drawBanner(painter, game) {
     return;
   }
 
-  const slide = age < 6 ? (6 - age) * 10 : 0;
-  const edged = game.boss?.def.edgedText;
-  drawText(painter, banner.text, {
-    x: VIEW_WIDTH / 2 + slide,
-    y: 78,
-    color: banner.color,
-    scale: 3,
-    align: 'center',
-    edged,
+  drawNames(painter, {
+    banner,
+    slide: age < 6 ? (6 - age) * 10 : 0,
+    edged: missionOf(game).edgedNames ?? game.boss?.def.edgedText,
   });
-  if (banner.sub) {
-    drawText(painter, banner.sub, {
-      x: VIEW_WIDTH / 2 - slide,
-      y: 70,
-      color: COLORS.sand,
-      align: 'center',
-      edged,
-    });
-  }
 }

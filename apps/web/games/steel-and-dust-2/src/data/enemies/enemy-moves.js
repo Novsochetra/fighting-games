@@ -1,4 +1,5 @@
 import { normalizeMoves } from '../moves/define-move.js';
+import { AP_MOVES } from './moves/ap-moves.js';
 import { COBRA_MOVES } from './moves/cobra-moves.js';
 import { COLOSSUS_MOVES } from './moves/colossus-moves.js';
 import { CROC_KING_MOVES } from './moves/croc-king-moves.js';
@@ -6,6 +7,7 @@ import { DJINN_MOVES } from './moves/djinn-moves.js';
 import { FURNACE_MOVES } from './moves/furnace-moves.js';
 import { GNOLL_MOVES } from './moves/gnoll-moves.js';
 import { GUARDIAN_MOVES } from './moves/guardian-moves.js';
+import { HEAP_MOVES } from './moves/heap-moves.js';
 import { IRONHORN_MOVES } from './moves/ironhorn-moves.js';
 import { JUNGLE_MOVES } from './moves/jungle-moves.js';
 import { KHAN_MOVES } from './moves/khan-moves.js';
@@ -51,4 +53,6 @@ export const ENEMY_MOVES = normalizeMoves({
   ...YEAK_MOVES,
   ...SINGHA_MOVES,
   ...PAIR_MOVES,
+  ...HEAP_MOVES,
+  ...AP_MOVES,
 });

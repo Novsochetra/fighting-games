@@ -3,7 +3,7 @@ import { RENDER_SCALE } from '../../../src/config.js';
 import { TEMPLE_RAIDERS } from '../../../src/data/enemies/types/temple-raiders.js';
 import { ENEMY_MOVES } from '../../../src/data/enemies/enemy-moves.js';
 import { FX_SPRITES } from '../../../src/data/fx-sprites.js';
-import { timelineFrame } from '../../../src/sim/enemy-animation.js';
+import { timelineFrame } from '../../../src/sim/strip-play.js';
 import { BRICK } from '../../../src/sim/hazards/bricks.js';
 import { FIG } from '../../../src/sim/hazards/fig-fruit.js';
 import { pngSize } from '../../support/png-size.js';

@@ -1,9 +1,13 @@
 import { BOSS_KITS } from '../../../data/enemies/boss-kits/index.js';
+import { thinkAp } from './ap.js';
 import { startMove } from '../../fighters/actions.js';
 import { thinkKitBoss } from './boss-kit.js';
 import { standStill, walk } from './movement.js';
 import { heroNear } from '../../coop/heroes.js';
 import { holdAtDeckEnd } from '../../stage/boss-deck.js';
+
+// a boss who takes turns of her own has a brain of her own
+const OWN_BRAINS = { ap: thinkAp };
 
 function chooseAttack(game, boss, distance) {
   if (distance < 46) {
@@ -21,7 +25,8 @@ function chooseAttack(game, boss, distance) {
 export function thinkBoss(game, boss, distance) {
   const kit = BOSS_KITS[boss.kind];
   if (kit) {
-    thinkKitBoss(game, boss, { kit, distance });
+    const think = OWN_BRAINS[boss.kind] ?? thinkKitBoss;
+    think(game, boss, { kit, distance });
     holdAtDeckEnd(game, boss);
 
     return;

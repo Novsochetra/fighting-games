@@ -41,7 +41,10 @@ export function addFloatText(game, { x, y, text, color }) {
   game.floaters.push({ x, y, text, color, time: 0, big: true });
 }
 
-// a `stamp` banner is a mission's title card, its letters stamped in one by one
-export function showBanner(game, { text, color, time, sub, stamp }) {
-  game.banner = { text, color, time, sub, stamp, age: 0 };
+// a `stamp` banner is a mission's title card, its letters stamped in one by one; `x` is the middle of a
+// name that stands clear of who it names, in the picture, and it slides in from when it is shown, or a picture
+// taken later would have it over them
+export function showBanner(game, { text, color, time, sub, stamp, x }) {
+  const aside = x === undefined ? {} : { x, startTime: time };
+  game.banner = { text, color, time, sub, stamp, ...aside, age: 0 };
 }

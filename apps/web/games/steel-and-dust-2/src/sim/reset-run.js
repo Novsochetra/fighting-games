@@ -7,6 +7,7 @@ import { takeOwnWeapon } from './fighters/loadout.js';
 import { plankPlatforms } from './hazards/falling-planks.js';
 import { floatingDecks } from './hazards/flood-decks.js';
 import { createRoadHazards } from './hazards/road-hazards.js';
+import { slabDecks } from './hazards/roof-slabs.js';
 import { toppleDecks } from './hazards/topples.js';
 import { createCrates } from './items/crates.js';
 import { refreshPose } from './pose/refresh-pose.js';
@@ -38,8 +39,8 @@ const gainsDecks = ({ fallingBlocks, timberProps = [], topples = [] }) =>
   [...fallingBlocks, ...timberProps].some((block) => block.stays) ||
   topples.some((topple) => topple.deck);
 
-// a road with boats, planks that give way or things that fall and stay gets its own set of
-// platforms for the run, as its boats move, its planks fall and its blocks and towers land, and one
+// a road with boats, planks or roof stones that give way or things that fall and stay gets its own set
+// of platforms for the run, as its boats move, its planks fall and its blocks and towers land, and one
 // with a flood its own waters, as they rise
 export function terrainFor(mission, hazards) {
   const terrain = hasFlood(mission)
@@ -50,12 +51,13 @@ export function terrainFor(mission, hazards) {
       }
     : mission.terrain;
 
-  const { boats, fallingPlanks, topples } = hazards;
+  const { boats, fallingPlanks, slabs, topples } = hazards;
   const runOwn = [
     ...boats,
     ...boats.flatMap(({ roofs = [] }) => roofs),
     ...plankPlatforms(fallingPlanks),
     ...toppleDecks(topples),
+    ...slabDecks(slabs),
   ];
   if (!runOwn.length && !gainsDecks(hazards)) {
     return terrain;

@@ -6,6 +6,7 @@ import { buzz } from '../fx/haptics.js';
 import { addSparks } from '../fx/particles.js';
 import { startYielding } from '../bosses/yield.js';
 import { releaseToken } from '../fighters/tokens.js';
+import { leaveHurdle } from '../hazards/hurdles.js';
 import { dropLoot } from '../items/loot-drops.js';
 import { isMissionBoss } from '../stage/mission.js';
 import { isFightOver, startLootTime } from '../stage/loot-time.js';
@@ -23,18 +24,22 @@ function flashFall(game, enemy) {
   addSparks(game, { x: enemy.x, y, count, color: COLORS.gold, speed: 3.6 });
 }
 
-function knockOutEnemy(game, enemy, direction) {
-  const boss = enemy.def.boss;
-  const points = boss ? 5000 : 300;
-  game.score += points;
-  game.io.sfx('ko', false, { x: enemy.x });
-  // one who yields is only stopped: nothing bursts off him
-  if (enemy.def.yields) {
+// one who yields is only stopped: nothing bursts off him
+function fall(game, enemy) {
+  const { yields } = enemy.def;
+  game.io.sfx(yields?.sound ?? 'ko', false, { x: enemy.x });
+  if (yields) {
     startYielding(enemy);
   } else {
     flashFall(game, enemy);
   }
+}
 
+function knockOutEnemy(game, enemy, direction) {
+  const boss = enemy.def.boss;
+  const points = boss ? 5000 : 300;
+  game.score += points;
+  fall(game, enemy);
   addFloatText(game, {
     x: enemy.x,
     y: enemy.y - 40 * enemy.scale,
@@ -49,7 +54,12 @@ function knockOutEnemy(game, enemy, direction) {
     kickY: 0,
   });
   buzz(game, boss ? 'bossKnockOut' : 'knockOut');
-  dropLoot(game, enemy);
+  // one whose end is a story of its own leaves their loot in it
+  if (!enemy.def.yields?.ends) {
+    dropLoot(game, enemy);
+  }
+
+  leaveHurdle(game, enemy);
   const standing = game.fighters.filter(
     (fighter) => fighter.side === 'enemy' && fighter.state !== 'ko' && !fighter.posted,
   );
@@ -94,7 +104,7 @@ export function knockOut(game, struck, direction) {
   fighter.vx = direction * 2.4;
   fighter.stateTime = 0;
   fighter.koBounced = false;
-  if (fighter.def?.wades) {
+  if (fighter.def?.wades || fighter.def?.yields) {
     Object.assign(fighter, { airborne: false, vx: 0, vy: 0 });
   }
 

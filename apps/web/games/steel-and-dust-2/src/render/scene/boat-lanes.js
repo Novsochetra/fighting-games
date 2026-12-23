@@ -1,17 +1,26 @@
 import { BOAT_KINDS } from '../../data/boats.js';
 import { washOf } from '../../data/lake-washes.js';
+import { missionOf } from '../../sim/stage/mission.js';
 import { drawBoats } from './boats.js';
 import { ridersInside } from './boat-riders.js';
 import { drawBowSprays } from './bow-sprays.js';
 import { drawFerryRope } from './ferry-rope.js';
 import { drawLights } from './scene-lights.js';
 
+// a boat's lamp lights what is about it, as a landing's does
 function drawBoatLights(context, { boats, halo, tick }) {
   for (const boat of boats) {
     const { lights = [], deckLeft, topY } = BOAT_KINDS[boat.kind];
     const placed = lights.map(([x, y]) => [x, boat.y - topY + y]);
     drawLights(context, { halo, lights: placed, x: Math.round(boat.x - deckLeft), tick });
   }
+}
+
+// a rope that runs behind all that stands in the water (`behind` on its boat's `rope`)
+export function drawBehindDecks(painter, { game, cameraX }) {
+  const { landings } = missionOf(game);
+  const tick = game.tickCount;
+  drawFerryRope(painter, { boats: game.boats, landings, cameraX, tick, behind: true });
 }
 
 // the raiders' far lane first, its spray with it, then the convoy's hulls over both: a raider's

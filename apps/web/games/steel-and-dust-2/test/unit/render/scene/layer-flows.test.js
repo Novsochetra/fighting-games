@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { drawFlow, flowFrame } from '../../../../src/render/scene/layer-flows.js';
+import { drawFlow, flowFrame, grownFrame } from '../../../../src/render/scene/layer-flows.js';
 import { createRecordingContext } from '../../../support/recording-canvas.js';
 
 const FLOW = { ready: true, x: 282, y: 53, frames: 6, period: 6 };
@@ -24,6 +24,22 @@ describe('water pouring over a layer', () => {
     expect(drawn(2 * FLOW.period)).toEqual([
       'drawImage(img(climb-falls.png),88,0,44,160,292,45,44,160)',
     ]);
+  });
+
+  it('grows with the way the camera has come, whatever the clock says', () => {
+    const tower = { frames: 6, rows: 2, along: [40, 240] };
+
+    expect([-300, 40, 80, 139, 240, 400].map((at) => grownFrame(tower, at))).toEqual([
+      0, 0, 1, 2, 5, 5,
+    ]);
+  });
+
+  it('finds a frame in the rows of a long sheet', () => {
+    const { context, log } = createRecordingContext(null);
+    const tower = { ready: true, x: 5, y: 7, frames: 6, rows: 2, along: [0, 100], image };
+    drawFlow(context, tower, { x: 0, y: 0, tick: 999, cameraX: 80 });
+
+    expect(log).toEqual(['drawImage(img(climb-falls.png),88,80,88,80,5,7,88,80)']);
   });
 
   it('draws nothing until its sheet has loaded', () => {

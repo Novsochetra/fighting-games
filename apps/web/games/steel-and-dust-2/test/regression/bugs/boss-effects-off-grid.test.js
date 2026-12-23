@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { RENDER_SCALE } from '../../../src/config.js';
 import { BOSS_KITS } from '../../../src/data/enemies/boss-kits/index.js';
+import { MISSIONS } from '../../../src/data/missions/index.js';
 import { createView } from '../../../src/render/create-view.js';
 import { dimForBossUltimate, isBossUltimate } from '../../../src/render/fighters/boss-ultimate.js';
 import { drawFighter } from '../../../src/render/fighters/draw-fighter.js';
@@ -45,6 +46,7 @@ const MISSION_OF = {
   guardian: 11,
   khla: 13,
   yeak: 20,
+  ap: MISSIONS.findIndex(({ theme }) => theme === 'bengMealea'),
 };
 const PLAY_TICKS = 260;
 // off the screen-pixel grid on purpose, as fighters and the effects they leave mostly are

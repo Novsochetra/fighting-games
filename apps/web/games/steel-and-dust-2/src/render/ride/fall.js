@@ -1,4 +1,5 @@
 import { VIEW_HEIGHT } from '../../config.js';
+import { clamp } from '../../lib/math.js';
 import { TILE, drawCell, tileHash } from '../tiles/tile-cells.js';
 
 // cracks run across a floor about to give, and partway through its brace it sags
@@ -41,7 +42,7 @@ function drawPit(painter, { spot, colors, hole }) {
 
 function drawHole(painter, { spot, kit, colors, since, hole }) {
   if (hole?.alone && hole.picture?.ready) {
-    drawOwnHole(painter, { spot, hole });
+    drawOwnHole(painter, { spot, hole, since });
     drawBurst(painter, { spot, colors, since });
 
     return;
@@ -64,10 +65,21 @@ function drawHole(painter, { spot, kit, colors, since, hole }) {
   drawBurst(painter, { spot, colors, since });
 }
 
-function drawOwnHole(painter, { spot, hole }) {
+// how much of the hole is there: all of it, or, for one that opens only as the floor goes (`opens`, in
+// ticks), none under the whole floor, whatever lies there kept till then
+const shareOf = ({ opens }, since) => (opens ? clamp(since / opens, 0, 1) : 1);
+
+function drawOwnHole(painter, { spot, hole, since }) {
   const { image } = hole.picture;
+  const share = shareOf(hole, since);
+  if (share <= 0) {
+    return;
+  }
+
   const left = Math.round(spot.x + spot.width / 2 - image.width / 2);
+  painter.alpha(share);
   painter.context.drawImage(image, left, spot.floor - hole.rise);
+  painter.alpha(1);
 }
 
 function drawBurst(painter, { spot, colors, since }) {
@@ -88,14 +100,15 @@ function drawBurst(painter, { spot, colors, since }) {
 
 // the floor in the zone left, as its heroes go: cracking, sagging, then a hole where it was
 export function drawBreakingFloor(painter, { spot, ride, kit, colors, hole = null }) {
-  if (ride.time >= ride.brace) {
-    drawHole(painter, { spot, kit, colors, since: ride.time - ride.brace, hole });
+  const since = ride.time - ride.brace;
+  if (since >= 0) {
+    drawHole(painter, { spot, kit, colors, since, hole });
 
     return;
   }
 
   if (hole?.covered && hole.picture?.ready) {
-    drawOwnHole(painter, { spot, hole });
+    drawOwnHole(painter, { spot, hole, since });
 
     return;
   }

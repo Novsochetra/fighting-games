@@ -11,8 +11,24 @@ const footOf = ({ from, to, rope, sway }) => {
   return Math.min(bow, LAKE.level + rope.under);
 };
 
+// a light one (`slack`) hangs in one even bow from end to end and never comes down to the water
+const bowed = ({ from, to, rope, sway }) => ({
+  from,
+  to,
+  sag: rope.slack * Math.sqrt(to.x - from.x) + sway,
+});
+
+function bowRow({ from, to, sag }, x) {
+  const share = (x - from.x) / (to.x - from.x);
+
+  return Math.round(from.y + (to.y - from.y) * share + 4 * sag * share * (1 - share));
+}
+
 export function hangOf(stretch) {
   const { from, to, rope } = stretch;
+  if (rope.slack) {
+    return bowed(stretch);
+  }
 
   return { from, to, foot: footOf(stretch), reach: Math.min((to.x - from.x) / 2, rope.reach) };
 }
@@ -21,6 +37,10 @@ const fallFrom = (end, along, { foot, reach }) =>
   foot - (foot - end.y) * Math.max(0, 1 - along / reach) ** 2;
 
 export function hangingRow(hang, x) {
+  if (hang.sag !== undefined) {
+    return bowRow(hang, x);
+  }
+
   const { from, to } = hang;
   const isNearer = x - from.x < to.x - x;
   const end = isNearer ? from : to;
@@ -30,7 +50,7 @@ export function hangingRow(hang, x) {
 
 // the columns it goes under the water at, counted from the end it falls off; none while it hangs clear
 export function entriesOf(hang) {
-  const { from, to, foot, reach } = hang;
+  const { from, to, foot = 0, reach } = hang;
   if (foot <= LAKE.level) {
     return [];
   }

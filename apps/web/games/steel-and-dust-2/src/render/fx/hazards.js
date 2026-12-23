@@ -2,6 +2,7 @@ import { COLORS } from '../../art/colors.js';
 import { FX_COLORS } from '../../art/fx-colors.js';
 import { FX_SPRITES } from '../../data/fx-sprites.js';
 import { point } from '../painter.js';
+import { AP_GROUND_MARKS } from './ap-hazards.js';
 import { drawDropMark, drawMound } from './ambush-hazards.js';
 import { drawBolt, drawBomb, drawFire, drawSand, drawVenom } from './enemy-shots.js';
 import { drawPillarMark, drawRootMark } from './bayon-hazards.js';
@@ -135,15 +136,16 @@ const GROUND_MARK = {
   spout: drawSpoutMark,
   // under the fighters and the water before the road, which hide what of him is still below
   lurker: drawRisingDiver,
+  ...AP_GROUND_MARKS,
 };
 
 // the light a thing on the road throws is drawn over the fighters, with what flies
 const LIGHT_OVER = { stoneFace: drawStoneFaceLight };
 
-export function drawProjectiles(painter, projectiles, fxSheets) {
+export function drawProjectiles(painter, projectiles, fxSheets, road) {
   for (const shot of projectiles) {
     if (!ON_GROUND.has(shot.kind)) {
-      DRAW_SHOT[shot.kind](painter, shot, fxSheets);
+      DRAW_SHOT[shot.kind](painter, shot, fxSheets, road);
     }
 
     LIGHT_OVER[shot.kind]?.(painter, shot);
@@ -151,7 +153,7 @@ export function drawProjectiles(painter, projectiles, fxSheets) {
 }
 
 // `road` has what a raider waiting overhead is drawn by: what its shadow falls on in each column
-// (`floorAt`), the raiders' sheets, the camera and where the hero stands
+// (`floorAt`), the raiders' sheets, the camera, where the hero stands and the road's `backdrop`
 export function drawGroundHazards(painter, projectiles, fxSheets, road) {
   for (const shot of projectiles) {
     if (ON_GROUND.has(shot.kind)) {

@@ -109,3 +109,26 @@ describe('a shaft layer that hides the line a zone ends on', () => {
     expect(laidLefts(layer({ front: true }), { plane: 'front' })).toEqual([0]);
   });
 });
+
+describe('a shaft layer that is light', () => {
+  // how each copy of the layer is laid on, and what the next thing drawn is laid on with
+  function laidOn(shaftLayer) {
+    const blends = [];
+    const context = {
+      globalCompositeOperation: 'source-over',
+
+      drawImage() {
+        blends.push(this.globalCompositeOperation);
+      },
+    };
+    const layout = { progress: 0.5, scroll: 216, direction: 1, shaftHeight: 216, travel: 432 };
+    drawShaft({ context }, { art: { shaft: { layers: [shaftLayer] } }, layout, plane: 'back' });
+
+    return [...blends, context.globalCompositeOperation];
+  }
+
+  it('is laid on by its `blend`, and what comes after it is not', () => {
+    expect(laidOn(layer({ blend: 'lighter' }))).toEqual(['lighter', 'source-over']);
+    expect(laidOn(layer())).toEqual(['source-over', 'source-over']);
+  });
+});

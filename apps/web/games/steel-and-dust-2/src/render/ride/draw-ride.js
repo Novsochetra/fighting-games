@@ -17,7 +17,8 @@ import { drawRideAir } from './ride-air.js';
 import { drawRideEvents } from './ride-events.js';
 import { drawFightOver, gameAboard, sceneWithoutFight } from './ride-fight.js';
 import { drawArrivingUnderside } from './underside.js';
-import { drawRideFronts, drawZoneBand } from './zone-band.js';
+import { bandLook, drawRideFronts, drawZoneBand } from './zone-band.js';
+import { shadeOfRiders } from './ride-shade.js';
 import { drawWash } from './ride-wash.js';
 import {
   arrivalRow,
@@ -61,14 +62,12 @@ function drawBands(painter, { view, scene, ride, layout, art }) {
     zoneOnRide(scene, index, { cameraX: fromX, offsetY: direction * scroll }),
     zoneOnRide(scene, index + 1, { cameraX: toX, offsetY: direction * (scroll - travel) }),
   ];
-  const grounded = Boolean(art?.carryLayers);
   // the zone ahead of a ride out of a cave is drawn first, behind the shaft (drawArrivalUnder)
   const bands = skyOf(art) > 0 ? zones.slice(0, 1) : zones;
   const line = kitLine({ ride, art, offsetY: zones[1].offsetY });
   bands.forEach((zone, i) => {
-    const look = { openAir, grounded, kitLine: i === 1 ? line : null };
-    // a boss who waits in the zone ahead is seen there as it comes
-    drawZoneBand(painter, { view, scene, ...zone, ...look, waiting: i === 1 });
+    const look = bandLook(art, { isAhead: i === 1, kitLine: line });
+    drawZoneBand(painter, { view, scene, ...zone, ...look });
   });
 
   painter.context.setTransform(RENDER_SCALE, 0, 0, RENDER_SCALE, 0, 0);
@@ -139,7 +138,8 @@ function drawRiders(painter, { view, scene, ride, art, layout }) {
 
   // a fight's dimmed world and its loot are laid by the screen's own edges, wherever the deck is
   const cameraX = ride.to.cameraX - (ride.fights ? aside : 0);
-  drawFighters(painter, { game: gameAboard(game, ride), view, cameraX });
+  const shade = shadeOfRiders(ride, art, layout);
+  drawFighters(painter, { game: gameAboard(game, ride), view, cameraX, shade });
   drawFightOver(painter, { game, view, ride });
   drawPlayerTags(painter, game);
 }

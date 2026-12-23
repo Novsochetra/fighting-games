@@ -353,3 +353,21 @@ What came back for Khan, and what the cleaning had to fix (worth asking for in t
     them. Beaten they are not broken (`rests`): both walk home, leap onto their plinths and turn to
     stone (`pair-home.js`). Their sheets are made by
     `concepts/stages/sambor-prei-kuk/scripts/sp_lions.py`.
+16. **The Ap** (អាប, Beng Mealea): done. A ghost's head and hair afloat in a pale
+    light, her own sheet hung by the middle of her face
+    (`concepts/stages/beng-mealea/notes/ap-sheet.md`). She `floats`: no ground, wall or step holds her
+    (`sim/bosses/ap-flight.js`), nothing throws her down, and a heavy blow only sends her swinging
+    back like a lantern. She `fightsAlone` (calls nobody), is `hushed` (glass and breath in place of a
+    voice) and `comesLate` (her name and her health show once she has come down out of the trees).
+    Her brain is her own (`sim/brains/enemy/ap.js`): a rest adrift, a glide to where the next move
+    starts, the move, in an order that can be learnt and never by chance. Her marks are her own light
+    and never red (`ownTells`). The **Swoop** marks its way and goes along the ground at head height;
+    thorns anywhere between her and the hero catch her, and she hangs on them for three seconds, every
+    blow double, till they have cost her 7% of her health. She looks for the side the hero is
+    open on, so he has to jump a thicket (trodden low in her court) to have it between them. The
+    **Hair Lash** sweeps the court at a hero's waist, as far as the first pillar; the **Wisps** burst
+    where they land; **Lights Out** closes a ring on the spot she kindles at; the **Stone Fall** lifts
+    three stones and drops them on their shadows. Below 40% come the **False Lights**: five circle the
+    hero and four are false; hers has a ribbon, and the fireflies keep away from it. From the ground a
+    blow finds only her hair while she is high, and counts half. Beaten, she is not knocked out: her
+    light shrinks to a warm bead and goes home to the lamp over the gate (`sim/bosses/ap-end.js`).

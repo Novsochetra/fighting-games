@@ -2,35 +2,33 @@ import { propsShown } from '../data/missions/props-layout.js';
 import { PROP_SPRITES } from '../data/prop-sprites.js';
 import { isFightOver } from '../sim/stage/loot-time.js';
 import { drawOneFighter } from './draw-fighters.js';
-import { drawWaders } from './fighters/wading.js';
+import { drawWaterBefore, drawWaterBehind } from './draw-waters.js';
 import { drawFightersOnRoad } from './fighters-on-road.js';
 import { drawDebugBoxes } from './fx/debug-boxes.js';
 import { drawEffects } from './fx/effects.js';
 import { drawFloaters } from './fx/floaters.js';
 import { drawGroundHazards, drawProjectiles, drawShockwaves } from './fx/hazards.js';
-import { drawReedsAhead } from './fx/lurkers.js';
 import { drawParticles } from './fx/particles.js';
 import { drawSummons } from './fx/summons.js';
 import { drawBoatLanes } from './scene/boat-lanes.js';
-import { drawFerryRipples } from './scene/ferry-rope.js';
 import { drawCoverTells } from './scene/cover-tells.js';
 import { drawCoverStir } from './scene/cover-stir.js';
 import { drawCrates } from './scene/crate.js';
-import { drawFloodBefore, drawFloodBehind, drawFloodOnWalls } from './scene/flood/draw-flood.js';
+import { drawFloodOnWalls } from './scene/flood/draw-flood.js';
 import { drawGround, floorUnderSky } from './scene/ground.js';
 import { drawRoadAir } from './scene/road-air.js';
-import { drawLake, drawLakeFront } from './scene/lake.js';
 import { drawLandings } from './scene/landings.js';
 import { drawLakeLife } from './scene/lake-life.js';
-import { drawLakePropsOn } from './scene/lake-props.js';
+import { drawLakePropsOn, drawLeftHurdles } from './scene/lake-props.js';
 import { drawLakeWater, drawWakes } from './scene/lake-water.js';
 import { drawLakeRaid } from './fx/lake-raid.js';
-import { drawMoats } from './scene/moats.js';
+import { drawLureLight, drawLureNear, drawLuresBelow } from './scene/lure-light.js';
 import { drawNestTrees } from './scene/nest-trees.js';
 import { drawPlatforms } from './scene/platforms.js';
 import { drawPools } from './scene/pool-water.js';
 import { drawOverheadProps, drawRoadProps } from './scene/road-props.js';
 import { drawTrees } from './scene/trees.js';
+import { drawWadeWater } from './scene/wade-water.js';
 import { waterSceneOf } from './scene/water-scene.js';
 import { drawLootSparkles } from './scene/loot.js';
 import { drawPickups } from './scene/pickups.js';
@@ -52,26 +50,8 @@ function drawHazardsOnRoad(painter, { game, view, backdrop, cameraX }) {
     backdrop,
     cameraX,
     heroX: game.player.x,
+    fences: game.fences,
   });
-}
-
-// the lake behind the boats, then the water a moat shows: the water lies behind the road, so each
-// bank's rock face stands over its edge and runs on down into it, and so does who wades in it
-function drawWater(painter, { game, view, palette, waterScene, flooded, riders }) {
-  drawLake(painter, waterScene);
-  drawFloodBehind(painter, flooded);
-  drawMoats(painter, {
-    water: waterScene.water,
-    cameraX: waterScene.cameraX,
-    tick: waterScene.tick,
-    glints: palette.ambient.glints,
-    gully: waterScene.gully,
-    summons: game.summons,
-    sheets: view.fxSheets,
-  });
-  if (riders) {
-    drawWaders(painter, { ...flooded, view });
-  }
 }
 
 function drawStanding(painter, { game, view, mission, backdrop, cameraX }) {
@@ -110,7 +90,8 @@ export function drawInFront(painter, { game, view, riders }) {
   drawLakeRaid(painter, { game, sheets: view.lakeSheets });
   drawSummons(painter, game.summons, view.fxSheets);
   drawShockwaves(painter, game.shockwaves);
-  drawProjectiles(painter, game.projectiles, view.fxSheets);
+  const backdrop = view.backdrops?.[missionOf(game).theme];
+  drawProjectiles(painter, game.projectiles, view.fxSheets, { backdrop });
   drawParticles(painter, game.particles);
   drawEffects(painter, game.effects);
   drawLootSparkles(painter, { game, sheets: view.lootSheets });
@@ -133,28 +114,36 @@ export function drawWorld(painter, { game, view, cameraX, riders = true }) {
   const waterScene = waterSceneOf({ terrain, backdrop, palette, cameraX, tick });
   const flooded = { game, art: backdrop?.flood, backdrop, mission, cameraX };
 
-  drawWater(painter, { game, view, palette, waterScene, flooded, riders });
+  drawWaterBehind(painter, { game, view, palette, waterScene, flooded, riders });
+  drawLureLight(painter, { game, backdrop, cameraX, behind: true });
   drawGround(painter, { cameraX, colors: palette.ground, tick, terrain, backdrop, mission, game });
   drawFloodOnWalls(painter, flooded);
 
   const air = { game, backdrop, mission, cameraX };
   drawRoadAir(painter, air, 'road');
+  drawLuresBelow(painter, { game, backdrop, cameraX });
   drawStanding(painter, { game, view, mission, backdrop, cameraX });
   drawZoneLights(painter, { game, mission, cameraX, pieces: backdrop?.tiles?.dress });
   drawLakePropsOn('light', painter, { game, view, backdrop, cameraX });
   drawTimberProps(painter, { game, backdrop, mission, cameraX });
   drawCrumbles(painter, { game, mission, cameraX });
   drawFallingBlocks(painter, { game, backdrop, mission, cameraX });
-  drawCrates(painter, game.crates, cameraX, palette.crate);
+  drawCrates(painter, game.crates, {
+    cameraX,
+    look: palette.crate,
+    game,
+    sheets: view.lakeSheets,
+  });
   drawRoadProps(painter, { game, view, backdrop, cameraX });
   drawPickups(painter, game.pickups);
   drawHazardsOnRoad(painter, { game, view, backdrop, cameraX });
-  drawRoadAir(painter, air, 'behind');
+  drawLureLight(painter, { game, backdrop, cameraX });
+  drawRoadAir(painter, { ...air, riding: !riders }, 'behind');
+  drawLeftHurdles(painter, { game, sheets: view.lakeSheets, cameraX });
   drawFightersOnRoad(painter, { game, view, backdrop, mission, cameraX, riders });
-  drawLakeFront(painter, waterScene);
-  drawFloodBefore(painter, flooded);
-  drawFerryRipples(painter, { boats: game.boats, landings: mission.landings, cameraX, tick });
-  drawReedsAhead(painter, { game, mission, sheets: view.fxSheets, cameraX });
+  drawWadeWater(painter, { game, backdrop, cameraX });
+  drawLureNear(painter, { game, cameraX });
+  drawWaterBefore(painter, { view, waterScene, flooded });
   drawOverheadProps(painter, { game, view, backdrop, cameraX });
   drawInFront(painter, { game, view, riders });
 }

@@ -1,3 +1,4 @@
+import { AP_FLIGHTS } from './ap-flights.js';
 import { burnBlaze } from './blazes.js';
 import { swingHook } from './chain-hook.js';
 import { standJar } from './canopic-jars.js';
@@ -71,4 +72,5 @@ export const FLIGHT = {
   spout: burstSpout,
   roarWave: runRoarWave,
   perchShadow: followHeroBelow,
+  ...AP_FLIGHTS,
 };

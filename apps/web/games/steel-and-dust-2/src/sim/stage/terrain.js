@@ -26,6 +26,13 @@ export function platformUnder(terrain, x, y) {
   return terrain.platforms.find((platform) => platform.y === y && spans(platform, x)) ?? null;
 }
 
+// the solid deck (a bridge, an old span, a boat) no more than a step over or under those feet
+export function bridgeAt(terrain, x, y) {
+  const isBridge = (deck) => deck.afloat && Math.abs(deck.y - y) <= STEP_UP && spans(deck, x);
+
+  return terrain.platforms.find(isBridge) ?? null;
+}
+
 const DECK_SEARCH = 160;
 
 // a body set down over a lake stands on the nearest deck rather than sinking

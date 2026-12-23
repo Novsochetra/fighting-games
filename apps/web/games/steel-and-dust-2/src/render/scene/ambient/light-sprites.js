@@ -4,6 +4,7 @@ import { turnShare } from '../boss-turn.js';
 import { stirOf } from '../last-fall.js';
 import { cloudFlashAt } from './cloud-flash.js';
 import { drawFx } from './fx-sprite.js';
+import { glowOf } from './lamp-glow.js';
 import { shareShown } from './loops.js';
 import { waterRowAt } from './water-row.js';
 
@@ -65,15 +66,35 @@ function shareLit(light, { game, zoneLeft = 0 }) {
   return line === null ? 1 : shareShown(light, line);
 }
 
+// the pale light a frightened lamp shrinks to (`cold`, a picture of its own) in the middle of its own
+function drawCold(painter, { light, box, sprites, alpha }) {
+  const { width = 0, height = 0 } = sprites?.[light.cold]?.image ?? {};
+  const x = box.x + (box.width - width) / 2;
+  const y = box.y + (box.height - height) / 2;
+
+  drawFx(painter, sprites, light.cold, { x, y, alpha });
+}
+
 function drawLight(painter, { light, index, stir }, air) {
+  const { tick, sprites } = air;
   const box = boxOf({ light, index }, air);
-  const alpha = strengthAt(light, { tick: air.tick, index }) * shareLit(light, air) * stir;
-  if (alpha > 0 && box.x < VIEW_WIDTH && box.x + box.width > 0) {
-    drawFx(painter, air.sprites, light.name, { ...box, alpha });
+  if (box.x >= VIEW_WIDTH || box.x + box.width <= 0) {
+    return;
+  }
+
+  const { warm, cold } = glowOf(light, air);
+  const alpha = strengthAt(light, { tick, index }) * shareLit(light, air) * warm * stir;
+  if (alpha > 0) {
+    drawFx(painter, sprites, light.name, { ...box, alpha });
+  }
+
+  if (light.cold && cold > 0) {
+    drawCold(painter, { light, box, sprites, alpha: light.alpha * cold });
   }
 }
 
-// the light a fight's turn brings (`turns`) comes up with the rest of it, not all at once
+// one that belongs to a lamp of its zone (`lamp`, its place in the zone's `lamps`) burns as that does,
+// and the light a fight's turn brings (`turns`) comes up with the rest of it, not all at once
 export function drawLightSprites(painter, air) {
   const { effect, game } = air;
   const stir = stirOf(effect.stirs, game) * (effect.turns ? turnShare(game) : 1);

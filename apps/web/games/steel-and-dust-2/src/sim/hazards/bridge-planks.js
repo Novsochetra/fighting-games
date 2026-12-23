@@ -14,15 +14,18 @@ const inBridge = (plank, other) =>
   other.place !== undefined &&
   other.x - plank.x === (other.place - plank.place) * width;
 
+export const bridgeOf = (planks, plank) => planks.filter((other) => inBridge(plank, other));
+
 // a bridge comes down from the end the hero came by: a place he jumped over goes with the one he
-// lands on, and one still whole goes once the place before it has fallen, so none is left in the air
-export function pulledDown(planks, plank) {
+// lands on, and one still whole goes once the place before it fell by the tick `since`, so none is
+// left in the air
+export function pulledDown(planks, plank, since = Infinity) {
   return planks.some(
     (other) =>
       inBridge(plank, other) &&
       (other.place > plank.place
         ? other.state !== 'whole'
-        : other.place === plank.place - 1 && DOWN.has(other.state)),
+        : other.place === plank.place - 1 && DOWN.has(other.state) && !(other.fellAt > since)),
   );
 }
 

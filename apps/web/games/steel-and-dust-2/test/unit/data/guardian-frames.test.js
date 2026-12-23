@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { ENEMY_MOVES } from '../../../src/data/enemies/enemy-moves.js';
 import { ENEMY_SPRITES } from '../../../src/data/enemies/enemy-sprites.js';
 import { moveLength } from '../../../src/data/moves/define-move.js';
-import { timelineFrame } from '../../../src/sim/enemy-animation.js';
+import { timelineFrame } from '../../../src/sim/strip-play.js';
 import { readPngAlpha } from '../../support/png-alpha.js';
 
 const GAME = new URL('../../../', import.meta.url);

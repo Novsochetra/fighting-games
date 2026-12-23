@@ -1,3 +1,5 @@
+import { paintRecoloured } from './recolour.js';
+
 const MAX_TINTED_FRAMES = 64;
 
 export function createTintCache(createCanvas) {
@@ -43,17 +45,26 @@ function makeRoom(cache, { width, height }) {
   return fits ? canvas : cache.createCanvas(width, height);
 }
 
-// a solid-color copy of one frame, for flashes, glows and afterimages, or a carved one. Tinting whole
-// sheets kept a full-size copy of every sheet in every color for the whole session: tens of megabytes
-// on a phone
+function painterOf({ relief, recolour }) {
+  if (recolour) {
+    return paintRecoloured;
+  }
+
+  return relief ? paintRelief : paintTint;
+}
+
+// a solid-color copy of one frame, for flashes, glows and afterimages, or a carved one, or one in the inks
+// of a `recolour`. Tinting whole sheets kept a full-size copy of every sheet in every color for the whole
+// session: tens of megabytes on a phone
 export function tintedFrame(cache, frame) {
-  const id = `${frame.key}|${frame.sx}|${frame.sy}|${frame.color}|${frame.relief ? 'relief' : ''}`;
+  const kind = frame.recolour?.id ?? (frame.relief ? 'relief' : '');
+  const id = `${frame.key}|${frame.sx}|${frame.sy}|${frame.color}|${kind}`;
   let canvas = cache.frames.get(id);
   if (canvas) {
     cache.frames.delete(id);
   } else {
     canvas = makeRoom(cache, frame);
-    (frame.relief ? paintRelief : paintTint)(canvas, frame);
+    painterOf(frame)(canvas, frame);
   }
 
   cache.frames.set(id, canvas);
@@ -61,9 +72,8 @@ export function tintedFrame(cache, frame) {
   return canvas;
 }
 
-// where to read a frame from: the sheet itself, or its tinted copy
 export function frameSource(cache, frame) {
-  if (!frame.color) {
+  if (!frame.color && !frame.recolour) {
     return { image: frame.image, sx: frame.sx, sy: frame.sy };
   }
 

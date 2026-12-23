@@ -1,6 +1,6 @@
 import { VIEW_WIDTH } from '../../config.js';
 import { PAINTED_THEMES } from '../../art/painted-themes/index.js';
-import { blockSize, blockWarning } from '../../sim/hazards/falling-blocks.js';
+import { blockSize, blockWarning, hangsAt } from '../../sim/hazards/falling-blocks.js';
 import { rideColors } from '../ride/ride-colors.js';
 import { TILE, drawCell, tileHash } from '../tiles/tile-cells.js';
 import { drawCollapse } from './collapse-dust.js';
@@ -73,6 +73,14 @@ function drawBlock(painter, { block, art, kit, shake }) {
   }
 }
 
+// one let go beside a lamp keeps its light for the first rows of its fall (`blockLit`: [up to how many
+// rows down, its picture], the nearest first)
+function stoneThatStays(block, { block: name, blockLit = [] }) {
+  const [, lit] = blockLit.find(([rows]) => block.y - hangsAt(block) <= rows) ?? [];
+
+  return lit ?? name;
+}
+
 // one with a face of its own (`look`) has pictures of its own, named after the others'
 export const lookOf = (name, look) => (look ? `${name}-${look}` : name);
 
@@ -81,7 +89,7 @@ export function blockPicture(block, names) {
     return lookOf(names.propStone, block.look);
   }
 
-  return block.stays ? names.block : names.shatter;
+  return block.stays ? stoneThatStays(block, names) : (block.stone ?? names.shatter);
 }
 
 // the root that holds a block that stays is painted with its stone in its grip, and without it once it
