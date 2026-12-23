@@ -1,49 +1,51 @@
-# Beng Mealea: what is left to join
+# Beng Mealea: mission 3, and how Preah Khan joins after it
 
-**The user's order (2026-12-22, 23:48): in Steel & Dust 2 players get Phnom Da as mission 1, Sambor Prei Kuk
-as 2, Preah Khan as 3 and Beng Mealea as 4.**
+**The user's order (2026-12-23): players get Phnom Da as mission 1, Sambor Prei Kuk as 2, Beng Mealea as 3 and
+Preah Khan as 4.** Beng Mealea was finished first, so it took the third place. Nothing of Preah Khan may be lost.
+This replaces the order of 2026-12-22, which had Preah Khan third.
 
-This branch stands on 54eba618 of `steel-and-dust-2` (v1.31.0: Phnom Da and Sambor Prei Kuk), in the new
-game's own folder, `apps/web/games/steel-and-dust-2/`. The first game is as it was. Preah Khan is not on the
-release branch yet, so for now Beng Mealea is the third mission players get, right after the lions:
+Beng Mealea is on the release branch, `steel-and-dust-2`, since 768ca695 (v1.32.0):
 
 ```js
 export const RELEASED = ['phnomDa', 'samborPreiKuk', 'bengMealea'];
 ```
 
-In the list of every mission (`MISSIONS`, what the tour opens) it is the 23rd. Its files carry 24 in their
-names, its place once Preah Khan is in; that number is never shown to a player.
+In the list of every mission (`MISSIONS`, what the tour opens) it is the 23rd, index 22, and it stays there. Its
+spec files carry 24 in their names, from the older order; that number is never shown to a player.
 
-## When Preah Khan and Beng Mealea meet
+## When Preah Khan joins
 
-Whichever lands second does this.
+Preah Khan's branch does this, over the release branch as it is then.
 
 1. **Order.** `RELEASED` in `src/data/missions/road.js` becomes
-   `['phnomDa', 'samborPreiKuk', 'preahKhan', 'bengMealea']`, and `leaderboard.missions` in `game.json` says 4.
-   In `src/data/missions/index.js` Preah Khan goes before Beng Mealea. Nothing in our code or tests writes a
-   number: they find the mission by `theme === 'bengMealea'`.
-2. **Entry door.** `entry: 'samborPreiKukDoorOut'` in `specs/24-beng-mealea.js` becomes `'preahKhanDoorOut'`,
-   and Preah Khan opens on Sambor Prei Kuk's door. `missions.test.js` and `props-layout.test.js` hold every road
-   to that. Preah Khan's door is 296 x 264, feet row 263, doorway `[65, 146, 83, 218]`; the first 60 px of our
-   bank are dressed for a door of that width. If it looks dark in our morning light, it needs a lighter copy.
-3. **Announcer clips. Never overwrite a sister's.** The game names a clip by the place in the list. Ours is
-   `mission-23-*` now. With Preah Khan in, its own clips are 23 and ours are 24: they are ready in
-   `concepts/stages/beng-mealea/announcer/`. Players hear the clip of the place in `RELEASED`.
-4. **Same file, other content.** `src/sim/stage/posts.js` and its test clash with Preah Khan's: compare them
-   then. For anything it took from us or from Sambor, the final version on the release branch is the start.
-5. **Recorded runs.** `scenario-bengMealea.json` and `scenario-ap.json` are recorded again (another number on
-   the banner, more health for the boss). `scenario-singha.json` changed here only because the lions are no longer
-   the last boss of the whole list. Every other recording stays as it is.
+   `['phnomDa', 'samborPreiKuk', 'bengMealea', 'preahKhan']`, and `leaderboard.missions` in `game.json` says 4.
+   In `src/data/missions/index.js` Preah Khan goes after Beng Mealea, index 23.
+2. **Entry door.** Preah Khan's `entry` becomes `'bengMealeaDoorOut'`; the picture is there
+   (`beng-mealea-out.png`, 264 wide, feet row 276, doorway `[118, 168, 150, 248]`). Beng Mealea keeps
+   `'samborPreiKukDoorOut'`. `missions.test.js` and `props-layout.test.js` hold every road to that. The first
+   screen of Preah Khan was dressed for Sambor Prei Kuk's door: look at it again.
+3. **Announcer clips.** A clip is named by the place on the road that is open. Players hear the place in `RELEASED`:
+   `mission-03-*` for Beng Mealea, `mission-04-*` for Preah Khan. The whole list is heard only in the tour and with
+   `?missions=all`: there 23 is Beng Mealea, and Preah Khan becomes 24. `mission-23-start.mp3` and
+   `mission-23-complete.mp3` are the same bytes on both branches, so nothing is lost. A rename would not do: 24 has to
+   be spoken as "twenty-four". The two clips in `concepts/stages/beng-mealea/announcer/` were voiced for 24: listen
+   to them, they may be all it takes. The last clip of the list ends "All clear!", so 23 is then said again without it.
+4. **Files both branches changed** are about 140. Take both sides of each, and read also the ones git calls merged.
+   `src/sim/stage/posts.js` is not one of them: Beng Mealea left it as released, so Preah Khan's stands.
+5. **Recorded runs.** A run draws "Final boss" only for the last mission of the whole list. That is why
+   `scenario-singha.json` was recorded again here, and why `scenario-ap.json` changes once a mission stands after ours.
+   Preah Khan's branch lets a run name its own road (`road` in `test/support/*-scenario.js`): give that to the Ap's and
+   Beng Mealea's runs too, and no later mission changes them. Singha's then says "Final boss" again, as on that branch.
+   Preah Khan's own two runs are recorded again, as its boss gets the health of index 23.
 6. **Counts in words**: `game.json`, `index.html`, `README.md`, `docs/architecture.md`, `docs/boss-kits.md`, and
    the count in `missions.test.js`.
-7. **Lists in tests**, Preah Khan first, ours last: `missions.test.js`, `moves.test.js`,
+7. **Lists in tests**, Beng Mealea first, Preah Khan last: `missions.test.js`, `moves.test.js`,
    `lake-obstacles.test.js`, `live-sounds.test.js`, `boss-art-pixel-art`, `boss-frames-cut-off`,
    `boss-effects-off-grid`, `autopilot.test.js`.
-8. **Enemy sheets' memory** (`enemy-sheet-memory.test.js`): the limit is 80 MB for every road's sheets together.
-   Add Preah Khan's. The limit that counts for a phone is the one per road (24 MB,
-   `enemy-sheets-per-mission.test.js`).
-9. **Boss health** and loot go by the place in `MISSIONS`: check the length of the Ap's fight once more.
-10. **Version**: one minor step over the release branch on the day of the merge.
+8. **Enemy sheets' memory**: a road loads the next road's sheets too, so Beng Mealea's holds Preah Khan's from
+   then on. Both limits may have to go up: all roads together (`enemy-sheet-memory.test.js`) and the most of one road
+   (`enemy-sheets-per-mission.test.js`).
+9. **Version**: one minor step over the release branch on the day of the merge.
 
 ## What the join with Sambor Prei Kuk changed in shared parts
 

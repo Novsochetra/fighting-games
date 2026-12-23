@@ -238,9 +238,8 @@ stone, cool slate, blue-jade.
 
 ## Sharing with the sister missions
 
-Preah Khan's door is `preahKhanDoor` (`preahKhanDoorOut` is our way in). Until the missions meet on
-one branch our `entry` is `banteaySreiDoorOut`, which the tests ask for; `merge-list.md` holds the
-swap. Engine parts taken from a sister are copied byte for byte and never edited here; what we add
+Our way in is Sambor Prei Kuk's door (`samborPreiKukDoorOut`), and Preah Khan opens on ours
+(`bengMealeaDoorOut`); `merge-list.md` holds the order of the missions. Engine parts taken from a sister are copied byte for byte and never edited here; what we add
 is an optional field or a file of our own.
 
 Only Opus 5.6 is used for every agent, the reviewers too (the user, 2026-12-22).
