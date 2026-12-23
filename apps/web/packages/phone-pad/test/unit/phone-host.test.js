@@ -16,7 +16,11 @@ class FakeSocket extends EventTarget {
     FakeSocket.made.push(this);
   }
 
-  send() {}
+  sent = [];
+
+  send(text) {
+    this.sent.push(JSON.parse(text));
+  }
 
   close() {}
 
@@ -81,6 +85,41 @@ describe('a game’s phones', () => {
     expect(heard.panel).toEqual(['open']);
     expect(heard.other).toEqual(['open', 'open']);
     expect(phones.phoneCount()).toBe(1);
+  });
+
+  it('ask to be a player by their pad’s id, and are told which one they are', () => {
+    const phones = hostOn('https://www.khmerarcade.games/games/steel-and-dust/');
+    const asked = [];
+    phones.onSeat = (id, seat) => {
+      asked.push([id, seat]);
+      phones.tellSeats();
+    };
+    phones.seatOf = (id) => (id === asked[0]?.[0] ? asked[0][1] : 0);
+    phones.open(() => {});
+    const [socket] = FakeSocket.made;
+    socket.say({ type: 'phone', slot: 1, on: true });
+    socket.say({ type: 'phone', slot: 3, on: true });
+    socket.say({ type: 'seat', slot: 3, seat: 2 });
+
+    expect(asked).toEqual([['Phone pad 3', 2]]);
+    expect(socket.sent).toEqual([
+      { type: 'seat', slot: 1, seat: 0 },
+      { type: 'seat', slot: 3, seat: 0 },
+      { type: 'seat', slot: 1, seat: 0 },
+      { type: 'seat', slot: 3, seat: 2 },
+    ]);
+  });
+
+  it('can be seated as they join, and are told so at once', () => {
+    const phones = hostOn('https://www.khmerarcade.games/games/steel-and-dust/');
+    const seated = new Map();
+    phones.onJoin = (id) => seated.set(id, 2);
+    phones.seatOf = (id) => seated.get(id) ?? 0;
+    phones.open(() => {});
+    const [socket] = FakeSocket.made;
+    socket.say({ type: 'phone', slot: 1, on: true });
+
+    expect(socket.sent).toEqual([{ type: 'seat', slot: 1, seat: 2 }]);
   });
 
   it('open a new room once the last one closed', () => {

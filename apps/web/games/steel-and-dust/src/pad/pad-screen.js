@@ -8,6 +8,10 @@ export function installPadScreen({ document, padMode, act }) {
   document.getElementById('padScreen').hidden = false;
   document.getElementById('padMenuBtn').addEventListener('pointerup', () => act('padMenu'));
 
+  for (const button of document.querySelectorAll('[data-pad-seat]')) {
+    button.addEventListener('click', () => padMode.beSeat(Number(button.dataset.padSeat)));
+  }
+
   const said = ['padScreenStatus', 'padMenuStatus'].map((id) => document.getElementById(id));
   const again = document.getElementById('padAgain');
   padMode.listen((state) => {

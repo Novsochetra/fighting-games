@@ -4,6 +4,8 @@ const MAX_SEQ = 2 ** 31;
 const MAX_SDP = 12_000;
 const MAX_CANDIDATE = 600;
 const DESCRIPTION_TYPES = ['offer', 'answer'];
+// as many players as a standard gamepad game seats; 0 is no player yet
+const MAX_SEAT = 4;
 
 const isWhole = (value, max) => Number.isInteger(value) && value >= 0 && value <= max;
 
@@ -60,6 +62,17 @@ export function readSignal(data) {
   return data && 'candidate' in data ? readCandidate(data.candidate) : null;
 }
 
+const readSeat = (message) =>
+  message?.type === 'seat' && isWhole(message.seat, MAX_SEAT)
+    ? { type: 'seat', seat: message.seat }
+    : null;
+
+function readSignalMessage(message) {
+  const data = message?.type === 'signal' && readSignal(message.data);
+
+  return data ? { type: 'signal', data } : null;
+}
+
 export function readPhoneMessage(raw) {
   const message = readJson(raw);
 
@@ -71,16 +84,12 @@ export function readPhoneMessage(raw) {
     return { type: 'pad', held: message.held, seq: message.seq };
   }
 
-  const data = message?.type === 'signal' && readSignal(message.data);
-
-  return data ? { type: 'signal', data } : null;
+  return readSeat(message) ?? readSignalMessage(message);
 }
 
 export function readHostMessage(raw) {
   const message = readJson(raw);
-  const data = message?.type === 'signal' && readSignal(message.data);
+  const said = readSeat(message) ?? readSignalMessage(message);
 
-  return data && Number.isInteger(message.slot)
-    ? { type: 'signal', slot: message.slot, data }
-    : null;
+  return said && Number.isInteger(message.slot) ? { slot: message.slot, message: said } : null;
 }

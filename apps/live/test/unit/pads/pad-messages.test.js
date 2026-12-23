@@ -37,13 +37,29 @@ describe('pad messages', () => {
     expect(readSignal({ hello: 1 })).toBeNull();
   });
 
+  it('read the player a phone asks to be, and the player the game says it is', () => {
+    expect(readPhoneMessage(json({ type: 'seat', seat: 2, extra: 1 }))).toEqual({
+      type: 'seat',
+      seat: 2,
+    });
+    expect(readHostMessage(json({ type: 'seat', slot: 1, seat: 0 }))).toEqual({
+      slot: 1,
+      message: { type: 'seat', seat: 0 },
+    });
+  });
+
+  it('drop a player there is no seat for, or one the game tells no phone', () => {
+    expect(readPhoneMessage(json({ type: 'seat', seat: 5 }))).toBeNull();
+    expect(readPhoneMessage(json({ type: 'seat', seat: '1' }))).toBeNull();
+    expect(readHostMessage(json({ type: 'seat', seat: 1 }))).toBeNull();
+  });
+
   it('take from the game only a signal addressed to one slot', () => {
     const data = { candidate: null };
 
     expect(readHostMessage(json({ type: 'signal', slot: 2, data }))).toEqual({
-      type: 'signal',
       slot: 2,
-      data,
+      message: { type: 'signal', data },
     });
     expect(readHostMessage(json({ type: 'signal', data }))).toBeNull();
     expect(readHostMessage(json({ type: 'pad', held: 1, seq: 1 }))).toBeNull();

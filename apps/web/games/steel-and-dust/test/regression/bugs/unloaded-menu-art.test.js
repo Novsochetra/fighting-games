@@ -32,6 +32,7 @@ describe('the menus before their art is in', () => {
   it('loads every strip the hero select draws before the title comes up', () => {
     const { act } = openPage();
     act('play');
+    act('startPlayers');
     expect(openMenu().id).toBe('m-heroes');
     const drawn = [...document.querySelectorAll('.hero-card')]
       .flatMap((card) => [...card.getAttribute('style').matchAll(/url\(([^)]+)\)/g)])

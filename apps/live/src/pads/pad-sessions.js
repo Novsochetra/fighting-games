@@ -31,10 +31,10 @@ export function attachHost(socket, { rooms, ask, origin, now }) {
   onMessages(socket, {
     read: readHostMessage,
 
-    handle: (message) => {
-      const phone = room.phones.get(message.slot);
+    handle: ({ slot, message }) => {
+      const phone = room.phones.get(slot);
       if (phone) {
-        sendTo(phone, { type: 'signal', data: message.data });
+        sendTo(phone, message);
       }
     },
 

@@ -242,7 +242,7 @@ import, so `tools/vendor/vendor-jsqr.js` writes it into `src/vendor/` as an ES m
 `jsqr` dev dependency, with its licence; lint and Prettier leave `src/vendor/` alone, and a test
 holds the copy to the installed package. After `npm install` changes jsQR, run the tool again.
 
-Steel & Dust offers **Scan the QR code** first in its Phone as pad panel on a phone with a camera
+Steel & Dust offers **Scan QR code** first in its Join a game panel on a phone with a camera
 (`src/ui/phone/phone-scan.js`). It takes only the room's code from a link to its own page
 (`codeOfScan` in `src/pad/room-code.js`), so another game's QR code or any other leaves the phone
 where it is, and joins the room as a typed code does. Going back from the panel turns the camera off.
@@ -268,9 +268,13 @@ mode, below. A phone presses buttons of the standard pad by name (`a`, `b`, `x`,
   as down once (`createPhonePads`).
 - **Lag:** twice a second the game sends each phone on a direct link a ping with its own clock,
   which the phone sends straight back; half the trip of the last ten (`createLagMeter`, `lag.js`)
-  shows by the phone in the game's Phone as pad panel, as the usual and the worst ("4 ms, up to
+  shows by the phone in the game's Connect a phone panel, as the usual and the worst ("4 ms, up to
   31 ms"). The relay passes no ping, so a phone on it shows no lag. The panel puts in only the list
   of phones again as they change, as a QR code put in again would flicker.
+- **Players:** a game for more than one player may seat a phone as it joins (`onJoin`), hears the
+  player a phone asks to be (`onSeat`) and says which one each phone is (`seatOf`, 0 for none), told
+  to a phone as it joins and to all of them on `tellSeats`. The phone shows its pick at once and
+  then what the game says. Both go over the relay.
 - **Put away:** a phone hidden lets go of everything, so the game never sees a button stuck down,
   and it asks the screen to stay lit while it is the pad.
 - **Addresses:** the game names its page and the live service's address on Railway; a page on
@@ -279,7 +283,7 @@ mode, below. A phone presses buttons of the standard pad by name (`a`, `b`, `x`,
   link in place of `localhost` (`src/pads/lan-address.js`), which on a phone would be the phone.
 - **Home screen:** on Android, Chrome opens a scanned link in the game or the arcade on the home
   screen, as the link lies in its scope (`launch_handler` in each manifest takes it into one already
-  open). iPhone always opens it in Safari, so on a phone the game's Phone as pad panel scans the QR
+  open). iPhone always opens it in Safari, so the game's Join a game panel scans the QR
   code itself (`packages/qr-scan/`, below) or asks for the code, and the player stays in the game
   they opened.
 
@@ -291,13 +295,15 @@ A new game adds `withPhonePads` round the navigator its gamepad reader reads, a 
 how the pad is linked. Every skin and layout of the Skins screen is the pad's, saved in the same
 settings as for play on that phone; the moves press A (JUMP), B (DASH), X (ATTACK), Y (HEAVY) and RB
 (ULT), the stick or d-pad the d-pad, and START stands on the stage under its status, for every skin
-(II is hidden there). In the game's menus a pad's START picks what is highlighted, as A does; the
-pause menu opens on Resume, so START twice pauses and resumes. Menu opens the pad's own menu (`padMenu`):
-back to the pad, Skin and layout, Settings, join again once the link closed, or play the game on
-the phone. The page takes no pinch, double-tap zoom or selection, as in play (gesture guards).
-A browser goes full screen only on a click or a key on its own computer, never on a gamepad's
-press or a phone pad's: refused, full screen waits for the next click or key there, and the menus'
-Full screen button says "Click to go full screen" (`isWaiting` in the screen package).
+(II is hidden there). A phone with no seat shows **Pick your player** (`padSeat`): Player 1 or
+Player 2, when it joins with no box open on Who plays?, when its seat goes to someone else, or from
+Change player in its menu. In the game's menus a pad's START picks what is highlighted, as A does;
+the pause menu opens on Resume, so START twice pauses and resumes. Menu opens the pad's own menu
+(`padMenu`): back to the pad, Skin and layout, Settings, join again once the link closed, or play
+the game on the phone. The page takes no pinch, double-tap zoom or selection, as in play (gesture
+guards). A browser goes full screen only on a click or a key on its own computer, never on a
+gamepad's press or a phone pad's: refused, full screen waits for the next click or key there, and
+the menus' Full screen button says "Click to go full screen" (`isWaiting` in the screen package).
 
 ## One app
 
@@ -1304,15 +1310,24 @@ them exists (`canVibrate`); turning it on plays a blow's cue as a taste.
 
 ### Two players
 
-A run for two (2 Players on the title) puts a second hero, the partner, on the road beside the
-player, on one screen of one game: both heroes run in the same 60 Hz simulation on one device, so
-there is no network between the two players and nothing to wait for or to make up. Player 2 joins on
-the Player 2 panel (`src/ui/coop/`) with START on a second pad or on a phone linked as a pad, or
-takes the arrow-key half of the keyboard (`PARTNER_KEY_ACTIONS` in `src/input/key-actions.js`); then
-each player picks a Shade on the hero list, Player 1 first. Who plays the partner and with what is
-the seat (`src/input/partner-seat.js`), kept out of the simulation. Every pad is read once a tick by
-one reader (`src/input/gamepad.js`), as a phone pad hands over its taps once a read: the seat's pad
-drives the partner, and the player takes the first other pad.
+Every run, new or saved, starts on **Who plays?** (`src/ui/players/`): a box for each player, and
+Start. It opens on Start, so one player only presses it once more. **Use a phone** in a box shows
+the QR code there, in one box at a time (`seats.showing`), and the phone that joins is that player;
+one that joins with no box open asks its player who they are. Every device shows the code, a phone,
+a foldable and a tablet too, as any of them can be the screen others play on: the game never guesses
+what a device is for from its size. One with a touch screen also offers to be a controller instead,
+on the Join a game panel (`src/ui/phone/`).
+
+A run for two puts a second hero, the partner, on the road beside the player, on one screen of one
+game: both heroes run in the same 60 Hz simulation on one device, so there is no network between the
+two players and nothing to wait for or to make up. Player 2 joins on Who plays? with a phone that
+scans the code in their box, with START on a gamepad, or with the arrow-key half of the keyboard
+(`PARTNER_KEY_ACTIONS` in `src/input/key-actions.js`); then each player picks a Shade on the hero
+list, Player 1 first. Who holds what is the seats (`src/input/player-seats.js`), kept out of the
+simulation. The pad that opened Who plays? is Player 1's, so its START starts the run; any other
+gamepad's START joins as Player 2 (`src/input/seat-watch.js`). Every pad is read once a tick by one
+reader (`src/input/gamepad.js`), as a phone pad hands over its taps once a read: the seat's pad
+drives the partner, and the player takes the pad in the first seat, or else the first other pad.
 
 `src/sim/coop/` holds what a run for two adds to the simulation: `game.coop` (the partner's Shade
 and input), `game.partner` (a second fighter on the player's side, with its own `heroId` and
@@ -1330,8 +1345,9 @@ the behavior lock holds unchanged.
   life left gets straight back up on it, with no menu to stop the other's fight; with none left
   they stay down till the fight is won, and the run ends once no hero is standing
   (`coop/falls.js`). Loot and pickups go to whichever hero touches them.
-- **Off the record:** a run for two is played in one sitting. It saves no run, asks for no online
-  ticket and stays off the leaderboard, and leaves a saved run for one as it was.
+- **Off the record:** a run for two is played in one sitting, from the first mission or from where a
+  saved run is. It saves no run, asks for no online ticket and stays off the leaderboard, and leaves
+  a saved run for one as it was.
 - **Drawn:** each hero from their own Shade's strips (`draw-fighters.js`), both kept loaded
   (`keepPickedHeroes`), with P1 or P2 over their head in their Shade's spark and the partner's
   health in a small box under the player's (`partner-panel.js`).
@@ -2501,12 +2517,12 @@ service"), so a push to the arcade never restarts it and a busy night never slow
 - **Phone pads:** a WebSocket at `/api/pad` (`src/pads/`). A game opens it with
   `role=host&game=<id>&pad=<its pad page's path>` and is told a 6-letter code, the link to its pad
   page on its own site (the page's origin, which must be in `ALLOWED_ORIGINS`) and that link as a QR
-  code, an SVG image (`qrcode-generator`). A phone joins with `role=phone&game=<id>&code=<code>`,
-  up to 4 a room. The service passes each phone's buttons to the game and the two devices'
-  WebRTC signals both ways, rebuilt from the fields WebRTC needs (off Railway, a link names the
-  Mac's Wi-Fi address in place of `localhost`, `LAN_ADDRESS` or found); it closes a socket with a word
-  (`no-room`, `full`, `slow-down`, `closed`). A room lives as long as the game's socket, a phone
-  that misses a 30 s ping is let go, and a socket may send 300 messages in 10 s.
+  code, an SVG image (`qrcode-generator`). A phone joins with `role=phone&game=<id>&code=<code>`, up
+  to 4 a room. The service passes each phone's buttons to the game and the two devices' WebRTC
+  signals and the phone's player (`seat`) both ways, rebuilt from the fields needed (off Railway, a
+  link names the Mac's Wi-Fi address in place of `localhost`, `LAN_ADDRESS` or found); it closes a
+  socket with a word (`no-room`, `full`, `slow-down`, `closed`). A room lives as long as the game's
+  socket, a phone that misses a 30 s ping is let go, and a socket may send 300 messages in 10 s.
 - **Arena:** a WebSocket at `/api/arena` (`src/arena/`) relays matches of up to 8 pilots. It knows
   no game: a game sends numbers, and the service checks their bounds, rebuilds each message field by
   field and passes it on. It owns the rooms, seats, phases, clock and tally. A page connects with

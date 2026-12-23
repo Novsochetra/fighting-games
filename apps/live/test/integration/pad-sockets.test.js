@@ -94,6 +94,21 @@ describe('pad sockets on the live service', () => {
     expect(await answerHeard).toEqual({ type: 'signal', data: { candidate: null } });
   });
 
+  it('pass on the player a phone asks to be, and the game’s answer', async () => {
+    const base = await startLive();
+    const { host, room } = await openRoom(base);
+    const phone = joinPhone(base, room.code);
+    await phone.next('joined');
+
+    const askHeard = host.next('seat');
+    phone.socket.send(JSON.stringify({ type: 'seat', seat: 2 }));
+    const answerHeard = phone.next('seat');
+    host.socket.send(JSON.stringify({ type: 'seat', slot: 1, seat: 2 }));
+
+    expect(await askHeard).toEqual({ type: 'seat', seat: 2, slot: 1 });
+    expect(await answerHeard).toEqual({ type: 'seat', seat: 2 });
+  });
+
   it('tell the game when a phone goes, and close the phones when the game goes', async () => {
     const base = await startLive();
     const { host, room } = await openRoom(base);

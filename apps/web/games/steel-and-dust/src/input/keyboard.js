@@ -17,7 +17,7 @@ function handleTyping(event, menus) {
 
 const isTyping = (event) => !!event.target?.matches?.('input, textarea');
 
-export function handleKeyDown(event, { game, menus, ui, seat }) {
+export function handleKeyDown(event, { game, menus, ui, seats }) {
   ui.noteInput('key');
   if (isTyping(event)) {
     handleTyping(event, menus);
@@ -34,7 +34,7 @@ export function handleKeyDown(event, { game, menus, ui, seat }) {
     return;
   }
 
-  const target = keyTarget(event.code, { game, seat });
+  const target = keyTarget(event.code, { game, seats });
   if (!target) {
     return;
   }
@@ -46,13 +46,13 @@ export function handleKeyDown(event, { game, menus, ui, seat }) {
   pressAction(target.input, target.action, event.repeat);
 }
 
-export function installKeyboard(target, { game, audio, menus, ui, seat }) {
+export function installKeyboard(target, { game, audio, menus, ui, seats }) {
   target.addEventListener('keydown', (event) => {
     audio.unlock();
-    handleKeyDown(event, { game, menus, ui, seat });
+    handleKeyDown(event, { game, menus, ui, seats });
   });
   target.addEventListener('keyup', (event) => {
-    const key = keyTarget(event.code, { game, seat });
+    const key = keyTarget(event.code, { game, seats });
     if (key) {
       releaseAction(key.input, key.action);
     }

@@ -1,12 +1,13 @@
 // the Angkor painting stays up behind the title, every panel opened over it and the hero select, so
 // moving between them never drops back to the game screen for a frame; a phone's pad menu has no
 // game screen under it at all
-const SCENE_MENUS = new Set(['title', 'heroes', 'padmenu']);
+const SCENE_MENUS = new Set(['title', 'heroes', 'padmenu', 'padseat']);
 // the skins screen keeps only a light dim, so the controls are seen and placed against the screen
 const DIM_FOR_MENU = {
   title: 'none',
   heroes: 'none',
   padmenu: 'none',
+  padseat: 'none',
   pause: 'menu',
   over: 'menu',
   clear: 'menu',

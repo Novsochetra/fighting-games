@@ -16,6 +16,7 @@ describe('the hero carousel on the real page', () => {
   beforeEach(() => {
     page = openPage();
     page.act('play');
+    page.act('startPlayers');
   });
 
   it('opens on the hero played last, in the middle, with the others round it', () => {
@@ -51,7 +52,7 @@ describe('the hero carousel on the real page', () => {
     expect(selected().dataset.hero).toBe('firefly');
     page.key('ArrowDown');
     page.key('Enter');
-    expect(openMenu().id).toBe('m-title');
+    expect(openMenu().id).toBe('m-players');
   });
 
   it('brings a tapped side hero to the middle, and picks the hero in the middle when tapped', () => {
