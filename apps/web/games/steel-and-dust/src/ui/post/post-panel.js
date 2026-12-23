@@ -13,7 +13,7 @@ function runLine(run) {
 function nameHtml(name, posted) {
   return (
     '<label class="post-label" for="postName">Your name</label>' +
-    `<input class="post-name" id="postName" name="name" type="text" value="${escapeHtml(name)}" ` +
+    `<input class="stone-slot post-name" id="postName" name="name" type="text" value="${escapeHtml(name)}" ` +
     `maxlength="${NAME_LIMITS.maxLength * 2}" autocomplete="nickname" autocapitalize="words" ` +
     `spellcheck="false" enterkeyhint="send" placeholder="Sok Dara"${posted ? ' readonly' : ''} />`
   );

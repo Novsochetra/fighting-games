@@ -38,6 +38,21 @@ describe('a phone that is another game’s pad, on the real page', () => {
     expect(openMenu()).toBeNull();
   });
 
+  it('asks who the player is, and takes the one tapped', () => {
+    const beSeat = vi.fn();
+    installPadScreen({ document, padMode: { beSeat, listen() {} }, act: vi.fn() });
+    page.act('padMenu');
+    page.menus.sync();
+    document.querySelector('#m-padmenu [data-act="padSeat"]').click();
+    page.menus.sync();
+
+    expect(openMenu().id).toBe('m-padseat');
+
+    document.querySelector('[data-pad-seat="2"]').click();
+
+    expect(beSeat).toHaveBeenCalledWith(2);
+  });
+
   it('says on its screen how it is linked, offers to join again once closed, and opens its menu', () => {
     const listeners = [];
     const act = vi.fn();
@@ -48,7 +63,7 @@ describe('a phone that is another game’s pad, on the real page', () => {
     });
     const status = document.getElementById('padScreenStatus');
 
-    listeners[0]({ status: 'playing', slot: 1, way: 'direct' });
+    listeners[0]({ status: 'playing', slot: 1, seat: 1, way: 'direct' });
 
     expect(document.getElementById('padScreen').hidden).toBe(false);
     expect(status.textContent).toBe('Player 1 · on Wi-Fi, direct');

@@ -9,7 +9,7 @@ import { createUiState } from '../../src/ui/ui-state.js';
 import { createTestOnline } from './online-board.js';
 import { createTestGame } from './test-game.js';
 import { createTestPhones } from './test-phones.js';
-import { createPartnerSeat } from '../../src/input/partner-seat.js';
+import { createPlayerSeats } from '../../src/input/player-seats.js';
 
 // happy-dom swaps the global URL for one that ignores file: bases, so the path is joined by hand
 const PAGE = readFileSync(join(import.meta.dirname, '../../index.html'), 'utf8');
@@ -34,7 +34,7 @@ export function openPage({ records, checkpoint, leaderboard, api, storage } = {}
   const ui = createUiState(game);
   const elements = findElements(document);
   const phones = createTestPhones();
-  const seat = createPartnerSeat();
+  const seats = createPlayerSeats();
   const { menus, act, layout, supporters } = installUi({
     window,
     elements,
@@ -44,11 +44,11 @@ export function openPage({ records, checkpoint, leaderboard, api, storage } = {}
     pad: { connected: false },
     online,
     phones,
-    seat,
+    seats,
   });
   // a fresh target per test, so keys never reach the listeners of an earlier test's page
   const keys = new EventTarget();
-  installKeyboard(keys, { game, audio, menus, ui, seat });
+  installKeyboard(keys, { game, audio, menus, ui, seats });
   // the touch pad answers and its stick rests on every fit, and the page is fitted, as main.js has it
   const touchPad = installGameTouchPad({ elements, game, audio, layout });
   layout.onFit = () => touchPad.restStick();
@@ -66,7 +66,7 @@ export function openPage({ records, checkpoint, leaderboard, api, storage } = {}
 
   return {
     game,
-    seat,
+    seats,
     touchPad,
     menus,
     act,

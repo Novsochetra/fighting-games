@@ -46,13 +46,30 @@ function echoPing(sender, text) {
   }
 }
 
+function linkDirect({ RTCPeerConnection, relay, sender, goes }) {
+  return offerDirectLink({
+    RTCPeerConnection,
+    signal: (data) => relay.send({ type: 'signal', data }),
+    onMessage: (text) => echoPing(sender, text),
+    onOpen: goes('direct'),
+    onClose: goes('relay'),
+  });
+}
+
 // a phone opened by a game's QR code finds the room's code in its address
 export const padCodeOf = (location) => new URL(location.href).searchParams.get('code') ?? '';
 
+// shown at once, as a live service from before seats passes no answer back; the game's own answer wins
+const seatAsker = (state, relay, onChange) => (seat) => {
+  relay.send({ type: 'seat', seat });
+  onChange(Object.assign(state, { seat }));
+};
+
 // a phone joins a game's room by its code and sends the buttons held on it: `onChange` hears its
-// slot, the way its presses go (the relay or a direct link) and, once closed, the word why
+// slot, the player it is (`seat`, 0 for none and null until the game says), the way its presses
+// go (the relay or a direct link) and, once closed, the word why
 export function startPhonePad({ liveUrl, game, code, WebSocket, RTCPeerConnection, onChange }) {
-  const state = { status: 'joining', slot: 0, way: 'relay', reason: '' };
+  const state = { status: 'joining', slot: 0, seat: null, way: 'relay', reason: '' };
   const relay = openRelay({
     WebSocket,
     url: padSocketUrl(liveUrl, { role: 'phone', game, code }),
@@ -61,25 +78,18 @@ export function startPhonePad({ liveUrl, game, code, WebSocket, RTCPeerConnectio
   });
   const sender = createSender(relay);
   const resend = setInterval(() => sender.link?.isOpen() && sender.send(), RESEND_MS);
-  const goes = linkWatch(state, sender, onChange);
 
   function heard(message) {
     if (message.type === 'joined') {
       onChange(Object.assign(state, { status: 'playing', slot: message.slot }));
-      sender.link = RTCPeerConnection ? linkDirect() : null;
+      sender.link = RTCPeerConnection
+        ? linkDirect({ RTCPeerConnection, relay, sender, goes: linkWatch(state, sender, onChange) })
+        : null;
     } else if (message.type === 'signal') {
       sender.link?.handle(message.data);
+    } else if (message.type === 'seat') {
+      onChange(Object.assign(state, { seat: message.seat }));
     }
-  }
-
-  function linkDirect() {
-    return offerDirectLink({
-      RTCPeerConnection,
-      signal: (data) => relay.send({ type: 'signal', data }),
-      onMessage: (text) => echoPing(sender, text),
-      onOpen: goes('direct'),
-      onClose: goes('relay'),
-    });
   }
 
   function closed(reason) {
@@ -89,6 +99,7 @@ export function startPhonePad({ liveUrl, game, code, WebSocket, RTCPeerConnectio
   }
 
   return {
+    askSeat: seatAsker(state, relay, onChange),
     set: (name, on) => sender.hold(name, on),
     releaseAll: () => sender.releaseAll(),
     close: () => relay.close(),

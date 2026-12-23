@@ -33,6 +33,9 @@ describe('moving between the menus', () => {
 
   it('keeps the painting up from the title into the hero select', () => {
     page.act('play');
+    expect(openMenu().id).toBe('m-players');
+    expect(backdrop()).toEqual({ scene: 'on', dim: 'panel' });
+    page.act('startPlayers');
     expect(openMenu().id).toBe('m-heroes');
     expect(backdrop()).toEqual({ scene: 'on', dim: 'none' });
   });

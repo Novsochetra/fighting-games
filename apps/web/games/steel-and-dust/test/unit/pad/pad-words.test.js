@@ -3,8 +3,11 @@ import { closedWords, phoneStatusWords, phoneWords } from '../../../src/pad/pad-
 
 describe('what the phone pad says', () => {
   it('names the player and the way the presses go', () => {
-    expect(phoneStatusWords({ status: 'playing', slot: 2, way: 'direct' })).toBe(
+    expect(phoneStatusWords({ status: 'playing', slot: 1, seat: 2, way: 'direct' })).toBe(
       'Player 2 · on Wi-Fi, direct',
+    );
+    expect(phoneStatusWords({ status: 'playing', slot: 1, seat: 0, way: 'relay' })).toBe(
+      'Phone 1 · over the internet',
     );
     expect(phoneWords(1, 'relay')).toBe('Phone 1 · over the internet');
     expect(phoneStatusWords({ status: 'joining' })).toBe('Joining…');

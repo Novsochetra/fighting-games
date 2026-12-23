@@ -68,7 +68,7 @@
     <link rel="stylesheet" href="styles/settings.css" />
     <link rel="stylesheet" href="styles/phone-pair.css" />
     <link rel="stylesheet" href="styles/qr-scan.css" />
-    <link rel="stylesheet" href="styles/join.css" />
+    <link rel="stylesheet" href="styles/players.css" />
     <link rel="stylesheet" href="styles/phone-pad.css" />
     <link rel="stylesheet" href="styles/help.css" />
     <link rel="stylesheet" href="styles/leaderboard.css" />
@@ -161,14 +161,16 @@
               Continue
             </button>
             <button class="mbtn primary" data-act="play" id="playBtn">Play</button>
-            <button class="mbtn" data-act="twoPlayers">2 Players</button>
             <button class="mbtn" data-act="leaderboard">Leaderboard</button>
             <button class="mbtn" data-act="help">How to play</button>
             <button class="mbtn" data-act="settings">Settings</button>
-            <button class="mbtn" data-act="phone">Phone as pad</button>
             <button class="mbtn" data-act="fullscreen" data-fs>Full screen</button>
             <button class="mbtn" data-act="arcade">Back to arcade</button>
           </div>
+          <p class="mnote title-ways">
+            <span class="keep">1 or 2 players</span><span class="dot"> · </span
+            ><span class="keep">Keyboard, gamepad or phone</span>
+          </p>
           <p class="mnote" id="titleNote"></p>
           <p class="rotate" id="rotateHint">↻ turn your phone sideways for a bigger view</p>
         </section>
@@ -179,9 +181,19 @@
           <div class="mlist">
             <button class="mbtn primary" data-act="padResume">Back to the pad</button>
             <button class="mbtn" data-act="padAgain" id="padAgain" hidden>Join again</button>
+            <button class="mbtn" data-act="padSeat" id="padSeatBtn">Change player</button>
             <button class="mbtn" data-act="skins">Skin and layout</button>
             <button class="mbtn" data-act="settings">Settings</button>
             <button class="mbtn" data-act="padLeave">Play Steel &amp; Dust here</button>
+          </div>
+        </section>
+
+        <section class="menu" id="m-padseat" aria-label="Pick your player">
+          <h2 class="mtitle">Pick your player</h2>
+          <p class="mnote">This phone is connected.</p>
+          <div class="mlist">
+            <button class="mbtn primary" data-pad-seat="1">Player 1</button>
+            <button class="mbtn primary" data-pad-seat="2">Player 2</button>
           </div>
         </section>
 
@@ -191,7 +203,7 @@
             <button class="mbtn primary" data-act="resume">Resume</button>
             <button class="mbtn" data-act="help">How to play</button>
             <button class="mbtn" data-act="settings">Settings</button>
-            <button class="mbtn" data-act="phone">Phone as pad</button>
+            <button class="mbtn" data-act="phone">Connect a phone</button>
             <button class="mbtn" data-act="weapon" id="weaponBtn" hidden>Weapon: Fists</button>
             <button class="mbtn" data-act="fullscreen" data-fs>Full screen</button>
             <button class="mbtn" data-act="restart">Restart</button>
@@ -274,35 +286,64 @@
           </div>
         </section>
 
-        <section class="menu sub" id="m-join" aria-label="Player 2">
+        <section class="menu sub" id="m-players" aria-label="Who plays?">
           <div class="box stone-panel">
             <header>
-              <h2>Player 2</h2>
+              <h2>Who plays?</h2>
               <button class="xbtn stone-btn" data-act="back">Back</button>
             </header>
-            <div class="scroll join-panel">
-              <p class="join-call">Player 2, press START on your pad</p>
-              <p class="mnote">A phone linked as a pad joins the same way, with its START.</p>
+            <div class="scroll seats">
+              <section class="seat" data-seat="1" aria-label="Player 1">
+                <h3>Player 1</h3>
+                <div class="seat-who">
+                  <div class="seat-icon"></div>
+                  <p class="seat-device"></p>
+                  <p class="seat-note"></p>
+                </div>
+                <div class="phone-pair" hidden></div>
+                <button class="seat-btn stone-btn" data-act="phone1">Use a phone</button>
+              </section>
+              <section class="seat" data-seat="2" aria-label="Player 2">
+                <h3>Player 2</h3>
+                <div class="seat-who">
+                  <div class="seat-icon"></div>
+                  <p class="seat-device"></p>
+                  <p class="seat-note"></p>
+                </div>
+                <div class="phone-pair" hidden></div>
+                <button class="seat-btn stone-btn" data-act="phone2">Use a phone</button>
+                <button class="seat-quiet" data-act="shareKeys">or share this keyboard</button>
+              </section>
+            </div>
+            <div class="seats-start">
               <div class="mlist">
-                <button class="mbtn" data-act="phone">Link a phone as pad</button>
-                <button class="mbtn" data-act="shareKeys">Share this keyboard</button>
+                <button class="mbtn primary" data-act="startPlayers">Start</button>
               </div>
-              <p class="mnote">
-                Sharing a keyboard, Player 2 moves with the arrows: <kbd>,</kbd> attack,
-                <kbd>.</kbd> heavy, <kbd>/</kbd> ULT, <kbd>Enter</kbd> jump and right
-                <kbd>Shift</kbd> dash (or the number pad: 1, 2, 3, 0 and .).
-              </p>
+              <p class="mnote" id="playersCount" role="status"></p>
+              <button class="seat-quiet" data-act="join" hidden>
+                Use this device as a controller
+              </button>
             </div>
           </div>
         </section>
 
-        <section class="menu sub" id="m-phone" aria-label="Phone as pad">
+        <section class="menu sub" id="m-phone" aria-label="Connect a phone">
           <div class="box stone-panel">
             <header>
-              <h2>Phone as pad</h2>
+              <h2>Connect a phone</h2>
               <button class="xbtn stone-btn" data-act="back">Back</button>
             </header>
             <div class="scroll phone-pair" id="phonePair"></div>
+          </div>
+        </section>
+
+        <section class="menu sub" id="m-join" aria-label="Join a game">
+          <div class="box stone-panel">
+            <header>
+              <h2>Join a game</h2>
+              <button class="xbtn stone-btn" data-act="back">Back</button>
+            </header>
+            <div class="scroll phone-pair" id="joinGame"></div>
           </div>
         </section>
 

@@ -35,32 +35,8 @@
   color: var(--color-text-muted);
 }
 
-/* a sunken stone slot the name is carved into; 16px type, or iPhone zooms the page as it is
-   tapped, and a name in Khmer falls back to the phone's own Khmer face, as the pixel font has none */
 #app .post-name {
   inline-size: min(320px, 70vw);
-  padding: 8px 12px;
-  font-family: var(--font-display);
-  font-size: var(--font-size-md);
-  text-align: center;
-  color: var(--color-gold);
-  background: var(--color-night-deep);
-  border: 2px solid var(--color-line);
-  border-radius: var(--radius-md);
-  outline: none;
-  user-select: text;
-  -webkit-touch-callout: default;
-}
-
-#app .post-name::placeholder {
-  color: var(--color-text-muted);
-  opacity: 0.6;
-}
-
-#app .post-name:focus,
-#app .post-name.sel {
-  border-color: var(--color-green);
-  box-shadow: none;
 }
 
 #app .post-name[readonly] {

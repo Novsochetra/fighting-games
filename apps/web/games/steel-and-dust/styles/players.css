@@ -1,0 +1,244 @@
+/* Who plays? (src/ui/players/): a box for each player, which shows the code a phone takes it with.
+   The boxes show who plays, and the one big button under them starts the run */
+#m-players .box {
+  width: min(760px, 100%);
+}
+
+.seats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.seat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 10px;
+  text-align: center;
+  background: color-mix(in srgb, var(--color-night-deep) 60%, transparent);
+  border: 2px solid var(--color-border);
+}
+
+.seat p {
+  margin: 0;
+}
+
+.seat h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-regular);
+  letter-spacing: var(--tracking-wide);
+  color: var(--color-gold);
+}
+
+.seat:not(.taken) {
+  border-style: dashed;
+}
+
+.seat.showing {
+  border-color: var(--color-gold);
+  border-style: solid;
+}
+
+.seat-who {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.seat.taken {
+  border-color: var(--color-teal);
+  border-style: solid;
+}
+
+.seat-icon {
+  color: var(--color-text-muted);
+}
+
+.seat.taken .seat-icon {
+  color: var(--color-mint-light);
+}
+
+.seat-icon svg {
+  display: block;
+  width: 72px;
+}
+
+.seat-device {
+  font-family: var(--font-display);
+  font-size: var(--font-size-md);
+}
+
+.seat-note {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+  text-wrap: balance;
+}
+
+.seat.taken .seat-note {
+  color: var(--color-mint-light);
+}
+
+.seat-btn {
+  padding: 10px 12px;
+  font-family: var(--font-display);
+  font-size: var(--font-size-xs);
+  cursor: pointer;
+}
+
+/* the last way in for Player 2, so it stays quieter than the phone and never reads as a first step */
+.seat-quiet {
+  padding: 6px;
+  font-family: inherit;
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+  background: none;
+  border: 0;
+}
+
+.seat-quiet:hover,
+.seat-quiet.sel {
+  color: var(--color-mint-light);
+}
+
+.seat [hidden] {
+  display: none;
+}
+
+/* the code here is for the phone in hand, which the camera opens: its long address stays off, and the
+   box itself says who a phone is once it is in */
+.seat .phone-pair {
+  gap: 6px;
+}
+
+.seat .phone-pair-qr {
+  width: min(34vmin, 190px);
+}
+
+.seat .phone-pair-scan,
+.seat .phone-pair-status {
+  font-size: var(--font-size-sm);
+  text-wrap: balance;
+}
+
+.seat .phone-pair-letters {
+  display: inline;
+  font-size: var(--font-size-md);
+}
+
+.seat .phone-pair-link,
+.seat .phone-pair-phones {
+  display: none;
+}
+
+.seats-start {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-bottom: 4px;
+}
+
+.seats-start .mnote {
+  white-space: nowrap;
+}
+
+/* a phone has room for one box while the code shows, so the code is whole and big enough to scan */
+@media (max-width: 640px), (max-height: 440px) {
+  .seats.has-code {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .seats.has-code .seat:not(.showing) {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .seats {
+    gap: 8px;
+  }
+
+  .seat {
+    padding: 10px 6px;
+  }
+
+  .seat-icon svg {
+    width: 54px;
+  }
+
+  .seat .phone-pair-qr {
+    width: min(52vmin, 220px);
+  }
+}
+
+/* side by side, a box keeps the height the code needs, so Start holds still as the code comes and goes */
+@media (min-width: 641px) and (min-height: 561px) {
+  .seat {
+    min-height: calc(min(34vmin, 190px) + 162px);
+  }
+}
+
+/* a tablet held sideways has just the height for the boxes and the code */
+@media (max-height: 800px) and (min-width: 641px) {
+  .seats-start {
+    flex-direction: row;
+    justify-content: center;
+    gap: 16px;
+  }
+}
+
+@media (max-height: 560px) {
+  .seats {
+    gap: 8px;
+  }
+
+  .seat,
+  .seat-who {
+    gap: 4px;
+  }
+
+  .seat {
+    padding: 6px;
+  }
+
+  .seat-icon svg {
+    width: 36px;
+  }
+}
+
+/* a phone held sideways has no height for words over and under the code, so they stand beside it */
+@media (max-height: 440px) and (min-width: 641px) {
+  #m-players .seats {
+    padding-block: 2px;
+  }
+
+  .seat-icon {
+    display: none;
+  }
+
+  .seat.showing {
+    display: grid;
+    grid-template-columns: auto auto;
+    place-content: center;
+    place-items: center;
+    gap: 2px 20px;
+  }
+
+  .seat.showing .phone-pair {
+    display: contents;
+  }
+
+  .seat.showing .phone-pair-qr {
+    grid-area: 1 / 1 / span 4;
+    width: 108px;
+  }
+}

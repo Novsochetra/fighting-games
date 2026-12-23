@@ -6,6 +6,8 @@ import {
   readDirections,
   rememberButtons,
 } from '../../../../packages/input/src/gamepad.js';
+import { padKey, padWithKey } from './player-seats.js';
+import { createSeatWatch } from './seat-watch.js';
 import { menuStep } from '../../../../packages/input/src/menu-repeat.js';
 
 const WATCHED_BUTTONS = [0, 1, 2, 3, 5, 7, 9, 8];
@@ -95,13 +97,25 @@ function readPad(state, context) {
   rememberButtons(pad, state, WATCHED_BUTTONS);
 }
 
-// the second player's pad drives the second hero and leaves the first pad free for the player;
-// the START that took the seat is spent on it
-function pollPartner(state, { game, pad, menus, ui, joined }) {
-  const input = game.coop?.input;
-  if (pad && joined) {
+// while the players screen is open Player 2 has only a seat, and Start is Player 1's to press; in
+// the hero list their pad picks their own Shade
+function partnerInput(game, seats, waiting) {
+  if (waiting || seats.picking === 'player') {
+    return null;
+  }
+
+  return seats.picking === 'partner' ? game.input : game.coop?.input;
+}
+
+// a seat taken for a run for one is not in use, so its pad plays the player like any other
+const partnerPadInUse = (game, { pads, seats, waiting }) =>
+  waiting || seats.picking || game.coop ? padWithKey(pads, seats.partner?.key) : null;
+
+// the second player's pad drives the second hero and leaves the first pad free for the player
+function pollPartner(state, { game, pad, menus, ui, input }) {
+  if (pad && !input) {
     rememberButtons(pad, state, WATCHED_BUTTONS);
-  } else if (pad && input) {
+  } else if (pad) {
     readPad(state, { game, menus, ui, pad, input });
   } else if (input) {
     lostPad(state, input);
@@ -110,25 +124,30 @@ function pollPartner(state, { game, pad, menus, ui, joined }) {
 
 // standard mapping: stick or d-pad moves, A jump, X light, Y heavy, B dash, RB/RT ultimate, Start
 // pause. Every pad is read once a tick, as a phone pad hands over its taps once a read
-export function createGamepadReader({ navigator, game, menus, ui, seat }) {
+export function createGamepadReader({ navigator, game, menus, ui, seats }) {
   const state = createPadState();
   const partnerState = createPadState();
+  const watchSeats = createSeatWatch(seats);
 
   return {
     state,
 
     poll() {
       const pads = navigator.getGamepads ? [...navigator.getGamepads()] : [];
-      const joined = seat.watch(pads);
-      const partnerPad = seat.padOf(pads);
-      pollPartner(partnerState, { game, pad: partnerPad, menus, ui, joined });
+      const waiting = menus.top() === 'players';
+      watchSeats(pads, waiting);
+      const partnerPad = partnerPadInUse(game, { pads, seats, waiting });
+      const input = partnerInput(game, seats, waiting);
+      pollPartner(partnerState, { game, pad: partnerPad, menus, ui, input });
 
-      const pad = firstStandardPad(pads.filter((one) => one !== partnerPad));
+      const free = pads.filter((one) => one !== partnerPad);
+      const pad = padWithKey(free, seats.player) ?? firstStandardPad(free);
       if (!pad) {
         lostPad(state, game.input);
         return;
       }
 
+      seats.lastPad = padKey(pad);
       readPad(state, { game, menus, ui, pad, input: game.input });
     },
   };

@@ -2,6 +2,8 @@ import { BUTTON_COUNT, isHeld } from './buttons.js';
 
 const NO_AXES = Object.freeze([0, 0, 0, 0]);
 
+export const phonePadId = (slot) => `Phone pad ${slot}`;
+
 function gamepadOf(slot, mask, timestamp) {
   const buttons = Array.from({ length: BUTTON_COUNT }, (_, index) => {
     const pressed = isHeld(mask, index);
@@ -10,7 +12,7 @@ function gamepadOf(slot, mask, timestamp) {
   });
 
   return {
-    id: `Phone pad ${slot}`,
+    id: phonePadId(slot),
     index: -1,
     connected: true,
     mapping: 'standard',

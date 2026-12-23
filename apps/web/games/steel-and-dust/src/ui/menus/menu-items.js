@@ -13,11 +13,15 @@ function skinsItems(menu) {
   ];
 }
 
+export const playersItems = (menu) => [
+  ...menu.querySelectorAll('[data-act]:not(.xbtn, [hidden])'),
+  menu.querySelector('.xbtn'),
+];
+
 const ITEMS_BEFORE_BACK = {
   settings: '.setlink',
   section: '.setrow',
   heroes: '.hero-card',
-  join: '.mbtn',
   leaderboard: '.tabs button, .board-row',
   help: '.tabs button',
 };
@@ -40,11 +44,15 @@ export function navigableItems(document, top) {
     return [...menu.querySelectorAll('.post-name'), ...buttons, menu.querySelector('.xbtn')];
   }
 
+  if (top === 'players') {
+    return playersItems(menu);
+  }
+
   if (top === 'skins') {
     return skinsItems(menu);
   }
 
-  if (top === 'credits' || top === 'phone') {
+  if (['credits', 'phone', 'join'].includes(top)) {
     return [menu.querySelector('.xbtn')];
   }
 
@@ -65,6 +73,10 @@ export function isTab(item) {
 
 export function isHeroCard(item) {
   return item.classList.contains('hero-card');
+}
+
+export function isShareKeys(item) {
+  return item.dataset.act === 'shareKeys';
 }
 
 export function isCenterCard(item) {

@@ -10,6 +10,7 @@ const MENUS_FOR_MODE = {
   over: ['over'],
   clear: ['clear', 'credits'],
   padMenu: ['padmenu'],
+  padSeat: ['padseat'],
 };
 
 const BACK_TO_MODE = { pause: 'play', padmenu: 'pad' };
@@ -58,6 +59,7 @@ export class MenuController {
 
   refresh() {
     this.refreshers[this.top()]?.();
+    this.panels[this.top()]?.refresh?.();
   }
 
   // `entering` plays the menu's way in (the logo dropping in); coming back from a panel stacked on

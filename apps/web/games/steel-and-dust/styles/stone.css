@@ -67,6 +67,33 @@
   translate: 0 1px;
 }
 
+/* a sunken stone slot words are carved into; 16px type, or iPhone zooms the page as it is tapped,
+   and a name in Khmer falls back to the phone's own Khmer face, as the pixel font has none */
+#app .stone-slot {
+  padding: 8px 12px;
+  font-family: var(--font-display);
+  font-size: var(--font-size-md);
+  text-align: center;
+  color: var(--color-gold);
+  background: var(--color-night-deep);
+  border: 2px solid var(--color-line);
+  border-radius: var(--radius-md);
+  outline: none;
+  user-select: text;
+  -webkit-touch-callout: default;
+}
+
+#app .stone-slot::placeholder {
+  color: var(--color-text-muted);
+  opacity: 0.6;
+}
+
+#app .stone-slot:focus,
+#app .stone-slot.sel {
+  border-color: var(--color-green);
+  box-shadow: none;
+}
+
 @media (max-height: 600px), (max-width: 640px) {
   .stone-panel {
     --stone: 1;

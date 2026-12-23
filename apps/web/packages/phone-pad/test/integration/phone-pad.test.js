@@ -47,7 +47,7 @@ async function until(check) {
 
 async function playTogether({ RTCPeerConnection, pingMs } = {}) {
   const liveUrl = await startLive();
-  const seen = { host: null, phone: null };
+  const seen = { host: null, phone: null, asked: [], seat: 0 };
   const host = startPadHost({
     liveUrl,
     game: GAME,
@@ -56,6 +56,8 @@ async function playTogether({ RTCPeerConnection, pingMs } = {}) {
     RTCPeerConnection,
     pingMs,
     onChange: (state) => (seen.host = state),
+    onSeat: (slot, seat) => seen.asked.push([slot, seat]),
+    seatOf: () => seen.seat,
   });
   await until(() => seen.host?.room);
 
@@ -126,6 +128,20 @@ describe('a phone as a game’s pad', () => {
     await until(() => isDown(navigator, 'b'));
 
     expect(seen.phone.way).toBe('relay');
+  });
+
+  it('asks to be a player, and is the player the game says', async () => {
+    const { host, phone, seen } = await playTogether();
+    await until(() => seen.phone.seat === 0);
+
+    phone.askSeat(2);
+    await until(() => seen.asked.length);
+
+    expect(seen.asked).toEqual([[1, 2]]);
+    expect(seen.phone.seat).toBe(2);
+
+    host.tellSeats();
+    await until(() => seen.phone.seat === 0);
   });
 
   it('tells the phone when the game closes its room', async () => {
