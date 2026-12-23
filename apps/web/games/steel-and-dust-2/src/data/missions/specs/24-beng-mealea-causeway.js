@@ -35,7 +35,18 @@ export const NAGA_CAUSEWAY = {
     [-19, 0, 'bm-bank'],
     [60, STAGE_END, 'bm-deck'],
   ]),
-  ambience: { water: 0.35 },
+  ambience: {
+    water: 0.35,
+    wind: 0.12,
+    insects: 0.06,
+    // in the wet grass of the bank, and left behind on the open water
+    frogs: [
+      [0, 0.16],
+      [420, 0.04],
+    ],
+    // the raiders' bamboo and what they have moored under it
+    calls: { creak: 21 },
+  },
   ground: groundOf(col, CAUSEWAY_GROUND, { before: 0, end: WIDTH }),
   crateAt: col(52.4),
   moats: spans(col, [

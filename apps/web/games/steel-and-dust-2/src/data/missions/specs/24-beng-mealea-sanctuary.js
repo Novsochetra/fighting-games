@@ -38,6 +38,7 @@ export const FALLEN_SANCTUARY = {
   label: 'The Fallen Sanctuary',
   scene: 'sanctuary',
   tiles: 'bm-heap',
+  ambience: { insects: 0.18, frogs: 0.08, wind: 0.14, echo: 0.12, calls: { bell: 24 } },
   ground: groundOf(col, GROUND, { end: 384 }),
   platforms: LEDGES,
   fences: [136, 240],

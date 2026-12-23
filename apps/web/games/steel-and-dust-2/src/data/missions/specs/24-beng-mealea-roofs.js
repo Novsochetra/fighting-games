@@ -21,6 +21,13 @@ export const GALLERY_ROOFS = {
   screens: 3,
   tiles: 'bm-roof',
   ambience: {
+    wind: 0.32,
+    // they begin as the light goes
+    insects: [
+      [600, 0],
+      [1100, 0.14],
+    ],
+    calls: { creak: 24 },
     cave: [
       [180, 0],
       [220, 0.25],

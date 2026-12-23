@@ -75,6 +75,8 @@ afterEach(() => {
 });
 
 const phnomDa = (missions) => missions.findIndex(({ theme }) => theme === 'phnomDa');
+const samborPreiKuk = (missions) => missions.findIndex(({ theme }) => theme === 'samborPreiKuk');
+const bengMealea = (missions) => missions.findIndex(({ theme }) => theme === 'bengMealea');
 
 function walkTo({ game, zones }, zoneIndex) {
   game.stage.zoneIndex = zoneIndex;
@@ -98,34 +100,55 @@ async function songAfter(road, change) {
   return { layers: now.length, end: now[0].loopEnd };
 }
 
-describe('the score of Phnom Da', () => {
-  it('has a song of its own for every zone, the giant and the loot after him', async () => {
-    const road = await openRoad(phnomDa);
+const ROADS = [
+  {
+    name: 'Phnom Da',
+    road: phnomDa,
+    boss: 'yeak',
+    layers: [3, 3, 3, 3, 3, 3, 2, 3, 1],
+    beats: [108, 108, 118, 124, 96, 120, 100, 138, 88],
+  },
+  {
+    name: 'Sambor Prei Kuk',
+    road: samborPreiKuk,
+    boss: 'singha',
+    layers: [3, 3, 3, 3, 3, 3, 3, 2, 3, 1],
+    beats: [112, 126, 100, 132, 116, 92, 136, 84, 148, 84],
+  },
+  {
+    name: 'Beng Mealea',
+    road: bengMealea,
+    boss: 'ap',
+    layers: [3, 3, 3, 3, 3, 2, 3, 1],
+    beats: [116, 104, 120, 160, 88, 88, 144, 80],
+  },
+];
+
+describe.each(ROADS)('the score of $name', ({ road: missionIndexOf, boss, layers, beats }) => {
+  it('has a song of its own for every zone, the boss and the loot after', async () => {
+    const road = await openRoad(missionIndexOf);
     await playFor(road, 1);
     expect(loopsOf(road.context)).toHaveLength(0);
 
-    const { game } = road;
-    const songs = [
-      await songAfter(road, () => Object.assign(game, { mode: 'play' })),
-      ...(await [1, 2, 3, 4, 5, 6].reduce(
-        async (heard, zoneIndex) => [
-          ...(await heard),
-          await songAfter(road, () => walkTo(road, zoneIndex)),
-        ],
-        [],
-      )),
+    const { game, zones } = road;
+    const songs = [await songAfter(road, () => Object.assign(game, { mode: 'play' }))];
+    for (const zoneIndex of zones.keys().drop(1)) {
+      songs.push(await songAfter(road, () => walkTo(road, zoneIndex)));
+    }
+
+    songs.push(
       await songAfter(road, () => {
-        game.boss = { kind: 'yeak', state: 'idle', entering: false, hp: 10, maxHp: 100 };
+        game.boss = { kind: boss, state: 'idle', entering: false, hp: 10, maxHp: 100 };
       }),
       await songAfter(road, () => Object.assign(game, { lootTime: 1 })),
-    ];
-
-    expect(songs.map(({ layers }) => layers)).toEqual([3, 3, 3, 3, 3, 3, 2, 3, 1]);
-    [108, 108, 118, 124, 96, 120, 100, 138, 88].forEach((bpm, i) =>
-      expect(songs[i].end).toBeCloseTo(endOf(bpm), 2),
     );
-  });
 
+    expect(songs.map((song) => song.layers)).toEqual(layers);
+    beats.forEach((bpm, i) => expect(songs[i].end).toBeCloseTo(endOf(bpm), 2));
+  });
+});
+
+describe('a score', () => {
   it('changes song on the first beat of a bar', async () => {
     const road = await openRoad(phnomDa);
     await playFor(road, 1);

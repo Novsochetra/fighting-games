@@ -8,6 +8,7 @@ import { FALLEN_SANCTUARY } from './24-beng-mealea-sanctuary.js';
 export const BENG_MEALEA = {
   name: 'Beng Mealea',
   theme: 'bengMealea',
+  score: 'bengMealea',
   boss: 'ap',
   reinforcements: ['knife', 'vaulter', 'scrapper'],
   // a ration lies in the raiders' camp, in the court under the boards, in the gallery under the roofs

@@ -23,6 +23,8 @@ export const THE_PASSAGES = {
   tiles: 'bm-pass',
   ambience: {
     cave: 0.8,
+    echo: 0.35,
+    calls: { bats: 15 },
     water: [
       [180, 0],
       [240, 0.3],

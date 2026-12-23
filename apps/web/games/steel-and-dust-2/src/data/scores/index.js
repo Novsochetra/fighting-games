@@ -1,3 +1,4 @@
+import { BENG_MEALEA_SCORE } from './beng-mealea.js';
 import { PHNOM_DA_SCORE } from './phnom-da.js';
 import { SAMBOR_PREI_KUK_SCORE } from './sambor-prei-kuk.js';
 
@@ -5,4 +6,5 @@ import { SAMBOR_PREI_KUK_SCORE } from './sambor-prei-kuk.js';
 export const SCORES = {
   phnomDa: PHNOM_DA_SCORE,
   samborPreiKuk: SAMBOR_PREI_KUK_SCORE,
+  bengMealea: BENG_MEALEA_SCORE,
 };

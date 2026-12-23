@@ -17,7 +17,8 @@ export const MOAT_CROSSING = {
   scene: 'crossing',
   screens: 2,
   tiles: 'bm-deck',
-  ambience: { water: 0.55 },
+  // the rope of the raft creaks as it takes the weight
+  ambience: { water: 0.55, wind: 0.2, calls: { creak: 11 } },
   ground: [
     [-300, 0],
     [768, 0],

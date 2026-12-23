@@ -24,6 +24,8 @@ export const RUBBLE_FIELD = {
   scene: 'field',
   screens: 3,
   tiles: 'bm-rubble',
+  // the derrick's rope, over the noon noise of the trees
+  ambience: { insects: 0.2, wind: 0.18, calls: { creak: 14 } },
   materials: spans(col, [
     [3, 9, 'bm-deck'],
     [65, 73, 'bm-deck'],
