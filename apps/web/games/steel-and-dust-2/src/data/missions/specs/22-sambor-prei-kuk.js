@@ -10,6 +10,7 @@ import { LION_TERRACE } from './22-sambor-prei-kuk-terrace.js';
 export const SAMBOR_PREI_KUK = {
   name: 'Sambor Prei Kuk',
   theme: 'samborPreiKuk',
+  score: 'samborPreiKuk',
   boss: 'singha',
   reinforcements: ['knife', 'assassin', 'hodman'],
   crates: ['ration', 'sword', 'ration', 'spear', 'ration', 'axe'],

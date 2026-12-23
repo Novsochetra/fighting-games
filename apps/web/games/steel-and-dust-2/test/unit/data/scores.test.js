@@ -12,7 +12,9 @@ const songs = Object.entries(SCORES).flatMap(([name, score]) =>
 
 describe('the scores', () => {
   it('has a song for every zone of a road that names one, its boss and its loot', () => {
-    expect(scored.map(({ theme }) => theme)).toContain('phnomDa');
+    expect(scored.map(({ theme }) => theme)).toEqual(
+      expect.arrayContaining(['phnomDa', 'samborPreiKuk']),
+    );
     for (const { score, zones } of scored) {
       expect(Object.keys(SCORES[score]).sort()).toEqual(
         [...zones.map(({ scene }) => scene), 'boss', 'peace'].sort(),
