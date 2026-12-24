@@ -9,20 +9,21 @@ const gameOf = (theme, camera = {}) => ({
   camera: { shakeTime: 0, shakeAmount: 0, kickX: 0, kickY: 0, ...camera },
 });
 
-// every copy of the picture onto itself, as [the place taken, the place it lands on]
 function copiesOf(game, shake) {
+  let taken = null;
+  const spare = {
+    getContext: () => ({
+      drawImage: (image, ...places) => {
+        expect(image).toBe('screen');
+        expect(places.slice(4)).toEqual([0, 0, ...places.slice(2, 4)]);
+        taken = places.slice(0, 4);
+      },
+    }),
+  };
+  const view = { edgeCopy: null, loaders: { createCanvas: () => spare } };
+
   let turn = null;
   const copies = [];
-  const copy = (image, ...places) => {
-    const [x, y, width, height] = places;
-    const [scaleX, , , scaleY, shiftX, shiftY] = turn;
-    const left = Math.min(shiftX, scaleX * width + shiftX);
-    const top = Math.min(shiftY, scaleY * height + shiftY);
-    copies.push([
-      [x, y, width, height],
-      [left, top, width, height],
-    ]);
-  };
   const context = {
     canvas: 'screen',
 
@@ -32,9 +33,17 @@ function copiesOf(game, shake) {
 
     setTransform: (...args) => (turn = args),
 
-    drawImage: copy,
+    drawImage: (image, ...places) => {
+      const [, , width, height] = places;
+      const [scaleX, , , scaleY, shiftX, shiftY] = turn;
+      const left = Math.min(shiftX, scaleX * width + shiftX);
+      const top = Math.min(shiftY, scaleY * height + shiftY);
+
+      const landed = [left, top, width, height];
+      copies.push([taken, landed]);
+    },
   };
-  coverShakenEdges(context, { game, shake });
+  coverShakenEdges(context, { game, view, shake });
 
   return copies;
 }

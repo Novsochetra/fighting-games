@@ -41,6 +41,7 @@ export function createView({
     vignette: null,
     diamonds: new Map(),
     mosaic: null,
+    edgeCopy: null,
   };
   createHeroSheets(view);
 

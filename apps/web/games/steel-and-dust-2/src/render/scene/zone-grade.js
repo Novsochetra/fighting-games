@@ -1,7 +1,8 @@
 import { PAINTED_THEMES } from '../../art/painted-themes/index.js';
-import { VIEW_HEIGHT, VIEW_WIDTH } from '../../config.js';
+import { RENDER_SCALE, VIEW_HEIGHT, VIEW_WIDTH } from '../../config.js';
 import { clamp } from '../../lib/math.js';
 import { rideProgress } from '../../sim/stage/ride-motion.js';
+import { drawStamped } from '../stamps.js';
 import { sceneSpan } from './zone-scenes.js';
 import { turnShare } from './boss-turn.js';
 import { daybreakShare } from './daybreak.js';
@@ -46,7 +47,7 @@ function weights(game, { mission, cameraX, byName }) {
   ];
 }
 
-function drawSun(context, { color, alpha, side }) {
+function drawSun({ context }, { color, alpha, side }) {
   context.fillStyle = color;
   for (let x = 0; x < SUN_WIDTH; x += SUN_STEP) {
     const share = 1 - x / SUN_WIDTH;
@@ -63,18 +64,34 @@ function drawSun(context, { color, alpha, side }) {
 const SUN_REACH = 236;
 const SUN_MIDDLE = 95;
 
-function drawRoundSun(context, { color, alpha, side }) {
-  const x = side === 'left' ? 0 : VIEW_WIDTH;
-  const glow = context.createRadialGradient(x, SUN_MIDDLE, 0, x, SUN_MIDDLE, SUN_REACH);
-  glow.addColorStop(0, color);
-  glow.addColorStop(0.5, `${color}50`);
-  glow.addColorStop(1, `${color}00`);
-  context.fillStyle = glow;
-  context.globalAlpha = alpha;
-  context.fillRect(0, 0, VIEW_WIDTH, VIEW_HEIGHT);
+function drawRoundSun(painter, { color, alpha, side }) {
+  painter.context.globalAlpha = alpha;
+
+  // made once: a gradient made and filled anew every frame doubled the work of a phone's GPU
+  const isLeft = side === 'left';
+  drawStamped(painter, {
+    key: `sun|${color}|${side}`,
+    x: isLeft ? 0 : VIEW_WIDTH - SUN_REACH,
+    y: 0,
+    width: SUN_REACH,
+    height: VIEW_HEIGHT,
+    resolution: RENDER_SCALE,
+
+    draw: (context, x, y) => {
+      const middle = [isLeft ? x : x + SUN_REACH, y + SUN_MIDDLE];
+      const glow = context.createRadialGradient(...middle, 0, ...middle, SUN_REACH);
+      glow.addColorStop(0, color);
+      glow.addColorStop(0.5, `${color}50`);
+      glow.addColorStop(1, `${color}00`);
+
+      context.fillStyle = glow;
+      context.fillRect(x, y, SUN_REACH, VIEW_HEIGHT);
+    },
+  });
 }
 
-function drawOne(context, { grade, colors, weight }) {
+function drawOne(painter, { grade, colors, weight }) {
+  const { context } = painter;
   const { multiply } = grade;
   if (multiply && colors[multiply[0]]) {
     context.globalCompositeOperation = 'multiply';
@@ -96,7 +113,7 @@ function drawOne(context, { grade, colors, weight }) {
   if (sun && colors[sun[0]]) {
     context.globalCompositeOperation = 'lighter';
     const drawGlow = sun[3] === 'round' ? drawRoundSun : drawSun;
-    drawGlow(context, { color: colors[sun[0]], alpha: sun[1] * weight, side: sun[2] });
+    drawGlow(painter, { color: colors[sun[0]], alpha: sun[1] * weight, side: sun[2] });
   }
 }
 
@@ -156,7 +173,7 @@ export function drawZoneGrade(painter, { game, mission, backdrop, cameraX }) {
   context.save();
   turned
     .filter(({ weight }) => weight > 0)
-    .forEach(({ grade, weight }) => drawOne(context, { grade, colors, weight }));
+    .forEach(({ grade, weight }) => drawOne(painter, { grade, colors, weight }));
 
   context.restore();
 }

@@ -35,10 +35,21 @@ const turnsOf = ({ left, right, top, bottom }) => [
   { strip: [0, HEIGHT - 2 * bottom, WIDTH, bottom], turn: [1, 0, 0, -1, 0, HEIGHT] },
 ];
 
+// by way of a canvas of its own: Safari copies the whole screen each time it is drawn onto itself,
+// and dropped frames on every hit
+function copyOf(screen, view, [x, y, wide, tall]) {
+  view.edgeCopy ??= view.loaders.createCanvas(WIDTH, HEIGHT);
+  const copy = view.edgeCopy.getContext('2d');
+  copy.globalCompositeOperation = 'copy';
+  copy.drawImage(screen, x, y, wide, tall, 0, 0, wide, tall);
+
+  return view.edgeCopy;
+}
+
 // a mission that asks (`shakeOverscan: 'edges'`) has the few columns and rows a shake leaves bare
 // filled with the picture beside them, turned over: whatever layer ends at the screen's edge, and
 // with no picture stretched. `shake` is the frame's own, or null on a ride
-export function coverShakenEdges(context, { game, shake }) {
+export function coverShakenEdges(context, { game, view, shake }) {
   if (missionOf(game)?.shakeOverscan !== 'edges') {
     return;
   }
@@ -54,8 +65,9 @@ export function coverShakenEdges(context, { game, shake }) {
   for (const { strip, turn } of turnsOf(bare)) {
     const [, , wide, tall] = strip;
     if (wide > 0 && tall > 0) {
+      const picture = copyOf(context.canvas, view, strip);
       context.setTransform(...turn);
-      context.drawImage(context.canvas, ...strip, 0, 0, wide, tall);
+      context.drawImage(picture, 0, 0, wide, tall, 0, 0, wide, tall);
     }
   }
 

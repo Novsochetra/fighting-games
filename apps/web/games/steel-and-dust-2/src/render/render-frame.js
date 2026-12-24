@@ -23,14 +23,14 @@ function drawRoad(painter, { view, scene }) {
   const { game } = scene;
   if (isRiding(game)) {
     drawRide(painter, { view, scene });
-    coverShakenEdges(painter.context, { game, shake: null });
+    coverShakenEdges(painter.context, { game, view, shake: null });
 
     return;
   }
 
   const setLayer = createCameraTransform(painter.context, game);
   drawScene(painter, { view, setLayer, scene });
-  coverShakenEdges(painter.context, { game, shake: setLayer.shake });
+  coverShakenEdges(painter.context, { game, view, shake: setLayer.shake });
 }
 
 export function renderFrame(game, view) {

@@ -2241,6 +2241,11 @@ for a painted one:
 - Strips of a swaying layer that move alike are laid as one.
 - The road is not drawn under grounds that cover the view (`coversView` in `zone-grounds.js`), and a
   ground with no edge in view is not clipped: a ragged clip is a mask the graphics chip waits for.
+- The game's canvas is never drawn onto itself: Safari copies the whole screen first, and Steel &
+  Dust 2 dropped frames on every hit that shook it. What covers a shaken frame's edges goes by way of
+  a canvas of its own (`src/render/shake-edges.js`).
+- A gradient that lies over the view is painted once and stamped (`drawStamped`): one made and filled
+  anew each frame doubled the work of Safari's graphics process (`src/render/scene/zone-grade.js`).
 
 Long sessions must not grow:
 
