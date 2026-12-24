@@ -17,6 +17,9 @@ import {
 import { Tape } from './tape.js';
 import { LIGHT_YEARS } from './view/voyage.js';
 import { KINDS, countOf } from './sim/plan.js';
+import { captionsBetween, captionsFor, paceAfter, startingPace } from './sim/dawn-story.js';
+import { eraText } from './sim/era-text.js';
+import { eventsBetween, eventsOf } from './sim/galaxy-words.js';
 
 const $ = (id) => document.getElementById(id);
 const el = (tag, props = {}, ...kids) => {
@@ -151,7 +154,7 @@ export class UI {
     this.g = game;
     this.send = send;
     this.s = state;
-    this.speed = 40;
+    Object.assign(this, startingPace(0));
     this.playing = false;
     this.tab = 'Time';
     this.last = 0;
@@ -332,7 +335,7 @@ export class UI {
     document.body.classList.remove('void');
     this.s.started = true;
     this.g.T = Math.max(0.01, t);
-    this.speed = t < BIRTH ? 40 : 8;
+    Object.assign(this, startingPace(t));
     this.pace();
     if (t >= BIRTH) {
       this.send({ type: 'goto', t, focus: Math.max(0, focus ?? 0) });
@@ -359,6 +362,43 @@ export class UI {
     if (this.tab === 'Time') {
       this.syncPace?.();
     }
+  }
+
+  get captions() {
+    return captionsFor({ isFirstStar: !this.off });
+  }
+
+  get names() {
+    const worlds = this.g.planets?.filter((planet) => !(planet.host >= 0)) ?? [];
+
+    return {
+      galaxy: `${this.g.voyage.gal?.name || 'your'} galaxy`,
+      planets: worlds.length || this.s.cfg.planets,
+      star: this.star?.name || 'a new star',
+    };
+  }
+
+  tellStory(from, to) {
+    for (const caption of captionsBetween(this.captions, from, to)) {
+      this.toast(caption.title(this.names), caption.text);
+      Object.assign(this, paceAfter(caption, this));
+      this.pace();
+    }
+  }
+
+  eraText() {
+    const { mode, T: now, sun } = this.g;
+
+    return eraText({
+      isOnMap: mode === 'map' || mode === 'deep',
+      showsGalaxy: Boolean(this.galaxyOnRibbon),
+      isFirstStar: !this.off,
+      now,
+      captions: this.captions,
+      planet: this.planet,
+      starIsDead: this.dead,
+      starSwell: sun?.swell ?? 0,
+    });
   }
 
   get off() {
@@ -686,14 +726,17 @@ export class UI {
 
   moment(dir) {
     const T = Math.floor(this.g.T),
-      list = [
-        ...(this.off ? [819, 1000] : [0.01, 220, 819, 1000]),
-        ...(this.view?.events || [])
-          .filter((e) => this.focus < 0 || e.planet === this.focus || e.planet < 0)
-          .map((e) => e.t + 1),
-        ...(this.end ? [this.end + 1] : []),
-        ...this.s.changes.map((c) => c.t),
-      ];
+      list = this.galaxyOnRibbon
+        ? this.lifeOf(this.galaxyOnRibbon).map((event) => event.t + 1)
+        : [
+            ...(this.off ? [] : [0.01]),
+            ...this.captions.map(({ time }) => time),
+            ...(this.view?.events || [])
+              .filter((e) => this.focus < 0 || e.planet === this.focus || e.planet < 0)
+              .map((e) => e.t + 1),
+            ...(this.end ? [this.end + 1] : []),
+            ...this.s.changes.map((c) => c.t),
+          ];
     const next =
       dir > 0
         ? Math.min(...list.filter((t) => t > T + 0.5))
@@ -855,22 +898,7 @@ export class UI {
       }
 
       g.T = T;
-      if (was < BIRTH && T >= BIRTH) {
-        this.speed = 8;
-        this.pace();
-        this.toast(
-          `${g.planets?.length || 5} planets are born from the dust`,
-          'Pick a planet, or let time run',
-        );
-      }
-
-      if (was < 820 && T >= 820) {
-        this.toast('A star explodes', 'Its dust holds everything planets and life are made of');
-      }
-
-      if (was < 225 && T >= 225) {
-        this.toast('The first stars light up');
-      }
+      this.tellStory(was, T);
     }
 
     const from = this.last,
@@ -893,10 +921,23 @@ export class UI {
       this.heard = now;
     }
 
-    const born = C.stars.find((q) => q.born > this.heard && q.born <= now);
+    const was = this.heard;
     this.heard = now;
+
+    this.tellGalaxyLife(was, now);
+
+    const born = C.stars.find((star) => star.born > was && star.born <= now);
     if (born && C.level === 'stars') {
       this.toast(`${born.name} is born`, starKind(born));
+    }
+  }
+
+  tellGalaxyLife(from, to) {
+    const galaxy = this.galaxyOnRibbon;
+    if (galaxy) {
+      eventsBetween(galaxy, from, to).forEach(({ text }) =>
+        this.toast(text, `${galaxy.name} galaxy`),
+      );
     }
   }
 
@@ -912,6 +953,11 @@ export class UI {
     }
 
     this.hud = 0.2;
+
+    if (this.marked !== this.galaxyOnRibbon?.key) {
+      this.marks();
+    }
+
     const g = this.g,
       p = this.planet,
       T = g.T;
@@ -924,34 +970,7 @@ export class UI {
       this.refresh();
     }
 
-    $('era').textContent =
-      g.mode === 'map' || g.mode === 'deep'
-        ? 'Stars are being born'
-        : this.off && T < 820
-          ? 'An old star is dying'
-          : T < 8
-            ? 'The big bang'
-            : T < 220
-              ? 'Dark age'
-              : T < 700
-                ? 'First stars'
-                : T < 820
-                  ? 'A dying star'
-                  : T < 1000
-                    ? 'Dust and ash'
-                    : p
-                      ? p.kind === 'gas'
-                        ? 'Gas giant'
-                        : this.dead && !p.stage
-                          ? 'Frozen in the dark'
-                          : p.magma > 0.2
-                            ? 'Molten world'
-                            : STAGES[p.stage]
-                      : this.dead
-                        ? 'After the star'
-                        : g.sun?.swell > 0.1
-                          ? 'The star is dying'
-                          : 'Age of planets';
+    $('era').textContent = this.eraText();
     this.dead = this.end && T > this.end;
     const kindNow = this.dead ? leftover(this.s.star) : starKind(this.s.star);
     const landed = g.mode === 'ground' || g.mode === 'flight';
@@ -1499,20 +1518,32 @@ export class UI {
     );
   }
 
+  get galaxyOnRibbon() {
+    return this.g.mode === 'map' ? this.g.chart.galaxyInView : null;
+  }
+
+  lifeOf(galaxy) {
+    return eventsOf(galaxy).map((event) => ({ ...event, t: event.t - this.off }));
+  }
+
   marks() {
+    this.marked = this.galaxyOnRibbon?.key;
+    if (this.galaxyOnRibbon) {
+      this.list = this.lifeOf(this.galaxyOnRibbon);
+      return;
+    }
+
     const mine = (e) =>
         e.planet < 0 ||
         (this.focus < 0 ? e.kind !== 'hit' && e.kind !== 'fire' : e.planet === this.focus),
       P = this.g.planets || [];
     this.list = [
-      ...(this.off
-        ? []
-        : [
-            { t: 0.01, kind: 'end', text: 'The big bang' },
-            { t: 219, kind: 'air', text: 'First stars' },
-          ]),
-      { t: 819, kind: 'end', text: 'A star explodes' },
-      { t: 999, kind: 'sea', text: 'The planets are born' },
+      ...(this.off ? [] : [{ t: 0.01, kind: 'end', text: 'The big bang' }]),
+      ...this.captions.map(({ time, mark, title }) => ({
+        t: time - 1,
+        kind: mark,
+        text: title(this.names),
+      })),
       ...(this.view?.events || []).filter(mine).map((e) => ({
         t: e.t,
         kind: e.kind,
@@ -1721,8 +1752,10 @@ export class UI {
         [
           this.off ? 'The star explodes' : 'Big bang',
           () => {
-            this.travel(this.off ? 800 : 0.01);
-            this.speed = 40;
+            const start = this.off ? 800 : 0.01;
+
+            this.travel(start);
+            Object.assign(this, startingPace(start));
             this.pace();
             this.setPlay(true);
           },
@@ -2205,7 +2238,7 @@ export class UI {
       this.g.T = 0.01;
       this.g.focus = -1;
       this.last = 0;
-      this.speed = 40;
+      Object.assign(this, startingPace(0));
       this.pace();
       this.send({ type: 'new', cfg: this.s.cfg, changes: [] });
       this.setPlay(true);

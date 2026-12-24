@@ -8,6 +8,8 @@ import { PACK } from '../sim/engine.js';
 import { PlanetView, GasView, starColor } from './planet.js';
 import { Cosmos, StarView, makeDisk, makeBelt, Dome } from './cosmos.js';
 import { Voyage } from './voyage.js';
+import { Dawn } from './dawn.js';
+import { gasLeft } from './dawn-timeline.js';
 import { Flora, propMaterial } from './flora.js';
 import { Fauna, creatureGeometry, creatureMaterial, bodyLength } from './fauna.js';
 import { plantGeometry } from './flora.js';
@@ -142,6 +144,7 @@ export class Game {
     this.flash = 0;
     this.dome = new Dome(r);
     this.voyage = new Voyage(this, this.dome);
+    this.dawn = new Dawn(this);
     this.resize();
   }
 
@@ -1071,6 +1074,7 @@ export class Game {
       cam.near = 0.2;
       cam.far = 5000;
       cam.updateProjectionMatrix();
+      this.cosmos.veil = this.dawn.isOn ? gasLeft(this.T) : 1;
       this.cosmos.update(
         this.T,
         this.time,
@@ -1080,6 +1084,10 @@ export class Game {
           (this.mode === 'ground' ? 1 - 0.9 * this.now.cloud * clamp(this.now.cloud * 2) : 1),
       );
       r.render(this.space, cam);
+      if (this.dawn.isOn) {
+        this.dawn.draw(cam);
+      }
+
       if (P && this.T > 985 && this.camWorld && this.camQuat) {
         this.voyage.backdrop(
           cam,
@@ -2036,6 +2044,7 @@ export class Game {
         cam.near = 0.2;
         cam.far = 5000;
         cam.updateProjectionMatrix();
+        this.cosmos.veil = 1;
         this.cosmos.update(
           Math.max(1200, this.T),
           this.time,

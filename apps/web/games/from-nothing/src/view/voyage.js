@@ -8,7 +8,7 @@ const V3 = THREE.Vector3,
   EDGE = 0.65,
   GATE = 0.55;
 export const LIGHT_YEARS = 150;
-const unit = (g) => g.R / (0.6 + g.R / 175);
+export const galaxyUnit = (galaxy) => galaxy.R / (0.6 + galaxy.R / 175);
 
 function facingOf(g, time) {
   const n = new V3(...g.n).normalize(),
@@ -126,7 +126,7 @@ export class Voyage {
   farAt(at = this.at) {
     return at
       .clone()
-      .multiplyScalar(1 / unit(this.gal))
+      .multiplyScalar(1 / galaxyUnit(this.gal))
       .applyQuaternion(this.rot)
       .add(this.game.chart.gpos(this.gal));
   }
@@ -305,10 +305,14 @@ export class Voyage {
     const S = this.game.sail,
       far = this.farAt(),
       was = this.rot.clone(),
-      k = unit(to) / unit(this.gal);
+      k = galaxyUnit(to) / galaxyUnit(this.gal);
     this.rot = facingOf(to, this.game.time);
     const back = this.rot.clone().invert();
-    this.at.copy(far).sub(this.game.chart.gpos(to)).multiplyScalar(unit(to)).applyQuaternion(back);
+    this.at
+      .copy(far)
+      .sub(this.game.chart.gpos(to))
+      .multiplyScalar(galaxyUnit(to))
+      .applyQuaternion(back);
     this.spinShip(back.multiply(was));
     this.gal = to;
     S.speed *= k;
@@ -396,7 +400,7 @@ export class Voyage {
       if (S.auto?.gal) {
         to = C.gpos(A.gal)
           .sub(this.farAt())
-          .multiplyScalar(unit(this.gal))
+          .multiplyScalar(galaxyUnit(this.gal))
           .applyQuaternion(this.rot.clone().invert());
         slow = 0.55;
         top = Math.max(16, cap * 2.4);
@@ -572,6 +576,7 @@ export class Voyage {
       w = this.loose ?? 1,
       inside = smooth(1.7, 0.95, this.ratio || 0);
     C.work(6);
+    C.grow();
     this.built = lerp(
       this.built || 0,
       C.built === this.gal.key ? 1 : 0,

@@ -22,6 +22,7 @@ const pointMat = (vertexShader, u, soft) =>
 
 export class Cosmos {
   constructor(seed, star) {
+    this.veil = 1;
     this.group = new THREE.Group();
     const r = new Rng(seed, 606),
       u = (this.u = {
@@ -152,7 +153,7 @@ export class Cosmos {
     };
     this.giant = glow(
       4,
-      `precision highp float; varying vec2 vUv; uniform float uT,uTime; void main(){ float r=length(vUv); float grow=smoothstep(200.,420.,uT)*(1.-step(820.,uT)); float a=.018/(r*r+.004)*smoothstep(1.,.2,r); float ray=pow(abs(cos(atan(vUv.y,vUv.x)*2.)),60.)*smoothstep(.8,0.,r)*.35; float shake=1.+.12*sin(uTime*9.)*smoothstep(740.,820.,uT); gl_FragColor=vec4(mix(vec3(.55,.72,1.),vec3(1.,.42,.2),smoothstep(620.,800.,uT))*(a+ray)*grow*shake,1.); }`,
+      `precision highp float; varying vec2 vUv; uniform float uT,uTime; void main(){ float r=length(vUv); float grow=smoothstep(700.,780.,uT)*(1.-step(820.,uT)); float a=.018/(r*r+.004)*smoothstep(1.,.2,r); float ray=pow(abs(cos(atan(vUv.y,vUv.x)*2.)),60.)*smoothstep(.8,0.,r)*.35; float shake=1.+.12*sin(uTime*9.)*smoothstep(740.,820.,uT); gl_FragColor=vec4(mix(vec3(.55,.72,1.),vec3(1.,.42,.2),smoothstep(620.,800.,uT))*(a+ray)*grow*shake,1.); }`,
     );
     this.flash = glow(
       5,
@@ -173,8 +174,8 @@ export class Cosmos {
     u.uT.value = t;
     u.uTime.value = time;
     u.uScale.value = pixels;
-    u.uDim.value = dim;
-    u.uFade.value = lerp(1, 0.35, inSystem) * lerp(dim, 1, 1 - inSystem);
+    u.uDim.value = dim * this.veil;
+    u.uFade.value = lerp(1, 0.35, inSystem) * lerp(dim, 1, 1 - inSystem) * this.veil;
     const late = this.death && t > this.death - 1;
     u.uNova.value = late ? this.death : 820;
     if (late) {
@@ -182,7 +183,7 @@ export class Cosmos {
     }
 
     this.shards.visible = late ? t < this.death + 215 : t > 818 && t < 1030;
-    this.giant.visible = t > 190 && t < 822;
+    this.giant.visible = t > 700 && t < 822;
     this.flash.visible = t < 60 || (t > 818 && t < 900);
   }
 }

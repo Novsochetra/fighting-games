@@ -9,12 +9,15 @@ import {
   shapeAt,
   webAt,
   stretch,
-  SHAPES,
   CELL,
 } from '../sim/galaxy.js';
+import { galaxyAt, historyOf, SHAPE } from '../sim/galaxy-history.js';
+import { describeGalaxy } from '../sim/galaxy-words.js';
 import { seedFromText } from '../sim/core.js';
 import { starColor } from './planet.js';
 import { NOISE } from './glsl.js';
+import { galaxyLooks } from './galaxy-looks.js';
+import { OLD_STARS, YOUNG_STARS } from '../art/star-tints.js';
 
 const V3 = THREE.Vector3,
   KIND = { sun: 0, orange: 0, dwarf: 0, giant: 1, twin: 2, gas: 0, pulsar: 3, hole: 4 };
@@ -34,6 +37,9 @@ const glowing = (o) =>
     ...o,
   });
 
+const MOST_GALAXIES = 700,
+  MOST_GUESTS = 200;
+
 const NEBULA = `precision highp float; precision highp int; varying vec2 vUv; varying vec3 vA; varying vec3 vB; varying vec4 vS; uniform float uTime,uK; ${NOISE}
 float fbm(vec3 p,int s){ float a=.5,v=0.; for(int i=0;i<5;i++){ v+=a*noise3(p,s+i); p*=2.1; a*=.52; } return v; }
 void main(){ int s=int(vS.x); float r=length(vUv); if(r>1.) discard; vec3 q=vec3(vUv*1.7,vS.x*.13+uTime*.006); q.xy+=vec2(fbm(q+2.,s),fbm(q+7.,s+9))*.95; float n=fbm(q,s+20),m=fbm(q*2.2,s+30),e=smoothstep(1.,.25,r+n*.55);
@@ -44,8 +50,9 @@ void main(){ int s=int(vS.x); float r=length(vUv); if(r>1.) discard; vec3 q=vec3
 const GALAXY = `precision highp float; precision highp int; varying vec2 vUv; varying vec4 vG; varying vec4 vH; varying vec3 vW; varying vec3 vCl; varying float vL; uniform float uTime; ${NOISE}
 void main(){ float r=length(vUv); if(r>1.) discard; float a=atan(vUv.y,vUv.x),t=vG.x,n=noise3(vec3(vUv*7.,vH.z),int(vH.z))*.5+noise3(vec3(vUv*17.,vH.z),int(vH.z)+1)*.35,arm=0.,b=exp(-r*r/.012),d=exp(-r*3.4)*smoothstep(1.,.7,r); vec3 c;
   if(t<.5) arm=pow(.5+.5*cos(vG.y*(a-vG.z*log(r+.12))),2.2); else if(t<1.5){ float bar=smoothstep(.1,.0,abs(vUv.y))*smoothstep(.44,.3,abs(vUv.x)); b=max(b,bar*.6); arm=pow(.5+.5*cos(2.*(a-sign(vG.z)*2.6*log(max(r,.36)/.36))),3.)*smoothstep(.26,.42,r); } else if(t<2.5){ b=exp(-r*6.5)*1.5+exp(-r*3.4)*.35; d=0.; b*=smoothstep(1.,.5,r); } else if(t<3.5){ arm=exp(-pow((r-.66)/.1,2.)); d=arm*.42+.03; b*=.8; } else { arm=clamp(noise3(vec3(vUv.x*2.6,.5,vUv.y*2.6),int(vH.z))*2.2+.35,0.,1.); d=arm*smoothstep(.95,.25,r)*.35; b*=.12; }
-  c=vW*b*1.5+mix(vW*.6,vCl,smoothstep(.05,.4,r))*d*(.12+1.35*arm)*(1.+n*1.5); c+=vec3(1.,.3,.5)*d*pow(arm,3.)*smoothstep(.25,.6,n)*.9; if(vH.y>.5){ c+=vec3(.7,.85,1.3)*exp(-r*r*900.)*7.; }
-  gl_FragColor=vec4(c*vL,1.); }`;
+  float clump=clamp(noise3(vec3(vUv*3.1,vH.z*.7),int(vH.z)+5)*2.2+.4,0.,1.),order=vG.w; arm=mix(clump,arm,order); d=mix(exp(-r*2.4)*smoothstep(1.,.4,r)*(.2+clump),d,order); b*=mix(.5,1.,order);
+  c=vW*b*1.5+mix(vW*.6,vCl,smoothstep(.05,.4,r))*d*(.12+1.35*arm)*(1.+n*1.5); c+=vec3(1.,.3,.5)*d*pow(arm,3.)*smoothstep(.25,.6,n)*.9; c+=vec3(.7,.85,1.3)*(exp(-r*r*900.)*7.+exp(-r*r*60.)*.6)*vH.y;
+  c*=1.+1.6*(1.-order); gl_FragColor=vec4(c*vL,1.); }`;
 
 export class Chart {
   constructor() {
@@ -71,6 +78,7 @@ export class Chart {
       uSkip: { value: new V3(1e6, 0, 0) },
     };
     this.jobs = {};
+    this.histories = new WeakMap();
     this.points = new THREE.Points(
       new THREE.BufferGeometry(),
       glowing({
@@ -128,13 +136,22 @@ export class Chart {
     this.neb.frustumCulled = false;
     this.neb.renderOrder = 1;
     this.scene.add(this.neb);
-    this.cu = { uScale: this.u.uScale, uK: { value: 0 }, uTime: this.u.uTime };
+    this.cu = {
+      uScale: this.u.uScale,
+      uK: { value: 0 },
+      uTime: this.u.uTime,
+      uOrder: { value: 1 },
+      uBlue: { value: 0.3 },
+      uR: { value: 300 },
+      uOld: { value: OLD_STARS },
+      uYoung: { value: YOUNG_STARS },
+    };
     this.cloud = new THREE.Points(
       new THREE.BufferGeometry(),
       glowing({
         uniforms: this.cu,
         vertexShader:
-          'uniform float uScale,uK; attribute vec3 aC; attribute float aP; varying vec3 vC; void main(){ vec4 v=modelViewMatrix*vec4(position,1.); float d=max(1.,-v.z),s=aP*uScale/d; gl_PointSize=clamp(s,1.2,uScale*.2); vC=aC*uK*min(1.,s*.9)*smoothstep(3.,40.,d)*(aP>6.?.09:1.); gl_Position=projectionMatrix*v; }',
+          'uniform float uScale,uK,uOrder,uBlue,uR; uniform vec3 uOld,uYoung; attribute vec3 aC; attribute float aP; varying vec3 vC; void main(){ vec3 placed=position; float late=1.-uOrder,far=length(placed.xz)/uR,an=late*(2.4+1.6/(far+.3)); placed.xz=mat2(cos(an),sin(an),-sin(an),cos(an))*placed.xz*(1.+late*(fract(aP*91.7)*1.6-.3)); placed.y=placed.y*(1.+late*6.)+late*uR*.22*(fract(aP*37.3)-.5); vec4 v=modelViewMatrix*vec4(placed,1.); float d=max(1.,-v.z),s=aP*uScale/d; gl_PointSize=clamp(s,1.2,uScale*.2); vC=aC*mix(uOld,uYoung,uBlue)*uK*min(1.,s*.9)*smoothstep(3.,40.,d)*(aP>6.?.09:1.); gl_Position=projectionMatrix*v; }',
         fragmentShader:
           'precision highp float; varying vec3 vC; void main(){ float r=length(gl_PointCoord-.5)*2.; if(r>1.) discard; gl_FragColor=vec4(vC*pow(1.-r,1.7),1.); }',
       }),
@@ -142,10 +159,15 @@ export class Chart {
     this.cloud.frustumCulled = false;
     this.cloud.renderOrder = 2;
     this.scene.add(this.cloud);
-    this.gu = { uTime: this.u.uTime, uNow: this.u.uNow, uK: { value: 1 }, uOwn: { value: 1 } };
+    this.guest = new THREE.Points(this.cloud.geometry, this.cloud.material);
+    this.guest.frustumCulled = false;
+    this.guest.renderOrder = 2;
+    this.guest.visible = false;
+    this.cloud.add(this.guest);
+    this.gu = { uTime: this.u.uTime, uK: { value: 1 }, uOwn: { value: 1 } };
     this.webu = { uScale: this.u.uScale, uNow: this.u.uNow, uK: { value: 1 } };
     this.gal = new THREE.Mesh(
-      inst(700, [
+      inst(MOST_GALAXIES + MOST_GUESTS, [
         ['iP', 4],
         ['iN', 4],
         ['iG', 4],
@@ -156,7 +178,7 @@ export class Chart {
       glowing({
         uniforms: this.gu,
         vertexShader:
-          'uniform float uNow,uTime,uK,uOwn; attribute vec4 iP; attribute vec4 iN; attribute vec4 iG; attribute vec4 iH; attribute vec3 iW; attribute vec3 iC; varying vec2 vUv; varying vec4 vG; varying vec4 vH; varying vec3 vW; varying vec3 vCl; varying float vL; void main(){ vUv=position.xy; vG=iG; vH=iH; vW=iW; vCl=iC; float grow=smoothstep(iH.x,iH.x+1400.,uNow); vL=grow*(1.+1.5*(1.-grow)); vec4 c=modelViewMatrix*vec4(iP.xyz,1.); vec2 q=position.xy*iP.w*(.25+.75*grow); vec4 v; if(iG.x>1.5&&iG.x<2.5) v=c+vec4(q,0.,0.); else { vec3 n=normalize(iN.xyz),x=normalize(cross(n,vec3(.3,.2,.93))),y=cross(n,x); float a=iN.w+uTime*.01*sign(iG.z); vec2 k=mat2(cos(a),sin(a),-sin(a),cos(a))*q; v=modelViewMatrix*vec4(iP.xyz+x*k.x+y*k.y,1.); } vL*=smoothstep(120.,45.,-c.z)*smoothstep(.4,2.2,-c.z)*(iH.w>.5?uOwn:uK); gl_Position=projectionMatrix*v; if(vL<.002) gl_Position=vec4(2.,2.,2.,1.); }',
+          'uniform float uTime,uK,uOwn; attribute vec4 iP; attribute vec4 iN; attribute vec4 iG; attribute vec4 iH; attribute vec3 iW; attribute vec3 iC; varying vec2 vUv; varying vec4 vG; varying vec4 vH; varying vec3 vW; varying vec3 vCl; varying float vL; void main(){ vUv=position.xy; vG=iG; vH=iH; vW=iW; vCl=iC; vL=iH.x; vec4 c=modelViewMatrix*vec4(iP.xyz,1.); vec2 q=position.xy*iP.w; vec4 v; if(iG.x>1.5&&iG.x<2.5) v=c+vec4(q,0.,0.); else { vec3 n=normalize(iN.xyz),x=normalize(cross(n,vec3(.3,.2,.93))),y=cross(n,x); float a=iN.w+uTime*.01*sign(iG.z); vec2 k=mat2(cos(a),sin(a),-sin(a),cos(a))*q; v=modelViewMatrix*vec4(iP.xyz+x*k.x+y*k.y,1.); } vL*=smoothstep(120.,45.,-c.z)*smoothstep(.4,2.2,-c.z)*(iH.w>.5?uOwn:uK); gl_Position=projectionMatrix*v; if(vL<.002) gl_Position=vec4(2.,2.,2.,1.); }',
         fragmentShader: GALAXY,
       }),
     );
@@ -343,15 +365,75 @@ export class Chart {
     }
   }
 
+  stateOf(galaxy) {
+    if (!this.histories.has(galaxy)) {
+      this.histories.set(galaxy, historyOf(galaxy));
+    }
+
+    return galaxyAt(galaxy, this.u.uNow.value, this.histories.get(galaxy));
+  }
+
+  glow({ light, size }) {
+    return (0.3 + 0.7 * light) * size ** 2;
+  }
+
+  grow() {
+    const state = this.stateOf(this.g);
+
+    this.cu.uOrder.value = state.order;
+    this.cu.uBlue.value = state.blue;
+    this.cu.uR.value = this.g.R;
+    this.cloud.scale.setScalar(state.size);
+
+    this.placeGuest(state.guest);
+    this.build();
+
+    return state;
+  }
+
+  placeGuest(guest) {
+    this.guest.visible = Boolean(guest);
+    if (!guest) {
+      return;
+    }
+
+    const { angle, size } = guest;
+    const away = guest.away * this.g.R;
+
+    this.guest.position.set(Math.cos(angle) * away, away * 0.18, Math.sin(angle) * away);
+    this.guest.rotation.set(0.7, angle, 0.4);
+    this.guest.scale.setScalar(size);
+  }
+
   build() {
-    const key = this.g.key + this.g.seed;
+    const { type } = this.stateOf(this.g),
+      key = `${this.g.key}|${this.g.seed}|${type}`;
     if (this.making === key) {
       return;
     }
 
     this.making = key;
-    this.built = '';
-    this.jobs.cloud = this.scatter(this.g);
+    if (this.built !== this.g.key) {
+      this.built = '';
+    }
+
+    this.jobs.cloud = this.scatter({ ...this.g, type, thick: this.thicknessAs(type) });
+  }
+
+  thicknessAs(type) {
+    if (type === this.g.type) {
+      return this.g.thick;
+    }
+
+    return type === SHAPE.round ? 0.7 : 0.05;
+  }
+
+  get galaxyInView() {
+    if (this.level === 'stars') {
+      return null;
+    }
+
+    return this.level === 'universe' ? this.gsel : this.g;
   }
 
   *scatter(G) {
@@ -405,7 +487,7 @@ export class Chart {
     g.setAttribute('aC', new THREE.BufferAttribute(c.slice(0, i * 3), 3));
     g.setAttribute('aP', new THREE.BufferAttribute(s.slice(0, i), 1));
     this.cloud.geometry.dispose();
-    this.cloud.geometry = g;
+    this.cloud.geometry = this.guest.geometry = g;
     this.built = G.key;
   }
 
@@ -418,13 +500,14 @@ export class Chart {
       st = stretch(this.u.uNow.value),
       at = F.goal.clone().multiplyScalar(1 / st),
       key = `${[at.x, at.y, at.z].map((v) => Math.round(v / 11)).join() + this.cfg.seed}|${this.g.key}`,
-      move = Math.abs(st - (this.st || 0)) > 0.004;
-    if (key === this.gkey && !move && !force) {
+      move = Math.abs(st - (this.st || 0)) > 0.004,
+      timeStep = Math.floor(this.u.uNow.value / 8);
+    if (key === this.gkey && !move && !force && timeStep === this.drawnTimeStep) {
       return;
     }
 
     if (key !== this.gkey) {
-      this.galaxies = galaxiesAround(this.cfg, at, 4).slice(0, 700);
+      this.galaxies = galaxiesAround(this.cfg, at, 4).slice(0, MOST_GALAXIES);
       this.gkey = key;
       if (!this.threads || this.webSeed !== this.cfg.seed || at.distanceTo(this.webAt) > 26) {
         this.webSeed = this.cfg.seed;
@@ -434,24 +517,38 @@ export class Chart {
       }
     }
 
-    this.st = st;
-    const g = this.gal.geometry,
-      A = g.attributes,
-      mine = this.g.key;
-    this.galaxies.forEach((q, i) => {
-      A.iP.array.set([q.x * st, q.y * st, q.z * st, 0.6 + q.R / 175], i * 4);
-      A.iN.array.set([...q.n, q.seed % 6.28], i * 4);
-      A.iG.array.set([q.type, q.arms, q.twist, q.thick], i * 4);
-      A.iH.array.set([q.born, q.active ? 1 : 0, q.seed % 997, q.key === mine ? 1 : 0], i * 4);
-      A.iW.array.set(tone(q.warm, 0.8, 0.8), i * 3);
-      A.iC.array.set(tone(q.cool, 0.7, 0.74), i * 3);
-    });
-    g.instanceCount = this.galaxies.length;
-    for (const k of ['iP', 'iN', 'iG', 'iH', 'iW', 'iC']) {
-      A[k].needsUpdate = true;
+    this.drawnTimeStep = timeStep;
+    this.place(st);
+    if (move || force || this.st === undefined) {
+      this.st = st;
+      this.spread(st);
     }
+  }
 
-    this.spread(st);
+  place(spread) {
+    const { geometry } = this.gal;
+    const looks = galaxyLooks(this.galaxies, {
+      stateOf: (galaxy) => this.stateOf(galaxy),
+      spread,
+      ownKey: this.g.key,
+      mostGuests: MOST_GUESTS,
+    });
+
+    looks.forEach((look, i) => this.placeOne(geometry.attributes, look, i));
+    geometry.instanceCount = looks.length;
+
+    for (const name of ['iP', 'iN', 'iG', 'iH', 'iW', 'iC']) {
+      geometry.attributes[name].needsUpdate = true;
+    }
+  }
+
+  placeOne({ iP, iN, iG, iH, iW, iC }, look, i) {
+    iP.array.set([...look.at, look.size], i * 4);
+    iN.array.set([...look.n, look.seed % 6.28], i * 4);
+    iG.array.set([look.type, look.arms, look.twist, look.order], i * 4);
+    iH.array.set([look.light, look.quasar, look.seed % 997, look.own ? 1 : 0], i * 4);
+    iW.array.set(tone(look.warm, 0.8, 0.8), i * 3);
+    iC.array.set(tone(look.cool, 0.35 + 0.45 * look.blue, 0.74), i * 3);
   }
 
   *weave(at) {
@@ -625,9 +722,7 @@ export class Chart {
     const k = smooth(38, 130, this.dist);
     this.u.uK.value = 1 - k * 0.92;
     this.nu.uK.value = 1 - 0.75 * k;
-    this.cu.uK.value =
-      (0.05 + 0.95 * smooth(24, 130, this.dist)) *
-      (0.3 + 0.7 * smooth(this.g.born, this.g.born + 1400, this.u.uNow.value));
+    this.cu.uK.value = (0.05 + 0.95 * smooth(24, 130, this.dist)) * this.glow(this.grow());
     const d = new V3(
         Math.cos(this.pitch) * Math.cos(this.yaw),
         Math.sin(this.pitch),
@@ -643,7 +738,7 @@ export class Chart {
     };
   }
 
-  about(g = this.gsel) {
-    return `${SHAPES[g.type]}${g.active ? ' with a burning quasar core' : ''}`;
+  about(galaxy = this.gsel) {
+    return describeGalaxy(this.stateOf(galaxy));
   }
 }

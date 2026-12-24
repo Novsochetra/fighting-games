@@ -53,6 +53,7 @@ function makeGalaxy(base, gx, gy, gz, i) {
 
   return {
     key: `${gx},${gy},${gz},${i}`,
+    home,
     seed: r.int(1e9),
     type,
     R,
@@ -66,7 +67,7 @@ function makeGalaxy(base, gx, gy, gz, i) {
     x: home ? 0 : (gx + r.next() - 0.5) * VOID,
     y: home ? 0 : (gy + r.next() - 0.5) * VOID,
     z: home ? 0 : (gz + r.next() - 0.5) * VOID,
-    born: home ? 400 : Math.round(350 + 5200 * Math.pow(r.next(), 2.6)),
+    born: home ? 400 : Math.round(350 + 5200 * Math.pow(r.next(), 3.6)),
     name: placeName(base, gx, gy, gz, i, 61),
   };
 }

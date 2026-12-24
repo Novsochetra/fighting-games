@@ -1,0 +1,70 @@
+// `time` is in millions of years. `first` marks what only the first
+// star's story has: a star visited later joins as its own planets are about to be born. `speed` is the
+// pace time falls to, in millions of years a second, unless the player has set their own.
+export const DAWN_CAPTIONS = [
+  {
+    time: 10,
+    first: true,
+    era: 'The big bang',
+    mark: 'end',
+    title: () => 'Everything is born in one flash',
+    text: 'Space itself begins to stretch',
+  },
+  {
+    time: 110,
+    first: true,
+    era: 'Dark age',
+    mark: 'air',
+    title: () => 'The dark age',
+    text: 'Only gas, cooling down. Nothing shines yet',
+  },
+  {
+    time: 220,
+    first: true,
+    era: 'First stars',
+    mark: 'plant',
+    title: () => 'The first stars light up',
+    text: 'They shine inside long threads of gas',
+  },
+  {
+    time: 400,
+    speed: 16,
+    first: true,
+    era: 'Galaxies are born',
+    mark: 'sea',
+    title: () => 'The first galaxies are born',
+    text: 'Gas falls together, and billions of stars light up in each one',
+  },
+  {
+    time: 600,
+    first: true,
+    era: 'Your galaxy forms',
+    mark: 'sea',
+    title: ({ galaxy }) => `This one is ${galaxy}`,
+    text: 'One galaxy among countless others',
+  },
+  {
+    time: 710,
+    speed: 30,
+    first: true,
+    era: 'A dying star',
+    mark: 'air',
+    title: () => 'Deep in one of its arms',
+    text: 'A giant old star is about to die',
+  },
+  {
+    time: 820,
+    era: 'Dust and ash',
+    mark: 'end',
+    title: () => 'A star explodes',
+    text: 'Its dust holds everything planets and life are made of',
+  },
+  {
+    time: 1000,
+    speed: 8,
+    era: 'Age of planets',
+    mark: 'sea',
+    title: ({ planets, star }) => `${planets} planets are born around ${star}`,
+    text: 'One star among billions. Pick a planet, or let time run',
+  },
+];
