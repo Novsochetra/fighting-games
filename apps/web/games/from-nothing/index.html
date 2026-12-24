@@ -60,6 +60,11 @@
     <link rel="stylesheet" href="styles/guide.css" />
     <link rel="stylesheet" href="styles/touch.css" />
     <link rel="stylesheet" href="styles/small-screens.css" />
+    <link rel="stylesheet" href="styles/phone.css" />
+    <link rel="stylesheet" href="styles/phone-lists.css" />
+    <link rel="stylesheet" href="styles/phone-time.css" />
+    <link rel="stylesheet" href="styles/phone-buttons.css" />
+    <link rel="stylesheet" href="styles/phone-panels.css" />
     <script type="module" src="src/main.js"></script>
   </head>
   <body class="void">
@@ -121,7 +126,19 @@
         </svg>
       </button>
       <button id="help" data-key="K" aria-haspopup="dialog">Keys</button>
-      <button id="open" data-key="O" aria-expanded="false" aria-controls="panel">Customize</button>
+      <button
+        id="open"
+        data-key="O"
+        aria-label="Customize"
+        aria-expanded="false"
+        aria-controls="panel"
+      >
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path class="shut" d="M4 7h9M19 7h1M4 17h1M11 17h9M16 4v6M8 14v6" />
+          <path class="opened" d="M5 5l14 14M19 5L5 19" />
+        </svg>
+        <span>Customize</span>
+      </button>
     </div>
     <section id="panel" class="frame" hidden aria-label="Customize">
       <div id="tabs" role="tablist"></div>
@@ -136,8 +153,14 @@
     </dialog>
 
     <div id="tip" hidden></div>
-    <footer id="time" class="frame">
-      <button id="play" data-key="P" aria-label="Play time">Play</button>
+    <footer id="time">
+      <button id="play" data-key="P" aria-label="Play time">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path class="start" d="M7 4l13 8-13 8z" />
+          <path class="stop" d="M7 4h4v16H7zM14 4h4v16h-4z" />
+        </svg>
+        <span>Play</span>
+      </button>
       <div id="clock"><strong id="age">0</strong><span id="era"></span></div>
       <div
         id="track"
@@ -157,8 +180,20 @@
           value="50"
           aria-label="Speed of time"
       /></label>
-      <button id="prev" data-key="&lt;" aria-label="Previous big moment"><span>Back</span></button>
-      <button id="next" data-key="&gt;" aria-label="Next big moment"><span>Next</span></button>
+      <button id="prev" data-key="&lt;" aria-label="Previous big moment">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 4L4 12l13 8z" /></svg>
+        <span>Back</span>
+      </button>
+      <button id="next" data-key="&gt;" aria-label="Next big moment">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z" /></svg>
+        <span>Next</span>
+      </button>
+      <button id="unfold" aria-label="Travel in time" aria-expanded="false" aria-controls="track">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path class="shut" d="M5 16l7-8 7 8" />
+          <path class="opened" d="M5 8l7 8 7-8" />
+        </svg>
+      </button>
     </footer>
   </body>
 </html>

@@ -98,3 +98,31 @@ button[data-key]::after {
     display: none;
   }
 }
+
+button .icon {
+  display: none;
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 2;
+}
+
+#time .icon {
+  width: 16px;
+  height: 16px;
+  fill: currentcolor;
+  stroke: none;
+}
+
+#unfold .icon {
+  fill: none;
+  stroke: currentcolor;
+}
+
+button:not([aria-expanded='true']) .opened,
+button[aria-expanded='true'] .shut,
+#play:not(.playing) .stop,
+#play.playing .start {
+  display: none;
+}

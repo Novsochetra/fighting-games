@@ -1,5 +1,6 @@
 import * as THREE from '../vendor/three/three.module.min.js';
 import { clamp, lerp, smooth } from '../sim/core.js';
+import { isAlone } from '../sim/star-fate.js';
 import { galaxyByKey, starsAround, starState, skyOf, skyAt } from '../sim/galaxy.js';
 
 const V3 = THREE.Vector3,
@@ -258,7 +259,7 @@ export class Voyage {
     this.scene.add(g.ship.group);
     g.ship.use(null);
     g.ship.group.visible = true;
-    g.shipFor = -1;
+    g.shipFor = null;
     g.alt = null;
   }
 
@@ -282,7 +283,7 @@ export class Voyage {
     S.speed *= L;
     S.auto = S.face = null;
     g.blend = null;
-    g.shipFor = -1;
+    g.shipFor = null;
     let best = -1,
       bd = Infinity;
     P.forEach((q, i) => {
@@ -292,8 +293,8 @@ export class Voyage {
         best = i;
       }
     });
-    g.focus = Math.max(0, best);
-    S.rel.copy(world).sub(g.planetPos(P[g.focus]));
+    g.focus = P.length ? Math.max(0, best) : -1;
+    S.rel.copy(world).sub(g.planetPos(g.worldAt(g.focus)));
     if (auto) {
       g.course(g.bestWorld());
     }
@@ -342,6 +343,7 @@ export class Voyage {
         q,
         s:
           ({ new: 0, alive: 4, forming: 30, dead: 40 }[starState(q, now)] ?? 999) +
+          (isAlone(q) ? 20 : 0) +
           Math.hypot(q.x - p.x, q.y - p.y, q.z - p.z),
       }))
       .sort((a, b) => a.s - b.s);

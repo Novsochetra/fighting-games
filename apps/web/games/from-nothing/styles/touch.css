@@ -1,7 +1,10 @@
-/* it keeps its size while hidden, so the stick can be placed before it shows */
+/* it keeps its size while hidden, so the stick can be placed before it shows; the skin leaves room
+   for the thin bar of a phone, so a tablet's taller bar lifts the whole layer */
 #touch {
+  --phone-bar: 68px;
+
   position: fixed;
-  inset: 0;
+  inset: 0 0 calc(var(--time-bar) - var(--phone-bar));
   visibility: hidden;
   pointer-events: none;
 }
@@ -35,4 +38,10 @@
 .pad-lever.on .pad-knob {
   background: var(--key-on);
   color: var(--night);
+}
+
+[data-situation='walk'] [data-control='sink'],
+[data-situation='ship'] :is([data-control='rise'], [data-control='sink'], [data-control='fly']),
+body:not([data-situation='ship']) [data-control='boost'] {
+  display: none;
 }

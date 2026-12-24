@@ -1,0 +1,60 @@
+@media (max-width: 640px), (max-height: 480px) and (max-width: 1180px) {
+  #acts {
+    bottom: calc(var(--time-bar) + 4px);
+    width: max-content;
+    max-width: calc(100vw - 20px);
+    gap: 4px;
+  }
+
+  #acts button {
+    min-height: 46px;
+    padding: 4px 18px;
+    font-size: var(--font-size-tab);
+    white-space: normal;
+  }
+
+  .landed #act,
+  body[data-situation='ship'] #fly {
+    position: fixed;
+    right: calc(14px + var(--safe-right));
+    bottom: calc(8px + var(--safe-bottom));
+    min-height: var(--strip);
+    padding: 0 14px;
+  }
+
+  .landed #acts,
+  body[data-situation='ship'] #acts {
+    right: 0;
+    left: 0;
+    display: flex;
+    width: auto;
+    max-width: none;
+    justify-content: center;
+    transform: none;
+    pointer-events: none;
+  }
+
+  .landed #acts button,
+  body[data-situation='ship'] #acts button {
+    pointer-events: auto;
+  }
+
+  .unfolded.landed #act,
+  .unfolded[data-situation='ship'] #fly {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) and (orientation: portrait) {
+  body[data-situation='ship'] #acts {
+    bottom: calc(var(--time-bar) + 156px);
+  }
+}
+
+/* fingers pinch to zoom, so only the change of view needs a button */
+@media (pointer: coarse) {
+  #zoom button:not([data-z='view']),
+  body:not(.landed) #zoom {
+    display: none;
+  }
+}

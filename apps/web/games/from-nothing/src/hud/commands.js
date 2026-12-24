@@ -11,7 +11,7 @@ function groundCommands(ui) {
 
     lamp() {
       game.opt.lamp = !game.opt.lamp;
-      ui.flash(game.opt.lamp ? 'Light on' : 'Light off');
+      ui.messages.flash(game.opt.lamp ? 'Light on' : 'Light off');
     },
   };
 }

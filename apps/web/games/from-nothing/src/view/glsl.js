@@ -62,7 +62,7 @@ float heightAt(vec3 d,float detail){
 `;
 
 export const AIR_UNIFORMS = `
-uniform vec3 uSun; uniform vec3 uSunCol; uniform vec3 uRay; uniform vec3 uHazeCol; uniform vec4 uAir; uniform float uHaze; uniform vec3 uCam; uniform float uNight;
+uniform vec3 uSun; uniform vec3 uSunCol; uniform vec3 uRay; uniform vec3 uHazeCol; uniform vec4 uAir; uniform float uHaze; uniform vec3 uCam; uniform float uNight; uniform float uClear;
 `;
 
 export const AIR = `
@@ -72,14 +72,15 @@ vec3 sunlight(vec3 p){
   float k=exp(-max(r-uAir.x,0.)/uAir.y);
   return uSunCol*exp(-(uRay*k+uHaze*.16*k)*min(sunPath(c+dip*.6),38.))*smoothstep(-.09,.05,c+dip);
 }
-vec3 air(vec3 o,vec3 d,float far,int n,out vec3 see){
+float nearAir(float t){ return mix(.1,1.,smoothstep(uAir.y*2.,uAir.y*13.,t)); }
+vec3 airThinned(vec3 o,vec3 d,float far,int n,float thinned,out vec3 see){
   see=vec3(1.); if(uAir.w<.0005&&uHaze<.0005) return vec3(0.);
   float b=dot(o,d),c=dot(o,o)-uAir.z*uAir.z,q=b*b-c; if(q<0.) return vec3(0.);
   q=sqrt(q); float t0=max(0.,-b-q),t1=min(far,-b+q); if(t1<=t0) return vec3(0.);
   float cs=dot(d,uSun),ph=.0597*(1.+cs*cs)*1.35,g=.74,mie=.0796*(1.-g*g)/pow(1.+g*g-2.*g*cs,1.5)+.03;
   vec3 sum=vec3(0.); float last=t0;
   for(int i=0;i<n;i++){
-    float e=(float(i)+1.)/float(n); e*=mix(e,1.,.35); float t=mix(t0,t1,e),dt=t-last; vec3 p=o+d*(last+dt*.5); last=t;
+    float e=(float(i)+1.)/float(n); e*=mix(e,1.,.35); float t=mix(t0,t1,e),dt=t-last,mid=last+dt*.5; vec3 p=o+d*mid; last=t; dt*=mix(1.,nearAir(mid),thinned);
     float h=max(length(p)-uAir.x,0.),k=exp(-h/uAir.y)*dt/uAir.y,m=uHaze*exp(-h/(uAir.y*.55))*dt/(uAir.y*.55);
     vec3 tau=uRay*k+m*.5*(1.3-.3*uHazeCol),cut=exp(-tau); vec3 L=sunlight(p);
     vec3 glow=(L*(uRay*k*ph*3.1)+L*uHazeCol*m*mie*2.4+uSunCol*(uRay*k+uHazeCol*m)*.018*smoothstep(-.25,.2,dot(normalize(p),uSun)));
@@ -87,6 +88,8 @@ vec3 air(vec3 o,vec3 d,float far,int n,out vec3 see){
   }
   return sum;
 }
+vec3 air(vec3 o,vec3 d,float far,int n,out vec3 see){ return airThinned(o,d,far,n,uClear,see); }
+vec3 openSky(vec3 o,vec3 d,float far,int n,out vec3 see){ return airThinned(o,d,far,n,0.,see); }
 `;
 
 export const LIGHT = `

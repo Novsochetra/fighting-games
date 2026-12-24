@@ -9,6 +9,7 @@
   --plate: rgba(5, 7, 9, 0.84);
   --plate-solid: rgba(5, 7, 9, 0.93);
   --shade-story: radial-gradient(closest-side, rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0));
+  --shade-top: linear-gradient(rgba(5, 7, 9, 0.72), rgba(5, 7, 9, 0));
   --plate-lit: rgba(255, 255, 255, 0.16);
   --edge: rgba(255, 255, 255, 0.86);
   --hair: rgba(255, 255, 255, 0.2);

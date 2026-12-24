@@ -56,3 +56,10 @@
     calc(var(--top-left) + var(--bend)) var(--rim)
   );
 }
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(-12px) scaleX(0.7);
+  }
+}

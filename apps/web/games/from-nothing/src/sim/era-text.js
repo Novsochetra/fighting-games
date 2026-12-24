@@ -16,12 +16,16 @@ function planetEra({ kind, stage, magma }, starIsDead) {
   return magma > 0.2 ? 'Molten world' : STAGES[stage];
 }
 
-function systemEra({ starIsDead, starSwell }) {
+function systemEra({ starIsDead, starSwell, starIsAlone }) {
   if (starIsDead) {
     return 'After the star';
   }
 
-  return starSwell > 0.1 ? 'The star is dying' : 'Age of planets';
+  if (starSwell > 0.1) {
+    return 'The star is dying';
+  }
+
+  return starIsAlone ? 'A star alone' : 'Age of planets';
 }
 
 function eraHere(place) {

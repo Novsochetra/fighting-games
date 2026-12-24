@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { shortcutFor, situationOf } from '../../../src/input/shortcuts.js';
 
-const onGround = (ground) => situationOf({ mode: 'ground', ground, hasPlanets: true });
+const onGround = (ground) => situationOf({ mode: 'ground', ground, isBorn: true });
 const press = (code, situation, isPanelOpen = false) =>
   shortcutFor(code, { situation, isPanelOpen });
 
@@ -13,13 +13,19 @@ describe('what the player is doing', () => {
   });
 
   it('is early until there are planets to look at', () => {
-    expect(situationOf({ mode: 'cosmic', hasPlanets: false })).toBe('early');
-    expect(situationOf({ mode: 'orbit', hasPlanets: false })).toBe('early');
-    expect(situationOf({ mode: 'orbit', hasPlanets: true })).toBe('orbit');
+    expect(situationOf({ mode: 'cosmic', isBorn: false })).toBe('early');
+    expect(situationOf({ mode: 'orbit', isBorn: false })).toBe('early');
+    expect(situationOf({ mode: 'orbit', isBorn: true })).toBe('orbit');
+  });
+
+  it('is at a lone star when there is nowhere to land', () => {
+    expect(situationOf({ mode: 'orbit', isBorn: true, isStarAlone: true })).toBe('star');
+    expect(situationOf({ mode: 'orbit', isBorn: false, isStarAlone: true })).toBe('early');
+    expect(situationOf({ mode: 'map', isBorn: true, isStarAlone: true })).toBe('map');
   });
 
   it('is sailing in open space too', () => {
-    expect(situationOf({ mode: 'deep', hasPlanets: false })).toBe('ship');
+    expect(situationOf({ mode: 'deep', isBorn: false })).toBe('ship');
   });
 });
 
@@ -28,6 +34,7 @@ describe('the shortcut of a key', () => {
     expect(press('KeyT', 'walk')).toEqual({ command: 'takeOff' });
     expect(press('KeyT', 'orbit')).toEqual({ command: 'land' });
     expect(press('KeyT', 'map')).toBeNull();
+    expect(press('KeyG', 'star')).toEqual({ command: 'ship' });
   });
 
   it('keeps Space for jumping and rising on the ground', () => {

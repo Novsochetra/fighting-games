@@ -1,0 +1,71 @@
+@media (max-width: 640px), (max-height: 480px) and (max-width: 1180px) {
+  #narration,
+  #acts:has(button:not([hidden])) ~ #narration {
+    bottom: calc(var(--time-bar) + 52px);
+    width: 100vw;
+    padding: 24px 20px;
+  }
+
+  #busy {
+    bottom: calc(var(--time-bar) + 60px);
+    padding: 8px 16px;
+  }
+
+  #panel {
+    top: auto;
+    right: calc(var(--gap) + var(--safe-right));
+    bottom: var(--time-bar);
+    left: calc(var(--gap) + var(--safe-left));
+    width: auto;
+    height: min(56vh, 520px);
+  }
+
+  #tabs {
+    flex-wrap: nowrap;
+    gap: 4px;
+    padding: 12px 24px 10px 14px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  #tabs button {
+    flex: none;
+  }
+
+  body.panelled :is(#zoom, #acts, #touch, #toasts) {
+    display: none;
+  }
+
+  #card {
+    width: calc(100vw - 20px);
+    max-height: 46vh;
+  }
+
+  body:has(#card:not([hidden])) #touch {
+    display: none;
+  }
+}
+
+@media (max-height: 480px) and (max-width: 1180px) {
+  :root {
+    --under-title: calc(56px + var(--safe-top));
+  }
+
+  #panel {
+    left: auto;
+    width: min(420px, 60vw);
+    height: auto;
+    top: calc(60px + var(--safe-top));
+  }
+
+  #card {
+    width: min(360px, 50vw);
+    max-height: 60vh;
+  }
+
+  /* the keys stand on the right, so the messages move beside the small buttons at the top */
+  .landed #toasts {
+    top: calc(10px + var(--safe-top));
+    right: calc(120px + var(--safe-right));
+  }
+}

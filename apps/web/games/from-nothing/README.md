@@ -25,6 +25,10 @@ repo root).
 
 - Press **K** for every key. The keys of the moment are also at the edge of the screen.
 - The ribbon at the bottom is time: drag it to travel, scroll on it to zoom, click a mark to jump.
+- On a phone, a stick and round keys move the astronaut and the ship, and two fingers zoom. Time
+  folds to a small bar on the ground and in the ship; its arrow opens the ribbon.
+- Some stars shine alone, with no planets: dead stars, small stars, and red and blue giants that end
+  as black holes. On the map a ring marks a star with planets.
 - Galaxies live too. Each gathers from gas, settles into arms, swallows small ones, and may crash into
   another and end round and red. Open the star map, pick **Galaxy**, and the ribbon shows its life.
 - **Customize** changes the planet, the weather, life and the laws of nature, and makes new species.

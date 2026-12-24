@@ -1,5 +1,6 @@
 import * as THREE from '../vendor/three/three.module.min.js';
 import { Rng, clamp, lerp, smooth, hashInt } from '../sim/core.js';
+import { BLUE_GIANT, tintInShader } from '../art/star-tints.js';
 import { NOISE } from './glsl.js';
 import { starColor } from './planet.js';
 
@@ -354,6 +355,8 @@ void main(){ vec3 v=normalize(vP),p=-vC/uR; float b=dot(p,v),far=dot(p,p)-b*b; i
   for(int i=0;i<130;i++){ float r=length(p); near=min(near,r); if(r<1.02){ see=0.; break; } if(r>14.5&&dot(p,v)>0.) break; float dt=max(.045,r*.075); v+=-1.5*h2*p/pow(r,5.)*dt; vec3 q=p+v*dt; float k=dot(q,n); if(k*side<0.){ vec3 m=mix(p,q,abs(side)/(abs(side)+abs(k)+1e-5)); vec4 d=disk(m,normalize(v),n); col+=see*d.rgb*d.a; see*=1.-d.a*.92; } side=k; p=q; }
   col+=vec3(1.,.72,.42)*exp(-abs(near-1.55)*9.)*.5*see; col+=vec3(1.,.55,.25)*.10*exp(-near*.55)*see; gl_FragColor=vec4(col*uPower,1.-see*(1.-smoothstep(.02,.0,0.))); gl_FragColor.a=1.-see; }`;
 
+const BOILING = { red: 1, hyper: 1 };
+
 export class StarView {
   constructor() {
     this.group = new THREE.Group();
@@ -362,6 +365,7 @@ export class StarView {
       uTime: { value: 0 },
       uSwell: { value: 0 },
       uPower: { value: 1 },
+      uBoil: { value: 0 },
     };
     this.ball = new THREE.Mesh(
       new THREE.IcosahedronGeometry(1, 12),
@@ -369,7 +373,7 @@ export class StarView {
         uniforms: this.u,
         vertexShader:
           'varying vec3 vP; varying vec3 vN; void main(){ vP=position; vN=normalMatrix*position; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }',
-        fragmentShader: `precision highp float; precision highp int; uniform vec3 uC; uniform float uTime,uPower; varying vec3 vP; varying vec3 vN; ${NOISE} void main(){ vec3 d=normalize(vP); float n=noise3(d*7.+uTime*.05,3)+.6*noise3(d*17.-uTime*.08,4)+.4*noise3(d*41.+uTime*.1,5); float m=pow(max(normalize(vN).z,0.),.55); gl_FragColor=vec4(uC*(2.6+n*1.5)*(.35+.75*m)*uPower,1.); }`,
+        fragmentShader: `precision highp float; precision highp int; uniform vec3 uC; uniform float uTime,uPower,uBoil; varying vec3 vP; varying vec3 vN; ${NOISE} void main(){ vec3 d=normalize(vP); float n=noise3(d*7.+uTime*.05,3)+.6*noise3(d*17.-uTime*.08,4)+.4*noise3(d*41.+uTime*.1,5); float m=pow(max(normalize(vN).z,0.),.55); vec3 calm=uC*(2.6+n*1.5)*(.35+.75*m); float cells=noise3(d*2.3+uTime*.02,9)+.55*noise3(d*5.5-uTime*.03,10)+n*.28; float heat=smoothstep(-.55,.75,cells); float blue=step(.5,uC.b); vec3 red=(uC*uC*mix(.12,1.15,heat)+uC*pow(heat,4.)*.55)*(.3+.85*m); float veins=pow(1.-abs(noise3(d*4.2+n*.12-uTime*.02,11)),5.); vec3 hot=mix(uC*uC*uC*${tintInShader(BLUE_GIANT.cool)},uC*${tintInShader(BLUE_GIANT.hot)},heat)+uC*veins*heat*1.1; hot+=uC*${tintInShader(BLUE_GIANT.rim)}*pow(1.-m,2.5); vec3 boiling=mix(red,hot,blue); gl_FragColor=vec4(mix(calm,boiling,uBoil)*uPower,1.); }`,
       }),
     );
     this.halo = new THREE.Mesh(
@@ -382,7 +386,7 @@ export class StarView {
         vertexShader:
           'varying vec2 vUv; void main(){ vUv=uv*2.-1.; vec4 v=modelViewMatrix*vec4(0.,0.,0.,1.); float s=length(modelMatrix[0].xyz); gl_Position=projectionMatrix*(v+vec4(position.xy*s,0.,0.)); }',
         fragmentShader:
-          'precision highp float; uniform vec3 uC; uniform float uPower; varying vec2 vUv; void main(){ float r=length(vUv); float a=(.007/(r*r+.006)+.07*exp(-r*5.))*smoothstep(1.,.35,r); gl_FragColor=vec4(uC*a*uPower,1.); }',
+          'precision highp float; uniform vec3 uC; uniform float uPower,uBoil,uTime; varying vec2 vUv; void main(){ float r=length(vUv); float a=(.007/(r*r+.006)+.07*exp(-r*5.))*smoothstep(1.,.35,r); float angle=atan(vUv.y,vUv.x),rays=.5+.5*sin(angle*5.+2.*sin(angle*3.+uTime*.05))*sin(angle*13.-uTime*.04+r*6.); a*=mix(1.,(.28+.5*rays*smoothstep(.1,.3,r))*(1.+2.2*step(.5,uC.b)),uBoil); a+=uBoil*step(.5,uC.b)*.55*exp(-max(0.,r-.11)*26.); gl_FragColor=vec4(uC*a*uPower,1.); }',
       }),
     );
     this.halo.frustumCulled = false;
@@ -392,6 +396,7 @@ export class StarView {
 
   setKind(def) {
     this.kind = def.kind;
+    this.u.uBoil.value = BOILING[def.kind] ?? 0;
     this.extra?.removeFromParent();
     this.extra = new THREE.Group();
     this.group.add(this.extra);
@@ -405,6 +410,7 @@ export class StarView {
           uTime: this.u.uTime,
           uSwell: { value: 0 },
           uPower: this.u.uPower,
+          uBoil: this.u.uBoil,
         },
         a = new THREE.Mesh(this.ball.geometry, this.ball.material.clone()),
         b = new THREE.Mesh(this.halo.geometry, this.halo.material.clone());

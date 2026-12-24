@@ -5,11 +5,14 @@ import { crustAt, heightAt, seaLevelFor } from './terrain.js';
 const OCEAN = 0.27;
 export const LAPSE = 46;
 
+const NEVER_SWELLS = ['dwarf', 'red', 'hyper'];
+const HOLE_MASS = { giant: 2, red: 12, hyper: 0 };
+export const explodes = (kind) => kind in HOLE_MASS;
 export const remnantOf = (kind, mass) =>
   kind === 'hole' || kind === 'pulsar'
     ? null
-    : kind === 'giant'
-      ? mass >= 2
+    : explodes(kind)
+      ? mass >= HOLE_MASS[kind]
         ? 'hole'
         : 'pulsar'
       : kind === 'dwarf'
@@ -58,7 +61,7 @@ export function starAt(star, t) {
   }
 
   const f = clamp(t / star.life),
-    swell = !left || star.kind === 'dwarf' ? 0 : smooth(0.965, 1, f);
+    swell = !left || NEVER_SWELLS.includes(star.kind) ? 0 : smooth(0.965, 1, f);
 
   return {
     lum: (star.lum0 / (1 + 0.32 * (1 - 1.85 * f))) * (1 + 60 * swell * swell),

@@ -10,8 +10,11 @@ export const KINDS = {
   gas: { name: 'Kingdom of giants', mass: [0.85, 1.15] },
   pulsar: { name: 'Pulsar', mass: [1.4, 1.41] },
   hole: { name: 'Black hole', mass: [8, 30] },
+  red: { name: 'Red supergiant', mass: [9, 16], isAlwaysAlone: true },
+  hyper: { name: 'Blue hypergiant', mass: [20, 40], isAlwaysAlone: true },
 };
 const TWO = 6.283185;
+const SHORT_LIVES = { red: 3600, hyper: 2400 };
 
 export function lifeOf(kind, m) {
   if (kind === 'pulsar') {
@@ -24,6 +27,10 @@ export function lifeOf(kind, m) {
 
   if (kind === 'dwarf') {
     return 60000;
+  }
+
+  if (kind === 'red' || kind === 'hyper') {
+    return SHORT_LIVES[kind];
   }
 
   return Math.round(Math.min(12500, 10500 * Math.pow(m, -2.4)));
@@ -40,6 +47,14 @@ export function makeStar(cfg) {
 
   if (kind === 'hole') {
     return { kind, name, life, mass: m, lum0: 1, temp0: 4700, size0: 2500, xuv: 3 };
+  }
+
+  if (kind === 'red') {
+    return { kind, name, life, mass: m, lum0: 60, temp0: 2150, size0: 5200 * m, xuv: 1 };
+  }
+
+  if (kind === 'hyper') {
+    return { kind, name, life, mass: m, lum0: 90, temp0: 19000, size0: 1050 * m, xuv: 6 };
   }
 
   const s = {
@@ -166,6 +181,10 @@ export function planOf(cfg) {
     au = Math.sqrt(star.lum0) * 1.04,
     bodies = [],
     belts = [];
+  if (cfg.planets === 0) {
+    return { star, bodies, belts, theme: 'plain' };
+  }
+
   const wild = !!cfg.wild,
     theme = wild
       ? r.pick(['plain', 'plain', 'ocean', 'dust', 'ice', 'fire', 'needles', 'mesas'])

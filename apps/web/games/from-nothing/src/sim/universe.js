@@ -9,6 +9,7 @@ import {
   regionEnv,
   shapeOf,
   remnantOf,
+  explodes,
 } from './climate.js';
 import { emptyLife, cloneLife, stepLife, census, wipe, release, bestRegion } from './life.js';
 import { placeName } from './names.js';
@@ -321,7 +322,7 @@ export class Universe {
 
   starDies(t) {
     const kind = this.star.kind,
-      boom = kind === 'giant',
+      boom = explodes(kind),
       reach = Math.sqrt(this.star.lum0) * (boom ? 1.3 : 2.3),
       r = new Rng(this.seed, t, 66),
       left = remnantOf(kind, this.star.mass);

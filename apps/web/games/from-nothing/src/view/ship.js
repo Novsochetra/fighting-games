@@ -293,6 +293,7 @@ export class Ship {
       uHaze: { value: 0 },
       uCam: { value: new V3() },
       uNight: { value: 0 },
+      uClear: { value: 0 },
       ...light,
       uShadowOn: { value: 0 },
       uShadowMap: { value: null },

@@ -1,0 +1,77 @@
+@media (max-width: 640px), (max-height: 480px) and (max-width: 1180px) {
+  #time {
+    right: calc(var(--gap) + 6px + var(--safe-right));
+    bottom: calc(8px + var(--safe-bottom));
+    left: calc(var(--gap) + 6px + var(--safe-left));
+    grid-template-rows: 22px 1fr;
+    grid-template-columns: auto minmax(0, 1fr) auto auto auto;
+    height: var(--strip);
+  }
+
+  #time button {
+    grid-row: 1 / -1;
+  }
+
+  #tools #help,
+  #time #unfold {
+    display: none;
+  }
+
+  #clock {
+    display: flex;
+    margin: 4px 14px 0;
+    grid-row: 1;
+    grid-column: 2;
+    align-items: baseline;
+    justify-content: center;
+    overflow: hidden;
+    gap: 8px;
+  }
+
+  #clock :is(strong, span) {
+    font-size: var(--font-size-cap);
+    letter-spacing: normal;
+  }
+
+  #clock strong {
+    flex: none;
+  }
+
+  #clock span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  #track {
+    grid-row: 2;
+    grid-column: 2;
+    height: calc(100% - 4px);
+    margin: 0 12px;
+  }
+
+  /* where the player walks or flies, time folds to a chip and leaves the corner to a button */
+  body:is(.landed, [data-situation='ship']) #time #unfold {
+    display: inline-grid;
+  }
+
+  body:is(.landed, [data-situation='ship']):not(.unfolded) #time {
+    right: auto;
+    grid-template-columns: auto auto auto;
+  }
+
+  body:is(.landed, [data-situation='ship']):not(.unfolded) #time button {
+    width: 37px;
+  }
+
+  body:is(.landed, [data-situation='ship']):not(.unfolded) #time :is(#track, #prev, #next) {
+    display: none;
+  }
+
+  body:is(.landed, [data-situation='ship']):not(.unfolded) #clock {
+    display: grid;
+    grid-row: 1 / -1;
+    align-content: center;
+    margin: 0 11px;
+    gap: 0;
+  }
+}

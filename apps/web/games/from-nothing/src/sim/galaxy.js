@@ -3,9 +3,11 @@ import { placeName } from './names.js';
 import { DEFAULTS } from './universe.js';
 import { KINDS, lifeOf } from './plan.js';
 import { remnantOf } from './climate.js';
+import { fateOf } from './star-fate.js';
 
 export const CELL = 7,
   VOID = 11;
+const FATE_SEED = 1777;
 export const SHAPES = [
   'Spiral galaxy',
   'Barred spiral galaxy',
@@ -235,7 +237,7 @@ function next(cfg, g, star, slot, k, born) {
     id = `${star.id}.${k}`,
     seed = `${cfg.seed}/${id}`;
 
-  return {
+  const heir = {
     ...star,
     id,
     seed,
@@ -248,6 +250,8 @@ function next(cfg, g, star, slot, k, born) {
     z: star.z + r.range(-1.6, 1.6),
     name: placeName(seedFromText(seed), 500),
   };
+
+  return fateOf(heir, new Rng(g.seed, ...slot, k, FATE_SEED));
 }
 
 function sector(cfg, g, sx, sy, sz, home, now) {
@@ -300,20 +304,23 @@ function sector(cfg, g, sx, sy, sz, home, now) {
       reborn(
         cfg,
         g,
-        {
-          id,
-          g: g.key,
-          born,
-          x,
-          y,
-          z,
-          seed,
-          mass,
-          kind,
-          planets,
-          zone,
-          name: placeName(seedFromText(seed), 500),
-        },
+        fateOf(
+          {
+            id,
+            g: g.key,
+            born,
+            x,
+            y,
+            z,
+            seed,
+            mass,
+            kind,
+            planets,
+            zone,
+            name: placeName(seedFromText(seed), 500),
+          },
+          new Rng(g.seed, sx, sy, sz, i, FATE_SEED),
+        ),
         [sx, sy, sz, i],
         now,
       ),

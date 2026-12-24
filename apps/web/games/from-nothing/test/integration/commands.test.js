@@ -19,11 +19,9 @@ beforeEach(() => {
   ui = {
     g: { mode: 'orbit', opt: { lamp: true }, takeOff: saying('takeOff') },
     playing: false,
+    messages: { flash: saying('flash') },
     ...Object.fromEntries(
-      ['go', 'board', 'land', 'openMap', 'shutMap', 'setPlay', 'flash'].map((name) => [
-        name,
-        saying(name),
-      ]),
+      ['go', 'board', 'land', 'openMap', 'shutMap', 'setPlay'].map((name) => [name, saying(name)]),
     ),
   };
   commands = createCommands(ui, (id) => buttons[id]);

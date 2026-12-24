@@ -1,6 +1,6 @@
 const ON_GROUND = ['walk', 'fly', 'swim'];
-const IN_SPACE = ['orbit', 'ship'];
-const FREE_SPACE_BAR = ['early', 'orbit', 'map'];
+const IN_SPACE = ['orbit', 'star', 'ship'];
+const FREE_SPACE_BAR = ['early', 'orbit', 'star', 'map'];
 
 const SHORTCUTS = [
   { code: 'KeyF', on: ON_GROUND, command: 'fly' },
@@ -37,7 +37,7 @@ function situationOnGround({ fly, swim }) {
   return swim ? 'swim' : 'walk';
 }
 
-export function situationOf({ mode, ground, hasPlanets }) {
+export function situationOf({ mode, ground, isBorn, isStarAlone }) {
   if (mode === 'ground') {
     return situationOnGround(ground);
   }
@@ -46,9 +46,11 @@ export function situationOf({ mode, ground, hasPlanets }) {
     return 'ship';
   }
 
-  const isWaiting = mode === 'cosmic' || (mode === 'orbit' && !hasPlanets);
+  if (mode === 'cosmic' || (mode === 'orbit' && !isBorn)) {
+    return 'early';
+  }
 
-  return isWaiting ? 'early' : mode;
+  return mode === 'orbit' && isStarAlone ? 'star' : mode;
 }
 
 function numbered(code, situation, isPanelOpen) {

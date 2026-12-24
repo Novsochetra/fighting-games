@@ -18,8 +18,25 @@ import { Tape } from './tape.js';
 import { closeTarget } from './hud/close-target.js';
 import { createCommands } from './hud/commands.js';
 import { createDecoder } from './hud/decode-text.js';
+import { bornWords } from './hud/born-words.js';
 import { installHoldButton } from './hud/hold-button.js';
 import { createKeyGuide } from './hud/key-guide.js';
+import { createMessages } from './hud/messages.js';
+import { installTimeFold } from './hud/time-fold.js';
+import { firstFlight, firstSteps } from './hud/first-steps.js';
+import { padLabels } from './hud/pad-labels.js';
+import {
+  arrivalWords,
+  backWords,
+  deathWords,
+  familyWords,
+  flightWords,
+  newbornWords,
+  placeWords,
+  visitWords,
+} from './hud/star-words.js';
+import { isAlone } from './sim/star-fate.js';
+import { dotOf, GALAXY_DOT } from './art/star-dots.js';
 import { createKeyStrip } from './hud/key-strip.js';
 import { createLiftGauge } from './hud/lift-gauge.js';
 import { createNarration } from './hud/narration.js';
@@ -30,7 +47,7 @@ import { shortcutFor, situationOf } from './input/shortcuts.js';
 import { createDoubleTap } from './motion/double-tap.js';
 import { switchedJetpack } from './motion/jetpack.js';
 import { LIGHT_YEARS } from './view/voyage.js';
-import { KINDS, countOf } from './sim/plan.js';
+import { KINDS } from './sim/plan.js';
 import {
   captionAt,
   captionsBetween,
@@ -263,6 +280,10 @@ export class UI {
     };
     game.onArrive = (i) => {
       const p = game.planets[i];
+      if (!p) {
+        return;
+      }
+
       this.toast(
         `${p.name} is ahead`,
         p.age < 300
@@ -340,12 +361,7 @@ export class UI {
       }
 
       this.taught = true;
-      this.toast(
-        matchMedia('(pointer:coarse)').matches
-          ? 'Tap the ground to walk there'
-          : 'Click the ground, or walk with WASD',
-        'Press Space twice to fly. Zoom out to see the whole planet',
-      );
+      this.teach(firstSteps);
     };
     this.input();
     this.pace();
@@ -356,9 +372,11 @@ export class UI {
     const isStill = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
     this.commands = createCommands(this, $);
     this.showPlace = createDecoder($('place'), { isStill });
+    installTimeFold($('unfold'));
     this.guide = createKeyGuide($('guide'));
     this.keyStrip = createKeyStrip($('hints'));
     this.liftGauge = createLiftGauge($('lift'));
+    this.messages = createMessages($('toasts'), window);
     this.story = createStory({
       narration: createNarration($('narration'), window),
       soundNow: () => this.sound,
@@ -374,7 +392,12 @@ export class UI {
   get situation() {
     const { mode, ground, planets } = this.g;
 
-    return situationOf({ mode, ground, hasPlanets: !!planets && this.g.T >= BIRTH });
+    return situationOf({
+      mode,
+      ground,
+      isBorn: Boolean(planets) && this.g.T >= BIRTH,
+      isStarAlone: planets?.length === 0,
+    });
   }
 
   run(command, number) {
@@ -438,7 +461,7 @@ export class UI {
 
   toggleSound() {
     this.setSound({ isOn: !this.sound.settings().isOn });
-    this.flash(this.sound.settings().isOn ? 'Sound on' : 'Sound off');
+    this.messages.flash(this.sound.settings().isOn ? 'Sound on' : 'Sound off');
   }
 
   setSound(changes) {
@@ -516,7 +539,8 @@ export class UI {
 
   setPlay(on) {
     this.playing = on;
-    $('play').textContent = on ? 'Pause' : 'Play';
+    $('play').querySelector('span').textContent = on ? 'Pause' : 'Play';
+    $('play').classList.toggle('playing', on);
     $('play').setAttribute('aria-label', on ? 'Pause time' : 'Play time');
   }
 
@@ -582,6 +606,7 @@ export class UI {
       planet: this.planet,
       starIsDead: this.dead,
       starSwell: sun?.swell ?? 0,
+      starIsAlone: isAlone(this.s.cfg),
     });
   }
 
@@ -607,12 +632,7 @@ export class UI {
       this.sentFocus = -1;
       if (!this.flew) {
         this.flew = true;
-        this.toast(
-          matchMedia('(pointer:coarse)').matches
-            ? 'Drag to steer. Tap a planet to fly there'
-            : 'W to fly, drag or A and D to steer, Shift to boost',
-          'Click any planet or star and the ship flies there by itself',
-        );
+        this.teach(firstFlight);
       }
     }
   }
@@ -645,9 +665,11 @@ export class UI {
     }
 
     const fresh = C.stars
-        .filter((q) => starState(q, now) === 'new' && q.id !== C.here.id)
+        .filter((q) => starState(q, now) === 'new' && q.id !== C.here.id && !isAlone(q))
         .sort((a, b) => b.born - a.born),
-      soon = C.stars.filter((q) => starState(q, now) === 'forming').sort((a, b) => a.born - b.born),
+      soon = C.stars
+        .filter((q) => starState(q, now) === 'forming' && !isAlone(q))
+        .sort((a, b) => a.born - b.born),
       pick = fresh[0] || soon[0];
     if (!pick) {
       this.toast('No newborn planets near here', 'Press Play and watch for a pink cloud');
@@ -692,8 +714,8 @@ export class UI {
     if (!this.mapped) {
       this.mapped = true;
       this.toast(
-        'Every star here has its own planets',
-        'Zoom out to see the whole galaxy, then every other galaxy',
+        'A star with a ring has planets',
+        'A star with no ring shines alone. Zoom out to see the whole galaxy',
       );
     }
   }
@@ -727,12 +749,11 @@ export class UI {
   }
 
   tally(cfg) {
-    const c = countOf(cfg);
-
-    return `${c.planets} planet${c.planets === 1 ? '' : 's'}${c.moons ? ` and ${c.moons} moon${c.moons === 1 ? '' : 's'}` : ''}`;
+    return familyWords(cfg);
   }
 
-  depart(star = this.g.chart.sel) {
+  depart(chosen = this.g.chart.sel) {
+    const star = this.s.systems[chosen.id]?.star ?? chosen;
     if (star.id === this.s.star.id && !this.g.adrift) {
       this.shutMap();
       return;
@@ -750,7 +771,10 @@ export class UI {
     let T = Math.round(this.g.T + this.off - shift);
     if (T <= BIRTH) {
       T = BIRTH + 1;
-      this.toast(`${star.name} is still forming`, 'You arrive as its first planets are born');
+      this.toast(
+        `${star.name} is still forming`,
+        isAlone(star) ? 'You arrive as it lights up' : 'You arrive as its first planets are born',
+      );
     }
 
     this.s.star = star;
@@ -784,8 +808,9 @@ export class UI {
     this.hud = 0;
   }
 
-  approach(star) {
+  approach(found) {
     const g = this.g,
+      star = this.s.systems[found.id]?.star ?? found,
       now = g.T + this.off;
     this.keep();
     this.passing = true;
@@ -840,7 +865,7 @@ export class UI {
     const sky = this.g.skyDef;
     this.toast(
       `${starKind(this.s.star)}: ${this.s.star.name}`,
-      `${this.tally(this.s.cfg)}, ${n ? `${n} with life` : 'no life right now'}. You are in ${sky.inside ? `the ${sky.inside}` : ZONE_NAMES[sky.zone]}`,
+      `${arrivalWords(this.s.cfg, n)}. You are in ${sky.inside ? `the ${sky.inside}` : ZONE_NAMES[sky.zone]}`,
     );
     this.worldKey = '';
     this.worlds();
@@ -1030,15 +1055,15 @@ export class UI {
       $('busy').hidden = false;
       $('busyText').textContent =
         this.warping !== undefined
-          ? `Flying to ${this.s.star.name}. Its planets take shape on the way`
+          ? flightWords(this.s.star, true)
           : this.g.mode === 'deep'
-            ? `The planets of ${this.s.star.name} take shape as you fly`
+            ? flightWords(this.s.star, false)
             : `Living through ${this.yr(to)}`;
       $('busyBar').style.width = `${clamp((m.t - from) / Math.max(1, to - from)) * 100}%`;
       if (m.done && m.t >= Math.floor(to)) {
         this.jump = null;
         this.refresh();
-        if (this.richest) {
+        if (this.richest && m.planets.length) {
           this.richest = false;
           const n = m.planets.reduce((a, b) =>
             b.green + b.animals * 0.01 > a.green + a.animals * 0.01 ? b : a,
@@ -1136,7 +1161,8 @@ export class UI {
 
     const born = C.stars.find((star) => star.born > was && star.born <= now);
     if (born && C.level === 'stars') {
-      this.toast(`${born.name} is born`, starKind(born));
+      this.sound?.moment();
+      this.messages.gather('born', born, bornWords);
     }
   }
 
@@ -1181,7 +1207,8 @@ export class UI {
     }
 
     $('era').textContent = this.eraText();
-    this.dead = this.end && T > this.end;
+    this.watchStar(T);
+
     const kindNow = this.dead ? leftover(this.s.star) : starKind(this.s.star);
     const landed = g.mode === 'ground' || g.mode === 'flight';
     document.body.classList.toggle('landed', landed);
@@ -1220,7 +1247,7 @@ export class UI {
             ? p.name
             : T < BIRTH
               ? 'The universe'
-              : `${this.star?.name || ''} system`;
+              : placeWords(this.star ?? this.s.star, this.s.cfg);
     const seen = map && this.s.systems[star.id],
       now = T + this.off,
       state = map && starState(star, now),
@@ -1236,21 +1263,21 @@ export class UI {
         : map && level !== 'stars'
           ? `${C.about(gal)}. ${gal.key === this.s.star.g ? 'You are in this galaxy.' : 'You have not been here.'} ${level === 'galaxy' ? 'Click anywhere in it to look closer.' : 'Click a galaxy to fly to it.'}`
           : map
-            ? `${state === 'forming' ? `${starKind(star)} forming. Born in ${-age} million years.` : state === 'dead' ? `${leftover(star)}, all that is left of a ${starKind(star).toLowerCase()}. ${this.tally(star.id === 'home' ? this.s.home : systemOf(star))} once.` : `${starKind(star)}, ${this.tally(star.id === 'home' ? this.s.home : systemOf(star))}${state === 'new' ? `, born only ${age} million years ago` : ''}.`} ${star.id === this.s.star.id ? 'You are here' : seen ? `Visited, ${seen.living} with life` : 'Nobody has been there'}`
+            ? `${state === 'forming' ? `${starKind(star)} forming. Born in ${-age} million years.` : state === 'dead' ? deathWords(star, star.id === 'home' ? this.s.home : systemOf(star)) : `${starKind(star)}, ${this.tally(star.id === 'home' ? this.s.home : systemOf(star))}${state === 'new' ? `, born only ${age} million years ago` : ''}.`} ${visitWords(star, { isHere: star.id === this.s.star.id, visit: seen })}`
             : g.mode === 'warp'
               ? ''
               : p
                 ? `${host ? `Moon of ${host.name}. ` : ''}${degrees(p.T)} average, ${p.press < 0.01 ? 'almost no air' : `${p.press.toFixed(p.press < 10 ? 2 : 0)} bar of air`}, ${p.sea > -5 && p.T < 450 ? `${Math.round(p.oceanShare * 100)}% ocean` : 'no ocean'}${p.animalKinds ? `, ${p.animalKinds} animal and ${p.plantKinds} plant species` : p.plantKinds ? `, ${p.plantKinds} plant species` : ''}`
                 : T < BIRTH
                   ? ''
-                  : `${kindNow}, ${this.dead ? `${g.planets.filter((q) => !q.lost).length} worlds left in the dark` : this.tally(this.s.cfg)}. In ${g.skyDef?.inside ? `the ${g.skyDef.inside}` : ZONE_NAMES[g.skyDef?.zone] || 'space'}`;
+                  : `${kindNow}, ${this.dead && g.planets.length ? `${g.planets.filter((q) => !q.lost).length} worlds left in the dark` : this.tally(this.s.cfg)}. In ${g.skyDef?.inside ? `the ${g.skyDef.inside}` : ZONE_NAMES[g.skyDef?.zone] || 'space'}`;
     const s = g.mode === 'ground' && g.sky(),
       w = g.place();
     $('local').textContent =
       s && w
         ? `${w.biome}. ${skyName(s)}, ${degrees(s.T)}. ${String(Math.floor(g.hour())).padStart(2, '0')}:${String(Math.floor((g.hour() % 1) * 60)).padStart(2, '0')}`
         : '';
-    const over = g.mode === 'ship' && !g.sail.auto && g.alt < p.radius * 3.2,
+    const over = g.mode === 'ship' && !g.sail.auto && p && g.alt < p.radius * 3.2,
       free = (deep || (g.mode === 'ship' && !over)) && !g.sail.auto && T >= 985 - (deep ? 1e12 : 0);
     this.aimed = free ? (deep && V.ratio > 1.15 ? V.aheadGalaxy() : V.ahead()) : null;
     $('act').dataset.land = this.aimed ? '' : '1';
@@ -1267,7 +1294,7 @@ export class UI {
           ? `Enter ${gal.name}`
           : map
             ? star.id === this.s.star.id
-              ? 'Back to the planets'
+              ? backWords(star)
               : `Travel to ${star.name}`
             : g.mode === 'ground'
               ? 'Take off'
@@ -1297,7 +1324,7 @@ export class UI {
 
     if (g.mode === 'ship' && g.alt) {
       $('local').textContent =
-        `${Math.round(Math.abs(g.sail.speed)).toLocaleString('en')} m/s, ${g.alt < 9999 ? `${Math.round(g.alt).toLocaleString('en')} m` : `${Math.round(g.alt / 1000)} km`} above ${p.name}${g.sail.auto ? `. Flying to ${this.bound()}` : ''}`;
+        `${Math.round(Math.abs(g.sail.speed)).toLocaleString('en')} m/s, ${g.alt < 9999 ? `${Math.round(g.alt).toLocaleString('en')} m` : `${Math.round(g.alt / 1000)} km`} above ${p?.name ?? this.star.name}${g.sail.auto ? `. Flying to ${this.bound()}` : ''}`;
     }
 
     if (deep) {
@@ -1311,7 +1338,10 @@ export class UI {
     const touch =
       (g.mode === 'ground' || g.mode === 'ship' || deep) && matchMedia('(pointer:coarse)').matches;
     this.touch?.show(touch);
-    this.touch?.label('fly', g.ground.fly ? 'Walk' : 'Fly');
+    for (const [id, text] of Object.entries(padLabels(this.situation))) {
+      this.touch?.label(id, text);
+    }
+
     if (!landed && this.wasLanded) {
       if (this.resume) {
         this.setPlay(true);
@@ -1329,7 +1359,11 @@ export class UI {
   bound() {
     const A = this.g.sail.auto;
 
-    return A ? A.star?.name || (A.gal ? `${A.gal.name} galaxy` : this.g.planets?.[A.i]?.name) : '';
+    if (!A) {
+      return '';
+    }
+
+    return A.gal ? `${A.gal.name} galaxy` : (A.star ?? this.g.planets?.[A.i] ?? this.s.star).name;
   }
 
   nearby() {
@@ -1361,15 +1395,7 @@ export class UI {
       el('button', { class: 'map', textContent: 'Star map', onclick: () => this.openMap() }),
       ...list.map(({ q }) => {
         const st = !out && starState(q, now),
-          k = out
-            ? '#b9c6ff'
-            : {
-                giant: '#a9c4ff',
-                pulsar: '#9fdcff',
-                hole: '#ff9a4a',
-                dwarf: '#ff8a5c',
-                orange: '#ffb070',
-              }[q.kind] || '#ffe2a8';
+          k = out ? GALAXY_DOT : dotOf(q.kind);
 
         return el(
           'button',
@@ -1383,7 +1409,7 @@ export class UI {
             textContent: out
               ? SHAPES[q.type]
               : st === 'new'
-                ? 'Newborn planets'
+                ? newbornWords(q)
                 : st === 'forming'
                   ? 'Forming'
                   : st === 'dead'
@@ -1456,7 +1482,7 @@ export class UI {
             continue;
           }
 
-          const special = q.kind === 'hole' || q.kind === 'pulsar' || q.kind === 'twin' ? 8 : 0;
+          const special = { hole: 8, pulsar: 8, twin: 8, red: 20, hyper: 20 }[q.kind] ?? 0;
           put(
             v(q),
             here ? 'You are here' : q.name,
@@ -1689,6 +1715,16 @@ export class UI {
                 : '#a97a5c';
   }
 
+  watchStar(now) {
+    const isDead = Boolean(this.end) && now > this.end;
+    if (isDead === this.dead) {
+      return;
+    }
+
+    this.dead = isDead;
+    this.worlds();
+  }
+
   worlds() {
     const g = this.g;
     if (!g.planets || g.mode === 'deep') {
@@ -1709,7 +1745,7 @@ export class UI {
       el(
         'button',
         { class: g.focus < 0 ? 'on' : '', onclick: () => this.go(-1) },
-        el('i', { style: 'background:#ffd28a' }),
+        el('i', { style: `background:${dotOf(this.s.star.kind)}` }),
         this.star?.name || 'Star',
         el('small', { textContent: this.dead ? leftover(this.s.star) : starKind(this.s.star) }),
       ),
@@ -1734,6 +1770,12 @@ export class UI {
         )
         .filter(Boolean),
     );
+
+    const isMoved = this.shownFocus !== g.focus;
+    this.shownFocus = g.focus;
+    if (isMoved) {
+      $('worlds').querySelector('.on')?.scrollIntoView({ inline: 'center', block: 'nearest' });
+    }
   }
 
   get galaxyOnRibbon() {
@@ -1779,33 +1821,22 @@ export class UI {
     }
   }
 
-  flash(text) {
-    $('flash')?.remove();
-    const note = el('div', { class: 'frame', id: 'flash', textContent: text });
-    $('toasts').prepend(note);
-    setTimeout(() => note.remove(), 1400);
+  teach(lesson) {
+    const { text, small } = lesson(matchMedia('(pointer:coarse)').matches);
+
+    this.toast(text, small);
   }
 
   toast(text, small, kind) {
     this.sound?.moment(kind);
-    const e = el(
-      'div',
-      { class: 'frame' },
-      text,
-      small ? el('small', { textContent: small }) : null,
-    );
-    $('toasts').prepend(e);
-    while ($('toasts').childElementCount > 3) {
-      $('toasts').lastChild.remove();
-    }
-
-    setTimeout(() => e.remove(), 5200);
+    this.messages.show({ text, small, kind });
   }
 
   toggle(on = !this.open) {
     this.open = on;
     $('panel').hidden = !on;
-    $('open').textContent = on ? 'Close' : 'Customize';
+    $('open').querySelector('span').textContent = on ? 'Close' : 'Customize';
+    $('open').setAttribute('aria-label', on ? 'Close' : 'Customize');
     $('open').setAttribute('aria-expanded', on);
     if (on) {
       this.draw();
@@ -1897,6 +1928,13 @@ export class UI {
               },
             ]),
         ),
+      ];
+    }
+
+    if (this.g.planets?.length === 0) {
+      return [
+        el('p', { textContent: 'This star has no planets. Pick a star with a ring on the map.' }),
+        this.keys(['Open the star map', () => this.openMap(), 'hot']),
       ];
     }
 
@@ -2481,7 +2519,9 @@ export class UI {
 
     return [
       el('h3', { textContent: 'Stars' }),
-      el('p', { textContent: 'There is no last planet. Every star on the map has its own.' }),
+      el('p', {
+        textContent: 'There is no last planet. A star with a ring on the map has its own.',
+      }),
       this.keys(['Open the star map', () => this.openMap(), 'hot']),
       trips.length
         ? el(
@@ -2495,7 +2535,11 @@ export class UI {
                   'button',
                   { onclick: () => this.depart(o.star) },
                   el('b', { textContent: o.star.name }),
-                  el('small', { textContent: `${starKind(o.star)}, ${o.living} with life` }),
+                  el('small', {
+                    textContent: isAlone(o.cfg)
+                      ? starKind(o.star)
+                      : `${starKind(o.star)}, ${o.living} with life`,
+                  }),
                 ),
               ),
             ),
@@ -2506,14 +2550,16 @@ export class UI {
       el('label', { class: 'field' }, el('span', { textContent: 'Seed (any word)' }), seed),
       el('p', { textContent: 'What kind of star do you start at?', style: 'margin-bottom:4px' }),
       this.keys(
-        ...Object.entries(KINDS).map(([k, v]) => [
-          v.name,
-          () => {
-            d.kind = k;
-            this.draw(true);
-          },
-          d.kind === k ? 'on' : '',
-        ]),
+        ...Object.entries(KINDS)
+          .filter(([, { isAlwaysAlone }]) => !isAlwaysAlone)
+          .map(([k, v]) => [
+            v.name,
+            () => {
+              d.kind = k;
+              this.draw(true);
+            },
+            d.kind === k ? 'on' : '',
+          ]),
       ),
       this.slide(
         'Planets at the first star',

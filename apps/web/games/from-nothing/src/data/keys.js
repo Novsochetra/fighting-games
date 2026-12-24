@@ -71,6 +71,11 @@ export const KEY_GUIDE = [
     ],
   },
   {
+    id: 'star',
+    title: 'Lone star',
+    keys: [{ codes: ['KeyG'], text: 'Fly the ship' }, MAP, { codes: ['Space'], text: 'Play time' }],
+  },
+  {
     id: 'map',
     title: 'Star map',
     keys: [

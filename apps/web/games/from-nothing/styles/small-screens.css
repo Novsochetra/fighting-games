@@ -1,35 +1,25 @@
 @media (max-width: 1180px) {
   #time {
-    grid-template-columns: auto minmax(0, 1fr) 176px auto auto;
-    gap: 4px 16px;
+    grid-template-columns: auto auto minmax(0, 1fr) auto auto;
   }
 
-  #track {
-    grid-row: 1;
-    grid-column: 1 / -1;
-  }
-
-  :root {
-    --time-bar: 168px;
+  #pace {
+    display: none;
   }
 }
 
 @media (max-width: 900px) {
   :root {
     --gap: 10px;
-    --time-bar: 146px;
+    --time-bar: 88px;
     --panel-width: 372px;
   }
 
   #time {
-    --top-left: 14px;
-    --top-right: 14px;
-    --bottom-right: 14px;
-    --bottom-left: 14px;
-
-    grid-template-columns: auto minmax(0, 1fr) auto auto;
+    right: 20px;
     bottom: 8px;
-    padding: 8px 24px 12px;
+    left: 20px;
+    height: 70px;
   }
 
   #time button {
@@ -43,10 +33,6 @@
 
   #play {
     min-width: 76px;
-  }
-
-  #pace {
-    display: none;
   }
 
   #hints {
@@ -92,16 +78,8 @@
     right: 14px;
   }
 
-  #toasts {
-    top: 160px;
-  }
-
   #levels {
     top: 160px;
-  }
-
-  .mapping #toasts {
-    top: 220px;
   }
 }
 
@@ -109,83 +87,6 @@
   /* a narrow screen has no room for both, so the planets come in after the narrator's last line */
   body:has(#narration.told) #worlds {
     visibility: hidden;
-  }
-}
-
-@media (max-width: 640px) {
-  #panel {
-    top: auto;
-    left: var(--gap);
-    width: auto;
-    height: min(56vh, 520px);
-  }
-
-  .panelled :is(#zoom, #acts) {
-    display: none;
-  }
-
-  #card {
-    width: calc(100vw - 20px);
-    max-height: 46vh;
-  }
-
-  #hints {
-    display: none;
-  }
-
-  #time {
-    gap: 4px 10px;
-    padding: 8px 18px 12px;
-  }
-
-  #time #play {
-    min-width: 74px;
-    padding: 0 6px;
-  }
-
-  #time :is(#prev, #next) {
-    width: 42px;
-    padding: 0;
-  }
-
-  :is(#prev, #next) span {
-    display: none;
-  }
-
-  #time :is(#prev, #next)::after {
-    display: block;
-    min-width: 0;
-    height: auto;
-    margin: 0;
-    padding: 0;
-    border: 0;
-    content: '◀';
-    opacity: 1;
-  }
-
-  #time #next::after {
-    content: '▶';
-  }
-
-  #clock strong {
-    font-size: var(--font-size-cap);
-    letter-spacing: normal;
-  }
-
-  #acts {
-    width: calc(100vw - 32px);
-    justify-content: center;
-    gap: 8px;
-  }
-
-  #acts button {
-    padding: 4px 16px;
-    white-space: normal;
-  }
-
-  #levels button {
-    padding: 0 14px;
-    font-size: var(--font-size-tab);
   }
 }
 
@@ -205,45 +106,5 @@
 
   #gauge {
     height: 96px;
-  }
-}
-
-/* a phone held sideways: time takes one line, so the world keeps the height */
-@media (max-height: 480px) and (max-width: 1180px) {
-  :root {
-    --time-bar: 88px;
-  }
-
-  #time {
-    grid-template-columns: auto 200px minmax(0, 1fr) auto auto;
-    padding: 6px 20px;
-  }
-
-  #track {
-    grid-row: auto;
-    grid-column: auto;
-  }
-
-  #where {
-    top: 12px;
-    max-width: 46vw;
-  }
-
-  #levels,
-  .mapping #toasts {
-    top: 82px;
-  }
-
-  #toasts {
-    top: 66px;
-  }
-
-  #zoom {
-    top: 44%;
-  }
-
-  #worlds {
-    top: 76px;
-    bottom: calc(var(--time-bar) + 6px);
   }
 }

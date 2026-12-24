@@ -5,8 +5,8 @@ import { EXPLORER } from '../../src/data/skins/explorer.js';
 import { installTouch } from '../../src/input/touch.js';
 
 const PHONES = [
-  ['landscape', { width: 844, height: 390 }, 140],
-  ['portrait', { width: 390, height: 750 }, 140],
+  ['landscape', { width: 740, height: 360 }, 68],
+  ['portrait', { width: 375, height: 667 }, 68],
 ];
 
 const circleOf = ({ width, height }, { at, size }) => ({
@@ -57,6 +57,19 @@ describe('the explorer skin', () => {
       expect(circles.filter((circle) => !isClear(circle))).toEqual([]);
     },
   );
+
+  it.each(PHONES)('has no two keys under one thumb at once, in %s', (way, size) => {
+    const keys = EXPLORER.layouts[way].items.filter(({ id }) => id !== 'boost');
+    const circles = keys.map((item) => circleOf(size, item));
+    const touching = circles.filter((one) =>
+      circles.some(
+        (other) =>
+          other !== one && Math.hypot(one.x - other.x, one.y - other.y) < one.reach + other.reach,
+      ),
+    );
+
+    expect(touching).toEqual([]);
+  });
 
   it('hands the game each key as it is pressed and let go', () => {
     const { layer } = install(PHONES[0][1]);

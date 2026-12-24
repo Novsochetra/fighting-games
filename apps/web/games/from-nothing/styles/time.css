@@ -1,9 +1,5 @@
 #time {
-  --top-left: 24px;
-  --top-right: 24px;
-  --bottom-right: 24px;
-  --bottom-left: 24px;
-
+  isolation: isolate;
   position: fixed;
   right: var(--gap);
   bottom: 14px;
@@ -11,16 +7,53 @@
   display: grid;
   grid-template-columns: auto 196px minmax(0, 1fr) 176px auto auto;
   align-items: center;
-  gap: 18px;
-  padding: 11px 30px;
+  height: 84px;
+}
+
+/* one slanted plate: its buttons are parts of it, so they draw no outline, only the line between */
+#time::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border: 2px solid var(--edge);
+  background: var(--plate-solid);
+  transform: skewX(var(--slant));
 }
 
 #time button {
-  padding: 0 18px;
+  align-self: stretch;
+  padding: 0 20px;
+}
+
+#time button::before,
+#time button:active::before {
+  inset: 2px 0;
+  border: 0;
+  border-left: 2px solid var(--faint);
+  background: none;
+  transform: skewX(var(--slant));
+}
+
+#time button:hover::before {
+  background: var(--plate-lit);
+}
+
+#time #play::before {
+  border-right: 2px solid var(--faint);
+  border-left: 0;
 }
 
 #play {
   min-width: 112px;
+}
+
+#unfold {
+  display: none;
+}
+
+#clock {
+  margin-left: 26px;
 }
 
 #clock strong {
@@ -43,6 +76,7 @@
 #track {
   position: relative;
   height: 62px;
+  margin: 0 18px;
   cursor: grab;
   touch-action: none;
 }
@@ -57,6 +91,7 @@
 
 #pace {
   display: block;
+  margin-right: 28px;
   color: var(--dim);
   font-size: var(--font-size-small);
   line-height: var(--leading-tight);

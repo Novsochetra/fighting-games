@@ -204,7 +204,7 @@ precision highp float;
 ${AIR_UNIFORMS}${AIR}
 varying vec3 vPos;
 void main(){ vec3 see; vec3 d=normalize(vPos-uCam); float b=dot(uCam,d),q=b*b-dot(uCam,uCam)+uAir.x*uAir.x*.985; float far=1e7; if(q>0.&&-b-sqrt(q)>0.) far=-b-sqrt(q);
-  vec3 c=air(uCam,d,far,14,see); gl_FragColor=vec4(c,dot(see,vec3(.3333))); }`;
+  vec3 c=openSky(uCam,d,far,14,see); gl_FragColor=vec4(c,dot(see,vec3(.3333))); }`;
 
 const CLOUD_FRAG = `
 precision highp float; precision highp int;
@@ -314,6 +314,7 @@ export class PlanetView {
       uHaze: { value: 0 },
       uCam: { value: new V3() },
       uNight: { value: 0 },
+      uClear: { value: 0 },
     };
     this.climate = {
       uMapA: { value: this.mapA },
@@ -498,7 +499,7 @@ export class PlanetView {
       .lerp(new V3(0.16, 0.12, 0.07), co2 * 0.85)
       .multiplyScalar(clamp(thick, 0, 2.2));
     this.baseHaze =
-      clamp(0.02 + 0.05 * thick + 0.34 * co2 * clamp(p.press / 3), 0, 0.7) * clamp(p.press * 8) +
+      clamp(0.01 + 0.025 * thick + 0.34 * co2 * clamp(p.press / 3), 0, 0.7) * clamp(p.press * 8) +
       p.dust * 1.6;
     this.hazeCol = new V3(1, 0.97, 0.92)
       .lerp(new V3(0.98, 0.6, 0.28), clamp(co2 + (1 - clamp(p.water * 20)) * 0.6))

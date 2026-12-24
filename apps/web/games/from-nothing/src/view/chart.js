@@ -13,15 +13,37 @@ import {
 } from '../sim/galaxy.js';
 import { galaxyAt, historyOf, SHAPE } from '../sim/galaxy-history.js';
 import { describeGalaxy } from '../sim/galaxy-words.js';
+import { isAlone } from '../sim/star-fate.js';
 import { seedFromText } from '../sim/core.js';
 import { starColor } from './planet.js';
 import { NOISE } from './glsl.js';
 import { galaxyLooks } from './galaxy-looks.js';
-import { OLD_STARS, YOUNG_STARS } from '../art/star-tints.js';
+import { OLD_STARS, PLANET_RING, tintInShader, YOUNG_STARS } from '../art/star-tints.js';
 
 const V3 = THREE.Vector3,
-  KIND = { sun: 0, orange: 0, dwarf: 0, giant: 1, twin: 2, gas: 0, pulsar: 3, hole: 4 };
-const TEMP = { dwarf: 3000, orange: 4500, giant: 14000, pulsar: 18000, hole: 3600 };
+  KIND = {
+    sun: 0,
+    orange: 0,
+    dwarf: 0,
+    giant: 1,
+    twin: 2,
+    gas: 0,
+    pulsar: 3,
+    hole: 4,
+    red: 1,
+    hyper: 1,
+  };
+const HAS_PLANETS = 10;
+const TEMP = {
+  dwarf: 3000,
+  orange: 4500,
+  giant: 14000,
+  pulsar: 18000,
+  hole: 3600,
+  red: 3100,
+  hyper: 21000,
+};
+const GIANT_MARK_SIZES = { red: 3.6, hyper: 3 };
 const tone = (h, s, l) => {
   const c = new THREE.Color().setHSL(((h % 1) + 1) % 1, s, l, THREE.LinearSRGBColorSpace);
 
@@ -84,9 +106,8 @@ export class Chart {
       glowing({
         uniforms: this.u,
         vertexShader:
-          'uniform float uScale,uTime,uNow,uK,uDeep; uniform vec3 uSkip; attribute vec3 aC; attribute vec4 aS; varying vec3 vC; varying float vD; varying float vN; varying float vK; void main(){ float age=uNow-aS.y,left=aS.z-uNow; vK=age>=0.?aS.w:0.; vN=smoothstep(-260.,-180.,age)*(1.-step(0.,age)); float young=step(0.,age)*exp(-max(age,0.)/160.),dead=step(left,0.); vec4 v=modelViewMatrix*vec4(position,1.); float d=-v.z; vD=(uDeep>.5?smoothstep(29.,20.,d):smoothstep(96.,34.,d))*uK; vC=mix(aC*(.9+.1*sin(uTime*2.+position.x*7.))+vec3(.35,.75,1.2)*young,vec3(.2,.27,.42),dead); if(aS.w>2.5&&aS.w<3.5) vC*=.6+.8*pow(.5+.5*sin(uTime*7.+position.x),6.); if(age<0.) vC=mix(vec3(.9,.25,.5),vec3(1.4,.8,.6),smoothstep(-90.,0.,age))*vN; vC*=step(-260.,age); float sz=aS.x*(1.+1.6*young+2.2*vN)*(1.-.6*dead); if(uDeep>.5) sz*=mix(.2,.065,smoothstep(.6,2.4,d)); gl_PointSize=clamp(sz*uScale/d,3.,uScale*.3); gl_Position=projectionMatrix*v; if(distance(position,uSkip)<.001) gl_Position=vec4(2.,2.,2.,1.); }',
-        fragmentShader:
-          'precision highp float; varying vec3 vC; varying float vD; varying float vN; varying float vK; void main(){ vec2 p=gl_PointCoord*2.-1.; float r=length(p); if(r>1.) discard; if(vN>.001){ gl_FragColor=vec4(vC*pow(1.-r,1.6)*.8*vD,1.); return; } if(vK>3.5){ float disk=exp(-pow((length(p*vec2(1.,2.6))-.62)/.13,2.))+.6*exp(-pow((r-.36)/.05,2.)); gl_FragColor=vec4(vec3(1.6,.75,.3)*disk*step(.25,r)*vD,1.); return; } if(vK>1.5&&vK<2.5){ float a=length(p-vec2(.2,.06)),b=length(p+vec2(.22,.05)); gl_FragColor=vec4((vC*(.02/(a*a+.012)+.012/(b*b+.012))*smoothstep(1.,.3,r)+vec3(1.4)*(smoothstep(.13,.08,a)+smoothstep(.1,.06,b)))*vD,1.); return; } float core=smoothstep(.2,.12,r); float a=.05/(r*r+.03)*smoothstep(1.,.25,r); if(vK>2.5||(vK>.5&&vK<1.5)) a+=.035*smoothstep(1.,0.,r)*(exp(-abs(p.x)*22.)+exp(-abs(p.y)*22.))*(vK>2.5?9.:5.); gl_FragColor=vec4((vC*a*.55+mix(vC,vec3(1.),.5)*core*1.8)*vD,1.); }',
+          'uniform float uScale,uTime,uNow,uK,uDeep; uniform vec3 uSkip; attribute vec3 aC; attribute vec4 aS; varying vec3 vC; varying float vD; varying float vN; varying float vK; varying float vRing; void main(){ float age=uNow-aS.y,left=aS.z-uNow,kind=mod(aS.w,10.); vK=age>=0.?kind:0.; vRing=age>=0.&&left>0.&&uDeep<.5&&kind<3.5?step(9.5,aS.w):0.; vN=smoothstep(-260.,-180.,age)*(1.-step(0.,age)); float young=step(0.,age)*exp(-max(age,0.)/160.),dead=step(left,0.); vec4 v=modelViewMatrix*vec4(position,1.); float d=-v.z; vD=(uDeep>.5?smoothstep(29.,20.,d):smoothstep(96.,34.,d))*uK; vC=mix(aC*(.9+.1*sin(uTime*2.+position.x*7.))+vec3(.35,.75,1.2)*young,vec3(.2,.27,.42),dead); if(kind>2.5&&kind<3.5) vC*=.6+.8*pow(.5+.5*sin(uTime*7.+position.x),6.); if(age<0.) vC=mix(vec3(.9,.25,.5),vec3(1.4,.8,.6),smoothstep(-90.,0.,age))*vN; vC*=step(-260.,age); float sz=aS.x*(1.+1.6*young+2.2*vN)*(1.-.6*dead); if(uDeep>.5) sz*=mix(.2,.065,smoothstep(.6,2.4,d)); gl_PointSize=clamp(sz*uScale/d,3.,uScale*.3); gl_Position=projectionMatrix*v; if(age<-260.||distance(position,uSkip)<.001) gl_Position=vec4(2.,2.,2.,1.); }',
+        fragmentShader: `precision highp float; varying vec3 vC; varying float vD; varying float vN; varying float vK; varying float vRing; void main(){ vec2 p=gl_PointCoord*2.-1.; float r=length(p); if(r>1.) discard; vec2 tilted=vec2(p.x*.94+p.y*.34,(p.y*.94-p.x*.34)*2.7); vec3 ring=${tintInShader(PLANET_RING)}*exp(-pow((length(tilted)-.86)/.055,2.))*.5*vRing*vD; if(vN>.001){ gl_FragColor=vec4(vC*pow(1.-r,1.6)*.8*vD,1.); return; } if(vK>3.5){ float disk=exp(-pow((length(p*vec2(1.,2.6))-.62)/.13,2.))+.6*exp(-pow((r-.36)/.05,2.)); gl_FragColor=vec4(vec3(1.6,.75,.3)*disk*step(.25,r)*vD,1.); return; } if(vK>1.5&&vK<2.5){ float a=length(p-vec2(.2,.06)),b=length(p+vec2(.22,.05)); gl_FragColor=vec4((vC*(.02/(a*a+.012)+.012/(b*b+.012))*smoothstep(1.,.3,r)+vec3(1.4)*(smoothstep(.13,.08,a)+smoothstep(.1,.06,b)))*vD+ring,1.); return; } float core=smoothstep(.2,.12,r); float a=.05/(r*r+.03)*smoothstep(1.,.25,r); if(vK>2.5||(vK>.5&&vK<1.5)) a+=.035*smoothstep(1.,0.,r)*(exp(-abs(p.x)*22.)+exp(-abs(p.y)*22.))*(vK>2.5?9.:5.); gl_FragColor=vec4((vC*a*.55+mix(vC,vec3(1.),vK>.5&&vK<1.5?.12:.5)*core*1.8)*vD+ring,1.); }`,
       }),
     );
     this.points.frustumCulled = false;
@@ -331,7 +352,8 @@ export class Chart {
     this.stars.forEach((q, i) => {
       const k = starColor(TEMP[q.kind] || 5778 * Math.pow(q.mass, 0.75)),
         w =
-          q.kind === 'giant'
+          GIANT_MARK_SIZES[q.kind] ??
+          (q.kind === 'giant'
             ? 1.7
             : q.kind === 'dwarf'
               ? 0.62
@@ -341,10 +363,10 @@ export class Chart {
                   ? 0.9
                   : q.kind === 'twin'
                     ? 1.25
-                    : 0.7 + 0.35 * q.mass;
+                    : 0.7 + 0.35 * q.mass);
       p.set([q.x, q.y, q.z], i * 3);
       c.set([k.x, k.y, k.z], i * 3);
-      s.set([w, q.born, starEnd(q), KIND[q.kind]], i * 4);
+      s.set([w, q.born, starEnd(q), KIND[q.kind] + (isAlone(q) ? 0 : HAS_PLANETS)], i * 4);
     });
     g.setAttribute('position', new THREE.BufferAttribute(p, 3));
     g.setAttribute('aC', new THREE.BufferAttribute(c, 3));

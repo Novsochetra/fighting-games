@@ -9,6 +9,8 @@ import { distanceToFollowed, nearPlane } from '../motion/near-plane.js';
 import { isUnderWater, swimStep, swimTilt } from '../motion/swim.js';
 import { clamp, lerp, smooth, Rng } from '../sim/core.js';
 import { regions, nearest } from '../sim/grid.js';
+import { roomAround, starPerch } from '../motion/star-perch.js';
+import { clearness, murkOf } from '../sim/clear-air.js';
 import { LiveWeather } from '../sim/weather.js';
 import { biomeName, latTemp } from '../sim/climate.js';
 import { AG } from '../sim/life.js';
@@ -300,7 +302,7 @@ export class Game {
         line.userData.host = p.host;
         this.lines.add(line);
       });
-      const span = Math.max(...m.planets.map((p) => p.dist)) * this.au;
+      const span = roomAround(m.planets, this.au, m.star);
       this.span = span;
       this.disk.userData.u.uSize.value = span * 1.15;
       this.renderer.compileAsync?.(this.far, this.cam).catch(() => {});
@@ -360,7 +362,19 @@ export class Game {
     return new V3(Math.cos(a) * r, Math.sin(a + p.phase) * r * p.incl, Math.sin(a) * r);
   }
 
+  worldAt(i) {
+    return this.planets[i] ?? starPerch(this.sun).world;
+  }
+
+  groundAt(i) {
+    return this.views[i] ?? starPerch(this.sun).ground;
+  }
+
   planetPos(p) {
+    if (p.isStar) {
+      return new V3();
+    }
+
     return p.host >= 0
       ? this.track(p, p.phase + (this.clock * 0.05) / Math.pow(p.orbit, 1.5)).add(
           this.planetPos(this.planets[p.host]),
@@ -373,6 +387,10 @@ export class Game {
   }
 
   planetRot(p, clock = this.clock) {
+    if (p.isStar) {
+      return new Q();
+    }
+
     const a = p.spin + (this.spinAdd?.[p.i] || 0) + (clock * 6.28319) / this.dayLength(p);
 
     return new Q()
@@ -382,6 +400,20 @@ export class Game {
 
   get down() {
     return this.mode === 'ground' || this.mode === 'flight';
+  }
+
+  drawShipAlone() {
+    const { cam, renderer, ship, sail } = this;
+
+    ship.flat.uSun.value.copy(sail.rel).negate().normalize();
+    ship.flat.uSunCol.value.copy(starColor(this.sun.temp)).multiplyScalar(2);
+    ship.flat.uCam.value.copy(this.pos);
+
+    cam.near = nearPlane({ height: this.alt, followedDistance: sail.dist, isSailing: true });
+    cam.far = 9000;
+    cam.updateProjectionMatrix();
+    renderer.setRenderTarget(this.post.main);
+    renderer.render(this.near, cam);
   }
 
   setFocus(i, dist) {
@@ -663,14 +695,17 @@ export class Game {
         i >= 0
           ? i
           : Math.max(
-              0,
+              this.planets.length ? 0 : -1,
               this.planets.findIndex((q) => !q.lost),
             ),
-      p = this.planets[n],
+      p = this.worldAt(n),
       S = this.sail,
       at =
-        this.focus === n && this.orbit.dist < p.radius * 9
-          ? this.camWorld.clone().sub(this.planetPos(p))
+        p.isStar || (this.focus === n && this.orbit.dist < p.radius * 9)
+          ? this.camWorld
+              .clone()
+              .sub(this.planetPos(p))
+              .clampLength(0, p.radius * 9)
           : this.planetPos(p)
               .normalize()
               .multiplyScalar(-p.radius * 5)
@@ -687,7 +722,7 @@ export class Game {
     this.blend = null;
     this.mode = 'ship';
     this.ship.group.visible = true;
-    this.shipFor = -1;
+    this.shipFor = null;
 
     return true;
   }
@@ -702,7 +737,7 @@ export class Game {
     this.ship.group.visible = false;
     this.mode = 'orbit';
     this.orbit.dist = r;
-    this.orbit.wantDist = Math.max(r, this.planets[this.focus].radius * 3.3);
+    this.orbit.wantDist = Math.max(r, this.worldAt(this.focus).radius * 3.3);
     this.orbit.yaw = Math.atan2(S.rel.z, S.rel.x);
     this.orbit.pitch = Math.asin(clamp(S.rel.y / r, -1, 1));
     this.setFocus(-1);
@@ -724,7 +759,7 @@ export class Game {
     const S = this.sail,
       P = this.planets,
       has = (...c) => (c.some((x) => k.has(x)) ? 1 : 0);
-    const world = S.rel.clone().add(this.planetPos(P[this.focus]));
+    const world = S.rel.clone().add(this.planetPos(this.worldAt(this.focus)));
     if (world.length() > this.voyage.span) {
       this.voyage.leave(world);
       this.voyage.fly(dt, k, L);
@@ -752,10 +787,10 @@ export class Game {
       this.focus = best;
     }
 
-    const p = P[this.focus],
-      v = this.views[this.focus];
+    const p = this.worldAt(this.focus),
+      v = this.groundAt(this.focus);
     if (this.shipFor !== this.focus) {
-      this.ship.use({ ...v.air, ...v.light });
+      this.ship.use(p.isStar ? null : { ...v.air, ...v.light });
       this.shipFor = this.focus;
     }
 
@@ -803,7 +838,7 @@ export class Game {
 
     if (S.auto) {
       const A = S.auto,
-        q = P[A.i];
+        q = A.i === undefined ? null : this.worldAt(A.i);
       A.t += dt;
       const here = S.rel.clone().add(this.planetPos(p)),
         goal = q
@@ -814,7 +849,7 @@ export class Game {
               .add(here);
       if (q) {
         const side = here.clone().sub(goal).normalize(),
-          stop = q.radius * 2.6,
+          stop = q.radius * (q.isStar ? 2.1 : 2.6),
           sunward = goal.clone().negate().normalize();
         goal.addScaledVector(side.addScaledVector(sunward, 0.8).normalize(), stop);
       }
@@ -823,7 +858,12 @@ export class Game {
         d = to.length();
       const dir = to.clone().normalize();
       const sunGap = here.clone().addScaledVector(dir, Math.max(0, -here.dot(dir)));
-      if (sunGap.length() < this.sun.size * 1.8 && here.dot(dir) < 0 && d > this.sun.size) {
+      if (
+        !q?.isStar &&
+        sunGap.length() < this.sun.size * 1.8 &&
+        here.dot(dir) < 0 &&
+        d > this.sun.size
+      ) {
         dir
           .addScaledVector(sunGap.lengthSq() > 1 ? sunGap.normalize() : new V3(0, 1, 0), 0.9)
           .normalize();
@@ -875,7 +915,7 @@ export class Game {
     if (S.face && (S.face.t -= dt) > 0) {
       S.fwd
         .lerp(
-          this.planetPos(P[S.face.i]).sub(this.planetPos(p)).sub(S.rel).normalize(),
+          this.planetPos(this.worldAt(S.face.i)).sub(this.planetPos(p)).sub(S.rel).normalize(),
           clamp(dt * 2.2),
         )
         .normalize();
@@ -1206,6 +1246,7 @@ export class Game {
         const fog =
           here * this.lowness * (this.now.fog * 1.5 + this.now.rain * 0.16 + this.now.dust * 1.7);
         w.air.uHaze.value = w.baseHaze + fog;
+        w.air.uClear.value = clearness(q, here * this.lowness * murkOf(this.now));
         w.air.uHazeCol.value.copy(w.hazeCol);
         if (here && this.now.dust > 0.2) {
           w.air.uHazeCol.value.lerp(new V3(0.95, 0.6, 0.32), this.now.dust * 0.8);
@@ -1270,6 +1311,8 @@ export class Game {
         cam.updateProjectionMatrix();
         r.setRenderTarget(this.post.main);
         r.render(this.near, cam);
+      } else if (!p && this.mode === 'ship') {
+        this.drawShipAlone();
       }
     }
 
@@ -1319,6 +1362,7 @@ export class Game {
 
     const thick = (air.uAir.value.y * HAZE_FALL) / SIGHT_UNDER_WATER;
     air.uHaze.value = lerp(air.uHaze.value, thick, amount);
+    air.uClear.value *= 1 - amount;
     air.uHazeCol.value.lerp(new V3(...MURK), amount);
 
     const sea = this.views[this.focus].seaR;
@@ -2063,7 +2107,7 @@ export class Game {
       {
         s: -99,
         i: Math.max(
-          0,
+          this.planets.length ? 0 : -1,
           this.planets.findIndex((q) => !q.lost),
         ),
       },
@@ -2097,13 +2141,15 @@ export class Game {
     this.orbit.pitch = 0.4;
     const best = this.bestWorld();
     this.board(best);
-    const p = this.planets[best],
-      at = this.planetPos(p)
-        .normalize()
-        .multiplyScalar(-p.radius * 15)
-        .add(new V3(0, p.radius * 4, p.radius * 5));
+    const p = this.worldAt(best),
+      at = p.isStar
+        ? new V3(0, p.radius, p.radius * 4.4)
+        : this.planetPos(p)
+            .normalize()
+            .multiplyScalar(-p.radius * 15)
+            .add(new V3(0, p.radius * 4, p.radius * 5));
     this.sail.rel.copy(at);
-    this.sail.speed = 9000;
+    this.sail.speed = Math.max(9000, p.isStar ? p.radius : 0);
     this.sail.dist = 34;
     this.course(best);
     this.steer(at.clone().negate());
@@ -2256,6 +2302,7 @@ export class Game {
         uHaze: { value: 0 },
         uCam: { value: new V3() },
         uNight: { value: 0 },
+        uClear: { value: 0 },
         ...this.light,
         uShadowOn: { value: 0 },
         uShadowMap: { value: null },

@@ -14,11 +14,11 @@
 }
 
 @media (min-width: 641px) {
-  .panelled :is(#acts, #toasts) {
+  .panelled #acts {
     left: calc((100vw - var(--panel-width) - var(--gap)) / 2);
   }
 
-  .panelled :is(#where, #toasts) {
+  .panelled #where {
     max-width: calc(100vw - var(--panel-width) - var(--gap) * 3);
   }
 }

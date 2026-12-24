@@ -1,49 +1,78 @@
 #toasts {
   position: fixed;
   z-index: 4;
-  top: 96px;
-  left: 50%;
-  display: flex;
-  width: min(420px, calc(100vw - 32px));
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  transform: translateX(-50%);
+  top: 78px;
+  right: var(--gap);
+  display: grid;
+  width: min(300px, calc(100vw - var(--gap) * 2));
   pointer-events: none;
 }
 
-#toasts .frame {
-  --top-right: 14px;
-  --bottom-left: 14px;
+.panelled #toasts {
+  right: calc(var(--panel-width) + var(--gap) * 2);
+}
+
+.message {
+  --mark: var(--edge);
 
   position: relative;
-  padding: 11px 26px;
+  overflow: hidden;
+  display: grid;
+  max-height: 120px;
+  margin-bottom: 8px;
+  padding: 10px 16px 11px 18px;
+  border-left: 3px solid var(--mark);
+  background: var(--plate);
+  gap: 3px;
+  animation: slide-in var(--duration-boot) var(--ease-out);
+  transition:
+    opacity var(--duration-move) var(--ease-out),
+    max-height var(--duration-move) var(--ease-out),
+    margin var(--duration-move) var(--ease-out),
+    padding var(--duration-move) var(--ease-out);
+}
+
+.message:is([data-kind='life'], [data-kind='plant'], [data-kind='animal'], [data-kind='land']) {
+  --mark: var(--leaf);
+}
+
+.message:is([data-kind='air'], [data-kind='sea'], [data-kind='ice']) {
+  --mark: var(--ice);
+}
+
+.message:is([data-kind='end'], [data-kind='hit'], [data-kind='fire']) {
+  --mark: var(--hot);
+}
+
+.message:not(:first-child) {
+  opacity: 0.78;
+}
+
+.message.leaving {
+  max-height: 0;
+  margin-bottom: 0;
+  padding-block: 0;
+  opacity: 0;
+}
+
+.message strong {
   font-family: var(--font-title);
-  font-size: var(--font-size-button);
+  font-size: var(--font-size-tab);
+  font-weight: var(--font-weight-title);
   letter-spacing: var(--tracking-title);
-  text-align: center;
+  line-height: var(--leading-tight);
   text-transform: uppercase;
-  animation: arrive var(--duration-boot) var(--ease-out);
 }
 
-#toasts .frame:first-child {
-  --edge: var(--hot);
-}
-
-#toasts small {
-  display: block;
-  margin-top: 4px;
+.message small {
   color: var(--dim);
-  font-family: var(--font-text);
   font-size: var(--font-size-small);
-  letter-spacing: normal;
-  text-transform: none;
 }
 
-@keyframes arrive {
+@keyframes slide-in {
   from {
     opacity: 0;
-    transform: translateY(-12px) scaleX(0.7);
+    transform: translateX(28px);
   }
 }
 

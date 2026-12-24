@@ -23,6 +23,7 @@ describe('the name of the age on screen', () => {
     ['An old star is dying', { now: 500, isFirstStar: false }],
     ['Dust and ash', { now: 900, isFirstStar: false }],
     ['Age of planets', {}],
+    ['A star alone', { starIsAlone: true }],
     ['The star is dying', { starSwell: 0.5 }],
     ['After the star', { starIsDead: true }],
     ['Gas giant', { planet: { ...rocky, kind: 'gas' } }],
