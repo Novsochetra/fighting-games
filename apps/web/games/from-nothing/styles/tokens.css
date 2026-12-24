@@ -22,8 +22,7 @@
   --key: rgba(5, 7, 9, 0.62);
   --key-on: #ffffff;
 
-  --font-title: 'Launch Plate', 'Avenir Next Condensed', system-ui, sans-serif;
-  --font-text: 'Helvetica Neue', 'Avenir Next', system-ui, sans-serif;
+  --font-plate: 'Launch Plate', system-ui, sans-serif;
 
   --font-size-hero: clamp(30px, 7vw, 68px);
   --font-size-place: clamp(20px, 3vw, 30px);
@@ -38,8 +37,8 @@
   --font-size-button: 13px;
   --font-size-tab: 12px;
   --font-size-cap: 11px;
-  --font-weight-text: 500;
-  --font-weight-strong: 700;
+  --font-weight-text: 300;
+  --font-weight-strong: 400;
   --font-weight-title: 400;
   --leading-text: 1.45;
   --leading-story: 1.5;
@@ -72,4 +71,5 @@
   --gap: 18px;
   --time-bar: 118px;
   --panel-width: 432px;
+  --info-width: 340px;
 }

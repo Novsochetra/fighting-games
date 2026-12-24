@@ -5,6 +5,7 @@ import { DEFAULTS } from './sim/universe.js';
 import { plantMeters } from './view/flora.js';
 import { regions, nearest } from './sim/grid.js';
 import {
+  galaxyByKey,
   homeStar,
   starKind,
   starState,
@@ -46,7 +47,13 @@ import { numberOfWorld, worldOfNumber } from './hud/worlds.js';
 import { shortcutFor, situationOf } from './input/shortcuts.js';
 import { createDoubleTap } from './motion/double-tap.js';
 import { switchedJetpack } from './motion/jetpack.js';
-import { LIGHT_YEARS } from './view/voyage.js';
+import { LIGHT_YEARS } from './sim/scale.js';
+import { degrees, farWords } from './hud/measures.js';
+import { isToldAt } from './hud/told-events.js';
+import { withoutOverlap } from './hud/place-labels.js';
+import { Inspector } from './hud/inspect/inspector.js';
+import { harborAmong } from './hud/inspect/harbor.js';
+import { galaxyTarget, planetTarget, starTarget } from './hud/inspect/targets.js';
 import { KINDS } from './sim/plan.js';
 import {
   captionAt,
@@ -80,6 +87,8 @@ const el = (tag, props = {}, ...kids) => {
   return e;
 };
 const BIRTH = 1000;
+const UNDER_TIME_BAR = 104;
+const LABEL_NOTES = { new: 'newborn', forming: 'forming', dead: 'dead' };
 const years = (t) =>
   t < 1000
     ? `${Math.floor(t)} million years`
@@ -88,16 +97,6 @@ const years = (t) =>
       : `${(t / 1e6).toFixed(3)} trillion years`;
 const paceOf = (v) => (v <= 0 ? 0 : 0.1 * Math.pow(20000, v / 100));
 const paceBack = (s) => (100 * Math.log(s / 0.1)) / Math.log(20000);
-const far = (u) => {
-  const l = u * LIGHT_YEARS;
-
-  return l < 1e4
-    ? `${Math.round(l / 10) * 10} light years`
-    : l < 1e6
-      ? `${Math.round(l / 1000)} thousand light years`
-      : `${(l / 1e6).toFixed(1)} million light years`;
-};
-const degrees = (k) => `${Math.round(k - 273.15)} °C`;
 const kilos = (m) =>
   m < 1
     ? `${Math.round(m * 1000)} g`
@@ -245,7 +244,7 @@ export class UI {
         this.roamed = true;
         this.toast(
           'You are out in open space',
-          'Fly anywhere. Click any star or galaxy to head there',
+          'Fly anywhere. Click any star or galaxy to read about it and fly there',
         );
       }
     };
@@ -377,6 +376,7 @@ export class UI {
     this.keyStrip = createKeyStrip($('hints'));
     this.liftGauge = createLiftGauge($('lift'));
     this.messages = createMessages($('toasts'), window);
+    this.inspector = new Inspector({ ui: this, find: $ });
     this.story = createStory({
       narration: createNarration($('narration'), window),
       soundNow: () => this.sound,
@@ -499,11 +499,13 @@ export class UI {
     const target = closeTarget({
       hasCard: !!this.card,
       isPanelOpen: !!this.open,
+      hasInfo: this.inspector.isOpen,
       mode: this.g.mode,
     });
     const close = {
       card: () => this.pick(null),
       panel: () => this.toggle(false),
+      info: () => this.inspector.close(),
       map: () => this.shutMap(),
     };
 
@@ -640,6 +642,8 @@ export class UI {
   shutMap() {
     const g = this.g,
       back = g.sailed;
+    this.inspector.close();
+    this.messages.forget();
     g.closeMap();
     this.setPlay(false);
     this.worldKey = '';
@@ -676,8 +680,7 @@ export class UI {
       return;
     }
 
-    C.select(pick);
-    this.hud = 0;
+    this.inspector.open(starTarget(pick));
   }
 
   look([name, d]) {
@@ -692,8 +695,10 @@ export class UI {
     }
 
     this.keep();
+    this.messages.forget();
     this.pick(null);
     this.toggle(false);
+    this.inspector.close();
     this.speed = 25;
     this.pace();
     this.g.shift = this.off;
@@ -716,8 +721,83 @@ export class UI {
       this.toast(
         'A star with a ring has planets',
         'A star with no ring shines alone. Zoom out to see the whole galaxy',
+        { action: { label: 'Show me', run: () => this.showRingedStar() } },
       );
     }
+  }
+
+  showRingedStar() {
+    const C = this.g.chart;
+    C.setLevel('stars');
+
+    const now = this.g.T + this.off;
+    const star = C.stars.find(
+      (q) => q.id !== C.here.id && !isAlone(q) && starState(q, now) === 'alive',
+    );
+
+    this.inspector.open(starTarget(star ?? C.here));
+  }
+
+  travelToGalaxy(galaxy) {
+    const C = this.g.chart;
+    if (C.level === 'universe') {
+      C.selectGalaxy(galaxy);
+      C.setLevel('galaxy');
+    }
+
+    C.setLevel('stars');
+    const star = harborAmong(C.stars, { now: this.g.T + this.off, visited: this.s.systems });
+    if (!star) {
+      this.toast(`${galaxy.name} has no stars to visit yet`, 'Let time run, and come back later');
+      return;
+    }
+
+    this.depart(star);
+  }
+
+  viewPlanet(index) {
+    const planet = this.g.planets?.[index];
+    if (!planet || planet.lost) {
+      return;
+    }
+
+    if (this.g.mode === 'ground') {
+      this.tab = 'Planet';
+      this.toggle(true);
+      return;
+    }
+
+    if (index !== this.g.focus) {
+      this.go(index);
+    }
+
+    this.inspector.open(planetTarget(planet, this.s.star));
+  }
+
+  viewGalaxy(galaxy) {
+    if (this.g.mode === 'map') {
+      this.g.chart.setLevel('universe');
+    }
+
+    this.inspector.open(galaxyTarget(galaxy));
+  }
+
+  viewStar(star) {
+    if (this.g.mode === 'map') {
+      this.showStarsOf(star.g);
+    }
+
+    this.inspector.open(starTarget(star));
+  }
+
+  showStarsOf(galaxyKey) {
+    const C = this.g.chart;
+    if (galaxyKey !== C.g.key) {
+      C.setLevel('universe');
+      C.selectGalaxy(galaxyByKey(this.s.home, galaxyKey));
+    }
+
+    C.setLevel('stars');
   }
 
   keep() {
@@ -765,6 +845,7 @@ export class UI {
     }
 
     this.keep();
+    this.messages.forget();
     this.passing = false;
     const old = this.s.systems[star.id],
       shift = star.born - BIRTH;
@@ -813,6 +894,7 @@ export class UI {
       star = this.s.systems[found.id]?.star ?? found,
       now = g.T + this.off;
     this.keep();
+    this.messages.forget();
     this.passing = true;
     const old = this.s.systems[star.id],
       T = Math.round(now - star.born + BIRTH);
@@ -1138,13 +1220,22 @@ export class UI {
       to = g.T;
     if (this.view && !this.jump && this.playing && to > from) {
       for (const e of this.view.events) {
-        if (e.t >= from && e.t < to && (e.planet === g.focus || e.planet < 0)) {
-          this.toast(e.text, this.yr(e.t), e.kind);
+        if (e.t >= from && e.t < to && isToldAt(e, g.focus)) {
+          this.tellEvent(e);
         }
       }
     }
 
     this.last = to;
+  }
+
+  tellEvent({ kind, planet, t, text }) {
+    const world = this.g.planets[planet];
+    const isElsewhere = world && planet !== this.g.focus;
+    this.toast(isElsewhere ? `${world.name}: ${text}` : text, this.yr(t), {
+      kind,
+      action: world && { label: 'View', run: () => this.viewPlanet(planet) },
+    });
   }
 
   hum() {
@@ -1162,7 +1253,10 @@ export class UI {
     const born = C.stars.find((star) => star.born > was && star.born <= now);
     if (born && C.level === 'stars') {
       this.sound?.moment();
-      this.messages.gather('born', born, bornWords);
+      this.messages.gather('born', born, (stars) => ({
+        ...bornWords(stars),
+        action: { label: 'View', run: () => this.viewStar(stars.at(-1)) },
+      }));
     }
   }
 
@@ -1170,13 +1264,16 @@ export class UI {
     const galaxy = this.galaxyOnRibbon;
     if (galaxy) {
       eventsBetween(galaxy, from, to).forEach(({ text }) =>
-        this.toast(text, `${galaxy.name} galaxy`),
+        this.toast(text, `${galaxy.name} galaxy`, {
+          action: { label: 'View', run: () => this.viewGalaxy(galaxy) },
+        }),
       );
     }
   }
 
   after(dt) {
     this.hud = (this.hud || 0) - dt;
+    this.inspector.tick(dt);
     this.labels();
     this.showPlace(this.placeName || '', dt);
     this.showSituation();
@@ -1261,7 +1358,7 @@ export class UI {
       : gas
         ? `Gas giant, ${((n) => `${n} moon${n === 1 ? '' : 's'}`)(g.planets.filter((q) => q.host === p.i).length)}. There is no ground to land on`
         : map && level !== 'stars'
-          ? `${C.about(gal)}. ${gal.key === this.s.star.g ? 'You are in this galaxy.' : 'You have not been here.'} ${level === 'galaxy' ? 'Click anywhere in it to look closer.' : 'Click a galaxy to fly to it.'}`
+          ? `${C.about(gal)}. ${gal.key === this.s.star.g ? 'You are in this galaxy.' : 'You have not been here.'} ${level === 'galaxy' ? 'Click anywhere in it to look closer.' : 'Click a galaxy to read about it.'}`
           : map
             ? `${state === 'forming' ? `${starKind(star)} forming. Born in ${-age} million years.` : state === 'dead' ? deathWords(star, star.id === 'home' ? this.s.home : systemOf(star)) : `${starKind(star)}, ${this.tally(star.id === 'home' ? this.s.home : systemOf(star))}${state === 'new' ? `, born only ${age} million years ago` : ''}.`} ${visitWords(star, { isHere: star.id === this.s.star.id, visit: seen })}`
             : g.mode === 'warp'
@@ -1331,7 +1428,7 @@ export class UI {
       const A = g.sail.auto,
         v = Math.abs(g.sail.speed) * LIGHT_YEARS;
       $('local').textContent =
-        `${v < 10 ? 'Drifting' : `${Math.round(v / 10) * 10 >= 1e4 ? `${Math.round(v / 1000)} thousand` : Math.round(v / 10) * 10} light years/second`}${A ? `. Flying to ${this.bound()}, ${far(A.gal ? V.farAway(A.gal) : V.away(A.star))}` : ''}`;
+        `${v < 10 ? 'Drifting' : `${Math.round(v / 10) * 10 >= 1e4 ? `${Math.round(v / 1000)} thousand` : Math.round(v / 10) * 10} light years/second`}${A ? `. Flying to ${this.bound()}, ${farWords(A.gal ? V.farAway(A.gal) : V.away(A.star))}` : ''}`;
       this.nearby();
     }
 
@@ -1430,8 +1527,15 @@ export class UI {
         all = [],
         put = (at, text, cls, up, rank) => {
           const s = g.project(at);
-          if (s && s.x > 0 && s.x < g.size.w && s.y > 0 && s.y < g.size.h) {
-            all.push({ s, text, cls, up, rank });
+          if (s && s.x > 0 && s.x < g.size.w && s.y > 0 && s.y < g.size.h - UNDER_TIME_BAR) {
+            all.push({
+              x: up ? s.x : s.x + 12,
+              y: up ? s.y - up : s.y - 11,
+              text,
+              cls,
+              isCentered: up > 0,
+              rank,
+            });
           }
         },
         v = (q) => C.center.clone().set(q.x, q.y, q.z);
@@ -1447,10 +1551,12 @@ export class UI {
           }
 
           if (q.key === C.here.g) {
-            put(at, 'You are here', 'you', 44, -2);
+            put(at, 'You are here', 'you', this.plateUp(q.key), -2);
           }
 
-          put(at, q.name, q.key === C.gsel.key ? 'pick' : 'gal', 0, q.key === C.gsel.key ? -1 : d);
+          if (!this.inspector.isNaming(q.key)) {
+            put(at, q.name, 'gal', 0, d);
+          }
         }
       } else if (C.level === 'galaxy') {
         if (C.g.key === C.here.g) {
@@ -1482,63 +1588,27 @@ export class UI {
             continue;
           }
 
-          const special = { hole: 8, pulsar: 8, twin: 8, red: 20, hyper: 20 }[q.kind] ?? 0;
+          if (here) {
+            put(v(q), 'You are here', 'you', this.plateUp(q.id), -2);
+          }
+
+          if (this.inspector.isNaming(q.id) || here) {
+            continue;
+          }
+
+          const special = { hole: 8, pulsar: 8, twin: 8, red: 20, hyper: 20 }[q.kind] ?? 0,
+            note = LABEL_NOTES[st];
           put(
             v(q),
-            here ? 'You are here' : q.name,
-            here
-              ? 'you'
-              : [
-                  q.id === C.sel?.id ? 'pick' : '',
-                  this.s.systems[q.id]
-                    ? 'seen'
-                    : { new: 'new', forming: 'forming', dead: 'dead' }[st] || '',
-                ].join(' '),
-            here ? 44 : 0,
-            here ? -2 : q.id === C.sel?.id ? -1 : s.d - special,
+            note ? `${q.name} (${note})` : q.name,
+            this.s.systems[q.id] ? 'seen' : note ? st : '',
+            0,
+            s.d - special,
           );
         }
       }
 
-      all.sort((a, b) => a.rank - b.rank);
-      const placed = [];
-      for (const o of all) {
-        if (placed.length > 22) {
-          break;
-        }
-
-        if (
-          placed.every(
-            (a) => Math.abs(a.s.x - o.s.x) > 100 || Math.abs(a.s.y - a.up - o.s.y + o.up) > 21,
-          )
-        ) {
-          placed.push(o);
-        }
-      }
-
-      while (box.childElementCount < placed.length) {
-        box.append(el('span'));
-      }
-
-      while (box.childElementCount > placed.length) {
-        box.lastChild.remove();
-      }
-
-      placed.forEach((o, i) => {
-        const e = box.children[i];
-        if (e.className !== o.cls) {
-          e.className = o.cls;
-        }
-
-        if (e.textContent !== o.text) {
-          e.textContent = o.text;
-        }
-
-        e.style.display = '';
-        e.style.transform = o.up
-          ? `translate(calc(${o.s.x}px - 50%),${o.s.y - o.up}px)`
-          : `translate(${o.s.x + 12}px,${o.s.y - 11}px)`;
-      });
+      this.writeLabels(all, 23);
       return;
     }
 
@@ -1597,7 +1667,7 @@ export class UI {
 
         const r = (700 * p.radius) / s.d;
         discs.push([s.x, s.y, r]);
-        if (i !== g.focus) {
+        if (i !== g.focus && !this.inspector.isNaming(`${this.s.star.id} ${i}`)) {
           put(
             s,
             8 + r,
@@ -1630,6 +1700,7 @@ export class UI {
             if (
               !s ||
               (i > 13 && !goal) ||
+              this.inspector.isNaming(q.id) ||
               discs.some((c) => Math.hypot(c[0] - s.x, c[1] - s.y) < c[2])
             ) {
               return;
@@ -1638,8 +1709,8 @@ export class UI {
             put(
               s,
               12,
-              goal ? `${q.name}, ${far(d)}` : q.name,
-              `star ${goal ? 'pick' : S[q.id] ? 'seen' : { new: 'new', forming: 'forming', dead: 'dead' }[starState(q, now)] || ''}`,
+              goal ? `${q.name}, ${farWords(d)}` : q.name,
+              `star ${goal ? 'pick' : S[q.id] ? 'seen' : starState(q, now)}`,
               goal ? -2e4 : d,
             );
           });
@@ -1647,7 +1718,9 @@ export class UI {
 
       if (out || A?.gal) {
         g.chart.galaxies
-          .filter((q) => q.born <= now && (out || q.key === A.gal.key))
+          .filter(
+            (q) => q.born <= now && (out || q.key === A.gal.key) && !this.inspector.isNaming(q.key),
+          )
           .map((q) => ({ q, d: V.farAway(q) }))
           .sort((a, b) => a.d - b.d)
           .slice(0, 16)
@@ -1656,7 +1729,7 @@ export class UI {
             put(
               V.seeGalaxy(q),
               14,
-              goal ? `${q.name}, ${far(d)}` : q.name,
+              goal ? `${q.name}, ${farWords(d)}` : q.name,
               goal ? 'pick' : 'gal',
               goal ? -2e4 : d,
             );
@@ -1664,18 +1737,20 @@ export class UI {
       }
     }
 
-    all.sort((a, b) => a.rank - b.rank);
-    const placed = [];
-    for (const o of all) {
-      if (placed.length > 24) {
-        break;
-      }
+    this.writeLabels(all, 25);
+  }
 
-      if (placed.every((q) => Math.abs(q.x - o.x) > 96 || Math.abs(q.y - o.y) > 20)) {
-        placed.push(o);
-      }
-    }
+  plateUp(key) {
+    return 44 + this.inspector.liftOver(key);
+  }
 
+  writeLabels(all, most) {
+    const box = $('labels'),
+      placed = withoutOverlap(all, {
+        most,
+        taken: this.inspector.boxes(),
+        width: this.g.size.w,
+      });
     while (box.childElementCount < placed.length) {
       box.append(el('span'));
     }
@@ -1684,18 +1759,20 @@ export class UI {
       box.lastChild.remove();
     }
 
-    placed.forEach((o, i) => {
+    placed.forEach(({ x, y, text, cls, isCentered }, i) => {
       const e = box.children[i];
-      if (e.className !== o.cls) {
-        e.className = o.cls;
+      if (e.className !== cls) {
+        e.className = cls;
       }
 
-      if (e.textContent !== o.text) {
-        e.textContent = o.text;
+      if (e.textContent !== text) {
+        e.textContent = text;
       }
 
       e.style.display = '';
-      e.style.transform = `translate(${o.x}px,${o.y}px)`;
+      e.style.transform = isCentered
+        ? `translate(calc(${x}px - 50%),${y}px)`
+        : `translate(${x}px,${y}px)`;
     });
   }
 
@@ -1827,9 +1904,9 @@ export class UI {
     this.toast(text, small);
   }
 
-  toast(text, small, kind) {
+  toast(text, small, { kind, action } = {}) {
     this.sound?.moment(kind);
-    this.messages.show({ text, small, kind });
+    this.messages.show({ text, small, kind, action });
   }
 
   toggle(on = !this.open) {
@@ -1839,6 +1916,7 @@ export class UI {
     $('open').setAttribute('aria-label', on ? 'Close' : 'Customize');
     $('open').setAttribute('aria-expanded', on);
     if (on) {
+      this.inspector.close();
       this.draw();
     }
   }
@@ -2716,6 +2794,7 @@ export class UI {
       return;
     }
 
+    this.inspector.close();
     this.card = { sp, one };
     this.lineage = null;
     this.send({ type: 'lineage', planet: this.focus, id: sp });
@@ -2855,6 +2934,7 @@ export class UI {
       }
 
       const p = pts.get(e.pointerId);
+      this.inspector.point(!p && e.pointerType === 'mouse' ? { x: e.clientX, y: e.clientY } : null);
       if (!p) {
         return;
       }
@@ -2887,6 +2967,7 @@ export class UI {
       g.look.x += dx * k;
       g.look.y += dy * k;
     });
+    c.addEventListener('pointerleave', () => this.inspector.point(null));
     const up = (e) => {
       const had = pts.delete(e.pointerId);
       if (pts.size < 2) {
@@ -2920,140 +3001,13 @@ export class UI {
         return;
       }
 
-      if (g.mode === 'map') {
-        const C = g.chart,
-          now = g.T + this.off,
-          at = (q) => C.center.clone().set(q.x, q.y, q.z);
-        let best = null,
-          bd = 34;
-        const test = (v, q, far = 0) => {
-          const s = g.project(v);
-          if (!s) {
-            return;
-          }
-
-          const d = Math.hypot(s.x - x, s.y - y) + s.d * far;
-          if (d < bd) {
-            bd = d;
-            best = q;
-          }
-        };
-        if (C.level === 'universe') {
-          for (const q of C.galaxies) {
-            if (q.born <= now) {
-              const s = g.project(C.gpos(q));
-              if (s) {
-                const d =
-                  Math.hypot(s.x - x, s.y - y) -
-                  ((420 * (0.6 + q.R / 175)) / s.d) * 0.7 +
-                  s.d * 0.3;
-                if (d < bd) {
-                  bd = d;
-                  best = q;
-                }
-              }
-            }
-          }
-
-          if (best) {
-            if (best.key === C.gsel.key) {
-              C.setLevel('galaxy');
-            } else {
-              C.selectGalaxy(best);
-            }
-          }
-        } else if (C.level === 'galaxy') {
-          const d = g.ray(x, y),
-            t = -g.pos.y / d.y;
-          if (t > 0) {
-            const p = g.pos.clone().addScaledVector(d, t);
-            if (Math.hypot(p.x, p.z) < C.g.R * 1.04) {
-              C.dive(p);
-            }
-          }
-        } else {
-          for (const q of C.stars) {
-            if (starState(q, now) !== 'unborn') {
-              test(at(q), q, 0.12);
-            }
-          }
-
-          if (best) {
-            if (best.id === C.sel.id) {
-              this.depart(best);
-            } else {
-              C.select(best);
-            }
-          }
-        }
-
-        this.hud = 0;
+      if (g.mode === 'map' && g.chart.level === 'galaxy') {
+        this.diveAt(x, y);
         return;
       }
 
-      if ((g.mode === 'orbit' || g.mode === 'ship') && g.planets) {
-        let best = -1,
-          bd = 40;
-        g.planets.forEach((p, i) => {
-          if (p.lost) {
-            return;
-          }
-
-          const s = g.screen(g.planetPos(p));
-          if (!s) {
-            return;
-          }
-
-          const d = Math.hypot(s.x - x, s.y - y) - (700 * p.radius) / s.d;
-          if (d < bd) {
-            bd = d;
-            best = i;
-          }
-        });
-        if (
-          best >= 0 &&
-          (best !== g.focus || (g.mode === 'ship' && g.alt > g.planets[best].radius * 3))
-        ) {
-          this.go(best);
-          return;
-        }
-
-        if (best >= 0) {
-          return;
-        }
-      }
-
-      if ((g.mode === 'ship' && g.lowness < 0.5) || g.mode === 'deep') {
-        const V = g.voyage,
-          now = g.T + this.off;
-        let best = null,
-          bd = 30;
-        for (const { q, d } of V.around().slice(0, 160)) {
-          const s = V.see(q),
-            e = s && Math.hypot(s.x - x, s.y - y) + d * 0.25;
-          if (s && e < bd) {
-            bd = e;
-            best = q;
-          }
-        }
-
-        if (!best && g.mode === 'deep') {
-          bd = 46;
-          for (const q of g.chart.galaxies) {
-            if (q.born <= now && (q.key !== V.gal.key || V.ratio > 1.5)) {
-              const s = V.seeGalaxy(q),
-                e = s && Math.hypot(s.x - x, s.y - y);
-              if (s && e < bd) {
-                bd = e;
-                best = q;
-              }
-            }
-          }
-        }
-
-        if (best) {
-          this.sailTo(best);
-        }
+      if (!this.inspector.tap({ x, y }) && g.mode !== 'map') {
+        this.inspector.close();
       }
     };
     c.addEventListener('pointerup', up);
@@ -3086,6 +3040,21 @@ export class UI {
       },
       { passive: false },
     );
+  }
+
+  diveAt(x, y) {
+    const g = this.g,
+      C = g.chart,
+      d = g.ray(x, y),
+      t = -g.pos.y / d.y;
+    if (t > 0) {
+      const p = g.pos.clone().addScaledVector(d, t);
+      if (Math.hypot(p.x, p.z) < C.g.R * 1.04) {
+        C.dive(p);
+      }
+    }
+
+    this.hud = 0;
   }
 
   pressKey(e) {

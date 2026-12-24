@@ -31,7 +31,7 @@ const STAGES = [
   [() => true, 'Old and red'],
 ];
 
-const stageOf = (state) => STAGES.find(([fits]) => fits(state))[1];
+export const stageOf = (state) => STAGES.find(([fits]) => fits(state))[1];
 
 export const eventsBetween = (galaxy, from, to) =>
   eventsOf(galaxy).filter((event) => event.t > from && event.t <= to);

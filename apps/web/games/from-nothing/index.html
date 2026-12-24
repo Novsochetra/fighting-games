@@ -41,6 +41,13 @@
       type="font/woff2"
       crossorigin
     />
+    <link
+      rel="preload"
+      href="assets/fonts/launch-plate-text.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
     <link rel="stylesheet" href="styles/fonts.css" />
     <link rel="stylesheet" href="styles/tokens.css" />
     <link rel="stylesheet" href="styles/page.css" />
@@ -55,6 +62,8 @@
     <link rel="stylesheet" href="styles/panel.css" />
     <link rel="stylesheet" href="styles/fields.css" />
     <link rel="stylesheet" href="styles/card.css" />
+    <link rel="stylesheet" href="styles/reticles.css" />
+    <link rel="stylesheet" href="styles/info.css" />
     <link rel="stylesheet" href="styles/time.css" />
     <link rel="stylesheet" href="styles/lift.css" />
     <link rel="stylesheet" href="styles/guide.css" />
@@ -70,6 +79,7 @@
   <body class="void">
     <canvas id="view" tabindex="0" aria-label="Game view"></canvas>
     <div id="labels" aria-hidden="true"></div>
+    <div id="reticles" aria-hidden="true"></div>
     <div id="cross" aria-hidden="true"></div>
 
     <main id="start">
@@ -101,6 +111,7 @@
       <span id="busyText"></span><i><b id="busyBar"></b></i>
     </div>
     <div id="touch"></div>
+    <aside id="info" class="frame" aria-label="About this place" hidden><div></div></aside>
     <aside id="card" class="frame" hidden><div id="cardSheet"></div></aside>
 
     <div id="lift" role="group" aria-label="Up and down" hidden>

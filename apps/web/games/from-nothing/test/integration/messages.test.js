@@ -53,6 +53,38 @@ describe('the stack of messages', () => {
     expect(shown()).toEqual(['Sound on']);
   });
 
+  it('has a button when there is something to see, stays longer, and leaves once pressed', () => {
+    const run = vi.fn();
+    messages.show({ text: 'Oceans form', action: { label: 'View', run } });
+    vi.advanceTimersByTime(LONG_ENOUGH);
+    expect(shown()).toEqual(['Oceans form']);
+
+    box.querySelector('button').click();
+
+    expect(run).toHaveBeenCalledOnce();
+    expect(shown()).toEqual([]);
+  });
+
+  it('presses the newest button of a card that grew under the finger', () => {
+    const seen = vi.fn();
+    const wordsOf = (stars) => ({
+      text: `${stars.length} born`,
+      action: { label: 'View', run: () => seen(stars.at(-1)) },
+    });
+    ['Julon', 'Gador'].forEach((star) => messages.gather('born', star, wordsOf));
+    box.querySelector('.message').click();
+
+    expect(seen.mock.calls).toEqual([['Gador']]);
+  });
+
+  it('forgets the buttons of a place that was left, and keeps plain words', () => {
+    messages.show({ text: 'Oceans form', action: { label: 'View', run: vi.fn() } });
+    messages.show({ text: 'Sound off' });
+    messages.forget();
+
+    expect(shown()).toEqual(['Sound off']);
+  });
+
   it('writes words as text, never as markup', () => {
     messages.show({ text: '<b>one</b>' });
 

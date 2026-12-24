@@ -541,10 +541,8 @@ export class Chart {
 
     this.drawnTimeStep = timeStep;
     this.place(st);
-    if (move || force || this.st === undefined) {
-      this.st = st;
-      this.spread(st);
-    }
+    this.st = st;
+    this.web.scale.setScalar(st);
   }
 
   place(spread) {
@@ -592,15 +590,15 @@ export class Chart {
     }
 
     this.threads = list;
-    this.spread(this.st);
+    this.showThreads();
   }
 
-  spread(st) {
+  showThreads() {
     const T = this.threads,
       p = new Float32Array(T.length * 3),
       w = new Float32Array(T.length * 4);
     T.forEach((q, i) => {
-      p.set([q[0] * st, q[1] * st, q[2] * st], i * 3);
+      p.set([q[0], q[1], q[2]], i * 3);
       w.set([0.22 + 0.95 * q[4] ** 3, q[3] * q[4], 0.07 + 0.16 * q[3] ** 2, 0], i * 4);
     });
     const b = new THREE.BufferGeometry();

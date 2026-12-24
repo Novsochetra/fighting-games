@@ -12,18 +12,21 @@ repo root).
 
 ## How it plays
 
-| Action          | On foot        | With the jetpack | In the water | In the ship            |
-| --------------- | -------------- | ---------------- | ------------ | ---------------------- |
-| Move            | WASD, or click | WASD             | WASD         | W, S                   |
-| Turn            | drag           | drag             | drag         | drag, or A and D       |
-| Up              | Space, a jump  | Space            | Space        |                        |
-| Down            |                | C or Q           | C or Q       |                        |
-| Go faster       | Shift          | Shift            | Shift        | Shift                  |
-| Jetpack on, off | F, or Space 2x | F                | F            |                        |
-| Light           | L              | L                | L            |                        |
-| Go there itself | click a spot   |                  |              | click a planet or star |
+| Action          | On foot        | With the jetpack | In the water | In the ship          |
+| --------------- | -------------- | ---------------- | ------------ | -------------------- |
+| Move            | WASD, or click | WASD             | WASD         | W, S                 |
+| Turn            | drag           | drag             | drag         | drag, or A and D     |
+| Up              | Space, a jump  | Space            | Space        |                      |
+| Down            |                | C or Q           | C or Q       |                      |
+| Go faster       | Shift          | Shift            | Shift        | Shift                |
+| Jetpack on, off | F, or Space 2x | F                | F            |                      |
+| Light           | L              | L                | L            |                      |
+| Go there itself | click a spot   |                  |              | **Fly there** button |
 
 - Press **K** for every key. The keys of the moment are also at the edge of the screen.
+- Point at a planet, a star or a galaxy: a frame shows what it is. Click it: a panel tells about it,
+  and its button takes you there. Click it twice to go at once. On a phone the panel is a sheet.
+- A message about an event has a **View** button, which takes you to it.
 - The ribbon at the bottom is time: drag it to travel, scroll on it to zoom, click a mark to jump.
 - On a phone, a stick and round keys move the astronaut and the ship, and two fingers zoom. Time
   folds to a small bar on the ground and in the ship; its arrow opens the ribbon.
@@ -42,13 +45,15 @@ repo root).
 - `src/view/`: everything drawn: planets, space, plants, animals, the astronaut, the ship, the map.
 - `src/motion/`: how the astronaut flies, swims and dives, in plain functions.
 - `src/input/`: the keys, the shortcuts and the touch pad.
-- `src/hud/`: the parts of the screen: the key guide, the gauge, the names that decode.
+- `src/hud/`: the parts of the screen: the key guide, the gauge, the names that decode. In
+  `hud/inspect/`: the frame round what you point at, and the panel about it.
 - `src/ui.js`, `src/tape.js`: the panels and the ribbon of time.
 - `src/sound/`: what is heard when. `mix.js` picks the song and the sounds of the place, `cues.js`
   the short sounds, `player.js` plays them with Howler
   (`packages/howler/`).
 - `src/vendor/`: Three.js 0.169 as it ships, with its licence.
-- `assets/fonts/launch-plate.woff2`: the font of the titles, drawn for this game.
+- `assets/fonts/`: Launch Plate, the one font of the game, drawn for it: `launch-plate.woff2` for
+  titles and buttons, `launch-plate-text.woff2`, a thinner cut, for text.
 
 ## Sound
 

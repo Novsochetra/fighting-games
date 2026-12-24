@@ -104,8 +104,8 @@ export default [
     files: ['apps/web/games/from-nothing/src/**/*.js'],
     ignores: [
       'apps/web/games/from-nothing/src/{art,data,hud,input,motion,sound}/**/*.js',
-      'apps/web/games/from-nothing/src/sim/{clear-air,dawn-story,era-text,galaxy-history,galaxy-words,star-fate}.js',
-      'apps/web/games/from-nothing/src/view/{dawn,dawn-timeline,galaxy-looks,spray,torch}.js',
+      'apps/web/games/from-nothing/src/sim/{clear-air,dawn-story,era-text,galaxy-history,galaxy-words,scale,star-fate}.js',
+      'apps/web/games/from-nothing/src/view/{dawn,dawn-timeline,galaxy-looks,lean,rehearsal,soft-picture,spray,torch}.js',
     ],
     rules: arrivedWhole,
   },

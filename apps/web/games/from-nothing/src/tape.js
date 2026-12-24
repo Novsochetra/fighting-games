@@ -17,7 +17,7 @@ const SLANT = 0.25;
 function titleFont(element) {
   const tokens = getComputedStyle(element);
 
-  return `${tokens.getPropertyValue('--font-size-cap')} ${tokens.getPropertyValue('--font-title')}`;
+  return `${tokens.getPropertyValue('--font-size-cap')} ${tokens.getPropertyValue('--font-plate')}`;
 }
 
 const STEPS = [1, 2, 5, 10, 20, 50, 100, 200, 500];

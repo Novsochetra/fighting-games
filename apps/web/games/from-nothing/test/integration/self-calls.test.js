@@ -17,24 +17,31 @@ function membersOf(code) {
 const missingFrom = (code, called) => [...called].filter((name) => !membersOf(code).has(name));
 
 describe('the big classes', () => {
-  it.each(['ui.js', 'tape.js', 'view/game.js', 'view/astronaut.js', 'view/spray.js'])(
-    '%s calls only methods it has',
-    (file) => {
-      const code = read(file);
-      const called = namesIn(code, /\bthis\.(\w+)\(/g);
+  it.each([
+    'ui.js',
+    'tape.js',
+    'view/game.js',
+    'view/astronaut.js',
+    'view/spray.js',
+    'hud/inspect/inspector.js',
+  ])('%s calls only methods it has', (file) => {
+    const code = read(file);
+    const called = namesIn(code, /\bthis\.(\w+)\(/g);
 
-      expect(called.size).toBeGreaterThan(0);
-      expect(missingFrom(code, called)).toEqual([]);
-    },
-  );
+    expect(called.size).toBeGreaterThan(0);
+    expect(missingFrom(code, called)).toEqual([]);
+  });
 
-  it.each(['hud/commands.js', 'input/install-input.js', 'sound/scene.js'])(
-    '%s asks the screen only for what it has',
-    (file) => {
-      const asked = namesIn(read(file), /\bui\.(\w+)/g);
+  it.each([
+    'hud/commands.js',
+    'hud/inspect/actions.js',
+    'hud/inspect/inspector.js',
+    'input/install-input.js',
+    'sound/scene.js',
+  ])('%s asks the screen only for what it has', (file) => {
+    const asked = namesIn(read(file), /\bui\.(\w+)/g);
 
-      expect(asked.size).toBeGreaterThan(0);
-      expect(missingFrom(read('ui.js'), asked)).toEqual([]);
-    },
-  );
+    expect(asked.size).toBeGreaterThan(0);
+    expect(missingFrom(read('ui.js'), asked)).toEqual([]);
+  });
 });

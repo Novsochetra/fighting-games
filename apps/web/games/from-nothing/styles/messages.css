@@ -8,8 +8,9 @@
   pointer-events: none;
 }
 
-.panelled #toasts {
-  right: calc(var(--panel-width) + var(--gap) * 2);
+:is(.panelled, .informed) #toasts {
+  top: 136px;
+  right: calc(var(--side-width) + var(--gap) * 2);
 }
 
 .message {
@@ -18,7 +19,7 @@
   position: relative;
   overflow: hidden;
   display: grid;
-  max-height: 120px;
+  max-height: 170px;
   margin-bottom: 8px;
   padding: 10px 16px 11px 18px;
   border-left: 3px solid var(--mark);
@@ -56,7 +57,7 @@
 }
 
 .message strong {
-  font-family: var(--font-title);
+  font-family: var(--font-plate);
   font-size: var(--font-size-tab);
   font-weight: var(--font-weight-title);
   letter-spacing: var(--tracking-title);
@@ -67,6 +68,22 @@
 .message small {
   color: var(--dim);
   font-size: var(--font-size-small);
+}
+
+.message button {
+  justify-self: start;
+  min-height: 30px;
+  margin: 6px 0 2px 4px;
+  padding: 0 16px;
+  font-size: var(--font-size-cap);
+  pointer-events: auto;
+}
+
+/* the whole message is the button, so a finger cannot miss it */
+.message button::after {
+  content: '';
+  position: absolute;
+  inset: -80px -300px -20px -40px;
 }
 
 @keyframes slide-in {

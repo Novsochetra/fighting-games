@@ -1,5 +1,14 @@
 @font-face {
   font-family: 'Launch Plate';
   src: url('../assets/fonts/launch-plate.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+
+/* the same letters with a thinner line and small capitals, which stay clear in a sentence */
+@font-face {
+  font-family: 'Launch Plate';
+  src: url('../assets/fonts/launch-plate-text.woff2') format('woff2');
+  font-weight: 300;
   font-display: swap;
 }

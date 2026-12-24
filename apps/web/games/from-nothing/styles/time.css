@@ -58,7 +58,7 @@
 
 #clock strong {
   display: block;
-  font-family: var(--font-title);
+  font-family: var(--font-plate);
   font-size: var(--font-size-heading);
   font-weight: var(--font-weight-title);
   letter-spacing: var(--tracking-title);

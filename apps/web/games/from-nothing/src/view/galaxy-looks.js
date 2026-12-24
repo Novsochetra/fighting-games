@@ -2,7 +2,7 @@ import { SHAPE } from '../sim/galaxy-history.js';
 
 const FULL_WIDTH_RADIUS = 175;
 
-const widthOf = ({ R: radius }) => 0.6 + radius / FULL_WIDTH_RADIUS;
+export const widthOf = ({ R: radius }) => 0.6 + radius / FULL_WIDTH_RADIUS;
 
 const brightnessOf = ({ light, order, blue }) =>
   light * (0.55 + 0.45 * order + 1.1 * blue * (1 - order));

@@ -44,6 +44,39 @@
   body:has(#card:not([hidden])) #touch {
     display: none;
   }
+
+  #info {
+    top: auto;
+    right: calc(var(--gap) + var(--safe-right));
+    bottom: calc(var(--time-bar) + 4px);
+    left: calc(var(--gap) + var(--safe-left));
+    width: auto;
+    max-height: 44vh;
+  }
+
+  #info > div:first-child {
+    padding: 16px 18px 4px;
+  }
+
+  #info dl {
+    margin-top: 10px;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 18px;
+  }
+
+  #info .go {
+    flex-wrap: nowrap;
+    padding: 8px 26px 16px 24px;
+  }
+
+  #info .go button {
+    padding: 0 8px;
+    font-size: var(--font-size-tab);
+  }
+
+  body.informed :is(#zoom, #acts, #touch, #toasts, #worlds) {
+    display: none;
+  }
 }
 
 @media (max-height: 480px) and (max-width: 1180px) {
@@ -61,6 +94,25 @@
   #card {
     width: min(360px, 50vw);
     max-height: 60vh;
+  }
+
+  #info {
+    top: calc(60px + var(--safe-top));
+    left: auto;
+    width: min(340px, 46vw);
+    max-height: none;
+  }
+
+  #info dl {
+    grid-template-columns: 1fr;
+  }
+
+  #info p:not(.kind) {
+    display: none;
+  }
+
+  .informed #levels {
+    left: 27%;
   }
 
   /* the keys stand on the right, so the messages move beside the small buttons at the top */

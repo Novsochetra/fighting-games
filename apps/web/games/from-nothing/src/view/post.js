@@ -54,17 +54,26 @@ export class Post {
         depthBuffer: false,
         ...o,
       });
-    this.main = rt(w, h, { depthBuffer: true, samples });
+    this.sharp = rt(w, h, { depthBuffer: true, samples });
+    this.soft = rt(w, h);
+    this.main = this.sharp;
     this.a = [rt(w / 4, h / 4), rt(w / 4, h / 4)];
     this.b = [rt(w / 16, h / 16), rt(w / 16, h / 16)];
   }
 
   dispose() {
     if (this.main) {
-      for (const t of [this.main, ...this.a, ...this.b]) {
+      for (const t of [this.sharp, this.soft, ...this.a, ...this.b]) {
         t.dispose();
       }
     }
+  }
+
+  start({ isSoft }) {
+    this.main = isSoft ? this.soft : this.sharp;
+    this.r.setRenderTarget(this.main);
+    this.r.setClearColor(0x000000, 1);
+    this.r.clear();
   }
 
   pass(m, target) {

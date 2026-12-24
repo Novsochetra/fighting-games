@@ -1,43 +1,70 @@
 const STAYS = 5200;
 const FLASH_STAYS = 1400;
+const STAYS_WITH_BUTTON = 9000;
 const LEAVES = 280;
 const MOST = 3;
 
-function rowsOf(document, { text, small }) {
-  const title = document.createElement('strong');
-  title.textContent = text;
-  if (!small) {
-    return [title];
-  }
+function rowOf(document, tag, text) {
+  const row = document.createElement(tag);
+  row.textContent = text;
 
-  const more = document.createElement('small');
-  more.textContent = small;
+  return row;
+}
 
-  return [title, more];
+function rowsOf(document, { text, small, action }) {
+  return [
+    rowOf(document, 'strong', text),
+    small && rowOf(document, 'small', small),
+    action && rowOf(document, 'button', action.label),
+  ].filter(Boolean);
+}
+
+function cardOf(document) {
+  const element = document.createElement('div');
+  element.className = 'message';
+
+  return element;
+}
+
+function fill(card, words) {
+  const { element } = card;
+  element.replaceChildren(...rowsOf(element.ownerDocument, words));
+  element.dataset.kind = words.kind ?? '';
+  card.action = words.action;
+}
+
+// on the card, as its button may be written anew between a press and its release
+function runWhenPressed(card, leave) {
+  card.element.addEventListener('click', () => {
+    const { action } = card;
+    if (action) {
+      leave(card);
+      action.run();
+    }
+  });
 }
 
 export function createMessages(box, { setTimeout, clearTimeout }) {
-  const document = box.ownerDocument;
   let cards = [];
 
   function leave(card) {
     clearTimeout(card.timer);
+    card.action = null;
     cards = cards.filter((other) => other !== card);
     card.element.classList.add('leaving');
     setTimeout(() => card.element.remove(), LEAVES);
   }
 
-  function write(card, words, stays) {
+  function write(card, words, stays = words.action ? STAYS_WITH_BUTTON : STAYS) {
     clearTimeout(card.timer);
-    card.element.replaceChildren(...rowsOf(document, words));
-    card.element.dataset.kind = words.kind ?? '';
+    fill(card, words);
     card.timer = setTimeout(() => leave(card), stays);
   }
 
-  function show(words, { stays = STAYS, group, items = [] } = {}) {
-    const card = { element: document.createElement('div'), group, items };
-    card.element.className = 'message';
+  function show(words, { stays, group, items = [] } = {}) {
+    const card = { element: cardOf(box.ownerDocument), group, items };
     write(card, words, stays);
+    runWhenPressed(card, leave);
 
     box.prepend(card.element);
     cards.unshift(card);
@@ -46,6 +73,9 @@ export function createMessages(box, { setTimeout, clearTimeout }) {
 
   return {
     show,
+
+    // a button that leads to a place the player has left would lead nowhere
+    forget: () => cards.filter(({ action }) => action).forEach(leave),
 
     flash(text) {
       cards.filter(({ group }) => group === 'flash').forEach(leave);
@@ -61,7 +91,7 @@ export function createMessages(box, { setTimeout, clearTimeout }) {
       }
 
       card.items.push(item);
-      write(card, wordsOf(card.items), STAYS);
+      write(card, wordsOf(card.items));
     },
   };
 }

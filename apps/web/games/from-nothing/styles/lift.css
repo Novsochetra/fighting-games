@@ -58,7 +58,7 @@
 }
 
 #gauge strong {
-  font-family: var(--font-title);
+  font-family: var(--font-plate);
   font-size: var(--font-size-clock);
   font-weight: var(--font-weight-title);
   line-height: var(--leading-tight);

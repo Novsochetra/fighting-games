@@ -8,7 +8,6 @@ const V3 = THREE.Vector3,
   Y = new V3(0, 1, 0),
   EDGE = 0.65,
   GATE = 0.55;
-export const LIGHT_YEARS = 150;
 export const galaxyUnit = (galaxy) => galaxy.R / (0.6 + galaxy.R / 175);
 
 function facingOf(g, time) {

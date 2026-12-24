@@ -57,7 +57,7 @@
   background: var(--plate-solid);
   box-shadow: var(--shadow-hot);
   color: var(--ink);
-  font-family: var(--font-title);
+  font-family: var(--font-plate);
   font-size: var(--font-size-cap);
   letter-spacing: var(--tracking-wide);
   text-transform: uppercase;
@@ -88,13 +88,9 @@
   opacity: 1;
 }
 
-#labels .new {
+#labels :is(.new, .seen) {
   color: var(--ice);
   font-weight: var(--font-weight-strong);
-}
-
-#labels .new::after {
-  content: ' (newborn)';
 }
 
 #labels .forming,
@@ -102,21 +98,8 @@
   color: var(--rose);
 }
 
-#labels .forming::after {
-  content: ' (forming)';
-}
-
 #labels .dead {
   opacity: 0.6;
-}
-
-#labels .dead::after {
-  content: ' (dead)';
-}
-
-#labels .seen::after {
-  content: ' (visited)';
-  color: var(--ice);
 }
 
 #labels :is(.gal, .core) {

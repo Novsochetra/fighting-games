@@ -14,7 +14,7 @@ button {
   border: 0;
   background: none;
   color: var(--ink);
-  font-family: var(--font-title);
+  font-family: var(--font-plate);
   font-size: var(--font-size-button);
   font-weight: var(--font-weight-title);
   letter-spacing: var(--tracking-wide);
@@ -81,7 +81,7 @@ button[data-key]::after {
   padding: 0 5px;
   place-items: center;
   border: 1px solid currentcolor;
-  font-family: var(--font-title);
+  font-family: var(--font-plate);
   font-size: var(--font-size-cap);
   letter-spacing: normal;
   line-height: var(--leading-flat);

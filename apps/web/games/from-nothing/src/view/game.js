@@ -20,6 +20,9 @@ import { Cosmos, StarView, makeDisk, makeBelt, Dome } from './cosmos.js';
 import { Voyage } from './voyage.js';
 import { Dawn } from './dawn.js';
 import { gasLeft } from './dawn-timeline.js';
+import { leanCamera, leanCloser } from './lean.js';
+import { createRehearsal } from './rehearsal.js';
+import { isSoftPicture } from './soft-picture.js';
 import { Flora, propMaterial } from './flora.js';
 import { Fauna, creatureGeometry, creatureMaterial, bodyLength } from './fauna.js';
 import { plantGeometry } from './flora.js';
@@ -39,6 +42,7 @@ const V3 = THREE.Vector3,
   Y = new V3(0, 1, 0);
 const SIGHT_UNDER_WATER = 26;
 const HAZE_FALL = 0.55;
+const WARM_UP_MS = 4;
 export const BIRTH = 1000;
 
 export class Game {
@@ -165,6 +169,12 @@ export class Game {
     this.dome = new Dome(r);
     this.voyage = new Voyage(this, this.dome);
     this.dawn = new Dawn(this);
+    this.lean = { x: 0, y: 0 };
+    this.leanWanted = this.lean;
+    this.rehearsal = createRehearsal({
+      compile: () => this.compileStory(),
+      draw: (time) => this.rehearse(time),
+    });
     this.resize();
   }
 
@@ -178,6 +188,29 @@ export class Game {
     this.post.resize(w * ratio, h * ratio, this.opt.quality >= 0.8 ? 4 : 0);
     this.pixels = h * ratio;
     this.cam.aspect = w / h;
+  }
+
+  compileStory() {
+    const { cam, chart, renderer, space } = this;
+
+    return Promise.all(
+      [space, chart.deep, chart.scene].map((scene) => renderer.compileAsync(scene, cam)),
+    );
+  }
+
+  warmUp() {
+    if (this.mode === 'cosmic') {
+      this.rehearsal.step();
+      this.chart.work(WARM_UP_MS);
+    }
+  }
+
+  rehearse(time) {
+    const now = this.T;
+    this.T = time;
+    this.post.start({ isSoft: true });
+    this.drawSpace(new Q(), 0);
+    this.T = now;
   }
 
   born(m) {
@@ -246,6 +279,9 @@ export class Game {
     this.views = [];
     this.planets = null;
     this.leaveGround();
+    if (this.mode === 'cosmic') {
+      this.rehearsal.prepare();
+    }
   }
 
   show(m) {
@@ -305,7 +341,7 @@ export class Game {
       const span = roomAround(m.planets, this.au, m.star);
       this.span = span;
       this.disk.userData.u.uSize.value = span * 1.15;
-      this.renderer.compileAsync?.(this.far, this.cam).catch(() => {});
+      this.renderer.compileAsync(this.far, this.cam).catch(() => {});
     }
 
     m.planets.forEach((p, i) => {
@@ -1090,6 +1126,8 @@ export class Game {
     this.clock += dt * (this.mode === 'ground' ? this.opt.daySpeed : 0.6);
     this.light.uTime.value = this.time;
     this.moveCamera(dt);
+    this.lean = leanCloser(this.lean, this.leanWanted, dt);
+    leanCamera(this.cam, this.lean, this.size);
     this.dome.work(dt);
     if (this.mode === 'map' || this.mode === 'warp' || this.mode === 'deep') {
       this.drawMap(dt);
@@ -1097,14 +1135,12 @@ export class Game {
     }
 
     const cam = this.cam,
-      P = this.planets,
-      inSystem = smooth(930, 1000, this.T);
+      P = this.planets;
     cam.fov = this.opt.fov + (this.mode === 'ship' ? 20 * (this.rush || 0) : 0);
     cam.quaternion.copy(this.quat);
     const r = this.renderer;
-    r.setRenderTarget(this.post.main);
-    r.setClearColor(0x000000, 1);
-    r.clear();
+    this.warmUp();
+    this.post.start({ isSoft: isSoftPicture({ mode: this.mode, time: this.T }) });
 
     const p = this.focus >= 0 && P ? P[this.focus] : null,
       v = p && this.views[this.focus];
@@ -1125,39 +1161,7 @@ export class Game {
     this.dayness = day;
     this.lowness = p ? smooth(1.16, 1.03, this.pos.length() / p.radius) : 0;
 
-    if (this.T > 0 && this.cosmos) {
-      this.cosmos.group.quaternion.copy(inv);
-      this.dome.mesh.quaternion.copy(this.voyage.turn);
-      this.cosmos.stars.quaternion.copy(this.voyage.turn);
-      const c = this.cosmicPos();
-      cam.position.copy(c.applyQuaternion(inv));
-      cam.near = 0.2;
-      cam.far = 5000;
-      cam.updateProjectionMatrix();
-      this.cosmos.veil = this.dawn.isOn ? gasLeft(this.T) : 1;
-      this.cosmos.update(
-        this.T,
-        this.time,
-        this.pixels,
-        inSystem,
-        (1 - day) ** 4 *
-          (this.mode === 'ground' ? 1 - 0.9 * this.now.cloud * clamp(this.now.cloud * 2) : 1),
-      );
-      r.render(this.space, cam);
-      if (this.dawn.isOn) {
-        this.dawn.draw(cam);
-      }
-
-      if (P && this.T > 985 && this.camWorld && this.camQuat) {
-        this.voyage.backdrop(
-          cam,
-          (1 - day) ** 4 *
-            (this.mode === 'ground' ? 1 - 0.95 * this.now.cloud : 1) *
-            smooth(985, 1040, this.T),
-        );
-      }
-    }
-
+    this.drawSpace(inv, day);
     r.clearDepth();
     if (P && this.T > 925) {
       const reveal = smooth(925, 985, this.T),
@@ -1340,6 +1344,47 @@ export class Game {
         : 1.0);
     f.exposure.value += (want - f.exposure.value) * clamp(dt * 2);
     this.post.run();
+  }
+
+  drawSpace(inv, day) {
+    if (!(this.T > 0 && this.cosmos)) {
+      return;
+    }
+
+    const { cam, renderer: r, planets: P } = this;
+    this.cosmos.group.quaternion.copy(inv);
+    this.dome.mesh.quaternion.copy(this.voyage.turn);
+    this.cosmos.stars.quaternion.copy(this.voyage.turn);
+
+    const c = this.cosmicPos();
+    cam.position.copy(c.applyQuaternion(inv));
+    cam.near = 0.2;
+    cam.far = 5000;
+    cam.updateProjectionMatrix();
+
+    this.cosmos.veil = this.dawn.isOn ? gasLeft(this.T) : 1;
+    this.cosmos.update(
+      this.T,
+      this.time,
+      this.pixels,
+      smooth(930, 1000, this.T),
+      (1 - day) ** 4 *
+        (this.mode === 'ground' ? 1 - 0.9 * this.now.cloud * clamp(this.now.cloud * 2) : 1),
+    );
+
+    r.render(this.space, cam);
+    if (this.dawn.isOn) {
+      this.dawn.draw(cam);
+    }
+
+    if (P && this.T > 985 && this.camWorld && this.camQuat) {
+      this.voyage.backdrop(
+        cam,
+        (1 - day) ** 4 *
+          (this.mode === 'ground' ? 1 - 0.95 * this.now.cloud : 1) *
+          smooth(985, 1040, this.T),
+      );
+    }
   }
 
   followedDistance() {
@@ -2159,9 +2204,7 @@ export class Game {
     const r = this.renderer,
       cam = this.cam,
       C = this.chart;
-    r.setRenderTarget(this.post.main);
-    r.setClearColor(0x000000, 1);
-    r.clear();
+    this.post.start({ isSoft: isSoftPicture({ mode: this.mode, time: this.T }) });
     if (this.mode === 'deep') {
       this.voyage.draw(dt);
     } else if (this.mode === 'warp') {
@@ -2247,14 +2290,18 @@ export class Game {
     const t = Math.tan((this.cam.fov * Math.PI) / 360);
 
     return {
-      x: ((c.x / -c.z / t / this.cam.aspect) * 0.5 + 0.5) * this.size.w,
-      y: (0.5 - (c.y / -c.z / t) * 0.5) * this.size.h,
+      x: ((c.x / -c.z / t / this.cam.aspect) * 0.5 + 0.5 - this.lean.x) * this.size.w,
+      y: (0.5 - (c.y / -c.z / t) * 0.5 - this.lean.y) * this.size.h,
       d: -c.z,
     };
   }
 
   ray(px, py) {
-    const n = new V3((px / this.size.w) * 2 - 1, 1 - (py / this.size.h) * 2, 0.5);
+    const n = new V3(
+      (px / this.size.w + this.lean.x) * 2 - 1,
+      1 - (py / this.size.h + this.lean.y) * 2,
+      0.5,
+    );
     this.cam.updateMatrixWorld();
     this.cam.position.copy(this.pos);
     const t = Math.tan((this.cam.fov * Math.PI) / 360);
@@ -2279,8 +2326,8 @@ export class Game {
     const t = Math.tan((this.cam.fov * Math.PI) / 360);
 
     return {
-      x: ((c.x / -c.z / t / this.cam.aspect) * 0.5 + 0.5) * this.size.w,
-      y: (0.5 - (c.y / -c.z / t) * 0.5) * this.size.h,
+      x: ((c.x / -c.z / t / this.cam.aspect) * 0.5 + 0.5 - this.lean.x) * this.size.w,
+      y: (0.5 - (c.y / -c.z / t) * 0.5 - this.lean.y) * this.size.h,
       d: -c.z,
     };
   }

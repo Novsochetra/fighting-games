@@ -28,7 +28,7 @@
 
 .pad-key {
   color: var(--ink);
-  font-family: var(--font-title);
+  font-family: var(--font-plate);
   font-size: var(--font-size-button);
   line-height: var(--leading-flat);
   text-transform: uppercase;

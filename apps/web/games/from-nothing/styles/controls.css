@@ -89,8 +89,8 @@
   display: none;
 }
 
-.panelled #zoom {
-  right: calc(var(--panel-width) + var(--gap) * 2);
+:is(.panelled, .informed) #zoom {
+  right: calc(var(--side-width) + var(--gap) * 2);
 }
 
 #levels {

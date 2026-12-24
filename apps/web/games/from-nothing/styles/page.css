@@ -14,7 +14,7 @@ body {
   overscroll-behavior: none;
   background: var(--void);
   color: var(--ink);
-  font-family: var(--font-text);
+  font-family: var(--font-plate);
   font-size: var(--font-size-text);
   font-weight: var(--font-weight-text);
   line-height: var(--leading-text);
@@ -30,7 +30,7 @@ p {
 h1,
 h2,
 h3 {
-  font-family: var(--font-title);
+  font-family: var(--font-plate);
   font-weight: var(--font-weight-title);
   letter-spacing: var(--tracking-title);
   text-transform: uppercase;
@@ -51,6 +51,10 @@ canvas#view {
   touch-action: none;
 }
 
+canvas#view.aimed {
+  cursor: pointer;
+}
+
 canvas#view:active {
   cursor: grabbing;
 }
@@ -61,7 +65,7 @@ canvas#view:active {
 }
 
 .quiet :is(#where, #worlds, #time, #tools, #panel, #labels, #cross, #acts, #card),
-.quiet :is(#toasts, #narration, #zoom, #levels, #lift, #hints) {
+.quiet :is(#toasts, #narration, #zoom, #levels, #lift, #hints, #info, #reticles) {
   visibility: hidden;
 }
 

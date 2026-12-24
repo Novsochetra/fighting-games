@@ -61,7 +61,7 @@
 #worlds small {
   grid-column: 2;
   color: var(--dim);
-  font-family: var(--font-text);
+  font-family: var(--font-plate);
   font-size: var(--font-size-small);
   letter-spacing: normal;
   text-transform: none;
