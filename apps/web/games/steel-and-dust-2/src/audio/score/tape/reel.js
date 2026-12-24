@@ -1,4 +1,4 @@
-import { Howl } from '../../../vendor/howler/howler.js';
+import { Howl } from '../../../../../../packages/howler/src/vendor/howler.js';
 import { letGoWhenEnded } from './let-go.js';
 
 // long enough not to click, short enough to keep the first beat whole

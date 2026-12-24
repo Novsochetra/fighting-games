@@ -1,15 +1,25 @@
+import { RIBBON } from './art/ribbon.js';
+
 const TONES = {
-  life: '#a5d86e',
-  plant: '#a5d86e',
-  air: '#a5d86e',
-  animal: '#ffd166',
-  hit: '#ff7d55',
-  fire: '#ff7d55',
-  end: '#ff7d55',
-  ice: '#9fdcea',
-  sea: '#9fdcea',
-  you: '#ffffff',
+  life: RIBBON.life,
+  plant: RIBBON.life,
+  air: RIBBON.life,
+  animal: RIBBON.creature,
+  hit: RIBBON.blow,
+  fire: RIBBON.blow,
+  end: RIBBON.blow,
+  ice: RIBBON.cold,
+  sea: RIBBON.cold,
+  you: RIBBON.you,
 };
+const SLANT = 0.25;
+
+function titleFont(element) {
+  const tokens = getComputedStyle(element);
+
+  return `${tokens.getPropertyValue('--font-size-cap')} ${tokens.getPropertyValue('--font-title')}`;
+}
+
 const STEPS = [1, 2, 5, 10, 20, 50, 100, 200, 500];
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
@@ -32,6 +42,7 @@ export class Tape {
     this.c = document.createElement('canvas');
     box.append(this.c);
     this.x = this.c.getContext('2d');
+    this.font = titleFont(box);
     new ResizeObserver(() => this.fit()).observe(box);
     this.fit();
     this.listen();
@@ -201,6 +212,18 @@ export class Tape {
     });
   }
 
+  slab({ at, bottom, tall, wide, tone }) {
+    const pen = this.x,
+      lean = tall * SLANT;
+    pen.fillStyle = tone;
+    pen.beginPath();
+    pen.moveTo(at - wide / 2, bottom);
+    pen.lineTo(at + wide / 2, bottom);
+    pen.lineTo(at + wide / 2 + lean, bottom - tall);
+    pen.lineTo(at - wide / 2 + lean, bottom - tall);
+    pen.fill();
+  }
+
   draw(dt) {
     const s = this.hooks.state(),
       { x, w, h } = this;
@@ -216,9 +239,7 @@ export class Tape {
       first = this.px(s.first);
     const known = clamp(this.px(s.known), 0, w),
       glow = x.createLinearGradient(0, 0, w, 0);
-    glow.addColorStop(0, 'rgba(255,255,255,.05)');
-    glow.addColorStop(0.5, 'rgba(255,255,255,.13)');
-    glow.addColorStop(1, 'rgba(255,255,255,.05)');
+    RIBBON.bed.forEach((tone, i) => glow.addColorStop(i / 2, tone));
     x.fillStyle = glow;
     x.fillRect(Math.max(0, zero), y - 13, w - Math.max(0, zero), 17);
     const a = Math.max(0, this.px(s.starBorn)),
@@ -238,14 +259,14 @@ export class Tape {
       x.fillRect(Math.max(0, dies), y + 1, w - Math.max(0, dies), 3);
     }
 
-    x.strokeStyle = 'rgba(255,255,255,.55)';
-    x.lineWidth = 1;
+    x.strokeStyle = RIBBON.known;
+    x.lineWidth = 1.5;
     x.beginPath();
     x.moveTo(Math.max(0, zero), y + 0.5);
     x.lineTo(Math.max(known, zero), y + 0.5);
     x.stroke();
     x.setLineDash([3, 6]);
-    x.strokeStyle = 'rgba(255,255,255,.32)';
+    x.strokeStyle = RIBBON.unknown;
     x.beginPath();
     x.moveTo(Math.max(known, zero), y + 0.5);
     x.lineTo(w, y + 0.5);
@@ -256,13 +277,13 @@ export class Tape {
       step = STEPS.map((q) => q * p10).find((q) => q >= raw) || p10 * 10,
       lo = this.at(-60) + s.off,
       hi = this.at(w + 60) + s.off;
-    x.font = '500 13px "Familjen Grotesk",system-ui,sans-serif';
+    x.font = this.font;
     x.textAlign = 'center';
     x.textBaseline = 'alphabetic';
     for (let t = Math.max(0, Math.ceil(lo / step) * step); t <= hi; t += step) {
       const q = this.px(t - s.off);
-      x.fillStyle = 'rgba(255,255,255,.5)';
-      x.fillRect(q, y - 4, 1, 8);
+      x.fillStyle = RIBBON.tick;
+      x.fillRect(q, y - 5, 1.5, 11);
       const edge = clamp(Math.min(q, w - q) / 46, 0, 1),
         mid = clamp((Math.abs(q - w / 2) - 6) / 10, 0.25, 1);
       if (t > 0) {
@@ -271,10 +292,10 @@ export class Tape {
       }
     }
 
-    for (let t = (Math.ceil((lo / step) * 5) * step) / 5; t <= hi; t += step / 5) {
+    for (let t = (Math.ceil((lo / step) * 10) * step) / 10; t <= hi; t += step / 10) {
       if (t > 0) {
-        x.fillStyle = 'rgba(255,255,255,.22)';
-        x.fillRect(this.px(t - s.off), y - 2, 1, 4);
+        x.fillStyle = RIBBON.smallTick;
+        x.fillRect(this.px(t - s.off), y - 3, 1, 7);
       }
     }
 
@@ -300,20 +321,16 @@ export class Tape {
         continue;
       }
 
-      x.fillStyle = TONES[m.kind] || '#b9b3ae';
-      const tall = m.kind === 'you' ? 17 : 13;
-      x.beginPath();
-      x.roundRect(q - 1.5, y - 3 - tall, 3, tall, 1.5);
-      x.fill();
+      const tall = m.kind === 'you' ? 20 : 14;
+      this.slab({ at: q, bottom: y - 6, tall, wide: 4, tone: TONES[m.kind] || RIBBON.other });
     }
 
-    x.fillStyle = '#ff7d55';
-    x.fillRect(w / 2 - 1, 5, 2, y + 3);
-    x.beginPath();
-    x.moveTo(w / 2 - 6, 1);
-    x.lineTo(w / 2 + 6, 1);
-    x.lineTo(w / 2, 9);
-    x.fill();
+    x.shadowColor = RIBBON.cursorGlow;
+    x.shadowBlur = 10;
+    x.fillStyle = RIBBON.cursor;
+    x.fillRect(w / 2 - 1, 6, 2, y + 4);
+    this.slab({ at: w / 2, bottom: 9, tall: 9, wide: 14, tone: RIBBON.cursor });
+    x.shadowBlur = 0;
     for (const [from, to] of [
       [0, 40],
       [w, w - 40],

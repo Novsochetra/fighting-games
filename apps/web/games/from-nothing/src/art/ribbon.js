@@ -1,0 +1,15 @@
+export const RIBBON = {
+  life: '#a5e06e',
+  creature: '#ffd166',
+  blow: '#ff5a3c',
+  cold: '#8fe3f5',
+  you: '#ffffff',
+  other: '#b7c0c8',
+  cursor: '#ff7a2f',
+  cursorGlow: 'rgba(255, 122, 47, 0.9)',
+  bed: ['rgba(255, 255, 255, 0.04)', 'rgba(255, 255, 255, 0.14)', 'rgba(255, 255, 255, 0.04)'],
+  known: 'rgba(255, 255, 255, 0.9)',
+  unknown: 'rgba(255, 255, 255, 0.4)',
+  tick: 'rgba(255, 255, 255, 0.8)',
+  smallTick: 'rgba(255, 255, 255, 0.36)',
+};

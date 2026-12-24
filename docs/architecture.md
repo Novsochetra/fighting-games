@@ -175,6 +175,13 @@ noise of the length the game asks for. `install-unlock.js` (`installAudioUnlock`
 on a tap, click or key, as phones ask, and rests it while the page is hidden. Garuda Skies and
 គិតលុយ use them.
 
+### Howler
+
+`packages/howler/` is howler.js 2.2.4, which plays sound files, for the games that have recorded songs
+(Steel & Dust 2 and From Nothing). It ships only as a script that leaves its names on the page, which
+a browser cannot import, so `src/vendor/howler.js` is its core build with the exports of an ES module
+round it, and its licence beside it.
+
 ### Recorded runs
 
 `packages/recording/` is what a game's tests need to record a run and play it again.
@@ -2257,7 +2264,7 @@ Long sessions must not grow:
   place of the title, battle and boss songs. A score has a song for each zone (by its `scene`), for
   the boss and for the loot after him (`songOf`): up to three MP3 loops of one song, made of real
   instruments in Strudel (strudel.cc), each heard at some heat of the fight (0 nobody about, 1 a
-  fight, 2 its worst), which howler.js (`src/vendor/howler/`, inside the game's own audio context)
+  fight, 2 its worst), which howler.js (`packages/howler/`, inside the game's own audio context)
   starts together and only turns up and down (`src/audio/score/tape/`). `mood.js` reads the song, the
   heat and the tone off the game, and counts only raiders the player can see, so the music never
   gives an ambush away; `conductor.js` counts the beat and changes songs on a bar; `reactions.js`

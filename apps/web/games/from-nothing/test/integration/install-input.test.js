@@ -6,6 +6,7 @@ let page;
 let layer;
 let game;
 let pressed;
+let ran;
 
 const send = (type, code) => page.dispatchEvent(Object.assign(new Event(type), { code }));
 const touch = (type, id) =>
@@ -14,12 +15,20 @@ const touch = (type, id) =>
     .dispatchEvent(new PointerEvent(type, { bubbles: true }));
 
 beforeEach(() => {
-  document.body.innerHTML = '<div id="touch"></div>';
+  document.body.innerHTML = `<div id="touch"></div><canvas id="view" tabindex="0"></canvas>
+    <button id="play">Play</button><dialog><button id="inside">Close</button></dialog>`;
   layer = document.getElementById('touch');
-  page = Object.assign(new EventTarget(), { innerWidth: 844, innerHeight: 390 });
+  page = Object.assign(new EventTarget(), { document, innerWidth: 844, innerHeight: 390 });
   game = { keys: new Set(), ground: { fly: false }, stick: { x: 0, y: 0 } };
   pressed = [];
-  installInput({ window: page, layer, game, ui: { pressKey: ({ code }) => pressed.push(code) } });
+  ran = [];
+  installInput({
+    window: page,
+    layer,
+    game,
+    view: document.getElementById('view'),
+    ui: { pressKey: ({ code }) => pressed.push(code), run: (command) => ran.push(command) },
+  });
 });
 
 describe('the keyboard and the touch pad', () => {
@@ -39,14 +48,42 @@ describe('the keyboard and the touch pad', () => {
     expect(game.keys.size).toBe(0);
   });
 
-  it('rises only while the key is held, and flies or walks by turns', () => {
-    touch('pointerdown', 'rise');
-    expect(game.keys.has('Space')).toBe(true);
+  it.each([
+    ['rise', 'Space'],
+    ['sink', 'KeyC'],
+  ])('holds the key of %s only while it is touched', (control, code) => {
+    touch('pointerdown', control);
+    expect(game.keys.has(code)).toBe(true);
 
-    touch('pointerup', 'rise');
-    expect(game.keys.has('Space')).toBe(false);
+    touch('pointerup', control);
+    expect(game.keys.has(code)).toBe(false);
+  });
 
+  it('flies or walks with the same command as the keyboard', () => {
     touch('pointerdown', 'fly');
-    expect(game.ground.fly).toBe(true);
+
+    expect(ran).toEqual(['fly']);
+  });
+});
+
+describe('a button clicked with the mouse', () => {
+  const click = (id, detail) => {
+    const button = document.getElementById(id);
+    button.focus();
+    button.dispatchEvent(new MouseEvent('click', { bubbles: true, detail }));
+  };
+
+  it('gives the keys back to the world, so Space does not press it again', () => {
+    click('play', 1);
+
+    expect(document.activeElement.id).toBe('view');
+  });
+
+  it('keeps the focus when the keyboard pressed it, or inside a dialog', () => {
+    click('play', 0);
+    expect(document.activeElement.id).toBe('play');
+
+    click('inside', 1);
+    expect(document.activeElement.id).toBe('inside');
   });
 });

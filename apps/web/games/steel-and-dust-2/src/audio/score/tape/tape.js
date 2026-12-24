@@ -1,4 +1,4 @@
-import { Howl, Howler } from '../../../vendor/howler/howler.js';
+import { Howl, Howler } from '../../../../../../packages/howler/src/vendor/howler.js';
 import { letGoWhenEnded } from './let-go.js';
 import { createReel, isStill, stopReel, unloadReel } from './reel.js';
 

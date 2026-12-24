@@ -1,0 +1,88 @@
+const ON_GROUND = ['walk', 'fly', 'swim'];
+const IN_SPACE = ['orbit', 'ship'];
+const FREE_SPACE_BAR = ['early', 'orbit', 'map'];
+
+const SHORTCUTS = [
+  { code: 'KeyF', on: ON_GROUND, command: 'fly' },
+  { code: 'KeyL', on: ON_GROUND, command: 'lamp' },
+  { code: 'KeyE', on: ON_GROUND, command: 'study' },
+  { code: 'KeyV', on: ON_GROUND, command: 'view' },
+  { code: 'KeyT', on: ON_GROUND, command: 'takeOff' },
+  { code: 'KeyT', on: IN_SPACE, command: 'land' },
+  { code: 'KeyL', on: IN_SPACE, command: 'land' },
+  { code: 'KeyG', on: IN_SPACE, command: 'ship' },
+  { code: 'KeyM', command: 'map' },
+  { code: 'KeyP', command: 'play' },
+  { code: 'Space', on: FREE_SPACE_BAR, command: 'play' },
+  { code: 'Enter', command: 'mainButton' },
+  { code: 'Equal', command: 'zoomIn' },
+  { code: 'Minus', command: 'zoomOut' },
+  { code: 'BracketRight', command: 'faster' },
+  { code: 'BracketLeft', command: 'slower' },
+  { code: 'Period', command: 'nextMoment' },
+  { code: 'Comma', command: 'lastMoment' },
+  { code: 'KeyO', command: 'customize' },
+  { code: 'KeyN', command: 'sound' },
+  { code: 'KeyK', command: 'guide' },
+  { code: 'Slash', command: 'guide' },
+  { code: 'KeyH', command: 'hide' },
+  { code: 'Escape', command: 'close' },
+];
+
+function situationOnGround({ fly, swim }) {
+  if (fly) {
+    return 'fly';
+  }
+
+  return swim ? 'swim' : 'walk';
+}
+
+export function situationOf({ mode, ground, hasPlanets }) {
+  if (mode === 'ground') {
+    return situationOnGround(ground);
+  }
+
+  if (mode === 'deep') {
+    return 'ship';
+  }
+
+  const isWaiting = mode === 'cosmic' || (mode === 'orbit' && !hasPlanets);
+
+  return isWaiting ? 'early' : mode;
+}
+
+function numbered(code, situation, isPanelOpen) {
+  const number = Number(code.match(/^Digit([1-9])$/)?.[1]);
+
+  if (!number) {
+    return null;
+  }
+
+  if (isPanelOpen) {
+    return { command: 'tab', number };
+  }
+
+  return IN_SPACE.includes(situation) ? { command: 'world', number } : null;
+}
+
+function commandOf(code, situation) {
+  const found = SHORTCUTS.find(
+    (shortcut) => shortcut.code === code && (!shortcut.on || shortcut.on.includes(situation)),
+  );
+
+  return found ? { command: found.command } : null;
+}
+
+export function shortcutFor(code, { situation, isPanelOpen, isGuideOpen, isTwice }) {
+  const found = commandOf(code, situation);
+
+  if (isGuideOpen) {
+    return found?.command === 'guide' ? found : null;
+  }
+
+  if (code === 'Space' && isTwice && situation === 'walk') {
+    return { command: 'fly' };
+  }
+
+  return found ?? numbered(code, situation, isPanelOpen);
+}

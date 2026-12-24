@@ -103,9 +103,9 @@ export default [
   {
     files: ['apps/web/games/from-nothing/src/**/*.js'],
     ignores: [
-      'apps/web/games/from-nothing/src/{art,data,input}/**/*.js',
+      'apps/web/games/from-nothing/src/{art,data,hud,input,motion,sound}/**/*.js',
       'apps/web/games/from-nothing/src/sim/{dawn-story,era-text,galaxy-history,galaxy-words}.js',
-      'apps/web/games/from-nothing/src/view/{dawn,dawn-timeline,galaxy-looks}.js',
+      'apps/web/games/from-nothing/src/view/{dawn,dawn-timeline,galaxy-looks,spray,torch}.js',
     ],
     rules: arrivedWhole,
   },

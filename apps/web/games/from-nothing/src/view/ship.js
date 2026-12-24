@@ -299,6 +299,7 @@ export class Ship {
       uSkyCol: { value: new V3(0.1, 0.13, 0.19) },
       uLamp: { value: 0 },
       uBody: { value: new THREE.Vector4(0, 0, 0, 0) },
+      uBeam: { value: new THREE.Vector3() },
       uFlash: { value: 0 },
     };
     this.own = {

@@ -1,10 +1,14 @@
 import { createArcadeExit } from '../../../packages/host/src/arcade-exit.js';
+import { Howl, Howler } from '../../../packages/howler/src/vendor/howler.js';
 import { Game } from './view/game.js';
 import { UI } from './ui.js';
 import { Engine } from './sim/engine.js';
 import { DEFAULTS } from './sim/universe.js';
 import { homeStar } from './sim/galaxy.js';
 import { installInput } from './input/install-input.js';
+import { createPlayer } from './sound/player.js';
+import { readScene } from './sound/scene.js';
+import { createSound } from './sound/sound.js';
 
 function connect(receive) {
   return new Promise((done) => {
@@ -62,7 +66,35 @@ function startGame() {
   }
 }
 
-function runFrames(game, ui) {
+// a browser that blocks storage throws as soon as it is asked for
+function openStorage() {
+  try {
+    return window.localStorage;
+  } catch {
+    return null;
+  }
+}
+
+function installSound(ui) {
+  const sound = createSound({ player: createPlayer({ Howl, Howler }), storage: openStorage() });
+  ui.useSound(sound);
+
+  document.addEventListener('visibilitychange', () => sound.away(document.hidden));
+  document.addEventListener('click', ({ target }) => {
+    if (target.closest('button, label.flip')) {
+      sound.cue('press');
+    }
+  });
+  document.addEventListener('input', ({ target }) => {
+    if (target.type === 'range') {
+      sound.cue('tick');
+    }
+  });
+
+  return sound;
+}
+
+function runFrames({ game, ui, sound }) {
   let last = performance.now();
 
   const frame = (now) => {
@@ -72,6 +104,10 @@ function runFrames(game, ui) {
     game.frame(dt);
     ui.after(dt);
     game.tune(dt);
+    if (!document.body.classList.contains('void')) {
+      sound.hear(readScene(game, ui), dt);
+    }
+
     requestAnimationFrame(frame);
   };
 
@@ -103,12 +139,13 @@ async function boot() {
   screen.ui.touch = installInput({
     window,
     layer: document.getElementById('touch'),
+    view: document.getElementById('view'),
     ui: screen.ui,
     game,
   });
   send({ type: 'new', cfg: state.cfg, changes: state.changes });
   addEventListener('resize', () => game.resize());
-  runFrames(game, screen.ui);
+  runFrames({ game, ui: screen.ui, sound: installSound(screen.ui) });
 }
 
 boot();

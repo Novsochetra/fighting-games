@@ -1,0 +1,165 @@
+#panel {
+  --top-right: 26px;
+  --bottom-left: 26px;
+
+  position: fixed;
+  z-index: 2;
+  top: 78px;
+  right: var(--gap);
+  bottom: calc(var(--time-bar) + 4px);
+  display: flex;
+  width: min(var(--panel-width), calc(100vw - 32px));
+  flex-direction: column;
+  animation: unfold var(--duration-move) var(--ease-out);
+}
+
+@media (min-width: 641px) {
+  .panelled :is(#acts, #toasts) {
+    left: calc((100vw - var(--panel-width) - var(--gap)) / 2);
+  }
+
+  .panelled :is(#where, #toasts) {
+    max-width: calc(100vw - var(--panel-width) - var(--gap) * 3);
+  }
+}
+
+@keyframes unfold {
+  from {
+    opacity: 0;
+    transform: translateX(34px);
+  }
+}
+
+#tabs {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+  padding: 20px 30px 16px 20px;
+  border-bottom: 1px solid var(--hair);
+}
+
+#tabs button {
+  flex: 1 1 auto;
+  min-height: 36px;
+  padding: 0 10px;
+  font-size: var(--font-size-tab);
+}
+
+#tabs button::after {
+  display: none;
+}
+
+#tabs button:not(.on)::before {
+  border-color: var(--faint);
+  background: none;
+}
+
+#sheet {
+  flex: 1;
+  margin: 0 6px 24px 2px;
+  padding: 18px 16px 8px 20px;
+  overflow-y: auto;
+  scrollbar-color: var(--faint) transparent;
+  scrollbar-width: thin;
+}
+
+#sheet h3 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 26px 0 12px;
+  font-size: var(--font-size-heading);
+}
+
+#sheet h3::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--hair);
+}
+
+#sheet h3:first-child {
+  margin-top: 0;
+}
+
+#sheet p {
+  margin-bottom: 12px;
+  color: var(--dim);
+}
+
+.keys {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin: 8px 6px 14px;
+}
+
+.keys button {
+  min-height: 40px;
+  padding: 0 16px;
+  font-size: var(--font-size-tab);
+}
+
+.keys button:not(.on, .hot)::before {
+  border-color: var(--faint);
+}
+
+.keys button:not(.on, .hot):hover::before {
+  border-color: var(--edge);
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.list li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-top: 1px solid var(--hair);
+}
+
+.list button {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 7px 4px;
+  font-family: var(--font-text);
+  font-size: var(--font-size-text);
+  letter-spacing: normal;
+  text-align: left;
+  text-transform: none;
+  white-space: normal;
+}
+
+.list button::before {
+  border-color: transparent;
+  background: none;
+}
+
+.list button.x {
+  flex: none;
+  color: var(--hot);
+}
+
+.list small {
+  color: var(--dim);
+  font-size: var(--font-size-small);
+  white-space: nowrap;
+}
+
+.list img {
+  flex: none;
+  width: 52px;
+  height: 52px;
+}
+
+.list b {
+  flex: 1;
+  font-weight: var(--font-weight-strong);
+}

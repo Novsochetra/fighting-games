@@ -10,7 +10,7 @@ import {
 import { SCORES } from '../../../../../src/data/scores/index.js';
 import { endFades } from './fake-howler.js';
 
-vi.mock('../../../../../src/vendor/howler/howler.js', async () =>
+vi.mock('../../../../../../../packages/howler/src/vendor/howler.js', async () =>
   (await import('./fake-howler.js')).fakeHowler(),
 );
 

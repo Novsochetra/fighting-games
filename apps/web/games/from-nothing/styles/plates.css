@@ -1,0 +1,100 @@
+button,
+input,
+select {
+  color: inherit;
+  font-family: inherit;
+  font-size: inherit;
+}
+
+button {
+  position: relative;
+  isolation: isolate;
+  min-height: 44px;
+  padding: 0 24px;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font-family: var(--font-title);
+  font-size: var(--font-size-button);
+  font-weight: var(--font-weight-title);
+  letter-spacing: var(--tracking-wide);
+  line-height: var(--leading-tight);
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+/* the slant is on a layer of its own, so the letters stay upright and the outline stays whole */
+button:not(.pad-key)::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border: 2px solid var(--edge);
+  background: var(--plate);
+  transform: skewX(var(--slant));
+  transition:
+    background-color var(--duration-quick),
+    transform var(--duration-press);
+}
+
+button:hover::before {
+  background: var(--plate-lit);
+}
+
+button:active::before {
+  transform: skewX(var(--slant)) scale(0.95);
+}
+
+button:is(.on, .hot) {
+  color: var(--night);
+}
+
+button:is(.on, .hot)::before {
+  border-color: var(--ink);
+  background: var(--ink);
+}
+
+button.hot::before {
+  border-bottom: 4px solid var(--hot);
+}
+
+button.plain,
+button.close {
+  color: var(--dim);
+}
+
+button.plain::before {
+  border-color: transparent;
+  background: none;
+}
+
+button:is(.plain, .close):hover {
+  color: var(--ink);
+}
+
+kbd,
+button[data-key]::after {
+  display: inline-grid;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  place-items: center;
+  border: 1px solid currentcolor;
+  font-family: var(--font-title);
+  font-size: var(--font-size-cap);
+  letter-spacing: normal;
+  line-height: var(--leading-flat);
+}
+
+button[data-key]::after {
+  content: attr(data-key);
+  margin-left: 12px;
+  opacity: 0.62;
+}
+
+@media (pointer: coarse) {
+  button[data-key]::after {
+    display: none;
+  }
+}

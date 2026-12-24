@@ -27,8 +27,7 @@ changing structure.
 - From Nothing (`apps/web/games/from-nothing/`) came in whole from a page of its own. The project's
   owner let that code off the style checks, in lint and in review, until it is split up: in `src/`
   the sizes, names, layout, nested ternaries, reassigned and shadowed names, `== null` and raw
-  colors, and in `styles/ui.css` the tokens (colors, type, radii, shadows and motion). Every other
-  rule holds, and code new to it follows them all.
+  colors. Every other rule holds, and code new to it follows them all.
 - Process-wide setup goes in the entry files: `apps/server/src/main.js` for the server's signal and
   stream handlers and `process.exit`; `main.tsx`, a game's `src/main.js`, or a module they call for
   it (`install-input.js`, `boot/`) for listeners on `window` or `document`.

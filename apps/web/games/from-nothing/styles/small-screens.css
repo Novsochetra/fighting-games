@@ -1,0 +1,242 @@
+@media (max-width: 1180px) {
+  #time {
+    grid-template-columns: auto minmax(0, 1fr) 176px auto auto;
+    gap: 4px 16px;
+  }
+
+  #track {
+    grid-row: 1;
+    grid-column: 1 / -1;
+  }
+
+  :root {
+    --time-bar: 168px;
+  }
+}
+
+@media (max-width: 900px) {
+  :root {
+    --gap: 10px;
+    --time-bar: 146px;
+    --panel-width: 372px;
+  }
+
+  #time {
+    --top-left: 14px;
+    --top-right: 14px;
+    --bottom-right: 14px;
+    --bottom-left: 14px;
+
+    grid-template-columns: auto minmax(0, 1fr) auto auto;
+    bottom: 8px;
+    padding: 8px 24px 12px;
+  }
+
+  #time button {
+    padding: 0 12px;
+  }
+
+  #time button::after,
+  #tools button::after {
+    display: none;
+  }
+
+  #play {
+    min-width: 76px;
+  }
+
+  #pace {
+    display: none;
+  }
+
+  #hints {
+    bottom: calc(var(--time-bar) + 72px);
+  }
+
+  #where {
+    max-width: calc(100vw - 32px);
+    top: 66px;
+  }
+
+  #where p {
+    font-size: var(--font-size-small);
+  }
+
+  #tools {
+    top: 12px;
+    right: 14px;
+  }
+
+  #acts button {
+    min-height: 46px;
+    padding: 0 18px;
+    font-size: var(--font-size-button);
+  }
+
+  #worlds {
+    top: 170px;
+    bottom: calc(var(--time-bar) + 64px);
+    left: 2px;
+  }
+
+  #worlds small {
+    display: none;
+  }
+
+  #worlds i {
+    grid-row: auto;
+  }
+
+  #zoom {
+    top: 38%;
+    right: 14px;
+  }
+
+  #toasts {
+    top: 160px;
+  }
+
+  #levels {
+    top: 160px;
+  }
+
+  .mapping #toasts {
+    top: 220px;
+  }
+}
+
+@media (max-width: 640px) {
+  #panel {
+    top: auto;
+    left: var(--gap);
+    width: auto;
+    height: min(56vh, 520px);
+  }
+
+  .panelled :is(#zoom, #acts) {
+    display: none;
+  }
+
+  #card {
+    width: calc(100vw - 20px);
+    max-height: 46vh;
+  }
+
+  #hints {
+    display: none;
+  }
+
+  #time {
+    gap: 4px 10px;
+    padding: 8px 18px 12px;
+  }
+
+  #time #play {
+    min-width: 74px;
+    padding: 0 6px;
+  }
+
+  #time :is(#prev, #next) {
+    width: 42px;
+    padding: 0;
+  }
+
+  :is(#prev, #next) span {
+    display: none;
+  }
+
+  #time :is(#prev, #next)::after {
+    display: block;
+    min-width: 0;
+    height: auto;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    content: '◀';
+    opacity: 1;
+  }
+
+  #time #next::after {
+    content: '▶';
+  }
+
+  #clock strong {
+    font-size: var(--font-size-cap);
+    letter-spacing: normal;
+  }
+
+  #acts {
+    width: calc(100vw - 32px);
+    justify-content: center;
+    gap: 8px;
+  }
+
+  #acts button {
+    padding: 4px 16px;
+    white-space: normal;
+  }
+
+  #levels button {
+    padding: 0 14px;
+    font-size: var(--font-size-tab);
+  }
+}
+
+@media (max-height: 620px) {
+  #worlds small,
+  #hints {
+    display: none;
+  }
+
+  #worlds i {
+    grid-row: auto;
+  }
+
+  #worlds button {
+    min-height: 34px;
+  }
+
+  #gauge {
+    height: 96px;
+  }
+}
+
+/* a phone held sideways: time takes one line, so the world keeps the height */
+@media (max-height: 480px) and (max-width: 1180px) {
+  :root {
+    --time-bar: 88px;
+  }
+
+  #time {
+    grid-template-columns: auto 200px minmax(0, 1fr) auto auto;
+    padding: 6px 20px;
+  }
+
+  #track {
+    grid-row: auto;
+    grid-column: auto;
+  }
+
+  #where {
+    top: 12px;
+    max-width: 46vw;
+  }
+
+  #levels,
+  .mapping #toasts {
+    top: 82px;
+  }
+
+  #toasts {
+    top: 66px;
+  }
+
+  #zoom {
+    top: 44%;
+  }
+
+  #worlds {
+    top: 76px;
+    bottom: calc(var(--time-bar) + 6px);
+  }
+}

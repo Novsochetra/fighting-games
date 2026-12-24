@@ -1,4 +1,11 @@
 import * as THREE from '../vendor/three/three.module.min.js';
+import { MURK } from '../art/water-light.js';
+import { dipDistance, dipHeight } from '../motion/dive-camera.js';
+import { flyStep, jetThrust } from '../motion/fly.js';
+import { heightsOf } from '../motion/heights.js';
+import { landedState } from '../motion/jetpack.js';
+import { lampPower, lightAtDepth, torchTilt } from '../motion/lamp.js';
+import { isUnderWater, swimStep, swimTilt } from '../motion/swim.js';
 import { clamp, lerp, smooth, Rng } from '../sim/core.js';
 import { regions, nearest } from '../sim/grid.js';
 import { LiveWeather } from '../sim/weather.js';
@@ -18,11 +25,17 @@ import { Post } from './post.js';
 import { Astronaut } from './astronaut.js';
 import { Chart } from './chart.js';
 import { Ship, CORE } from './ship.js';
+import { breathEffort, splashStrength, waterState } from '../motion/water-state.js';
+import { fallingSeen } from '../motion/falling-seen.js';
+import { Spray } from './spray.js';
+import { Torch } from './torch.js';
 import { hsl } from './planet.js';
 
 const V3 = THREE.Vector3,
   Q = THREE.Quaternion,
   Y = new V3(0, 1, 0);
+const SIGHT_UNDER_WATER = 26;
+const HAZE_FALL = 0.55;
 export const BIRTH = 1000;
 
 export class Game {
@@ -89,6 +102,7 @@ export class Game {
       uFlash: { value: 0 },
       uCover: { value: new THREE.Vector2() },
       uBody: { value: new THREE.Vector4(0, 0, 0, 0) },
+      uBeam: { value: new V3() },
     });
     this.colors = {
       uSuit: { value: new V3(0.86, 0.87, 0.9) },
@@ -111,6 +125,9 @@ export class Game {
     this.weather = new LiveWeather(7);
     this.falling = new Falling();
     this.near.add(this.falling.mesh);
+    this.spray = new Spray();
+    this.torch = new Torch();
+    this.near.add(this.spray.mesh, this.torch.mesh);
     this.ship = new Ship(light, this.colors);
     this.near.add(this.ship.group);
     this.ship.group.visible = false;
@@ -476,7 +493,7 @@ export class Game {
     this.ground.pitch = start < 1.5 ? -0.04 : this.slope(start);
     this.ground.goal = null;
     this.ground.vel = new V3();
-    this.ground.fly = false;
+    Object.assign(this.ground, { fly: false, swim: false, under: false, dip: 0, vy: 0 });
     const side = new V3().crossVectors(look, best).normalize(),
       site = best
         .clone()
@@ -562,6 +579,8 @@ export class Game {
 
     this.flight = null;
     this.falling.mesh.visible = false;
+    this.spray.clear();
+    this.torch.mesh.visible = false;
     this.light.uShadowOn.value = 0;
     this.post.final.uniforms.under.value = 0;
     this.light.uLamp.value = 0;
@@ -1198,6 +1217,10 @@ export class Game {
           );
         }
 
+        if (here) {
+          this.murk(w.air);
+        }
+
         const ray = w.u.uRay.value;
         w.light.uSkyCol.value
           .set(ray.x, ray.y, ray.z)
@@ -1272,6 +1295,20 @@ export class Game {
         : 1.0);
     f.exposure.value += (want - f.exposure.value) * clamp(dt * 2);
     this.post.run();
+  }
+
+  murk(air) {
+    const amount = this.post.final.uniforms.under.value;
+    if (amount < 0.01) {
+      return;
+    }
+
+    const thick = (air.uAir.value.y * HAZE_FALL) / SIGHT_UNDER_WATER;
+    air.uHaze.value = lerp(air.uHaze.value, thick, amount);
+    air.uHazeCol.value.lerp(new V3(...MURK), amount);
+
+    const sea = this.views[this.focus].seaR;
+    air.uSunCol.value.multiplyScalar(lerp(1, lightAtDepth(sea - this.pos.length()), amount));
   }
 
   cosmicPos() {
@@ -1351,7 +1388,7 @@ export class Game {
     const high = this.pos.length() - g;
     this.falling.update(
       dt,
-      under || high > 170 ? { ...w, rain: 0, dust: 0 } : w,
+      fallingSeen(this.now, { isUnder: under, height: high }),
       this.pos,
       { e, u: up, n },
       this.localMove(e, up, n),
@@ -1359,7 +1396,11 @@ export class Game {
     );
     this.light.uLamp.value = lerp(
       this.light.uLamp.value,
-      this.opt.lamp && this.mode === 'ground' ? smooth(0.06, -0.12, sunUp) * 1.1 : 0,
+      lampPower({
+        isOn: this.opt.lamp && this.mode === 'ground',
+        sunUp,
+        depth: sea ? sea - this.me.length() : 0,
+      }),
       clamp(dt * 2),
     );
     this.flora.amount = this.opt.plants;
@@ -1625,6 +1666,17 @@ export class Game {
     return this.me.clone().addScaledVector(this.me.clone().normalize(), -1.72);
   }
 
+  heights() {
+    const at = this.me.clone().normalize(),
+      view = this.views[this.focus];
+
+    return heightsOf({
+      eyes: this.me.length(),
+      floor: view.height(at.x, at.y, at.z),
+      sea: view.seaR,
+    });
+  }
+
   slope(dist) {
     return -lerp(0.2, 1.12, smooth(1.6, 6.6, Math.log(Math.max(1, dist))));
   }
@@ -1655,17 +1707,19 @@ export class Game {
       return { pos: this.me.clone(), quat: this.groundQuat(), first: true };
     }
 
-    const d = f.clone().applyAxisAngle(side, clamp(G.pitch, -1.5, 0.3)),
+    const back = dipDistance(V.dist, G.dip),
+      d = f.clone().applyAxisAngle(side, clamp(G.pitch, -1.5, 0.3)),
       aim = this.foot()
         .addScaledVector(u, 1.3 * this.opt.size)
         .multiplyScalar(1 - smooth(500, 2600, V.dist)),
-      pos = aim.clone().addScaledVector(d, -V.dist),
+      pos = aim.clone().addScaledVector(d, -back),
       n = pos.clone().normalize(),
-      floor = v.height(n.x, n.y, n.z) + 0.55 + V.dist * 0.02;
-    const wet = v.seaR && this.me.length() - 1 > v.seaR ? v.seaR + 0.4 : 0;
-    if (pos.length() < Math.max(floor, wet)) {
-      pos.setLength(Math.max(floor, wet));
-    }
+      floor = v.height(n.x, n.y, n.z) + 0.55 + back * 0.02;
+    pos.setLength(
+      v.seaR
+        ? dipHeight(pos.length(), { sea: v.seaR, floor, dip: G.dip })
+        : Math.max(pos.length(), floor),
+    );
 
     return {
       pos,
@@ -1756,21 +1810,23 @@ export class Game {
     const mx = has('KeyD', 'ArrowRight') - has('KeyA', 'ArrowLeft') + this.stick.x,
       my = has('KeyW', 'ArrowUp') - has('KeyS', 'ArrowDown') - this.stick.y;
     const run = has('ShiftLeft', 'ShiftRight'),
-      lift = has('Space') - has('KeyC', 'ControlLeft'),
+      lift = has('Space') - has('KeyC', 'KeyQ'),
       size = this.opt.size;
     const h0 = v.height(u.x, u.y, u.z),
       sea = v.seaR,
-      deep = sea && this.me.length() < sea,
+      under = isUnderWater(this.me.length(), sea),
       swim = sea && h0 < sea - 1.2 && this.me.length() < sea + 1.9 && !G.fly;
     const far = third ? clamp(1 + (Math.min(this.view.dist, this.view.want) - 45) / 75, 1, 16) : 1;
     const speed =
-      (G.fly ? 24 + Math.min(260, (this.me.length() - h0) * 0.9) : swim ? 5 : 5.2) *
+      (G.fly ? 24 + Math.min(260, (this.me.length() - h0) * 0.9) : swim ? 7.5 : 5.2) *
       (run ? 2.3 : 1) *
       this.opt.walk *
       far;
     const aim = f.clone();
-    if ((G.fly && !third) || (swim && deep)) {
-      aim.applyAxisAngle(side, clamp(G.pitch + (third ? 0.35 : 0), -1.2, 1.2));
+    if (G.fly && !third) {
+      aim.applyAxisAngle(side, clamp(G.pitch, -1.2, 1.2));
+    } else if (swim && (under || (!third && G.pitch < -0.35))) {
+      aim.applyAxisAngle(side, swimTilt(G.pitch, third));
     }
 
     const go = aim.multiplyScalar(my).addScaledVector(side, mx);
@@ -1799,26 +1855,30 @@ export class Game {
     const eye = 1.72;
     let thrust = 0;
     if (G.fly) {
-      thrust = lift > 0 ? 1 : 0.42;
-      r += lift * Math.min(speed, 90) * 0.7 * dt;
-      r = Math.max(r, h + eye, sea ? sea + 0.6 : 0);
-      r = Math.min(r, p.radius * 1.5);
-    } else if (swim) {
-      G.vy = lerp(
-        G.vy,
-        lift ? lift * 5 : deep && G.vel.lengthSq() < 0.4 ? 0.5 : r > sea + 0.3 ? -4 : 0,
-        clamp(dt * 4),
+      thrust = jetThrust(lift);
+      const flown = flyStep(
+        { radius: r, rise: G.vy },
+        {
+          ground: h + eye,
+          water: sea ? sea + 0.6 : 0,
+          ceiling: p.radius * 1.5,
+          lift,
+          boost: (run ? 2.3 : 1) * this.opt.walk,
+          dt,
+        },
       );
-      r += G.vy * dt;
-      if (lift <= 0 && r > sea + 0.35 && !deep) {
-        r = lerp(r, sea + 0.35 + Math.sin(this.time * 1.4) * 0.08, clamp(dt * 5));
+      r = flown.radius;
+      G.vy = flown.rise;
+      if (flown.touched) {
+        Object.assign(G, landedState(flown.touched));
       }
-
-      r = Math.max(r, h + 0.9);
-      if (r > sea + 0.6) {
-        r = lerp(r, sea + 0.35, clamp(dt * 6));
-      }
-
+    } else if (swim) {
+      const swum = swimStep(
+        { radius: r, rise: G.vy },
+        { sea, floor: h + 0.9, lift, dt, time: this.time },
+      );
+      r = swum.radius;
+      G.vy = swum.rise;
       G.grounded = false;
     } else {
       const gv = 9.8 * p.g * this.opt.gravity;
@@ -1854,6 +1914,7 @@ export class Game {
     }
 
     this.me.copy(d).multiplyScalar(r);
+    this.updateWater(dt, { isSwimming: !!swim, sea, up: d });
     const pace = G.vel.length() / far,
       moving = pace > 0.4 ? G.vel.clone().normalize() : null,
       c = this.chase(dt);
@@ -1865,6 +1926,7 @@ export class Game {
     }
 
     this.hero.body.visible = !c.first;
+    this.hero.swimming(swim ? { climb: moving ? moving.dot(d) : 0, isUnder: G.under } : null);
     this.hero.pose(
       dt,
       this.foot(),
@@ -1881,9 +1943,51 @@ export class Game {
       .addScaledVector(d, 1.1 * size)
       .addScaledVector(this.hero.face, c.first ? 0 : 0.9);
     this.light.uBody.value.set(b.x, b.y, b.z, c.first ? 0 : 1);
+    this.aimTorch(d, side, c.first);
     this.camQuat = this.planetRot(p).multiply(this.quat);
     this.ship.put(this.parked.at, this.parked.quat);
     this.ship.update(dt, { gear: 1 });
+  }
+
+  updateWater(dt, { isSwimming, sea, up }) {
+    const { ground, me, spray } = this;
+    const before = { swim: ground.swim, under: ground.under, dip: ground.dip };
+    const after = waterState(before, {
+      isSwimming,
+      radius: me.length(),
+      sea,
+      distance: this.view.want,
+      dt,
+    });
+    Object.assign(ground, after);
+
+    const strength = splashStrength(before, after, ground.vy);
+    if (strength) {
+      spray.splash(up.clone().multiplyScalar(sea), up, strength);
+    }
+
+    if (after.under) {
+      spray.breathe(me, up, breathEffort(ground.vel.length()), dt);
+    }
+
+    spray.update(dt, { up, sea, pixels: this.pixels });
+  }
+
+  aimTorch(up, side, isFirst) {
+    const ground = this.ground,
+      ahead = isFirst ? this.forward() : this.hero.face.clone(),
+      across = isFirst ? side : new V3().crossVectors(ahead, up).normalize(),
+      toward = ahead.applyAxisAngle(across, torchTilt({ ...ground, isFirst })).normalize();
+    this.light.uBeam.value.copy(toward);
+
+    this.torch.shine({
+      from: this.foot()
+        .addScaledVector(up, (ground.swim ? 1.1 : 1.75) * this.opt.size)
+        .add(toward),
+      toward,
+      power: isFirst ? 0 : this.light.uLamp.value,
+      isUnder: ground.under,
+    });
   }
 
   paintSuit() {

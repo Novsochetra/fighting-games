@@ -1,0 +1,120 @@
+#card {
+  --top-right: 26px;
+  --bottom-left: 26px;
+
+  position: fixed;
+  z-index: 2;
+  bottom: calc(var(--time-bar) + 4px);
+  left: var(--gap);
+  display: flex;
+  width: min(370px, calc(100vw - 36px));
+  max-height: calc(100vh - var(--time-bar) - 190px);
+  animation: arrive var(--duration-move) var(--ease-out);
+}
+
+#cardSheet {
+  flex: 1;
+  margin: 8px 6px 20px 2px;
+  padding: 14px 16px 4px 20px;
+  overflow-y: auto;
+  scrollbar-color: var(--faint) transparent;
+  scrollbar-width: thin;
+}
+
+#card h3 {
+  padding-right: 96px;
+  overflow-wrap: anywhere;
+  font-size: var(--font-size-clock);
+  line-height: var(--leading-tight);
+}
+
+#card h3 + p {
+  padding-right: 60px;
+}
+
+#card p {
+  margin-top: 6px;
+  color: var(--dim);
+}
+
+#card .ancestors {
+  margin-top: 14px;
+  color: var(--ink);
+  font-weight: var(--font-weight-strong);
+}
+
+#card .close {
+  position: absolute;
+  top: 14px;
+  right: 30px;
+  min-height: 36px;
+  padding: 0 14px;
+  font-size: var(--font-size-tab);
+}
+
+#card .face {
+  width: 170px;
+  height: 170px;
+  margin: -4px auto;
+}
+
+.face {
+  display: block;
+  width: 210px;
+  height: 210px;
+  margin: 0 auto;
+}
+
+.gene {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr) 78px;
+  align-items: center;
+  gap: 10px;
+  font-size: var(--font-size-small);
+}
+
+.gene i {
+  height: 6px;
+  background: var(--hair);
+  transform: skewX(-30deg);
+}
+
+.gene i b {
+  display: block;
+  height: 100%;
+  background: var(--ice);
+}
+
+.gene span:last-child {
+  color: var(--dim);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.line {
+  display: flex;
+  gap: 4px;
+  margin: 10px -4px 4px;
+  padding-bottom: 6px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.line figure {
+  flex: none;
+  width: 92px;
+  margin: 0;
+  font-size: var(--font-size-small);
+  line-height: var(--leading-tight);
+  text-align: center;
+}
+
+.line img {
+  width: 84px;
+  height: 84px;
+}
+
+.line small {
+  display: block;
+  color: var(--dim);
+}

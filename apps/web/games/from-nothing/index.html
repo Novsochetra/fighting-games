@@ -34,9 +34,31 @@
     <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/icon-32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png" />
     <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" />
+    <link
+      rel="preload"
+      href="assets/fonts/launch-plate.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="styles/fonts.css" />
     <link rel="stylesheet" href="styles/tokens.css" />
-    <link rel="stylesheet" href="styles/ui.css" />
+    <link rel="stylesheet" href="styles/page.css" />
+    <link rel="stylesheet" href="styles/plates.css" />
+    <link rel="stylesheet" href="styles/frames.css" />
+    <link rel="stylesheet" href="styles/start.css" />
+    <link rel="stylesheet" href="styles/readouts.css" />
+    <link rel="stylesheet" href="styles/messages.css" />
+    <link rel="stylesheet" href="styles/controls.css" />
+    <link rel="stylesheet" href="styles/worlds.css" />
+    <link rel="stylesheet" href="styles/panel.css" />
+    <link rel="stylesheet" href="styles/fields.css" />
+    <link rel="stylesheet" href="styles/card.css" />
+    <link rel="stylesheet" href="styles/time.css" />
+    <link rel="stylesheet" href="styles/lift.css" />
+    <link rel="stylesheet" href="styles/guide.css" />
     <link rel="stylesheet" href="styles/touch.css" />
+    <link rel="stylesheet" href="styles/small-screens.css" />
     <script type="module" src="src/main.js"></script>
   </head>
   <body class="void">
@@ -68,26 +90,52 @@
     <nav id="worlds" aria-label="Planets"></nav>
     <div id="toasts" role="status" aria-live="polite"></div>
     <div id="acts"><button id="act" hidden></button><button id="fly" hidden></button></div>
-    <div id="busy" hidden>
+    <div id="busy" class="frame" hidden>
       <span id="busyText"></span><i><b id="busyBar"></b></i>
     </div>
     <div id="touch"></div>
-    <aside id="card" hidden></aside>
+    <aside id="card" class="frame" hidden><div id="cardSheet"></div></aside>
+
+    <div id="lift" role="group" aria-label="Up and down" hidden>
+      <button id="liftUp" data-key="Space">Up</button>
+      <div id="gauge" class="frame">
+        <i aria-hidden="true"></i><strong id="gaugeValue">0</strong><span id="gaugeName"></span>
+      </div>
+      <button id="liftDown" data-key="C">Down</button>
+    </div>
+    <ul id="hints" aria-label="Keys for now"></ul>
 
     <div id="zoom" role="group" aria-label="Camera" hidden>
       <button data-z="in" aria-label="Zoom in">+</button
       ><button data-z="out" aria-label="Zoom out">−</button
       ><button data-z="view" aria-label="Change view">View</button>
     </div>
-    <button id="open" aria-expanded="false" aria-controls="panel">Customize</button>
-    <section id="panel" hidden aria-label="Customize">
+    <div id="tools" role="group" aria-label="Sound, keys and settings">
+      <button id="sound" data-icon data-key="N" aria-label="Sound" aria-pressed="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 9h4l6-5v16l-6-5H3z" />
+          <path class="wave" d="M17 8.5v7M21 5v14" />
+          <path class="cut" d="M17 9l5 6M22 9l-5 6" />
+        </svg>
+      </button>
+      <button id="help" data-key="K" aria-haspopup="dialog">Keys</button>
+      <button id="open" data-key="O" aria-expanded="false" aria-controls="panel">Customize</button>
+    </div>
+    <section id="panel" class="frame" hidden aria-label="Customize">
       <div id="tabs" role="tablist"></div>
       <div id="sheet"></div>
     </section>
+    <dialog id="guide" class="frame" aria-labelledby="guideTitle">
+      <header>
+        <h2 id="guideTitle">Keys</h2>
+        <button id="guideClose" data-key="Esc">Close</button>
+      </header>
+      <div id="guideSheet"></div>
+    </dialog>
 
     <div id="tip" hidden></div>
-    <footer id="time">
-      <button id="play" aria-label="Play time">Play</button>
+    <footer id="time" class="frame">
+      <button id="play" data-key="P" aria-label="Play time">Play</button>
       <div id="clock"><strong id="age">0</strong><span id="era"></span></div>
       <div
         id="track"
@@ -107,8 +155,8 @@
           value="50"
           aria-label="Speed of time"
       /></label>
-      <button id="prev" aria-label="Previous big moment">Back</button>
-      <button id="next" aria-label="Next big moment">Next</button>
+      <button id="prev" data-key="&lt;" aria-label="Previous big moment"><span>Back</span></button>
+      <button id="next" data-key="&gt;" aria-label="Next big moment"><span>Next</span></button>
     </footer>
   </body>
 </html>

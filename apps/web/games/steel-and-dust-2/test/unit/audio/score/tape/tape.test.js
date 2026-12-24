@@ -8,11 +8,11 @@ import {
   unplugTape,
 } from '../../../../../src/audio/score/tape/tape.js';
 import { SCORES } from '../../../../../src/data/scores/index.js';
-import { Howler } from '../../../../../src/vendor/howler/howler.js';
+import { Howler } from '../../../../../../../packages/howler/src/vendor/howler.js';
 import { createFakeAudioContext, reaches } from '../../fake-audio-context.js';
 import { endFades } from './fake-howler.js';
 
-vi.mock('../../../../../src/vendor/howler/howler.js', async () =>
+vi.mock('../../../../../../../packages/howler/src/vendor/howler.js', async () =>
   (await import('./fake-howler.js')).fakeHowler(),
 );
 

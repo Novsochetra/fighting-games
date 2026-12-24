@@ -2,6 +2,8 @@ import * as THREE from '../vendor/three/three.module.min.js';
 import { Mesher } from './mesher.js';
 import { propMaterial } from './flora.js';
 import { clamp, lerp } from '../sim/core.js';
+import { airPose, stridePace } from '../motion/stride.js';
+import { swimLean } from '../motion/swim.js';
 
 const V3 = THREE.Vector3;
 const SUIT = 0,
@@ -267,6 +269,12 @@ export class Astronaut {
     this.amp = 0;
     this.air = 0;
     this.lean = 0;
+    this.stroke = null;
+    this.afloat = 0;
+  }
+
+  swimming(stroke) {
+    this.stroke = stroke;
   }
 
   basis(up, face) {
@@ -288,18 +296,33 @@ export class Astronaut {
       this.face.normalize();
     }
 
-    this.amp += (clamp(speed / 5.2, 0, 1.25) * (flying ? 0 : 1) - this.amp) * clamp(dt * 9);
-    this.air += ((flying ? 1 : 0) - this.air) * clamp(dt * 6);
-    this.phase += dt * (speed > 0.2 ? 4.2 + speed * 0.95 : 0);
-    this.lean += (clamp(speed / 14, 0, 0.5) * (flying ? 1.5 : 0.35) - this.lean) * clamp(dt * 5);
+    const isSwimming = !!this.stroke;
+    this.afloat += ((isSwimming ? 1 : 0) - this.afloat) * clamp(dt * 6);
+
+    const step = clamp(speed / 5.2, 0, 1.25) * (flying ? 0 : 1),
+      kick = 0.25 + 0.55 * clamp(speed / 7);
+    this.amp += ((isSwimming ? kick : step) - this.amp) * clamp(dt * 9);
+    this.air += (airPose({ isSwimming, isFlying: flying }) - this.air) * clamp(dt * 6);
+    this.phase += dt * stridePace(speed, isSwimming);
+
+    const upright = clamp(speed / 14, 0, 0.5) * (flying ? 1.5 : 0.35);
+    this.lean +=
+      ((isSwimming ? swimLean(this.stroke, speed) : upright) - this.lean) * clamp(dt * 5);
+
     const M = this.basis(up, this.face)
       .multiply(new THREE.Matrix4().makeRotationX(this.lean))
       .scale(new V3(size, size, size));
-    M.setPosition(foot);
+    const chest = up.clone().multiplyScalar(size * this.afloat),
+      turned = new V3(0, size * this.afloat, 0).applyMatrix4(
+        this.basis(up, this.face).multiply(new THREE.Matrix4().makeRotationX(this.lean)),
+      );
+    M.setPosition(foot.clone().add(chest).sub(turned));
+
     this.body.setMatrixAt(0, M);
     this.body.instanceMatrix.needsUpdate = true;
     this.anim.array.set([this.phase, this.amp, this.air, 0]);
     this.anim.needsUpdate = true;
+
     this.flame.uniforms.uTime.value = time;
     const q = new THREE.Quaternion()
       .setFromRotationMatrix(this.basis(up, this.face))

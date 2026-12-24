@@ -15,6 +15,18 @@ import {
   SHAPES,
 } from './sim/galaxy.js';
 import { Tape } from './tape.js';
+import { closeTarget } from './hud/close-target.js';
+import { createCommands } from './hud/commands.js';
+import { createDecoder } from './hud/decode-text.js';
+import { installHoldButton } from './hud/hold-button.js';
+import { createKeyGuide } from './hud/key-guide.js';
+import { createKeyStrip } from './hud/key-strip.js';
+import { createLiftGauge } from './hud/lift-gauge.js';
+import { nextView } from './hud/next-view.js';
+import { numberOfWorld, worldOfNumber } from './hud/worlds.js';
+import { shortcutFor, situationOf } from './input/shortcuts.js';
+import { createDoubleTap } from './motion/double-tap.js';
+import { switchedJetpack } from './motion/jetpack.js';
 import { LIGHT_YEARS } from './view/voyage.js';
 import { KINDS, countOf } from './sim/plan.js';
 import { captionsBetween, captionsFor, paceAfter, startingPace } from './sim/dawn-story.js';
@@ -282,9 +294,7 @@ export class UI {
 
       const z = e.target.dataset.z;
       if (z === 'view') {
-        const d = this.g.view.want,
-          i = VIEWS.findIndex((v) => Math.abs(Math.log(v[1] / d)) < 0.35);
-        this.look(VIEWS[(i + 1) % VIEWS.length]);
+        this.nextView();
       } else if (z) {
         this.g.zoom(z === 'in' ? 0.62 : 1.6);
       }
@@ -297,6 +307,7 @@ export class UI {
       }
     };
     $('open').onclick = () => this.toggle();
+    this.setUpHud();
     for (const t of TABS) {
       $('tabs').append(
         el('button', {
@@ -321,9 +332,9 @@ export class UI {
       this.taught = true;
       this.toast(
         matchMedia('(pointer:coarse)').matches
-          ? 'Tap the ground to walk there. Pinch to zoom'
-          : 'Click the ground to walk there, or use WASD',
-        'Scroll to zoom from the astronaut to the whole planet. F for jetpack',
+          ? 'Tap the ground to walk there'
+          : 'Click the ground, or walk with WASD',
+        'Press Space twice to fly. Zoom out to see the whole planet',
       );
     };
     this.input();
@@ -331,8 +342,140 @@ export class UI {
     this.setPlay(false);
   }
 
+  setUpHud() {
+    const isStill = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+    this.commands = createCommands(this, $);
+    this.showPlace = createDecoder($('place'), { isStill });
+    this.guide = createKeyGuide($('guide'));
+    this.keyStrip = createKeyStrip($('hints'));
+    this.liftGauge = createLiftGauge($('lift'));
+    this.isSpaceTwice = createDoubleTap(() => performance.now() / 1000);
+
+    installHoldButton($('liftUp'), this.g.keys, 'Space');
+    installHoldButton($('liftDown'), this.g.keys, 'KeyC');
+    $('help').onclick = () => this.run('guide');
+    $('sound').onclick = () => this.run('sound');
+  }
+
+  get situation() {
+    const { mode, ground, planets } = this.g;
+
+    return situationOf({ mode, ground, hasPlanets: !!planets && this.g.T >= BIRTH });
+  }
+
+  run(command, number) {
+    this.commands[command]?.(number);
+  }
+
+  showSituation() {
+    const { situation, g: game } = this;
+    document.body.dataset.situation = situation;
+    this.keyStrip.show(situation);
+
+    if (game.mode === 'ground') {
+      this.liftGauge.show({ situation, ...game.heights() });
+    } else {
+      this.liftGauge.show({ situation: null });
+    }
+  }
+
+  toggleFly() {
+    const { ground, mode } = this.g;
+    if (mode !== 'ground') {
+      return;
+    }
+
+    Object.assign(ground, switchedJetpack(ground));
+  }
+
+  nextView() {
+    this.look(nextView(VIEWS, this.g.view.want));
+  }
+
+  numberKey(world) {
+    const number = numberOfWorld(this.g.planets, world);
+
+    return number ? { 'data-key': number } : {};
+  }
+
+  goToNumber(number) {
+    const world = worldOfNumber(this.g.planets, number);
+    if (world) {
+      this.go(world.i);
+    }
+  }
+
+  openTab(number) {
+    if (TABS[number - 1]) {
+      this.tab = TABS[number - 1];
+      this.draw();
+    }
+  }
+
+  changePace(times) {
+    this.speed = clamp(this.speed * times, 0.1, 2000);
+    this.pace();
+  }
+
+  useSound(sound) {
+    this.sound = sound;
+    this.showSound();
+  }
+
+  toggleSound() {
+    this.setSound({ isOn: !this.sound.settings.isOn });
+    this.flash(this.sound.settings.isOn ? 'Sound on' : 'Sound off');
+  }
+
+  setSound(changes) {
+    this.sound.set(changes);
+    this.showSound();
+    if (this.open && this.tab === 'View' && 'isOn' in changes) {
+      this.draw(true);
+    }
+  }
+
+  soundFields() {
+    const { isOn, music, effects } = this.sound.settings,
+      percent = (part) => `${Math.round(part * 100)}%`;
+
+    return [
+      el('h3', { textContent: 'Sound' }),
+      this.flip('Sound on', isOn, (on) => this.setSound({ isOn: on })),
+      this.slide('Music', music, 0, 1, 0.05, percent, null, (part) =>
+        this.setSound({ music: part }),
+      ),
+      this.slide('Effects', effects, 0, 1, 0.05, percent, null, (part) =>
+        this.setSound({ effects: part }),
+      ),
+    ];
+  }
+
+  showSound() {
+    $('sound').setAttribute('aria-pressed', String(this.sound.settings.isOn));
+  }
+
+  closeTop() {
+    const target = closeTarget({
+      hasCard: !!this.card,
+      isPanelOpen: !!this.open,
+      mode: this.g.mode,
+    });
+    const close = {
+      card: () => this.pick(null),
+      panel: () => this.toggle(false),
+      map: () => this.shutMap(),
+    };
+
+    close[target]?.();
+  }
+
   begin(t = 0.01, focus) {
     document.body.classList.remove('void');
+    if (t < BIRTH && !this.s.started) {
+      this.sound?.cue('bang');
+    }
+
     this.s.started = true;
     this.g.T = Math.max(0.01, t);
     Object.assign(this, startingPace(t));
@@ -380,7 +523,7 @@ export class UI {
 
   tellStory(from, to) {
     for (const caption of captionsBetween(this.captions, from, to)) {
-      this.toast(caption.title(this.names), caption.text);
+      this.toast(caption.title(this.names), caption.text, 'life');
       Object.assign(this, paceAfter(caption, this));
       this.pace();
     }
@@ -906,7 +1049,7 @@ export class UI {
     if (this.view && !this.jump && this.playing && to > from) {
       for (const e of this.view.events) {
         if (e.t >= from && e.t < to && (e.planet === g.focus || e.planet < 0)) {
-          this.toast(e.text, this.yr(e.t));
+          this.toast(e.text, this.yr(e.t), e.kind);
         }
       }
     }
@@ -944,6 +1087,8 @@ export class UI {
   after(dt) {
     this.hud = (this.hud || 0) - dt;
     this.labels();
+    this.showPlace(this.placeName || '', dt);
+    this.showSituation();
     if (!document.body.classList.contains('void') && !document.body.classList.contains('quiet')) {
       this.tape.draw(Math.min(dt, 0.1));
     }
@@ -996,7 +1141,7 @@ export class UI {
       }
     }
 
-    $('place').textContent = deep
+    this.placeName = deep
       ? V.ratio > 1.5
         ? 'Between galaxies'
         : 'Open space'
@@ -1062,6 +1207,7 @@ export class UI {
             : g.mode === 'ground'
               ? 'Take off'
               : 'Land here';
+    $('act').dataset.key = this.aimed || map ? 'Enter' : 'T';
     $('act').className =
       g.mode === 'ground' || (map && level === 'stars' && star.id === this.s.star.id) ? '' : 'hot';
     $('fly').hidden = !(
@@ -1078,6 +1224,12 @@ export class UI {
           ? 'Overview'
           : 'Fly the ship';
     $('fly').className = g.mode === 'orbit' && !p ? 'hot' : '';
+    if (map) {
+      delete $('fly').dataset.key;
+    } else {
+      $('fly').dataset.key = deep ? 'M' : 'G';
+    }
+
     if (g.mode === 'ship' && g.alt) {
       $('local').textContent =
         `${Math.round(Math.abs(g.sail.speed)).toLocaleString('en')} m/s, ${g.alt < 9999 ? `${Math.round(g.alt).toLocaleString('en')} m` : `${Math.round(g.alt / 1000)} km`} above ${p.name}${g.sail.auto ? `. Flying to ${this.bound()}` : ''}`;
@@ -1504,6 +1656,7 @@ export class UI {
                 'button',
                 {
                   class: `${i === g.focus ? 'on' : ''} ${p.host >= 0 ? 'moon' : ''}`,
+                  ...this.numberKey(p),
                   onclick: () => this.go(i),
                 },
                 el('i', { style: `background:${this.tone(p)}` }),
@@ -1560,8 +1713,21 @@ export class UI {
     }
   }
 
-  toast(text, small) {
-    const e = el('div', {}, text, small ? el('small', { textContent: small }) : null);
+  flash(text) {
+    $('flash')?.remove();
+    const note = el('div', { class: 'frame', id: 'flash', textContent: text });
+    $('toasts').prepend(note);
+    setTimeout(() => note.remove(), 1400);
+  }
+
+  toast(text, small, kind) {
+    this.sound?.moment(kind);
+    const e = el(
+      'div',
+      { class: 'frame' },
+      text,
+      small ? el('small', { textContent: small }) : null,
+    );
     $('toasts').prepend(e);
     while ($('toasts').childElementCount > 3) {
       $('toasts').lastChild.remove();
@@ -2386,6 +2552,7 @@ export class UI {
       this.flip('Orbit lines', o.orbits, (v) => {
         o.orbits = v;
       }),
+      ...this.soundFields(),
       el('h3', { textContent: 'Camera' }),
       this.keys(...VIEWS.map((v) => [v[0], () => this.g.setView(v[1])])),
       el('h3', { textContent: 'Your ship' }),
@@ -2416,7 +2583,7 @@ export class UI {
       s('size', 'Size', 0.5, 6, 0.1, x),
       s('walk', 'Walking and flying speed', 0.3, 6, 0.1, x),
       s('gravity', 'Your gravity', 0.1, 2, 0.05, x),
-      this.flip('Lamp at night', o.lamp, (v) => {
+      this.flip('Light at night and in deep water', o.lamp, (v) => {
         o.lamp = v;
       }),
       el('h3', { textContent: 'Living things near you' }),
@@ -2425,11 +2592,7 @@ export class UI {
       }),
       s('animals', 'Animals', 0, 90, 1, (v) => v),
       s('animalSpeed', 'Animal pace', 0, 3, 0.05, x),
-      el('h3', { textContent: 'Keys' }),
-      el('p', {
-        textContent:
-          'WASD or arrows move, Shift runs, Space jumps or rises, C sinks. F is the jetpack. V changes the view. Scroll zooms, drag turns the camera, click walks there. T takes off or lands, G flies the ship, M opens the star map. E studies the nearest animal. P plays or pauses time, [ and ] change its speed. H hides everything on screen. On the time ribbon, drag to travel, scroll to zoom, click a mark to jump to it.',
-      }),
+      this.keys(['Show all keys', () => this.run('guide')]),
     ];
   }
 
@@ -2472,7 +2635,7 @@ export class UI {
       }[a.mode];
     const chain = this.lineage?.id === s.id ? this.lineage.chain : null;
     $('card').hidden = false;
-    $('card').replaceChildren(
+    $('cardSheet').replaceChildren(
       ...[
         el('button', { class: 'close', textContent: 'Close', onclick: () => this.pick(null) }),
         el('h3', { textContent: s.name }),
@@ -2500,7 +2663,7 @@ export class UI {
                 chain.length > 1
                   ? `Ancestors, ${chain.length - 1} species back`
                   : 'The first of its line',
-              style: 'margin-top:12px;color:var(--ink);font-weight:600',
+              class: 'ancestors',
             })
           : null,
         chain && chain.length > 1
@@ -2853,64 +3016,14 @@ export class UI {
       return;
     }
 
-    if (key === 'KeyF' && g.mode === 'ground') {
-      g.ground.fly = !g.ground.fly;
-      g.ground.vy = 0;
-      this.toast(g.ground.fly ? 'Flying' : 'Walking');
-    }
-
-    if (key === 'KeyT' && g.mode === 'ground') {
-      g.takeOff();
-    } else if (
-      (key === 'KeyT' || key === 'KeyL') &&
-      (g.mode === 'orbit' || g.mode === 'ship') &&
-      !$('act').hidden
-    ) {
-      this.land();
-    }
-
-    if (key === 'KeyG') {
-      if (g.mode === 'ship') {
-        this.go(-1);
-      } else if (g.mode === 'orbit') {
-        this.board();
-      }
-    }
-
-    if (key === 'KeyE') {
-      this.study();
-    }
-
-    if (key === 'KeyV' && g.mode === 'ground') {
-      $('zoom').lastElementChild.click();
-    }
-
-    if (key === 'KeyM') {
-      if (g.mode === 'map') {
-        this.shutMap();
-      } else if (g.mode !== 'warp' && g.mode !== 'flight') {
-        this.openMap();
-      }
-    }
-
-    if (
-      key === 'KeyP' ||
-      (key === 'Space' && !['ground', 'flight', 'ship', 'deep'].includes(g.mode))
-    ) {
-      this.setPlay(!this.playing);
-    }
-
-    if (key === 'KeyH') {
-      document.body.classList.toggle('quiet');
-    }
-
-    if (key === 'BracketRight' || key === 'BracketLeft') {
-      this.speed = clamp(this.speed * (key === 'BracketRight' ? 1.6 : 0.625), 0.1, 2000);
-      this.pace();
-    }
-
-    if (key === 'Escape') {
-      this.pick(null);
+    const shortcut = shortcutFor(key, {
+      situation: this.situation,
+      isPanelOpen: !!this.open,
+      isGuideOpen: this.guide.isOpen,
+      isTwice: key === 'Space' && this.isSpaceTwice(),
+    });
+    if (shortcut) {
+      this.run(shortcut.command, shortcut.number);
     }
   }
 }

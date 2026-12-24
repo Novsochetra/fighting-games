@@ -1,0 +1,68 @@
+import { describe, expect, it } from 'vitest';
+import { shortcutFor, situationOf } from '../../../src/input/shortcuts.js';
+
+const onGround = (ground) => situationOf({ mode: 'ground', ground, hasPlanets: true });
+const press = (code, situation, isPanelOpen = false) =>
+  shortcutFor(code, { situation, isPanelOpen });
+
+describe('what the player is doing', () => {
+  it('is told on the ground by the jetpack first, then the water', () => {
+    expect(onGround({})).toBe('walk');
+    expect(onGround({ swim: true })).toBe('swim');
+    expect(onGround({ swim: true, fly: true })).toBe('fly');
+  });
+
+  it('is early until there are planets to look at', () => {
+    expect(situationOf({ mode: 'cosmic', hasPlanets: false })).toBe('early');
+    expect(situationOf({ mode: 'orbit', hasPlanets: false })).toBe('early');
+    expect(situationOf({ mode: 'orbit', hasPlanets: true })).toBe('orbit');
+  });
+
+  it('is sailing in open space too', () => {
+    expect(situationOf({ mode: 'deep', hasPlanets: false })).toBe('ship');
+  });
+});
+
+describe('the shortcut of a key', () => {
+  it('changes with what the player is doing', () => {
+    expect(press('KeyT', 'walk')).toEqual({ command: 'takeOff' });
+    expect(press('KeyT', 'orbit')).toEqual({ command: 'land' });
+    expect(press('KeyT', 'map')).toBeNull();
+  });
+
+  it('keeps Space for jumping and rising on the ground', () => {
+    expect(press('Space', 'walk')).toBeNull();
+    expect(press('Space', 'swim')).toBeNull();
+    expect(press('Space', 'orbit')).toEqual({ command: 'play' });
+  });
+
+  it('picks a planet by its number, or a tab while the panel is open', () => {
+    expect(press('Digit3', 'orbit')).toEqual({ command: 'world', number: 3 });
+    expect(press('Digit3', 'orbit', true)).toEqual({ command: 'tab', number: 3 });
+    expect(press('Digit3', 'walk', true)).toEqual({ command: 'tab', number: 3 });
+    expect(press('Digit3', 'walk')).toBeNull();
+    expect(press('Digit0', 'orbit')).toBeNull();
+  });
+
+  it('leaves the keys that move the astronaut alone', () => {
+    const moving = ['KeyW', 'KeyA', 'KeyS', 'KeyD', 'KeyC', 'KeyQ', 'ShiftLeft'];
+
+    expect(moving.filter((code) => press(code, 'swim'))).toEqual([]);
+  });
+
+  it('starts the jetpack with Space twice, on foot only', () => {
+    const twice = (situation) => shortcutFor('Space', { situation, isTwice: true });
+
+    expect(twice('walk')).toEqual({ command: 'fly' });
+    expect(twice('fly')).toBeNull();
+    expect(twice('swim')).toBeNull();
+  });
+
+  it('only closes the guide while the guide is open', () => {
+    const reading = (code) =>
+      shortcutFor(code, { situation: 'walk', isGuideOpen: true, isTwice: true });
+
+    expect(reading('KeyK')).toEqual({ command: 'guide' });
+    expect(['KeyT', 'KeyF', 'Space', 'Escape'].filter(reading)).toEqual([]);
+  });
+});

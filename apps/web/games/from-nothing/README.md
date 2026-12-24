@@ -6,22 +6,24 @@ and planets form from its dust. Each planet has a climate, weather, plants and a
 evolve over billions of years. Fly down in the ship, walk among the animals, then travel on to other
 stars and galaxies. Neither space nor time has an end.
 
-Plain JavaScript and Three.js on WebGL 2. Everything on screen is made by code. Open it from the
+Plain JavaScript and Three.js on WebGL 2. The worlds and all that lives on them are made by code. Open it from the
 arcade home page, or go straight to `games/from-nothing/` on the dev server (`npm run dev` at the
 repo root).
 
 ## How it plays
 
-| Action           | On the ground         | In the ship            |
-| ---------------- | --------------------- | ---------------------- |
-| Move             | WASD, or click a spot | W, S                   |
-| Turn             | drag                  | drag, or A and D       |
-| Go faster        | Shift                 | Shift                  |
-| Jetpack          | F                     |                        |
-| Fly on autopilot |                       | click a planet or star |
-| Take off         | T                     |                        |
-| Star map         | M                     | M                      |
+| Action          | On foot        | With the jetpack | In the water | In the ship            |
+| --------------- | -------------- | ---------------- | ------------ | ---------------------- |
+| Move            | WASD, or click | WASD             | WASD         | W, S                   |
+| Turn            | drag           | drag             | drag         | drag, or A and D       |
+| Up              | Space, a jump  | Space            | Space        |                        |
+| Down            |                | C or Q           | C or Q       |                        |
+| Go faster       | Shift          | Shift            | Shift        | Shift                  |
+| Jetpack on, off | F, or Space 2x | F                | F            |                        |
+| Light           | L              | L                | L            |                        |
+| Go there itself | click a spot   |                  |              | click a planet or star |
 
+- Press **K** for every key. The keys of the moment are also at the edge of the screen.
 - The ribbon at the bottom is time: drag it to travel, scroll on it to zoom, click a mark to jump.
 - Galaxies live too. Each gathers from gas, settles into arms, swallows small ones, and may crash into
   another and end round and red. Open the star map, pick **Galaxy**, and the ribbon shows its life.
@@ -34,8 +36,23 @@ repo root).
 - `src/sim/`: the simulation, which knows nothing of the screen and runs in a worker
   (`sim/worker.js`): climate, weather, life, star systems and galaxies.
 - `src/view/`: everything drawn: planets, space, plants, animals, the astronaut, the ship, the map.
+- `src/motion/`: how the astronaut flies, swims and dives, in plain functions.
+- `src/input/`: the keys, the shortcuts and the touch pad.
+- `src/hud/`: the parts of the screen: the key guide, the gauge, the names that decode.
 - `src/ui.js`, `src/tape.js`: the panels and the ribbon of time.
-- `src/vendor/three/`: Three.js 0.169, as it ships, with its licence.
+- `src/sound/`: what is heard when. `mix.js` picks the song and the sounds of the place, `cues.js`
+  the short sounds, `player.js` plays them with Howler
+  (`packages/howler/`).
+- `src/vendor/`: Three.js 0.169 as it ships, with its licence.
+- `assets/fonts/launch-plate.woff2`: the font of the titles, drawn for this game.
 
-The code came in whole from a page of its own, so it is let off the size and style rules of
-`eslint.config.js` and `stylelint.config.js` until it is split up. The rules that catch mistakes hold.
+## Sound
+
+The four songs in `assets/sound/` are written in [Strudel](https://strudel.cc/), then recorded to
+files. Their code is in `concepts/from-nothing/music/`: paste one in Strudel to hear and change it.
+Strudel itself is not in the game, as its licence (AGPL-3.0) would then cover the game too.
+The short sounds and the loops are made by code, for this game.
+
+The first code came in whole from a page of its own, so it is let off the size and style rules of
+`eslint.config.js` until it is split up. The rules that catch mistakes hold, and new code follows
+them all.
