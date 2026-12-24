@@ -1,0 +1,114 @@
+import { createArcadeExit } from '../../../packages/host/src/arcade-exit.js';
+import { Game } from './view/game.js';
+import { UI } from './ui.js';
+import { Engine } from './sim/engine.js';
+import { DEFAULTS } from './sim/universe.js';
+import { homeStar } from './sim/galaxy.js';
+import { installInput } from './input/install-input.js';
+
+function connect(receive) {
+  return new Promise((done) => {
+    let settled = false;
+    const local = () => {
+      if (settled) {
+        return;
+      }
+
+      settled = true;
+      const engine = new Engine(
+        (m) => receive(m),
+        (f) => setTimeout(f, 0),
+      );
+      done((m) => engine.handle(m));
+    };
+    try {
+      const w = new Worker(new URL('./sim/worker.js', import.meta.url), { type: 'module' });
+      w.onmessage = (e) => {
+        if (e.data.type === 'ready') {
+          if (!settled) {
+            settled = true;
+            done((m) => w.postMessage(m));
+          }
+        } else {
+          receive(e.data);
+        }
+      };
+      w.onerror = local;
+      setTimeout(local, 6000);
+    } catch {
+      local();
+    }
+  });
+}
+
+function installExit() {
+  const leave = createArcadeExit({ location, history, referrer: document.referrer });
+
+  document.querySelectorAll('[data-leave]').forEach((link) => {
+    link.addEventListener('click', (event) => {
+      event.preventDefault();
+      leave();
+    });
+  });
+}
+
+function startGame() {
+  try {
+    return new Game(document.getElementById('view'));
+  } catch (error) {
+    document.getElementById('startNote').textContent =
+      'This game needs 3D graphics (WebGL 2), and this browser could not start it.';
+    throw error;
+  }
+}
+
+function runFrames(game, ui) {
+  let last = performance.now();
+
+  const frame = (now) => {
+    const dt = Math.min(0.1, (now - last) / 1000);
+    last = now;
+    ui.tick(dt);
+    game.frame(dt);
+    ui.after(dt);
+    game.tune(dt);
+    requestAnimationFrame(frame);
+  };
+
+  requestAnimationFrame(frame);
+}
+
+async function boot() {
+  installExit();
+
+  const game = startGame();
+  const home = { ...DEFAULTS };
+  const state = { cfg: home, home, star: homeStar(home), changes: [], systems: {}, started: false };
+  game.spot = { cfg: home, star: state.star };
+
+  const screen = { ui: null };
+  const send = await connect((message) => {
+    if (message.type === 'born') {
+      game.born(message);
+    }
+
+    if (message.type === 'view') {
+      game.show(message);
+    }
+
+    screen.ui?.receive(message);
+  });
+
+  screen.ui = new UI(game, send, state);
+  screen.ui.touch = installInput({
+    window,
+    layer: document.getElementById('touch'),
+    ui: screen.ui,
+    game,
+  });
+  send({ type: 'new', cfg: state.cfg, changes: state.changes });
+  addEventListener('resize', () => game.resize());
+  runFrames(game, screen.ui);
+}
+
+boot();

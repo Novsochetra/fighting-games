@@ -1,6 +1,6 @@
 import { botMatch, flyFor } from './bot-match.js';
 import { hillLand } from './land.js';
-import { withPortableMath } from './portable-math.js';
+import { withPortableMath } from '../../../../packages/recording/src/portable-math.js';
 
 // Rounds come several a second, so they are only counted; the rest are written out one a line.
 const COUNTED = new Set(['round', 'hurt']);

@@ -1,0 +1,2884 @@
+import { clamp, lerp } from './sim/core.js';
+import { ANIMAL, PLANT, STAGES, massOf, legsOf, plantTopt, AG, PG } from './sim/life.js';
+import { SKIES, skyName } from './sim/weather.js';
+import { DEFAULTS } from './sim/universe.js';
+import { plantMeters } from './view/flora.js';
+import { regions, nearest } from './sim/grid.js';
+import {
+  homeStar,
+  starKind,
+  starState,
+  leftover,
+  systemOf,
+  skyOf,
+  ZONE_NAMES,
+  SHAPES,
+} from './sim/galaxy.js';
+import { Tape } from './tape.js';
+import { LIGHT_YEARS } from './view/voyage.js';
+import { KINDS, countOf } from './sim/plan.js';
+
+const $ = (id) => document.getElementById(id);
+const el = (tag, props = {}, ...kids) => {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(props)) {
+    if (k === 'class') {
+      e.className = v;
+    } else if (k.startsWith('on')) {
+      e.addEventListener(k.slice(2), v);
+    } else if (k in e) {
+      e[k] = v;
+    } else {
+      e.setAttribute(k, v);
+    }
+  }
+
+  e.append(...kids.filter((k) => k != null));
+
+  return e;
+};
+const BIRTH = 1000;
+const years = (t) =>
+  t < 1000
+    ? `${Math.floor(t)} million years`
+    : t < 1e6
+      ? `${(t / 1000).toFixed(t < 10000 ? 3 : t < 1e5 ? 2 : 1)} billion years`
+      : `${(t / 1e6).toFixed(3)} trillion years`;
+const paceOf = (v) => (v <= 0 ? 0 : 0.1 * Math.pow(20000, v / 100));
+const paceBack = (s) => (100 * Math.log(s / 0.1)) / Math.log(20000);
+const far = (u) => {
+  const l = u * LIGHT_YEARS;
+
+  return l < 1e4
+    ? `${Math.round(l / 10) * 10} light years`
+    : l < 1e6
+      ? `${Math.round(l / 1000)} thousand light years`
+      : `${(l / 1e6).toFixed(1)} million light years`;
+};
+const degrees = (k) => `${Math.round(k - 273.15)} °C`;
+const kilos = (m) =>
+  m < 1
+    ? `${Math.round(m * 1000)} g`
+    : m < 1000
+      ? `${m < 10 ? m.toFixed(1) : Math.round(m)} kg`
+      : `${(m / 1000).toFixed(1)} tonnes`;
+
+const PLANET = [
+  ['water', 'Water', 0, 3, 0.01, (v) => `${v.toFixed(2)} × Earth`],
+  [
+    'co2',
+    'Carbon dioxide',
+    -5,
+    1.7,
+    0.01,
+    (v) => {
+      const x = 10 ** v;
+
+      return x < 0.01 ? `${(x * 1e6).toFixed(0)} ppm` : `${x.toFixed(2)} bar`;
+    },
+    Math.log10,
+    (v) => 10 ** v,
+  ],
+  ['o2', 'Oxygen', 0, 0.5, 0.005, (v) => `${v.toFixed(3)} bar`],
+  ['dist', 'Distance from star', 0.25, 4, 0.01, (v) => `${v.toFixed(2)} × Earth`],
+  ['mass', 'Mass and gravity', 0.08, 3.5, 0.01, (v) => `${v.toFixed(2)} × Earth`],
+  ['tilt', 'Tilt (seasons)', 0, 90, 1, (v) => `${Math.round(v)}°`],
+  ['day', 'Day length', 0.2, 20, 0.1, (v) => `${v.toFixed(1)} Earth days`],
+  ['volcanism', 'Volcanoes', 0, 3, 0.05, (v) => `${v.toFixed(2)} ×`],
+  ['tectonics', 'Moving continents', 0, 3, 0.05, (v) => `${v.toFixed(2)} ×`],
+];
+const RULES = [
+  ['mutation', 'Speed of evolution', 0, 4, 0.1, (v) => `${v.toFixed(1)} ×`],
+  ['lifeChance', 'Chance of life', 0, 8, 0.1, (v) => `${v.toFixed(1)} ×`],
+  ['disasters', 'Natural disasters', 0, 6, 0.1, (v) => `${v.toFixed(1)} ×`],
+  ['warm', 'Extra warmth', -60, 60, 1, (v) => `${v > 0 ? '+' : ''}${Math.round(v)} °C`],
+];
+const GENES = {
+  animal: [
+    ['size', 'Size', (v) => kilos(massOf(v))],
+    ['legs', 'Legs', (v) => legsOf(v)],
+    ['speed', 'Speed'],
+    ['diet', 'Diet', (v) => (v > 0.65 ? 'Meat' : v < 0.35 ? 'Plants' : 'Both')],
+    ['fur', 'Fur'],
+    ['reach', 'Neck'],
+    ['armor', 'Armor'],
+    ['habitat', 'Home', (v) => (v > 0.5 ? 'Land' : 'Water')],
+    ['wings', 'Wings', (v) => (v > 0.55 ? 'Flies' : v > 0.42 ? 'Glides' : 'None')],
+    ['senses', 'Senses'],
+    ['herd', 'Herding'],
+    ['horns', 'Horns'],
+    ['tail', 'Tail'],
+    ['snout', 'Snout'],
+    ['hue', 'Color'],
+    ['pattern', 'Pattern'],
+  ],
+  plant: [
+    [
+      'height',
+      'Height',
+      (v) => {
+        const m = plantMeters(v);
+
+        return m < 1 ? `${Math.round(m * 100)} cm` : `${m.toFixed(1)} m`;
+      },
+    ],
+    ['warmth', 'Best heat', (v) => degrees(plantTopt(v))],
+    ['thirst', 'Thirst'],
+    ['leaf', 'Leaf', (v) => (v < 0.34 ? 'Needle' : 'Broad')],
+    ['thorns', 'Thorns'],
+    ['habitat', 'Home', (v) => (v > 0.5 ? 'Land' : 'Water')],
+    ['branching', 'Branches'],
+    ['crown', 'Crown'],
+    ['hue', 'Leaf color'],
+    ['bloom', 'Flowers'],
+  ],
+};
+const START = {
+  animal: [0.55, 0.5, 0.45, 0.2, 0.3, 0.45, 0.15, 1, 0, 0.5, 0.08, 0.6, 0.4, 0.6, 0.5, 0.4],
+  plant: [0.42, 0.55, 0.5, 0.6, 0.1, 0.3, 0.6, 0.6, 1, 0.6],
+};
+const VIEWS = [
+  ['Behind', 9],
+  ['From above', 55],
+  ['High up', 260],
+  ['Whole planet', 3000],
+  ['Through my eyes', 0.6],
+];
+const TABS = ['Time', 'Planet', 'Weather', 'Life', 'Create', 'Universe', 'View'];
+
+export class UI {
+  constructor(game, send, state) {
+    this.g = game;
+    this.send = send;
+    this.s = state;
+    this.speed = 40;
+    this.playing = false;
+    this.tab = 'Time';
+    this.last = 0;
+    this.faces = new Map();
+    this.make = {
+      kind: 'animal',
+      animal: Float32Array.from(START.animal),
+      plant: Float32Array.from(START.plant),
+      name: '',
+    };
+    $('begin').onclick = () => this.begin();
+    $('skip').onclick = () => this.begin(1500);
+    $('alive').onclick = () => {
+      this.richest = true;
+      this.begin(4400);
+    };
+    $('play').onclick = () => this.setPlay(!this.playing);
+    this.tape = new Tape($('track'), $('tip'), {
+      state: () => ({
+        now: this.g.T,
+        off: this.off,
+        first: this.first,
+        known: Math.max(this.view?.t || 0, this.g.T),
+        starBorn: BIRTH,
+        starDies: this.end,
+        marks: this.list || [],
+      }),
+
+      drag: (t) => this.drag(t),
+
+      go: (t) => {
+        this.dragging = false;
+        this.travel(t - 0);
+      },
+    });
+    game.onLost = (p) => {
+      this.setPlay(false);
+      this.pick(null);
+      this.toast(
+        'That world is gone',
+        p ? `${p.name} is still out there` : 'Its star took every planet with it',
+      );
+    };
+    game.onLeave = () => {
+      this.setPlay(false);
+      this.pick(null);
+      this.worldKey = '';
+      if (!this.roamed) {
+        this.roamed = true;
+        this.toast(
+          'You are out in open space',
+          'Fly anywhere. Click any star or galaxy to head there',
+        );
+      }
+    };
+    game.onApproach = (star) => this.approach(star);
+    game.onEnter = () => this.entered();
+    game.onGalaxy = (q) => this.toast(`${q.name} galaxy`, game.chart.about(q));
+    $('speed').oninput = (e) => {
+      this.speed = paceOf(+e.target.value);
+      this.pace();
+    };
+    $('prev').onclick = () => this.moment(-1);
+    $('next').onclick = () => this.moment(1);
+    $('act').onclick = () =>
+      this.aimed && !$('act').dataset.land
+        ? this.sailTo(this.aimed)
+        : this.g.mode === 'map'
+          ? this.go2()
+          : this.g.mode === 'ground'
+            ? this.g.takeOff()
+            : this.land();
+    $('fly').onclick = () => {
+      const g = this.g;
+      if (g.mode === 'map') {
+        this.newest();
+      } else if (g.mode === 'deep') {
+        this.openMap();
+      } else if (g.mode === 'ship') {
+        this.go(-1);
+      } else {
+        this.board();
+      }
+    };
+    game.onArrive = (i) => {
+      const p = game.planets[i];
+      this.toast(
+        `${p.name} is ahead`,
+        p.age < 300
+          ? `Only ${Math.round(p.age)} million years old`
+          : p.stage
+            ? STAGES[p.stage]
+            : 'No life',
+      );
+    };
+    $('zoom').onclick = (e) => {
+      if (this.g.mode === 'ship' || this.g.mode === 'deep') {
+        this.g.sail.want *= e.target.dataset.z === 'in' ? 0.65 : 1.5;
+        return;
+      }
+
+      if (this.g.mode === 'map') {
+        const z = e.target.dataset.z;
+        const C = this.g.chart;
+        if (z === 'in') {
+          C.zoom(0.6);
+        }
+
+        if (z === 'out') {
+          C.zoom(1.7);
+        }
+
+        if (z === 'view') {
+          if (C.g.key !== C.here.g) {
+            C.open(this.s.home, C.here);
+          } else {
+            C.setLevel('stars');
+            C.select(C.here);
+            C.want = 26;
+          }
+        }
+
+        return;
+      }
+
+      const z = e.target.dataset.z;
+      if (z === 'view') {
+        const d = this.g.view.want,
+          i = VIEWS.findIndex((v) => Math.abs(Math.log(v[1] / d)) < 0.35);
+        this.look(VIEWS[(i + 1) % VIEWS.length]);
+      } else if (z) {
+        this.g.zoom(z === 'in' ? 0.62 : 1.6);
+      }
+    };
+    $('levels').onclick = (e) => {
+      const l = e.target.dataset.l;
+      if (l) {
+        this.g.chart.setLevel(l);
+        this.hud = 0;
+      }
+    };
+    $('open').onclick = () => this.toggle();
+    for (const t of TABS) {
+      $('tabs').append(
+        el('button', {
+          role: 'tab',
+          textContent: t,
+
+          onclick: () => {
+            this.tab = t;
+            this.draw();
+          },
+        }),
+      );
+    }
+
+    game.onLanded = () => {
+      this.pick(null);
+      $('view').focus();
+      if (this.taught) {
+        return;
+      }
+
+      this.taught = true;
+      this.toast(
+        matchMedia('(pointer:coarse)').matches
+          ? 'Tap the ground to walk there. Pinch to zoom'
+          : 'Click the ground to walk there, or use WASD',
+        'Scroll to zoom from the astronaut to the whole planet. F for jetpack',
+      );
+    };
+    this.input();
+    this.pace();
+    this.setPlay(false);
+  }
+
+  begin(t = 0.01, focus) {
+    document.body.classList.remove('void');
+    this.s.started = true;
+    this.g.T = Math.max(0.01, t);
+    this.speed = t < BIRTH ? 40 : 8;
+    this.pace();
+    if (t >= BIRTH) {
+      this.send({ type: 'goto', t, focus: Math.max(0, focus ?? 0) });
+      this.jump = t > BIRTH + 5 ? { from: BIRTH, to: t } : null;
+      if (focus >= 0) {
+        this.wantFocus = focus;
+      }
+    }
+
+    this.setPlay(t < BIRTH || !this.jump);
+    $('view').focus();
+  }
+
+  setPlay(on) {
+    this.playing = on;
+    $('play').textContent = on ? 'Pause' : 'Play';
+    $('play').setAttribute('aria-label', on ? 'Pause time' : 'Play time');
+  }
+
+  pace() {
+    $('speed').value = clamp(paceBack(this.speed), 0, 100);
+    const s = this.speed;
+    $('paceText').textContent = `${s < 10 ? s.toFixed(1) : Math.round(s)} million years/second`;
+    if (this.tab === 'Time') {
+      this.syncPace?.();
+    }
+  }
+
+  get off() {
+    return (this.s.star?.born || BIRTH) - BIRTH;
+  }
+
+  get first() {
+    return this.g.mode === 'deep' ? BIRTH - this.off : this.off ? 700 : 0.01;
+  }
+
+  yr(t) {
+    return years(t + this.off);
+  }
+
+  board() {
+    if (this.g.T < BIRTH || !this.g.planets) {
+      this.toast('Wait for the planets to form first');
+      return;
+    }
+
+    if (this.g.board()) {
+      this.sentFocus = -1;
+      if (!this.flew) {
+        this.flew = true;
+        this.toast(
+          matchMedia('(pointer:coarse)').matches
+            ? 'Drag to steer. Tap a planet to fly there'
+            : 'W to fly, drag or A and D to steer, Shift to boost',
+          'Click any planet or star and the ship flies there by itself',
+        );
+      }
+    }
+  }
+
+  shutMap() {
+    const g = this.g,
+      back = g.sailed;
+    g.closeMap();
+    this.setPlay(false);
+    this.worldKey = '';
+    if (g.mode === 'deep') {
+      return;
+    }
+
+    if (Math.floor(g.T) !== this.view?.t) {
+      this.travel(g.T);
+    }
+
+    if (back >= 0) {
+      g.focus = back;
+      g.board(back);
+    }
+  }
+
+  newest() {
+    const now = this.g.T + this.off,
+      C = this.g.chart;
+    if (C.level !== 'stars') {
+      C.setLevel('stars');
+    }
+
+    const fresh = C.stars
+        .filter((q) => starState(q, now) === 'new' && q.id !== C.here.id)
+        .sort((a, b) => b.born - a.born),
+      soon = C.stars.filter((q) => starState(q, now) === 'forming').sort((a, b) => a.born - b.born),
+      pick = fresh[0] || soon[0];
+    if (!pick) {
+      this.toast('No newborn planets near here', 'Press Play and watch for a pink cloud');
+      return;
+    }
+
+    C.select(pick);
+    this.hud = 0;
+  }
+
+  look([name, d]) {
+    this.g.setView(d);
+    this.toast(name);
+  }
+
+  openMap() {
+    if (this.g.mode !== 'deep' && (this.g.T < BIRTH || !this.g.planets)) {
+      this.toast('Wait for the planets to form first');
+      return;
+    }
+
+    this.keep();
+    this.pick(null);
+    this.toggle(false);
+    this.speed = 25;
+    this.pace();
+    this.g.shift = this.off;
+    this.g.chart.u.uNow.value = this.g.T + this.off;
+    this.g.openMap(
+      this.s.home,
+      this.g.mode === 'deep'
+        ? {
+            ...this.s.star,
+            id: 'ship',
+            g: this.g.voyage.gal.key,
+            x: this.g.voyage.at.x,
+            y: this.g.voyage.at.y,
+            z: this.g.voyage.at.z,
+          }
+        : this.s.star,
+    );
+    if (!this.mapped) {
+      this.mapped = true;
+      this.toast(
+        'Every star here has its own planets',
+        'Zoom out to see the whole galaxy, then every other galaxy',
+      );
+    }
+  }
+
+  keep() {
+    if (this.passing) {
+      return;
+    }
+
+    const n = (this.g.planets || []).filter((p) => p.stage > 0).length;
+    this.s.systems[this.s.star.id] = {
+      star: this.s.star,
+      cfg: this.s.cfg,
+      changes: this.s.changes,
+      living: n,
+      t: Math.floor(this.g.T + this.off),
+    };
+  }
+
+  go2() {
+    const C = this.g.chart;
+    if (C.level === 'stars') {
+      this.depart();
+    } else if (C.level === 'galaxy') {
+      C.setLevel('stars');
+    } else {
+      C.setLevel('galaxy');
+    }
+
+    this.hud = 0;
+  }
+
+  tally(cfg) {
+    const c = countOf(cfg);
+
+    return `${c.planets} planet${c.planets === 1 ? '' : 's'}${c.moons ? ` and ${c.moons} moon${c.moons === 1 ? '' : 's'}` : ''}`;
+  }
+
+  depart(star = this.g.chart.sel) {
+    if (star.id === this.s.star.id && !this.g.adrift) {
+      this.shutMap();
+      return;
+    }
+
+    if (star.id === 'ship') {
+      this.shutMap();
+      return;
+    }
+
+    this.keep();
+    this.passing = false;
+    const old = this.s.systems[star.id],
+      shift = star.born - BIRTH;
+    let T = Math.round(this.g.T + this.off - shift);
+    if (T <= BIRTH) {
+      T = BIRTH + 1;
+      this.toast(`${star.name} is still forming`, 'You arrive as its first planets are born');
+    }
+
+    this.s.star = star;
+    this.s.cfg = old?.cfg || systemOf(star) || this.s.home;
+    this.g.spot = { cfg: this.s.home, star };
+    this.s.changes = old?.changes || [];
+    this.faces.clear();
+    this.pick(null);
+    this.toggle(false);
+    const sky = skyOf(this.s.home, star);
+    this.g.startWarp([sky.hue, sky.hue2]);
+    this.warping = 0;
+    this.g.T = T;
+    this.last = T;
+    this.asked = 0;
+    this.wantFocus = undefined;
+    this.richest = false;
+    this.setPlay(false);
+    this.send({ type: 'new', cfg: this.s.cfg, changes: this.s.changes });
+    this.jump = { from: BIRTH, to: T };
+    this.send({ type: 'goto', t: T, focus: 0 });
+  }
+
+  sailTo(q) {
+    const g = this.g;
+    if (g.mode !== 'ship' && g.mode !== 'deep') {
+      return;
+    }
+
+    g.sail.auto = q.R ? { gal: q, t: 0 } : { star: q, t: 0 };
+    this.hud = 0;
+  }
+
+  approach(star) {
+    const g = this.g,
+      now = g.T + this.off;
+    this.keep();
+    this.passing = true;
+    const old = this.s.systems[star.id],
+      T = Math.round(now - star.born + BIRTH);
+    this.s.star = star;
+    this.s.cfg = old?.cfg || systemOf(star) || this.s.home;
+    this.s.changes = old?.changes || [];
+    g.spot = { cfg: this.s.home, star };
+    g.T = T;
+    this.last = T;
+    g.shift = this.off;
+    g.voyage.load(this.s.home, star);
+    this.faces.clear();
+    this.pick(null);
+    this.asked = 0;
+    this.wantFocus = undefined;
+    this.richest = false;
+    const to = Math.max(BIRTH + 1, T);
+    this.send({ type: 'new', cfg: this.s.cfg, changes: this.s.changes });
+    this.jump = { from: BIRTH, to };
+    this.send({ type: 'goto', t: to, focus: 0 });
+  }
+
+  entered() {
+    const g = this.g,
+      t = Math.floor(g.T),
+      sky = g.skyDef;
+    this.passing = false;
+    this.setPlay(false);
+    this.last = g.T;
+    this.worldKey = '';
+    this.sentFocus = -1;
+    if (this.view?.t !== t && !(this.jump && this.jump.to === t)) {
+      this.travel(t);
+    }
+
+    this.keep();
+    this.worlds();
+    this.marks();
+    this.toast(
+      `${this.s.star.name}`,
+      `${this.end && g.T > this.end ? leftover(this.s.star) : `${starKind(this.s.star)}, ${this.tally(this.s.cfg)}`}. You are in ${sky.inside ? `the ${sky.inside}` : ZONE_NAMES[sky.zone]}`,
+    );
+  }
+
+  arrive() {
+    this.warping = undefined;
+    this.g.endWarp();
+    const n = this.g.planets.filter((p) => p.stage > 0).length;
+    this.keep();
+    const sky = this.g.skyDef;
+    this.toast(
+      `${starKind(this.s.star)}: ${this.s.star.name}`,
+      `${this.tally(this.s.cfg)}, ${n ? `${n} with life` : 'no life right now'}. You are in ${sky.inside ? `the ${sky.inside}` : ZONE_NAMES[sky.zone]}`,
+    );
+    this.worldKey = '';
+    this.worlds();
+  }
+
+  get focus() {
+    return this.g.focus;
+  }
+
+  get planet() {
+    return this.g.planets?.[this.focus];
+  }
+
+  drag(t) {
+    this.dragging = true;
+    const g = this.g;
+    g.T = Math.max(this.first, t);
+    this.last = g.T;
+    if (g.mode === 'deep') {
+      g.T = this.last = Math.max(BIRTH - this.off, t);
+      return;
+    }
+
+    if (g.mode === 'map') {
+      g.T = Math.max(BIRTH, g.T);
+      return;
+    }
+
+    const now = performance.now();
+    if (g.T >= BIRTH && now - (this.dragged || 0) > 110) {
+      this.dragged = now;
+      this.send({ type: 'goto', t: g.T, focus: Math.max(0, g.focus) });
+    }
+  }
+
+  travel(t) {
+    if (this.g.mode === 'deep') {
+      this.g.T = this.last = Math.max(BIRTH - this.off, Math.round(t));
+      return;
+    }
+
+    t = Math.max(this.first, Math.round(t));
+    if (this.g.mode === 'map') {
+      this.g.T = Math.max(BIRTH, t);
+      this.last = this.g.T;
+      return;
+    }
+
+    const back = t < this.g.T;
+    this.g.T = t;
+    this.last = t;
+    if (t >= BIRTH) {
+      if (Math.abs(t - (this.view?.t ?? BIRTH)) > 30 || back) {
+        this.jump = {
+          from: back ? Math.max(BIRTH, Math.floor(t / 50) * 50) : (this.view?.t ?? BIRTH),
+          to: t,
+        };
+      }
+
+      this.send({ type: 'goto', t, focus: Math.max(0, this.focus) });
+    } else {
+      this.jump = null;
+    }
+
+    this.refresh();
+  }
+
+  moment(dir) {
+    const T = Math.floor(this.g.T),
+      list = [
+        ...(this.off ? [819, 1000] : [0.01, 220, 819, 1000]),
+        ...(this.view?.events || [])
+          .filter((e) => this.focus < 0 || e.planet === this.focus || e.planet < 0)
+          .map((e) => e.t + 1),
+        ...(this.end ? [this.end + 1] : []),
+        ...this.s.changes.map((c) => c.t),
+      ];
+    const next =
+      dir > 0
+        ? Math.min(...list.filter((t) => t > T + 0.5))
+        : Math.max(...list.filter((t) => t < T - 0.5));
+    if (Number.isFinite(next)) {
+      this.travel(next);
+    } else if (dir > 0) {
+      this.travel(this.g.T + 200);
+    }
+  }
+
+  change(c) {
+    if (this.g.T < BIRTH) {
+      this.toast('Wait for the planets to form first');
+      return;
+    }
+
+    const t = Math.floor(this.g.T),
+      n = { id: this.s.changes.reduce((a, b) => Math.max(a, b.id), 0) + 1, t, ...c };
+    const list = this.s.changes.filter(
+      (o) =>
+        !(
+          o.t === t &&
+          ((c.set && o.set === c.set && o.planet === c.planet) || (c.rule && o.rule === c.rule))
+        ),
+    );
+    list.push(n);
+    this.s.changes = list;
+    this.g.T = t + 1;
+    this.last = t;
+    this.send({ type: 'changes', list, from: t, t: t + 1 });
+    this.refresh();
+
+    return n;
+  }
+
+  undo(id) {
+    const c = this.s.changes.find((o) => o.id === id);
+    if (!c) {
+      return;
+    }
+
+    this.s.changes = this.s.changes.filter((o) => o.id !== id);
+    const t = Math.floor(this.g.T);
+    this.jump = t - c.t > 30 ? { from: c.t, to: t } : null;
+    this.send({ type: 'changes', list: this.s.changes, from: c.t, t });
+    this.refresh();
+  }
+
+  land() {
+    if (this.g.land()) {
+      this.resume = this.playing;
+      this.setPlay(false);
+      document.body.classList.add('landed');
+    }
+  }
+
+  go(i) {
+    this.g.setFocus(i);
+    this.send({ type: 'goto', t: Math.max(BIRTH, this.g.T), focus: Math.max(0, i) });
+    this.worlds();
+    this.refresh();
+  }
+
+  receive(m) {
+    if (m.type === 'born') {
+      this.view = null;
+      this.worldKey = '';
+      this.sentFocus = -1;
+      this.star = m.star;
+      this.end = m.end;
+      return;
+    }
+
+    if (m.type === 'lineage') {
+      this.lineage = m;
+      if (this.card?.sp === m.id) {
+        this.drawCard();
+      }
+
+      return;
+    }
+
+    if (m.type !== 'view') {
+      return;
+    }
+
+    const first = !this.view;
+    this.view = m;
+    if (this.jump) {
+      const { from, to } = this.jump;
+      $('busy').hidden = false;
+      $('busyText').textContent =
+        this.warping !== undefined
+          ? `Flying to ${this.s.star.name}. Its planets take shape on the way`
+          : this.g.mode === 'deep'
+            ? `The planets of ${this.s.star.name} take shape as you fly`
+            : `Living through ${this.yr(to)}`;
+      $('busyBar').style.width = `${clamp((m.t - from) / Math.max(1, to - from)) * 100}%`;
+      if (m.done && m.t >= Math.floor(to)) {
+        this.jump = null;
+        this.refresh();
+        if (this.richest) {
+          this.richest = false;
+          const n = m.planets.reduce((a, b) =>
+            b.green + b.animals * 0.01 > a.green + a.animals * 0.01 ? b : a,
+          );
+          this.wantFocus = n.i;
+        }
+      }
+    }
+
+    if (!this.jump) {
+      $('busy').hidden = true;
+    }
+
+    if (first || m.done || performance.now() - (this.drawn || 0) > 500) {
+      this.drawn = performance.now();
+      this.worlds();
+      this.marks();
+      if (m.done && !this.playing && !this.editing) {
+        this.refresh();
+      }
+    }
+  }
+
+  tick(dt) {
+    const g = this.g;
+    if (this.warping !== undefined) {
+      this.warping += dt;
+      if (this.warping > 2.4 && !this.jump && this.view?.done && g.planets) {
+        this.arrive();
+      }
+    }
+
+    if (this.wantFocus !== undefined && g.mode === 'orbit' && g.planets && !this.jump) {
+      const f = this.wantFocus;
+      this.wantFocus = undefined;
+      this.go(f);
+    }
+
+    if (this.s.started && this.playing && !this.dragging && !this.jump) {
+      const was = g.T;
+      let T = g.T + this.speed * dt;
+      if (g.mode === 'map' || g.mode === 'deep') {
+        g.T = T;
+        this.last = T;
+        this.hum();
+        return;
+      }
+
+      if (T >= BIRTH && this.view) {
+        T = Math.min(T, this.view.t + Math.max(1.99, this.speed * 0.3));
+        const n = Math.floor(T);
+        if (n !== this.asked) {
+          this.asked = n;
+          this.send({ type: 'goto', t: n, focus: Math.max(0, g.focus) });
+        }
+      }
+
+      g.T = T;
+      if (was < BIRTH && T >= BIRTH) {
+        this.speed = 8;
+        this.pace();
+        this.toast(
+          `${g.planets?.length || 5} planets are born from the dust`,
+          'Pick a planet, or let time run',
+        );
+      }
+
+      if (was < 820 && T >= 820) {
+        this.toast('A star explodes', 'Its dust holds everything planets and life are made of');
+      }
+
+      if (was < 225 && T >= 225) {
+        this.toast('The first stars light up');
+      }
+    }
+
+    const from = this.last,
+      to = g.T;
+    if (this.view && !this.jump && this.playing && to > from) {
+      for (const e of this.view.events) {
+        if (e.t >= from && e.t < to && (e.planet === g.focus || e.planet < 0)) {
+          this.toast(e.text, this.yr(e.t));
+        }
+      }
+    }
+
+    this.last = to;
+  }
+
+  hum() {
+    const now = this.g.T + this.off,
+      C = this.g.chart;
+    if (now - (this.heard || 0) < 0 || !this.heard) {
+      this.heard = now;
+    }
+
+    const born = C.stars.find((q) => q.born > this.heard && q.born <= now);
+    this.heard = now;
+    if (born && C.level === 'stars') {
+      this.toast(`${born.name} is born`, starKind(born));
+    }
+  }
+
+  after(dt) {
+    this.hud = (this.hud || 0) - dt;
+    this.labels();
+    if (!document.body.classList.contains('void') && !document.body.classList.contains('quiet')) {
+      this.tape.draw(Math.min(dt, 0.1));
+    }
+
+    if (this.hud > 0) {
+      return;
+    }
+
+    this.hud = 0.2;
+    const g = this.g,
+      p = this.planet,
+      T = g.T;
+    $('age').textContent = this.yr(T);
+    g.shift = this.off;
+    if (g.mode === 'ship' && g.focus !== this.sentFocus && !(this.jump && this.passing)) {
+      this.sentFocus = g.focus;
+      this.send({ type: 'goto', t: Math.max(BIRTH, g.T), focus: g.focus });
+      this.worlds();
+      this.refresh();
+    }
+
+    $('era').textContent =
+      g.mode === 'map' || g.mode === 'deep'
+        ? 'Stars are being born'
+        : this.off && T < 820
+          ? 'An old star is dying'
+          : T < 8
+            ? 'The big bang'
+            : T < 220
+              ? 'Dark age'
+              : T < 700
+                ? 'First stars'
+                : T < 820
+                  ? 'A dying star'
+                  : T < 1000
+                    ? 'Dust and ash'
+                    : p
+                      ? p.kind === 'gas'
+                        ? 'Gas giant'
+                        : this.dead && !p.stage
+                          ? 'Frozen in the dark'
+                          : p.magma > 0.2
+                            ? 'Molten world'
+                            : STAGES[p.stage]
+                      : this.dead
+                        ? 'After the star'
+                        : g.sun?.swell > 0.1
+                          ? 'The star is dying'
+                          : 'Age of planets';
+    this.dead = this.end && T > this.end;
+    const kindNow = this.dead ? leftover(this.s.star) : starKind(this.s.star);
+    const landed = g.mode === 'ground' || g.mode === 'flight';
+    document.body.classList.toggle('landed', landed);
+    document.body.classList.toggle('early', T < BIRTH && g.mode !== 'deep');
+    const deep = g.mode === 'deep',
+      V = g.voyage;
+    const map = g.mode === 'map',
+      star = map ? g.chart.sel : null;
+    document.body.classList.toggle('mapping', map);
+    document.body.classList.toggle('warping', g.mode === 'warp');
+    document.body.classList.toggle('eyes', g.mode === 'ground' && g.view.dist < 1.3);
+    document.body.classList.toggle('panelled', !!this.open);
+    $('zoom').hidden = !(g.mode === 'ground' || g.mode === 'ship' || deep || map);
+    $('zoom').lastElementChild.hidden = g.mode === 'ship' || deep;
+    const C = g.chart,
+      level = map && C.level,
+      gal = map && (level === 'universe' ? C.gsel : C.g);
+    $('levels').hidden = !map;
+    if (map) {
+      for (const b of $('levels').children) {
+        b.classList.toggle('on', b.dataset.l === level);
+      }
+    }
+
+    $('place').textContent = deep
+      ? V.ratio > 1.5
+        ? 'Between galaxies'
+        : 'Open space'
+      : map
+        ? level === 'stars'
+          ? star.name
+          : `${gal.name} galaxy`
+        : g.mode === 'warp'
+          ? 'Between the stars'
+          : p
+            ? p.name
+            : T < BIRTH
+              ? 'The universe'
+              : `${this.star?.name || ''} system`;
+    const seen = map && this.s.systems[star.id],
+      now = T + this.off,
+      state = map && starState(star, now),
+      age = map && Math.round(now - star.born);
+    const gas = p && p.kind === 'gas',
+      host = p && p.host >= 0 && g.planets[p.host];
+    $('facts').textContent = deep
+      ? V.ratio > 1.5
+        ? `${V.gal.name} galaxy is behind you`
+        : `${V.gal.name} galaxy`
+      : gas
+        ? `Gas giant, ${((n) => `${n} moon${n === 1 ? '' : 's'}`)(g.planets.filter((q) => q.host === p.i).length)}. There is no ground to land on`
+        : map && level !== 'stars'
+          ? `${C.about(gal)}. ${gal.key === this.s.star.g ? 'You are in this galaxy.' : 'You have not been here.'} ${level === 'galaxy' ? 'Click anywhere in it to look closer.' : 'Click a galaxy to fly to it.'}`
+          : map
+            ? `${state === 'forming' ? `${starKind(star)} forming. Born in ${-age} million years.` : state === 'dead' ? `${leftover(star)}, all that is left of a ${starKind(star).toLowerCase()}. ${this.tally(star.id === 'home' ? this.s.home : systemOf(star))} once.` : `${starKind(star)}, ${this.tally(star.id === 'home' ? this.s.home : systemOf(star))}${state === 'new' ? `, born only ${age} million years ago` : ''}.`} ${star.id === this.s.star.id ? 'You are here' : seen ? `Visited, ${seen.living} with life` : 'Nobody has been there'}`
+            : g.mode === 'warp'
+              ? ''
+              : p
+                ? `${host ? `Moon of ${host.name}. ` : ''}${degrees(p.T)} average, ${p.press < 0.01 ? 'almost no air' : `${p.press.toFixed(p.press < 10 ? 2 : 0)} bar of air`}, ${p.sea > -5 && p.T < 450 ? `${Math.round(p.oceanShare * 100)}% ocean` : 'no ocean'}${p.animalKinds ? `, ${p.animalKinds} animal and ${p.plantKinds} plant species` : p.plantKinds ? `, ${p.plantKinds} plant species` : ''}`
+                : T < BIRTH
+                  ? ''
+                  : `${kindNow}, ${this.dead ? `${g.planets.filter((q) => !q.lost).length} worlds left in the dark` : this.tally(this.s.cfg)}. In ${g.skyDef?.inside ? `the ${g.skyDef.inside}` : ZONE_NAMES[g.skyDef?.zone] || 'space'}`;
+    const s = g.mode === 'ground' && g.sky(),
+      w = g.place();
+    $('local').textContent =
+      s && w
+        ? `${w.biome}. ${skyName(s)}, ${degrees(s.T)}. ${String(Math.floor(g.hour())).padStart(2, '0')}:${String(Math.floor((g.hour() % 1) * 60)).padStart(2, '0')}`
+        : '';
+    const over = g.mode === 'ship' && !g.sail.auto && g.alt < p.radius * 3.2,
+      free = (deep || (g.mode === 'ship' && !over)) && !g.sail.auto && T >= 985 - (deep ? 1e12 : 0);
+    this.aimed = free ? (deep && V.ratio > 1.15 ? V.aheadGalaxy() : V.ahead()) : null;
+    $('act').dataset.land = this.aimed ? '' : '1';
+    $('act').hidden =
+      !this.aimed &&
+      (gas ||
+        deep ||
+        !(g.mode === 'ground' || map || over || (g.mode === 'orbit' && p && !g.travel)));
+    $('act').textContent = this.aimed
+      ? `Fly to ${this.aimed.name}`
+      : map && level === 'galaxy'
+        ? 'See its stars'
+        : map && level === 'universe'
+          ? `Enter ${gal.name}`
+          : map
+            ? star.id === this.s.star.id
+              ? 'Back to the planets'
+              : `Travel to ${star.name}`
+            : g.mode === 'ground'
+              ? 'Take off'
+              : 'Land here';
+    $('act').className =
+      g.mode === 'ground' || (map && level === 'stars' && star.id === this.s.star.id) ? '' : 'hot';
+    $('fly').hidden = !(
+      map ||
+      deep ||
+      g.mode === 'ship' ||
+      (g.mode === 'orbit' && T >= BIRTH && !g.travel)
+    );
+    $('fly').textContent = map
+      ? 'Find newborn planets'
+      : deep
+        ? 'Star map'
+        : g.mode === 'ship'
+          ? 'Overview'
+          : 'Fly the ship';
+    $('fly').className = g.mode === 'orbit' && !p ? 'hot' : '';
+    if (g.mode === 'ship' && g.alt) {
+      $('local').textContent =
+        `${Math.round(Math.abs(g.sail.speed)).toLocaleString('en')} m/s, ${g.alt < 9999 ? `${Math.round(g.alt).toLocaleString('en')} m` : `${Math.round(g.alt / 1000)} km`} above ${p.name}${g.sail.auto ? `. Flying to ${this.bound()}` : ''}`;
+    }
+
+    if (deep) {
+      const A = g.sail.auto,
+        v = Math.abs(g.sail.speed) * LIGHT_YEARS;
+      $('local').textContent =
+        `${v < 10 ? 'Drifting' : `${Math.round(v / 10) * 10 >= 1e4 ? `${Math.round(v / 1000)} thousand` : Math.round(v / 10) * 10} light years/second`}${A ? `. Flying to ${this.bound()}, ${far(A.gal ? V.farAway(A.gal) : V.away(A.star))}` : ''}`;
+      this.nearby();
+    }
+
+    const touch =
+      (g.mode === 'ground' || g.mode === 'ship' || deep) && matchMedia('(pointer:coarse)').matches;
+    this.touch?.show(touch);
+    this.touch?.label('fly', g.ground.fly ? 'Walk' : 'Fly');
+    if (!landed && this.wasLanded) {
+      if (this.resume) {
+        this.setPlay(true);
+      }
+
+      this.pick(null);
+    }
+
+    this.wasLanded = landed;
+    if (this.live && this.open && this.tab === 'Weather') {
+      this.live();
+    }
+  }
+
+  bound() {
+    const A = this.g.sail.auto;
+
+    return A ? A.star?.name || (A.gal ? `${A.gal.name} galaxy` : this.g.planets?.[A.i]?.name) : '';
+  }
+
+  nearby() {
+    const g = this.g,
+      V = g.voyage,
+      now = g.T + this.off,
+      out = V.ratio > 1.15,
+      goal = g.sail.auto,
+      list = out
+        ? g.chart.galaxies
+            .filter((q) => q.born <= now && q.key !== V.gal.key)
+            .map((q) => ({ q, d: V.farAway(q) }))
+            .sort((a, b) => a.d - b.d)
+            .slice(0, 6)
+        : V.around().slice(0, 6);
+    if (out) {
+      list.unshift({ q: V.gal, d: V.farAway(V.gal) });
+    }
+
+    const id = (q) => q.id || q.key,
+      key = `deep|${list.map((o) => id(o.q)).join()}|${goal ? id(goal.star || goal.gal) : ''}`;
+    if (key === this.worldKey) {
+      return;
+    }
+
+    this.worldKey = key;
+    $('worlds').classList.remove('many');
+    $('worlds').replaceChildren(
+      el('button', { class: 'map', textContent: 'Star map', onclick: () => this.openMap() }),
+      ...list.map(({ q }) => {
+        const st = !out && starState(q, now),
+          k = out
+            ? '#b9c6ff'
+            : {
+                giant: '#a9c4ff',
+                pulsar: '#9fdcff',
+                hole: '#ff9a4a',
+                dwarf: '#ff8a5c',
+                orange: '#ffb070',
+              }[q.kind] || '#ffe2a8';
+
+        return el(
+          'button',
+          {
+            class: goal && id(goal.star || goal.gal) === id(q) ? 'on' : '',
+            onclick: () => this.sailTo(q),
+          },
+          el('i', { style: `background:${k}` }),
+          q.name,
+          el('small', {
+            textContent: out
+              ? SHAPES[q.type]
+              : st === 'new'
+                ? 'Newborn planets'
+                : st === 'forming'
+                  ? 'Forming'
+                  : st === 'dead'
+                    ? leftover(q)
+                    : starKind(q),
+          }),
+        );
+      }),
+    );
+  }
+
+  labels() {
+    const box = $('labels'),
+      g = this.g;
+    if (g.mode === 'map') {
+      const C = g.chart,
+        now = g.T + this.off,
+        all = [],
+        put = (at, text, cls, up, rank) => {
+          const s = g.project(at);
+          if (s && s.x > 0 && s.x < g.size.w && s.y > 0 && s.y < g.size.h) {
+            all.push({ s, text, cls, up, rank });
+          }
+        },
+        v = (q) => C.center.clone().set(q.x, q.y, q.z);
+      if (C.level === 'universe') {
+        const near = C.galaxies
+          .map((q) => ({ q, at: C.gpos(q) }))
+          .map((o) => ({ ...o, d: o.at.distanceTo(C.far.center) }))
+          .sort((a, b) => a.d - b.d)
+          .slice(0, 60);
+        for (const { q, at, d } of near) {
+          if (q.born > now) {
+            continue;
+          }
+
+          if (q.key === C.here.g) {
+            put(at, 'You are here', 'you', 44, -2);
+          }
+
+          put(at, q.name, q.key === C.gsel.key ? 'pick' : 'gal', 0, q.key === C.gsel.key ? -1 : d);
+        }
+      } else if (C.level === 'galaxy') {
+        if (C.g.key === C.here.g) {
+          put(v(C.here), 'You are here', 'you', 44, -2);
+        }
+
+        put(v({ x: 0, y: 0, z: 0 }), 'The core', 'core', 0, 0);
+        for (const s of Object.values(this.s.systems)) {
+          if (s.star.g === C.g.key && s.star.id !== C.here.id) {
+            put(v(s.star), s.star.name, 'seen', 0, 1);
+          }
+        }
+      } else {
+        for (const q of C.clouds) {
+          if (Math.hypot(q.x - C.center.x, q.z - C.center.z) < 60) {
+            put(v(q), q.name, 'cloud', 0, 6);
+          }
+        }
+
+        for (const q of C.stars) {
+          const st = starState(q, now),
+            here = q.id === C.here.id;
+          if (st === 'unborn') {
+            continue;
+          }
+
+          const s = g.project(v(q));
+          if (!s || (s.d > 50 && !here && q !== C.sel)) {
+            continue;
+          }
+
+          const special = q.kind === 'hole' || q.kind === 'pulsar' || q.kind === 'twin' ? 8 : 0;
+          put(
+            v(q),
+            here ? 'You are here' : q.name,
+            here
+              ? 'you'
+              : [
+                  q.id === C.sel?.id ? 'pick' : '',
+                  this.s.systems[q.id]
+                    ? 'seen'
+                    : { new: 'new', forming: 'forming', dead: 'dead' }[st] || '',
+                ].join(' '),
+            here ? 44 : 0,
+            here ? -2 : q.id === C.sel?.id ? -1 : s.d - special,
+          );
+        }
+      }
+
+      all.sort((a, b) => a.rank - b.rank);
+      const placed = [];
+      for (const o of all) {
+        if (placed.length > 22) {
+          break;
+        }
+
+        if (
+          placed.every(
+            (a) => Math.abs(a.s.x - o.s.x) > 100 || Math.abs(a.s.y - a.up - o.s.y + o.up) > 21,
+          )
+        ) {
+          placed.push(o);
+        }
+      }
+
+      while (box.childElementCount < placed.length) {
+        box.append(el('span'));
+      }
+
+      while (box.childElementCount > placed.length) {
+        box.lastChild.remove();
+      }
+
+      placed.forEach((o, i) => {
+        const e = box.children[i];
+        if (e.className !== o.cls) {
+          e.className = o.cls;
+        }
+
+        if (e.textContent !== o.text) {
+          e.textContent = o.text;
+        }
+
+        e.style.display = '';
+        e.style.transform = o.up
+          ? `translate(calc(${o.s.x}px - 50%),${o.s.y - o.up}px)`
+          : `translate(${o.s.x + 12}px,${o.s.y - 11}px)`;
+      });
+      return;
+    }
+
+    if (g.mode === 'ground' && g.opt.labels && g.view.dist > 70) {
+      const s = g.project(g.me);
+      while (box.childElementCount > 1) {
+        box.lastChild.remove();
+      }
+
+      if (!box.childElementCount) {
+        box.append(el('span'));
+      }
+
+      const e = box.firstChild;
+      e.className = 'you';
+      if (e.textContent !== 'You') {
+        e.textContent = 'You';
+      }
+
+      e.style.display = s ? '' : 'none';
+      if (s) {
+        e.style.transform = `translate(calc(${s.x}px - 50%),${s.y - 42 - 400 / s.d}px)`;
+      }
+
+      return;
+    }
+
+    const sail = g.mode === 'ship' && g.lowness < 0.5,
+      deep = g.mode === 'deep',
+      V = g.voyage;
+    if (!g.opt.labels || !(deep || ((g.mode === 'orbit' || sail) && g.planets && g.T >= BIRTH))) {
+      if (box.childElementCount) {
+        box.replaceChildren();
+      }
+
+      return;
+    }
+
+    const all = [],
+      put = (s, x, text, cls, rank) => {
+        if (s && s.x > 0 && s.x < g.size.w && s.y > 0 && s.y < g.size.h) {
+          all.push({ x: s.x + x, y: s.y - 12, text, cls, rank });
+        }
+      },
+      discs = [];
+    if (!deep) {
+      g.planets.forEach((p, i) => {
+        if (p.lost || g.planetPos(p).length() < (g.sun?.size || 0)) {
+          return;
+        }
+
+        const s = g.screen(g.planetPos(p));
+        if (!s) {
+          return;
+        }
+
+        const r = (700 * p.radius) / s.d;
+        discs.push([s.x, s.y, r]);
+        if (i !== g.focus) {
+          put(
+            s,
+            8 + r,
+            sail ? `${p.name}, ${Math.round(s.d / 1000)} km` : p.name,
+            '',
+            (p.host >= 0 ? 1e3 : 0) + i - 1e4,
+          );
+        }
+      });
+    }
+
+    if (deep || sail) {
+      const now = g.T + this.off,
+        A = g.sail.auto,
+        out = deep && V.ratio > 1.15,
+        S = this.s.systems;
+      if (!deep) {
+        const s = g.screen(new g.pos.constructor());
+        if (s) {
+          discs.push([s.x, s.y, (900 * (g.sun?.size || 7000)) / s.d]);
+        }
+      }
+
+      if (!out) {
+        V.around()
+          .slice(0, 45)
+          .forEach(({ q, d }, i) => {
+            const goal = A?.star?.id === q.id,
+              s = V.see(q);
+            if (
+              !s ||
+              (i > 13 && !goal) ||
+              discs.some((c) => Math.hypot(c[0] - s.x, c[1] - s.y) < c[2])
+            ) {
+              return;
+            }
+
+            put(
+              s,
+              12,
+              goal ? `${q.name}, ${far(d)}` : q.name,
+              `star ${goal ? 'pick' : S[q.id] ? 'seen' : { new: 'new', forming: 'forming', dead: 'dead' }[starState(q, now)] || ''}`,
+              goal ? -2e4 : d,
+            );
+          });
+      }
+
+      if (out || A?.gal) {
+        g.chart.galaxies
+          .filter((q) => q.born <= now && (out || q.key === A.gal.key))
+          .map((q) => ({ q, d: V.farAway(q) }))
+          .sort((a, b) => a.d - b.d)
+          .slice(0, 16)
+          .forEach(({ q, d }) => {
+            const goal = A?.gal?.key === q.key;
+            put(
+              V.seeGalaxy(q),
+              14,
+              goal ? `${q.name}, ${far(d)}` : q.name,
+              goal ? 'pick' : 'gal',
+              goal ? -2e4 : d,
+            );
+          });
+      }
+    }
+
+    all.sort((a, b) => a.rank - b.rank);
+    const placed = [];
+    for (const o of all) {
+      if (placed.length > 24) {
+        break;
+      }
+
+      if (placed.every((q) => Math.abs(q.x - o.x) > 96 || Math.abs(q.y - o.y) > 20)) {
+        placed.push(o);
+      }
+    }
+
+    while (box.childElementCount < placed.length) {
+      box.append(el('span'));
+    }
+
+    while (box.childElementCount > placed.length) {
+      box.lastChild.remove();
+    }
+
+    placed.forEach((o, i) => {
+      const e = box.children[i];
+      if (e.className !== o.cls) {
+        e.className = o.cls;
+      }
+
+      if (e.textContent !== o.text) {
+        e.textContent = o.text;
+      }
+
+      e.style.display = '';
+      e.style.transform = `translate(${o.x}px,${o.y}px)`;
+    });
+  }
+
+  tone(p) {
+    return p.kind === 'gas'
+      ? `hsl(${p.look.bands[0][0] * 360} 60% 66%)`
+      : p.magma > 0.2
+        ? '#ff6a2b'
+        : p.ice > 0.7
+          ? '#dcecf5'
+          : p.green > 0.2
+            ? '#7fae5a'
+            : p.sea > -5
+              ? '#4d86b8'
+              : p.press > 3
+                ? '#dcb06a'
+                : '#a97a5c';
+  }
+
+  worlds() {
+    const g = this.g;
+    if (!g.planets || g.mode === 'deep') {
+      return;
+    }
+
+    const key = `${g.focus}|${g.planets
+      .map((p) => p.name + p.stage + this.tone(p) + p.lost)
+      .join()}${this.dead}`;
+    if (key === this.worldKey) {
+      return;
+    }
+
+    this.worldKey = key;
+    $('worlds').classList.toggle('many', g.planets.length > 6);
+    $('worlds').replaceChildren(
+      el('button', { class: 'map', textContent: 'Star map', onclick: () => this.openMap() }),
+      el(
+        'button',
+        { class: g.focus < 0 ? 'on' : '', onclick: () => this.go(-1) },
+        el('i', { style: 'background:#ffd28a' }),
+        this.star?.name || 'Star',
+        el('small', { textContent: this.dead ? leftover(this.s.star) : starKind(this.s.star) }),
+      ),
+      ...g.planets
+        .map((p, i) =>
+          p.lost
+            ? null
+            : el(
+                'button',
+                {
+                  class: `${i === g.focus ? 'on' : ''} ${p.host >= 0 ? 'moon' : ''}`,
+                  onclick: () => this.go(i),
+                },
+                el('i', { style: `background:${this.tone(p)}` }),
+                p.name,
+                el('small', {
+                  textContent:
+                    p.kind === 'gas' ? 'Gas giant' : p.magma > 0.2 ? 'Molten' : STAGES[p.stage],
+                }),
+              ),
+        )
+        .filter(Boolean),
+    );
+  }
+
+  marks() {
+    const mine = (e) =>
+        e.planet < 0 ||
+        (this.focus < 0 ? e.kind !== 'hit' && e.kind !== 'fire' : e.planet === this.focus),
+      P = this.g.planets || [];
+    this.list = [
+      ...(this.off
+        ? []
+        : [
+            { t: 0.01, kind: 'end', text: 'The big bang' },
+            { t: 219, kind: 'air', text: 'First stars' },
+          ]),
+      { t: 819, kind: 'end', text: 'A star explodes' },
+      { t: 999, kind: 'sea', text: 'The planets are born' },
+      ...(this.view?.events || []).filter(mine).map((e) => ({
+        t: e.t,
+        kind: e.kind,
+        text: this.focus < 0 && e.planet >= 0 ? `${P[e.planet]?.name}: ${e.text}` : e.text,
+      })),
+      ...this.s.changes.map((c) => ({ t: c.t, kind: 'you', text: `You: ${this.nameChange(c)}` })),
+    ];
+    if (this.end && !this.list.some((m) => Math.abs(m.t - this.end) < 2)) {
+      this.list.push({
+        t: this.end,
+        kind: 'end',
+        text: `${this.star?.name || 'The star'} dies here. Time goes on`,
+      });
+    }
+  }
+
+  toast(text, small) {
+    const e = el('div', {}, text, small ? el('small', { textContent: small }) : null);
+    $('toasts').prepend(e);
+    while ($('toasts').childElementCount > 3) {
+      $('toasts').lastChild.remove();
+    }
+
+    setTimeout(() => e.remove(), 5200);
+  }
+
+  toggle(on = !this.open) {
+    this.open = on;
+    $('panel').hidden = !on;
+    $('open').textContent = on ? 'Close' : 'Customize';
+    $('open').setAttribute('aria-expanded', on);
+    if (on) {
+      this.draw();
+    }
+  }
+
+  refresh() {
+    if (this.open && ['Time', 'Planet', 'Life'].includes(this.tab)) {
+      this.draw(true);
+    }
+
+    this.marks();
+  }
+
+  slide(name, value, min, max, step, show, done, moving) {
+    const out = el('output', { textContent: show(value) }),
+      id = `r${name.replace(/\W/g, '')}`;
+    const input = el('input', {
+      type: 'range',
+      id,
+      min,
+      max,
+      step,
+      value,
+
+      oninput: (e) => {
+        this.editing = true;
+        out.textContent = show(+e.target.value);
+        moving?.(+e.target.value);
+      },
+
+      onchange: (e) => {
+        this.editing = false;
+        done?.(+e.target.value);
+      },
+    });
+    input.min = min;
+    input.max = max;
+    input.step = step;
+    input.value = value;
+
+    return el('div', { class: 'row' }, el('label', { htmlFor: id, textContent: name }), out, input);
+  }
+
+  flip(name, on, set) {
+    return el(
+      'label',
+      { class: 'flip' },
+      name,
+      el('input', { type: 'checkbox', checked: on, onchange: (e) => set(e.target.checked) }),
+    );
+  }
+
+  keys(...list) {
+    return el(
+      'div',
+      { class: 'keys' },
+      ...list.map(([t, f, c]) => el('button', { textContent: t, onclick: f, class: c || '' })),
+    );
+  }
+
+  draw(keep) {
+    const y = $('sheet').scrollTop;
+    for (const b of $('tabs').children) {
+      const on = b.textContent === this.tab;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-selected', on);
+    }
+
+    this.live = null;
+    $('sheet').replaceChildren(...this[`tab${this.tab}`]().flat().filter(Boolean));
+    $('sheet').scrollTop = keep ? y : 0;
+  }
+
+  need() {
+    if (this.planet?.kind === 'gas') {
+      return [
+        el('p', {
+          textContent: 'This is a gas giant: no ground, no sea, no life. Pick one of its moons.',
+        }),
+        this.keys(
+          ...this.g.planets
+            .filter((q) => q.host === this.focus)
+            .map((q) => [
+              q.name,
+              () => {
+                this.go(q.i);
+                this.draw();
+              },
+            ]),
+        ),
+      ];
+    }
+
+    return this.planet
+      ? null
+      : [
+          el('p', { textContent: 'Pick a planet first.' }),
+          this.keys(
+            ...(this.g.planets || [])
+              .filter((p) => !p.lost)
+              .map((p) => [
+                p.name,
+                () => {
+                  this.go(p.i);
+                  this.draw();
+                },
+              ]),
+          ),
+        ];
+  }
+
+  tabTime() {
+    const jump = (n) => () => this.travel(this.g.T + n),
+      go = el('input', {
+        type: 'number',
+        id: 'goAge',
+        min: this.off,
+        step: 1,
+        value: Math.floor(this.g.T + this.off),
+
+        onkeydown: (e) => {
+          if (e.key === 'Enter') {
+            this.travel(+e.target.value - this.off);
+          }
+        },
+      });
+    const ev = (this.view?.events || [])
+      .filter((e) => this.focus < 0 || e.planet === this.focus || e.planet < 0)
+      .slice(-160)
+      .reverse();
+
+    return [
+      el('h3', { textContent: 'Travel in time' }),
+      this.slide(
+        'Speed',
+        clamp(paceBack(this.speed), 0, 100),
+        0,
+        100,
+        1,
+        (v) => {
+          const s = paceOf(v);
+
+          return `${s < 10 ? s.toFixed(1) : Math.round(s)} million years / s`;
+        },
+        null,
+        (v) => {
+          this.speed = paceOf(v);
+          this.pace();
+        },
+      ),
+      this.keys(
+        ['−1000', jump(-1000)],
+        ['−100', jump(-100)],
+        ['−10', jump(-10)],
+        ['+10', jump(10)],
+        ['+100', jump(100)],
+        ['+1000', jump(1000)],
+        ['+10,000', jump(10000)],
+        ['+1 trillion', jump(1000000)],
+      ),
+      this.end
+        ? this.keys(
+            ['Just before the star dies', () => this.travel(this.end - 420)],
+            ['After it dies', () => this.travel(this.end + 60)],
+          )
+        : null,
+      el(
+        'label',
+        { class: 'field' },
+        el('span', { textContent: 'Go to an age, in million years' }),
+        go,
+      ),
+      this.keys(
+        ['Go', () => this.travel(+go.value - this.off), 'hot'],
+        [
+          this.off ? 'The star explodes' : 'Big bang',
+          () => {
+            this.travel(this.off ? 800 : 0.01);
+            this.speed = 40;
+            this.pace();
+            this.setPlay(true);
+          },
+        ],
+        ['Planets form', () => this.travel(1001)],
+      ),
+      this.s.changes.length ? el('h3', { textContent: 'Your changes to history' }) : null,
+      this.s.changes.length
+        ? el(
+            'ul',
+            { class: 'list' },
+            ...this.s.changes
+              .slice()
+              .reverse()
+              .map((c) =>
+                el(
+                  'li',
+                  {},
+                  el(
+                    'button',
+                    { onclick: () => this.travel(c.t) },
+                    el('b', { textContent: this.nameChange(c) }),
+                    el('small', { textContent: `${c.t + this.off} M` }),
+                  ),
+                  el('button', { class: 'x', textContent: 'Undo', onclick: () => this.undo(c.id) }),
+                ),
+              ),
+          )
+        : null,
+      el('h3', { textContent: this.planet ? `History of ${this.planet.name}` : 'History' }),
+      ev.length
+        ? el(
+            'ul',
+            { class: 'list' },
+            ...ev.map((e) =>
+              el(
+                'li',
+                {},
+                el(
+                  'button',
+                  { onclick: () => this.travel(e.t + 1) },
+                  el('b', {
+                    textContent:
+                      (this.focus < 0 && e.planet >= 0
+                        ? `${this.g.planets[e.planet].name}: `
+                        : '') + e.text,
+                  }),
+                  el('small', { textContent: `${e.t + this.off} M` }),
+                ),
+              ),
+            ),
+          )
+        : el('p', { textContent: 'Nothing big has happened yet. Let time run.' }),
+    ];
+  }
+
+  nameChange(c) {
+    const p = this.g.planets?.[c.planet]?.name || '';
+    if (c.rule) {
+      return `${RULES.find((r) => r[0] === c.rule)[1]} set to ${RULES.find(
+        (r) => r[0] === c.rule,
+      )[5](c.value)}`;
+    }
+
+    if (c.set) {
+      if (c.set === 'magnet') {
+        return `${p}: magnetic field ${c.value ? 'on' : 'off'}`;
+      }
+
+      const d = PLANET.find((r) => r[0] === c.set);
+      return `${p}: ${d[1].toLowerCase()} ${d[5](d[6] ? d[6](c.value) : c.value)}`;
+    }
+
+    return `${p}: ${
+      {
+        asteroid: 'asteroid',
+        volcano: 'supervolcano',
+        plague: 'plague',
+        sterilize: 'all life removed',
+        seedlife: 'life planted',
+        release: `${c.name || 'new species'} released`,
+      }[c.act]
+    }`;
+  }
+
+  tabPlanet() {
+    const no = this.need();
+    if (no) {
+      return no;
+    }
+
+    const p = this.planet,
+      i = this.focus;
+    const act = (a, value) => () => {
+      const o = { planet: i, act: a, value };
+      if (a === 'asteroid') {
+        const u = this.g.pos.clone().normalize();
+        if (this.g.mode === 'ground') {
+          u.applyAxisAngle(this.g.ground.heading, 0.25);
+        }
+
+        o.dir = u.toArray();
+      }
+
+      this.change(o);
+      this.setPlay(this.g.mode !== 'ground');
+    };
+
+    return [
+      el('p', {
+        textContent: 'Changes begin at this moment in time. Let time run to see the planet answer.',
+      }),
+      ...PLANET.map(([k, name, a, b, st, show, to, from]) =>
+        this.slide(name, clamp(to ? to(Math.max(p[k], 1e-9)) : p[k], a, b), a, b, st, show, (v) =>
+          this.change({ planet: i, set: k, value: from ? from(v) : v }),
+        ),
+      ),
+      this.flip('Magnetic field (protects the air)', p.magnet, (v) =>
+        this.change({ planet: i, set: 'magnet', value: v }),
+      ),
+      el('h3', { textContent: 'Disasters' }),
+      this.keys(
+        ['Small asteroid', act('asteroid', 0.35)],
+        ['Giant asteroid', act('asteroid', 0.9)],
+        ['Melt the planet', act('asteroid', 1)],
+        ['Supervolcano', act('volcano', 0.9)],
+        ['Plague', act('plague', 0.6)],
+      ),
+      el('h3', { textContent: 'Life' }),
+      this.keys(
+        ['Plant life', act('seedlife', 1), 'hot'],
+        ['Remove all life', act('sterilize', 1)],
+      ),
+    ];
+  }
+
+  tabWeather() {
+    const o = this.g.weather.opt,
+      V = this.g.opt,
+      ground = this.g.mode === 'ground',
+      now = el('p', {});
+    this.live = () => {
+      const s = this.g.sky();
+      now.textContent =
+        ground && s
+          ? `${skyName(s)}, ${degrees(s.T)}, wind ${(s.wind * 38).toFixed(0)} km/h`
+          : 'Land on a planet to stand in its weather.';
+    };
+    this.live();
+
+    return [
+      el('h3', { textContent: 'Sky' }),
+      now,
+      this.keys(
+        ...SKIES.map((s) => [
+          s[0].toUpperCase() + s.slice(1),
+          () => {
+            o.sky = s;
+            this.draw(true);
+          },
+          o.sky === s ? 'on' : '',
+        ]),
+      ),
+      this.slide(
+        'Clouds',
+        V.clouds,
+        0,
+        2,
+        0.05,
+        (v) => `${v.toFixed(2)} ×`,
+        null,
+        (v) => {
+          V.clouds = v;
+          o.clouds = v;
+        },
+      ),
+      this.slide(
+        'Wind',
+        o.wind,
+        0,
+        3,
+        0.05,
+        (v) => `${v.toFixed(2)} ×`,
+        null,
+        (v) => {
+          o.wind = v;
+        },
+      ),
+      el('h3', { textContent: 'Day and night' }),
+      this.slide(
+        'Time of day',
+        this.g.hour(),
+        0,
+        24,
+        0.1,
+        (v) =>
+          `${String(Math.floor(v % 24)).padStart(2, '0')}:${String(Math.floor((v % 1) * 60)).padStart(2, '0')}`,
+        null,
+        (v) => {
+          if (this.planet) {
+            this.g.setHour(v);
+          }
+        },
+      ),
+      this.slide(
+        'Speed of the day',
+        V.daySpeed,
+        0,
+        30,
+        0.5,
+        (v) => `${v.toFixed(1)} ×`,
+        null,
+        (v) => {
+          V.daySpeed = v;
+        },
+      ),
+    ];
+  }
+
+  tabLife() {
+    const no = this.need();
+    if (no) {
+      return no;
+    }
+
+    const p = this.planet,
+      L = this.g.life;
+    if (!L || L.planet !== this.focus) {
+      return [el('p', { textContent: 'Reading the planet…' })];
+    }
+
+    if (!L.species.length) {
+      return [
+        el('p', {
+          textContent:
+            p.stage > 0
+              ? `${STAGES[p.stage]} live here, too small to see. Let time run.`
+              : 'Nothing lives here yet. Let time run, or plant life in the Planet tab.',
+        }),
+      ];
+    }
+
+    const dead = this.showDead,
+      kinds = this.showPlants ? 'plant' : 'animal',
+      list = L.species
+        .filter((s) => s.kind === kinds && (dead ? s.died != null : s.died == null))
+        .sort((a, b) => (dead ? b.died - a.died : b.n - a.n)),
+      shown = list.slice(0, 60);
+
+    return [
+      this.keys(
+        [
+          'Animals',
+          () => {
+            this.showPlants = false;
+            this.draw();
+          },
+          kinds === 'animal' ? 'on' : '',
+        ],
+        [
+          'Plants',
+          () => {
+            this.showPlants = true;
+            this.draw();
+          },
+          kinds === 'plant' ? 'on' : '',
+        ],
+        [
+          'Alive',
+          () => {
+            this.showDead = false;
+            this.draw();
+          },
+          dead ? '' : 'on',
+        ],
+        [
+          'Extinct',
+          () => {
+            this.showDead = true;
+            this.draw();
+          },
+          dead ? 'on' : '',
+        ],
+      ),
+      el('p', {
+        textContent: `${list.length} ${kinds} species ${dead ? 'are gone' : 'live here now'}${list.length > 60 ? ', newest 60 shown' : ''}.`,
+      }),
+      el(
+        'ul',
+        { class: 'list' },
+        ...shown.map((s) =>
+          el(
+            'li',
+            {},
+            el(
+              'button',
+              { onclick: () => this.pick(s.id) },
+              el('img', { alt: '', src: this.face(s.kind, s.last, s.id) }),
+              el('b', { textContent: s.name }),
+              el('small', {
+                textContent:
+                  kinds === 'plant' ? GENES.plant[0][2](s.last[0]) : kilos(massOf(s.last[0])),
+              }),
+            ),
+          ),
+        ),
+      ),
+    ];
+  }
+
+  face(kind, genes, id) {
+    const key = kind + id + Array.from(genes, (v) => Math.round(v * 12)).join();
+    if (!this.faces.has(key)) {
+      if (this.faces.size > 260) {
+        this.faces.delete(this.faces.keys().next().value);
+      }
+
+      this.faces.set(key, this.g.portrait(kind, genes, id));
+    }
+
+    return this.faces.get(key);
+  }
+
+  tabCreate() {
+    const m = this.make,
+      g = m[m.kind],
+      names = m.kind === 'animal' ? ANIMAL : PLANT,
+      img = el('img', { class: 'face', alt: 'Your creature', src: this.g.portrait(m.kind, g, 7) });
+    const redraw = () => {
+      clearTimeout(this.wait);
+      this.wait = setTimeout(() => {
+        img.src = this.g.portrait(m.kind, g, 7);
+      }, 60);
+    };
+    const release = () => {
+      if (!this.planet) {
+        this.toast('Pick a planet first');
+        return;
+      }
+
+      let region;
+      if (this.g.mode === 'ground') {
+        const u = this.g.pos.clone().normalize();
+        region = nearest(regions, [u.x, u.y, u.z]);
+      }
+
+      const water = g[m.kind === 'animal' ? AG.habitat : PG.habitat] < 0.5;
+      if (region !== undefined && this.g.life && this.g.life.env.land[region] < 0.3 !== water) {
+        region = undefined;
+      }
+
+      this.change({
+        planet: this.focus,
+        act: 'release',
+        kind: m.kind,
+        genes: Array.from(g),
+        region,
+        name: m.name.trim() || undefined,
+      });
+      this.toast(
+        `${m.name.trim() || 'Your species'} lives on ${this.planet.name}`,
+        'Now evolution decides what happens',
+      );
+    };
+
+    return [
+      this.keys(
+        [
+          'Animal',
+          () => {
+            m.kind = 'animal';
+            this.draw();
+          },
+          m.kind === 'animal' ? 'on' : '',
+        ],
+        [
+          'Plant',
+          () => {
+            m.kind = 'plant';
+            this.draw();
+          },
+          m.kind === 'plant' ? 'on' : '',
+        ],
+        [
+          'Surprise me',
+          () => {
+            for (let i = 0; i < g.length; i++) {
+              g[i] = Math.random();
+            }
+
+            g[m.kind === 'animal' ? AG.habitat : PG.habitat] = Math.random() < 0.8 ? 1 : 0;
+            this.draw(true);
+          },
+        ],
+      ),
+      img,
+      el(
+        'label',
+        { class: 'field' },
+        el('span', { textContent: 'Name' }),
+        el('input', {
+          type: 'text',
+          id: 'speciesName',
+          maxLength: 24,
+          value: m.name,
+
+          oninput: (e) => {
+            m.name = e.target.value;
+          },
+        }),
+      ),
+      this.keys(['Release into the world', release, 'hot']),
+      ...GENES[m.kind].map(([k, name, show]) => {
+        const i = names.indexOf(k);
+
+        return this.slide(
+          name,
+          g[i],
+          0,
+          1,
+          k === 'legs' ? 0.25 : 0.01,
+          show || ((v) => `${Math.round(v * 100)}%`),
+          null,
+          (v) => {
+            g[i] = v;
+            redraw();
+          },
+        );
+      }),
+    ];
+  }
+
+  tabUniverse() {
+    const c = this.s.home,
+      d =
+        this.draft ||
+        (this.draft = {
+          seed: c.seed,
+          planets: c.planets,
+          starMass: c.starMass,
+          kind: c.kind || 'sun',
+        }),
+      R = this.view?.rules || {};
+    const seed = el('input', {
+      type: 'text',
+      id: 'seed',
+      value: d.seed,
+      maxLength: 40,
+
+      oninput: (e) => {
+        d.seed = e.target.value;
+      },
+    });
+    const born = () => {
+      this.s.cfg = {
+        ...DEFAULTS,
+        seed: d.seed || 'nothing',
+        planets: d.planets,
+        starMass:
+          d.kind === 'sun' ? d.starMass : (KINDS[d.kind].mass[0] + KINDS[d.kind].mass[1]) / 2,
+        kind: d.kind,
+      };
+      this.s.home = this.s.cfg;
+      this.s.star = homeStar(this.s.home);
+      this.g.spot = { cfg: this.s.home, star: this.s.star };
+      this.s.systems = {};
+      this.s.changes = [];
+      this.faces.clear();
+      this.pick(null);
+      this.jump = null;
+      this.asked = 0;
+      this.passing = false;
+      if (this.g.mode === 'deep') {
+        this.g.voyage.unboard();
+        this.g.mode = 'cosmic';
+        this.g.ship.group.visible = false;
+      }
+
+      this.g.shift = 0;
+      this.g.T = 0.01;
+      this.g.focus = -1;
+      this.last = 0;
+      this.speed = 40;
+      this.pace();
+      this.send({ type: 'new', cfg: this.s.cfg, changes: [] });
+      this.setPlay(true);
+      this.toggle(false);
+    };
+    const trips = Object.values(this.s.systems).filter((o) => o.star.id !== this.s.star.id);
+
+    return [
+      el('h3', { textContent: 'Stars' }),
+      el('p', { textContent: 'There is no last planet. Every star on the map has its own.' }),
+      this.keys(['Open the star map', () => this.openMap(), 'hot']),
+      trips.length
+        ? el(
+            'ul',
+            { class: 'list' },
+            ...trips.map((o) =>
+              el(
+                'li',
+                {},
+                el(
+                  'button',
+                  { onclick: () => this.depart(o.star) },
+                  el('b', { textContent: o.star.name }),
+                  el('small', { textContent: `${starKind(o.star)}, ${o.living} with life` }),
+                ),
+              ),
+            ),
+          )
+        : null,
+      el('h3', { textContent: 'New universe' }),
+      el('p', { textContent: 'The same seed always makes the same universe.' }),
+      el('label', { class: 'field' }, el('span', { textContent: 'Seed (any word)' }), seed),
+      el('p', { textContent: 'What kind of star do you start at?', style: 'margin-bottom:4px' }),
+      this.keys(
+        ...Object.entries(KINDS).map(([k, v]) => [
+          v.name,
+          () => {
+            d.kind = k;
+            this.draw(true);
+          },
+          d.kind === k ? 'on' : '',
+        ]),
+      ),
+      this.slide(
+        'Planets at the first star',
+        d.planets,
+        2,
+        12,
+        1,
+        (v) => v,
+        null,
+        (v) => {
+          d.planets = v;
+        },
+      ),
+      d.kind !== 'sun'
+        ? null
+        : this.slide(
+            'Size of the first star',
+            d.starMass,
+            0.6,
+            1.5,
+            0.02,
+            (v) => `${v.toFixed(2)} × Sun`,
+            null,
+            (v) => {
+              d.starMass = v;
+            },
+          ),
+      el('p', {
+        textContent: 'Big stars burn hot and die young. Small stars are dim and live long.',
+      }),
+      this.keys(
+        ['Big bang', born, 'hot'],
+        [
+          'Random seed',
+          () => {
+            d.seed = Math.random().toString(36).slice(2, 8);
+            seed.value = d.seed;
+          },
+        ],
+      ),
+      el('h3', { textContent: 'Laws of nature' }),
+      el('p', { textContent: 'These start at this moment in time.' }),
+      ...RULES.map(([k, name, a, b, st, show]) =>
+        this.slide(name, R[k] ?? DEFAULTS[k], a, b, st, show, (v) =>
+          this.change({ rule: k, value: v }),
+        ),
+      ),
+    ];
+  }
+
+  tabView() {
+    const o = this.g.opt,
+      s = (k, name, a, b, st, show, then, suit) =>
+        this.slide(
+          name,
+          o[k],
+          a,
+          b,
+          st,
+          show,
+          then
+            ? (v) => {
+                o[k] = v;
+                then();
+              }
+            : null,
+          (v) => {
+            if (!then) {
+              o[k] = v;
+            }
+
+            if (suit) {
+              this.g.paintSuit();
+            }
+          },
+        ),
+      x = (v) => `${v.toFixed(2)} ×`;
+
+    return [
+      el('h3', { textContent: 'Picture' }),
+      this.flip('Lower detail by itself when slow', o.auto, (v) => {
+        o.auto = v;
+      }),
+      s(
+        'quality',
+        'Sharpness',
+        0.4,
+        1.5,
+        0.05,
+        (v) => `${Math.round(v * 100)}%`,
+        () => this.g.resize(),
+      ),
+      s('drawFar', 'Terrain detail', 0.5, 1.6, 0.05, x),
+      s('fov', 'Field of view', 40, 100, 1, (v) => `${v}°`),
+      s('exposure', 'Brightness', 0.4, 2.2, 0.05, x),
+      s('bloom', 'Glow', 0, 2.5, 0.05, x),
+      this.flip('Shadows', o.shadows, (v) => {
+        o.shadows = v;
+      }),
+      this.flip('Planet names', o.labels, (v) => {
+        o.labels = v;
+      }),
+      this.flip('Orbit lines', o.orbits, (v) => {
+        o.orbits = v;
+      }),
+      el('h3', { textContent: 'Camera' }),
+      this.keys(...VIEWS.map((v) => [v[0], () => this.g.setView(v[1])])),
+      el('h3', { textContent: 'Your ship' }),
+      s(
+        'hull',
+        'Hull color',
+        0,
+        1,
+        0.01,
+        (v) => (v < 0.01 ? 'Cream' : `${Math.round(v * 360)}°`),
+        null,
+        true,
+      ),
+      s('trim', 'Trim color', 0, 1, 0.01, (v) => `${Math.round(v * 360)}°`, null, true),
+      s('shipSpeed', 'Engine power', 0.2, 5, 0.1, x),
+      el('h3', { textContent: 'Your astronaut' }),
+      s(
+        'suit',
+        'Suit color',
+        0,
+        1,
+        0.01,
+        (v) => (v < 0.01 ? 'White' : `${Math.round(v * 360)}°`),
+        null,
+        true,
+      ),
+      s('stripe', 'Stripe color', 0, 1, 0.01, (v) => `${Math.round(v * 360)}°`, null, true),
+      s('size', 'Size', 0.5, 6, 0.1, x),
+      s('walk', 'Walking and flying speed', 0.3, 6, 0.1, x),
+      s('gravity', 'Your gravity', 0.1, 2, 0.05, x),
+      this.flip('Lamp at night', o.lamp, (v) => {
+        o.lamp = v;
+      }),
+      el('h3', { textContent: 'Living things near you' }),
+      s('plants', 'Plants', 0, 2, 0.05, x, () => {
+        this.g.floraDirty = true;
+      }),
+      s('animals', 'Animals', 0, 90, 1, (v) => v),
+      s('animalSpeed', 'Animal pace', 0, 3, 0.05, x),
+      el('h3', { textContent: 'Keys' }),
+      el('p', {
+        textContent:
+          'WASD or arrows move, Shift runs, Space jumps or rises, C sinks. F is the jetpack. V changes the view. Scroll zooms, drag turns the camera, click walks there. T takes off or lands, G flies the ship, M opens the star map. E studies the nearest animal. P plays or pauses time, [ and ] change its speed. H hides everything on screen. On the time ribbon, drag to travel, scroll to zoom, click a mark to jump to it.',
+      }),
+    ];
+  }
+
+  pick(sp, one) {
+    if (sp == null) {
+      this.card = null;
+      $('card').hidden = true;
+      return;
+    }
+
+    this.card = { sp, one };
+    this.lineage = null;
+    this.send({ type: 'lineage', planet: this.focus, id: sp });
+    this.drawCard();
+  }
+
+  drawCard() {
+    const s = this.g.life?.species.find((o) => o.id === this.card.sp);
+    if (!s) {
+      return;
+    }
+
+    const genes = this.card.one?.g || s.last,
+      animal = s.kind === 'animal',
+      list = GENES[s.kind],
+      names = animal ? ANIMAL : PLANT,
+      a = this.card.one;
+    const about = animal
+      ? `${genes[AG.diet] > 0.65 ? 'Hunter' : genes[AG.diet] < 0.35 ? 'Plant eater' : 'Eats anything'}, ${kilos(massOf(genes[AG.size]))}. ${s.died != null ? `Died out ${this.yr(s.died)} after the big bang.` : `Lives in ${s.spread} of 162 regions.`}`
+      : `${genes[PG.habitat] > 0.5 ? 'Land' : 'Water'} plant, ${GENES.plant[0][2](genes[0])} tall.`;
+    const mood =
+      a &&
+      {
+        walk: 'Wandering',
+        idle: 'Looking around',
+        graze: 'Eating',
+        flee: 'Running away',
+        hunt: 'Hunting',
+        rest: 'Sleeping',
+      }[a.mode];
+    const chain = this.lineage?.id === s.id ? this.lineage.chain : null;
+    $('card').hidden = false;
+    $('card').replaceChildren(
+      ...[
+        el('button', { class: 'close', textContent: 'Close', onclick: () => this.pick(null) }),
+        el('h3', { textContent: s.name }),
+        el('p', { textContent: about }),
+        a
+          ? el('p', {
+              textContent: `This one: ${a.dead ? 'dead' : mood.toLowerCase()}, energy ${Math.round(a.energy * 100)}%, ${a.grow < 1 ? 'young' : a.age > 0.85 ? 'old' : 'adult'}`,
+            })
+          : null,
+        el('img', { class: 'face', alt: s.name, src: this.face(s.kind, genes, s.id) }),
+        ...list.map(([k, name, show]) => {
+          const v = genes[names.indexOf(k)];
+
+          return el(
+            'div',
+            { class: 'gene' },
+            el('span', { textContent: name }),
+            el('i', {}, el('b', { style: `width:${v * 100}%` })),
+            el('span', { textContent: show ? show(v) : `${Math.round(v * 100)}%` }),
+          );
+        }),
+        chain
+          ? el('p', {
+              textContent:
+                chain.length > 1
+                  ? `Ancestors, ${chain.length - 1} species back`
+                  : 'The first of its line',
+              style: 'margin-top:12px;color:var(--ink);font-weight:600',
+            })
+          : null,
+        chain && chain.length > 1
+          ? el(
+              'div',
+              { class: 'line' },
+              ...chain
+                .slice(0, 14)
+                .map((c) =>
+                  el(
+                    'figure',
+                    {},
+                    el('img', { alt: c.name, src: this.face(c.kind, c.genes, c.id) }),
+                    c.name,
+                    el('small', { textContent: `${c.born + this.off} M` }),
+                  ),
+                ),
+            )
+          : null,
+        this.keys([
+          'Edit a copy',
+          () => {
+            this.make.kind = s.kind;
+            this.make[s.kind] = Float32Array.from(genes);
+            this.make.name = '';
+            this.tab = 'Create';
+            this.toggle(true);
+          },
+        ]),
+      ].filter(Boolean),
+    );
+  }
+
+  study(x, y) {
+    const g = this.g;
+    if (g.mode !== 'ground' || !g.fauna) {
+      return false;
+    }
+
+    const a =
+      x === undefined && g.view.dist > 1.3
+        ? g.fauna.list
+            .filter((q) => !q.dead)
+            .sort((a, b) => a.pos.distanceTo(g.me) - b.pos.distanceTo(g.me))
+            .find((q) => q.pos.distanceTo(g.me) < 40)
+        : g.fauna.pick(g.pos, g.ray(x ?? g.size.w / 2, y ?? g.size.h / 2));
+    if (a) {
+      this.pick(a.sp, a);
+    }
+
+    return !!a;
+  }
+
+  input() {
+    const c = $('view'),
+      g = this.g,
+      pts = new Map();
+    let moved = 0,
+      pinch = 0;
+    const lock = () => document.pointerLockElement === c;
+    c.addEventListener('pointerdown', (e) => {
+      c.focus();
+      pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      moved = 0;
+      try {
+        c.setPointerCapture(e.pointerId);
+      } catch {
+        // a finger already lifted cannot be captured
+      }
+    });
+    c.addEventListener('pointermove', (e) => {
+      if (lock()) {
+        g.look.x += e.movementX;
+        g.look.y += e.movementY;
+        return;
+      }
+
+      const p = pts.get(e.pointerId);
+      if (!p) {
+        return;
+      }
+
+      const dx = e.clientX - p.x,
+        dy = e.clientY - p.y;
+      p.x = e.clientX;
+      p.y = e.clientY;
+      moved += Math.abs(dx) + Math.abs(dy);
+      if (pts.size === 2) {
+        const [a, b] = [...pts.values()],
+          d = Math.hypot(a.x - b.x, a.y - b.y);
+        if (pinch) {
+          if (g.mode === 'ground') {
+            g.zoom(pinch / d);
+          } else if (g.mode === 'map') {
+            g.chart.zoom(pinch / d);
+          } else if (g.mode === 'ship' || g.mode === 'deep') {
+            g.sail.want *= pinch / d;
+          } else {
+            g.orbit.wantDist *= pinch / d;
+          }
+        }
+
+        pinch = d;
+        return;
+      }
+
+      const k = g.mode === 'ground' ? (g.view.dist > 1.3 ? 1 : 1.6) : 1;
+      g.look.x += dx * k;
+      g.look.y += dy * k;
+    });
+    const up = (e) => {
+      const had = pts.delete(e.pointerId);
+      if (pts.size < 2) {
+        pinch = 0;
+      }
+
+      if (!had || moved > 8 || e.type === 'pointercancel') {
+        return;
+      }
+
+      const x = lock() ? g.size.w / 2 : e.clientX,
+        y = lock() ? g.size.h / 2 : e.clientY;
+      if (g.mode === 'ground') {
+        if (this.study(x, y)) {
+          return;
+        }
+
+        if (g.view.dist > 1.3) {
+          g.walkTo(x, y);
+          return;
+        }
+
+        if (e.pointerType === 'mouse' && !lock()) {
+          try {
+            c.requestPointerLock()?.catch?.(() => {});
+          } catch {
+            // the browser may refuse the lock; dragging still looks round
+          }
+        }
+
+        return;
+      }
+
+      if (g.mode === 'map') {
+        const C = g.chart,
+          now = g.T + this.off,
+          at = (q) => C.center.clone().set(q.x, q.y, q.z);
+        let best = null,
+          bd = 34;
+        const test = (v, q, far = 0) => {
+          const s = g.project(v);
+          if (!s) {
+            return;
+          }
+
+          const d = Math.hypot(s.x - x, s.y - y) + s.d * far;
+          if (d < bd) {
+            bd = d;
+            best = q;
+          }
+        };
+        if (C.level === 'universe') {
+          for (const q of C.galaxies) {
+            if (q.born <= now) {
+              const s = g.project(C.gpos(q));
+              if (s) {
+                const d =
+                  Math.hypot(s.x - x, s.y - y) -
+                  ((420 * (0.6 + q.R / 175)) / s.d) * 0.7 +
+                  s.d * 0.3;
+                if (d < bd) {
+                  bd = d;
+                  best = q;
+                }
+              }
+            }
+          }
+
+          if (best) {
+            if (best.key === C.gsel.key) {
+              C.setLevel('galaxy');
+            } else {
+              C.selectGalaxy(best);
+            }
+          }
+        } else if (C.level === 'galaxy') {
+          const d = g.ray(x, y),
+            t = -g.pos.y / d.y;
+          if (t > 0) {
+            const p = g.pos.clone().addScaledVector(d, t);
+            if (Math.hypot(p.x, p.z) < C.g.R * 1.04) {
+              C.dive(p);
+            }
+          }
+        } else {
+          for (const q of C.stars) {
+            if (starState(q, now) !== 'unborn') {
+              test(at(q), q, 0.12);
+            }
+          }
+
+          if (best) {
+            if (best.id === C.sel.id) {
+              this.depart(best);
+            } else {
+              C.select(best);
+            }
+          }
+        }
+
+        this.hud = 0;
+        return;
+      }
+
+      if ((g.mode === 'orbit' || g.mode === 'ship') && g.planets) {
+        let best = -1,
+          bd = 40;
+        g.planets.forEach((p, i) => {
+          if (p.lost) {
+            return;
+          }
+
+          const s = g.screen(g.planetPos(p));
+          if (!s) {
+            return;
+          }
+
+          const d = Math.hypot(s.x - x, s.y - y) - (700 * p.radius) / s.d;
+          if (d < bd) {
+            bd = d;
+            best = i;
+          }
+        });
+        if (
+          best >= 0 &&
+          (best !== g.focus || (g.mode === 'ship' && g.alt > g.planets[best].radius * 3))
+        ) {
+          this.go(best);
+          return;
+        }
+
+        if (best >= 0) {
+          return;
+        }
+      }
+
+      if ((g.mode === 'ship' && g.lowness < 0.5) || g.mode === 'deep') {
+        const V = g.voyage,
+          now = g.T + this.off;
+        let best = null,
+          bd = 30;
+        for (const { q, d } of V.around().slice(0, 160)) {
+          const s = V.see(q),
+            e = s && Math.hypot(s.x - x, s.y - y) + d * 0.25;
+          if (s && e < bd) {
+            bd = e;
+            best = q;
+          }
+        }
+
+        if (!best && g.mode === 'deep') {
+          bd = 46;
+          for (const q of g.chart.galaxies) {
+            if (q.born <= now && (q.key !== V.gal.key || V.ratio > 1.5)) {
+              const s = V.seeGalaxy(q),
+                e = s && Math.hypot(s.x - x, s.y - y);
+              if (s && e < bd) {
+                bd = e;
+                best = q;
+              }
+            }
+          }
+        }
+
+        if (best) {
+          this.sailTo(best);
+        }
+      }
+    };
+    c.addEventListener('pointerup', up);
+    c.addEventListener('pointercancel', up);
+    c.addEventListener(
+      'wheel',
+      (e) => {
+        e.preventDefault();
+        const z = Math.exp(clamp(e.deltaY, -120, 120) * 0.0022);
+        if (g.mode === 'ground') {
+          g.zoom(z);
+          if (lock() && g.view.want > 1.3) {
+            document.exitPointerLock();
+          }
+        } else if (g.mode === 'map') {
+          g.chart.zoom(z);
+        } else if (g.mode === 'ship' || g.mode === 'deep') {
+          g.sail.want *= z;
+        } else if (g.mode === 'orbit') {
+          if (g.focus < 0 && e.deltaY > 0 && g.orbit.dist > g.span * 3.9) {
+            this.openMap();
+            return;
+          }
+
+          g.orbit.wantDist *= Math.exp(clamp(e.deltaY, -120, 120) * 0.0016);
+          if (g.focus >= 0 && g.orbit.wantDist > g.span * 1.2) {
+            this.go(-1);
+          }
+        }
+      },
+      { passive: false },
+    );
+  }
+
+  pressKey(e) {
+    const g = this.g;
+    if (
+      /^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName) &&
+      e.target.type !== 'range' &&
+      e.target.type !== 'checkbox'
+    ) {
+      return;
+    }
+
+    if (e.ctrlKey || e.metaKey) {
+      return;
+    }
+
+    const key = e.code;
+    if (e.target.tagName === 'BUTTON' && (key === 'Space' || key === 'Enter')) {
+      return;
+    }
+
+    if (e.target.type === 'range' && key.startsWith('Arrow')) {
+      return;
+    }
+
+    if (!this.s.started) {
+      if (key === 'Space' || key === 'Enter') {
+        e.preventDefault();
+        this.begin();
+      }
+
+      return;
+    }
+
+    g.keys.add(key);
+    if (['Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(key)) {
+      e.preventDefault();
+    }
+
+    if (e.repeat) {
+      return;
+    }
+
+    if (key === 'KeyF' && g.mode === 'ground') {
+      g.ground.fly = !g.ground.fly;
+      g.ground.vy = 0;
+      this.toast(g.ground.fly ? 'Flying' : 'Walking');
+    }
+
+    if (key === 'KeyT' && g.mode === 'ground') {
+      g.takeOff();
+    } else if (
+      (key === 'KeyT' || key === 'KeyL') &&
+      (g.mode === 'orbit' || g.mode === 'ship') &&
+      !$('act').hidden
+    ) {
+      this.land();
+    }
+
+    if (key === 'KeyG') {
+      if (g.mode === 'ship') {
+        this.go(-1);
+      } else if (g.mode === 'orbit') {
+        this.board();
+      }
+    }
+
+    if (key === 'KeyE') {
+      this.study();
+    }
+
+    if (key === 'KeyV' && g.mode === 'ground') {
+      $('zoom').lastElementChild.click();
+    }
+
+    if (key === 'KeyM') {
+      if (g.mode === 'map') {
+        this.shutMap();
+      } else if (g.mode !== 'warp' && g.mode !== 'flight') {
+        this.openMap();
+      }
+    }
+
+    if (
+      key === 'KeyP' ||
+      (key === 'Space' && !['ground', 'flight', 'ship', 'deep'].includes(g.mode))
+    ) {
+      this.setPlay(!this.playing);
+    }
+
+    if (key === 'KeyH') {
+      document.body.classList.toggle('quiet');
+    }
+
+    if (key === 'BracketRight' || key === 'BracketLeft') {
+      this.speed = clamp(this.speed * (key === 'BracketRight' ? 1.6 : 0.625), 0.1, 2000);
+      this.pace();
+    }
+
+    if (key === 'Escape') {
+      this.pick(null);
+    }
+  }
+}
+export { lerp };

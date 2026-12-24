@@ -38,6 +38,18 @@ const typescript = {
   '@typescript-eslint/no-shadow': 'error',
 };
 
+// From Nothing came in whole from a page of its own, in long files with short names. Its style rules
+// wait until it is split up; the rules that catch mistakes hold for it as for every game.
+const arrivedWhole = {
+  ...Object.fromEntries(Object.keys(sizeAndComplexity).map((rule) => [rule, 'off'])),
+  'id-length': 'off',
+  'no-nested-ternary': 'off',
+  'no-param-reassign': 'off',
+  'no-shadow': 'off',
+  eqeqeq: ['error', 'always', { null: 'ignore' }],
+  'local/no-raw-hex': 'off',
+};
+
 const comments = {
   'no-warning-comments': [
     'error',
@@ -87,6 +99,11 @@ export default [
   {
     files: ['apps/web/games/*/src/art/**/*.js'],
     rules: { 'local/no-raw-hex': 'off' },
+  },
+  {
+    files: ['apps/web/games/from-nothing/src/**/*.js'],
+    ignores: ['apps/web/games/from-nothing/src/{data,input}/**/*.js'],
+    rules: arrivedWhole,
   },
   {
     files: ['**/test/**/*.{js,ts,tsx}'],

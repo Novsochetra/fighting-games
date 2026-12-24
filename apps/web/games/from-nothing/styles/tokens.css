@@ -1,0 +1,17 @@
+:root {
+  color-scheme: dark;
+  --ink: #f6f1ea;
+  --dim: #b9b3ae;
+  --glass: rgba(20, 17, 24, 0.78);
+  --line: rgba(255, 255, 255, 0.14);
+  --hot: #ff7d55;
+  --ice: #9fdcea;
+  --leaf: #a5d86e;
+  --key: rgba(20, 17, 24, 0.55);
+  --key-on: rgba(255, 255, 255, 0.72);
+  --night: #100c13;
+  --radius-round: 50%;
+
+  --font-text: 'Avenir Next', system-ui, sans-serif;
+  --font-title: 'Avenir Next', system-ui, sans-serif;
+}

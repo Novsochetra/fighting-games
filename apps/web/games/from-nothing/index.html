@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>From Nothing, a universe you start yourself</title>
+    <meta
+      name="description"
+      content="From Nothing: start the big bang, watch planets and life evolve over billions of years, then fly your ship down and walk among the animals. Free, in your browser."
+    />
+    <link rel="canonical" href="https://www.khmerarcade.games/games/from-nothing/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Retro Arcade" />
+    <meta property="og:title" content="From Nothing, a universe you start yourself" />
+    <meta
+      property="og:description"
+      content="Start the big bang, watch life evolve, then land and walk among it. Free, in your browser."
+    />
+    <meta property="og:url" content="https://www.khmerarcade.games/games/from-nothing/" />
+    <meta
+      property="og:image"
+      content="https://www.khmerarcade.games/games/from-nothing/assets/social/title-screen.jpg"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="A small spaceship flies over a living planet" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="From Nothing" />
+    <link rel="manifest" href="assets/manifest.webmanifest" />
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/icon-32.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png" />
+    <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" />
+    <link rel="stylesheet" href="styles/tokens.css" />
+    <link rel="stylesheet" href="styles/ui.css" />
+    <link rel="stylesheet" href="styles/touch.css" />
+    <script type="module" src="src/main.js"></script>
+  </head>
+  <body class="void">
+    <canvas id="view" tabindex="0" aria-label="Game view"></canvas>
+    <div id="labels" aria-hidden="true"></div>
+    <div id="cross" aria-hidden="true"></div>
+
+    <main id="start">
+      <h1>From Nothing</h1>
+      <p>There is nothing here yet. No stars, no planets, no time.</p>
+      <button id="begin"><span></span>Begin</button>
+      <div>
+        <button id="skip" class="plain">Skip to the planets</button
+        ><button id="alive" class="plain">Skip to living animals</button>
+      </div>
+      <p><a href="/" data-leave>Back to the arcade</a></p>
+      <p id="startNote" role="status"></p>
+    </main>
+
+    <header id="where">
+      <h2 id="place">Empty space</h2>
+      <p id="facts"></p>
+      <p id="local"></p>
+    </header>
+    <div id="levels" role="group" aria-label="Map size" hidden>
+      <button data-l="stars">Stars</button><button data-l="galaxy">Galaxy</button
+      ><button data-l="universe">Universe</button>
+    </div>
+    <nav id="worlds" aria-label="Planets"></nav>
+    <div id="toasts" role="status" aria-live="polite"></div>
+    <div id="acts"><button id="act" hidden></button><button id="fly" hidden></button></div>
+    <div id="busy" hidden>
+      <span id="busyText"></span><i><b id="busyBar"></b></i>
+    </div>
+    <div id="touch"></div>
+    <aside id="card" hidden></aside>
+
+    <div id="zoom" role="group" aria-label="Camera" hidden>
+      <button data-z="in" aria-label="Zoom in">+</button
+      ><button data-z="out" aria-label="Zoom out">−</button
+      ><button data-z="view" aria-label="Change view">View</button>
+    </div>
+    <button id="open" aria-expanded="false" aria-controls="panel">Customize</button>
+    <section id="panel" hidden aria-label="Customize">
+      <div id="tabs" role="tablist"></div>
+      <div id="sheet"></div>
+    </section>
+
+    <div id="tip" hidden></div>
+    <footer id="time">
+      <button id="play" aria-label="Play time">Play</button>
+      <div id="clock"><strong id="age">0</strong><span id="era"></span></div>
+      <div
+        id="track"
+        role="slider"
+        tabindex="0"
+        aria-label="Time ribbon. Drag to travel, scroll to zoom"
+        aria-valuetext=""
+      ></div>
+      <label id="pace"
+        ><span id="paceText"></span
+        ><input
+          id="speed"
+          type="range"
+          min="0"
+          max="100"
+          step="1"
+          value="50"
+          aria-label="Speed of time"
+      /></label>
+      <button id="prev" aria-label="Previous big moment">Back</button>
+      <button id="next" aria-label="Next big moment">Next</button>
+    </footer>
+  </body>
+</html>

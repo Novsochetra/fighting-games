@@ -28,6 +28,15 @@ export default {
       },
     },
     {
+      // From Nothing came in whole from a page of its own; its values wait to become tokens
+      files: ['apps/web/games/from-nothing/styles/ui.css'],
+      rules: {
+        'color-no-hex': null,
+        'function-disallowed-list': null,
+        'declaration-property-value-allowed-list': null,
+      },
+    },
+    {
       // a font face is declared in plain values: custom properties do not reach @font-face
       files: ['**/fonts.css'],
       rules: {
