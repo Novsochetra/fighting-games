@@ -24,29 +24,45 @@ let kept;
 class FakeHowl {
   constructor({ src }) {
     this.file = src[0];
-    this.playing = new Map();
+    this.sounding = new Map();
     this.played = [];
+    this.ends = new Map();
     made.push(this);
   }
 
   play(what) {
     if (typeof what === 'number') {
-      this.playing.set(what, 0);
+      this.sounding.set(what, 0);
       return what;
     }
 
     this.played.push(what);
-    this.playing.set(this.played.length, 0);
+    this.sounding.set(this.played.length, 0);
 
     return this.played.length;
   }
 
   volume(level, id) {
-    this.playing.set(id, level);
+    this.sounding.set(id, level);
   }
 
   pause(id) {
-    this.playing.delete(id);
+    this.sounding.delete(id);
+  }
+
+  once(event, ended, id) {
+    this.ends.set(id, () => {
+      this.sounding.delete(id);
+      ended();
+    });
+  }
+
+  stop(id) {
+    this.sounding.delete(id);
+  }
+
+  unload() {
+    this.isUnloaded = true;
   }
 }
 
@@ -70,10 +86,89 @@ beforeEach(() => {
   kept = new Map();
 });
 
+const STORY = { mode: 'cosmic', isStory: true, isPlaying: true };
+
+describe('the story of the beginning', () => {
+  it('plays the music and the voice of a scene together', () => {
+    const sound = start();
+    sound.tell('bang', { isSpoken: true });
+    hearFor(sound, STORY, 1);
+
+    expect(file('scenes').played).toEqual(['bang']);
+    expect(file('narrator').played).toEqual(['bang']);
+    expect(file('before-stars').sounding.size).toBe(1);
+  });
+
+  it('lets the narrator say one line at a time, over music that rings out', () => {
+    const sound = start();
+    sound.tell('bang', { isSpoken: true });
+    hearFor(sound, STORY, 1);
+    sound.tell('dark', { isSpoken: true });
+    hearFor(sound, STORY, 2);
+
+    expect([...file('narrator').sounding.keys()]).toEqual([2]);
+    expect(file('scenes').sounding.size).toBe(2);
+  });
+
+  it('waits while time is paused, and goes on after', () => {
+    const sound = start();
+    sound.tell('dark', { isSpoken: true });
+    hearFor(sound, STORY, 1);
+    hearFor(sound, { ...STORY, isPlaying: false }, 1);
+    expect(file('narrator').sounding.size).toBe(0);
+
+    hearFor(sound, STORY, 1);
+    expect(file('narrator').sounding.size).toBe(1);
+    expect(file('narrator').played).toEqual(['dark']);
+  });
+
+  it('waits for a player who looks at another page', () => {
+    const sound = start();
+    sound.tell('dark', { isSpoken: true });
+    hearFor(sound, STORY, 1);
+    sound.away(true);
+    expect(file('narrator').sounding.size).toBe(0);
+
+    sound.away(false);
+    hearFor(sound, STORY, 1);
+    expect(file('narrator').sounding.size).toBe(1);
+  });
+
+  it('has no ring of a message while the narrator speaks', () => {
+    const sound = start();
+    sound.tell('worlds', { isSpoken: true });
+    sound.moment('sea');
+    expect(file('cues').played).toEqual([]);
+
+    file('narrator').ends.get(1)();
+    hearFor(sound, STORY, 0.1);
+    sound.moment('sea');
+    expect(file('cues').played).toEqual(['splashIn']);
+  });
+
+  it('ends as the player goes somewhere else, and lets go of its files', () => {
+    const sound = start();
+    sound.tell('stars', { isSpoken: true });
+    hearFor(sound, STORY, 1);
+    hearFor(sound, GROUND, 8);
+
+    expect(file('narrator').sounding.size).toBe(0);
+    expect(file('scenes').isUnloaded).toBe(true);
+  });
+
+  it('has no words for a star visited later', () => {
+    const sound = start();
+    sound.tell('dust', { isSpoken: false });
+
+    expect(file('narrator').played).toEqual([]);
+    expect(file('scenes').played).toEqual(['dust']);
+  });
+});
+
 describe('the sound of the game', () => {
   it('loads a song only when its place is reached', () => {
     const sound = start();
-    expect(made.map((howl) => howl.file)).toEqual(['assets/sound/cues.mp3']);
+    expect(file('drift')).toBeUndefined();
 
     hearFor(sound, { mode: 'orbit' }, 1);
 
@@ -86,13 +181,13 @@ describe('the sound of the game', () => {
     hearFor(sound, { mode: 'orbit' }, 6);
     hearFor(sound, GROUND, 0.5);
 
-    expect(file('drift').playing.size).toBe(1);
-    expect(file('first-steps').playing.size).toBe(1);
+    expect(file('drift').sounding.size).toBe(1);
+    expect(file('first-steps').sounding.size).toBe(1);
 
     hearFor(sound, GROUND, 9);
 
-    expect(file('drift').playing.size).toBe(0);
-    expect([...file('first-steps').playing.values()]).toEqual([sound.settings.music]);
+    expect(file('drift').sounding.size).toBe(0);
+    expect([...file('first-steps').sounding.values()]).toEqual([sound.settings().music]);
   });
 
   it('goes on with a song it paused, and does not start it twice', () => {
@@ -102,7 +197,7 @@ describe('the sound of the game', () => {
     hearFor(sound, { mode: 'orbit' }, 6);
 
     expect(file('drift').played).toEqual(['whole']);
-    expect(file('drift').playing.size).toBe(1);
+    expect(file('drift').sounding.size).toBe(1);
   });
 
   it('is quiet when turned off, plays no cue, and remembers it', () => {
@@ -112,14 +207,14 @@ describe('the sound of the game', () => {
 
     expect(isMuted).toBe(true);
     expect(file('cues').played).toEqual([]);
-    expect(start().settings.isOn).toBe(false);
+    expect(start().settings().isOn).toBe(false);
   });
 
   it('still plays where the browser blocks storage', () => {
     const sound = start(null);
     sound.set({ music: 0.2 });
 
-    expect(sound.settings.music).toBe(0.2);
+    expect(sound.settings().music).toBe(0.2);
   });
 
   it('is quiet while the page is out of sight', () => {

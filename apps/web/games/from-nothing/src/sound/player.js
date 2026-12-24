@@ -1,5 +1,12 @@
-import { CUE_SPANS_MS, LOOP_SPANS_MS, SONG_SPANS_MS, SOUND_FOLDER } from '../data/sounds.js';
+import {
+  CUE_SPANS_MS,
+  LOOP_SPANS_MS,
+  SONG_SPANS_MS,
+  SOUND_FOLDER,
+  STORY_SPANS_MS,
+} from '../data/sounds.js';
 import { eased } from './mix.js';
+import { createTeller } from './teller.js';
 
 const SONG_FADE = 2.4;
 const LOOP_FADE = 0.45;
@@ -51,6 +58,8 @@ export function createPlayer({ Howl, Howler }) {
   ]);
 
   return {
+    teller: createTeller({ load: (name) => load(name, STORY_SPANS_MS[name]) }),
+
     mute: (isMuted) => Howler.mute(isMuted),
 
     cue(name, volume) {

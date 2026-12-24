@@ -5,6 +5,7 @@ import { flyStep, jetThrust } from '../motion/fly.js';
 import { heightsOf } from '../motion/heights.js';
 import { landedState } from '../motion/jetpack.js';
 import { lampPower, lightAtDepth, torchTilt } from '../motion/lamp.js';
+import { distanceToFollowed, nearPlane } from '../motion/near-plane.js';
 import { isUnderWater, swimStep, swimTilt } from '../motion/swim.js';
 import { clamp, lerp, smooth, Rng } from '../sim/core.js';
 import { regions, nearest } from '../sim/grid.js';
@@ -1260,10 +1261,11 @@ export class Game {
           this.life3d(dt, p, v, sunLocal);
         }
 
-        cam.near =
-          this.mode === 'ship'
-            ? clamp(Math.min(alt * 0.06, this.sail.dist * 0.2), 0.3, 12)
-            : clamp(alt * 0.06, 0.12, 200);
+        cam.near = nearPlane({
+          height: alt,
+          followedDistance: this.followedDistance(),
+          isSailing: this.mode === 'ship',
+        });
         cam.far = Math.max(9000, this.pos.length() + p.radius * (p.ring ? 4 : 1.6));
         cam.updateProjectionMatrix();
         r.setRenderTarget(this.post.main);
@@ -1295,6 +1297,18 @@ export class Game {
         : 1.0);
     f.exposure.value += (want - f.exposure.value) * clamp(dt * 2);
     this.post.run();
+  }
+
+  followedDistance() {
+    const { hero, me, mode, pos, sail, ship } = this;
+    const isHeroSeen = hero?.group.parent && hero.body.visible;
+
+    return distanceToFollowed({
+      isSailing: mode === 'ship',
+      sailDistance: sail.dist,
+      heroDistance: isHeroSeen ? pos.distanceTo(me) : null,
+      shipDistance: ship.group.visible ? pos.distanceTo(ship.group.position) : null,
+    });
   }
 
   murk(air) {

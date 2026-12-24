@@ -1,0 +1,54 @@
+#narration {
+  position: fixed;
+  z-index: 4;
+  bottom: calc(var(--time-bar) + 2px);
+  left: 50%;
+  display: grid;
+  width: min(720px, 100vw);
+  box-sizing: border-box;
+  gap: 10px;
+  margin: 0;
+  padding: 44px 40px;
+  background: var(--shade-story);
+  opacity: 0;
+  text-align: center;
+  text-shadow: var(--text-shadow-sky);
+  transform: translateX(-50%);
+  transition: opacity var(--duration-story) var(--ease-out);
+  pointer-events: none;
+}
+
+#narration.told {
+  opacity: 1;
+}
+
+/* the planets stand on the left once they are born, and the buttons to them below */
+#acts:has(button:not([hidden])) ~ #narration {
+  bottom: calc(var(--time-bar) + 44px);
+  width: clamp(420px, calc(100vw - 580px), 720px);
+}
+
+#narration strong {
+  color: var(--hot);
+  font-family: var(--font-title);
+  font-size: var(--font-size-button);
+  font-weight: var(--font-weight-text);
+  letter-spacing: var(--tracking-story);
+  text-transform: uppercase;
+}
+
+#narration.told strong {
+  animation: gather var(--duration-story) var(--ease-out);
+}
+
+#narration span {
+  font-size: var(--font-size-story);
+  line-height: var(--leading-story);
+  text-wrap: balance;
+}
+
+@keyframes gather {
+  from {
+    letter-spacing: var(--tracking-far);
+  }
+}

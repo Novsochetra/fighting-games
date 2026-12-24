@@ -5,7 +5,11 @@ const SAILING = ['ship', 'deep', 'warp'];
 
 const limit = (amount) => Math.min(1, Math.max(0, amount));
 
-export function songFor({ mode, isUnder }) {
+export function songFor({ mode, isUnder, isStory }) {
+  if (isStory) {
+    return 'before-stars';
+  }
+
   if (mode === 'ground') {
     return isUnder ? 'under' : 'first-steps';
   }

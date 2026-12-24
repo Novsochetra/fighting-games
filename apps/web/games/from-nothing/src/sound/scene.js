@@ -1,4 +1,7 @@
+import { isWatching } from '../sim/dawn-story.js';
+
 const TOP_SPEED = 9000;
+const STORY_ENDS = 1085;
 
 function onGround(game) {
   const { ground, now, hero, keys, planets, focus } = game;
@@ -25,6 +28,7 @@ function onGround(game) {
 export function readScene(game, ui) {
   return {
     mode: game.mode,
+    isStory: game.T < STORY_ENDS && isWatching(game.mode),
     throttle: Math.log1p(Math.abs(game.sail.speed)) / Math.log1p(TOP_SPEED),
     isPlaying: ui.playing,
     isLampOn: game.opt.lamp,

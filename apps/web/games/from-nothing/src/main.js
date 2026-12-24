@@ -81,7 +81,7 @@ function installSound(ui) {
 
   document.addEventListener('visibilitychange', () => sound.away(document.hidden));
   document.addEventListener('click', ({ target }) => {
-    if (target.closest('button, label.flip')) {
+    if (target.closest('button, label.flip') && !target.closest('#start')) {
       sound.cue('press');
     }
   });

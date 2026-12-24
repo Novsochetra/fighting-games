@@ -22,6 +22,8 @@ import { installHoldButton } from './hud/hold-button.js';
 import { createKeyGuide } from './hud/key-guide.js';
 import { createKeyStrip } from './hud/key-strip.js';
 import { createLiftGauge } from './hud/lift-gauge.js';
+import { createNarration } from './hud/narration.js';
+import { createStory } from './hud/story.js';
 import { nextView } from './hud/next-view.js';
 import { numberOfWorld, worldOfNumber } from './hud/worlds.js';
 import { shortcutFor, situationOf } from './input/shortcuts.js';
@@ -29,7 +31,15 @@ import { createDoubleTap } from './motion/double-tap.js';
 import { switchedJetpack } from './motion/jetpack.js';
 import { LIGHT_YEARS } from './view/voyage.js';
 import { KINDS, countOf } from './sim/plan.js';
-import { captionsBetween, captionsFor, paceAfter, startingPace } from './sim/dawn-story.js';
+import {
+  captionAt,
+  captionsBetween,
+  captionsFor,
+  isSpoken,
+  isWatching,
+  paceAfter,
+  startingPace,
+} from './sim/dawn-story.js';
 import { eraText } from './sim/era-text.js';
 import { eventsBetween, eventsOf } from './sim/galaxy-words.js';
 
@@ -349,6 +359,10 @@ export class UI {
     this.guide = createKeyGuide($('guide'));
     this.keyStrip = createKeyStrip($('hints'));
     this.liftGauge = createLiftGauge($('lift'));
+    this.story = createStory({
+      narration: createNarration($('narration'), window),
+      soundNow: () => this.sound,
+    });
     this.isSpaceTwice = createDoubleTap(() => performance.now() / 1000);
 
     installHoldButton($('liftUp'), this.g.keys, 'Space');
@@ -423,8 +437,8 @@ export class UI {
   }
 
   toggleSound() {
-    this.setSound({ isOn: !this.sound.settings.isOn });
-    this.flash(this.sound.settings.isOn ? 'Sound on' : 'Sound off');
+    this.setSound({ isOn: !this.sound.settings().isOn });
+    this.flash(this.sound.settings().isOn ? 'Sound on' : 'Sound off');
   }
 
   setSound(changes) {
@@ -436,7 +450,7 @@ export class UI {
   }
 
   soundFields() {
-    const { isOn, music, effects } = this.sound.settings,
+    const { isOn, music, voice, effects } = this.sound.settings(),
       percent = (part) => `${Math.round(part * 100)}%`;
 
     return [
@@ -445,6 +459,9 @@ export class UI {
       this.slide('Music', music, 0, 1, 0.05, percent, null, (part) =>
         this.setSound({ music: part }),
       ),
+      this.slide('Narrator', voice, 0, 1, 0.05, percent, null, (part) =>
+        this.setSound({ voice: part }),
+      ),
       this.slide('Effects', effects, 0, 1, 0.05, percent, null, (part) =>
         this.setSound({ effects: part }),
       ),
@@ -452,7 +469,7 @@ export class UI {
   }
 
   showSound() {
-    $('sound').setAttribute('aria-pressed', String(this.sound.settings.isOn));
+    $('sound').setAttribute('aria-pressed', String(this.sound.settings().isOn));
   }
 
   closeTop() {
@@ -472,12 +489,10 @@ export class UI {
 
   begin(t = 0.01, focus) {
     document.body.classList.remove('void');
-    if (t < BIRTH && !this.s.started) {
-      this.sound?.cue('bang');
-    }
 
     this.s.started = true;
-    this.g.T = Math.max(0.01, t);
+    const isFromNothing = t < BIRTH && !this.off;
+    this.g.T = isFromNothing ? 0 : t;
     Object.assign(this, startingPace(t));
     this.pace();
     if (t >= BIRTH) {
@@ -489,6 +504,13 @@ export class UI {
     }
 
     this.setPlay(t < BIRTH || !this.jump);
+    if (isFromNothing) {
+      this.story.open();
+      this.tellStory(-1, 0);
+    } else {
+      this.story.leave();
+    }
+
     $('view').focus();
   }
 
@@ -523,9 +545,28 @@ export class UI {
 
   tellStory(from, to) {
     for (const caption of captionsBetween(this.captions, from, to)) {
-      this.toast(caption.title(this.names), caption.text, 'life');
-      Object.assign(this, paceAfter(caption, this));
-      this.pace();
+      this.tell(caption);
+    }
+  }
+
+  tell(caption) {
+    Object.assign(this, paceAfter(caption, this));
+    this.pace();
+
+    const { names, off, playing, speed, storySpeed } = this;
+    this.story.tell(caption, {
+      names,
+      isPlaying: playing,
+      isSpoken: isSpoken({ isFirstStar: !off, speed, storySpeed }),
+    });
+  }
+
+  waitInSilence(dt) {
+    this.story.wait(dt);
+
+    if (!this.story.isSilent()) {
+      this.g.T = this.last = this.first;
+      this.tellStory(0, this.first);
     }
   }
 
@@ -815,6 +856,7 @@ export class UI {
 
   drag(t) {
     this.dragging = true;
+    this.story.leave();
     const g = this.g;
     g.T = Math.max(this.first, t);
     this.last = g.T;
@@ -836,6 +878,7 @@ export class UI {
   }
 
   travel(t) {
+    this.story.leave();
     if (this.g.mode === 'deep') {
       this.g.T = this.last = Math.max(BIRTH - this.off, Math.round(t));
       return;
@@ -867,13 +910,25 @@ export class UI {
     this.refresh();
   }
 
+  tellMoment(time) {
+    const caption = captionAt(this.captions, time);
+
+    if (caption && !this.galaxyOnRibbon) {
+      this.tell(caption);
+    }
+  }
+
   moment(dir) {
+    if (dir > 0 && this.story.isSilent()) {
+      this.waitInSilence(Infinity);
+      return;
+    }
+
     const T = Math.floor(this.g.T),
       list = this.galaxyOnRibbon
         ? this.lifeOf(this.galaxyOnRibbon).map((event) => event.t + 1)
         : [
-            ...(this.off ? [] : [0.01]),
-            ...this.captions.map(({ time }) => time),
+            ...this.captions.map(({ time }) => time).filter((time) => time > 0),
             ...(this.view?.events || [])
               .filter((e) => this.focus < 0 || e.planet === this.focus || e.planet < 0)
               .map((e) => e.t + 1),
@@ -886,6 +941,7 @@ export class UI {
         : Math.max(...list.filter((t) => t < T - 0.5));
     if (Number.isFinite(next)) {
       this.travel(next);
+      this.tellMoment(next);
     } else if (dir > 0) {
       this.travel(this.g.T + 200);
     }
@@ -1019,6 +1075,15 @@ export class UI {
       const f = this.wantFocus;
       this.wantFocus = undefined;
       this.go(f);
+    }
+
+    if (!isWatching(g.mode)) {
+      this.story.hideWords();
+    }
+
+    if (this.s.started && this.playing && this.story.isSilent()) {
+      this.waitInSilence(dt);
+      return;
     }
 
     if (this.s.started && this.playing && !this.dragging && !this.jump) {
@@ -1691,12 +1756,13 @@ export class UI {
         (this.focus < 0 ? e.kind !== 'hit' && e.kind !== 'fire' : e.planet === this.focus),
       P = this.g.planets || [];
     this.list = [
-      ...(this.off ? [] : [{ t: 0.01, kind: 'end', text: 'The big bang' }]),
-      ...this.captions.map(({ time, mark, title }) => ({
-        t: time - 1,
-        kind: mark,
-        text: title(this.names),
-      })),
+      ...this.captions
+        .filter(({ mark }) => mark)
+        .map(({ time, mark, title }) => ({
+          t: Math.max(this.first, time - 1),
+          kind: mark,
+          text: title(this.names),
+        })),
       ...(this.view?.events || []).filter(mine).map((e) => ({
         t: e.t,
         kind: e.kind,
@@ -1922,8 +1988,9 @@ export class UI {
 
             this.travel(start);
             Object.assign(this, startingPace(start));
-            this.pace();
             this.setPlay(true);
+            this.pace();
+            this.tellMoment(start);
           },
         ],
         ['Planets form', () => this.travel(1001)],

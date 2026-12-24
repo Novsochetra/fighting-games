@@ -8,6 +8,7 @@
   --void: #000000;
   --plate: rgba(5, 7, 9, 0.84);
   --plate-solid: rgba(5, 7, 9, 0.93);
+  --shade-story: radial-gradient(closest-side, rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0));
   --plate-lit: rgba(255, 255, 255, 0.16);
   --edge: rgba(255, 255, 255, 0.86);
   --hair: rgba(255, 255, 255, 0.2);
@@ -26,6 +27,7 @@
   --font-size-hero: clamp(30px, 7vw, 68px);
   --font-size-place: clamp(20px, 3vw, 30px);
   --font-size-sign: 24px;
+  --font-size-story: clamp(16px, 2.1vw, 21px);
   --font-size-clock: 18px;
   --font-size-heading: 15px;
   --font-size-text: 15px;
@@ -39,10 +41,13 @@
   --font-weight-strong: 700;
   --font-weight-title: 400;
   --leading-text: 1.45;
+  --leading-story: 1.5;
   --leading-tight: 1.15;
   --leading-flat: 1;
   --tracking-title: 0.05em;
   --tracking-wide: 0.08em;
+  --tracking-story: 0.22em;
+  --tracking-far: 0.6em;
 
   --radius-round: 50%;
 
@@ -57,6 +62,7 @@
   --duration-quick: 160ms;
   --duration-move: 280ms;
   --duration-boot: 520ms;
+  --duration-story: 1.4s;
   --duration-pulse: 2.6s;
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-pulse: ease-in-out;

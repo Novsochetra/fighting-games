@@ -16,6 +16,7 @@ const levels = (changes) => loopLevels({ ...MEADOW, ...changes });
 
 describe('the song', () => {
   it('follows the place', () => {
+    expect(songFor({ mode: 'cosmic', isStory: true })).toBe('before-stars');
     expect(songFor({ mode: 'orbit' })).toBe('drift');
     expect(songFor({ mode: 'ship' })).toBe('full-sail');
     expect(songFor({ mode: 'ground' })).toBe('first-steps');

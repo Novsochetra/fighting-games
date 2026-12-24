@@ -27,8 +27,7 @@ export const CUE_SPANS_MS = {
   takeOff: [27501, 3800],
   touchDown: [31421, 2600],
   warp: [34141, 5650],
-  bang: [39911, 6600],
-  scan: [46631, 1660],
+  scan: [39911, 1660],
 };
 
 export const LOOP_SPANS_MS = {
@@ -44,10 +43,36 @@ export const LOOP_SPANS_MS = {
 const SONG_START = 250;
 
 export const SONG_SPANS_MS = {
+  'before-stars': [SONG_START, 32 * SECOND],
   drift: [SONG_START, 64 * SECOND],
   'first-steps': [SONG_START, 64 * SECOND],
   'full-sail': [SONG_START, (24 / 0.45) * SECOND],
   under: [SONG_START, 48 * SECOND],
+};
+
+export const STORY_SPANS_MS = {
+  scenes: {
+    nothing: [300, 9000],
+    bang: [9600, 20750],
+    dark: [30650, 20750],
+    stars: [51700, 18250],
+    galaxies: [70250, 18100],
+    home: [88650, 15500],
+    giant: [104450, 10400],
+    dust: [115150, 22000],
+    worlds: [137450, 21000],
+  },
+  narrator: {
+    nothing: [300, 6920],
+    bang: [7520, 12410],
+    dark: [20230, 12360],
+    stars: [32890, 9790],
+    galaxies: [42980, 9690],
+    home: [52970, 7350],
+    giant: [60620, 8130],
+    dust: [69050, 13700],
+    worlds: [83050, 10390],
+  },
 };
 
 export const MOMENT_CUES = {
@@ -62,4 +87,4 @@ export const MOMENT_CUES = {
   sea: 'splashIn',
 };
 
-export const START_SOUND = { isOn: true, music: 0.6, effects: 0.8 };
+export const START_SOUND = { isOn: true, music: 0.6, voice: 1, effects: 0.8 };

@@ -10,6 +10,11 @@ export const captionsFor = ({ isFirstStar }) =>
 export const captionsBetween = (captions, from, to) =>
   captions.filter(({ time }) => from < time && to >= time);
 
+export const captionAt = (captions, moment) => captions.find(({ time }) => time === moment);
+
+// the recorded lines fit the first star's story at the pace it sets, and no other
+export const isSpoken = ({ isFirstStar, speed, storySpeed }) => isFirstStar && speed === storySpeed;
+
 export const eraAt = (captions, now) =>
   captions.findLast(({ time }) => time <= now)?.era ?? 'The big bang';
 
@@ -28,3 +33,8 @@ export function paceAfter({ speed: captionSpeed }, { speed, storySpeed }) {
 
   return { speed: captionSpeed, storySpeed: captionSpeed };
 }
+
+const WATCHING = ['cosmic', 'orbit'];
+
+// on a planet, in the ship or on the map the player is busy with something else
+export const isWatching = (mode) => WATCHING.includes(mode);

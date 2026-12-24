@@ -1,12 +1,29 @@
 import { readJson, writeJson } from '../../../../packages/host/src/json-storage.js';
 import { MOMENT_CUES, START_SOUND } from '../data/sounds.js';
+import { isWatching } from '../sim/dawn-story.js';
 import { cuesBetween } from './cues.js';
 import { loopLevels, songFor } from './mix.js';
 
 const SAVE_KEY = 'from-nothing-sound';
 const LIMB_CUES = /^(step|stroke)/;
 
+function followStory(teller, { mode, isStory, isPlaying }, settings, dt) {
+  if (!isWatching(mode)) {
+    teller.hush();
+  }
+
+  teller.follow({ ...settings, isPaused: isStory && !isPlaying }, dt);
+  if (!isStory) {
+    teller.close();
+  }
+}
+
+function followPlace(player, scene, { music, effects }, dt) {
+  player.follow({ song: songFor(scene), music, levels: loopLevels(scene), effects }, dt);
+}
+
 export function createSound({ player, storage }) {
+  const { teller } = player;
   const settings = { ...START_SOUND, ...readJson(storage, SAVE_KEY, {}) };
   const state = { before: null, isAway: false };
 
@@ -18,13 +35,13 @@ export function createSound({ player, storage }) {
   };
 
   applyMute();
+  teller.open();
 
   return {
     cue,
-
-    get settings() {
-      return { ...settings };
-    },
+    tell: teller.tell,
+    hush: teller.hush,
+    settings: () => ({ ...settings }),
 
     set(changes) {
       Object.assign(settings, changes);
@@ -35,18 +52,19 @@ export function createSound({ player, storage }) {
     away(isAway) {
       state.isAway = isAway;
       applyMute();
+      if (isAway) {
+        teller.pause(true);
+      }
     },
 
-    moment: (kind) => cue(MOMENT_CUES[kind] ?? 'note'),
+    moment: (kind) => teller.isSpeaking() || cue(MOMENT_CUES[kind] ?? 'note'),
 
     hear(scene, dt) {
-      if (state.before) {
-        cuesBetween(state.before, scene).forEach(cue);
-      }
-
+      cuesBetween(state.before ?? scene, scene).forEach(cue);
       state.before = scene;
-      const { music, effects } = settings;
-      player.follow({ song: songFor(scene), music, levels: loopLevels(scene), effects }, dt);
+
+      followStory(teller, scene, settings, dt);
+      followPlace(player, scene, settings, dt);
     },
   };
 }

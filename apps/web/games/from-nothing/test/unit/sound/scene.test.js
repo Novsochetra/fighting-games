@@ -3,8 +3,9 @@ import { cuesBetween } from '../../../src/sound/cues.js';
 import { loopLevels } from '../../../src/sound/mix.js';
 import { readScene } from '../../../src/sound/scene.js';
 
-const gameWith = ({ mode = 'ground', ground = {}, held = [], speed = 0 } = {}) => ({
+const gameWith = ({ mode = 'ground', ground = {}, held = [], speed = 0, now = 4400 } = {}) => ({
   mode,
+  T: now,
   ground: { grounded: true, vy: 0, vel: { length: () => 3 }, ...ground },
   now: { wind: 0.4, rain: 0.2 },
   hero: { phase: 2 },
@@ -18,6 +19,15 @@ const gameWith = ({ mode = 'ground', ground = {}, held = [], speed = 0 } = {}) =
 const ui = { playing: true, open: undefined, card: null, guide: { isOpen: false } };
 
 describe('what the sound knows of the game', () => {
+  it('tells the story until the first planets are there, while the player watches', () => {
+    const isStory = (changes) => readScene(gameWith(changes), ui).isStory;
+
+    expect(isStory({ mode: 'cosmic', now: 0 })).toBe(true);
+    expect(isStory({ mode: 'orbit', now: 1010 })).toBe(true);
+    expect(isStory({ mode: 'orbit', now: 1500 })).toBe(false);
+    expect(isStory({ mode: 'ship', now: 1010 })).toBe(false);
+  });
+
   it('reads the body, the weather and the place on the ground', () => {
     expect(readScene(gameWith({ ground: { swim: true, under: true } }), ui)).toMatchObject({
       mode: 'ground',

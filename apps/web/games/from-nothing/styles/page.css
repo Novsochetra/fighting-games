@@ -61,7 +61,7 @@ canvas#view:active {
 }
 
 .quiet :is(#where, #worlds, #time, #tools, #panel, #labels, #cross, #acts, #card),
-.quiet :is(#toasts, #zoom, #levels, #lift, #hints) {
+.quiet :is(#toasts, #narration, #zoom, #levels, #lift, #hints) {
   visibility: hidden;
 }
 

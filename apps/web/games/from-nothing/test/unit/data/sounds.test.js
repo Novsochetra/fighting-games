@@ -7,6 +7,7 @@ import {
   MOMENT_CUES,
   SONG_SPANS_MS,
   SOUND_FOLDER,
+  STORY_SPANS_MS,
 } from '../../../src/data/sounds.js';
 
 const GAME = join(import.meta.dirname, '../../..');
@@ -19,7 +20,12 @@ const overlaps = (sprite) => {
 
 describe('the sound files', () => {
   it('are all there', () => {
-    const files = ['cues', 'loops', ...Object.keys(SONG_SPANS_MS)].map((name) => `${name}.mp3`);
+    const files = [
+      'cues',
+      'loops',
+      ...Object.keys(STORY_SPANS_MS),
+      ...Object.keys(SONG_SPANS_MS),
+    ].map((name) => `${name}.mp3`);
 
     expect(files.filter((file) => !existsSync(join(GAME, SOUND_FOLDER, file)))).toEqual([]);
   });
@@ -27,6 +33,8 @@ describe('the sound files', () => {
   it('hold sounds that do not run into each other', () => {
     expect(overlaps(CUE_SPANS_MS)).toEqual([]);
     expect(overlaps(LOOP_SPANS_MS)).toEqual([]);
+    expect(overlaps(STORY_SPANS_MS.scenes)).toEqual([]);
+    expect(overlaps(STORY_SPANS_MS.narrator)).toEqual([]);
   });
 
   it('have a sound for each kind of big moment', () => {

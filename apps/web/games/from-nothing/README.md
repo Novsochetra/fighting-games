@@ -48,10 +48,15 @@ repo root).
 
 ## Sound
 
-The four songs in `assets/sound/` are written in [Strudel](https://strudel.cc/), then recorded to
+The four songs of the places in `assets/sound/` are written in [Strudel](https://strudel.cc/), then recorded to
 files. Their code is in `concepts/from-nothing/music/`: paste one in Strudel to hear and change it.
 Strudel itself is not in the game, as its licence (AGPL-3.0) would then cover the game too.
 The short sounds and the loops are made by code, for this game.
+
+The Begin journey is told by a narrator. Each scene of it (`src/data/dawn-captions.js`) has a line of
+the voice in `narrator.mp3` and music in `scenes.mp3`, which `src/sound/teller.js` starts together. The
+voice is made by a computer and is nobody's; how it and the music are made is in
+`concepts/from-nothing/story/`.
 
 The first code came in whole from a page of its own, so it is let off the size and style rules of
 `eslint.config.js` until it is split up. The rules that catch mistakes hold, and new code follows

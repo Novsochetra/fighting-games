@@ -105,6 +105,13 @@
   }
 }
 
+@media (max-width: 800px) {
+  /* a narrow screen has no room for both, so the planets come in after the narrator's last line */
+  body:has(#narration.told) #worlds {
+    visibility: hidden;
+  }
+}
+
 @media (max-width: 640px) {
   #panel {
     top: auto;
