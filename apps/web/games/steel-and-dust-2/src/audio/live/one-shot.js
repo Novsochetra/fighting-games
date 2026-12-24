@@ -1,4 +1,6 @@
-function releaseWhenEnded({ nodes, sources }) {
+// a source is let go only after it has ended: Safari never ends one that is cut off first, and keeps
+// it with its sound for as long as the page lives
+export function releaseWhenEnded({ nodes, sources }) {
   let playing = sources.length;
   const release = () => {
     for (const node of nodes) {

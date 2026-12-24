@@ -30,9 +30,11 @@ export function gateCues(audio, isOpen) {
   return weather.cues.gate;
 }
 
-export function closeCues(weather) {
-  weather.cues?.gate.disconnect();
-  weather.cues = null;
+// shut and left in its place: what still sounds through it could not end if it were taken away
+export function shutCues(audio) {
+  if (audio.weather.cues) {
+    gateCues(audio, false);
+  }
 }
 
 export function playDrip(live, { destination, start, level }) {

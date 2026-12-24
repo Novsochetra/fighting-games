@@ -2,12 +2,12 @@ import { playOneShot } from './one-shot.js';
 import { hallOf } from '../context/hall.js';
 import { callsNow, createCalls, playCall, readyCall } from './weather/calls.js';
 import {
-  closeCues,
   dripNow,
   gateCues,
   playDrip,
   playThunder,
   readyThunder,
+  shutCues,
   thunderNow,
 } from './weather/cues.js';
 import { loudestWeather, missionWeather, weatherAt } from './weather/levels.js';
@@ -72,7 +72,7 @@ function silence(audio) {
   const { weather } = audio;
   steerEcho(audio, 0);
   stopVoices(weather.voices);
-  closeCues(weather);
+  shutCues(audio);
   weather.voices = {};
 }
 

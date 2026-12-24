@@ -1,4 +1,5 @@
 import { Howl } from '../../../vendor/howler/howler.js';
+import { letGoWhenEnded } from './let-go.js';
 
 // long enough not to click, short enough to keep the first beat whole
 const START_MS = 30;
@@ -58,9 +59,11 @@ export function steerReel(reel, heat) {
 function leave(layer) {
   const { howl, id } = layer;
   const rest = () => {
+    letGoWhenEnded(howl, id, () => {
+      // it may have been started anew by then
+      layer.id = layer.id === id ? null : layer.id;
+    });
     howl.stop(id);
-    // it may have been started anew while it faded
-    layer.id = layer.id === id ? null : layer.id;
   };
   const isFading = glide(layer, { level: 0, time: LEAVE_MS });
   layer.level = 0;

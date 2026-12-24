@@ -1,3 +1,4 @@
+import { releaseWhenEnded } from '../one-shot.js';
 import { bake } from './bake.js';
 
 // how loud each loop is heard for the zone's weather: light rain is single drops, and the sheet of
@@ -77,11 +78,8 @@ export function steerVoices(voices, levels, now) {
 
 export function stopVoices(voices) {
   for (const { sides, volume } of Object.values(voices)) {
-    for (const { source, nodes } of sides) {
-      source.stop();
-      nodes.forEach((node) => node.disconnect());
-    }
-
-    volume.disconnect();
+    const sources = sides.map(({ source }) => source);
+    releaseWhenEnded({ nodes: [...sides.flatMap(({ nodes }) => nodes), volume], sources });
+    sources.forEach((source) => source.stop());
   }
 }

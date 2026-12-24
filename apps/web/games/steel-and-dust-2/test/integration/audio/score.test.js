@@ -1,87 +1,19 @@
-import { readFileSync } from 'node:fs';
-import path from 'node:path';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import {
-  advanceTo,
-  connectedNodes,
-  createFakeBuffer,
-  nodesOfKind,
-  stubAudioContext,
-} from '../../unit/audio/fake-audio-context.js';
-
-const GAME = path.resolve(import.meta.dirname, '../../..');
-const SECONDS = 36;
-
-// the real howler.js, given files that are always there
-class FakeRequest {
-  open(_, url) {
-    this.url = url;
-  }
-
-  send() {
-    this.status = 200;
-    this.response = readFileSync(path.join(GAME, this.url)).buffer;
-    queueMicrotask(() => this.onload());
-  }
-}
-
-async function openRoad(missionIndexOf) {
-  vi.resetModules();
-  const [{ createAudio }, { MISSIONS }, { createGame }, { resetRun }] = await Promise.all([
-    import('../../../src/audio/index.js'),
-    import('../../../src/data/missions/index.js'),
-    import('../../../src/sim/create-game.js'),
-    import('../../../src/sim/reset-run.js'),
-  ]);
-  const contexts = stubAudioContext();
-  const settings = { music: 60, sfx: 80, hero: 'ember', difficulty: 'normal' };
-  const game = createGame({ settings, device: {}, records: {}, hintsSeen: {} });
-  resetRun(game, missionIndexOf(MISSIONS));
-  const audio = createAudio(game);
-  audio.unlock();
-  const [context] = contexts;
-  // Howler takes a decoder of one argument for the kind that gives a promise
-  context.decodeAudioData = async (_) => createFakeBuffer(2, SECONDS * 100, 100);
-
-  return { game, audio, context, zones: MISSIONS[game.missionIndex].zones };
-}
-
-async function playFor({ game, audio, context }, seconds) {
-  for (let i = 0; i < seconds * 60; i++) {
-    game.tickCount += 1;
-    audio.update();
-    advanceTo(context, context.currentTime + 1 / 60);
-    await vi.advanceTimersByTimeAsync(1000 / 60);
-  }
-}
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { openRoad, playFor, restorePage, stubPage, walkTo } from '../../support/score-road.js';
+import { advanceTo, connectedNodes, nodesOfKind } from '../../unit/audio/fake-audio-context.js';
 
 const loopsOf = (context) =>
   nodesOfKind(context, 'bufferSource').filter(
     ({ loop, loopStart, stops }) => loop && loopStart === 0.1 && !stops.length,
   );
 
-beforeEach(() => {
-  vi.useFakeTimers();
-  vi.stubGlobal('XMLHttpRequest', FakeRequest);
-  vi.stubGlobal('window', { location: { protocol: 'https:' } });
-  vi.stubGlobal('Audio', function FakeAudio() {
-    this.canPlayType = () => 'probably';
-  });
-});
+beforeEach(stubPage);
 
-afterEach(() => {
-  vi.useRealTimers();
-  vi.unstubAllGlobals();
-});
+afterEach(restorePage);
 
 const phnomDa = (missions) => missions.findIndex(({ theme }) => theme === 'phnomDa');
 const samborPreiKuk = (missions) => missions.findIndex(({ theme }) => theme === 'samborPreiKuk');
 const bengMealea = (missions) => missions.findIndex(({ theme }) => theme === 'bengMealea');
-
-function walkTo({ game, zones }, zoneIndex) {
-  game.stage.zoneIndex = zoneIndex;
-  game.camera.x = zones[zoneIndex].left + 200;
-}
 
 const raider = () => ({ side: 'enemy', state: 'idle', hp: 9, maxHp: 9 });
 
@@ -180,6 +112,10 @@ describe('a score', () => {
     );
 
     expect(answers.map(({ starts }) => starts[0][1])).toEqual([0]);
+    expect(answers[0].disconnected).toBeUndefined();
+
+    await playFor(road, 3);
+    expect(answers[0]).toMatchObject({ ended: true, disconnected: true });
   });
 
   it('leaves no node behind, however often the road is played', async () => {

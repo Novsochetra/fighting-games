@@ -2239,6 +2239,14 @@ Long sessions must not grow:
   (`src/audio/live/one-shot.js`), and bank voices release themselves the same way: when the last
   source ends, every node it built is disconnected. Safari keeps connected nodes in the audio graph,
   so anything left connected piles up run after run until the sound stutters and stops.
+- Safari also keeps a source that was started, with all the sound it holds, until it has ended, and
+  one that is disconnected as it is stopped never ends: the page grew by a song with every zone. So
+  a stopped loop is disconnected only once it has ended (`src/audio/score/tape/let-go.js`,
+  `releaseWhenEnded` in `src/audio/live/one-shot.js`), a song's reel leaves memory only then, and
+  the music that is cut off for the title runs on into a silent drain (`unplugTape`).
+- The bank's effects are synthesized in a web worker (`src/audio/bank/bank-worker.js`), as a big one
+  takes a phone several frames. In a browser that has no worker for it they are made on the page, a
+  few at a time (`bank.js`). Playing sound and decoding songs already run off the page's thread.
 - A road of Steel & Dust 2 may have music of its own (`score` in its spec, `src/data/scores/`), in
   place of the title, battle and boss songs. A score has a song for each zone (by its `scene`), for
   the boss and for the loot after him (`songOf`): up to three MP3 loops of one song, made of real
@@ -2258,9 +2266,10 @@ Long sessions must not grow:
   title or on a road without any; thunder answers the `cloudFlash` of the same `period`.
 - Flashes, glows and afterimages tint one frame at a time into a small least-recently-used cache
   (`src/render/fighters/tint.js`), never a whole sprite sheet.
-- `test/regression/bugs/audio-node-leak.test.js`, `tint-memory.test.js`,
-  `test/integration/sim/long-run.test.js` (every Shade, zone after zone) and `boss-long-run.test.js`
-  (every road's boss, kept in phase two so its ultimate and hazards keep coming) hold these lines.
+- `test/regression/bugs/audio-node-leak.test.js`, `songs-held-in-safari.test.js`,
+  `tint-memory.test.js`, `test/integration/sim/long-run.test.js` (every Shade, zone after zone) and
+  `boss-long-run.test.js` (every road's boss, kept in phase two so its ultimate and hazards keep
+  coming) hold these lines.
 
 ### Loot
 

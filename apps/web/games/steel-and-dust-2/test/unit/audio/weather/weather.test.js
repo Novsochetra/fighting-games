@@ -5,6 +5,7 @@ import { dripNow, thunderNow } from '../../../../src/audio/live/weather/cues.js'
 import { MISSIONS } from '../../../../src/data/missions/index.js';
 import { cloudFlashAt } from '../../../../src/render/scene/ambient/cloud-flash.js';
 import {
+  advanceTo,
   connectedNodes,
   createFakeAudioContext,
   nodesOfKind,
@@ -111,6 +112,7 @@ describe("the sound of a zone's weather", () => {
     const audio = runningAudio();
     playOn(audio, gameIn(), 1);
     playOn(audio, gameIn('title'), 1);
+    advanceTo(audio.context, audio.context.currentTime);
 
     expect(loopsOf(audio).every(({ disconnected, stops }) => disconnected && stops.length)).toBe(
       true,
@@ -169,6 +171,23 @@ describe('a cave', () => {
     updateWeather(audio, gameIn());
 
     expect(nodesOfKind(audio.context, 'oscillator')).toHaveLength(4);
+  });
+});
+
+describe('the title', () => {
+  it('hushes a drip that has begun, and lets it go only once it has ended', () => {
+    zone.ambience = { cave: 1 };
+    const audio = runningAudio();
+    updateWeather(audio, gameIn());
+    const [drip] = nodesOfKind(audio.context, 'oscillator');
+    const { gate } = audio.weather.cues;
+    updateWeather(audio, gameIn('title'));
+
+    expect(gate.gain.events.at(-1)[1]).toBe(0);
+    expect(reaches(drip, audio.context.destination)).toBe(true);
+
+    advanceTo(audio.context, audio.context.currentTime + 3);
+    expect(drip.disconnected).toBe(true);
   });
 });
 

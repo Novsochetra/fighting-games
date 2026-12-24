@@ -1,4 +1,5 @@
 import { Howl, Howler } from '../../../vendor/howler/howler.js';
+import { letGoWhenEnded } from './let-go.js';
 import { createReel, isStill, stopReel, unloadReel } from './reel.js';
 
 // Howler's own volumes stop at 1, and the songs are cut with room to spare
@@ -6,6 +7,7 @@ const LEVEL = 1.6;
 
 export const createTape = () => ({
   bus: null,
+  drain: null,
   reels: [],
   playing: null,
   next: null,
@@ -18,18 +20,20 @@ export const createTape = () => ({
 function joinHowler({ context }) {
   const bus = context.createGain();
   bus.gain.value = LEVEL;
+
+  const drain = context.createGain();
+  drain.gain.value = 0;
+  drain.connect(context.destination);
+
   Object.assign(Howler, {
     ctx: context,
     masterGain: bus,
     state: 'running',
     autoUnlock: false,
     autoSuspend: false,
-    // what it swaps a stopped song for, or a phone keeps the song in memory; it makes one only as it
-    // unlocks a context itself
-    _scratchBuffer: context.createBuffer(1, 1, 22050),
   });
 
-  return bus;
+  return { bus, drain };
 }
 
 function loadAnswers(tape, { file, level, clips }) {
@@ -43,7 +47,10 @@ function loadAnswers(tape, { file, level, clips }) {
 export function holdReels(audio, sources) {
   const { tape } = audio.score;
   if (sources.length) {
-    tape.bus ??= joinHowler(audio);
+    if (!tape.bus) {
+      Object.assign(tape, joinHowler(audio));
+    }
+
     loadAnswers(tape, sources[0].answers);
   }
 
@@ -54,9 +61,16 @@ export function holdReels(audio, sources) {
   tape.reels = [...kept, ...missing.map(createReel)];
 }
 
-export const plugTape = ({ bus }, desk) => bus?.connect(desk.bus);
+function leadTo(bus, destination) {
+  bus?.disconnect();
+  bus?.connect(destination);
+}
 
-export const unplugTape = ({ bus }) => bus?.disconnect();
+export const plugTape = ({ bus }, desk) => leadTo(bus, desk.bus);
+
+// cut off at once, but run on into a silent drain: a song that is taken out of the audio graph
+// never ends in Safari, which then keeps it in memory
+export const unplugTape = ({ bus, drain }) => leadTo(bus, drain);
 
 export function stopTape(tape) {
   if (tape.playing) {
@@ -68,6 +82,8 @@ export function stopTape(tape) {
 
 export function playAnswer({ answers }, { clip, level }) {
   if (answers?.howl.state() === 'loaded') {
-    answers.howl.volume(level * answers.level, answers.howl.play(clip));
+    const id = answers.howl.play(clip);
+    answers.howl.volume(level * answers.level, id);
+    letGoWhenEnded(answers.howl, id);
   }
 }

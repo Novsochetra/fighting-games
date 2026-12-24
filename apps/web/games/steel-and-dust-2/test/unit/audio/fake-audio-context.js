@@ -24,7 +24,8 @@ function createParam(value) {
 function createNode(context, kind, { params = {}, fields = {}, scheduled = false } = {}) {
   const node = { kind, connections: [], ...fields };
   for (const [name, value] of Object.entries(params)) {
-    node[name] = createParam(value);
+    // what turns a knob of a node is heard through that node
+    node[name] = Object.assign(createParam(value), { connections: node.connections });
   }
 
   node.connect = (destination) => {
@@ -40,7 +41,11 @@ function createNode(context, kind, { params = {}, fields = {}, scheduled = false
     node.starts = [];
     node.stops = [];
     node.onended = null;
-    node.start = (...args) => node.starts.push(args);
+    node.start = (...args) => {
+      node.starts.push(args);
+      // a start that is already past means at once
+      node.startsAt = Math.max(args[0] ?? 0, context.currentTime);
+    };
     node.stop = (...args) => node.stops.push(args);
   }
 
@@ -130,22 +135,29 @@ export function createFakeAudioContext({ state = 'suspended', resumeTo = 'runnin
   return context;
 }
 
-// when a scheduled source stops: its own stop time, or the end of its buffer
+// when a scheduled source stops: its own stop time, or the end of its buffer, which a loop has not
 function endTime(node) {
   if (node.stops.length) {
-    return node.stops.at(-1)[0];
+    return node.stops.at(-1)[0] ?? 0;
   }
 
-  const duration = node.buffer ? node.buffer.duration / node.playbackRate.value : 0;
+  if (node.loop) {
+    return Infinity;
+  }
 
-  return (node.starts[0]?.[0] ?? 0) + duration;
+  const [, , clip = node.buffer?.duration ?? 0] = node.starts[0];
+
+  return node.startsAt + clip / (node.playbackRate?.value ?? 1);
 }
 
-// moves the clock on and fires `onended` on every source that has stopped by then, once
+const isOver = (node, time) => Boolean(node.starts?.length) && !node.ended && endTime(node) <= time;
+
+// moves the clock on and fires `onended` on every source that has stopped by then, once; one that no
+// longer leads to the destination never ends, as in Safari
 export function advanceTo(context, time) {
   context.currentTime = time;
   for (const node of context.nodes) {
-    if (node.starts?.length && !node.ended && endTime(node) <= time) {
+    if (isOver(node, time) && reaches(node, context.destination)) {
       node.ended = true;
       node.onended?.();
     }

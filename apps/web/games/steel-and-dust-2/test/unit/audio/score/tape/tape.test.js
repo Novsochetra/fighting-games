@@ -37,7 +37,9 @@ describe('the tape', () => {
     expect(reaches(Howler.masterGain, context.destination)).toBe(true);
 
     unplugTape(tape);
-    expect(Howler.masterGain.disconnected).toBe(true);
+    expect(reaches(Howler.masterGain, desk.bus)).toBe(false);
+    expect(reaches(Howler.masterGain, context.destination)).toBe(true);
+    expect(tape.drain.gain.value).toBe(0);
   });
 
   it('loads a song once, and one set of answers for them all', () => {
