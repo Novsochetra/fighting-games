@@ -178,7 +178,7 @@ on a tap, click or key, as phones ask, and rests it while the page is hidden. Ga
 ### Howler
 
 `packages/howler/` is howler.js 2.2.4, which plays sound files, for the games that have recorded songs
-(Steel & Dust 2 and From Nothing). It ships only as a script that leaves its names on the page, which
+(Steel & Dust 2 and The Universe). It ships only as a script that leaves its names on the page, which
 a browser cannot import, so `src/vendor/howler.js` is its core build with the exports of an ES module
 round it, and its licence beside it.
 
@@ -186,7 +186,7 @@ round it, and its licence beside it.
 
 `packages/recording/` is what a game's tests need to record a run and play it again.
 `portable-math.js` (`withPortableMath`) rounds what Apple's arm64 and x64 round differently, so a run
-recorded on one is the same on the other (Garuda Skies' matches, From Nothing's histories).
+recorded on one is the same on the other (Garuda Skies' matches, The Universe's histories).
 
 ### Touch pad and skins
 

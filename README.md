@@ -10,7 +10,7 @@ It runs on Railway, with Postgres for the supporters list (`docs/deploy-railway.
 
 | Game                               | Folder                                                                          |
 | ---------------------------------- | ------------------------------------------------------------------------------- |
-| From Nothing, a universe to start  | [`apps/web/games/from-nothing/`](apps/web/games/from-nothing/README.md)         |
+| The Universe, started by you       | [`apps/web/games/the-universe/`](apps/web/games/the-universe/README.md)         |
 | Garuda Skies, a pixel jet dogfight | [`apps/web/games/garuda-skies/`](apps/web/games/garuda-skies/README.md)         |
 | Steel & Dust, a pixel-art brawler  | [`apps/web/games/steel-and-dust/`](apps/web/games/steel-and-dust/README.md)     |
 | Steel & Dust 2, its next missions  | [`apps/web/games/steel-and-dust-2/`](apps/web/games/steel-and-dust-2/README.md) |

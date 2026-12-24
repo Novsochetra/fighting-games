@@ -1,0 +1,15 @@
+{
+  "id": "the-universe",
+  "title": "The Universe",
+  "tagline": "Start a universe, then walk in it",
+  "description": "There is nothing, until you press the button. Start the big bang, watch a star explode and planets form, and see plants and animals evolve over billions of years. Fly your ship down to any world, walk among its animals, change its water, air or weather, then travel on to other stars, black holes and galaxies on a map with no edge.",
+  "genre": "Space exploration",
+  "players": "1 player",
+  "year": 2026,
+  "controls": ["Mouse", "Keyboard", "Touch"],
+  "pixelArt": false,
+  "cover": "assets/icons/icon-512.png",
+  "banner": "assets/key-art/banner.jpg",
+  "poster": "assets/key-art/poster.jpg",
+  "screenshot": "assets/screenshots/ship.jpg"
+}

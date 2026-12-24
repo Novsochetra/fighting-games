@@ -24,7 +24,7 @@ changing structure.
 @docs/coding-style.md
 
 - Lint holds files to 150 lines, functions to 40 lines, complexity 10, depth 3 and 4 parameters.
-- From Nothing (`apps/web/games/from-nothing/`) came in whole from a page of its own. The project's
+- The Universe (`apps/web/games/the-universe/`) came in whole from a page of its own. The project's
   owner let that code off the style checks, in lint and in review, until it is split up: in `src/`
   the sizes, names, layout, nested ternaries, reassigned and shadowed names, `== null` and raw
   colors. Every other rule holds, and code new to it follows them all.

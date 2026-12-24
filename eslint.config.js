@@ -38,7 +38,7 @@ const typescript = {
   '@typescript-eslint/no-shadow': 'error',
 };
 
-// From Nothing came in whole from a page of its own, in long files with short names. Its style rules
+// The Universe came in whole from a page of its own, in long files with short names. Its style rules
 // wait until it is split up; the rules that catch mistakes hold for it as for every game.
 const arrivedWhole = {
   ...Object.fromEntries(Object.keys(sizeAndComplexity).map((rule) => [rule, 'off'])),
@@ -101,11 +101,12 @@ export default [
     rules: { 'local/no-raw-hex': 'off' },
   },
   {
-    files: ['apps/web/games/from-nothing/src/**/*.js'],
+    files: ['apps/web/games/the-universe/src/**/*.js'],
     ignores: [
-      'apps/web/games/from-nothing/src/{art,data,hud,input,motion,sound}/**/*.js',
-      'apps/web/games/from-nothing/src/sim/{clear-air,dawn-story,era-text,galaxy-history,galaxy-words,scale,star-fate}.js',
-      'apps/web/games/from-nothing/src/view/{dawn,dawn-timeline,galaxy-looks,lean,rehearsal,soft-picture,spray,torch}.js',
+      'apps/web/games/the-universe/src/{art,data,hud,input,motion,sound}/**/*.js',
+      'apps/web/games/the-universe/src/view/{suit,craft,sculpt}/**/*.js',
+      'apps/web/games/the-universe/src/sim/{clear-air,dawn-story,era-text,galaxy-history,galaxy-words,scale,star-fate}.js',
+      'apps/web/games/the-universe/src/view/{dawn,dawn-timeline,galaxy-looks,lean,rehearsal,soft-picture,spray,torch}.js',
     ],
     rules: arrivedWhole,
   },
