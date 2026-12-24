@@ -1,13 +1,14 @@
 import { describe, expect, it } from 'vitest';
+import { VIEW_WIDTH } from '../../../../src/config.js';
 import { drawLayerPicture } from '../../../../src/render/scene/layer-warp.js';
 
 const image = { width: 100, height: 40 };
 
-function drawsOf(layer, tick, turn) {
+function drawsOf(layer, tick, turn, x = 10) {
   const draws = [];
   const context = { drawImage: (...args) => draws.push(args) };
 
-  drawLayerPicture(context, { image, ...layer }, { x: 10, y: 5, tick, turn });
+  drawLayerPicture(context, { image, ...layer }, { x, y: 5, tick, turn });
 
   return draws;
 }
@@ -17,6 +18,29 @@ const rowsAt = (draws) => draws.filter((draw) => draw.length === 9);
 describe('a layer that moves within itself', () => {
   it('is drawn whole and still when it asks for nothing', () => {
     expect(drawsOf({}, 0)).toEqual([[image, 10, 5]]);
+  });
+
+  it('lays only the painted part of its picture', () => {
+    const box = [20, 8, 30, 12];
+
+    expect(drawsOf({ box }, 0)).toEqual([[image, 20, 8, 30, 12, 30, 13, 30, 12]]);
+    expect(drawsOf({ box: [0, 0, 0, 0] }, 0)).toEqual([]);
+  });
+
+  it('is not laid while its painted part is well off the screen', () => {
+    const box = [0, 0, 30, 40];
+
+    expect(drawsOf({ box }, 0, 0, VIEW_WIDTH + 200)).toEqual([]);
+    expect(drawsOf({ box }, 0, 0, -200)).toEqual([]);
+    expect(drawsOf({ box }, 0, 0, -20)).toHaveLength(1);
+  });
+
+  it('lays neighbouring strips that sway alike as one, with no row left out', () => {
+    const hang = { from: 4, to: 40, amount: 2, period: 200 };
+    const strips = rowsAt(drawsOf({ hang }, 75)).filter((draw) => draw[2] >= 4);
+
+    expect(strips.length).toBeLessThanOrEqual(3);
+    expect(strips.reduce((rows, draw) => rows + draw[4], 0)).toBe(36);
   });
 
   it("shows only down to its shore's water while it comes up from behind it", () => {

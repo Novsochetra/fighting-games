@@ -2,7 +2,9 @@ import { describe, expect, it } from 'vitest';
 import { VIEW_HEIGHT, VIEW_WIDTH } from '../../../../src/config.js';
 import { MISSIONS } from '../../../../src/data/missions/index.js';
 import {
+  clipInside,
   clipOutside,
+  coversView,
   raggedX,
   zoneGroundStretches,
 } from '../../../../src/render/scene/zone-grounds.js';
@@ -43,5 +45,44 @@ describe("a zone's own ground", () => {
     expect(log[0]).toBe('beginPath()');
     expect(log).toContain('clip(evenodd)');
     expect(log.filter((call) => call === 'closePath()')).toHaveLength(1);
+  });
+
+  it('hides the road below only once grounds side by side fill the whole view', () => {
+    const [start, middle, end] = [80, 100 + VIEW_WIDTH / 2, 120 + VIEW_WIDTH];
+
+    expect(coversView([{ from: start, to: end }], 100)).toBe(true);
+    expect(
+      coversView(
+        [
+          { from: middle, to: end },
+          { from: start, to: middle },
+        ],
+        100,
+      ),
+    ).toBe(true);
+    expect(coversView([{ from: start, to: middle }], 100)).toBe(false);
+    expect(
+      coversView(
+        [
+          { from: start, to: middle },
+          { from: middle + 1, to: end },
+        ],
+        100,
+      ),
+    ).toBe(false);
+    expect(coversView([], 100)).toBe(false);
+  });
+
+  it('is cut to its ragged edge only while an edge of it is in view', () => {
+    const clipsAt = (cameraX) => {
+      const { context, log } = createRecordingContext(null);
+      clipInside(context, { from: 0, to: 2000 }, cameraX);
+
+      return log.filter((call) => call.startsWith('clip'));
+    };
+
+    expect(clipsAt(800)).toEqual([]);
+    expect(clipsAt(0)).toHaveLength(1);
+    expect(clipsAt(2000 - VIEW_WIDTH)).toHaveLength(1);
   });
 });

@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { createGameView } from '../../../src/boot/game-view.js';
 import { renderFrame } from '../../../src/render/render-frame.js';
 import { FakeImage } from '../../support/fake-image.js';
@@ -19,6 +19,7 @@ class BrowserImage extends FakeImage {
   }
 
   set src(value) {
+    this.path = value;
     super.src = value;
     this.loadListeners.forEach((listener) => listener());
   }
@@ -38,6 +39,7 @@ function browserCanvas() {
 
 const browserWindow = {
   Image: BrowserImage,
+  navigator: { userAgentData: {} },
   createImageBitmap: async (image) => ({ recordingId: () => `bitmap(${image.name})` }),
   document: { createElement: () => browserCanvas() },
 };
@@ -63,5 +65,18 @@ describe('sprites redecoded in the middle of a fight', () => {
     const made = view.loaders.createCanvas(8, 8);
     made.getContext('2d').drawImage(strip, 0, 0);
     expect(made.recording.log.at(-1)).toMatch(/^drawImage\(bitmap\(/);
+  });
+
+  it("keeps no bitmap of a road's own pictures, thousands of them, only of the sprites", async () => {
+    const createImageBitmap = vi.fn(browserWindow.createImageBitmap);
+    const window = { ...browserWindow, createImageBitmap };
+    const view = createGameView({ window, canvas: browserCanvas() });
+    renderFrame(createPlayingGame({ settings: { hero: 'moss' } }), view);
+    await settle();
+
+    const kept = createImageBitmap.mock.calls.map(([image]) => image.path);
+    expect(Object.keys(view.backdrops)).not.toEqual([]);
+    expect(kept.some((path) => path.includes('sprites/'))).toBe(true);
+    expect(kept.filter((path) => path.includes('backdrops/'))).toEqual([]);
   });
 });

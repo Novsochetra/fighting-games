@@ -8,10 +8,10 @@ import { ridePieces } from '../ride/ride-art.js';
 import { tilePieces } from '../tiles/tile-kits.js';
 import { topplePieces } from './topple-art.js';
 
-// each mission's painted layers are loaded once: ahead of time while the mission before it is
+// each mission's painted layers are loaded once a visit: ahead of time while the mission before it is
 // fought, or the first time the mission is drawn
 export function backdropFor(view, themeId) {
-  view.backdrops[themeId] ||= loadPaintedBackdrop(view.loaders, PAINTED_BACKDROPS[themeId]);
+  view.backdrops[themeId] ||= loadPaintedBackdrop(view.roadLoaders, PAINTED_BACKDROPS[themeId]);
 
   return view.backdrops[themeId];
 }
@@ -63,9 +63,30 @@ export function backdropSettled(backdrop) {
   return allIn.has(backdrop);
 }
 
+// a run holds the road it is on and the one it goes to, never every road it has been down: each is
+// some two thousand pictures more, and nothing else ever lets go of them
+function keepRoads(view, missionIndex) {
+  if (view.roadsKeptFor === missionIndex) {
+    return;
+  }
+
+  view.roadsKeptFor = missionIndex;
+
+  const next = nextMission(missionIndex);
+  const kept = [missionIndex, ...(next === undefined ? [] : [next])];
+  const themes = new Set(kept.map((index) => missionAt(index).theme));
+
+  for (const theme of Object.keys(view.backdrops)) {
+    if (!themes.has(theme)) {
+      delete view.backdrops[theme];
+    }
+  }
+}
+
 // a mission is drawn and its clock runs only once its own road is in; then the next mission's road
 // starts loading, so walking on to it rarely has to wait
 export function missionRoadLoaded(view, missionIndex) {
+  keepRoads(view, missionIndex);
   if (!backdropSettled(backdropFor(view, missionAt(missionIndex).theme))) {
     return false;
   }

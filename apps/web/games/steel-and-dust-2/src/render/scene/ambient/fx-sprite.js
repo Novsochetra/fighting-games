@@ -19,13 +19,13 @@ export function loadFx(loaders, spec) {
     names.map((name) => {
       const path = fxPath(spec.folder, name);
 
-      return [name, loadBackdropImage(loaders, path, (piece) => shadeFx(loaders, piece))];
+      return [name, Object.assign(loadBackdropImage(loaders, path), { loaders })];
     }),
   );
 }
 
-// a dark copy of a piece's shape, made once as it loads, to edge it where it must read against a
-// pale sky
+// a dark copy of a piece's shape, to edge it where it must read against a pale sky; made as it is
+// first asked for, as few of a road's hundreds of pieces ever are
 export function shadeFx(loaders, piece) {
   const { width, height } = piece.image;
   const edge = loaders.createCanvas(width, height);
@@ -38,6 +38,10 @@ export function shadeFx(loaders, piece) {
 }
 
 function drawEdge(context, piece, { x, y, width, height, alpha }) {
+  if (alpha && !piece.edge && piece.loaders) {
+    shadeFx(piece.loaders, piece);
+  }
+
   if (!alpha || !piece.edge) {
     return;
   }

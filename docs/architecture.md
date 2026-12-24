@@ -1215,6 +1215,10 @@ Chrome lets go of a drawn sprite's decoded pixels when it likes and decodes them
 draw, which held a busy fight's frame for 50 to 80 ms. So each sprite the game loads is also made
 into a bitmap that stays decoded, and the canvases the game draws on are handed that bitmap in
 the image's place (`src/boot/decoded-images.js`, wired by `createGameView` in `src/boot/game-view.js`).
+In Steel & Dust 2 only Chromium gets the bitmaps, and only for sprites, never for a road's own
+pictures. Safari keeps its pictures decoded by itself; there each bitmap is a second copy in memory
+that it turns to the screen's format draw after draw, and a road of two thousand pictures ran at two
+frames a second and heated the phone.
 
 The touch controls are drawn by the touch pad (see Touch pad and skins) from a skin in
 `src/data/skins/`: `classic` is the controls as they always stood, placing nothing, so
@@ -2214,8 +2218,23 @@ landing spot.
 The loop runs the simulation at exactly 60 ticks a second and renders once per animation frame.
 A frame that runs several ticks offsets each tick's sounds (`audio.setTickOffset`) so they keep their spacing.
 
+A frame of Steel & Dust 2 lays only what shows, as a phone pays for a clear or hidden pixel as much as
+for a painted one:
+
+- A zone scene's layer is a picture as large as the screen and mostly clear, so only its painted part
+  is laid, and only while that is near the screen (`layer-warp.js`). The parts are data,
+  `src/data/backdrops/painted-boxes/`, read off the pictures by `node tools/painted_boxes.js`: run it
+  after a layer's picture changes (`test/unit/data/painted-boxes.test.js` fails until then).
+- Strips of a swaying layer that move alike are laid as one.
+- The road is not drawn under grounds that cover the view (`coversView` in `zone-grounds.js`), and a
+  ground with no edge in view is not clipped: a ragged clip is a mask the graphics chip waits for.
+
 Long sessions must not grow:
 
+- A run of Steel & Dust 2 holds the pictures of the road it is on and the next one, and lets go of
+  every road before them (`keepRoads` in `src/render/scene/backdrop.js`). The zones of one road stay
+  together: the browser decodes a picture only as it is drawn, so letting go of them zone by zone
+  saves some 15 MB of 200 and would have to load them again on a walk back.
 - Every one-shot sound and every step of the music is built through `playOneShot`
   (`src/audio/live/one-shot.js`), and bank voices release themselves the same way: when the last
   source ends, every node it built is disconnected. Safari keeps connected nodes in the audio graph,

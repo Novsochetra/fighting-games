@@ -3,8 +3,11 @@ import { createDecodedImages } from '../../../src/boot/decoded-images.js';
 
 class FakeImage extends EventTarget {}
 
-function fakeWindow(createImageBitmap) {
-  return { Image: FakeImage, ...(createImageBitmap && { createImageBitmap }) };
+// only Chromium's navigator has `userAgentData`
+const CHROMIUM = { userAgentData: {} };
+
+function fakeWindow(createImageBitmap, navigator = CHROMIUM) {
+  return { Image: FakeImage, navigator, ...(createImageBitmap && { createImageBitmap }) };
 }
 
 const settle = () => new Promise((resolve) => setTimeout(resolve, 0));
@@ -43,5 +46,14 @@ describe('sprites kept decoded', () => {
   it('makes plain images in a browser with no bitmaps', () => {
     const withoutBitmaps = createDecodedImages(fakeWindow(null));
     expect(withoutBitmaps.createImage()).toBeInstanceOf(FakeImage);
+  });
+
+  it("makes no bitmap of a road's pictures, which are thousands", async () => {
+    const createImageBitmap = vi.fn(async () => ({}));
+    const { createPlainImage } = createDecodedImages(fakeWindow(createImageBitmap));
+    createPlainImage().dispatchEvent(new Event('load'));
+    await settle();
+
+    expect(createImageBitmap).not.toHaveBeenCalled();
   });
 });

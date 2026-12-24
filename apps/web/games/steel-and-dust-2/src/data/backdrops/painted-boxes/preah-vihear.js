@@ -1,0 +1,21 @@
+// written by tools/painted_boxes.js
+export const PREAH_VIHEAR_BOXES = {
+  'causeway-far': [1, 110, 662, 106],
+  'causeway-front': [20, 188, 348, 28],
+  'causeway-mid': [40, 83, 736, 97],
+  'causeway-near': [20, 141, 815, 48],
+  'cloud-shadows': [65, 91, 265, 66],
+  'clouds-far': [0, 136, 504, 80],
+  'clouds-near': [0, 136, 504, 80],
+  'edge-front': [130, 212, 8, 4],
+  'foot-far': [1, 112, 778, 75],
+  'foot-front': [20, 190, 553, 26],
+  'foot-mid': [40, 45, 578, 135],
+  'foot-near': [60, 71, 708, 109],
+  'stairs-far': [1, 0, 552, 216],
+  'stairs-front': [8, 0, 664, 216],
+  'stairs-mid': [10, 85, 723, 95],
+  'stairs-pillars': [372, 169, 232, 47],
+  'wisps-foot': [10, 25, 457, 53],
+  'wisps-ridge': [10, 35, 482, 64],
+};

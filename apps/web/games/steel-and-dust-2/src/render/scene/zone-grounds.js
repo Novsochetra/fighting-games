@@ -51,6 +51,20 @@ function traceStretch(context, { from, to }) {
   context.closePath();
 }
 
+export const insideEdges = ({ from, to }) => ({ from: from + RAGGED, to: to - RAGGED });
+
+// grounds side by side over the whole view leave nothing of the road under them to see: its turf
+// and stones were hundreds of shapes a frame, every one clipped away
+export function coversView(grounds, cameraX) {
+  const byStart = [...grounds].sort((first, second) => first.from - second.from);
+  const reached = byStart.reduce(
+    (edge, { from, to }) => (from <= edge ? Math.max(edge, to) : edge),
+    cameraX - RAGGED,
+  );
+
+  return reached >= cameraX + VIEW_WIDTH + RAGGED;
+}
+
 // the road's own ground is drawn everywhere but a zone's stretch, and the zone's only there; a
 // tiled zone's stretch (`cutouts`) ends on a straight edge, as its blocks do
 export function clipOutside(context, stretches, { cameraX, cutouts = [] }) {
@@ -61,7 +75,12 @@ export function clipOutside(context, stretches, { cameraX, cutouts = [] }) {
   context.clip('evenodd');
 }
 
-export function clipInside(context, stretch) {
+// a ragged clip is a mask the graphics chip stops for, so a stretch with no edge in view has none
+export function clipInside(context, stretch, cameraX) {
+  if (coversView([insideEdges(stretch)], cameraX)) {
+    return;
+  }
+
   context.beginPath();
   traceStretch(context, stretch);
   context.clip();

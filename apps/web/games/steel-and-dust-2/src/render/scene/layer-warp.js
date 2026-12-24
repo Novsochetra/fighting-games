@@ -1,3 +1,6 @@
+import { VIEW_WIDTH } from '../../config.js';
+import { lastOf } from '../../lib/lists.js';
+
 const PLUME_ROWS = 3;
 const RIPPLE_ROWS = 2;
 const HANG_ROWS = 3;
@@ -47,45 +50,70 @@ function bendOf(layer) {
   return null;
 }
 
-function drawRows(context, image, { from, to, x, y }) {
-  if (to > from) {
-    const width = image.width;
-    context.drawImage(image, 0, from, width, to - from, x, y + from, width, to - from);
+// most of a layer's picture is clear, and a clear pixel costs a phone as much as a painted one: only
+// the part within its painted `box` ([x, y, width, height], data/backdrops/painted-boxes/) is laid, and none of it
+// once that is off the screen, however a shake or a ride has moved the world
+const OFF_SCREEN = 64;
+
+const paintedBox = ({ box, image }) => box ?? [0, 0, image.width, image.height];
+
+const isSeen = (left, width) => left < VIEW_WIDTH + OFF_SCREEN && left + width > -OFF_SCREEN;
+
+function drawRows(context, layer, { from, to, x, y }) {
+  const [left, top, width, height] = paintedBox(layer);
+  const first = Math.max(from, top);
+  const rows = Math.min(to, top + height) - first;
+  if (rows > 0 && width > 0 && isSeen(x + left, width)) {
+    context.drawImage(layer.image, left, first, width, rows, x + left, y + first, width, rows);
+  }
+}
+
+// neighbouring strips that a bend moves alike are laid as one: a sway of a pixel or two is some four
+// pictures instead of sixty
+function bentRuns(bend, { tick, turn }) {
+  const runs = [];
+  for (let row = bend.from; row < bend.to; row += bend.rows) {
+    const shift = bend.shift(bend.by, row, tick, turn);
+    const to = Math.min(bend.to, row + bend.rows);
+    const last = lastOf(runs);
+    if (last?.shift === shift) {
+      last.to = to;
+    } else {
+      runs.push({ from: row, to, shift });
+    }
+  }
+
+  return runs;
+}
+
+function drawWhole(context, layer, { x, y }) {
+  if (layer.box) {
+    drawRows(context, layer, { from: 0, to: layer.image.height, x, y });
+  } else {
+    context.drawImage(layer.image, x, y);
   }
 }
 
 // one that comes up from behind a far shore (`sinkY`) shows only down to that shore's water (`until`,
 // a row of the screen), or its feet would lie on the water before it
-function drawDown(context, { image, until }, { x, y }) {
-  drawRows(context, image, { from: 0, to: Math.min(image.height, until - y), x, y });
-}
-
 export function drawLayerPicture(context, layer, { x, y, tick, turn = 0 }) {
+  const { until, image } = layer;
+  if (until !== undefined) {
+    drawRows(context, layer, { from: 0, to: Math.min(image.height, until - y), x, y });
+
+    return;
+  }
+
   const bend = bendOf(layer);
-  if (layer.until !== undefined) {
-    drawDown(context, layer, { x, y });
-
-    return;
-  }
-
   if (!bend) {
-    context.drawImage(layer.image, x, y);
+    drawWhole(context, layer, { x, y });
 
     return;
   }
 
-  const { image } = layer;
-
-  drawRows(context, image, { from: 0, to: bend.from, x, y });
-  drawRows(context, image, { from: bend.to, to: image.height, x, y });
-
-  for (let row = bend.from; row < bend.to; row += bend.rows) {
-    const shift = bend.shift(bend.by, row, tick, turn);
-    drawRows(context, image, {
-      from: row,
-      to: Math.min(bend.to, row + bend.rows),
-      x: x + shift,
-      y,
-    });
+  drawRows(context, layer, { from: 0, to: bend.from, x, y });
+  drawRows(context, layer, { from: bend.to, to: image.height, x, y });
+  for (const { from, to, shift } of bentRuns(bend, { tick, turn })) {
+    drawRows(context, layer, { from, to, x: x + shift, y });
   }
 }

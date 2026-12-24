@@ -1,5 +1,5 @@
-import { describe, expect, it } from 'vitest';
-import { drawFx, fxPath, shadeFx } from '../../../../src/render/scene/ambient/fx-sprite.js';
+import { describe, expect, it, vi } from 'vitest';
+import { drawFx, fxPath } from '../../../../src/render/scene/ambient/fx-sprite.js';
 import { createPainter } from '../../../../src/render/painter.js';
 import { RecordingCanvas, createRecordingContext } from '../../../support/recording-canvas.js';
 import { drawnPieces, fakeFx } from './fx-fakes.js';
@@ -45,10 +45,17 @@ describe('painted light', () => {
     expect(fxPath('assets/road', 'dress/duck-0')).toBe('assets/road/dress/duck-0.png');
   });
 
-  it('makes its dark edge once, as it loads', () => {
-    const piece = { image: { width: 5, height: 7 } };
-    shadeFx({ createCanvas: () => new RecordingCanvas() }, piece);
+  it('makes its dark edge once, as it is first asked for', () => {
+    const createCanvas = vi.fn(() => new RecordingCanvas());
+    const sprites = fakeFx(['fx-orb']);
+    const piece = Object.assign(sprites['fx-orb'], { edge: null, loaders: { createCanvas } });
 
+    drawn(sprites, { x: 4, y: 6 });
+    expect(createCanvas).not.toHaveBeenCalled();
+
+    drawn(sprites, { x: 4, y: 6, edge: 0.5 });
+    drawn(sprites, { x: 4, y: 6, edge: 0.5 });
+    expect(createCanvas).toHaveBeenCalledOnce();
     expect(piece.edge.getContext('2d').globalCompositeOperation).toBe('source-in');
   });
 });

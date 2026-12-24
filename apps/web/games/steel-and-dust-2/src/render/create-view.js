@@ -9,13 +9,22 @@ import { loadLakeSprites } from './scene/lake-sprites.js';
 import { loadPlatformSprites } from './scene/platforms.js';
 import { loadPropSprites } from './scene/props/prop-sprites.js';
 
-// everything the renderer keeps between frames
-export function createView({ context, createCanvas, createImage, baseUrl }) {
+// everything the renderer keeps between frames; a road's pictures may be made another way than the
+// sprites (`createRoadImage`), as it has thousands of small ones and a sheet is few and large
+export function createView({
+  context,
+  createCanvas,
+  createImage,
+  createRoadImage = createImage,
+  baseUrl,
+}) {
   context.imageSmoothingEnabled = false;
   const view = {
     painter: createPainter(context, createCanvas),
     backdrops: {},
     loaders: { createImage, createCanvas, baseUrl },
+    roadLoaders: { createImage: createRoadImage, createCanvas, baseUrl },
+    roadsKeptFor: null,
     enemySheets: loadEnemySprites({ createImage, createCanvas, baseUrl }),
     fxSheets: loadFxSheets({ createImage, createCanvas, baseUrl }),
     propSheets: loadPropSprites({ createImage, baseUrl }),

@@ -24037,141 +24037,141 @@
   {
    "tick": 0,
    "frame": {
-    "calls": 2187,
-    "digest": "66c0a9b520cc0fa7"
+    "calls": 961,
+    "digest": "f95d894a60899d77"
    }
   },
   {
    "tick": 240,
    "frame": {
-    "calls": 2432,
-    "digest": "1d1d5b7523ab8d0c"
+    "calls": 1145,
+    "digest": "263598bf0f37e165"
    }
   },
   {
    "tick": 480,
    "frame": {
-    "calls": 2791,
-    "digest": "cc10f8aed34f2f3f"
+    "calls": 1492,
+    "digest": "7510aacafba8ffb9"
    }
   },
   {
    "tick": 720,
    "frame": {
-    "calls": 2796,
-    "digest": "1e1cc73e171d4125"
+    "calls": 1503,
+    "digest": "66c48147022c27db"
    }
   },
   {
    "tick": 960,
    "frame": {
-    "calls": 2568,
-    "digest": "cf883cb0f9f2cf81"
+    "calls": 1275,
+    "digest": "dea10af1214ae967"
    }
   },
   {
    "tick": 1200,
    "frame": {
-    "calls": 2749,
-    "digest": "70e9d64fd07d8a12"
+    "calls": 1416,
+    "digest": "8e5558b59a9505ea"
    }
   },
   {
    "tick": 1440,
    "frame": {
-    "calls": 2760,
-    "digest": "716c396704f843f7"
+    "calls": 1453,
+    "digest": "168bf5b4f3cee7b8"
    }
   },
   {
    "tick": 1680,
    "frame": {
-    "calls": 2617,
-    "digest": "54d85c9c1b93551b"
+    "calls": 1283,
+    "digest": "7a3ab7880bfe00bb"
    }
   },
   {
    "tick": 1920,
    "frame": {
-    "calls": 2497,
-    "digest": "c6eac16693100ca1"
+    "calls": 1167,
+    "digest": "28c0b05bf262345b"
    }
   },
   {
    "tick": 2160,
    "frame": {
-    "calls": 3674,
-    "digest": "658d13e5fbe76746"
+    "calls": 2364,
+    "digest": "2ee4c916cec6a13b"
    }
   },
   {
    "tick": 2400,
    "frame": {
-    "calls": 2679,
-    "digest": "8f4929816611ca75"
+    "calls": 1387,
+    "digest": "2a1db2dfc5c0d200"
    }
   },
   {
    "tick": 2640,
    "frame": {
-    "calls": 2496,
-    "digest": "ea4a71d27384e7df"
+    "calls": 1206,
+    "digest": "19eb8c8b99d3e774"
    }
   },
   {
    "tick": 2880,
    "frame": {
-    "calls": 2860,
-    "digest": "b582fc0b2547c770"
+    "calls": 1568,
+    "digest": "4416d62b03dc0514"
    }
   },
   {
    "tick": 3120,
    "frame": {
-    "calls": 2558,
-    "digest": "c65131bca28be61f"
+    "calls": 1268,
+    "digest": "87de524160585156"
    }
   },
   {
    "tick": 3360,
    "frame": {
-    "calls": 3362,
-    "digest": "2719b588f65bde46"
+    "calls": 2094,
+    "digest": "123c623168607887"
    }
   },
   {
    "tick": 3600,
    "frame": {
-    "calls": 3925,
-    "digest": "89c117723e0409cb"
+    "calls": 2710,
+    "digest": "fec3103c90dfeda6"
    }
   },
   {
    "tick": 3840,
    "frame": {
-    "calls": 4376,
-    "digest": "4a6d09715fe2585b"
+    "calls": 3144,
+    "digest": "4ef9e72815630646"
    }
   },
   {
    "tick": 4080,
    "frame": {
-    "calls": 5011,
-    "digest": "370dc9ce64442abb"
+    "calls": 3767,
+    "digest": "90e0e29db20f2c55"
    }
   },
   {
    "tick": 4320,
    "frame": {
-    "calls": 4067,
-    "digest": "50c2d0306d5150f9"
+    "calls": 2794,
+    "digest": "6327fe97569f96d4"
    }
   },
   {
    "tick": 4560,
    "frame": {
-    "calls": 4263,
-    "digest": "b4353a4004beebf9"
+    "calls": 2993,
+    "digest": "c074a5e4c1c20828"
    }
   }
  ]

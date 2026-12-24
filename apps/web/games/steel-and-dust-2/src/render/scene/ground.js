@@ -1,7 +1,13 @@
 import { floorBelow, groundAt } from '../../sim/stage/terrain.js';
 import { windState } from '../../sim/stage/wind.js';
 import { drawnSurface, drawTerrainGround } from './terrain-ground.js';
-import { clipInside, clipOutside, zoneGroundStretches } from './zone-grounds.js';
+import {
+  clipInside,
+  clipOutside,
+  coversView,
+  insideEdges,
+  zoneGroundStretches,
+} from './zone-grounds.js';
 import { groundShade } from '../tiles/stretch-shading.js';
 import { drawTileStretches, tileStretches } from '../tiles/tile-stretches.js';
 import { daybreakLook } from './daybreak.js';
@@ -62,6 +68,18 @@ function stretchesOf(mission, { zoneGrounds, tiles, cameraX }) {
   };
 }
 
+function drawRoadBetween(painter, { stretches, tiled, road, colors, texture }) {
+  if (coversView([...stretches.map(insideEdges), ...tiled], road.cameraX)) {
+    return;
+  }
+
+  const { context } = painter;
+  context.save();
+  clipOutside(context, stretches, { cameraX: road.cameraX, cutouts: tiled });
+  drawTerrainGround(painter, { ...road, colors, texture });
+  context.restore();
+}
+
 // the road follows the terrain's hills and steps, laid from the backdrop's painted cross-section,
 // and a zone with a ground of its own laid from its own over its stretch, its steps faced with its
 // own rock and its whole strip shown under them; a zone's ground is paving or rock, so no grass
@@ -81,15 +99,12 @@ export function drawGround(painter, { cameraX, colors, tick, terrain, backdrop, 
     return;
   }
 
-  const { context } = painter;
-  context.save();
-  clipOutside(context, stretches, { cameraX, cutouts: tiled });
-  drawTerrainGround(painter, { ...road, colors, texture });
-  context.restore();
+  drawRoadBetween(painter, { stretches, tiled, road, colors, texture });
 
+  const { context } = painter;
   for (const stretch of stretches) {
     context.save();
-    clipInside(context, stretch);
+    clipInside(context, stretch, cameraX);
     drawTerrainGround(painter, {
       ...road,
       colors: { ...colors, grass: null },

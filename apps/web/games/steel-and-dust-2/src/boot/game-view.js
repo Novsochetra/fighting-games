@@ -14,6 +14,7 @@ export function createGameView({ window, canvas }) {
     context: decoded.drawFromBitmaps(canvas.getContext('2d')),
     createCanvas,
     createImage: decoded.createImage,
+    createRoadImage: decoded.createPlainImage,
     baseUrl: '',
   });
 }

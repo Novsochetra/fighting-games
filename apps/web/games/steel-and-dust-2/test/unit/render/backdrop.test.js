@@ -66,6 +66,17 @@ describe('backdrop loading', () => {
     expect(missionRoadLoaded(view, 1)).toBe(false);
   });
 
+  it('lets go of the roads a run has left, and holds the one it is on and the one it goes to', () => {
+    const { view, images } = createLateView();
+    for (const mission of [0, 1, 2]) {
+      missionRoadLoaded(view, mission);
+      images.loadAll();
+      missionRoadLoaded(view, mission);
+    }
+
+    expect(Object.keys(view.backdrops)).toEqual([MISSIONS[2].theme, MISSIONS[3].theme]);
+  });
+
   it('loads nothing more after the last mission', () => {
     const { view, images } = createLateView();
     missionRoadLoaded(view, MISSIONS.length - 1);

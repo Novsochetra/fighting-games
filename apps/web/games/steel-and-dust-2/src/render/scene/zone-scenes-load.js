@@ -1,12 +1,16 @@
+import { PAINTED_BOXES } from '../../data/backdrops/painted-boxes/index.js';
 import { loadBackdropImage as loadImage } from './backdrop-image.js';
 import { loadFlow } from './layer-flows.js';
 import { loadFx } from './ambient/fx-sprite.js';
+
+const boxOf = (folder, { name }) => PAINTED_BOXES[folder]?.[name] ?? null;
 
 // the loaded image marks this same object ready, so the layer's own fields go onto it, and the
 // water that pours over it is loaded beside it
 function loadLayers(loaders, folder, layers = []) {
   return layers.map((layer) =>
     Object.assign(loadImage(loaders, `${folder}/${layer.name}.png`), layer, {
+      box: boxOf(folder, layer),
       flow: layer.flow ? loadFlow(loaders, folder, layer.flow) : null,
     }),
   );

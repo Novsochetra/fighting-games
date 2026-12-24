@@ -1,0 +1,23 @@
+// written by tools/painted_boxes.js
+export const KOH_KER_BOXES = {
+  'moat-front': [270, 150, 1646, 66],
+  'moat-gate-front': [964, 90, 48, 46],
+  'moat-mid': [0, 78, 778, 72],
+  'moat-mid-glass': [0, 150, 778, 29],
+  'moat-pyramid': [0, 17, 900, 137],
+  'moat-pyramid-glass': [0, 150, 900, 46],
+  'moat-water': [0, 150, 1512, 66],
+  'road-canopy': [0, 0, 1820, 62],
+  'road-far': [0, 106, 728, 78],
+  'road-front': [30, 163, 1420, 53],
+  'road-join': [1, 0, 206, 216],
+  'road-mid': [8, 20, 577, 160],
+  'summit-canopy': [67, 196, 637, 20],
+  'summit-crane-front': [56, 72, 261, 96],
+  'summit-front': [250, 182, 681, 34],
+  'tiers-canopy': [0, 138, 1512, 78],
+  'tiers-far': [154, 44, 1246, 40],
+  'tiers-wall': [0, 70, 1500, 74],
+  'upper-canopy': [0, 176, 906, 40],
+  'upper-far': [40, 100, 820, 20],
+};

@@ -1,0 +1,23 @@
+// written by tools/painted_boxes.js
+export const BOKOR_BOXES = {
+  'fog-low-back': [0, 168, 1536, 48],
+  'fog-low-front': [0, 190, 2304, 26],
+  'fog-sea-far': [0, 119, 1536, 97],
+  'fog-sea-front': [0, 194, 2304, 22],
+  'fog-veil-10': [0, 0, 1536, 198],
+  'fog-veil-14': [0, 0, 1536, 198],
+  'fog-veil-24': [0, 0, 1536, 199],
+  'fog-wisps': [42, 165, 1494, 31],
+  'heath-far': [11, 93, 203, 96],
+  'heath-front': [20, 172, 851, 44],
+  'heath-mid': [20, 43, 643, 140],
+  'heath-near': [30, 110, 782, 80],
+  'hotel-front': [10, 156, 730, 60],
+  'hotel-long': [0, 6, 570, 171],
+  'road-far': [7, 65, 577, 106],
+  'road-front': [302, 176, 51, 40],
+  'road-mid': [40, 79, 643, 109],
+  'road-near': [40, 100, 713, 90],
+  'roof-front': [0, 176, 538, 40],
+  'roof-skyline': [0, 91, 560, 86],
+};

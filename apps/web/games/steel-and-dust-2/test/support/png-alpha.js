@@ -1,9 +1,11 @@
 import { readFileSync } from 'node:fs';
 import { inflateSync } from 'node:zlib';
 
-// enough of a PNG decoder to read the alpha and color of the game's own sprites: 8-bit, not
-// interlaced, RGBA or indexed with a tRNS chunk
-const BYTES_PER_PIXEL = { 3: 1, 6: 4 };
+// enough of a PNG decoder to read the alpha and color of the game's own sprites: not interlaced,
+// 8-bit RGB or RGBA, or indexed at up to 8 bits a pixel with a tRNS chunk
+const BYTES_PER_PIXEL = { 2: 3, 3: 1, 6: 4 };
+const INDEXED = 3;
+const RGB = 2;
 
 function readChunks(buffer) {
   const chunks = { IDAT: [] };
@@ -41,8 +43,7 @@ function predict(filter, { left, up, upLeft }) {
   return predictors[filter];
 }
 
-function unfilter(raw, { width, height, bytesPerPixel }) {
-  const stride = width * bytesPerPixel;
+function unfilter(raw, { stride, height, bytesPerPixel }) {
   const pixels = new Uint8Array(stride * height);
   for (let y = 0; y < height; y++) {
     const filter = raw[y * (stride + 1)];
@@ -59,6 +60,24 @@ function unfilter(raw, { width, height, bytesPerPixel }) {
   return pixels;
 }
 
+// an indexed picture of few colors packs two, four or eight pixels in a byte, the leftmost highest
+function unpack(packed, { width, height, stride, depth }) {
+  if (depth === 8) {
+    return packed;
+  }
+
+  const perByte = 8 / depth;
+  const pixels = new Uint8Array(width * height);
+  for (let y = 0; y < height; y++) {
+    for (let x = 0; x < width; x++) {
+      const byte = packed[y * stride + Math.floor(x / perByte)];
+      pixels[y * width + x] = (byte >> (8 - depth * ((x % perByte) + 1))) & ((1 << depth) - 1);
+    }
+  }
+
+  return pixels;
+}
+
 export function readPngAlpha(path) {
   const chunks = readChunks(readFileSync(path));
   const header = chunks.IHDR;
@@ -66,32 +85,37 @@ export function readPngAlpha(path) {
   const height = header.readUInt32BE(4);
   const colorType = header[9];
   const bytesPerPixel = BYTES_PER_PIXEL[colorType];
-  if (header[8] !== 8 || header[12] !== 0 || !bytesPerPixel) {
-    throw new Error(`${path}: only 8-bit RGBA or indexed PNGs are read here`);
+  const depth = header[8];
+  const isReadable = bytesPerPixel && (depth === 8 || colorType === INDEXED);
+  if (header[12] !== 0 || !isReadable) {
+    throw new Error(`${path}: only 8-bit RGB or RGBA, or indexed PNGs are read here`);
   }
 
-  const pixels = unfilter(inflateSync(Buffer.concat(chunks.IDAT)), {
-    width,
-    height,
-    bytesPerPixel,
-  });
+  const stride = Math.ceil((width * bytesPerPixel * depth) / 8);
+  const raw = inflateSync(Buffer.concat(chunks.IDAT));
+  const packed = unfilter(raw, { stride, height, bytesPerPixel });
+  const pixels = unpack(packed, { width, height, stride, depth });
   const alpha = (x, y) => {
+    if (colorType === RGB) {
+      return 255;
+    }
+
     const value = pixels[(y * width + x) * bytesPerPixel + bytesPerPixel - 1];
 
-    return colorType === 6 ? value : (chunks.tRNS?.[value] ?? 255);
+    return colorType !== INDEXED ? value : (chunks.tRNS?.[value] ?? 255);
   };
   const rgb = (x, y) => {
     const at = (y * width + x) * bytesPerPixel;
-    const source = colorType === 6 ? pixels : chunks.PLTE;
-    const start = colorType === 6 ? at : pixels[at] * 3;
+    const source = colorType !== INDEXED ? pixels : chunks.PLTE;
+    const start = colorType !== INDEXED ? at : pixels[at] * 3;
 
     return [source[start], source[start + 1], source[start + 2]];
   };
   // the color as one number, for counting and comparing many pixels without building arrays
   const colorKey = (x, y) => {
     const at = (y * width + x) * bytesPerPixel;
-    const source = colorType === 6 ? pixels : chunks.PLTE;
-    const start = colorType === 6 ? at : pixels[at] * 3;
+    const source = colorType !== INDEXED ? pixels : chunks.PLTE;
+    const start = colorType !== INDEXED ? at : pixels[at] * 3;
 
     return (source[start] << 16) | (source[start + 1] << 8) | source[start + 2];
   };

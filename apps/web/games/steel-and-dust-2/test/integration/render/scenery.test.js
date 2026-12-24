@@ -42,7 +42,7 @@ const PAINTED = MISSIONS.filter(
 );
 
 describe('the scenery of each mission', () => {
-  it('paints every road with layers of its own, loaded once', () => {
+  it('paints every road with layers of its own, and lets go of the road before it', () => {
     const { view } = recordedView();
     const game = createTestGame();
     for (const mission of MISSIONS) {
@@ -51,11 +51,9 @@ describe('the scenery of each mission', () => {
       startPlay(game);
       runTicks(game, 2);
       renderFrame(game, view);
+      expect(Object.keys(view.backdrops), mission.name).toContain(mission.theme);
+      expect(Object.keys(view.backdrops).length, mission.name).toBeLessThanOrEqual(2);
     }
-
-    expect(Object.keys(view.backdrops).sort()).toEqual(
-      [...new Set(MISSIONS.map((mission) => mission.theme))].sort(),
-    );
   });
 
   it('draws every layer of a painted road, far plate first, before the fighters', () => {
