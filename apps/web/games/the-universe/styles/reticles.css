@@ -32,6 +32,12 @@
   --mark: var(--ink);
 }
 
+.reticle.ahead {
+  --long: 12px;
+  --thick: 3px;
+  --mark: var(--hot);
+}
+
 .reticle b {
   position: absolute;
   top: calc(100% + 8px);
@@ -47,7 +53,7 @@
   transform: translateX(-50%);
 }
 
-.reticle.hovered b {
+.reticle:is(.hovered, .ahead) b {
   top: auto;
   bottom: calc(100% + 8px);
 }

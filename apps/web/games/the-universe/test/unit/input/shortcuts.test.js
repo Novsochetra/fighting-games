@@ -24,6 +24,11 @@ describe('what the player is doing', () => {
     expect(situationOf({ mode: 'map', isBorn: true, isStarAlone: true })).toBe('map');
   });
 
+  it('is taking a photo wherever photo mode opens', () => {
+    expect(situationOf({ mode: 'ground', ground: { fly: true }, isPhotoOpen: true })).toBe('photo');
+    expect(situationOf({ mode: 'map', isPhotoOpen: true })).toBe('photo');
+  });
+
   it('is sailing in open space too', () => {
     expect(situationOf({ mode: 'deep', isBorn: false })).toBe('ship');
   });
@@ -52,9 +57,10 @@ describe('the shortcut of a key', () => {
   });
 
   it('leaves the keys that move the astronaut alone', () => {
-    const moving = ['KeyW', 'KeyA', 'KeyS', 'KeyD', 'KeyC', 'KeyQ', 'ShiftLeft'];
+    const moving = ['KeyW', 'KeyA', 'KeyS', 'KeyD', 'KeyE', 'KeyQ', 'ShiftLeft'];
 
-    expect(moving.filter((code) => press(code, 'swim'))).toEqual([]);
+    expect(moving.filter((code) => press(code, 'swim') || press(code, 'fly'))).toEqual([]);
+    expect(press('KeyE', 'walk')).toEqual({ command: 'study' });
   });
 
   it('starts the jetpack with Space twice, on foot only', () => {
@@ -63,6 +69,17 @@ describe('the shortcut of a key', () => {
     expect(twice('walk')).toEqual({ command: 'fly' });
     expect(twice('fly')).toBeNull();
     expect(twice('swim')).toBeNull();
+  });
+
+  it('opens photo mode anywhere, where only the keys of a camera work', () => {
+    expect(['walk', 'fly', 'ship', 'map'].map((place) => press('KeyC', place))).toEqual(
+      Array(4).fill({ command: 'photo' }),
+    );
+    expect(press('KeyC', 'photo')).toEqual({ command: 'photo' });
+    expect(press('Space', 'photo')).toEqual({ command: 'shoot' });
+    expect(
+      ['KeyT', 'KeyF', 'KeyM', 'KeyP', 'Digit1'].filter((code) => press(code, 'photo')),
+    ).toEqual([]);
   });
 
   it('only closes the guide while the guide is open', () => {

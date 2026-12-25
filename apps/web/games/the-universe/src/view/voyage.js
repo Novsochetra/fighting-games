@@ -2,12 +2,14 @@ import * as THREE from '../vendor/three/three.module.min.js';
 import { clamp, lerp, smooth } from '../sim/core.js';
 import { isAlone } from '../sim/star-fate.js';
 import { galaxyByKey, starsAround, starState, skyOf, skyAt } from '../sim/galaxy.js';
+import { REACH } from './chart.js';
 
 const V3 = THREE.Vector3,
   Q = THREE.Quaternion,
   Y = new V3(0, 1, 0),
   EDGE = 0.65,
-  GATE = 0.55;
+  GATE = 0.55,
+  SHIP_REACH = 7;
 export const galaxyUnit = (galaxy) => galaxy.R / (0.6 + galaxy.R / 175);
 
 function facingOf(g, time) {
@@ -30,6 +32,7 @@ export class Voyage {
     this.rot = new Q();
     this.roam = 1;
     this.rush = 0;
+    this.rich = 0;
     this.scene = new THREE.Scene();
     this.since = 9;
     this.painted = '';
@@ -63,6 +66,10 @@ export class Voyage {
 
   get ready() {
     return !!this.game.planets && this.game.bornFor === this.star.seed;
+  }
+
+  get inShip() {
+    return this.deep || this.game.mode === 'ship';
   }
 
   get deep() {
@@ -102,6 +109,7 @@ export class Voyage {
     C.level = 'stars';
     C.u.uNow.value = this.now;
     C.goal.copy(this.deep ? this.at : this.star);
+    C.reach = this.inShip ? SHIP_REACH : REACH;
     C.refill();
   }
 
@@ -148,7 +156,11 @@ export class Voyage {
   }
 
   away(q) {
-    return Math.hypot(q.x - this.here.x, q.y - this.here.y, q.z - this.here.z);
+    return this.awayFrom(this.here, q);
+  }
+
+  awayFrom(from, star) {
+    return Math.hypot(star.x - from.x, star.y - from.y, star.z - from.z);
   }
 
   get here() {
@@ -167,54 +179,20 @@ export class Voyage {
 
   around() {
     const now = this.now,
-      own = !this.deep && this.star.id;
+      own = !this.deep && this.star.id,
+      moment = `${this.game.time}|${this.game.mode}|${this.star.id}|${this.game.chart.key}`;
+    if (moment !== this.sorted?.moment) {
+      this.sorted = { moment, stars: this.sortStars(now, own) };
+    }
 
+    return this.sorted.stars;
+  }
+
+  sortStars(now, own) {
     return this.game.chart.stars
       .filter((q) => q.id !== own && starState(q, now) !== 'unborn')
       .map((q) => ({ q, d: this.away(q) }))
       .sort((a, b) => a.d - b.d);
-  }
-
-  ahead() {
-    const e = this.eye(),
-      f = new V3(0, 0, -1).applyQuaternion(e.quat);
-    let best = null,
-      bs = -9;
-    for (const { q, d } of this.around().slice(0, 40)) {
-      const s =
-        f.dot(new V3(q.x, q.y, q.z).sub(e.pos).normalize()) -
-        d * 0.012 -
-        (starState(q, this.now) === 'forming' ? 0.25 : 0);
-      if (s > bs) {
-        bs = s;
-        best = q;
-      }
-    }
-
-    return best;
-  }
-
-  aheadGalaxy() {
-    const e = this.eye(),
-      f = new V3(0, 0, -1).applyQuaternion(this.rot.clone().multiply(e.quat)),
-      at = this.farAt(e.pos);
-    let best = null,
-      bs = 0.5;
-    for (const q of this.game.chart.galaxies) {
-      if (q.born > this.now || (q.key === this.gal.key && this.ratio < 1.5)) {
-        continue;
-      }
-
-      const v = this.game.chart.gpos(q).sub(at),
-        d = v.length(),
-        s = f.dot(v.multiplyScalar(1 / d)) - d * 0.004;
-      if (s > bs) {
-        bs = s;
-        best = q;
-      }
-    }
-
-    return best;
   }
 
   spinShip(q) {
@@ -544,6 +522,17 @@ export class Voyage {
     this.streaks.visible = rush > 0.12;
   }
 
+  // the far sky steps back for the near stars, as it does on the star map
+  get hush() {
+    return lerp(1, 0.5, this.rich);
+  }
+
+  // from the ship the near stars look as they do on the star map, to invite a flight to them
+  enrich(dt) {
+    this.rich = lerp(this.rich, this.inShip ? 1 : 0, clamp(dt * 1.5));
+    this.game.chart.u.uRich.value = this.rich;
+  }
+
   backdrop(cam, dim) {
     if (dim < 0.01) {
       return;
@@ -559,7 +548,9 @@ export class Voyage {
     C.u.uK.value = dim;
     C.u.uScale.value = g.pixels;
     C.u.uTime.value = g.time;
-    C.neb.visible = C.cloud.visible = C.path.visible = false;
+    C.neb.visible = this.rich > 0.02;
+    C.nu.uK.value = 0.9 * dim * this.rich;
+    C.cloud.visible = C.path.visible = false;
     cam.position.copy(e.pos);
     cam.quaternion.copy(e.quat);
     cam.near = 0.01;
@@ -599,7 +590,7 @@ export class Voyage {
       cam.updateProjectionMatrix();
       const m = g.cosmos.u.uMany;
       m.value = lerp(m.value, this.dome.stars, clamp(dt));
-      g.cosmos.update(1200, g.time, g.pixels, 1, lerp(1, lerp(0.5, 0.85, inside), w));
+      g.cosmos.update(1200, g.time, g.pixels, 1, lerp(1, lerp(0.5, 0.85, inside), w) * this.hush);
       r.render(g.space, cam);
     }
 
@@ -623,7 +614,7 @@ export class Voyage {
     C.u.uDeep.value = 1;
     C.u.uSkip.value.set(1e6, 0, 0);
     C.u.uK.value = 1;
-    C.nu.uK.value = 0.62 * w;
+    C.nu.uK.value = Math.max(0.62 * w, 0.9 * this.rich);
     C.cu.uK.value = lerp(0.95, 0.3, inside) * this.built * (1 - own) * Math.max(w, 1 - inside);
     C.neb.visible = C.cloud.visible = true;
     C.path.visible = false;

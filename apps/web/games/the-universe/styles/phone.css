@@ -60,7 +60,7 @@
   }
 
   #where h2 {
-    max-width: calc(100vw - 124px);
+    max-width: calc(100vw - 172px);
     min-height: 28px;
     font-size: var(--font-size-clock);
   }
@@ -72,7 +72,7 @@
   #where p {
     display: -webkit-box;
     overflow: hidden;
-    max-width: calc(100vw - 124px);
+    max-width: calc(100vw - 172px);
     margin-top: 0;
     font-size: var(--font-size-tab);
     line-height: var(--leading-tight);

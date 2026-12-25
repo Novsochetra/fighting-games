@@ -1,3 +1,4 @@
+import { liftOf } from '../input/lift-keys.js';
 import { isWatching } from '../sim/dawn-story.js';
 
 const TOP_SPEED = 9000;
@@ -6,7 +7,6 @@ const STORY_ENDS = 1085;
 function onGround(game) {
   const { ground, now, hero, keys, planets, focus } = game;
   const { height, aboveSea } = game.heights();
-  const isDown = keys.has('KeyC') || keys.has('KeyQ');
 
   return {
     isFlying: !!ground.fly,
@@ -15,7 +15,7 @@ function onGround(game) {
     isGrounded: !!ground.grounded,
     rise: ground.vy,
     pace: ground.vel?.length() ?? 0,
-    lift: Number(keys.has('Space')) - Number(isDown),
+    lift: liftOf(keys),
     stride: hero.phase,
     wind: now.wind,
     rain: now.rain,

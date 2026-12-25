@@ -6,6 +6,7 @@ import { Engine } from './sim/engine.js';
 import { DEFAULTS } from './sim/universe.js';
 import { homeStar } from './sim/galaxy.js';
 import { installInput } from './input/install-input.js';
+import { createLookAround } from './input/look-around.js';
 import { createPlayer } from './sound/player.js';
 import { readScene } from './sound/scene.js';
 import { createSound } from './sound/sound.js';
@@ -94,16 +95,32 @@ function installSound(ui) {
   return sound;
 }
 
+// a photo holds the world still, and only the view moves
+function drawFrame({ game, ui, lookAround }, dt) {
+  const { isOpen: isPhotoOpen } = ui.photo;
+  const step = isPhotoOpen ? 0 : dt;
+
+  ui.tick(step);
+  lookAround(dt, isPhotoOpen);
+  if (isPhotoOpen) {
+    ui.photo.aim();
+  }
+
+  game.frame(step);
+  ui.after(step);
+  if (!isPhotoOpen) {
+    game.tune(dt);
+  }
+}
+
 function runFrames({ game, ui, sound }) {
+  const lookAround = createLookAround(game);
   let last = performance.now();
 
   const frame = (now) => {
     const dt = Math.min(0.1, (now - last) / 1000);
     last = now;
-    ui.tick(dt);
-    game.frame(dt);
-    ui.after(dt);
-    game.tune(dt);
+    drawFrame({ game, ui, lookAround }, dt);
     if (!document.body.classList.contains('void')) {
       sound.hear(readScene(game, ui), dt);
     }
@@ -144,7 +161,10 @@ async function boot() {
     game,
   });
   send({ type: 'new', cfg: state.cfg, changes: state.changes });
-  addEventListener('resize', () => game.resize());
+  addEventListener('resize', () => {
+    game.resize();
+    screen.ui.photo.fit();
+  });
   runFrames({ game, ui: screen.ui, sound: installSound(screen.ui) });
 }
 

@@ -1,4 +1,5 @@
 const FASTER = 1.6;
+const LENS_STEP = 1.25;
 
 function groundCommands(ui) {
   const { g: game } = ui;
@@ -59,9 +60,17 @@ function screenCommands(ui, find) {
   };
 }
 
+const photoCommands = (ui) => ({
+  photo: () => ui.photo.toggle(),
+  shoot: () => ui.photo.shoot(),
+  lensIn: () => ui.photo.zoom(LENS_STEP),
+  lensOut: () => ui.photo.zoom(1 / LENS_STEP),
+});
+
 export const createCommands = (ui, find) => ({
   ...groundCommands(ui),
   ...travelCommands(ui, find),
   ...timeCommands(ui),
   ...screenCommands(ui, find),
+  ...photoCommands(ui),
 });

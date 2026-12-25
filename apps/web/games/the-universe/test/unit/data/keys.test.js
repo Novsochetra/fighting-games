@@ -2,7 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { KEY_GUIDE, capOf } from '../../../src/data/keys.js';
 import { shortcutFor } from '../../../src/input/shortcuts.js';
 
-const HELD = ['KeyW', 'KeyA', 'KeyS', 'KeyD', 'KeyC', 'KeyQ', 'ShiftLeft', 'Space'];
+const ARROWS = ['ArrowLeft', 'ArrowUp', 'ArrowDown', 'ArrowRight'];
+const HELD = ['KeyW', 'KeyA', 'KeyS', 'KeyD', 'KeyE', 'KeyQ', 'ShiftLeft', 'Space', ...ARROWS];
 const EVERYWHERE = ['time', 'screen'];
 
 describe('the guide to the keys', () => {

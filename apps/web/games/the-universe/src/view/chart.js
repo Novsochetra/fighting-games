@@ -1,4 +1,5 @@
 import * as THREE from '../vendor/three/three.module.min.js';
+import { GRAIN } from './grain.js';
 import { Rng, clamp, lerp, smooth } from '../sim/core.js';
 import {
   starsAround,
@@ -59,6 +60,8 @@ const glowing = (o) =>
     ...o,
   });
 
+export const REACH = 4;
+const CLOSEST = 5;
 const MOST_GALAXIES = 700,
   MOST_GUESTS = 200;
 
@@ -90,13 +93,16 @@ export class Chart {
     this.clouds = [];
     this.galaxies = [];
     this.level = 'stars';
+    this.reach = REACH;
     this.far = { center: new V3(), goal: new V3(), dist: 24, want: 24 };
     this.u = {
       uScale: { value: 600 },
+      uGrain: GRAIN,
       uTime: { value: 0 },
       uNow: { value: 1000 },
       uK: { value: 1 },
       uDeep: { value: 0 },
+      uRich: { value: 0 },
       uSkip: { value: new V3(1e6, 0, 0) },
     };
     this.jobs = {};
@@ -106,7 +112,7 @@ export class Chart {
       glowing({
         uniforms: this.u,
         vertexShader:
-          'uniform float uScale,uTime,uNow,uK,uDeep; uniform vec3 uSkip; attribute vec3 aC; attribute vec4 aS; varying vec3 vC; varying float vD; varying float vN; varying float vK; varying float vRing; void main(){ float age=uNow-aS.y,left=aS.z-uNow,kind=mod(aS.w,10.); vK=age>=0.?kind:0.; vRing=age>=0.&&left>0.&&uDeep<.5&&kind<3.5?step(9.5,aS.w):0.; vN=smoothstep(-260.,-180.,age)*(1.-step(0.,age)); float young=step(0.,age)*exp(-max(age,0.)/160.),dead=step(left,0.); vec4 v=modelViewMatrix*vec4(position,1.); float d=-v.z; vD=(uDeep>.5?smoothstep(29.,20.,d):smoothstep(96.,34.,d))*uK; vC=mix(aC*(.9+.1*sin(uTime*2.+position.x*7.))+vec3(.35,.75,1.2)*young,vec3(.2,.27,.42),dead); if(kind>2.5&&kind<3.5) vC*=.6+.8*pow(.5+.5*sin(uTime*7.+position.x),6.); if(age<0.) vC=mix(vec3(.9,.25,.5),vec3(1.4,.8,.6),smoothstep(-90.,0.,age))*vN; vC*=step(-260.,age); float sz=aS.x*(1.+1.6*young+2.2*vN)*(1.-.6*dead); if(uDeep>.5) sz*=mix(.2,.065,smoothstep(.6,2.4,d)); gl_PointSize=clamp(sz*uScale/d,3.,uScale*.3); gl_Position=projectionMatrix*v; if(age<-260.||distance(position,uSkip)<.001) gl_Position=vec4(2.,2.,2.,1.); }',
+          'uniform float uScale,uGrain,uTime,uNow,uK,uDeep,uRich; uniform vec3 uSkip; attribute vec3 aC; attribute vec4 aS; varying vec3 vC; varying float vD; varying float vN; varying float vK; varying float vRing; void main(){ float age=uNow-aS.y,left=aS.z-uNow,kind=mod(aS.w,10.); vK=age>=0.?kind:0.; vRing=age>=0.&&left>0.&&kind<3.5?step(9.5,aS.w)*mix(1.,uRich,step(.5,uDeep)):0.; vN=smoothstep(-260.,-180.,age)*(1.-step(0.,age)); float young=step(0.,age)*exp(-max(age,0.)/160.),dead=step(left,0.); vec4 v=modelViewMatrix*vec4(position,1.); float d=-v.z; vD=(uDeep>.5?max(smoothstep(29.,20.,d),uRich*smoothstep(62.,30.,d)):smoothstep(96.,34.,d))*uK; vC=mix(aC*(.9+.1*sin(uTime*2.+position.x*7.))+vec3(.35,.75,1.2)*young,vec3(.2,.27,.42),dead); if(kind>2.5&&kind<3.5) vC*=.6+.8*pow(.5+.5*sin(uTime*7.+position.x),6.); if(age<0.) vC=mix(vec3(.9,.25,.5),vec3(1.4,.8,.6),smoothstep(-90.,0.,age))*vN; vC*=step(-260.,age); float sz=aS.x*(1.+1.6*young+2.2*vN*(1.-.6*uDeep*uRich))*(1.-.6*dead); if(uDeep>.5) sz*=max(mix(.2,.065,smoothstep(.6,2.4,d)),uRich*1.25*d/(d+14.)); gl_PointSize=clamp(sz*uScale/d,3.*uGrain,uScale*.3); gl_Position=projectionMatrix*v; if(age<-260.||distance(position,uSkip)<.001) gl_Position=vec4(2.,2.,2.,1.); }',
         fragmentShader: `precision highp float; varying vec3 vC; varying float vD; varying float vN; varying float vK; varying float vRing; void main(){ vec2 p=gl_PointCoord*2.-1.; float r=length(p); if(r>1.) discard; vec2 tilted=vec2(p.x*.94+p.y*.34,(p.y*.94-p.x*.34)*2.7); vec3 ring=${tintInShader(PLANET_RING)}*exp(-pow((length(tilted)-.86)/.055,2.))*.5*vRing*vD; if(vN>.001){ gl_FragColor=vec4(vC*pow(1.-r,1.6)*.8*vD,1.); return; } if(vK>3.5){ float disk=exp(-pow((length(p*vec2(1.,2.6))-.62)/.13,2.))+.6*exp(-pow((r-.36)/.05,2.)); gl_FragColor=vec4(vec3(1.6,.75,.3)*disk*step(.25,r)*vD,1.); return; } if(vK>1.5&&vK<2.5){ float a=length(p-vec2(.2,.06)),b=length(p+vec2(.22,.05)); gl_FragColor=vec4((vC*(.02/(a*a+.012)+.012/(b*b+.012))*smoothstep(1.,.3,r)+vec3(1.4)*(smoothstep(.13,.08,a)+smoothstep(.1,.06,b)))*vD+ring,1.); return; } float core=smoothstep(.2,.12,r); float a=.05/(r*r+.03)*smoothstep(1.,.25,r); if(vK>2.5||(vK>.5&&vK<1.5)) a+=.035*smoothstep(1.,0.,r)*(exp(-abs(p.x)*22.)+exp(-abs(p.y)*22.))*(vK>2.5?9.:5.); gl_FragColor=vec4((vC*a*.55+mix(vC,vec3(1.),vK>.5&&vK<1.5?.12:.5)*core*1.8)*vD+ring,1.); }`,
       }),
     );
@@ -282,6 +288,7 @@ export class Chart {
   }
 
   enter(g, at) {
+    this.reach = REACH;
     this.g = g;
     this.gsel = g;
     this.key = '';
@@ -318,13 +325,13 @@ export class Chart {
     const now = this.u.uNow.value,
       key = `${[this.goal.x, this.goal.y / 0.6, this.goal.z]
         .map((v) => Math.floor(v / CELL))
-        .join()}|${Math.floor(now / 130)}`;
+        .join()}|${Math.floor(now / 130)}|${this.reach}`;
     if (key === this.key) {
       return;
     }
 
     this.key = key;
-    this.stars = starsAround(this.cfg, this.g, this.goal, now);
+    this.stars = starsAround(this.cfg, this.g, this.goal, now, this.reach);
     if (this.here.g === this.g.key && !this.stars.some((q) => q.id === this.here.id)) {
       this.stars.push(this.here);
     }
@@ -647,6 +654,17 @@ export class Chart {
     this.level = name;
   }
 
+  get isCloseToHere() {
+    const { here, goal } = this;
+
+    return (
+      this.level === 'stars' &&
+      this.want <= CLOSEST &&
+      here.g === this.g.key &&
+      Math.hypot(here.x - goal.x, here.y - goal.y, here.z - goal.z) < 1
+    );
+  }
+
   zoom(k) {
     if (this.level === 'universe') {
       const F = this.far;
@@ -665,7 +683,7 @@ export class Chart {
       return;
     }
 
-    this.want = clamp(this.want, 5, this.g.R * 3.3);
+    this.want = clamp(this.want, CLOSEST, this.g.R * 3.3);
     this.level = this.want > 95 ? 'galaxy' : 'stars';
   }
 

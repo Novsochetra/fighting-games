@@ -50,7 +50,7 @@ describe('the keyboard and the touch pad', () => {
 
   it.each([
     ['rise', 'Space'],
-    ['sink', 'KeyC'],
+    ['sink', 'KeyQ'],
     ['boost', 'ShiftLeft'],
   ])('holds the key of %s only while it is touched', (control, code) => {
     touch('pointerdown', control);

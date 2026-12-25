@@ -1,0 +1,101 @@
+.photo :is(#where, #worlds, #time, #tools, #panel, #labels, #cross, #acts, #card),
+.photo :is(#toasts, #narration, #zoom, #levels, #lift, #hints, #info, #reticles, #touch, #busy) {
+  visibility: hidden;
+}
+
+body:not(.photo) :is(#photo, #photoFrame) {
+  display: none;
+}
+
+#photoFrame {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  outline: 100vmax solid var(--key);
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+}
+
+#photoFrame::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--faint);
+}
+
+#photo {
+  position: fixed;
+  z-index: 3;
+  bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+  left: 50%;
+  display: flex;
+  width: max-content;
+  max-width: calc(100vw - 20px);
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px 26px;
+  padding: 14px 28px;
+  animation: photo-in var(--duration-move) var(--ease-out);
+  transform: translateX(-50%);
+}
+
+@keyframes photo-in {
+  from {
+    opacity: 0;
+    translate: 0 14px;
+  }
+}
+
+#photo [role='group'],
+#photoActs {
+  display: flex;
+  gap: 6px;
+}
+
+#photo [role='group'] button {
+  padding: 0 14px;
+}
+
+#lens {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+#lens input {
+  width: 150px;
+}
+
+#photo .flip {
+  gap: 10px;
+}
+
+#photoShoot:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+
+#photoNote:empty {
+  display: none;
+}
+
+@media (max-width: 640px), (max-height: 480px) and (max-width: 1180px) {
+  #photo {
+    gap: 4px 14px;
+    padding: 8px 16px;
+  }
+
+  #photo button {
+    min-height: 40px;
+    font-size: var(--font-size-tab);
+  }
+
+  #photo [role='group'] button {
+    padding: 0 10px;
+  }
+
+  #lens input {
+    width: 96px;
+  }
+}

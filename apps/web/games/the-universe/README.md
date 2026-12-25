@@ -12,18 +12,24 @@ repo root).
 
 ## How it plays
 
-| Action          | On foot        | With the jetpack | In the water | In the ship          |
-| --------------- | -------------- | ---------------- | ------------ | -------------------- |
-| Move            | WASD, or click | WASD             | WASD         | W, S                 |
-| Turn            | drag           | drag             | drag         | drag, or A and D     |
-| Up              | Space, a jump  | Space            | Space        |                      |
-| Down            |                | C or Q           | C or Q       |                      |
-| Go faster       | Shift          | Shift            | Shift        | Shift                |
-| Jetpack on, off | F, or Space 2x | F                | F            |                      |
-| Light           | L              | L                | L            |                      |
-| Go there itself | click a spot   |                  |              | **Fly there** button |
+| Action          | On foot        | With the jetpack | In the water   | In the ship          |
+| --------------- | -------------- | ---------------- | -------------- | -------------------- |
+| Move            | WASD, or click | WASD             | WASD           | W, S                 |
+| Look, turn      | drag or arrows | drag or arrows   | drag or arrows | drag, A, D or arrows |
+| Up              | Space, a jump  | E or Space       | E or Space     |                      |
+| Down            |                | Q                | Q              |                      |
+| Go faster       | Shift          | Shift            | Shift          | Shift                |
+| Jetpack on, off | F, or Space 2x | F                | F              |                      |
+| Light           | L              | L                | L              |                      |
+| Go there itself | click a spot   |                  |                | Enter                |
 
+- Press **C**, or the camera button, for photo mode: the world holds still while you look round it.
+  Pick a shape, a size up to 8K and a lens, then save, share or copy the picture.
 - Press **K** for every key. The keys of the moment are also at the edge of the screen.
+- The ship and the star map show one sky: the same stars, rings and gas. Zoom out from the ship and it
+  becomes the map; zoom in on the map and you are back in the ship, where you left it.
+- In the ship an orange frame marks the star or planet ahead, and **Enter** flies there. A list shows
+  the nearest stars, or the planets here, and the keys 1 to 8 fly to a star in it.
 - Point at a planet, a star or a galaxy: a frame shows what it is. Click it: a panel tells about it,
   and its button takes you there. Click it twice to go at once. On a phone the panel is a sheet.
 - A message about an event has a **View** button, which takes you to it.
@@ -57,6 +63,8 @@ repo root).
   once while the game loads, with the tools of `view/sculpt/`.
 - `src/motion/`: how the astronaut flies, swims and dives, in plain functions.
 - `src/input/`: the keys, the shortcuts and the touch pad.
+- `src/photo/`: photo mode. `take-picture.js` draws the still world once more on a big film, and a
+  worker (`worker.js`) makes the file of it, so the game does not stop.
 - `src/hud/`: the parts of the screen: the key guide, the gauge, the names that decode. In
   `hud/inspect/`: the frame round what you point at, and the panel about it.
 - `src/ui.js`, `src/tape.js`: the panels and the ribbon of time.

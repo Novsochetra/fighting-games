@@ -67,6 +67,38 @@ describe('pointing at a galaxy', () => {
   });
 });
 
+describe('the thing ahead of the ship', () => {
+  const ahead = () => document.querySelector('.reticle.ahead');
+
+  beforeEach(() => {
+    ui.ahead = inspector.aimAt(ON_OTHER);
+  });
+
+  it('gets a frame with its name', () => {
+    inspector.tick(1);
+
+    expect(ahead().hidden).toBe(false);
+    expect(ahead().textContent).toBe('Saria');
+    expect(inspector.isNaming(ui.ahead.key)).toBe(true);
+  });
+
+  it('gets no second frame when it is pointed at', () => {
+    inspector.point(ON_OTHER);
+    inspector.tick(1);
+
+    expect(document.querySelector('.reticle.hovered').hidden).toBe(false);
+    expect(ahead().hidden).toBe(true);
+  });
+
+  it('gets no second frame when it is picked', () => {
+    inspector.tap(ON_OTHER);
+    inspector.tick(1);
+
+    expect(document.querySelector('.reticle.picked').textContent).toBe('Saria');
+    expect(ahead().hidden).toBe(true);
+  });
+});
+
 describe('clicking a galaxy', () => {
   beforeEach(() => {
     inspector.tap(ON_OTHER);
@@ -80,18 +112,18 @@ describe('clicking a galaxy', () => {
   });
 
   it('travels there from the button, or from a second click', () => {
-    button('Travel there').click();
+    button('Fly there').click();
     inspector.tap(ON_OTHER);
 
     expect(ui.travelToGalaxy.mock.calls).toEqual([[other], [other]]);
   });
 
   it('keeps the same button while the facts change under a finger', () => {
-    const before = button('Travel there');
+    const before = button('Fly there');
     ui.off = 5;
     inspector.tick(1);
 
-    expect(button('Travel there')).toBe(before);
+    expect(button('Fly there')).toBe(before);
   });
 
   it('closes from its button, and when the map does', () => {

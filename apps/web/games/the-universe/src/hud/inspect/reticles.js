@@ -85,4 +85,5 @@ function createReticle(box, kind) {
 export const createReticles = (box) => ({
   showHovered: createReticle(box, 'hovered'),
   showPicked: createReticle(box, 'picked'),
+  showAhead: createReticle(box, 'ahead'),
 });

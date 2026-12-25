@@ -23,11 +23,11 @@
   pointer-events: auto;
 }
 
-#worlds button:first-child {
+#worlds > button:first-child {
   margin-top: auto;
 }
 
-#worlds button:last-child {
+#worlds > button:last-child {
   margin-bottom: auto;
 }
 
@@ -40,12 +40,39 @@
   text-align: center;
 }
 
+#worlds .tabs {
+  display: flex;
+  flex: none;
+  gap: 6px;
+}
+
+#worlds .tabs button {
+  display: block;
+  flex: 1;
+  padding: 6px 10px;
+  text-align: center;
+}
+
 #worlds i {
   grid-row: span 2;
   width: 18px;
   height: 18px;
   border-radius: var(--radius-round);
   box-shadow: var(--shadow-ball);
+}
+
+#worlds i.ringed {
+  position: relative;
+}
+
+/* the same ring the star map draws round a star with planets */
+#worlds i.ringed::after {
+  content: '';
+  position: absolute;
+  inset: 5px -6px;
+  border: 1px solid var(--ink);
+  border-radius: var(--radius-round);
+  rotate: -20deg;
 }
 
 #worlds button::after {

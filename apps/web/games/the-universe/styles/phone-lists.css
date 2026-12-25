@@ -22,6 +22,15 @@
     font-size: var(--font-size-cap);
   }
 
+  #worlds .tabs {
+    gap: 2px;
+    margin-right: 6px;
+  }
+
+  #worlds .tabs button {
+    flex: none;
+  }
+
   #worlds i {
     width: 13px;
     height: 13px;

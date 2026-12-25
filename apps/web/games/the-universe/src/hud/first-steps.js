@@ -6,10 +6,14 @@ export const firstSteps = (isTouch) =>
       }
     : {
         text: 'Click the ground, or walk with WASD',
-        small: 'Press Space twice to fly. Zoom out to see the whole planet',
+        small: 'Drag or press the arrow keys to look round. Press Space twice to fly',
       };
 
 export const firstFlight = (isTouch) => ({
-  text: isTouch ? 'Push the stick up to fly' : 'W to fly, drag or A and D to steer, Shift to boost',
-  small: `${isTouch ? 'Tap' : 'Click'} any planet or star and the ship flies there by itself`,
+  text: isTouch
+    ? 'Tap the white button to fly to what the orange frame shows'
+    : 'Press Enter to fly to what the orange frame shows',
+  small: isTouch
+    ? 'Tap any star or planet to pick it. The stick flies the ship by hand'
+    : 'Click any star or planet to pick it. W, A, S and D fly the ship by hand',
 });

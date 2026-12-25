@@ -21,6 +21,7 @@ describe('the big classes', () => {
     'ui.js',
     'tape.js',
     'view/game.js',
+    'view/voyage.js',
     'view/astronaut.js',
     'view/spray.js',
     'hud/inspect/inspector.js',

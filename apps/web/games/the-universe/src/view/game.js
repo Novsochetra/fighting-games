@@ -2,6 +2,7 @@ import * as THREE from '../vendor/three/three.module.min.js';
 import { MURK } from '../art/water-light.js';
 import { dipDistance, dipHeight } from '../motion/dive-camera.js';
 import { flyStep, jetThrust } from '../motion/fly.js';
+import { liftOf } from '../input/lift-keys.js';
 import { heightsOf } from '../motion/heights.js';
 import { landedState } from '../motion/jetpack.js';
 import { lampPower, lightAtDepth, torchTilt } from '../motion/lamp.js';
@@ -36,6 +37,7 @@ import { Flora, propMaterial } from './flora.js';
 import { Fauna, creatureGeometry, creatureMaterial, bodyLength } from './fauna.js';
 import { plantGeometry } from './flora.js';
 import { Falling } from './falling.js';
+import { GRAIN } from './grain.js';
 import { Post } from './post.js';
 import { HULL_WHITE, PLAIN_WHITE } from '../art/model-colors.js';
 import { Astronaut } from './astronaut.js';
@@ -199,6 +201,7 @@ export class Game {
     this.dome = new Dome(r);
     this.voyage = new Voyage(this, this.dome);
     this.dawn = new Dawn(this);
+    this.lens = 1;
     this.lean = { x: 0, y: 0 };
     this.leanWanted = this.lean;
     this.rehearsal = createRehearsal({
@@ -216,8 +219,12 @@ export class Game {
     this.renderer.setPixelRatio(1);
     this.renderer.setSize(Math.round(w * ratio), Math.round(h * ratio), false);
     this.post.resize(w * ratio, h * ratio, this.opt.quality >= 0.8 ? 4 : 0);
-    this.pixels = h * ratio;
+    this.tall = h * ratio;
     this.cam.aspect = w / h;
+  }
+
+  get pixels() {
+    return this.tall * this.lens;
   }
 
   compileStory() {
@@ -802,6 +809,25 @@ export class Game {
     return true;
   }
 
+  shipPlace() {
+    const { rel, fwd, up, quat, look } = this.sail;
+
+    return {
+      focus: this.focus,
+      way: Object.entries({ rel, fwd, up, quat, look }).map(([name, at]) => [name, at.clone()]),
+    };
+  }
+
+  // the star map is the same sky seen from far off, so the ship waits where it was
+  boardAgain() {
+    const { focus, way } = this.leftShip;
+    if (!this.board(focus) || this.focus !== focus) {
+      return;
+    }
+
+    way.forEach(([name, at]) => this.sail[name].copy(at));
+  }
+
   leaveShip() {
     if (this.mode !== 'ship') {
       return;
@@ -900,7 +926,7 @@ export class Game {
     const lean = Math.asin(clamp(S.fwd.dot(S.up), -1, 1)),
       tip = clamp(lean - L.y * 0.0034 + nose * dt, -1.4, 1.4) - lean;
     S.fwd.applyAxisAngle(new V3().crossVectors(S.up, S.fwd).normalize(), -tip).normalize();
-    const open = smooth(0.35, 1, alt / this.span),
+    const open = smooth(0.08, 0.5, alt / this.span),
       far = lerp(7800, Math.max(7800, alt * 0.55), open);
     const cap = clamp(alt * 0.85, 55, far) * (boost ? 2.6 : 1) * this.opt.shipSpeed;
     let want = gas * cap,
@@ -972,8 +998,12 @@ export class Game {
 
       const line = new V3(0, 0, 1).applyQuaternion(S.quat).dot(dir);
       want =
-        Math.min(d * 0.85, Math.max(q ? 11000 : 14000, alt * 0.8 * open) * this.opt.shipSpeed) *
-        smooth(0.3, 0.97, line);
+        Math.min(
+          d * 0.85,
+          (q
+            ? Math.max(11000, alt * 0.8 * open)
+            : clamp(alt * 1.4, 14000, this.voyage.span * 0.35)) * this.opt.shipSpeed,
+        ) * smooth(0.3, 0.97, line);
       rate = 1.3 + (want < S.speed ? 3 : 0);
       if (q && d < q.radius * 0.5 && A.t > 1) {
         S.auto = null;
@@ -1172,7 +1202,9 @@ export class Game {
     this.moveCamera(dt);
     this.lean = leanCloser(this.lean, this.leanWanted, dt);
     leanCamera(this.cam, this.lean, this.size);
+    this.cam.zoom = this.lens;
     this.dome.work(dt);
+    this.voyage.enrich(dt);
     if (this.mode === 'map' || this.mode === 'warp' || this.mode === 'deep') {
       this.drawMap(dt);
       return;
@@ -1234,7 +1266,8 @@ export class Game {
       this.lines.quaternion.copy(inv);
       this.lines.children.forEach((l, i) => {
         l.visible = !P[i].lost;
-        l.material.opacity = this.mode === 'ship' ? thin : 0.2;
+        // a line is one point wide at any size, so a big picture makes up for it with light
+        l.material.opacity = Math.min(1, (this.mode === 'ship' ? thin : 0.2) * GRAIN.value);
       });
       for (const l of this.lines.children) {
         if (l.userData.host >= 0) {
@@ -1331,7 +1364,7 @@ export class Game {
           F.setFromProjectionMatrix(
             M.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse),
           );
-          w.lod(local, F, 1.15 * this.opt.drawFar);
+          w.lod(local, F, 1.15 * this.opt.drawFar * Math.max(1, this.lens));
         } else {
           w.lod(local, null, 0.5);
         }
@@ -1416,6 +1449,7 @@ export class Game {
       this.pixels,
       smooth(930, 1000, this.T),
       (1 - day) ** 4 *
+        this.voyage.hush *
         (this.mode === 'ground' ? 1 - 0.9 * this.now.cloud * clamp(this.now.cloud * 2) : 1),
     );
 
@@ -2066,10 +2100,10 @@ export class Game {
     const f = this.forward(),
       side = new V3().crossVectors(f, u).normalize();
     const has = (...c) => (c.some((x) => k.has(x)) ? 1 : 0);
-    const mx = has('KeyD', 'ArrowRight') - has('KeyA', 'ArrowLeft') + this.stick.x,
-      my = has('KeyW', 'ArrowUp') - has('KeyS', 'ArrowDown') - this.stick.y;
+    const mx = has('KeyD') - has('KeyA') + this.stick.x,
+      my = has('KeyW') - has('KeyS') - this.stick.y;
     const run = has('ShiftLeft', 'ShiftRight'),
-      lift = has('Space') - has('KeyC', 'KeyQ'),
+      lift = liftOf(k),
       size = this.opt.size;
     const h0 = this.floorAt(this.me),
       sea = v.seaR,
@@ -2268,7 +2302,7 @@ export class Game {
   }
 
   openMap(cfg, here) {
-    this.sailed = this.mode === 'ship' ? this.focus : -1;
+    this.leftShip = this.mode === 'ship' ? this.shipPlace() : null;
     this.adrift = this.mode === 'deep';
     if (this.adrift) {
       this.sail.auto = null;

@@ -49,9 +49,10 @@ describe('what the sound knows of the game', () => {
 
   it.each([
     [['Space'], 1],
-    [['KeyC'], -1],
+    [['KeyE'], 1],
+    [['Space', 'KeyE'], 1],
     [['KeyQ'], -1],
-    [['Space', 'KeyC'], 0],
+    [['KeyE', 'KeyQ'], 0],
     [[], 0],
   ])('knows from %j whether the astronaut goes up or down', (held, lift) => {
     expect(readScene(gameWith({ held }), ui).lift).toBe(lift);

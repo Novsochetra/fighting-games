@@ -1,11 +1,13 @@
 const MOVE = ['KeyW', 'KeyA', 'KeyS', 'KeyD'];
-const DOWN = ['KeyC', 'KeyQ'];
+const ARROWS = ['ArrowLeft', 'ArrowUp', 'ArrowDown', 'ArrowRight'];
 
+const LOOK = { codes: ARROWS, text: 'Look round' };
+const PHOTO = { codes: ['KeyC'], text: 'Take a photo' };
 const LAMP = { codes: ['KeyL'], text: 'Light' };
 const VIEW = { codes: ['KeyV'], text: 'Change view' };
 const LEAVE = { codes: ['KeyT'], text: 'Take off' };
 const MAP = { codes: ['KeyM'], text: 'Star map' };
-const NEAR = { codes: ['Enter'], text: 'Main button' };
+const NEAR = { codes: ['Enter'], text: 'Fly there' };
 
 // the most useful keys come first, as the edge of the screen has room for six of them
 export const KEY_GUIDE = [
@@ -17,6 +19,7 @@ export const KEY_GUIDE = [
       { codes: ['ShiftLeft'], text: 'Run' },
       { codes: ['Space'], text: 'Jump' },
       { codes: ['KeyF'], text: 'Fly' },
+      LOOK,
       { codes: ['KeyE'], text: 'Study animal' },
       LAMP,
       LEAVE,
@@ -28,8 +31,9 @@ export const KEY_GUIDE = [
     title: 'Jetpack',
     keys: [
       { codes: MOVE, text: 'Fly' },
-      { codes: ['Space'], text: 'Up' },
-      { codes: DOWN, text: 'Down, then land' },
+      { codes: ['KeyE'], text: 'Up' },
+      { codes: ['KeyQ'], text: 'Down, then land' },
+      LOOK,
       { codes: ['ShiftLeft'], text: 'Faster' },
       { codes: ['KeyF'], text: 'Drop' },
       LAMP,
@@ -40,8 +44,9 @@ export const KEY_GUIDE = [
     title: 'In the water',
     keys: [
       { codes: MOVE, text: 'Swim' },
-      { codes: DOWN, text: 'Dive' },
-      { codes: ['Space'], text: 'Up' },
+      { codes: ['KeyE'], text: 'Up' },
+      { codes: ['KeyQ'], text: 'Dive' },
+      LOOK,
       { codes: ['ShiftLeft'], text: 'Faster' },
       LAMP,
       { codes: ['KeyF'], text: 'Fly out' },
@@ -54,9 +59,12 @@ export const KEY_GUIDE = [
       { codes: ['KeyW', 'KeyS'], text: 'Go, slow down' },
       { codes: ['KeyA', 'KeyD'], text: 'Turn' },
       { codes: ['ShiftLeft'], text: 'Boost' },
-      { codes: ['Enter'], text: 'Land or fly there' },
-      { codes: ['KeyG'], text: 'Overview' },
+      { codes: ['Enter'], text: 'Fly there, or land' },
+      { codes: ['KeyG'], text: 'Leave ship' },
       MAP,
+      { codes: ['Digit1', 'Digit8'], text: 'Fly to one in the list', isRange: true },
+      { codes: ARROWS, text: 'Point the nose' },
+      { codes: ['Minus', 'Equal'], text: 'Zoom, far out to the star map' },
     ],
   },
   {
@@ -68,12 +76,18 @@ export const KEY_GUIDE = [
       { codes: ['KeyG'], text: 'Fly the ship' },
       MAP,
       { codes: ['Space'], text: 'Play time' },
+      LOOK,
     ],
   },
   {
     id: 'star',
     title: 'Lone star',
-    keys: [{ codes: ['KeyG'], text: 'Fly the ship' }, MAP, { codes: ['Space'], text: 'Play time' }],
+    keys: [
+      { codes: ['KeyG'], text: 'Fly the ship' },
+      MAP,
+      { codes: ['Space'], text: 'Play time' },
+      LOOK,
+    ],
   },
   {
     id: 'map',
@@ -83,6 +97,7 @@ export const KEY_GUIDE = [
       { codes: ['Minus', 'Equal'], text: 'Zoom' },
       { codes: ['KeyM'], text: 'Close map' },
       { codes: ['Space'], text: 'Play time' },
+      LOOK,
     ],
   },
   {
@@ -95,9 +110,20 @@ export const KEY_GUIDE = [
     ],
   },
   {
+    id: 'photo',
+    title: 'Photo mode',
+    keys: [
+      { codes: ['Space'], text: 'Take the photo' },
+      LOOK,
+      { codes: ['Minus', 'Equal'], text: 'Lens' },
+      { codes: ['KeyC'], text: 'Close' },
+    ],
+  },
+  {
     id: 'screen',
     title: 'Screen',
     keys: [
+      PHOTO,
       { codes: ['KeyO'], text: 'Customize' },
       { codes: ['Digit1', 'Digit7'], text: 'Pick a tab in it', isRange: true },
       { codes: ['KeyN'], text: 'Sound' },
@@ -117,6 +143,10 @@ const CAPS = {
   Period: '>',
   Minus: '-',
   Equal: '+',
+  ArrowLeft: '←',
+  ArrowUp: '↑',
+  ArrowDown: '↓',
+  ArrowRight: '→',
 };
 
 export const capOf = (code) => CAPS[code] ?? code.replace(/^(Key|Digit)/, '');

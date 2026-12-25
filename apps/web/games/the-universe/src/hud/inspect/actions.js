@@ -2,6 +2,17 @@ import { backWords } from '../star-words.js';
 
 const NEAR = 3.2;
 
+function isNearPlanet({ g: { alt, focus, mode, planets, travel } }, { index }) {
+  return focus === index && !travel && (mode === 'orbit' || alt < planets[index].radius * NEAR);
+}
+
+const isAtStar = ({ g: game, s: state }, { thing: star }) =>
+  game.mode !== 'deep' && star.id === state.star.id;
+
+const IS_AT = { galaxy: () => false, star: isAtStar, planet: isNearPlanet };
+
+export const canFlyTo = (ui, target) => !IS_AT[target.kind](ui, target);
+
 function galaxyActions(ui, { thing: galaxy }) {
   const { chart, mode } = ui.g;
 
@@ -14,27 +25,34 @@ function galaxyActions(ui, { thing: galaxy }) {
     return [look];
   }
 
-  return [{ label: 'Travel there', run: () => ui.travelToGalaxy(galaxy) }, look];
+  return [{ label: 'Fly there', run: () => ui.travelToGalaxy(galaxy) }, look];
 }
 
-function starActions(ui, { thing: star }) {
-  const isHere = star.id === ui.s.star.id;
+export const isWayBack = ({ g: { adrift }, s: state }, { id }) =>
+  id === 'ship' || (id === state.star.id && !adrift);
+
+export const wayBackWords = ({ g: { adrift, leftShip } }, star) =>
+  adrift || leftShip ? 'Back to the ship' : backWords(star);
+
+function starActions(ui, target) {
+  const { thing: star } = target;
 
   if (ui.g.mode === 'map') {
-    return [{ label: isHere ? backWords(star) : 'Travel there', run: () => ui.depart(star) }];
+    const label = isWayBack(ui, star) ? wayBackWords(ui, star) : 'Fly there';
+
+    return [{ label, run: () => ui.depart(star) }];
   }
 
-  return isHere
-    ? [{ label: 'See the whole system', run: () => ui.go(-1) }]
-    : [{ label: 'Fly there', run: () => ui.sailTo(star) }];
+  return canFlyTo(ui, target)
+    ? [{ label: 'Fly there', run: () => ui.sailTo(star) }]
+    : [{ label: 'See the whole system', run: () => ui.go(-1) }];
 }
 
-function planetActions(ui, { index }) {
-  const { alt, focus, mode, planets, travel } = ui.g;
-  const planet = planets[index];
-  const isNear = focus === index && !travel && (mode === 'orbit' || alt < planet.radius * NEAR);
+function planetActions(ui, target) {
+  const { index } = target;
+  const planet = ui.g.planets[index];
 
-  if (!isNear) {
+  if (canFlyTo(ui, target)) {
     return [{ label: 'Fly there', run: () => ui.go(index) }];
   }
 

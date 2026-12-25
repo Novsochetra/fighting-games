@@ -1,16 +1,17 @@
 import * as THREE from '../../vendor/three/three.module.min.js';
 import { Rng } from '../../sim/core.js';
+import { GRAIN } from '../../view/grain.js';
 import { CHANNELS } from './light-channels.js';
 import { LIGHT_STEP } from './cave-shape.js';
 
 const MOST = 520;
 
 const VERTEX = `
-precision highp float; uniform float uTime; uniform vec3 uCam; uniform float uPixels; uniform vec3 uSkyCol; uniform float uBig; attribute vec4 aSeed; attribute vec4 aInner; varying vec3 vColor;
+precision highp float; uniform float uTime; uniform vec3 uCam; uniform float uPixels; uniform float uGrain; uniform vec3 uSkyCol; uniform float uBig; attribute vec4 aSeed; attribute vec4 aInner; varying vec3 vColor;
 void main(){
   vec3 place=position+vec3(sin(uTime*.21+aSeed.x*40.),sin(uTime*.17+aSeed.y*40.),cos(uTime*.19+aSeed.z*40.))*1.7; float far=distance(place,uCam);
   float blink=pow(.5+.5*sin(uTime*(.4+aSeed.w)+aSeed.x*30.),2.); vColor=(aInner.yzw*2.2+uSkyCol*aInner.x*1.5)*blink*smoothstep(.5,2.5,far)*smoothstep(75.,40.,far);
-  gl_Position=projectionMatrix*modelViewMatrix*vec4(place,1.); gl_PointSize=clamp(uPixels*(.035+.05*aSeed.w)*uBig/far,1.,14.);
+  gl_Position=projectionMatrix*modelViewMatrix*vec4(place,1.); gl_PointSize=clamp(uPixels/uGrain*(.035+.05*aSeed.w)*uBig/far,1.,14.)*uGrain;
 }`;
 
 const FRAGMENT = `precision highp float; varying vec3 vColor; void main(){ float rim=length(gl_PointCoord-.5)*2.; gl_FragColor=vec4(vColor*pow(max(1.-rim,0.),2.),1.); }`;
@@ -67,6 +68,7 @@ export function motesOf(cave, grid, { uniforms, isBig }) {
         uCam: uniforms.uCam,
         uSkyCol: uniforms.uSkyCol,
         uPixels: uniforms.uPixels,
+        uGrain: GRAIN,
         uBig: { value: isBig ? 1.7 : 1 },
       },
       vertexShader: VERTEX,

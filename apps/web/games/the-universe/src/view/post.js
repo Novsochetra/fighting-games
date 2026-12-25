@@ -5,6 +5,7 @@ const VERT = 'varying vec2 vUv; void main(){ vUv=uv; gl_Position=vec4(position.x
 export class Post {
   constructor(renderer) {
     this.r = renderer;
+    this.film = null;
     this.cam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
     this.scene = new THREE.Scene();
     this.quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2));
@@ -44,7 +45,8 @@ export class Post {
     );
   }
 
-  resize(w, h, samples) {
+  // light spreads as wide in a big picture as on the screen when both blur it at the screen's size
+  resize(w, h, samples, glow = { w, h }) {
     this.dispose();
     const rt = (x, y, o = {}) =>
       new THREE.WebGLRenderTarget(Math.max(1, x | 0), Math.max(1, y | 0), {
@@ -57,8 +59,8 @@ export class Post {
     this.sharp = rt(w, h, { depthBuffer: true, samples });
     this.soft = rt(w, h);
     this.main = this.sharp;
-    this.a = [rt(w / 4, h / 4), rt(w / 4, h / 4)];
-    this.b = [rt(w / 16, h / 16), rt(w / 16, h / 16)];
+    this.a = [rt(glow.w / 4, glow.h / 4), rt(glow.w / 4, glow.h / 4)];
+    this.b = [rt(glow.w / 16, glow.h / 16), rt(glow.w / 16, glow.h / 16)];
   }
 
   dispose() {
@@ -82,10 +84,10 @@ export class Post {
     this.r.render(this.scene, this.cam);
   }
 
-  run(target = null) {
+  run() {
     const { bright, blur, final, main, a, b } = this;
     bright.uniforms.a.value = main.texture;
-    bright.uniforms.px.value.set(1 / main.width, 1 / main.height);
+    bright.uniforms.px.value.set(0.25 / a[0].width, 0.25 / a[0].height);
     this.pass(bright, a[0]);
     const go = (pair, n) => {
       for (let i = 0; i < n; i++) {
@@ -105,6 +107,6 @@ export class Post {
     final.uniforms.a.value = main.texture;
     final.uniforms.b.value = a[0].texture;
     final.uniforms.c.value = b[0].texture;
-    this.pass(final, target);
+    this.pass(final, this.film);
   }
 }

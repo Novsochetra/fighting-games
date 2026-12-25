@@ -40,12 +40,12 @@ describe('the keys at the edge of the screen', () => {
 
   it('light up while their key is held', () => {
     createKeyStrip(find('#hints')).show('swim');
-    const cap = find('[data-code="KeyC"]');
+    const cap = find('[data-code="KeyQ"]');
 
-    pressCaps(document, 'KeyC', true);
+    pressCaps(document, 'KeyQ', true);
     expect(cap.classList.contains('down')).toBe(true);
 
-    pressCaps(document, 'KeyC', false);
+    pressCaps(document, 'KeyQ', false);
     expect(cap.classList.contains('down')).toBe(false);
   });
 });

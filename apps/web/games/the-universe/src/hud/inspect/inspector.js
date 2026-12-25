@@ -152,6 +152,13 @@ export class Inspector {
     return { ...seen, isNamed: hasRoomForTag(seen, this.ui.g.size) };
   }
 
+  seeAhead(framed) {
+    const { ahead } = this.ui;
+    const isFramed = framed.some((seen) => seen && seen.target.key === ahead?.key);
+
+    return isFramed ? null : this.see(ahead, false);
+  }
+
   drawFrames(isLooking) {
     const { hovered, target, ui } = this;
     const isPicked = isLooking && target && (this.isOpen || ui.g.mode === 'map');
@@ -159,8 +166,11 @@ export class Inspector {
     const isOther = isLooking && !(picked && hovered?.key === target.key);
     const over = isOther ? this.see(hovered, false) : null;
 
+    const next = isLooking ? this.seeAhead([picked, over]) : null;
+
     this.reticles.showPicked(picked);
     this.reticles.showHovered(over);
-    this.framed = [picked, over].filter(Boolean);
+    this.reticles.showAhead(next);
+    this.framed = [picked, over, next].filter(Boolean);
   }
 }

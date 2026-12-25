@@ -56,13 +56,26 @@ describe('what a star offers', () => {
     const map = uiIn({ mode: 'map' });
     const ship = uiIn({ mode: 'ship' });
 
-    expect(labelsOf(map, starTarget(AWAY))).toEqual(['Travel there']);
+    expect(labelsOf(map, starTarget(AWAY))).toEqual(['Fly there']);
     expect(labelsOf(ship, starTarget(AWAY))).toEqual(['Fly there']);
 
     actionsFor(map, starTarget(AWAY))[0].run();
     actionsFor(ship, starTarget(AWAY))[0].run();
     expect(map.depart).toHaveBeenCalledWith(AWAY);
     expect(ship.sailTo).toHaveBeenCalledWith(AWAY);
+  });
+
+  it('is the way back to the ship on a map opened from it', () => {
+    const fromShip = uiIn({ mode: 'map', leftShip: {} });
+    const adrift = uiIn({ mode: 'map', adrift: true });
+
+    expect(labelsOf(fromShip, starTarget(HOME))).toEqual(['Back to the ship']);
+    expect(labelsOf(adrift, starTarget({ ...HOME, id: 'ship' }))).toEqual(['Back to the ship']);
+    expect(labelsOf(adrift, starTarget(HOME))).toEqual(['Fly there']);
+  });
+
+  it('is a flight back to the star you left, from open space', () => {
+    expect(labelsOf(uiIn({ mode: 'deep' }), starTarget(HOME))).toEqual(['Fly there']);
   });
 
   it('is the way back when you are at it', () => {
@@ -79,7 +92,7 @@ describe('what a galaxy offers', () => {
   const other = galaxyTarget({ key: 'other', name: 'Saria' });
 
   it('is a trip or its stars on the map, and a flight in open space', () => {
-    expect(labelsOf(uiIn({ mode: 'map' }), other)).toEqual(['Travel there', 'See its stars']);
+    expect(labelsOf(uiIn({ mode: 'map' }), other)).toEqual(['Fly there', 'See its stars']);
     expect(labelsOf(uiIn({ mode: 'map' }), here)).toEqual(['See its stars']);
     expect(labelsOf(uiIn({ mode: 'deep' }), other)).toEqual(['Fly there']);
   });

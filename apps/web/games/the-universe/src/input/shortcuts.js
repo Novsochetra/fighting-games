@@ -5,7 +5,7 @@ const FREE_SPACE_BAR = ['early', 'orbit', 'star', 'map'];
 const SHORTCUTS = [
   { code: 'KeyF', on: ON_GROUND, command: 'fly' },
   { code: 'KeyL', on: ON_GROUND, command: 'lamp' },
-  { code: 'KeyE', on: ON_GROUND, command: 'study' },
+  { code: 'KeyE', on: ['walk'], command: 'study' },
   { code: 'KeyV', on: ON_GROUND, command: 'view' },
   { code: 'KeyT', on: ON_GROUND, command: 'takeOff' },
   { code: 'KeyT', on: IN_SPACE, command: 'land' },
@@ -26,8 +26,18 @@ const SHORTCUTS = [
   { code: 'KeyK', command: 'guide' },
   { code: 'Slash', command: 'guide' },
   { code: 'KeyH', command: 'hide' },
+  { code: 'KeyC', command: 'photo' },
   { code: 'Escape', command: 'close' },
 ];
+
+const PHOTO_SHORTCUTS = {
+  KeyC: 'photo',
+  Escape: 'photo',
+  Space: 'shoot',
+  Enter: 'shoot',
+  Equal: 'lensIn',
+  Minus: 'lensOut',
+};
 
 function situationOnGround({ fly, swim }) {
   if (fly) {
@@ -37,7 +47,11 @@ function situationOnGround({ fly, swim }) {
   return swim ? 'swim' : 'walk';
 }
 
-export function situationOf({ mode, ground, isBorn, isStarAlone }) {
+export function situationOf({ mode, ground, isBorn, isStarAlone, isPhotoOpen }) {
+  if (isPhotoOpen) {
+    return 'photo';
+  }
+
   if (mode === 'ground') {
     return situationOnGround(ground);
   }
@@ -68,6 +82,10 @@ function numbered(code, situation, isPanelOpen) {
 }
 
 function commandOf(code, situation) {
+  if (situation === 'photo') {
+    return PHOTO_SHORTCUTS[code] ? { command: PHOTO_SHORTCUTS[code] } : null;
+  }
+
   const found = SHORTCUTS.find(
     (shortcut) => shortcut.code === code && (!shortcut.on || shortcut.on.includes(situation)),
   );

@@ -13,7 +13,6 @@ import {
   systemOf,
   skyOf,
   ZONE_NAMES,
-  SHAPES,
 } from './sim/galaxy.js';
 import { Tape } from './tape.js';
 import { closeTarget } from './hud/close-target.js';
@@ -28,16 +27,14 @@ import { firstFlight, firstSteps } from './hud/first-steps.js';
 import { padLabels } from './hud/pad-labels.js';
 import {
   arrivalWords,
-  backWords,
   deathWords,
   familyWords,
   flightWords,
-  newbornWords,
   placeWords,
   visitWords,
 } from './hud/star-words.js';
 import { isAlone } from './sim/star-fate.js';
-import { dotOf, GALAXY_DOT } from './art/star-dots.js';
+import { dotOf } from './art/star-dots.js';
 import { createKeyStrip } from './hud/key-strip.js';
 import { createLiftGauge } from './hud/lift-gauge.js';
 import { createNarration } from './hud/narration.js';
@@ -51,7 +48,13 @@ import { LIGHT_YEARS } from './sim/scale.js';
 import { degrees, farWords } from './hud/measures.js';
 import { isToldAt } from './hud/told-events.js';
 import { withoutOverlap } from './hud/place-labels.js';
+import { actionsFor, isWayBack, wayBackWords } from './hud/inspect/actions.js';
+import { aheadOf, isCovered } from './hud/inspect/ahead.js';
 import { Inspector } from './hud/inspect/inspector.js';
+import { nearList } from './hud/near-list.js';
+import { createDarkroom } from './photo/darkroom.js';
+import { PhotoMode } from './photo/photo-mode.js';
+import { createPhotoSheet } from './photo/photo-sheet.js';
 import { harborAmong } from './hud/inspect/harbor.js';
 import { galaxyTarget, planetTarget, starTarget } from './hud/inspect/targets.js';
 import { caveLabels } from './land/cave/way-marks.js';
@@ -89,6 +92,12 @@ const el = (tag, props = {}, ...kids) => {
 };
 const BIRTH = 1000;
 const UNDER_TIME_BAR = 104;
+const MOST_NAMED_STARS = 18;
+const SHIP_GOES_TO_MAP = 200;
+const ABOVE_THE_GOAL = 52;
+// a name behind one of these could not be read
+const PLATES = '#where, #worlds > *, #acts > *, #hints, #zoom, #tools, #toasts > *, #levels, #time';
+const FARTHEST_SHIP_TRIP = 45;
 const UNDER_THE_ACTIONS = 0.24;
 const LABEL_NOTES = { new: 'newborn', forming: 'forming', dead: 'dead' };
 const years = (t) =>
@@ -260,8 +269,8 @@ export class UI {
     $('prev').onclick = () => this.moment(-1);
     $('next').onclick = () => this.moment(1);
     $('act').onclick = () =>
-      this.aimed && !$('act').dataset.land
-        ? this.sailTo(this.aimed)
+      this.isInShip
+        ? this.actInShip()
         : this.g.mode === 'map'
           ? this.go2()
           : this.g.mode === 'ground'
@@ -296,7 +305,7 @@ export class UI {
     };
     $('zoom').onclick = (e) => {
       if (this.g.mode === 'ship' || this.g.mode === 'deep') {
-        this.g.sail.want *= e.target.dataset.z === 'in' ? 0.65 : 1.5;
+        this.zoomShip(e.target.dataset.z === 'in' ? 0.65 : 1.5);
         return;
       }
 
@@ -304,11 +313,11 @@ export class UI {
         const z = e.target.dataset.z;
         const C = this.g.chart;
         if (z === 'in') {
-          C.zoom(0.6);
+          this.zoomMap(0.6);
         }
 
         if (z === 'out') {
-          C.zoom(1.7);
+          this.zoomMap(1.7);
         }
 
         if (z === 'view') {
@@ -385,10 +394,36 @@ export class UI {
     });
     this.isSpaceTwice = createDoubleTap(() => performance.now() / 1000);
 
-    installHoldButton($('liftUp'), this.g.keys, 'Space');
-    installHoldButton($('liftDown'), this.g.keys, 'KeyC');
+    installHoldButton($('liftUp'), this.g.keys, 'KeyE');
+    installHoldButton($('liftDown'), this.g.keys, 'KeyQ');
     $('help').onclick = () => this.run('guide');
     $('sound').onclick = () => this.run('sound');
+    $('camera').onclick = () => this.run('photo');
+    this.setUpPhoto();
+  }
+
+  setUpPhoto() {
+    const darkroom = createDarkroom();
+    const sheet = createPhotoSheet({ find: $, window, asPng: darkroom.asPng });
+
+    this.photo = new PhotoMode({
+      game: this.g,
+      find: $,
+      body: document.body,
+      darkroom,
+      sheet,
+      isPhone: matchMedia('(pointer: coarse)').matches,
+      words: () => ({ place: this.placeName, era: $('age').textContent }),
+      onOpen: () => this.clearForPhoto(),
+    });
+  }
+
+  clearForPhoto() {
+    this.g.keys.clear();
+    this.toggle(false);
+    this.pick(null);
+    this.inspector.close();
+    document.exitPointerLock?.();
   }
 
   get situation() {
@@ -399,6 +434,7 @@ export class UI {
       ground,
       isBorn: Boolean(planets) && this.g.T >= BIRTH,
       isStarAlone: planets?.length === 0,
+      isPhotoOpen: this.photo.isOpen,
     });
   }
 
@@ -438,6 +474,15 @@ export class UI {
   }
 
   goToNumber(number) {
+    if (this.isListingStars) {
+      const near = nearList(this)[number - 1];
+      if (near) {
+        this.sailTo(near.thing);
+      }
+
+      return;
+    }
+
     const world = worldOfNumber(this.g.planets, number);
     if (world) {
       this.go(world.i);
@@ -642,8 +687,7 @@ export class UI {
   }
 
   shutMap() {
-    const g = this.g,
-      back = g.sailed;
+    const g = this.g;
     this.inspector.close();
     this.messages.forget();
     g.closeMap();
@@ -657,9 +701,8 @@ export class UI {
       this.travel(g.T);
     }
 
-    if (back >= 0) {
-      g.focus = back;
-      g.board(back);
+    if (g.leftShip) {
+      g.boardAgain();
     }
   }
 
@@ -688,6 +731,28 @@ export class UI {
   look([name, d]) {
     this.g.setView(d);
     this.toast(name);
+  }
+
+  // the ship and the star map are two ends of one zoom
+  zoomShip(times) {
+    const { sail } = this.g;
+    if (times > 1 && sail.want > SHIP_GOES_TO_MAP) {
+      sail.want = SHIP_GOES_TO_MAP / 4;
+      this.openMap();
+      return;
+    }
+
+    sail.want *= times;
+  }
+
+  zoomMap(times) {
+    const { chart } = this.g;
+    if (times < 1 && chart.isCloseToHere) {
+      this.shutMap();
+      return;
+    }
+
+    chart.zoom(times);
   }
 
   openMap() {
@@ -846,6 +911,12 @@ export class UI {
       return;
     }
 
+    if (this.isShipTrip(star)) {
+      this.shutMap();
+      this.sailTo(star);
+      return;
+    }
+
     this.keep();
     this.messages.forget();
     this.passing = false;
@@ -879,6 +950,33 @@ export class UI {
     this.send({ type: 'new', cfg: this.s.cfg, changes: this.s.changes });
     this.jump = { from: BIRTH, to: T };
     this.send({ type: 'goto', t: T, focus: 0 });
+  }
+
+  get isInShip() {
+    return this.g.mode === 'ship' || this.g.mode === 'deep';
+  }
+
+  actInShip() {
+    const { sail } = this.g;
+    if (sail.auto) {
+      sail.auto = null;
+    } else if (this.ahead) {
+      actionsFor(this, this.ahead)[0].run();
+    } else {
+      this.land();
+    }
+
+    this.hud = 0;
+  }
+
+  isShipTrip(star) {
+    const { adrift, leftShip, voyage } = this.g;
+
+    return (
+      Boolean(adrift || leftShip) &&
+      star.g === voyage.gal.key &&
+      voyage.awayFrom(adrift ? voyage.at : voyage.star, star) < FARTHEST_SHIP_TRIP
+    );
   }
 
   sailTo(q) {
@@ -1288,6 +1386,9 @@ export class UI {
     }
 
     this.hud = 0.2;
+    this.plates = [...document.querySelectorAll(PLATES)].map((plate) =>
+      plate.getBoundingClientRect(),
+    );
 
     if (this.marked !== this.galaxyOnRibbon?.key) {
       this.marks();
@@ -1376,31 +1477,43 @@ export class UI {
       s && w
         ? `${w.biome}. ${w.isCave ? '' : `${skyName(s)}, `}${degrees(s.T)}. ${String(Math.floor(g.hour())).padStart(2, '0')}:${String(Math.floor((g.hour() % 1) * 60)).padStart(2, '0')}`
         : '';
-    const over = g.mode === 'ship' && !g.sail.auto && p && g.alt < p.radius * 3.2,
-      free = (deep || (g.mode === 'ship' && !over)) && !g.sail.auto && T >= 985 - (deep ? 1e12 : 0);
-    this.aimed = free ? (deep && V.ratio > 1.15 ? V.aheadGalaxy() : V.ahead()) : null;
-    $('act').dataset.land = this.aimed ? '' : '1';
+    const isBound = this.isInShip && !!g.sail.auto,
+      free = this.isInShip && !isBound,
+      ahead = free ? aheadOf(this, this.ahead) : null,
+      over =
+        g.mode === 'ship' &&
+        free &&
+        p &&
+        !gas &&
+        g.alt < p.radius * 3.2 &&
+        !(this.inspector.isOpen && ahead?.key === this.inspector.target?.key);
+    this.ahead = over ? null : ahead;
     $('act').hidden =
-      !this.aimed &&
+      !this.ahead &&
+      !isBound &&
       (gas ||
         deep ||
         !(g.mode === 'ground' || map || over || (g.mode === 'orbit' && p && !g.travel)));
-    $('act').textContent = this.aimed
-      ? `Fly to ${this.aimed.name}`
-      : map && level === 'galaxy'
-        ? 'See its stars'
-        : map && level === 'universe'
-          ? `Enter ${gal.name}`
-          : map
-            ? star.id === this.s.star.id
-              ? backWords(star)
-              : `Travel to ${star.name}`
-            : g.mode === 'ground'
-              ? 'Take off'
-              : 'Land here';
-    $('act').dataset.key = this.aimed || map ? 'Enter' : 'T';
+    $('act').textContent = isBound
+      ? 'Stop'
+      : this.ahead
+        ? `Fly to ${this.ahead.name}`
+        : map && level === 'galaxy'
+          ? 'See its stars'
+          : map && level === 'universe'
+            ? `Enter ${gal.name}`
+            : map
+              ? isWayBack(this, star)
+                ? wayBackWords(this, star)
+                : `Fly to ${star.name}`
+              : g.mode === 'ground'
+                ? 'Take off'
+                : 'Land here';
+    $('act').dataset.key = this.isInShip || map ? 'Enter' : 'T';
     $('act').className =
-      g.mode === 'ground' || (map && level === 'stars' && star.id === this.s.star.id) ? '' : 'hot';
+      isBound || g.mode === 'ground' || (map && level === 'stars' && isWayBack(this, star))
+        ? ''
+        : 'hot';
     $('fly').hidden = !(
       map ||
       deep ||
@@ -1412,7 +1525,7 @@ export class UI {
       : deep
         ? 'Star map'
         : g.mode === 'ship'
-          ? 'Overview'
+          ? 'Leave ship'
           : 'Fly the ship';
     $('fly').className = g.mode === 'orbit' && !p ? 'hot' : '';
     if (map) {
@@ -1431,6 +1544,9 @@ export class UI {
         v = Math.abs(g.sail.speed) * LIGHT_YEARS;
       $('local').textContent =
         `${v < 10 ? 'Drifting' : `${Math.round(v / 10) * 10 >= 1e4 ? `${Math.round(v / 1000)} thousand` : Math.round(v / 10) * 10} light years/second`}${A ? `. Flying to ${this.bound()}, ${farWords(A.gal ? V.farAway(A.gal) : V.away(A.star))}` : ''}`;
+    }
+
+    if (this.isListingStars) {
       this.nearby();
     }
 
@@ -1465,58 +1581,73 @@ export class UI {
     return A.gal ? `${A.gal.name} galaxy` : (A.star ?? this.g.planets?.[A.i] ?? this.s.star).name;
   }
 
-  nearby() {
-    const g = this.g,
-      V = g.voyage,
-      now = g.T + this.off,
-      out = V.ratio > 1.15,
-      goal = g.sail.auto,
-      list = out
-        ? g.chart.galaxies
-            .filter((q) => q.born <= now && q.key !== V.gal.key)
-            .map((q) => ({ q, d: V.farAway(q) }))
-            .sort((a, b) => a.d - b.d)
-            .slice(0, 6)
-        : V.around().slice(0, 6);
-    if (out) {
-      list.unshift({ q: V.gal, d: V.farAway(V.gal) });
+  get isListingStars() {
+    const { mode, planets } = this.g;
+
+    return mode === 'deep' || (mode === 'ship' && (!this.isListingPlanets || !planets?.length));
+  }
+
+  listPlanets(isWanted) {
+    this.isListingPlanets = isWanted;
+    this.worldKey = '';
+    this.worlds();
+    this.nearby();
+  }
+
+  listTabs() {
+    if (this.g.mode !== 'ship' || !this.g.planets?.length) {
+      return null;
     }
 
-    const id = (q) => q.id || q.key,
-      key = `deep|${list.map((o) => id(o.q)).join()}|${goal ? id(goal.star || goal.gal) : ''}`;
+    const tab = (textContent, isPlanets) =>
+      el('button', {
+        class: this.isListingStars === isPlanets ? '' : 'on',
+        textContent,
+        onclick: () => this.listPlanets(isPlanets),
+      });
+
+    return el('div', { class: 'tabs' }, tab('Stars', false), tab('Planets', true));
+  }
+
+  nearby() {
+    if (!this.isListingStars) {
+      return;
+    }
+
+    const { auto } = this.g.sail,
+      goal = auto?.star?.id ?? auto?.gal?.key,
+      list = nearList(this),
+      key = `${this.g.mode}|stars|${list.map((row) => row.key).join()}|${goal}`,
+      box = $('worlds');
     if (key === this.worldKey) {
+      box.querySelectorAll('small').forEach((small, i) => {
+        if (small.textContent !== list[i].words) {
+          small.textContent = list[i].words;
+        }
+      });
       return;
     }
 
     this.worldKey = key;
-    $('worlds').classList.remove('many');
-    $('worlds').replaceChildren(
-      el('button', { class: 'map', textContent: 'Star map', onclick: () => this.openMap() }),
-      ...list.map(({ q }) => {
-        const st = !out && starState(q, now),
-          k = out ? GALAXY_DOT : dotOf(q.kind);
-
-        return el(
-          'button',
-          {
-            class: goal && id(goal.star || goal.gal) === id(q) ? 'on' : '',
-            onclick: () => this.sailTo(q),
-          },
-          el('i', { style: `background:${k}` }),
-          q.name,
-          el('small', {
-            textContent: out
-              ? SHAPES[q.type]
-              : st === 'new'
-                ? newbornWords(q)
-                : st === 'forming'
-                  ? 'Forming'
-                  : st === 'dead'
-                    ? leftover(q)
-                    : starKind(q),
-          }),
-        );
-      }),
+    box.classList.remove('many');
+    box.replaceChildren(
+      ...[
+        el('button', { class: 'map', textContent: 'Star map', onclick: () => this.openMap() }),
+        this.listTabs(),
+        ...list.map(({ key: id, thing, name, words, color, hasPlanets }, i) =>
+          el(
+            'button',
+            {
+              class: goal === id ? 'on' : '',
+              'data-key': i + 1,
+              onclick: () => this.sailTo(thing),
+            },
+            el('i', { class: hasPlanets ? 'ringed' : '', style: `background:${color}` }),
+            name,
+            el('small', { textContent: words }),
+          ),
+        ),
+      ].filter(Boolean),
     );
   }
 
@@ -1657,7 +1788,15 @@ export class UI {
     const all = [],
       put = (s, x, text, cls, rank) => {
         if (s && s.x > 0 && s.x < g.size.w && s.y > 0 && s.y < g.size.h) {
-          all.push({ x: s.x + x, y: s.y - 12, text, cls, rank });
+          const isGoal = cls.includes('pick');
+          all.push({
+            x: isGoal ? s.x : s.x + x,
+            y: isGoal ? s.y - ABOVE_THE_GOAL : s.y - 12,
+            text,
+            cls,
+            rank,
+            isCentered: isGoal,
+          });
         }
       },
       discs = [];
@@ -1699,20 +1838,22 @@ export class UI {
       }
 
       if (!out) {
+        let named = 0;
         V.around()
-          .slice(0, 45)
-          .forEach(({ q, d }, i) => {
+          .slice(0, 160)
+          .forEach(({ q, d }) => {
             const goal = A?.star?.id === q.id,
               s = V.see(q);
             if (
               !s ||
-              (i > 13 && !goal) ||
+              (named > MOST_NAMED_STARS && !goal) ||
               this.inspector.isNaming(q.id) ||
-              discs.some((c) => Math.hypot(c[0] - s.x, c[1] - s.y) < c[2])
+              isCovered(s, discs)
             ) {
               return;
             }
 
+            named += s.x > 0 && s.x < g.size.w && s.y > 0 && s.y < g.size.h ? 1 : 0;
             put(
               s,
               12,
@@ -1744,6 +1885,7 @@ export class UI {
       }
     }
 
+    this.discs = discs;
     this.writeLabels(all, 25);
   }
 
@@ -1755,7 +1897,7 @@ export class UI {
     const box = $('labels'),
       placed = withoutOverlap(all, {
         most,
-        taken: this.inspector.boxes(),
+        taken: [...this.inspector.boxes(), ...(this.plates ?? [])],
         width: this.g.size.w,
       });
     while (box.childElementCount < placed.length) {
@@ -1811,11 +1953,11 @@ export class UI {
 
   worlds() {
     const g = this.g;
-    if (!g.planets || g.mode === 'deep') {
+    if (!g.planets || this.isListingStars) {
       return;
     }
 
-    const key = `${g.focus}|${g.planets
+    const key = `${g.mode === 'ship'}|${g.focus}|${g.planets
       .map((p) => p.name + p.stage + this.tone(p) + p.lost)
       .join()}${this.dead}`;
     if (key === this.worldKey) {
@@ -1826,6 +1968,7 @@ export class UI {
     $('worlds').classList.toggle('many', g.planets.length > 6);
     $('worlds').replaceChildren(
       el('button', { class: 'map', textContent: 'Star map', onclick: () => this.openMap() }),
+      ...[this.listTabs()].filter(Boolean),
       el(
         'button',
         { class: g.focus < 0 ? 'on' : '', onclick: () => this.go(-1) },
@@ -2941,7 +3084,11 @@ export class UI {
       }
 
       const p = pts.get(e.pointerId);
-      this.inspector.point(!p && e.pointerType === 'mouse' ? { x: e.clientX, y: e.clientY } : null);
+      this.inspector.point(
+        !p && e.pointerType === 'mouse' && !this.photo.isOpen
+          ? { x: e.clientX, y: e.clientY }
+          : null,
+      );
       if (!p) {
         return;
       }
@@ -2955,12 +3102,14 @@ export class UI {
         const [a, b] = [...pts.values()],
           d = Math.hypot(a.x - b.x, a.y - b.y);
         if (pinch) {
-          if (g.mode === 'ground') {
+          if (this.photo.isOpen) {
+            this.photo.zoom(d / pinch);
+          } else if (g.mode === 'ground') {
             g.zoom(pinch / d);
           } else if (g.mode === 'map') {
-            g.chart.zoom(pinch / d);
+            this.zoomMap(pinch / d);
           } else if (g.mode === 'ship' || g.mode === 'deep') {
-            g.sail.want *= pinch / d;
+            this.zoomShip(pinch / d);
           } else {
             g.orbit.wantDist *= pinch / d;
           }
@@ -2981,7 +3130,7 @@ export class UI {
         pinch = 0;
       }
 
-      if (!had || moved > 8 || e.type === 'pointercancel') {
+      if (!had || moved > 8 || e.type === 'pointercancel' || this.photo.isOpen) {
         return;
       }
 
@@ -3024,15 +3173,17 @@ export class UI {
       (e) => {
         e.preventDefault();
         const z = Math.exp(clamp(e.deltaY, -120, 120) * 0.0022);
-        if (g.mode === 'ground') {
+        if (this.photo.isOpen) {
+          this.photo.zoom(1 / z);
+        } else if (g.mode === 'ground') {
           g.zoom(z);
           if (lock() && g.view.want > 1.3) {
             document.exitPointerLock();
           }
         } else if (g.mode === 'map') {
-          g.chart.zoom(z);
+          this.zoomMap(z);
         } else if (g.mode === 'ship' || g.mode === 'deep') {
-          g.sail.want *= z;
+          this.zoomShip(z);
         } else if (g.mode === 'orbit') {
           if (g.focus < 0 && e.deltaY > 0 && g.orbit.dist > g.span * 3.9) {
             this.openMap();
@@ -3074,7 +3225,7 @@ export class UI {
       return;
     }
 
-    if (e.ctrlKey || e.metaKey) {
+    if (e.ctrlKey || e.metaKey || this.photo.isShowing) {
       return;
     }
 
@@ -3096,7 +3247,10 @@ export class UI {
       return;
     }
 
-    g.keys.add(key);
+    if (!this.photo.isOpen || key.startsWith('Arrow')) {
+      g.keys.add(key);
+    }
+
     if (['Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(key)) {
       e.preventDefault();
     }

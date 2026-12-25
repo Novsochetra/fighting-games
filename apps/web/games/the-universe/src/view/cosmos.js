@@ -2,6 +2,7 @@ import * as THREE from '../vendor/three/three.module.min.js';
 import { Rng, clamp, lerp, smooth, hashInt } from '../sim/core.js';
 import { BLUE_GIANT, tintInShader } from '../art/star-tints.js';
 import { NOISE } from './glsl.js';
+import { GRAIN } from './grain.js';
 import { starColor } from './planet.js';
 
 const GAS = 9000,
@@ -30,6 +31,7 @@ export class Cosmos {
         uT: { value: 0 },
         uFade: { value: 1 },
         uScale: { value: 600 },
+        uGrain: GRAIN,
         uSunC: { value: starColor(star.temp0) },
         uTime: { value: 0 },
         uDim: { value: 1 },
@@ -102,11 +104,11 @@ export class Cosmos {
       (i, a, b, c) => spot(i, a, b, c, 60),
       pointMat(
         `
-      uniform float uT,uScale,uTime,uDim,uMany; attribute vec4 aR; attribute vec3 aHub; varying vec4 vC;
+      uniform float uT,uScale,uGrain,uTime,uDim,uMany; attribute vec4 aR; attribute vec3 aHub; varying vec4 vC;
       void main(){ vec3 p=mix(position,aHub+(position-aHub)*(.16+.3*aR.y),step(.42,aR.x)*.82); float on=smoothstep(0.,60.,uT-(150.+aR.z*520.));
         float k=pow(aR.w,9.); vec3 c=mix(vec3(1.,.62,.38),vec3(.62,.76,1.),smoothstep(.2,.85,aR.y)); c=mix(c,vec3(1.),.35);
         vec4 v=modelViewMatrix*vec4(p,1.); float flash=1.+3.*exp(-pow((uT-(150.+aR.z*520.))/30.-1.,2.)*2.);
-        gl_PointSize=clamp((1.5+k*3.4)*uScale/600.*flash,1.3,5.); vC=vec4(c,on*(.35+1.5*k+.25*aR.y)*uDim*(.85+.15*sin(uTime*2.+aR.x*90.))); gl_Position=projectionMatrix*v; if(uT>985.&&aR.z>uMany) gl_Position=vec4(2.,2.,2.,1.); }`,
+        gl_PointSize=clamp((1.5+k*3.4)*uScale/uGrain/600.*flash,1.3,5.)*uGrain; vC=vec4(c,on*(.35+1.5*k+.25*aR.y)*uDim*(.85+.15*sin(uTime*2.+aR.x*90.))); gl_Position=projectionMatrix*v; if(uT>985.&&aR.z>uMany) gl_Position=vec4(2.,2.,2.,1.); }`,
         u,
       ),
       2,
@@ -541,9 +543,13 @@ export function makeBelt(seed, dist, width, n) {
     new THREE.ShaderMaterial({
       transparent: true,
       depthWrite: true,
-      uniforms: { uScale: { value: 600 }, uC: { value: new THREE.Vector3(1, 1, 1) } },
+      uniforms: {
+        uScale: { value: 600 },
+        uGrain: GRAIN,
+        uC: { value: new THREE.Vector3(1, 1, 1) },
+      },
       vertexShader:
-        'uniform float uScale; attribute vec3 aB; varying vec2 vB; varying vec3 vL; void main(){ vB=aB.yz; vec4 v=modelViewMatrix*vec4(position,1.); vL=normalize(normalMatrix*-position); float s=aB.x*uScale/max(1.,-v.z)*1.6; gl_PointSize=clamp(s,1.3,uScale*.2); vB.x*=clamp(s,.35,1.); gl_Position=projectionMatrix*v; }',
+        'uniform float uScale,uGrain; attribute vec3 aB; varying vec2 vB; varying vec3 vL; void main(){ vB=aB.yz; vec4 v=modelViewMatrix*vec4(position,1.); vL=normalize(normalMatrix*-position); float seen=uScale/uGrain,s=aB.x*seen/max(1.,-v.z)*1.6; gl_PointSize=clamp(s,1.3,seen*.2)*uGrain; vB.x*=clamp(s,.35,1.); gl_Position=projectionMatrix*v; }',
       fragmentShader:
         'precision highp float; uniform vec3 uC; varying vec2 vB; varying vec3 vL; void main(){ vec2 p=gl_PointCoord*2.-1.; p.y=-p.y; float r=length(p*vec2(1.,1.25+.4*sin(vB.y*30.)))+.12*sin(atan(p.y,p.x)*5.+vB.y*40.); if(r>1.) discard; vec3 n=normalize(vec3(p,sqrt(max(0.,1.-r*r)))); gl_FragColor=vec4(mix(vec3(.34,.27,.22),vec3(.42,.42,.46),vB.y)*uC*(.22+.95*max(0.,dot(n,vL)))*vB.x*1.5,1.); }',
     }),

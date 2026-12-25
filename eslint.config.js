@@ -103,10 +103,10 @@ export default [
   {
     files: ['apps/web/games/the-universe/src/**/*.js'],
     ignores: [
-      'apps/web/games/the-universe/src/{art,data,hud,input,land,motion,sound}/**/*.js',
+      'apps/web/games/the-universe/src/{art,data,hud,input,land,motion,photo,sound}/**/*.js',
       'apps/web/games/the-universe/src/view/{suit,craft,sculpt}/**/*.js',
       'apps/web/games/the-universe/src/sim/{clear-air,dawn-story,era-text,galaxy-history,galaxy-words,scale,star-fate}.js',
-      'apps/web/games/the-universe/src/view/{dawn,dawn-timeline,galaxy-looks,lean,rehearsal,soft-picture,spray,torch}.js',
+      'apps/web/games/the-universe/src/view/{dawn,dawn-timeline,galaxy-looks,grain,lean,rehearsal,soft-picture,spray,torch}.js',
     ],
     rules: arrivedWhole,
   },

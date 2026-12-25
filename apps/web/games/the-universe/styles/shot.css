@@ -1,0 +1,54 @@
+#shot {
+  --top-right: 30px;
+  --bottom-left: 30px;
+
+  position: fixed;
+  z-index: 5;
+  inset: 0;
+  width: fit-content;
+  max-width: calc(100vw - 24px);
+  max-height: calc(100vh - 24px);
+  margin: auto;
+  padding: 22px;
+  overflow: visible;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  animation: arrive var(--duration-move) var(--ease-out);
+}
+
+#shot::backdrop {
+  background: var(--key);
+}
+
+body:has(#shot[open]) :is(#photo, #photoFrame) {
+  visibility: hidden;
+}
+
+#shotPicture {
+  display: block;
+  max-width: 100%;
+  max-height: calc(100vh - 190px);
+  margin: 0 auto;
+}
+
+#shot footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 16px 12px 0;
+}
+
+#shot p {
+  flex: 1 1 130px;
+  color: var(--dim);
+  font-size: var(--font-size-small);
+}
+
+@media (max-width: 640px) {
+  #shot button {
+    padding: 0 18px;
+  }
+}
