@@ -1,0 +1,47 @@
+/* it keeps its size while hidden, so the stick can be placed before it shows; the skin leaves room
+   for the thin bar of a phone, so a tablet's taller bar lifts the whole layer */
+#touch {
+  --phone-bar: 68px;
+
+  position: fixed;
+  inset: 0 0 calc(var(--time-bar) - var(--phone-bar));
+  visibility: hidden;
+  pointer-events: none;
+}
+
+#touch.is-on {
+  visibility: visible;
+}
+
+#touch:not(.is-on) .pad-zone,
+#touch:not(.is-on) .pad-button {
+  pointer-events: none;
+}
+
+.pad-key,
+.pad-lever,
+.pad-lever .pad-knob {
+  border: 2px solid var(--faint);
+  border-radius: var(--radius-round);
+  background: var(--key);
+}
+
+.pad-key {
+  color: var(--ink);
+  font-family: var(--font-plate);
+  font-size: var(--font-size-button);
+  line-height: var(--leading-flat);
+  text-transform: uppercase;
+}
+
+.pad-key.on,
+.pad-lever.on .pad-knob {
+  background: var(--key-on);
+  color: var(--night);
+}
+
+[data-situation='walk'] [data-control='sink'],
+[data-situation='ship'] :is([data-control='rise'], [data-control='sink'], [data-control='fly']),
+body:not([data-situation='ship']) [data-control='boost'] {
+  display: none;
+}

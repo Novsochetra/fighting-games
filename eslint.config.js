@@ -38,6 +38,18 @@ const typescript = {
   '@typescript-eslint/no-shadow': 'error',
 };
 
+// The Universe came in whole from a page of its own, in long files with short names. Its style rules
+// wait until it is split up; the rules that catch mistakes hold for it as for every game.
+const arrivedWhole = {
+  ...Object.fromEntries(Object.keys(sizeAndComplexity).map((rule) => [rule, 'off'])),
+  'id-length': 'off',
+  'no-nested-ternary': 'off',
+  'no-param-reassign': 'off',
+  'no-shadow': 'off',
+  eqeqeq: ['error', 'always', { null: 'ignore' }],
+  'local/no-raw-hex': 'off',
+};
+
 const comments = {
   'no-warning-comments': [
     'error',
@@ -53,7 +65,7 @@ const layout = {
 
 export default [
   // .claude/ holds Claude Code's own worktrees, copies of this repo it lints on its own; a package's
-  // src/vendor/ holds another project's code, copied as it ships (tools/vendor/)
+  // or a game's src/vendor/ holds another project's code, copied as it ships (tools/vendor/)
   {
     ignores: [
       'node_modules/',
@@ -62,6 +74,7 @@ export default [
       '**/assets/**',
       '.claude/',
       'apps/web/packages/*/src/vendor/',
+      'apps/web/games/*/src/vendor/',
     ],
   },
   js.configs.recommended,
@@ -86,6 +99,16 @@ export default [
   {
     files: ['apps/web/games/*/src/art/**/*.js'],
     rules: { 'local/no-raw-hex': 'off' },
+  },
+  {
+    files: ['apps/web/games/the-universe/src/**/*.js'],
+    ignores: [
+      'apps/web/games/the-universe/src/{art,data,hud,input,motion,sound}/**/*.js',
+      'apps/web/games/the-universe/src/view/{suit,craft,sculpt}/**/*.js',
+      'apps/web/games/the-universe/src/sim/{clear-air,dawn-story,era-text,galaxy-history,galaxy-words,scale,star-fate}.js',
+      'apps/web/games/the-universe/src/view/{dawn,dawn-timeline,galaxy-looks,lean,rehearsal,soft-picture,spray,torch}.js',
+    ],
+    rules: arrivedWhole,
   },
   {
     files: ['**/test/**/*.{js,ts,tsx}'],

@@ -1,0 +1,75 @@
+:root {
+  color-scheme: dark;
+
+  --ink: #ffffff;
+  --dim: #b7c0c8;
+  --faint: rgba(255, 255, 255, 0.38);
+  --night: #050709;
+  --void: #000000;
+  --plate: rgba(5, 7, 9, 0.84);
+  --plate-solid: rgba(5, 7, 9, 0.93);
+  --shade-story: radial-gradient(closest-side, rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0));
+  --shade-top: linear-gradient(rgba(5, 7, 9, 0.72), rgba(5, 7, 9, 0));
+  --plate-lit: rgba(255, 255, 255, 0.16);
+  --edge: rgba(255, 255, 255, 0.86);
+  --hair: rgba(255, 255, 255, 0.2);
+  --hot: #ff7a2f;
+  --hot-soft: rgba(255, 122, 47, 0.28);
+  --ice: #8fe3f5;
+  --leaf: #a5e06e;
+  --rose: #ffa9c6;
+  --sand: #ffe3b8;
+  --key: rgba(5, 7, 9, 0.62);
+  --key-on: #ffffff;
+
+  --font-plate: 'Launch Plate', system-ui, sans-serif;
+
+  --font-size-hero: clamp(30px, 7vw, 68px);
+  --font-size-place: clamp(20px, 3vw, 30px);
+  --font-size-sign: 24px;
+  --font-size-story: clamp(16px, 2.1vw, 21px);
+  --font-size-clock: 18px;
+  --font-size-heading: 15px;
+  --font-size-text: 15px;
+  /* a phone zooms the page into a field with letters smaller than this */
+  --font-size-field: 16px;
+  --font-size-small: 13px;
+  --font-size-button: 13px;
+  --font-size-tab: 12px;
+  --font-size-cap: 11px;
+  --font-weight-text: 300;
+  --font-weight-strong: 400;
+  --font-weight-title: 400;
+  --leading-text: 1.45;
+  --leading-story: 1.5;
+  --leading-tight: 1.15;
+  --leading-flat: 1;
+  --tracking-title: 0.05em;
+  --tracking-wide: 0.08em;
+  --tracking-story: 0.22em;
+  --tracking-far: 0.6em;
+
+  --radius-round: 50%;
+
+  --shadow-hot: 0 0 14px rgba(255, 122, 47, 0.85), 0 0 34px rgba(255, 122, 47, 0.4);
+  --shadow-spark: 0 0 18px 6px #ffd9b8, 0 0 70px 22px rgba(255, 122, 47, 0.6);
+  --shadow-dot: 0 0 4px #000000;
+  --shadow-ball: inset -5px -4px 7px rgba(0, 0, 0, 0.55);
+  --text-shadow-sky: 0 1px 3px rgba(0, 0, 0, 0.9), 0 0 14px rgba(0, 0, 0, 0.75);
+  --text-shadow-hot: 0 0 12px rgba(255, 122, 47, 0.75);
+
+  --duration-press: 90ms;
+  --duration-quick: 160ms;
+  --duration-move: 280ms;
+  --duration-boot: 520ms;
+  --duration-story: 1.4s;
+  --duration-pulse: 2.6s;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-pulse: ease-in-out;
+
+  --slant: -14deg;
+  --gap: 18px;
+  --time-bar: 118px;
+  --panel-width: 432px;
+  --info-width: 340px;
+}

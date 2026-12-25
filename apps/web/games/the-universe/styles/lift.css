@@ -1,0 +1,76 @@
+#lift {
+  position: fixed;
+  top: 50%;
+  left: calc(var(--gap) + 6px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  transform: translateY(-50%);
+  transition: opacity var(--duration-move);
+}
+
+@starting-style {
+  #lift {
+    opacity: 0;
+  }
+}
+
+#lift button {
+  width: 112px;
+  padding: 0;
+}
+
+#gauge {
+  --top-right: 12px;
+  --bottom-left: 12px;
+
+  position: relative;
+  display: grid;
+  width: 104px;
+  height: 150px;
+  align-content: center;
+  padding-left: 34px;
+}
+
+#gauge i {
+  position: absolute;
+  top: 8px;
+  bottom: 8px;
+  left: 10px;
+  width: 16px;
+  background:
+    repeating-linear-gradient(var(--edge) 0 2px, transparent 2px 40px) 0 var(--slide) / 16px 40px,
+    repeating-linear-gradient(var(--faint) 0 1px, transparent 1px 8px) 0 var(--slide) / 9px 8px
+      repeat-y;
+  mask-image: linear-gradient(transparent, var(--void) 25% 75%, transparent);
+}
+
+#gauge i::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: -4px;
+  width: 24px;
+  height: 2px;
+  background: var(--hot);
+  box-shadow: var(--shadow-hot);
+}
+
+#gauge strong {
+  font-family: var(--font-plate);
+  font-size: var(--font-size-clock);
+  font-weight: var(--font-weight-title);
+  line-height: var(--leading-tight);
+}
+
+#gauge span {
+  color: var(--dim);
+  font-size: var(--font-size-small);
+}
+
+@media (pointer: coarse) {
+  #lift {
+    display: none;
+  }
+}

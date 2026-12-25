@@ -1,0 +1,65 @@
+/* a border cannot follow a cut corner, so the line round the plate is a second layer */
+.frame {
+  --rim: 2px;
+  --bend: 0.83px;
+  --top-left: 0px;
+  --top-right: 22px;
+  --bottom-right: 0px;
+  --bottom-left: 22px;
+
+  isolation: isolate;
+}
+
+.frame::before,
+.frame::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+}
+
+.frame::before {
+  background: var(--plate-solid);
+  clip-path: polygon(
+    var(--top-left) 0,
+    calc(100% - var(--top-right)) 0,
+    100% var(--top-right),
+    100% calc(100% - var(--bottom-right)),
+    calc(100% - var(--bottom-right)) 100%,
+    var(--bottom-left) 100%,
+    0 calc(100% - var(--bottom-left)),
+    0 var(--top-left)
+  );
+}
+
+.frame::after {
+  background: var(--edge);
+  clip-path: polygon(
+    var(--top-left) 0,
+    calc(100% - var(--top-right)) 0,
+    100% var(--top-right),
+    100% calc(100% - var(--bottom-right)),
+    calc(100% - var(--bottom-right)) 100%,
+    var(--bottom-left) 100%,
+    0 calc(100% - var(--bottom-left)),
+    0 var(--top-left),
+    var(--top-left) 0,
+    calc(var(--top-left) + var(--bend)) var(--rim),
+    var(--rim) calc(var(--top-left) + var(--bend)),
+    var(--rim) calc(100% - var(--bottom-left) - var(--bend)),
+    calc(var(--bottom-left) + var(--bend)) calc(100% - var(--rim)),
+    calc(100% - var(--bottom-right) - var(--bend)) calc(100% - var(--rim)),
+    calc(100% - var(--rim)) calc(100% - var(--bottom-right) - var(--bend)),
+    calc(100% - var(--rim)) calc(var(--top-right) + var(--bend)),
+    calc(100% - var(--top-right) - var(--bend)) var(--rim),
+    calc(var(--top-left) + var(--bend)) var(--rim)
+  );
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(-12px) scaleX(0.7);
+  }
+}

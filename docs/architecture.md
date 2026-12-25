@@ -177,6 +177,19 @@ noise of the length the game asks for. `install-unlock.js` (`installAudioUnlock`
 on a tap, click or key, as phones ask, and rests it while the page is hidden. Garuda Skies and
 គិតលុយ use them.
 
+### Howler
+
+`packages/howler/` is howler.js 2.2.4, which plays sound files, for the games that have recorded songs
+(The Universe). It ships only as a script that leaves its names on the page, which a browser cannot
+import, so `src/vendor/howler.js` is its core build with the exports of an ES module round it, and its
+licence beside it.
+
+### Recorded runs
+
+`packages/recording/` is what a game's tests need to record a run and play it again.
+`portable-math.js` (`withPortableMath`) rounds what Apple's arm64 and x64 round differently, so a run
+recorded on one is the same on the other (Garuda Skies' matches, The Universe's histories).
+
 ### Touch pad and skins
 
 `packages/touch-pad/` draws a game's touch controls from a skin and answers the thumbs on them, as

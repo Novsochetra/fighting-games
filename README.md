@@ -10,6 +10,7 @@ It runs on Railway, with Postgres for the supporters list (`docs/deploy-railway.
 
 | Game                               | Folder                                                                      |
 | ---------------------------------- | --------------------------------------------------------------------------- |
+| The Universe, started by you       | [`apps/web/games/the-universe/`](apps/web/games/the-universe/README.md)     |
 | Garuda Skies, a pixel jet dogfight | [`apps/web/games/garuda-skies/`](apps/web/games/garuda-skies/README.md)     |
 | Steel & Dust, a pixel-art brawler  | [`apps/web/games/steel-and-dust/`](apps/web/games/steel-and-dust/README.md) |
 | គិតលុយ (Kit Luy), riel counting    | [`apps/web/games/kit-luy/`](apps/web/games/kit-luy/README.md)               |

@@ -1,0 +1,67 @@
+const FASTER = 1.6;
+
+function groundCommands(ui) {
+  const { g: game } = ui;
+
+  return {
+    fly: () => ui.toggleFly(),
+    study: () => ui.study(),
+    view: () => ui.nextView(),
+    takeOff: () => game.takeOff(),
+
+    lamp() {
+      game.opt.lamp = !game.opt.lamp;
+      ui.messages.flash(game.opt.lamp ? 'Light on' : 'Light off');
+    },
+  };
+}
+
+function travelCommands(ui, find) {
+  const { g: game } = ui;
+  const press = (id) => !find(id).hidden && find(id).click();
+
+  return {
+    mainButton: () => press('act'),
+    land: () => !find('act').hidden && ui.land(),
+    ship: () => (game.mode === 'ship' ? ui.go(-1) : ui.board()),
+    world: (number) => ui.goToNumber(number),
+
+    map() {
+      if (game.mode === 'map') {
+        ui.shutMap();
+      } else if (!['warp', 'flight'].includes(game.mode)) {
+        ui.openMap();
+      }
+    },
+  };
+}
+
+function timeCommands(ui) {
+  return {
+    play: () => ui.setPlay(!ui.playing),
+    faster: () => ui.changePace(FASTER),
+    slower: () => ui.changePace(1 / FASTER),
+    nextMoment: () => ui.moment(1),
+    lastMoment: () => ui.moment(-1),
+  };
+}
+
+function screenCommands(ui, find) {
+  return {
+    zoomIn: () => find('zoom').querySelector('[data-z="in"]').click(),
+    zoomOut: () => find('zoom').querySelector('[data-z="out"]').click(),
+    customize: () => ui.toggle(),
+    tab: (number) => ui.openTab(number),
+    sound: () => ui.toggleSound(),
+    guide: () => ui.guide.toggle(),
+    hide: () => find('view').ownerDocument.body.classList.toggle('quiet'),
+    close: () => ui.closeTop(),
+  };
+}
+
+export const createCommands = (ui, find) => ({
+  ...groundCommands(ui),
+  ...travelCommands(ui, find),
+  ...timeCommands(ui),
+  ...screenCommands(ui, find),
+});

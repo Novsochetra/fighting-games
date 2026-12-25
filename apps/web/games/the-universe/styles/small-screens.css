@@ -1,0 +1,110 @@
+@media (max-width: 1180px) {
+  #time {
+    grid-template-columns: auto auto minmax(0, 1fr) auto auto;
+  }
+
+  #pace {
+    display: none;
+  }
+}
+
+@media (max-width: 900px) {
+  :root {
+    --gap: 10px;
+    --time-bar: 88px;
+    --panel-width: 372px;
+  }
+
+  #time {
+    right: 20px;
+    bottom: 8px;
+    left: 20px;
+    height: 70px;
+  }
+
+  #time button {
+    padding: 0 12px;
+  }
+
+  #time button::after,
+  #tools button::after {
+    display: none;
+  }
+
+  #play {
+    min-width: 76px;
+  }
+
+  #hints {
+    bottom: calc(var(--time-bar) + 72px);
+  }
+
+  #where {
+    max-width: calc(100vw - 32px);
+    top: 66px;
+  }
+
+  #where p {
+    font-size: var(--font-size-small);
+  }
+
+  #tools {
+    top: 12px;
+    right: 14px;
+  }
+
+  #acts button {
+    min-height: 46px;
+    padding: 0 18px;
+    font-size: var(--font-size-button);
+  }
+
+  #worlds {
+    top: 170px;
+    bottom: calc(var(--time-bar) + 64px);
+    left: 2px;
+  }
+
+  #worlds small {
+    display: none;
+  }
+
+  #worlds i {
+    grid-row: auto;
+  }
+
+  #zoom {
+    top: 38%;
+    right: 14px;
+  }
+
+  #levels {
+    top: 160px;
+  }
+}
+
+@media (max-width: 800px) {
+  /* a narrow screen has no room for both, so the planets come in after the narrator's last line */
+  body:has(#narration.told) #worlds {
+    visibility: hidden;
+  }
+}
+
+@media (max-height: 620px) {
+  #worlds small,
+  #hints {
+    display: none;
+  }
+
+  #worlds i {
+    grid-row: auto;
+  }
+
+  #worlds button {
+    min-height: 34px;
+  }
+
+  #gauge {
+    height: 96px;
+  }
+}

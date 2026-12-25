@@ -1,0 +1,99 @@
+#info {
+  --top-right: 26px;
+  --bottom-left: 26px;
+
+  position: fixed;
+  z-index: 2;
+  top: 78px;
+  right: var(--gap);
+  display: flex;
+  width: min(var(--info-width), calc(100vw - 32px));
+  max-height: calc(100vh - var(--time-bar) - 90px);
+  flex-direction: column;
+  animation: unfold var(--duration-move) var(--ease-out);
+}
+
+.informed {
+  --side-width: var(--info-width);
+}
+
+.panelled {
+  --side-width: var(--panel-width);
+}
+
+.informed :is(#hints, #act, #facts) {
+  display: none;
+}
+
+#info > div:first-child {
+  padding: 22px 22px 6px;
+  overflow-y: auto;
+  scrollbar-color: var(--faint) transparent;
+  scrollbar-width: thin;
+}
+
+#info h3 {
+  padding-right: 112px;
+  overflow-wrap: anywhere;
+  font-size: var(--font-size-clock);
+  line-height: var(--leading-tight);
+}
+
+#info p {
+  margin-top: 8px;
+}
+
+#info .kind {
+  color: var(--hot);
+}
+
+#info .close {
+  position: absolute;
+  top: 14px;
+  right: 30px;
+  min-height: 36px;
+  padding: 0 14px;
+  font-size: var(--font-size-tab);
+}
+
+#info dl {
+  display: grid;
+  margin: 14px 0 0;
+}
+
+#info dl div {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 6px 16px;
+  padding: 8px 0;
+  border-top: 1px solid var(--hair);
+  font-size: var(--font-size-small);
+}
+
+#info dt {
+  color: var(--dim);
+}
+
+#info dd {
+  margin: 0;
+  text-align: right;
+}
+
+#info dl i {
+  height: 5px;
+  background: linear-gradient(90deg, var(--ice) calc(var(--share) * 100%), var(--hair) 0);
+  grid-column: 1 / -1;
+  transform: skewX(-30deg);
+}
+
+#info .go {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 12px;
+  padding: 12px 30px 24px 28px;
+}
+
+#info .go button {
+  flex: 1 1 auto;
+  padding: 0 16px;
+}

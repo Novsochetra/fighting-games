@@ -1,0 +1,129 @@
+#where {
+  position: fixed;
+  top: 18px;
+  left: var(--gap);
+  max-width: min(460px, calc(100vw - 400px));
+  text-shadow: var(--text-shadow-sky);
+  pointer-events: none;
+}
+
+#where h2 {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  font-size: var(--font-size-place);
+  line-height: var(--leading-tight);
+}
+
+#where h2::after {
+  content: '';
+  flex: none;
+  width: 46px;
+  height: 0.72em;
+  background: linear-gradient(
+    90deg,
+    var(--ink) 0 9px,
+    transparent 9px 16px,
+    var(--ink) 16px 25px,
+    transparent 25px 32px,
+    var(--hot) 32px 36px,
+    transparent 36px
+  );
+  transform: skewX(-26deg);
+}
+
+#where p {
+  margin-top: 6px;
+}
+
+#local {
+  font-weight: var(--font-weight-strong);
+}
+
+#labels span {
+  position: fixed;
+  top: 0;
+  left: 0;
+  padding: 2px 8px;
+  font-size: var(--font-size-small);
+  text-shadow: var(--text-shadow-sky);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+#labels .you {
+  padding: 6px 14px;
+  border: 2px solid var(--hot);
+  background: var(--plate-solid);
+  box-shadow: var(--shadow-hot);
+  color: var(--ink);
+  font-family: var(--font-plate);
+  font-size: var(--font-size-cap);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+}
+
+#labels .you::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  width: 2px;
+  height: 20px;
+  background: linear-gradient(var(--hot), transparent);
+  box-shadow: var(--shadow-hot);
+}
+
+#labels .pick {
+  color: var(--hot);
+  font-size: var(--font-size-text);
+  font-weight: var(--font-weight-strong);
+}
+
+#labels .star {
+  opacity: 0.78;
+}
+
+#labels .star:is(.pick, .new) {
+  opacity: 1;
+}
+
+#labels :is(.new, .seen) {
+  color: var(--ice);
+  font-weight: var(--font-weight-strong);
+}
+
+#labels .forming,
+#labels .cloud {
+  color: var(--rose);
+}
+
+#labels .dead {
+  opacity: 0.6;
+}
+
+#labels :is(.gal, .core) {
+  color: var(--sand);
+}
+
+#cross {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  display: none;
+  width: 6px;
+  height: 6px;
+  margin: -3px;
+  border-radius: var(--radius-round);
+  background: var(--ink);
+  box-shadow: var(--shadow-dot);
+  opacity: 0.8;
+}
+
+.eyes #cross {
+  display: block;
+}
+
+.warping :is(#labels, #tools, #panel, #acts, #hints) {
+  display: none;
+}

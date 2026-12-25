@@ -1,0 +1,68 @@
+/* a border would draw whole sides, so each stroke of a corner is a gradient */
+.reticle,
+.reticle b {
+  --long: 10px;
+  --thick: 2px;
+  --mark: var(--edge);
+  --stroke: linear-gradient(var(--mark), var(--mark));
+
+  background:
+    var(--stroke) 0 0 / var(--long) var(--thick),
+    var(--stroke) 0 0 / var(--thick) var(--long),
+    var(--stroke) 100% 0 / var(--long) var(--thick),
+    var(--stroke) 100% 0 / var(--thick) var(--long),
+    var(--stroke) 0 100% / var(--long) var(--thick),
+    var(--stroke) 0 100% / var(--thick) var(--long),
+    var(--stroke) 100% 100% / var(--long) var(--thick),
+    var(--stroke) 100% 100% / var(--thick) var(--long);
+  background-repeat: no-repeat;
+}
+
+.reticle {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  animation: lock-on var(--duration-move) var(--ease-out);
+}
+
+.reticle.picked {
+  --long: clamp(12px, 24%, 34px);
+  --thick: 4px;
+  --mark: var(--ink);
+}
+
+.reticle b {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 50%;
+  padding: 7px 16px;
+  background-color: var(--plate);
+  font-size: var(--font-size-tab);
+  font-weight: var(--font-weight-title);
+  letter-spacing: var(--tracking-wide);
+  line-height: var(--leading-tight);
+  text-transform: uppercase;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+.reticle.hovered b {
+  top: auto;
+  bottom: calc(100% + 8px);
+}
+
+.reticle.picked b {
+  --long: 13px;
+  --thick: 4px;
+
+  padding: 10px 22px;
+  background-color: var(--plate-solid);
+}
+
+@keyframes lock-on {
+  from {
+    opacity: 0;
+    transform: scale(1.7);
+  }
+}

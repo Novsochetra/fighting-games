@@ -1,0 +1,137 @@
+#toasts {
+  position: fixed;
+  z-index: 4;
+  top: 78px;
+  right: var(--gap);
+  display: grid;
+  width: min(300px, calc(100vw - var(--gap) * 2));
+  pointer-events: none;
+}
+
+:is(.panelled, .informed) #toasts {
+  top: 136px;
+  right: calc(var(--side-width) + var(--gap) * 2);
+}
+
+.message {
+  --mark: var(--edge);
+
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  max-height: 170px;
+  margin-bottom: 8px;
+  padding: 10px 16px 11px 18px;
+  border-left: 3px solid var(--mark);
+  background: var(--plate);
+  gap: 3px;
+  animation: slide-in var(--duration-boot) var(--ease-out);
+  transition:
+    opacity var(--duration-move) var(--ease-out),
+    max-height var(--duration-move) var(--ease-out),
+    margin var(--duration-move) var(--ease-out),
+    padding var(--duration-move) var(--ease-out);
+}
+
+.message:is([data-kind='life'], [data-kind='plant'], [data-kind='animal'], [data-kind='land']) {
+  --mark: var(--leaf);
+}
+
+.message:is([data-kind='air'], [data-kind='sea'], [data-kind='ice']) {
+  --mark: var(--ice);
+}
+
+.message:is([data-kind='end'], [data-kind='hit'], [data-kind='fire']) {
+  --mark: var(--hot);
+}
+
+.message:not(:first-child) {
+  opacity: 0.78;
+}
+
+.message.leaving {
+  max-height: 0;
+  margin-bottom: 0;
+  padding-block: 0;
+  opacity: 0;
+}
+
+.message strong {
+  font-family: var(--font-plate);
+  font-size: var(--font-size-tab);
+  font-weight: var(--font-weight-title);
+  letter-spacing: var(--tracking-title);
+  line-height: var(--leading-tight);
+  text-transform: uppercase;
+}
+
+.message small {
+  color: var(--dim);
+  font-size: var(--font-size-small);
+}
+
+.message button {
+  justify-self: start;
+  min-height: 30px;
+  margin: 6px 0 2px 4px;
+  padding: 0 16px;
+  font-size: var(--font-size-cap);
+  pointer-events: auto;
+}
+
+/* the whole message is the button, so a finger cannot miss it */
+.message button::after {
+  content: '';
+  position: absolute;
+  inset: -80px -300px -20px -40px;
+}
+
+@keyframes slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(28px);
+  }
+}
+
+#busy {
+  --top-right: 14px;
+  --bottom-left: 14px;
+
+  position: fixed;
+  bottom: calc(var(--time-bar) + 72px);
+  left: 50%;
+  width: min(340px, 80vw);
+  padding: 12px 20px;
+  font-size: var(--font-size-small);
+  text-align: center;
+  transform: translateX(-50%);
+}
+
+#busy i {
+  display: block;
+  height: 6px;
+  margin-top: 8px;
+  background: var(--hair);
+  transform: skewX(-30deg);
+}
+
+#busy b {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: var(--hot);
+}
+
+#tip {
+  position: fixed;
+  z-index: 5;
+  max-width: 260px;
+  padding: 7px 14px;
+  background: var(--ink);
+  color: var(--night);
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-strong);
+  text-align: center;
+  transform: translateX(-50%);
+  pointer-events: none;
+}

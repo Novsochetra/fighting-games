@@ -1,0 +1,13 @@
+// record exactly 24 cycles, or the file does not loop
+setcps(0.45)
+stack(
+  note("<a1 a1 f1 f1 c2 c2 g1 g1>").struct("x*8").s("sawtooth").attack(0.005).decay(0.16).sustain(0.15).release(0.08).lpf("<320 420 560 700 840 700 560 420>").lpq(6).gain("0.27 0.18 0.22 0.18"),
+  note("<[a3 e4 a4 c5 e5 c5 a4 e4]!2 [f3 c4 f4 a4 e5 a4 f4 c4]!2 [g3 e4 g4 c5 d5 c5 g4 e4]!2 [g3 d4 g4 b4 d5 b4 g4 d4]!2>")
+    .fast(2).s("square").attack(0.004).decay(0.12).sustain(0).lpf("<700 900 1200 1600 2100 2600 2000 1200>").gain("<0.055 0.055 0.06 0.06 0.065 0.07 0.065 0.055>").delay(0.35).delaytime(0.417).delayfeedback(0.4).room(0.5).size(5).pan("0.25 0.75 0.4 0.6"),
+  note("<[a2,e3,c4,g4]!2 [f2,c3,a3,e4]!2 [c3,g3,e4,d5]!2 [g2,d3,b3,a4]!2>").s("sawtooth").attack(0.9).release(1.4).lpf(1100).gain(0.07).room(0.8).size(8),
+  note("c1*4").s("sine").penv(24).pdecay(0.06).attack(0.002).decay(0.24).sustain(0).gain("<0!8 0.42!16>"),
+  s("~ white ~ white").attack(0.002).decay(0.12).sustain(0).bpf(2400).gain("<0!8 0.09!16>").room(0.4),
+  s("white*8").attack(0.001).decay(0.03).sustain(0).hpf(8000).gain("0.02 0.05 0.03 0.05"),
+  note("<~!8 [e5 ~ ~ d5] [~ c5 ~ ~] [a5 ~ g5 ~] [e5 ~ ~ ~] [g5 ~ ~ e5] [~ d5 ~ ~] [b4 ~ d5 ~] [g5 ~ ~ ~] ~!8>")
+    .s("triangle").attack(0.03).decay(0.8).sustain(0.35).release(0.7).lpf(2600).gain(0.17).delay(0.45).delaytime(0.417).delayfeedback(0.45).room(0.7).size(7)
+)

@@ -24,6 +24,10 @@ changing structure.
 @docs/coding-style.md
 
 - Lint holds files to 150 lines, functions to 40 lines, complexity 10, depth 3 and 4 parameters.
+- The Universe (`apps/web/games/the-universe/`) came in whole from a page of its own. The project's
+  owner let that code off the style checks, in lint and in review, until it is split up: in `src/`
+  the sizes, names, layout, nested ternaries, reassigned and shadowed names, `== null` and raw
+  colors. Every other rule holds, and code new to it follows them all.
 - Process-wide setup goes in the entry files: `apps/server/src/main.js` for the server's signal and
   stream handlers and `process.exit`; `main.tsx`, a game's `src/main.js`, or a module they call for
   it (`install-input.js`, `boot/`) for listeners on `window` or `document`.
