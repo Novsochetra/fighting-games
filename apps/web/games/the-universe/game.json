@@ -11,5 +11,7 @@
   "cover": "assets/icons/icon-512.png",
   "banner": "assets/key-art/banner.jpg",
   "poster": "assets/key-art/poster.jpg",
-  "screenshot": "assets/screenshots/ship.jpg"
+  "screenshot": "assets/screenshots/ship.jpg",
+  "trailer": "https://dphwn49s8chpb.cloudfront.net/promo-videos/the-universe-trailer.mp4",
+  "trailerSmall": "https://dphwn49s8chpb.cloudfront.net/promo-videos/the-universe-trailer-480.mp4"
 }
