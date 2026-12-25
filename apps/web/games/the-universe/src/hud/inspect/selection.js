@@ -1,8 +1,9 @@
+import { SHIP } from '../../view/chart.js';
 import { galaxyTarget, planetTarget, starTarget } from './targets.js';
 
 export function pickedOnMap({ chart }) {
   if (chart.level === 'stars') {
-    return chart.sel && starTarget(chart.sel);
+    return chart.sel && chart.sel.id !== SHIP ? starTarget(chart.sel) : null;
   }
 
   return galaxyTarget(chart.level === 'universe' ? chart.gsel : chart.g);

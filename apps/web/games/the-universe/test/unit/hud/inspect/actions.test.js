@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { actionsFor } from '../../../../src/hud/inspect/actions.js';
+import { actionsFor, canFlyTo } from '../../../../src/hud/inspect/actions.js';
 import { galaxyTarget, planetTarget, starTarget } from '../../../../src/hud/inspect/targets.js';
 
 const HOME = { id: 'home', name: 'Ellon', g: 'here', planets: 3 };
@@ -17,6 +17,7 @@ function uiIn(game) {
       travel: null,
       alt: 0,
       chart: { setLevel: vi.fn() },
+      voyage: { isIn: ({ key }) => key === 'here' },
       ...game,
     },
     s: { star: HOME },
@@ -65,13 +66,21 @@ describe('what a star offers', () => {
     expect(ship.sailTo).toHaveBeenCalledWith(AWAY);
   });
 
-  it('is the way back to the ship on a map opened from it', () => {
-    const fromShip = uiIn({ mode: 'map', leftShip: {} });
+  it('is a zoom in where you are, and a flight back to the star you flew away from', () => {
+    const parked = uiIn({ mode: 'map' });
     const adrift = uiIn({ mode: 'map', adrift: true });
 
-    expect(labelsOf(fromShip, starTarget(HOME))).toEqual(['Back to the ship']);
-    expect(labelsOf(adrift, starTarget({ ...HOME, id: 'ship' }))).toEqual(['Back to the ship']);
+    expect(labelsOf(parked, starTarget(HOME))).toEqual(['Go closer']);
+    expect(labelsOf(adrift, starTarget({ ...HOME, id: 'ship' }))).toEqual(['Go closer']);
     expect(labelsOf(adrift, starTarget(HOME))).toEqual(['Fly there']);
+  });
+
+  it('is a flight to the home star only once the ship has left it', () => {
+    const home = starTarget(HOME);
+
+    expect(canFlyTo(uiIn({ mode: 'map' }), home)).toBe(false);
+    expect(canFlyTo(uiIn({ mode: 'map', adrift: true }), home)).toBe(true);
+    expect(canFlyTo(uiIn({ mode: 'deep' }), home)).toBe(true);
   });
 
   it('is a flight back to the star you left, from open space', () => {
@@ -81,7 +90,6 @@ describe('what a star offers', () => {
   it('is the way back when you are at it', () => {
     const orbit = uiIn({ mode: 'orbit' });
 
-    expect(labelsOf(uiIn({ mode: 'map' }), starTarget(HOME))[0]).toMatch(/^Back to/);
     actionsFor(orbit, starTarget(HOME))[0].run();
     expect(orbit.go).toHaveBeenCalledWith(-1);
   });

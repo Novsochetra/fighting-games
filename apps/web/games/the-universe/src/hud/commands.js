@@ -24,12 +24,13 @@ function travelCommands(ui, find) {
   return {
     mainButton: () => press('act'),
     land: () => !find('act').hidden && ui.land(),
-    ship: () => (game.mode === 'ship' ? ui.go(-1) : ui.board()),
+    ship: () => (game.mode === 'orbit' ? ui.board() : ui.toggleShip()),
+    board: () => ui.board(),
     world: (number) => ui.goToNumber(number),
 
     map() {
       if (game.mode === 'map') {
-        ui.shutMap();
+        ui.comeToShip();
       } else if (!['warp', 'flight'].includes(game.mode)) {
         ui.openMap();
       }

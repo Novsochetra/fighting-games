@@ -40,6 +40,9 @@ describe('the shortcut of a key', () => {
     expect(press('KeyT', 'orbit')).toEqual({ command: 'land' });
     expect(press('KeyT', 'map')).toBeNull();
     expect(press('KeyG', 'star')).toEqual({ command: 'ship' });
+    expect(press('KeyG', 'map')).toEqual({ command: 'ship' });
+    expect(press('KeyW', 'orbit')).toEqual({ command: 'board' });
+    expect(press('KeyW', 'map')).toBeNull();
   });
 
   it('keeps Space for jumping and rising on the ground', () => {
@@ -57,7 +60,7 @@ describe('the shortcut of a key', () => {
   });
 
   it('leaves the keys that move the astronaut alone', () => {
-    const moving = ['KeyW', 'KeyA', 'KeyS', 'KeyD', 'KeyE', 'KeyQ', 'ShiftLeft'];
+    const moving = ['KeyW', 'KeyA', 'KeyS', 'KeyD', 'KeyE', 'KeyX', 'KeyQ', 'KeyR', 'ShiftLeft'];
 
     expect(moving.filter((code) => press(code, 'swim') || press(code, 'fly'))).toEqual([]);
     expect(press('KeyE', 'walk')).toEqual({ command: 'study' });

@@ -41,7 +41,7 @@
 }
 
 [data-situation='walk'] [data-control='sink'],
-[data-situation='ship'] :is([data-control='rise'], [data-control='sink'], [data-control='fly']),
-body:not([data-situation='ship']) [data-control='boost'] {
+.aboard :is([data-control='rise'], [data-control='sink'], [data-control='fly']),
+body:not(.aboard) :is([data-control='boost'], [data-control='noseUp'], [data-control='noseDown']) {
   display: none;
 }

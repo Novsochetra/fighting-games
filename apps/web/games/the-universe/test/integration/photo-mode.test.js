@@ -5,7 +5,6 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { PhotoMode } from '../../src/photo/photo-mode.js';
 import { createPhotoSheet } from '../../src/photo/photo-sheet.js';
 import { takePicture } from '../../src/photo/take-picture.js';
-import { Quaternion, Vector3 } from '../../src/vendor/three/three.module.min.js';
 
 vi.mock('../../src/photo/take-picture.js', () => ({ takePicture: vi.fn() }));
 
@@ -117,15 +116,5 @@ describe('a drag in photo mode', () => {
     photo.change({ lens: 0.5 });
     photo.aim();
     expect(game.look).toEqual({ x: 10, y: -5 });
-  });
-
-  it.each(['ship', 'deep'])('moves the camera and does not steer the ship (%s)', (mode) => {
-    const sail = { up: new Vector3(0, 1, 0), look: new Quaternion() };
-    Object.assign(game, { mode, sail, look: { x: 40, y: 0 } });
-    photo.toggle();
-    photo.aim();
-
-    expect(sail.look.angleTo(new Quaternion())).toBeGreaterThan(0.1);
-    expect(game.look).toEqual({ x: 0, y: 0 });
   });
 });

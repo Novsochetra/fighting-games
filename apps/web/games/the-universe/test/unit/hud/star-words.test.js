@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
   arrivalWords,
-  backWords,
   deathWords,
   familyWords,
   flightWords,
@@ -55,7 +54,6 @@ describe('the words about a star', () => {
   });
 
   it('speak of the star itself where it has no planets', () => {
-    expect([lone, withPlanets].map(backWords)).toEqual(['Back to the star', 'Back to the planets']);
     expect([lone, withPlanets].map(newbornWords)).toEqual(['Newborn star', 'Newborn planets']);
   });
 });

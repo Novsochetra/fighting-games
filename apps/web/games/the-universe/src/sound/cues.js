@@ -25,7 +25,9 @@ function travelCue({ mode: from }, { mode: to }) {
     return 'open';
   }
 
-  return ['flight', 'ship'].includes(to) && from !== 'warp' ? 'ignite' : null;
+  const isUnderWay = ['warp', 'map'].includes(from);
+
+  return ['flight', 'ship'].includes(to) && !isUnderWay ? 'ignite' : null;
 }
 
 function waterCue(before, after) {

@@ -14,7 +14,7 @@
   }
 
   .landed #act,
-  body[data-situation='ship'] #fly {
+  body.aboard #fly {
     position: fixed;
     right: calc(14px + var(--safe-right));
     bottom: calc(8px + var(--safe-bottom));
@@ -23,7 +23,7 @@
   }
 
   .landed #acts,
-  body[data-situation='ship'] #acts {
+  body.aboard #acts {
     right: 0;
     left: 0;
     display: flex;
@@ -35,19 +35,20 @@
   }
 
   .landed #acts button,
-  body[data-situation='ship'] #acts button {
+  body.aboard #acts button {
     pointer-events: auto;
   }
 
   .unfolded.landed #act,
-  .unfolded[data-situation='ship'] #fly {
+  .unfolded.aboard #fly {
     display: none;
   }
 }
 
 @media (max-width: 640px) and (orientation: portrait) {
-  body[data-situation='ship'] #acts {
+  body.aboard #acts {
     bottom: calc(var(--time-bar) + 156px);
+    padding: 0 16px;
   }
 }
 

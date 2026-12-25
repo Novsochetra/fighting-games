@@ -21,7 +21,10 @@ beforeEach(() => {
     playing: false,
     messages: { flash: saying('flash') },
     ...Object.fromEntries(
-      ['go', 'board', 'land', 'openMap', 'shutMap', 'setPlay'].map((name) => [name, saying(name)]),
+      ['board', 'land', 'openMap', 'comeToShip', 'toggleShip', 'setPlay'].map((name) => [
+        name,
+        saying(name),
+      ]),
     ),
   };
   commands = createCommands(ui, (id) => buttons[id]);
@@ -38,12 +41,12 @@ describe('the commands of the keys', () => {
     expect(asked.filter((name) => !commands[name])).toEqual([]);
   });
 
-  it('opens the map, and closes it with the same key', () => {
+  it('goes far off among the stars, and back to the ship with the same key', () => {
     commands.map();
     ui.g.mode = 'map';
     commands.map();
 
-    expect(said).toEqual(['openMap', 'shutMap']);
+    expect(said).toEqual(['openMap', 'comeToShip']);
   });
 
   it('does not open the map in the middle of a flight', () => {
@@ -53,12 +56,14 @@ describe('the commands of the keys', () => {
     expect(said).toEqual([]);
   });
 
-  it('boards the ship, and leaves it with the same key', () => {
+  it('boards the ship from the planets, and hides or shows it anywhere in flight', () => {
     commands.ship();
-    ui.g.mode = 'ship';
-    commands.ship();
+    ['ship', 'deep', 'map'].forEach((mode) => {
+      ui.g.mode = mode;
+      commands.ship();
+    });
 
-    expect(said).toEqual(['board', 'go -1']);
+    expect(said).toEqual(['board', 'toggleShip', 'toggleShip', 'toggleShip']);
   });
 
   it('presses no button that is hidden', () => {

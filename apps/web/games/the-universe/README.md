@@ -12,22 +12,26 @@ repo root).
 
 ## How it plays
 
-| Action          | On foot        | With the jetpack | In the water   | In the ship          |
-| --------------- | -------------- | ---------------- | -------------- | -------------------- |
-| Move            | WASD, or click | WASD             | WASD           | W, S                 |
-| Look, turn      | drag or arrows | drag or arrows   | drag or arrows | drag, A, D or arrows |
-| Up              | Space, a jump  | E or Space       | E or Space     |                      |
-| Down            |                | Q                | Q              |                      |
-| Go faster       | Shift          | Shift            | Shift          | Shift                |
-| Jetpack on, off | F, or Space 2x | F                | F              |                      |
-| Light           | L              | L                | L              |                      |
-| Go there itself | click a spot   |                  |                | Enter                |
+| Action          | On foot        | With the jetpack | In the water | In the ship    |
+| --------------- | -------------- | ---------------- | ------------ | -------------- |
+| Move            | WASD, or click | WASD             | WASD         | WASD           |
+| Turn the view   | drag, Q or R   | drag, Q or R     | drag, Q or R | drag, Q or R   |
+| Up              | Space, a jump  | E or Space       | E or Space   | E, the nose up |
+| Down            |                | X                | X            | X, nose down   |
+| Go faster       | Shift          | Shift            | Shift        | Shift          |
+| Jetpack on, off | F, or Space 2x | F                | F            |                |
+| Light           | L              | L                | L            |                |
+| Go there itself | click a spot   |                  |              | Enter          |
 
+- The arrows turn the view too, up and down as well. The view goes all the way round the astronaut
+  and the ship, and does not steer the ship: it stays where it was left until the ship is turned.
 - Press **C**, or the camera button, for photo mode: the world holds still while you look round it.
   Pick a shape, a size up to 8K and a lens, then save, share or copy the picture.
 - Press **K** for every key. The keys of the moment are also at the edge of the screen.
-- The ship and the star map show one sky: the same stars, rings and gas. Zoom out from the ship and it
-  becomes the map; zoom in on the map and you are back in the ship, where you left it.
+- Space is one view, and the ship flies in all of it. Zoom out from the ship to see the stars round it,
+  then the galaxy, then the universe; zoom in to come back to the ship. **Close**, **Stars**,
+  **Galaxy** and **Universe** jump to a distance, and the further off you are, the faster you fly.
+- Press **G** to hide the ship or to show it again.
 - In the ship an orange frame marks the star or planet ahead, and **Enter** flies there. A list shows
   the nearest stars, or the planets here, and the keys 1 to 8 fly to a star in it.
 - Point at a planet, a star or a galaxy: a frame shows what it is. Click it: a panel tells about it,
@@ -43,7 +47,7 @@ repo root).
 - Some stars shine alone, with no planets: dead stars, small stars, and red and blue giants that end
   as black holes. On the map a ring marks a star with planets.
 - Galaxies live too. Each gathers from gas, settles into arms, swallows small ones, and may crash into
-  another and end round and red. Open the star map, pick **Galaxy**, and the ribbon shows its life.
+  another and end round and red. Pick **Galaxy**, and the ribbon shows its life.
 - **Customize** changes the planet, the weather, life and the laws of nature, and makes new species.
   A change in the past replays history from there, and can be undone.
 - One seed always gives the same history. Nothing is kept once the page is closed.

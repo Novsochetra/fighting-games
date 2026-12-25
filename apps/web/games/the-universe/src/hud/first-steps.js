@@ -6,7 +6,7 @@ export const firstSteps = (isTouch) =>
       }
     : {
         text: 'Click the ground, or walk with WASD',
-        small: 'Drag or press the arrow keys to look round. Press Space twice to fly',
+        small: 'Drag, or hold Q or R, to turn the view. Press Space twice to fly',
       };
 
 export const firstFlight = (isTouch) => ({
@@ -14,6 +14,6 @@ export const firstFlight = (isTouch) => ({
     ? 'Tap the white button to fly to what the orange frame shows'
     : 'Press Enter to fly to what the orange frame shows',
   small: isTouch
-    ? 'Tap any star or planet to pick it. The stick flies the ship by hand'
-    : 'Click any star or planet to pick it. W, A, S and D fly the ship by hand',
+    ? 'The stick flies the ship by hand. Drag to see it from every side'
+    : 'WASD flies the ship. Drag, or hold Q or R, to turn the view',
 });

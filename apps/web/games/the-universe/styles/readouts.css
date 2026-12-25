@@ -36,6 +36,13 @@
   margin-top: 6px;
 }
 
+/* the steps of the zoom stand in the middle, and the words must not run under them */
+@media (min-width: 901px) {
+  body:has(#levels:not([hidden])) #where p {
+    max-width: max(200px, calc(50vw - 282px));
+  }
+}
+
 #local {
   font-weight: var(--font-weight-strong);
 }

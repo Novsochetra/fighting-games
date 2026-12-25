@@ -12,6 +12,10 @@
     touch-action: pan-x;
   }
 
+  body:has(#levels:not([hidden])) #worlds {
+    top: calc(var(--under-title) + 44px);
+  }
+
   #worlds button,
   #worlds.many button {
     display: flex;
@@ -58,6 +62,10 @@
     width: min(240px, calc(100vw - 24px));
   }
 
+  body:has(#levels:not([hidden])):not(.mapping) #toasts {
+    top: calc(var(--under-title) + 92px);
+  }
+
   .landed #toasts {
     top: calc(110px + var(--safe-top));
   }
@@ -77,5 +85,24 @@
 
   .message small {
     font-size: var(--font-size-tab);
+  }
+}
+
+/* a phone on its side has room for the steps of the zoom beside the title */
+@media (min-width: 641px) and (max-height: 480px) and (max-width: 1180px) {
+  #levels {
+    top: calc(12px + var(--safe-top));
+  }
+
+  body:has(#levels:not([hidden])) #worlds {
+    top: var(--under-title);
+  }
+
+  body:has(#levels:not([hidden])) #where :is(h2, p) {
+    max-width: calc(50vw - 190px);
+  }
+
+  body:has(#levels:not([hidden])) #where p {
+    -webkit-line-clamp: 1;
   }
 }

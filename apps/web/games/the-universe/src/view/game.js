@@ -27,6 +27,9 @@ import { clearShare } from '../motion/clear-view.js';
 import { caveName } from '../land/cave/theme.js';
 import { PlanetView, GasView, starColor } from './planet.js';
 import { Cosmos, StarView, makeDisk, makeBelt, Dome } from './cosmos.js';
+import { helmOf } from '../motion/helm.js';
+import { createMapFlight } from '../motion/map-flight.js';
+import { createShipView } from '../motion/ship-view.js';
 import { Voyage } from './voyage.js';
 import { Dawn } from './dawn.js';
 import { gasLeft } from './dawn-timeline.js';
@@ -64,6 +67,9 @@ const NEAREST_VIEW = 0.12;
 const HEAD_ROOM = 0.8;
 const CAVES_SEEN = 700;
 const CLIFF_EASE = 0.9;
+const SAILING = ['ship', 'deep', 'map', 'warp'];
+const HANDED_OVER_AT = 110;
+const CHASE = 50;
 
 function landingAim(i, { spot, up }) {
   if (spot) {
@@ -107,6 +113,7 @@ export class Game {
       gravity: 1,
       shipSpeed: 1,
       auto: true,
+      ship: true,
       suit: 0,
       stripe: 0.075,
       size: 1,
@@ -180,6 +187,7 @@ export class Game {
       auto: null,
       look: new Q(),
     };
+    this.shipView = createShipView(this.sail);
     this.ground = { heading: new V3(1, 0, 0), pitch: 0, vy: 0, fly: false, grounded: true };
     this.now = {
       T: 288,
@@ -200,6 +208,7 @@ export class Game {
     this.indoors = { sky: 1, sun: 1, glow: [0, 0, 0] };
     this.dome = new Dome(r);
     this.voyage = new Voyage(this, this.dome);
+    this.mapFlight = createMapFlight(this);
     this.dawn = new Dawn(this);
     this.lens = 1;
     this.lean = { x: 0, y: 0 };
@@ -737,6 +746,7 @@ export class Game {
     S.want = 34;
     S.fwd.addScaledVector(S.up, 0.12).normalize();
     S.look.copy(this.sailAim());
+    this.shipView.reset();
     this.blend = {
       pos: this.pos.clone().applyQuaternion(rot),
       quat: rot.clone().multiply(this.quat),
@@ -766,6 +776,7 @@ export class Game {
 
     S.quat.copy(this.sailAim());
     S.look.copy(S.quat);
+    this.shipView.reset();
   }
 
   board(i = this.focus) {
@@ -848,22 +859,33 @@ export class Game {
     this.sail.auto = { i, t: 0 };
   }
 
-  sailAim() {
-    const S = this.sail,
-      x = new V3().crossVectors(S.up, S.fwd).normalize(),
-      y = new V3().crossVectors(S.fwd, x);
-
-    return new Q().setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, y, S.fwd));
+  // on the ground the ship is the way back to space, so hiding it does not count there
+  updateShipVisibility() {
+    if (SAILING.includes(this.mode)) {
+      this.ship.group.visible = this.opt.ship;
+    } else if (this.down) {
+      this.ship.group.visible = true;
+    }
   }
 
-  sailOn(dt, k, L) {
+  sailAim() {
+    return this.lookingAlong(this.sail.fwd, this.sail.up);
+  }
+
+  lookingAlong(ahead, up = Y) {
+    const x = new V3().crossVectors(up, ahead).normalize(),
+      y = new V3().crossVectors(ahead, x);
+
+    return new Q().setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, y, ahead));
+  }
+
+  sailOn(dt, L) {
     const S = this.sail,
-      P = this.planets,
-      has = (...c) => (c.some((x) => k.has(x)) ? 1 : 0);
+      P = this.planets;
     const world = S.rel.clone().add(this.planetPos(this.worldAt(this.focus)));
     if (world.length() > this.voyage.span) {
       this.voyage.leave(world);
-      this.voyage.fly(dt, k, L);
+      this.voyage.fly(dt, L);
       return;
     }
 
@@ -901,14 +923,9 @@ export class Game {
       ground = Math.max(v.height(u.x, u.y, u.z), v.seaR || 0),
       alt = Math.max(1, S.rel.length() - ground),
       up = S.rel.clone().normalize();
-    const turn = has('KeyD', 'ArrowRight') - has('KeyA', 'ArrowLeft') + this.stick.x,
-      nose = has('ArrowUp') - has('ArrowDown'),
-      boost = has('ShiftLeft', 'ShiftRight'),
-      gas = has('KeyW') - has('KeyS') - this.stick.y;
-    if (turn || nose || gas || L.x || L.y) {
-      if (Math.abs(L.x) + Math.abs(L.y) > 3 || turn || nose || gas) {
-        S.auto = null;
-      }
+    const { turn, nose, gas, isBoosted } = helmOf(this);
+    if (turn || nose || gas) {
+      S.auto = null;
     }
 
     const was = S.fwd.clone(),
@@ -918,17 +935,19 @@ export class Game {
         .lerp(up, clamp(dt * 1.6 * near))
         .normalize();
     if (near > 0 && S.up.dot(up) > -0.9) {
-      S.fwd.applyQuaternion(new Q().slerp(new Q().setFromUnitVectors(S.up, level), near));
+      const tilt = new Q().slerp(new Q().setFromUnitVectors(S.up, level), near);
+      S.fwd.applyQuaternion(tilt);
+      S.look.premultiply(tilt);
       S.up.copy(level);
     }
 
-    S.fwd.applyAxisAngle(S.up, -(L.x * 0.0038 + turn * dt * 1.25));
+    S.fwd.applyAxisAngle(S.up, -turn * dt * 1.25);
     const lean = Math.asin(clamp(S.fwd.dot(S.up), -1, 1)),
-      tip = clamp(lean - L.y * 0.0034 + nose * dt, -1.4, 1.4) - lean;
+      tip = clamp(lean + nose * dt, -1.4, 1.4) - lean;
     S.fwd.applyAxisAngle(new V3().crossVectors(S.up, S.fwd).normalize(), -tip).normalize();
     const open = smooth(0.08, 0.5, alt / this.span),
       far = lerp(7800, Math.max(7800, alt * 0.55), open);
-    const cap = clamp(alt * 0.85, 55, far) * (boost ? 2.6 : 1) * this.opt.shipSpeed;
+    const cap = clamp(alt * 0.85, 55, far) * (isBoosted ? 2.6 : 1) * this.opt.shipSpeed;
     let want = gas * cap,
       rate = 1.6;
     if (S.lift > 0) {
@@ -1013,7 +1032,7 @@ export class Game {
     }
 
     S.speed += (want - S.speed) * clamp(dt * rate);
-    if (S.auto || L.x || L.y || turn) {
+    if (S.auto || turn || nose) {
       S.face = null;
     }
 
@@ -1055,12 +1074,18 @@ export class Game {
 
     S.want = clamp(S.want, 17, 420);
     S.dist *= Math.pow(S.want / S.dist, clamp(dt * 5));
-    S.look.slerp(this.sailAim(), clamp(dt * 7));
+    this.shipView.follow({ look: L, aim: this.sailAim(), isSteering: !!(turn || nose), dt });
     const rush = clamp(S.speed / 6000),
       back = new V3(0, 0.17, -1).applyQuaternion(S.look).normalize(),
       away = S.dist * (1 + rush * 0.35),
       cam = S.rel.clone().addScaledVector(back, away),
       side = S.rel.clone().addScaledVector(new V3(0, -0.02, 0).applyQuaternion(S.look), away);
+    const cn = cam.clone().applyQuaternion(inv).normalize(),
+      cl = Math.max(v.height(cn.x, cn.y, cn.z), v.seaR || 0) + 2.5;
+    if (cam.length() < cl) {
+      cam.setLength(cl);
+    }
+
     let quat = new Q().setFromRotationMatrix(
       new THREE.Matrix4().lookAt(
         cam,
@@ -1068,11 +1093,6 @@ export class Game {
         new V3(0, 1, 0).applyQuaternion(S.look),
       ),
     );
-    const cn = cam.clone().applyQuaternion(inv).normalize(),
-      cl = Math.max(v.height(cn.x, cn.y, cn.z), v.seaR || 0) + 2.5;
-    if (cam.length() < cl) {
-      cam.setLength(cl);
-    }
 
     if (this.blend) {
       const B = this.blend;
@@ -1099,7 +1119,8 @@ export class Game {
         .multiply(new Q().setFromAxisAngle(new V3(0, 0, 1), -S.roll)),
     );
     this.ship.update(dt, {
-      power: S.auto || gas > 0 ? 0.55 + 0.45 * Math.max(rush, boost) : 0.12 + 0.3 * rush,
+      power:
+        S.auto || gas > 0 ? 0.55 + 0.45 * Math.max(rush, Number(isBoosted)) : 0.12 + 0.3 * rush,
       hover: S.lift > 0 ? clamp(S.lift) : 0,
       gear: S.lift > 1.2 ? 1 : 0,
       warp: smooth(0.5, 1, rush),
@@ -1205,6 +1226,7 @@ export class Game {
     this.cam.zoom = this.lens;
     this.dome.work(dt);
     this.voyage.enrich(dt);
+    this.updateShipVisibility();
     if (this.mode === 'map' || this.mode === 'warp' || this.mode === 'deep') {
       this.drawMap(dt);
       return;
@@ -1743,16 +1765,17 @@ export class Game {
     }
 
     if (this.mode === 'deep') {
-      this.voyage.fly(dt, k, L);
+      this.voyage.fly(dt, L);
       L.x = L.y = 0;
       if (this.mode === 'ship') {
-        this.sailOn(dt, k, L);
+        this.sailOn(dt, L);
       }
 
       return;
     }
 
     if (this.mode === 'map' && this.T >= 985) {
+      this.mapFlight.fly(dt);
       const c = this.chart.camera(dt, L);
       this.pos.copy(c.pos);
       this.quat.copy(c.quat);
@@ -1762,6 +1785,8 @@ export class Game {
 
     if (this.T < 985 && this.mode !== 'cosmic') {
       this.leaveGround();
+      this.voyage.unboard();
+      this.adrift = false;
       this.ship.group.visible = false;
       this.mode = 'cosmic';
       this.focus = -1;
@@ -1776,7 +1801,7 @@ export class Game {
     }
 
     if (this.mode === 'ship') {
-      this.sailOn(dt, k, L);
+      this.sailOn(dt, L);
     } else if (this.mode === 'cosmic' || this.mode === 'orbit') {
       const o = this.orbit;
       o.yaw -= L.x * 0.005;
@@ -2301,21 +2326,40 @@ export class Game {
     this.colors.uTrim.value.copy(hsl(o.trim, 0.97, 0.48));
   }
 
-  openMap(cfg, here) {
+  openMap(cfg) {
     this.leftShip = this.mode === 'ship' ? this.shipPlace() : null;
     this.adrift = this.mode === 'deep';
-    if (this.adrift) {
-      this.sail.auto = null;
-      this.voyage.unboard();
-    }
-
+    const { quat } = this.voyage.eye();
     if (this.down) {
       this.leaveGround();
     }
 
-    this.ship.group.visible = false;
+    this.voyage.turnToMap();
     this.mode = 'map';
-    this.chart.open(cfg, here);
+    this.sail.auto = null;
+    this.chart.open(cfg, this.adrift ? this.voyage.placeOnMap() : this.voyage.star);
+    this.chart.face(quat);
+    this.mapFlight.begin(this.adrift ? this.sail.speed : 0);
+    this.voyage.bringShip();
+  }
+
+  takeHelm() {
+    const { chart, voyage } = this;
+    if (!this.adrift) {
+      voyage.castOff(this.sail.fwd);
+      chart.here = voyage.placeOnMap();
+      this.adrift = true;
+      this.leftShip = null;
+    }
+
+    if (chart.g.key !== voyage.gal.key || chart.level === 'universe') {
+      chart.settle(voyage.gal);
+    }
+
+    chart.sel = chart.here;
+    chart.trace();
+    chart.isFollowing = true;
+    this.onHelm?.();
   }
 
   closeMap() {
@@ -2324,10 +2368,16 @@ export class Game {
     }
 
     if (this.adrift) {
+      this.sail.look.copy(this.lookingAlong(this.chart.heading(new V3())));
+      this.shipView.hold();
+      this.sail.dist = HANDED_OVER_AT;
+      this.sail.want = CHASE;
       this.voyage.board();
       return;
     }
 
+    this.voyage.unboard();
+    this.ship.group.visible = false;
     this.mode = 'orbit';
     this.travel = null;
     this.focus = -1;
@@ -2469,6 +2519,7 @@ export class Game {
       cam.far = 9000;
       cam.updateProjectionMatrix();
       r.render(C.level === 'universe' ? C.deep : C.scene, cam);
+      this.voyage.drawShipOnMap(dt);
     }
 
     const f = this.post.final.uniforms;

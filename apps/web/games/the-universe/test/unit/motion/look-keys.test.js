@@ -21,6 +21,8 @@ describe('looking round with the arrow keys', () => {
     ['ArrowLeft', 'x', -1],
     ['ArrowDown', 'y', 1],
     ['ArrowUp', 'y', -1],
+    ['KeyR', 'x', 1],
+    ['KeyQ', 'x', -1],
   ])('turns with %s as a drag that way does', (code, axis, way) => {
     const turned = holdFor(createKeyLook(), [code], 1);
 

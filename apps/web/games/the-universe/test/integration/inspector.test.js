@@ -40,7 +40,7 @@ function fakeMap() {
     chart,
     cam: { fov: 50 },
     size: { w: 1440, h: 860 },
-    voyage: { farAway: () => 900 },
+    voyage: { farAway: () => 900, isIn: () => false },
     project: (galaxy) => PLACES.get(galaxy),
   };
 }

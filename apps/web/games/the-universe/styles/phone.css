@@ -13,7 +13,7 @@
     --time-bar: calc(var(--strip) + 14px + var(--safe-bottom));
   }
 
-  body:is(.landed, [data-situation='ship']) {
+  body:is(.landed, .aboard) {
     --strip: 54px;
   }
 
@@ -80,11 +80,11 @@
     -webkit-line-clamp: 2;
   }
 
-  body:is(.landed, [data-situation='ship']) #where #local:not(:empty) {
+  body:is(.landed, .aboard) #where #local:not(:empty) {
     -webkit-line-clamp: 1;
   }
 
-  body:is(.landed, [data-situation='ship']) #facts:has(+ #local:not(:empty)) {
+  body:is(.landed, .aboard) #facts:has(+ #local:not(:empty)) {
     display: none;
   }
 

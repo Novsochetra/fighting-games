@@ -28,6 +28,11 @@ describe('the sounds of a change', () => {
     expect(heard({ mode: 'map' }, { mode: 'warp' })).toEqual(['warp']);
   });
 
+  it('start the engine on boarding, and not on a zoom back to the ship', () => {
+    expect(heard({ mode: 'orbit' }, { mode: 'ship' })).toEqual(['ignite']);
+    expect(heard({ mode: 'map' }, { mode: 'ship' })).toEqual([]);
+  });
+
   it('are a jump and a hard landing, not each bump of a slope', () => {
     expect(heard({}, { isGrounded: false, rise: 6 })).toEqual(['jump']);
     expect(heard({}, { isGrounded: false, rise: -0.1 })).toEqual([]);

@@ -54,5 +54,4 @@ export function visitWords(star, { isHere, visit }) {
   return isAlone(star) ? 'Visited' : `Visited, ${visit.living} with life`;
 }
 
-export const backWords = (star) => (isAlone(star) ? 'Back to the star' : 'Back to the planets');
 export const newbornWords = (star) => (isAlone(star) ? 'Newborn star' : 'Newborn planets');

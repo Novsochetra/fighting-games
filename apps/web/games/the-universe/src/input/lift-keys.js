@@ -1,5 +1,5 @@
 const UP = ['Space', 'KeyE'];
-const DOWN = ['KeyQ'];
+const DOWN = ['KeyX'];
 
 const isHeld = (keys, codes) => Number(codes.some((code) => keys.has(code)));
 

@@ -17,6 +17,8 @@ const itemsWith = (stick) => [
   key('rise', 'Up', { dx: -56, dy: -120, size: 80 }),
   key('boost', 'Boost', { dx: -56, dy: -120, size: 80 }),
   key('sink', 'Down', { dx: -138, dy: -104, size: 62 }),
+  key('noseUp', 'Up', { dx: -50, dy: -204, size: 62 }),
+  key('noseDown', 'Down', { dx: -138, dy: -104, size: 62 }),
   key('fly', 'Fly', { dx: -50, dy: -204, size: 62 }),
 ];
 

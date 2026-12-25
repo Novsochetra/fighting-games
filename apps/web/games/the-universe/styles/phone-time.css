@@ -50,24 +50,24 @@
   }
 
   /* where the player walks or flies, time folds to a chip and leaves the corner to a button */
-  body:is(.landed, [data-situation='ship']) #time #unfold {
+  body:is(.landed, .aboard) #time #unfold {
     display: inline-grid;
   }
 
-  body:is(.landed, [data-situation='ship']):not(.unfolded) #time {
+  body:is(.landed, .aboard):not(.unfolded) #time {
     right: auto;
     grid-template-columns: auto auto auto;
   }
 
-  body:is(.landed, [data-situation='ship']):not(.unfolded) #time button {
+  body:is(.landed, .aboard):not(.unfolded) #time button {
     width: 37px;
   }
 
-  body:is(.landed, [data-situation='ship']):not(.unfolded) #time :is(#track, #prev, #next) {
+  body:is(.landed, .aboard):not(.unfolded) #time :is(#track, #prev, #next) {
     display: none;
   }
 
-  body:is(.landed, [data-situation='ship']):not(.unfolded) #clock {
+  body:is(.landed, .aboard):not(.unfolded) #clock {
     display: grid;
     grid-row: 1 / -1;
     align-content: center;

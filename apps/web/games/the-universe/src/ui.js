@@ -25,6 +25,7 @@ import { createMessages } from './hud/messages.js';
 import { installTimeFold } from './hud/time-fold.js';
 import { firstFlight, firstSteps } from './hud/first-steps.js';
 import { padLabels } from './hud/pad-labels.js';
+import { LOOK_KEYS } from './motion/look-keys.js';
 import {
   arrivalWords,
   deathWords,
@@ -41,14 +42,15 @@ import { createNarration } from './hud/narration.js';
 import { createStory } from './hud/story.js';
 import { nextView } from './hud/next-view.js';
 import { numberOfWorld, worldOfNumber } from './hud/worlds.js';
-import { shortcutFor, situationOf } from './input/shortcuts.js';
+import { IN_SPACE, shortcutFor, situationOf } from './input/shortcuts.js';
 import { createDoubleTap } from './motion/double-tap.js';
 import { switchedJetpack } from './motion/jetpack.js';
 import { LIGHT_YEARS } from './sim/scale.js';
 import { degrees, farWords } from './hud/measures.js';
 import { isToldAt } from './hud/told-events.js';
 import { withoutOverlap } from './hud/place-labels.js';
-import { actionsFor, isWayBack, wayBackWords } from './hud/inspect/actions.js';
+import { SHIP } from './view/chart.js';
+import { actionsFor, isWayBack } from './hud/inspect/actions.js';
 import { aheadOf, isCovered } from './hud/inspect/ahead.js';
 import { Inspector } from './hud/inspect/inspector.js';
 import { nearList } from './hud/near-list.js';
@@ -91,12 +93,14 @@ const el = (tag, props = {}, ...kids) => {
   return e;
 };
 const BIRTH = 1000;
+const ABOARD = ['ship', 'map'];
 const UNDER_TIME_BAR = 104;
 const MOST_NAMED_STARS = 18;
-const SHIP_GOES_TO_MAP = 200;
+const SHIP_GOES_TO_MAP = 110;
 const ABOVE_THE_GOAL = 52;
 // a name behind one of these could not be read
 const PLATES = '#where, #worlds > *, #acts > *, #hints, #zoom, #tools, #toasts > *, #levels, #time';
+const ABOVE_THE_SHIP = 76;
 const FARTHEST_SHIP_TRIP = 45;
 const UNDER_THE_ACTIONS = 0.24;
 const LABEL_NOTES = { new: 'newborn', forming: 'forming', dead: 'dead' };
@@ -261,7 +265,11 @@ export class UI {
     };
     game.onApproach = (star) => this.approach(star);
     game.onEnter = () => this.entered();
-    game.onGalaxy = (q) => this.toast(`${q.name} galaxy`, game.chart.about(q));
+    game.onGalaxy = (q) => {
+      if (game.mode !== 'map') {
+        this.toast(`${q.name} galaxy`, game.chart.about(q));
+      }
+    };
     $('speed').oninput = (e) => {
       this.speed = paceOf(+e.target.value);
       this.pace();
@@ -278,16 +286,14 @@ export class UI {
             : this.land();
     $('fly').onclick = () => {
       const g = this.g;
-      if (g.mode === 'map') {
-        this.newest();
-      } else if (g.mode === 'deep') {
-        this.openMap();
-      } else if (g.mode === 'ship') {
-        this.go(-1);
-      } else {
+      if (g.mode === 'orbit') {
         this.board();
+      } else {
+        this.toggleShip();
       }
     };
+    $('newborn').onclick = () => this.newest();
+    game.onHelm = () => this.inspector.close();
     game.onArrive = (i) => {
       const p = game.planets[i];
       if (!p) {
@@ -343,8 +349,7 @@ export class UI {
     $('levels').onclick = (e) => {
       const l = e.target.dataset.l;
       if (l) {
-        this.g.chart.setLevel(l);
-        this.hud = 0;
+        this.zoomTo(l);
       }
     };
     $('open').onclick = () => this.toggle();
@@ -395,7 +400,7 @@ export class UI {
     this.isSpaceTwice = createDoubleTap(() => performance.now() / 1000);
 
     installHoldButton($('liftUp'), this.g.keys, 'KeyE');
-    installHoldButton($('liftDown'), this.g.keys, 'KeyQ');
+    installHoldButton($('liftDown'), this.g.keys, 'KeyX');
     $('help').onclick = () => this.run('guide');
     $('sound').onclick = () => this.run('sound');
     $('camera').onclick = () => this.run('photo');
@@ -445,6 +450,7 @@ export class UI {
   showSituation() {
     const { situation, g: game } = this;
     document.body.dataset.situation = situation;
+    document.body.classList.toggle('aboard', ABOARD.includes(situation));
     this.keyStrip.show(situation);
 
     if (game.mode === 'ground') {
@@ -553,7 +559,7 @@ export class UI {
       card: () => this.pick(null),
       panel: () => this.toggle(false),
       info: () => this.inspector.close(),
-      map: () => this.shutMap(),
+      map: () => this.comeToShip(),
     };
 
     close[target]?.();
@@ -703,7 +709,59 @@ export class UI {
 
     if (g.leftShip) {
       g.boardAgain();
+    } else {
+      g.board();
     }
+  }
+
+  zoomTo(level) {
+    const { g: game } = this;
+    this.hud = 0;
+    if (level === 'ship') {
+      this.comeToShip();
+      return;
+    }
+
+    if (game.mode !== 'map') {
+      this.openMap();
+    }
+
+    if (game.mode === 'map') {
+      game.chart.setLevel(level);
+    }
+  }
+
+  comeToShip(then = null) {
+    if (this.g.mode !== 'map') {
+      return;
+    }
+
+    this.inspector.close();
+    this.g.chart.goToHere();
+    this.onceAtShip = then;
+  }
+
+  closeMapOnArrival() {
+    const { chart, mode } = this.g;
+    if (mode !== 'map' || !chart.isComingToHere) {
+      this.onceAtShip = null;
+      return;
+    }
+
+    if (!chart.isAtHere) {
+      return;
+    }
+
+    const then = this.onceAtShip;
+    this.onceAtShip = null;
+    this.shutMap();
+    then?.();
+  }
+
+  toggleShip() {
+    const { opt } = this.g;
+    opt.ship = !opt.ship;
+    this.hud = 0;
   }
 
   newest() {
@@ -733,11 +791,11 @@ export class UI {
     this.toast(name);
   }
 
-  // the ship and the star map are two ends of one zoom
+  // close to the ship and far among the stars are two ends of one zoom
   zoomShip(times) {
     const { sail } = this.g;
     if (times > 1 && sail.want > SHIP_GOES_TO_MAP) {
-      sail.want = SHIP_GOES_TO_MAP / 4;
+      sail.want = SHIP_GOES_TO_MAP / 3;
       this.openMap();
       return;
     }
@@ -748,7 +806,7 @@ export class UI {
   zoomMap(times) {
     const { chart } = this.g;
     if (times < 1 && chart.isCloseToHere) {
-      this.shutMap();
+      this.comeToShip();
       return;
     }
 
@@ -756,7 +814,7 @@ export class UI {
   }
 
   openMap() {
-    if (this.g.mode !== 'deep' && (this.g.T < BIRTH || !this.g.planets)) {
+    if (this.g.mode !== 'deep' && (this.g.T < BIRTH || !this.g.planets || !this.g.camWorld)) {
       this.toast('Wait for the planets to form first');
       return;
     }
@@ -770,19 +828,7 @@ export class UI {
     this.pace();
     this.g.shift = this.off;
     this.g.chart.u.uNow.value = this.g.T + this.off;
-    this.g.openMap(
-      this.s.home,
-      this.g.mode === 'deep'
-        ? {
-            ...this.s.star,
-            id: 'ship',
-            g: this.g.voyage.gal.key,
-            x: this.g.voyage.at.x,
-            y: this.g.voyage.at.y,
-            z: this.g.voyage.at.z,
-          }
-        : this.s.star,
-    );
+    this.g.openMap(this.s.home);
     if (!this.mapped) {
       this.mapped = true;
       this.toast(
@@ -884,7 +930,9 @@ export class UI {
 
   go2() {
     const C = this.g.chart;
-    if (C.level === 'stars') {
+    if (this.ahead) {
+      actionsFor(this, this.ahead)[0].run();
+    } else if (C.level === 'stars') {
       this.depart();
     } else if (C.level === 'galaxy') {
       C.setLevel('stars');
@@ -901,19 +949,16 @@ export class UI {
 
   depart(chosen = this.g.chart.sel) {
     const star = this.s.systems[chosen.id]?.star ?? chosen;
-    if (star.id === this.s.star.id && !this.g.adrift) {
-      this.shutMap();
-      return;
-    }
-
-    if (star.id === 'ship') {
-      this.shutMap();
+    if (isWayBack(this, star)) {
+      this.comeToShip();
       return;
     }
 
     if (this.isShipTrip(star)) {
-      this.shutMap();
-      this.sailTo(star);
+      this.comeToShip(() => {
+        this.g.shipView.reset();
+        this.sailTo(star);
+      });
       return;
     }
 
@@ -956,6 +1001,12 @@ export class UI {
     return this.g.mode === 'ship' || this.g.mode === 'deep';
   }
 
+  get isAtHelmOnMap() {
+    const { chart, mode } = this.g;
+
+    return mode === 'map' && chart.level === 'stars' && chart.sel?.id === SHIP;
+  }
+
   actInShip() {
     const { sail } = this.g;
     if (sail.auto) {
@@ -970,10 +1021,9 @@ export class UI {
   }
 
   isShipTrip(star) {
-    const { adrift, leftShip, voyage } = this.g;
+    const { adrift, voyage } = this.g;
 
     return (
-      Boolean(adrift || leftShip) &&
       star.g === voyage.gal.key &&
       voyage.awayFrom(adrift ? voyage.at : voyage.star, star) < FARTHEST_SHIP_TRIP
     );
@@ -1271,6 +1321,7 @@ export class UI {
 
   tick(dt) {
     const g = this.g;
+    this.closeMapOnArrival();
     if (this.warping !== undefined) {
       this.warping += dt;
       if (this.warping > 2.4 && !this.jump && this.view?.done && g.planets) {
@@ -1426,11 +1477,10 @@ export class UI {
     const C = g.chart,
       level = map && C.level,
       gal = map && (level === 'universe' ? C.gsel : C.g);
-    $('levels').hidden = !map;
-    if (map) {
-      for (const b of $('levels').children) {
-        b.classList.toggle('on', b.dataset.l === level);
-      }
+    const isClose = IN_SPACE.includes(this.situation);
+    $('levels').hidden = !(map || isClose);
+    for (const b of $('levels').children) {
+      b.classList.toggle('on', b.dataset.l === (map ? level : 'ship'));
     }
 
     this.placeName = deep
@@ -1454,23 +1504,24 @@ export class UI {
       age = map && Math.round(now - star.born);
     const gas = p && p.kind === 'gas',
       host = p && p.host >= 0 && g.planets[p.host];
-    $('facts').textContent = deep
-      ? V.ratio > 1.5
-        ? `${V.gal.name} galaxy is behind you`
-        : `${V.gal.name} galaxy`
-      : gas
-        ? `Gas giant, ${((n) => `${n} moon${n === 1 ? '' : 's'}`)(g.planets.filter((q) => q.host === p.i).length)}. There is no ground to land on`
-        : map && level !== 'stars'
-          ? `${C.about(gal)}. ${gal.key === this.s.star.g ? 'You are in this galaxy.' : 'You have not been here.'} ${level === 'galaxy' ? 'Click anywhere in it to look closer.' : 'Click a galaxy to read about it.'}`
-          : map
-            ? `${state === 'forming' ? `${starKind(star)} forming. Born in ${-age} million years.` : state === 'dead' ? deathWords(star, star.id === 'home' ? this.s.home : systemOf(star)) : `${starKind(star)}, ${this.tally(star.id === 'home' ? this.s.home : systemOf(star))}${state === 'new' ? `, born only ${age} million years ago` : ''}.`} ${visitWords(star, { isHere: star.id === this.s.star.id, visit: seen })}`
-            : g.mode === 'warp'
-              ? ''
-              : p
-                ? `${host ? `Moon of ${host.name}. ` : ''}${degrees(p.T)} average, ${p.press < 0.01 ? 'almost no air' : `${p.press.toFixed(p.press < 10 ? 2 : 0)} bar of air`}, ${p.sea > -5 && p.T < 450 ? `${Math.round(p.oceanShare * 100)}% ocean` : 'no ocean'}${p.animalKinds ? `, ${p.animalKinds} animal and ${p.plantKinds} plant species` : p.plantKinds ? `, ${p.plantKinds} plant species` : ''}`
-                : T < BIRTH
-                  ? ''
-                  : `${kindNow}, ${this.dead && g.planets.length ? `${g.planets.filter((q) => !q.lost).length} worlds left in the dark` : this.tally(this.s.cfg)}. In ${g.skyDef?.inside ? `the ${g.skyDef.inside}` : ZONE_NAMES[g.skyDef?.zone] || 'space'}`;
+    $('facts').textContent =
+      deep || this.isAtHelmOnMap
+        ? V.ratio > 1.5
+          ? `${V.gal.name} galaxy is behind you`
+          : `${V.gal.name} galaxy`
+        : gas
+          ? `Gas giant, ${((n) => `${n} moon${n === 1 ? '' : 's'}`)(g.planets.filter((q) => q.host === p.i).length)}. There is no ground to land on`
+          : map && level !== 'stars'
+            ? `${C.about(gal)}. ${V.isIn(gal) ? 'You are in this galaxy.' : 'You have not been here.'} ${level === 'galaxy' ? 'Click anywhere in it to look closer.' : 'Click a galaxy to read about it.'}`
+            : map
+              ? `${state === 'forming' ? `${starKind(star)} forming. Born in ${-age} million years.` : state === 'dead' ? deathWords(star, star.id === 'home' ? this.s.home : systemOf(star)) : `${starKind(star)}, ${this.tally(star.id === 'home' ? this.s.home : systemOf(star))}${state === 'new' ? `, born only ${age} million years ago` : ''}.`} ${visitWords(star, { isHere: isWayBack(this, star), visit: seen })}`
+              : g.mode === 'warp'
+                ? ''
+                : p
+                  ? `${host ? `Moon of ${host.name}. ` : ''}${degrees(p.T)} average, ${p.press < 0.01 ? 'almost no air' : `${p.press.toFixed(p.press < 10 ? 2 : 0)} bar of air`}, ${p.sea > -5 && p.T < 450 ? `${Math.round(p.oceanShare * 100)}% ocean` : 'no ocean'}${p.animalKinds ? `, ${p.animalKinds} animal and ${p.plantKinds} plant species` : p.plantKinds ? `, ${p.plantKinds} plant species` : ''}`
+                  : T < BIRTH
+                    ? ''
+                    : `${kindNow}, ${this.dead && g.planets.length ? `${g.planets.filter((q) => !q.lost).length} worlds left in the dark` : this.tally(this.s.cfg)}. In ${g.skyDef?.inside ? `the ${g.skyDef.inside}` : ZONE_NAMES[g.skyDef?.zone] || 'space'}`;
     const s = g.mode === 'ground' && g.sky(),
       w = g.place();
     $('local').textContent =
@@ -1478,7 +1529,7 @@ export class UI {
         ? `${w.biome}. ${w.isCave ? '' : `${skyName(s)}, `}${degrees(s.T)}. ${String(Math.floor(g.hour())).padStart(2, '0')}:${String(Math.floor((g.hour() % 1) * 60)).padStart(2, '0')}`
         : '';
     const isBound = this.isInShip && !!g.sail.auto,
-      free = this.isInShip && !isBound,
+      free = (this.isInShip && !isBound) || this.isAtHelmOnMap,
       ahead = free ? aheadOf(this, this.ahead) : null,
       over =
         g.mode === 'ship' &&
@@ -1504,14 +1555,16 @@ export class UI {
             ? `Enter ${gal.name}`
             : map
               ? isWayBack(this, star)
-                ? wayBackWords(this, star)
+                ? 'Go closer'
                 : `Fly to ${star.name}`
               : g.mode === 'ground'
                 ? 'Take off'
                 : 'Land here';
     $('act').dataset.key = this.isInShip || map ? 'Enter' : 'T';
     $('act').className =
-      isBound || g.mode === 'ground' || (map && level === 'stars' && isWayBack(this, star))
+      isBound ||
+      g.mode === 'ground' ||
+      (map && level === 'stars' && !this.ahead && isWayBack(this, star))
         ? ''
         : 'hot';
     $('fly').hidden = !(
@@ -1520,19 +1573,10 @@ export class UI {
       g.mode === 'ship' ||
       (g.mode === 'orbit' && T >= BIRTH && !g.travel)
     );
-    $('fly').textContent = map
-      ? 'Find newborn planets'
-      : deep
-        ? 'Star map'
-        : g.mode === 'ship'
-          ? 'Leave ship'
-          : 'Fly the ship';
+    $('fly').textContent =
+      g.mode === 'orbit' ? 'Fly the ship' : g.opt.ship ? 'Hide ship' : 'Show ship';
     $('fly').className = g.mode === 'orbit' && !p ? 'hot' : '';
-    if (map) {
-      delete $('fly').dataset.key;
-    } else {
-      $('fly').dataset.key = deep ? 'M' : 'G';
-    }
+    $('newborn').hidden = !(map && level === 'stars');
 
     if (g.mode === 'ship' && g.alt) {
       $('local').textContent =
@@ -1551,7 +1595,8 @@ export class UI {
     }
 
     const touch =
-      (g.mode === 'ground' || g.mode === 'ship' || deep) && matchMedia('(pointer:coarse)').matches;
+      (g.mode === 'ground' || g.mode === 'ship' || deep || map) &&
+      matchMedia('(pointer:coarse)').matches;
     this.touch?.show(touch);
     for (const [id, text] of Object.entries(padLabels(this.situation))) {
       this.touch?.label(id, text);
@@ -1632,7 +1677,6 @@ export class UI {
     box.classList.remove('many');
     box.replaceChildren(
       ...[
-        el('button', { class: 'map', textContent: 'Star map', onclick: () => this.openMap() }),
         this.listTabs(),
         ...list.map(({ key: id, thing, name, words, color, hasPlanets }, i) =>
           el(
@@ -1673,6 +1717,9 @@ export class UI {
         },
         v = (q) => C.center.clone().set(q.x, q.y, q.z);
       if (C.level === 'universe') {
+        const above = C.isShipOut ? ABOVE_THE_SHIP : this.plateUp(C.here.g);
+        put(g.voyage.placeInView, 'You are here', 'you', above, -2);
+
         const near = C.galaxies
           .map((q) => ({ q, at: C.gpos(q) }))
           .map((o) => ({ ...o, d: o.at.distanceTo(C.far.center) }))
@@ -1681,10 +1728,6 @@ export class UI {
         for (const { q, at, d } of near) {
           if (q.born > now) {
             continue;
-          }
-
-          if (q.key === C.here.g) {
-            put(at, 'You are here', 'you', this.plateUp(q.key), -2);
           }
 
           if (!this.inspector.isNaming(q.key)) {
@@ -1703,6 +1746,10 @@ export class UI {
           }
         }
       } else {
+        if (C.isShipOut && C.here.g === C.g.key) {
+          put(v(C.here), 'You are here', 'you', ABOVE_THE_SHIP, -2);
+        }
+
         for (const q of C.clouds) {
           if (Math.hypot(q.x - C.center.x, q.z - C.center.z) < 60) {
             put(v(q), q.name, 'cloud', 0, 6);
@@ -1967,7 +2014,6 @@ export class UI {
     this.worldKey = key;
     $('worlds').classList.toggle('many', g.planets.length > 6);
     $('worlds').replaceChildren(
-      el('button', { class: 'map', textContent: 'Star map', onclick: () => this.openMap() }),
       ...[this.listTabs()].filter(Boolean),
       el(
         'button',
@@ -2162,7 +2208,7 @@ export class UI {
     if (this.g.planets?.length === 0) {
       return [
         el('p', { textContent: 'This star has no planets. Pick a star with a ring on the map.' }),
-        this.keys(['Open the star map', () => this.openMap(), 'hot']),
+        this.keys(['See the stars from far', () => this.openMap(), 'hot']),
       ];
     }
 
@@ -2733,6 +2779,7 @@ export class UI {
         this.g.ship.group.visible = false;
       }
 
+      this.g.adrift = false;
       this.g.shift = 0;
       this.g.T = 0.01;
       this.g.focus = -1;
@@ -2750,7 +2797,7 @@ export class UI {
       el('p', {
         textContent: 'There is no last planet. A star with a ring on the map has its own.',
       }),
-      this.keys(['Open the star map', () => this.openMap(), 'hot']),
+      this.keys(['See the stars from far', () => this.openMap(), 'hot']),
       trips.length
         ? el(
             'ul',
@@ -3247,7 +3294,7 @@ export class UI {
       return;
     }
 
-    if (!this.photo.isOpen || key.startsWith('Arrow')) {
+    if (!this.photo.isOpen || LOOK_KEYS.includes(key)) {
       g.keys.add(key);
     }
 

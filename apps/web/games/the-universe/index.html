@@ -101,13 +101,16 @@
       <p id="facts"></p>
       <p id="local"></p>
     </header>
-    <div id="levels" role="group" aria-label="Map size" hidden>
-      <button data-l="stars">Stars</button><button data-l="galaxy">Galaxy</button
-      ><button data-l="universe">Universe</button>
+    <div id="levels" role="group" aria-label="How far to see" hidden>
+      <button data-l="ship">Close</button><button data-l="stars">Stars</button
+      ><button data-l="galaxy">Galaxy</button><button data-l="universe">Universe</button>
     </div>
     <nav id="worlds" aria-label="Planets"></nav>
     <div id="toasts" role="status" aria-live="polite"></div>
-    <div id="acts"><button id="act" hidden></button><button id="fly" hidden></button></div>
+    <div id="acts">
+      <button id="act" hidden></button><button id="fly" data-key="G" hidden></button
+      ><button id="newborn" hidden>Find newborn planets</button>
+    </div>
     <p id="narration" role="status" aria-live="polite"></p>
     <div id="busy" class="frame" hidden>
       <span id="busyText"></span><i><b id="busyBar"></b></i>
@@ -121,7 +124,7 @@
       <div id="gauge" class="frame">
         <i aria-hidden="true"></i><strong id="gaugeValue">0</strong><span id="gaugeName"></span>
       </div>
-      <button id="liftDown" data-key="Q">Down</button>
+      <button id="liftDown" data-key="X">Down</button>
     </div>
     <ul id="hints" aria-label="Keys for now"></ul>
 

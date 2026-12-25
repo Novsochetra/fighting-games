@@ -2,11 +2,13 @@ const MOVE = ['KeyW', 'KeyA', 'KeyS', 'KeyD'];
 const ARROWS = ['ArrowLeft', 'ArrowUp', 'ArrowDown', 'ArrowRight'];
 
 const LOOK = { codes: ARROWS, text: 'Look round' };
+const SPIN = { codes: ['KeyQ', 'KeyR'], text: 'Turn the view' };
 const PHOTO = { codes: ['KeyC'], text: 'Take a photo' };
 const LAMP = { codes: ['KeyL'], text: 'Light' };
 const VIEW = { codes: ['KeyV'], text: 'Change view' };
 const LEAVE = { codes: ['KeyT'], text: 'Take off' };
-const MAP = { codes: ['KeyM'], text: 'Star map' };
+const FAR = { codes: ['KeyM'], text: 'See the stars from far' };
+const SHOW_SHIP = { codes: ['KeyG'], text: 'Hide or show the ship' };
 const NEAR = { codes: ['Enter'], text: 'Fly there' };
 
 // the most useful keys come first, as the edge of the screen has room for six of them
@@ -19,11 +21,12 @@ export const KEY_GUIDE = [
       { codes: ['ShiftLeft'], text: 'Run' },
       { codes: ['Space'], text: 'Jump' },
       { codes: ['KeyF'], text: 'Fly' },
-      LOOK,
+      SPIN,
       { codes: ['KeyE'], text: 'Study animal' },
       LAMP,
       LEAVE,
       VIEW,
+      LOOK,
     ],
   },
   {
@@ -32,9 +35,10 @@ export const KEY_GUIDE = [
     keys: [
       { codes: MOVE, text: 'Fly' },
       { codes: ['KeyE'], text: 'Up' },
-      { codes: ['KeyQ'], text: 'Down, then land' },
-      LOOK,
+      { codes: ['KeyX'], text: 'Down, then land' },
+      SPIN,
       { codes: ['ShiftLeft'], text: 'Faster' },
+      LOOK,
       { codes: ['KeyF'], text: 'Drop' },
       LAMP,
     ],
@@ -45,9 +49,10 @@ export const KEY_GUIDE = [
     keys: [
       { codes: MOVE, text: 'Swim' },
       { codes: ['KeyE'], text: 'Up' },
-      { codes: ['KeyQ'], text: 'Dive' },
-      LOOK,
+      { codes: ['KeyX'], text: 'Dive' },
+      SPIN,
       { codes: ['ShiftLeft'], text: 'Faster' },
+      LOOK,
       LAMP,
       { codes: ['KeyF'], text: 'Fly out' },
     ],
@@ -57,14 +62,16 @@ export const KEY_GUIDE = [
     title: 'In the ship',
     keys: [
       { codes: ['KeyW', 'KeyS'], text: 'Go, slow down' },
-      { codes: ['KeyA', 'KeyD'], text: 'Turn' },
+      { codes: ['KeyA', 'KeyD'], text: 'Turn the ship' },
+      SPIN,
       { codes: ['ShiftLeft'], text: 'Boost' },
       { codes: ['Enter'], text: 'Fly there, or land' },
-      { codes: ['KeyG'], text: 'Leave ship' },
-      MAP,
+      SHOW_SHIP,
+      FAR,
       { codes: ['Digit1', 'Digit8'], text: 'Fly to one in the list', isRange: true },
-      { codes: ARROWS, text: 'Point the nose' },
-      { codes: ['Minus', 'Equal'], text: 'Zoom, far out to the star map' },
+      { codes: ['KeyE', 'KeyX'], text: 'Nose up, nose down' },
+      LOOK,
+      { codes: ['Minus', 'Equal'], text: 'Zoom, as far as the whole universe' },
     ],
   },
   {
@@ -74,9 +81,10 @@ export const KEY_GUIDE = [
       { codes: ['Digit1', 'Digit9'], text: 'Go to planet', isRange: true },
       { codes: ['KeyT'], text: 'Land' },
       { codes: ['KeyG'], text: 'Fly the ship' },
-      MAP,
+      FAR,
       { codes: ['Space'], text: 'Play time' },
       LOOK,
+      SPIN,
     ],
   },
   {
@@ -84,20 +92,26 @@ export const KEY_GUIDE = [
     title: 'Lone star',
     keys: [
       { codes: ['KeyG'], text: 'Fly the ship' },
-      MAP,
+      FAR,
       { codes: ['Space'], text: 'Play time' },
       LOOK,
+      SPIN,
     ],
   },
   {
     id: 'map',
-    title: 'Star map',
+    title: 'Among the stars',
     keys: [
+      { codes: MOVE, text: 'Fly the ship' },
       NEAR,
       { codes: ['Minus', 'Equal'], text: 'Zoom' },
-      { codes: ['KeyM'], text: 'Close map' },
-      { codes: ['Space'], text: 'Play time' },
+      SHOW_SHIP,
+      SPIN,
+      { codes: ['KeyM'], text: 'Go closer' },
       LOOK,
+      { codes: ['ShiftLeft'], text: 'Boost' },
+      { codes: ['KeyE', 'KeyX'], text: 'Nose up, nose down' },
+      { codes: ['Space'], text: 'Play time' },
     ],
   },
   {
@@ -115,6 +129,7 @@ export const KEY_GUIDE = [
     keys: [
       { codes: ['Space'], text: 'Take the photo' },
       LOOK,
+      SPIN,
       { codes: ['Minus', 'Equal'], text: 'Lens' },
       { codes: ['KeyC'], text: 'Close' },
     ],
@@ -133,20 +148,3 @@ export const KEY_GUIDE = [
     ],
   },
 ];
-
-const CAPS = {
-  ShiftLeft: 'Shift',
-  Escape: 'Esc',
-  BracketLeft: '[',
-  BracketRight: ']',
-  Comma: '<',
-  Period: '>',
-  Minus: '-',
-  Equal: '+',
-  ArrowLeft: '←',
-  ArrowUp: '↑',
-  ArrowDown: '↓',
-  ArrowRight: '→',
-};
-
-export const capOf = (code) => CAPS[code] ?? code.replace(/^(Key|Digit)/, '');

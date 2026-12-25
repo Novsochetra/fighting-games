@@ -35,11 +35,6 @@
   margin-left: 20px;
 }
 
-#worlds .map {
-  display: block;
-  text-align: center;
-}
-
 #worlds .tabs {
   display: flex;
   flex: none;

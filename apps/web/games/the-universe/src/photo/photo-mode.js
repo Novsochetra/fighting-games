@@ -1,11 +1,9 @@
 import { clamp } from '../sim/core.js';
 import { createPhotoBar } from './photo-bar.js';
 import { createShutter } from './shutter.js';
-import { turnShipView } from './turn-ship-view.js';
 
 const WIDEST = 0.5;
 const LONGEST = 8;
-const IN_SHIP = ['ship', 'deep'];
 
 export class PhotoMode {
   isOpen = false;
@@ -61,13 +59,8 @@ export class PhotoMode {
   }
 
   aim() {
-    const { look, lens, mode, sail } = this.game;
+    const { look, lens } = this.game;
     look.x /= Math.max(1, lens);
     look.y /= Math.max(1, lens);
-
-    if (IN_SHIP.includes(mode)) {
-      turnShipView(sail, look);
-      look.x = look.y = 0;
-    }
   }
 }

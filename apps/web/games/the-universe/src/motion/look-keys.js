@@ -2,7 +2,12 @@ const PIXELS_A_SECOND = 460;
 const EASE = 10;
 const SETTLED = 1;
 
-const held = (keys, code) => Number(keys.has(code));
+const LEFT = ['ArrowLeft', 'KeyQ'];
+const RIGHT = ['ArrowRight', 'KeyR'];
+
+export const LOOK_KEYS = [...LEFT, ...RIGHT, 'ArrowUp', 'ArrowDown'];
+
+const held = (keys, codes) => Number(codes.some((code) => keys.has(code)));
 
 export function createKeyLook() {
   const pace = { x: 0, y: 0 };
@@ -17,7 +22,7 @@ export function createKeyLook() {
   };
 
   return (keys, dt) => ({
-    x: ease('x', held(keys, 'ArrowRight') - held(keys, 'ArrowLeft'), dt),
-    y: ease('y', held(keys, 'ArrowDown') - held(keys, 'ArrowUp'), dt),
+    x: ease('x', held(keys, RIGHT) - held(keys, LEFT), dt),
+    y: ease('y', held(keys, ['ArrowDown']) - held(keys, ['ArrowUp']), dt),
   });
 }

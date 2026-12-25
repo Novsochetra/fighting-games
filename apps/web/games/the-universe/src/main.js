@@ -101,7 +101,7 @@ function drawFrame({ game, ui, lookAround }, dt) {
   const step = isPhotoOpen ? 0 : dt;
 
   ui.tick(step);
-  lookAround(dt, isPhotoOpen);
+  lookAround(dt);
   if (isPhotoOpen) {
     ui.photo.aim();
   }

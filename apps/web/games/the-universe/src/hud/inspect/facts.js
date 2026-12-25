@@ -1,4 +1,5 @@
 import { ZONE_NAMES, systemOf } from '../../sim/galaxy.js';
+import { isOutInSpace } from '../../view/out-in-space.js';
 import { visitWords } from '../star-words.js';
 import { galaxyInfo } from './galaxy-info.js';
 import { planetInfo } from './planet-info.js';
@@ -8,20 +9,19 @@ const nowOf = (ui) => ui.g.T + ui.off;
 
 function aboutGalaxy(ui, { thing: galaxy }) {
   const { chart, voyage } = ui.g;
-  const isInside = galaxy.key === ui.s.star.g && ui.g.mode !== 'deep';
 
   return galaxyInfo(galaxy, chart.stateOf(galaxy), {
     now: nowOf(ui),
-    distance: isInside ? 0 : voyage.farAway(galaxy),
+    distance: voyage.isIn(galaxy) ? 0 : voyage.farAway(galaxy),
   });
 }
 
 function aboutStar(ui, { thing: star }) {
   const { g: game, s: state } = ui;
-  const isHere = star.id === state.star.id;
+  const isHere = star.id === state.star.id && !isOutInSpace(game);
   const visit = visitWords(star, { isHere, visit: state.systems[star.id] });
   const zone = ZONE_NAMES[star.zone];
-  const isSameGalaxy = star.g === state.star.g;
+  const isSameGalaxy = star.g === game.voyage.gal.key;
 
   return starInfo(star, {
     system: systemOf(star) ?? state.home,

@@ -1,7 +1,13 @@
 import { pressCaps } from '../hud/key-caps.js';
 import { installTouch } from './touch.js';
 
-const HELD_KEYS = { rise: 'Space', sink: 'KeyQ', boost: 'ShiftLeft' };
+const HELD_KEYS = {
+  rise: 'Space',
+  sink: 'KeyX',
+  boost: 'ShiftLeft',
+  noseUp: 'KeyE',
+  noseDown: 'KeyX',
+};
 
 function touchActions({ ui, game: { keys, stick } }) {
   return {

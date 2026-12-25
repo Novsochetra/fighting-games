@@ -1,5 +1,5 @@
 const ON_GROUND = ['walk', 'fly', 'swim'];
-const IN_SPACE = ['orbit', 'star', 'ship'];
+export const IN_SPACE = ['orbit', 'star', 'ship'];
 const FREE_SPACE_BAR = ['early', 'orbit', 'star', 'map'];
 
 const SHORTCUTS = [
@@ -10,7 +10,8 @@ const SHORTCUTS = [
   { code: 'KeyT', on: ON_GROUND, command: 'takeOff' },
   { code: 'KeyT', on: IN_SPACE, command: 'land' },
   { code: 'KeyL', on: IN_SPACE, command: 'land' },
-  { code: 'KeyG', on: IN_SPACE, command: 'ship' },
+  { code: 'KeyG', on: [...IN_SPACE, 'map'], command: 'ship' },
+  { code: 'KeyW', on: ['orbit', 'star'], command: 'board' },
   { code: 'KeyM', command: 'map' },
   { code: 'KeyP', command: 'play' },
   { code: 'Space', on: FREE_SPACE_BAR, command: 'play' },

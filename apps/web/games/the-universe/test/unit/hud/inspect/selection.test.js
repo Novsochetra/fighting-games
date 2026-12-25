@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { chooseOnMap, isGone, pickedOnMap } from '../../../../src/hud/inspect/selection.js';
 import { galaxyTarget, planetTarget, starTarget } from '../../../../src/hud/inspect/targets.js';
+import { SHIP } from '../../../../src/view/chart.js';
 
 const STAR = { id: 'home', name: 'Ellon' };
 const HERE = { key: 'here', name: 'Sador' };
@@ -18,6 +19,10 @@ describe('what is picked on the map', () => {
 
   it('is nothing in a galaxy where no star is picked yet', () => {
     expect(pickedAt('stars', null)).toBeUndefined();
+  });
+
+  it('is nothing while the player flies the ship, which is no star to read about', () => {
+    expect(pickedAt('stars', { id: SHIP, name: 'Your ship' })).toBeUndefined();
   });
 
   it('is chosen by its kind', () => {

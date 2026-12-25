@@ -19,6 +19,7 @@ describe('the song', () => {
     expect(songFor({ mode: 'cosmic', isStory: true })).toBe('before-stars');
     expect(songFor({ mode: 'orbit' })).toBe('drift');
     expect(songFor({ mode: 'ship' })).toBe('full-sail');
+    expect(songFor({ mode: 'map' })).toBe('full-sail');
     expect(songFor({ mode: 'ground' })).toBe('first-steps');
     expect(songFor({ mode: 'ground', isUnder: true })).toBe('under');
   });

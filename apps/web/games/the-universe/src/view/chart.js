@@ -62,6 +62,11 @@ const glowing = (o) =>
 
 export const REACH = 4;
 const CLOSEST = 5;
+const CLOSEST_TO_SHIP = 0.4;
+const OUT_OF_THE_SHIP = 9;
+const ARRIVED = 1.3;
+const STEEPEST = 1.45;
+export const SHIP = 'ship';
 const MOST_GALAXIES = 700,
   MOST_GUESTS = 200;
 
@@ -94,6 +99,7 @@ export class Chart {
     this.galaxies = [];
     this.level = 'stars';
     this.reach = REACH;
+    this.isFollowing = false;
     this.far = { center: new V3(), goal: new V3(), dist: 24, want: 24 };
     this.u = {
       uScale: { value: 600 },
@@ -269,10 +275,81 @@ export class Chart {
     this.level = 'stars';
     this.enter(galaxyByKey(cfg, here.g), here);
     this.sel = here;
-    this.dist = 7;
-    this.want = 26;
+    this.dist = this.isShipOut ? this.nearest : 7;
+    this.want = this.isShipOut ? OUT_OF_THE_SHIP : 26;
+    this.isFollowing = this.isShipOut;
     this.trace();
     this.work(1e9);
+  }
+
+  get isShipOut() {
+    return this.here.id === SHIP;
+  }
+
+  get nearest() {
+    return this.isShipOut ? CLOSEST_TO_SHIP : CLOSEST;
+  }
+
+  get scale() {
+    return this.level === 'universe' ? this.far.dist : this.dist;
+  }
+
+  heading(into) {
+    return into
+      .set(
+        Math.cos(this.pitch) * Math.cos(this.yaw),
+        Math.sin(this.pitch),
+        Math.cos(this.pitch) * Math.sin(this.yaw),
+      )
+      .negate();
+  }
+
+  turn(aside, tilt) {
+    this.yaw += aside;
+    this.pitch = clamp(this.pitch + tilt, -STEEPEST, STEEPEST);
+  }
+
+  face(quat) {
+    const ahead = new V3(0, 0, -1).applyQuaternion(quat);
+    this.pitch = clamp(Math.asin(clamp(-ahead.y, -1, 1)), -STEEPEST, STEEPEST);
+    this.yaw = Math.atan2(-ahead.z, -ahead.x);
+  }
+
+  follow(at, farAt) {
+    this.goal.copy(at);
+    this.farShip = farAt;
+  }
+
+  settle(galaxy) {
+    this.g = this.gsel = galaxy;
+    this.key = '';
+    this.sel = this.here;
+    this.goal.copy(this.here);
+    this.center.copy(this.goal);
+    this.trace();
+  }
+
+  leaveGalaxy() {
+    this.setLevel('universe');
+    this.isFollowing = true;
+  }
+
+  goToHere() {
+    if (this.here.g !== this.g.key) {
+      this.enter(galaxyByKey(this.cfg, this.here.g), this.here);
+    }
+
+    this.level = 'stars';
+    this.select(this.here);
+    this.want = this.nearest;
+  }
+
+  get isComingToHere() {
+    return this.level === 'stars' && this.sel?.id === this.here.id && this.want === this.nearest;
+  }
+
+  get isAtHere() {
+    return this.isComingToHere && this.dist < this.nearest * ARRIVED;
   }
 
   work(ms) {
@@ -332,11 +409,15 @@ export class Chart {
 
     this.key = key;
     this.stars = starsAround(this.cfg, this.g, this.goal, now, this.reach);
-    if (this.here.g === this.g.key && !this.stars.some((q) => q.id === this.here.id)) {
+    if (
+      !this.isShipOut &&
+      this.here.g === this.g.key &&
+      !this.stars.some((q) => q.id === this.here.id)
+    ) {
       this.stars.push(this.here);
     }
 
-    if (this.sel && this.sel.g === this.g.key) {
+    if (this.sel && this.sel.id !== SHIP && this.sel.g === this.g.key) {
       const same = this.stars.find((q) => q.id === this.sel.id);
       this.sel = same || this.closest(this.sel);
       if (!same) {
@@ -621,6 +702,7 @@ export class Chart {
     }
 
     const F = this.far;
+    this.isFollowing = false;
     if (name === 'universe') {
       this.gsel = this.g;
       F.goal.copy(this.gpos(this.g));
@@ -659,13 +741,14 @@ export class Chart {
 
     return (
       this.level === 'stars' &&
-      this.want <= CLOSEST &&
+      this.want <= this.nearest &&
       here.g === this.g.key &&
       Math.hypot(here.x - goal.x, here.y - goal.y, here.z - goal.z) < 1
     );
   }
 
   zoom(k) {
+    this.isFollowing &&= k < 1;
     if (this.level === 'universe') {
       const F = this.far;
       F.want *= k;
@@ -683,11 +766,12 @@ export class Chart {
       return;
     }
 
-    this.want = clamp(this.want, CLOSEST, this.g.R * 3.3);
+    this.want = clamp(this.want, this.nearest, this.g.R * 3.3);
     this.level = this.want > 95 ? 'galaxy' : 'stars';
   }
 
   select(star) {
+    this.isFollowing = false;
     this.sel = star;
     this.goal.set(star.x, star.y, star.z);
     this.refill();
@@ -707,6 +791,7 @@ export class Chart {
   }
 
   selectGalaxy(g) {
+    this.isFollowing = false;
     this.gsel = g;
     this.far.goal.copy(this.gpos(g));
     this.fill();
@@ -728,12 +813,12 @@ export class Chart {
 
   camera(dt, look) {
     this.yaw -= look.x * 0.005;
-    this.pitch = clamp(this.pitch + look.y * 0.005, -1.45, 1.45);
+    this.pitch = clamp(this.pitch + look.y * 0.005, -STEEPEST, STEEPEST);
     const F = this.far,
       uni = this.level === 'universe',
       C = uni ? F : this;
     if (uni) {
-      F.goal.copy(this.gpos(this.gsel));
+      F.goal.copy(this.isFollowing ? this.farShip : this.gpos(this.gsel));
       this.fill();
     } else {
       if (this.level === 'stars') {
@@ -746,7 +831,9 @@ export class Chart {
 
       this.dist *= Math.pow(this.want / this.dist, clamp(dt * 3.2));
       this.center.lerp(
-        this.goal.clone().multiplyScalar(1 - smooth(110, this.g.R * 1.5, this.want)),
+        this.goal
+          .clone()
+          .multiplyScalar(this.isFollowing ? 1 : 1 - smooth(110, this.g.R * 1.5, this.want)),
         clamp(dt * 3.4),
       );
     }
@@ -754,19 +841,14 @@ export class Chart {
     if (uni) {
       F.dist *= Math.pow(F.want / F.dist, clamp(dt * 2.6));
       F.center.lerp(F.goal, clamp(dt * 3));
-      this.yaw += dt * 0.012;
+      this.yaw += this.isFollowing ? 0 : dt * 0.012;
     }
 
     const k = smooth(38, 130, this.dist);
     this.u.uK.value = 1 - k * 0.92;
     this.nu.uK.value = 1 - 0.75 * k;
     this.cu.uK.value = (0.05 + 0.95 * smooth(24, 130, this.dist)) * this.glow(this.grow());
-    const d = new V3(
-        Math.cos(this.pitch) * Math.cos(this.yaw),
-        Math.sin(this.pitch),
-        Math.cos(this.pitch) * Math.sin(this.yaw),
-      ),
-      pos = C.center.clone().addScaledVector(d, C.dist);
+    const pos = C.center.clone().addScaledVector(this.heading(new V3()), -C.dist);
 
     return {
       pos,

@@ -1,4 +1,5 @@
-import { KEY_GUIDE, capOf } from '../data/keys.js';
+import { capOf } from '../data/cap-names.js';
+import { KEY_GUIDE } from '../data/keys.js';
 
 const STRIP_LENGTH = 6;
 

@@ -59,7 +59,8 @@ describe('the explorer skin', () => {
   );
 
   it.each(PHONES)('has no two keys under one thumb at once, in %s', (way, size) => {
-    const keys = EXPLORER.layouts[way].items.filter(({ id }) => id !== 'boost');
+    const onlyInShip = ['boost', 'noseUp', 'noseDown'];
+    const keys = EXPLORER.layouts[way].items.filter(({ id }) => !onlyInShip.includes(id));
     const circles = keys.map((item) => circleOf(size, item));
     const touching = circles.filter((one) =>
       circles.some(

@@ -1,4 +1,5 @@
-import { backWords } from '../star-words.js';
+import { SHIP } from '../../view/chart.js';
+import { isOutInSpace } from '../../view/out-in-space.js';
 
 const NEAR = 3.2;
 
@@ -7,21 +8,21 @@ function isNearPlanet({ g: { alt, focus, mode, planets, travel } }, { index }) {
 }
 
 const isAtStar = ({ g: game, s: state }, { thing: star }) =>
-  game.mode !== 'deep' && star.id === state.star.id;
+  !isOutInSpace(game) && star.id === state.star.id;
 
 const IS_AT = { galaxy: () => false, star: isAtStar, planet: isNearPlanet };
 
 export const canFlyTo = (ui, target) => !IS_AT[target.kind](ui, target);
 
 function galaxyActions(ui, { thing: galaxy }) {
-  const { chart, mode } = ui.g;
+  const { chart, mode, voyage } = ui.g;
 
   if (mode !== 'map') {
     return [{ label: 'Fly there', run: () => ui.sailTo(galaxy) }];
   }
 
   const look = { label: 'See its stars', run: () => chart.setLevel('stars') };
-  if (galaxy.key === ui.s.star.g) {
+  if (voyage.isIn(galaxy)) {
     return [look];
   }
 
@@ -29,16 +30,13 @@ function galaxyActions(ui, { thing: galaxy }) {
 }
 
 export const isWayBack = ({ g: { adrift }, s: state }, { id }) =>
-  id === 'ship' || (id === state.star.id && !adrift);
-
-export const wayBackWords = ({ g: { adrift, leftShip } }, star) =>
-  adrift || leftShip ? 'Back to the ship' : backWords(star);
+  id === SHIP || (id === state.star.id && !adrift);
 
 function starActions(ui, target) {
   const { thing: star } = target;
 
   if (ui.g.mode === 'map') {
-    const label = isWayBack(ui, star) ? wayBackWords(ui, star) : 'Fly there';
+    const label = isWayBack(ui, star) ? 'Go closer' : 'Fly there';
 
     return [{ label, run: () => ui.depart(star) }];
   }

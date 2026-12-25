@@ -1,7 +1,7 @@
 const SHORE = 18;
 const CLOUDS = 170;
 const QUIET = { wind: 0, rain: 0, sea: 0, jet: 0, engine: 0, under: 0 };
-const SAILING = ['ship', 'deep', 'warp'];
+const SAILING = ['ship', 'deep', 'map', 'warp'];
 
 const limit = (amount) => Math.min(1, Math.max(0, amount));
 
