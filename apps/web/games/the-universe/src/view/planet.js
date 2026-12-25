@@ -1,10 +1,21 @@
 import * as THREE from '../vendor/three/three.module.min.js';
+import { inShader } from '../art/model-colors.js';
+import { RIDGE_LEAF_LIFT, RIDGE_LEAF_TINT } from '../art/ridge-colors.js';
 import { cells, regions, sampler } from '../sim/grid.js';
 import { crustAt, heightAt, PLATES, CONES, IMPACTS } from '../sim/terrain.js';
 import { clamp, lerp, smooth } from '../sim/core.js';
+import { caveUniforms } from '../land/cave/caves.js';
+import { holeUniforms } from '../land/cave/holes.js';
+import { HOLES } from '../land/cave/hole-shader.js';
+import { ROCK } from '../land/rock-shader.js';
+import { RIDGE_WEATHER } from '../land/ridge/shape.js';
+import { num } from '../land/shader-number.js';
+import { RIDGE } from '../land/ridge/ridge-shader.js';
+import { RidgeView } from '../land/ridge/ridge-view.js';
 import { NOISE, LAND_UNIFORMS, HEIGHT, AIR_UNIFORMS, AIR, LIGHT } from './glsl.js';
 
 export const GRID = { n: 32 };
+const TRAIL = 2.6;
 const MAP_W = 160,
   MAP_H = 80;
 const V3 = THREE.Vector3;
@@ -102,13 +113,13 @@ float tempAt(float y,float h){ return uTemp.x+uTemp.y*(.33333-y*y)-uTemp.z*max(0
 const LAND_VERT = `
 precision highp float; precision highp int;
 uniform float uRadius; uniform float uRelief;
-${LAND_UNIFORMS}${AIR_UNIFORMS}${FACE}${NOISE}${HEIGHT}${AIR}
-varying vec3 vDir; varying vec3 vPos; varying vec3 vN; varying float vH; varying vec3 vAir; varying vec3 vSee; varying vec3 vSunC;
+${LAND_UNIFORMS}${AIR_UNIFORMS}${FACE}${NOISE}${HEIGHT}${RIDGE}${AIR}
+varying vec3 vRidge; varying vec3 vDir; varying vec3 vPos; varying vec3 vN; varying float vH; varying vec3 vAir; varying vec3 vSee; varying vec3 vSunC;
 void main(){
   vec3 d=faceDir(aPatch.w,aPatch.xy+aGrid.xy*aPatch.z);
   float e=max(aPatch.z*.785/${GRID.n}.*.8,.35/uRadius);
   vec3 t1=normalize(cross(abs(d.y)<.9?vec3(0.,1.,0.):vec3(1.,0.,0.),d)),t2=cross(d,t1);
-  float h=heightAt(d,aDetail),hx=heightAt(normalize(d+t1*e),aDetail),hy=heightAt(normalize(d+t2*e),aDetail);
+  vec4 bend=ridgeBend(d); float h=landAt(d,bend,aDetail,vRidge),hx=landAt(normalize(d+t1*e),bend,aDetail),hy=landAt(normalize(d+t2*e),bend,aDetail);
   float k=uRelief/(e*uRadius);
   vN=normalize(d-t1*(hx-h)*k-t2*(hy-h)*k);
   vDir=d; vH=h; float drop=aGrid.z*aPatch.z*uRadius*.06;
@@ -120,34 +131,38 @@ void main(){
 const LAND_FRAG = `
 precision highp float; precision highp int;
 uniform float uRadius; uniform float uRelief; uniform float uTime;
-${LAND_UNIFORMS}${AIR_UNIFORMS}${LIGHT}${NOISE}${CLIMATE}
+${LAND_UNIFORMS}${AIR_UNIFORMS}${LIGHT}${NOISE}${ROCK}${HOLES}${CLIMATE}
 uniform vec3 uRockA; uniform vec3 uRockB; uniform vec3 uSand; uniform vec3 uSoil; uniform vec4 uHeat; uniform float uClouds;
-varying vec3 vDir; varying vec3 vPos; varying vec3 vN; varying float vH; varying vec3 vAir; varying vec3 vSee; varying vec3 vSunC;
+varying vec3 vRidge; varying vec3 vDir; varying vec3 vPos; varying vec3 vN; varying float vH; varying vec3 vAir; varying vec3 vSee; varying vec3 vSunC;
 void main(){
-  vec3 d=normalize(vDir),n=normalize(vN); float dist=length(vPos-uCam);
+  vec3 d=normalize(vDir),n=normalize(vN); if(caveSpace(vPos)<-.04) discard; float dist=length(vPos-uCam);
   float px=dist*.0016/uRadius;
   float n1=noise3(d*13.,5),n2=noise3(d*61.,6)*smoothstep(.02,.004,px),n3=noise3(d*uRadius*.22,7)*smoothstep(90.,30.,dist),n4=noise3(d*uRadius*1.7,8)*smoothstep(26.,6.,dist);
   vec2 uv=mapUv(d+vec3(n1,n2,-n1)*.018); vec4 A=textureLod(uMapA,uv,0.),B=textureLod(uMapB,uv,0.);
-  float above=vH-uWater.x,T=tempAt(d.y,vH)+n1*4.+n2*2.5+n3*.8,wet=A.r;
+  float above=vH-uWater.x,low=above-vRidge.x,T=tempAt(d.y,vH-vRidge.x*${num(1 - RIDGE_WEATHER)})+n1*4.+n2*2.5+n3*.8,wet=A.r;
   float slope=1.-dot(n,d);
   float grain=1.+n2*.22+n3*.2+n4*.3;
   float band=.5+.5*sin((vH*46.+n1*3.+n2*2.)*2.1);
   vec3 rock=mix(uRockA,uRockB,smoothstep(.2,.8,band*.45+n1*.7+.3))*grain;
+  float craggy=smoothstep(.1,.24,slope+n2*.05+n3*.03)*smoothstep(1100.,350.,dist); vec4 face=vec4(0.);
+  if(craggy>0.){ vec4 big=rockFace(vPos,d,7.5,17),small=rockFace(vPos,d,2.6,18); face=mix(big,small,.35*smoothstep(160.,40.,dist)+.2*smoothstep(45.,18.,dist)); if(dist<34.) face=mix(face,rockFace(vPos,d,.95,19),.42*smoothstep(34.,12.,dist)); float layer=.5+.5*sin((vH*uRelief+n1*9.+big.w*5.)*.42); rock=mix(rock,rockColor(uRockA,uRockB,face,layer,1.+n3*.12+n4*.16),craggy); }
   vec3 flatC=mix(uSand,uSoil,smoothstep(.12,.42,wet+n2*.12));
   flatC=mix(flatC,uRockB*1.25,(1.-uWater.z)*.75);
   vec3 c=mix(flatC*grain,rock,smoothstep(.1,.24,slope+n2*.05+n3*.03));
-  float green=B.a*smoothstep(.34,.14,slope+n3*.04)*smoothstep(.62,.36,above+n2*.06)*step(0.,above);
+  float green=B.a*smoothstep(.34,.14,slope+n3*.04)*smoothstep(.62,.36,low+n2*.06)*step(0.,above);
   float cover=smoothstep(.12,.62,green+n1*.28+n2*.24+n3*.12);
   vec3 leaf=B.rgb*(.72+.34*wet)*(1.+n2*.35+n3*.4+n4*.45);
   leaf=mix(leaf,leaf*vec3(1.35,1.18,.72)+vec3(.03,.02,0.),smoothstep(.45,.15,wet)*.8);
+  leaf=mix(leaf,leaf*${inShader(RIDGE_LEAF_TINT)}+${inShader(RIDGE_LEAF_LIFT)},vRidge.y*.7);
   c=mix(c,leaf,cover*.94);
+  float trail=smoothstep(1.75,1.2,vRidge.z+n3*.8+n4*.4)*vRidge.y; c=mix(c,mix(uSand,uSoil,.45)*(.82+n4*.5+n3*.2),trail*.8);
   float shore=smoothstep(.028,.006,abs(above)+n3*.004)*uWater.y; c=mix(c,uSand*1.12*grain,shore*(1.-smoothstep(.12,.3,slope)));
   if(above<0.&&uWater.y>.5) c=mix(c,uSand*.55*grain,.6);
   float snow=smoothstep(271.5,266.,T+slope*26.)*smoothstep(.02,.12,wet+uWater.w*.7)*uWater.z;
   c=mix(c,vec3(.60,.66,.75)*(1.+n3*.05+n2*.12),snow*step(above,9.));
-  vec3 m=normalize(n+(vec3(n4,n3,-n4)*.22+vec3(n3,-n4,n2)*.12)*(1.-snow*.7));
+  vec3 m=normalize(n+(vec3(n4,n3,-n4)*.22+vec3(n3,-n4,n2)*.12)*(1.-snow*.7)+face.xyz*craggy*(1.-cover)*(1.-snow*.85)*.85);
   float shade=shadowAt(vPos+n*.12)*(1.-coverAt(A.b)*uClouds*.55);
-  vec3 col=lit(c,m,vPos,vSunC,shade,.0);
+  vec3 col=lit(c,m,vPos,vSunC,shade,.0)+c*vSunC*craggy*max(dot(d,uSun),0.)*(.13+.05*face.w);
   float glow=0.;
   if(uHeat.x>.01){ float cr=abs(noise3(d*7.+vec3(n1)*.6,31))+abs(noise3(d*23.,32))*.5+abs(n2)*.25; float hx=min(uHeat.x,1.); cr=min(cr,(abs(noise3(d*uRadius*.03+n1,33))*1.5+abs(n3)*.35)*mix(1.,3.,smoothstep(200.,900.,dist))); glow=pow(smoothstep(.3*hx+.14,0.,cr),1.5)*smoothstep(0.,.3,hx)*1.5; col=mix(col,(col*.05+vec3(.01,.006,.005)),smoothstep(.02,.3,hx)); }
   if(uHeat.y>.02) for(int i=0;i<${CONES};i++){ float q=sqrt(max(0.,2.*(1.-dot(uCone[i].xyz,d))))/uCone[i].w; if(q<.7){ float run=smoothstep(.1,.0,abs(noise3(d*34.,40+i))+q*.09)*smoothstep(.62,.1,q); glow+=(smoothstep(.115,.05,q)+run*.75)*uHeat.y*uConeA[i]*1.5; } }
@@ -159,11 +174,11 @@ void main(){
 const SEA_VERT = `
 precision highp float; precision highp int;
 uniform float uRadius; uniform float uRelief; uniform float uTime; uniform vec4 uWater;
-${LAND_UNIFORMS}${AIR_UNIFORMS}${FACE}${NOISE}${HEIGHT}${AIR}
+${LAND_UNIFORMS}${AIR_UNIFORMS}${FACE}${NOISE}${HEIGHT}${RIDGE}${AIR}
 varying vec3 vDir; varying vec3 vPos; varying float vH; varying vec3 vAir; varying vec3 vSee; varying vec3 vSunC;
 void main(){
   vec3 d=faceDir(aPatch.w,aPatch.xy+aGrid.xy*aPatch.z); vDir=d;
-  vH=heightAt(d,min(aDetail,60.));
+  vH=landAt(d,ridgeBend(d),min(aDetail,60.));
   float r=uRadius+uWater.x*uRelief,w=0.; float cell=aPatch.z*uRadius*.025;
   if(cell<2.5) w=(noise3(d*uRadius*.11+uTime*.25,90)*.5+noise3(d*uRadius*.31-uTime*.4,91)*.22)*smoothstep(0.,.05,uWater.x-vH);
   vPos=d*(r+w-aGrid.z*aPatch.z*uRadius*.02);
@@ -305,6 +320,7 @@ export class PlanetView {
       uShape: { value: new THREE.Vector4() },
       uForm: { value: new V3() },
     };
+    this.ridge = new RidgeView();
     this.air = {
       uSun: { value: new V3(1, 0, 0) },
       uSunCol: { value: new V3(1, 1, 1) },
@@ -331,7 +347,16 @@ export class PlanetView {
       uClouds: { value: 1 },
       uUnder: { value: 0 },
     };
-    const all = { ...land, ...this.air, ...this.climate, ...this.light, ...this.common };
+    const all = {
+      ...land,
+      ...this.ridge.uniforms,
+      ...holeUniforms(),
+      ...caveUniforms(),
+      ...this.air,
+      ...this.climate,
+      ...this.light,
+      ...this.common,
+    };
     this.u = Object.assign(all, {
       uRockA: { value: new V3() },
       uRockB: { value: new V3() },
@@ -590,8 +615,33 @@ export class PlanetView {
     this.mapA.needsUpdate = this.mapB.needsUpdate = true;
   }
 
+  // making the ridges is slow, so only the planet in view gets them
+  settleRidges() {
+    this.ridge.settle(this.p, this.K);
+  }
+
+  isHole(x, y, z) {
+    return !!this.caves?.isHole([x, y, z]);
+  }
+
+  // nothing tall grows on a ridge trail or in front of a cave, so the way in is seen
+  isWay(x, y, z, path) {
+    return path < TRAIL || !!this.caves?.isInFront([x, y, z]);
+  }
+
+  groundAt(x, y, z) {
+    const base = heightAt(this.K, x, y, z);
+    const { lift, path } = this.ridge.at(x, y, z, base);
+
+    return {
+      high: this.p.radius + (base + lift) * this.p.relief,
+      airy: base + lift * RIDGE_WEATHER,
+      path,
+    };
+  }
+
   height(x, y, z) {
-    return this.p.radius + heightAt(this.K, x, y, z) * this.p.relief;
+    return this.groundAt(x, y, z).high;
   }
 
   get seaR() {
@@ -660,6 +710,7 @@ export class PlanetView {
 
   dispose() {
     this.geo.dispose();
+    this.ridge.dispose();
     this.mapA.dispose();
     this.mapB.dispose();
     this.group.traverse((o) => o.material && o.material.dispose());
@@ -722,6 +773,8 @@ export class GasView extends PlanetView {
   height() {
     return this.p.radius;
   }
+
+  settleRidges() {}
 
   lod() {
     this.geo.instanceCount = this.count = 0;

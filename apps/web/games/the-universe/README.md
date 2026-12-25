@@ -28,6 +28,10 @@ repo root).
   and its button takes you there. Click it twice to go at once. On a phone the panel is a sheet.
 - A message about an event has a **View** button, which takes you to it.
 - The ribbon at the bottom is time: drag it to travel, scroll on it to zoom, click a mark to jump.
+- Ridges run over the land and join into long roads with cliffs beside them, and a trail runs along
+  each. Under many places where they meet lies a cave: a label shows the way in. Walk in by a mouth,
+  or drop through a hole in the roof. Caves glow with mushrooms or crystals, or hold ice or lava, as
+  their world does. While time runs the land moves, so the caves close; they open when it stops.
 - On a phone, a stick and round keys move the astronaut and the ship, and two fingers zoom. Time
   folds to a small bar on the ground and in the ship; its arrow opens the ribbon.
 - Some stars shine alone, with no planets: dead stars, small stars, and red and blue giants that end
@@ -42,6 +46,12 @@ repo root).
 
 - `src/sim/`: the simulation, which knows nothing of the screen and runs in a worker
   (`sim/worker.js`): climate, weather, life, star systems and galaxies.
+- `src/land/`: what is laid over the plain land of the simulation, for the eye and the feet only.
+  `land/ridge/` makes the network of ridges. `land/cave/` makes a cave in a worker (`worker.js`): a
+  plan of rooms, tunnels and ways in (`plan.js`), a field that tells air from rock (`field.js`), the
+  skin between them (`nets.js`), the light in it (`light-grid.js`) and what grows there
+  (`scatter.js`). `space.js` keeps bodies and the camera out of the rock. The land and the holes are
+  drawn by the shader twins of the same shapes, `ridge-shader.js` and `hole-shader.js`.
 - `src/view/`: everything drawn: planets, space, plants, animals, the astronaut, the ship, the map.
   `view/suit/` sculpts the astronaut and `view/craft/` the ship, part by part, each as one mesh made
   once while the game loads, with the tools of `view/sculpt/`.

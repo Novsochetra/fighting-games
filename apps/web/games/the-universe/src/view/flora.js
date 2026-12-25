@@ -605,8 +605,16 @@ export class Flora {
             continue;
           }
 
-          const rad = view.height(x, y, z),
+          if (view.isHole(x, y, z)) {
+            continue;
+          }
+
+          const { high: rad, path } = view.groundAt(x, y, z),
             under = sea > 0 && rad < sea - 0.4;
+          if (layer === 0 && view.isWay(x, y, z, path)) {
+            continue;
+          }
+
           if (!rocky) {
             let t = h(4) * total;
             for (const k of list) {
@@ -715,9 +723,14 @@ export class Flora {
           continue;
         }
 
-        const rad = view.height(one.x, one.y, one.z),
-          above = (rad - R) / p.relief - (sea ? p.sea : -9);
+        if (view.isHole(one.x, one.y, one.z)) {
+          continue;
+        }
+
+        const { high: rad, airy, path } = view.groundAt(one.x, one.y, one.z),
+          above = airy - (sea ? p.sea : -9);
         if (
+          path < 1.5 ||
           (sea && rad < sea + 0.5) ||
           p.T + p.grad * (1 / 3 - one.y * one.y) - p.lapse * Math.max(0, sea ? above : 0) < 269
         ) {

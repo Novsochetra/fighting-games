@@ -74,6 +74,20 @@
   box-shadow: var(--shadow-hot);
 }
 
+#labels .way {
+  font-weight: var(--font-weight-strong);
+}
+
+#labels .way:not(.is-aside)::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  width: 1px;
+  height: 16px;
+  background: linear-gradient(var(--ink), transparent);
+}
+
 #labels .pick {
   color: var(--hot);
   font-size: var(--font-size-text);

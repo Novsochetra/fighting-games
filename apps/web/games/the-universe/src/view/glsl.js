@@ -93,7 +93,7 @@ vec3 openSky(vec3 o,vec3 d,float far,int n,out vec3 see){ return airThinned(o,d,
 `;
 
 export const LIGHT = `
-uniform sampler2D uShadowMap; uniform mat4 uShadowMat; uniform float uShadowOn; uniform vec3 uSkyCol; uniform float uLamp; uniform float uFlash; uniform vec2 uCover; uniform vec4 uBody; uniform vec3 uBeam;
+uniform sampler2D uShadowMap; uniform mat4 uShadowMat; uniform float uShadowOn; uniform vec3 uSkyCol; uniform float uLamp; uniform float uFlash; uniform vec2 uCover; uniform vec4 uBody; uniform vec3 uBeam; uniform vec3 uInner;
 float coverAt(float c){ return mix(c,uCover.x,uCover.y); }
 float hush(vec2 p){ return fract(52.9829189*fract(dot(p,vec2(.06711056,.00583715)))); }
 bool between(vec3 p,vec2 px){ if(uBody.w<.5) return false; vec3 ab=uBody.xyz-uCam; float L=length(ab); ab/=L; float t=dot(p-uCam,ab); if(t<0.||t>L-1.1) return false; float r=length(p-uCam-ab*t),w=clamp(.8+.06*L,1.,7.); return hush(px)>smoothstep(w*.45,w,r); }
@@ -104,10 +104,13 @@ float shadowAt(vec3 p){
   return mix(s/9.,1.,smoothstep(.75,1.,edge));
 }
 vec3 skyAt(vec3 u){ return uSkyCol*smoothstep(-.22,.3,dot(u,uSun)); }
+vec3 lampOn(vec3 base,vec3 n,vec3 p){
+  if(uLamp<=.01) return vec3(0.); vec3 v=mix(uCam,uBody.xyz,uBody.w)-p; float l=length(v); v/=l; float spot=smoothstep(.88,.985,dot(-v,uBeam));
+  return base*vec3(1.,.88,.68)*uLamp*max(dot(n,v),0.)*(26./(12.+l*l)+spot*1100./(260.+l*l));
+}
 vec3 lit(vec3 base,vec3 n,vec3 p,vec3 sunC,float shade,float wrap){
   vec3 u=normalize(p); float d=(dot(n,uSun)+wrap)/(1.+wrap);
   vec3 c=base*(sunC*max(d,0.)*shade*1.15+skyAt(u)*(.62+.38*dot(n,u))+vec3(.010,.013,.021)+uFlash*vec3(.9,.95,1.1)*(.5+.5*dot(n,u)));
-  if(uLamp>.01){ vec3 v=mix(uCam,uBody.xyz,uBody.w)-p; float l=length(v); v/=l; float spot=smoothstep(.88,.985,dot(-v,uBeam)); c+=base*vec3(1.,.88,.68)*uLamp*max(dot(n,v),0.)*(26./(12.+l*l)+spot*1100./(260.+l*l)); }
-  return c;
+  return c+lampOn(base,n,p)+base*uInner*(.8+.2*dot(n,u));
 }
 `;

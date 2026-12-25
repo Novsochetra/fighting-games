@@ -54,6 +54,7 @@ import { withoutOverlap } from './hud/place-labels.js';
 import { Inspector } from './hud/inspect/inspector.js';
 import { harborAmong } from './hud/inspect/harbor.js';
 import { galaxyTarget, planetTarget, starTarget } from './hud/inspect/targets.js';
+import { caveLabels } from './land/cave/way-marks.js';
 import { KINDS } from './sim/plan.js';
 import {
   captionAt,
@@ -88,6 +89,7 @@ const el = (tag, props = {}, ...kids) => {
 };
 const BIRTH = 1000;
 const UNDER_TIME_BAR = 104;
+const UNDER_THE_ACTIONS = 0.24;
 const LABEL_NOTES = { new: 'newborn', forming: 'forming', dead: 'dead' };
 const years = (t) =>
   t < 1000
@@ -1372,7 +1374,7 @@ export class UI {
       w = g.place();
     $('local').textContent =
       s && w
-        ? `${w.biome}. ${skyName(s)}, ${degrees(s.T)}. ${String(Math.floor(g.hour())).padStart(2, '0')}:${String(Math.floor((g.hour() % 1) * 60)).padStart(2, '0')}`
+        ? `${w.biome}. ${w.isCave ? '' : `${skyName(s)}, `}${degrees(s.T)}. ${String(Math.floor(g.hour())).padStart(2, '0')}:${String(Math.floor((g.hour() % 1) * 60)).padStart(2, '0')}`
         : '';
     const over = g.mode === 'ship' && !g.sail.auto && p && g.alt < p.radius * 3.2,
       free = (deep || (g.mode === 'ship' && !over)) && !g.sail.auto && T >= 985 - (deep ? 1e12 : 0);
@@ -1633,6 +1635,11 @@ export class UI {
         e.style.transform = `translate(calc(${s.x}px - 50%),${s.y - 42 - 400 / s.d}px)`;
       }
 
+      return;
+    }
+
+    if (g.mode === 'ground' && g.opt.labels && g.caves.views.size) {
+      this.writeLabels(caveLabels(g, g.size.h * UNDER_THE_ACTIONS), 23);
       return;
     }
 

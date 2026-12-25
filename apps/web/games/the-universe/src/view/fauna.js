@@ -495,7 +495,7 @@ export class Fauna {
         .normalize();
       const ground = view.height(p.x, p.y, p.z),
         wet = sea > 0 && ground < sea - (q.land ? 0.1 : 1.2);
-      if (q.land === wet && !(q.g[AG.wings] > 0.55)) {
+      if (view.isHole(p.x, p.y, p.z) || (q.land === wet && !(q.g[AG.wings] > 0.55))) {
         continue;
       }
 
@@ -789,7 +789,7 @@ export class Fauna {
       [x, y, z] = unit(step.x, step.y, step.z);
     let ground = view.height(x, y, z);
     const wet = sea > 0 && ground < sea - (a.swim ? 0.5 + a.len * 0.35 : 0.25);
-    if (!a.air && wet === !a.swim) {
+    if (!a.air && (wet === !a.swim || view.isHole(x, y, z))) {
       a.head.applyAxisAngle(up, 1.7 + R.next());
       a.goal = null;
       a.v *= 0.4;

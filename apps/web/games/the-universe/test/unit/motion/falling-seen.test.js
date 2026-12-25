@@ -12,4 +12,9 @@ describe('what is seen falling', () => {
   it('drifts without wind under water', () => {
     expect(fallingSeen(STORM, { isUnder: true, height: 0 }).wind).toBe(0);
   });
+
+  it('is no rain and no dust in a cave', () => {
+    const seen = fallingSeen(STORM, { isUnder: false, height: 10, shelter: 0.9 });
+    expect(seen).toMatchObject({ rain: 0, dust: 0 });
+  });
 });

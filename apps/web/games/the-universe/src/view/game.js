@@ -15,6 +15,15 @@ import { LiveWeather } from '../sim/weather.js';
 import { biomeName, latTemp } from '../sim/climate.js';
 import { AG } from '../sim/life.js';
 import { PACK } from '../sim/engine.js';
+import { Caves } from '../land/cave/caves.js';
+import { bodyLight, easeLight, lightOn, shadeOf, waistOf } from '../land/cave/indoors.js';
+import { landingSpots } from '../land/ridge/roads.js';
+import { unit } from '../land/vectors.js';
+import { mossTint } from '../art/cave-colors.js';
+import { caveChase, grownTo } from '../motion/cave-chase.js';
+import { stepByWalls, underRoof } from '../motion/cave-walk.js';
+import { clearShare } from '../motion/clear-view.js';
+import { caveName } from '../land/cave/theme.js';
 import { PlanetView, GasView, starColor } from './planet.js';
 import { Cosmos, StarView, makeDisk, makeBelt, Dome } from './cosmos.js';
 import { Voyage } from './voyage.js';
@@ -46,6 +55,21 @@ const SIGHT_UNDER_WATER = 26;
 const HAZE_FALL = 0.55;
 const WARM_UP_MS = 4;
 export const BIRTH = 1000;
+
+const NEAR_A_CAVE = 1.4;
+const FAR_VIEW = 90;
+const NEAREST_VIEW = 0.12;
+const HEAD_ROOM = 0.8;
+const CAVES_SEEN = 700;
+const CLIFF_EASE = 0.9;
+
+function landingAim(i, { spot, up }) {
+  if (spot) {
+    return new V3(...spot);
+  }
+
+  return i ? new V3(...new Rng(i, 5).dir()) : up.clone();
+}
 
 export class Game {
   constructor(canvas) {
@@ -112,6 +136,7 @@ export class Game {
       uCover: { value: new THREE.Vector2() },
       uBody: { value: new THREE.Vector4(0, 0, 0, 0) },
       uBeam: { value: new V3() },
+      uInner: { value: new V3() },
     });
     this.colors = {
       uSuit: { value: new V3() },
@@ -169,6 +194,8 @@ export class Game {
     this.moved = new V3();
     this.wxTick = 0;
     this.flash = 0;
+    this.caves = new Caves();
+    this.indoors = { sky: 1, sun: 1, glow: [0, 0, 0] };
     this.dome = new Dome(r);
     this.voyage = new Voyage(this, this.dome);
     this.dawn = new Dawn(this);
@@ -524,9 +551,11 @@ export class Game {
       }
     }
 
-    for (let i = 0; i < 260; i++) {
-      const r = new Rng(i, 5),
-        d = i ? new V3(...r.dir()) : up.clone();
+    v.settleRidges();
+    const spots = v.ridge.ridges ? landingSpots(v.ridge.ridges) : [];
+    for (let i = 0; i < 260 + spots.length; i++) {
+      const spot = spots[i - 260],
+        d = landingAim(i, { spot, up });
       if (d.dot(up) < 0.2) {
         continue;
       }
@@ -545,7 +574,8 @@ export class Game {
         d.dot(up) * 0.9 +
         (v.seaR && above < 1.5 ? -3 : 0) +
         smooth(-0.05, 0.45, d.dot(sun)) * 1.1 +
-        Math.min(1.3, animals[nearest(regions, [d.x, d.y, d.z])]) * 1.2 -
+        Math.min(1.3, animals[nearest(regions, [d.x, d.y, d.z])]) * 1.2 +
+        (spot ? NEAR_A_CAVE : 0) -
         Math.min(2.2, Math.abs(h - h2) / 3.5) -
         (latTemp(p, d.y) < 268 ? 0.3 : 0);
       if (s > score) {
@@ -619,7 +649,12 @@ export class Game {
     };
     this.flora = new Flora(this.shared);
     this.fauna = new Fauna(this.shared);
-    this.hero = new Astronaut(this.shared, this.colors);
+    this.heroLight = {
+      uSunCol: { value: new V3() },
+      uSkyCol: { value: new V3() },
+      uInner: { value: new V3() },
+    };
+    this.hero = new Astronaut({ ...this.shared, ...this.heroLight }, this.colors);
     this.near.add(this.flora.group, this.fauna.group, this.hero.group);
     this.flora.rockTint.value.copy(v.u.uRockA.value).multiplyScalar(0.9);
     if (this.life && this.life.planet === p.i) {
@@ -1087,15 +1122,20 @@ export class Game {
 
     const u = this.me.clone().normalize(),
       v = this.views[this.focus],
-      h = (v.height(u.x, u.y, u.z) - p.radius) / p.relief;
+      h = v.groundAt(u.x, u.y, u.z).airy;
+
+    const cave = this.inCave ? this.caves.caveAt(this.me.toArray()) : null;
 
     return {
-      biome: biomeName(
-        p,
-        latTemp(p, u.y) - p.lapse * Math.max(0, h - Math.max(p.sea, -0.6)),
-        this.now.moist ?? 0,
-        h - (p.sea > -5 ? p.sea : 0),
-      ),
+      biome: cave
+        ? caveName(cave.plan.theme)
+        : biomeName(
+            p,
+            latTemp(p, u.y) - p.lapse * Math.max(0, h - Math.max(p.sea, -0.6)),
+            this.now.moist ?? 0,
+            h - (p.sea > -5 ? p.sea : 0),
+          ),
+      isCave: !!cave,
       height: this.me.length() - Math.max(v.seaR || 0, p.sea > -5 ? 0 : p.radius) - 1.7,
       lat: Math.asin(u.y) * 57.3,
     };
@@ -1282,6 +1322,7 @@ export class Game {
         w.u.uCloud.value.set(this.opt.clouds, 3.1, 1, 0);
         w.clouds.visible = this.opt.clouds > 0.02 && q.cloudy > 0.02 && this.wantClouds !== false;
         if (i === this.focus) {
+          w.settleRidges();
           cam.position.copy(this.pos);
           cam.near = 1;
           cam.far = 1e7;
@@ -1302,6 +1343,7 @@ export class Game {
       r.render(this.far, cam);
       r.clearDepth();
       if (p && shown(v)) {
+        this.tendCaves(dt, p, v);
         const alt = Math.max(
           1.5,
           this.pos.length() - v.height(...this.pos.clone().normalize().toArray()),
@@ -1345,7 +1387,8 @@ export class Game {
       (p && this.mode !== 'orbit'
         ? lerp(this.mode === 'ship' ? 1.12 : 1.35, 0.92, day) *
           lerp(1, 0.6, day * (1 - clamp(p.water * 8)) * (1 - clamp(p.magma * 3)))
-        : 1.0);
+        : 1.0) *
+      (this.down ? 1 + 0.22 * shadeOf(this.indoors) : 1);
     f.exposure.value += (want - f.exposure.value) * clamp(dt * 2);
     this.post.run();
   }
@@ -1388,6 +1431,70 @@ export class Game {
           (this.mode === 'ground' ? 1 - 0.95 * this.now.cloud : 1) *
           smooth(985, 1040, this.T),
       );
+    }
+  }
+
+  leaveCaves() {
+    if (this.caves.view) {
+      this.caves.clear();
+      this.caves.view = null;
+    }
+  }
+
+  tendCaves(dt, planet, view) {
+    const isNear = this.pos.length() < planet.radius + planet.relief * 3 + CAVES_SEEN;
+    const isLow = this.down || this.mode === 'ship';
+    if (!isNear || !isLow || !view.ridge.ridges) {
+      this.leaveCaves();
+      return;
+    }
+
+    const { space } = this.caves;
+    this.caves.update(view, (this.down ? this.me : this.pos).toArray(), dt);
+    if (this.caves.space !== space) {
+      this.floraDirty = true;
+    }
+
+    this.lightCaves(planet, view);
+  }
+
+  lightCaves({ veg }, view) {
+    const region = nearest(regions, this.me.clone().normalize().toArray());
+    view.u.uLeaf.value.set(...mossTint(veg[region * 3 + 1]));
+    view.u.uPixels.value = this.pixels;
+
+    this.caves.shine({ time: this.time, greenness: clamp(veg[region * 3] * 2) });
+  }
+
+  // the astronaut stands in the light of the cave, not in that of the land above it
+  lightHero(dt, sun) {
+    const now = lightOn(this.caves, waistOf(this.me.toArray()), sun.toArray());
+    this.indoors = easeLight(this.indoors, now, clamp(dt * 6));
+
+    const { sun: sunny, sky, inner } = bodyLight(this.indoors);
+    const { uSunCol, uSkyCol, uInner } = this.heroLight;
+    uSunCol.value.copy(this.shared.uSunCol.value).multiplyScalar(sunny);
+    uSkyCol.value.copy(this.shared.uSkyCol.value).multiplyScalar(sky);
+    uInner.value.set(...inner);
+  }
+
+  floorAt(at) {
+    const { space } = this.caves;
+    const spot = at.toArray();
+
+    return space ? space.floorUnder(waistOf(spot)) : this.views[this.focus].height(...unit(spot));
+  }
+
+  get inCave() {
+    return this.caves.isInside(waistOf(this.me.toArray()));
+  }
+
+  stopAtWalls(before) {
+    const { space } = this.caves;
+    if (space) {
+      const to = waistOf(this.me.toArray());
+      const at = stepByWalls(space, { from: waistOf(before.toArray()), to });
+      this.me.add(new V3(...at).sub(new V3(...to)));
     }
   }
 
@@ -1495,18 +1602,20 @@ export class Game {
     const high = this.pos.length() - g;
     this.falling.update(
       dt,
-      fallingSeen(this.now, { isUnder: under, height: high }),
+      fallingSeen(this.now, { isUnder: under, height: high, shelter: 1 - this.indoors.sky }),
       this.pos,
       { e, u: up, n },
       this.localMove(e, up, n),
       0.12 + 0.9 * smooth(-0.1, 0.2, sunUp),
     );
+    this.lightHero(dt, sun);
     this.light.uLamp.value = lerp(
       this.light.uLamp.value,
       lampPower({
         isOn: this.opt.lamp && this.mode === 'ground',
         sunUp,
         depth: sea ? sea - this.me.length() : 0,
+        shade: shadeOf(this.indoors),
       }),
       clamp(dt * 2),
     );
@@ -1773,12 +1882,11 @@ export class Game {
   }
 
   heights() {
-    const at = this.me.clone().normalize(),
-      view = this.views[this.focus];
+    const view = this.views[this.focus];
 
     return heightsOf({
       eyes: this.me.length(),
-      floor: view.height(at.x, at.y, at.z),
+      floor: this.floorAt(this.me),
       sea: view.seaR,
     });
   }
@@ -1814,12 +1922,21 @@ export class Game {
     }
 
     const back = dipDistance(V.dist, G.dip),
-      d = f.clone().applyAxisAngle(side, clamp(G.pitch, -1.5, 0.3)),
+      d = f.clone().applyAxisAngle(side, clamp(G.pitch, -1.5, 0.9)),
       aim = this.foot()
         .addScaledVector(u, 1.3 * this.opt.size)
         .multiplyScalar(1 - smooth(500, 2600, V.dist)),
-      pos = aim.clone().addScaledVector(d, -back),
-      n = pos.clone().normalize(),
+      pos = aim.clone().addScaledVector(d, -back);
+    const inside = !still && this.inCave;
+    if (inside) {
+      return this.chaseInCave(dt, { pos, aim, up: u });
+    }
+
+    V.room = null;
+
+    this.clearOfCliffs(dt, pos, still);
+
+    const n = pos.clone().normalize(),
       floor = v.height(n.x, n.y, n.z) + 0.55 + back * 0.02;
     pos.setLength(
       v.seaR
@@ -1832,6 +1949,34 @@ export class Game {
       quat: new Q().setFromRotationMatrix(new THREE.Matrix4().lookAt(pos, aim, u)),
       first: false,
     };
+  }
+
+  clearOfCliffs(dt, pos, still) {
+    const { view: chase, me: eyes } = this;
+    if (still || chase.dist > FAR_VIEW) {
+      chase.clear = 1;
+      return;
+    }
+
+    const land = this.views[this.focus];
+    const share = clearShare(eyes.toArray(), pos.toArray(), (at) => land.height(...unit(at)));
+    chase.clear = grownTo(share, chase.clear, dt * CLIFF_EASE);
+    pos.lerpVectors(eyes, pos, Math.max(NEAREST_VIEW, chase.clear));
+  }
+
+  chaseInCave(dt, { pos, aim, up }) {
+    const eyes = this.me.clone().addScaledVector(up, -0.25);
+    const places = { eyes: eyes.toArray(), wanted: pos.toArray(), aim: aim.toArray() };
+    const { at, look, room, isClose } = caveChase(this.caves.space, places, {
+      room: this.view.room,
+      dt,
+    });
+    this.view.room = room;
+
+    const place = new V3(...at);
+    const turn = new THREE.Matrix4().lookAt(place, new V3(...look), up);
+
+    return { pos: place, quat: new Q().setFromRotationMatrix(turn), first: false, isClose };
   }
 
   zoom(k) {
@@ -1873,6 +2018,12 @@ export class Game {
       v = this.views[this.focus],
       d = this.ray(px, py),
       at = this.pos.clone();
+    if (this.inCave) {
+      const far = this.caves.space.reachAlong(at.toArray(), d.toArray(), { most: 160, body: 0.1 });
+
+      return far < 160 ? at.addScaledVector(d, far) : null;
+    }
+
     for (let i = 0; i < 260; i++) {
       const l = at.length(),
         g = Math.max(v.height(at.x / l, at.y / l, at.z / l), v.seaR || 0),
@@ -1909,7 +2060,9 @@ export class Game {
       seen = this.pos.clone(),
       third = this.view.dist > 1.3;
     G.heading.copy(this.forward()).applyAxisAngle(u, -L.x * (third ? 0.0042 : 0.0026));
-    G.pitch = clamp(G.pitch - L.y * (third ? 0.0036 : 0.0026), -1.5, third ? 0.3 : 1.5);
+    const inside = this.inCave,
+      highest = inside ? 0.9 : 0.3;
+    G.pitch = clamp(G.pitch - L.y * (third ? 0.0036 : 0.0026), -1.5, third ? highest : 1.5);
     const f = this.forward(),
       side = new V3().crossVectors(f, u).normalize();
     const has = (...c) => (c.some((x) => k.has(x)) ? 1 : 0);
@@ -1918,11 +2071,12 @@ export class Game {
     const run = has('ShiftLeft', 'ShiftRight'),
       lift = has('Space') - has('KeyC', 'KeyQ'),
       size = this.opt.size;
-    const h0 = v.height(u.x, u.y, u.z),
+    const h0 = this.floorAt(this.me),
       sea = v.seaR,
       under = isUnderWater(this.me.length(), sea),
       swim = sea && h0 < sea - 1.2 && this.me.length() < sea + 1.9 && !G.fly;
-    const far = third ? clamp(1 + (Math.min(this.view.dist, this.view.want) - 45) / 75, 1, 16) : 1;
+    const far =
+      third && !inside ? clamp(1 + (Math.min(this.view.dist, this.view.want) - 45) / 75, 1, 16) : 1;
     const speed =
       (G.fly ? 24 + Math.min(260, (this.me.length() - h0) * 0.9) : swim ? 7.5 : 5.2) *
       (run ? 2.3 : 1) *
@@ -1954,9 +2108,14 @@ export class Game {
     }
 
     G.vel = (G.vel || new V3()).lerp(go.multiplyScalar(speed), clamp(dt * 9));
+    const before = this.me.clone();
     this.me.addScaledVector(G.vel, dt);
+    this.stopAtWalls(before);
     const d = this.me.clone().normalize(),
-      h = v.height(d.x, d.y, d.z);
+      h = this.floorAt(this.me),
+      roof = this.caves.space
+        ? this.caves.space.roofOver(waistOf(this.me.toArray())) - HEAD_ROOM
+        : Infinity;
     let r = this.me.length();
     const eye = 1.72;
     let thrust = 0;
@@ -1967,7 +2126,7 @@ export class Game {
         {
           ground: h + eye,
           water: sea ? sea + 0.6 : 0,
-          ceiling: p.radius * 1.5,
+          ceiling: Math.min(p.radius * 1.5, roof),
           lift,
           boost: (run ? 2.3 : 1) * this.opt.walk,
           dt,
@@ -2014,6 +2173,10 @@ export class Game {
       }
     }
 
+    const headed = underRoof({ radius: r, rise: G.vy }, { roof, ground: h + eye });
+    r = headed.radius;
+    G.vy = headed.rise;
+
     if (this.snap) {
       r = Math.max(r, h + eye);
       this.snap = false;
@@ -2031,7 +2194,7 @@ export class Game {
       this.pos.addScaledVector(d, Math.sin(this.time * 9) * 0.025 * clamp(pace / 6));
     }
 
-    this.hero.body.visible = !c.first;
+    this.hero.body.visible = !c.first && !c.isClose;
     this.hero.swimming(swim ? { climb: moving ? moving.dot(d) : 0, isUnder: G.under } : null);
     this.hero.pose(
       dt,

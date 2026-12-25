@@ -13,6 +13,11 @@ describe('the lamp', () => {
     expect(lampPower({ ...NOON, depth: 5 })).toBeGreaterThan(1);
   });
 
+  it('shines in the dark of a cave by day', () => {
+    expect(lampPower({ ...NOON, shade: 1 })).toBeGreaterThan(1);
+    expect(lampPower({ ...NOON, shade: 0.2 })).toBe(0);
+  });
+
   it('stays dark once the player turns it off', () => {
     expect(lampPower({ isOn: false, sunUp: -1, depth: 20 })).toBe(0);
   });
