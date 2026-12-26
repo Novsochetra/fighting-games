@@ -7,7 +7,7 @@ const OVER_CREEK = 80;
 const OVER_TUNNEL = 64;
 
 // the way in from the door: a great tree, its roots over a bank of boulders with the resin tappers'
-// lamp on a ledge of it and their jar slung from a root, a fallen trunk, a hoopoe on a stone, dry grass,
+// lamp on a ledge of it and their jar slung from a root, a fallen trunk, a myna on a stone, dry grass,
 // and the knoll where the spirit house stands in the sun, dark leaves behind its candles
 const WAY_IN = [
   [-162, 'tree-tall-a', 'behind'],
@@ -26,7 +26,7 @@ const WAY_IN = [
   [-34, 'fo-fallen'],
   [8, 'fo-grass-tall'],
   [46, 'fo-stone'],
-  [46, 'fo-hoopoe', 16],
+  [46, 'fo-myna', 16],
   [64, 'fo-fern'],
   [92, 'fo-cycad'],
   [102, 'fo-bush-a'],

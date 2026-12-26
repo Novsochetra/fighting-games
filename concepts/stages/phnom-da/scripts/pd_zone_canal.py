@@ -2,7 +2,7 @@
 that they can be lit one by one, the silt between it and the near water, the fishers' things the
 ferry passes, what stands before the eye, and the storm's front and scud.
 
-    ~/flux3-env/bin/python pd_zone_canal.py [layer ...]
+    ~/ComfyUI-Installs/ComfyUI/ComfyUI/.venv/bin/python3 pd_zone_canal.py [layer ...]
 """
 import sys
 
@@ -10,16 +10,16 @@ from PIL import Image
 
 from pd_art import GAME, graded, home, save
 from pd_back_water_kit import few_colours
+from pd_painted_beasts import cat, ducklings
+from pd_painted_birds import far_egret, far_swallow, storm_bird
 from pd_zone_canal_adrift import basket, coconuts, jar
 from pd_zone_canal_bank import LAMPS, bank_sway, bank_with, hill_nearer
-from pd_zone_canal_beasts import cat, duck, far_egret, snake
-from pd_zone_canal_birds import swallow, torn_leaf
+from pd_zone_canal_beasts import duck, snake
 from pd_zone_canal_front import canal_front
 from pd_zone_canal_glow import column, storm_halo, streak
 from pd_zone_canal_haze import windows_hazed
 from pd_zone_canal_lamplight import glint, lamp_light
 from pd_zone_canal_lane import IN_THE_LANE
-from pd_zone_canal_life import ducklings
 from pd_zone_canal_near import NEAR_LAMPS, near_sway, near_with, net_strip
 from pd_zone_canal_near_things import banana_sway
 from pd_zone_canal_shelf import shelf
@@ -28,6 +28,7 @@ from pd_zone_canal_smoke import nothing, puffs_strip
 from pd_zone_canal_trickle import net_drip, trickle
 from pd_zone_canal_water import gloom, gusts, ochre, scud, silt, squall
 from pd_zone_canal_wet import baskets, lit_rain, pile_ring, sheen, swamped
+from pd_zone_canal_torn import torn_leaf
 from pd_zone_canal_wash import wash
 
 
@@ -113,7 +114,9 @@ LAYERS = {
     **{f'fx/canal-egret-{frame}': lambda frame=frame: egret(frame) for frame in range(4)},
     **{f'dress/canal-castaway-{frame}': lambda frame=frame: castaway(frame) for frame in range(4)},
     **{f'dress/canal-ducklings-{frame}': lambda frame=frame: ducklings(frame) for frame in range(4)},
-    **{f'fx/canal-swallow-{frame}': lambda frame=frame: swallow(frame) for frame in range(2)},
+    # over every zone
+    **{f'fx/far-bird-{frame}': lambda frame=frame: storm_bird(frame) for frame in range(3)},
+    **{f'fx/canal-swallow-{frame}': lambda frame=frame: far_swallow(frame) for frame in range(2)},
     **{f'fx/canal-leaf-{frame}': lambda frame=frame: torn_leaf(frame) for frame in range(4)},
 }
 

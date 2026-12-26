@@ -95,7 +95,7 @@ const WASH = [
 const WEST_FACE = [
   [-126, 'ra-fault-a', -60],
   [-88, 'ra-den', 'behind', -49],
-  [-88, 'ra-den-tail', -68],
+  [-88, 'ra-den-monitor', -68],
   [-27, 'ra-split-a', -58],
   [8, 'ra-ledge-a', -46],
   [10, 'ra-grass', -20],

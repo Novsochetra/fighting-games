@@ -7,9 +7,7 @@ from pd_dress_water_bamboo import bamboo_pole, letters
 from pd_dress_water_finish import split_toned
 from pd_dress_water_motion import shadowed
 from pd_dress_water_paint import FIELD_AIR, VILLAGE_AIR
-
-SHELL = {'i': (40, 30, 26), 'd': (98, 66, 42), 'm': (152, 108, 64), 'l': (200, 156, 100), 'w': (236, 208, 156)}
-SNAILS = ['.........iii....', '..iii...ilwli...', '.ilwli..imlmdi..', 'imlmdmi.idmdmdi.', 'idmddwwiiiddddwi', '.iiiiiii..iiiii.']
+from pd_painted_beasts import snails
 
 
 def roots(width, length, seed):
@@ -130,7 +128,7 @@ def hang(pixels, cloth, sag, beat):
 
 def mark_pieces():
     return {
-        'snails': letters(SNAILS, SHELL),
+        'snails': snails(),
         'roots-1': roots(30, 34, 8),
         'roots-2': roots(16, 20, 5),
         'drain': drain(),

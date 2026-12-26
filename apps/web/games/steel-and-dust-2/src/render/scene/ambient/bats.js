@@ -2,6 +2,7 @@ import { VIEW_WIDTH } from '../../../config.js';
 import { hashInt } from '../../../lib/math.js';
 import { BAT_SHAPES } from './bat-shapes.js';
 import { isOnScreen, trait } from './motion.js';
+import { drawPaintedAnimal } from './painted-animal.js';
 
 const SALT = 19000;
 const CROSS_TICKS = 640;
@@ -10,7 +11,8 @@ const BEAT_TICKS = 4;
 const SPREAD = 40;
 const TRAVEL = VIEW_WIDTH + SPREAD + BAT_WIDTH * 2;
 
-function drawBat(painter, { x, y, beats, shape }) {
+function drawBat(painter, { x, y, beats }, { effect }) {
+  const shape = BAT_SHAPES[effect.look ?? 'small'];
   if (!isOnScreen(x, y, shape.width)) {
     return;
   }
@@ -21,6 +23,11 @@ function drawBat(painter, { x, y, beats, shape }) {
   for (const [offsetX, offsetY, width, height] of pose) {
     painter.rect(left + offsetX, top + offsetY, width, height);
   }
+}
+
+function drawPaintedBat(painter, { x, y, beats, heading }, { effect, sprites }) {
+  const name = effect.frames[beats % effect.frames.length];
+  drawPaintedAnimal(painter, sprites, name, { x, y, flip: heading < 0 });
 }
 
 function colonyOf(crossing) {
@@ -42,10 +49,15 @@ function batAt(colony, { i, progress, tick }) {
   const x = colony.heading > 0 ? along + dart : VIEW_WIDTH - along + dart;
   const bob = Math.sin(tick * 0.13 + i * 1.3) * 3 + Math.sin(tick * 0.031 + i) * 7;
 
-  return { x, y: colony.lift + i * 5 + bob, beats: Math.floor((tick + i * 2) / BEAT_TICKS) };
+  return {
+    x,
+    y: colony.lift + i * 5 + bob,
+    beats: Math.floor((tick + i * 2) / BEAT_TICKS),
+    heading: colony.heading,
+  };
 }
 
-export function drawBats(painter, { effect, tick, colors }) {
+export function drawBats(painter, { effect, tick, colors, sprites }) {
   const crossTicks = Math.min(effect.period, CROSS_TICKS);
   const crossing = Math.floor(tick / effect.period);
   const elapsed = tick - crossing * effect.period;
@@ -53,11 +65,11 @@ export function drawBats(painter, { effect, tick, colors }) {
     return;
   }
 
-  const shape = BAT_SHAPES[effect.look ?? 'small'];
   const colony = colonyOf(crossing);
+  const draw = effect.frames ? drawPaintedBat : drawBat;
   painter.use(colors.bat);
   for (let i = 0; i < colony.size; i++) {
     const bat = batAt(colony, { i, progress: elapsed / crossTicks, tick });
-    drawBat(painter, { ...bat, y: effect.y + bat.y, shape });
+    draw(painter, { ...bat, y: effect.y + bat.y }, { effect, sprites });
   }
 }

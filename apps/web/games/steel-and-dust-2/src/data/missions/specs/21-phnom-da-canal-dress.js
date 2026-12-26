@@ -45,7 +45,7 @@ const GATE = at(27);
 // the raiders' lamp over them: the middles of their pictures
 const JETTY = 321;
 const STUB = 710;
-// a drowned tree whose trunk lies level over the water, a cormorant on its high branch
+// a drowned tree whose trunk lies level over the water, a crow on its high branch
 const SNAG = 887;
 
 // tongues of the fields' mud go by on the middle water, under all that stands in it; the flood trails a V
@@ -59,7 +59,7 @@ const IN_THE_LANE = [
   [GATE + 188, 'canal-fig', AFLOAT - 5],
   [GATE + 64, 'canal-gate-wash', AFLOAT - 1],
   [SNAG, 'canal-snag', AFLOAT],
-  [SNAG + 42, 'canal-cormorant', AFLOAT + 78],
+  [SNAG + 42, 'canal-crow', AFLOAT + 78],
 ];
 
 // against the pier's foot, further off than the ducks' lane, or they would sit on it

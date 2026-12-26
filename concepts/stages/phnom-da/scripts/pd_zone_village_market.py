@@ -3,6 +3,7 @@ their pole. The stall over it is `pd_zone_village_stall.py`."""
 import numpy as np
 
 from pd_art import painting
+from pd_painted_beasts import fish
 from pd_zone_village_matter import CANE, INK, blank, box, cane, glow_on, inked, lay, letters
 
 CLOTH_RED = [(66, 24, 28), (112, 36, 34), (156, 50, 42), (190, 76, 56), (214, 112, 82)]
@@ -39,10 +40,6 @@ def basket(rng, width, height, fruit):
     return inked(np.pad(canvas, ((1, 0), (1, 1), (0, 0))), 'lrt')
 
 
-FISH = ['.....kk....k.', '..kkkmmkkkkmk', '.kllmmmmmmmdk', 'keellmmmmmddk', '.kllmmmmmmmdk', '..kkkddkkkkdk', '.....kk....k.']
-SILVER = {'k': (32, 40, 48), 'e': (240, 236, 214), 'l': (206, 214, 206), 'm': (150, 166, 168), 'd': (96, 114, 122)}
-
-
 OIL_LAMP = ['..h..', '.hwh.', '.hwh.', '..m..', 'kkkkk', 'kdddk', '.kdk.']
 OIL_INKS = {'k': INK, 'd': (126, 70, 46), 'm': (246, 148, 54), 'h': (255, 204, 104), 'w': (255, 242, 196)}
 
@@ -73,7 +70,7 @@ def goods():
         lay(canvas, piece, left, 18 - piece.shape[0])
     box(canvas, 64, 15, 78, 17, GREENS[1])
     box(canvas, 63, 17, 79, 18, GREENS[0])
-    lay(canvas, letters(FISH, SILVER), 65, 9)
+    lay(canvas, np.asarray(fish(13, flip=False)), 65, 9)
     glow_on(canvas, (59, 13), 30, 0.5)
     glow_on(canvas, (22, 6), 30, 0.55)
     lay(canvas, letters(OIL_LAMP, OIL_INKS), 57, 11)

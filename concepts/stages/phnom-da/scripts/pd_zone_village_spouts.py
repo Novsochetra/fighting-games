@@ -1,6 +1,5 @@
 """Where the rain runs off the village: split bamboos out from under a deck and an eave, the stream that
-leaves their tips, the crown it throws up in the headman's water jar; and two egrets that sit it out on
-the back house's ridge."""
+leaves their tips, and the crown it throws up in the headman's water jar."""
 from pd_zone_village_matter import CANE, INK, blank, lashing, letters
 
 STREAM = [(150, 160, 156), (206, 212, 200), (236, 240, 230)]
@@ -50,18 +49,9 @@ CROWNS = (
 )
 CROWN_INKS = {'w': STREAM[2], 'l': STREAM[1]}
 
-EGRETS = (
-    ['....ww..', '...wwoo.', '...w....', '...ww...', '..wwww..', '.wwwww..', 'gwwwwg..', '.gggg...', '...k....', '...k....'],
-    ['........', '...ww...', '..wwwoo.', '..www...', '.wwwww..', '.wwwww..', 'gwwwwg..', '.gggg...', '...k....', '...k....'],
-    ['....ww..', '..oowww.', '....w...', '...ww...', '..wwww..', '.wwwww..', 'gwwwwg..', '.gggg...', '...k....', '...k....'],
-)
-# as pale as the house they sit on
-EGRET_INKS = {'w': (206, 214, 208), 'g': (152, 168, 168), 'o': (188, 156, 96), 'k': (74, 88, 92)}
-
 SPOUTS = {
     'gutter-deck': lambda: gutter(20, 3),
     'gutter-eave': lambda: gutter(17, 2)[:, ::-1],
     'spout': stream,
     **{f'jar-crown-{i}': (lambda rows=rows: letters(rows, CROWN_INKS)) for i, rows in enumerate(CROWNS)},
-    **{f'roof-egret-{i}': (lambda rows=rows: letters(rows, EGRET_INKS)) for i, rows in enumerate(EGRETS)},
 }

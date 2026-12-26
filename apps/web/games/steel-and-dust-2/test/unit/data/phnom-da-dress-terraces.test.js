@@ -40,11 +40,11 @@ describe('the dressing of the brick terraces', () => {
     expect(unused.filter((name) => ![...covers, ...tells].includes(name))).toEqual([]);
   });
 
-  it('gives the wagtail its bobbing rests and two wing beats, and nothing between them', () => {
-    const { frames, bolts } = PHNOM_DA_TERRACES_DRESS['terrace-wagtail'];
+  it('gives the myna its bobbing rests and two wing beats, and nothing between them', () => {
+    const { frames, bolts } = PHNOM_DA_TERRACES_DRESS['terrace-myna'];
 
     expect(frames).toHaveLength(bolts.rests + bolts.wings);
     expect(new Set(frames.slice(0, bolts.rests)).size).toBe(3);
-    expect(placed.has('terrace-wagtail')).toBe(true);
+    expect(placed.has('terrace-myna')).toBe(true);
   });
 });

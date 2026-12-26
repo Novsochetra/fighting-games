@@ -26,15 +26,15 @@ const IN_THE_WIND = {
 };
 
 // on the masons' stage, its tail never still: up and away as a hero comes near
-const WAGTAIL = {
-  file: 'terraces/wagtail-0',
-  frames: [0, 0, 0, 1, 2, 1, 0, 0, 1, 0, 3, 4].map((frame) => `terraces/wagtail-${frame}`),
+const MYNA = {
+  file: 'terraces/myna-0',
+  frames: [0, 0, 0, 1, 2, 1, 0, 0, 1, 0, 3, 4].map((frame) => `terraces/myna-${frame}`),
   period: 5,
   bolts: { rests: 10, restPeriod: 8, wings: 2, speed: 2.6, rise: 0.9 },
 };
 
 // its mate on the raiders' heap, which tells of who hides behind that; its flight takes it off the screen
-const MATE = [0, 1, 2, 3, 4].map((frame) => `terraces/wagtail-mate-${frame}`);
+const MATE = [0, 1, 2, 3, 4].map((frame) => `terraces/myna-mate-${frame}`);
 
 // the oil bowl under the first great vault, turning a little on its cords
 const HUNG_BOWL = Array.from({ length: 8 }, (_, frame) => `terraces/hung-bowl-${frame}`);
@@ -64,9 +64,9 @@ export const PHNOM_DA_TERRACES_DRESS = {
     frames: [0, 0, 0, 0, 1].map((frame) => GECKO[frame]),
     period: 50,
   },
-  'terrace-wagtail': WAGTAIL,
-  'terrace-wagtail-mate': { file: MATE[0], frames: [0, 1, 2, 1].map((frame) => MATE[frame]) },
-  'terrace-wagtail-flight': {
+  'terrace-myna': MYNA,
+  'terrace-myna-mate': { file: MATE[0], frames: [0, 1, 2, 1].map((frame) => MATE[frame]) },
+  'terrace-myna-flight': {
     file: MATE[3],
     frames: Array.from({ length: 14 }, (_, beat) => MATE[3 + (beat % 2)]),
   },

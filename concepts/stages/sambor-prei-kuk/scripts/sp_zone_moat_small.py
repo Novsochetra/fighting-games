@@ -1,7 +1,6 @@
-"""The court's small things in the zone's own tones: two that wear a broken black outline as the other zones
-have them, and two ends for the treads up to the north gate, which all broke off alike:
+"""The court's small things in the zone's own tones: a lamp that wears a broken black outline as the other zones
+have it, and two ends for the treads up to the north gate, which all broke off alike:
 
-    dress/mo-hare-0, -1.png        a hare sitting up by the candles, and one ear turned
     dress/mo-oil-lamp-0..2.png     `oil-lamp`, its black a dark clay that still holds its edge in its own glow
     dress/mo-tread-chips.png       the corner of a tread broken off and lying in the notch
     dress/mo-tread-moss.png        moss hung over the end of one
@@ -19,16 +18,6 @@ from sp_zone_moat_bits import unblacked
 from sp_zone_moat_lib import GAME, rgb
 
 DRESS = GAME / 'dress'
-FUR = {
-    'o': '#4a352c', 's': '#6b503c', 'b': '#8f6e4c', 'l': '#b8946a', 'p': '#e0c89c', 'e': '#c08468', 'k': '#2e2622', 'w': '#f0e2c0',
-}
-EARS = ['.......oo.oo...', '......oleolbo..', '......oleolbo..', '......oleolbo..', '.......oleobo..', '.......olbbbo..']
-TURNED = ['..........oo...', '.........olbo..', '....oooo.olbo..', '...oleeloolbo..', '....oolleobbo..', '.......olbbbo..']
-SITTING = [
-    '.......olbbbbo.', '.......olbkbbbo', '...ooooobbbbbpo', '..olllllbbbbpo.', '.ollbbbllbppo..', '.olbbbbblbppo..', 'olbbssbbbbbpo..',
-    'wlbsbbsbbbbpo..', 'wwosbbbsobbpo..', '.osssbbsobobbo.', '.ooooooooo.ooo.',
-]
-
 STONE = {'p': '#e6daa2', 'q': '#c2b484', 's': '#978670', 't': '#6c6a62', 'c': '#465e66', 'd': '#22323a'}
 CHIPS = [
     '...pppq.......', '.ppqqssq......', 'pqqssscst.....', '.ssssstctd....', '..stsstcdd.p..', '...ttcdddpqqs.', '....dddpqsscst',
@@ -41,7 +30,7 @@ MOSS = [
 ]
 
 
-def drawn(rows, tones=FUR):
+def drawn(rows, tones):
     out = np.zeros((len(rows), len(rows[0]), 4), np.uint8)
     for y, row in enumerate(rows):
         for x, tone in enumerate(row):
@@ -87,7 +76,6 @@ def slab(left, right, lean):
 
 
 PIECES = {
-    'mo-hare-0': lambda: drawn(EARS + SITTING), 'mo-hare-1': lambda: drawn(TURNED + SITTING),
     **{f'mo-oil-lamp-{frame}': lambda frame=frame: lamp(frame) for frame in range(3)},
     'mo-tread-chips': lambda: drawn(CHIPS, STONE), 'mo-tread-moss': lambda: drawn(MOSS, GREEN),
     'mo-slab-west': lambda: slab(88, 114, 2), 'mo-slab-east': lambda: slab(209, 233, -2),

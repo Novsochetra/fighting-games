@@ -1,32 +1,38 @@
 """The weaver birds' nests on the liana over the Dry Forest's gully (sp_zone_forest_liana.py): three flasks of woven grass, each
-with its chamber and the long sleeve the bird goes in by, swinging a little, and one bird at work: it sits on the liana,
-clings to a sleeve, beats its wings, goes in and comes out.
+with its chamber and the long sleeve the bird goes in by, swinging a little, and one painted bird at work: it sits on the
+liana, clings to a sleeve, beats its wings, goes in and comes out.
 
     dress/fo-weavers-0..5.png   laid over `fo-liana`, on its own canvas and spot
 
     ~/ComfyUI-Installs/ComfyUI/ComfyUI/.venv/bin/python3 sp_zone_forest_weavers.py
 """
 import numpy as np
+from PIL import Image
 
-from sp_zone_forest_ink import canvas, outlined, put, saved
+from sp_painted import FLIP, animal
+from sp_zone_forest_ink import canvas, put, saved
 from sp_zone_forest_liana import HEIGHT, WIDTH
 
 # dry grass as it bleaches, from the sun on it to the shade under a chamber
 GRASS = ['f0dda0', 'd8b96e', 'b8944c', '94743c', '6c5836', '4c4a3a', '35423f']
+# a sparrow's coat in the straw yellow of a weaver
+BUFF = dict(sat=1.15, light=1.05, air=(214, 170, 84), share=0.25)
 # (the column it is tied at, the row, how long its neck, its chamber's half width and half height, its sleeve's length,
 # which side the sleeve hangs)
 NESTS = [(66, 66, 5, 5.2, 7, 9, 1), (80, 58, 9, 6.4, 8.5, 14, -1), (92, 44, 4, 4.4, 6, 7, 1)]
-INKS = {'y': 'f0c850', 'g': 'c89a38', 'b': '7e5a34', 'd': '4a3626', 'k': '20262a', 'c': 'e0b868', 'w': 'a87c48', 't': '5c4630'}
-# the bird, 11 wide: on the liana, clinging, its wings out
-PERCHED = ['...yyyy....', '.kkykyyb...', '...kyygbb..', '...ccybwwb.', '...cccgbwbd', '....cccg.dt', '.....k.....']
-CLINGING = ['.....yy....', '...kkkyy...', '....cyyb...', '....ccbwb..', '....ccbwd..', '.....cdd...', '......td...', '.......t...']
-BEATING = ['w....yy..w.', 'bw.kkkyybwb', '.bwwcyybww.', '..bwccbbw..', '....cccb...', '.....cdd...', '......td...', '.......t...']
-GOING_IN = ['....cbd....', '....dbd....', '.....td....', '.....t.d...']
-# (how each nest is swung, the bird, its left column and its first row)
+# (how each nest is swung, what the bird does, its left column and its foot's row)
 FRAMES = [
-    ((0, 0, 0), PERCHED, (38, 54)), ((0, 1, 0), PERCHED, (38, 55)), ((1, 0, 0), CLINGING, (76, 88)), ((0, 1, 1), BEATING, (76, 89)),
-    ((0, 1, 0), GOING_IN, (71, 97)), ((1, 0, 1), None, None),
+    ((0, 0, 0), 'sits', (37, 61)), ((0, 1, 0), 'looks', (37, 61)), ((1, 0, 0), 'clings', (75, 97)), ((0, 1, 1), 'beats', (75, 98)),
+    ((0, 1, 0), 'goes_in', (72, 103)), ((1, 0, 1), None, None),
 ]
+
+
+def birds():
+    sits = animal('bc-life-birds', 8, box=(90, 0, 113, 19), width=11, **BUFF)
+    clings = sits.transpose(Image.Transpose.ROTATE_270)
+
+    return {'sits': sits, 'looks': sits.transpose(FLIP), 'clings': clings, 'beats': animal('bs-life-birds', 3, width=12, flip=True, **BUFF),
+            'goes_in': clings.crop((0, clings.height - 5, clings.width, clings.height))}
 
 
 def woven(array, x, y, light):
@@ -64,25 +70,20 @@ def sleeved(array, shape, swing):
             put(array, at + dx, y, GRASS[2 + (dx > 0)])
 
 
-def bird(array, rows, spot):
-    drawn = canvas(WIDTH, HEIGHT)
-    for dy, row in enumerate(rows):
-        for dx, ink in enumerate(row):
-            if ink != '.':
-                put(drawn, spot[0] + dx, spot[1] + dy, INKS[ink])
-
-    outlined(drawn, INKS['d'])
-    seen = drawn[..., 3] > 0
-    array[seen] = drawn[seen]
+def bird(array, picture, spot):
+    left, foot = spot
+    rows = np.asarray(picture)
+    seen = rows[..., 3] > 0
+    array[foot + 1 - rows.shape[0]:foot + 1, left:left + rows.shape[1]][seen] = rows[seen]
 
 
-def frame(swings, rows, spot):
+def frame(swings, does, spot):
     array = canvas(WIDTH, HEIGHT)
     for shape, swing in zip(NESTS, swings):
         nest(array, shape, swing)
 
-    if rows:
-        bird(array, rows, spot)
+    if does:
+        bird(array, birds()[does], spot)
 
     return array
 

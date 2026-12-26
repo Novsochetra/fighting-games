@@ -7,6 +7,7 @@ import {
   lanternPostLight,
   torchLight,
 } from './sambor-prei-kuk-lamps.js';
+import { BATS } from './sambor-prei-kuk-wings.js';
 
 // it stands on the last of its ledge, so no light of it lies on a floor there
 const LEDGE_TORCH = torchLight(756, 120).filter(({ name }) => name !== 'pool-torch');
@@ -116,6 +117,6 @@ const SPILL = {
 };
 
 // a bat or two across the day from the holes, now and then
-const BATS = { kind: 'bats', plane: 'front', look: 'broad', period: 760, y: 26 };
+const DAY_BATS = { ...BATS, period: 760, y: 26 };
 
-export const DIG_LIVE_AIR = [...WATER, GIVEN_BACK, SPILL, BATS, DIG_LAMPS];
+export const DIG_LIVE_AIR = [...WATER, GIVEN_BACK, SPILL, DAY_BATS, DIG_LAMPS];

@@ -1,5 +1,6 @@
 import { FIG_FALL_AIR, FIG_FALL_CHUNKS, FIG_FLOOR } from './sambor-prei-kuk-fig-fall.js';
 import { HIGH_SHAFT_PIECES, LOW_SHAFT_PIECES } from './sambor-prei-kuk-hoist-walls.js';
+import { FLOCK } from './sambor-prei-kuk-wings.js';
 
 const HOIST = {
   name: 'sp-hoist',
@@ -92,10 +93,7 @@ export const SAMBOR_PREI_KUK_RIDES = {
     carryFronts: 'standing',
     // nothing cut out of the terrace's face behind it but the shade it throws there
     opening: { shaft: 'hoist-opening-shaft' },
-    ambient: [
-      SHAFT_DUST,
-      { kind: 'birds', plane: 'back', period: 240, y: 40, during: [0.8, 1.01] },
-    ],
+    ambient: [SHAFT_DUST, { ...FLOCK, period: 240, y: 40, during: [0.8, 1.01] }],
     shaft: {
       height: 716,
       // the wall's own top is what the terrace stands on, stone by stone under its face, and nothing is

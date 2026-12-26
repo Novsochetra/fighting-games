@@ -20,7 +20,6 @@ import sp_zone_ravine_jambs as jambs
 import sp_zone_ravine_lamps as lamps
 import sp_zone_ravine_lookout as lookout
 import sp_zone_ravine_lookout_wall as lookout_wall
-import sp_zone_ravine_monitor as monitor
 import sp_zone_ravine_small as small
 import sp_zone_ravine_snag as snag
 import sp_zone_ravine_splits as splits
@@ -39,7 +38,7 @@ from sp_zone_ravine_teeth import teeth
 
 # everything it dresses itself with
 PARTS = (
-    stones, works, stir, faces, lamps, jambs, growth, hems, splits, wash, way_out, small, monitor, snag, lookout,
+    stones, works, stir, faces, lamps, jambs, growth, hems, splits, wash, way_out, small, snag, lookout,
     lookout_wall, ends, den, day,
 )
 

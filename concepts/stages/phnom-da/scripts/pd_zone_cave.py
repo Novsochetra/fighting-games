@@ -1,9 +1,11 @@
 """The Cave's own pictures, zone 5 of Phnom Da: its layers, and the pieces that stand on its road.
 
-    ~/flux3-env/bin/python concepts/stages/phnom-da/scripts/pd_zone_cave.py [name ...]
+    ~/ComfyUI-Installs/ComfyUI/ComfyUI/.venv/bin/python3 concepts/stages/phnom-da/scripts/pd_zone_cave.py [name ...]
 """
 import sys
 
+import pd_painted_bats as bats
+import pd_painted_beasts as beasts
 import pd_zone_cave_adrift as adrift
 import pd_zone_cave_arch as arch
 import pd_zone_cave_back as back
@@ -53,7 +55,7 @@ DRESS = {
     'cave-slab': slab.slab,
     **{f'cave-fire-{frame}': lambda frame=frame: hearth.fire(frame) for frame in range(4)},
     **{f'cave-lamp-{frame}': lambda frame=frame: hearth.lamp(frame) for frame in range(4)},
-    **{f'cave-gecko-{frame}': lambda frame=frame: things.gecko(frame) for frame in range(2)},
+    **{f'cave-gecko-{frame}': lambda frame=frame: beasts.gecko(frame) for frame in range(2)},
     'cave-chimney': top.chimney,
     'cave-cell': cell.cell,
     'cave-stalagmites': covers.stalagmites,
@@ -81,7 +83,7 @@ DRESS = {
     'cave-veil-3': lambda: buffed(stone.veil(40, 50, 15), 51),
     'cave-hoist-recess': top.shaft_recess,
     'cave-hoist-lip': hoist.lip,
-    **{f'cave-skybat-{frame}': lambda frame=frame: life.sky_bat(frame) for frame in range(life.SKY_FRAMES)},
+    **{f'cave-skybat-{frame}': lambda frame=frame: bats.sky_bat(frame) for frame in range(bats.SKY_FRAMES)},
     'cave-rust-0': lambda: stone.rust(22, 40, 3),
     'cave-rust-1': lambda: stone.rust(30, 58, 9),
     'cave-rust-2': lambda: stone.rust(14, 26, 5),
@@ -90,8 +92,8 @@ DRESS = {
     **{f'cave-thread-{frame}': lambda frame=frame: water.pour((18, 122), THREAD, frame, 37) for frame in range(4)},
     **{f'cave-drop-{size}-{frame}': lambda frame=frame, size=size: water.drop(frame, size)
        for size, count in ((26, 4), (52, 6), (62, 6), (70, 6)) for frame in range(count)},
-    **{f'cave-bat-{frame}': lambda frame=frame: life.bat(frame) for frame in range(5)},
-    **{f'cave-flock-{frame}': lambda frame=frame: life.flock(frame) for frame in range(8)},
+    **{f'cave-bat-{frame}': lambda frame=frame: bats.bat(frame) for frame in range(5)},
+    **{f'cave-flock-{frame}': lambda frame=frame: bats.flock(frame) for frame in range(8)},
     **{f'cave-green-{kind}-{stir}': lambda kind=kind, stir=stir: green.green(kind, stir) for kind in range(3) for stir in range(2)},
     'cave-boss': damp.boss,
     **{f'cave-weep-{frame}': lambda frame=frame: damp.weep(frame) for frame in range(4)},
@@ -101,8 +103,8 @@ DRESS = {
     'cave-veil-5': lambda: rooted(buffed(stone.veil(28, 34, 21), 54, 0.02), 56, 7),
     'cave-veil-6': lambda: rooted(buffed(stone.veil(42, 38, 23), 55, 0.02), 57, 7),
     'cave-caps': wild.mushrooms,
-    **{f'cave-rat-{frame}': lambda frame=frame: wild.rat(frame) for frame in range(2)},
-    **{f'cave-rat-off-{frame}': lambda frame=frame: wild.rat_off(frame) for frame in range(len(wild.FLIGHT))},
+    **{f'cave-rat-{frame}': lambda frame=frame: beasts.rat(frame) for frame in range(2)},
+    **{f'cave-rat-off-{frame}': lambda frame=frame: beasts.rat_off(frame) for frame in range(len(beasts.FLIGHT))},
     'cave-roots-1': lambda: life.roots(10, 24, [(3, 22), (6, 15), (7, 24)], 4),
 }
 

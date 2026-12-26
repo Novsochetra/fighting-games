@@ -1,7 +1,8 @@
 """What every Phnom Da cutter shares: a painting by its name, cleared of its backdrop, put onto the
 game's pixels by the user's Pixelize, and split into its pieces.
 
-Run with `~/flux3-env/bin/python` (Pillow and numpy). Pixelize runs from its own folder's `.venv`.
+Run with `~/flux3-env/bin/python` (Pillow and numpy), or, where a script cuts painted animals too, with
+`~/ComfyUI-Installs/ComfyUI/ComfyUI/.venv/bin/python3` (scipy). Pixelize runs from its own folder's `.venv`.
 
     from pd_art import painting, pieces, save, sheet
     near = painting('fields-near', 456)       # 456 game pixels across, 32 colours, backdrop clear
@@ -20,13 +21,13 @@ RAW = Path.home() / 'ComfyUI-Shared/output'
 PIXELIZE = Path.home() / 'Documents/workspace/personal/pixel-ai-engine/pixelize/.venv/bin/pixelize'
 CACHE = Path(os.environ.get('PD_CACHE', Path.home() / '.cache/phnom-da-pixels'))
 MISSION = Path(__file__).resolve().parents[1]
-GAME = MISSION.parents[2] / 'apps/web/games/steel-and-dust/assets'
+GAME = MISSION.parents[2] / 'apps/web/games/steel-and-dust-2/assets'
 BACKDROPS = GAME / 'backdrops/phnom-da'
 # what only another cutter reads: cut all the same, but kept beside these scripts, as the game would load it
 PIECES = MISSION / 'scripts/pieces'
 SPARE = re.compile(r'''(cut-front|sky-fields|sky-gold|summit-far|decks/pdStubRight|ride/hoist-head
     |dress/(boat-trestle|cat-prowling|cave-fern|cut-fig|sheaf|terrace-finial-1|hide-(blocks|loot|rick|sledge|stalagmites|tarp-wall)
-        |(buffalo|calf|cave-flow|cut-niche|dragonfly|fish|float-bamboo|gecko)-\d|duck-[45]|fields-bank-long-\d
+        |(buffalo|calf|cave-flow|cut-niche|fish|float-bamboo|gecko)-\d|duck-[45]|fields-bank-long-\d
         |(cut-creeper-\d|terrace-frangipani-0|terrace-roots-3)(-\d)?)
     |fx/(bubbles|reed|rush|splash-[ls]|wade|wake)-\d|fx/reed-clump-[abc])\.png''', re.VERBOSE)
 

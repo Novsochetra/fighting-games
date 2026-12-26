@@ -1,31 +1,14 @@
-"""Small things that move in the Cave's air and on its water: moths round the squeeze's lamp, the
-thread of incense out of the cell, and each light's broken image on the flood under it."""
+"""Small things that move in the Cave's air and on its water: the thread of incense out of the cell, and each
+light's broken image on the flood under it."""
 import numpy as np
 
 from pd_fx_tools import glow
 from pd_hill_kit import picture_of
-from pd_kit_matter import noise, ramp
+from pd_kit_matter import noise
 
-MOTH = ramp('#4a3c30', '#8c7656', '#d8c08c')
 SMOKE = np.array([196, 190, 186])
 # a fire's smoke is dark against its glow and pale over it
 SOOTY = np.array([84, 66, 62])
-
-
-def moths(frame, frames=12):
-    """Three moths on loops of their own, wings open on one beat and shut on the next."""
-    out = np.zeros((34, 40, 4))
-    for i, (wide, tall, lag, turns) in enumerate(((13, 8, 0.0, 1), (9, 12, 0.37, -1), (16, 6, 0.7, 2))):
-        turn = (frame / frames * turns + lag) * 2 * np.pi
-        x = int(round(19 + np.cos(turn) * wide + np.sin(turn * 2) * 2))
-        y = int(round(16 + np.sin(turn) * tall + np.cos(turn * 3)))
-        out[y, x] = (*MOTH[1], 255)
-        if (frame + i) % 2:
-            out[y - 1, x - 1] = out[y - 1, x + 1] = (*MOTH[2], 230)
-        else:
-            out[y - 1, x] = (*MOTH[2], 230)
-
-    return picture_of(out)
 
 
 def incense(frame, frames=8):

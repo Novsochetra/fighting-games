@@ -1,4 +1,4 @@
-"""The Dig's landing heap, its rat and its old drain (sp_zone_dig_pieces.py)."""
+"""The Dig's landing heap and its old drain (sp_zone_dig_pieces.py)."""
 
 import numpy as np
 
@@ -7,16 +7,6 @@ from sp_zone_dig_draw import ROOT, SHADE, fill, lay, lit_edges
 BRICK = [(40, 30, 34), (98, 60, 48), (138, 86, 60), (172, 116, 80)]
 SLAB = [(30, 36, 44), (76, 76, 74), (110, 106, 96), (140, 132, 114)]
 WATER = [(10, 16, 22), (18, 36, 42), (34, 70, 74), (66, 124, 120), (140, 204, 190)]
-
-RAT = [
-    '..e...........',
-    '.hhbb.........',
-    'kbbbbbbb......',
-    '.dbbbbbbtt....',
-    '..f..f...ttt..',
-]
-RAT_TONES = {'e': (150, 112, 104), 'h': (112, 100, 88), 'b': (72, 64, 60), 'k': (12, 12, 16),
-             'd': (44, 40, 42), 'f': (128, 100, 92), 't': (122, 96, 88)}
 
 
 def mound(width, height, random):
@@ -90,16 +80,6 @@ def torn_root(canvas, x, shape, random):
 
         y -= 1 if i < 6 else int(random.integers(0, 2))
         x += lean if i % 2 else 0
-
-
-def rat():
-    out = np.zeros((len(RAT), len(RAT[0]), 4))
-    for y, line in enumerate(RAT):
-        for x, key in enumerate(line):
-            if key in RAT_TONES:
-                out[y, x, :3], out[y, x, 3] = RAT_TONES[key], 255
-
-    return out
 
 
 def drain(random):

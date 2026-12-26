@@ -8,7 +8,7 @@ lions' pedestals (sp_zone_terrace_plinth.py), `te-joss`, `te-offering` and `te-g
 before them (sp_zone_terrace_offerings.py) and `te-altar` the stone their candles burn on (sp_zone_terrace_altars.py), `te-hoist-head` the sheer legs the hoist's rope runs up to
 (sp_zone_terrace_head.py), the krama tied there (sp_zone_terrace_gust.py), the raiders' shore
 (sp_zone_terrace_timber.py) and what they dropped, a flag heaved by a root, shade and the stubs of a balustrade
-(sp_zone_terrace_props.py), a young fig, straw and the gateway (sp_zone_terrace_bits.py), the hornbill and the dove (sp_zone_terrace_birds.py), and the crowns over the
+(sp_zone_terrace_props.py), a young fig, straw and the gateway (sp_zone_terrace_bits.py), the hornbill (sp_zone_terrace_birds.py), and the crowns over the
 screen's top corners (sp_zone_terrace_boughs.py).
 """
 import sys
@@ -17,7 +17,7 @@ from PIL import Image
 
 from sp_dress_kit import save
 from sp_zone_terrace_altars import long_altar
-from sp_zone_terrace_birds import dove, hornbill
+from sp_zone_terrace_birds import hornbill
 from sp_zone_terrace_bits import gateway, seedling, straw
 from sp_zone_terrace_boughs import boughs
 from sp_zone_terrace_face import face
@@ -39,7 +39,6 @@ def made():
         **{f'te-shade-{width}': shade(width) for width in (16, 28, 40)},
         **{f'te-cloth-{frame}': krama(frame) for frame in range(8)},
         **{f'te-hornbill-{frame}': hornbill(frame) for frame in range(5)},
-        **{f'te-dove-{frame}': dove(frame) for frame in range(4)},
     }
 
     return {name: Image.fromarray(values, 'RGBA') for name, values in pieces.items()}

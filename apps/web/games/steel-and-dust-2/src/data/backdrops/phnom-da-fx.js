@@ -1,3 +1,5 @@
+import { FLOCK_FX } from './phnom-da-flock.js';
+
 const playing = (count, ...names) =>
   names.flatMap((name) => Array.from({ length: count }, (_, frame) => `${name}-${frame}`));
 
@@ -28,4 +30,4 @@ const FX_SETS = {
   mist: ['mist-0', 'mist-1', ...playing(4, 'steam-wisp'), 'tide-part-3'],
 };
 
-export const PHNOM_DA_FX = Object.values(FX_SETS).flat();
+export const PHNOM_DA_FX = [...Object.values(FX_SETS).flat(), ...FLOCK_FX];

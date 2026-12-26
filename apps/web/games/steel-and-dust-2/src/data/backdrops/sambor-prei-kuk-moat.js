@@ -9,6 +9,7 @@ import {
 } from './sambor-prei-kuk-lamps.js';
 import { MOAT_WADE } from './sambor-prei-kuk-moat-water.js';
 import { wideFar, wideMid, wideNear, wideWater } from './sambor-prei-kuk-wide-layers.js';
+import { BUTTERFLIES } from './sambor-prei-kuk-wings.js';
 
 const glow = (name, at, alpha) => lightAt(name, at, alpha, 0.08);
 
@@ -81,7 +82,7 @@ const MOAT_AIR = [
   birdsAcross([{ from: -40, to: 860, y: 118, speed: 0.7, every: 1300, start: 40 }], 0.45, 'egret'),
   { kind: 'motes', plane: 'back', count: 10, drift: 0.4, top: 60, bottom: 170 },
   { kind: 'leaves', plane: 'front', count: 5, drift: 1.1, wind: 0.2, fleck: true },
-  { kind: 'butterflies', plane: 'back', count: 3, top: 110, bottom: 160, drift: 0.6 },
+  { ...BUTTERFLIES, count: 3, top: 110, bottom: 160, drift: 0.6 },
   HOT_DUST,
   MOAT_LAMPS,
   ...MOAT_WADE,

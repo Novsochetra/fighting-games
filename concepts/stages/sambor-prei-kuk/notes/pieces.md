@@ -167,8 +167,8 @@ moving (`sp_zone_moat_stir.py`), `mo-pads`, `mo-lotus-turned` (`sp_zone_moat_pla
 Its landmark is `ravine-prasat`, a square brick tower with a corner fallen, laid course by course (`sp_zone_ravine_prasat*.py`). The far
 tower with the eyes stands on a mesa painted into the gorge (`sp_zone_ravine_mesa.py`), so both layers move at 0.3: move one, move the
 other. `ravine-fig-far` is the next zone's tower, small in the haze: bare earth-brown brick, its crown fallen, no tree on it. The leaning tower's two timbers are strips of their own
-(`sp_zone_ravine_props.py`; `shores` in `sambor-prei-kuk-topples.js` names one for each shore). `ra-monitor`, `ra-hare`, `ra-snake`,
-`ra-wood` and `ra-ants` are the road's small things without its black (`sp_zone_ravine_small.py`).
+(`sp_zone_ravine_props.py`; `shores` in `sambor-prei-kuk-topples.js` names one for each shore). `ra-hare`, `ra-wood`
+and `ra-ants` are the road's small things without its black (`sp_zone_ravine_small.py`).
 
 Made by `../scripts/sp_zone_ravine.py [gorge arch roof eyes prasat promise front bridge planks lookout dress cover teeth]`, listed in
 `sambor-prei-kuk-dress-ravine.js`.
@@ -185,7 +185,7 @@ To break a wide rock face (negative number: how far its foot is under the walk l
 `ra-glow-flame` for its light: clean steps, no dither. `ra-candles` on their brick step, `ra-pool` under them, `ra-brazier` with a dark
 bowl. Noon shadows, laid from their left edge: `ra-cast-crown`, `-tree`, `-deck`, `-tower`. The sand runs in spells
 (`sp_zone_ravine_sand.py`). `hide-sledge` is drawn in `sp_zone_ravine_sledge.py`, the flying hornbill of all zones in
-`sp_zone_ravine_birds.py`. A felled wall may name its thickness (`THICK`), `HOLES` and an `UNEVEN` walk line for its bridge.
+`sp_painted_birds.py`. A felled wall may name its thickness (`THICK`), `HOLES` and an `UNEVEN` walk line for its bridge.
 
 Every loose stone goes through `planed` (`sp_zone_ravine_planes.py`): a lit face, a blue-teal side past a broken arris, a dark foot and
 lit-edged cracks. Turn a stone round before it, never after, or its sun changes sides. `hide-boulders` is made so too (maker `cover`,
@@ -200,7 +200,7 @@ the quiet tall tuft, `ra-stump-b` the stump with its far side in steps. `ra-exit
 changes on: it is listed in the fig zone's road too, at 1452 less. The glows in `fx/` are stored indexed; `dress` writes them as RGBA.
 
 Only the hollow under the brick yard keeps its candles, so no two lit ones stand side by side on the road in. The first cleft (-88) is a
-monitor's den in blue-teal rock, `ra-den` laid `'behind'` and `ra-den-tail` over its straw (`sp_zone_ravine_den.py`). The hollow under the
+monitor's den in blue-teal rock, `ra-den` laid `'behind'` (`sp_zone_ravine_den.py`) and `ra-den-monitor` half out of it (`sp_painted_small.py`). The hollow under the
 road out is lit by the day (`sp_zone_ravine_day.py`): `ra-day-crack` in its roof, `ra-hollow-day` the shaft on its wall (laid `'behind'`),
 `ra-day-dust` the motes in it, `ra-day-heap` the rock that fell and `ra-day-sprout` the seedling behind it. The five belong together: move
 one, move all. The jar that stood there is a spare, `ra-water-jar` (`sp_zone_ravine_water.py`). The arch's floor is at 0, so that its lip is 48, as high as a raider hops (`sambor-prei-kuk-lips.test.js`).
@@ -235,7 +235,7 @@ The raiders' sacks (`rd-sacks` and the `sack` that breaks) are drawn in `sp_sack
 - **hung from an underside or the sky** (`sheets/zone-hanging.png`): `hang-creep-24` 22x24, `hang-creep-32` 22x32, `hang-creep-48` 22x48, `hang-creep` 22x72, `hang-fig-104` 26x104, `hang-fig-32` 26x32, `hang-fig-48` 26x48, `hang-fig-72` 26x72, `hang-fig` 26x128, `hang-fringe-24` 44x24, `hang-fringe-32` 44x32, `hang-fringe` 44x48, `hang-root-24` 22x24, `hang-root-32` 22x32, `hang-root-48` 22x48, `hang-root-72` 22x72, `hang-root` 22x104.
 - **landmarks and big works** (`sheets/zone-great.png`): `bamboo-clump` 85x130, `bamboo-tall` 98x178, `brick-pyramid` 45x50, `capstan` 55x42, `gateway` 90x75, `kapok` 118x137, `laterite-wall` 160x51, `north-gate` 75x98, `palace-wall-tall` 283x66, `palace-wall` 254x50, `palms` 96x147, `root-arch-a` 54x43, `root-arch-b` 47x47, `root-arch-c` 47x44, `root-column-dark` 31x51, `root-column` 31x51, `rope-drum` 48x40, `scaffold-ramp` 120x62, `shell-scaffold` 94x115, `sledge-load` 93x43, `stone-frame` 73x86, `termite-tower` 69x106, `tower-fig` 115x142, `tower-lone` 59x106, `tower-octagon` 130x160, `tower-old` 80x134, `tower-small` 105x120, `tower-stump` 70x115, `tree-fig` 201x178, `tree-nests` 79x119, `tree-round` 159x111, `tree-snag` 66x128, `tree-tall-a` 176x201, `tree-tall-b` 142x166, `tree-tall-c` 118x162, `tripod` 41x74, `wheel-spoked` 37x36.
 - **what burns** (`sheets/zone-lamps.png`): `brazier` 24x31, `candle` 13x15, `candles` 34x21, `lantern` 26x28, `lantern-post` 40x46, `oil-lamp` 21x20, `spirit-house` 76x62, `torch` 21x47.
-- **what lives** (`sheets/zone-life.png`): `ants` 44x15, `bee-eater` 16x26, `butterfly` 8x8, `butterfly-pale` 8x8, `dove` 13x18, `dragonfly` 16x12, `egret` 20x26, `frog` 14x10, `gecko` 6x17, `hare` 12x14, `hornbill-sit` 17x26, `kingfisher` 12x16, `monitor` 34x14, `oxen` 57x41, `snake` 30x11, `squirrel` 12x10.
+- **what lives**, every creature cut from a painting and none drawn by a script (`sheets/zone-life.png`; `sp_life.py`, `sp_painted_birds.py`, `sp_painted_small.py`): `ants` 44x15, `bee-eater` 16x26, `butterfly` 8x8, `butterfly-pale` 8x8, `dove` 13x18, `dragonfly` 16x12, `egret` 20x26, `frog` 14x10, `gecko` 16x24, `hare` 12x14, `hornbill-sit` 17x26, `kingfisher` 12x16, `monitor` 34x14, `oxen` 57x41, `snake` 30x11, `squirrel` 12x10.
 - **decks/** (`sheets/decks.png`): `sp-bamboo-112` 116x51, `sp-bamboo-64` 68x51, `sp-bamboo-80` 84x51, `sp-bamboo-low-64` 68x35, `sp-bamboo-tall-64` 68x67, `sp-boardwalk-112` 116x35, `sp-boardwalk-64` 68x27, `sp-boardwalk-96` 100x27, `sp-brick-112` 116x51, `sp-brick-64` 68x51, `sp-brick-80` 84x51, `sp-hung-slab-48` 50x120, `sp-hung-slab-64` 66x120, `sp-moulded-112` 116x51, `sp-moulded-80` 84x51, `sp-root-bridge-64` 72x44, `sp-root-bridge-80` 88x44, `sp-root-bridge-96` 104x44, `sp-rope-bridge-112` 118x32, `sp-rope-bridge-32` 55x32, `sp-rope-bridge-48` 55x32, `sp-rope-bridge-64` 76x32, `sp-rope-bridge-96` 118x32, `sp-rope-walk-48` 50x120, `sp-rope-walk-64` 66x120, `sp-rope-walk-80` 82x120, `sp-rope-walk-96` 98x120, `sp-stone-64` 68x51, `sp-stone-80` 84x51, `sp-stone-low-64` 68x35, `sp-trestle-48` 52x43, `sp-trestle-64` 68x43.
 - **fx/** (`sheets/fx.png`): `dapple-a` 64x9, `dapple-b` 46x8, `dust-strip` 256x24, `dust-trickle` 7x34, `dust-wisp` 88x12, `glare` 96x96, `glint-row` 40x3, `halo-candle` 18x18, `halo-day` 110x80, `halo-fire` 72x72, `halo-lamp` 34x34, `halo-torch` 56x56, `motes-a` 72x120, `motes-b` 100x70, `pool-day` 64x10, `pool-lamp` 44x8, `pool-torch` 76x11, `ring-0` 14x5, `ring-1` 24x7, `ring-2` 36x9, `shaft-a` 102x176, `shaft-b` 120x190, `shaft-day` 74x190, `shaft-short` 71x96, `sparkle` 13x13, `wash-lamp` 44x48, `wash-torch` 60x74, `water-wash` 72x40.
 
@@ -266,8 +266,8 @@ The day behind the store is `dig-far-shaft` (`sp_zone_dig_far_shaft.py`), its ow
 other, so it stays the one calm place there. Nothing leans across it any more (`unbraced` in `sp_zone_dig_layers.py`).
 The first hoist's three openings are hacked into the earth, never framed (`sp_zone_dig_hoist_cuts.py`, out of the fall's `sp_ride_fall_kit.py`):
 cloths, bricks, ropes. `low()` of `sp_ride_hoist.py` keeps the colours the wall has, so a cut changed moves no other stone.
-Below ground a moon moth gives a raider away (`MOTH_TELL`, `dig-moth`), and bats sleep under the Gallery's ledge (`dig-bat`), both
-`sp_zone_dig_night.py`; the one dove down there is the sleeper painted into the Gallery's wall.
+Below ground a moth gives a raider away (`MOTH_TELL`, `dig-moth`), and bats sleep under the Gallery's ledge (`dig-bat`), both
+`sp_painted_small.py`; the one dove down there is the sleeper painted into the Gallery's wall.
 
 ## What topples
 
@@ -314,7 +314,7 @@ a pier or a bank moves); the same script draws the falling leaf `fx/fi-leaf-*`, 
 The lamp before the fall stands in a niche a fig root holds shut round, `fi-root-niche` 60x74 (`sp_zone_fig_hold.py`), with `fi-seedling` on its top.
 The camp's own deck is `decks/sp-root-stage-64` (`spRootStage64`, `sp_zone_fig_stage.py`): boards on living roots. The small things of
 `sp_zone_fig_small.py`: `fi-fig-heap` and `fi-fig-few` (figs with no leaves, by the monkey that throws them), `fi-shelf` (a niche's shelf)
-and the small dragonfly `fi-dragonfly`. `fi-tower-stump` is a quieter copy of `tower-stump` (`sp_zone_fig_calm.py`). The day through the roof's gap is
+and the small dragonfly `fi-dragonfly` (`sp_painted_small.py`). `fi-tower-stump` is a quieter copy of `tower-stump` (`sp_zone_fig_calm.py`). The day through the roof's gap is
 `fx/fi-gap-day` (`sp_zone_fig_gap_day.py`), a beam laid behind the fighters (`GAP_DAY`): before them it bleached them. The near ruin's doorways are
 `breached` (walled up with the tower's own brick, whole down to the sixth course so no foot ends in the air, broken through below) and `plain_frame`
 (`sp_zone_fig_doors.py`, the fallen beam over it `sp_zone_fig_beam.py`); the two kapoks in `fig-mid` are bowed and barked by `sp_zone_fig_trunks.py`, and both
@@ -342,7 +342,7 @@ writes all three): `sp-canoe`, `sp-canoe-empty` with its paddle laid in the hull
 (`inside: true` in `src/data/boats.js`, `src/render/scene/boat-riders.js`), and up to `crew` raiders of a wave share one. Raiders aboard slow the ferry to `laden` of its pace (`src/data/boats.js`), so every wave is fought under way.
 The far bank's hedge never repeats: every bush is listed by hand (`sp_zone_raft_hedge.py`, drawn by `sp_zone_raft_bushes.py`). The foam at the
 islets' feet is a layer's `flow`, `raft-isles-foam` (`sp_zone_raft_lap.py`). A zone's `splash` names the sheet a body falling into its lake throws up
-(`spMoatSplash`), and a `quiet` boat is lapped in uneven runs. Birds a size down: `egret-small`, `kingfisher-small` (`sp_zone_raft_birds.py`).
+(`spMoatSplash`), and a `quiet` boat is lapped in uneven runs. Birds a size down: `egret-small`, `kingfisher-small` (`sp_painted_birds.py`).
 Dress pieces stand by their middle, raised over the ground right under it: move `pass-bank` when its width or that ground changes.
 `pass-pinnacle` is bare brick, one face, no opening in it, laid brick by brick like the stumps (`sp_zone_raft_pinnacle.py`), then `sp_zone_raft_wet.py`. The embankment's lamp is `raft-lamp`, four frames, the `flow` of `raft-ruins`
 (`sp_zone_raft_lamp.py`, after `sp_zone_raft.py raft-ruins`; its place is `LAMP` in `sp_zone_raft_outline.py`). The red stones of the ruins and the
@@ -366,14 +366,14 @@ platform is `mo-palace-gate` (`sp_zone_moat.py`), low, so the raiders' own board
 north gate's door `sp_zone_moat_gate.py`; `moat-tower-late` is the tower in the ravine's dust, which takes over as the camera leaves;
 it keeps three quarters of its red and its shaded side (`sp_zone_moat_tower.py late`), and a little of the same dust lies on `north-gate`
 (run `sp_zone_moat_gate.py` after `sp_dress_sets.py`); the far tower with the broken top in `moat-mid` is `sp_zone_moat_shard.py`; the egrets
-far over the moat are `mo-skein-0..3` (`sp_zone_moat_skein.py`), white, since three dark birds made a face on the white cloud;
+far over the moat are `mo-skein-0..3` (`sp_painted_birds.py`), white, since three dark birds made a face on the white cloud;
 `mo-slab-west|east` (`sp_zone_moat_small.py`) are a stone of each coping slipped in its bed, `mo-shell-shade` (a `seaStrip`) what the standing
 shell throws on the water; the clouds of `back-moat` (the raft's sky too) `sp_layers_west_clouds.py`. A cover that stands before a deck's legs says
 `front: true` in `22-sambor-prei-kuk-tells.js`, or it jumps in front of them as it shakes. The jar, crate and pot every zone breaks are drawn in
 `sp_jars.py`, and `sp_edge.py` gives all that breaks its brown and teal edge.
 
 The road in's low arch with the lit water in it and the coping stone in its dip are `sp_zone_moat_road.py`. What must be gone before a wall
-lands on it says `flees` in the dress (`egret-wary`, its frames from `sp_zone_moat_birds.py`, and `dragonfly-wary`): it leaves as the wall gives
+lands on it says `flees` in the dress (`egret-wary`, its frames from `sp_painted_birds.py`, and `dragonfly-wary`): it leaves as the wall gives
 way. A felled wall may say how its bricks darken once it lies (`shaded_under`) and lay its own loose bricks on it (`strewn`), as the Moat's does.
 `mo-nest-tree` is `tree-nests` with its right limbs broken off and weathered to grey, so the tower and its door behind are seen; `mo-fern`
 is the fern for hot light.
@@ -381,8 +381,8 @@ is the fern for hot light.
 The sugar palm over the broken span is `sp_zone_moat_palm.py`, in three pictures that stand by one spot (`PALM` in the dress): `mo-palm` its
 ringed trunk, `mo-palm-crown` its head in the wind (cut from the painting `sp-forest-mid`), `mo-palm-foot` its root fibres. `moat-mid` has no
 palms, so that this one has clear sky at its back. The shell stands on two timbers of its own, `topples/sp-moat-timber` and `sp-moat-bamboo`
-(`sp_zone_moat_shores.py`, `shores` of the shell): standing in the water, knocked loose, afloat. Small and free to use: `mo-hare`, `mo-dove` (a dove
-settled, looking left, `sp_zone_moat_dove.py`),
+(`sp_zone_moat_shores.py`, `shores` of the shell): standing in the water, knocked loose, afloat. Small and free to use: `mo-hare` (`sp_painted_small.py`), `mo-dove` (a dove
+settled, looking left, `sp_painted_birds.py`),
 `mo-oil-lamp`, `mo-tread-chips` and `mo-tread-moss` for a tread's end (`sp_zone_moat_small.py`); `mo-culvert-flame` is the live flame of the
 candle in the culvert's niche (`sp_zone_moat_stir.py`).
 
@@ -390,7 +390,7 @@ candle in the culvert's niche (`sp_zone_moat_stir.py`).
 
 Its pieces are `FOREST_PIECES` (`src/data/backdrops/sambor-prei-kuk-dress-forest.js`), each from its own script: the raiders' tent
 `sp_zone_forest_tent.py`, their cook fire `sp_zone_forest_fire.py`, the candle ends in the tunnel `sp_zone_forest_stubs.py`, the bushes behind
-the spirit house `sp_zone_forest_brush.py`, the hoopoe `sp_zone_forest_hoopoe.py`, the tied oxen in shade `sp_zone_forest_oxen.py` (from `oxen`:
+the spirit house `sp_zone_forest_brush.py`, the myna `sp_painted_birds.py` (`fo-myna`), the tied oxen in shade `sp_zone_forest_oxen.py` (from `oxen`:
 run it again after them). The dead tree and the bridge it makes take their wood from `sp_zone_forest_bark.py`; `sp_topples.py tree` writes both, and
 the chips in `sp_zone_forest.py` hold the same colours. The slit between the crowns in `forest-mid` is closed by `roofed()` in
 `sp_zone_forest_eaves.py`. `outlined()` in `sp_zone_forest_ink.py` pads by one: without it a piece as tall as its picture got its outline at the
@@ -400,10 +400,11 @@ Since polish round 3: the far tower and its light on the water `sp_zone_forest_t
 shrines beside it `sp_zone_forest_shrines.py`; the bank by the door and its slung jar `sp_zone_forest_rise.py` (`fo-rise` 136x50, placed `'behind'`
 with raise -2, its ledge 13 up; `fo-tap-jar` 15x26), the hauled-up canoe and its stake `sp_zone_forest_canoe.py` (`fo-canoe` 84x30), the creek's
 niche and paper lantern `sp_zone_forest_lamps.py` (`fo-niche` 26x22, `fo-lantern-post` 40x46: both keep flame and frame plain in their glow, so
-they may stand in any cave), the monitor `sp_zone_forest_monitor.py` (`fo-monitor` 50x28, on its stone), the smaller bee-eater `sp_zone_forest_birds.py`
+they may stand in any cave), the monitor `sp_painted_small.py` (`fo-monitor` 46x30, on its stone), the smaller bee-eater `sp_painted_birds.py`
 (`fo-bee-eater` 14x22). Inside the tent is `sp_zone_forest_tent_in.py`; the brace of every trestle deck is redrawn by `sp_decks_brace.py`, and the
 cloth of `hide-bricks` by `sp_zone_forest_cloth.py`, each called by its owner's script. The ration crates of the road wear `crate` of
-`src/art/painted-themes/sambor-prei-kuk.js`; `margined: true` gives `butterflies` four wing poses and darker margins.
+`src/art/painted-themes/sambor-prei-kuk.js`; `frames` gives the far birds, bats, kites and `butterflies` their painted beats
+(`src/data/backdrops/sambor-prei-kuk-wings.js`).
 
 Since round 4 the forest's own prop is the great resin tree `sp_zone_forest_resin.py` (`fo-resin-tree` 96x172, `'behind'`, 8 rows sunk), and its
 decks are held by what stands there, no two alike: `sp_zone_forest_shelves.py` (`spFoLanding48` off a bank, `spFoPerch64` round the resin tree,

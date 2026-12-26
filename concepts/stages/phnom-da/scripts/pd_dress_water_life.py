@@ -4,10 +4,10 @@ import numpy as np
 from PIL import Image
 
 from pd_dress_water_alight import afloat
-from pd_dress_water_bamboo import letters
 from pd_dress_water_finish import no_pink, outlined, split_toned
 from pd_dress_water_motion import same_size, shadowed
 from pd_dress_water_tools import cut
+from pd_painted_beasts import snake
 
 EARTH = (22, 28, 20)
 AIR = {'shadow': (46, 54, 56), 'light': (238, 228, 202), 'amount': 0.12, 'saturation': 0.9}
@@ -39,21 +39,6 @@ def nudged(picture, box, down=0, right=0):
             pixels[y, x] = part[row, column]
 
     return Image.fromarray(pixels)
-
-
-DRAGONFLY = {'r': (196, 66, 36), 'd': (112, 34, 28), 'w': (226, 222, 196), 'g': (150, 160, 150), 'i': (24, 20, 20)}
-WINGBEATS = [
-    ['....w.w..', '...gw.wg.', '....gwg..', 'dddrrrrri', '.........', '.........'],
-    ['.........', '...wwwww.', '....gwg..', 'dddrrrrri', '.........', '.........'],
-    ['.........', '.........', '....g.g..', 'dddrrrrri', '...gwgwg.', '....w.w..'],
-    ['.........', '...wwwww.', '....gwg..', 'dddrrrrri', '.........', '.........'],
-]
-SNAKE = {'y': (206, 190, 128), 'b': (70, 58, 40), 'i': (22, 20, 18), 'w': (214, 206, 182), 'e': (240, 226, 160)}
-SWIMMING = [
-    ['................iii.', '...............iyybi', '..............iybiei', '..iii....iii..iyyi..', '.ibyyi..iybbi.ibi...', 'iybibyiiybiybiiyi...', '.w.ww.www.ww.www.ww.'],
-    ['...............iii..', '..............iyybi.', '.............iybiei.', '....iii....iiiyyi...', '..iiyybi..ibyybbi...', 'iibbiiybiiybiibyi...', 'w.ww.www.ww.www.ww..'],
-    ['................iii.', '...............iyybi', '..............iybiei', '.iii...iii....iyyi..', 'iybbi.iyybi..iybi...', 'iibyiiybibyiiybyi...', '.ww.w.ww.www.w.www..'],
-]
 
 
 def bird(sitting, flying, foot):
@@ -128,9 +113,8 @@ def small_life():
         'gecko': [frame.rotate(90, expand=True) for frame in same_size([gecko, other])],
         'kingfisher': same_size([perched, nudged(perched, (0, 0, perched.width, 5), down=1), diving]),
         'fish': same_size([fish.rotate(90, expand=True), fish, fish.rotate(-90, expand=True)], anchor='middle'),
-        'dragonfly': [letters(rows, DRAGONFLY) for rows in WINGBEATS],
         'swallow': same_size([animal(small, 10, 15), animal(small, 11, 15)]),
-        'snake': [letters(rows, SNAKE) for rows in SWIMMING],
+        'snake': [snake(frame) for frame in range(3)],
     }
 
 

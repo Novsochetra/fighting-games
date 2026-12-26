@@ -4,7 +4,7 @@ import numpy as np
 
 from pd_kit_fields import CLAY, GRASS
 from pd_kit_matter import calmed, cells, noise, paint, ramp, shaded
-from pd_zone_canal_life import ducklings
+from pd_painted_beasts import ducklings
 from pd_zone_fields_shore import in_sight, lilies, softened, stake_rings, stakes
 from pd_zone_fields_tools import blank, picture
 

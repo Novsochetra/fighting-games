@@ -1,4 +1,5 @@
 import { byDeck, playing, sinking } from './phnom-da-ride-layers.js';
+import { FLOCK } from './phnom-da-flock.js';
 
 // the raiders' roped stage up the last wall, out of doors: the terraces sink, he goes up through the
 // storm's cloud, more than a screen of it, and comes out over its tops into the gold sky, where the
@@ -35,7 +36,7 @@ export const PD_SCAFFOLD_TOP = {
   // the summit's picture ends 64 rows under its walk line, behind the weir
   kitCourses: 4,
   ambient: [
-    { kind: 'birds', plane: 'front', period: 300, y: 60, during: [0.1, 1.01] },
+    { ...FLOCK, plane: 'front', period: 300, y: 60, during: [0.1, 1.01] },
     {
       kind: 'leaves',
       color: 'petals',

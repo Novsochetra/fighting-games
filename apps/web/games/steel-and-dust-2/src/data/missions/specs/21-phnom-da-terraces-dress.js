@@ -37,7 +37,7 @@ const FIRST_TERRACE = [
   [368, 'terrace-knoll-roots', -60],
   [293, 'terrace-finial'],
   [414, 'terrace-petals'],
-  [526, 'terrace-wagtail', 78],
+  [526, 'terrace-myna', 78],
 ];
 
 // where the terrace has come down: its drain, open to the day

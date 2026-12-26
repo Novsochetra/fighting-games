@@ -8,9 +8,9 @@ const swimming = (name) => four(`dress/${name}`);
 
 const DRAGONFLY = { frames: four('dress/fields-dragonfly'), period: 3 };
 const HOVERING = [
-  { ...DRAGONFLY, x: 34, y: 142 },
-  { ...DRAGONFLY, x: at(13), y: 158, phase: 7 },
-  { ...DRAGONFLY, x: at(26), y: 108, phase: 4 },
+  { ...DRAGONFLY, x: 34, y: 138 },
+  { ...DRAGONFLY, x: at(13), y: 154, phase: 7 },
+  { ...DRAGONFLY, x: at(26), y: 104, phase: 4 },
 ];
 
 // on the water before the dikes, nearer than the road: a row of its own under the flood's line

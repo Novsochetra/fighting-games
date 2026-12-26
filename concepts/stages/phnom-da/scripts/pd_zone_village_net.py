@@ -3,9 +3,9 @@ import numpy as np
 from PIL import Image
 
 from pd_art import BACKDROPS
+from pd_painted_beasts import fish
 from pd_zone_village_market import line
-from pd_zone_village_matter import CANE, INK, blank, box, cane, lashing, lay, letters
-
+from pd_zone_village_matter import CANE, INK, blank, box, cane, lashing, lay
 
 CORD = [(96, 88, 70), (150, 138, 108), (196, 186, 150), (232, 238, 228)]
 LANTERN = 'dress/lantern-0.png'
@@ -27,21 +27,18 @@ def bag(canvas, tip, spread, sag):
         canvas[foot - 1, x] = (*CORD[2], 255)
 
 
-FISH = ['kk....kkkkk...', 'ktk.kkbbbbbkk.', '.ktkbbwwwsssek', '..ktsswwssssck', '.ktkccssscccs.', 'ktk.kkccccckk.',
-        'kk....kkkkk...']
-FISH_INKS = {'k': (26, 36, 48), 'b': (78, 108, 124), 's': (168, 190, 196), 'c': (206, 218, 214), 'w': (246, 250, 244),
-             'e': (20, 22, 30), 't': (104, 130, 142)}
-DULL = {**FISH_INKS, 's': (138, 162, 172), 'c': (170, 188, 190), 'w': (168, 190, 196)}
 # [left, top] in the net's picture, and whether it lies the other way; the lowest are laid first
 CATCH = ((60, 55, True), (86, 55, False), (74, 55, True), (81, 60, True), (66, 61, False))
+# those that do not turn their silver to the light just then
+DULL = dict(sat=0.7, light=0.74)
 
 
 def catch(canvas, tip, spread, dip):
     """Five fish in the bag's belly, kept in by its hem, two of them turning their silver at a time."""
     heap = blank(canvas.shape[1], canvas.shape[0])
     for i, (left, top, turned) in enumerate(CATCH):
-        fish = letters(FISH, FISH_INKS if (i + dip) % 3 == 0 else DULL)
-        lay(heap, fish[:, ::-1] if turned else fish, left, top + dip)
+        silver = {} if (i + dip) % 3 == 0 else DULL
+        lay(heap, np.asarray(fish(14, flip=not turned, **silver)), left, top + dip)
     for x in range(heap.shape[1]):
         share = (x - tip[0] + spread[0] - 4) / (2 * spread[0] - 8)
         heap[tip[1] + spread[1] - 1 + round(20 * np.sin(np.pi * np.clip(share, 0, 1))):, x] = 0

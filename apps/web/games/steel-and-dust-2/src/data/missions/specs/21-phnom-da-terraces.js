@@ -5,14 +5,14 @@ import { TERRACES_DRESS } from './21-phnom-da-terraces-dress.js';
 
 const { at, floors } = gridOf(8);
 
-// a wagtail on the heap, its tail never still: up and off the screen before the raider under it leaps
-const WAGTAIL_TELL = {
-  sprite: 'terrace-wagtail-mate',
+// a myna on the heap, its tail never still: up and off the screen before the raider under it leaps
+const MYNA_TELL = {
+  sprite: 'terrace-myna-mate',
   period: 70,
   twitch: 6,
   glintRange: 120,
   burst: 'leaves',
-  flush: 'terrace-wagtail-flight',
+  flush: 'terrace-myna-flight',
   flushTicks: 4,
   flushRise: 1.8,
   flees: true,
@@ -125,7 +125,7 @@ export const BRICK_TERRACES = {
     {
       ...hideIn(['assassin', 'scrapper', 'shield', 'poler'], {
         cover: at(37) - 8,
-        tell: WAGTAIL_TELL,
+        tell: MYNA_TELL,
       }),
       at: at(36),
     },

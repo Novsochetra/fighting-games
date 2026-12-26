@@ -2,7 +2,6 @@
 
     fi-fig-heap     ripe figs the macaques have heaped on a slab, a leaf under them, one bitten open
     fi-fig-few      three figs and a fallen leaf, on the ledge by the tower
-    fi-dragonfly    two frames: a size down from `dragonfly`, dull teal, so it does not outshine the seep
     fi-shelf        a low wide shelf let into the undercroft's wall: a row of clay bowls, one of them alight
 
     python3 sp_zone_fig_small.py [--look]
@@ -22,8 +21,6 @@ FRUIT = ('.s..', '.ab.', 'aabc', 'abbc', '.bcd')
 OPEN = ('.s..', '.ab.', 'affc', 'arfc', '.bcd')
 # a leaf lying flat, seen from the side: its near edge curled up off the ground
 FLAT = ('....aa......', '..aarrbba...', 'aarrbbbccba.', '.bbcccd..dcb')
-WINGS = (('aa....a.', '.ba.ab..', '..bbb...', '.cddddcc', '..b.....'), ('........', '.aa..aa.', '..bbab..', '.cddddcc', '..a.b...'))
-WING = {'a': (138, 184, 184), 'b': (92, 142, 150), 'c': (58, 92, 104), 'd': (40, 62, 74)}
 
 
 def laid(values, x, y, shape, tones, turned=False):
@@ -65,13 +62,6 @@ def few():
     return figs('fi-fig-few', (25, 7), [(9, True)], [(4, 0), (8, 0), (17, 1)], {(8, 0)})
 
 
-def dragonfly(frame):
-    values = blank(8, 5)
-    laid(values, 0, 0, WINGS[frame], WING)
-
-    return Image.fromarray(values, 'RGBA')
-
-
 def bowl(values, x, foot, wide, lit=False):
     for dx in range(wide):
         dot(values, x + dx, foot - 2, CLAY[0 if dx < wide - 2 else 1])
@@ -110,7 +100,7 @@ def shelf():
 
 
 def main():
-    made = {'fi-fig-heap': heap(), 'fi-fig-few': few(), 'fi-shelf': shelf(), **{f'fi-dragonfly-{at}': dragonfly(at) for at in (0, 1)}}
+    made = {'fi-fig-heap': heap(), 'fi-fig-few': few(), 'fi-shelf': shelf()}
     looked(made, 12)
     if not only_looking():
         for name, image in made.items():

@@ -40,10 +40,10 @@ export const FOREST_PIECES = {
   // the lamps of the creek's cave, their frames and flames plain in their own glow
   'fo-niche': animated(beats('fo-niche', '0123'), 8),
   'fo-lantern-post': animated(beats('fo-lantern-post', '012345'), 16, { sink: 2 }),
-  // in the sun: long still but for its tail's tip, then its tongue out twice, then its head up
-  'fo-monitor': animated(beats('fo-monitor', '00010002000134300010200055655600'), 11, ON_SHADOW),
-  // its twig, 13 rows down it, lies on the snag's limb
-  'fo-bee-eater': animated(beats('fo-bee-eater', '0000100200030001002'), 14, { sink: -4 }),
+  // in the sun: long still, then a breath and its head up
+  'fo-monitor': animated(beats('fo-monitor', '00000000010000000200220000100000'), 11, ON_SHADOW),
+  // its twig, 10 rows down it, lies on the snag's limb
+  'fo-bee-eater': animated(beats('fo-bee-eater', '0000100200030001002'), 14, { sink: -1 }),
   // walks and pecks; the dove is kept for the sign of a raider in hiding
-  'fo-hoopoe': animated(beats('fo-hoopoe', '0001100023233202'), 15),
+  'fo-myna': animated(beats('fo-myna', '0001100023233202'), 15),
 };

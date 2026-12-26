@@ -1,4 +1,5 @@
 """What the Cave's air is drawn with: its light, its water on the move, its smoke; each picture's name in `fx/`."""
+import pd_painted_bats as bats
 import pd_zone_cave_air as air
 import pd_zone_cave_basin as basin
 import pd_zone_cave_damp as damp
@@ -21,7 +22,7 @@ LIGHT = {
     **{f'cave-lull-{i}': lambda i=i: glints.lull(i) for i in range(4)},
     **{f'cave-wet-{i}': lambda i=i: glints.wet(i) for i in range(4)},
     **{f'cave-smoke-{i}': lambda i=i: air.smoke(i) for i in range(12)},
-    **{f'cave-moths-{i}': lambda i=i: air.moths(i) for i in range(12)},
+    **{f'cave-moths-{i}': lambda i=i: bats.moths(i) for i in range(12)},
     **{f'cave-incense-{i}': lambda i=i: air.incense(i) for i in range(8)},
     **{f'cave-patch-{i}': lambda i=i: air.patch(i) for i in range(4)},
     **{f'cave-gleam-{name}-{i}': lambda i=i, look=look: air.gleam(*look[:2], i, look[2])

@@ -3,9 +3,8 @@ in the game."""
 from PIL import Image
 
 from pd_art import BACKDROPS, GAME, graded
-from pd_zone_canal_cormorant import cormorant
+from pd_painted_birds import crow, drying
 from pd_zone_canal_currents import WASH_FRAMES, gate_wash, silt_run
-from pd_zone_canal_drying import drying
 from pd_zone_canal_fig import GIVES, fig
 from pd_zone_canal_flotsam import THINGS, afloat
 from pd_zone_canal_gate import gate
@@ -59,7 +58,7 @@ def mirrored(name, frame):
 IN_THE_LANE = {
     'dress/canal-gate': gate,
     'dress/canal-snag': snag,
-    **{f'dress/canal-cormorant-{frame}': lambda frame=frame: cormorant(frame) for frame in range(5)},
+    **{f'dress/canal-crow-{frame}': lambda frame=frame: crow((21, 17))[frame] for frame in range(5)},
     **{f'dress/canal-drying-{frame}': lambda frame=frame: drying(frame) for frame in range(5)},
     'dress/canal-cart-wheel': cart_wheel,
     'dress/canal-jetty': jetty,

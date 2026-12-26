@@ -3,6 +3,8 @@ folded and hung, straw hats, a dove asleep on straw. Lit a little on the left, b
 """
 import numpy as np
 
+from sp_painted import animal
+
 CLAY = [(152, 112, 80), (118, 82, 60), (84, 62, 52), (46, 52, 56)]
 GLAZE = [(132, 128, 100), (96, 98, 82), (66, 74, 70), (40, 50, 56)]
 CLOTHS = {
@@ -118,31 +120,12 @@ def hat(width=19):
     return out
 
 
-DOVE = [
-    '....lll..............',
-    '...llhhh.............',
-    '...lhhhhn............',
-    '..kkeehhn............',
-    '...hhhnnlllm.........',
-    '...bbbbllmmmmm.......',
-    '..lbbbbmmmmmmmmd.....',
-    '..lbbbmmmwwwwmmmdd...',
-    '..bbbbbmmmmwwwwwddtt.',
-    '...bbbbbmmmmmwwdddttt',
-    '....bbbbbbddddd..ttt.',
-]
-FEATHERS = {'l': (186, 160, 138), 'h': (150, 122, 112), 'n': (62, 70, 74), 'e': (30, 30, 34), 'k': (120, 100, 78),
-            'b': (158, 122, 104), 'm': (120, 100, 90), 'w': (74, 78, 80), 'd': (84, 76, 72), 't': (54, 64, 68)}
-
-
 def sleeper():
-    """A dove asleep on the straw she brought in: her head drawn down on her breast, her eye shut, her tail behind."""
+    """The painted dove asleep on the straw she brought in, down in it past her feet."""
     out = np.zeros((15, 28, 4))
     random = np.random.default_rng(3)
-    for y, row in enumerate(DOVE):
-        for x, key in enumerate(row):
-            if key != '.':
-                out[y, x + 3] = (*FEATHERS[key], 255)
+    dove = np.asarray(animal('pk-life-birds', 9, width=18, flip=True, sat=0.7, light=0.8))
+    out[1:1 + len(dove), 4:4 + dove.shape[1]] = dove[:14]
 
     for _ in range(52):
         x, y = int(random.integers(0, 24)), int(random.integers(10, 15))

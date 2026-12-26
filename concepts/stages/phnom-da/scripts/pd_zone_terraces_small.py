@@ -4,6 +4,7 @@ import numpy as np
 from PIL import Image
 
 from pd_kit_matter import ramp
+from pd_painted_birds import terrace_mynas
 from pd_zone_terraces_behind import behinds
 from pd_zone_terraces_bowl import hung_bowls
 from pd_zone_terraces_duck import ducks
@@ -16,7 +17,6 @@ from pd_zone_terraces_pool import pooled
 from pd_zone_terraces_reeds import reeds
 from pd_zone_terraces_roots import rooted
 from pd_zone_terraces_stir import stirred
-from pd_zone_terraces_wagtail import wagtail
 from pd_zone_terraces_water import waters
 
 FRAMES = 4
@@ -40,7 +40,7 @@ def glass(frame):
 
 
 def smalls():
-    out = waters() | stirred() | growths() | ducks() | wagtail()
+    out = waters() | stirred() | growths() | ducks() | terrace_mynas()
     out |= falls() | rooted() | pooled() | fired() | reeds() | gilded_water() | lit_vault() | behinds() | hung_bowls()
     for frame in range(FRAMES):
         out[f'hoist-glass-{frame}'] = glass(frame)

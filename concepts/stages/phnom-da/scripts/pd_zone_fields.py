@@ -1,7 +1,7 @@
 """Art of the Drowned Fields' own: the old sluice's tile kit and the pieces only this zone has. Every
 number is seeded, so a run gives the same pictures again.
 
-    ~/flux3-env/bin/python pd_zone_fields.py [kit ...]
+    ~/ComfyUI-Installs/ComfyUI/ComfyUI/.venv/bin/python3 pd_zone_fields.py [kit ...]
 """
 import sys
 
@@ -12,6 +12,7 @@ from pd_art import save
 from pd_kit_atlas import atlas
 from pd_kits import hanging, in_ramps
 from pd_zone_fields_apron import apron_pieces
+from pd_painted_beasts import dog_pieces
 from pd_zone_fields_beasts import beast_pieces
 from pd_zone_fields_bounce import bounce_pieces
 from pd_zone_fields_bund import bund_pieces
@@ -21,7 +22,6 @@ from pd_zone_fields_cast import cast_pieces
 from pd_zone_fields_causeway import causeway_pieces
 from pd_zone_fields_day import day_pieces
 from pd_zone_fields_decks import deck_pieces
-from pd_zone_fields_dog import dog_pieces
 from pd_zone_fields_embers import ember_pieces
 from pd_zone_fields_fire import fire_pieces
 from pd_zone_fields_flame import flame_pieces

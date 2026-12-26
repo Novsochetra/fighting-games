@@ -2,6 +2,7 @@ import { VILLAGE_FAR, VILLAGE_FAR_FX } from './phnom-da-air-village-far.js';
 import { VILLAGE_LAMPS, VILLAGE_LAMPS_FX } from './phnom-da-air-village-lamps.js';
 import { VILLAGE_RUNOFF, VILLAGE_SPOUTS, VILLAGE_WATER_FX } from './phnom-da-air-village-water.js';
 import { VILLAGE_WIND, VILLAGE_WIND_FX } from './phnom-da-air-village-wind.js';
+import { FLOCK } from './phnom-da-flock.js';
 
 const LEFT = -150;
 const RIGHT = 1302;
@@ -98,7 +99,7 @@ export const VILLAGE_AIR = {
     ...rainOver(LEFT, RIGHT, 0.55),
     ...rainOver(200, RIGHT, 0.45, 200),
     { kind: 'mist', plane: 'back', y: 166, height: 14, drift: 0.3, strength: 0.4 },
-    { kind: 'birds', plane: 'back', period: 1300, y: 28 },
+    { ...FLOCK, period: 1300, y: 28 },
     VILLAGE_FAR,
     {
       kind: 'loops',

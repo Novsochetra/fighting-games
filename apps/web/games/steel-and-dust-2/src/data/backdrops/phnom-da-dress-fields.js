@@ -12,8 +12,8 @@ const GUST = [0, 1, 2, 1];
 // a hanging root comes with it later, and stays longer
 const STIR = [0, 0, 1, 2, 2, 1];
 
-// it stands, looks back over its shoulder, stands again and preens
-const EGRET_IDLES = [0, 1, 2, 2, 2, 2, 1, 0, 0, 3, 4, 3, 4, 3, 0, 0];
+// it stands, looks back over its shoulder, stands again and draws its neck in
+const EGRET_IDLES = [0, 1, 2, 2, 2, 2, 1, 0, 0, 0, 1, 1, 0, 0, 0, 0];
 
 export const PHNOM_DA_FIELDS_DRESS = {
   'fields-tussock-a': moving('fields-tussock-a', GUST, 20),

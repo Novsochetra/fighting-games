@@ -1,90 +1,11 @@
-"""The old canal's beasts: the far egrets, solid in the pale greys of the far bank; the landing's tabby asleep in
-the dry; the duck and the water snake, each drawing its wake after it."""
+"""The old canal's swimmers: the duck and the water snake, each drawing its wake after it."""
 import numpy as np
 from PIL import Image
 
 from pd_art import BACKDROPS
 from pd_back_water_kit import picture_of
-from pd_dress_water_motion import shadowed
 from pd_zone_canal_things import drawn
 from pd_zone_canal_wet import SILT, broken
-
-# a far egret on the wing, seen from its side, heading left: l the lit pale, s its shaded one
-FAR = {'l': (186, 197, 196), 's': (148, 163, 168)}
-FAR_BEATS = [['........ll..',
-              '.......lls..',
-              '......lls...',
-              'l....lls....',
-              '.llllllssss.',
-              '....sss.....'],
-             ['............',
-              '......lll...',
-              '.....llls...',
-              'l...llls....',
-              '.llllllssss.',
-              '....sss.....'],
-             ['............',
-              '............',
-              '............',
-              'l...........',
-              '.lllllllssss',
-              '...sssssss..'],
-             ['............',
-              '............',
-              'l...........',
-              '.llllllssss.',
-              '....llss....',
-              '.....ls.....']]
-
-
-def far_egret(frame):
-    pixels = drawn(12, 6)
-    for row, line in enumerate(FAR_BEATS[frame]):
-        for column, mark in enumerate(line):
-            if mark in FAR:
-                pixels[row, column] = (*FAR[mark], 255)
-
-    return picture_of(pixels)
-
-
-# a tabby curled up with its chin on its paws and its tail brought round: as it breathes out, as it breathes in, and
-# with one ear turned to whoever steps ashore
-TABBY = {'k': (14, 16, 18), 'd': (44, 34, 28), 's': (62, 44, 32), 'm': (98, 76, 50), 'b': (132, 107, 72), 'l': (166, 138, 94),
-         'w': (221, 216, 192), 'g': (178, 170, 140), 'c': (196, 134, 122)}
-ASLEEP = [['...................',
-           '..........kkkkkk...',
-           '..k...k.kklslslkk..',
-           '.kbk.kbklbslsbsblk.',
-           '.kbcklbkbbsbsbbbblk',
-           '.kbbsbbbdbbbbbbmmbk',
-           'kbbbbbbbdbbbbbmbbbk',
-           'kwbddbbmdbbbbmbbbmk',
-           'kcwwbbgmddmmmmbbmmk',
-           '.kwwggdslllsllsllk.',
-           '..kkkkkkkkkkkkkkk..'],
-          ['..........kkkkkk...',
-           '........kklslslkk..',
-           '..k...k.klbslsbsblk',
-           '.kbk.kbklbsbsbsbblk',
-           '.kbcklbkbbsbsbbbbbk',
-           '.kbbsbbbdbbbbbbmmbk',
-           'kbbbbbbbdbbbbbmbbbk',
-           'kwbddbbmdbbbbmbbbmk',
-           'kcwwbbgmddmmmmbbmmk',
-           '.kwwggdslllsllsllk.',
-           '..kkkkkkkkkkkkkkk..']]
-ASLEEP.append([*ASLEEP[0][:2], '....k.k.kklslslkk..', '..kbkkbklbslsbsblk.', *ASLEEP[0][4:]])
-
-
-def cat(frame):
-    lines = ASLEEP[frame]
-    pixels = drawn(len(lines[0]), len(lines))
-    for row, line in enumerate(lines):
-        for column, mark in enumerate(line):
-            if mark in TABBY:
-                pixels[row, column] = (*TABBY[mark], 255)
-
-    return shadowed(picture_of(pixels), spread=1)
 
 
 def wake(pixels, stem, reach, frame):

@@ -2,7 +2,7 @@
 the shear legs, the smith's forge, the falls, the quarry's pieces and sawn faces, the shade under its
 roofs, the yard's rock before the flood and the rims the lightning lays.
 
-    ~/flux3-env/bin/python concepts/stages/phnom-da/scripts/pd_zone_cut.py [part ...]
+    ~/ComfyUI-Installs/ComfyUI/ComfyUI/.venv/bin/python3 concepts/stages/phnom-da/scripts/pd_zone_cut.py [part ...]
 
 One seed a piece, so a rerun gives the same pictures.
 """
@@ -17,7 +17,7 @@ from pd_fx_tools import glow, wavy
 from pd_zone_cut_adrift import adrift
 from pd_zone_cut_afloat import afloat
 from pd_zone_cut_blown import blown_things
-from pd_zone_cut_buffalo import swimmers
+from pd_painted_swimmers import cut_swimmers
 from pd_zone_cut_crane import crane
 from pd_zone_cut_falls import falls
 from pd_zone_cut_face import camp_face, yard_face
@@ -75,7 +75,7 @@ def rock_faces():
 PARTS = {'walls': (walls, SCENERY), 'beam': (spur_beam, None), 'seep': (seep, None), 'crane': (crane, 56), 'smithy': (smithy, None), 'strikes': (strikes, None), 'falls': (falls, None), 'springs': (springs, None),
          'flash': (flash, None), 'props': (props, None), 'sawn': (faces, None), 'shades': (shades, None),
          'lit': (lit_tops, None), 'face': (rock_faces, None), 'hole': (hole_parts, None), 'rims': (rims, None), 'wall-rims': (wall_rims, None), 'scaffold': (scaffold_pieces, None),
-         'wind': (windblown, None), 'blown': (blown_things, None), 'swimmers': (swimmers, None), 'growth': (growth, None), 'near': (near_layers, 0), 'fore': (fore_layers, 0),
+         'wind': (windblown, None), 'blown': (blown_things, None), 'swimmers': (cut_swimmers, None), 'growth': (growth, None), 'near': (near_layers, 0), 'fore': (fore_layers, 0),
          'kingfisher': (kingfisher_flick, None), 'adrift': (adrift, None), 'afloat': (afloat, None), 'mirror': (mirrors, None), 'horse': (horses, None), 'clouds': (clouds, None), 'flames': (flames, None),
          'hearth': (hearths, None), 'shrines': (shrines, None), 'lights': (lights, None)}
 # where each part's pictures go: its folder in the mission's backdrops

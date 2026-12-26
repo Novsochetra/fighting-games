@@ -2,6 +2,7 @@ import { birdsAcross } from './sambor-prei-kuk-air.js';
 import { FIG_DOVES, FIG_LEAVES, pitDay } from './sambor-prei-kuk-fig-pit.js';
 import { CAMP_FIRE, FIG_LAMPS, GAP_DAY } from './sambor-prei-kuk-fig-lamps.js';
 import { landmark, plate, strip } from './sambor-prei-kuk-layers.js';
+import { BUTTERFLIES } from './sambor-prei-kuk-wings.js';
 
 // the leaves let the sun through in patches that move with them, each on its own floor's row
 const dapple = (at, row, name = 'fig-dapple-a') => ({
@@ -80,7 +81,7 @@ const FIG_AIR = [
   CANDLES,
   birdsAcross([{ from: -40, to: 640, y: 54, speed: 0.8, every: 1500, start: 240 }], 0.3),
   FIG_DOVES,
-  { kind: 'butterflies', plane: 'back', count: 3, top: 90, bottom: 130, drift: 0.6 },
+  { ...BUTTERFLIES, count: 3, top: 90, bottom: 130, drift: 0.6 },
   ...pitDay({ ...beam(330, 10), alpha: 0.3 }),
   NEAR_BEAMS,
   GAP_DAY,

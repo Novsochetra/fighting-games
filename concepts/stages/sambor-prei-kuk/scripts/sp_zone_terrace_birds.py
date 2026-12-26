@@ -1,6 +1,5 @@
-"""The two birds of the Lion Terrace: the hornbill, out of the road's own (`hornbill-sit`), darker for a white sky, with
-no perch of its own as it sits on the hoist's boom, and a spotted dove on the pavilion's roof, drawn here: it rests, looks
-about and pecks at the coping.
+"""The hornbill of the Lion Terrace, out of the road's own (`hornbill-sit`), darker for a white sky, with no perch of its
+own as it sits on the hoist's boom. The dove on the pavilion's roof is cut in sp_painted_birds.py.
 """
 import numpy as np
 from PIL import Image
@@ -12,41 +11,6 @@ from sp_dress_kit import FOLDER
 DARKER, CASQUE = 0.72, (1.12, 1.08, 0.9)
 # the row its own branch lies on, and the columns of it either side of its feet
 BRANCH, FEET = slice(14, 18), (6, 13)
-# dark enough that all but the sun's rim on its breast stands out against a white cloud
-DOVE = {
-    'r': (248, 228, 188), 'g': (146, 142, 140), 'n': (98, 98, 106), 'c': (204, 164, 126), 'b': (164, 124, 96),
-    'w': (122, 98, 86), 'v': (94, 80, 78), 'd': (68, 68, 78), 's': (46, 54, 68), 'e': (30, 34, 42), 'k': (62, 58, 62),
-    'f': (188, 98, 68), 'p': (226, 214, 188),
-}
-# plump, its breast to the sun, the speckled patch on its neck, its wing folded over a short tail
-BODY = """
-...rccnsp.....
-..rcccbpsww...
-.rccccbwwwww..
-.rccccbbwwwwv.
-..cccbbbwvvvdd
-...cbbbbbdd.ss
-....bbbbb.....
-.....f.f......
-"""
-# at rest, its head cocked at the flags, looking back over its shoulder: each head's rows, then where it is laid
-HEADS = [
-    ("..rgg.\n.rgggn\nkgeggn\n.rggn.", (1, 0)),
-    ("..rgg.\n.gggnn\nkgegnn\nk.ggn.", (1, 1)),
-    (".rgg..\nrgggn.\nrggegk\n.ggnn.", (3, 0)),
-]
-# and bowed over a crumb on the coping
-PECKING = """
-.......wwv....
-....nspwwwwv..
-...ggspwwwwwvd
-..gggnbwwwvvdd
-.rgegcbbwwvdss
-.kggrccbbbbd..
-.k..rcccbbb...
-.....ccbbb....
-......f.f.....
-"""
 
 
 def sitting(name):
@@ -102,24 +66,3 @@ def hornbill(frame):
     picture[picture[..., 3] == 0] = 0
 
     return posed(picture, frame)
-
-
-def stamped(picture, rows, left, top):
-    for y, row in enumerate(rows):
-        for x, mark in enumerate(row):
-            if mark != '.':
-                picture[top + y, left + x] = (*DOVE[mark], 255)
-
-
-def dove(frame):
-    picture = np.zeros((11, 15, 4), np.uint8)
-    if frame == len(HEADS):
-        stamped(picture, PECKING.strip('\n').split('\n'), 0, 2)
-
-        return picture
-
-    stamped(picture, BODY.strip('\n').split('\n'), 0, 3)
-    head, (left, top) = HEADS[frame]
-    stamped(picture, head.split('\n'), left, top)
-
-    return picture

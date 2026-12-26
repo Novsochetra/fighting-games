@@ -9,54 +9,12 @@ from pd_art import graded
 from pd_dress_hill_lift import finished, lift
 from pd_kit_drips import spikes
 from pd_kit_matter import calmed, cells, ramp, shaded
+from pd_painted_bats import passing
 from pd_rides_limb import limb
 from pd_rides_matter import edges, spread
 from pd_rides_roots import grown
 
-BAT = [(34, 25, 24), (112, 82, 70)]
-WINGS = [
-    ['x.......x', 'xx.....xx', '.oxx.xxo.', '...xxx...', '....x....'],
-    ['.........', '.xx...xx.', 'xoxxxxxox', '...xxx...', '....x....'],
-    ['.........', '...x.x...', '.xxxxxxx.', 'xox.x.xox', 'x.......x'],
-    ['.........', '.xx...xx.', 'xoxxxxxox', '...xxx...', '....x....'],
-]
-SMALL = [
-    ['x.....x', 'xx...xx', '.xxxxx.', '...x...'],
-    ['.......', 'xxx.xxx', '.xxxxx.', '...x...'],
-    ['.......', '..x.x..', '.xxxxx.', 'xx...xx'],
-    ['.......', 'xxx.xxx', '.xxxxx.', '...x...'],
-]
 NEAR = ramp('#120e0d', '#1b1513', '#261d19', '#33271f', '#403226', '#4e3e2e', '#5c4b38')
-
-
-def stamp(canvas, rows, left, top):
-    for y, row in enumerate(rows):
-        for x, letter in enumerate(row):
-            if letter != '.' and 0 <= top + y < canvas.shape[0] and 0 <= left + x < canvas.shape[1]:
-                canvas[top + y, left + x] = (*BAT[letter == 'o'], 255)
-
-
-def flock(size, count, seed):
-    """Four frames of a flock: thick in its middle, thin where it begins and ends, every bat on a beat
-    of its own and darting a pixel or two."""
-    width, height = size
-    random = np.random.default_rng(seed)
-    taken = []
-    while len(taken) < count:
-        x = int(np.clip(random.normal(0.5, 0.23), 0.02, 0.98) * (width - 12))
-        y = int(np.clip(random.normal(0.45, 0.24), 0, 1) * (height - 9)) + 2
-        if all(abs(x - near_x) > 9 or abs(y - near_y) > 6 for near_x, near_y in taken):
-            taken.append((x, y))
-
-    frames = [np.zeros((height, width, 4), np.uint8) for _ in range(4)]
-    for i, (x, y) in enumerate(taken):
-        wings = SMALL if i % 3 else WINGS
-        beat = int(random.integers(0, 4))
-        for frame, canvas in enumerate(frames):
-            dart = round(np.sin((frame + beat) / 2 * np.pi) * 1.5)
-            stamp(canvas, wings[(frame + beat) % 4], x + dart, y + (frame + beat) % 2)
-
-    return frames
 
 
 def loose_stones(seed=6):
@@ -129,8 +87,8 @@ def near_roots(size=(150, 230), seed=12):
 
 def pictures():
     out = {}
-    for frame, canvas in enumerate(flock((250, 130), 44, 5)):
-        out[f'ride/bats-{frame}'] = Image.fromarray(canvas)
+    for frame, bats in enumerate(passing((250, 130), 44, 5)):
+        out[f'ride/bats-{frame}'] = bats
     for frame, canvas in enumerate(loose_stones()):
         out[f'ride/stones-{frame}'] = Image.fromarray(canvas)
     for frame in range(4):

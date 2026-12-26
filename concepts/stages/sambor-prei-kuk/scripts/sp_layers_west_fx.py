@@ -11,7 +11,6 @@ from scipy import ndimage
 
 from sp_art import GAME, save
 from sp_layers_west_kit import FOLDER, image, turned
-from sp_zone_ravine_birds import flying
 
 BAYER = np.array([[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]]) / 16 + 1 / 32
 SUN = (255, 226, 164)
@@ -123,7 +122,6 @@ FX = {
     'shaft-thin': lambda: shaft(20, 170, 8),
     'dapple-long': lambda: dapple(90, 10, 4),
     'dapple-short': lambda: dapple(52, 8, 9),
-    **{f'hornbill-{i}': (lambda i=i: flying(i)) for i in range(3)},
     **{f'egret-fly-{i}': (lambda i=i: egret(i)) for i in range(4)},
 }
 

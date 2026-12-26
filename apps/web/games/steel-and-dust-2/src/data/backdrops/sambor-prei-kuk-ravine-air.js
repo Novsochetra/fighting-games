@@ -1,3 +1,5 @@
+import { KITES } from './sambor-prei-kuk-wings.js';
+
 // what moves in the ravine's heat: kites over it, heat off its bed, the wind on its rims, seeds off
 // the fig at its end
 export const RAVINE_STIR = [
@@ -9,10 +11,7 @@ export const RAVINE_STIR = [
       ...[700, 780].map((x) => ({ x, y: 138 })),
     ],
   },
-  {
-    ...{ kind: 'vultures', plane: 'back', count: 3, turn: 0.011 },
-    ...{ x: 220, y: 58, radius: 40, drift: 0.2 },
-  },
+  { ...KITES, count: 3, turn: 0.011, x: 220, y: 58, radius: 40, drift: 0.2 },
   {
     ...{ kind: 'gusts', plane: 'back', color: 'windStreaks' },
     ...{ count: 15, speed: -2.4, length: 34, top: 100, bottom: 198, drift: 0.8, alpha: 0.7 },

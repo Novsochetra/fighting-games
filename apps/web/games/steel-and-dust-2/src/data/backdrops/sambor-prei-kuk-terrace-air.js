@@ -1,5 +1,6 @@
 import { candleLight, candlesLight, lampsOf } from './sambor-prei-kuk-lamps.js';
 import { TERRACE_DOVES, dove } from './sambor-prei-kuk-terrace-doves.js';
+import { BUTTERFLIES } from './sambor-prei-kuk-wings.js';
 
 const HOT_WIND = { kind: 'gusts', plane: 'back', color: 'windStreaks', drift: 1 };
 const GRIT = { kind: 'sandDrift', plane: 'front', drift: 1, top: 164, bottom: 188 };
@@ -145,13 +146,5 @@ export const TERRACE_AFTER = [
     fleck: true,
   },
   // before the flowers, below the dark doorway, where two pale wings would look out like eyes
-  {
-    kind: 'butterflies',
-    plane: 'front',
-    count: 4,
-    top: 158,
-    bottom: 186,
-    drift: 0.8,
-    margined: true,
-  },
+  { ...BUTTERFLIES, plane: 'front', count: 4, top: 158, bottom: 186, drift: 0.8 },
 ];

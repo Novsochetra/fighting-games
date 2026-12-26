@@ -1,6 +1,7 @@
 import { COURT_LAMPS_FX, COURT_LAMPS_LIT, COURT_NICHE_LAMPS } from './phnom-da-air-court-lamps.js';
 import { LOOSE_SAIL, LOOSE_SAIL_FX } from './phnom-da-air-court-sail.js';
 import { COURT_WATER, COURT_WATER_FX, playing } from './phnom-da-air-court-water.js';
+import { FLOCK } from './phnom-da-flock.js';
 
 const daylight = (lights) => ({
   kind: 'lightSprites',
@@ -67,7 +68,7 @@ export const COURT_AIR = {
     GLINTS,
     ...SUN_SHOWER,
     drops(6),
-    { kind: 'birds', plane: 'back', period: 900, y: FLOCK_ROW },
+    { ...FLOCK, period: 900, y: FLOCK_ROW },
     ...COURT_WATER,
     ...COURT_NICHE_LAMPS,
     LOOSE_SAIL,
@@ -90,7 +91,7 @@ export const COURT_AIR = {
       ['sun-fan', 156, 56, 0.6, 420],
       ['halo-sun', 20, 24, 0.8, 380],
     ]),
-    { kind: 'birds', plane: 'back', period: 420, y: FLOCK_ROW },
+    { ...FLOCK, period: 420, y: FLOCK_ROW },
     petals(10, 0.3),
   ],
   fx: [...COURT_WATER_FX, ...COURT_LAMPS_FX, ...LOOSE_SAIL_FX, 'court-road-dusk'],

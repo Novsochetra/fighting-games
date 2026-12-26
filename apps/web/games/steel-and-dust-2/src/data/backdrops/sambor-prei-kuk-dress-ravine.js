@@ -77,9 +77,9 @@ export const RAVINE_PIECES = {
   'ra-wash': animated(frames('ra-wash', 16), 8, { sink: 8 }),
   // the trunk under the rope bridge's far end, day on one side of it and lamplight on the other
   'ra-column': ON_SHADOW,
-  // a cleft in the west rim's face and the monitor whose den it is, his tail down over the straw
+  // a cleft in the west rim's face and the monitor whose den it is, half out of it
   'ra-den': {},
-  'ra-den-tail': animated(beats('ra-den-tail', '0000123321011232'), 13),
+  'ra-den-monitor': animated(beats('ra-den-monitor', '0000010000022000'), 13),
   // the crack in the roof under the road out, the dust in its light and the rock that came down with it
   'ra-day-crack': {},
   'ra-day-dust': animated(frames('ra-day-dust', 12), 10),

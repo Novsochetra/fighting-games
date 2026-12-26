@@ -14,6 +14,7 @@ import { DAY_ON_ROAD, DAY_ON_WATER, DAY_PICTURES, SHAFTS_OF_DAY } from './phnom-
 import { FRONT_PICTURES, FRONT_PLANTS } from './phnom-da-front-fields.js';
 import { LEDGES } from './phnom-da-rice-fields.js';
 import { ON_WATER, SHADE_PICTURES, UNDER } from './phnom-da-shade-fields.js';
+import { FLOCK } from './phnom-da-flock.js';
 
 const { at } = gridOf(4);
 
@@ -103,7 +104,7 @@ export const FIELDS_AIR = {
   ],
   ambient: [
     { kind: 'mist', plane: 'back', y: 150, height: 14, drift: 0.3, strength: 0.4 },
-    { kind: 'birds', plane: 'back', period: 2600, y: 62 },
+    { ...FLOCK, period: 2600, y: 62 },
     SHAFTS_OF_DAY,
     SWALLOWS,
     UNDER,

@@ -11,6 +11,7 @@ import {
   torchLight,
 } from './sambor-prei-kuk-lamps.js';
 import { wideFar, wideMid, wideNear } from './sambor-prei-kuk-wide-layers.js';
+import { BUTTERFLIES } from './sambor-prei-kuk-wings.js';
 
 // in the sun a full glow bleaches the flame
 const SUNLIT = 0.5;
@@ -75,10 +76,7 @@ const FOREST_AIR = [
   { kind: 'motes', plane: 'front', count: 10, drift: 1.1, top: 50, bottom: 186 },
   { kind: 'leaves', plane: 'front', count: 22, drift: 1.1, wind: 0.14, fleck: true },
   { kind: 'leaves', plane: 'back', count: 14, drift: 0.5, wind: 0.1, color: 'seeds' },
-  {
-    ...{ kind: 'butterflies', plane: 'back', margined: true },
-    ...{ count: 4, top: 110, bottom: 170, drift: 0.6 },
-  },
+  { ...BUTTERFLIES, count: 4, top: 110, bottom: 170, drift: 0.6 },
   birdsAcross([{ from: -60, to: 900, y: 66, speed: 0.9, every: 1500, start: 60 }], 0.35),
 ];
 

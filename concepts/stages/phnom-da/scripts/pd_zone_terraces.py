@@ -1,7 +1,7 @@
 """The Brick Terraces' own art, into `assets/backdrops/phnom-da/terraces/`; `--look out.png` also lays
 the pieces named on one sheet at 3x.
 
-    ~/flux3-env/bin/python concepts/stages/phnom-da/scripts/pd_zone_terraces.py [vaults backs stones smalls] [--look out.png]
+    ~/ComfyUI-Installs/ComfyUI/ComfyUI/.venv/bin/python3 concepts/stages/phnom-da/scripts/pd_zone_terraces.py [vaults backs stones smalls] [--look out.png]
 """
 import sys
 

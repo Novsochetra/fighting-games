@@ -6,6 +6,7 @@ from PIL import Image
 import pd_fx_falls as falls
 from pd_art import BACKDROPS, graded
 from pd_fx_tools import wavy
+from pd_painted_birds import shaded_egret
 from pd_rides_hoist_water import shaft_look
 from pd_water import whole
 
@@ -19,10 +20,6 @@ ARCADE = dict(first=12, wide=152, middle=50, spring=68, ring=29.5)
 PLAIN = (0, 84, 112, 148)  # nothing but brick, on the terraces' last wall
 DAY = np.array((244, 236, 200), float)
 FALL = dict(x=129, wide=7, top=64)
-# on its one leg, its neck drawn up in an S, dark against the light
-EGRET = ('...11......', '11111......', '...11......', '....11.....', '....11.....', '...11......', '...1111....',
-         '...1111111.', '....1111111', '.....11111.', '......11...', '......2....', '......2....', '......2....',
-         '.....22....')
 
 
 def haze():
@@ -97,10 +94,8 @@ def fallen_block(out):
     for row in range(6):
         left, right = 92 + max(0, 2 - row), 108 - max(0, 1 - row)
         out[WATER - 6 + row, left:right] = (206, 196, 160) if row == 0 else (150, 134, 108) if row < 4 else (104, 92, 80)
-    for row, line in enumerate(EGRET):
-        for column, spot in enumerate(line):
-            if spot != '.':
-                out[WATER - 6 - len(EGRET) + row, 95 + column] = (92, 84, 76) if spot == '1' else (62, 54, 52)
+    egret = np.asarray(shaded_egret()).astype(float)
+    lay(out, egret, 94, WATER - 6 - len(egret))
 
 
 def water(out, frame):

@@ -26,9 +26,9 @@ export const PHNOM_DA_CANAL_DRESS = {
   // the fig gives in the gusts and comes back
   'canal-fig': inOrder('canal-fig', [0, 1, 1, 2, 1, 1, 0, 0, 1, 2, 2, 1, 0, 0], 11),
   'canal-snag': { live: true },
-  // it dries itself on its branch till the ferry is under it, and leaves
-  'canal-cormorant': {
-    ...played('canal-cormorant', [0, 1, 0, 2, 3, 4], 5),
+  // it sits on its branch till the ferry is under it, and leaves
+  'canal-crow': {
+    ...played('canal-crow', [0, 1, 0, 2, 3, 4], 5),
     bolts: { rests: 4, restPeriod: 38, wings: 2, near: 62, speed: 2.4, rise: 1.1 },
   },
   // it holds its wings out to the wind till somebody is close

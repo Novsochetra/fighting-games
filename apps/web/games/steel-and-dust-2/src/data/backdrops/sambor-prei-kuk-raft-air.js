@@ -1,3 +1,5 @@
+import { BUTTERFLIES, FLOCK } from './sambor-prei-kuk-wings.js';
+
 // the air of the Old Moat's ride: x from the zone's left wall, y a screen row
 
 // the lamp in the embankment's niche, at the ruins' depth
@@ -93,10 +95,10 @@ export const RAFT_AIR = [
   FERRY_IN_WATER,
   FOOT_RINGS,
   TORCH_ON_LANDING,
-  { kind: 'birds', plane: 'back', period: 1300, y: 50 },
+  { ...FLOCK, period: 1300, y: 50 },
   { kind: 'glints', plane: 'back', count: 30, top: 148, bottom: 188, drift: 0.6 },
   { kind: 'glints', plane: 'front', count: 14, top: 192, bottom: 214, drift: 1 },
-  { kind: 'butterflies', plane: 'back', count: 3, top: 130, bottom: 178, drift: 0.8 },
+  { ...BUTTERFLIES, count: 3, top: 130, bottom: 178, drift: 0.8 },
   { kind: 'motes', plane: 'back', count: 8, drift: 0.4, top: 60, bottom: 170 },
   { kind: 'leaves', plane: 'front', count: 3, drift: 1.1, wind: 0.2, fleck: true },
 ];

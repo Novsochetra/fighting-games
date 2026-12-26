@@ -2,8 +2,8 @@
 offerings of every zone, into `assets/backdrops/phnom-da/` (`dress/`, `decks/`) and the
 breakables' and the barricade's sheets into `assets/sprites/lake/`.
 
-    ~/flux3-env/bin/python pd_dress_water.py            # all of it
-    ~/flux3-env/bin/python pd_dress_water.py look.png   # and a labelled contact sheet at 3x
+    ~/ComfyUI-Installs/ComfyUI/ComfyUI/.venv/bin/python3 pd_dress_water.py            # all of it
+    ~/ComfyUI-Installs/ComfyUI/ComfyUI/.venv/bin/python3 pd_dress_water.py look.png   # and a labelled contact sheet at 3x
 
 One thing is cut off its sheet by _tools, cleaned and outlined by _finish, coloured by _paint, and
 stands, swings, burns or floats by _motion and _alight. The pieces, by kind: _land (fields), _lamps

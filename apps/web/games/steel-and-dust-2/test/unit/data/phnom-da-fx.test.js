@@ -40,6 +40,19 @@ describe("Phnom Da's light and water", () => {
     }
   });
 
+  it('draws no bird out of boxes: each is cut from a painting, and loaded', () => {
+    const flocks = Object.values(PHNOM_DA.scenes)
+      .flatMap(({ ambient, phaseTwo = [], afterBoss = [] }) => [
+        ...ambient,
+        ...phaseTwo,
+        ...afterBoss,
+      ])
+      .filter(({ kind }) => kind === 'birds');
+
+    expect(flocks.length).toBeGreaterThan(3);
+    flocks.forEach(({ frames }) => expect(PHNOM_DA_FX).toEqual(expect.arrayContaining(frames)));
+  });
+
   it('flashes in the sky of every zone with thunder, as often as it rolls', () => {
     const stormy = MISSIONS.flatMap(({ zones }) => zones).filter(
       ({ ambience }) => ambience?.thunder,

@@ -1,5 +1,5 @@
 """The stilt village's own art, drawn for its spec (`21-phnom-da-village.js`): the houses, roofs and
-stalls the fight runs over and under. Run with `~/flux3-env/bin/python`; the same pictures each time.
+stalls the fight runs over and under. Run with `~/ComfyUI-Installs/ComfyUI/ComfyUI/.venv/bin/python3`; the same pictures each time.
 
     pd_zone_village.py [look.png]
 """
@@ -8,7 +8,7 @@ import sys
 import numpy as np
 
 from pd_art import save, sheet
-from pd_zone_village_birds import BIRDS
+from pd_painted_birds import VILLAGE_BIRDS
 from pd_zone_village_floors import FLOORS
 from pd_zone_village_homes import headman_house, headman_vine
 from pd_zone_village_hung import HUNG
@@ -43,6 +43,7 @@ DECKS = {
 
 DRESS = {
     'long-wall': long_wall,
+    **VILLAGE_BIRDS,
     'headman': headman_house,
     'goods': goods,
     'fish-rack': fish_rack,
@@ -54,7 +55,6 @@ DRESS = {
     'lamp-post': lamp_post,
     'crane': crane,
     'low-table': low_table,
-    **BIRDS,
     **FLOORS,
     **HUNG,
     **LAMPS,

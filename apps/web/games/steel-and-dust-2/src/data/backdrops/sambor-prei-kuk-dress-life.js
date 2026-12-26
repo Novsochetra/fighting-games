@@ -53,7 +53,7 @@ export const LIVING_PIECES = {
       ],
     },
   }),
-  // a moon moth on the Dig's covers, and one asleep under the Gallery's ledge
+  // a moth on the Dig's covers, and a bat asleep under the Gallery's ledge
   'moth-tell': animated(['dig-moth-0', 'dig-moth-1'], 6),
   'moth-flight': animated(beats('dig-moth', '2020202'), 4),
   'dig-bat': animated(beats('dig-bat', '000000100000020000'), 22),

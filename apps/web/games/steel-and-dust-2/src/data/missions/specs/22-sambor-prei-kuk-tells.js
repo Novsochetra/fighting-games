@@ -13,7 +13,7 @@ export const DOVE_TELL = {
   flees: true,
 };
 
-// under the ground, where no dove would sit, a moon moth
+// under the ground, where no dove would sit, a moth
 export const MOTH_TELL = {
   ...DOVE_TELL,
   sprite: 'moth-tell',

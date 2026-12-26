@@ -5,7 +5,6 @@ dress/dig-prop-block       that foot alone, as it falls and stays as a step (40 
 dress/dig-prop-log-fallen  the log knocked flat, its wedge beside it
 dress/dig-shore            two poles leant into an earth face, lagging boards behind their heads
 dress/dig-heap             what came down with him: fresh earth, brick, a broken slab, torn roots
-dress/dig-rat              a rat that runs off
 dress/dig-drain            an old drain under the floor, water lit in it
 dress/dig-pier             a pier of the footing under the store's floor
 
@@ -15,7 +14,7 @@ Run after sp_kits.py dig, and sp_zone_dig_faces.py after it: ~/ComfyUI-Installs/
 import numpy as np
 
 from sp_zone_dig_draw import LOG, block, cracked, lay, lit_edges, log, sag, save
-from sp_zone_dig_heap import drain, heap, rat
+from sp_zone_dig_heap import drain, heap
 
 # a prop holds its block this high (22-sambor-prei-kuk-dig.js and timber-props.js); the step it leaves
 POST, STEP, CROWN = 40, 32, 7
@@ -93,7 +92,6 @@ def main():
     cracked(block((20, 26), random, crown=2, bite=4), (3, 12), random, 9)
     save(shore(random), 'dress/dig-shore')
     save(heap(random), 'dress/dig-heap')
-    save(rat(), 'dress/dig-rat')
     save(drain(random), 'dress/dig-drain')
     save(block((40, 16), random, bite=0), 'dress/dig-pier')
 

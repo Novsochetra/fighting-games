@@ -14,6 +14,7 @@ import {
   UNDER_THE_HOIST,
   WATER_LIGHT,
 } from './phnom-da-air-terraces-water.js';
+import { FLOCK } from './phnom-da-flock.js';
 
 const LEFT = -150;
 const DRY = 900;
@@ -81,7 +82,7 @@ export const TERRACES_AIR = {
     ...rainOver(LEFT, DRY, 0.28, 260),
     ...rainOver(LEFT, 420, 0.4, 200),
     DAY,
-    { kind: 'birds', plane: 'back', period: 1500, y: 58 },
+    { ...FLOCK, period: 1500, y: 58 },
     { kind: 'mist', plane: 'back', y: 160, height: 14, drift: 0.3, strength: 0.35 },
     { kind: 'loops', plane: 'road', loops: [...ROOTED, ...STAIRS, ...FALLS, SMOKE] },
     ...TERRACES_LIFE,
