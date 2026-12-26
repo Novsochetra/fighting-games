@@ -118,7 +118,7 @@ describe('the hero select cards', () => {
     }
   });
 
-  // the Angkor Warrior's raised dav and Red Storm's hook reached above the window and were cut off
+  // the Angkor Warrior's raised dav and, once, Red Storm's hook reached above the window and were cut off
   it.each(HEROES_WITH_DRAWN_CARDS)(
     'shows all of the %s hero in the middle, down to his feet',
     (id) => {

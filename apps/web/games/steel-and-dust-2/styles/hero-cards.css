@@ -163,10 +163,9 @@
   animation: hero-idle var(--duration-sprite-idle) var(--easing-step-6) infinite;
 }
 
-/* the Angkor Warrior's dav, raised, burns up above the window, and Red Storm's hook swings through
-   there, so theirs starts 18 px higher, over the top of the frame, to show them whole */
-.hero-card[data-hero='angkor'][data-depth='0'] .hero-art,
-.hero-card[data-hero='redstorm'][data-depth='0'] .hero-art {
+/* the Angkor Warrior's dav, raised, burns up above the window, so his starts 18 px higher, over the
+   top of the frame, to show the star that flares at its point */
+.hero-card[data-hero='angkor'][data-depth='0'] .hero-art {
   height: calc(var(--px) * 98px);
   margin-top: calc(var(--px) * -18px);
   background-position: 0 calc(var(--px) * -14px);
