@@ -26,7 +26,6 @@ const RAVINE_LAMPS = lampsOf([
 const RAVINE_AIR = [
   RAVINE_LAMPS,
   ...RAVINE_STIR,
-  // a hornbill crosses the ravine now and then, high over the bed
   birdsAcross([{ from: -60, to: 1240, y: 74, speed: 0.9, every: 620, start: 120 }], 0.4),
 ];
 

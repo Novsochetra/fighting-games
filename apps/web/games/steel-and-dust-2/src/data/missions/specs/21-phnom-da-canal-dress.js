@@ -32,7 +32,7 @@ const NEAR_STAGE = [
 ];
 
 const FAR_LANDING = [
-  [FAR_STAGE + 65, 'canal-cat'],
+  [FAR_STAGE + 72, 'canal-cat'],
   [at(75) + 24, 'rice-b'],
   [at(75) + 52, 'canal-baskets'],
 ];

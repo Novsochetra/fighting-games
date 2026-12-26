@@ -45,9 +45,9 @@ export const RAFT_DRESS = [
   [1090, 'fo-grass-low'],
   // and what lives on it: an egret on a stump and one on the snag's nest, a kingfisher on the post,
   // frogs on the lotus, dragonflies over it
-  [307, 'egret-small', 163],
+  [307, 'egret', 163],
   [455, 'kingfisher-small', 186],
-  [783, 'egret-small', 203],
+  [783, 'egret', 203],
   [222, 'frog', 131],
   [876, 'frog', 127],
   [248, 'dragonfly', 152],

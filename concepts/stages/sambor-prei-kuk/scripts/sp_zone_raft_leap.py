@@ -37,10 +37,10 @@ def leaps(out, t, picture):
 
 def poses():
     """the way it points along its flight: up, over, level, down and nearly in"""
-    rises = animal('bs-life-moat', 4, box=(0, 0, 34, 32), height=19, **BRIGHT)
-    turns = animal('kk-life-critters', 7, width=20, sat=0.45, light=1.05)
-    level = animal('np-life-fish', 1, width=21, flip=True, **BRIGHT)
-    falls = animal('np-life-fish', 2, width=20, **BRIGHT)
+    rises = animal('bs-life-moat', 4, box=(0, 0, 34, 32), by=1.5, **BRIGHT)
+    turns = animal('kk-life-critters', 7, by=1.5, sat=0.45, light=1.05)
+    level = animal('np-life-fish', 1, by=2.5, flip=True, **BRIGHT)
+    falls = animal('np-life-fish', 2, by=2.5, **BRIGHT)
 
     return rises, turns, level, falls, falls.rotate(-40, expand=True, resample=Image.Resampling.NEAREST)
 

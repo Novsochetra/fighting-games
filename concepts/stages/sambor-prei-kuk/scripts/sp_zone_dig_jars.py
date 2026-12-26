@@ -124,7 +124,7 @@ def sleeper():
     """The painted dove asleep on the straw she brought in, down in it past her feet."""
     out = np.zeros((15, 28, 4))
     random = np.random.default_rng(3)
-    dove = np.asarray(animal('pk-life-birds', 9, width=18, flip=True, sat=0.7, light=0.8))
+    dove = np.asarray(animal('pk-life-birds', 9, by=2, flip=True, sat=0.7, light=0.8))
     out[1:1 + len(dove), 4:4 + dove.shape[1]] = dove[:14]
 
     for _ in range(52):

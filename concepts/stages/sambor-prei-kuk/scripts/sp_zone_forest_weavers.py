@@ -28,10 +28,10 @@ FRAMES = [
 
 
 def birds():
-    sits = animal('bc-life-birds', 8, box=(90, 0, 113, 19), width=11, **BUFF)
+    sits = animal('bc-life-birds', 8, box=(90, 0, 113, 19), by=2, **BUFF)
     clings = sits.transpose(Image.Transpose.ROTATE_270)
 
-    return {'sits': sits, 'looks': sits.transpose(FLIP), 'clings': clings, 'beats': animal('bs-life-birds', 3, width=12, flip=True, **BUFF),
+    return {'sits': sits, 'looks': sits.transpose(FLIP), 'clings': clings, 'beats': animal('bs-life-birds', 3, by=2, flip=True, **BUFF),
             'goes_in': clings.crop((0, clings.height - 5, clings.width, clings.height))}
 
 

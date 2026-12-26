@@ -9,11 +9,11 @@ BEATS = [(1, None), (3, None), (4, (24, 0, 48, 23))]
 
 def dove_wings(i, bird):
     """a dove's picture on this frame: it is seen smaller as it flies off, each on its own beat"""
-    near = i + bird % 3
-    wide = 12 if near < 6 else 8 if near < 11 else 5
+    gone = i + bird % 3
+    by = 2 if gone < 6 else 3 if gone < 11 else 5
     number, box = BEATS[[0, 1, 2, 1][(i + bird) % 4]]
 
-    return animal('bs-life-birds', number, box=box, width=wide, flip=DOVES[bird][1][0] < 0, sat=0.7, light=1.05)
+    return animal('bs-life-birds', number, box=box, by=by, flip=DOVES[bird][1][0] < 0, sat=0.7, light=1.05)
 
 
 def dove_frames(count=14, frame=(170, 104), foot=(76, 96)):

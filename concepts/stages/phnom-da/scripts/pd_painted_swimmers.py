@@ -19,29 +19,29 @@ def foam(canvas, line, chest, frame):
     return canvas
 
 
-def cow_swims(frame, size=(52, 19)):
+def cow_swims(frame, size=(72, 28)):
     """Sunk to her back, her head up and rocking a row as she goes."""
-    swims = animal('bm-life-buffalo', 1, box=(0, 0, 75, 26), width=48, **RAIN)
+    swims = animal('bm-life-buffalo', 1, box=(5, 0, 75, 25), **RAIN)
     out = packed(size, (swims, 1, size[1] - 3 - (frame in (1, 2))))
 
-    return np.asarray(foam(out, size[1] - 2, 32, frame))
+    return np.asarray(foam(out, size[1] - 2, 50, frame))
 
 
-def cow_crosses(frame, size=(50, 16)):
+def cow_crosses(frame, size=(74, 22)):
     """The same two on their way out of the quarry."""
-    swims = animal('bm-life-buffalo', 0, box=(0, 0, 78, 20), width=46, **RAIN)
+    swims = animal('bm-life-buffalo', 0, box=(5, 0, 75, 19), **RAIN)
     out = packed(size, (swims, 2, size[1] - 3 - (frame == 2)))
 
-    return foam(out, size[1] - 2, 28, frame)
+    return foam(out, size[1] - 2, 46, frame)
 
 
-def calf_paddles(frame, size=(30, 11)):
-    swims = animal('pd-life-buffalo', 5, width=26, sat=0.6)
+def calf_paddles(frame, size=(33, 12)):
+    swims = animal('pd-life-buffalo', 5, sat=0.6)
     out = packed(size, (swims, 1, size[1] - 3 - (frame in (1, 2))))
 
-    return np.asarray(foam(out, size[1] - 2, 18, frame))
+    return np.asarray(foam(out, size[1] - 2, 21, frame))
 
 
 def cut_swimmers():
     return {**{f'cut-buffalo-{frame}': cow_crosses(frame) for frame in range(4)},
-            **{f'cut-calf-{frame}': Image.fromarray(calf_paddles(frame, (28, 10))) for frame in range(4)}}
+            **{f'cut-calf-{frame}': Image.fromarray(calf_paddles(frame)) for frame in range(4)}}

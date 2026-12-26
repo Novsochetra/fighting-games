@@ -32,8 +32,6 @@ export const LIVING_PIECES = {
   'egret-wary': animated([...beats('egret-wade', '0010220100'), ...frames('egret-off', 5)], 5, {
     flees: { rests: 10, restPeriod: 16, wings: 4, speed: 2.4, rise: 2.8 },
   }),
-  // a size down, on what stands in the moat as the rafts go by
-  'egret-small': animated(beats('egret-small', '0010220100'), 16),
   'kingfisher-small': animated(beats('kingfisher-small', '00001000'), 30),
   // a big barb out of the moat every six seconds
   'raft-leap': animated(beats('raft-leap', `${'0'.repeat(42)}123456789`), 7),

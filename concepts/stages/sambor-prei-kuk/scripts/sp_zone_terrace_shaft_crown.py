@@ -76,7 +76,7 @@ def nested(paint, foot, seed=7):
     for y, x in zip(*np.nonzero(dropped.values[..., 3])):
         paint.put(155 + int(x), foot - 9 + int(y) + (int(x) < 8), dropped.values[y, x, :3])
 
-    dove = np.asarray(animal('pk-life-birds', 9, height=12, flip=True, light=1.05))
+    dove = np.asarray(animal('pk-life-birds', 9, by=2, flip=True, light=1.05))
     for y, x in zip(*np.nonzero(dove[..., 3])):
         paint.put(191 + int(x), foot - 17 + int(y), dove[y, x, :3])
 

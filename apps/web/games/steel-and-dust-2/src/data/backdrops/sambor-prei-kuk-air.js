@@ -21,11 +21,14 @@ export const dustFront = (offsetY, alpha = 0.16) =>
   dust('dust-low-front', { parallax: 1.15, drift: 0.2, alpha, offsetY });
 
 const FLOWN = {
-  hornbill: { frames: ['hornbill-0', 'hornbill-1', 'hornbill-2', 'hornbill-1'], period: 9 },
+  greatEgret: {
+    frames: ['great-egret-0', 'great-egret-1', 'great-egret-2', 'great-egret-1'],
+    period: 9,
+  },
   egret: { frames: ['egret-fly-0', 'egret-fly-1', 'egret-fly-2', 'egret-fly-3'], period: 8 },
 };
 
-export const birdsAcross = (trails, parallax, kind = 'hornbill') => ({
+export const birdsAcross = (trails, parallax, kind = 'greatEgret') => ({
   kind: 'seaTrails',
   plane: 'back',
   color: 'bird',

@@ -70,7 +70,7 @@ def goods():
         lay(canvas, piece, left, 18 - piece.shape[0])
     box(canvas, 64, 15, 78, 17, GREENS[1])
     box(canvas, 63, 17, 79, 18, GREENS[0])
-    lay(canvas, np.asarray(fish(13, flip=False)), 65, 9)
+    lay(canvas, np.asarray(fish(flip=False)), 61, 9)
     glow_on(canvas, (59, 13), 30, 0.5)
     glow_on(canvas, (22, 6), 30, 0.55)
     lay(canvas, letters(OIL_LAMP, OIL_INKS), 57, 11)

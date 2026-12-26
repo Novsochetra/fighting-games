@@ -29,29 +29,29 @@ RAVINE = dict(sat=0.9, light=1.05)
 
 
 def moth():
-    rests, drawn_in, raised = (animal('bk-life-small', number, width=wide, sat=0.6, light=0.95)
-                               for number, wide in ((6, 20), (7, 19), (8, 18)))
+    rests, drawn_in, raised = (animal('bk-life-small', number, sat=0.6, light=0.95) for number in (6, 7, 8))
 
-    return [packed((21, 16), (way, 0, 15)) for way in (rests, drawn_in, raised)]
+    return [packed((26, 20), (way, 0, 19)) for way in (rests, drawn_in, raised)]
 
 
 def bat():
-    hangs = animal('tp-life-bats', 3, height=18, **DIM)
-    ways = [hangs, nudged(hangs, (0, 4, 5, 10), right=-1), nudged(hangs, (5, 13, hangs.width, 18), right=1)]
+    hangs = animal('pb-life-bats', 6, box=(7, 8, 19, 28), **DIM)
+    ways = [hangs, nudged(hangs, (0, 5, 5, 12), right=-1), nudged(hangs, (6, 15, hangs.width, 20), right=1)]
 
-    return [packed((12, 18), (way, 1, 17)) for way in ways]
+    return [packed((14, 20), (way, 1, 19)) for way in ways]
 
 
 def far_bats():
-    """Across the day from the holes, to the right: wings up, level, down."""
-    beats = [animal('tp-life-bats', number, width=13, cover=0.4, sat=0.5, light=0.55) for number in (0, 1, 2)]
+    """Across the day from the holes: wings up, half way, down."""
+    boxes = (8, 11, 23, 21), (17, 22, 31, 32), (0, 0, 14, 10)
+    beats = [animal('bk-life-bats', 4, box=box, sat=0.5, light=0.6) for box in boxes]
 
-    return [packed((13, 14), (beat, 0, foot)) for beat, foot in zip(beats, (13, 10, 11))]
+    return [packed((15, 11), (beat, 0, foot)) for beat, foot in zip(beats, (10, 9, 9))]
 
 
 def gecko():
-    clings = animal('bs-life-birds', 13, height=24, sat=0.7, light=0.9)
-    ways = [clings, nudged(clings, (0, 0, clings.width, 5), right=-1), nudged(clings, (0, 19, clings.width, 24), right=1)]
+    clings = animal('bs-life-birds', 13, by=2, sat=0.7, light=0.9)
+    ways = [clings, nudged(clings, (0, 0, clings.width, 5), right=-1), nudged(clings, (0, 18, clings.width, 23), right=1)]
 
     return [packed((16, 24), (way, 1, 23)) for way in ways]
 
@@ -60,7 +60,7 @@ def on_laterite(picture):
     values = np.asarray(picture).copy()
     mossy = (values[..., 3] > 0) & (values[..., 1] > values[..., 0].astype(int) + 8)
     # its eye's green stays
-    mossy[:12, 28:] = False
+    mossy[:13, 31:] = False
     light = values[mossy][:, :3] @ np.array([0.3, 0.59, 0.11]) / 255
     values[mossy, :3] = np.clip(light[:, None] * np.array([330, 226, 178]), 0, 255).astype(np.uint8)
 
@@ -69,19 +69,19 @@ def on_laterite(picture):
 
 def forest_monitor():
     """The stone it lies on is its own painting's, its green matched to the forest's laterite."""
-    lies = on_laterite(animal('bm-life-small', 5, box=(0, 0, 47, 31), width=42))
-    head = (29, 0, 42, 10)
+    lies = on_laterite(animal('bm-life-small', 5, box=(0, 0, 47, 31)))
+    head = (32, 0, 47, 11)
     ways = [lies, nudged(lies, head, down=-1), nudged(lies, head, right=1)]
 
-    return [packed((46, 30), (way, 2, 29)) for way in ways]
+    return [packed((51, 30), (way, 2, 29)) for way in ways]
 
 
 def ravine_monitor():
-    walks = animal('sp-life-small', 0, box=(0, 0, 44, 18), width=38, **RAVINE)
-    low = animal('sp-life-small', 0, box=(45, 0, 87, 18), width=36, **RAVINE)
-    ways = [walks, nudged(walks, (25, 0, 38, 12), down=-1), low, nudged(low, (24, 0, 36, 12), down=-1)]
+    walks = animal('sp-life-small', 0, box=(0, 0, 44, 18), **RAVINE)
+    low = animal('sp-life-small', 0, box=(45, 0, 87, 18), **RAVINE)
+    ways = [walks, nudged(walks, (28, 0, 43, 13), down=-1), low, nudged(low, (28, 0, 42, 13), down=-1)]
 
-    return [packed((38, 17), (way, 0, 16)) for way in ways]
+    return [packed((44, 19), (way, 0, 18)) for way in ways]
 
 
 # the row of the straw he lies on, and how far his picture hangs over the den's own (`ra-den`)
@@ -89,13 +89,13 @@ STRAW, HIGHER = 15, 19
 
 
 def den_monitor():
-    out_of_it = animal('sp-life-small', 0, box=(0, 0, 44, 18), width=38, flip=True, sat=0.7, light=0.8, air=(48, 66, 74), share=0.2)
-    head = (0, 0, 12, 8)
+    out_of_it = animal('sp-life-small', 0, box=(0, 0, 44, 18), flip=True, sat=0.7, light=0.8, air=(48, 66, 74), share=0.2)
+    head = (0, 0, 14, 9)
     ways = [out_of_it, nudged(out_of_it, head, down=-1), nudged(out_of_it, head, right=1)]
 
     # the den's last stone hides his hind legs
     before_him = strip(WIDE, [in_shade(*LAST)], height=TALL).crop((0, HIGHER, WIDE, TALL + HIGHER))
-    shown = [packed((WIDE, TALL), (way, 8, STRAW)) for way in ways]
+    shown = [packed((WIDE, TALL), (way, 5, STRAW)) for way in ways]
     for picture in shown:
         picture.paste((0, 0, 0, 0), (0, 0), before_him)
 
@@ -103,18 +103,18 @@ def den_monitor():
 
 
 def ravine_snake():
-    rears = animal('np-life-small', 8, height=13, **RAVINE)
+    rears = animal('np-life-small', 8, by=2, **RAVINE)
 
-    return [packed((20, 13), (way, 0, 12)) for way in (rears, nudged(rears, (9, 0, rears.width, 4), right=1))]
+    return [packed((22, 15), (way, 0, 14)) for way in (rears, nudged(rears, (10, 0, rears.width, 5), right=1))]
 
 
 def seep_dragonfly():
     """A size down from `dragonfly` and duller, so that it does not outshine the seep."""
-    return [packed((11, 7), (animal('np-life-insects', number, width=11, sat=0.5, light=0.85), 0, 6)) for number in (5, 6)]
+    return [packed((16, 10), (animal('np-life-insects', number, by=2, sat=0.5, light=0.85), 0, 9)) for number in (5, 6)]
 
 
 def court_hare():
-    sits = animal('sp-life-small', 13, height=17)
+    sits = animal('sp-life-small', 13, by=1.75)
 
     return [packed((15, 17), (way, 0, 16)) for way in (sits, nudged(sits, (0, 0, sits.width, 5), right=-1))]
 
@@ -128,7 +128,7 @@ def bees(frame, size=(30, 26)):
     for i, (wide, tall, start, rounds) in enumerate(RINGS):
         turn = start + rounds * frame * math.pi / 4
         x, y = round(size[0] / 2 + math.cos(turn) * wide), round(size[1] / 2 + math.sin(turn) * tall)
-        flies = animal('pv-life-insects', 12 + (frame + i) % 2, height=5, cover=0.4, air=(206, 186, 140), share=0.25)
+        flies = animal('pv-life-insects', 12 + (frame + i) % 2, air=(206, 186, 140), share=0.25)
         placed.append((flies.transpose(FLIP) if math.sin(turn) * rounds < 0 else flies, x - 2, y + 2))
 
     return packed(size, *placed)
@@ -142,7 +142,7 @@ DRESS = {
 
 
 def build():
-    rat = {'dress/dig-rat': animal('bk-life-small', 11, width=15, **DIM)}
+    rat = {'dress/dig-rat': animal('bk-life-small', 11, by=2, **DIM)}
 
     dress = {name: picture for small, cut in DRESS.items() for name, picture in frames(f'dress/{small}', cut()).items()}
 

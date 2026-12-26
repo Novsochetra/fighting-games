@@ -38,7 +38,7 @@ def catch(canvas, tip, spread, dip):
     heap = blank(canvas.shape[1], canvas.shape[0])
     for i, (left, top, turned) in enumerate(CATCH):
         silver = {} if (i + dip) % 3 == 0 else DULL
-        lay(heap, np.asarray(fish(14, flip=not turned, **silver)), left, top + dip)
+        lay(heap, np.asarray(fish(not turned, **silver)), left, top + dip)
     for x in range(heap.shape[1]):
         share = (x - tip[0] + spread[0] - 4) / (2 * spread[0] - 8)
         heap[tip[1] + spread[1] - 1 + round(20 * np.sin(np.pi * np.clip(share, 0, 1))):, x] = 0

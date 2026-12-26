@@ -27,7 +27,7 @@ export const VILLAGE_FAR = {
     {
       frames: egrets([0, 0, 0, 2, 2, 0, 0, 1, 1, 1, 1, 0]),
       x: 66,
-      y: 45,
+      y: 40,
       parallax: FAR,
       period: 31,
       comesOn: PAST_TREE,
@@ -35,7 +35,7 @@ export const VILLAGE_FAR = {
     {
       frames: egrets([1, 1, 1, 1, 1, 0, 2, 0, 1, 1]),
       x: 80,
-      y: 45,
+      y: 40,
       parallax: FAR,
       period: 37,
       comesOn: PAST_TREE,

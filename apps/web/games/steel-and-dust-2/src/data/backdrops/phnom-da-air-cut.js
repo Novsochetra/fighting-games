@@ -79,7 +79,7 @@ const BUFFALO = {
   bob: 1,
   bobPeriod: 140,
   wake: 30,
-  followers: [{ frames: four('dress/cut-calf'), behind: 46 }],
+  followers: [{ frames: four('dress/cut-calf'), behind: 58 }],
 };
 
 const ON_THE_FLOOD = [...CUT_MIRRORS, ...CUT_REFLECTIONS, ...CUT_DRIP_RINGS];

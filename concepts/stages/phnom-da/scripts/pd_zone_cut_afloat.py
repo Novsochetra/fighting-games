@@ -59,9 +59,9 @@ def raft(frame):
 
 def on_water(picture, frame):
     pixels = np.asarray(picture).astype(float).copy()
-    pixels[13:] = 0
+    pixels[18:] = 0
 
-    return picture_of(ringed(pixels, 13, frame, 9))
+    return picture_of(ringed(pixels, 18, frame, 9))
 
 
 def afloat():

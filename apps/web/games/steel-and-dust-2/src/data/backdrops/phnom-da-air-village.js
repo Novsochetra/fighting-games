@@ -51,7 +51,7 @@ const SWIMMERS = [
     bob: 1,
     bobPeriod: 140,
     wake: 30,
-    followers: [{ frames: named('village/calf-paddle'), behind: 48 }],
+    followers: [{ frames: named('village/calf-paddle'), behind: 60 }],
   },
   {
     frames: named('duck'),

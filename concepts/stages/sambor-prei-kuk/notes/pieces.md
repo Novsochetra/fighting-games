@@ -184,7 +184,7 @@ To break a wide rock face (negative number: how far its foot is under the walk l
 `hollows`: `ra-hollow-wide`, `ra-nook`, `ra-cavern`, laid `'behind'` (cool wall, amber round the flame), with `ra-glow`, `ra-glow-small`,
 `ra-glow-flame` for its light: clean steps, no dither. `ra-candles` on their brick step, `ra-pool` under them, `ra-brazier` with a dark
 bowl. Noon shadows, laid from their left edge: `ra-cast-crown`, `-tree`, `-deck`, `-tower`. The sand runs in spells
-(`sp_zone_ravine_sand.py`). `hide-sledge` is drawn in `sp_zone_ravine_sledge.py`, the flying hornbill of all zones in
+(`sp_zone_ravine_sand.py`). `hide-sledge` is drawn in `sp_zone_ravine_sledge.py`, the flying white egret of all zones in
 `sp_painted_birds.py`. A felled wall may name its thickness (`THICK`), `HOLES` and an `UNEVEN` walk line for its bridge.
 
 Every loose stone goes through `planed` (`sp_zone_ravine_planes.py`): a lit face, a blue-teal side past a broken arris, a dark foot and
@@ -342,7 +342,7 @@ writes all three): `sp-canoe`, `sp-canoe-empty` with its paddle laid in the hull
 (`inside: true` in `src/data/boats.js`, `src/render/scene/boat-riders.js`), and up to `crew` raiders of a wave share one. Raiders aboard slow the ferry to `laden` of its pace (`src/data/boats.js`), so every wave is fought under way.
 The far bank's hedge never repeats: every bush is listed by hand (`sp_zone_raft_hedge.py`, drawn by `sp_zone_raft_bushes.py`). The foam at the
 islets' feet is a layer's `flow`, `raft-isles-foam` (`sp_zone_raft_lap.py`). A zone's `splash` names the sheet a body falling into its lake throws up
-(`spMoatSplash`), and a `quiet` boat is lapped in uneven runs. Birds a size down: `egret-small`, `kingfisher-small` (`sp_painted_birds.py`).
+(`spMoatSplash`), and a `quiet` boat is lapped in uneven runs. A bird a size down: `kingfisher-small` (`sp_painted_birds.py`).
 Dress pieces stand by their middle, raised over the ground right under it: move `pass-bank` when its width or that ground changes.
 `pass-pinnacle` is bare brick, one face, no opening in it, laid brick by brick like the stumps (`sp_zone_raft_pinnacle.py`), then `sp_zone_raft_wet.py`. The embankment's lamp is `raft-lamp`, four frames, the `flow` of `raft-ruins`
 (`sp_zone_raft_lamp.py`, after `sp_zone_raft.py raft-ruins`; its place is `LAMP` in `sp_zone_raft_outline.py`). The red stones of the ruins and the

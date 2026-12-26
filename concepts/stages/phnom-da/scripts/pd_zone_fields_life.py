@@ -28,7 +28,7 @@ def looking_back(stood):
 
 def dragonfly(frame):
     """In the fields' own straw gold: one thing alone is red here, the krama."""
-    return packed((11, 11), (animal('pv-life-insects', DRAGONFLY_BEATS[frame], width=11, sat=0.85), 0, 10))
+    return packed((13, 14), (animal('pv-life-insects', DRAGONFLY_BEATS[frame], by=2, sat=0.85), 0, 13))
 
 
 def life_pieces():
