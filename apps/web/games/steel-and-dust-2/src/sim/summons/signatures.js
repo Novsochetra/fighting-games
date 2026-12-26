@@ -1,4 +1,5 @@
 import { announceTechnique } from '../fx/technique-announce.js';
+import { castComboShadows } from './fire-shadows.js';
 import { releaseComboFireflies } from './fireflies.js';
 import { pounceComboLions } from './lions.js';
 import { raiseComboPillars } from './pillars.js';
@@ -39,4 +40,5 @@ export const SIGNATURE_STRIKES = [
     (_fighter, move) => move.soldiers,
     (game, fighter, move) => raiseComboSoldiers(game, fighter, move.soldiers),
   ],
+  [(_fighter, move) => move.shadows, castComboShadows],
 ];

@@ -1,6 +1,6 @@
 import { createPainter } from '../painter.js';
 import { layDim } from '../fighters/lay-dim.js';
-import { worldDims } from '../fighters/world-dims.js';
+import { isPitchDark, worldDims } from '../fighters/world-dims.js';
 import { scratchOf } from './soft-cut.js';
 
 function dimsOver({ game, backdrop, mission, cameraX }) {
@@ -28,8 +28,13 @@ function painterOnScratch(painter, setLayer, scratch) {
 }
 
 // an ultimate dims the world behind the one loosing it, and what hangs in front of the fight comes
-// after that; where a zone asks (`frontsDim`), it is drawn apart and takes the same dim on its own pixels
+// after that, or not at all in the pitch dark; where a zone asks (`frontsDim`), it is drawn apart and
+// takes the same dim on its own pixels
 export function drawUnderDims(painter, setLayer, scene, draw) {
+  if (isPitchDark(scene.game)) {
+    return;
+  }
+
   const dims = dimsOver(scene);
   const scratch = dims.length ? scratchOf(painter.context) : null;
   if (!scratch) {

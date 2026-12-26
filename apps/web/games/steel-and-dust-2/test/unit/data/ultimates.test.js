@@ -21,6 +21,7 @@ describe('the ultimates', () => {
       'Phoenix Pyre',
       'Pounding the Lion',
       'Thousand Cuts',
+      'Shadow Crew',
     ]);
     expect(ultimateOf('nobody')).toBe(ULTIMATES.moss);
   });
@@ -51,11 +52,11 @@ describe('the ultimates', () => {
       expect(height, hero.id).toBeGreaterThanOrEqual(HERO_SPRITES.frameHeight);
     }
 
-    // only the Angkor Warrior's raised dav needs the room
+    // only the Angkor Warrior's raised dav and Break Spin's kick over his head need the room
     const taller = withStrips.filter(
       (hero) => pngSize(GAME_ROOT + hero.ultStrip).height > HERO_SPRITES.frameHeight,
     );
-    expect(taller.map((hero) => hero.id)).toEqual(['angkor']);
+    expect(taller.map((hero) => hero.id)).toEqual(['angkor', 'breakspin']);
   });
 
   it('has an effect strip for every effect, as long as its frames say', () => {

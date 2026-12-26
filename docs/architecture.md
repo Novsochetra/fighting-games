@@ -1989,7 +1989,7 @@ Queen's grid sheet and her swarm's wasp are baked from ChatGPT images by `tools/
 A Shade's strips are packed the same way (`tools/pack_hero_strips.py`, both tools on
 `tools/sheet_packing.py`): each strip's packed copy sits in `packed/` beside it, in its own palette
 or colors, and `src/data/hero-atlas/<shade>.js` holds each strip's frame height and pieces, a line
-to a strip (the seven Shades take 49 MB unpacked instead of 142 MB). A hero is drawn a sheet pixel
+to a strip (the first seven heroes take 49 MB unpacked instead of 142 MB). A hero is drawn a sheet pixel
 to a screen pixel, so its pieces land exactly where their frames did. Run the tool again after
 changing or baking a strip:
 `test/unit/data/hero-atlas.test.js` and `test/regression/bugs/hero-strip-memory.test.js` hold it.
@@ -2022,10 +2022,12 @@ trailing fist. The two Khmer fighters' select cards play loops drawn for them, `
 `card_idle.png`, cut from their sheets and lit by `tools/hero_cards/`.
 
 Every hero sets out with their own weapon (`weapon` in `src/data/heroes.js`: the Shades' sword,
-the Angkor Warrior's gold dav, a sword too, and Bokator's fists), which never breaks
+the Angkor Warrior's gold dav, a sword too, and Bokator's and Break Spin's fists), which never breaks
 (`takeOwnWeapon` in `src/sim/fighters/loadout.js`, given by `resetRun` and again by `startPlay`,
 since the road is set up before the hero is picked); a weapon picked up breaks after its hits and
-leaves the hero their own again.
+leaves the hero their own again. A hero marked `bareHands` (Break Spin) takes up none: a weapon he finds
+fills his ULT bar a little (`burnWeapon` in `src/sim/items/pickups.js`), his strips have one row for
+every weapon (`stripRows`), and strips only he has are named in his `ownStrips`.
 
 Each Shade fights in its own style and has its own ultimate:
 
@@ -2051,7 +2053,13 @@ Each Shade fights in its own style and has its own ultimate:
   as a lion rises out of it. A burst may be marked `behind` to rise behind the fighters too. An
   ultimate frame may name its own weapon row (`[strip, frame, row]`), so he fights his whole ultimate
   bare-handed whatever he holds, and an ultimate marked `bareHanded` shows the hero bare-handed in
-  its cut-in too. A move's signature
+  its cut-in too. Break Spin's moves name the flames they throw (`fires`) and the burst where they land
+  (`blow`, both `src/sim/summons/move-fires.js`), and `shadows` leaves `fireShadow`s of him
+  (`src/sim/summons/fire-shadows.js`, drawn by `src/render/fx/fire-shadows.js`), which run in and
+  strike his blow again. His ultimate has a `night` of its own, laid behind every fighter rather than
+  over the raiders; where it is pitch dark, nothing in front of the fight is drawn (`isPitchDark` in
+  `src/render/fighters/world-dims.js`), and its `sidePanel` is the face down the side of the screen in
+  place of the cut-in's portrait (`src/render/overlays/ult-side-panel.js`). A move's signature
   (`thorns`, `fireflies`, `stags`, `pillars`, `lions`, `soldiers`, and the name call-out of a
   `technique`) fires on its first active frame; a style's `weapons` patch marks every move of one
   weapon (the Ember Shade's spear moves all carry `feathers`, a burst where each hit lands); what a landed move leaves on the raider is in
@@ -2083,7 +2091,7 @@ Each Shade fights in its own style and has its own ultimate:
   (its sounds, which its `index.js` sends out louder than the event sounds, the charge about
   12 dB, as they play under the swing and the music), and its own effect strips, if it has any, in `src/data/heavy-fx-sprites/` (joined to
   `FX_SPRITES`, played with `addBurst`; `test/unit/data/heavy-fx-sprites.test.js` checks each strip's size
-  and keeps it to 32 colors); each folder's `index.js` gathers the seven. The wind-up glow (dim, full, then hot
+  and keeps it to 32 colors); each folder's `index.js` gathers them all. The wind-up glow (dim, full, then hot
   as it strikes) and the lean are drawn only (`heavy-glow.js`), so a heavy reaches as far as ever.
   A kit draws its randomness from `fxRandom` (`src/sim/fx/fx-random.js`), a seeded stream of the
   game's own, never `Math.random`, so dressing a heavy never changes how a fight goes;

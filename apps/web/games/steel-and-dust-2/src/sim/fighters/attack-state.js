@@ -9,6 +9,7 @@ import { spawnSlashWave, tossKnife } from '../hazards/projectiles.js';
 import { spawnShockwave } from '../hazards/shockwaves.js';
 import { playMoveCues } from '../bosses/move-cues.js';
 import { hitWall } from '../bosses/wall-hit.js';
+import { throwMoveFires } from '../summons/move-fires.js';
 import { SIGNATURE_STRIKES } from '../summons/signatures.js';
 import { endMove } from './actions.js';
 import { arenaBounds } from './arena-bounds.js';
@@ -90,6 +91,12 @@ function whileActive(game, fighter, move, time) {
     fighter.airborne = true;
   }
 
+  if (move.climb) {
+    fighter.vx = fighter.facing * move.climb[0];
+    fighter.vy = move.climb[1];
+    fighter.airborne = true;
+  }
+
   if (move.sustain) {
     sustainRush(game, fighter, move);
   }
@@ -123,6 +130,7 @@ export function updateAttack(game, fighter) {
   const active = time >= move.startup && time < activeEnd(move);
   if (active) {
     whileActive(game, fighter, move, time);
+    throwMoveFires(game, fighter, move, time);
   }
 
   if (fighter.move !== move) {

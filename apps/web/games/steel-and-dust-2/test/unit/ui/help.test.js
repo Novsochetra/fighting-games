@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { WEAPONS } from '../../../src/data/weapons/index.js';
 import { controlsHtml } from '../../../src/ui/help/controls.js';
 import { inputLabel, touchWords } from '../../../src/ui/help/key-label.js';
 import { movesHtml } from '../../../src/ui/help/moves.js';
@@ -65,6 +66,17 @@ describe('help text', () => {
       'Air <kbd class="k">HEAVY</kbd> <kbd class="k">ATTACK</kbd></td><td>Seedfall',
     );
     expect(moss.match(/Shade technique/g)).toHaveLength(4);
+  });
+
+  it("shows a bare-handed hero's own moves and combos, whatever weapon was picked", () => {
+    const help = { heroId: 'breakspin', touch: false };
+    const html = movesHtml({ ...help, weaponId: 'axe' });
+    expect(html).toBe(movesHtml({ ...help, weaponId: 'fists' }));
+    expect(html).not.toContain('id="wTabs"');
+    expect(html).toContain('Own techniques: Side Kick, ');
+    expect(html).toContain('Axe Kick, Windmill, then Flying Kick with a fire shadow behind it');
+    expect(html).toContain(WEAPONS.fists.description);
+    expect(html).not.toContain(WEAPONS.fists.tryCombos[0]);
   });
 
   it('offers every take of the voices in the sound test', () => {

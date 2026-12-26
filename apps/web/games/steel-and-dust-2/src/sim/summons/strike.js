@@ -2,14 +2,15 @@ import { applyHit } from '../combat/apply-hit.js';
 import { hurtBox, overlaps } from '../combat/boxes.js';
 import { hazardAttacker } from '../hazards/hazard-attacker.js';
 
-// summons strike through a stand-in attacker holding the Shade's sword, so sparks take its glow
+// summons strike through a stand-in attacker holding the Shade's sword, so sparks take its glow, or
+// the `weapon` the summon names
 export function strikeTarget(game, summon, { target, move }) {
   const body = hurtBox(target);
   if (!body) {
     return false;
   }
 
-  const attacker = hazardAttacker(summon, 'sword');
+  const attacker = hazardAttacker(summon, summon.weapon ?? 'sword');
   const y = body.y + body.height / 2;
 
   return applyHit(game, { attacker, target, move: move || summon.hit, x: target.x, y });

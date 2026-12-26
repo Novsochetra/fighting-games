@@ -80,6 +80,10 @@
   color: var(--color-hero-angkor);
 }
 
+.board-hero[data-hero='breakspin'] {
+  color: var(--color-hero-breakspin);
+}
+
 .board-empty,
 .board-note {
   margin: 10px 0 0;

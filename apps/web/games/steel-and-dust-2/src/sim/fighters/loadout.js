@@ -24,6 +24,10 @@ export function setWeapon(game, fighter, id) {
   }
 }
 
+export function takesWeapons(game, fighter) {
+  return !heroById(heroIdOf(game, fighter)).bareHands;
+}
+
 // the picked hero's own weapon never breaks, so a Shade never loses its sword: only a weapon
 // picked up does
 export function takeOwnWeapon(game, player) {

@@ -21,25 +21,25 @@ describe('the hero carousel on the real page', () => {
 
   it('opens on the hero played last, in the middle, with the others round it', () => {
     expect(middle()).toBe('moss');
-    expect(slots()).toEqual(['0', '1', '2', '3', '-3', '-2', '-1']);
-    expect(card('angkor').dataset.depth).toBe('1');
-    expect(card('bokator').dataset.depth).toBe('2');
+    expect(slots()).toEqual(['0', '1', '2', '3', '4', '-3', '-2', '-1']);
+    expect(card('breakspin').dataset.depth).toBe('1');
+    expect(card('angkor').dataset.depth).toBe('2');
     expect(card('blue').dataset.depth).toBe('3');
-    expect(card('ember').dataset.depth).toBe('3');
+    expect(card('bokator').dataset.depth).toBe('3');
   });
 
   it('loops round the heroes with left and right, never landing on Back', () => {
     page.key('ArrowLeft');
-    expect(middle()).toBe('angkor');
-    expect(selected().dataset.hero).toBe('angkor');
-    for (let step = 0; step < 7; step++) {
+    expect(middle()).toBe('breakspin');
+    expect(selected().dataset.hero).toBe('breakspin');
+    for (let step = 0; step < 8; step++) {
       page.key('ArrowRight');
     }
 
-    expect(middle()).toBe('angkor');
+    expect(middle()).toBe('breakspin');
     page.key('ArrowRight');
     expect(middle()).toBe('moss');
-    expect(slots()).toEqual(['0', '1', '2', '3', '-3', '-2', '-1']);
+    expect(slots()).toEqual(['0', '1', '2', '3', '-4', '-3', '-2', '-1']);
     expect(document.querySelector('.hero-card.wrap')).toBeNull();
   });
 
@@ -69,7 +69,7 @@ describe('the hero carousel on the real page', () => {
     expect(middle()).toBe('firefly');
     document.querySelector('[data-step="-1"]').click();
     document.querySelector('[data-step="-1"]').click();
-    expect(middle()).toBe('angkor');
+    expect(middle()).toBe('breakspin');
     expect(page.game.mode).toBe('title');
   });
 

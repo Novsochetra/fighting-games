@@ -13,21 +13,23 @@ import { drawSurfacing } from './fighters/surfacing.js';
 import { drawTrail } from './fighters/trail.js';
 import { drawWaderMark } from './fighters/wader-mark.js';
 import { wades } from './fighters/wading.js';
-import { castingHero, heroDim } from './fighters/world-dims.js';
+import { castingHero, heroDim, nightOf } from './fighters/world-dims.js';
 import { enemyTintOf } from './fighters/zone-tint.js';
 import { drawCarvings } from './fx/carvings.js';
 import { drawEchoes } from './fx/echoes.js';
+import { drawFireShadows } from './fx/fire-shadows.js';
 import { drawSoldiers } from './fx/soldiers.js';
 import { drawBehindBursts } from './fx/summons.js';
 import { drawGroundLoot } from './scene/loot.js';
 import { isDrawnInBoat } from './scene/boat-riders.js';
 import { drawChests } from './scene/loot-chest.js';
 
-// relief soldiers, carvings, the hero's echoes and the bursts rising behind him
+// relief soldiers, carvings, the hero's echoes and fire shadows and the bursts rising behind him
 function drawBehindFighters(painter, { game, view }) {
   drawSoldiers(painter, { summons: game.summons, view });
   drawCarvings(painter, { summons: game.summons, view });
   drawEchoes(painter, { summons: game.summons, view });
+  drawFireShadows(painter, { summons: game.summons, view });
   drawBehindBursts(painter, game.summons, view.fxSheets);
 }
 
@@ -72,22 +74,26 @@ export function drawLootOnRoad(painter, { game, view, cameraX }) {
 }
 
 // what stands behind the fighters stands there, but in the ultimate it stands in the hero's light,
-// over the dimmed world
+// over the dimmed world. An ultimate with its own night lays it behind every fighter, the fallen too,
+// and over the loot, which would shine on in the black
 export function drawFighters(painter, { game, view, cameraX, shade }) {
   const caster = castingHero(game);
   if (!caster) {
     drawBehindFighters(painter, { game, view });
   }
 
-  let lootDrawn = false;
   const onRoad = game.fighters.filter((fighter) => !isDrawnInBoat(game, fighter));
-  for (const fighter of drawOrder(onRoad)) {
-    if (!lootDrawn && fighter.state !== 'ko') {
+  const order = drawOrder(onRoad);
+  const hasNight = Boolean(caster && nightOf(game, caster));
+  const litFrom = hasNight ? order[0] : caster;
+  const lootUnder = hasNight ? order[0] : order.find(({ state }) => state !== 'ko');
+
+  for (const fighter of order) {
+    if (fighter === lootUnder) {
       drawLootOnRoad(painter, { game, view, cameraX });
-      lootDrawn = true;
     }
 
-    if (fighter === caster) {
+    if (fighter === litFrom) {
       layDim(painter, heroDim(game, caster), cameraX);
       drawBehindFighters(painter, { game, view });
     }
@@ -95,7 +101,7 @@ export function drawFighters(painter, { game, view, cameraX, shade }) {
     drawOneFighter(painter, { game, view, fighter, cameraX, shade });
   }
 
-  if (!lootDrawn) {
+  if (!lootUnder) {
     drawLootOnRoad(painter, { game, view, cameraX });
   }
 

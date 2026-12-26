@@ -1,5 +1,5 @@
 import { CHARGE_TAP } from '../config.js';
-import { HERO_MOVE_SPRITES, HERO_SPRITES } from '../data/hero-sprites.js';
+import { frameCount, HERO_MOVE_SPRITES, HERO_SPRITES } from '../data/hero-sprites.js';
 
 const FRAMES = HERO_SPRITES.frames;
 const RUN_FRAME_TICKS = 4;
@@ -49,23 +49,35 @@ function groundFrame(fighter) {
 }
 
 function jumpFrame(fighter) {
+  const { flip } = fighter;
+  if (flip?.until > fighter.animTime) {
+    return hold(fighter, ...(fighter.hitstop > 0 ? flip.from : flip.to));
+  }
+
   const match = JUMP_FRAME_BY_SPEED.find(([below]) => fighter.vy < below);
 
   return hold(fighter, 'jump', match ? match[1] : 7);
 }
 
-// the strike frame is held while the hitbox is active; multi-hit moves cycle the strip instead
+function turningFrame({ move, moveTime }, count) {
+  const [first, last] = move.cycle ?? [0, count - 1];
+
+  return first + (((moveTime - move.startup) >> 2) % (last - first + 1));
+}
+
+// the strike frame is held while the hitbox is active; multi-hit moves cycle the strip instead, and
+// the frames left after it play out his recovery, from `settle` where a move names one
 function attackFrame(fighter) {
   const { move, moveTime } = fighter;
   const [name, strike] = move.sprite || HERO_MOVE_SPRITES[move.id] || ['slash1', 2];
-  const count = FRAMES[name];
+  const count = frameCount(name);
   fighter.spriteName = name;
   if (moveTime < move.startup) {
     return [name, Math.floor((moveTime / move.startup) * strike)];
   }
 
   if (move.multiHit && moveTime < move.startup + move.active) {
-    return [name, ((moveTime - move.startup) >> 2) % count];
+    return [name, turningFrame(fighter, count)];
   }
 
   if (moveTime < move.startup + move.active) {
@@ -73,8 +85,9 @@ function attackFrame(fighter) {
   }
 
   const recovered = (moveTime - move.startup - move.active) / move.recovery;
+  const settle = move.settle ?? strike + 1;
 
-  return [name, Math.min(count - 1, strike + 1 + Math.floor(recovered * (count - 1 - strike)))];
+  return [name, Math.min(count - 1, settle + Math.floor(recovered * (count - settle)))];
 }
 
 function offsetFrame(fighter, [name, ticks, first, last]) {
@@ -110,8 +123,13 @@ const FRAME_BY_STATE = {
   },
 
   attack: attackFrame,
+
   // frame 0 of the dash strip is a full-body smear, too loud for a move used this often
-  dash: (fighter) => offsetFrame(fighter, ['dash', 5, 1, 3]),
+  dash: (fighter) =>
+    Number.isInteger(fighter.dashFrame)
+      ? hold(fighter, 'dash', fighter.dashFrame)
+      : offsetFrame(fighter, ['dash', 5, 1, 3]),
+
   hurt: (fighter) => play(fighter, 'hurt', 4, false),
   juggle: (fighter) => play(fighter, 'juggle', 6, true),
   ko: (fighter) => (fighter.airborne ? play(fighter, 'juggle', 6, true) : hold(fighter, 'ko', 3)),

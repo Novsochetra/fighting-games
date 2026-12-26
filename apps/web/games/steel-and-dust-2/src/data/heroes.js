@@ -11,13 +11,16 @@ const drawnCards = (folder) => ({
   middle: `${folder}card_pose.png`,
 });
 
-// the heroes the player can pick, five Shades and two Khmer fighters, Bokator and the Angkor Warrior;
+// the heroes the player can pick, five Shades, two Khmer fighters, Bokator and the Angkor
+// Warrior, and a street dancer, Break Spin;
 // each has its own sprite set and effect colors, a fighting style (data/styles/) and an ultimate
 // (data/ultimates/); the Moss, Firefly, Antler Spirit and Blue Shades' ultimate is dressed in their
 // element by the same bake as their other strips, so it is drawn from their arsenal too; Bokator
 // fights his bare-handed from his own strips, so he has no ultimate strip; `weapon` is the hero's
 // own, in hand from the start and never broken: the Shades' sword, Bokator's fists and the Angkor
-// Warrior's gold dav, drawn in his sword row as on his card and in his ultimate
+// Warrior's gold dav, drawn in his sword row as on his card and in his ultimate; `bareHands` marks
+// one who takes up no weapon at all (a weapon he finds fills his ULT bar), so his strips have one row,
+// and `ownStrips` are the strips only he has
 export const HEROES = [
   {
     id: 'moss',
@@ -81,6 +84,18 @@ export const HEROES = [
     directory: 'assets/sprites/heroes/angkor/arsenal/',
     ultStrip: 'assets/sprites/heroes/angkor/hero_ult.png',
     cards: drawnCards('assets/sprites/heroes/angkor/'),
+  },
+  {
+    id: 'breakspin',
+    name: 'Break Spin',
+    tagline: 'Owns every corner he spins on',
+    weapon: 'fists',
+    bareHands: true,
+    burstDash: true,
+    directory: 'assets/sprites/heroes/breakspin/arsenal/',
+    ultStrip: 'assets/sprites/heroes/breakspin/arsenal/hero_ult.png',
+    ownStrips: ['side_kick', 'handstand_kick', 'drop_kick'],
+    cards: drawnCards('assets/sprites/heroes/breakspin/'),
   },
 ];
 

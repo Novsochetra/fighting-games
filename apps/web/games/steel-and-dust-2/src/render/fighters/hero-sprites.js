@@ -1,11 +1,6 @@
 import { RENDER_SCALE } from '../../config.js';
 import { HERO_ATLAS } from '../../data/hero-atlas/index.js';
-import {
-  HERO_SPRITES,
-  ONE_ROW_STRIPS,
-  packedStripPath,
-  stripsOf,
-} from '../../data/hero-sprites.js';
+import { HERO_SPRITES, packedStripPath, stripsOf } from '../../data/hero-sprites.js';
 import { createTintCache, frameSource } from './tint.js';
 
 // a strip that fails to load settles the sheet too, so a missing file cannot hold the loading
@@ -93,8 +88,9 @@ export function drawHeroFrame(
     return;
   }
 
-  const sourceRow = ONE_ROW_STRIPS.has(name) ? 0 : row || 0;
-  const piece = sheet.pieces[name][1 + sourceRow]?.[index];
+  // a strip of one row (an ultimate's, a bare-handed hero's) shows it whatever weapon is in hand
+  const [, ...rows] = sheet.pieces[name];
+  const piece = rows[rows.length === 1 ? 0 : row || 0]?.[index];
   if (!piece) {
     return;
   }

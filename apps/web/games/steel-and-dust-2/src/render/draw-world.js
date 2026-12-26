@@ -37,6 +37,7 @@ import { drawProps } from './scene/props/index.js';
 import { scenePalette } from './scene/scene-palette.js';
 import { missionOf } from '../sim/stage/mission.js';
 import { drawPlayerTags } from './fighters/player-tags.js';
+import { isPitchDark } from './fighters/world-dims.js';
 import { drawExits } from './ride/exits.js';
 import { drawZoneLights } from './lights/zone-lights.js';
 import { drawCrumbles } from './scene/crumbles.js';
@@ -144,7 +145,10 @@ export function drawWorld(painter, { game, view, cameraX, riders = true }) {
   drawFightersOnRoad(painter, { game, view, backdrop, mission, cameraX, riders });
   drawWadeWater(painter, { game, backdrop, cameraX });
   drawLureNear(painter, { game, cameraX });
-  drawWaterBefore(painter, { view, waterScene, flooded });
+  if (!isPitchDark(game)) {
+    drawWaterBefore(painter, { view, waterScene, flooded });
+  }
+
   drawOverheadProps(painter, { game, view, backdrop, cameraX });
   drawInFront(painter, { game, view, riders });
 }

@@ -27,7 +27,8 @@ function rowMismatches(card, source) {
 
   return wrong;
 }
-const LOOPS = KHMER.flatMap((hero) => [
+const HEROES_WITH_DRAWN_CARDS = [...KHMER, 'breakspin'];
+const LOOPS = HEROES_WITH_DRAWN_CARDS.flatMap((hero) => [
   [hero, 'card_pose.png'],
   [hero, 'card_idle.png'],
 ]);
@@ -68,7 +69,10 @@ describe('the hero select cards', () => {
       for (const [slot, strip] of Object.entries(hero.cards.cutFrom)) {
         const card = readPngAlpha(new URL(hero.cards[slot], GAME));
         const source = readPngAlpha(new URL(stripPath(hero, strip), GAME));
-        expect([card.width, card.height]).toEqual([source.width, source.height / stripRows(strip)]);
+        expect([card.width, card.height]).toEqual([
+          source.width,
+          source.height / stripRows(strip, hero),
+        ]);
         expect(rowMismatches(card, source), `${id} ${slot}`).toBe(0);
       }
     },
@@ -76,7 +80,7 @@ describe('the hero select cards', () => {
 
   // in his win sheet's other frames he turns his back, so Bokator's middle card held its first
   // frame, and both Khmer heroes stood still on the select screen while every Shade moved
-  it.each(KHMER)(
+  it.each(HEROES_WITH_DRAWN_CARDS)(
     "plays the %s hero's drawn flourish in the middle, six frames at the idle's pace",
     (hero) => {
       const middle = declared(`.hero-card[data-hero='${hero}'][data-depth='0'] .hero-art`);
@@ -88,7 +92,7 @@ describe('the hero select cards', () => {
     },
   );
 
-  it.each(KHMER)("plays the %s hero's drawn guard on the side cards", (hero) => {
+  it.each(HEROES_WITH_DRAWN_CARDS)("plays the %s hero's drawn guard on the side cards", (hero) => {
     const side = declared(`.hero-card[data-hero='${hero}'] .hero-art`);
     expect(heroById(hero).cards.side).toBe(`assets/sprites/heroes/${hero}/card_idle.png`);
     expect(side).toContain('background-size: calc(var(--px) * 768px) calc(var(--px) * 112px);');

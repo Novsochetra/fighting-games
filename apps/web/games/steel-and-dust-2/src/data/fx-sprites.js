@@ -136,6 +136,8 @@ export const FX_SPRITES = {
   faceTower: { frameWidth: 92, frameHeight: 128, frames: 4, ticks: 1, anchorX: 45, anchorY: 127 },
   campfire: { frameWidth: 52, frameHeight: 96, frames: 6, ticks: 5, anchorX: 26, anchorY: 95 },
   deadTree: { frameWidth: 169, frameHeight: 117, frames: 4, ticks: 1, anchorX: 38, anchorY: 116 },
+  // Break Spin's face, painted down the side of the screen as his ultimate starts
+  breakspinFace: { frameWidth: 268, frameHeight: 478, frames: 1, ticks: 1, anchorX: 0, anchorY: 0 },
   ...TOPPLE_FX_SPRITES,
   ...HEAVY_FX_SPRITES,
   ...ROAD_SHOT_FX_SPRITES,

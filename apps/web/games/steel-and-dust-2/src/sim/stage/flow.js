@@ -3,7 +3,7 @@ import { HERO_THEMES } from '../../art/hero-themes.js';
 import { heroById } from '../../data/heroes.js';
 import { firstMission, missionPlace, nextMission } from '../../data/missions/road.js';
 import { WEAPON_IDS, WEAPONS } from '../../data/weapons/index.js';
-import { holdsOwnWeapon, setWeapon, takeOwnWeapon } from '../fighters/loadout.js';
+import { holdsOwnWeapon, setWeapon, takeOwnWeapon, takesWeapons } from '../fighters/loadout.js';
 import { placeOnGround } from '../fighters/terrain-motion.js';
 import { addFloatText, showBanner } from '../fx/effects.js';
 import { refreshPose } from '../pose/refresh-pose.js';
@@ -114,7 +114,7 @@ export function continueRun(game) {
 }
 
 // a fallen hero may come back as another Shade: the run, a weapon picked up and the ULT bar stay,
-// and a hero who held only their own weapon comes back with the new one's
+// and a hero who held only their own weapon, or comes back bare-handed, has the new one's
 export function continueAs(game, heroId) {
   if (!hasLivesLeft(game)) {
     return;
@@ -124,7 +124,7 @@ export function continueAs(game, heroId) {
   game.settings.hero = hero.id;
   game.io.saveSettings(game.settings);
   const { player } = game;
-  if (holdsOwnWeapon(player)) {
+  if (holdsOwnWeapon(player) || !takesWeapons(game, player)) {
     takeOwnWeapon(game, player);
   }
 
@@ -139,6 +139,10 @@ export function continueAs(game, heroId) {
 
 export function equipWeapon(game, id) {
   const player = game.player;
+  if (!takesWeapons(game, player)) {
+    return;
+  }
+
   setWeapon(game, player, id);
   addFloatText(game, {
     x: player.x,

@@ -7,6 +7,7 @@ import { heroSheetFor } from '../fighters/hero-sheets.js';
 import { drawHeroFrame } from '../fighters/hero-sprites.js';
 import { drawText } from '../text/draw-text.js';
 import { heroIdOf, ultCaster } from '../../sim/coop/heroes.js';
+import { drawSidePanel } from './ult-side-panel.js';
 
 // the Shade whose ultimate it is: in a run for two it may be the partner's
 const castBy = (game) => heroIdOf(game, ultCaster(game));
@@ -78,11 +79,17 @@ function drawTitle(painter, { hero, ult, colors, slide }) {
   });
 }
 
-// the cut-in that plays while the world stands still: band, portrait and the ultimate's name
+// the cut-in that plays while the world stands still: band, portrait and the ultimate's name, or a
+// panel down the side of the screen for an ultimate with a painted face (`sidePanel`)
 export function drawUltCutIn(painter, { game, view }) {
   const hero = heroById(castBy(game));
   const ult = ultimateOf(hero.id);
   const colors = HERO_THEMES[hero.id].ult;
+  if (ult.sidePanel) {
+    drawSidePanel(painter, { game, view, hero, ult, colors });
+    return;
+  }
+
   const slide = Math.max(0, 1 - (ult.intro - game.ultFreeze) / 8);
   drawBand(painter, game, colors);
   drawPortrait(painter, { view, game, colors, slide });

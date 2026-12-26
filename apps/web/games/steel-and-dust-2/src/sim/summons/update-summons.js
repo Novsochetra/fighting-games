@@ -2,6 +2,7 @@ import { updateBurn } from './burn.js';
 import { updateBurst } from './bursts.js';
 import { updateCarving } from './carvings.js';
 import { updateEcho } from './echoes.js';
+import { updateFireShadow } from './fire-shadows.js';
 import { updateFirefly } from './fireflies.js';
 import { updateHangingCut } from './hanging-cuts.js';
 import { updateIce } from './ice.js';
@@ -32,6 +33,7 @@ const UPDATE_BY_KIND = {
   hangingCut: updateHangingCut,
   carving: updateCarving,
   splash: updateSplash,
+  fireShadow: updateFireShadow,
 };
 
 // a summon with a delay starts at a negative time and waits for zero

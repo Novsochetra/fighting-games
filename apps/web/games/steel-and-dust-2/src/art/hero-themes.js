@@ -110,4 +110,20 @@ export const HERO_THEMES = {
       flash: '#fff3f6',
     },
   },
+  // clean street fire: yellow at the heart, orange at the edge, over a black night
+  breakspin: {
+    blade: '#ff9a1f',
+    glow: '#ffc21f',
+    glowDim: '#c8641a',
+    spark: '#fff0b4',
+    aura: { every: 9, color: '#ffb02e' },
+    ult: {
+      dim: '#010000',
+      band: '#1c0a04',
+      edge: '#ffb02e',
+      streak: '#6a2a0a',
+      title: '#fff0b4',
+      flash: '#fff6d8',
+    },
+  },
 };

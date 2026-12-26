@@ -3,6 +3,7 @@ import { PIECES as angkor } from './angkor.js';
 import { PIECES as antler } from './antler.js';
 import { PIECES as blue } from './blue.js';
 import { PIECES as bokator } from './bokator.js';
+import { PIECES as breakspin } from './breakspin.js';
 import { PIECES as ember } from './ember.js';
 import { PIECES as firefly } from './firefly.js';
 import { PIECES as moss } from './moss.js';
@@ -12,6 +13,7 @@ export const HERO_ATLAS = {
   antler,
   blue,
   bokator,
+  breakspin,
   ember,
   firefly,
   moss,

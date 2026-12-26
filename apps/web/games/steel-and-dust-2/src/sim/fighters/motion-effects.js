@@ -12,7 +12,7 @@ const RUN_WIND_TICKS = 6;
 // a few spaced echoes, not one per tick
 function wantsAfterimage(fighter) {
   if (fighter.state === 'dash') {
-    return fighter.stateTime % 4 === 1 && fighter.stateTime < 14;
+    return fighter.dashFrame === null && fighter.stateTime % 4 === 1 && fighter.stateTime < 14;
   }
 
   const move = fighter.move;

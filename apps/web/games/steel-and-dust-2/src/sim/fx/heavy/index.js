@@ -2,6 +2,7 @@ import { ANGKOR_HEAVY_KIT } from './angkor.js';
 import { ANTLER_HEAVY_KIT } from './antler.js';
 import { BLUE_HEAVY_KIT } from './blue.js';
 import { BOKATOR_HEAVY_KIT } from './bokator.js';
+import { BREAKSPIN_HEAVY_KIT } from './breakspin.js';
 import { EMBER_HEAVY_KIT } from './ember.js';
 import { FIREFLY_HEAVY_KIT } from './firefly.js';
 import { MOSS_HEAVY_KIT } from './moss.js';
@@ -14,6 +15,7 @@ export const HEAVY_KITS = {
   ember: EMBER_HEAVY_KIT,
   bokator: BOKATOR_HEAVY_KIT,
   angkor: ANGKOR_HEAVY_KIT,
+  breakspin: BREAKSPIN_HEAVY_KIT,
 };
 
 // every Shade's own particle kinds, moved beside the shared ones (update-effects.js)

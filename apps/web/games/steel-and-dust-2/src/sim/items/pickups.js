@@ -1,7 +1,8 @@
 import { COLORS } from '../../art/colors.js';
 import { difficultyOf } from '../../data/difficulty.js';
 import { WEAPONS } from '../../data/weapons/index.js';
-import { setWeapon } from '../fighters/loadout.js';
+import { addUltMeter } from '../combat/ult-bar.js';
+import { setWeapon, takesWeapons } from '../fighters/loadout.js';
 import { addFloatText, addRing } from '../fx/effects.js';
 import { buzz } from '../fx/haptics.js';
 import { addSparks } from '../fx/particles.js';
@@ -11,6 +12,8 @@ import { heroesOf } from '../coop/heroes.js';
 // a pickup's middle floats this far above the floor it rests on
 const REST_HEIGHT = 6;
 const REACH_HEIGHT = 24;
+// what a weapon is worth to a hero who takes up none
+const BARE_HANDS_ULT = 25;
 
 function fall(pickup, terrain) {
   if (pickup.landed) {
@@ -59,10 +62,21 @@ function takeWeapon(game, player, pickup) {
   buzz(game, 'weapon');
 }
 
+function burnWeapon(game, pickup) {
+  addUltMeter(game, BARE_HANDS_ULT);
+
+  const { x, y } = pickup;
+  addFloatText(game, { x, y: y - 14, text: `+${BARE_HANDS_ULT} ULT`, color: COLORS.amber });
+  addRing(game, { x, y, color: COLORS.amber });
+  game.io.sfx('pickup');
+}
+
 function collect(game, pickup, hero) {
   pickup.taken = true;
   if (pickup.item === 'ration') {
     eatRation(game, hero, pickup);
+  } else if (!takesWeapons(game, hero)) {
+    burnWeapon(game, pickup);
   } else {
     takeWeapon(game, hero, pickup);
   }

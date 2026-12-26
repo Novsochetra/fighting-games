@@ -17,6 +17,8 @@ import { isSheltered } from './shelter.js';
 import { addUltMeter } from './ult-bar.js';
 
 const DEFLECT_SPEED = 4.6;
+// how long a dive that bounces off a raider shows its back flip
+const FLIP_TICKS = 12;
 
 function breakIce(game, { attacker, move }, target) {
   if (move.shatters) {
@@ -95,6 +97,9 @@ function stopOrBounce(attacker, move, strikeEnd) {
   if (move.dive && move.bounce) {
     Object.assign(attacker, { move: null, hitboxActive: false, state: 'air', vy: -3.8 });
     attacker.vx = -attacker.facing * 0.8;
+    if (move.flip) {
+      attacker.flip = { from: move.sprite, to: move.flip, until: attacker.animTime + FLIP_TICKS };
+    }
   } else if (move.haltOnHit && attacker.moveTime < strikeEnd) {
     attacker.moveTime = strikeEnd;
     attacker.hitboxActive = false;

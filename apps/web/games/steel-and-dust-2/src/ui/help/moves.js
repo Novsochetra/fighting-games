@@ -5,7 +5,12 @@ import { ultimateOf } from '../../data/ultimates/index.js';
 import { WEAPONS } from '../../data/weapons/index.js';
 import { inputLabel, touchWords } from './key-label.js';
 
-function weaponTabs(selected) {
+// a bare-handed hero has one moveset, so there is no weapon to choose
+function weaponTabs(selected, hero) {
+  if (hero.bareHands) {
+    return '';
+  }
+
   const tabs = Object.entries(WEAPONS)
     .map(
       ([id, weapon]) =>
@@ -25,9 +30,11 @@ function weaponSummary(weapon) {
 
 function styleSummary(heroId) {
   const style = styleOf(heroId);
+  const hero = heroById(heroId);
+  const where = hero.bareHands ? '' : ' on every weapon';
   const techniques = TECHNIQUE_ORDER.map((id) => style.techniques[id].name).join(', ');
 
-  return `<p class="wmeta"><b>${heroById(heroId).name}: ${style.name}.</b> ${style.summary} Own techniques on every weapon: ${techniques}.</p>`;
+  return `<p class="wmeta"><b>${hero.name}: ${style.name}.</b> ${style.summary} Own techniques${where}: ${techniques}.</p>`;
 }
 
 function moveRow(id, move, touch) {
@@ -48,7 +55,9 @@ function ultimateRow(heroId, touch) {
 }
 
 // the chosen Shade's take on the weapon: its style reshapes every move, and its ultimate closes the list
-export function movesHtml({ weaponId, heroId, touch }) {
+export function movesHtml({ weaponId: picked, heroId, touch }) {
+  const hero = heroById(heroId);
+  const weaponId = hero.bareHands ? hero.weapon : picked;
   const weapon = WEAPONS[weaponId];
   const moves = heroMoves(heroId, weaponId);
   const rows = [...MOVE_ORDER, ...TECHNIQUE_ORDER]
@@ -56,10 +65,10 @@ export function movesHtml({ weaponId, heroId, touch }) {
     .join('');
   const header =
     '<thead><tr><th>Input</th><th>Move</th><th style="text-align:right">Dmg</th><th>Notes</th></tr></thead>';
-  const tries = weapon.tryCombos
+  const tries = (styleOf(heroId).tryCombos ?? weapon.tryCombos)
     .map((combo) => `<p class="try"><b>TRY</b>${touchWords(combo, touch)}</p>`)
     .join('');
   const table = `<table class="moves">${header}<tbody>${rows}${ultimateRow(heroId, touch)}</tbody></table>`;
 
-  return `${weaponTabs(weaponId)}${styleSummary(heroId)}${weaponSummary(weapon)}${table}${tries}`;
+  return `${weaponTabs(weaponId, hero)}${styleSummary(heroId)}${weaponSummary(weapon)}${table}${tries}`;
 }

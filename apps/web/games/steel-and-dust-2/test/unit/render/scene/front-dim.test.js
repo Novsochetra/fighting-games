@@ -1,7 +1,8 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { BOSS_ULT_COLORS } from '../../../../src/art/boss-colors.js';
 import { createPainter } from '../../../../src/render/painter.js';
 import { drawUnderDims } from '../../../../src/render/scene/front-dim.js';
+import { LAND_AT, WAVE_AT } from '../../../../src/sim/ultimates/crew-timing.js';
 import { createRecordingContext } from '../../../support/recording-canvas.js';
 
 const ZONES = [
@@ -49,6 +50,20 @@ describe('what hangs in front of a fight as an ultimate dims the world', () => {
     expect(apart.log).toContain(`fillStyle=${BOSS_ULT_COLORS.singha.dim}`);
     expect(apart.log).toContain('globalCompositeOperation=source-atop');
     expect(screen.log.some((call) => call.startsWith('drawImage('))).toBe(true);
+  });
+
+  it("is not drawn at all in the pitch dark of a hero's ultimate", () => {
+    const { screen } = pageScreen();
+    const player = { state: 'ult', stateTime: LAND_AT };
+    const game = { ultFreeze: 0, settings: { hero: 'breakspin' }, player, fighters: [player] };
+    const draw = vi.fn();
+    const painter = createPainter(screen.context, null);
+    drawUnderDims(painter, () => {}, { ...sceneAt(400, {}), game }, draw);
+    expect(draw).not.toHaveBeenCalled();
+
+    player.stateTime = WAVE_AT;
+    drawUnderDims(painter, () => {}, { ...sceneAt(0, {}), game }, draw);
+    expect(draw).toHaveBeenCalledOnce();
   });
 
   it('is drawn straight on the screen with no ultimate, or in a zone that does not ask', () => {

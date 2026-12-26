@@ -1,6 +1,7 @@
 import { difficultyOf } from '../../data/difficulty.js';
 import { randomBetween } from '../../lib/math.js';
 import { addDust } from '../fx/particles.js';
+import { burstFrame, burstsInDash } from './burst-dash.js';
 import { movesetOf } from './loadout.js';
 import { floorUnder } from './terrain-motion.js';
 import { releaseToken } from './tokens.js';
@@ -84,6 +85,7 @@ export function dash(game, fighter, direction) {
   fighter.invincible = Math.max(fighter.invincible, chained ? 9 : 14);
   clearMove(fighter);
   fighter.spriteName = null;
+  fighter.dashFrame = burstsInDash(game, fighter) ? burstFrame(fighter, fighter.facing) : null;
   game.io.sfx(fighter.airborne ? 'dashAir' : 'dash', false, { x: fighter.x, dir: fighter.facing });
   if (fighter.airborne) {
     fighter.airDashUsed = true;

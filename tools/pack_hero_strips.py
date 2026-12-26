@@ -1,6 +1,8 @@
 """Pack each Shade's grid strips into small strips of their painted pieces, the ones the game draws.
 
-    python3 tools/pack_hero_strips.py
+    python3 tools/pack_hero_strips.py [game]
+
+`game` is the game's folder name, steel-and-dust unless it says another (steel-and-dust-2).
 
 A Shade's strips (hero_<strip>.png, a row per weapon and a cell per frame, most of them written by
 tools/bake_hero_weapons.py) stay the source the art is drawn in, and the hero select keeps showing
@@ -26,7 +28,7 @@ from PIL import Image
 from sheet_packing import pack_sheet, save_like
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-GAME = os.path.join(ROOT, 'apps', 'web', 'games', 'steel-and-dust')
+GAME = os.path.join(ROOT, 'apps', 'web', 'games', sys.argv[1] if len(sys.argv) > 1 else 'steel-and-dust')
 ATLAS = os.path.join(GAME, 'src', 'data', 'hero-atlas')
 HEADER = (
     "// written by tools/pack_hero_strips.py from this Shade's strips: run it again after changing one\n"
@@ -41,8 +43,8 @@ const data = await import(process.argv[1]);
 const { HEROES } = await import(process.argv[2]);
 const heroes = HEROES.map((hero) => [
   hero.id,
-  data.stripsOf(hero).map((name) => [name, data.stripPath(hero, name), data.packedStripPath(hero, name), data.stripRows(name)]),
-  Object.entries(hero.cards.cutFrom ?? {}).map(([slot, name]) => [hero.cards[slot], data.stripPath(hero, name), data.stripRows(name)]),
+  data.stripsOf(hero).map((name) => [name, data.stripPath(hero, name), data.packedStripPath(hero, name), data.stripRows(name, hero)]),
+  Object.entries(hero.cards.cutFrom ?? {}).map(([slot, name]) => [hero.cards[slot], data.stripPath(hero, name), data.stripRows(name, hero)]),
 ]);
 console.log(JSON.stringify({ frameWidth: data.HERO_SPRITES.frameWidth, heroes }));
 """

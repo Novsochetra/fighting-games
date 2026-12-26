@@ -30,6 +30,7 @@ function combatFlags() {
     airHits: 0,
     airDashUsed: false,
     dashChain: 0,
+    dashFrame: null,
     pogoCount: 0,
   };
 }

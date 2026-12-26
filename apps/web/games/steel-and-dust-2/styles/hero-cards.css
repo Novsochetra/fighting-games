@@ -56,6 +56,10 @@
   --accent: var(--color-hero-angkor);
 }
 
+.hero-card[data-hero='breakspin'] {
+  --accent: var(--color-hero-breakspin);
+}
+
 /* the middle hero stands in a pool of their own light */
 .hero-card[data-depth='0'] {
   z-index: 3;
@@ -132,11 +136,12 @@
     drop-shadow(0 0 var(--glow-spread) color-mix(in srgb, var(--accent) 55%, transparent));
 }
 
-/* Bokator's and the Angkor Warrior's frames are 112 px tall with their feet in the same place, so
+/* Bokator's, the Angkor Warrior's and Break Spin's frames are 112 px tall with their feet in the same place, so
    their window starts 32 px lower; on the side cards they bounce in their guard, one row of six
    drawn frames (card_idle.png, from tools/hero_cards) */
 .hero-card[data-hero='bokator'] .hero-art,
-.hero-card[data-hero='angkor'] .hero-art {
+.hero-card[data-hero='angkor'] .hero-art,
+.hero-card[data-hero='breakspin'] .hero-art {
   background-size: calc(var(--px) * 768px) calc(var(--px) * 112px);
   background-position: 0 calc(var(--px) * -32px);
 }
@@ -145,7 +150,8 @@
    drawn smaller (card_pose.png) to stand as tall as the Shades on theirs, at the side cards' pace;
    it is drawn over the crest, which his raised blade reaches */
 .hero-card[data-hero='bokator'][data-depth='0'] .hero-art,
-.hero-card[data-hero='angkor'][data-depth='0'] .hero-art {
+.hero-card[data-hero='angkor'][data-depth='0'] .hero-art,
+.hero-card[data-hero='breakspin'][data-depth='0'] .hero-art {
   position: relative;
   z-index: 1;
   animation: hero-idle var(--duration-sprite-idle) var(--easing-step-6) infinite;

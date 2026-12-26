@@ -1,4 +1,5 @@
 import { dash, jump, startRun } from '../../fighters/actions.js';
+import { burstDash, burstsInDash } from '../../fighters/burst-dash.js';
 import { floorUnder } from '../../fighters/terrain-motion.js';
 import { addDust } from '../../fx/particles.js';
 import { consumeBuffer, dashDirection } from './controls.js';
@@ -55,6 +56,10 @@ export function thinkDash(game, player, intent) {
   if (runsOnFromDash(player, intent)) {
     startRun(player);
     return;
+  }
+
+  if (burstsInDash(game, player)) {
+    burstDash(game, player, intent.direction);
   }
 
   const { buffer } = intent;

@@ -2,6 +2,7 @@ import { ANGKOR_HEAVY_FEEL } from './angkor.js';
 import { ANTLER_HEAVY_FEEL } from './antler.js';
 import { BLUE_HEAVY_FEEL } from './blue.js';
 import { BOKATOR_HEAVY_FEEL } from './bokator.js';
+import { BREAKSPIN_HEAVY_FEEL } from './breakspin.js';
 import { EMBER_HEAVY_FEEL } from './ember.js';
 import { FIREFLY_HEAVY_FEEL } from './firefly.js';
 import { MOSS_HEAVY_FEEL } from './moss.js';
@@ -14,4 +15,5 @@ export const HEAVY_FEEL = {
   ember: EMBER_HEAVY_FEEL,
   bokator: BOKATOR_HEAVY_FEEL,
   angkor: ANGKOR_HEAVY_FEEL,
+  breakspin: BREAKSPIN_HEAVY_FEEL,
 };

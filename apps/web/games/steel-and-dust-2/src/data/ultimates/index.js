@@ -3,6 +3,7 @@ import { ABSOLUTE_ZERO } from './absolute-zero.js';
 import { THOUSAND_CUTS } from './thousand-cuts.js';
 import { PHOENIX_PYRE } from './phoenix-pyre.js';
 import { POUNDING_LION } from './pounding-lion.js';
+import { SHADOW_CREW } from './shadow-crew.js';
 import { STAMPEDE } from './stampede.js';
 import { SWARM_NOVA } from './swarm-nova.js';
 import { THORNWOOD } from './thornwood.js';
@@ -15,6 +16,7 @@ export const ULTIMATES = {
   ember: PHOENIX_PYRE,
   bokator: POUNDING_LION,
   angkor: THOUSAND_CUTS,
+  breakspin: SHADOW_CREW,
 };
 
 export const ULT_START_STATES = new Set([

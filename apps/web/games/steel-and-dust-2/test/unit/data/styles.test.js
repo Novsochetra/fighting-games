@@ -84,7 +84,7 @@ describe('applyStyle', () => {
 describe('the Shades fight in their own styles', () => {
   it('gives every Shade a named style', () => {
     expect(Object.keys(STYLES)).toEqual(HEROES.map((hero) => hero.id));
-    expect(new Set(Object.values(STYLES).map((style) => style.name)).size).toBe(7);
+    expect(new Set(Object.values(STYLES).map((style) => style.name)).size).toBe(8);
     expect(styleOf('nobody')).toBe(STYLES.moss);
   });
 
@@ -145,7 +145,7 @@ describe('the Shades fight in their own styles', () => {
     const names = HEROES.flatMap((hero) =>
       TECHNIQUE_ORDER.map((id) => heroMoves(hero.id, 'sword')[id].name),
     );
-    expect(new Set(names).size).toBe(28);
+    expect(new Set(names).size).toBe(32);
     for (const weaponId of Object.keys(WEAPONS)) {
       const moves = heroMoves('blue', weaponId);
       expect(['K1', 'K2', 'K3', 'AK'].map((id) => moves[id].next.light)).toEqual(TECHNIQUE_ORDER);

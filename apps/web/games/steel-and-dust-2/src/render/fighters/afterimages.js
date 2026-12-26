@@ -4,11 +4,18 @@ import { weaponGlowOf } from '../../sim/fighters/hero-colors.js';
 import { drawBody } from './body.js';
 import { drawHeroFrame } from './hero-sprites.js';
 
+const CRISP_FADE = 4;
+
+// a `crisp` image stays solid until its last ticks: half-lit fire looks brown on a bright road
+export function imageAlpha({ life, color, crisp }) {
+  return crisp ? 0.85 * Math.min(1, life / CRISP_FADE) : ((color ? 0.5 : 0.28) * life) / 12;
+}
+
 export function drawHeroAfterimages(painter, sheet, fighter) {
   const row = WEAPONS[fighter.weapon.id].spriteRow;
   const trail = weaponGlowOf(sheet.theme, fighter.weapon.id).trail;
   for (const image of fighter.afterimages) {
-    painter.alpha(((image.color ? 0.5 : 0.28) * image.life) / 12);
+    painter.alpha(imageAlpha(image));
     drawHeroFrame(painter, sheet, {
       frame: image.sprite || ['dash', 2],
       x: image.x,

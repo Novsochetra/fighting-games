@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { HEROES } from '../../../src/data/heroes.js';
-import { HERO_SPRITES } from '../../../src/data/hero-sprites.js';
+import { HERO_SPRITES, stripRows } from '../../../src/data/hero-sprites.js';
 import { WEAPON_IDS } from '../../../src/data/weapons/index.js';
 import { readPngAlpha } from '../../support/png-alpha.js';
 
@@ -31,9 +31,10 @@ function coverOf(image, { left, top, height }) {
 
 function frameCovers(hero, strip) {
   const image = readPngAlpha(new URL(`${hero.directory}hero_${strip}.png`, GAME));
-  const height = image.height / WEAPON_IDS.length;
+  const rows = stripRows(strip, hero);
+  const height = image.height / rows;
   const covers = [];
-  for (let row = 0; row < WEAPON_IDS.length; row++) {
+  for (let row = 0; row < rows; row++) {
     for (let frame = 0; frame < HERO_SPRITES.frames[strip]; frame++) {
       const cover = coverOf(image, { left: frame * frameWidth, top: row * height, height });
       covers.push({ row, frame, cover });

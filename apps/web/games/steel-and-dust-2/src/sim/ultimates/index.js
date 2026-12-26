@@ -9,6 +9,7 @@ import { runAbsoluteZero } from './absolute-zero.js';
 import { runThousandCuts } from './thousand-cuts.js';
 import { runPhoenixPyre } from './phoenix-pyre.js';
 import { runPoundingLion } from './pounding-lion.js';
+import { runShadowCrew } from './shadow-crew.js';
 import { runStampede } from './stampede.js';
 import { runSwarmNova } from './swarm-nova.js';
 import { runThornwood } from './thornwood.js';
@@ -22,6 +23,7 @@ const RUN_BY_HERO = {
   ember: runPhoenixPyre,
   bokator: runPoundingLion,
   angkor: runThousandCuts,
+  breakspin: runShadowCrew,
 };
 
 export function startUlt(game, player) {

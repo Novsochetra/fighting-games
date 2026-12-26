@@ -32,6 +32,12 @@ export const HERO_SPRITES = {
     plunge: 4,
     ult: 9,
   },
+  // strips only the hero who names them in `ownStrips` has
+  ownFrames: {
+    side_kick: 5,
+    handstand_kick: 11,
+    drop_kick: 6,
+  },
 };
 
 // the ultimate strip has a single row: every Shade calls up its own blade for it, whatever it holds
@@ -39,12 +45,17 @@ export const ONE_ROW_STRIPS = new Set(['ult']);
 
 // a hero whose ultimate is drawn from its other strips (Bokator, bare-handed) has none of its own
 export function stripsOf(hero) {
-  return Object.keys(HERO_SPRITES.frames).filter(
+  const shared = Object.keys(HERO_SPRITES.frames).filter(
     (name) => !ONE_ROW_STRIPS.has(name) || hero.ultStrip,
   );
+
+  return [...shared, ...(hero.ownStrips ?? [])];
 }
 
-export const stripRows = (name) => (ONE_ROW_STRIPS.has(name) ? 1 : WEAPON_IDS.length);
+export const frameCount = (name) => HERO_SPRITES.frames[name] ?? HERO_SPRITES.ownFrames[name];
+
+export const stripRows = (name, hero) =>
+  ONE_ROW_STRIPS.has(name) || hero.bareHands ? 1 : WEAPON_IDS.length;
 
 // the grid strip the art is drawn in, which the hero select shows
 export function stripPath(hero, name) {

@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import {
+  frameCount,
   HERO_SPRITES,
-  ONE_ROW_STRIPS,
   stripPath,
+  stripRows,
   stripsOf,
 } from '../../../src/data/hero-sprites.js';
 import { HEROES } from '../../../src/data/heroes.js';
-import { WEAPON_IDS } from '../../../src/data/weapons/index.js';
 import { readPngAlpha } from '../../support/png-alpha.js';
 
 // Bug: effects ran off the bottom or top of their frame and were drawn cut straight across: the
@@ -36,11 +36,11 @@ function onEdges({ image, height }, { left, top }) {
 
 function cutFrames(hero, strip) {
   const image = readPngAlpha(new URL(stripPath(hero, strip), GAME));
-  const rows = ONE_ROW_STRIPS.has(strip) ? 1 : WEAPON_IDS.length;
+  const rows = stripRows(strip, hero);
   const sheet = { image, height: image.height / rows };
   const cut = [];
   for (let row = 0; row < rows; row++) {
-    for (let frame = 0; frame < HERO_SPRITES.frames[strip]; frame++) {
+    for (let frame = 0; frame < frameCount(strip); frame++) {
       const edges = onEdges(sheet, { left: frame * frameWidth, top: row * sheet.height });
       if (Object.values(edges).some((count) => count > MOST_ON_AN_EDGE)) {
         cut.push({ row, frame, edges });
