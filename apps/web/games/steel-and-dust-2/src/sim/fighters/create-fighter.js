@@ -44,6 +44,8 @@ function animationFields(animTime) {
     trail: [],
     scarf: null,
     afterimages: [],
+    sweeps: [],
+    blowBursts: [],
     spriteName: null,
     spriteStart: 0,
     landedAt: -99,

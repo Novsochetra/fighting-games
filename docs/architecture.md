@@ -2097,6 +2097,13 @@ Each Shade fights in its own style and has its own ultimate:
   game's own, never `Math.random`, so dressing a heavy never changes how a fight goes;
   `test/unit/sim/heavy-kits.test.js` and `test/integration/sim/heavy-feel.test.js` hold every kit
   to this contract.
+- A hero may have a trail of his own (`src/data/fight-trails/`, Bokator first): for each move by id,
+  a painted `sweep` behind the limb that strikes, `shadows` of his body recoloured in the metal of
+  his heavy art's `statue` inks, and a `burst` where the blow lands; `dash` spaces those of his
+  dash. He then leaves none of the plain echoes and none of the heavy ones. `src/sim/fighters/fight-trail.js`
+  runs it and `src/render/fighters/sweeps.js` and `afterimages.js` draw it. It lives on the fighter
+  and not in `game.summons`, strikes nothing and draws no random number, so the recorded fights stay
+  as they are; `test/integration/sim/bokator-trail.test.js` holds it to that.
 
 Bosses are moving from one shared brain to a kit each (the plan for all twelve is in
 `docs/boss-kits.md`). A boss without a kit swipes, slams and charges (`src/sim/brains/enemy/boss.js`).

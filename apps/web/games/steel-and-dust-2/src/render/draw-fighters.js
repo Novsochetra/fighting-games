@@ -53,6 +53,7 @@ export function drawOneFighter(painter, { game, view, fighter, cameraX, shade = 
         drawFighter(painter, {
           fighter,
           sheet,
+          fxSheets: view.fxSheets,
           enemySheets: view.enemySheets,
           tickCount: game.tickCount,
           floor: floorBelow(game.terrain, fighter.x, fighter.y),

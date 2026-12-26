@@ -107,7 +107,7 @@ function drawUnder(painter, fighter, under) {
 // the floor is the surface under the fighter, a deck or the `ground` itself, both worked out by the
 // caller from the terrain
 export function drawFighter(painter, options) {
-  const { fighter, sheet, enemySheets: sheets, tickCount, floor } = options;
+  const { fighter, sheet, fxSheets, enemySheets: sheets, tickCount, floor } = options;
   if (!fighter.joints || isBlinkedOut(fighter, tickCount)) {
     return;
   }
@@ -116,7 +116,7 @@ export function drawFighter(painter, options) {
 
   const shakeX = hitShakeOffset(fighter);
   if (isPlayer(fighter) && sheet.ready) {
-    drawHeroFighter(painter, { sheet, fighter, shakeX, tickCount });
+    drawHeroFighter(painter, { sheet, fxSheets, fighter, shakeX, tickCount });
   } else if (!isPlayer(fighter) && enemySheetReady(sheets, fighter.def.sprite)) {
     drawSpriteEnemy(painter, { ...options, sheets, shakeX });
   } else {

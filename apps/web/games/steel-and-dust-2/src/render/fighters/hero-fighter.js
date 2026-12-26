@@ -6,6 +6,7 @@ import { heroAnimation } from '../../sim/hero-animation.js';
 import { drawHeroAfterimages } from './afterimages.js';
 import { drawHeavyLayer, heavyGlowColor, heavyLeanX } from './heavy-glow.js';
 import { drawHeroFrame } from './hero-sprites.js';
+import { drawBlowBursts, drawSweeps } from './sweeps.js';
 
 const OUTER_GLOW = [
   [-1, 0],
@@ -75,9 +76,11 @@ function drawGlow(painter, sheet, { fighter, frame, row, shakeX, color }) {
 }
 
 // an ultimate frame may name its own weapon row: Bokator rushes bare-handed whatever he holds
-export function drawHeroFighter(painter, { sheet, fighter, shakeX: shake, tickCount }) {
+export function drawHeroFighter(painter, { sheet, fxSheets, fighter, shakeX: shake, tickCount }) {
   const shakeX = shake + heavyLeanX(fighter, sheet.heroId);
   drawHeroAfterimages(painter, sheet, fighter);
+  drawSweeps(painter, fxSheets, fighter.sweeps);
+  drawBlowBursts(painter, fxSheets, { bursts: fighter.blowBursts, tickCount });
   const layers = { fighter, heroId: sheet.heroId, tickCount };
   drawHeavyLayer(painter, 'under', layers);
   const frame = heroAnimation(fighter);

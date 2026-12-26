@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { HEAVY_ART } from '../../../src/art/heavy-fx/index.js';
 import { ULT_MAX } from '../../../src/config.js';
+import { FIGHT_TRAILS } from '../../../src/data/fight-trails/index.js';
 import { HEROES } from '../../../src/data/heroes.js';
 import { HEAVY_KITS } from '../../../src/sim/fx/heavy/index.js';
 import { spawnEnemy } from '../../../src/sim/stage/spawn-enemy.js';
@@ -52,13 +53,13 @@ describe("a Shade's heavy, felt", () => {
   });
 
   it.each(HEROES.map((hero) => hero.id))(
-    '%s charges with its own sound, lands, lunges and trails its color',
+    '%s charges with its own sound, lands, lunges and trails its color, or has a trail of its own',
     (hero) => {
       const { game, raider, sounds } = heavyOn(hero);
       const { xs, colors, striking } = playHeavy(game);
       expect(sounds).toContain(`heavy${hero[0].toUpperCase()}${hero.slice(1)}Charge`);
       expect(striking).toBe(true);
-      expect(colors.has(HEAVY_ART[hero].trail)).toBe(true);
+      expect(colors.has(HEAVY_ART[hero].trail)).toBe(!FIGHT_TRAILS[hero]);
       const windUp = xs.filter((step) => step.time < step.startup);
       const after = xs.filter((step) => step.time > step.startup);
       expect(after.at(-1).x).toBeGreaterThan(windUp.at(-1).x);

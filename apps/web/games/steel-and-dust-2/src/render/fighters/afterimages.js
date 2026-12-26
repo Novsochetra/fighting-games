@@ -3,6 +3,7 @@ import { WEAPONS } from '../../data/weapons/index.js';
 import { weaponGlowOf } from '../../sim/fighters/hero-colors.js';
 import { drawBody } from './body.js';
 import { drawHeroFrame } from './hero-sprites.js';
+import { statueInks } from './statue-inks.js';
 
 const CRISP_FADE = 4;
 
@@ -21,7 +22,9 @@ export function drawHeroAfterimages(painter, sheet, fighter) {
       x: image.x,
       y: image.y,
       facing: image.facing,
-      tint: image.color || trail,
+      ...(image.statue
+        ? { recolour: statueInks(sheet.heroId, image) }
+        : { tint: image.color || trail }),
       row: image.row !== undefined ? image.row : row,
     });
   }

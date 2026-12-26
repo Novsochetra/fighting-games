@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { AP_COLORS } from '../../../src/art/ap-colors.js';
 import {
+  casting,
   paintRecoloured,
   recolourPixels,
   recolouring,
@@ -48,6 +49,26 @@ describe('a picture in other inks', () => {
     const jade = tintedFrame(cache, frame({ recolour: TEST }));
     expect(tintedFrame(cache, frame({ recolour: TEST }))).toBe(jade);
     expect(tintedFrame(cache, frame({ color: '#ffffff' }))).not.toBe(jade);
+  });
+});
+
+describe('a body cast in metal', () => {
+  const GOLD = ['#302010', '#806020', '#fff0c0'];
+
+  it('turns its darkest inks to the darkest of the metal and its lightest to the lightest', () => {
+    const data = new Uint8ClampedArray([
+      ...[0, 0, 0, 255],
+      ...[128, 128, 128, 255],
+      ...[255, 255, 255, 255],
+      ...[255, 255, 255, 0],
+    ]);
+    recolourPixels(data, casting('gold', GOLD));
+    expect([...data]).toEqual([
+      ...[0x30, 0x20, 0x10, 255],
+      ...[0x80, 0x60, 0x20, 255],
+      ...[0xff, 0xf0, 0xc0, 255],
+      ...[255, 255, 255, 0],
+    ]);
   });
 });
 

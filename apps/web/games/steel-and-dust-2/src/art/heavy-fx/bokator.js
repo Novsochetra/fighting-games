@@ -7,6 +7,10 @@ export const BOKATOR_HEAVY_ART = {
   glow: '#ffe7a3',
   hot: '#fff2c4',
   trail: '#ffd25a',
+  statue: {
+    fresh: ['#c9952e', '#ffd25a', '#ffe7a3', '#fff2c4', '#fff8e0'],
+    cooled: ['#a8761e', '#c9952e', '#f0b840', '#ffd25a', '#ffe7a3'],
+  },
   motes: ['#ffd25a', '#fff2c4'],
   breath: ['#fff2c4', '#ffd25a', '#ffe7a3'],
   breathTail: '#c9952e',

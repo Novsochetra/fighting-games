@@ -3,6 +3,7 @@ import { hairShare } from '../bosses/ap-hair.js';
 import { isPlayer } from '../fighters/loadout.js';
 import { addFloatText } from '../fx/effects.js';
 import { isFightOver } from '../stage/loot-time.js';
+import { burstOnLanding } from '../fighters/fight-trail.js';
 import { burstOnBlow } from '../summons/move-fires.js';
 import { burstMaterial } from '../fx/material-bursts.js';
 import { scatterFeathers } from '../fx/phoenix-feathers.js';
@@ -92,6 +93,7 @@ function landHit(game, hit, damage, direction) {
   burstMaterial(game, hit, direction);
   scatterFeathers(game, hit, direction);
   burstOnBlow(game, hit);
+  burstOnLanding(game, hit);
   const big = isBigHit(move, knockdown);
   if (big) {
     showBigHit(game, hit, { direction, hitstop: move.hitstop, color });

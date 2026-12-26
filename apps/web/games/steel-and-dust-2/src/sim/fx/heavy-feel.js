@@ -4,6 +4,7 @@ import { heroById } from '../../data/heroes.js';
 import { activeEnd } from '../../data/moves/define-move.js';
 import { isHeavyMove } from '../../data/moves/heavy-moves.js';
 import { WEAPONS } from '../../data/weapons/index.js';
+import { hasFightTrail } from '../fighters/fight-trail.js';
 import { heroAnimation } from '../hero-animation.js';
 import { HEAVY_KITS } from './heavy/index.js';
 import { heroIdOf, isHero } from '../coop/heroes.js';
@@ -25,12 +26,19 @@ function lunge(fighter, move, feel) {
   fighter.vx = fighter.facing * (feel.moves[move.id]?.lunge ?? feel.lunge);
 }
 
-function addHeavyAfterimage(fighter, { art, feel }) {
+// a hero with a trail of his own leaves no echo, but his frame is asked for all the same: that
+// starts his strip, which times his strides
+function addHeavyAfterimage(game, fighter, { art, feel }) {
+  const sprite = heroAnimation(fighter);
+  if (hasFightTrail(game, fighter)) {
+    return;
+  }
+
   fighter.afterimages.push({
     x: fighter.x,
     y: fighter.y,
     facing: fighter.facing,
-    sprite: heroAnimation(fighter),
+    sprite,
     row: WEAPONS[fighter.weapon.id].spriteRow,
     life: feel.afterimageLife,
     color: art.trail,
@@ -84,7 +92,7 @@ export function updateHeavyFeel(game, fighter, move, time) {
   }
 
   if (inTrail(move, time) && time % parts.feel.afterimageEvery === 0) {
-    addHeavyAfterimage(fighter, parts);
+    addHeavyAfterimage(game, fighter, parts);
   }
 }
 

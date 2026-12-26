@@ -4,6 +4,7 @@ import { enemySpriteFrame } from '../enemy-animation.js';
 import { wadeStep } from '../hazards/wading.js';
 import { addDust } from '../fx/particles.js';
 import { RUN_STRIDE_TICKS, heroAnimation } from '../hero-animation.js';
+import { hasFightTrail, updateFightTrail } from './fight-trail.js';
 import { isPlayer } from './loadout.js';
 import { floorUnder } from './terrain-motion.js';
 
@@ -26,14 +27,21 @@ function wantsAfterimage(fighter) {
   );
 }
 
-function addAfterimage(fighter) {
+// a hero with a trail of his own leaves no echo, but his frame is asked for all the same: that
+// starts his strip, which times his strides
+function addAfterimage(game, fighter) {
+  const sprite = isPlayer(fighter) ? heroAnimation(fighter) : enemySpriteFrame(fighter);
+  if (hasFightTrail(game, fighter)) {
+    return;
+  }
+
   fighter.afterimages.push({
     x: fighter.x,
     y: fighter.y,
     joints: fighter.joints,
     facing: fighter.facing,
     pose: fighter.pose,
-    sprite: isPlayer(fighter) ? heroAnimation(fighter) : enemySpriteFrame(fighter),
+    sprite,
     row: isPlayer(fighter) ? WEAPONS[fighter.weapon.id].spriteRow : 0,
     life: 12,
     ghost: fighter.move?.ghost,
@@ -83,8 +91,10 @@ const isTreading = (fighter) =>
 
 export function addMotionEffects(game, fighter) {
   if (wantsAfterimage(fighter)) {
-    addAfterimage(fighter);
+    addAfterimage(game, fighter);
   }
+
+  updateFightTrail(game, fighter);
 
   if (fighter.state === 'dash' && fighter.stateTime < 12 && fighter.stateTime % 2 === 0) {
     addWindLine(game, fighter);
