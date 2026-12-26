@@ -26,6 +26,7 @@ export function spawnShockwave(game, fighter) {
       hitTargets: new Set(),
       damage: fighter.side === 'player' ? 8 : 12,
       ...(fighter.def?.fxStyle && { style: fighter.def.fxStyle }),
+      ...(fighter.move?.shockSprite && { sprite: fighter.move.shockSprite }),
     });
   }
 

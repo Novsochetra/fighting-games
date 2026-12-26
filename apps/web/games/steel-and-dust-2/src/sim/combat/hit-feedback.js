@@ -1,8 +1,7 @@
 import { COLORS } from '../../art/colors.js';
-import { WEAPONS } from '../../data/weapons/index.js';
 import { randomBetween } from '../../lib/math.js';
 import { sparkColorOf } from '../fighters/hero-colors.js';
-import { isPlayer } from '../fighters/loadout.js';
+import { isPlayer, weaponOf } from '../fighters/loadout.js';
 import { punch, shake } from '../fx/camera-fx.js';
 import { addImpact, addRing, addSpeedLines } from '../fx/effects.js';
 import { buzz } from '../fx/haptics.js';
@@ -29,12 +28,12 @@ function damageNumberColor(attacker, damage) {
   return damage >= 9 ? COLORS.butter : COLORS.white;
 }
 
-export function attackerWeapon(attacker) {
-  return isPlayer(attacker) ? WEAPONS[attacker.weapon.id] : null;
+export function attackerWeapon(game, attacker) {
+  return isPlayer(attacker) ? weaponOf(game, attacker) : null;
 }
 
 export function showImpact(game, hit, { direction, hitstop }) {
-  const weapon = attackerWeapon(hit.attacker);
+  const weapon = attackerWeapon(game, hit.attacker);
   const color = weapon ? sparkColorOf(game, hit.attacker) : COLORS.gold;
   const heavy = hitstop >= 9;
   shake(game, shakeAmount(hitstop), hitstop + 2);

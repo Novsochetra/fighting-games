@@ -38,6 +38,13 @@ describe('the weapon box', () => {
     expect(boxStamps(view)).toEqual([expect.stringContaining('weapon|Hook|')]);
   });
 
+  it("shows Thunder Master's own painted staff, by its own name", () => {
+    const { images, view, draw } = weaponBoxOf('thundermaster');
+    images.loadAll();
+    expect(draw().some((call) => call.includes('img(thundermasterStaff.png'))).toBe(true);
+    expect(boxStamps(view)).toEqual([expect.stringContaining('weapon|Staff|')]);
+  });
+
   it('makes the box again once the hook has loaded', () => {
     const { images, view, draw } = weaponBoxOf('redstorm');
     images.loadWhere((src) => !isHook(src));

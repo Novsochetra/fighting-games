@@ -38,10 +38,18 @@ describe("the strips a hero's sheet loads", () => {
     expect(frameWidthOf(heroById('moss'))).toBe(HERO_SPRITES.frameWidth);
   });
 
+  it("loads Thunder Master's own strips in frames wide enough for his spear of lightning", () => {
+    const master = heroById('thundermaster');
+    expect(stripsOf(master)).toEqual(expect.arrayContaining(master.ownStrips));
+    expect(master.ownStrips.map(frameCount)).toEqual([8, 10, 10, 9, 8, 3, 3]);
+    expect(frameWidthOf(master)).toBe(304);
+  });
+
   it('has a row for every weapon, but one for a hero who keeps his own and for an ultimate', () => {
     expect(stripRows('idle', heroById('moss'))).toBe(WEAPON_IDS.length);
     expect(stripRows('ult', heroById('moss'))).toBe(1);
     expect(stripRows('idle', heroById('breakspin'))).toBe(1);
     expect(stripRows('idle', heroById('redstorm'))).toBe(1);
+    expect(stripRows('idle', heroById('thundermaster'))).toBe(1);
   });
 });

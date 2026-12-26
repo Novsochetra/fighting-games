@@ -8,6 +8,7 @@ import {
 import { HERO_THEMES } from '../../../../src/art/hero-themes.js';
 import { LAND_AT, WAVE_AT } from '../../../../src/sim/ultimates/crew-timing.js';
 import { CUT_AT, FALL_AT, KNEEL_AT } from '../../../../src/sim/ultimates/storm-timing.js';
+import { DARK_AT, WRATH_AT } from '../../../../src/sim/ultimates/thunder-timing.js';
 
 function loosing(hero, { ultFreeze = 0, stateTime = 0, state = 'ult' } = {}) {
   const player = { state, stateTime };
@@ -37,7 +38,14 @@ describe('the dark an ultimate lays over the world', () => {
     }
   });
 
+  it('goes black as the thunderbolt strikes Thunder Master, and no longer once it runs over the floor', () => {
+    expect(isPitchDark(loosing('thundermaster', { stateTime: DARK_AT }))).toBe(true);
+    expect(isPitchDark(loosing('thundermaster', { stateTime: DARK_AT - 1 }))).toBe(false);
+    expect(isPitchDark(loosing('thundermaster', { stateTime: WRATH_AT }))).toBe(false);
+  });
+
   it('leaves the raiders their own colours in every other black', () => {
+    expect(raiderInk(loosing('thundermaster', { stateTime: DARK_AT }))).toBeNull();
     expect(raiderInk(loosing('breakspin', { stateTime: LAND_AT }))).toBeNull();
     expect(raiderInk(loosing('moss'))).toBeNull();
   });

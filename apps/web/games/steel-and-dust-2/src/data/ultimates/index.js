@@ -8,6 +8,7 @@ import { SHADOW_CREW } from './shadow-crew.js';
 import { STAMPEDE } from './stampede.js';
 import { SWARM_NOVA } from './swarm-nova.js';
 import { THORNWOOD } from './thornwood.js';
+import { WRATH_OF_THUNDER } from './wrath-of-thunder.js';
 
 export const ULTIMATES = {
   moss: THORNWOOD,
@@ -19,6 +20,7 @@ export const ULTIMATES = {
   angkor: THOUSAND_CUTS,
   breakspin: SHADOW_CREW,
   redstorm: CRIMSON_STORM,
+  thundermaster: WRATH_OF_THUNDER,
 };
 
 export const ULT_START_STATES = new Set([

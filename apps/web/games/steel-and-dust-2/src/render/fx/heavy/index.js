@@ -7,6 +7,7 @@ import { EMBER_HEAVY_RENDER } from './ember.js';
 import { FIREFLY_HEAVY_RENDER } from './firefly.js';
 import { MOSS_HEAVY_RENDER } from './moss.js';
 import { REDSTORM_HEAVY_RENDER } from './redstorm.js';
+import { THUNDERMASTER_HEAVY_RENDER } from './thundermaster.js';
 
 export const HEAVY_RENDERS = {
   moss: MOSS_HEAVY_RENDER,
@@ -18,6 +19,7 @@ export const HEAVY_RENDERS = {
   angkor: ANGKOR_HEAVY_RENDER,
   breakspin: BREAKSPIN_HEAVY_RENDER,
   redstorm: REDSTORM_HEAVY_RENDER,
+  thundermaster: THUNDERMASTER_HEAVY_RENDER,
 };
 
 // every Shade's own particle kinds, drawn beside the shared ones (particles.js)

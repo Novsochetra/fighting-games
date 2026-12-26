@@ -8,7 +8,6 @@ import { endSlowMotion, finishUlt, hitEveryTarget, ultTargets } from './common.j
 import { rushTargets } from './lion-rush.js';
 import { moveAlong, rushSpot, rushTarget } from './rush-spot.js';
 import { lightCuts, runCrossings, startCrossings } from './storm-crossings.js';
-import { openFan, stormShadow } from './storm-shadows.js';
 import {
   CROSS_AT,
   CUT_AT,
@@ -17,8 +16,10 @@ import {
   STORM_BLOWS,
   stormBlowAt,
   stormFrame,
+  whirlFrame,
   ZIP_AT,
 } from './storm-timing.js';
+import { leaveUltShadow, openShadowFan } from './ult-shadows.js';
 
 const { throwAt, zipTicks, blow: BLOW, reckoning } = CRIMSON_STORM;
 // px from a raider he strikes it from, and how far on he goes with nobody there
@@ -43,7 +44,7 @@ function throwChain(game, player) {
 
 function zip(game, player, time) {
   moveAlong(player, player.storm, (time - ZIP_AT + 1) / zipTicks);
-  stormShadow(player);
+  leaveUltShadow(player);
 }
 
 function strike(game, player, target) {
@@ -72,7 +73,7 @@ function runBlows(game, player, time) {
   const since = time - blow.start;
   if (since < STEP_TICKS) {
     moveAlong(player, player.storm, (since + 1) / STEP_TICKS);
-    stormShadow(player);
+    leaveUltShadow(player);
   }
 
   if (time === blow.strikeAt) {
@@ -113,7 +114,10 @@ const MOMENTS = {
 
 // [until this tick, what he does on each tick of it], in order
 const PHASES = [
-  [throwAt, (_game, player, time) => openFan(player, time)],
+  [
+    throwAt,
+    (_game, player, time) => openShadowFan(player, time, ['storm_shade', whirlFrame(time)]),
+  ],
   [ZIP_AT, () => {}],
   [ZIP_AT + zipTicks, zip],
   [CROSS_AT, runBlows],

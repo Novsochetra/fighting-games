@@ -8,7 +8,7 @@ import { land } from './landing.js';
 import { blockWall, followFloor, leaveGround } from './terrain-motion.js';
 
 export const GRAVITY = 0.3;
-const TUMBLE_GRAVITY = 0.26;
+export const TUMBLE_GRAVITY = 0.26;
 
 function wallHit(game, fighter, side) {
   if (fighter.state === 'juggle' && Math.abs(fighter.vx) > 2.4 && !fighter.wallBounced) {

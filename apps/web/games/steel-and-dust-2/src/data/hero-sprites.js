@@ -43,6 +43,13 @@ export const HERO_SPRITES = {
     storm_rise: 6,
     diving_hook: 8,
     storm_shade: 5,
+    thunder_lance: 8,
+    storm_wheel: 10,
+    sky_spin: 10,
+    falling_thunder: 9,
+    staff_whirl: 8,
+    thunder_roll: 3,
+    thunder_shade: 3,
   },
 };
 

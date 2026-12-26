@@ -91,7 +91,7 @@ function drawStanding(painter, { game, view, mission, backdrop, cameraX }) {
 export function drawInFront(painter, { game, view, riders }) {
   drawLakeRaid(painter, { game, sheets: view.lakeSheets });
   drawSummons(painter, game.summons, view.fxSheets);
-  drawShockwaves(painter, game.shockwaves);
+  drawShockwaves(painter, game.shockwaves, view.fxSheets);
   const backdrop = view.backdrops?.[missionOf(game).theme];
   const surfaceAt = shotSurface(game.terrain);
   drawProjectiles(painter, game.projectiles, view.fxSheets, { backdrop, surfaceAt });

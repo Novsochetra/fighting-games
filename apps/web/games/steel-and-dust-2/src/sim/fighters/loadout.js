@@ -2,7 +2,8 @@ import { ENEMY_MOVES } from '../../data/enemies/enemy-moves.js';
 import { heroById } from '../../data/heroes.js';
 import { heroMoves } from '../../data/styles/index.js';
 import { WEAPONS } from '../../data/weapons/index.js';
-import { heroIdOf } from '../coop/heroes.js';
+import { shownWeapon } from '../../data/weapons/own-weapon.js';
+import { heroIdOf, isHero } from '../coop/heroes.js';
 
 export function isPlayer(fighter) {
   return fighter.side === 'player';
@@ -15,6 +16,13 @@ export function movesetOf(game, fighter) {
 
 export function guardOf(fighter) {
   return isPlayer(fighter) ? WEAPONS[fighter.weapon.id].guardPose : fighter.def.guardPose || {};
+}
+
+// what a wave or a shot strikes with is one of the four, whoever sent it
+export function weaponOf(game, fighter) {
+  const { id } = fighter.weapon;
+
+  return isHero(game, fighter) ? shownWeapon(heroById(heroIdOf(game, fighter)), id) : WEAPONS[id];
 }
 
 export function setWeapon(game, fighter, id) {

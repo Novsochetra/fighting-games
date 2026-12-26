@@ -8,6 +8,7 @@ import { PIECES as ember } from './ember.js';
 import { PIECES as firefly } from './firefly.js';
 import { PIECES as moss } from './moss.js';
 import { PIECES as redstorm } from './redstorm.js';
+import { PIECES as thundermaster } from './thundermaster.js';
 
 export const HERO_ATLAS = {
   angkor,
@@ -19,4 +20,5 @@ export const HERO_ATLAS = {
   firefly,
   moss,
   redstorm,
+  thundermaster,
 };

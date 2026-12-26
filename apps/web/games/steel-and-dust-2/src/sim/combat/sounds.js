@@ -1,5 +1,5 @@
 import { SWING_LEAD_SECONDS } from '../../data/swing-leads.js';
-import { isPlayer } from '../fighters/loadout.js';
+import { isPlayer, weaponOf } from '../fighters/loadout.js';
 
 const ENEMY_SWING = { knife: 'Sword', hammer: 'Axe' };
 const PLAYER_SWING = { fists: 'Fists', sword: 'Sword', spear: 'Spear', axe: 'Axe' };
@@ -8,24 +8,24 @@ function isBigSwing(move) {
   return move.damage >= 12 || move.chargeLevel || move.launch;
 }
 
-export function swingKey(fighter, move) {
+export function swingKey(game, fighter, move) {
   const weapon = isPlayer(fighter)
-    ? PLAYER_SWING[fighter.weapon.id]
+    ? (weaponOf(game, fighter).swing ?? PLAYER_SWING[fighter.weapon.id])
     : (ENEMY_SWING[fighter.weapon.id] ?? 'Fists');
 
   return `swing${weapon}${isBigSwing(move) ? 'Big' : ''}`;
 }
 
 export function playSwing(game, fighter, move) {
-  game.io.sfx(swingKey(fighter, move), false, {
+  game.io.sfx(swingKey(game, fighter, move), false, {
     vol: isPlayer(fighter) ? 1 : 0.55,
     x: fighter.x,
     dir: fighter.facing,
   });
 }
 
-export function swingLeadTicks(fighter, move) {
-  return Math.round(SWING_LEAD_SECONDS[swingKey(fighter, move)] * 60);
+export function swingLeadTicks(game, fighter, move) {
+  return Math.round(SWING_LEAD_SECONDS[swingKey(game, fighter, move)] * 60);
 }
 
 function shoutGap(fighter, kind) {

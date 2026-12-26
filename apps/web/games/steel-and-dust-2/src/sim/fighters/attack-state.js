@@ -118,7 +118,7 @@ function whileActive(game, fighter, move, time) {
 export function updateAttack(game, fighter) {
   const move = fighter.move;
   const time = fighter.moveTime;
-  if (time === Math.max(0, move.startup - swingLeadTicks(fighter, move))) {
+  if (time === Math.max(0, move.startup - swingLeadTicks(game, fighter, move))) {
     playSwing(game, fighter, move);
   }
 

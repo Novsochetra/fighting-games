@@ -14,6 +14,7 @@ import { runShadowCrew } from './shadow-crew.js';
 import { runStampede } from './stampede.js';
 import { runSwarmNova } from './swarm-nova.js';
 import { runThornwood } from './thornwood.js';
+import { runWrathOfThunder } from './wrath-of-thunder.js';
 import { heroIdOf } from '../coop/heroes.js';
 
 const RUN_BY_HERO = {
@@ -26,6 +27,7 @@ const RUN_BY_HERO = {
   angkor: runThousandCuts,
   breakspin: runShadowCrew,
   redstorm: runCrimsonStorm,
+  thundermaster: runWrathOfThunder,
 };
 
 export function startUlt(game, player) {

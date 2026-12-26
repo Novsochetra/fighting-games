@@ -1,9 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import { playHitSound, playUltStrike } from '../../../src/sim/combat/hit-sound.js';
+import { swingKey } from '../../../src/sim/combat/sounds.js';
 
-function gameWith(heroState) {
+function gameWith(heroState, heroId = 'moss') {
   const played = [];
   const game = {
+    settings: { hero: heroId },
     player: { state: heroState },
     combo: { count: 0 },
     io: { sfx: (key, big) => played.push({ key, big }) },
@@ -26,6 +28,16 @@ describe('playHitSound', () => {
       { key: 'blunt', big: false },
       { key: 'blade', big: true },
     ]);
+  });
+
+  it('sounds as his iron staff does for a hero with a weapon of his own, not as the sword', () => {
+    const { game, played } = gameWith('attack', 'thundermaster');
+    game.player.side = 'player';
+    game.player.weapon = { id: 'sword' };
+    playHitSound(game, hitBy(game.player), 4);
+    playHitSound(game, hitBy(summon), 4);
+    expect(played.map(({ key }) => key)).toEqual(['blunt', 'blade']);
+    expect(swingKey(game, game.player, { damage: 7 })).toBe('swingSpear');
   });
 
   it("bursts every blow on the hero's side during the ultimate, the summons' too", () => {

@@ -6,8 +6,8 @@ import { shake } from '../fx/camera-fx.js';
 import { groundAt } from '../stage/terrain.js';
 import { addBurst } from '../summons/bursts.js';
 import { hitEveryTarget } from './common.js';
-import { stormShadow } from './storm-shadows.js';
 import { CROSS_AT, crossingAt, CUT_AT, FALL_AT } from './storm-timing.js';
+import { leaveUltShadow } from './ult-shadows.js';
 
 const { crossings, crossReach, crossTicks, cutFrom, cutEvery, crescentAfter } = CRIMSON_STORM;
 const CUT_ON = 2;
@@ -65,7 +65,7 @@ export function runCrossings(game, player, time) {
   const along = 1 - (1 - (since + 1) / crossTicks) ** 2;
   player.x = from.x + (to.x - from.x) * along;
   player.y = from.y + (to.y - from.y) * along;
-  stormShadow(player);
+  leaveUltShadow(player);
 
   if (since === CUT_ON) {
     cutThrough(game, player, { cut });

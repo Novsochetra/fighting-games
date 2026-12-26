@@ -88,6 +88,10 @@
   color: var(--color-hero-redstorm);
 }
 
+.board-hero[data-hero='thundermaster'] {
+  color: var(--color-hero-thundermaster);
+}
+
 .board-empty,
 .board-note {
   margin: 10px 0 0;

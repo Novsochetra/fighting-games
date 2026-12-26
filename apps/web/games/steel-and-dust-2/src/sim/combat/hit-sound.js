@@ -11,7 +11,7 @@ function hitSoundKey(game, attacker) {
     return 'ultHit';
   }
 
-  const weapon = attackerWeapon(attacker);
+  const weapon = attackerWeapon(game, attacker);
   if (weapon) {
     return weapon.hitSound;
   }

@@ -41,9 +41,17 @@ function drawShockRidge(painter, wave) {
   }
 }
 
-export function drawShockwaves(painter, shockwaves) {
+function drawShockSprite(painter, { sprite, time, x, y, direction }, sheets) {
+  const { frames, ticks } = FX_SPRITES[sprite];
+  const frame = Math.floor(time / ticks) % frames;
+  drawFxFrame(painter, sheets, { name: sprite, frame, x, y, facing: direction });
+}
+
+export function drawShockwaves(painter, shockwaves, fxSheets) {
   for (const wave of shockwaves) {
-    if (wave.style) {
+    if (wave.sprite) {
+      drawShockSprite(painter, wave, fxSheets);
+    } else if (wave.style) {
       drawSprayCrest(painter, wave);
     } else {
       drawShockRidge(painter, wave);

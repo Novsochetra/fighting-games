@@ -23,6 +23,7 @@ describe('the ultimates', () => {
       'Thousand Cuts',
       'Shadow Crew',
       'Crimson Storm',
+      'Wrath of Thunder',
     ]);
     expect(ultimateOf('nobody')).toBe(ULTIMATES.moss);
   });
@@ -53,12 +54,17 @@ describe('the ultimates', () => {
       expect(height, hero.id).toBeGreaterThanOrEqual(HERO_SPRITES.frameHeight);
     }
 
-    // only the Angkor Warrior's raised dav, Break Spin's kick over his head and Red Storm's hook
-    // whirling over his need the room
+    // only the Angkor Warrior's raised dav, Break Spin's kick over his head, Red Storm's hook
+    // whirling over his and the arc of Thunder Master's slam need the room
     const taller = withStrips.filter(
       (hero) => pngSize(GAME_ROOT + hero.ultStrip).height > HERO_SPRITES.frameHeight,
     );
-    expect(taller.map((hero) => hero.id)).toEqual(['angkor', 'breakspin', 'redstorm']);
+    expect(taller.map((hero) => hero.id)).toEqual([
+      'angkor',
+      'breakspin',
+      'redstorm',
+      'thundermaster',
+    ]);
   });
 
   it('has an effect strip for every effect, as long as its frames say', () => {

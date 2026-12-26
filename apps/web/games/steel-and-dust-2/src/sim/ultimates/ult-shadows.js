@@ -1,5 +1,3 @@
-import { whirlFrame } from './storm-timing.js';
-
 const TRAIL_LIFE = 9;
 const FAN = [
   { away: 34, life: 3 },
@@ -18,14 +16,14 @@ const shadowOf = (player, sprite, life) => ({
   crisp: true,
 });
 
-export function stormShadow(player) {
-  player.afterimages.push(shadowOf(player, player.ultFrame, TRAIL_LIFE));
+export function leaveUltShadow(player, { sprite = player.ultFrame, ...place } = {}) {
+  player.afterimages.push({ ...shadowOf(player, sprite, TRAIL_LIFE), ...place });
 }
 
-// his shadows open out behind him on both sides as the hook whirls, and turn it with him; the far
-// ones are dimmer (render/fighters/afterimages.js), and each tick lays the fan anew
-export function openFan(player, time) {
-  const sprite = ['storm_shade', whirlFrame(time)];
+// his shadows open out behind him on both sides as he stands, in his own frame with nothing painted
+// round it (`sprite`); the far ones are dimmer (render/fighters/afterimages.js), and each tick lays
+// the fan anew
+export function openShadowFan(player, time, sprite) {
   player.afterimages = FAN.flatMap(({ away, life }) => {
     const out = Math.min(away, time * FAN_SPEED);
 

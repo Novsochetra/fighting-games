@@ -7,6 +7,7 @@ import { EMBER_HEAVY_FX_SPRITES } from './ember.js';
 import { FIREFLY_HEAVY_FX_SPRITES } from './firefly.js';
 import { MOSS_HEAVY_FX_SPRITES } from './moss.js';
 import { REDSTORM_HEAVY_FX_SPRITES } from './redstorm.js';
+import { THUNDERMASTER_HEAVY_FX_SPRITES } from './thundermaster.js';
 
 // every Shade's heavy strips, joined to FX_SPRITES so bursts can play them
 export const HEAVY_FX_SPRITES = {
@@ -19,4 +20,5 @@ export const HEAVY_FX_SPRITES = {
   ...ANGKOR_HEAVY_FX_SPRITES,
   ...BREAKSPIN_HEAVY_FX_SPRITES,
   ...REDSTORM_HEAVY_FX_SPRITES,
+  ...THUNDERMASTER_HEAVY_FX_SPRITES,
 };

@@ -1,3 +1,5 @@
+import { FIGHTER_THEMES } from './hero-themes-fighters.js';
+
 // each hero's glow: the sword smear (and any other weapon in `weapons`), charge glow,
 // afterimages and its select-screen accent;
 // `ult` colors its ultimate: the dimmed world, the cut-in band and title, the finale flash
@@ -79,70 +81,5 @@ export const HERO_THEMES = {
       flash: '#fff0dc',
     },
   },
-  bokator: {
-    blade: '#ffd25a',
-    glow: '#ffe7a3',
-    glowDim: '#c9952e',
-    spark: '#fff2c4',
-    aura: { every: 8, color: '#ffd25a' },
-    ult: {
-      dim: '#140f04',
-      band: '#231a08',
-      edge: '#ffd25a',
-      streak: '#5a4410',
-      title: '#fff2c4',
-      flash: '#fff8e0',
-    },
-  },
-  // his blade's pale gold, sandstone dust, and the lotus pink of dawn over Angkor for his ultimate
-  angkor: {
-    blade: '#ffe08a',
-    glow: '#ffb7c9',
-    glowDim: '#b0607a',
-    spark: '#fff1c8',
-    aura: { every: 10, color: '#e6c49a' },
-    ult: {
-      dim: '#160c12',
-      band: '#26131d',
-      edge: '#f29ab2',
-      streak: '#5c2a3c',
-      title: '#ffe0ea',
-      flash: '#fff3f6',
-    },
-  },
-  // clean street fire: yellow at the heart, orange at the edge, over a black night
-  breakspin: {
-    blade: '#ff9a1f',
-    glow: '#ffc21f',
-    glowDim: '#c8641a',
-    spark: '#fff0b4',
-    aura: { every: 9, color: '#ffb02e' },
-    ult: {
-      dim: '#010000',
-      band: '#1c0a04',
-      edge: '#ffb02e',
-      streak: '#6a2a0a',
-      title: '#fff0b4',
-      flash: '#fff6d8',
-    },
-  },
-  // crimson from the hook's edge to the night; as his cuts light up the night turns to `blackout`
-  // and the raiders to `ink`, which edges him all through his ultimate
-  redstorm: {
-    blade: '#ff3b47',
-    glow: '#ff5a62',
-    glowDim: '#a01428',
-    spark: '#ffd0d0',
-    aura: { every: 9, color: '#e0283a' },
-    ult: {
-      dim: '#3a0412',
-      blackout: '#700618',
-      ink: '#160208',
-      band: '#1a0208',
-      edge: '#ffc8c8',
-      streak: '#d6182c',
-      title: '#ffe2e2',
-      flash: '#ffe2e2',
-    },
-  },
+  ...FIGHTER_THEMES,
 };
