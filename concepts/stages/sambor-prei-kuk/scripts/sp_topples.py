@@ -114,7 +114,7 @@ def fx():
         print(f'  frame {cloud.size}, foot {cloud.foot}, {len(dust)} frames')
 
     doves = dove_frames()
-    saved(strip(doves), FX / 'toppleDoves.png', 16)
+    saved(strip(doves), FX / 'toppleDoves.png', 20)
     print(f'  frame {doves[0].size}, foot (76, 96), {len(doves)} frames')
 
 

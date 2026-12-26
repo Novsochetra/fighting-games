@@ -1,85 +1,66 @@
-"""The Laterite Cut's nearest things, nearly black against the play: the front layer's ferns kept, and
-in place of most of them taro, reeds, mooring stakes and a block the crane let go of, so no one shape comes
-back along the road. Two layers: what bends in the wind and what does
-not. Columns are the front layer's own, rows rows of the screen."""
+"""The Laterite Cut's nearest things, nearly black against the play, each out of a front painting at its own pixels:
+the front layer's ferns kept, and between them bamboo, cattails with their lotus leaves, fallen blocks, a stump with a
+raft's rope left on it and a boulder, so no one shape comes back along the road. Two layers: what bends in the wind and
+what does not. Columns are the front layer's own, rows rows of the screen."""
 import numpy as np
-from PIL import Image, ImageDraw
+from PIL import Image
 
 from pd_art import home
 from pd_hill_kit import picture_of
-from pd_zone_cut_fore_things import HEIGHT, TEAL, mooring, snapped, sunken
+from pd_painted import FLIP, animal
 
-WIDTH = 2080
+HEIGHT = 216
 # the ferns that stay, by their columns in `cut-front`
 FERNS = [(40, 166), (1087, 1199), (1940, 2080)]
 # the one before the gully stands this much deeper, so its fronds stay under the feet of whoever fights there
 DEEPER = {1087: 12}
+WOOD = ((20, 16, 14), (34, 26, 21), (52, 40, 30), (74, 58, 42), (98, 80, 56))
+STONE = ((19, 19, 17), (30, 31, 27), (43, 45, 39), (57, 60, 51), (76, 80, 66))
+LEAF = ((18, 26, 22), (27, 39, 31), (39, 55, 40), (55, 74, 50), (76, 96, 62))
+# each: its painting, its number there, its part of it, the tones it falls to and how light each of them begins
+CUTS = {
+    'bamboo': ('pd-foot-front', 3, None, LEAF, (35, 62, 100, 140)),
+    'cattails': ('pd-summit-front', 1, (185, 4, 237, 33), LEAF, (30, 50, 75, 110)),
+    'lotus': ('pd-summit-front', 1, (0, 0, 44, 33), LEAF, (30, 50, 75, 110)),
+    'stump': ('pd-foot-front', 2, None, WOOD, (24, 45, 75, 115)),
+    'boulder': ('pd-foot-front', 1, (0, 6, 47, 44), STONE, (32, 56, 84, 122)),
+    'blocks': ('pd-terrace-front', 1, None, WOOD, (36, 58, 86, 130)),
+}
+# the first column of each, how many of its rows are under the screen's edge, and whether it is turned round
+PLANTS = (('lotus', 526, 0, False), ('cattails', 812, 0, False), ('bamboo', 1444, 14, False), ('lotus', 1690, 2, True))
+THINGS = (('blocks', 684, 12, False), ('stump', 1540, 5, False), ('boulder', 1762, 10, False))
 
 
-def filled(pixels, points, tone):
-    mask = Image.new('L', (WIDTH, HEIGHT))
-    ImageDraw.Draw(mask).polygon([tuple(map(round, point)) for point in points], fill=255)
-    pixels[np.asarray(mask) > 0] = (*TEAL[tone], 255)
+def dark(name):
+    """The painted thing so near the eye that the storm leaves it a few tones; its leaves stay green."""
+    sheet, number, box, tones, steps = CUTS[name]
+    pixels = np.asarray(animal(sheet, number, box=box, colours=48)).copy()
+    red, green, blue = (pixels[..., i].astype(int) for i in range(3))
+    step = np.digitize(pixels[..., :3] @ (0.3, 0.59, 0.11), steps)
+    leafy = (green > blue + 12) & (green > red + 4)
+
+    pixels[..., :3] = np.where(leafy[..., None], np.array(LEAF)[step], np.array(tones)[step])
+    pixels[pixels[..., 3] == 0] = 0
+
+    return Image.fromarray(pixels)
 
 
-def leaf(pixels, stem, angle, size):
-    """A taro leaf hanging off its stalk's end: a long heart, its upper half catching the light."""
-    length, wide = size
-    along = np.array((np.cos(angle), np.sin(angle)))
-    across = np.array((-along[1], along[0]))
-    shares = np.linspace(0, 1, 12)
-    half = wide / 2 * np.sin(np.pi * shares ** 0.75)
-    upper = [stem + along * length * share + across * reach for share, reach in zip(shares, half)]
-    lower = [stem + along * length * share - across * reach for share, reach in zip(shares, half)]
-    filled(pixels, lower + upper[::-1], 1)
-    filled(pixels, upper + [stem + along * length * share for share in shares[::-1]], 2)
-    for share in shares[2:-2]:
-        x, y = np.round(stem + along * length * share).astype(int)
-        pixels[y, x] = (*TEAL[3], 255)
+def laid(layer, places):
+    for name, left, sunk, turned in places:
+        picture = dark(name).transpose(FLIP) if turned else dark(name)
+        layer.alpha_composite(picture.crop((0, 0, picture.width, picture.height - sunk)), (left, HEIGHT - picture.height + sunk))
 
-
-def taro(pixels, middle):
-    """Five leaves on arching stalks out of one clump."""
-    for shift, top, angle, size in ((-30, 188, 2.3, (24, 15)), (-12, 178, 1.9, (27, 17)), (6, 181, 1.0, (28, 17)),
-                                    (24, 191, 0.7, (22, 14)), (38, 199, 1.1, (16, 10))):
-        base, end = np.array((middle + shift / 3, 215.0)), np.array((middle + shift, float(top)))
-        for share in np.linspace(0, 1, 60):
-            x, y = base + (end - base) * share + np.array((np.sin(share * np.pi) * shift * 0.2, 0))
-            pixels[int(y), int(x)] = (*TEAL[1], 255)
-        leaf(pixels, end, angle, size)
-
-
-def reeds(pixels, left, right, seed):
-    """Blades bent right by the wind, broad at the foot and dark, two of them with a seed head."""
-    rng = np.random.default_rng(seed)
-    for i, x in enumerate(np.sort(rng.integers(left, right, 11))):
-        tall, bend = int(rng.integers(16, 32)), rng.uniform(3, 9)
-        tone = int(rng.integers(0, 3))
-        for step in range(tall):
-            share = step / tall
-            column, row = int(round(x + bend * share ** 2)), 215 - step
-            wide = 3 if share < 0.25 else 2 if share < 0.6 else 1
-            pixels[row, column:column + wide] = (*TEAL[tone], 255)
-            pixels[row, column] = (*TEAL[tone + 1], 255)
-        if i in (3, 8):
-            head = (int(round(x + bend * 0.7)), 215 - int(tall * 0.8))
-            pixels[head[1]:head[1] + 6, head[0]:head[0] + 2] = (*TEAL[0], 255)
-            pixels[head[1], head[0]] = (*TEAL[3], 255)
+    return layer
 
 
 def fore_layers():
-    """`cut-fore-plants`: ferns, taro and reeds; `cut-fore-things`: the stakes and the block."""
+    """`cut-fore-plants`: ferns, bamboo, cattails; `cut-fore-things`: the blocks, the stump and the boulder."""
     front = np.asarray(Image.open(home('cut-front.png')).convert('RGBA')).astype(float)
-    plants, things = np.zeros_like(front), np.zeros_like(front)
+    ferns = np.zeros_like(front)
     for left, right in FERNS:
         down = DEEPER.get(left, 0)
-        plants[down:, left:right] = front[:HEIGHT - down, left:right]
-    taro(plants, 552)
-    reeds(plants, 742, 800, 4)
-    reeds(plants, 1440, 1494, 9)
-    reeds(plants, 1700, 1732, 12)
-    mooring(things, 676)
-    snapped(things, 1540)
-    sunken(things, 1764)
+        ferns[down:, left:right] = front[:HEIGHT - down, left:right]
 
-    return {'cut-fore-plants': picture_of(plants), 'cut-fore-things': picture_of(things)}
+    things = Image.new('RGBA', (front.shape[1], HEIGHT))
+
+    return {'cut-fore-plants': laid(picture_of(ferns), PLANTS), 'cut-fore-things': laid(things, THINGS)}

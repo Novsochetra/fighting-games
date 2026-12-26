@@ -30,7 +30,7 @@ def put(pixels, picture, left, foot, turn=0):
 
 
 def edged(pixels):
-    """A dark line round it, as every thing on the road has, and its shade on the stone."""
+    """A dark line round it, as every thing on the road has, and `shaded`."""
     solid = pixels[..., 3] > 0
     near = np.zeros_like(solid)
     near[1:] |= solid[:-1]
@@ -39,7 +39,12 @@ def edged(pixels):
     near[:, :-1] |= solid[:, 1:]
     near[FLOOR + 1:] = False
     pixels[near & ~solid] = (*OUTLINE, 255)
-    columns = np.flatnonzero(solid[FLOOR - 3:FLOOR].any(0))
+
+    return shaded(pixels, np.flatnonzero(solid[FLOOR - 3:FLOOR].any(0)))
+
+
+def shaded(pixels, columns):
+    """Its shade on the stone, under the `columns` it stands over."""
     for row, inset, dark in ((FLOOR, 0, 150), (FLOOR + 1, 2, 90)):
         for x in range(columns.min() + inset, columns.max() + 1 - inset):
             if pixels[row, x, 3] == 0:

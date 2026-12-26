@@ -7,11 +7,10 @@ import numpy as np
 
 COURSE = 3
 STEPS = 9
-CLAY, CORE, STONE = range(3)
+CLAY, CORE = range(2)
 RAMPS = np.array([
     [(30, 48, 58), (46, 60, 68), (74, 68, 68), (110, 72, 60), (146, 88, 62), (176, 106, 68), (202, 130, 84), (224, 158, 106), (240, 190, 134), (250, 220, 170)],
     [(26, 40, 50), (42, 52, 58), (72, 54, 54), (112, 60, 48), (146, 74, 52), (178, 94, 60), (206, 120, 74), (226, 148, 92), (240, 180, 118), (248, 208, 150)],
-    [(38, 56, 64), (58, 74, 78), (82, 94, 92), (110, 116, 104), (140, 140, 118), (170, 164, 134), (196, 186, 150), (218, 206, 168), (236, 224, 188), (248, 240, 212)],
 ], float)
 
 
@@ -68,18 +67,18 @@ class Tower:
 
                 x = end
 
-    def band(self, span, top, tones, ramp=CLAY, joints=(7, 12)):
+    def band(self, span, top, tones):
         """one moulding of a course: `tones` a row each, from its lit upper edge into the shade under it"""
         left, right = span
         marks, x = set(), left
         while x < right:
-            x += int(self.chance.integers(*joints))
+            x += int(self.chance.integers(7, 12))
             marks.add(x)
 
         for i, step in enumerate(tones):
             for x in range(left, right):
                 tone = self.light(x, top + i) + step + (0.5 if x < left + 2 else -0.8 if x > right - 3 else 0)
-                self.put(x, top + i, np.clip(tone - (1.1 if x in marks and i else 0), 0.3, STEPS), ramp)
+                self.put(x, top + i, np.clip(tone - (1.1 if x in marks and i else 0), 0.3, STEPS))
 
     def shade(self, box, step):
         """what stands out over it or beside it throws on it"""

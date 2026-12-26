@@ -3,17 +3,24 @@ crown and one whole upper corner, a thorn tree in what is left of its top, the b
 at its foot, on a terrace of worn brick and the ground's own rock (`sp_zone_ravine_terrace.py`). Nobody has
 carved anything on it but leaves.
 """
+from pathlib import Path
+
 import numpy as np
+from PIL import Image
 
 from sp_layers_west_kit import image
-from sp_zone_ravine_prasat_door import MIDDLE
 from sp_zone_ravine_prasat_growth import LEDGES, drift, straw, thorn_tree
 from sp_zone_ravine_prasat_walls import walls
 from sp_zone_ravine_terrace import courses, rock, turf
 
+# the gate of `sp-terrace-mid` made narrower and lower by whole columns and rows, the dark and the steps of
+# `sp-tower-octagon-b`'s door in it, mended in the Pixelize editor
+DOORWAY = Path(__file__).resolve().parents[1] / 'by-hand/ravine-prasat-door.png'
+DOORWAY_AT = (145, 84)
 WIDE, TALL = 400, 216
 # the terrace's top row, and the columns its rock goes from and to
 TERRACE, LEFT, RIGHT = 158, 28, 306
+MIDDLE = 163
 TIERS = ((82, 5), (91, 4), (88, 5), (98, 4))
 # the corner's own brick, down over the terrace on the side it fell to; a little of the crown on the other
 DRIFTS = [
@@ -57,7 +64,10 @@ def thorns():
 def prasat():
     near, far = walls()
     out = image(terrace())
-    for part in (far.pixels(), near.pixels(), grown()):
+    for part in (far.pixels(), near.pixels()):
         out.alpha_composite(image(part))
+
+    out.alpha_composite(Image.open(DOORWAY).convert('RGBA'), DOORWAY_AT)
+    out.alpha_composite(image(grown()))
 
     return out

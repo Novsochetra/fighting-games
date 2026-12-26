@@ -1,6 +1,5 @@
-"""What the quarrymen left on the cut's back walls: a block half freed from its bench and the bed a block was
-lifted out of; and what grew since, moss that hangs off a lip in clumps. Columns and rows are the wall
-picture's own."""
+"""What the quarrymen left on the cut's worked faces, a block half freed from its bench and the rock's own worm holes; and
+what grew since, moss that hangs off a lip in clumps. Columns and rows are the picture's own."""
 import numpy as np
 
 from pd_fx_tools import wavy
@@ -30,25 +29,6 @@ def freed(picture, left, top, wide, tall, ramp=WALL):
         if rng.random() < 0.88:
             pixels[row, x, :3] = ramp[0]
             pixels[row + 1, x, :3] = ramp[4]
-
-    return picture_of(pixels)
-
-
-def bed(picture, left, top, wide, tall):
-    """Where a block was lifted out: a shallow square recess, its back two courses of the same stone in the
-    shade of its lintel, its right side open to the light, rain standing on its floor."""
-    pixels = rgba(picture)
-    hole = pixels[top:top + tall, left:left + wide, :3]
-    hole[:] = WALL[2]
-    hole[tall // 2, 3:-5] = WALL[1]
-    hole[tall // 2 + 1, 4:-6] = WALL[3]
-    hole[2:tall // 2, wide * 3 // 5] = WALL[1]
-    hole[:3] = WALL[1]
-    hole[0] = WALL[0]
-    hole[:, :2] = WALL[1]
-    hole[:, -2:] = WALL[3]
-    hole[-2] = WALL[4]
-    hole[-1] = WALL[5]
 
     return picture_of(pixels)
 
@@ -92,28 +72,5 @@ def clumped(picture, steps, seed, most=9):
                     tone = 3 if down == 0 else 2 if down < long * 0.4 else 1 if down < long - 1 else 0
                     tone += int(strands[x] > 0 and 0 < down < long * 0.7) - int(rng.random() < 0.18)
                     pixels[top + down, x, :3] = MOSS[min(max(tone, 0), 3)]
-
-    return picture_of(pixels)
-
-
-def rinsed(picture, box, seed, ramp=WALL, courses=0):
-    """A stretch `(left, right, top, foot)` the run-off keeps clean, so a dark fighter stands clear of it: a
-    tone or two up the ramp, ragged at its ends, lime left in two broken threads and a cushion of moss. `courses`: a broken joint every so many rows."""
-    left, right, top, foot = box
-    pixels = rgba(picture)
-    rng = np.random.default_rng(seed)
-    lie = wavy((foot - top, right - left), 7, 11, seed)
-    order = {tuple(tone): i for i, tone in enumerate(ramp)}
-    for row, column in np.ndindex(foot - top, right - left):
-        away = min(column, right - left - 1 - column) / 6 + lie[row, column]
-        tone = order.get(tuple(pixels[top + row, left + column, :3]))
-        if tone is not None and away > 0.2:
-            joint = courses and (row + column // 23 * 3) % courses == 4 and lie[row, column] > -0.35
-            pixels[top + row, left + column, :3] = ramp[min(max(tone + 1, 2), 4) - bool(joint)]
-    for share, first, long in ((0.36, 2, 26), (0.68, 6, 19)):
-        x = left + round((right - left) * share)
-        for down in range(long):
-            if rng.random() < 0.8:
-                pixels[top + first + down, x + (down > long * 0.6), :3] = ramp[5 if down < long * 0.6 else 4]
 
     return picture_of(pixels)

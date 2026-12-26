@@ -1,6 +1,7 @@
 """The small things on the ground (`dress/<name>.png`), each on its shadow (`sink: 3`): fo- forest,
 mo- moat, ra- ravine, fi- fig ruin, di- dig, te- terrace, rd- the raiders' camp, of- offerings,
-cv- fallen carvings. Boxes are raw pixels of the sheets, from ../notes/art-review.md.
+cv- fallen carvings. The heaps of brick are in sp_dress_heaps.py. Boxes are raw pixels of the sheets, from
+../notes/art-review.md.
 
     python3 sp_dress.py [--look]
 """
@@ -59,7 +60,6 @@ PIECES = {
     'ra-thorn': (RAVINE, (486, 153, 743, 318), dict(straw=True, wash=STRAW, sat=0.5, thick=0.6, whole=True)),
     'ra-thorn-low': (RAVINE, (1202, 555, 1326, 650), dict(straw=True, wash=STRAW, sat=0.5, whole=True)),
     'ra-branch': (RAVINE, (768, 191, 984, 318), dict()),
-    'ra-bricks': (RAVINE, (1022, 136, 1328, 318), LOW),
     'ra-pale-stones': (RAVINE, (49, 555, 212, 650), dict(whole=True)),
     'ra-stump': (RAVINE, (247, 427, 439, 650), dict()),
     'ra-basket': (RAVINE, (465, 451, 704, 650), dict(height=19)),
@@ -71,7 +71,6 @@ PIECES = {
     'fi-leaves': (FIG, (56, 185, 301, 318), dict(width=28, whole=True)),
     'fi-root-loop': (FIG, (336, 79, 537, 318), dict(height=28)),
     'fi-fern': (FIG, (576, 140, 743, 324), dict(whole=True)),
-    'fi-bricks': (FIG, (758, 120, 1142, 318), LOW),
     'fi-lotus-brick': (FIG, (1168, 151, 1317, 318), dict(height=17)),
     'fi-figs': (FIG, (56, 571, 254, 675), dict(width=22, whole=True)),
     'fi-seedling': (FIG, (74, 364, 242, 521), dict(height=17, whole=True)),
@@ -83,7 +82,6 @@ PIECES = {
     'di-basket': (DIG, (66, 231, 260, 353), dict(height=14)),
     'di-hoes': (DIG, (285, 192, 456, 354), dict()),
     'di-soil': (DIG, (476, 262, 664, 353), dict()),
-    'di-bricks': (DIG, (680, 192, 876, 353), LOW),
     'di-leaf-stone': (DIG, (1178, 237, 1282, 353), dict()),
     'di-rope': (DIG, (110, 405, 219, 606), dict(height=22)),
     'di-gourds': (DIG, (285, 412, 428, 606), dict(height=20)),
@@ -102,7 +100,6 @@ PIECES = {
     'te-slab': (TERRACE, (268, 120, 393, 336), dict()),
     'te-colonette': (TERRACE, (449, 169, 712, 336), dict()),
     'te-incense': (TERRACE, (752, 153, 960, 336), dict()),
-    'te-bricks': (TERRACE, (993, 159, 1321, 337), LOW),
     'te-garland': (TERRACE, (268, 432, 385, 657), dict()),
     'te-pry-bar': (TERRACE, (432, 432, 601, 657), dict()),
     'te-finial': (TERRACE, (647, 521, 753, 656), dict()),

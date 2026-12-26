@@ -10,6 +10,7 @@ from pd_back_water_kit import aired, few_colours, picture_of, ramped
 from pd_back_water_land import blank, glints, paddy, stood
 from pd_back_water_lit import dugout, jetty
 from pd_back_water_pieces import thing
+from pd_back_water_tower import with_tower
 from pd_zone_canal_courses import coursed
 from pd_zone_canal_hill import WOOD as HILL_WOOD
 from pd_zone_canal_hill import wooded_hill
@@ -93,6 +94,7 @@ def boat_shed():
 
 # the storm between the tower and the eye, the most of it round the tower: the warm things then are the lamps
 SLATE = (82, 99, 109)
+TOWER_AIR = (126, 148, 156)
 
 
 def hill_nearer():
@@ -104,7 +106,9 @@ def hill_nearer():
              for name, across, x, foot in (('tree', 28, 300, 146), ('bamboo', 20, 326, 147),
                                            ('tree', 22, 416, 147), ('raintree', 33, 428, 146))]
 
-    return few_colours(stood(layer, [(hill, 304, 146), *grove], 146, WATER, 24, 0.55), 40)
+    layer = few_colours(stood(layer, [(hill, 304, 146), *grove], 146, WATER, 24, 0.55), 40)
+
+    return with_tower(layer, 'large', (344, 35), TOWER_AIR, 0.5)
 
 
 def grown(trees):

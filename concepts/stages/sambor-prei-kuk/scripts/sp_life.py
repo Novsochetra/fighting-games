@@ -1,7 +1,6 @@
 """What lives here (`dress/<name>-<frame>.png`), at the game's scale, frames of one creature all on one
 canvas and lined up by its feet or its beak:
 
-    dove-0..5       at rest, a twitch, wings up, half down, level, preening
     hornbill-sit-0..1   kingfisher-0..3   perched, a bob, two of its dive
     bee-eater-0..1  oxen-0..5 breathing, grazing, startled      monitor-0..3   squirrel-0..3
     frog-0..2       dragonfly-0..1   butterfly-0..2   butterfly-pale-0..2   ants-0..3 on their root   hare-0..1   snake-0..1
@@ -88,20 +87,6 @@ def breathing(image, belly):
     return Image.fromarray(np.concatenate([values[:belly], values[belly - 1:]]), 'RGBA')
 
 
-def doves():
-    scale = 0.29
-    rest, level, up, half = (pose('sp-life-doves', box, scale=scale) for box in
-                             ((36, 159, 352, 582), (335, 272, 773, 506), (749, 90, 1145, 534), (1109, 153, 1531, 491)))
-    head = (rest.width // 2, 0, rest.width, 6)
-    twitch = moved(rest, head, 1, 0)
-    preen = moved(rest, head, -1, 1)
-    sitting = lined_up('dove', [rest, twitch, preen])
-    flying = lined_up('dove', [up, half, level], beak)
-
-    return {'dove-0': sitting['dove-0'], 'dove-1': sitting['dove-1'], 'dove-2': flying['dove-0'], 'dove-3': flying['dove-1'],
-            'dove-4': flying['dove-2'], 'dove-5': sitting['dove-2']}
-
-
 def birds():
     sit = pose(BIRDS, (1114, 40, 1343, 380), scale=0.46, sat=0.8)
     fisher, dive = (pose(BIRDS, box, scale=0.52, navy=True) for box in ((820, 479, 959, 662), (970, 465, 1144, 702)))
@@ -185,7 +170,7 @@ def ants(width=44):
 
 
 def build():
-    return {**doves(), **birds(), **oxen(), **small_things(), **ants()}
+    return {**birds(), **oxen(), **small_things(), **ants()}
 
 
 if __name__ == '__main__':

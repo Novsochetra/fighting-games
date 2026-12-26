@@ -1,14 +1,11 @@
-"""The Laterite Cut's back walls as a quarry leaves them: benches of living stone, one plane behind
-another, each cut sheer and straight with square inner corners. No joints: courses of pick marks and
-the stone's own pits (`pd_zone_cut_tools`), the broken ledges of the lifts already taken off, a washed
-lit lip on every bench, the storm's light on its left edge, a damp foot, and the shade a nearer bench
-leaves at the foot of the one behind it. Flat tones, no dither and no lone pixels."""
+"""The Laterite Cut's back walls: the old quarry's own stones (`pd_zone_cut_masonry`) in the wall's tones, one plane behind
+another, a lit lip on each, the storm's light on its left edge, a damp foot, and the shade a nearer plane leaves at the
+foot of the one behind it. Flat tones, no dither and no lone pixels."""
 import numpy as np
 
 from pd_hill_kit import HEIGHT, picture_of
+from pd_zone_cut_masonry import masonry
 from pd_zone_cut_stone import tops_of
-from pd_zone_cut_tools import pitted, tooled
-from pd_zone_cut_weather import slow_tones
 
 # dark to light: the wet red-maroon of the cut's rock seen through the rain, a step greyer than the road's
 WALL = np.array([(48, 28, 35), (76, 45, 48), (103, 65, 62), (128, 84, 76), (153, 107, 92), (188, 142, 116)], float)
@@ -16,50 +13,8 @@ WALL = np.array([(48, 28, 35), (76, 45, 48), (103, 65, 62), (128, 84, 76), (153,
 STORMLIT = np.array((176, 122, 86), float)
 LAST = len(WALL) - 1
 CONTACT = 7
-
-
-def panels(shape, tops, seed):
-    """The stances the face was cut from: sheer panels a shade apart, a kerf down part of the line
-    between two of them, lit on its right; and where each panel starts and ends."""
-    rows, columns = shape
-    rng = np.random.default_rng(seed)
-    marks = np.zeros(shape)
-    stances = []
-    x = 0
-    while x < columns:
-        wide = int(rng.integers(24, 58))
-        stances.append((x, min(x + wide, columns)))
-        marks[:, x:x + wide] += rng.choice((-0.6, -0.25, 0.2, 0.55))
-        if 0 < x < columns - 1:
-            first = tops[x] + int(rng.integers(0, 16))
-            last = min(first + int(rng.integers(26, 80)), rows)
-            marks[first:last, x] = -1.7
-            marks[first:last, x + 1] += 0.9
-        x += wide
-
-    return marks, stances
-
-
-def lifts(shape, tops, seed):
-    """The ledges of the lifts split off so far: a dark undercut with the light on the stone below it,
-    in runs that never go right across."""
-    rows, columns = shape
-    rng = np.random.default_rng(seed)
-    marks = np.zeros(shape)
-    row = int(rng.integers(14, 20))
-    while row < rows:
-        x = int(rng.integers(0, 26))
-        while x < columns:
-            run = int(rng.integers(18, 54))
-            for column in range(x, min(x + run, columns)):
-                at = tops[column] + row
-                if at < rows - 1:
-                    marks[at, column] = -2.0
-                    marks[at + 1, column] = 0.9
-            x += run + int(rng.integers(14, 44))
-        row += int(rng.integers(17, 25))
-
-    return marks
+# the wall's heart, so far under its tops, shows where two planes leave a gap between them
+CORE = 14
 
 
 def sides(solid):
@@ -81,18 +36,20 @@ def settled(tones, solid):
     return np.where(alone, np.sort(near, axis=0)[1], index)
 
 
-def bench(width, steps, seed, light=0.0, worked=1.0, damped=1.0):
-    """One plane of stone: every column solid under its step's top, `light` tones up or down, its tool
-    marks as deep as it is `worked`, its foot as dark as it is `damped`."""
-    shape = (HEIGHT, width)
-    tops = tops_of(steps, width)
+def damp(shape):
+    """The flood drew this far up the foot of every wall."""
+    rows = np.arange(shape[0])[:, None]
+
+    return 0.6 * (rows > 156) + 0.6 * (rows > 172)
+
+
+def bench(width, steps, seed, light=0.0):
+    """One plane of stone under its steps, `light` tones up or down."""
+    stones, solid = masonry(tops_of(steps, width), HEIGHT, seed)
+    tops = np.where(solid.any(0), solid.argmax(0), HEIGHT)
     depth = np.arange(HEIGHT)[:, None] - tops[None]
-    solid = depth >= 0
-    stood, stances = panels(shape, tops, seed)
-    tones = 2.75 + light - np.clip(depth / 90, 0, 1) * 0.7 + stood + slow_tones(shape, tops, seed + 5, damped)
-    cuts = tooled(shape, stances, tops, seed + 1) + pitted(shape, seed + 3)
-    tones += cuts * (depth > 4) * worked + lifts(shape, tops, seed + 2) + sides(solid)
-    tones = np.where(depth == 0, LAST, np.where(depth == 1, 3.8 + light, tones))
+    tones = 2.6 + light + stones * 0.95 - np.clip(depth / 90, 0, 1) * 0.7 - damp(solid.shape) + sides(solid)
+    tones = np.where(depth == 0, 4 + light, tones)
 
     return settled(tones, solid), solid, tops
 
@@ -125,13 +82,13 @@ def stormlit(pixels, solid, behind, tops, seed):
             pixels[row, column, :3] = WALL[2]
 
 
-def quarried(width, planes, seed, worked=1.0):
-    """`planes` from the furthest to the nearest, each `(steps, light)` with its steps as
-    `(left, right, top)`; their marks as deep as they are `worked`."""
+def quarried(width, planes, seed):
+    """`planes` from the furthest to the nearest, each `(steps, light)` with its steps as `(left, right, top)`."""
     pixels = np.zeros((HEIGHT, width, 4))
     behind = np.zeros((HEIGHT, width), bool)
-    for i, (steps, light) in enumerate(planes):
-        index, solid, tops = bench(width, steps, seed + i * 10, light, worked)
+    core = [(left, right, top + CORE) for steps, _ in planes for left, right, top in steps]
+    for i, (steps, light) in enumerate([(core, -0.8), *planes]):
+        index, solid, tops = bench(width, steps, seed + i * 10, light)
         pixels = in_contact(pixels, behind, tops)
         pixels[solid] = np.dstack([WALL[index], np.full(index.shape, 255.0)])[solid]
         stormlit(pixels, solid, behind, tops, seed + i)

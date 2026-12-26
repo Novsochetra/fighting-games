@@ -48,8 +48,9 @@ after them by `pd_zone_fields_sackpile.py`, then `pd_zone_canal_breakables.py`, 
 loads of the raiders' camp in the fields (seed baskets with a rolled mat, two sacks beside a basket),
 and `pd_zone_fields_rail.py`, the watch stage's rail of rice sheaves and gourds.
 `pd_zone_cut_wares.py` adds the quarry's own: a tool rack, a stone trough, wedges and charcoal.
-`pd_zone_terraces_lime.py` adds the terraces' masons' after those: raw bricks with their mould, and two
-baskets of lime.
+`pd_zone_terraces_crates.py` adds the terraces' after those: two raiders' crates with a bronze bowl on
+them and a sack. The rice sacks, the charcoal and those crates were mended by hand: `pd_wares_by_hand.py`
+reads them from `by-hand/wares-*.png`.
 `pd-drift-canal.png` (a log, a snag, a dugout keel up, 80×36 each) is drawn by
 `pd_zone_canal_hazards.py`.
 

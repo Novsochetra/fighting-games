@@ -7,6 +7,7 @@ from pd_dress_water_finish import despeckled, few, no_pink, outlined, split_tone
 from pd_dress_water_motion import shadowed, swung
 from pd_dress_water_paint import VILLAGE_AIR, fields, is_sack, is_teal, ramped, village
 from pd_dress_water_tools import cut
+from pd_wares_by_hand import whole_and_broken
 
 EARTH, SHADE = (22, 28, 20), (16, 22, 28)
 
@@ -72,16 +73,14 @@ def broken_rack(rack, shards):
     return heaped((rack.width, 15), [(rail, 0, 15), (kept, 0, 15), (heap, rack.width - heap.width - 2, 14)])
 
 
-def whole_and_broken():
-    """Whole, broken: a water jar, a raiders' crate, a rack of palm-sugar pots, a pile of rice sacks."""
+def out_of_paintings():
+    """Whole, broken: a water jar, a raiders' crate, a rack of palm-sugar pots."""
     jar = outlined(cut('breakables-jars-r2', 0, 21))
     shards = outlined(cut('breakables-jars-r2', 2, 32))
     crate = outlined(cut('breakables-crates-r2b', 0, 29))
     rack = outlined(cut('breakables-jars-r2', 1, 46))
-    sacks = outlined(sacking(cut('breakables-crates-r2', 2, 40)))
-    spilled = outlined(sacking(cut('breakables-crates', 3, 44)))
 
-    return [jar, shards, crate, broken_crate(), rack, broken_rack(rack, shards), sacks, spilled]
+    return [jar, shards, crate, broken_crate(), rack, broken_rack(rack, shards)]
 
 
 def barricade():
@@ -139,7 +138,8 @@ def prop_pieces():
 
 
 def sprite_sheets():
-    """The sheets the engine's own breakables and fence read: frames of one size."""
-    frames = [few(no_pink(split_toned(piece, **VILLAGE_AIR))) for piece in whole_and_broken()]
+    """The sheets the engine's own breakables and fence read: frames of one size. The pile of rice sacks was cut from
+    `pd-breakables-crates-r2` and `pd-breakables-crates`, and its burlap mended by hand."""
+    frames = [few(no_pink(split_toned(piece, **VILLAGE_AIR))) for piece in out_of_paintings()] + whole_and_broken('sacks')
 
     return {'breakables': on_frame(frames, (48, 30), 29), 'fence': on_frame(barricade(), (96, 42), 41)}

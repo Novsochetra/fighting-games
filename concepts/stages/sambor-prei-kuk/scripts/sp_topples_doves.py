@@ -1,19 +1,22 @@
-"""The doves a fall frightens out of the tower, cut from the paintings."""
-from sp_painted import animal, packed
+"""The doves a fall frightens out of the tower: the dove that sits about the mission (`by-hand/dove.png`)."""
+from sp_painted import FLIP, by_hand, packed, smaller
 
 # where each starts from, and how it goes
 DOVES = [((0, 0), (2.9, -2.1)), ((-9, 3), (3.4, -1.5)), ((6, 5), (2.2, -2.6)), ((-16, 1), (-2.6, -2.2)), ((12, 2), (3.8, -2.0))]
-# the painting's own beats: wings up, half way, down
-BEATS = [(1, None), (3, None), (4, (24, 0, 48, 23))]
+# (until which frame, how many times smaller): it starts as big as the dove that sat on the tower
+SIZES = [(5, 1), (8, 1.6), (11, 2.4), (99, 4)]
 
 
 def dove_wings(i, bird):
     """a dove's picture on this frame: it is seen smaller as it flies off, each on its own beat"""
     gone = i + bird % 3
-    by = 2 if gone < 6 else 3 if gone < 11 else 5
-    number, box = BEATS[[0, 1, 2, 1][(i + bird) % 4]]
+    beat = [1, 2, 3, 2][(i + bird) % 4]
+    by = next(by for until, by in SIZES if gone < until)
+    dove = by_hand('dove', 4)[beat]
+    if by > 1:
+        dove = smaller(dove, by, 14, f'dove-{beat}')
 
-    return animal('bs-life-birds', number, box=box, by=by, flip=DOVES[bird][1][0] < 0, sat=0.7, light=1.05)
+    return dove.transpose(FLIP) if DOVES[bird][1][0] < 0 else dove
 
 
 def dove_frames(count=14, frame=(170, 104), foot=(76, 96)):

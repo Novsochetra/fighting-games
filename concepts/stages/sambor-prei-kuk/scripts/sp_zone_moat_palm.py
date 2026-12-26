@@ -1,205 +1,125 @@
-"""The sugar palm that grew up out of the broken span's last pier and leans out over the gap to the sun:
+"""The sugar palm that leans out of the broken span's last pier to the sun, the middle one of the moat painting's three:
 
-    dress/mo-palm.png          its trunk, drawn along its own bend: ringed with the scars of old leaves, out low
-                               over the water and then up; its head stands on it by the next one, as wide as this
-    dress/mo-palm-crown-*.png  its head, the nearer of the forest painting's two sugar palms cut free of the
-                               other, turned to our sun and folded onto the zone's tones, its fruit under the
-                               leaves, in four breaths of the wind
+    dress/mo-palm.png          its trunk: the painted trunk's rows laid along the lean, out low over the water, then up
+    dress/mo-palm-crown-*.png  its head (`by-hand/moat-palm-crown.png`, mended in Pixelize), in four breaths of wind
     dress/mo-palm-foot.png     its root fibres over the lip of the pier and down its bricks
 
     ~/ComfyUI-Installs/ComfyUI/ComfyUI/.venv/bin/python3 sp_zone_moat_palm.py
 """
+from pathlib import Path
+
 import numpy as np
+from PIL import Image
 from scipy import ndimage
 
-from sp_dress_kit import cut
+import sp_art as art
+from sp_dress_colour import toned
 from sp_zone_moat_lib import own_palette, rgb, save
 
-LEAF = ['#22383e', '#2f474a', '#435450', '#5f6844', '#7b7f4a', '#9a9c58', '#b9b468', '#d6cc84']
-DEAD = ['#2b3436', '#4a3634', '#69453a', '#8a5a44', '#aa7452', '#c89468', '#dfb486']
-BARK = ['#2c3c42', '#43535a', '#5e6c6e', '#7f8a84', '#a3a89c', '#c6c6b2', '#e0dcc6']
+BARK = ['#2e3336', '#4a4442', '#675e55', '#877c6d', '#a99d88', '#c9bea4', '#e2dac0']
 FIBRE = ['#2c3438', '#4a4440', '#6e6050', '#968268', '#b8a582', '#d2c29c']
-FRUIT = ['#23262e', '#2f2c34', '#473430', '#6a4a3a', '#a07a58']
-WIDE, TALL = 118, 124
-# where the head's heart and the trunk's foot are in the pictures
-HEART, FOOT = (38, 40), (92, TALL - 1)
+WIDE, TALL, HEAD_TALL = 118, 124, 67
+AIR = ((214, 222, 196), 0.05)
 
-PAINTED = ('sp-forest-mid', (1157, 7, 1554, 672))
-# where the nearer palm ends and the one behind it begins, row by row in the painting
-NEARER = [
-    (0, 58), (13, 58), (15, 61), (17, 66), (20, 68), (23, 70), (26, 67), (30, 65), (33, 69), (36, 73), (41, 73), (44, 72), (47, 70),
-    (50, 67), (54, 64), (58, 61), (62, 58), (66, 55), (70, 51), (79, 46), (84, 40),
+CROWN = Path(__file__).resolve().parents[1] / 'by-hand/moat-palm-crown.png'
+# where the head's picture lies on the canvas, and its heart in it
+HEAD_AT, HEART = (9, 1), (29, 28)
+# each fan's sector round the heart, clockwise in degrees from the right, and how far it goes in each breath
+FANS = [
+    ((178, 232), [(0, 0), (0, 0), (-1, 0), (-1, 0)]),
+    ((232, 270), [(0, 0), (-1, 0), (-1, 0), (-1, 1)]),
+    ((270, 312), [(0, 0), (-1, 0), (-1, 0), (-1, 0)]),
+    ((312, 375), [(0, 0), (0, 0), (-1, 0), (-1, -1)]),
+    ((15, 38), [(0, 0), (0, 0), (0, 0), (-1, 0)]),
+    ((38, 62), [(0, 0), (0, 0), (0, 0), (0, -1)]),
+    ((118, 142), [(0, 0), (0, 0), (0, 1), (0, 1)]),
+    ((142, 178), [(0, 0), (0, 0), (0, 0), (0, 1)]),
 ]
-SKIRT_FROM, HEAD_ENDS = 56, 76
-# lines of the painting left out, so its head is the size of the landing's palms and no pixel of it is mixed
-LEFT_OUT_ROWS = (9, 19, 33, 41, 52, 58, 61, 63, 65, 67, 69, 71, 73)
-LEFT_OUT_COLUMNS = (17, 23, 30, 36, 43, 51, 57, 63, 69)
-# the heart in the smaller head, and its fruit round it: across, down, half as wide
-HEAD_HEART = (39, 32)
-FRUITS = [(-9, 8, 3), (8, 7, 3), (0, 7, 3), (-5, 12, 3.4), (4, 12, 3.4)]
+STILL_WITHIN = 13
+
+TRUNK = ('sp-moat-mid', (1108, 436, 1160, 672))
+# the trunk's bend, from under the head to the pier
+BEND = [(38, 56), (41, 85), (64, 98), (97, 125)]
 
 
-def light_of(values):
-    return values[..., :3] @ (0.3, 0.59, 0.11)
+def sector(shape, ends):
+    down, across = np.mgrid[0:shape[0], 0:shape[1]] - np.array(HEART[::-1])[:, None, None]
+    turned = (np.degrees(np.arctan2(down, across)) - ends[0]) % 360
+
+    return (np.hypot(across, down) > STILL_WITHIN) & (turned < ends[1] - ends[0])
 
 
-def nearer(painted):
-    """the near palm alone; its blades part at their ends, so what is dark between two pale ones is the day"""
-    out = painted.copy()
-    light = light_of(out)
-    rng = np.random.default_rng(4)
-    rows, ends = zip(*NEARER)
-    for y in range(out.shape[0]):
-        end = int(np.interp(y, rows, ends))
-        out[y, end + 1:] = 0
-        reach = int(rng.integers(3, 8)) if 14 < y < 72 else 0
-        for x in range(end, end - reach, -1):
-            if light[y, x] >= 105:
-                break
+def blown(head, breath):
+    """whole fans of the head a pixel over, each still joined to what does not move"""
+    out = head.copy()
+    solid = head[..., 3] > 0
+    for ends, moves in FANS:
+        if not any(moves[breath]):
+            continue
 
-            out[y, x] = 0
+        fan = sector(head.shape, ends) & solid
+        out[fan] = 0
+        moved = np.roll(np.where(fan[..., None], head, 0), moves[breath][::-1], axis=(0, 1))
+        out[moved[..., 3] > 0] = moved[moved[..., 3] > 0]
 
-    return out[:HEAD_ENDS]
-
-
-def ranked(light, ramp, low, high):
-    step = np.clip(np.rint((light - low) / (high - low) * (len(ramp) - 1)), 0, len(ramp) - 1).astype(int)
-
-    return np.array([rgb(tone) for tone in ramp], float)[step]
-
-
-def head():
-    painted = np.asarray(cut(*PAINTED, whole=True)).astype(float)[:84, :80]
-    values = nearer(painted)
-    solid = values[..., 3] > 0
-
-    down = np.arange(values.shape[0])[:, None]
-    red, green = values[..., 0], values[..., 1]
-    dead = solid & (((red > green * 1.12) & (down > 26)) | (down > SKIRT_FROM))
-    out = np.zeros_like(values)
-
-    light = light_of(values)
-    out[solid & ~dead, :3] = ranked(light[solid & ~dead], LEAF, 38, 205)
-    out[dead, :3] = ranked(light[dead], DEAD, 22, 190)
-    out[solid, 3] = 255
-    out = np.delete(np.delete(out, LEFT_OUT_ROWS, axis=0), LEFT_OUT_COLUMNS, axis=1)
-
-    return biggest(out)[:, ::-1]
-
-
-def biggest(values):
-    found, count = ndimage.label(values[..., 3] > 0, np.ones((3, 3)))
-    largest = 1 + int(np.argmax(ndimage.sum(values[..., 3] > 0, found, range(1, count + 1))))
-    values[found != largest] = 0
-
-    return values
-
-
-def fruit(out, middle, half):
-    """a round one with the sun on its shoulder, its shade on what is under it"""
-    yy, xx = np.mgrid[0:out.shape[0], 0:out.shape[1]]
-    across, down = (xx - middle[0]) / half, (yy - middle[1]) / half
-    away = np.hypot(across, down)
-    out[(np.hypot(across - 1 / half, down - 1 / half) <= 1.05) & (out[..., 3] > 0), :3] *= (0.45, 0.55, 0.62)
-    ball = away <= 1
-    lit = -0.55 * across - 0.6 * down + 0.6 * np.sqrt(np.clip(1 - away ** 2, 0, 1))
-    out[ball, :3] = ranked(lit[ball], FRUIT, -0.35, 1.0)
-    out[ball, 3] = 255
-
-
-def blown(values, breath):
-    """the head leans from its heart, the skirt under it swings back, and clusters of blades flutter at its rim"""
-    out = np.zeros_like(values)
-    height, width = values.shape[:2]
-    yy, xx = np.mgrid[0:height, 0:width]
-    high = (HEAD_HEART[1] - yy) / HEAD_HEART[1]
-    lean = np.rint(breath * np.where(high > 0, high * 0.75, high * 0.4)).astype(int)
-
-    rim = np.hypot(xx - HEAD_HEART[0], yy - HEAD_HEART[1]) > 21
-    wave = np.sin(xx / 5 + yy / 8 + breath * np.pi / 2) + np.sin(yy / 4 - xx / 9 + breath * np.pi / 2)
-    flutter = (rim & (wave > 1.0)).astype(int)
-    source = np.clip(xx - lean, 0, width - 1), np.clip(yy - flutter, 0, height - 1)
-    out[...] = values[source[1], source[0]]
+        joint = fan & (out[..., 3] == 0) & ndimage.binary_dilation(solid & ~fan, np.ones((3, 3)))
+        out[joint] = head[joint]
 
     return out
 
 
 def crown(breath):
-    still = head()
-    for across, down, half in FRUITS:
-        fruit(still, (HEAD_HEART[0] + across, HEAD_HEART[1] + down), half)
+    head = Image.fromarray(blown(np.asarray(Image.open(CROWN).convert('RGBA')), breath))
+    out = Image.new('RGBA', (WIDE, HEAD_TALL))
+    out.paste(head, HEAD_AT)
 
-    out = np.zeros((still.shape[0] + 4, WIDE, 4))
-    left, top = HEART[0] - HEAD_HEART[0], 2
-    padded = np.zeros((still.shape[0], still.shape[1] + 6, 4))
-    padded[:, 3:-3] = still
-    leaned = blown(padded, breath)
-    x0 = max(0, left - 3)
-    part = leaned[:, x0 - left + 3:]
-    out[top:top + part.shape[0], x0:x0 + part.shape[1]] = part
-
-    return out
+    return np.asarray(out).astype(float)
 
 
-def way(share):
-    """the trunk's middle: low out of the pier, then up to the light"""
-    points = np.array([FOOT, (76, 98), (40, 98), (HEART[0], HEART[1] + 6)], float)
-    left = 1 - share
+def painted_trunk():
+    """row by row, without the red its pink ground left on the edges"""
+    values = np.asarray(toned(art.keyed(*TRUNK, leaves=False), 0.8, 0.8, *AIR)).astype(float)
+    red, green, blue = (values[..., i] for i in range(3))
+    stained = (values[..., 3] > 0) & ((red > green * 1.1) | (blue > green * 1.28))
+    values[stained, :3] = np.where(values[stained, :3].sum(axis=1, keepdims=True) < 330, rgb(BARK[0]), rgb(BARK[4]))
 
-    return left ** 3 * points[0] + 3 * left ** 2 * share * points[1] + 3 * left * share ** 2 * points[2] + share ** 3 * points[3]
-
-
-def half_wide(share):
-    foot = max(0, 1 - share / 0.16)
-
-    return 3.1 + 1.2 * (1 - share) + 4.4 * foot ** 2
+    return [row[row[:, 3] > 0] for row in values]
 
 
-SAMPLES = 900
-RINGS = 19
+def stouter(rows, i):
+    """wider by the middles of the rows beside it, so a trunk that leans is as thick as one that stands"""
+    row = rows[i]
+    middle = len(row) // 2
+    above, below = rows[max(0, i - 2)], rows[min(len(rows) - 1, i + 2)]
+
+    return np.concatenate([row[:middle], above[middle - 1:middle], below[middle:middle + 1], row[middle:]])
 
 
-def scars(rng):
-    """where each old leaf let go: how far up the trunk, and which of them are half grown over"""
-    at = np.cumsum(rng.uniform(0.7, 1.35, RINGS))
+def along_bend(samples=500):
+    share = np.linspace(0, 1, samples)[:, None]
+    weights = [(1 - share) ** 3, 3 * (1 - share) ** 2 * share, 3 * (1 - share) * share ** 2, share ** 3]
 
-    return at / at[-1], rng.random(RINGS) < 0.3, rng.normal(0, 0.3, (RINGS + 1, 5))
+    return sum(weight * np.array(spot, float) for weight, spot in zip(weights, BEND))
 
 
 def trunk():
-    out = np.zeros((TALL, WIDE, 4))
-    shares = np.linspace(0, 1, SAMPLES)
-    middles = np.array([way(share) for share in shares])
-    marks = scars(np.random.default_rng(17))
-    for y in range(TALL):
-        for x in range(WIDE):
-            gaps = np.hypot(middles[:, 0] - x, middles[:, 1] - y)
-            nearest = int(gaps.argmin())
-            share, half = shares[nearest], half_wide(shares[nearest])
-            if gaps[nearest] > (half if 0 < nearest < SAMPLES - 1 else 1.5):
-                continue
+    middles = along_bend()
+    runs = np.abs(np.gradient(middles, axis=0))
+    steps = {}
+    for (x, y), (across, down) in zip(middles, runs):
+        steep = down >= across
+        steps.setdefault((steep, round(y if steep else x)), (round(x), round(y)))
 
-            along = middles[min(nearest + 1, SAMPLES - 1)] - middles[max(nearest - 1, 0)]
-            out_from = (np.array((x, y)) - middles[nearest]) / half
-            aside = np.sign(along[0] * out_from[1] - along[1] * out_from[0]) * np.hypot(*out_from)
-            lit = 0.62 * np.sqrt(max(0, 1 - aside ** 2)) - 0.52 * (out_from @ (0.8, 0.6))
-            tone = 0.7 + 5.6 * lit + scarred(share, (aside + 1) / 2, marks) - 3.4 * max(0, (share - 0.72) / 0.28)
-            out[y, x] = (*rgb(BARK[int(np.clip(round(tone), 0, len(BARK) - 1))]), 255)
+    out = np.zeros((TALL, WIDE, 4))
+    rows = painted_trunk()
+    for i, ((steep, _), (x, y)) in enumerate(steps.items()):
+        row = stouter(rows, round(i * (len(rows) - 1) / (len(steps) - 1)))
+        for side, colour in enumerate(row, -(len(row) // 2)):
+            spot = (y, x + side) if steep else (y - side, x)
+            if spot[0] < TALL and spot[1] < WIDE:
+                out[spot] = colour
 
     return out
-
-
-def scarred(share, across, marks):
-    """a dark scar round the trunk and a lit swelling after each"""
-    rings, grown_over, chips = marks
-    sagged = share + 0.012 * np.sin(across * 3.1)
-    ring = min(int(np.searchsorted(rings, sagged)), RINGS - 1)
-    gap = abs(sagged - rings[ring]) * 118
-    chip = chips[ring, min(4, int(across * 5))]
-    if gap < 1 and not (grown_over[ring] and across > 0.5):
-        return -1.7
-
-    return chip + (0.5 if 1 <= gap < 2.4 and sagged > rings[ring] else 0)
 
 
 FIBRES = 17
@@ -223,8 +143,8 @@ def foot():
 
 
 if __name__ == '__main__':
-    PALETTE = np.array([rgb(tone) for tone in {*LEAF, *DEAD, *BARK, *FRUIT}], np.float64)
-    save(trunk(), 'mo-palm', PALETTE)
+    save(trunk(), 'mo-palm', np.array([rgb(tone) for tone in BARK], float))
     save(foot(), 'mo-palm-foot', own_palette(FIBRE))
     for BREATH in range(4):
-        save(crown(BREATH), f'mo-palm-crown-{BREATH}', PALETTE)
+        HEAD = crown(BREATH)
+        save(HEAD, f'mo-palm-crown-{BREATH}', np.unique(HEAD[HEAD[..., 3] > 0][:, :3], axis=0))

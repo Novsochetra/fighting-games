@@ -4,7 +4,6 @@ its far wall is seen, warm in the sun that comes in there, split from its top do
 """
 import numpy as np
 
-from sp_zone_ravine_prasat_door import doorway
 from sp_zone_ravine_prasat_lay import CORE, COURSE, Tower, stepped
 from sp_zone_ravine_prasat_wear import ragged, weathered
 
@@ -143,7 +142,6 @@ def walls():
     near_wall(near)
     plinth(near)
     weathered(near)
-    doorway(near)
     ragged(near, ((UPPER[2] - 6, UPPER[3]), (BODY[2] - 12, FOOT), (FOOT, FOOT + 18)))
     tops = broken_off(near)
     far = far_wall()

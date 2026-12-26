@@ -21,6 +21,7 @@ const { at } = gridOf(4);
 const four = (name) => [0, 1, 2, 3].map((frame) => `${name}-${frame}`);
 
 const fallOf = (width) => `dress/fields-fall-${width}-0`;
+const lipOf = (width) => `dress/fields-lip-${width}`;
 const foamOf = (width) => four(`dress/fields-foam-${width}`);
 
 // water over an edge at `y`, down to the flood wherever it has risen to, or to a floor (`to`): silt
@@ -33,7 +34,7 @@ const pour = (width, x, y, to) => ({
   fall: {
     speed: 2.4,
     ...(to && { to }),
-    lip: { frames: [`lip-${width}`], sink: 3 },
+    lip: { frames: [lipOf(width)], sink: 8 },
     foam: { frames: foamOf(width), period: 6, sink: 4 },
   },
 });
@@ -61,7 +62,7 @@ const POURS = [
 const FALL_PICTURES = [
   fallOf(20),
   ...four('dress/fields-run'),
-  ...[16, 24, 32].flatMap((width) => [fallOf(width), ...foamOf(width)]),
+  ...[16, 24, 32].flatMap((width) => [fallOf(width), lipOf(width), ...foamOf(width)]),
 ];
 
 const rainOver = (from, to, share) => [

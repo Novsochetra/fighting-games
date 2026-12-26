@@ -1,13 +1,11 @@
 """What the yard's wall has that the rest of the cut's walls have not: the sheen of water down its low benches,
-the smith's hollow, a candle niche and a root over its broken top. Columns are
-offsets in the wall's own picture."""
+the smith's hollow and its candle niches. Columns are offsets in the wall's own picture."""
 import numpy as np
 from PIL import Image
 
 from pd_hill_kit import picture_of, rgba
 
 SHEEN = np.array((206, 186, 182), float)
-ROOT = [(58, 30, 22), (92, 54, 36), (126, 82, 54), (156, 108, 72)]
 
 
 def sheened(picture, left, band, seed):
@@ -64,21 +62,6 @@ def cold_niche(picture, spot, tall, wax):
     return picture_of(pixels)
 
 
-def root(picture, x, top, long, seed):
-    """A root over the wall's broken top, hanging down its face and thinning out."""
-    pixels = rgba(picture)
-    rng = np.random.default_rng(seed)
-    column = x
-    for row in range(top, top + long):
-        column += rng.choice((-1, 0, 0, 0, 1))
-        wide = 2 if row < top + long * 0.6 else 1
-        for step in range(wide):
-            pixels[row, column + step] = (*ROOT[3 - step - (row > top + long * 0.8)], 255)
-        pixels[row, column - 1, :3] *= 0.7
-
-    return picture_of(pixels)
-
-
 # the hollow the smith works in, out of the storm's light: mauve, so whoever fights before it in straw and
 # orange stands clear of it, and what the forge lights of it
 HOLLOW = np.array([(24, 16, 25), (33, 22, 31), (42, 28, 38), (51, 34, 43), (60, 41, 48), (72, 50, 54)], float)
@@ -131,10 +114,14 @@ def sooted(pixels, spot, rng):
 
 
 def cooled(picture, box, tint):
-    """A stretch `(left, right, top, foot)` out of the low light: whoever fights before it is the warm one."""
+    """A stretch `(left, right, top, foot)` out of the low light, in a few steps from its edges: whoever fights before
+    it is the warm one."""
     left, right, top, foot = box
     pixels = rgba(picture)
-    pixels[top:foot, left:right, :3] *= tint
+    rows, columns = np.mgrid[top:foot, left:right]
+    inside = np.minimum(np.minimum(columns - left, right - 1 - columns), rows - top) + (rows // 14 % 3) * 5
+    share = np.clip(inside // 7, 0, 3)[..., None] / 3
+    pixels[top:foot, left:right, :3] *= 1 + (np.array(tint) - 1) * share
 
     return picture_of(pixels)
 

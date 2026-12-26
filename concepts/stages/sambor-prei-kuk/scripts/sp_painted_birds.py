@@ -7,14 +7,15 @@
     te-dove-0..3        on the terrace's roof: at rest, its head drawn in, looking up, pecking
     fo-bee-eater-0..3   at rest, looking up, its tail flicked, its head down; its own twig is the canvas's row 10
     fo-myna-0..3        on the forest's ground: standing, its head up, stooping, pecking
-    fx/great-egret-0..2 crossing the sky, wings up, level, down
+    dove-0..5           at rest, its head turned, wings up, half down, level, its head drawn in; fx/dove-fly-*: the beats
+    fx/great-egret-0..3 crossing the sky: wings up, half way, down and half way again
     fx/far-bird-0..2    one of a flock, wings up, half way, down
     fx/kite-0..2        circling, on spread wings and through a stroke
     fx/mo-skein-0..3    white birds far over the moat, each on a beat of its own
 
     ~/ComfyUI-Installs/ComfyUI/ComfyUI/.venv/bin/python3 sp_painted_birds.py
 """
-from sp_painted import animal, biggest, far_birds, frames, nudged, packed, swung, written
+from sp_painted import animal, biggest, by_hand, far_birds, frames, nudged, packed, swung, written
 
 WHITE = dict(sat=0.1, light=1.3, air=(226, 234, 236), share=0.5)
 # dark against the sky
@@ -58,17 +59,17 @@ def kingfishers():
 
 
 def moat_dove():
-    settled = animal('pk-life-birds', 9, by=2, flip=True, sat=0.9)
-    head = (0, 0, settled.width // 2, 5)
-    ways = [settled, nudged(settled, head, down=1), nudged(settled, head, right=1)]
+    settled, = by_hand('moat-dove')
+    head = (0, 0, 8, 5)
+    ways = [settled, swung(settled, head, down=1), swung(settled, head, right=1)]
 
     return [packed((17, 12), (way, 0, 11)) for way in ways]
 
 
 def terrace_dove():
-    rests = animal('bc-life-birds', 7, by=2, sat=0.9, light=0.95)
-    head = (0, 0, 6, 5)
-    ways = [rests, nudged(rests, head, down=1), nudged(rests, head, right=1), nudged(rests, (0, 0, 6, 6), right=-1, down=3)]
+    rests, = by_hand('terrace-dove')
+    head = (0, 0, 8, 4)
+    ways = [rests, swung(rests, head, down=1), swung(rests, head, right=1), swung(rests, head, down=3)]
 
     return [packed((17, 13), (way, 0, 12)) for way in ways]
 
@@ -84,13 +85,22 @@ def bee_eater():
 def myna():
     stands = animal('pk-life-birds', 7, by=2)
     head = (9, 0, stands.width, 5)
-    ways = [stands, nudged(stands, head, right=-1), nudged(stands, head, down=1), nudged(stands, head, down=2)]
+    ways = [stands, swung(stands, head, right=-1), swung(stands, head, down=1), swung(stands, head, down=2)]
 
     return [packed((20, 14), (way, 2, 13)) for way in ways]
 
 
 def great_egret():
-    return [by_beak((41, 38), animal('bc-life-birds', number, flip=True), 40, 22) for number in (0, 2, 4)]
+    return [by_beak((36, 38), beat, 35, 20) for beat in by_hand('great-egret', 4)]
+
+
+def doves():
+    """Its tail and its feet are on one row, as it stands on the ground too."""
+    sits, *beats = by_hand('dove', 4)
+    head = (6, 0, sits.width, 4)
+    rests, turned, drawn_in = (packed((15, 16), (way, 0, 15)) for way in (sits, swung(sits, head, right=-1), swung(sits, head, down=1)))
+
+    return [rests, turned, *(by_beak((21, 22), beat, 20, 11) for beat in beats), drawn_in]
 
 
 # where each flies from the picture's corner and which beat it is on; the last has fallen behind
@@ -121,7 +131,9 @@ def kites():
 def build():
     dressed = {name: picture for bird, cut in DRESS.items() for name, picture in frames(f'dress/{bird}', cut()).items()}
 
-    return {**dressed, **frames('fx/great-egret', great_egret()), **frames('fx/mo-skein', map(skein, range(4))),
+    dove = doves()
+
+    return {**dressed, **frames('dress/dove', dove), **frames('fx/dove-fly', dove[2:5]), **frames('fx/great-egret', great_egret()), **frames('fx/mo-skein', map(skein, range(4))),
             **frames('fx/far-bird', far_birds(**HIGH)), **frames('fx/kite', kites())}
 
 

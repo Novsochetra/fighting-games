@@ -58,7 +58,7 @@ def mirrored(name, frame):
 IN_THE_LANE = {
     'dress/canal-gate': gate,
     'dress/canal-snag': snag,
-    **{f'dress/canal-crow-{frame}': lambda frame=frame: crow((21, 17))[frame] for frame in range(5)},
+    **{f'dress/canal-crow-{frame}': lambda frame=frame: crow()[frame] for frame in range(5)},
     **{f'dress/canal-drying-{frame}': lambda frame=frame: drying(frame) for frame in range(5)},
     'dress/canal-cart-wheel': cart_wheel,
     'dress/canal-jetty': jetty,

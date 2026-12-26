@@ -53,7 +53,7 @@ const NEAR_TRUNK = {
   anchor: 'zone',
   once: true,
   order: 1.24,
-  shiftX: -53,
+  shiftX: -73,
 };
 // on the line the forest's scene ends on (its `cutAt`), the road's middle 150 before this zone
 const ENTRY_TRUNK = {

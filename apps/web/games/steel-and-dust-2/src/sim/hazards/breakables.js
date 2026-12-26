@@ -17,7 +17,7 @@ const SHARD_COLORS = {
   trough: [LAKE_COLORS.clay, LAKE_COLORS.clayDark],
   wedges: [LAKE_COLORS.clay, LAKE_COLORS.stakeDark],
   charcoal: [LAKE_COLORS.wicker, LAKE_COLORS.stakeDark],
-  limeBaskets: [LAKE_COLORS.wicker, LAKE_COLORS.clay],
+  bowlCrates: [LAKE_COLORS.plank, LAKE_COLORS.stakeDark],
   raftCrate: [LAKE_COLORS.plank, LAKE_COLORS.stakeDark],
   barrel: [LAKE_COLORS.stake, LAKE_COLORS.stakeDark],
   sack: [LAKE_COLORS.wicker, LAKE_COLORS.plank],

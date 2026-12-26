@@ -4,7 +4,8 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'painted-animals'))
-from painted_animals import FLIP, animal, biggest, far_birds, nudged, packed, swung, trimmed  # noqa: E402, F401
+from by_hand import by_hand  # noqa: E402, F401
+from painted_animals import FLIP, animal, biggest, far_birds, nudged, packed, smaller, swung, toned, trimmed  # noqa: E402, F401
 
 from sp_art import save  # noqa: E402
 from sp_dress_kit import FOLDER  # noqa: E402

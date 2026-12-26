@@ -3,7 +3,7 @@ folded and hung, straw hats, a dove asleep on straw. Lit a little on the left, b
 """
 import numpy as np
 
-from sp_painted import animal
+from sp_painted import by_hand, toned
 
 CLAY = [(152, 112, 80), (118, 82, 60), (84, 62, 52), (46, 52, 56)]
 GLAZE = [(132, 128, 100), (96, 98, 82), (66, 74, 70), (40, 50, 56)]
@@ -124,7 +124,7 @@ def sleeper():
     """The painted dove asleep on the straw she brought in, down in it past her feet."""
     out = np.zeros((15, 28, 4))
     random = np.random.default_rng(3)
-    dove = np.asarray(animal('pk-life-birds', 9, by=2, flip=True, sat=0.7, light=0.8))
+    dove = np.asarray(toned(by_hand('moat-dove')[0], sat=0.7, light=0.8))
     out[1:1 + len(dove), 4:4 + dove.shape[1]] = dove[:14]
 
     for _ in range(52):

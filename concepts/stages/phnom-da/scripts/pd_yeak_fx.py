@@ -9,8 +9,9 @@ from PIL import Image
 
 from pd_art import GAME, sheet
 from pd_yeak_block import drift, flight, standing
+from pd_yeak_flood import boil, spout
 from pd_yeak_light import slam, sweep
-from pd_yeak_water import boil, splash, spout
+from pd_yeak_water import splash
 
 # name: [cell, the pixel that sits on the effect's point, ticks a frame, frames]
 STRIPS = {

@@ -7,6 +7,7 @@ from pd_back_water_kit import aired, few_colours, ramped
 from pd_back_water_land import bank, blank, dike, glints, paddy, stood
 from pd_back_water_lit import openings
 from pd_back_water_pieces import thing
+from pd_back_water_tower import with_tower
 from pd_zone_canal_hill import WOOD as HILL_WOOD
 from pd_zone_canal_hill import wooded_hill
 
@@ -53,7 +54,9 @@ def canal_far():
     for which, across, tall, lean, x, foot in FAR_PALMS:
         stood(layer, [(sugar_palm(which, across, tall, PALM, lean), x, foot)], foot, WATER, 16, 0.5)
 
-    return few_colours(glints(layer, [(0, 150, 510, 24)], SKYLIGHT, 25, 140), 48)
+    layer = few_colours(glints(layer, [(0, 150, 510, 24)], SKYLIGHT, 25, 140), 48)
+
+    return with_tower(layer, 'mid', (349, 48), AIR, 0.54)
 
 
 RAIN = (0.8, 0.9, 0.94)

@@ -1,31 +1,10 @@
 """What the rain and the flood do to the Laterite Cut's back walls, in the walls' own tones, so no
-colour comes in that is not on their ramp: seeps down from the moss, the band the rain keeps washed
-under a lip, the damp the flood draws up the foot, and the shade under an overhang."""
+colour comes in that is not on their ramp: seeps down from the moss and the shade under an overhang."""
 import numpy as np
 
 from pd_fx_tools import wavy
 from pd_hill_kit import picture_of, rgba
 from pd_zone_cut_stone import LEAF, MOSS
-
-DAMP = 154
-TIDE = 164
-
-
-def slow_tones(shape, tops, seed, damped=1.0):
-    """Light and dark over whole yards of the face, the washed band under each lip, the damp foot
-    (`damped`, how much of it) and the pale line an older flood left there, broken."""
-    rows = np.arange(shape[0])[:, None]
-    depth = rows - tops[None]
-    tones = wavy(shape, 30, 120, seed) * 0.5 + wavy(shape, 9, 34, seed + 1) * 0.2
-    washed = 5 + wavy((8, shape[1]), 11, 8, seed + 2)[0] * 3
-    tones += 0.85 * ((depth > 1) & (depth < washed[None]))
-    damp = DAMP + wavy((8, shape[1]), 34, 8, seed + 3)[0] * 5 + wavy((8, shape[1]), 5, 8, seed + 6)[0] * 3
-    tones -= damped * (0.9 * (rows > damp[None]) + 0.6 * (rows > damp[None] + 13))
-    line = TIDE + np.round(wavy((8, shape[1]), 40, 8, seed + 4)[0] * 2)
-    left = wavy((8, shape[1]), 14, 8, seed + 5)[0] > -0.1
-    tones += 1.1 * ((rows == line[None]) & left[None])
-
-    return tones
 
 
 def stepped(pixels, mask, steps, ramp):

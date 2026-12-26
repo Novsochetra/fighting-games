@@ -1,23 +1,23 @@
 """What the quarrymen keep about the Laterite Cut and a blow breaks: a rack with their rope and saw, a
 trough cut out of one block with rain standing in it, a splitter's wedges on their slab and the smith's basket of
-charcoal. Eight frames in the mission's own breakables, each whole one before its broken one; the sheet keeps
-whatever other frames it has.
+charcoal: Neak Pean's painted fish baskets, `np-breakables-baskets-r2` made narrower at the painting's own pixels and
+`np-breakables-baskets` tipped over, two of its pixels to one, the charcoal put in by hand. Eight frames in the
+mission's own breakables, each whole one before its broken one; the sheet keeps whatever other frames it has.
 
     ~/flux3-env/bin/python pd_zone_cut_wares.py
 """
-from PIL import Image
+import numpy as np
 
-from pd_art import GAME
 from pd_dress_hill_lift import finished, lift
 from pd_dress_hill_tone import WOOD
 from pd_hill_kit import picture_of, rgba
+from pd_wares_by_hand import into_sheet, whole_and_broken
 from pd_zone_cut_blocks import MOSS
 from pd_zone_cut_stack import WET, face
-from pd_zone_cut_wares_kit import FLOOR, FRAME, POOL, TALL, brimming, edged, empty, put
-from pd_zone_cut_wares_drawn import COAL, basket, coals, handsaw, iron_wedge, rack
+from pd_zone_cut_wares_kit import FLOOR, POOL, brimming, edged, empty, put, shaded
+from pd_zone_cut_wares_drawn import handsaw, iron_wedge, rack
 from pd_zone_cut_wood import pole
 
-SHEET = GAME / 'sprites/lake/pd-breakables.png'
 FIRST = 24
 
 
@@ -116,32 +116,11 @@ def wedges_broken():
     return edged(pixels)
 
 
-def charcoal_whole():
-    pixels = coals(empty(), (14, 34), FLOOR - 12, 5, 61)
-    basket(pixels, (12, FLOOR - 13, 24, 13))
-
-    return edged(pixels)
+def charcoal():
+    return [shaded(rgba(frame), np.flatnonzero(rgba(frame)[FLOOR - 1, :, 3])) for frame in whole_and_broken('charcoal')]
 
 
-def charcoal_broken():
-    pixels = coals(empty(), (6, 30), FLOOR - 1, 7, 62)
-    tipped = empty()
-    basket(tipped, (12, 9, 20, 11))
-    put(pixels, picture_of(tipped), 26, FLOOR, -62)
-    for x, row in ((4, 27), (9, 26), (33, 27), (43, 27)):
-        pixels[row, x:x + 2] = (*COAL[2], 255)
-
-    return edged(pixels)
-
-
-FRAMES = (rack_whole, rack_broken, trough_whole, trough_broken, wedges_whole, wedges_broken, charcoal_whole,
-          charcoal_broken)
+FRAMES = (rack_whole, rack_broken, trough_whole, trough_broken, wedges_whole, wedges_broken)
 
 if __name__ == '__main__':
-    sheet = Image.open(SHEET).convert('RGBA')
-    out = Image.new('RGBA', (max(sheet.width, (FIRST + len(FRAMES)) * FRAME), TALL))
-    out.paste(sheet, (0, 0))
-    for i, make in enumerate(FRAMES):
-        out.paste(make(), ((FIRST + i) * FRAME, 0))
-    out.save(SHEET, optimize=True)
-    print(SHEET.name, out.size)
+    into_sheet([make() for make in FRAMES] + charcoal(), FIRST)

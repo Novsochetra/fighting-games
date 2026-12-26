@@ -1,12 +1,11 @@
-"""Two of the Moat's covers and its brick heap, drawn pixel by pixel in the grain of its stones, lit from the upper
+"""Two of the Moat's covers, drawn pixel by pixel in the grain of its stones, lit from the upper
 left and teal at the lower right (`sp_covers.py` takes the covers from here):
 
     dugouts()     two short canoes keel up, the lower one on its blocks, the upper one on chocks, roped
     laterite()    three courses of the raiders' cut laterite, a shovel left against them
-    bricks()      a heap of the court wall's own bricks
     stump()       the ferry's low stump once more, farther off and sunk deeper, for the road in
 
-    ~/ComfyUI-Installs/ComfyUI/ComfyUI/.venv/bin/python3 sp_zone_moat_stacks.py     lays those four in place
+    ~/ComfyUI-Installs/ComfyUI/ComfyUI/.venv/bin/python3 sp_zone_moat_stacks.py     lays those three in place
 """
 import numpy as np
 from PIL import Image
@@ -17,7 +16,6 @@ from sp_mason import rgb
 
 WOOD = ['#1c2f3a', '#2c4046', '#474744', '#664c3c', '#876243', '#aa8051', '#cba268', '#eacb94']
 STONE = ['#22343c', '#38303a', '#583234', '#793f36', '#99513f', '#b46a4e', '#cd8c69', '#e4b48e']
-CLAY = ['#24363e', '#40343c', '#693d38', '#8c4c3a', '#ac6240', '#c87c50', '#dd9e70', '#f0c49a']
 ROPE = ['#7a6444', '#b89a62', '#e2cc94']
 IRON = ['#33474f', '#55656a', '#808c88', '#b2bab0']
 
@@ -176,33 +174,6 @@ def laterite():
     return picture(out)
 
 
-# brick by brick, back to front: x, row of its foot, length, how lit
-HEAP = [
-    (13, 9, 9, 6), (8, 13, 10, 6), (19, 13, 9, 5), (5, 17, 9, 6), (15, 17, 10, 5), (26, 17, 8, 4),
-    (1, 21, 9, 6), (11, 21, 9, 5), (21, 21, 10, 5), (32, 21, 7, 3),
-]
-
-
-def bricks():
-    out = np.zeros((23, 40, 4))
-    for x, foot, long, lit in HEAP:
-        for y in range(4):
-            for dx in range(long):
-                edge = 1 if y == 0 else -2 if y == 3 or dx == long - 1 else 0
-                put(out, x + dx, foot - 3 + y, CLAY[int(np.clip(lit + edge - (dx > long * 0.7), 1, 7))])
-
-            put(out, x + long, foot - 3 + y, CLAY[0])
-
-        for dx in range(long + 1):
-            put(out, x + dx, foot + 1, CLAY[0])
-
-    # one broken across, one fallen off
-    for x, y, tone in ((17, 10, 1), (18, 11, 1), (30, 14, 2), (6, 14, 2)):
-        put(out, x, y, CLAY[tone])
-
-    return picture(out)
-
-
 AIR, WET, RIPPLES = '#a9b6a0', '#33505a', ['#e4ead2', '#6f9a92']
 
 
@@ -220,7 +191,7 @@ def stump(tall=36):
 
 
 def laid():
-    made = {'hide-canoe': (dugouts(), 'canoe'), 'hide-laterite': (laterite(), 'laterite'), 'mo-heap': (bricks(), 'heap')}
+    made = {'hide-canoe': (dugouts(), 'canoe'), 'hide-laterite': (laterite(), 'laterite')}
 
     return {'mo-stump': stump(), **{name: grounded(one, 'mo', seed, thick=1.2) for name, (one, seed) in made.items()}}
 

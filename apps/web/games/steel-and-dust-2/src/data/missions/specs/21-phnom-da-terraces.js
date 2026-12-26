@@ -107,7 +107,7 @@ export const BRICK_TERRACES = {
   breakables: [
     [214, 'sack'],
     [498, 'jar'],
-    [718, 'limeBaskets', 'top'],
+    [718, 'bowlCrates', 'top'],
     [1002, 'fishTraps'],
   ],
   dress: TERRACES_DRESS,

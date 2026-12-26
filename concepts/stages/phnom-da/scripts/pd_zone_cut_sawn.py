@@ -1,13 +1,14 @@
-"""Where the quarrymen worked the road's own faces: wide sheer planes of wet laterite cut into the
-rubble, from under the gravel of a top down into the flood, stepping with the treads over them. They
-are drawn as the back walls are (`pd_zone_cut_quarry`), in the laterite's own red. Columns are offsets
+"""Where the quarrymen worked the road's own faces: wide planes of wet laterite cut into the rubble, from
+under the gravel of a top down into the flood, stepping with the treads over them. Their stones are the
+back walls' own (`pd_zone_cut_masonry`), in the laterite's red. Columns are offsets
 in the zone, rows rows of the screen."""
 import numpy as np
 
 from pd_hill_kit import HEIGHT, picture_of, rgba
 from pd_zone_cut_ground import surface
-from pd_zone_cut_quarry import bench
-from pd_zone_cut_quarry_marks import weathered
+from pd_zone_cut_masonry import masonry
+from pd_zone_cut_quarry import settled
+from pd_zone_cut_stone import tops_of
 
 # the laterite's tones, as the shaft's buried blocks have them too
 STONE = np.array([(38, 14, 16), (62, 21, 17), (86, 30, 19), (110, 40, 21), (133, 52, 25), (156, 67, 30), (180, 88, 38), (204, 120, 66)], float)
@@ -62,23 +63,22 @@ def outlined(pixels, solid, seed):
 def sawn(span, seed, light=0.2, spots=3):
     """The face between two columns."""
     left, right = span
-    steps = steps_over(left, right)
+    tops = tops_of(steps_over(left, right), right - left)
+    # laid right up to the highest tread and cut to the treads, which the heroes walk on
+    stones, _ = masonry(np.full_like(tops, tops.min()), HEIGHT, seed)
+    rows = np.arange(HEIGHT)[:, None]
+    solid = bitten((rows >= tops[None]) & (rows < FOOT), seed + 2, spots)
+
     # the darkest tone is kept for joints and cuts: a patch of it on a sheer face would read as a hole
-    index, solid, tops = bench(right - left, steps, seed, light, 1.35, 0.2)
-    index = np.maximum(index, 1)
-    solid[FOOT:] = False
-    solid = bitten(solid, seed + 2, spots)
+    index = np.maximum(settled(2.6 + light + stones * 0.95, solid), 1)
     pixels = np.dstack([SAWN[index], solid * 255.0])
     outlined(pixels, solid, seed)
+
     for down, share in enumerate(SHADE):
         for column, top in enumerate(tops):
             pixels[top + down, column, :3] = SAWN[2] * share
 
-    face = picture_of(pixels).crop((0, tops.min(), right - left, FOOT))
-    whole = picture_of(pixels)
-    whole.paste(weathered(face, seed + 4, SAWN, PITS), (0, int(tops.min())))
-
-    return whole
+    return picture_of(pixels)
 
 
 def joined(picture, left, stains, seed):

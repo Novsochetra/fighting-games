@@ -36,7 +36,7 @@ export const SAMBOR_PREI_KUK_BOXES = {
   'raft-pods-held': [6, 2, 75, 43],
   'raft-ruins': [144, 25, 1166, 165],
   'raft-shore': [36, 27, 964, 39],
-  'raft-trunk': [0, 0, 224, 216],
+  'raft-trunk': [0, 0, 230, 216],
   'raft-trunk-entry': [20, 0, 285, 216],
   'ravine-corners': [218, 38, 1570, 28],
   'ravine-far': [0, 83, 584, 133],

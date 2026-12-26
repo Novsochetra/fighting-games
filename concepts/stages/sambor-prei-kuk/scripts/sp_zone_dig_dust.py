@@ -1,82 +1,96 @@
-"""The dust a block of the Dig's footing throws up as it lands (src/render/scene/collapse-dust.js): lumps of it lit from
-the upper left by the lamps, eaten away frame by frame as it settles.
+"""The dust a block of the Dig's footing throws up as it lands (src/render/scene/collapse-dust.js), cut from the painted
+dust at its own pixels and brought to the Dig's own umber, never as pale as the towers' under the sun.
 
 dig-roll    6 frames of 60 x 26, the roll that runs along the floor to the right, its thick end leading
-dig-plume   6 frames of 72 x 56, what goes up over the block and thins there
+dig-plume   6 frames of 72 x 56, what goes up over the block, thins there and settles
 
 Run: ~/ComfyUI-Installs/ComfyUI/ComfyUI/.venv/bin/python3 sp_zone_dig_dust.py  (writes into the game's fx folder)
 """
+from pathlib import Path
 
 import numpy as np
 from PIL import Image
 
-from sp_zone_dig_fx import save
+import sp_art as art
+from sp_dress_kit import save, trimmed
 
-FRAMES = 6
-# lit crown to shaded foot: the Dig's own umber dust, never as pale as the towers' under the sun
-TONES = np.array([(206, 172, 126), (170, 134, 96), (126, 98, 76), (88, 70, 60)], float)
-GRAIN = np.array([[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]]) / 16
-
-
-def lumps(size, balls):
-    """How high each pixel stands in a heap of round lumps (x, y, radius), 0 in the air, and how lit it is."""
-    height, width = size
-    ys, xs = np.mgrid[:height, :width].astype(float)
-    body, light = np.zeros(size), np.zeros(size)
-    for x, y, radius in balls:
-        far = np.hypot(xs - x, ys - y) / max(radius, 0.1)
-        inside = far < 1
-        facing = ((x - xs) * 0.45 + (y - ys) * 0.9) / max(radius, 0.1)
-        closer = inside & (1 - far > body * 0.6)
-        light[closer] = facing[closer]
-        body = np.maximum(body, np.where(inside, 1 - far, 0))
-
-    return body, light
+BY_HAND = Path(__file__).resolve().parents[1] / 'by-hand'
+BURST, PUFFS = 'sp-fx-dust-burst', 'sp-fx-dust-puffs'
+# how big these two sheets' pixels are, which the finder gets wrong
+art.PIXEL.update({BURST: 5.0, PUFFS: 6.35})
+# lit crown to shaded foot, the light that parts each two of them on each sheet, and what is still its black ground
+TONES = np.array([(212, 180, 136), (184, 150, 110), (152, 120, 90), (116, 90, 72)])
+STEPS = {BURST: (222, 170, 115), PUFFS: (222, 184, 140)}
+GROUND = {BURST: 60, PUFFS: 78}
 
 
-def frame(size, balls, eaten, random):
-    """One frame: four flat tones by how a lump faces the light, its edges and thin places dithered away."""
-    height, width = size
-    body, light = lumps(size, balls)
-    grain = np.tile(GRAIN, (height // 4 + 1, width // 4 + 1))[:height, :width]
-    holes = np.repeat(np.repeat(random.random((height // 3 + 1, width // 3 + 1)), 3, 0), 3, 1)[:height, :width]
-    solid = body > 0.1 + eaten * (0.55 * holes + 0.35 * grain)
+def dust(sheet, box, crop=None):
+    """one painted puff in the Dig's four tones; `crop` is in its own pixels"""
+    values, columns, rows = art.snapped(sheet)
+    values = values[art.inside(rows, box[1], box[3]), art.inside(columns, box[0], box[2])]
+    light = values @ np.array([0.3, 0.59, 0.11])
 
-    tone = np.clip(np.round(1.6 - 2.1 * light + (grain - 0.5) * 0.7), 0, 3).astype(int)
-    out = np.zeros((height, width, 4))
-    out[solid, :3] = TONES[tone[solid]]
-    out[solid, 3] = 235 - 90 * eaten
+    out = np.zeros((*light.shape, 4), np.uint8)
+    solid = light > GROUND[sheet]
+    out[solid, :3] = TONES[np.sum([light < step for step in STEPS[sheet]], axis=0)[solid]]
+    out[solid, 3] = 255
+    puff = trimmed(Image.fromarray(out, 'RGBA'))
+
+    return puff.crop(crop) if crop else puff
+
+
+def packed(size, frames):
+    """(puff, left) or (puff, left, rows sunk into the floor) each, on the frame's floor"""
+    out = Image.new('RGBA', (size[0] * len(frames), size[1]))
+    for i, placed in enumerate(frames):
+        frame = Image.new('RGBA', size)
+        for puff, left, *sunk in placed:
+            frame.paste(puff, (left, size[1] - puff.height + sum(sunk)), puff)
+
+        out.paste(frame, (i * size[0], 0))
 
     return out
 
 
-def roll(random):
-    balls = [(50, 16, 9), (42, 13, 10), (33, 16, 9), (25, 18, 7), (17, 20, 5.5), (9, 22, 4), (54, 21, 5)]
-    out = []
-    for i in range(FRAMES):
-        grown = (0.55, 0.85, 1, 1.02, 1, 0.92)[i]
-        moved = [(x + random.uniform(-1.5, 1.5), 26 - (26 - y) * grown, radius * grown) for x, y, radius in balls]
-        out.append(frame((26, 60), moved, (0, 0.05, 0.2, 0.45, 0.75, 1.05)[i], random))
-
-    return np.concatenate(out, axis=1)
-
-
-def plume(random):
-    balls = [(35, 40, 14), (21, 43, 12), (51, 41, 13), (27, 29, 9), (45, 27, 10), (11, 49, 8), (62, 48, 9), (36, 20, 7), (52, 15, 5)]
-    out = []
-    for i in range(FRAMES):
-        grown = (0.35, 0.7, 0.95, 1.05, 1.1, 1.12)[i]
-        moved = [(36 + (x - 36) * grown, 56 - (56 - y) * grown, radius * min(1, grown)) for x, y, radius in balls]
-        out.append(frame((56, 72), moved, (0.1, 0.2, 0.42, 0.68, 0.92, 1.15)[i], random))
-
-    return np.concatenate(out, axis=1)
+def puffs():
+    """every puff of the soft sheet by what it does"""
+    return {
+        'splash': dust(PUFFS, (875, 250, 1105, 356)),
+        'puff': dust(PUFFS, (680, 480, 775, 556)),
+        'small': dust(PUFFS, (870, 45, 1110, 160)),
+        'big': dust(PUFFS, (270, 45, 600, 160)),
+        'curl': dust(PUFFS, (350, 435, 595, 556)),
+        'low': dust(PUFFS, (860, 645, 1300, 736)),
+        'settled': dust(PUFFS, (75, 250, 590, 356)),
+        'gone': dust(PUFFS, (80, 645, 765, 736)),
+    }
 
 
-def main():
-    random = np.random.default_rng(27)
-    save('dig-roll', roll(random))
-    save('dig-plume', plume(random))
+def plume(soft):
+    first = dust(BURST, (10, 240, 245, 432))
+    rising = dust(BURST, (262, 240, 600, 432), (29, 0, 65, 28))
+    whole = dust(BURST, (610, 240, 962, 432))
+    # the fourth stage's cloud, the hole in it closed in the Pixelize editor
+    thinning = Image.open(BY_HAND / 'dust-thinning.png').convert('RGBA')
+    frames = [
+        [(soft['splash'], 20)],
+        [(rising, 28), (first, 6)],
+        [(whole, 2)],
+        [(thinning, 2)],
+        [(soft['settled'], 2)],
+        [(soft['gone'], -8, 3)],
+    ]
+
+    return packed((72, 56), frames)
+
+
+def roll(soft):
+    frames = [('puff', 44), ('small', 26), ('big', 14), ('curl', 27), ('low', 1), ('low', 1, 5)]
+
+    return packed((60, 26), [[(soft[name], *place)] for name, *place in frames])
 
 
 if __name__ == '__main__':
-    main()
+    SOFT = puffs()
+    save(roll(SOFT), 'dig-roll', 'fx')
+    save(plume(SOFT), 'dig-plume', 'fx')

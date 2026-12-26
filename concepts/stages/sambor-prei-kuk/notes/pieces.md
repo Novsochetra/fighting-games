@@ -33,7 +33,7 @@ it away again, as `sambor-prei-kuk-pieces.test.js` fails on a picture that nothi
   `hang-fringe`), not a length. They sway. `hang-root` and `hang-fig` hold on with five rows of knuckles and fingers that lie on the
   stone over the underside (`sp_hang_roots.py`, the roots `fall-fig` too): hang them where that stone is to be seen, never at a hollow's top
   in front of a wall that runs on up behind it.
-- **Roots over a rim:** `[offset, 'fi-grip-a']`, `'fi-grip-b'`: laid at the ground, they hang 55 down its face. In front
+- **Roots over a rim:** `[offset, 'fi-grip-a']`, `'fi-grip-b'`: laid at the ground, they hang 56 down its face. In front
   of `tree-fig`, `root-column` or a `root-arch-*` they are that tree's.
 - `laterite-arch` (160 x 64, under a deck at +48 over -16), `laterite-arch-64` (48 tall) and `-64-low` (40 tall, under the
   causeway at +32) stand in water, no shadow.
@@ -164,7 +164,7 @@ moving (`sp_zone_moat_stir.py`), `mo-pads`, `mo-lotus-turned` (`sp_zone_moat_pla
 
 ## The Ravine's own
 
-Its landmark is `ravine-prasat`, a square brick tower with a corner fallen, laid course by course (`sp_zone_ravine_prasat*.py`). The far
+Its landmark is `ravine-prasat`, a square brick tower with a corner fallen, laid course by course (`sp_zone_ravine_prasat*.py`), its door cut from a painting (`by-hand/ravine-prasat-door.png`). The far
 tower with the eyes stands on a mesa painted into the gorge (`sp_zone_ravine_mesa.py`), so both layers move at 0.3: move one, move the
 other. `ravine-fig-far` is the next zone's tower, small in the haze: bare earth-brown brick, its crown fallen, no tree on it. The leaning tower's two timbers are strips of their own
 (`sp_zone_ravine_props.py`; `shores` in `sambor-prei-kuk-topples.js` names one for each shore). `ra-hare`, `ra-wood`
@@ -220,14 +220,16 @@ The raiders' sacks (`rd-sacks` and the `sack` that breaks) are drawn in `sp_sack
 
 ## Sizes
 
+The heaps of brick (`fi-bricks`, `di-bricks`, `ra-bricks`, `te-bricks`, `mo-heap`) are each cut from other paintings (`sp_dress_heaps.py`): no two alike.
+
 <!-- sizes -->
 
 - **Dry Forest, on the ground** (`sheets/zone-forest.png`): `fo-bamboo` 23x49, `fo-branch` 46x20, `fo-cycad` 36x29, `fo-earth` 34x15, `fo-fern` 20x20, `fo-grass-low` 14x16, `fo-grass-tall` 26x40, `fo-grass` 22x28, `fo-honey` 22x19, `fo-leaves-low` 45x13, `fo-leaves` 41x15, `fo-log` 59x21, `fo-mound` 33x36, `fo-seedling` 39x30, `fo-stone-low` 20x13, `fo-stone` 29x19, `fo-stump` 28x34, `fo-termites` 35x27.
 - **Moat and Causeway, on the ground** (`sheets/zone-moat.png`): `mo-bricks` 54x30, `mo-candles` 29x15, `mo-colonette` 48x26, `mo-grass` 31x19, `mo-laterite` 36x18, `mo-lotus` 29x28, `mo-pot-wide` 21x16, `mo-pot` 20x18, `mo-reeds` 22x32, `mo-rope-post` 17x26, `mo-slab` 49x14, `mo-stack` 19x32, `mo-stakes` 20x26.
-- **The Ravine, on the ground** (`sheets/zone-ravine.png`): `ra-basket` 29x21, `ra-boulder` 71x43, `ra-branch` 40x23, `ra-bricks` 54x32, `ra-bridge-post` 16x40, `ra-grass` 23x22, `ra-jar` 23x24, `ra-pale-stones` 31x17, `ra-rock-low` 23x13, `ra-rock` 40x24, `ra-rope` 17x22, `ra-stump` 36x37, `ra-table` 82x48, `ra-thorn-low` 26x17, `ra-thorn` 46x29.
-- **Fig Ruin, on the ground (the grips hang over a rim)** (`sheets/zone-fig.png`): `fi-bricks` 68x35, `fi-candles` 28x15, `fi-colonette` 31x36, `fi-fern` 33x33, `fi-figs` 28x14, `fi-finial` 26x30, `fi-grip-a` 104x59, `fi-grip-b` 104x58, `fi-grip-stump` 70x29, `fi-leaves` 34x17, `fi-lotus-brick` 24x19, `fi-nest` 35x32, `fi-root-loop` 28x30, `fi-sapling-heap` 42x38, `fi-seedling` 24x19, `fi-tools` 30x23.
-- **The Dig, on the ground** (`sheets/zone-dig.png`): `di-basket` 28x16, `di-baskets` 64x15, `di-bench` 50x14, `di-bricks` 35x27, `di-colonette` 30x22, `di-gourds` 21x22, `di-hoes` 32x27, `di-leaf-stone` 22x20, `di-lintels` 35x32, `di-pedestal` 33x28, `di-pediment` 44x32, `di-rope` 18x24, `di-shoring` 47x42, `di-soil` 34x16, `di-stump` 36x28, `di-table` 46x28, `di-windlass` 39x30.
-- **Lion Terrace, on the ground** (`sheets/zone-terrace.png`): `te-bricks` 47x24, `te-candles` 27x15, `te-colonette` 39x23, `te-finial` 19x19, `te-garland` 21x30, `te-grass` 26x19, `te-incense` 32x25, `te-plinth` 49x31, `te-pry-bar` 27x30, `te-rope` 20x30, `te-rubble` 42x20, `te-slab` 22x29.
+- **The Ravine, on the ground** (`sheets/zone-ravine.png`): `ra-basket` 29x21, `ra-boulder` 71x43, `ra-branch` 40x23, `ra-bricks` 55x21, `ra-bridge-post` 16x40, `ra-grass` 23x22, `ra-jar` 23x24, `ra-pale-stones` 31x17, `ra-rock-low` 23x13, `ra-rock` 40x24, `ra-rope` 17x22, `ra-stump` 36x37, `ra-table` 82x48, `ra-thorn-low` 26x17, `ra-thorn` 46x29.
+- **Fig Ruin, on the ground (the grips hang over a rim)** (`sheets/zone-fig.png`): `fi-bricks` 68x26, `fi-candles` 28x15, `fi-colonette` 31x36, `fi-fern` 33x33, `fi-figs` 28x14, `fi-finial` 26x30, `fi-grip-a` 104x61, `fi-grip-b` 104x61, `fi-leaves` 34x17, `fi-lotus-brick` 24x19, `fi-nest` 35x32, `fi-root-loop` 28x30, `fi-sapling-heap` 42x38, `fi-seedling` 24x19, `fi-tools` 30x23.
+- **The Dig, on the ground** (`sheets/zone-dig.png`): `di-basket` 28x16, `di-baskets` 64x15, `di-bench` 50x14, `di-bricks` 38x24, `di-colonette` 30x22, `di-gourds` 21x22, `di-hoes` 32x27, `di-leaf-stone` 22x20, `di-lintels` 35x32, `di-pedestal` 33x28, `di-pediment` 44x32, `di-rope` 18x24, `di-shoring` 47x42, `di-soil` 34x16, `di-stump` 36x28, `di-table` 46x28, `di-windlass` 39x30.
+- **Lion Terrace, on the ground** (`sheets/zone-terrace.png`): `te-bricks` 48x21, `te-candles` 27x15, `te-colonette` 39x23, `te-finial` 19x19, `te-garland` 21x30, `te-grass` 26x19, `te-incense` 32x25, `te-plinth` 49x31, `te-pry-bar` 27x30, `te-rope` 20x30, `te-rubble` 42x20, `te-slab` 22x29.
 - **the raiders' camps** (`sheets/zone-camp.png`): `rd-bench` 35x32, `rd-gourds` 38x29, `rd-panel` 44x32, `rd-roll` 23x14, `rd-sack` 18x17, `rd-sacks` 45x26, `rd-shelter` 76x46, `rd-stakes-short` 32x36, `rd-stakes` 50x36, `rd-tarp-bricks` 42x32, `rd-tent-small` 58x34, `rd-tent` 78x42, `rd-tools` 30x32, `rd-tripod` 31x36, `rd-washing` 68x36, `rd-wood` 29x22, `rd-yoke` 46x25.
 - **offerings, and fallen carvings** (`sheets/zone-gifts.png`): `cv-beads` 40x15, `cv-colonette` 30x22, `cv-finial` 26x30, `cv-lintel` 60x32, `cv-pedestal-side` 30x26, `cv-pedestal` 33x28, `cv-pediment-half` 44x30, `cv-pediment` 44x32, `of-candles` 34x18, `of-fruit` 25x18, `of-garland-stone` 25x26, `of-incense` 21x28, `of-krama-stone` 28x26, `of-lotus` 24x20, `of-oil-bowls` 36x10, `of-pots` 32x24, `of-spirit-house` 36x57.
 - **what a raider hides behind** (`sheets/zone-covers.png`): `hide-barrel` 44x42, `hide-baskets` 60x44, `hide-blocks` 44x46, `hide-boulders` 64x44, `hide-bricks` 56x44, `hide-canoe` 92x40, `hide-cart` 99x46, `hide-doorframe` 58x44, `hide-laterite` 39x44, `hide-lintels` 36x46, `hide-log` 68x42, `hide-mound` 50x48, `hide-pinnacle` 55x48, `hide-rootmass` 78x43, `hide-sledge` 52x44, `hide-sorting` 53x54, `hide-spoil` 66x44.
@@ -379,7 +381,7 @@ way. A felled wall may say how its bricks darken once it lies (`shaded_under`) a
 is the fern for hot light.
 
 The sugar palm over the broken span is `sp_zone_moat_palm.py`, in three pictures that stand by one spot (`PALM` in the dress): `mo-palm` its
-ringed trunk, `mo-palm-crown` its head in the wind (cut from the painting `sp-forest-mid`), `mo-palm-foot` its root fibres. `moat-mid` has no
+ringed trunk, `mo-palm-crown` its head in the wind (cut from the painting `sp-moat-mid`, mended in `by-hand/moat-palm-crown.png`), `mo-palm-foot` its root fibres. `moat-mid` has no
 palms, so that this one has clear sky at its back. The shell stands on two timbers of its own, `topples/sp-moat-timber` and `sp-moat-bamboo`
 (`sp_zone_moat_shores.py`, `shores` of the shell): standing in the water, knocked loose, afloat. Small and free to use: `mo-hare` (`sp_painted_small.py`), `mo-dove` (a dove
 settled, looking left, `sp_painted_birds.py`),

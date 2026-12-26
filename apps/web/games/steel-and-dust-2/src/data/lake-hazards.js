@@ -56,8 +56,8 @@ export const BREAKABLE_KINDS = {
   trough: { frame: 26, ...JAR, halfWidth: 14, height: 15 },
   wedges: { frame: 28, ...JAR, halfWidth: 12, height: 18 },
   charcoal: { frame: 30, ...SACK, halfWidth: 11 },
-  // the terraces' masons': raw bricks, their mould and two baskets of lime; only Phnom Da's sheet has them
-  limeBaskets: { frame: 32, ...BASKET },
+  // two of the raiders' crates with a bronze bowl on them and a sack; only Phnom Da's sheet has them
+  bowlCrates: { frame: 32, ...BASKET },
   // the crate on its bamboo raft in the cave's sump; only Phnom Da's sheet has it
   raftCrate: { frame: 16, hits: 1, halfWidth: 14, height: 26, loot: ['apple', 'coin', 'coin'] },
   barrel: { frame: 6, hits: 2, halfWidth: 9, height: 22, loot: ['coin', 'coin', 'coin', 'gem'] },

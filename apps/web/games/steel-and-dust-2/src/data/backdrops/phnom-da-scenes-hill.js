@@ -57,8 +57,8 @@ export const PHNOM_DA_HILL_SCENES = {
         plume: { ...GUSTY, foot: 126 },
       }),
     ],
-    // ferns, taro and reeds tossed by the wind over the very foot of the screen; the block, the pole
-    // and the runner still
+    // ferns, bamboo and cattails tossed by the wind over the very foot of the screen; the blocks, the
+    // stump and the boulder still
     fronts: [
       front('cut-fore-things', 1.3, -694),
       {

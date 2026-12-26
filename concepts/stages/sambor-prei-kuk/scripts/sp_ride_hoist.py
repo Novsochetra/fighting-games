@@ -10,6 +10,7 @@ import sp_ride_walls as walls
 import sp_ride_wells as wells
 import sp_zone_terrace_shaft
 from sp_layers_east import Strip, glowing, toned
+from sp_ride_basket import basket
 from sp_ride_diggings import AMBER, MAKERS, lamps_of
 from sp_ride_fall import cut, finish, shaded, snapped_box
 from sp_zone_dig_hoist_cuts import HOIST_CUTS
@@ -143,17 +144,6 @@ def decks():
         art.save(finish(sheet, 28), f'{BACK}/{name}.png')
 
     print('deck', deck.size, 'lamp', (LAMP_AT[0] + 4, LAMP_AT[1] + 12))
-
-
-def basket():
-    body = art.shrunk(cut('sp-hoist-gear', (896, 49, 1136, 393)), width=30)
-    out = Image.new('RGBA', (30, 230))
-    rope = body.crop((0, 0, 30, 6))
-    for y in range(0, 230 - body.height, 6):
-        out.alpha_composite(rope, (0, y))
-
-    out.alpha_composite(body, (0, 230 - body.height))
-    art.save(finish(out, 16), f'{BACK}/sp-basket.png')
 
 
 # what the first hoist passes in the earth beside its way: (its kind, its left side, its top row, its size)

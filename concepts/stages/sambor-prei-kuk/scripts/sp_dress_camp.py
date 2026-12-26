@@ -3,10 +3,14 @@ bamboo legs, a rope strung with cloths, a fence of stakes; and the fig's roots g
 
     python3 sp_dress_camp.py [--look]
 """
+from pathlib import Path
+
 import numpy as np
 from PIL import Image, ImageDraw
 
-from sp_dress_kit import biggest, clean, cut, dice, folded, grounded, main, sized, toned, trimmed
+from sp_dress_kit import clean, cut, dice, folded, grounded, main, sized, toned
+
+BY_HAND = Path(__file__).resolve().parents[1] / 'by-hand'
 
 CANVAS = [(206, 190, 150), (174, 156, 120), (136, 124, 102), (96, 96, 90), (62, 72, 76)]
 POLE = [(170, 126, 76), (116, 82, 54), (70, 56, 48)]
@@ -142,22 +146,22 @@ def stakes(name, count):
     return folded(out)
 
 
-def grip(box, above=8):
-    # the fig's roots let down over a rim: only what is greyer than brick is root, and what stands over
-    # the rim but for its lowest rows is the trunk's
-    image = cut('sp-tile-fig-fringe', box, whole=True, leaves=False, rim=False)
-    values = np.asarray(image).copy()
-    red, green, blue = (values[..., i].astype(int) for i in range(3))
-    values[~((values[..., 3] > 0) & (green >= red * 0.92) & (red + green + blue > 190))] = 0
-    if not above:
-        # an air root's shade behind the stump
-        values[:round(values.shape[0] * 0.24), round(values.shape[1] * 0.62):] = 0
+def grips():
+    # the fig's roots let down over a rim, cut from `sp-tile-fig-fringe` (0,128,320,345) at its own pixels and
+    # cleaned in the Pixelize editor: the forked one and the arch, side by side
+    strip = Image.open(BY_HAND / 'fig-grips.png').convert('RGBA')
+    wide = strip.width // 2
+    forked, arch = (strip.crop((i * wide, 0, (i + 1) * wide, strip.height)) for i in range(2))
 
-    out = trimmed(biggest(Image.fromarray(values, 'RGBA'), 1 if above else 0))
+    return {'fi-grip-a': side_by_side((forked, 2), (arch, 31)), 'fi-grip-b': side_by_side((arch, 10), (forked, 54))}
 
-    out = trimmed(out.crop((0, above, out.width, out.height)))
 
-    return folded(clean(toned(out, 0.5, 1.0, (190, 176, 146), 0.15)))
+def side_by_side(*placed, width=104):
+    out = Image.new('RGBA', (width, placed[0][0].height))
+    for picture, left in placed:
+        out.alpha_composite(picture, (left, 0))
+
+    return out
 
 
 def build():
@@ -170,11 +174,8 @@ def build():
         'rd-stakes-short': stakes('rd-stakes-short', 4),
     }
     out = {name: grounded(image, 'fo', name) for name, image in stood.items()}
-    out['fi-grip-a'] = grip((0, 128, 320, 345))
-    out['fi-grip-b'] = grip((690, 128, 1010, 345))
-    out['fi-grip-stump'] = grip((980, 60, 1190, 345), 0)
 
-    return out
+    return {**out, **grips()}
 
 
 if __name__ == '__main__':

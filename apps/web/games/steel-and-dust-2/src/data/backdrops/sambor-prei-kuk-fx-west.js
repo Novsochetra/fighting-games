@@ -17,6 +17,7 @@ export const WEST_FX = [
   'great-egret-0',
   'great-egret-1',
   'great-egret-2',
+  'great-egret-3',
   'egret-fly-0',
   'egret-fly-1',
   'egret-fly-2',

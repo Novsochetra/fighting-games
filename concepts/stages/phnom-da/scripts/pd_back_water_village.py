@@ -10,12 +10,14 @@ from pd_back_water_kit import aired, few_colours, picture_of, pixels_of, ramped
 from pd_back_water_land import HEIGHT, bank, blank, glints, stood
 from pd_back_water_lit import dugout, jetty, lit, openings, smoke
 from pd_back_water_pieces import thing
-from pd_back_water_village_front import DRAWN, roped
+from pd_back_water_tower import with_tower
+from pd_back_water_village_front import OWN, in_front_tones, roped
 from pd_back_water_village_hill import near_hill
 from pd_back_water_village_lived import flowering, half_shut, lived_roof, soft_panes, young_palm
 from pd_back_water_village_storm import stormed
 
 AIR = (118, 142, 150)
+STORM_AIR = (98, 118, 128)
 WATER = (134, 154, 158)
 SKYLIGHT = (178, 196, 200)
 
@@ -52,7 +54,9 @@ def village_far():
     for which, across, tall, lean, x, foot in FAR_PALMS:
         stood(layer, [(sugar_palm(which, across, tall, PALM, lean), x, foot)], foot, WATER, 16, 0.5)
 
-    return stormed(few_colours(glints(layer, [(0, 152, 510, 24)], SKYLIGHT, 35, 130), 48), 0.75)
+    layer = stormed(few_colours(glints(layer, [(0, 152, 510, 24)], SKYLIGHT, 35, 130), 48), 0.75)
+
+    return with_tower(layer, 'large', (323, 9), STORM_AIR, 0.5)
 
 
 def rained(name, across, share=0.2):
@@ -229,7 +233,7 @@ def low_green(name, across):
 FRONT = [
     # name, across, column, how deep its foot is under the screen's last row, turned round
     ('reed', 44, 477, 10, False), ('grass', 38, 509, 4, True), ('lotus', 44, 655, 12, False),
-    ('reed', 36, 776, 12, True), ('trap', 30, 918, 16, False), ('grass', 52, 994, 6, False),
+    ('reed', 36, 776, 12, True), ('bamboo', 24, 925, 0, False), ('grass', 52, 994, 6, False),
     ('basket', 40, 1222, 0, False), ('reed', 48, 1330, 12, False), ('stake', 30, 1436, 10, False),
     ('reed', 38, 1605, 10, True), ('grass', 34, 1637, 4, True), ('prow', 80, 1784, 6, False),
     ('grass', 50, 1922, 6, True), ('lotus', 44, 2031, 12, True),
@@ -238,8 +242,8 @@ FRONT = [
 
 
 def front_thing(name, across):
-    if name in DRAWN:
-        return DRAWN[name]()
+    if name in OWN:
+        return OWN[name]()
 
     return roped(thing(name, across)) if name == 'post' else thing(name, across)
 
@@ -254,4 +258,4 @@ def village_front():
         shown = piece.crop((0, 0, piece.width, piece.height - under))
         layer.alpha_composite(shown, (x, HEIGHT - shown.height))
 
-    return few_colours(layer, 24)
+    return in_front_tones(layer)

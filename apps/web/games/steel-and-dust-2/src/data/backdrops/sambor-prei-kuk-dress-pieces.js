@@ -71,8 +71,8 @@ export const HANGING_PIECES = each('hang', 'creep creep-24 creep-32 creep-48');
 
 // how many rows of each root hang under the rim it grips
 export const GRIPPING = {
-  'fi-grip-a': 55,
-  'fi-grip-b': 54,
+  'fi-grip-a': 56,
+  'fi-grip-b': 56,
   'fi-ledge-grip': 41,
   'fi-nest-fork': 2,
 };

@@ -1,19 +1,18 @@
 """The raiders' fire on the levee, and the sluice's water. The fire's hearth is drawn here: a ring of
 field stones, logs burnt through, ash; its flames are the effects' own, laid over it. The falls are
-the effects' streams turned to the flood's silt: ochre in their body, pewter where a streak catches the sky."""
+painted water (`pd_zone_fields_falls`); here is what they do where they start and where they land."""
 import numpy as np
 from PIL import Image
 
 from pd_art import BACKDROPS, graded
 from pd_kit_matter import noise
+from pd_zone_fields_falls import SILT, crest, fall
 from pd_zone_fields_tools import blank, picture
 
 STONES = ((178, 176, 162), (140, 140, 128), (104, 104, 96), (70, 70, 66), (46, 46, 44))
 LOG = ((116, 92, 66), (82, 64, 48), (52, 42, 34), (30, 26, 24))
 EMBER = ((255, 214, 120), (236, 128, 52), (168, 62, 30))
 ASH = ((196, 188, 168), (150, 144, 128))
-# from the flood's own ochre to the sky's light on it
-SILT = np.array(((122, 103, 72), (150, 131, 96), (180, 167, 136), (207, 204, 186), (234, 235, 224)), float)
 
 
 def stone(out, left, foot, wide, tall):
@@ -51,23 +50,6 @@ def hearth():
     for left, wide, tall in ((0, 6, 6), (5, 5, 4), (20, 5, 4), (24, 6, 6)):
         out = stone(out, left, 10, wide, tall)
     out[10, 2:28] = (30, 28, 26, 110)
-
-    return picture(out)
-
-
-def falling(width, height, seed):
-    """One tile of a fall that runs down over itself: threads of water a pixel or two wide, each long
-    and tapering, ochre where the fall is thick and pewter where it is torn; its edges let go."""
-    size = (max(width, 16), height)
-    fine = noise(size, (1.6, 13), seed)[:, :width] + 0.7 * noise(size, (1.2, 7), seed + 1)[:, :width]
-    body = noise(size, (6, 24), seed + 2)[:, :width]
-    x = np.arange(width)
-    edge = np.minimum(x, width - 1 - x)[None]
-    tones = 1.75 + fine * 1.45 + body * 0.7 + np.clip(4 - edge, 0, None) * 0.35
-    torn = (edge < 1 + (noise(size, (2, 5), seed + 3)[:, :width] + 0.7) * 1.7) & (edge < 4)
-    out = np.zeros((height, width, 4), np.uint8)
-    out[..., :3] = SILT[np.clip(np.round(tones), 0, len(SILT) - 1).astype(int)]
-    out[..., 3] = np.where(torn, 0, 255)
 
     return picture(out)
 
@@ -114,7 +96,7 @@ def run_out(beat, wide=27):
             side = -1 if x < wide // 2 else 1
             place = (abs(x - wide // 2) + beat * step // 4 + row * 3) % step
             if place < long and (row > 0 or abs(x - wide // 2) < 11):
-                out[row, x] = (*SILT[(4, 3, 2, 3)[row] - (side > 0)].astype(int), (150, 215, 235, 190)[row])
+                out[row, x] = (*SILT[(4, 3, 2, 3)[row] - (side > 0)], (150, 215, 235, 190)[row])
 
     return picture(out)
 
@@ -126,9 +108,10 @@ SHEET = 20
 
 
 def fire_pieces():
-    out = {'fields-hearth': hearth(), f'fields-fall-{SHEET}-0': falling(SHEET, 48, 700 + SHEET)}
+    out = {'fields-hearth': hearth(), f'fields-fall-{SHEET}-0': fall(SHEET)}
     for wide, froth, spread in FALLS:
-        out[f'fields-fall-{wide}-0'] = falling(wide, 48, 700 + wide)
+        out[f'fields-fall-{wide}-0'] = fall(wide)
+        out[f'fields-lip-{wide}'] = crest(wide)
         out.update({f'fields-foam-{wide}-{beat}': foamed(beat, froth, spread) for beat in range(4)})
     out.update({f'fields-run-{beat}': run_out(beat) for beat in range(4)})
 

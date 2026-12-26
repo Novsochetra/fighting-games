@@ -22,7 +22,7 @@ export const dustFront = (offsetY, alpha = 0.16) =>
 
 const FLOWN = {
   greatEgret: {
-    frames: ['great-egret-0', 'great-egret-1', 'great-egret-2', 'great-egret-1'],
+    frames: ['great-egret-0', 'great-egret-1', 'great-egret-2', 'great-egret-3'],
     period: 9,
   },
   egret: { frames: ['egret-fly-0', 'egret-fly-1', 'egret-fly-2', 'egret-fly-3'], period: 8 },

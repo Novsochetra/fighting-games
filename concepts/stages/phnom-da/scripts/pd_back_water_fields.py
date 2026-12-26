@@ -4,6 +4,7 @@ from pd_back_water_far import belt, ridge, sugar_palm, tower
 from pd_back_water_kit import aired, few_colours, ramped
 from pd_back_water_land import bank, blank, dike, glints, paddy, stood
 from pd_back_water_pieces import thing
+from pd_back_water_tower import with_tower
 
 AIR = (158, 174, 164)
 WATER = (168, 180, 164)
@@ -74,7 +75,7 @@ def fields_far():
 
     layer = glints(layer, [(0, 144, 572, 26), (20, 158, 552, 18)], SKYLIGHT, 5, 150)
 
-    return few_colours(layer, 48)
+    return with_tower(few_colours(layer, 48), 'small', (395, 77), AIR, 0.6)
 
 
 MID_AIR = (146, 164, 154)

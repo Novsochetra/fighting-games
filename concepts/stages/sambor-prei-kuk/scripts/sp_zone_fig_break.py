@@ -12,6 +12,7 @@ from PIL import Image
 import sp_art as art
 from sp_dress_kit import dice, save
 from sp_layers_east_light import stepped
+from sp_zone_dig_dust import packed, puffs
 from sp_zone_fig_draw import CLAY, EARTH, MOSS, blank, dot, looked, only_looking
 
 BACK = 'backdrops/sambor-prei-kuk'
@@ -67,22 +68,25 @@ def turned(values, step):
     return Image.fromarray(out, 'RGBA')
 
 
-def rolls():
-    sheet = Image.open(art.GAME / BACK / 'fx/dig-roll.png').convert('RGBA')
-    wide = sheet.width // 6
+# (puff, how far out from the middle of the hole its near end is, rows sunk into the floor), the last one in front
+RINGS = [
+    [('splash', 32), ('puff', 60)],
+    [('low', 30, 4), ('small', 60)],
+    [('settled', 24, 2), ('big', 60)],
+    [('low', 40), ('curl', 76)],
+    [('settled', 41, 4), ('low', 50, 3)],
+]
 
-    return [sheet.crop((i * wide, 0, (i + 1) * wide, sheet.height)) for i in range(6)]
 
-
-def rings():
-    """the same dust the Dig's footings raise, run out from both lips of the hole"""
+def rings(half=108, height=32):
+    """the same dust the Dig's footings raise, run out along the floor from both lips of the hole"""
+    soft = puffs()
     out = {}
-    for i, roll in enumerate(rolls()[:5]):
-        ring = Image.new('RGBA', (216, roll.height + 6))
-        for x, high in ((26 + i * 9, 6), (12 + i * 5, 2)):
-            ring.alpha_composite(roll, (108 + x, high))
-            ring.alpha_composite(roll.transpose(Image.Transpose.FLIP_LEFT_RIGHT), (108 - x - roll.width, high))
-
+    for i, placed in enumerate(RINGS):
+        east = packed((half, height), [[(soft[name], *place) for name, *place in placed]])
+        ring = Image.new('RGBA', (2 * half, height))
+        ring.paste(east, (half, 0))
+        ring.paste(east.transpose(Image.Transpose.FLIP_LEFT_RIGHT), (0, 0))
         out[f'fi-ring-{i}'] = ring
 
     return out

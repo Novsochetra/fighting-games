@@ -5,7 +5,7 @@ the great root coming in over it all from the forest.
 """
 import numpy as np
 
-from sp_painted import animal
+from sp_painted import by_hand, toned
 from sp_zone_terrace_growth import tapering
 from sp_zone_terrace_ride import foundation, overgrown
 from sp_zone_terrace_stone import DRY, FROND, ROOT, STONE, Paint, block, moss
@@ -76,7 +76,7 @@ def nested(paint, foot, seed=7):
     for y, x in zip(*np.nonzero(dropped.values[..., 3])):
         paint.put(155 + int(x), foot - 9 + int(y) + (int(x) < 8), dropped.values[y, x, :3])
 
-    dove = np.asarray(animal('pk-life-birds', 9, by=2, flip=True, light=1.05))
+    dove = np.asarray(toned(by_hand('moat-dove')[0], light=1.05))
     for y, x in zip(*np.nonzero(dove[..., 3])):
         paint.put(191 + int(x), foot - 17 + int(y), dove[y, x, :3])
 

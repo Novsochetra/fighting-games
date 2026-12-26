@@ -1,15 +1,25 @@
-"""The Stilt Village's front things drawn here, not cut from a painting, so that no two screens get
-the same clump: a leaning mooring post with its coil and a net's float, a basket boat, a broken fish
-trap, lotus leaves on their stalks seen from the side, and a rope round a bollard's head."""
+"""The Stilt Village's front things that are not scaled out of the front painting with the rest, so that no
+two screens get the same clump: that painting's tied bamboo at its own pixels, and, drawn here, a leaning
+mooring post with its coil and a net's float, a basket boat, lotus leaves on their stalks seen from the
+side, and a rope round a bollard's head."""
 import numpy as np
 
 from pd_back_water_kit import picture_of, pixels_of
+from pd_painted import animal
+from sp_art import onto  # found through pd_painted, so after it
 
 WOOD = [(40, 36, 34), (62, 54, 46), (88, 76, 62), (112, 98, 78)]
 ROPE = [(70, 60, 44), (112, 96, 68), (146, 128, 92)]
 WEAVE = [(84, 72, 52), (104, 90, 64), (124, 108, 76), (176, 172, 156)]
 LEAF = [(30, 50, 40), (46, 74, 52), (70, 100, 62), (98, 126, 78)]
 BUD = [(120, 70, 74), (168, 108, 112)]
+
+# the layer's own colours, held so that a thing set anew does not turn the others
+FRONT_TONES = [
+    (14, 27, 23), (17, 17, 15), (17, 23, 22), (18, 30, 26), (19, 31, 23), (20, 27, 27), (23, 37, 33), (24, 36, 24),
+    (25, 31, 28), (28, 41, 40), (29, 27, 18), (31, 37, 32), (31, 44, 26), (34, 32, 22), (36, 51, 29), (38, 51, 47),
+    (39, 43, 36), (42, 59, 31), (46, 53, 34), (48, 38, 23), (48, 58, 52), (51, 71, 37), (60, 46, 26), (65, 82, 62),
+]
 
 
 def dot(out, x, y, colour):
@@ -77,33 +87,6 @@ def basket(width=40):
     return picture_of(out)
 
 
-def trap(height=52, width=38):
-    """A plunge basket for fish, left standing aslant in the shallows: split canes spread from a small
-    bound mouth down to a wide foot, the water seen between them, two canes sprung out of its hoops."""
-    out = np.zeros((height, width, 4), np.uint8)
-    middle, slats = 15, 9
-    for i in range(slats):
-        side = 2 * i / (slats - 1) - 1
-        sprung = 5 if i == 0 else 3 if i == 6 else 0
-        for y in range(4 + (i * 5) % 3, height):
-            share = (y - 4) / (height - 5)
-            spread = 4 + 11.5 * share ** 0.55
-            x = middle + 7 * share + side * spread + (sprung * max(0, share - 0.45) ** 1.2 * 2 * (1 if side > 0 else -1))
-            level = 3 - round(1.4 * (side + 1))
-            dot(out, round(x), y, WEAVE[max(0, level)])
-            if abs(side) < 0.8:
-                dot(out, round(x) + 1, y, WOOD[1])
-    for share, thick in ((0.02, 3), (0.27, 2), (0.7, 2)):
-        spread = 4 + 11.5 * share ** 0.55
-        for x in range(round(middle + 7 * share - spread), round(middle + 7 * share + spread) + 1):
-            along = (x - middle - 7 * share) / spread
-            row = 4 + round(share * (height - 5) + 1.6 * np.sqrt(max(0, 1 - along ** 2)) + along * 1.5)
-            for down in range(thick):
-                dot(out, x, row + down, ROPE[2 - down if along < 0.3 else 0])
-
-    return picture_of(out)
-
-
 def lotus(width=50, height=52):
     """Three lotus leaves held up on their stalks, seen from the side: one cupped and tipped, one
     domed with its edges hanging, one half turned, and a bud."""
@@ -148,4 +131,16 @@ def roped(post):
     return picture_of(pixels)
 
 
-DRAWN = {'stake': stake, 'basket': basket, 'lotus': lotus, 'trap': trap}
+def bamboo():
+    """Five poles driven in and lashed together, down to just under their rope; a plain length of them is taken
+    out, or they stand over the buffalo behind."""
+    poles = pixels_of(animal('pd-village-front', 1, box=(142, 0, 166, 40), colours=48))
+
+    return picture_of(np.delete(poles, range(17, 24), axis=0))
+
+
+def in_front_tones(layer):
+    return onto(layer, np.array(FRONT_TONES))
+
+
+OWN = {'stake': stake, 'basket': basket, 'lotus': lotus, 'bamboo': bamboo}

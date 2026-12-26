@@ -9,7 +9,6 @@ import numpy as np
 from PIL import Image
 
 from sp_art import GAME
-from sp_life import doves
 
 FX = GAME / 'backdrops/sambor-prei-kuk/fx'
 BAYER = np.array([[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]]) / 16
@@ -126,8 +125,3 @@ if __name__ == '__main__':
     FX.mkdir(parents=True, exist_ok=True)
     for name in [name for name in sys.argv[1:] if name in LIGHTS] or LIGHTS:
         LIGHTS[name]().quantize(64 if name == 'calm-wash' else 32).convert('RGB').save(FX / f'{name}.png', optimize=True)
-
-    if not sys.argv[1:] or 'doves' in sys.argv:
-        flying = doves()
-        for at, pose in enumerate(('dove-2', 'dove-3', 'dove-4')):
-            flying[pose].save(FX / f'dove-fly-{at}.png', optimize=True)
