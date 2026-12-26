@@ -34,8 +34,8 @@ export const PASSAGES_EXIT = {
   board: 12,
   driftOver: [0.2, 0.8],
   standAboard: true,
-  // shut again under it once it has set them down
-  opening: 'ride',
+  // the shaft's mouth is painted with the court
+  opening: false,
   art: 'bmHoist',
   fights: [{ at: 0.4, kinds: ['knife', 'shield'], from: 'ledge', first: 'right' }],
 };

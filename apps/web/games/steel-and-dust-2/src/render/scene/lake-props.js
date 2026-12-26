@@ -3,14 +3,13 @@ import { FX_COLORS } from '../../art/fx-colors.js';
 import { VIEW_WIDTH } from '../../config.js';
 import { BREAKABLE_KINDS, FALLING_PLANKS, FENCE } from '../../data/lake-hazards.js';
 import { LAKE_PROP_SETS, LAKE_SPRITES } from '../../data/lake-sprites.js';
-import { HURDLE } from '../../data/thorn-fences.js';
 import { missionOf } from '../../sim/stage/mission.js';
+import { splitOf } from '../../sim/hazards/beaten-spans.js';
 import { plankDrop } from '../../sim/hazards/falling-planks.js';
-import { cutOf } from '../../sim/hazards/sawn-spans.js';
 import { drawBridgePlace } from './bridge-places.js';
 import { drawLakeFrame, lakeSpriteOnScreen } from './lake-sprites.js';
-import { drawSawCut, tremblingPlank } from './saw-cut.js';
 import { sceneArt, spanArt } from './span-art.js';
+import { drawSpanSplit, tremblingPlank } from './span-split.js';
 
 const PLANK_FRAMES = { whole: 0, shaking: 1, falling: 2 };
 
@@ -22,13 +21,12 @@ function jolt(thing, tick) {
   return ((tick >> 1) & 1) * 2 - 1;
 }
 
-// a hurdle on a sheet of its own is whole on it, though it is half a fence as it is set down
-function fenceFrame(fence, ownSheet) {
+function fenceFrame(fence) {
   if (fence.hits >= FENCE.hits) {
     return 2;
   }
 
-  return fence.hits > (ownSheet ? FENCE.hits - HURDLE.blows : 0) ? 1 : 0;
+  return fence.hits > 0 ? 1 : 0;
 }
 
 // a road with a second sheet of stores draws every other thing of a kind from that, so two alike are
@@ -66,17 +64,14 @@ function fenceArt(game, fence, kind) {
 const propNames = (game) => LAKE_PROP_SETS[missionOf(game).lakeProps ?? 'lake'];
 
 export function fenceSprite(game, fence) {
-  const names = propNames(game);
-  const ownSheet = fence.hurdle && names.hurdle;
-  const name = ownSheet || fenceArt(game, fence, names.fence);
+  const name = fenceArt(game, fence, propNames(game).fence);
   const x = fence.x + jolt(fence, game.tickCount);
-  const { y, facing } = fence;
 
-  return { name, frame: fenceFrame(fence, ownSheet), x, y, facing };
+  return { name, frame: fenceFrame(fence), x, y: fence.y };
 }
 
-function drawFences(context, sheets, { game, cameraX, fences }) {
-  for (const sprite of fences.map((fence) => fenceSprite(game, fence))) {
+function drawFences(context, sheets, { game, cameraX }) {
+  for (const sprite of game.fences.map((fence) => fenceSprite(game, fence))) {
     if (lakeSpriteOnScreen(sprite.name, sprite.x, cameraX, VIEW_WIDTH)) {
       drawLakeFrame(context, sheets, sprite);
     }
@@ -142,8 +137,8 @@ function drawPlanks(painter, sheets, { game, cameraX, planks }) {
   const near = (plank) => lakeSpriteOnScreen(planks, plank.x, cameraX, VIEW_WIDTH);
   for (const laid of (game.fallingPlanks ?? []).filter(near)) {
     const name = spanArt(game, laid, planks);
-    const cut = cutOf(game, laid);
-    const plank = tremblingPlank(laid, cut, tick);
+    const split = splitOf(game, laid);
+    const plank = tremblingPlank(laid, split, tick);
     if (LAKE_SPRITES[name].places) {
       const { terrain } = game;
       drawBridgePlace(painter.context, sheets, { plank, name, tick, terrain });
@@ -152,15 +147,14 @@ function drawPlanks(painter, sheets, { game, cameraX, planks }) {
     }
 
     drawLyingBoards(painter, sheets, { plank, name });
-    drawSawCut(painter, plank, cut);
+    drawSpanSplit(painter, plank, split);
   }
 }
 
 export function drawLakeProps(painter, { game, sheets, cameraX }) {
   const names = propNames(game);
-  const fences = game.fences.filter(({ hurdle }) => !hurdle);
   drawPlanks(painter, sheets, { game, cameraX, planks: names.planks });
-  drawFences(painter.context, sheets, { game, cameraX, fences });
+  drawFences(painter.context, sheets, { game, cameraX });
   drawBreakables(painter.context, sheets, { game, cameraX, names });
 }
 
@@ -170,10 +164,4 @@ export function drawLakePropsOn(plane, painter, { game, view, backdrop, cameraX 
   if (plane === (backdrop?.propsInLight ? 'light' : 'road')) {
     drawLakeProps(painter, { game, sheets: view.lakeSheets, cameraX });
   }
-}
-
-// a hurdle is left where its bearer held it, on the road before the crates and covers he stood before
-export function drawLeftHurdles(painter, { game, sheets, cameraX }) {
-  const fences = game.fences.filter(({ hurdle }) => hurdle);
-  drawFences(painter.context, sheets, { game, cameraX, fences });
 }

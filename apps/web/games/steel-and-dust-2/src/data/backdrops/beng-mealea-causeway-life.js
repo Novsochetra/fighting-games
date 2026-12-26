@@ -1,5 +1,5 @@
-import { FRONT_LOOPS, IN_THE_HALL, ROAD_LOOPS, SUN_ROAD } from './beng-mealea-causeway-moving.js';
-import { numbered, ordered } from './beng-mealea-frames.js';
+import { ROAD_LOOPS } from './beng-mealea-causeway-moving.js';
+import { numbered } from './beng-mealea-frames.js';
 import { LIFE_IN_THE_AIR } from './beng-mealea-life.js';
 
 const of = (animal) => LIFE_IN_THE_AIR[animal];
@@ -7,31 +7,20 @@ const of = (animal) => LIFE_IN_THE_AIR[animal];
 // the near water lies before the feet of the columns, from the start of the road to the crossing's lake
 const NEAR_WATER = { frames: numbered('moat-near', 4), period: 11, x: 428, y: 195 };
 
-const DUGOUT = { frames: numbered('moat-dugout', 4), period: 28, x: 1020, foot: 219 };
+const lying = (name, x, foot) => ({ frames: [`moat-new-${name}`], period: 60, x, foot });
 
-const bed = (name, x, foot, phase = 0) => ({
-  frames: numbered(`moat-bed-${name}`, 4),
-  period: 26,
-  x,
-  foot,
-  phase,
-});
-
-// nothing tall before the vaults, where the fight goes on just over the water, and nothing at all over the slabs
-// that lie under it there
+// nothing over the slabs in the vaults, where the fight goes on just over the water
 const ON_THE_WATER = [
-  bed('pads', -112, 215),
-  bed('stems', 88, 213, 50),
-  bed('pads', -22, 211, 9),
-  bed('low', 214, 212, 14),
-  bed('great', 312, 214, 71),
-  bed('pads', 398, 209, 40),
-  bed('low', 622, 213, 22),
-  bed('pads', 706, 210, 31),
-  bed('stems', 668, 213, 5),
-  bed('pads', 762, 211, 60),
-  bed('low', 858, 213, 47),
-  bed('pads', 924, 211, 12),
+  lying('pads', -214, 212),
+  lying('pads', -38, 210),
+  lying('pads', 78, 211),
+  lying('lotus', 236, 213),
+  lying('pads', 372, 210),
+  lying('pads', 442, 213),
+  lying('lotus', 640, 213),
+  lying('pads', 722, 210),
+  lying('lotus', 860, 213),
+  lying('pads', 1004, 211),
 ];
 
 const swimming = (animal, x, foot, phase = 0) => ({
@@ -42,20 +31,7 @@ const swimming = (animal, x, foot, phase = 0) => ({
   phase,
 });
 
-// a buffalo cools herself by the terrace's pier: her back rises and falls, an ear flicks, and now and then she
-// sinks to her horns and comes up
-const BUFFALO = {
-  frames: ordered('moat-buffalo', '0011001123001100112301100445666665540011'),
-  period: 22,
-  x: 452,
-  foot: 222,
-};
-
 const IN_THE_WATER = [
-  BUFFALO,
-  swimming('fish-ring', 74, 213),
-  swimming('fish-ring', 158, 208, 90),
-  swimming('fish-ring', 380, 213, 40),
   swimming('fish-ring', 742, 209, 120),
   swimming('frog', -14, 212),
   swimming('frog', 930, 210, 33),
@@ -73,8 +49,7 @@ const warmWater = (x, phase) => ({
 export const WATER_LOOPS = [
   NEAR_WATER,
   warmWater(793, 0),
-  warmWater(500, 13),
-  DUGOUT,
+  warmWater(496, 13),
   ...ON_THE_WATER,
   ...IN_THE_WATER,
 ];
@@ -115,7 +90,7 @@ export const FLYERS = [
     start: 260,
   },
   {
-    frames: of('swifts').frames,
+    frames: of('doves').frames,
     period: 7,
     blend: 'source-over',
     parallax: 0.12,
@@ -129,12 +104,10 @@ export const FLYERS = [
   },
 ];
 
-export const SMOKE = { frames: numbered('moat-smoke', 8), period: 9, x: 815, foot: 146 };
-
 const framesOf = (list) => list.flatMap(({ frames }) => frames);
 
 export const CAUSEWAY_FX = [
-  ...framesOf([...WATER_LOOPS, ...ROAD_LOOPS, ...IN_THE_HALL, ...FRONT_LOOPS, SUN_ROAD, SMOKE]),
+  ...framesOf([...WATER_LOOPS, ...ROAD_LOOPS]),
   ...framesOf(DRAGONFLIES),
   ...framesOf(FLYERS),
 ];

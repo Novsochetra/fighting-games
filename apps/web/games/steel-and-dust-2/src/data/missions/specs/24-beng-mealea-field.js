@@ -1,13 +1,7 @@
 import { FIELD_DRESS } from './24-beng-mealea-field-dress.js';
-import {
-  FIELD_BLOCKS,
-  FIELD_GROUND,
-  FIELD_HOLLOWS,
-  FIELD_STAGE,
-  FIELD_WATER,
-} from './24-beng-mealea-field-ground.js';
+import { FIELD_GROUND, FIELD_HOLLOWS, FIELD_WATER } from './24-beng-mealea-field-ground.js';
 import { colsFrom, deck, groundOf, ledge, spans } from './24-beng-mealea-grid.js';
-import { cover, hide } from './24-beng-mealea-tells.js';
+import { hide } from './24-beng-mealea-tells.js';
 
 const col = colsFrom(12);
 
@@ -26,17 +20,11 @@ export const RUBBLE_FIELD = {
   tiles: 'bm-rubble',
   // the derrick's rope, over the noon noise of the trees
   ambience: { insects: 0.2, wind: 0.18, calls: { creak: 14 } },
-  materials: spans(col, [
-    [3, 9, 'bm-deck'],
-    [65, 73, 'bm-deck'],
-    [73, 91, 'bm-roof'],
-  ]),
+  materials: spans(col, [[78, 91, 'bm-roof']]),
   ground: groundOf(col, FIELD_GROUND, { before: 0, end: WIDTH }),
   // the far end of the moat, under the landing's stage, and the sunken court
-  shallows: spans(col, [[-22, -16], ...FIELD_WATER]),
-  hollows: spans(col, [...FIELD_HOLLOWS, ...FIELD_STAGE]),
-  blocks: spans(col, FIELD_BLOCKS),
-  backs: spans(col, FIELD_HOLLOWS.slice(2)),
+  shallows: spans(col, [[-22, -18], ...FIELD_WATER]),
+  hollows: spans(col, FIELD_HOLLOWS),
   // the old grey span off the boards' end, and the run of them past the library, over dry ground
   fallingPlanks: [
     [col(24), BOARDS],
@@ -66,7 +54,7 @@ export const RUBBLE_FIELD = {
     },
   ],
   covers: [
-    cover(col(13), 'planks', 'top'),
+    [col(13), 'field-planks', { width: 50, height: 39, where: 'top' }],
     [col(28.625), 'field-rice', { width: 44, height: 31 }],
     [col(31.5), 'field-gable', { width: 46, height: 42 }],
     [CART, 'field-cart', { width: 46, height: 40, where: 'top' }],
@@ -87,9 +75,9 @@ export const RUBBLE_FIELD = {
   dress: FIELD_DRESS,
   waves: [
     {
-      ...hide(['knife', 'sawyer', 'knife'], col(13)),
+      ...hide(['knife', 'beamsman', 'knife'], col(13)),
       at: col(8),
-      standing: [['sawyer', col(21), BOARDS]],
+      standing: [['beamsman', col(21), BOARDS]],
     },
     // in the court, and down off the deck over it
     {
@@ -106,7 +94,7 @@ export const RUBBLE_FIELD = {
     // at the brink, with the whole terrace behind him to fight on: past it the court is under water. They all
     // come over the terrace, or the fight would be drawn to the screen's far edge and off it
     {
-      ...hide(['knife', 'thornman', 'bomber', 'sawyer'], CART),
+      ...hide(['knife', 'oarsman', 'bomber', 'beamsman'], CART),
       at: col(54) - 1,
       from: 'left',
     },

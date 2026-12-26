@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { LAKE_PROP_SETS, LAKE_SPRITES } from '../../../../src/data/lake-sprites.js';
 import { missionAt } from '../../../../src/data/missions/index.js';
 import { createPainter } from '../../../../src/render/painter.js';
-import { drawLakeProps, drawLeftHurdles } from '../../../../src/render/scene/lake-props.js';
+import { drawLakeProps } from '../../../../src/render/scene/lake-props.js';
 import { loadLakeSprites } from '../../../../src/render/scene/lake-sprites.js';
 import { FakeImage } from '../../../support/fake-image.js';
 import { createRecordingContext } from '../../../support/recording-canvas.js';
@@ -11,25 +11,23 @@ const sheets = loadLakeSprites({ createImage: () => new FakeImage(), baseUrl: ''
 const FIRST = missionAt(0);
 const { lakeProps } = FIRST;
 const SET = LAKE_PROP_SETS.bengMealea;
-const OWN_HURDLE = SET.hurdle;
 
-function drawing(props, draw = drawLakeProps) {
+function drawing(props) {
   FIRST.lakeProps = 'bengMealea';
   const { context, log } = createRecordingContext(null);
   const world = { missionIndex: 0, tickCount: 1, breakables: [], fences: [], fallingPlanks: [] };
-  draw(createPainter(context), { game: { ...world, ...props }, sheets, cameraX: 0 });
+  drawLakeProps(createPainter(context), { game: { ...world, ...props }, sheets, cameraX: 0 });
 
   return log;
 }
 
-const pictures = (props, draw) =>
-  drawing(props, draw)
+const pictures = (props) =>
+  drawing(props)
     .filter((line) => line.startsWith('drawImage'))
     .map((line) => [/img\((.+?)\)/.exec(line)[1], Number(line.split(',')[1])]);
 
 afterEach(() => {
   FIRST.lakeProps = lakeProps;
-  SET.hurdle = OWN_HURDLE;
 });
 
 describe("Beng Mealea's stores", () => {
@@ -60,40 +58,6 @@ describe("Beng Mealea's stores", () => {
 });
 
 describe("Beng Mealea's fences and spans", () => {
-  const hurdle = { x: 100, y: 184, hits: 1, shake: 0, hurdle: true };
-  const hurdlePictures = (fences) => pictures({ fences }, drawLeftHurdles);
-
-  it('leave a hurdle as its bearer held it, then bent, then broken down', () => {
-    const { file, frameWidth } = LAKE_SPRITES.bmHurdle;
-    const frames = [1, 2, 3].map((hits) => hurdlePictures([{ ...hurdle, hits }])[0]);
-
-    expect(frames).toEqual([0, 1, 2].map((frame) => [file, frame * frameWidth]));
-  });
-
-  it('turn its thorns the way he faced', () => {
-    const turned = (facing) =>
-      drawing({ fences: [{ ...hurdle, facing }] }, drawLeftHurdles)
-        .join()
-        .includes('scale(-1');
-
-    expect(turned(1)).toBe(false);
-    expect(turned(-1)).toBe(true);
-  });
-
-  it('show half a fence for it on a road with no picture of one', () => {
-    SET.hurdle = undefined;
-    const { file, frameWidth } = LAKE_SPRITES[SET.fence];
-
-    expect(hurdlePictures([hurdle])).toEqual([[file, frameWidth]]);
-  });
-
-  it('keep it for its own turn, before the crates its bearer stood before', () => {
-    const fence = { x: 200, y: 184, hits: 0, shake: 0 };
-
-    expect(pictures({ fences: [hurdle, fence] })).toHaveLength(1);
-    expect(hurdlePictures([hurdle, fence])).toHaveLength(1);
-  });
-
   it('stand in the light of their zone, and are a thicket in the court', () => {
     const [zone] = FIRST.zones;
     const { scene } = zone;
@@ -106,8 +70,8 @@ describe("Beng Mealea's fences and spans", () => {
 
     expect(looks).toEqual([
       'bm-fence-moat.png',
-      'bm-fence-roof.png',
-      'bm-fence-passages.png',
+      'bm-fence-moat.png',
+      'bm-fence-moat.png',
       'bm-thicket.png',
     ]);
   });
@@ -136,6 +100,6 @@ describe("Beng Mealea's fences and spans", () => {
     Object.assign(zone, { scene: 'roofs' });
     const onRoof = pictures({ fallingPlanks: [{ ...span, x: zone.left + 20 }] });
     Object.assign(zone, { scene });
-    expect(onRoof[0][0]).toBe('bm-planks-roof.png');
+    expect(onRoof[0][0]).toBe('bm-planks-field.png');
   });
 });

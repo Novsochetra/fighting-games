@@ -92,9 +92,5 @@ it('is not what any other road’s stakes are', () => {
   Object.assign(raider, { ...HIT, vx: 4 });
   updateThornPricks(game);
   expect(raider.hp).toBe(raider.maxHp);
-
-  game.fences[0].hurdle = true;
-  updateThornPricks(game);
-  expect(raider.hp).toBeLessThan(raider.maxHp);
   road = heapRoad();
 });

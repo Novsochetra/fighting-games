@@ -7,16 +7,18 @@ import { sceneSpan } from './zone-scenes.js';
 // how far before the end of a zone's stretch the next zone's plate starts to show through
 const FADE = VIEW_WIDTH / 2;
 
-function cutAround(mission, zoneScenes, index) {
-  const ahead = cutLine(mission, zoneScenes, index);
-  if (ahead !== null) {
-    return { left: index, x: ahead, blend: cutBlend(mission, zoneScenes, index) };
-  }
+// cut at its farther line, a zone's own sky would run on past the nearer one, while that is on the screen
+function cutAround(mission, zoneScenes, index, middle) {
+  const cuts = [index, index - 1]
+    .map((left) => ({
+      left,
+      x: cutLine(mission, zoneScenes, left),
+      blend: cutBlend(mission, zoneScenes, left),
+    }))
+    .filter(({ x }) => x !== null);
+  const [first, second] = cuts;
 
-  const behind = cutLine(mission, zoneScenes, index - 1);
-  const blend = cutBlend(mission, zoneScenes, index - 1);
-
-  return behind === null ? null : { left: index - 1, x: behind, blend };
+  return second && Math.abs(second.x - middle) < Math.abs(first.x - middle) ? second : first;
 }
 
 // the plate left runs on whole under the soft edge and the next one fades in over it, so the two
@@ -119,7 +121,7 @@ export function drawZonePlates(painter, setLayer, { mission, zoneScenes, cameraX
   const spans = mission.zones.map((_, index) => sceneSpan(mission, index));
   const found = spans.findIndex((span) => middle < span.to);
   const index = found < 0 ? count - 1 : found;
-  const cut = cutAround(mission, zoneScenes, index);
+  const cut = cutAround(mission, zoneScenes, index, middle);
   if (cut) {
     setLayer(0, false);
     drawCutPair(painter.context, { mission, zoneScenes, spans, cameraX, cut, game });

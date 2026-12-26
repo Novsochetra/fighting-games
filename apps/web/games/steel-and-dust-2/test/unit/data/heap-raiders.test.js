@@ -7,47 +7,61 @@ import { HEAP_RAIDERS } from '../../../src/data/enemies/types/heap-raiders.js';
 import { moveLength } from '../../../src/data/moves/define-move.js';
 import { enemyAnimation, moveFrameAt } from '../../../src/sim/enemy-animation.js';
 
-const { vaulter, sawyer, thornman } = HEAP_RAIDERS;
-// the strips their sheets have beyond any raider's (concepts/stages/beng-mealea/notes/raider-sheets.md)
-const OWN_STRIPS = { vault: 14, hop: 2, saw: 8 };
+const { vaulter, beamsman } = HEAP_RAIDERS;
 const HALF_A_SECOND = 30;
 const MOVES_OF = [
-  [vaulter, ['farJab', 'vaultIn', 'poleHop']],
-  [sawyer, ['sawHack', 'sawPost']],
-  [thornman, ['thornShove']],
+  [vaulter, ['poleJab', 'vaultIn', 'poleHop']],
+  [beamsman, ['beamSwing', 'ram', 'beatSpan']],
 ];
 
 describe("Beng Mealea's raiders", () => {
-  it('are a frail one with reach, a sturdy one with a wide slow blow, and a slow one behind a shield', () => {
+  it('wear the sheets of men the older roads have', () => {
+    expect(vaulter.sprite).toBe(ENEMY_TYPES.poler.sprite);
+    expect(beamsman.sprite).toBe(ENEMY_TYPES.shorer.sprite);
+  });
+
+  it('are a frail one with reach, and a sturdy one a blow still stops at his work', () => {
     expect(vaulter.hp).toBeLessThanOrEqual(ENEMY_TYPES.assassin.hp);
     expect(vaulter.range).toBeGreaterThan(ENEMY_TYPES.assassin.range);
-    expect(ENEMY_MOVES.sawHack.startup).toBeGreaterThan(ENEMY_MOVES.pipe.startup);
-    expect(ENEMY_MOVES.sawHack.hitbox[2]).toBeGreaterThan(ENEMY_MOVES.pipe.hitbox[2]);
-    expect(thornman.speed).toBeLessThan(ENEMY_TYPES.shield.speed);
-    expect(ENEMY_MOVES.thornShove.damage).toBeLessThan(ENEMY_MOVES.bash.damage);
+    expect(beamsman.hp).toBeGreaterThan(vaulter.hp);
+    expect(beamsman.armor).toBe(false);
   });
 
-  it('give half a second or more to answer every blow, and as long to the one from the air', () => {
+  it('give half a second or more to answer the blow from the air', () => {
     for (const move of Object.values(HEAP_MOVES).filter(({ hitbox }) => hitbox)) {
-      expect(move.startup - (move.leapAt ?? 0), move.name).toBeGreaterThanOrEqual(HALF_A_SECOND);
+      expect(move.startup - move.leapAt, move.name).toBeGreaterThanOrEqual(HALF_A_SECOND);
     }
   });
 
-  it('time their own strips frame for frame, inside the move', () => {
-    for (const move of Object.values(HEAP_MOVES).filter(({ frameAt }) => frameAt)) {
-      const { frameAt, loopFrames, name, strip } = move;
-      expect(frameAt, name).toHaveLength(OWN_STRIPS[strip]);
-      expect(frameAt[0]).toBe(0);
-      expect([...frameAt].sort((first, second) => first - second)).toEqual(frameAt);
-      expect(frameAt.at(-1)).toBeLessThan(moveLength(move));
-      expect(loopFrames?.[1] ?? 0).toBeLessThan(OWN_STRIPS[strip]);
+  it('time their strips frame for frame, inside the move', () => {
+    for (const [{ sprite }, ids] of MOVES_OF) {
+      for (const move of ids.map((id) => HEAP_MOVES[id]).filter(Boolean)) {
+        const { frameAt, loopFrames, name, strip } = move;
+        const { frames } = ENEMY_SPRITES[sprite].strips[strip];
+        expect(frameAt, name).toHaveLength(frames);
+        expect(frameAt[0]).toBe(0);
+        expect([...frameAt].sort((first, second) => first - second)).toEqual(frameAt);
+        expect(frameAt.at(-1)).toBeLessThan(moveLength(move));
+        expect(loopFrames?.[1] ?? 0).toBeLessThan(frames);
+      }
     }
   });
 
-  it('strike with nothing while they vault away or saw', () => {
-    for (const id of ['poleHop', 'sawPost']) {
+  it('strike with nothing while they vault away or beat a span', () => {
+    for (const id of ['poleHop', 'beatSpan']) {
       expect(HEAP_MOVES[id]).toMatchObject({ hitbox: null, damage: 0, calm: true });
     }
+  });
+
+  it('have the timber down on the boards as it is heard to land', () => {
+    const { startup, active, stroke, landsAt, loopFrames } = HEAP_MOVES.beatSpan;
+    const [first, last, ticks] = loopFrames;
+    expect(stroke).toBe((last - first + 1) * ticks);
+    expect(active % stroke).toBe(0);
+
+    const { hitFrame } = ENEMY_SPRITES[beamsman.sprite].strips.attack;
+    const working = fighter(beamsman, { state: 'attack', move: HEAP_MOVES.beatSpan });
+    expect(moveFrameAt(working, startup + landsAt)).toEqual(['attack', hitFrame ?? 4]);
   });
 });
 
@@ -60,7 +74,7 @@ const fighter = (def, fields) => ({
   ...fields,
 });
 
-describe('the sheets of the three', () => {
+describe('the sheets of the two', () => {
   it('have every frame their moves play', () => {
     for (const [def, moves] of MOVES_OF) {
       const { strips } = ENEMY_SPRITES[def.sprite];
@@ -74,67 +88,10 @@ describe('the sheets of the three', () => {
     }
   });
 
-  it('have what is theirs alone', () => {
-    const { vault, hop } = ENEMY_SPRITES[vaulter.sprite].strips;
-    const { saw } = ENEMY_SPRITES[sawyer.sprite].strips;
-
-    expect([vault.frames, hop.frames, saw.frames]).toEqual([14, 2, 8]);
-    expect(ENEMY_SPRITES[thornman.sprite].strips.fall.frames).toBe(9);
-  });
-
   it('show the Vaulter with his pole as he hops, or on his walk on a sheet without that', () => {
     const { strips } = ENEMY_SPRITES[vaulter.sprite];
     const up = fighter(vaulter, { state: 'air', vy: -2 });
     expect(enemyAnimation(up, { strips })).toEqual(['hop', 0]);
     expect(enemyAnimation(up, { strips: { ...strips, hop: undefined } })).toEqual(['walk', 1]);
-  });
-
-  it('show the Thorn Bearer thrown and getting up with his hurdle, but dying without it', () => {
-    const { strips } = ENEMY_SPRITES[thornman.sprite];
-    const stripOf = (state, sheet) =>
-      enemyAnimation(fighter(thornman, { state, stateTime: 0, airborne: true }), sheet)[0];
-
-    for (const state of ['juggle', 'down', 'getup']) {
-      expect(stripOf(state, { strips })).toBe('fall');
-      expect(stripOf(state, { strips: { ...strips, fall: undefined } })).toBe('ko');
-    }
-
-    expect(stripOf('ko', { strips })).toBe('ko');
-  });
-
-  it('spring once as they fall dead without coming back on to their feet', () => {
-    for (const { sprite } of [vaulter, sawyer, thornman]) {
-      const dead = fighter({}, { state: 'ko', airborne: true, vy: -1.8 });
-      expect(enemyAnimation(dead, ENEMY_SPRITES[sprite])).toEqual(['ko', 1]);
-      expect(enemyAnimation({ ...dead, koBounced: true }, ENEMY_SPRITES[sprite])).toEqual([
-        'ko',
-        2,
-      ]);
-    }
-  });
-
-  it('get up through crouches their sheets have', () => {
-    for (const { sprite } of [vaulter, sawyer, thornman]) {
-      const { rise, strips } = ENEMY_SPRITES[sprite];
-      const [strip, ...crouches] = rise;
-      const last = fighter({}, { state: 'getup', stateTime: 15 });
-      expect(enemyAnimation(last, ENEMY_SPRITES[sprite])).toEqual([strip, crouches.at(-1)]);
-      expect(strips[strip].frames).toBeGreaterThan(Math.max(...crouches));
-    }
-  });
-
-  it('show every crouch of theirs on the way up, each as long', () => {
-    for (const { sprite } of [vaulter, sawyer, thornman]) {
-      const [strip, ...crouches] = ENEMY_SPRITES[sprite].rise;
-      const ticks = Array.from({ length: 6 }, (_, tick) =>
-        enemyAnimation(
-          fighter({}, { state: 'getup', stateTime: 10 + tick }),
-          ENEMY_SPRITES[sprite],
-        ),
-      );
-
-      const share = 6 / crouches.length;
-      expect(ticks).toEqual(ticks.map((_, tick) => [strip, crouches[Math.floor(tick / share)]]));
-    }
   });
 });

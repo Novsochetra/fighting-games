@@ -18,10 +18,7 @@ describe('the smear of a swing', () => {
     expect(smearOf({ side: 'enemy', def: ENEMY_TYPES.assassin })).not.toEqual([]);
   });
 
-  it('is left to the sheet of a hero, and of a raider whose sheet has the light of his weapon', () => {
+  it('is left to the sheet of a hero', () => {
     expect(smearOf({ side: 'player' })).toEqual([]);
-    for (const id of ['vaulter', 'sawyer', 'thornman']) {
-      expect(smearOf({ side: 'enemy', def: ENEMY_TYPES[id] }), id).toEqual([]);
-    }
   });
 });

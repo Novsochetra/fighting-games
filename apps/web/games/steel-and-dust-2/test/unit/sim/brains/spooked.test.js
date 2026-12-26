@@ -71,7 +71,7 @@ describe('a raider who sees her light', () => {
     expect(SPOOKED.start).toBeGreaterThanOrEqual(12);
   });
 
-  it.each(['grunt', 'knife', 'bomber', 'scrapper', 'sawyer'])(
+  it.each(['grunt', 'knife', 'bomber', 'scrapper', 'beamsman'])(
     'then runs back the way the heroes came as hard as they run: a %s',
     (kind) => {
       const { game } = scene;

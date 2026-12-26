@@ -1,5 +1,5 @@
 import { ROOFS_EXIT } from './24-beng-mealea-exits.js';
-import { colsFrom, deck, roof, spans } from './24-beng-mealea-grid.js';
+import { colsFrom, deck, ledge, roof } from './24-beng-mealea-grid.js';
 import { ROOFS_DRESS } from './24-beng-mealea-roofs-dress.js';
 import {
   CAMP,
@@ -48,32 +48,23 @@ export const GALLERY_ROOFS = {
   crateAt: col(25),
   hollows: ROOFS_HOLLOWS,
   // between the broken kerb it stands behind and the stone at the foot of the steps
-  shallows: [[518, 602, { wade: 0.8, rise: -12, water: 'flood', dashed: true }]],
+  shallows: [[518, 602, { wade: 0.8, rise: -12 }]],
   platforms: [
     deck(col, [2, 5], 112, { kind: 'bmRoofWatch48', roof: true }),
     deck(col, [12, 18], RIDGE, { kind: 'bmRoofTrunk96', roof: true }),
     // the second roof, the highest walked end to end, and the stone the fig holds over it
     roof(col, [18, 28], CREST, { bare: true }),
     roof(col, [31, 32], CREST, { bare: true }),
-    deck(col, [26, 29], 112, { kind: 'bmFigStone48' }),
+    ledge(col, [26, 30], 112, { bare: true }),
     // the lower side roof
     roof(col, [32, 33], RIDGE, { bare: true }),
     roof(col, [33, 38], SIDE, { bare: true }),
-    // the third roof, up from its broken eave to the camp, and the slinger's step on the stump of its tower
+    // the third roof, up from its broken eave to the camp, and the slinger's step on the broken tower
     roof(col, [42, 43], SIDE, { bare: true }),
     roof(col, [43, 45], EAVE, { bare: true }),
     roof(col, [45, 55], CAMP, { bare: true }),
-    deck(col, [46, 48], 112, { kind: 'bmRoofStump32' }),
+    ledge(col, [46, 49], 112, { bare: true }),
   ],
-  blocks: spans(col, [
-    [18, 28, CREST, SIDE],
-    [31, 32, CREST, SIDE],
-    [32, 33, RIDGE, 32],
-    [33, 38, SIDE, 32],
-    [42, 43, SIDE, 32],
-    [43, 45, EAVE, 40],
-    [45, 55, CAMP, 40],
-  ]),
   // two cracked capping stones in the second roof: a dive, or a raider thrown down on them, and they drop
   // whoever stands there into the gallery
   slabs: [[col(29.5), CREST - UNDER_WEAK, 48]],
@@ -83,8 +74,8 @@ export const GALLERY_ROOFS = {
   fallingPlanks: [[col(40), SIDE]],
   covers: [
     cover(col(9), 'tarp'),
-    cover(col(19.5), 'stones', 'top'),
-    cover(col(53.5), 'jars', 'top'),
+    cover(col(19.5), 'sledge', 'top'),
+    cover(col(53.5), 'potters', 'top'),
   ],
   breakables: [
     // under the watch deck and not on it: the slinger up there wears the colour of its jars
@@ -119,7 +110,7 @@ export const GALLERY_ROOFS = {
       ...hide(['shield', 'knife', 'assassin', 'bomber'], col(53.5)),
       at: col(47),
       from: 'left',
-      standing: [['thornman', col(57.6)]],
+      standing: [['oarsman', col(57.6)]],
     },
   ],
   exit: ROOFS_EXIT,

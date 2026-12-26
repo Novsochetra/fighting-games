@@ -19,8 +19,8 @@ const MOTHS = 6;
 // the middle between the two]. They share one flight and each only sways a little in it, or they would
 // meet and make one ragged line
 const BATS = [
-  { name: 'pass-bat', left: 8, top: 4, across: -13, down: -6 },
-  { name: 'pass-bat-far', left: 6, top: 3, across: 13, down: 7 },
+  { name: 'pass-bat', left: 12, top: 8, across: -13, down: -6 },
+  { name: 'pass-bat-far', left: 7, top: 5, across: 13, down: 7 },
 ];
 const BAT_FRAMES = 6;
 const THIRD_OF_A_BEAT = 2;

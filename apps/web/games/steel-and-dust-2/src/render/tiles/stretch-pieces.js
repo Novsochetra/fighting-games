@@ -36,8 +36,9 @@ export function piecesOf(stretch, { terrain, tiles }) {
     (block) =>
       !(terrain.gone ?? []).some((gone) => gone.from === block.from && gone.top === block.top),
   );
-  const masses = [...standing, ...tilePlatforms(terrain, stretch)];
-  const undersides = undersidesOf(stretch.zone, masses);
+  const decks = tilePlatforms(terrain, stretch);
+  const masses = [...standing.filter(({ bare }) => !bare), ...decks];
+  const undersides = undersidesOf(stretch.zone, [...standing, ...decks]);
 
   return { masses, placed: placedDressOf(stretch, { terrain, tiles, undersides }) };
 }

@@ -19567,15 +19567,15 @@
   {
    "tick": 4560,
    "frame": {
-    "calls": 1704,
-    "digest": "7a513279144295a5"
+    "calls": 1653,
+    "digest": "3c80a5aafc8751e3"
    }
   },
   {
    "tick": 4680,
    "frame": {
-    "calls": 1589,
-    "digest": "d27278603a26f018"
+    "calls": 1538,
+    "digest": "de185fc75de17824"
    }
   }
  ]

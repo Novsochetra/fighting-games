@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { createMemory, drive, keepAlive } from '../../../dev/tour/src/autopilot/drive.js';
 import { blockAt, blockBox } from '../../../src/sim/hazards/derrick-swing.js';
 import { isBroken } from '../../../src/sim/hazards/fences.js';
-import { letsRaidersBy } from '../../../src/sim/hazards/hurdle-hold.js';
+import { letsRaidersBy } from '../../../src/sim/hazards/stakes-hold.js';
 import { groundAt } from '../../../src/sim/stage/terrain.js';
 import { tick } from '../../../src/sim/tick.js';
 import { BENG_MEALEA, zoneOf } from '../../support/beng-mealea-route.js';

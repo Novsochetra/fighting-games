@@ -5,12 +5,11 @@ their backs and dithered into the shade under them, and it ends on the floor in 
 import numpy as np
 from PIL import Image
 
-from bm_ap_inks import COLOURS, FACE_INKS
 from bm_fx_tools import rough
 from bm_glow import threshold
 
 WIDE = 512
-BODY, BACK = COLOURS[FACE_INKS[1]], COLOURS[FACE_INKS[2]]
+BODY, BACK = np.array([(106, 157, 163), (151, 193, 192)], np.uint8)
 # how high it is, the row on the floor, how far apart two humps are, how wide and how high each is, how much
 # of it is there, and how many wisps trail from it
 BANKS = {

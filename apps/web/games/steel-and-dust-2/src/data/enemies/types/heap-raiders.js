@@ -1,55 +1,26 @@
-// the raiders who strip Beng Mealea. One crosses its breaches on a bamboo pole and never stays where a
-// hero can reach him; one saws through the old spans while the others fight; and one walks ahead of
-// them behind a hurdle of thorns. The light their weapons leave is drawn on their sheets (`ownSmear`):
-// they hold them as no older raider does, and the smear of a swing would hang where there is no weapon
+import { RIVER_RAIDERS } from './river-raiders.js';
+import { TEMPLE_RAIDERS } from './temple-raiders.js';
+
+// the raiders who strip Beng Mealea, two men of the older roads with a trade of their own here. One crosses
+// its breaches on his punt pole and never stays where a hero can reach him; the other beats the old spans
+// down with his timber while the rest fight
 export const HEAP_RAIDERS = {
   vaulter: {
-    name: 'Pole Vaulter',
-    sprite: 'vaulter',
-    ownSmear: true,
+    ...RIVER_RAIDERS.poler,
     hp: 34,
     speed: 1.05,
     range: 34,
-    palette: 'cutter',
-    weapon: 'none',
-    voicePitch: 1.14,
-    attackMove: 'farJab',
+    lunge: false,
     vaults: true,
-    airStrip: 'hop',
-    guardPose: { frontArm: 1.2, frontForearm: 0.2, weaponAngle: 0.1 },
   },
-  sawyer: {
-    name: 'Sawyer',
-    sprite: 'sawyer',
-    ownSmear: true,
-    hp: 50,
-    speed: 0.75,
-    range: 28,
-    palette: 'raider',
-    weapon: 'knife',
-    voicePitch: 0.92,
-    attackMove: 'sawHack',
-    sawMove: 'sawPost',
-    guardPose: { frontArm: 1.35, frontForearm: -0.95, weaponAngle: -2.4 },
-  },
-  thornman: {
-    name: 'Thorn Bearer',
-    sprite: 'thornman',
-    ownSmear: true,
+  beamsman: {
+    ...TEMPLE_RAIDERS.shorer,
+    name: 'Span Breaker',
     hp: 60,
-    speed: 0.45,
-    range: 24,
-    palette: 'bulwark',
-    weapon: 'shield',
-    voicePitch: 0.82,
-    shield: true,
-    openAbove: true,
-    blockSound: 'thornPrick',
-    attackMove: 'thornShove',
-    hurdle: true,
-    // the ticks he takes to come round to a hero behind him
-    slowTurn: 44,
-    scale: 1.12,
-    guardPose: { frontArm: 0.6, frontForearm: -0.9, weaponAngle: -1.57 },
+    speed: 0.7,
+    // a blow stops him at his work
+    armor: false,
+    loiters: false,
+    spanMove: 'beatSpan',
   },
 };

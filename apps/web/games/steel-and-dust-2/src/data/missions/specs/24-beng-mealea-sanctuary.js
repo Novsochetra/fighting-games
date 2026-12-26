@@ -15,18 +15,15 @@ const GROUND = [
   [17, RIM],
 ];
 
-// the last two pillars of the court, behind the fight: her hair winds round them (sim/bosses/ap-lash.js),
-// so one farther in would leave a place under a ledge where nothing of hers comes
+// the outer leg of the left porch and the corner pier of the right one, behind the fight: her hair winds round
+// them (sim/bosses/ap-lash.js), so one farther in would leave a place under a ledge where nothing of hers comes
 const PILLARS = [
-  [128, 'heap-pillar-0', 20],
+  [118, 'heap-pillar-0', -16],
   [255, 'heap-pillar-1'],
 ];
 
-// a lintel fallen between the second of them and the great fig, behind both
-const FALLEN = [277, 'heap-tipped', -2];
-
-// the end of a long lintel, up over the heap's step, and a low slab, each with thorns grown up under it.
-// Their pictures are as wide as they are walked on
+// the lintels of the two porches, each with thorns grown up under it. Their pictures are as wide as they are
+// walked on
 const LEDGES = [
   { at: 107, width: 56, top: 56, kind: 'heapLintelLeft' },
   { at: 216, width: 48, top: 40, kind: 'heapLintelRight' },
@@ -46,5 +43,5 @@ export const FALLEN_SANCTUARY = {
   lamps: COURT_LAMPS.flames,
   lampsOut: true,
   gateLamp: GATE_LAMP.flames[0],
-  dress: [FALLEN, ...PILLARS, ...COURT_LAMPS.dress, ...GATE_LAMP.dress, ...SANCTUARY_DRESS],
+  dress: [...SANCTUARY_DRESS, ...PILLARS, ...COURT_LAMPS.dress],
 };

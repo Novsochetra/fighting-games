@@ -18,17 +18,19 @@ export const AP_COLORS = {
   // which inks of her sheet change with her light: the shade in her hair stays blue and sinks, or it would be lost on
   // the blue-green court, and what shines in it goes to jade; of her face only the edge of it takes the light
   turnedInks: [
-    ['#113c50', '#0b2a3a'],
-    ['#265d79', '#13455a'],
-    ['#397896', '#1c7a78'],
-    ['#5294ac', '#2fb091'],
-    ['#7cbac4', '#3fd6a0'],
-    ['#aaded9', '#93f0cd'],
-    ['#d6f0ea', '#d9faea'],
-    ['#43707b', '#36897f'],
+    ['#0e233b', '#0a2433'],
+    ['#163450', '#0d3040'],
+    ['#1e4463', '#103e50'],
+    ['#295476', '#135260'],
+    ['#346488', '#1a6a70'],
+    ['#44789a', '#22897f'],
+    ['#6ea0b5', '#37c199'],
+    ['#9dc9d1', '#66e2b8'],
+    ['#c5e4e9', '#b8f6de'],
+    ['#4e7d8a', '#3f8c84'],
   ],
   // the dark line round her hair, as her sheet has it
-  line: '#07202b',
+  line: '#091326',
   // her face and hair with the light gone out of them
   unlit: '#14323c',
   // the line under a mark of light, so it holds on pale stone

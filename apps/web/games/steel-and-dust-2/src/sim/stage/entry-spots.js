@@ -1,8 +1,8 @@
 import { heroNear } from '../coop/heroes.js';
 import { screenEdges } from '../fighters/arena-bounds.js';
 import { isBroken } from '../hazards/fences.js';
-import { letsRaidersBy } from '../hazards/hurdle-hold.js';
 import { propArt } from '../hazards/prop-art.js';
+import { letsRaidersBy } from '../hazards/stakes-hold.js';
 import { missionOf } from './mission.js';
 import { bridgeAt, groundAt, waterAt, waterBetween } from './terrain.js';
 

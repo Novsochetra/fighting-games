@@ -75,10 +75,10 @@ export const BOAT_KINDS = {
     file: 'bm-raft.png',
     width: 144,
     deckLeft: 2,
-    topY: 54,
+    topY: 57,
     speed: 1,
     calm: true,
-    ropeAt: [76, 7],
+    ropeAt: [83, 10],
     carriesAir: true,
     likeness: true,
     // the carved stones roped on its stern, up which a hero gets over a balk that sweeps the deck, and

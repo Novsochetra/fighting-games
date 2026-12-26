@@ -46,7 +46,7 @@ describe('the Pole Vaulter in a fight', () => {
     game.fences = [];
     const moves = movesOf(game, raiders[0], 2400);
 
-    expect(new Set(moves)).toEqual(new Set(['farJab', 'vaultIn', 'poleHop']));
+    expect(new Set(moves)).toEqual(new Set(['poleJab', 'vaultIn', 'poleHop']));
     expect(raiders[0].hp).toBe(raiders[0].maxHp);
   });
 
@@ -121,38 +121,39 @@ describe('the Pole Vaulter in a fight', () => {
   });
 });
 
-describe('the Sawyer in a fight', () => {
-  const atSpan = (hero, sawyer) => heapGame({ x: road.at(hero), raiders: [['sawyer', sawyer]] });
+describe('the Span Breaker in a fight', () => {
+  const atSpan = (hero, breaker) =>
+    heapGame({ x: road.at(hero), raiders: [['beamsman', breaker]] });
 
-  it('saws the span through while the hero looks on, and it drops', () => {
+  it('beats the span down while the hero looks on, and it drops', () => {
     const { game, sounds, raiders } = atSpan(120, road.at(330));
     const ticks = play(game, 600, () => game.fallingPlanks[0].state === 'gone');
 
     expect(ticks).toBeGreaterThan(150 + 50);
     expect(ticks).toBeLessThan(360);
-    expect(sounds).toEqual(expect.arrayContaining(['sawRasp', 'creak', 'boardsDown']));
+    expect(sounds).toEqual(expect.arrayContaining(['blunt', 'creak', 'boardsDown']));
     expect(raiders[0].y).toBe(ROAD_Y);
   });
 
-  it('stays at his post in a crowd, his blade on the boards, and the others get by him', () => {
+  it('stays at his post in a crowd, his timber over the boards, and the others get by him', () => {
     const post = SPAN + 32 + 12;
     const others = [post + 30, post + 44, post + 60].map((at, i) => [
-      ['knife', 'thornman', 'bomber'][i],
+      ['knife', 'oarsman', 'bomber'][i],
       road.at(at),
     ]);
     const { game, raiders } = heapGame({
       x: road.at(140),
-      raiders: [['sawyer', road.at(post)], ...others],
+      raiders: [['beamsman', road.at(post)], ...others],
     });
-    const [sawyer, knife] = raiders;
+    const [breaker, knife] = raiders;
     const [span] = game.fallingPlanks;
     game.fences = [];
 
     let worst = 0;
     let knifeAt = Infinity;
     play(game, 400, () => {
-      if (sawyer.move?.saws) {
-        worst = Math.max(worst, Math.abs(sawyer.x - road.at(post)));
+      if (breaker.move?.breaksSpan) {
+        worst = Math.max(worst, Math.abs(breaker.x - road.at(post)));
       }
 
       knifeAt = Math.min(knifeAt, knife.x);
@@ -166,10 +167,10 @@ describe('the Sawyer in a fight', () => {
   });
 
   it('leaves a run of spans to the hero, who has each of them drop after him', () => {
-    const { game, raiders } = heapGame({ x: road.at(740), raiders: [['sawyer', road.at(770)]] });
+    const { game, raiders } = heapGame({ x: road.at(740), raiders: [['beamsman', road.at(770)]] });
     const moves = movesOf(game, raiders[0], 400);
-    expect(moves).toContain('sawHack');
-    expect(moves).not.toContain('sawPost');
+    expect(moves).toContain('beamSwing');
+    expect(moves).not.toContain('beatSpan');
     expect(game.fallingPlanks.slice(1).every(({ state }) => state === 'whole')).toBe(true);
   });
 
@@ -185,12 +186,12 @@ describe('the Sawyer in a fight', () => {
     expect(game.player.hp).toBe(game.player.maxHp);
   });
 
-  it('stops for a blow, turns on the hero with his saw, and starts over', () => {
+  it('stops for a blow, turns on the hero with his timber, and starts over', () => {
     const { game, raiders } = atSpan(296, road.at(276));
     const [raider] = raiders;
     const [span] = game.fallingPlanks;
     game.player.facing = -1;
-    play(game, 100, () => raider.move?.saws && raider.moveTime > 40);
+    play(game, 100, () => raider.move?.breaksSpan && raider.moveTime > 40);
     play(game, 60, (tick) => {
       mash(tick)(game, 'light');
 
@@ -198,63 +199,11 @@ describe('the Sawyer in a fight', () => {
     });
     release(game, 'light');
 
-    expect(raider.move?.saws).toBeFalsy();
+    expect(raider.move?.breaksSpan).toBeFalsy();
     expect(span.state).toBe('whole');
     const moves = movesOf(game, raider, 700);
-    expect(moves).toContain('sawHack');
-    expect(moves).toContain('sawPost');
-  });
-});
-
-describe('the Thorn Bearer in a fight', () => {
-  function duel(hero) {
-    const { game, raiders } = heapGame({ x: road.at(320), raiders: [['thornman', road.at(352)]] });
-    game.fences = [];
-    Object.assign(raiders[0], { facing: -1 });
-
-    return { game, raider: raiders[0], ticks: play(game, 260, hero(game, raiders[0])) };
-  }
-
-  it('stops light blows from the front', () => {
-    const { raider } = duel((game) => () => {
-      Object.assign(game.player, { x: road.at(322), facing: 1 });
-      game.player.move = null;
-      game.player.state = 'idle';
-      press(game, 'light');
-    });
-
-    expect(raider.hp).toBe(raider.maxHp);
-  });
-
-  it('is open from behind for as long as he takes to come round', () => {
-    const { game, raider } = duel((one, bearer) => (tick) => {
-      if (tick === 40) {
-        Object.assign(one.player, { x: bearer.x + 22, facing: -1 });
-      }
-
-      return tick === 42;
-    });
-    expect(raider.facing).toBe(-1);
-    play(game, 40, (tick) => mash(tick)(game, 'light'));
-    release(game, 'light');
-
-    expect(raider.hp).toBeLessThan(raider.maxHp);
-  });
-
-  it('shoves whoever stands before him back, a little hurt, into thorns if there are any', () => {
-    const at = road.at(FENCE_AT);
-    const { game, sounds, raiders } = heapGame({ x: at + 14, raiders: [['thornman', at + 38]] });
-    Object.assign(raiders[0], { facing: -1 });
-    play(game, 1);
-    startMove(game, raiders[0], 'thornShove');
-    let lost = 0;
-    play(game, 45, () => {
-      lost += game.player.maxHp - game.player.hp;
-    });
-
-    expect(sounds).toContain('thornPrick');
-    expect(lost).toBe(5 + 6);
-    expect(game.player.x).toBeGreaterThan(at);
+    expect(moves).toContain('beamSwing');
+    expect(moves).toContain('beatSpan');
   });
 });
 
@@ -263,24 +212,24 @@ describe('the three of them together', () => {
     const { game, raiders } = heapGame({
       x: road.at(330),
       raiders: [
-        ['thornman', road.at(400)],
-        ['sawyer', road.at(300)],
+        ['oarsman', road.at(400)],
+        ['beamsman', road.at(300)],
         ['vaulter', road.at(420)],
       ],
     });
     game.fences = [];
-    const [bearer, sawyer, vaulter] = raiders;
+    const [brute, breaker, vaulter] = raiders;
 
-    const seen = { thornman: new Set(), sawyer: new Set(), vaulter: new Set() };
+    const seen = { oarsman: new Set(), beamsman: new Set(), vaulter: new Set() };
     const watch = () =>
       raiders.forEach((raider) => raider.move && seen[raider.kind].add(raider.move.id));
     play(game, 80, watch);
-    expect(bearer.x - game.player.x).toBeLessThan(vaulter.x - game.player.x - 30);
-    expect(sawyer.move.id).toBe('sawPost');
+    expect(brute.x - game.player.x).toBeLessThan(vaulter.x - game.player.x - 30);
+    expect(breaker.move.id).toBe('beatSpan');
 
     play(game, 820, watch);
-    expect(seen.sawyer).toContain('sawHack');
-    expect(seen.thornman).toContain('thornShove');
+    expect(seen.beamsman).toContain('beamSwing');
+    expect(seen.oarsman).toContain('oarSweep');
     expect(seen.vaulter).toContain('vaultIn');
     expect(game.fallingPlanks[0].state).toBe('gone');
   });

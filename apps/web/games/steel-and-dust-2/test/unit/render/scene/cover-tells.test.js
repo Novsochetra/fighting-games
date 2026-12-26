@@ -65,6 +65,14 @@ describe("a hidden raider's tell", () => {
     expect(drawn).toEqual([['tuft-0', 245, 148 + 3 - 8]]);
   });
 
+  it('hangs down over the edge as far as it says', () => {
+    const { painter, drawn } = recorder();
+    const game = gameWith({ hider: { tell: { ...TELL, sink: 7 } } }, { tick: 100 });
+    drawCoverTells(painter, { game, tiles: TILES });
+
+    expect(drawn).toEqual([['tuft-0', 235, 144 + 7 - 8]]);
+  });
+
   it('holds each twitch frame as long as its tell says', () => {
     const { painter, drawn } = recorder();
     const game = gameWith(

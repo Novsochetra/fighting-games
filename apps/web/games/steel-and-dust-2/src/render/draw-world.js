@@ -19,7 +19,7 @@ import { drawGround, floorUnderSky } from './scene/ground.js';
 import { drawRoadAir } from './scene/road-air.js';
 import { drawLandings } from './scene/landings.js';
 import { drawLakeLife } from './scene/lake-life.js';
-import { drawLakePropsOn, drawLeftHurdles } from './scene/lake-props.js';
+import { drawLakePropsOn } from './scene/lake-props.js';
 import { drawLakeWater, drawWakes } from './scene/lake-water.js';
 import { drawLakeRaid } from './fx/lake-raid.js';
 import { drawLureLight, drawLureNear, drawLuresBelow } from './scene/lure-light.js';
@@ -139,7 +139,6 @@ export function drawWorld(painter, { game, view, cameraX, riders = true }) {
   drawHazardsOnRoad(painter, { game, view, backdrop, cameraX });
   drawLureLight(painter, { game, backdrop, cameraX });
   drawRoadAir(painter, { ...air, riding: !riders }, 'behind');
-  drawLeftHurdles(painter, { game, sheets: view.lakeSheets, cameraX });
   drawFightersOnRoad(painter, { game, view, backdrop, mission, cameraX, riders });
   drawWadeWater(painter, { game, backdrop, cameraX });
   drawLureNear(painter, { game, cameraX });

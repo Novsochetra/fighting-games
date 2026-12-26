@@ -56,9 +56,9 @@ describe('the shelf over the last thorns of the Passages', () => {
   });
 });
 
-// Bug: the stakes a Thorn Bearer left on the way in turned the last wave round to the end wall beyond the
+// Bug: stakes set up on the way in turned the last wave round to the end wall beyond the
 // hoist, or held whoever came in past them where he was, and the wave never ended.
-describe('the stakes a Thorn Bearer left on the way of the last wave', () => {
+describe('stakes on the way of the last wave', () => {
   let game;
 
   beforeEach(() => {
@@ -66,7 +66,7 @@ describe('the stakes a Thorn Bearer left on the way of the last wave', () => {
     game.fences.forEach((one) => Object.assign(one, { hits: FENCE.hits }));
     const x = game.camera.x + 60;
     const [fence] = createFences([{ x, y: floorBelow(game.terrain, x, 130) }]);
-    game.fences.push({ ...fence, hits: FENCE.hits - 2, hurdle: true });
+    game.fences.push({ ...fence, hits: FENCE.hits - 2, ownFloor: true });
   });
 
   it('do not turn it round: it still comes in from the left', () => {

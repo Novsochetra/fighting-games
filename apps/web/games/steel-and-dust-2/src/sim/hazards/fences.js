@@ -3,7 +3,7 @@ import { FENCE } from '../../data/lake-hazards.js';
 import { randomBetween } from '../../lib/math.js';
 import { overlaps } from '../combat/boxes.js';
 import { shake } from '../fx/camera-fx.js';
-import { passesHurdle } from './hurdle-hold.js';
+import { passesStakes } from './stakes-hold.js';
 import { passesOver } from './low-fences.js';
 
 const HEIGHT = 40;
@@ -81,7 +81,7 @@ function goesBy(game, fence, fighter) {
     isLeftBehind(game, fence, fighter) ||
     vaultsOver(fighter) ||
     passesOver(fence, fighter) ||
-    passesHurdle(game, fence, fighter);
+    passesStakes(game, fence, fighter);
   if (isBy) {
     fence.sides.delete(fighter);
   }

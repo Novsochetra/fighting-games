@@ -109,8 +109,8 @@ export const NAGA_CAUSEWAY = {
       ...hide(['knife', 'vaulter', 'bomber', 'scrapper'], BAMBOO[0]),
       at: col(51.25),
       from: 'left',
-      // on the floor of the bay, his hurdle across the way to the fence
-      standing: [['thornman', col(56.5), -8]],
+      // on the floor of the bay, his oar across the way to the fence
+      standing: [['oarsman', col(56.5), -8]],
     },
   ],
 };

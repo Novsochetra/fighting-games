@@ -6,7 +6,6 @@ import { buzz } from '../fx/haptics.js';
 import { addSparks } from '../fx/particles.js';
 import { startYielding } from '../bosses/yield.js';
 import { releaseToken } from '../fighters/tokens.js';
-import { leaveHurdle } from '../hazards/hurdles.js';
 import { dropLoot } from '../items/loot-drops.js';
 import { isMissionBoss } from '../stage/mission.js';
 import { isFightOver, startLootTime } from '../stage/loot-time.js';
@@ -59,7 +58,6 @@ function knockOutEnemy(game, enemy, direction) {
     dropLoot(game, enemy);
   }
 
-  leaveHurdle(game, enemy);
   const standing = game.fighters.filter(
     (fighter) => fighter.side === 'enemy' && fighter.state !== 'ko' && !fighter.posted,
   );

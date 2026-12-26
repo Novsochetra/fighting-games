@@ -19,9 +19,8 @@ function fillSmear(context, trail) {
   context.fill();
 }
 
-// hero sprites have their own smear drawn in, and so do the sheets of raiders that say so
-const hasOwnSmear = (fighter, sheet) =>
-  isPlayer(fighter) ? sheet.ready : Boolean(fighter.def.ownSmear);
+// hero sprites have their own smear drawn in
+const hasOwnSmear = (fighter, sheet) => isPlayer(fighter) && sheet.ready;
 
 export function drawTrail(painter, { fighter, sheet }) {
   const trail = fighter.trail;

@@ -10,9 +10,10 @@ const rowsOf = (left, [from, to, topRise, bottomRise]) => ({
 });
 
 // a block of a zone's tile kit standing free of the ground: an overhang, a cornice or a ceiling
-// (one whose top is above the screen); a `solid` one stops a rising head
-function placeBlock(left, [from, to, topRise, bottomRise, { solid = false } = {}]) {
-  return { ...rowsOf(left, [from, to, topRise, bottomRise]), solid };
+// (one whose top is above the screen); a `solid` one stops a rising head, and a `bare` one is part of
+// the zone's own painting, so the kit lays no stones there
+function placeBlock(left, [from, to, topRise, bottomRise, { solid = false, bare = false } = {}]) {
+  return { ...rowsOf(left, [from, to, topRise, bottomRise]), solid, ...(bare && { bare }) };
 }
 
 // where the ground ends in the air (`hollows`: [from, to, underside's rise]): it is drawn down to

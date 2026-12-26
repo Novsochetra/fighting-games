@@ -18,13 +18,18 @@ export function groundOf(col, floors, { before = floors[0][1], end }) {
   return [[-ROAD, before], ...corners, [end, lastOf(floors)[1]]];
 }
 
+// a floor a painting shows lies in a hollow of its own rise, as an underside on the walk line takes the kit's
+// picture away whole: [column, past it, its rise] for each floor, the last one up to `paintedTo`
+export const paintedHollows = (floors, paintedTo) =>
+  floors.map(([column, rise], i) => [column, floors[i + 1]?.[0] ?? paintedTo, rise]);
+
 // [first column, past the last, ...rows] as offsets, for `hollows`, `blocks`, `backs`, `moats`,
 // `shallows` and `materials`
 export const spans = (col, list) =>
   list.map(([from, to, ...rest]) => [col(from), col(to), ...rest]);
 
-// a ceiling's blocks, [first column, past the last, underside]: they go up past the screen's top and
-// stop a rising head
+// a ceiling's blocks, [first column, past the last, underside]: they go up past the screen's top, stop a
+// rising head and are painted with the rest of the zone (`pass-road`)
 const OVER_SCREEN = 216;
 
 export const vault = (col, list) =>
@@ -33,7 +38,7 @@ export const vault = (col, list) =>
     col(to),
     OVER_SCREEN,
     underside,
-    { solid: true },
+    { solid: true, bare: true },
   ]);
 
 const deckOf = (col, [from, to], top, extra) => ({

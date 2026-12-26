@@ -8,7 +8,7 @@ export const FX = {
   smokeOut: numbered('smoke-out', 7),
   dripShort: numbered('drip-short', 9),
   her: [
-    ...['her-light', 'her-wait', 'moth'].flatMap((name) => numbered(name, 4)),
+    ...['her-light', 'her-wait'].flatMap((name) => numbered(name, 4)),
     'her-halo',
     'her-halo-small',
     'her-pool',
@@ -28,9 +28,5 @@ export const FX = {
       `dress/heap-stone-${stone}-broken`,
     ]),
   ],
-  flood: [
-    ...numbered('ring-flood', 6),
-    ...numbered('splash-large-flood', 9),
-    ...numbered('trickle-cool', 4),
-  ],
+  flood: [...numbered('ring-flood', 6), ...numbered('splash-large-flood', 9)],
 };

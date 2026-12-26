@@ -106,7 +106,7 @@ export const FX_COLORS = {
   siltFoam: '#e8e0c6',
   bmFoam: '#fbe9a4',
   // the capping stones of a roof that gives way, light first
-  roofDebris: ['#e8d8a6', '#a8946a', '#4c4a3e'],
+  roofDebris: ['#c9965a', '#8a5c34', '#3d2818'],
   ...HEAP_FX,
   canopyLeaf: '#c2d86a',
   canopyLeafDark: '#6f9a3e',

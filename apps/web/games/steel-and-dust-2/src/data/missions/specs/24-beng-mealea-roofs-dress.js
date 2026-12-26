@@ -1,124 +1,74 @@
-import { colsFrom } from './24-beng-mealea-grid.js';
-import { CREST } from './24-beng-mealea-roofs-ground.js';
-import { ROOFS_SET } from './24-beng-mealea-roofs-set.js';
+import { EAVE } from './24-beng-mealea-roofs-ground.js';
 
-const col = colsFrom(0);
-// what stands on the floor of an open gallery, under the roof the road runs on
-const under = (rise, floor, list) => list.map(([at, name]) => [at, name, floor - rise]);
+// where the painting of the whole road begins: at the gallery the field ends with, whose roof is that high there
+const ROAD_FROM = -188;
 
-// up off the scaffold: the raiders' water, and the ridge as it was
+// what a gallery hides is on its floor (no third part); what lies on its roof is there `top`, and roots hang
+// from under it
 const FIRST_ROOF = [
-  [-116, 'roof-mats'],
-  [-86, 'roof-coil'],
-  [-66, 'roof-gourd'],
-  [-54, 'roof-chips-1'],
-  [2, 'roofs-finials-3'],
-  [-48, 'roofs-tuft'],
-  [100, 'roof-chips-0'],
-  [121, 'roofs-tall-tuft'],
-  [168, 'roof-finial'],
+  [-120, 'roofs-grass-0'],
+  [-22, 'roofs-buds'],
+  [96, 'roofs-coil'],
+  [116, 'roofs-grass-3'],
+  [170, 'roofs-moss-0'],
 ];
 
-const ARCADE = under(64, -16, [
-  [30, 'roof-leaves-1'],
-  [58, 'roof-stones-2'],
-  [104, 'roofs-tuft'],
-]);
-
-// what fell with the vault lies in the cold where the day comes in
 const FIRST_BAY = [
-  [200, 'roofs-drift'],
-  [238, 'pass-chips-0'],
-  [264, 'pass-fern-1'],
-  [283, 'pass-puddle-28'],
+  [200, 'roofs-leaves'],
+  [264, 'roofs-fern-0'],
 ];
 
 const SECOND_ROOF = [
-  [300, 'roof-chips-0', 'top'],
-  [342, 'roof-moss', 'top'],
-  [438, 'roof-fern', CREST],
-  [502, 'roofs-tuft', 'top'],
+  [300, 'roofs-grass-2', 'top'],
+  [504, 'roofs-grass-1', 'top'],
+  [336, 'roofs-rubble-1'],
 ];
 
-const GALLERY = [
-  [320, 'pass-lamp-floor-dark'],
-  [378, 'pass-chips-0'],
-  [424, 'bat-hang', 'hang'],
-  [422, 'roofs-low-fringe', 'hang'],
-];
-
+// somebody has lit a candle in the niche of the side roof's hall
 const SIDE_ROOF = [
-  [566, 'roofs-krama', 'top'],
-  [536, 'roofs-tuft', 'top'],
-  [536, 'roofs-low-fringe', 'hang'],
-  [533, 'roofs-stones-wet'],
-  [577, 'roofs-taro'],
+  [566, 'roofs-candle', 9],
+  [548, 'roofs-moss-1', 'top'],
+  [590, 'roofs-bud-0', 'top'],
 ];
 
 const SECOND_BAY = [
-  // the one lamp down here that still burns, by the way back up
-  [592, 'pass-lamp-shelf', 19],
-  [654, 'pass-chips-0'],
-  [701, 'roofs-creeper', 'hang'],
-  [696, 'roofs-tuft', 'top'],
+  [618, 'roofs-fern-1'],
+  [662, 'roofs-rubble-1'],
 ];
 
 const CAMP = [
-  [712, 'roofs-tall-tuft', 'top'],
-  [803, 'roofs-pot', 'top'],
-  [854, 'roofs-lean-to', 'top'],
+  [700, 'roofs-grass-0', 'top'],
+  [806, 'roofs-pot', 'top'],
+  [772, 'roofs-coil', 'top'],
+  [836, 'roofs-jar', 'top'],
+  [872, 'roofs-moss-2', 'top'],
 ];
 
-// the raiders keep what they have cut out of the walls down here, ready to go
 const UNDER_CAMP = [
-  [676, 'roofs-tuft'],
-  [764, 'pass-carvings'],
-  [792, 'pass-lamp-floor'],
-  [810, 'roofs-crowbars'],
-  [690, 'pass-leaves-1'],
-  [874, 'pass-chips-0'],
-  [724, 'roofs-low-fringe', 'hang'],
-  [742, 'roofs-rope', 'hang'],
-  [826, 'roofs-cold-fringe', 'hang'],
-  [866, 'roofs-day-fringe', 'hang'],
-  [906, 'roofs-tuft'],
+  [708, 'roofs-rubble-0'],
+  [792, 'roofs-candle'],
 ];
 
 // the lamp that lights by itself, before the ridge that gives way: nothing stands on that (columns 63 to
 // 68), or it would hang in the air as it goes
 const SAG = [
-  [938, 'roofs-finials-4'],
-  [971, 'roofs-tall-tuft'],
-  [984, 'roof-lamp-pole-dark'],
-  [1096, 'roof-stones-0'],
-  [col(70), 'roof-finial-fallen'],
-  [1144, 'roofs-tall-tuft'],
-  [1004, 'roofs-cold-fringe-16', 'hang'],
-  [962, 'roofs-low-fringe', 'hang'],
-  [1112, 'roofs-low-fringe', 'hang'],
-  [1133, 'roofs-rope', 'hang'],
+  [924, 'roofs-grass-3'],
+  [984, 'roofs-lamp'],
+  [1122, 'roofs-bud-fallen'],
+  [1142, 'roofs-grass-1'],
 ];
 
-// who lives up here: none of them minds the raiders any more
 const HOME = [
-  [92, 'squirrel'],
-  [178, 'dove-off', -2],
-  [236, 'monitor', 'top', -2],
-  [1000, 'squirrel'],
+  [60, 'squirrel'],
   [728, 'dove-off', 'top', -2],
-  [456, 'butterfly-gold', 104],
-  [608, 'butterfly-pale', 92],
-  [124, 'butterfly-orange', 24],
-  [1098, 'butterfly-pale', 26],
 ];
 
 export const ROOFS_DRESS = [
-  ...ROOFS_SET,
+  // the stones of the whole road and the temple on them, before all that stands there
+  [ROAD_FROM, 'roofs-road', -EAVE],
   ...FIRST_ROOF,
-  ...ARCADE,
   ...FIRST_BAY,
   ...SECOND_ROOF,
-  ...GALLERY,
   ...SIDE_ROOF,
   ...SECOND_BAY,
   ...CAMP,

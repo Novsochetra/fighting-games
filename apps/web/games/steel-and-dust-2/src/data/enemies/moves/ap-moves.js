@@ -7,8 +7,8 @@ const apMove = ({ name, frames, ...spec }) =>
   defineMove({ name, frames, damage: 0, hitbox: null, quiet: true, calm: true, ...spec });
 
 const GONE = [24, 24 + AP_KINDLE.closes];
-const IDLE_FRAMES = 16;
-const IDLE_TICKS = 9;
+const IDLE_FRAMES = 12;
+const IDLE_TICKS = 12;
 const ROUND = 4;
 
 const every = (count, ticks, from = 0) => Array.from({ length: count }, (_, i) => from + i * ticks);

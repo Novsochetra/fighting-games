@@ -145,12 +145,10 @@ export const LAKE_PROP_SETS = {
   taProhm: { breakables: 'tpBreakables', fence: 'tpFence', planks: 'planks' },
   phnomDa: { breakables: 'pdBreakables', fence: 'pdFence', planks: 'pdBridge' },
   sambor: { breakables: 'spBreakables', fence: 'spFence', planks: 'spPlanks' },
-  // its `hurdle` is what a Thorn Bearer leaves standing; a road without one shows half a fence for it
   bengMealea: {
     breakables: 'bmBreakables',
     stores: 'bmStores',
     fence: 'bmThornFence',
     planks: 'bmOldSpan',
-    hurdle: 'bmHurdle',
   },
 };

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { loadBackdropImage } from '../../../../src/render/scene/backdrop-image.js';
 import { createLateImages } from '../../../support/late-images.js';
 
-const PICTURE = 'beng-mealea/pass-wall.png';
+const PICTURE = 'beng-mealea/pass-hall.png';
 
 function loading() {
   const images = createLateImages();

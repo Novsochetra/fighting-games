@@ -8,7 +8,7 @@ import { heroesOf, inFight } from '../../sim/coop/heroes.js';
 const TWITCH = 6;
 const FLUSH_TICKS = 8;
 const GLINT_TICKS = 4;
-// the tell peeks over the cover's top by all but this many rows of it
+// the tell peeks over the cover's top by all but this many rows of it, or as many as it says (`sink`)
 const SINK = 3;
 const DROP_TICKS = 30;
 
@@ -83,7 +83,7 @@ function drawHiding(painter, { cover, tiles, tick, heroes }) {
   const seed = Math.round(cover.x);
   const frame = tellFrame(frames, { tick, tell, seed, ready });
 
-  drawPicture(painter.context, frame, { x: spot.x, bottom: spot.top + SINK });
+  drawPicture(painter.context, frame, { x: spot.x, bottom: spot.top + (tell?.sink ?? SINK) });
   if (tell) {
     drawDrops(painter, { tell, spot, tick, seed });
   }

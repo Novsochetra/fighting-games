@@ -16,7 +16,7 @@ afterEach(() => {
 
 function crowded(first, second) {
   const { game } = createLootGame();
-  const raiders = [spawnEnemy(game, 'sawyer', AT), spawnEnemy(game, 'knife', AT + 4)];
+  const raiders = [spawnEnemy(game, 'beamsman', AT), spawnEnemy(game, 'knife', AT + 4)];
   Object.assign(raiders[0], first);
   Object.assign(raiders[1], second);
   separateFighters(raiders, game.terrain);
@@ -25,7 +25,7 @@ function crowded(first, second) {
 }
 
 describe('raiders in each other’s way', () => {
-  const SAWING = { state: 'attack', move: ENEMY_MOVES.sawPost };
+  const BEATING = { state: 'attack', move: ENEMY_MOVES.beatSpan };
 
   it('are each moved aside, to either side', () => {
     const [first, second] = crowded({}, {});
@@ -34,14 +34,14 @@ describe('raiders in each other’s way', () => {
     expect(second).toBeGreaterThan(AT + 4);
   });
 
-  it('are not both moved when one is on his knee at a span: the other makes way', () => {
-    const [sawyer, knife] = crowded(SAWING, { state: 'idle' });
+  it('are not both moved when one is beating at a span: the other makes way', () => {
+    const [breaker, knife] = crowded(BEATING, { state: 'idle' });
 
-    expect(sawyer).toBe(AT);
+    expect(breaker).toBe(AT);
     expect(knife).toBeGreaterThan(AT + 4);
   });
 
-  it('walk on past one on his knee, or a span’s end would be shut to them', () => {
-    expect(crowded(SAWING, { state: 'walk' })).toEqual([AT, AT + 4]);
+  it('walk on past one at work on a span, or a span’s end would be shut to them', () => {
+    expect(crowded(BEATING, { state: 'walk' })).toEqual([AT, AT + 4]);
   });
 });

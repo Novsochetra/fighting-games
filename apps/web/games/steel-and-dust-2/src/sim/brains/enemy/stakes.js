@@ -1,6 +1,6 @@
 import { FENCE } from '../../../data/lake-hazards.js';
 import { isBroken } from '../../hazards/fences.js';
-import { letsRaidersBy, sharesFloor } from '../../hazards/hurdle-hold.js';
+import { letsRaidersBy, sharesFloor } from '../../hazards/stakes-hold.js';
 import { isResting, leap } from './hop.js';
 
 const LOOKAHEAD = 14;

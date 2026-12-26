@@ -147,11 +147,11 @@ describe("the sheets of Beng Mealea's road", () => {
 
   it('have thorns and old spans only in the light of the zones where they stand', () => {
     const places = [
-      ['bmThornFence', mission.fences],
-      ['bmOldSpan', mission.fallingPlanks],
+      ['bmThornFence', mission.fences, ['causeway', 'roofs', 'passages']],
+      ['bmOldSpan', mission.fallingPlanks, ['causeway']],
     ];
 
-    for (const [name, standing] of places) {
+    for (const [name, standing, inItsOwn] of places) {
       const { file, scenes } = LAKE_SPRITES[name];
       const where = new Set(standing.map(({ x }) => sceneAt(x)));
       const own = Object.keys(scenes);
@@ -161,7 +161,7 @@ describe("the sheets of Beng Mealea's road", () => {
         own.filter((scene) => !where.has(scene)),
         name,
       ).toEqual([]);
-      expect(others, `${name}, ${file}`).toHaveLength(1);
+      expect(others, `${name}, ${file}`).toEqual(inItsOwn);
     }
   });
 

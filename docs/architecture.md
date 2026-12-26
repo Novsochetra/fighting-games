@@ -1556,14 +1556,13 @@ length.
   (`src/sim/stage/entry-spots.js`). The decks of a lake may stand alone (`loneStones` in its zone): a
   raider left there comes down as the heroes' boat goes by (`src/sim/brains/enemy/left-behind.js`), so
   nobody stays where no hero can get at him. One who throws may walk and climb to where he has a throw
-  (`throwersClimb` on the mission, `get-in-line.js`), and raiders hop over a hurdle, or a fence of the
-  road's with a way over it (`ownFloor`), that holds the hero (`stakes.js`).
+  (`throwersClimb` on the mission, `get-in-line.js`), and raiders hop over a fence of the road's with a
+  way over it (`ownFloor`) that holds the hero (`stakes.js`, `stakes-hold.js`).
 
 - A raider may have a trade of his own, a field of his type he follows before he climbs or fights
-  (`src/sim/brains/enemy/own-ways.js`): Beng Mealea's Pole Vaulter goes over gaps and heroes
-  (`vaults`), its Sawyer cuts through old spans (`sawMove`, `src/sim/hazards/sawn-spans.js`), and its
-  Thorn Bearer leads behind a hurdle and comes round slowly (`slowTurn`), leaving it standing as a
-  fence where he falls (`src/sim/hazards/hurdles.js`). A fence whose picture says `thorns` pricks
+  (`src/sim/brains/enemy/own-ways.js`): Beng Mealea's pole raider goes over gaps and heroes
+  (`vaults`), and its Span Breaker beats old spans in two from a bank at their end (`spanMove`,
+  `src/sim/hazards/beaten-spans.js`). A fence whose picture says `thorns` pricks
   whoever is thrown into it (`thorn-pricks.js`), and a span whose picture says `lands` crashes down
   on dry ground, on whoever is under it (`dropped-spans.js`).
 

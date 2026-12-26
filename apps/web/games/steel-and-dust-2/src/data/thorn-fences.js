@@ -14,15 +14,3 @@ export const THORNS = {
   height: 44,
   canes: 7,
 };
-
-// the hurdle a Thorn Bearer leaves standing where he falls
-export const HURDLE = {
-  // how many of a fence's blows are left in it
-  blows: 2,
-  // it stands where he held it, this far ahead of him
-  ahead: 13,
-  // no more than so many stand on one screen, never this near a door or a lift, nor another fence
-  most: 2,
-  clearOfDoor: 40,
-  clearOfFence: 28,
-};

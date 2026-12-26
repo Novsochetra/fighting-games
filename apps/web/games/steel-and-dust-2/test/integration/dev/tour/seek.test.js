@@ -114,6 +114,7 @@ describe('a seek on the tour timeline', () => {
     game.lamps.forEach((lamp) => Object.assign(lamp, { lit: 0, out: 9 }));
     game.derricks[0].state = 'hung';
     const [stone] = game.slabs;
+    const floorUnder = () => floorBelow(game.terrain, stone.x, stone.y - 8);
     const decks = game.terrain.platforms.length;
     crackSlab(game, stone);
     for (let i = 0; i < SLAB.crack + 40; i++) {
@@ -121,7 +122,7 @@ describe('a seek on the tour timeline', () => {
     }
 
     expect(stone.state).toBe('broken');
-    expect(floorBelow(game.terrain, stone.x, 0)).toBeGreaterThan(stone.y);
+    expect(floorUnder()).toBeGreaterThan(stone.y);
 
     const roofs = mission.zones.find(({ scene }) => scene === 'roofs');
     seekTo(game, mission, roofs.left + 200);
@@ -131,7 +132,7 @@ describe('a seek on the tour timeline', () => {
     );
     expect(game.derricks[0].state).toBe('still');
     expect(game.slabs[0].state).toBe('whole');
-    expect(floorBelow(game.terrain, stone.x, 0)).toBe(stone.y);
+    expect(floorUnder()).toBe(stone.y);
     expect(game.terrain.platforms).toHaveLength(decks);
     expect(game.terrain.platforms).toContain(game.slabs[0].deck);
   });

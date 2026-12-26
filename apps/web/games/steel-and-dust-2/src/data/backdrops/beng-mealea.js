@@ -34,12 +34,7 @@ export const BENG_MEALEA = {
     hanger: 'pass-held',
     open: 'pass-held-roots',
     block: 'pass-landed',
-    // the lamp the roots hold it by stays on it that many rows down
-    blockLit: [
-      [12, 'pass-landed-lit'],
-      [34, 'pass-landed-dim'],
-    ],
-    shatter: 'stone-loose',
+    shatter: 'pass-stone-short',
     prop: 'pass-prop',
     propFallen: 'pass-prop-down',
     propStone: 'pass-prop-stone',

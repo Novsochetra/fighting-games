@@ -32,9 +32,6 @@ export const MOAT_CROSSING = {
   drift: { sheet: 'bmDrift', frames: [0], first: 260, every: 240 },
   // three of them fly in the scene's own air, and none over the great tower
   egrets: false,
-  // the landing's stage on its posts, then the quay of the outer gate, whose steps the field's ground
-  // has: a zone's tiles are laid to the middle of the road after it
-  materials: spans(col, [[49, 60, 'bm-rubble']]),
   // one length of the old causeway, alone in the water, its broken end a step down to the raft
   platforms: [
     // the fishers' stage, the first thing to step up on from the raft
@@ -54,8 +51,14 @@ export const MOAT_CROSSING = {
     deck(col, [39, 41.5], 8, { kind: 'bmSunkLength40' }),
     deck(col, [40.25, 42.25], 32, { kind: 'bmTrapStage32' }),
   ],
-  // the far stage's own picture has its boards and its piles: no ground is drawn under it
-  hollows: spans(col, [[42, 48, 0]]),
+  // the far stage's own picture has its boards and its piles, and the scene's `crossing-gate` the quay after
+  // it, whose steps the field's ground has: no tiles are laid there, to the middle of the road
+  hollows: spans(col, [
+    [42, 49, 0],
+    [49, 50, 8],
+    [50, 51, 16],
+    [51, 60, 24],
+  ]),
   dress: CROSSING_DRESS,
   breakables: [[col(15), 'jar', 'top']],
   // a boat comes in on a side only while it can start over the water there: the right until the far

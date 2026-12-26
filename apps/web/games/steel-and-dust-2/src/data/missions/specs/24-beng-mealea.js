@@ -17,6 +17,7 @@ export const BENG_MEALEA = {
   props: [],
   lakeProps: 'bengMealea',
   entry: 'samborPreiKukDoorOut',
+  entryAtDawn: true,
   entersDry: true,
   throwersClimb: true,
   shakeOverscan: true,

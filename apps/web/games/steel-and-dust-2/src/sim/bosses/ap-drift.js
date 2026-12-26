@@ -7,8 +7,8 @@ const STEP = 4;
 const PACE = { setsOff: 0.5, comesToRest: 0.25 };
 // so near the end of a glide she lets it fall, so the move after it begins with her hair at rest
 const ARRIVES = 40;
-const IDLE_TICKS = 9;
-const WALK_TICKS = 6;
+const IDLE_TICKS = 12;
+const WALK_TICKS = 8;
 // a beaten one hangs still that long before her strip goes on
 const BOWS = 8;
 const DRIFTS = new Set(['idle', 'walk']);

@@ -1,6 +1,6 @@
 """The court's two thickets, each whole, torn where she was caught in it, and flattened: long canes that arch over one
 another and root again where they come down. They are the very vine that is wound round her once she has flown into it
-(bm_ap_thorns.py), brown with hooked thorns of old gold, so what holds her is seen to have grown here."""
+(ap-thorns.png), brown with hooked thorns of old gold, so what holds her is seen to have grown here."""
 from pathlib import Path
 
 import numpy as np

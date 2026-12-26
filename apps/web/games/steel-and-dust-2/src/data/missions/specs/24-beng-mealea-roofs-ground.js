@@ -1,4 +1,4 @@
-import { colsFrom, groundOf, spans } from './24-beng-mealea-grid.js';
+import { colsFrom, groundOf, paintedHollows, spans } from './24-beng-mealea-grid.js';
 
 const col = colsFrom(0);
 
@@ -54,25 +54,9 @@ const FLOORS = [
   [69, EAVE],
 ];
 
-const HOLLOWS = [
-  // a window low in the first wall
-  [-9, -4, 16, CELLAR],
-  // the first gallery stands open to the forest between its pillars
-  [1, 7, 40, CELLAR],
-  [7, 10, 48, CELLAR],
-  // the drowned crypt under the gallery's floor, open on both sides of where that has fallen in: what is
-  // left of the floor hangs over it, thickest where it broke
-  [18, 21, 0],
-  [21, 22, -8],
-  [27, 28, -8],
-  [28, 31, 0],
-  // the last gallery, the drowned one, lies open from its pier to the zone's end: nothing holds the ridge
-  // that gives way over it
-  [58, 61, 40, CELLAR],
-  [61, 62, 32, CELLAR],
-  [62, 69, 24, CELLAR],
-  [69, 72, 32, CELLAR],
-];
+// the whole road is one painting (`roofs-road`), from the gallery before the zone to past its end, as far as the ride
+// down shows it: the kit lays none there
+const PAINTED_TO = 77;
 
-export const ROOFS_GROUND = groundOf(col, FLOORS, { before: RIDGE, end: WIDTH });
-export const ROOFS_HOLLOWS = spans(col, HOLLOWS);
+export const ROOFS_GROUND = groundOf(col, FLOORS, { before: EAVE, end: WIDTH });
+export const ROOFS_HOLLOWS = spans(col, paintedHollows(FLOORS, PAINTED_TO));

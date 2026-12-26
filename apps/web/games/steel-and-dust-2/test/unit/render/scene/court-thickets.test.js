@@ -37,6 +37,6 @@ describe('the thickets of the court', () => {
   });
 
   it('are the only fences with one: raiders bind theirs all the same way', () => {
-    expect(sheetsIn('roofs')).toEqual(['bm-fence-roof.png', 'bm-fence-roof.png']);
+    expect(sheetsIn('roofs')).toEqual(['bm-fence-moat.png', 'bm-fence-moat.png']);
   });
 });

@@ -9,48 +9,25 @@ const AIR_FRAME_BY_SPEED = [
   [1.5, 3],
 ];
 const GETUP_TICKS = 16;
-const RISE_TICKS = 6;
 
-// one who drops what he carries as he is knocked out (a Thorn Bearer his hurdle) has a second strip in
-// the same poses, `fall`, for when he is thrown and gets up again with it
-const downStrip = ({ state }, sprite) => (state !== 'ko' && sprite.strips.fall ? 'fall' : 'ko');
-
-// his body springs once as he falls dead: a sheet with a `springFrame` never goes back past that one for it, as its
-// first frame in the air has him on his feet again
 export function airFrame(fighter, sprite) {
   const match = AIR_FRAME_BY_SPEED.find(([below]) => fighter.vy < below);
-  const first = fighter.koBounced ? (sprite.springFrame ?? 0) : 0;
-  const name = downStrip(fighter, sprite);
 
-  return [name, Math.min(lastFrame(sprite, name), Math.max(first, match ? match[1] : 4))];
+  return ['ko', Math.min(lastFrame(sprite, 'ko'), match ? match[1] : 4)];
 }
 
 export function groundFrame(fighter, sprite) {
-  const name = downStrip(fighter, sprite);
-  const [, frame] = play(fighter, sprite, [name, 4, false]);
+  const [, frame] = play(fighter, sprite, ['ko', 4, false]);
 
-  return [name, Math.min(lastFrame(sprite, name), FIRST_GROUND_FRAME + frame)];
+  return ['ko', Math.min(lastFrame(sprite, 'ko'), FIRST_GROUND_FRAME + frame)];
 }
 
-// the fall played backwards; a sheet with a `rise` ends on the crouches that names, a strip and its
-// frames, or he would stand up out of lying flat from one frame to the next
 export function getupFrame(fighter, sprite) {
-  const [crouch, ...crouches] = sprite.rise ?? [];
-  const ticks = crouch ? GETUP_TICKS - RISE_TICKS : GETUP_TICKS;
-  if (fighter.stateTime >= ticks && crouch) {
-    const risen = (fighter.stateTime - ticks) / RISE_TICKS;
-
-    return [crouch, crouches[Math.min(crouches.length - 1, Math.floor(risen * crouches.length))]];
-  }
-
-  const name = downStrip(fighter, sprite);
-  const last = lastFrame(sprite, name);
+  const last = lastFrame(sprite, 'ko');
   const span = last - FIRST_GROUND_FRAME + 1;
+  const risen = Math.floor((fighter.stateTime / GETUP_TICKS) * span);
 
-  return [
-    name,
-    Math.max(FIRST_GROUND_FRAME, last - Math.floor((fighter.stateTime / ticks) * span)),
-  ];
+  return ['ko', Math.max(FIRST_GROUND_FRAME, last - risen)];
 }
 
 function restFrame(fighter, sprite) {

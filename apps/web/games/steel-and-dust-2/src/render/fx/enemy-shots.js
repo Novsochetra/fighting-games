@@ -1,7 +1,9 @@
 import { COLORS } from '../../art/colors.js';
 import { FX_COLORS } from '../../art/fx-colors.js';
-import { hashInt } from '../../lib/math.js';
+import { BLAZE_OUT } from '../../sim/hazards/blazes.js';
+import { SHOT_RULES } from '../../sim/hazards/shot-rules.js';
 import { point } from '../painter.js';
+import { drawBlaze } from './forge-hazards.js';
 
 export function drawBolt(painter, bolt) {
   const back = point(bolt.x - bolt.direction * 7, bolt.y);
@@ -46,23 +48,7 @@ export function drawBomb(painter, bomb) {
   painter.use((bomb.time >> 1) & 1 ? COLORS.gold : COLORS.white).rect(x, y - 5, 1, 2);
 }
 
-// a patch of fire that flickers and burns down
-export function drawFire(painter, fire) {
-  const strength = fire.time > 80 ? (110 - fire.time) / 30 : 1;
-  for (let i = 0; i < 9; i++) {
-    const hash = hashInt(i * 31 + (fire.time >> 2));
-    const height = Math.round((5 + (hash % 9)) * strength);
-    const x = Math.round(fire.x - 16 + i * 4);
-    painter.use(FX_COLORS.flameDark).rect(x, fire.y - height, 3, height);
-    painter.use(COLORS.tangerine).rect(x, fire.y - height + 2, 3, Math.max(0, height - 2));
-    painter
-      .use(COLORS.gold)
-      .rect(x + 1, fire.y - Math.round(height / 2), 1, Math.round(height / 2));
-  }
+const POT_FIRE_LIFE = SHOT_RULES.fire.range - BLAZE_OUT;
 
-  painter
-    .alpha(0.35 * strength)
-    .use(COLORS.orange)
-    .rect(fire.x - 18, fire.y - 2, 36, 3);
-  painter.alpha(1);
-}
+export const drawFire = (painter, fire, sheets) =>
+  drawBlaze(painter, { ...fire, life: POT_FIRE_LIFE }, sheets);

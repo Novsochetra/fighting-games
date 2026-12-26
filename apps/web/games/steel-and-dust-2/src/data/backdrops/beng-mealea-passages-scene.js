@@ -1,18 +1,11 @@
-import { laid, plate, standing } from './beng-mealea-layers.js';
+import { plate } from './beng-mealea-layers.js';
 
-// under the vaults: through the holes in the gallery's own wall the court, the gallery across it and
-// the shaft of the hoist. The wall stands where the road does, so its bays, its broken ends and the
-// light on it (`pass-shade`) belong to the ground before them
-// each goes on so far over the screen's top and under its foot, for when the ground shakes
-const SHAKEN = { offsetY: -8 };
-
+// under the vaults: through the bays in the wall, which is painted with the road (`pass-road`), the great hall
+// behind them, and at its end the inner temple
 export const PASSAGES_SCENE = {
-  plate: plate('pass-sky'),
-  grade: { multiply: ['slate', 0.08] },
-  layers: [
-    laid('pass-far', 0.45, -106, SHAKEN),
-    laid('pass-mid', 0.78, -184, SHAKEN),
-    standing('pass-wall', 1, -150, SHAKEN),
-  ],
-  fronts: [standing('pass-front', 1.3, 0)],
+  // a plate drifts from the middle of the ride before its zone on: 68 of it are gone as the zone starts
+  plate: plate('pass-hall', { parallax: 0.45, shiftX: 68 - 150 }),
+  grade: {},
+  layers: [],
+  fronts: [],
 };

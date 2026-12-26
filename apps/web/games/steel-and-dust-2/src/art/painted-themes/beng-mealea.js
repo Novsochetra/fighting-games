@@ -36,7 +36,7 @@ export const BENG_MEALEA = {
     braceShade: '#68391a',
     rim: '#ffd268',
     dark: '#68391a',
-    sheets: { passages: 'bmPassRation' },
+    sheets: { causeway: 'bmRation', roofs: 'bmRation', passages: 'bmRation' },
   },
   debris: ['#98b49e', '#5b8790', '#a9b34b', '#f0ad3e'],
   ambient: {
@@ -67,11 +67,11 @@ export const BENG_MEALEA = {
     sparks: ['#fff096', '#ffc844', '#e35a17'],
     liftDust: ['#a8cadb', '#48749f', '#5b8790', '#d5e9ec'],
   },
-  pool: { body: '#207070', line: '#d5d68a', glint: '#fffbe0' },
+  pool: { body: '#1c2a25', line: '#4a5a45', glint: '#d9a85c' },
   // the rain water in the passages
-  flood: { body: '#215c75', line: '#b9dcd9', glint: '#f3fbf0' },
+  flood: { body: '#121c28', line: '#6d8a9c', glint: '#d9a05c' },
   // the moat a hand deep over the causeway's sunken slabs
-  shoal: { body: '#86bfb8', line: '#dce8c9', glint: '#fffbe0' },
+  shoal: { body: '#3c4a3f', line: '#8d8f6c', glint: '#d9a85c' },
   tints: {
     morning: '#fbf3bd',
     noon: '#fbe678',

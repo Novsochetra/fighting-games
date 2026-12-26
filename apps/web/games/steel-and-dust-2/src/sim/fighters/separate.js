@@ -33,9 +33,9 @@ function halfBody(fighter, apart) {
   return shape ? (shape[2] / 2) * BOSS_BODY_KEPT * fighter.scale : apart * fighter.scale;
 }
 
-// one on his knee at a span keeps his saw on its boards, so others make way for him; but a raider on
+// one beating a span down keeps his timber over its boards, so others make way for him; but a raider on
 // the walk goes on by, or he would shut the span's end to all of them
-const isBraced = ({ move }) => Boolean(move?.saws);
+const isBraced = ({ move }) => Boolean(move?.breaksSpan);
 const isPassing = ({ side, state }) => side === 'enemy' && state === 'walk';
 
 function push(terrain, fighter, { from, distance }) {

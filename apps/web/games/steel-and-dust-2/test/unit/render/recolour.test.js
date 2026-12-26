@@ -53,17 +53,17 @@ describe('a picture in other inks', () => {
 
 // a blend over the whole of her brought her hair to the color of the court and her skin to a gray green
 describe('her inks in the second half', () => {
-  const pairs = AP_COLORS.turnedInks;
+  // the last of them is the edge of her face
+  const hair = AP_COLORS.turnedInks.slice(0, -1);
 
   it('sink in the shade and stay as light where she shines', () => {
-    const steps = pairs.slice(0, 7).map(([from, to]) => luminance(to) - luminance(from));
-    expect(steps[0]).toBeLessThan(0);
-    expect(steps[1]).toBeLessThan(0);
-    expect(steps[6]).toBeGreaterThanOrEqual(0);
+    const steps = hair.map(([from, to]) => luminance(to) - luminance(from));
+    expect(Math.max(...steps.slice(0, 5))).toBeLessThan(0);
+    expect(steps[steps.length - 1]).toBeGreaterThanOrEqual(0);
   });
 
   it('keep the order of her hair from dark to light', () => {
-    const hair = pairs.slice(0, 7).map(([, to]) => luminance(to));
-    expect([...hair].sort((one, other) => one - other)).toEqual(hair);
+    const tones = hair.map(([, to]) => luminance(to));
+    expect([...tones].sort((one, other) => one - other)).toEqual(tones);
   });
 });

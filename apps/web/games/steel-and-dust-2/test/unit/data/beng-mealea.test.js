@@ -53,22 +53,22 @@ describe("Beng Mealea's covers and ambushes", () => {
 });
 
 describe("Beng Mealea's raiders", () => {
-  it('bring the Pole Vaulter, the Sawyer and the Thorn Bearer in one after another', () => {
+  it('bring the pole and the oar in at once, and the timber where the old spans are', () => {
     const firstZone = (kind) => mission.zones.findIndex((zone) => raidersIn(zone).includes(kind));
 
     expect(firstZone('vaulter')).toBe(0);
-    expect(firstZone('thornman')).toBe(0);
-    expect(firstZone('sawyer')).toBe(2);
+    expect(firstZone('oarsman')).toBe(0);
+    expect(firstZone('beamsman')).toBe(2);
   });
 
-  it('bar the way with every Thorn Bearer, on the ground and never on a deck over it', () => {
-    const bearers = mission.zones.flatMap(standingIn).filter(({ kind }) => kind === 'thornman');
+  it('bar the way with every Oar Brute, on the ground and never on a deck over it', () => {
+    const brutes = mission.zones.flatMap(standingIn).filter(({ kind }) => kind === 'oarsman');
     const postOf = ({ x, raise }) =>
       floorBelow(mission.terrain, x, raise === undefined ? -Infinity : 184 - raise);
 
-    expect(bearers).toHaveLength(3);
-    for (const bearer of bearers) {
-      expect(postOf(bearer), `at ${bearer.x}`).toBe(groundAt(mission.terrain, bearer.x));
+    expect(brutes).toHaveLength(3);
+    for (const brute of brutes) {
+      expect(postOf(brute), `at ${brute.x}`).toBe(groundAt(mission.terrain, brute.x));
     }
   });
 
@@ -83,13 +83,13 @@ describe("Beng Mealea's raiders", () => {
     expect(tooHigh).toEqual([]);
   });
 
-  it('set the first Sawyer at the end of an old span, within his reach', () => {
+  it('set the first Span Breaker at the end of an old span, within his reach', () => {
     const field = zoneNamed('field');
-    const sawyer = standingIn(field).find(({ kind }) => kind === 'sawyer');
-    const span = mission.fallingPlanks.find(({ x }) => x > sawyer.x);
+    const breaker = standingIn(field).find(({ kind }) => kind === 'beamsman');
+    const span = mission.fallingPlanks.find(({ x }) => x > breaker.x);
 
-    expect(span.x - 32 - sawyer.x).toBeLessThan(32);
-    expect(span.y).toBe(184 - sawyer.raise);
+    expect(span.x - 32 - breaker.x).toBeLessThan(32);
+    expect(span.y).toBe(184 - breaker.raise);
   });
 });
 
@@ -134,12 +134,14 @@ describe("Beng Mealea's lamps", () => {
   const CLEAR = 20;
   // how far over what it stands on each kind of lamp burns
   const FLAMES = {
-    'pass-lamp-pole-dark': 46,
-    'pass-lamp-block-dark': 21,
-    'pass-lamp-shelf-dark': 16,
+    'pass-lamp-pole': 69,
+    'pass-lamp-block': 30,
+    'pass-lamp-bowl': 8,
+    'pass-lamp-hang': 12,
+    'pass-lamp-bracket': 33,
   };
 
-  it('stand on the floor, clear of whatever would hide them, or on a shelf in the wall', () => {
+  it('stand on the floor, clear of whatever would hide them, or on the wall, a shelf or a chain', () => {
     const { left, right, crateAt } = zoneNamed('passages');
     const spec = specs.find(({ scene }) => scene === 'passages');
     const inTheWay = [
@@ -149,9 +151,9 @@ describe("Beng Mealea's lamps", () => {
       ...spec.timberProps.map(({ at }) => at),
       crateAt,
     ];
-    const stands = spec.dress.filter(([, piece]) => piece in FLAMES);
+    // the last of the dressing, over the picture of the wall their light is painted on
+    const stands = spec.dress.slice(-spec.lamps.length);
 
-    expect(stands).toHaveLength(spec.lamps.length);
     stands.forEach(([at, piece, raise], i) => {
       const floor = 184 - groundAt(mission.terrain, left + at);
       const nearest = Math.min(...inTheWay.map((other) => Math.abs(other - at)));

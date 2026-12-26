@@ -46,8 +46,9 @@ const BY_KIND = Object.fromEntries(Object.entries(DOORS).flatMap(doorPair));
 // the Bayon's building stands behind the hero at the start of the Tonle Sap in the lake's night,
 // Koh Ker's at the start of Bokor in the mountain's mist (bokor/scripts/bk_entry_door.py),
 // Bokor's at the start of Koh Rong in the beach's dusk (koh-rong/scripts/), Koh Rong's at the start
-// of Banteay Srei in the citadel's dawn, and Banteay Srei's at the start of Phnom Da under the
-// flooded fields' grey sky (phnom-da/scripts/pd_entry_door.py)
+// of Banteay Srei in the citadel's dawn, Banteay Srei's at the start of Phnom Da under the flooded
+// fields' grey sky (phnom-da/scripts/pd_entry_door.py), and Sambor Prei Kuk's at the start of Beng
+// Mealea in the moat's warm morning (beng-mealea/scripts/bm_new_door.py)
 export const DOOR_SPRITES = {
   ...BY_KIND,
   bayonDoorNightOut: { ...BY_KIND.bayonDoorOut, file: 'doors/bayon-out-night.png' },
@@ -57,5 +58,9 @@ export const DOOR_SPRITES = {
   banteaySreiDoorMistOut: {
     ...BY_KIND.banteaySreiDoorOut,
     file: 'doors/banteay-srei-out-mist.png',
+  },
+  samborPreiKukDoorDawnOut: {
+    ...BY_KIND.samborPreiKukDoorOut,
+    file: 'doors/sambor-prei-kuk-out-dawn.png',
   },
 };

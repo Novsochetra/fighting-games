@@ -42,7 +42,7 @@ function prick(game, fence, target) {
 // before the fences hold everyone back (fences.js), which stills whoever flies into one
 export function updateThornPricks(game) {
   const isThorny = Boolean(propArt(game, 'fence').thorns);
-  const thorns = game.fences.filter((fence) => (isThorny || fence.hurdle) && !isBroken(fence));
+  const thorns = isThorny ? game.fences.filter((fence) => !isBroken(fence)) : [];
   if (!thorns.length) {
     return;
   }

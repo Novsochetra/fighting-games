@@ -1,0 +1,35 @@
+The Passages and the way up are finished and the owner loves them. Now comes the sixth and last place of the mission: THE FALLEN SANCTUARY, the innermost open court of the great temple, high up on the heap, at night. The last fight of the mission is fought here, one screen only, so it has to be the most beautiful picture of all, and the calmest. Please paint five pictures with your image tool: 1536 x 864 each, 384 x 216 game pixels, every game pixel a clean 4 x 4 square, saved as PNG in ~/Downloads/beng-mealea-art/ under the names below. Paint them; do not draw them with code. Do not overwrite older files. Change nothing else on this computer.
+
+Look first at shaft-a.png, lift-3.png, porch-b.png and tree-a.png. Same painter, same pixel size, same old warm brown sandstone with round corners, dark joints, black rain stains, moss and thin pale roots.
+
+THE LIGHT: the blue hour is nearly over. A clear deep dusky blue night sky, a little paler and greyer toward the horizon, and right on the horizon one last thin low band of dull old rose. A thin crescent moon, 26 high, its middle at column 250, row 56, with two soft steps of paler blue round it. Eight small stars. Moonlight lies as a thin cool silver edge on the upper left sides of the stones; all the rest of the stone is deep warm brown shade, as dark as shaft-a.png, never plain black: one can always read the big shapes. No lamp burns, no fire, no warm light, no beams of light in the air: the game adds them.
+
+The map is layout-court.png. Brown is stone, dark brown a wall, light brown the tree, nearly black an open shaft, dark blue a doorway. The ORANGE LINES are floors a hero 34 pixels tall runs on: they must lie on exactly these game rows and columns, level and flat. Red frames are the great things, standing BEHIND the floor where he fights. Numbers are game pixels, counted from the top left corner of the picture.
+
+RULES FOR ALL
+Exact side view at eye level, no perspective, no top faces. Few things, much rest. The ground is a wall of great worn temple blocks, its front DARKER and calmer than what stands on it, down to the bottom edge of the picture (no water), its upper edge a thin lighter line, so that the floor is easy to see. No people, no animals, no writing, no frames, no flags, no lamps, no pots, no hoist, no ropes but the one named. No turquoise, no light grey cement, no yellow bamboo, no speckle, no blur, no thick black outline.
+
+1. court-a.png, on layout-court.png
+   THE COURT.
+
+- Far away, in the middle: the last standing inner tower of the temple, a tall old Khmer tower, broken at its top, columns 150 to 236, rows 40 to 150, only a flat soft silhouette in three or four tones of misty slate blue, with low ruined walls and round tree crowns on both sides of it in the same misty tones. Between rows 110 and 184 pale evening mist lies in front of its foot: a soft middle slate blue, never lighter than that, very calm. A dark hero and a pale face will be seen before it.
+- Left: a giant old tree, its trunk columns 0 to 26, at the very edge, and one thick level bough that goes to the right at rows 24 to 38, to column 122, with a few leaves in dark blue-green at its end. An old wooden pulley wheel hangs from this bough on a short rope wound round it, its middle at column 56, rows 38 to 62. Behind that, low, a dark ruined garden wall and ferns, rows 110 to 152, columns 26 to 106.
+- Below that, columns 0 to 104, rows 152 to 216: the open shaft he has come up: dark dusky slate-brown back wall of big smooth stones, exactly like the shaft in lift-3.png; only at its right side, columns 98 to 104, the broken ends of the court's paving.
+- Then the court: a step at row 168 (columns 104 to 120), the court's floor at row 184 (120 to 264), a step at row 168 (264 to 280), the terrace of the last gate at row 152 (280 to 384), and on it the low base of the gate, row 138 (296 to 384), 14 high, with a band of carved lotus leaves.
+- Two fallen lintels lie like ledges, each a long carved beam of stone, 12 thick, level on top: one at row 128, columns 107 to 163, one at row 144, columns 216 to 264. The left one rests in the arms of a square carved pillar that stands behind it, columns 118 to 138, rows 78 to 184, broken at its top. The right one rests on a second pillar behind it, columns 245 to 265, that ends in a flat broken top, level at row 120. Under both lintels it is open and dark: there one sees the mist behind.
+- Between them, behind the floor, a small carved stone altar, columns 185 to 217, rows 156 to 184, with a flat empty top.
+- Right, the great thing: THE LAST GATE, the only building of the temple that still stands whole, columns 300 to 384 and going on past the right edge: a gate house of carved sandstone, a doorway with two slender round columns, its black opening exactly columns 341 to 357, rows 98 to 138, over it a leaf-shaped carved gable (rows 58 to 92) and a stepped stone roof (rows 26 to 60). A young strangler fig grows on its roof; three long pale roots flow down over its left corner to the terrace, between columns 300 and 326. It is as dark and calm as the rest, but the moon draws a silver edge round its gable and its roots.
+
+2. court-front.png
+   Exactly the same picture as court-a.png, pixel on pixel, but everything that is far away (the sky, the moon, the tower, the far walls and trees, the mist) is one exact flat magenta (#FF00FF), with hard clean edges and no pink rim. Tree, bough, pulley, garden wall with ferns, shaft, ground, lintels, pillars, altar and gate stay painted.
+
+3. court-view.png
+   Only what is far away in court-a.png, on the very same pixels, but whole: the sky with moon and stars, the rose band on the horizon, the tower, the far walls and tree crowns, the mist down to the bottom edge of the picture. Nothing of the court stands before it.
+
+4. court-lit.png
+   Exactly the same picture as court-a.png, pixel on pixel, but now seven small oil lamps burn that one does NOT see (no lamp, no flame): only their warm orange light lies on the stones round them, as in niche-a.png, in soft round steps, each about 70 wide, strongest near its middle and quite gone at its edge: middle at column 117, row 104; column 152, row 104; column 167, row 160; column 226, row 120; column 255, row 96; column 304, row 114; column 366, row 114. Everything farther away stays exactly as in court-a.png.
+
+5. gate-n.png
+   The last gate of court-a.png alone and WHOLE, with its base and its roots, on one exact flat magenta (#FF00FF), hard clean edges, no pink rim: the same stones, the same size, the same light, only moved 240 columns to the left, so its base begins at column 56, its doorway is columns 101 to 117, rows 98 to 138, and the foot of the base lies on row 152. Now one sees its right side too: the wall goes on to column 176 with one false window of five turned round stone balusters, then it ends in a broken corner. Everything else is magenta.
+
+When you are done, list the file names, and say in one line for each what is not yet exact.

@@ -1,4 +1,4 @@
-import { colsFrom, groundOf, spans, vault } from './24-beng-mealea-grid.js';
+import { colsFrom, groundOf, paintedHollows, spans, vault } from './24-beng-mealea-grid.js';
 
 const col = colsFrom(4);
 
@@ -63,27 +63,15 @@ const VAULT = [
   [43, 44, 72],
   [44, 47, 136],
   [47, 52, 144],
-  [54, 57, 144],
-  [57, 60, 136],
+  // high over the shelf, so a hero has room to land on it
+  [54, 60, 160],
   [60, 61, 144],
 ];
 
-// where the ground stands on piers in the water that runs on under it, the drain it leaves by, and
-// what the cellars' paving has broken into
-const UNDERCUT = [
-  [1, 4, 16, -24],
-  [7, 9, 8],
-  [10, 14, 8],
-  [25, 28, -16],
-  [31, 35, -16],
-  [45, 48, -16],
-  [49, 52, -16],
-  // a bay under the camp's end, and the drain on under the hall
-  [54, 57, 8],
-  [63, 66, -8],
-  [67, 71, -8],
-];
+// the whole zone is one painting (`pass-road`), from the wall before it to past its end, as far as the hoist
+// shows it: the kit lays none there
+const PAINTED_TO = 88;
 
 export const PASSAGES_GROUND = groundOf(col, GROUND, { before: 200, end: WIDTH });
 export const PASSAGES_VAULT = vault(col, VAULT);
-export const PASSAGES_UNDERCUT = spans(col, UNDERCUT);
+export const PASSAGES_HOLLOWS = spans(col, paintedHollows(GROUND, PAINTED_TO));

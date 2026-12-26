@@ -1,7 +1,6 @@
-import { holdTheFront } from './bearer.js';
+import { tryBreakingSpan } from './beat-spans.js';
 import { tryClimb } from './climb.js';
 import { getInLine } from './get-in-line.js';
-import { trySawing } from './saw.js';
 import { fleesHerLight } from './spooked.js';
 import { overStakes } from './stakes.js';
 import { tryVault } from './vault.js';
@@ -9,8 +8,7 @@ import { tryVault } from './vault.js';
 // [the field of a raider's type, what he does before he thinks of climbing or fighting]
 const OWN_WAYS = [
   ['vaults', tryVault],
-  ['sawMove', trySawing],
-  ['slowTurn', holdTheFront],
+  ['spanMove', tryBreakingSpan],
 ];
 
 // a raider with a trade of his own goes about that first, unless he runs from her light or stakes are in

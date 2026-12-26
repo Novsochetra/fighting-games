@@ -2,7 +2,7 @@ import { AP_COLORS } from '../../art/ap-colors.js';
 import { drawGlow } from '../scene/lure-stamps.js';
 
 // the court painted twice in her light, with it to the left of every stone and to the right
-// (concepts/stages/beng-mealea/scripts/bm_scene_sanctuary_relit.py)
+// (concepts/stages/beng-mealea/scripts/bm_new_court_light.py)
 const FROM_LEFT = 'heap-hers-left';
 const FROM_RIGHT = 'heap-hers-right';
 const ROUND = { width: 232, height: 196 };

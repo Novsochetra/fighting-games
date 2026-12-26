@@ -44,19 +44,29 @@ const flameBox = ([at, rise]) => ({
   bottom: rise - 2,
 });
 
+// what is played over the gate, which is a door and drawn over all the road is dressed with
+const overGate = PAINTED_BACKDROPS.bengMealea.scenes.sanctuary.ambient
+  .filter(({ kind, plane }) => kind === 'loops' && plane === 'behind')
+  .flatMap(({ loops }) => loops);
+
 describe("the lamps of the Ap's court", () => {
-  const STANDS = ['heap-lamp-court-dark', 'heap-lamp-gate'];
-  const stands = court.dress.filter(([, piece]) => STANDS.includes(piece));
+  const stands = court.dress.filter(([, piece]) => piece === 'heap-lamp-court-dark');
+  const gateStand = overGate.find(({ frames }) => frames.includes('dress/heap-lamp-gate'));
 
   it('are five and the gate’s own, each flame on a stand of its own', () => {
     expect(court.lamps).toHaveLength(5);
-    expect(stands).toHaveLength(6);
-    [...court.lamps, court.gateLamp].forEach(([at, rise], i) => {
+    expect(stands).toHaveLength(5);
+    court.lamps.forEach(([at, rise], i) => {
       const [stand, , raise = 0] = stands[i];
       const floor = ROAD - groundAt(mission.terrain, left + stand) + raise;
       expect(at, `lamp ${i}`).toBe(stand - 1);
       expect(rise, `lamp ${i}`).toBe(floor + 23);
     });
+
+    // its foot is set a row into the porch of the gate
+    const [at, rise] = court.gateLamp;
+    expect(gateStand.x).toBe(at + 1);
+    expect(rise).toBe(ROAD + 1 - gateStand.foot + 23);
   });
 
   it('burn where the last gate and the hoist leave them to be seen', () => {
@@ -70,7 +80,7 @@ describe("the lamps of the Ap's court", () => {
       expect(at - FLAME.half, `stand at ${at}`).toBeGreaterThan(HOIST_ENDS);
     }
 
-    for (const flame of [...court.lamps, court.gateLamp]) {
+    for (const flame of court.lamps) {
       expect(isBehindGate(flameBox(flame)), `flame at ${flame[0]}`).toBe(false);
     }
   });

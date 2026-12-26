@@ -25,7 +25,7 @@ function beyondStakes(kind) {
 
 describe('a raider with stakes of his own side in his way', () => {
   it('hops over them to the hero', () => {
-    const { game, raider } = beyondStakes({ hurdle: true });
+    const { game, raider } = beyondStakes({ ownFloor: true });
     let above = 0;
     play(game, 300, () => {
       if (Math.abs(raider.x - road.at(AT)) < 8) {
@@ -47,7 +47,7 @@ describe('a raider with stakes of his own side in his way', () => {
   });
 
   it('hops only as he walks at them, and never at broken ones', () => {
-    const { game, raider } = beyondStakes({ hurdle: true });
+    const { game, raider } = beyondStakes({ ownFloor: true });
     Object.assign(raider, { x: road.at(AT + 16), facing: -1, walkDirection: 1, state: 'idle' });
     expect(overStakes(game, raider)).toBe(false);
 

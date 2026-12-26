@@ -1,8 +1,11 @@
 # Beng Mealea: pictures asked of ChatGPT
 
 Krea gave each new raider one good standing pose and nothing to move with, and painted the boss as
-two different people. These pictures give the poses. Each is saved here as it came, then cleaned and
-sized by `../scripts/bm_raiders*.py` and `../scripts/bm_ap*.py`.
+two different people. These pictures give the poses. Each is saved here as it came.
+
+**Out of the game since 2026-12-26**: what the scripts made of them looked drawn by code. The three
+raiders wear real sheets of the game now (`heap-raiders.js`), and the boss is cut from the sheets of
+`rework-29-ap.md` and `rework-30-ap-more.md` by `../scripts/bm_new_ap.py`.
 
 Six poses to a picture, far apart, in two rows of three. Ask for the second picture of a figure in
 the same chat, so it stays the same person.
