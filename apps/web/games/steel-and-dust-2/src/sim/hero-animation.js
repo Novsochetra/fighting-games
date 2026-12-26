@@ -5,6 +5,7 @@ const FRAMES = HERO_SPRITES.frames;
 const RUN_FRAME_TICKS = 4;
 // the run strip is two strides, one per leg
 export const RUN_STRIDE_TICKS = (RUN_FRAME_TICKS * FRAMES.run) / 2;
+const CYCLE_TICKS = 4;
 const JUMP_FRAME_BY_SPEED = [
   [-3, 2],
   [-1.5, 3],
@@ -61,8 +62,9 @@ function jumpFrame(fighter) {
 
 function turningFrame({ move, moveTime }, count) {
   const [first, last] = move.cycle ?? [0, count - 1];
+  const turned = Math.floor((moveTime - move.startup) / (move.cycleTicks ?? CYCLE_TICKS));
 
-  return first + (((moveTime - move.startup) >> 2) % (last - first + 1));
+  return first + (turned % (last - first + 1));
 }
 
 export const strikeSprite = (move) => move.sprite || HERO_MOVE_SPRITES[move.id] || ['slash1', 2];
@@ -74,6 +76,10 @@ function attackFrame(fighter) {
   const [name, strike] = strikeSprite(move);
   const count = frameCount(name);
   fighter.spriteName = name;
+  if (moveTime < move.startup && move.reelsIn) {
+    return fighter.reelFrame;
+  }
+
   if (moveTime < move.startup) {
     return [name, Math.floor((moveTime / move.startup) * strike)];
   }

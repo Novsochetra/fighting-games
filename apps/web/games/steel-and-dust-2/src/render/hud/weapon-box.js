@@ -1,6 +1,9 @@
 import { COLORS } from '../../art/colors.js';
 import { HUD_COLORS } from '../../art/hud-colors.js';
-import { WEAPONS } from '../../data/weapons/index.js';
+import { heroById } from '../../data/heroes.js';
+import { shownWeapon } from '../../data/weapons/own-weapon.js';
+import { heroIdOf } from '../../sim/coop/heroes.js';
+import { drawFxFrame } from '../fx/fx-sheets.js';
 import { drawItemIcon } from '../scene/item-icons.js';
 import { drawText, textWidth } from '../text/draw-text.js';
 import { drawBoxStamped } from './box-stamp.js';
@@ -64,12 +67,24 @@ function drawDurability(painter, weapon, def, tickCount) {
   }
 }
 
-function drawSlot(painter, { weapon, def, popup }) {
+const heldBy = (game) => shownWeapon(heroById(heroIdOf(game, game.player)), game.player.weapon.id);
+
+// a hero's own weapon is a painted picture, the four that lie on the road are drawn
+function drawIcon(painter, { weapon, def, view }, middle) {
+  if (def.icon) {
+    drawFxFrame(painter, view.fxSheets, { name: def.icon, frame: 0, ...middle });
+    return;
+  }
+
+  drawItemIcon(painter, weapon.id, middle.x, middle.y);
+}
+
+function drawSlot(painter, { weapon, def, popup, view }) {
   const pop = popup > 0 ? Math.min(1, popup / 12) : 0;
   const { x, y, size } = SLOT;
   painter.use(pop && (popup >> 1) & 1 ? COLORS.white : COLORS.outline).rect(x, y, size, size);
   painter.use(HUD_COLORS.panelLine).rect(x + 1, y + 1, size - 2, size - 2);
-  drawItemIcon(painter, weapon.id, x + size / 2, y + size / 2);
+  drawIcon(painter, { weapon, def, view }, { x: x + size / 2, y: y + size / 2 });
   if (pop) {
     painter
       .alpha(pop * 0.8)
@@ -85,8 +100,8 @@ function drawSlot(painter, { weapon, def, popup }) {
 function drawWeaponParts(painter, game, view) {
   drawPlaque(painter, view.hudFrames, 'panel', WEAPON_BOX);
   const weapon = game.player.weapon;
-  const def = WEAPONS[weapon.id];
-  const pop = drawSlot(painter, { weapon, def, popup: game.weaponPopup });
+  const def = heldBy(game);
+  const pop = drawSlot(painter, { weapon, def, popup: game.weaponPopup, view });
   drawText(painter, def.name, {
     x: COLUMN_X,
     y: ROW_ONE,
@@ -104,11 +119,12 @@ export function drawWeaponBox(painter, game, view) {
   }
 
   const { weapon } = game.player;
-  const warning = warningOn(weapon, WEAPONS[weapon.id], game.tickCount);
+  const def = heldBy(game);
+  const warning = warningOn(weapon, def, game.tickCount);
   drawBoxStamped(painter, {
-    key: `weapon|${weapon.id}|${weapon.durability}|${warning}`,
+    key: `weapon|${def.name}|${weapon.durability}|${warning}`,
     box: WEAPON_BOX,
-    ready: Boolean(view.hudFrames.ready.panel),
+    ready: Boolean(view.hudFrames.ready.panel && (!def.icon || view.fxSheets.ready[def.icon])),
     draw: (inner) => drawWeaponParts(inner, game, view),
   });
 }

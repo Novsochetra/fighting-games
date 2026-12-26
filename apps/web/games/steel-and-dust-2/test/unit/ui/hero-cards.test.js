@@ -27,7 +27,7 @@ function rowMismatches(card, source) {
 
   return wrong;
 }
-const HEROES_WITH_DRAWN_CARDS = [...KHMER, 'breakspin'];
+const HEROES_WITH_DRAWN_CARDS = [...KHMER, 'breakspin', 'redstorm'];
 const LOOPS = HEROES_WITH_DRAWN_CARDS.flatMap((hero) => [
   [hero, 'card_pose.png'],
   [hero, 'card_idle.png'],
@@ -118,14 +118,33 @@ describe('the hero select cards', () => {
     }
   });
 
-  // his raised dav reached above the window, and the star at its point was cut off
-  it("opens the Angkor Warrior's middle window higher over his dav, his feet where they were", () => {
-    const middle = declared(".hero-card[data-hero='angkor'][data-depth='0'] .hero-art");
-    const px = (name) =>
-      Number(middle.match(new RegExp(`${name}: (?:0 )?calc\\(var\\(--px\\) \\* (-?\\d+)px\\)`))[1]);
-    expect(px('height') - px('background-position')).toBe(FRAME.height);
-    expect(px('height') + px('margin-top')).toBe(80);
-  });
+  // the Angkor Warrior's raised dav and Red Storm's hook reached above the window and were cut off
+  it.each(HEROES_WITH_DRAWN_CARDS)(
+    'shows all of the %s hero in the middle, down to his feet',
+    (id) => {
+      const window = [
+        '.hero-art',
+        `.hero-card[data-hero='${id}'] .hero-art`,
+        `.hero-card[data-hero='${id}'][data-depth='0'] .hero-art`,
+      ]
+        .map(declared)
+        .join('\n');
+      const px = (name) => {
+        const lengths = new RegExp(`${name}: (?:0 )?calc\\(var\\(--px\\) \\* (-?\\d+)px\\)`, 'g');
+        const last = [...window.matchAll(lengths)].at(-1);
+
+        return last ? Number(last[1]) : 0;
+      };
+      expect(px('height') - px('background-position')).toBe(FRAME.height);
+      expect(px('height') + px('margin-top')).toBe(80);
+
+      const pose = readPngAlpha(new URL(`${id}/card_pose.png`, HEROES_DIR));
+      const above = Array.from({ length: -px('background-position') * pose.width }, (_, at) =>
+        pose.alpha(at % pose.width, Math.floor(at / pose.width)),
+      );
+      expect(above.filter((alpha) => alpha > 0)).toHaveLength(0);
+    },
+  );
 
   // the cards were spaced by a fixed step whatever their scale, so the gaps between frames grew toward
   // the edges, and each shrank toward the hero's feet, so the small frames sat low

@@ -1,6 +1,6 @@
 import { RENDER_SCALE } from '../../config.js';
 import { HERO_ATLAS } from '../../data/hero-atlas/index.js';
-import { HERO_SPRITES, packedStripPath, stripsOf } from '../../data/hero-sprites.js';
+import { frameWidthOf, HERO_SPRITES, packedStripPath, stripsOf } from '../../data/hero-sprites.js';
 import { createTintCache, frameSource } from './tint.js';
 
 // a strip that fails to load settles the sheet too, so a missing file cannot hold the loading
@@ -29,7 +29,8 @@ function watchStrips(sheet, images) {
 export function loadHeroSprites({ createImage, createCanvas, baseUrl, hero, theme }) {
   const tints = createTintCache(createCanvas);
   const pieces = HERO_ATLAS[hero.id];
-  const sheet = { images: {}, pieces, tints, ready: false, settled: false, theme };
+  const feetX = frameWidthOf(hero) / 2;
+  const sheet = { images: {}, pieces, feetX, tints, ready: false, settled: false, theme };
   const names = stripsOf(hero);
   for (const name of names) {
     sheet.images[name] = createImage();
@@ -49,11 +50,11 @@ export function frameBox(sheet, name) {
   const { frameHeight, feetY } = HERO_SPRITES;
   const height = sheet.pieces[name][0];
 
-  return { frameHeight: height, feetY: height - (frameHeight - feetY) };
+  return { frameHeight: height, feetX: sheet.feetX, feetY: height - (frameHeight - feetY) };
 }
 
 function drawPiece(context, source, { piece, box, x, y, facing }) {
-  const { feetX, scale } = HERO_SPRITES;
+  const { scale } = HERO_SPRITES;
   const [, , width, height, left, top] = piece;
   context.save();
   context.translate(
@@ -70,7 +71,7 @@ function drawPiece(context, source, { piece, box, x, y, facing }) {
     source.sy,
     width,
     height,
-    (left - feetX) * scale,
+    (left - box.feetX) * scale,
     (top - box.feetY) * scale,
     width * scale,
     height * scale,

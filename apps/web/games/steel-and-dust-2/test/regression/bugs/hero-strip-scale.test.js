@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { HEROES } from '../../../src/data/heroes.js';
-import { HERO_SPRITES, stripRows } from '../../../src/data/hero-sprites.js';
+import { frameWidthOf, HERO_SPRITES, stripRows } from '../../../src/data/hero-sprites.js';
 import { WEAPON_IDS } from '../../../src/data/weapons/index.js';
 import { readPngAlpha } from '../../support/png-alpha.js';
 
@@ -16,9 +16,8 @@ const MOVEMENT_STRIPS = ['walk', 'dash', 'land', 'jump'];
 const MOST_BODY = 1.2;
 const ANGKOR_ATTACKS = ['slash1', 'slash2', 'spin_slash', 'thrust', 'rising_dragon', 'cleave'];
 const GAME = new URL('../../../', import.meta.url);
-const { frameWidth } = HERO_SPRITES;
 
-function coverOf(image, { left, top, height }) {
+function coverOf(image, { left, top, frameWidth, height }) {
   let cover = 0;
   for (let y = top; y < top + height; y++) {
     for (let x = left; x < left + frameWidth; x++) {
@@ -32,11 +31,13 @@ function coverOf(image, { left, top, height }) {
 function frameCovers(hero, strip) {
   const image = readPngAlpha(new URL(`${hero.directory}hero_${strip}.png`, GAME));
   const rows = stripRows(strip, hero);
+  const frameWidth = frameWidthOf(hero);
   const height = image.height / rows;
   const covers = [];
   for (let row = 0; row < rows; row++) {
     for (let frame = 0; frame < HERO_SPRITES.frames[strip]; frame++) {
-      const cover = coverOf(image, { left: frame * frameWidth, top: row * height, height });
+      const place = { left: frame * frameWidth, top: row * height };
+      const cover = coverOf(image, { ...place, frameWidth, height });
       covers.push({ row, frame, cover });
     }
   }
@@ -89,6 +90,7 @@ function bodySizes(strip) {
   const path = ult ? ANGKOR.ultStrip : `${ANGKOR.directory}hero_${strip}.png`;
   const image = readPngAlpha(new URL(path, GAME));
   const height = ult ? image.height : image.height / WEAPON_IDS.length;
+  const frameWidth = frameWidthOf(ANGKOR);
 
   return Array.from({ length: HERO_SPRITES.frames[strip] }, (_, frame) => {
     let body = 0;

@@ -6,6 +6,7 @@ import { shake } from '../fx/camera-fx.js';
 import { buzz } from '../fx/haptics.js';
 import { addSparks } from '../fx/particles.js';
 import { runAbsoluteZero } from './absolute-zero.js';
+import { runCrimsonStorm } from './crimson-storm.js';
 import { runThousandCuts } from './thousand-cuts.js';
 import { runPhoenixPyre } from './phoenix-pyre.js';
 import { runPoundingLion } from './pounding-lion.js';
@@ -24,6 +25,7 @@ const RUN_BY_HERO = {
   bokator: runPoundingLion,
   angkor: runThousandCuts,
   breakspin: runShadowCrew,
+  redstorm: runCrimsonStorm,
 };
 
 export function startUlt(game, player) {

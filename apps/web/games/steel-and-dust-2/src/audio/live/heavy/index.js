@@ -6,6 +6,7 @@ import { BREAKSPIN_HEAVY_SOUNDS } from './breakspin.js';
 import { EMBER_HEAVY_SOUNDS } from './ember.js';
 import { FIREFLY_HEAVY_SOUNDS } from './firefly.js';
 import { MOSS_HEAVY_SOUNDS } from './moss.js';
+import { REDSTORM_HEAVY_SOUNDS } from './redstorm.js';
 import { track } from '../nodes.js';
 import { heavyEmpty } from './shared.js';
 
@@ -34,6 +35,7 @@ const SOUNDS = {
   ...BOKATOR_HEAVY_SOUNDS,
   ...ANGKOR_HEAVY_SOUNDS,
   ...BREAKSPIN_HEAVY_SOUNDS,
+  ...REDSTORM_HEAVY_SOUNDS,
 };
 
 // each Shade's heavy charge (and release, where it has one), and the fizzle of a heavy with no bar

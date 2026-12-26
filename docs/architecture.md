@@ -2025,9 +2025,12 @@ Every hero sets out with their own weapon (`weapon` in `src/data/heroes.js`: the
 the Angkor Warrior's gold dav, a sword too, and Bokator's and Break Spin's fists), which never breaks
 (`takeOwnWeapon` in `src/sim/fighters/loadout.js`, given by `resetRun` and again by `startPlay`,
 since the road is set up before the hero is picked); a weapon picked up breaks after its hits and
-leaves the hero their own again. A hero marked `bareHands` (Break Spin) takes up none: a weapon he finds
-fills his ULT bar a little (`burnWeapon` in `src/sim/items/pickups.js`), his strips have one row for
-every weapon (`stripRows`), and strips only he has are named in his `ownStrips`.
+leaves the hero their own again. A hero marked `keepsWeapon` (Break Spin, Red Storm) takes up no other: a
+weapon he finds fills his ULT bar a little (`burnWeapon` in `src/sim/items/pickups.js`), his strips
+have one row for every weapon (`stripRows`), and strips only he has are named in his `ownStrips`. Red
+Storm fights with the sword's moves, reshaped, but his `ownWeapon` gives the name and the painted icon
+of his hook (`shownWeapon` in `src/data/weapons/own-weapon.js`), and his chain needs frames of a
+`frameWidth` of his own.
 
 Each Shade fights in its own style and has its own ultimate:
 
@@ -2059,7 +2062,11 @@ Each Shade fights in its own style and has its own ultimate:
   strike his blow again. His ultimate has a `night` of its own, laid behind every fighter rather than
   over the raiders; where it is pitch dark, nothing in front of the fight is drawn (`isPitchDark` in
   `src/render/fighters/world-dims.js`), and its `sidePanel` is the face down the side of the screen in
-  place of the cut-in's portrait (`src/render/overlays/ult-side-panel.js`). A move's signature
+  place of the cut-in's portrait (`src/render/overlays/ult-side-panel.js`). Red Storm's Hook Pull is a
+  move with a `reel`: the blow that waits for whoever it hit, whose startup drags them in
+  (`src/sim/fighters/reel.js`). The camera stands still while he crosses the screen in his ultimate
+  (`holdsScreen`), and while its cuts light up the night turns to his theme's `blackout` and the raiders
+  to shapes of its `ink` (`src/sim/ultimates/black-out.js`, `raiderInk`). A move's signature
   (`thorns`, `fireflies`, `stags`, `pillars`, `lions`, `soldiers`, and the name call-out of a
   `technique`) fires on its first active frame; a style's `weapons` patch marks every move of one
   weapon (the Ember Shade's spear moves all carry `feathers`, a burst where each hit lands); what a landed move leaves on the raider is in

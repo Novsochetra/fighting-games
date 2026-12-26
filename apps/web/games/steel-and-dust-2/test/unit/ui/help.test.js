@@ -79,6 +79,14 @@ describe('help text', () => {
     expect(html).not.toContain(WEAPONS.fists.tryCombos[0]);
   });
 
+  it('names the weapon a hero has of his own, not the one his moves grew from', () => {
+    const html = movesHtml({ heroId: 'redstorm', weaponId: 'axe', touch: false });
+    expect(html).not.toContain('id="wTabs"');
+    expect(html).toContain('<b>Hook.</b> A crimson hook on a long chain.');
+    expect(html).not.toContain(WEAPONS.sword.description);
+    expect(html).toContain('Own techniques: Hook Pull, Red Whirl, Storm Rise, Diving Hook.');
+  });
+
   it('offers every take of the voices in the sound test', () => {
     const html = soundTestHtml();
     expect(html).toContain('Scream 5');

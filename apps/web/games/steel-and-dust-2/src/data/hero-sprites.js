@@ -4,7 +4,6 @@ import { WEAPON_IDS } from './weapons/index.js';
 export const HERO_SPRITES = {
   frameWidth: 128,
   frameHeight: 80,
-  feetX: 64,
   feetY: 76,
   scale: 1 / RENDER_SCALE,
   frames: {
@@ -38,6 +37,12 @@ export const HERO_SPRITES = {
     handstand_kick: 11,
     drop_kick: 6,
     blade_plant: 6,
+    hook_pull: 15,
+    hook_kick: 3,
+    red_whirl: 11,
+    storm_rise: 6,
+    diving_hook: 8,
+    storm_shade: 5,
   },
 };
 
@@ -55,8 +60,11 @@ export function stripsOf(hero) {
 
 export const frameCount = (name) => HERO_SPRITES.frames[name] ?? HERO_SPRITES.ownFrames[name];
 
+// a hero's feet stand in the middle of his frame, however wide it is
+export const frameWidthOf = (hero) => hero.frameWidth ?? HERO_SPRITES.frameWidth;
+
 export const stripRows = (name, hero) =>
-  ONE_ROW_STRIPS.has(name) || hero.bareHands ? 1 : WEAPON_IDS.length;
+  ONE_ROW_STRIPS.has(name) || hero.keepsWeapon ? 1 : WEAPON_IDS.length;
 
 // the grid strip the art is drawn in, which the hero select shows
 export function stripPath(hero, name) {

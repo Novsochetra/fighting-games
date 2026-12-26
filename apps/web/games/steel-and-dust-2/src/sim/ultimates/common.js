@@ -53,6 +53,11 @@ export function finaleFlash(game) {
   game.slowMotion = Math.max(game.slowMotion, 36);
 }
 
+// slow motion runs one tick in three, which would hold an ultimate's dark screen for over a second
+export function endSlowMotion(game) {
+  game.slowMotion = 0;
+}
+
 export function finishUlt(player) {
   Object.assign(player, { invincible: 40, state: 'idle', ultFrame: null, vx: 0, vy: 0 });
 }

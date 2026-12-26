@@ -107,6 +107,7 @@ describe('game menus on the real page', () => {
       'bokator',
       'angkor',
       'breakspin',
+      'redstorm',
     ]);
     expect(document.querySelector('.hero-card.picked').dataset.hero).toBe('moss');
     expect(cards[1].getAttribute('style')).toContain('heroes/firefly/card_idle.png');
@@ -119,6 +120,7 @@ describe('game menus on the real page', () => {
       'Bokator',
       'Angkor Warrior',
       'Break Spin',
+      'Red Storm',
     ]);
     key('ArrowRight');
     expect(selected().dataset.hero).toBe('firefly');

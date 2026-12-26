@@ -60,6 +60,10 @@
   --accent: var(--color-hero-breakspin);
 }
 
+.hero-card[data-hero='redstorm'] {
+  --accent: var(--color-hero-redstorm);
+}
+
 /* the middle hero stands in a pool of their own light */
 .hero-card[data-depth='0'] {
   z-index: 3;
@@ -136,12 +140,13 @@
     drop-shadow(0 0 var(--glow-spread) color-mix(in srgb, var(--accent) 55%, transparent));
 }
 
-/* Bokator's, the Angkor Warrior's and Break Spin's frames are 112 px tall with their feet in the same place, so
-   their window starts 32 px lower; on the side cards they bounce in their guard, one row of six
+/* Bokator's, the Angkor Warrior's, Break Spin's and Red Storm's frames are 112 px tall with their feet in
+   the same place, so their window starts 32 px lower; on the side cards they bounce in their guard, one row of six
    drawn frames (card_idle.png, from tools/hero_cards) */
 .hero-card[data-hero='bokator'] .hero-art,
 .hero-card[data-hero='angkor'] .hero-art,
-.hero-card[data-hero='breakspin'] .hero-art {
+.hero-card[data-hero='breakspin'] .hero-art,
+.hero-card[data-hero='redstorm'] .hero-art {
   background-size: calc(var(--px) * 768px) calc(var(--px) * 112px);
   background-position: 0 calc(var(--px) * -32px);
 }
@@ -151,15 +156,17 @@
    it is drawn over the crest, which his raised blade reaches */
 .hero-card[data-hero='bokator'][data-depth='0'] .hero-art,
 .hero-card[data-hero='angkor'][data-depth='0'] .hero-art,
-.hero-card[data-hero='breakspin'][data-depth='0'] .hero-art {
+.hero-card[data-hero='breakspin'][data-depth='0'] .hero-art,
+.hero-card[data-hero='redstorm'][data-depth='0'] .hero-art {
   position: relative;
   z-index: 1;
   animation: hero-idle var(--duration-sprite-idle) var(--easing-step-6) infinite;
 }
 
-/* the Angkor Warrior's dav, raised, burns up above the window, so his starts 18 px higher, over the
-   top of the frame, to show the star that flares at its point */
-.hero-card[data-hero='angkor'][data-depth='0'] .hero-art {
+/* the Angkor Warrior's dav, raised, burns up above the window, and Red Storm's hook swings through
+   there, so theirs starts 18 px higher, over the top of the frame, to show them whole */
+.hero-card[data-hero='angkor'][data-depth='0'] .hero-art,
+.hero-card[data-hero='redstorm'][data-depth='0'] .hero-art {
   height: calc(var(--px) * 98px);
   margin-top: calc(var(--px) * -18px);
   background-position: 0 calc(var(--px) * -14px);

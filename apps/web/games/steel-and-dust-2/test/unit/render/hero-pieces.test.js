@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { HERO_ATLAS } from '../../../src/data/hero-atlas/index.js';
-import { HERO_SPRITES } from '../../../src/data/hero-sprites.js';
+import { frameWidthOf, HERO_SPRITES } from '../../../src/data/hero-sprites.js';
+import { heroById } from '../../../src/data/heroes.js';
 import { PIXEL } from '../../../src/render/fx/fine-pixels.js';
 import { drawHeroFrame } from '../../../src/render/fighters/hero-sprites.js';
 
@@ -21,11 +22,13 @@ function drawnPieces(sheet, frame) {
 const onScreenPixel = (value) => Math.abs(value / PIXEL - Math.round(value / PIXEL)) < 1e-9;
 
 // each sheet pixel of the piece falls on the screen pixel it fell on drawn as its whole frame
-function misplaced(pieces, { name, row, index }) {
-  const { feetX, feetY, frameHeight, scale } = HERO_SPRITES;
+function misplaced(hero, { name, row, index }) {
+  const { feetY, frameHeight, scale } = HERO_SPRITES;
+  const pieces = HERO_ATLAS[hero];
+  const feetX = frameWidthOf(heroById(hero)) / 2;
   const height = pieces[name][0];
   const [sx, sy, width, tall, left, top] = pieces[name][1 + row][index];
-  const sheet = { pieces, images: { [name]: {} }, tints: null, ready: true };
+  const sheet = { pieces, images: { [name]: {} }, feetX, tints: null, ready: true };
   const [call] = drawnPieces(sheet, { frame: [name, index], row });
   const frameTop = -(feetY + height - frameHeight) * scale;
   const expected = [sx, sy, width, tall, -feetX * scale + left * scale, frameTop + top * scale];
@@ -41,7 +44,7 @@ describe('a Shade drawn from its packed strips', () => {
       for (const [name, [, ...rows]] of Object.entries(pieces)) {
         rows.forEach((frames, row) =>
           frames.forEach((_, index) => {
-            expect(misplaced(pieces, { name, row, index }), `${hero} ${name} ${row} ${index}`).toBe(
+            expect(misplaced(hero, { name, row, index }), `${hero} ${name} ${row} ${index}`).toBe(
               false,
             );
           }),

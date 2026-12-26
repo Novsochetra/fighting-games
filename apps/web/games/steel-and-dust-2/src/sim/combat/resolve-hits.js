@@ -3,6 +3,7 @@ import { activeEnd } from '../../data/moves/define-move.js';
 import { isHeavyMove } from '../../data/moves/heavy-moves.js';
 import { strikePharaohSpells } from '../bosses/pharaoh-targets.js';
 import { isPlayer } from '../fighters/loadout.js';
+import { startReel } from '../fighters/reel.js';
 import { addFloatText, addRing } from '../fx/effects.js';
 import { addSparks } from '../fx/particles.js';
 import { strikeRoad } from '../hazards/road-props.js';
@@ -129,6 +130,11 @@ function followUpOnHit(game, { attacker, move }) {
   if (!attacker.durabilityUsed) {
     attacker.durabilityUsed = true;
     useDurability(game, attacker);
+  }
+
+  if (move.reel) {
+    startReel(attacker, move.reel);
+    return;
   }
 
   stopOrBounce(attacker, move, strikeEnd);

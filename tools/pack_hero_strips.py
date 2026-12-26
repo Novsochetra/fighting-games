@@ -44,9 +44,10 @@ const { HEROES } = await import(process.argv[2]);
 const heroes = HEROES.map((hero) => [
   hero.id,
   data.stripsOf(hero).map((name) => [name, data.stripPath(hero, name), data.packedStripPath(hero, name), data.stripRows(name, hero)]),
+  hero.frameWidth ?? data.HERO_SPRITES.frameWidth,
   Object.entries(hero.cards.cutFrom ?? {}).map(([slot, name]) => [hero.cards[slot], data.stripPath(hero, name), data.stripRows(name, hero)]),
 ]);
-console.log(JSON.stringify({ frameWidth: data.HERO_SPRITES.frameWidth, heroes }));
+console.log(JSON.stringify(heroes));
 """
 
 
@@ -104,15 +105,15 @@ def pack_hero(hero_id, strips, frame_width):
 
 def main():
     os.makedirs(ATLAS, exist_ok=True)
-    table = read_strips()
+    heroes = read_strips()
     before = after = 0
-    for hero_id, strips, cards in table['heroes']:
-        grid, packed = pack_hero(hero_id, strips, table['frameWidth'])
+    for hero_id, strips, frame_width, cards in heroes:
+        grid, packed = pack_hero(hero_id, strips, frame_width)
         before, after = before + grid, after + packed
         cut_cards(cards)
     index = os.path.join(ATLAS, 'index.js')
     with open(index, 'w') as out:
-        out.write(index_text(sorted(hero_id for hero_id, *_ in table['heroes'])))
+        out.write(index_text(sorted(hero_id for hero_id, *_ in heroes)))
     subprocess.run(['npx', 'prettier', '--write', '--log-level', 'warn', index], cwd=ROOT, check=True)
     print(f'all strips unpacked: {before * 4 / 2**20:.0f} MB -> {after * 4 / 2**20:.0f} MB')
 

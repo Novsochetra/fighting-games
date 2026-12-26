@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { frameCount, HERO_SPRITES, stripRows, stripsOf } from '../../../src/data/hero-sprites.js';
+import {
+  frameCount,
+  frameWidthOf,
+  HERO_SPRITES,
+  stripRows,
+  stripsOf,
+} from '../../../src/data/hero-sprites.js';
 import { HEROES, heroById } from '../../../src/data/heroes.js';
 import { WEAPON_IDS } from '../../../src/data/weapons/index.js';
 
@@ -24,9 +30,18 @@ describe("the strips a hero's sheet loads", () => {
     expect(own.map(frameCount)).toEqual([5, 11, 6]);
   });
 
-  it('has a row for every weapon, but one for a bare-handed hero and for an ultimate', () => {
+  it("loads Red Storm's own strips in frames wide enough for his chain, his feet in the middle", () => {
+    const own = ['hook_pull', 'hook_kick', 'red_whirl', 'storm_rise', 'diving_hook', 'storm_shade'];
+    expect(stripsOf(heroById('redstorm'))).toEqual(expect.arrayContaining(own));
+    expect(own.map(frameCount)).toEqual([15, 3, 11, 6, 8, 5]);
+    expect(frameWidthOf(heroById('redstorm'))).toBe(352);
+    expect(frameWidthOf(heroById('moss'))).toBe(HERO_SPRITES.frameWidth);
+  });
+
+  it('has a row for every weapon, but one for a hero who keeps his own and for an ultimate', () => {
     expect(stripRows('idle', heroById('moss'))).toBe(WEAPON_IDS.length);
     expect(stripRows('ult', heroById('moss'))).toBe(1);
     expect(stripRows('idle', heroById('breakspin'))).toBe(1);
+    expect(stripRows('idle', heroById('redstorm'))).toBe(1);
   });
 });

@@ -1,5 +1,6 @@
 // @vitest-environment happy-dom
 import { describe, expect, it } from 'vitest';
+import { HEROES } from '../../../src/data/heroes.js';
 import { bootArt } from '../../../src/ui/loading/boot-art.js';
 import { LOADER_TIMING } from '../../../src/ui/loading/loader-gate.js';
 import { openBootPage, settle } from '../../support/boot-page.js';
@@ -37,7 +38,7 @@ describe('the menus before their art is in', () => {
     const drawn = [...document.querySelectorAll('.hero-card')]
       .flatMap((card) => [...card.getAttribute('style').matchAll(/url\(([^)]+)\)/g)])
       .map(([, url]) => url.slice(url.indexOf('assets/')));
-    expect(drawn).toHaveLength(16);
+    expect(drawn).toHaveLength(HEROES.length * 2);
     expect(bootArt()).toEqual(expect.arrayContaining(drawn));
   });
 });

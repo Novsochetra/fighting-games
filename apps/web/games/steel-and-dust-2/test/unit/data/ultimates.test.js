@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { FX_SPRITES, fxLength } from '../../../src/data/fx-sprites.js';
-import { HERO_SPRITES } from '../../../src/data/hero-sprites.js';
+import { frameWidthOf, HERO_SPRITES } from '../../../src/data/hero-sprites.js';
 import { HEROES } from '../../../src/data/heroes.js';
 import { ULTIMATES, ultimateOf } from '../../../src/data/ultimates/index.js';
 import { pngSize } from '../../support/png-size.js';
@@ -22,6 +22,7 @@ describe('the ultimates', () => {
       'Pounding the Lion',
       'Thousand Cuts',
       'Shadow Crew',
+      'Crimson Storm',
     ]);
     expect(ultimateOf('nobody')).toBe(ULTIMATES.moss);
   });
@@ -43,20 +44,21 @@ describe('the ultimates', () => {
     }
   });
 
-  it("has an ultimate strip for every hero but Bokator, the hero frames' width and at least their height", () => {
+  it("has an ultimate strip for every hero but Bokator, his frames' width and at least their height", () => {
     const withStrips = HEROES.filter((hero) => hero.ultStrip);
     expect(HEROES.filter((hero) => !hero.ultStrip).map((hero) => hero.id)).toEqual(['bokator']);
     for (const hero of withStrips) {
       const { width, height } = pngSize(GAME_ROOT + hero.ultStrip);
-      expect(width, hero.id).toBe(HERO_SPRITES.frameWidth * HERO_SPRITES.frames.ult);
+      expect(width, hero.id).toBe(frameWidthOf(hero) * HERO_SPRITES.frames.ult);
       expect(height, hero.id).toBeGreaterThanOrEqual(HERO_SPRITES.frameHeight);
     }
 
-    // only the Angkor Warrior's raised dav and Break Spin's kick over his head need the room
+    // only the Angkor Warrior's raised dav, Break Spin's kick over his head and Red Storm's hook
+    // whirling over his need the room
     const taller = withStrips.filter(
       (hero) => pngSize(GAME_ROOT + hero.ultStrip).height > HERO_SPRITES.frameHeight,
     );
-    expect(taller.map((hero) => hero.id)).toEqual(['angkor', 'breakspin']);
+    expect(taller.map((hero) => hero.id)).toEqual(['angkor', 'breakspin', 'redstorm']);
   });
 
   it('has an effect strip for every effect, as long as its frames say', () => {

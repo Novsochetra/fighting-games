@@ -1,14 +1,12 @@
 import { BREAKSPIN_HEAVY_ART as ART } from '../../art/heavy-fx/breakspin.js';
 import { SHADOW_CREW } from '../../data/ultimates/shadow-crew.js';
-import { clamp } from '../../lib/math.js';
 import { applyHit } from '../combat/apply-hit.js';
 import { playUltStrike } from '../combat/hit-sound.js';
-import { arenaBounds } from '../fighters/arena-bounds.js';
 import { bodyPoint } from '../fighters/body-point.js';
-import { groundAt } from '../stage/terrain.js';
 import { addBurst } from '../summons/bursts.js';
 import { CREW_BLOWS, crewBlowAt } from './crew-timing.js';
 import { rushTargets } from './lion-rush.js';
+import { moveAlong, rushSpot, rushTarget } from './rush-spot.js';
 
 const { zipTicks, blow: BLOW } = SHADOW_CREW;
 // px from a raider he strikes it from, and how far on he goes with nobody there
@@ -20,36 +18,7 @@ export function startCrewRush(game, player) {
   player.crewRush = { targets: rushTargets(game, player), from: null, spot: null, slowMotion: 0 };
 }
 
-export function crewTarget(player, index) {
-  const alive = player.crewRush.targets.filter(
-    (target) => target.state !== 'ko' && !target.removed,
-  );
-
-  return alive.length ? alive[index % alive.length] : null;
-}
-
-// he keeps to the side he comes from, so he drives them on; past a screen edge he takes the other
-function blowSpot(game, player, index) {
-  const target = crewTarget(player, index);
-  const { min, max } = arenaBounds(game, player);
-  if (!target) {
-    const x = clamp(player.x + player.facing * STEP_ON, min, max);
-
-    return { x, y: groundAt(game.terrain, x), target, facing: player.facing };
-  }
-
-  const side = target.x >= player.x ? 1 : -1;
-  const reach = REACH * target.scale;
-  const near = target.x - side * reach;
-  const x = near < min || near > max ? target.x + side * reach : near;
-
-  return {
-    x: clamp(x, min, max),
-    y: Math.min(target.y, groundAt(game.terrain, x)),
-    target,
-    facing: target.x >= x ? 1 : -1,
-  };
-}
+export const crewTarget = (player, index) => rushTarget(player.crewRush, index);
 
 export function fireImage(player, index) {
   player.afterimages.push({
@@ -80,15 +49,14 @@ export function runCrewRush(game, player, time) {
   const { crewRush: rush } = player;
   if (time === blow.start) {
     rush.from = { x: player.x, y: player.y };
-    rush.spot = blowSpot(game, player, index);
+    const target = crewTarget(player, index);
+    rush.spot = rushSpot(game, player, { target, reach: REACH, stepOn: STEP_ON });
     player.facing = rush.spot.facing;
   }
 
   const since = time - blow.start;
   if (since < zipTicks) {
-    const along = (since + 1) / zipTicks;
-    player.x = rush.from.x + (rush.spot.x - rush.from.x) * along;
-    player.y = rush.from.y + (rush.spot.y - rush.from.y) * along;
+    moveAlong(player, rush, (since + 1) / zipTicks);
     fireImage(player, index + since);
   }
 

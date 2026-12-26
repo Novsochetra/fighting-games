@@ -8,7 +8,7 @@ import { addDust } from '../fx/particles.js';
 import { groundAt } from '../stage/terrain.js';
 import { addBurst } from '../summons/bursts.js';
 import { castFireShadow } from '../summons/fire-shadows.js';
-import { finishUlt, hitEveryTarget } from './common.js';
+import { endSlowMotion, finishUlt, hitEveryTarget } from './common.js';
 import { crewTarget, fireImage, runCrewRush, startCrewRush } from './crew-rush.js';
 import {
   crewFrame,
@@ -31,11 +31,6 @@ const WAVE_BEHIND = 12;
 const BEAMS_SCALE = 2.4;
 // with nobody left standing his shadows strike the air this far either side of him
 const EMPTY_REACH = 30;
-
-// slow motion runs one tick in three, which would hold the screen in its black for over a second
-function endSlowMotion(game) {
-  game.slowMotion = 0;
-}
 
 function lightFist(game, player) {
   const at = bodyPoint(player, FLAME_AT);

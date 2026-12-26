@@ -9,6 +9,7 @@ import { BREAKSPIN_STYLE } from './breakspin.js';
 import { EMBER_STYLE } from './ember.js';
 import { FIREFLY_STYLE } from './firefly.js';
 import { MOSS_STYLE } from './moss.js';
+import { REDSTORM_STYLE } from './redstorm.js';
 
 export const STYLES = {
   moss: MOSS_STYLE,
@@ -19,6 +20,7 @@ export const STYLES = {
   bokator: BOKATOR_STYLE,
   angkor: ANGKOR_STYLE,
   breakspin: BREAKSPIN_STYLE,
+  redstorm: REDSTORM_STYLE,
 };
 
 // every Shade's take on every weapon, built once: STYLED_MOVES[heroId][weaponId][moveId]

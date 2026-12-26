@@ -13,7 +13,7 @@ import { drawSurfacing } from './fighters/surfacing.js';
 import { drawTrail } from './fighters/trail.js';
 import { drawWaderMark } from './fighters/wader-mark.js';
 import { wades } from './fighters/wading.js';
-import { castingHero, heroDim, nightOf } from './fighters/world-dims.js';
+import { castingHero, heroDim, nightOf, raiderInk } from './fighters/world-dims.js';
 import { enemyTintOf } from './fighters/zone-tint.js';
 import { drawCarvings } from './fx/carvings.js';
 import { drawEchoes } from './fx/echoes.js';
@@ -59,6 +59,7 @@ export function drawOneFighter(painter, { game, view, fighter, cameraX, shade = 
           floor: floorBelow(game.terrain, fighter.x, fighter.y),
           shade,
           ground: groundAt(game.terrain, fighter.x),
+          ink: raiderInk(game),
           zoneTint: fighter.side === 'player' ? null : enemyTintOf(game, view, fighter),
           fx: view.backdrops?.[missionOf(game).theme]?.zoneScenes?.fx,
         }),

@@ -8,6 +8,7 @@ import { drawWaterBefore } from '../../../src/render/draw-waters.js';
 import { keepMissionEnemies } from '../../../src/render/fighters/enemy-sheets.js';
 import { spawnEnemy } from '../../../src/sim/stage/spawn-enemy.js';
 import { LAND_AT, WAVE_AT } from '../../../src/sim/ultimates/crew-timing.js';
+import { CUT_AT, KNEEL_AT } from '../../../src/sim/ultimates/storm-timing.js';
 import { FakeImage } from '../../support/fake-image.js';
 import { RecordingCanvas } from '../../support/recording-canvas.js';
 import { createPlayingGame, runTicks } from '../../support/test-game.js';
@@ -101,5 +102,36 @@ describe("the night of Break Spin's ultimate", () => {
     expect(drawWaterBefore).not.toHaveBeenCalled();
     drawAt(WAVE_AT);
     expect(drawWaterBefore).toHaveBeenCalledOnce();
+  });
+});
+
+function raidersDrawnAt(stateTime, hpBarTime = 0) {
+  const { view, log } = recordedView();
+  const game = roadWithRaidersAndCoin('redstorm', stateTime);
+  keepMissionEnemies(view.enemySheets, game.missionIndex);
+  const raider = game.fighters.find(({ state }) => state === 'idle');
+  raider.hpBarTime = hpBarTime;
+  log.length = 0;
+  drawFighters(view.painter, { game, view, cameraX: game.camera.x });
+
+  const { file } = ENEMY_SPRITES[raider.def.sprite];
+  const tints = [...view.enemySheets.tints.frames.keys()];
+
+  return {
+    log: [...log],
+    inOwnColours: log.some((call) => call.includes(`img(${file}`)),
+    inInk: tints.some((key) => key.includes(`|${HERO_THEMES.redstorm.ult.ink}|`)),
+  };
+}
+
+describe("the crimson screen of Red Storm's ultimate", () => {
+  it('shows the raiders as shapes of ink while his cuts light up, and no other time', () => {
+    expect(raidersDrawnAt(CUT_AT)).toMatchObject({ inInk: true, inOwnColours: false });
+    expect(raidersDrawnAt(KNEEL_AT)).toMatchObject({ inInk: false, inOwnColours: true });
+  });
+
+  it('hides their health bars with the rest of the world', () => {
+    expect(raidersDrawnAt(CUT_AT, 60).log).toEqual(raidersDrawnAt(CUT_AT).log);
+    expect(raidersDrawnAt(KNEEL_AT, 60).log).not.toEqual(raidersDrawnAt(KNEEL_AT).log);
   });
 });

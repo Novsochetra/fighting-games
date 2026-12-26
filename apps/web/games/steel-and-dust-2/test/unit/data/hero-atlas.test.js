@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { HERO_ATLAS } from '../../../src/data/hero-atlas/index.js';
 import {
-  HERO_SPRITES,
+  frameWidthOf,
   packedStripPath,
   stripPath,
   stripsOf,
@@ -17,7 +17,7 @@ function stripMismatches(hero, name) {
   return packedMismatches({
     gridPath: new URL(stripPath(hero, name), GAME),
     packedPath: new URL(packedStripPath(hero, name), GAME),
-    frameWidth: HERO_SPRITES.frameWidth,
+    frameWidth: frameWidthOf(hero),
     frameHeight,
     rows,
   });

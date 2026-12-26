@@ -124,6 +124,12 @@ export function drawSpriteEnemy(painter, options) {
     facing: fighter.facing,
     size: spriteSize(fighter),
   };
+  if (options.ink) {
+    drawEnemyFrame(painter, sheets, { ...at, tint: options.ink });
+
+    return;
+  }
+
   drawMirages(painter, sheets, { fighter, frame: at.frame, tickCount });
   drawGuardianBehind(painter, sheets, { fighter, at, floor, tickCount });
   drawApBehind(painter, options);

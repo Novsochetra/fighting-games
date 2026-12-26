@@ -26,7 +26,7 @@ const INNER_GLOW = [
 // a heavy's own wind-up glow (heavy-glow.js)
 function glowColor(fighter, { tickCount, theme, heroId }) {
   if (fighter.state === 'ult') {
-    return theme.ult.edge;
+    return theme.ult.ink ?? theme.ult.edge;
   }
 
   const heavy = heavyGlowColor(fighter, heroId);

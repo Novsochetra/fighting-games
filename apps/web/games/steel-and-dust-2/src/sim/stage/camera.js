@@ -1,6 +1,7 @@
 import { VIEW_WIDTH } from '../../config.js';
 import { clamp } from '../../lib/math.js';
 import { leadHero } from '../coop/heroes.js';
+import { holdsScreen } from '../ultimates/storm-timing.js';
 import { missionOf } from './mission.js';
 
 const LANDED_HOLD = 24;
@@ -25,13 +26,18 @@ export function cameraTarget(game) {
   return clamp(heroesMiddle(game), left, right - VIEW_WIDTH);
 }
 
+const isCrossed = ({ fighters }) =>
+  fighters.some(
+    ({ state, storm, stateTime }) => state === 'ult' && storm && holdsScreen(stateTime),
+  );
+
 const hasLanded = (stage) => stage?.landed !== undefined && stage?.landed !== null;
 
 // once a ride lands, the camera holds the picture the heroes arrived in until they walk off
 // (`landed`, where they stood), so the screen they rode into does not slide away under them
 function holdsStill(game) {
   const { stage } = game;
-  if (stage?.exit?.phase === 'ride') {
+  if (isCrossed(game) || stage?.exit?.phase === 'ride') {
     return true;
   }
 

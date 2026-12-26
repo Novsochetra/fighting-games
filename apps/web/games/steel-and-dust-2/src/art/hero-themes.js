@@ -126,4 +126,23 @@ export const HERO_THEMES = {
       flash: '#fff6d8',
     },
   },
+  // crimson from the hook's edge to the night; as his cuts light up the night turns to `blackout`
+  // and the raiders to `ink`, which edges him all through his ultimate
+  redstorm: {
+    blade: '#ff3b47',
+    glow: '#ff5a62',
+    glowDim: '#a01428',
+    spark: '#ffd0d0',
+    aura: { every: 9, color: '#e0283a' },
+    ult: {
+      dim: '#3a0412',
+      blackout: '#700618',
+      ink: '#160208',
+      band: '#1a0208',
+      edge: '#ffc8c8',
+      streak: '#d6182c',
+      title: '#ffe2e2',
+      flash: '#ffe2e2',
+    },
+  },
 };

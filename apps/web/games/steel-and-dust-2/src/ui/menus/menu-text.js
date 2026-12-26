@@ -1,6 +1,8 @@
+import { heroById } from '../../data/heroes.js';
 import { rankOf } from '../../data/leaderboard.js';
 import { missionPlace } from '../../data/missions/road.js';
-import { WEAPONS } from '../../data/weapons/index.js';
+import { shownWeapon } from '../../data/weapons/own-weapon.js';
+import { heroIdOf } from '../../sim/coop/heroes.js';
 import { hasLivesLeft, heartsLeft } from '../../sim/stage/lives.js';
 
 function titleTip({ ui, fullscreen, isIos, padConnected }) {
@@ -73,5 +75,7 @@ export function overNoteHtml(game, onlineRank = null) {
 }
 
 export function weaponButtonLabel(game) {
-  return `Weapon: ${WEAPONS[game.player.weapon.id].name}`;
+  const hero = heroById(heroIdOf(game, game.player));
+
+  return `Weapon: ${shownWeapon(hero, game.player.weapon.id).name}`;
 }

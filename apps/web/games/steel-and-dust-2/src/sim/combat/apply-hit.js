@@ -44,7 +44,8 @@ function chargeMeters(game, hit, damage) {
 }
 
 function freezeOnHit({ attacker, target, move }, damage) {
-  target.hp -= damage;
+  const least = move.spares ? Math.min(target.hp, 1) : -Infinity;
+  target.hp = Math.max(target.hp - damage, least);
   target.hpBarTime = 90;
   target.flashTime = 4;
   attacker.hitstop = move.hitstop;

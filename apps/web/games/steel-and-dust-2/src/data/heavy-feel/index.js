@@ -6,6 +6,7 @@ import { BREAKSPIN_HEAVY_FEEL } from './breakspin.js';
 import { EMBER_HEAVY_FEEL } from './ember.js';
 import { FIREFLY_HEAVY_FEEL } from './firefly.js';
 import { MOSS_HEAVY_FEEL } from './moss.js';
+import { REDSTORM_HEAVY_FEEL } from './redstorm.js';
 
 export const HEAVY_FEEL = {
   moss: MOSS_HEAVY_FEEL,
@@ -16,4 +17,5 @@ export const HEAVY_FEEL = {
   bokator: BOKATOR_HEAVY_FEEL,
   angkor: ANGKOR_HEAVY_FEEL,
   breakspin: BREAKSPIN_HEAVY_FEEL,
+  redstorm: REDSTORM_HEAVY_FEEL,
 };

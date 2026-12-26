@@ -1,5 +1,6 @@
 import { heroById } from '../heroes.js';
 import { ABSOLUTE_ZERO } from './absolute-zero.js';
+import { CRIMSON_STORM } from './crimson-storm.js';
 import { THOUSAND_CUTS } from './thousand-cuts.js';
 import { PHOENIX_PYRE } from './phoenix-pyre.js';
 import { POUNDING_LION } from './pounding-lion.js';
@@ -17,6 +18,7 @@ export const ULTIMATES = {
   bokator: POUNDING_LION,
   angkor: THOUSAND_CUTS,
   breakspin: SHADOW_CREW,
+  redstorm: CRIMSON_STORM,
 };
 
 export const ULT_START_STATES = new Set([

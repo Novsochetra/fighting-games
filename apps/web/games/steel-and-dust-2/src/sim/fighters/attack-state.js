@@ -13,6 +13,7 @@ import { throwMoveFires } from '../summons/move-fires.js';
 import { SIGNATURE_STRIKES } from '../summons/signatures.js';
 import { endMove } from './actions.js';
 import { arenaBounds } from './arena-bounds.js';
+import { reelIn } from './reel.js';
 import { floorUnder } from './terrain-motion.js';
 
 function lunge(_game, fighter, move) {
@@ -119,6 +120,10 @@ export function updateAttack(game, fighter) {
   const time = fighter.moveTime;
   if (time === Math.max(0, move.startup - swingLeadTicks(fighter, move))) {
     playSwing(game, fighter, move);
+  }
+
+  if (move.reelsIn && time < move.startup) {
+    reelIn(game, fighter);
   }
 
   if (time === move.startup) {

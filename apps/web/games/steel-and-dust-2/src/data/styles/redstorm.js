@@ -1,0 +1,72 @@
+import { REDSTORM_TECHNIQUES } from './techniques/redstorm.js';
+
+// a street fighter with a hook on a chain: the reach of a spear and the edge of a sword. He strikes
+// from outside a raider's reach and drags in whoever stays there. He keeps to his own weapon, so only
+// the sword's moves, which his grew from, are ever used
+export const REDSTORM_STYLE = {
+  name: 'Crimson Chain',
+  summary: 'A hook on a long chain. Hits from far away, pulls raiders in and kicks them out.',
+  tempo: { startup: 1.05, recovery: 1, damage: 1, hitstop: 0, reach: 5 },
+  moves: {
+    L1: { name: 'Hook Slash' },
+    L2: { name: 'Chain Whip', hitbox: [4, -34, 26, 22] },
+    L3: { name: 'Hook Spin' },
+    L4: { name: 'Hook Thrust', hitbox: [6, -34, 36, 14] },
+    L5: { name: 'Rising Hook' },
+    LLK: { name: 'Red Dragon' },
+    // his first two heavies keep a raider on his feet and near, in reach of the whirl or the lash
+    K1: { name: 'Reaper', knockback: [1.2, 0] },
+    K2: {
+      name: 'Hook Cyclone',
+      hitbox: [-28, -40, 58, 40],
+      knockback: [0.6, 0],
+      knockdown: false,
+      finalKnockback: [0.8, 0],
+      cycle: [1, 4],
+      cycleTicks: 3,
+      settle: 5,
+    },
+    K3: { name: 'Chain Lash', hitbox: [2, -38, 34, 34], waveDamage: 0, damage: 14 },
+    C1: {
+      name: 'Chain Throw',
+      startup: 12,
+      active: 6,
+      recovery: 20,
+      forward: 0,
+      afterimages: false,
+      hitbox: [6, -36, 70, 22],
+      sprite: ['hook_pull', 7],
+      settle: 8,
+    },
+    C2: {
+      name: 'Red Cyclone',
+      active: 24,
+      recovery: 18,
+      damage: 7,
+      hitbox: [-36, -34, 68, 34],
+      knockback: [0.6, -1],
+      finalKnockback: [5, -4.6],
+      multiHit: 6,
+      waveDamage: 0,
+      sprite: ['red_whirl', 5],
+      cycle: [5, 8],
+      cycleTicks: 2,
+      settle: 9,
+    },
+    UK: { name: 'Sky Hook' },
+    UL: { name: 'Red Moon' },
+    DA: { name: 'Dash Hook' },
+    AL: { name: 'Air Hook' },
+    AL3: { name: 'Air Spin', cycle: [1, 4], cycleTicks: 3 },
+    AK: { name: 'Meteor Hook' },
+    ADK: { name: 'Hook Plunge' },
+    ADL: { name: 'Pogo Hook' },
+  },
+  techniques: REDSTORM_TECHNIQUES,
+  tryCombos: [
+    'K J: Hook Pull, the hook drags them in and a kick sends them flying',
+    'J J J J J, hold ↑ to follow, Air J J J, then Air K J: the Diving Hook',
+    'K K J: Red Whirl, a chain that hits on both sides',
+    'Hold K: Chain Throw, a long hit straight ahead. Hold K to max: Red Cyclone',
+  ],
+};

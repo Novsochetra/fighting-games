@@ -1,6 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import { heroDim, isPitchDark, nightOf } from '../../../../src/render/fighters/world-dims.js';
+import {
+  heroDim,
+  isPitchDark,
+  nightOf,
+  raiderInk,
+} from '../../../../src/render/fighters/world-dims.js';
+import { HERO_THEMES } from '../../../../src/art/hero-themes.js';
 import { LAND_AT, WAVE_AT } from '../../../../src/sim/ultimates/crew-timing.js';
+import { CUT_AT, FALL_AT, KNEEL_AT } from '../../../../src/sim/ultimates/storm-timing.js';
 
 function loosing(hero, { ultFreeze = 0, stateTime = 0, state = 'ult' } = {}) {
   const player = { state, stateTime };
@@ -13,6 +20,26 @@ describe('the dark an ultimate lays over the world', () => {
     expect(isPitchDark(loosing('breakspin', { ultFreeze: 20 }))).toBe(true);
     expect(isPitchDark(loosing('breakspin', { stateTime: LAND_AT }))).toBe(true);
     expect(isPitchDark(loosing('breakspin', { stateTime: WAVE_AT }))).toBe(false);
+  });
+
+  it("turns crimson as Red Storm's cuts light up, with the raiders as shapes of ink", () => {
+    const { ult } = HERO_THEMES.redstorm;
+    const cutting = loosing('redstorm', { stateTime: CUT_AT });
+    expect(isPitchDark(cutting)).toBe(true);
+    expect(heroDim(cutting, cutting.player).color).toBe(ult.blackout);
+    expect(raiderInk(cutting)).toBe(ult.ink);
+
+    for (const stateTime of [KNEEL_AT, FALL_AT]) {
+      const game = loosing('redstorm', { stateTime });
+      expect(isPitchDark(game)).toBe(false);
+      expect(heroDim(game, game.player).color).toBe(ult.dim);
+      expect(raiderInk(game)).toBeNull();
+    }
+  });
+
+  it('leaves the raiders their own colours in every other black', () => {
+    expect(raiderInk(loosing('breakspin', { stateTime: LAND_AT }))).toBeNull();
+    expect(raiderInk(loosing('moss'))).toBeNull();
   });
 
   it('never goes pitch black for a hero with no night of their own, or with no ultimate loose', () => {

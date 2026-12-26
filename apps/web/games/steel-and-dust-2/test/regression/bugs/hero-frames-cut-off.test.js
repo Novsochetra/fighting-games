@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   frameCount,
-  HERO_SPRITES,
+  frameWidthOf,
   stripPath,
   stripRows,
   stripsOf,
@@ -16,9 +16,8 @@ import { readPngAlpha } from '../../support/png-alpha.js';
 // most, a spear's butt on the ground or the last specks of a fading arc
 const MOST_ON_AN_EDGE = 3;
 const GAME = new URL('../../../', import.meta.url);
-const { frameWidth } = HERO_SPRITES;
 
-function onEdges({ image, height }, { left, top }) {
+function onEdges({ image, frameWidth, height }, { left, top }) {
   const filled = (x, y) => (image.alpha(left + x, top + y) > 0 ? 1 : 0);
   const edges = { top: 0, bottom: 0, left: 0, right: 0 };
   for (let x = 0; x < frameWidth; x++) {
@@ -37,7 +36,8 @@ function onEdges({ image, height }, { left, top }) {
 function cutFrames(hero, strip) {
   const image = readPngAlpha(new URL(stripPath(hero, strip), GAME));
   const rows = stripRows(strip, hero);
-  const sheet = { image, height: image.height / rows };
+  const frameWidth = frameWidthOf(hero);
+  const sheet = { image, frameWidth, height: image.height / rows };
   const cut = [];
   for (let row = 0; row < rows; row++) {
     for (let frame = 0; frame < frameCount(strip); frame++) {

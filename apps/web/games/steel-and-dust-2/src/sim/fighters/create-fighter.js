@@ -31,6 +31,8 @@ function combatFlags() {
     airDashUsed: false,
     dashChain: 0,
     dashFrame: null,
+    reeled: [],
+    reelFrame: null,
     pogoCount: 0,
   };
 }
