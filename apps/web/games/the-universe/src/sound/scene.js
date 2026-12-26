@@ -1,7 +1,6 @@
 import { liftOf } from '../input/lift-keys.js';
 import { isWatching } from '../sim/dawn-story.js';
 
-const TOP_SPEED = 9000;
 const STORY_ENDS = 1085;
 
 function onGround(game) {
@@ -25,16 +24,19 @@ function onGround(game) {
   };
 }
 
+function inShip({ ship, opt }) {
+  return { drive: ship.power, lift: ship.hover, rush: ship.warp, isShipShown: opt.ship };
+}
+
 export function readScene(game, ui) {
   return {
     mode: game.mode,
     isStory: game.T < STORY_ENDS && isWatching(game.mode),
-    throttle: Math.log1p(Math.abs(game.sail.speed)) / Math.log1p(TOP_SPEED),
     isPlaying: ui.playing,
     isLampOn: game.opt.lamp,
     isPanelOpen: !!ui.open,
     isGuideOpen: ui.guide.isOpen,
     isStudying: !!ui.card,
-    ...(game.mode === 'ground' ? onGround(game) : null),
+    ...(game.mode === 'ground' ? onGround(game) : inShip(game)),
   };
 }

@@ -73,8 +73,8 @@ repo root).
   `hud/inspect/`: the frame round what you point at, and the panel about it.
 - `src/ui.js`, `src/tape.js`: the panels and the ribbon of time.
 - `src/sound/`: what is heard when. `mix.js` picks the song and the sounds of the place, `cues.js`
-  the short sounds, `player.js` plays them with Howler
-  (`packages/howler/`).
+  the short sounds, `engine.js` how the ship's engine follows its flames, and `player.js` plays them
+  with Howler (`packages/howler/`).
 - `src/vendor/`: Three.js 0.169 as it ships, with its licence.
 - `assets/fonts/`: Launch Plate, the one font of the game, drawn for it: `launch-plate.woff2` for
   titles and buttons, `launch-plate-text.woff2`, a thinner cut, for text.
@@ -85,6 +85,9 @@ The four songs of the places in `assets/sound/` are written in [Strudel](https:/
 files. Their code is in `concepts/the-universe/music/`: paste one in Strudel to hear and change it.
 Strudel itself is not in the game, as its licence (AGPL-3.0) would then cover the game too.
 The short sounds and the loops are made by code, for this game.
+
+The ship has a file of its own, `ship.mp3`: four loops that follow its power, its speed and its lift,
+and a sound for each thing it does. How it is made is in `concepts/the-universe/ship/`.
 
 The Begin journey is told by a narrator. Each scene of it (`src/data/dawn-captions.js`) has a line of
 the voice in `narrator.mp3` and music in `scenes.mp3`, which `src/sound/teller.js` starts together. The

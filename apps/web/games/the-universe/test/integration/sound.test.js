@@ -27,6 +27,7 @@ class FakeHowl {
     this.sounding = new Map();
     this.played = [];
     this.ends = new Map();
+    this.rates = new Map();
     made.push(this);
   }
 
@@ -44,6 +45,10 @@ class FakeHowl {
 
   volume(level, id) {
     this.sounding.set(id, level);
+  }
+
+  rate(rate, id) {
+    this.rates.set(id, rate);
   }
 
   pause(id) {
@@ -162,6 +167,52 @@ describe('the story of the beginning', () => {
 
     expect(file('narrator').played).toEqual([]);
     expect(file('scenes').played).toEqual(['dust']);
+  });
+});
+
+const SHIP = { mode: 'ship', drive: 0.12, rush: 0, lift: 0, isShipShown: true };
+
+describe('the sound of the ship', () => {
+  it('loads as the player boards, and wakes', () => {
+    const sound = start();
+    hearFor(sound, { mode: 'orbit' }, 1);
+    expect(file('ship')).toBeUndefined();
+
+    hearFor(sound, SHIP, 1);
+    expect(file('ship').played).toEqual(['wake', 'idle', 'burn']);
+  });
+
+  it('kicks and winds up its pitch as the throttle opens', () => {
+    const sound = start();
+    hearFor(sound, SHIP, 1);
+    const burn = file('ship').played.indexOf('burn') + 1;
+    const coasting = { level: file('ship').sounding.get(burn), rate: file('ship').rates.get(burn) };
+    hearFor(sound, { ...SHIP, drive: 0.8 }, 2);
+
+    expect(file('ship').played).toContain('surge');
+    expect(file('ship').sounding.get(burn)).toBeGreaterThan(coasting.level);
+    expect(file('ship').rates.get(burn)).toBeGreaterThan(coasting.rate);
+  });
+
+  it('lets a jet end that has all but died away', () => {
+    const sound = start();
+    hearFor(sound, { ...SHIP, lift: 1 }, 1);
+    const jet = file('ship').played.indexOf('hover') + 1;
+    expect(file('ship').sounding.has(jet)).toBe(true);
+
+    hearFor(sound, { ...SHIP, lift: 0.0001 }, 2);
+    expect(file('ship').sounding.has(jet)).toBe(false);
+  });
+
+  it('stops as the player leaves it, and starts anew the next time', () => {
+    const sound = start();
+    hearFor(sound, SHIP, 1);
+    hearFor(sound, { mode: 'orbit' }, 3);
+    expect(file('ship').sounding.size).toBe(0);
+
+    hearFor(sound, SHIP, 1);
+    const idles = file('ship').played.filter((name) => name === 'idle');
+    expect(idles).toHaveLength(2);
   });
 });
 

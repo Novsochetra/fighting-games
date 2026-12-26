@@ -5,6 +5,8 @@ import {
   CUE_SPANS_MS,
   LOOP_SPANS_MS,
   MOMENT_CUES,
+  SHIP_CUE_SPANS_MS,
+  SHIP_LOOP_SPANS_MS,
   SONG_SPANS_MS,
   SOUND_FOLDER,
   STORY_SPANS_MS,
@@ -23,6 +25,7 @@ describe('the sound files', () => {
     const files = [
       'cues',
       'loops',
+      'ship',
       ...Object.keys(STORY_SPANS_MS),
       ...Object.keys(SONG_SPANS_MS),
     ].map((name) => `${name}.mp3`);
@@ -33,6 +36,7 @@ describe('the sound files', () => {
   it('hold sounds that do not run into each other', () => {
     expect(overlaps(CUE_SPANS_MS)).toEqual([]);
     expect(overlaps(LOOP_SPANS_MS)).toEqual([]);
+    expect(overlaps({ ...SHIP_LOOP_SPANS_MS, ...SHIP_CUE_SPANS_MS })).toEqual([]);
     expect(overlaps(STORY_SPANS_MS.scenes)).toEqual([]);
     expect(overlaps(STORY_SPANS_MS.narrator)).toEqual([]);
   });

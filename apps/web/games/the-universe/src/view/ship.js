@@ -73,6 +73,7 @@ export class Ship {
     this.gear = 1;
     this.power = 0;
     this.hover = 0;
+    this.warp = 0;
   }
 
   use(shared) {
@@ -91,6 +92,7 @@ export class Ship {
     this.power += (power - this.power) * clamp(dt * 5);
     this.hover += (hover - this.hover) * clamp(dt * 5);
     this.gear += (gear - this.gear) * clamp(dt * 2.2);
+    this.warp = warp;
     this.anim.array.set([0, this.gear, 0, 0]);
     this.anim.needsUpdate = true;
     this.own.uDrive.value = this.power;

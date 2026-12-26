@@ -24,19 +24,31 @@ export const CUE_SPANS_MS = {
   splashOut: [24626, 1554],
   stroke: [26300, 562],
   lamp: [26981, 400],
-  takeOff: [27501, 3800],
-  touchDown: [31421, 2600],
-  warp: [34141, 5650],
   scan: [39911, 1660],
 };
 
 export const LOOP_SPANS_MS = {
   wind: [300, 9000, true],
   jet: [9920, 3000, true],
-  engine: [13540, 4000, true],
   rain: [18160, 6000, true],
   sea: [24780, 12000, true],
   under: [37400, 12000, true],
+};
+
+export const SHIP_LOOP_SPANS_MS = {
+  idle: [300, 8000, true],
+  burn: [9150, 8000, true],
+  rush: [18000, 8000, true],
+  hover: [26850, 4000, true],
+};
+
+export const SHIP_CUE_SPANS_MS = {
+  wake: [31400, 2900],
+  surge: [34550, 2100],
+  leap: [36900, 5000],
+  liftOff: [42150, 5000],
+  touchDown: [47400, 2900],
+  warp: [50550, 7400],
 };
 
 // each song file has a quarter second of its other end on both sides, so the loop has no gap

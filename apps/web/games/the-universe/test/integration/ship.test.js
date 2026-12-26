@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'vitest';
+import { engineLevels } from '../../src/sound/engine.js';
+import { readScene } from '../../src/sound/scene.js';
 import { CORE, Ship } from '../../src/view/ship.js';
 import { Quaternion, Vector3 } from '../../src/vendor/three/three.module.min.js';
 
@@ -40,5 +42,16 @@ describe('the ship', () => {
   it('draws in its gear to fly', () => {
     expect(flown({ gear: 0 }).anim.array[1]).toBeLessThan(0.01);
     expect(flown({ gear: 1 }).anim.array[1]).toBeCloseTo(1);
+  });
+
+  it('is heard as it flies: its power, its speed and its lift', () => {
+    const ship = flown({ power: 1, hover: 1, warp: 0.6 });
+    const ui = { playing: true, open: undefined, card: null, guide: { isOpen: false } };
+    const scene = readScene({ mode: 'ship', T: 4400, ship, opt: { lamp: true, ship: true } }, ui);
+
+    expect(scene.drive).toBeCloseTo(1);
+    expect(scene.lift).toBeCloseTo(1);
+    expect(scene.rush).toBe(0.6);
+    expect(Object.values(engineLevels(scene)).every((level) => level > 0)).toBe(true);
   });
 });

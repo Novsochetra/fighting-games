@@ -3,7 +3,7 @@ import { cuesBetween } from '../../../src/sound/cues.js';
 import { loopLevels } from '../../../src/sound/mix.js';
 import { readScene } from '../../../src/sound/scene.js';
 
-const gameWith = ({ mode = 'ground', ground = {}, held = [], speed = 0, now = 4400 } = {}) => ({
+const gameWith = ({ mode = 'ground', ground = {}, held = [], ship = {}, now = 4400 } = {}) => ({
   mode,
   T: now,
   ground: { grounded: true, vy: 0, vel: { length: () => 3 }, ...ground },
@@ -12,8 +12,8 @@ const gameWith = ({ mode = 'ground', ground = {}, held = [], speed = 0, now = 44
   keys: new Set(held),
   planets: [{ press: 0.8 }],
   focus: 0,
-  sail: { speed },
-  opt: { lamp: true },
+  ship: { power: 0, hover: 0, warp: 0, ...ship },
+  opt: { lamp: true, ship: true },
   heights: () => ({ height: 5, depth: -5, aboveSea: 12 }),
 });
 const ui = { playing: true, open: undefined, card: null, guide: { isOpen: false } };
@@ -58,12 +58,15 @@ describe('what the sound knows of the game', () => {
     expect(readScene(gameWith({ held }), ui).lift).toBe(lift);
   });
 
-  it('reads the engine in the ship, from still to full speed', () => {
-    const throttleAt = (speed) => readScene(gameWith({ mode: 'ship', speed }), ui).throttle;
+  it('reads the engine in the ship from what its flames show', () => {
+    const ship = { power: 0.7, hover: 0.2, warp: 0.4 };
 
-    expect(throttleAt(0)).toBe(0);
-    expect(throttleAt(9000)).toBeCloseTo(1);
-    expect(throttleAt(-300)).toBe(throttleAt(300));
+    expect(readScene(gameWith({ mode: 'ship', ship }), ui)).toMatchObject({
+      drive: 0.7,
+      lift: 0.2,
+      rush: 0.4,
+      isShipShown: true,
+    });
   });
 
   it('has all that the cues and the levels ask for', () => {

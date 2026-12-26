@@ -53,9 +53,8 @@ describe('the sounds of the place', () => {
 
   it('stay between silent and full', () => {
     const storm = levels({ wind: 9, rain: 1, height: 160, aboveSea: 0, pace: 900, isFlying: true });
-    const all = [...Object.values(storm), loopLevels({ mode: 'ship', throttle: 5 }).engine];
 
-    expect(all.every((level) => level >= 0 && level <= 1)).toBe(true);
+    expect(Object.values(storm).every((level) => level >= 0 && level <= 1)).toBe(true);
   });
 });
 

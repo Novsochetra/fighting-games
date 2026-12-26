@@ -1,0 +1,8 @@
+setcps(0.25)
+stack(
+  s("fire:0*4").begin(rand.range(0, 0.8)).clip(2).attack(0.7).release(0.9).lpf(150).distort("1.5:0.5").gain(0.7),
+  s("fire:1*4").begin(rand.range(0.1, 0.8)).clip(2).attack(0.7).release(0.9).hpf(80).lpf(650).distort("3:0.35").gain(0.6),
+  s("fire:1*3").begin(rand.range(0, 0.7)).clip(2).attack(0.8).release(1).hpf(450).lpf(2200).gain(0.75),
+  s("fire:2*3").begin(rand.range(0.05, 0.75)).clip(2).attack(0.8).release(1).hpf(1800).lpf(5200).gain(0.09),
+  s("fire:3*2").begin(rand.range(0, 0.7)).clip(1.4).attack(0.6).release(0.9).lpf(2600).distort("1:0.6").gain(0.3)
+).postgain(0.42)

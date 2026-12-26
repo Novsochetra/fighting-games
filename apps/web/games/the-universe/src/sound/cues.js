@@ -4,31 +4,16 @@ const JUMP = 3;
 const starts = (before, after, name) => !before[name] && after[name];
 const ends = (before, after, name) => before[name] && !after[name];
 
-function travelCue({ mode: from }, { mode: to }) {
-  if (from === to) {
-    return null;
-  }
+const ARRIVAL_CUES = { warp: 'warp', map: 'open', flight: 'surge' };
+const TRIP_CUES = {
+  orbit: { ship: 'wake' },
+  cosmic: { ship: 'wake' },
+  ground: { ship: 'liftOff' },
+  flight: { ground: 'touchDown' },
+};
 
-  if (to === 'warp') {
-    return 'warp';
-  }
-
-  if (from === 'ground' && to === 'flight') {
-    return 'takeOff';
-  }
-
-  if (from === 'flight' && to === 'ground') {
-    return 'touchDown';
-  }
-
-  if (to === 'map') {
-    return 'open';
-  }
-
-  const isUnderWay = ['warp', 'map'].includes(from);
-
-  return ['flight', 'ship'].includes(to) && !isUnderWay ? 'ignite' : null;
-}
+const travelCue = ({ mode: from }, { mode: to }) =>
+  from === to ? null : (TRIP_CUES[from]?.[to] ?? ARRIVAL_CUES[to] ?? null);
 
 function waterCue(before, after) {
   if (starts(before, after, 'isSwimming')) {

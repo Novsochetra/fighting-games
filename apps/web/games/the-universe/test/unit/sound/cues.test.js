@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { CUE_SPANS_MS } from '../../../src/data/sounds.js';
+import { CUE_SPANS_MS, SHIP_CUE_SPANS_MS } from '../../../src/data/sounds.js';
 import { cuesBetween } from '../../../src/sound/cues.js';
 
 const STANDING = {
@@ -24,13 +24,19 @@ describe('the sounds of a change', () => {
 
   it('tell a landing from a take-off', () => {
     expect(heard({ mode: 'flight' }, { mode: 'ground' })).toEqual(['touchDown']);
-    expect(heard({ mode: 'ground' }, { mode: 'flight' })).toEqual(['takeOff']);
+    expect(heard({ mode: 'ground' }, { mode: 'ship' })).toEqual(['liftOff']);
     expect(heard({ mode: 'map' }, { mode: 'warp' })).toEqual(['warp']);
   });
 
-  it('start the engine on boarding, and not on a zoom back to the ship', () => {
-    expect(heard({ mode: 'orbit' }, { mode: 'ship' })).toEqual(['ignite']);
+  it('wake the ship on boarding, and not on a zoom back to it or a flight on', () => {
+    expect(heard({ mode: 'orbit' }, { mode: 'ship' })).toEqual(['wake']);
     expect(heard({ mode: 'map' }, { mode: 'ship' })).toEqual([]);
+    expect(heard({ mode: 'deep' }, { mode: 'ship' })).toEqual([]);
+    expect(heard({ mode: 'warp' }, { mode: 'ship' })).toEqual([]);
+  });
+
+  it('burn the engines for the way down', () => {
+    expect(heard({ mode: 'ship' }, { mode: 'flight' })).toEqual(['surge']);
   });
 
   it('are a jump and a hard landing, not each bump of a slope', () => {
@@ -71,5 +77,16 @@ describe('the sounds of a change', () => {
 
     expect(steps.length).toBeGreaterThan(0);
     expect(steps.filter((name) => !CUE_SPANS_MS[name])).toEqual([]);
+
+    const trips = [
+      ['orbit', 'ship'],
+      ['ground', 'ship'],
+      ['ship', 'flight'],
+      ['flight', 'ground'],
+      ['map', 'warp'],
+    ].flatMap(([from, to]) => heard({ mode: from }, { mode: to }));
+
+    expect(trips).toHaveLength(5);
+    expect(trips.filter((name) => !SHIP_CUE_SPANS_MS[name])).toEqual([]);
   });
 });

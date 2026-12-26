@@ -1,0 +1,7 @@
+setcps(0.25)
+stack(
+  s("bassdrum1:7 ~!7").speed(0.8).lpf(420).gain(0.6),
+  s("[~ fire:1 ~ ~] ~!7").begin(0.11).attack(0.01).release(0.25).clip(0.7).hpf(200).lpf(1600).distort("2:0.4").gain(0.3),
+  s("[~@3 fire:1@5] ~ ~!2").begin(0.11).attack(0.7).release(1.1).hpf(80).lpf(240).lpenv(2.4).lprelease(1.1).lpattack(0.7).lpdecay(0.7).lpsustain(0.1).distort("3:0.3").gain(0.45),
+  s("[~@3 fire:0@5] ~ ~!2").begin(0.00).attack(0.6).release(1.2).lpf(160).gain(0.7)
+).mask("<1 0>")

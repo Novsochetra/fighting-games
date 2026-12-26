@@ -1,0 +1,9 @@
+setcps(0.25)
+stack(
+  s("fire:1@3 ~@13").begin(0.11).attack(1.4).release(0.06).hpf(120).lpf(260).lpenv(4.4).lprelease(0.06).lpattack(1.5).distort("4:0.3").gain(0.55),
+  s("fire:0@3 ~@13").begin(0.00).attack(1.2).release(0.08).lpf(170).distort("3:0.4").gain(0.6),
+  s("~@3 bassdrum1:6@4 ~@9").speed(0.5).lpf(340).distort("1:0.5").gain(0.8),
+  s("~@3 fire:1@5 ~@8").begin(0.11).attack(0.01).release(3).hpf(50).lpf(420).lpenv(3.4).lprelease(3).lpattack(0.02).lpdecay(2.8).lpsustain(0).distort("6:0.3").room(0.4).size(8).gain(0.7),
+  s("~@3 fire:2@3 ~@10").begin(0.22).attack(0.01).release(2.4).hpf(1500).lpf(7000).gain(0.1),
+  s("~@3 fire:0@6 ~@7").begin(0.00).attack(0.02).release(3).lpf(140).distort("3:0.4").gain(0.65)
+).postgain(0.55).slow(2).mask("<1 1 0 0>")

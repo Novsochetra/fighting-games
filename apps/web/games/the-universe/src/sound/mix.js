@@ -1,6 +1,6 @@
 const SHORE = 18;
 const CLOUDS = 170;
-const QUIET = { wind: 0, rain: 0, sea: 0, jet: 0, engine: 0, under: 0 };
+const QUIET = { wind: 0, rain: 0, sea: 0, jet: 0, under: 0 };
 const SAILING = ['ship', 'deep', 'map', 'warp'];
 
 const limit = (amount) => Math.min(1, Math.max(0, amount));
@@ -34,13 +34,7 @@ export function loopLevels(scene) {
     return scene.isUnder ? { ...QUIET, under: 0.7 } : outdoors(scene);
   }
 
-  if (scene.mode === 'flight') {
-    return { ...QUIET, engine: 0.55, wind: 0.2 };
-  }
-
-  return SAILING.includes(scene.mode)
-    ? { ...QUIET, engine: 0.2 + limit(scene.throttle) * 0.4 }
-    : QUIET;
+  return scene.mode === 'flight' ? { ...QUIET, wind: 0.2 } : QUIET;
 }
 
 export const eased = (level, target, dt, seconds) =>

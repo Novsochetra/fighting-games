@@ -2,6 +2,7 @@ import { readJson, writeJson } from '../../../../packages/host/src/json-storage.
 import { MOMENT_CUES, START_SOUND } from '../data/sounds.js';
 import { isWatching } from '../sim/dawn-story.js';
 import { cuesBetween } from './cues.js';
+import { createGearbox, engineLevels, engineRates } from './engine.js';
 import { loopLevels, songFor } from './mix.js';
 
 const SAVE_KEY = 'the-universe-sound';
@@ -19,13 +20,16 @@ function followStory(teller, { mode, isStory, isPlaying }, settings, dt) {
 }
 
 function followPlace(player, scene, { music, effects }, dt) {
-  player.follow({ song: songFor(scene), music, levels: loopLevels(scene), effects }, dt);
+  const levels = { ...loopLevels(scene), ...engineLevels(scene) };
+
+  player.follow({ song: songFor(scene), music, levels, rates: engineRates(scene), effects }, dt);
 }
 
 export function createSound({ player, storage }) {
   const { teller } = player;
   const settings = { ...START_SOUND, ...readJson(storage, SAVE_KEY, {}) };
   const state = { before: null, isAway: false };
+  const gearbox = createGearbox();
 
   const applyMute = () => player.mute(!settings.isOn || state.isAway);
   const cue = (name) => {
@@ -60,7 +64,7 @@ export function createSound({ player, storage }) {
     moment: (kind) => teller.isSpeaking() || cue(MOMENT_CUES[kind] ?? 'note'),
 
     hear(scene, dt) {
-      cuesBetween(state.before ?? scene, scene).forEach(cue);
+      [...cuesBetween(state.before ?? scene, scene), ...gearbox.shift(scene, dt)].forEach(cue);
       state.before = scene;
 
       followStory(teller, scene, settings, dt);

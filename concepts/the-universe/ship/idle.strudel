@@ -1,0 +1,6 @@
+setcps(0.25)
+stack(
+  s("fire:0*4").begin(rand.range(0, 0.8)).clip(2).attack(0.8).release(0.9).lpf(170).gain(0.9),
+  s("fire:1*4").begin(rand.range(0.1, 0.8)).clip(2).attack(0.8).release(0.9).lpf(520).gain(0.3),
+  s("fire:2*2").begin(rand.range(0, 0.7)).clip(2).attack(1).release(1.2).hpf(700).lpf(2200).gain(0.03)
+).postgain(0.7)
