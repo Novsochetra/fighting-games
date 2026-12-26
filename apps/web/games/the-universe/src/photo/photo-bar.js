@@ -40,9 +40,10 @@ export function createPhotoBar({ find, isPhone, change }) {
   );
 
   return {
-    show({ shape, size, lens, hasCaption }, screen) {
+    show({ shape, size, lens, shortest, hasCaption }, screen) {
       showShape(shape);
       showSize(size);
+      find('photoLens').min = Math.log2(shortest);
       find('photoLens').value = Math.log2(lens);
       find('photoCaption').checked = hasCaption;
       placeFrame(find('photoFrame'), screen, shape);

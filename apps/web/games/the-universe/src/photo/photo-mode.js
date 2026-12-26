@@ -1,12 +1,15 @@
 import { clamp } from '../sim/core.js';
 import { createPhotoBar } from './photo-bar.js';
 import { createShutter } from './shutter.js';
+import { createStepBack } from './step-back.js';
 
-const WIDEST = 0.5;
+const FURTHEST = 0.25;
 const LONGEST = 8;
 
 export class PhotoMode {
   isOpen = false;
+  lens = 1;
+  stepBack = null;
   settings = { shape: 'screen', size: '4k', hasCaption: true };
 
   constructor({ game, find, body, darkroom, sheet, words, isPhone, onOpen }) {
@@ -25,28 +28,41 @@ export class PhotoMode {
   toggle(isOpen = !this.isOpen) {
     this.isOpen = isOpen;
     this.body.classList.toggle('photo', isOpen);
-    this.game.lens = 1;
+    this.lens = this.game.lens = 1;
 
     if (isOpen) {
+      this.stepBack = createStepBack(this.game);
       this.onOpen();
       this.game.lean = this.game.leanWanted = { x: 0, y: 0 };
       this.fit();
     }
   }
 
-  change({ lens = this.game.lens, ...changes }) {
+  get shortest() {
+    return this.stepBack ? FURTHEST : 1;
+  }
+
+  change({ lens = this.lens, ...changes }) {
     Object.assign(this.settings, changes);
-    this.game.lens = clamp(lens, WIDEST, LONGEST);
+    this.lens = clamp(lens, this.shortest, LONGEST);
+    this.aimLens();
     this.fit();
   }
 
+  // a view wider than the game's own stretches a planet into an egg, so zooming out moves the camera
+  aimLens() {
+    this.game.lens = Math.max(1, this.lens);
+    this.stepBack?.(1 / Math.min(1, this.lens));
+  }
+
   zoom(times) {
-    this.change({ lens: this.game.lens * times });
+    this.change({ lens: this.lens * times });
   }
 
   fit() {
     if (this.isOpen) {
-      this.bar.show({ ...this.settings, lens: this.game.lens }, this.game.size);
+      const { settings, lens, shortest, game } = this;
+      this.bar.show({ ...settings, lens, shortest }, game.size);
     }
   }
 
@@ -60,7 +76,7 @@ export class PhotoMode {
 
   aim() {
     const { look, lens } = this.game;
-    look.x /= Math.max(1, lens);
-    look.y /= Math.max(1, lens);
+    look.x /= lens;
+    look.y /= lens;
   }
 }
