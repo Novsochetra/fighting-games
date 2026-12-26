@@ -1,12 +1,12 @@
 import { THUNDERMASTER_TECHNIQUES } from './techniques/thundermaster.js';
 
-// an old master with an iron staff longer than he is tall: slow to start, hard to stand up to, and as
-// long on both sides of him as in front. He keeps to his own weapon, so only the sword's moves, which
-// his grew from, are ever used
+// an old master with an iron staff longer than he is tall: hard to stand up to, and as long on both
+// sides of him as in front. He keeps to his own weapon, so only the sword's moves, which his grew
+// from, are ever used
 export const THUNDERMASTER_STYLE = {
   name: 'Iron Thunder',
-  summary: 'A long iron staff with lightning in it. Slow and heavy, and it hits on both sides.',
-  tempo: { startup: 1.12, recovery: 1.02, damage: 1.08, hitstop: 1, reach: 6 },
+  summary: 'A long iron staff with lightning in it. Heavy, and it hits on both sides.',
+  tempo: { startup: 0.9, recovery: 0.88, damage: 1.08, hitstop: -2, reach: 6 },
   moves: {
     L1: { name: 'Staff Swing', hitbox: [2, -34, 32, 26] },
     L2: { name: 'Rising Swing', hitbox: [2, -42, 28, 38] },

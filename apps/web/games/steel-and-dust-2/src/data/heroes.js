@@ -125,7 +125,7 @@ export const HEROES = [
     keepsWeapon: true,
     ownWeapon: {
       name: 'Staff',
-      description: 'A long iron staff with silver ends. Slow, heavy, and it hits on both sides.',
+      description: 'A long iron staff with silver ends. Heavy, and it hits on both sides.',
       icon: 'thundermasterStaff',
       swing: 'Spear',
       hitSound: 'blunt',

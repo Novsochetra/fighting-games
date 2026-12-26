@@ -6,7 +6,7 @@ import { REDSTORM_TECHNIQUES } from './techniques/redstorm.js';
 export const REDSTORM_STYLE = {
   name: 'Crimson Chain',
   summary: 'A hook on a long chain. Hits from far away, pulls raiders in and kicks them out.',
-  tempo: { startup: 1.05, recovery: 1, damage: 1, hitstop: 0, reach: 5 },
+  tempo: { startup: 0.8, recovery: 0.85, damage: 1, hitstop: -2, reach: 5 },
   moves: {
     L1: { name: 'Hook Slash' },
     L2: { name: 'Chain Whip', hitbox: [4, -34, 26, 22] },
