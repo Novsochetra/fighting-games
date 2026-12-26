@@ -12,7 +12,7 @@ const GLOWS = 1.6;
 // each running end of the crack is a rift that throws up a hero standing on it; both run with the
 // crack drawn on the road, read from the same reach, so the hit is where the crack is
 export function openRift(game, { x, side, color }) {
-  addFissure(game, { x, color, run: RIFT_RUN, duration: RIFT_RUN * GLOWS, linear: true });
+  addFissure(game, { x, color, run: RIFT_RUN, duration: RIFT_RUN * GLOWS });
   for (const direction of [-1, 1]) {
     game.projectiles.push({
       kind: 'rift',
@@ -30,7 +30,7 @@ export function openRift(game, { x, side, color }) {
 }
 
 export function runRift(game, rift) {
-  const reach = fissureReach({ time: rift.time, run: RIFT_RUN, linear: true });
+  const reach = fissureReach({ time: rift.time, run: RIFT_RUN });
   rift.x = rift.origin + rift.direction * reach;
   rift.y = groundAt(game.terrain, rift.x);
   rift.dead = rift.time >= RIFT_RUN;

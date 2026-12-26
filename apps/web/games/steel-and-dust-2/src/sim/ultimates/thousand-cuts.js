@@ -6,24 +6,32 @@ import { shake } from '../fx/camera-fx.js';
 import { addScreenCut } from '../fx/effects.js';
 import { swingCarving } from '../summons/carvings.js';
 import { severCut } from '../summons/hanging-cuts.js';
-import { splitGround } from './bayon-split.js';
+import { runBladeWave } from './blade-wave.js';
 import { finishUlt } from './common.js';
 import { runPass, startPasses } from './cut-passes.js';
 import { passFrame, PASSES_END } from './cut-timing.js';
+import { runLeap } from './temple-leap.js';
 
-const { poseTicks, passesAt, releaseAt, leapAt, leapHeight, chopAt, end } = THOUSAND_CUTS;
+const { poseTicks, passesAt, releaseAt, leapAt, chopAt, end } = THOUSAND_CUTS;
 const BLAZE_FRAMES = [2, 3, 4];
 const BLAZE_TICKS = 6;
-const CHOP_TICKS = 6;
+// ticks after the chop until each frame of him over the blade gives way to the next: the blade driven
+// in, kneeling on it, lifting his head, drawing it out; the last, standing, holds to the end
+const PLANT_ENDS = [11, 24, 34, 43];
 const MOTE_EVERY = 3;
-const ECHO_EVERY = 2;
 // the great slash crosses the field at chest height, rising a little to the right
 const SCREEN_CUT_ANGLE = -0.18;
 const SCREEN_CUT_HEIGHT = 30;
 
+function plantedFrame(since) {
+  const frame = PLANT_ENDS.findIndex((plantEnd) => since < plantEnd);
+
+  return ['blade_plant', 1 + (frame < 0 ? PLANT_ENDS.length : frame)];
+}
+
 // his frames: raising the dav (0-1) and its blade blazing (2-4) through the cut-in, the passes in
-// his own sword strips, the dav lowered while he waits, the leap (5-6), the chop (7), then kneeling
-// over the split ground (8) until it ends
+// his own sword strips, the dav lowered while he waits, the leap (5) and the drop with the dav over
+// his head, then the dav driven into the road, where he kneels on it and stands up
 export function cutsFrame(time) {
   if (time < poseTicks * 2) {
     return ['ult', Math.floor(time / poseTicks)];
@@ -38,21 +46,10 @@ export function cutsFrame(time) {
   }
 
   if (time < chopAt) {
-    return ['ult', time < (leapAt + chopAt) / 2 ? 5 : 6];
+    return time < (leapAt + chopAt) / 2 ? ['ult', 5] : ['blade_plant', 0];
   }
 
-  return ['ult', time < chopAt + CHOP_TICKS ? 7 : 8];
-}
-
-// how high the leap has carried him: an arc off the ground and back down onto the chop
-export function leapLift(time) {
-  if (time <= leapAt || time >= chopAt) {
-    return 0;
-  }
-
-  const progress = (time - leapAt) / (chopAt - leapAt);
-
-  return leapHeight * 4 * progress * (1 - progress);
+  return plantedFrame(time - chopAt);
 }
 
 // gold rises off him while the dav's blade blazes
@@ -91,25 +88,6 @@ function release(game, player) {
   game.io.sfx('sever');
 }
 
-// he leaps off the spot he stood on, leaving gold echoes along the arc, and lands back on it
-function leap(game, player, time) {
-  if (time === leapAt) {
-    player.leapFrom = player.y;
-  }
-
-  player.y = player.leapFrom - leapLift(time);
-  if (time % ECHO_EVERY === 0 && time < chopAt) {
-    player.afterimages.push({
-      x: player.x,
-      y: player.y,
-      facing: player.facing,
-      sprite: player.ultFrame,
-      color: themeOf(game, player).blade,
-      life: 10,
-    });
-  }
-}
-
 function runPasses(game, player, time) {
   if (time === passesAt) {
     startPasses(game, player);
@@ -124,8 +102,6 @@ function runPasses(game, player, time) {
   }
 }
 
-// the Angkor Warrior: cut through the raiders again and again, leaving gold cuts hanging and his
-// shape carved in stone; every cut lands at once, then he leaps and splits the ground
 export function runThousandCuts(game, player, time) {
   player.ultFrame = cutsFrame(time);
   if (time >= poseTicks * 2 && time < passesAt && time % MOTE_EVERY === 0) {
@@ -134,15 +110,15 @@ export function runThousandCuts(game, player, time) {
 
   runPasses(game, player, time);
   if (time >= leapAt && time <= chopAt) {
-    leap(game, player, time);
+    runLeap(game, player, time);
   }
 
-  if (time === chopAt) {
-    splitGround(game, player);
+  if (time >= leapAt) {
+    runBladeWave(game, player, time);
   }
 
   if (time >= end) {
-    player.cuts = null;
+    Object.assign(player, { cuts: null, leap: null, wave: null });
     finishUlt(player);
   }
 }

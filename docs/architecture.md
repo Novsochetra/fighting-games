@@ -2068,9 +2068,9 @@ Each Shade fights in its own style and has its own ultimate:
   flinching (`src/sim/summons/burn.js`).
 - `src/sim/ultimates/` holds one timeline per Shade, picked by `game.settings.hero`; the numbers are in
   `src/data/ultimates/`. The effect strips are in `assets/sprites/fx/` (`src/data/fx-sprites.js`).
-  The Angkor Warrior's chop opens a `fissure` effect (`src/sim/fx/fissure.js`, drawn by
-  `src/render/fx/fissure.js`): a crack fixed to the road that runs out to both screen edges with
-  light rising out of it.
+  The Angkor Warrior's last chop follows his leap (`temple-leap.js`) and sends his sweep along the
+  road both ways (`blade-wave.js`): a burst with a `flight` (`src/sim/summons/bursts.js`), which
+  strikes each raider as it reaches it.
 - Light fills the ULT bar and Heavy spends it (`src/sim/combat/ult-bar.js`). The bar holds two
   ultimates (`ULT_MAX`); a ULT spends one (`ULT_FULL`). Only the hero's own light blows fill it
   (`meterForHit`: not heavies, ultimates, or the summons and shots they leave), and so do blows
@@ -2097,13 +2097,15 @@ Each Shade fights in its own style and has its own ultimate:
   game's own, never `Math.random`, so dressing a heavy never changes how a fight goes;
   `test/unit/sim/heavy-kits.test.js` and `test/integration/sim/heavy-feel.test.js` hold every kit
   to this contract.
-- A hero may have a trail of his own (`src/data/fight-trails/`, Bokator first): for each move by id,
-  a painted `sweep` behind the limb that strikes, `shadows` of his body recoloured in the metal of
-  his heavy art's `statue` inks, and a `burst` where the blow lands; `dash` spaces those of his
-  dash. He then leaves none of the plain echoes and none of the heavy ones. `src/sim/fighters/fight-trail.js`
-  runs it and `src/render/fighters/sweeps.js` and `afterimages.js` draw it. It lives on the fighter
-  and not in `game.summons`, strikes nothing and draws no random number, so the recorded fights stay
-  as they are; `test/integration/sim/bokator-trail.test.js` holds it to that.
+- A hero may have a trail of his own (`src/data/fight-trails/`, Bokator and the Angkor Warrior): for
+  each move by id, a painted `sweep` behind the limb that strikes, `shadows` of his body recoloured in
+  the metal of his heavy art's `statue` inks, and a `burst` where the blow lands; `dash` spaces those
+  of his dash. A hero who fights with every weapon names it by the strip a move is drawn with
+  (`strips`), which the weapons share, and by id only where a move differs (`move-trail.js`). He then
+  leaves none of the plain echoes and none of the heavy ones. `src/sim/fighters/fight-trail.js` runs
+  it and `src/render/fighters/sweeps.js` and `afterimages.js` draw it. It lives on the fighter and not
+  in `game.summons`, strikes nothing and draws no random number, so the recorded fights stay as they
+  are; `bokator-trail.test.js` and `angkor-trail.test.js` in `test/integration/sim/` hold it to that.
 
 Bosses are moving from one shared brain to a kit each (the plan for all twelve is in
 `docs/boss-kits.md`). A boss without a kit swipes, slams and charges (`src/sim/brains/enemy/boss.js`).

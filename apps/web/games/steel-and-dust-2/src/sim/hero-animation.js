@@ -65,11 +65,13 @@ function turningFrame({ move, moveTime }, count) {
   return first + (((moveTime - move.startup) >> 2) % (last - first + 1));
 }
 
+export const strikeSprite = (move) => move.sprite || HERO_MOVE_SPRITES[move.id] || ['slash1', 2];
+
 // the strike frame is held while the hitbox is active; multi-hit moves cycle the strip instead, and
 // the frames left after it play out his recovery, from `settle` where a move names one
 function attackFrame(fighter) {
   const { move, moveTime } = fighter;
-  const [name, strike] = move.sprite || HERO_MOVE_SPRITES[move.id] || ['slash1', 2];
+  const [name, strike] = strikeSprite(move);
   const count = frameCount(name);
   fighter.spriteName = name;
   if (moveTime < move.startup) {

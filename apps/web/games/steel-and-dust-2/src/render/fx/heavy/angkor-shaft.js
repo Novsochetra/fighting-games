@@ -1,7 +1,7 @@
 import { ANGKOR_HEAVY_ART as ART } from '../../../art/heavy-fx/angkor.js';
 
 // a pillar of light springs up out of a petal of the seal as he strikes and sinks back into the
-// ground, as the shafts rise out of the fissure his Thousand Cuts opens
+// ground
 const GROWS = 3;
 
 export function shaftHeight(particle) {

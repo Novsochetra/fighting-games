@@ -83,6 +83,7 @@ export const HEROES = [
     weapon: 'sword',
     directory: 'assets/sprites/heroes/angkor/arsenal/',
     ultStrip: 'assets/sprites/heroes/angkor/hero_ult.png',
+    ownStrips: ['blade_plant'],
     cards: drawnCards('assets/sprites/heroes/angkor/'),
   },
   {

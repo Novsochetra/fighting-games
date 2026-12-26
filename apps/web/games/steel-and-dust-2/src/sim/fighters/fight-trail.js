@@ -4,13 +4,12 @@ import { WEAPONS } from '../../data/weapons/index.js';
 import { heroIdOf, isHero } from '../coop/heroes.js';
 import { heroAnimation } from '../hero-animation.js';
 import { bodyPoint } from './body-point.js';
+import { moveTrailOf } from './move-trail.js';
 
 // the step of a sweep's strip that shows it whole: it is there as the blow lands
 const WHOLE_STEP = 2;
 
 const wholeAt = ({ sprite }) => WHOLE_STEP * FX_SPRITES[sprite].ticks;
-
-const moveTrailOf = (trail, move) => trail?.moves[move?.id];
 
 // asked of a copy: the ask starts his strip over, and the dust of his strides is timed by that start
 const frameNow = (fighter) => heroAnimation({ ...fighter });

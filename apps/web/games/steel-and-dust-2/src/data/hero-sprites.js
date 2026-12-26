@@ -37,11 +37,12 @@ export const HERO_SPRITES = {
     side_kick: 5,
     handstand_kick: 11,
     drop_kick: 6,
+    blade_plant: 6,
   },
 };
 
-// the ultimate strip has a single row: every Shade calls up its own blade for it, whatever it holds
-export const ONE_ROW_STRIPS = new Set(['ult']);
+// an ultimate's strips have a single row: every Shade calls up its own blade for it, whatever it holds
+export const ONE_ROW_STRIPS = new Set(['ult', 'blade_plant']);
 
 // a hero whose ultimate is drawn from its other strips (Bokator, bare-handed) has none of its own
 export function stripsOf(hero) {
@@ -59,7 +60,7 @@ export const stripRows = (name, hero) =>
 
 // the grid strip the art is drawn in, which the hero select shows
 export function stripPath(hero, name) {
-  return ONE_ROW_STRIPS.has(name) ? hero.ultStrip : `${hero.directory}hero_${name}.png`;
+  return name === 'ult' ? hero.ultStrip : `${hero.directory}hero_${name}.png`;
 }
 
 // the strip cut down to its painted pieces (tools/pack_hero_strips.py), which the game draws from

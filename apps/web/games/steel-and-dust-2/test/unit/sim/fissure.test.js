@@ -6,7 +6,7 @@ import { buildTerrain } from '../../support/terrain-game.js';
 
 const SPAN = { left: 100, right: 500 };
 
-describe('the fissure the chop opens', () => {
+describe('the fissure a rift runs along', () => {
   it('runs the whole span, a point every few px', () => {
     const points = fissurePoints({ heights: null }, SPAN);
     expect(points[0][0]).toBeLessThanOrEqual(SPAN.left);
@@ -37,12 +37,10 @@ describe('the fissure the chop opens', () => {
     expect(later.every(([, y]) => y > GROUND_Y)).toBe(true);
   });
 
-  it('runs out slowing as it goes, or at a steady pace for a crack to be jumped', () => {
+  it('runs out at a steady pace, so it can be jumped as it passes', () => {
     const run = 96;
-    const slowing = [24, 48, 72].map((time) => fissureReach({ time, run }));
-    expect(slowing[1] - slowing[0]).toBeGreaterThan(slowing[2] - slowing[1]);
-    const steady = [24, 48, 72].map((time) => fissureReach({ time, run, linear: true }));
+    const steady = [24, 48, 72].map((time) => fissureReach({ time, run }));
     expect(steady).toEqual([96, 192, 288]);
-    expect(fissureReach({ time: 200, run, linear: true })).toBe(384);
+    expect(fissureReach({ time: 200, run })).toBe(384);
   });
 });
