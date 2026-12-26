@@ -8,18 +8,16 @@ import { landedState } from '../motion/jetpack.js';
 import { lampPower, lightAtDepth, torchTilt } from '../motion/lamp.js';
 import { distanceToFollowed, nearPlane } from '../motion/near-plane.js';
 import { isUnderWater, swimStep, swimTilt } from '../motion/swim.js';
-import { clamp, lerp, smooth, Rng } from '../sim/core.js';
+import { clamp, lerp, smooth } from '../sim/core.js';
 import { regions, nearest } from '../sim/grid.js';
 import { roomAround, starPerch } from '../motion/star-perch.js';
 import { clearness, murkOf } from '../sim/clear-air.js';
 import { LiveWeather } from '../sim/weather.js';
 import { biomeName, latTemp } from '../sim/climate.js';
 import { AG } from '../sim/life.js';
-import { PACK } from '../sim/engine.js';
 import { Caves } from '../land/cave/caves.js';
 import { bodyLight, easeLight, lightOn, shadeOf, waistOf } from '../land/cave/indoors.js';
 import { PatchStore } from '../land/patch/patch-store.js';
-import { landingSpots } from '../land/ridge/roads.js';
 import { unit } from '../land/vectors.js';
 import { mossTint } from '../art/cave-colors.js';
 import { caveChase, grownTo } from '../motion/cave-chase.js';
@@ -30,6 +28,12 @@ import { PlanetView, GasView, starColor } from './planet.js';
 import { Cosmos, StarView, makeDisk, makeBelt, Dome } from './cosmos.js';
 import { helmOf } from '../motion/helm.js';
 import { createMapFlight } from '../motion/map-flight.js';
+import { facing } from '../motion/landing/attitude.js';
+import { createLanding } from '../motion/landing/landing.js';
+import { findSite } from '../motion/landing/find-site.js';
+import { hatchPlace, parkingPlace } from '../motion/landing/parking.js';
+import { wayDown } from '../motion/landing/way-down.js';
+import { chasePlace, chaseTurn } from '../motion/ship-chase.js';
 import { createShipView } from '../motion/ship-view.js';
 import { Voyage } from './voyage.js';
 import { Dawn } from './dawn.js';
@@ -52,6 +56,7 @@ import { Chart } from './chart.js';
 import { Ship, CORE } from './ship.js';
 import { breathEffort, splashStrength, waterState } from '../motion/water-state.js';
 import { fallingSeen } from '../motion/falling-seen.js';
+import { LandingDust } from './landing-dust.js';
 import { Spray } from './spray.js';
 import { Torch } from './torch.js';
 import { hsl } from './planet.js';
@@ -64,7 +69,6 @@ const HAZE_FALL = 0.55;
 const WARM_UP_MS = 4;
 export const BIRTH = 1000;
 
-const NEAR_A_CAVE = 1.4;
 const FAR_VIEW = 90;
 const NEAREST_VIEW = 0.12;
 const HEAD_ROOM = 0.8;
@@ -74,13 +78,7 @@ const SAILING = ['ship', 'deep', 'map', 'warp'];
 const HANDED_OVER_AT = 110;
 const CHASE = 50;
 
-function landingAim(i, { spot, up }) {
-  if (spot) {
-    return new V3(...spot);
-  }
-
-  return i ? new V3(...new Rng(i, 5).dir()) : up.clone();
-}
+const CLEARING = 17;
 
 export class Game {
   constructor(canvas) {
@@ -177,7 +175,8 @@ export class Game {
     this.near.add(this.falling.mesh);
     this.spray = new Spray();
     this.torch = new Torch();
-    this.near.add(this.spray.mesh, this.torch.mesh);
+    this.dust = new LandingDust();
+    this.near.add(this.spray.mesh, this.torch.mesh, this.dust.mesh);
     this.ship = new Ship(light, this.colors);
     this.near.add(this.ship.group);
     this.ship.group.visible = false;
@@ -562,111 +561,107 @@ export class Game {
       return false;
     }
 
-    const flown = this.mode === 'ship';
-    const p = this.planets[this.focus],
-      v = this.views[this.focus],
-      q = this.planetRot(p).invert();
-    const eye = this.camWorld.clone().sub(this.planetPos(p)).applyQuaternion(q),
-      up = eye.clone().normalize();
-    const sun = this.planetPos(p).negate().normalize().applyQuaternion(q);
-    let best = up.clone(),
-      score = -9;
-    const animals = new Float32Array(regions.n);
-    if (this.life && this.life.planet === p.i) {
-      for (let k = 0; k < this.life.pack.length; k += PACK) {
-        if (this.life.pack[k + 2] === 1 && this.life.pack[k + 4 + AG.habitat] > 0.5) {
-          animals[this.life.pack[k + 1]] += 0.35;
-        }
-      }
-    }
+    const planet = this.planets[this.focus],
+      view = this.views[this.focus],
+      toPlanet = this.planetRot(planet).invert(),
+      sun = this.planetPos(planet).negate().normalize().applyQuaternion(toPlanet);
 
-    v.settleRidges();
-    const spots = v.ridge.ridges ? landingSpots(v.ridge.ridges) : [];
-    for (let i = 0; i < 260 + spots.length; i++) {
-      const spot = spots[i - 260],
-        d = landingAim(i, { spot, up });
-      if (d.dot(up) < 0.2) {
-        continue;
-      }
-
-      const h = v.height(d.x, d.y, d.z),
-        t = 0.006,
-        h2 = v.height(
-          ...d
-            .clone()
-            .add(new V3(t, 0, 0))
-            .normalize()
-            .toArray(),
-        ),
-        above = h - Math.max(v.seaR, 0);
-      const s =
-        d.dot(up) * 0.9 +
-        (v.seaR && above < 1.5 ? -3 : 0) +
-        smooth(-0.05, 0.45, d.dot(sun)) * 1.1 +
-        Math.min(1.3, animals[nearest(regions, [d.x, d.y, d.z])]) * 1.2 +
-        (spot ? NEAR_A_CAVE : 0) -
-        Math.min(2.2, Math.abs(h - h2) / 3.5) -
-        (latTemp(p, d.y) < 268 ? 0.3 : 0);
-      if (s > score) {
-        score = s;
-        best = d;
-      }
-    }
+    const way = wayDown({
+      eye: this.camWorld.clone().sub(this.planetPos(planet)),
+      turn: this.camQuat,
+      toPlanet,
+      sail: this.mode === 'ship' ? this.sail : null,
+    });
+    const site = findSite({ view, planet, life: this.life }, { way, sun });
 
     const start = this.opt.start ?? 15;
     this.view.dist = this.view.want = start;
-    this.enterGround(p, v, best);
+    this.enterGround(planet, view, site);
+    this.faceFrom(site, { sun, start });
+    this.parkBeside(site, { planet, view });
+    this.plantAround(site, { planet, view });
+
+    this.ship.use(this.shared);
+    this.ship.group.visible = true;
+    this.sail.auto = null;
+    if (start >= 1.3) {
+      this.stepOut();
+    }
+
+    this.flight = createLanding({
+      ...way,
+      pad: this.parked,
+      last: this.chase(0, true),
+      ground: (at) => Math.max(view.height(at.x, at.y, at.z), view.seaR || 0),
+    });
+    this.mode = 'flight';
+
+    return true;
+  }
+
+  faceFrom(site, { sun, start }) {
     const look = sun
       .clone()
-      .addScaledVector(best, -sun.dot(best))
+      .addScaledVector(site, -sun.dot(site))
       .normalize()
-      .applyAxisAngle(best, 1.2);
+      .applyAxisAngle(site, 1.2);
     this.ground.heading.copy(look);
     this.ground.pitch = start < 1.5 ? -0.04 : this.slope(start);
     this.ground.goal = null;
     this.ground.vel = new V3();
     Object.assign(this.ground, { fly: false, swim: false, under: false, dip: 0, vy: 0 });
-    const side = new V3().crossVectors(look, best).normalize(),
-      site = best
-        .clone()
-        .multiplyScalar(p.radius)
-        .addScaledVector(look, 9)
-        .addScaledVector(side, 6)
-        .normalize(),
-      h = v.height(site.x, site.y, site.z);
     this.hero.face.copy(look);
     this.hero.body.visible = false;
-    this.park(site.clone().multiplyScalar(Math.max(h, v.seaR)), side.clone().negate());
-    this.ship.use(this.shared);
-    this.ship.group.visible = true;
-    const from = flown
-        ? this.sail.rel.clone().applyQuaternion(q)
-        : site
-            .clone()
-            .multiplyScalar(p.radius + p.relief + 900)
-            .addScaledVector(look, -1500),
-      turn = flown ? q.clone().multiply(this.sail.quat) : this.facing(site, look);
-    if (flown) {
-      this.sail.auto = null;
+  }
+
+  parkBeside(site, { planet, view }) {
+    const { aim, face } = parkingPlace(site, { look: this.ground.heading, radius: planet.radius });
+    const high = Math.max(view.height(aim.x, aim.y, aim.z), view.seaR);
+    const at = aim.multiplyScalar(high);
+    this.park(at, face);
+
+    const isWater = view.seaR > 0 && high - view.seaR < 0.5;
+    this.dust.lieAt(at, this.parked.quat, isWater);
+  }
+
+  plantAround(site, { planet, view }) {
+    this.flora.clearing = { at: this.parked.at, reach: CLEARING };
+    this.flora.request(view, this.life, site.clone().multiplyScalar(planet.radius));
+  }
+
+  stepOut() {
+    this.me.copy(hatchPlace(this.parked.at, this.stand));
+    this.me.setLength(this.floorAt(this.me) + 1.72);
+  }
+
+  comeDown(dt) {
+    const { ship, engines, camera, rush, dust, isDown } = this.flight.step(dt);
+    this.ship.put(ship.at, ship.quat);
+    this.ship.update(dt, engines);
+    this.rush = rush;
+    this.pos.copy(camera.pos);
+    this.quat.copy(camera.quat);
+    this.camQuat = this.planetRot(this.planets[this.focus]).multiply(this.quat);
+    this.blowDust(dt, dust);
+
+    if (isDown) {
+      this.flight = null;
+      this.mode = 'ground';
+      Object.assign(this.ground, { vy: 0, grounded: true, goal: this.stand.clone() });
+      this.onLanded?.();
     }
+  }
 
-    this.pos.copy(this.stand);
-    const end = this.chase(0, true);
-    this.flight = {
-      a: eye,
-      b: end.pos.clone().normalize(),
-      high: end.pos.length(),
-      goal: end.quat,
-      t: 0,
-      dur: 5.6,
-      q0: this.camQuat.clone().premultiply(q),
-      up: true,
-      from,
-      turn,
-    };
-    this.mode = 'flight';
-
-    return true;
+  blowDust(dt, wanted) {
+    const { dust, shared, sunLocal } = this;
+    const up = this.parked.at.clone().normalize();
+    dust.update(dt, {
+      wanted,
+      time: this.time,
+      pixels: this.pixels,
+      sun: shared.uSunCol.value,
+      sunUp: up.dot(sunLocal.clone().normalize()),
+    });
   }
 
   enterGround(p, v, at) {
@@ -692,7 +687,6 @@ export class Game {
 
     this.flora.amount = this.opt.plants;
     this.fauna.max = this.opt.animals;
-    this.flora.request(v, this.life, at.clone().multiplyScalar(p.radius));
     this.scan = at.clone();
     const h = v.height(at.x, at.y, at.z);
     this.stand = at.clone().multiplyScalar(Math.max(h, v.seaR) + 1.72);
@@ -717,23 +711,16 @@ export class Game {
     this.flight = null;
     this.falling.mesh.visible = false;
     this.spray.clear();
+    this.dust.clear();
     this.torch.mesh.visible = false;
     this.light.uShadowOn.value = 0;
     this.post.final.uniforms.under.value = 0;
     this.light.uLamp.value = 0;
   }
 
-  facing(up, face) {
-    const y = up.clone().normalize(),
-      z = face.clone().addScaledVector(y, -face.dot(y)).normalize(),
-      x = new V3().crossVectors(y, z);
-
-    return new Q().setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, y, z));
-  }
-
   park(at, face) {
     const u = at.clone().normalize();
-    this.parked = { at: at.clone().addScaledVector(u, CORE), quat: this.facing(u, face) };
+    this.parked = { at: at.clone().addScaledVector(u, CORE), quat: facing(u, face) };
   }
 
   takeOff() {
@@ -1089,23 +1076,15 @@ export class Game {
     S.dist *= Math.pow(S.want / S.dist, clamp(dt * 5));
     this.shipView.follow({ look: L, aim: this.sailAim(), isSteering: !!(turn || nose), dt });
     const rush = clamp(S.speed / 6000),
-      back = new V3(0, 0.17, -1).applyQuaternion(S.look).normalize(),
-      away = S.dist * (1 + rush * 0.35),
-      cam = S.rel.clone().addScaledVector(back, away),
-      side = S.rel.clone().addScaledVector(new V3(0, -0.02, 0).applyQuaternion(S.look), away);
+      view = { look: S.look, away: S.dist * (1 + rush * 0.35) },
+      cam = chasePlace(S.rel, view);
     const cn = cam.clone().applyQuaternion(inv).normalize(),
       cl = Math.max(v.height(cn.x, cn.y, cn.z), v.seaR || 0) + 2.5;
     if (cam.length() < cl) {
       cam.setLength(cl);
     }
 
-    let quat = new Q().setFromRotationMatrix(
-      new THREE.Matrix4().lookAt(
-        cam,
-        side.addScaledVector(new V3(0, 0, 1).applyQuaternion(S.look), away * 0.5),
-        new V3(0, 1, 0).applyQuaternion(S.look),
-      ),
-    );
+    let quat = chaseTurn(cam, S.rel, view);
 
     if (this.blend) {
       const B = this.blend;
@@ -1240,7 +1219,7 @@ export class Game {
 
     const cam = this.cam,
       P = this.planets;
-    cam.fov = this.opt.fov + (this.mode === 'ship' ? 20 * (this.rush || 0) : 0);
+    cam.fov = this.opt.fov + (['ship', 'flight'].includes(this.mode) ? 20 * (this.rush || 0) : 0);
     cam.quaternion.copy(this.quat);
     const r = this.renderer;
     this.warmUp();
@@ -1872,80 +1851,7 @@ export class Game {
         this.quat.copy(this.camQuat);
       }
     } else if (this.mode === 'flight') {
-      const f = this.flight,
-        p = this.planets[this.focus],
-        v = this.views[this.focus];
-      f.t = Math.min(1, f.t + dt / f.dur);
-      const s = f.t < 0.5 ? 4 * f.t ** 3 : 1 - (-2 * f.t + 2) ** 3 / 2;
-      const u0 = f.a.clone().normalize(),
-        u1 = f.b,
-        full = new Q().setFromUnitVectors(u0, u1),
-        u = u0.clone().applyQuaternion(new Q().slerp(full, smooth(0, 0.8, f.t)));
-      const g = Math.max(v.height(u.x, u.y, u.z), v.seaR || 0),
-        a0 = f.a.length() - g,
-        a1 = f.up ? Math.max(1, f.high - g) : f.end - g;
-      const alt = Math.exp(lerp(Math.log(Math.max(1.7, a0)), Math.log(Math.max(1.7, a1)), s));
-      this.pos.copy(u).multiplyScalar(g + alt);
-      {
-        const m = smooth(0, 0.92, f.t),
-          e = 1 - (1 - m) ** 3,
-          K = this.parked,
-          a = f.from.clone().normalize(),
-          z = K.at.clone().normalize(),
-          w = a.clone().applyQuaternion(new Q().slerp(new Q().setFromUnitVectors(a, z), e)),
-          hi = Math.exp(lerp(Math.log(Math.max(2, f.from.length() - K.at.length() + 1)), 0, e)) - 1;
-        this.ship.put(
-          w.multiplyScalar(K.at.length() + hi),
-          f.turn.clone().slerp(K.quat, smooth(0.1, 0.85, f.t)),
-        );
-        this.ship.update(dt, {
-          power: 0.5 * (1 - m),
-          hover: f.t > 0.4 && f.t < 0.94 ? 1 : 0,
-          gear: f.t > 0.45 ? 1 : 0,
-        });
-      }
-
-      if (f.t > 0.95) {
-        this.hero.body.visible = this.view.dist > 1.3;
-      }
-
-      this.hero.pose(
-        dt,
-        this.foot(),
-        this.me.clone().normalize(),
-        0,
-        null,
-        false,
-        0,
-        this.opt.size,
-        this.time,
-      );
-      const goal = f.up
-        ? f.goal
-        : new Q().setFromRotationMatrix(
-            new THREE.Matrix4().lookAt(
-              this.pos,
-              new V3(),
-              Math.abs(u.y) > 0.97 ? new V3(1, 0, 0) : Y,
-            ),
-          );
-      this.quat.copy(f.q0).slerp(goal, smooth(f.up ? 0.25 : 0, 0.95, f.t));
-      this.camQuat = this.planetRot(p).multiply(this.quat);
-      if (f.t >= 1) {
-        if (f.up) {
-          this.mode = 'ground';
-          this.ground.vy = 0;
-          this.ground.grounded = true;
-          this.onLanded?.();
-        } else {
-          const w = this.pos.clone().applyQuaternion(this.planetRot(p));
-          this.orbit.dist = this.orbit.wantDist = w.length();
-          this.orbit.yaw = Math.atan2(w.z, w.x);
-          this.orbit.pitch = Math.asin(clamp(w.y / w.length(), -1, 1));
-          this.leaveGround();
-          this.mode = 'orbit';
-        }
-      }
+      this.comeDown(dt);
     } else if (this.mode === 'ground') {
       this.walk(dt, k, L);
     }
@@ -2292,6 +2198,7 @@ export class Game {
     this.camQuat = this.planetRot(p).multiply(this.quat);
     this.ship.put(this.parked.at, this.parked.quat);
     this.ship.update(dt, { gear: 1 });
+    this.blowDust(dt, 0);
   }
 
   updateWater(dt, { isSwimming, sea, up }) {

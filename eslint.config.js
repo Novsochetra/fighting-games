@@ -106,7 +106,7 @@ export default [
       'apps/web/games/the-universe/src/{art,data,hud,input,land,motion,photo,sound}/**/*.js',
       'apps/web/games/the-universe/src/view/{suit,craft,sculpt}/**/*.js',
       'apps/web/games/the-universe/src/sim/{clear-air,dawn-story,era-text,galaxy-history,galaxy-words,scale,star-fate}.js',
-      'apps/web/games/the-universe/src/view/{dawn,dawn-timeline,galaxy-looks,grain,lean,plant-pace,rehearsal,soft-picture,spray,steady-pace,torch}.js',
+      'apps/web/games/the-universe/src/view/{dawn,dawn-timeline,galaxy-looks,grain,landing-dust,lean,plant-pace,rehearsal,soft-picture,spray,steady-pace,torch}.js',
     ],
     rules: arrivedWhole,
   },

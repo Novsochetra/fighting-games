@@ -69,7 +69,10 @@ repo root).
 - `src/view/`: everything drawn: planets, space, plants, animals, the astronaut, the ship, the map.
   `view/suit/` sculpts the astronaut and `view/craft/` the ship, part by part, each as one mesh made
   once while the game loads, with the tools of `view/sculpt/`.
-- `src/motion/`: how the astronaut flies, swims and dives, in plain functions.
+- `src/motion/`: how the astronaut flies, swims and dives, in plain functions. `motion/landing/` is the
+  way down of the ship: where it lands (`find-site.js`), its glide over the hills
+  (`glide-path.js`), how it points (`attitude.js`) and the camera that never leaves it
+  (`landing-camera.js`).
 - `src/input/`: the keys, the shortcuts and the touch pad.
 - `src/photo/`: photo mode. `take-picture.js` draws the still world once more on a big film, and a
   worker (`worker.js`) makes the file of it, so the game does not stop.

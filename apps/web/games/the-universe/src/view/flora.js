@@ -398,6 +398,10 @@ function tuftGeometry() {
   return m.geometry();
 }
 
+// a plant that grew through the hull of the ship would spoil every landing
+export const isInClearing = ({ at, reach }, { x, y, z, rad }) =>
+  Math.hypot(x * rad - at.x, y * rad - at.y, z * rad - at.z) < reach;
+
 const TREE_STEP = 7,
   BUSH_STEP = 2.6,
   TREE_FAR = 38,
@@ -491,7 +495,14 @@ export class Flora {
   }
 
   request(view, life, at) {
-    this.want = { view, life, at: at.clone(), far: this.far || 0, hasGrass: this.hasGrass };
+    this.want = {
+      view,
+      life,
+      at: at.clone(),
+      far: this.far || 0,
+      hasGrass: this.hasGrass,
+      clearing: this.clearing,
+    };
     if (!this.job) {
       this.job = this.build(this.want);
     }
@@ -613,6 +624,10 @@ export class Flora {
           }
 
           if (layer === 0 && view.isWay(x, y, z, path)) {
+            continue;
+          }
+
+          if (want.clearing && isInClearing(want.clearing, { x, y, z, rad })) {
             continue;
           }
 
