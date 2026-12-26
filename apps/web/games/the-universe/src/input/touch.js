@@ -5,15 +5,13 @@ import { EXPLORER } from '../data/skins/explorer.js';
 
 const ZONE_MARGIN = 24;
 
-const layoutFor = ({ innerWidth, innerHeight }) =>
-  EXPLORER.layouts[innerHeight > innerWidth ? 'portrait' : 'landscape'];
-
-// A drag anywhere else on the screen looks round, so the zone is no wider than a thumb's reach.
+// A drag anywhere else on the screen looks round, so the zone is no wider than a thumb's reach. Its
+// place is a share of the layer, never measured: a panel hides the layer, which then has no size.
 function placeStick(layer, { at, size }) {
   const reach = size / 2 + ZONE_MARGIN;
   const zone = layer.querySelector('.pad-zone');
-  zone.style.left = `${at.x * layer.clientWidth - reach}px`;
-  zone.style.top = `${at.y * layer.clientHeight - reach}px`;
+  zone.style.left = `calc(${at.x * 100}% - ${reach}px)`;
+  zone.style.top = `calc(${at.y * 100}% - ${reach}px)`;
   zone.style.width = `${reach * 2}px`;
   zone.style.height = `${reach * 2}px`;
 
@@ -28,8 +26,9 @@ export function installTouch({ window, layer, press, release, lean }) {
     stickRest: () => rest,
   });
 
+  const upright = window.matchMedia('(orientation: portrait)');
   const fit = () => {
-    const layout = layoutFor(window);
+    const layout = EXPLORER.layouts[upright.matches ? 'portrait' : 'landscape'];
     renderPad(layer, layout);
     placePad(layer, placesOf(layout), { fromSkin: true });
     rest = placeStick(
@@ -40,7 +39,7 @@ export function installTouch({ window, layer, press, release, lean }) {
   };
 
   fit();
-  window.addEventListener('resize', fit);
+  upright.addEventListener('change', fit);
 
   return {
     show: (isShown) => layer.classList.toggle('is-on', isShown),

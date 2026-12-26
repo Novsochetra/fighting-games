@@ -3,6 +3,7 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { skinProblems } from '../../../../packages/touch-pad/src/skin-check.js';
 import { EXPLORER } from '../../src/data/skins/explorer.js';
 import { installTouch } from '../../src/input/touch.js';
+import { phonePage } from '../support/phone-page.js';
 
 const PHONES = [
   ['landscape', { width: 740, height: 360 }, 68],
@@ -20,12 +21,7 @@ const heard = { pressed: [], released: [] };
 function install(size) {
   document.body.innerHTML = '<div id="touch"></div>';
   const layer = document.getElementById('touch');
-  Object.defineProperty(layer, 'clientWidth', { value: size.width });
-  Object.defineProperty(layer, 'clientHeight', { value: size.height });
-  const page = Object.assign(new EventTarget(), {
-    innerWidth: size.width,
-    innerHeight: size.height,
-  });
+  const page = phonePage({ isUpright: size.height > size.width });
   const touch = installTouch({
     window: page,
     layer,

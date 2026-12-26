@@ -1,5 +1,5 @@
-/* it keeps its size while hidden, so the stick can be placed before it shows; the skin leaves room
-   for the thin bar of a phone, so a tablet's taller bar lifts the whole layer */
+/* the skin leaves room for the thin bar of a phone, so a tablet's taller bar lifts the whole
+   layer */
 #touch {
   --phone-bar: 68px;
 

@@ -1,6 +1,7 @@
 // @vitest-environment happy-dom
 import { beforeEach, describe, expect, it } from 'vitest';
 import { installInput } from '../../src/input/install-input.js';
+import { phonePage } from '../support/phone-page.js';
 
 let page;
 let layer;
@@ -18,7 +19,7 @@ beforeEach(() => {
   document.body.innerHTML = `<div id="touch"></div><canvas id="view" tabindex="0"></canvas>
     <button id="play">Play</button><dialog><button id="inside">Close</button></dialog>`;
   layer = document.getElementById('touch');
-  page = Object.assign(new EventTarget(), { document, innerWidth: 844, innerHeight: 390 });
+  page = phonePage({ isUpright: false, document });
   game = { keys: new Set(), ground: { fly: false }, stick: { x: 0, y: 0 } };
   pressed = [];
   ran = [];
