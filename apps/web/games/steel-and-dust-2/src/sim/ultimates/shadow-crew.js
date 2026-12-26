@@ -32,6 +32,11 @@ const BEAMS_SCALE = 2.4;
 // with nobody left standing his shadows strike the air this far either side of him
 const EMPTY_REACH = 30;
 
+// slow motion runs one tick in three, which would hold the screen in its black for over a second
+function endSlowMotion(game) {
+  game.slowMotion = 0;
+}
+
 function lightFist(game, player) {
   const at = bodyPoint(player, FLAME_AT);
   addBurst(game, { sprite: 'breakspinFlame', ...at, scale: 1.2 });
@@ -96,6 +101,10 @@ function land(game, player) {
   hitEveryTarget(game, player, SHADOW_CREW.landing);
   player.hitstop = blackTicks;
 
+  // the last raider down slows the world, so it waits for the wave
+  player.crewRush.slowMotion = game.slowMotion;
+  endSlowMotion(game);
+
   const foot = bodyPoint(player, { ahead: 17, up: 4 });
   // the picture holds one side of the fan alone, so a turned copy lights the other
   for (const direction of [-player.facing, player.facing]) {
@@ -114,6 +123,7 @@ function land(game, player) {
 
 function burnRoad(game, player) {
   hitEveryTarget(game, player, SHADOW_CREW.wave);
+  game.slowMotion = Math.max(game.slowMotion, player.crewRush.slowMotion);
 
   const at = bodyPoint(player, { ahead: -WAVE_BEHIND });
   addBurst(game, {
@@ -130,6 +140,7 @@ function burnRoad(game, player) {
 }
 
 const MOMENTS = {
+  1: endSlowMotion,
   [rushAt]: startCrewRush,
   [KICK_UP_AT]: kickUp,
   [LAND_AT]: land,

@@ -17,7 +17,7 @@ const STEP_ON = 16;
 const SWEEP_AT = { ahead: 22, up: 26 };
 
 export function startCrewRush(game, player) {
-  player.crewRush = { targets: rushTargets(game, player), from: null, spot: null };
+  player.crewRush = { targets: rushTargets(game, player), from: null, spot: null, slowMotion: 0 };
 }
 
 export function crewTarget(player, index) {

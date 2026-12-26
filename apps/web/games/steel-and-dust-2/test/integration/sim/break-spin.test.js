@@ -87,23 +87,19 @@ describe('Break Spin', () => {
     expect(highest).toBeLessThan(GROUND_Y - 20);
   });
 
-  it('dashes low with fire at his heels, and leaves the push-off and the skid for the ground', () => {
+  it('dashes low, from a push-off to a skid, with no fire and no shadows behind him', () => {
     const { game } = fight();
     tap(game, 'dash');
     const frames = [];
-    const sprites = new Set();
+    const trail = [];
     while (game.player.state === 'dash') {
       frames.push(heroAnimation(game.player)[1]);
-      game.summons.forEach(({ sprite }) => sprites.add(sprite));
+      trail.push(...game.summons, ...game.player.afterimages);
       runTicks(game, 1);
     }
 
     expect([...new Set(frames)]).toEqual([0, 1, 2, 3]);
-    expect(sprites).toEqual(new Set(['breakspinLance']));
-    expect(game.player.afterimages.every(({ crisp }) => crisp)).toBe(true);
-    runTicks(game, 30);
-    expect(game.summons).toEqual([]);
-    expect(game.player.afterimages).toEqual([]);
+    expect(trail).toEqual([]);
   });
 
   it('leaves the dash of every other hero as it was', () => {

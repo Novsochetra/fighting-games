@@ -41,7 +41,7 @@ export const BREAKSPIN_HEAVY_FX_SPRITES = {
     frameWidth: 374,
     frameHeight: 268,
     frames: 1,
-    ticks: 24,
+    ticks: 25,
     anchorX: 0,
     anchorY: 209,
   },
