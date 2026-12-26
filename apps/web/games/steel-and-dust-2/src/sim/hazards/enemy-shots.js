@@ -5,6 +5,7 @@ import { floorUnder } from '../fighters/terrain-motion.js';
 import { shake } from '../fx/camera-fx.js';
 import { addRing } from '../fx/effects.js';
 import { addDust, addSparks } from '../fx/particles.js';
+import { missionOf } from '../stage/mission.js';
 import { floorBelow } from '../stage/terrain.js';
 import { diveToward } from './shot-aim.js';
 import { hitArea } from './shot-hits.js';
@@ -30,6 +31,12 @@ function bombSpeed(game, fighter, startY) {
   return clamp(Math.abs(heroNear(game, fighter.x).x - fighter.x) / flight, 0.8, 3.2);
 }
 
+function shotLookOf(game) {
+  const look = missionOf(game).shotLook;
+
+  return look ? { look } : {};
+}
+
 export function fireEnemyShot(game, fighter, kind) {
   const spec = SHOTS[kind];
   const x = fighter.x + fighter.facing * 12;
@@ -47,6 +54,7 @@ export function fireEnemyShot(game, fighter, kind) {
     speed,
     hitTargets: new Set(),
     color: spec.color,
+    ...(kind === 'bomb' ? shotLookOf(game) : {}),
   });
   game.io.sfx(spec.sound, false, { vol: 0.6, x: fighter.x, dir: fighter.facing });
 }
@@ -72,6 +80,7 @@ function explode(game, bomb, floor) {
     speed: 0,
     hitTargets: new Set(),
     color: COLORS.tangerine,
+    ...shotLookOf(game),
   });
 }
 

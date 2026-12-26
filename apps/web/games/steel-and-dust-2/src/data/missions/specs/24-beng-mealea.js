@@ -10,6 +10,7 @@ export const BENG_MEALEA = {
   theme: 'bengMealea',
   score: 'bengMealea',
   boss: 'ap',
+  shotLook: 'pk',
   reinforcements: ['knife', 'vaulter', 'scrapper'],
   // a ration lies in the raiders' camp, in the court under the boards, in the gallery under the roofs
   // and in the raiders' store; the other places take a weapon, and those are off

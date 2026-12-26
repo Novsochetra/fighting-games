@@ -1,4 +1,5 @@
 import { RENDER_SCALE } from '../config.js';
+import { ROAD_SHOT_FX_SPRITES } from './fx-sprites-road-shots.js';
 import { HEAVY_FX_SPRITES } from './heavy-fx-sprites/index.js';
 import { TOPPLE_FX_SPRITES } from './topple-fx-sprites.js';
 
@@ -137,6 +138,7 @@ export const FX_SPRITES = {
   deadTree: { frameWidth: 169, frameHeight: 117, frames: 4, ticks: 1, anchorX: 38, anchorY: 116 },
   ...TOPPLE_FX_SPRITES,
   ...HEAVY_FX_SPRITES,
+  ...ROAD_SHOT_FX_SPRITES,
 };
 
 export const FX_SCALE = 1 / RENDER_SCALE;

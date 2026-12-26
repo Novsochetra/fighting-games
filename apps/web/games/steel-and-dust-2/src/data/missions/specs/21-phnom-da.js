@@ -11,6 +11,7 @@ export const PHNOM_DA = {
   theme: 'phnomDa',
   score: 'phnomDa',
   boss: 'yeak',
+  shotLook: 'pk',
   reinforcements: ['diver', 'poler', 'knife'],
   crates: ['ration', 'sword', 'ration', 'spear', 'ration', 'axe'],
   props: [],

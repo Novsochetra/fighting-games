@@ -12,6 +12,7 @@ export const SAMBOR_PREI_KUK = {
   theme: 'samborPreiKuk',
   score: 'samborPreiKuk',
   boss: 'singha',
+  shotLook: 'pk',
   reinforcements: ['knife', 'assassin', 'hodman'],
   crates: ['ration', 'sword', 'ration', 'spear', 'ration', 'axe'],
   props: [],

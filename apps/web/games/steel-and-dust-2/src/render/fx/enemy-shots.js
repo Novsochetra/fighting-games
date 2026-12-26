@@ -1,9 +1,12 @@
 import { COLORS } from '../../art/colors.js';
 import { FX_COLORS } from '../../art/fx-colors.js';
+import { FX_SPRITES } from '../../data/fx-sprites.js';
 import { BLAZE_OUT } from '../../sim/hazards/blazes.js';
 import { SHOT_RULES } from '../../sim/hazards/shot-rules.js';
 import { point } from '../painter.js';
 import { drawBlaze } from './forge-hazards.js';
+import { drawFxFrame } from './fx-sheets.js';
+import { drawPatchFire } from './patch-fire.js';
 
 export function drawBolt(painter, bolt) {
   const back = point(bolt.x - bolt.direction * 7, bolt.y);
@@ -38,7 +41,18 @@ export function drawVenom(painter, venom) {
   painter.use(FX_COLORS.venom).rect(x - venom.direction * 4, y, 2, 1);
 }
 
-export function drawBomb(painter, bomb) {
+function drawRoadPot(painter, { x, y, time, direction }, sheets) {
+  const { frames, ticks } = FX_SPRITES.pkPot;
+  const frame = Math.floor(time / ticks) % frames;
+  drawFxFrame(painter, sheets, { name: 'pkPot', frame, x, y, facing: direction });
+}
+
+export function drawBomb(painter, bomb, sheets) {
+  if (bomb.look) {
+    drawRoadPot(painter, bomb, sheets);
+    return;
+  }
+
   const x = Math.round(bomb.x);
   const y = Math.round(bomb.y);
   painter.use(COLORS.outline).rect(x - 3, y - 3, 7, 7);
@@ -50,5 +64,11 @@ export function drawBomb(painter, bomb) {
 
 const POT_FIRE_LIFE = SHOT_RULES.fire.range - BLAZE_OUT;
 
-export const drawFire = (painter, fire, sheets) =>
+export function drawFire(painter, fire, sheets, road) {
+  if (fire.look) {
+    drawPatchFire(painter, fire, sheets, road);
+    return;
+  }
+
   drawBlaze(painter, { ...fire, life: POT_FIRE_LIFE }, sheets);
+}

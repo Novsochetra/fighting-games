@@ -9,6 +9,7 @@ import { drawEffects } from './fx/effects.js';
 import { drawFloaters } from './fx/floaters.js';
 import { drawGroundHazards, drawProjectiles, drawShockwaves } from './fx/hazards.js';
 import { drawParticles } from './fx/particles.js';
+import { shotSurface } from './fx/shot-surface.js';
 import { drawSummons } from './fx/summons.js';
 import { drawBoatLanes } from './scene/boat-lanes.js';
 import { drawCoverTells } from './scene/cover-tells.js';
@@ -91,7 +92,8 @@ export function drawInFront(painter, { game, view, riders }) {
   drawSummons(painter, game.summons, view.fxSheets);
   drawShockwaves(painter, game.shockwaves);
   const backdrop = view.backdrops?.[missionOf(game).theme];
-  drawProjectiles(painter, game.projectiles, view.fxSheets, { backdrop });
+  const surfaceAt = shotSurface(game.terrain);
+  drawProjectiles(painter, game.projectiles, view.fxSheets, { backdrop, surfaceAt });
   drawParticles(painter, game.particles);
   drawEffects(painter, game.effects);
   drawLootSparkles(painter, { game, sheets: view.lootSheets });

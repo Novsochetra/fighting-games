@@ -1719,7 +1719,10 @@ length.
   fire, shockwaves and summons all use the floor where they are. Raiders use it too
   (`src/sim/brains/enemy/climb.js`, `hop.js`, `perch.js`): melee raiders hop up to the hero, drop
   off decks and hop walls in their way, and only swing at a hero on their own level; ranged raiders
-  climb onto a nearby deck and throw down, their shots aimed by `src/sim/hazards/shot-aim.js`.
+  climb onto a nearby deck and throw down, their shots aimed by `src/sim/hazards/shot-aim.js`. On
+  a mission with a `shotLook` in Steel & Dust 2 a fire pot and its fire wear strips of their own
+  (`src/data/fx-sprites-road-shots.js`), the fire laid in tongues along the ledge, stair or water it
+  burns on (`src/render/fx/patch-fire.js`, `shot-surface.js`).
   `test/unit/data/terrain-rules.test.js`
   keeps every road fair: level starts, zone walls and boss arenas, gentle lock screens, no wall over
   24px, platforms within jumping reach and every crate on level ground. The road is drawn from the
