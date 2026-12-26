@@ -20,21 +20,22 @@ const dropShape = () =>
 
 const glowMaterial = () =>
   new THREE.ShaderMaterial({
-    uniforms: { uTime: { value: 0 }, uPower: { value: 0 }, uWarp: { value: 0 } },
+    uniforms: { uTime: { value: 0 }, uPower: { value: 0 } },
     transparent: true,
     depthWrite: false,
     blending: THREE.AdditiveBlending,
     vertexShader: `varying float vFar; varying vec3 vSide; varying vec3 vPlace; varying vec3 vAxis;
       void main(){ vAxis=normalMatrix*vec3(0.,1.,0.); vFar=-position.y; vec4 place=modelViewMatrix*vec4(position,1.); vPlace=place.xyz; vSide=normalMatrix*normal; gl_Position=projectionMatrix*place; }`,
-    fragmentShader: `precision highp float; varying float vFar; varying vec3 vSide; varying vec3 vPlace; varying vec3 vAxis; uniform float uTime,uPower,uWarp;
+    fragmentShader: `precision highp float; varying float vFar; varying vec3 vSide; varying vec3 vPlace; varying vec3 vAxis; uniform float uTime,uPower;
       void main(){ vec3 see=normalize(vPlace); float soft=pow(abs(dot(normalize(vSide),see)),2.),near=1.-clamp(vFar,0.,1.),aside=1.-.8*pow(abs(dot(normalize(vAxis),see)),2.);
-        vec3 fire=mix(${inShader(GLOW.edge)},${inShader(GLOW.core)},soft*near); gl_FragColor=vec4(mix(fire,${inShader(GLOW.warp)},uWarp*.8)*soft*near*aside*1.6*uPower*(.94+.06*sin(uTime*23.)),1.); }`,
+        vec3 fire=mix(${inShader(GLOW.edge)},${inShader(GLOW.core)},soft*near); gl_FragColor=vec4(fire*soft*near*aside*1.6*uPower*(.94+.06*sin(uTime*23.)),1.); }`,
   });
 
+const shortGlow = () => ({ shape: dropShape(), material: glowMaterial() });
+
 export class EngineGlow {
-  constructor(ports) {
-    const shape = dropShape();
-    this.material = glowMaterial();
+  constructor(ports, { shape, material } = shortGlow()) {
+    this.material = material;
     this.group = new THREE.Group();
     this.group.visible = false;
 
@@ -49,10 +50,9 @@ export class EngineGlow {
     }
   }
 
-  burn(power, { time, warp = 0 }) {
+  burn(power, { time }) {
     this.group.visible = power > 0.04;
     this.material.uniforms.uTime.value = time;
     this.material.uniforms.uPower.value = Math.min(1, power);
-    this.material.uniforms.uWarp.value = warp;
   }
 }

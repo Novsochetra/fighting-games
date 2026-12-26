@@ -6,16 +6,17 @@ import { ENGINES } from './craft/engines.js';
 import { CORE, LEGS } from './craft/gear.js';
 import { craftLook } from './craft/look.js';
 import { EngineGlow } from './sculpt/engine-glow.js';
+import { ionFlame } from './sculpt/ion-flame.js';
 
 export { CORE } from './craft/gear.js';
 
 const V3 = THREE.Vector3;
 
 const ENGINE_PORTS = ENGINES.map(({ x, y, end, size }) => ({
-  at: [x, y + CORE, end + 0.05],
+  at: [x, y + CORE, end - 0.02],
   toward: [0, 0, -1],
   wide: size * 0.84,
-  long: size * 1.5,
+  long: size * 0.84,
 }));
 
 const LIFT_PORTS = LEGS.map(([x, along]) => ({
@@ -65,7 +66,7 @@ export class Ship {
     this.mesh.frustumCulled = false;
     this.mesh.setMatrixAt(0, new THREE.Matrix4());
     this.time = light.uTime;
-    this.engines = new EngineGlow(ENGINE_PORTS);
+    this.engines = new EngineGlow(ENGINE_PORTS, ionFlame());
     this.lift = new EngineGlow(LIFT_PORTS);
     this.group = new THREE.Group();
     this.group.add(this.mesh, this.engines.group, this.lift.group);
@@ -93,7 +94,8 @@ export class Ship {
     this.anim.array.set([0, this.gear, 0, 0]);
     this.anim.needsUpdate = true;
     this.own.uDrive.value = this.power;
-    this.engines.burn(this.power * 0.75 + 0.25 * warp, { time: this.time.value, warp });
+    this.engines.burn(this.power, { time: this.time.value });
+    this.engines.material.uniforms.uWarp.value = warp;
     this.lift.burn(this.hover, { time: this.time.value });
     this.group.updateMatrixWorld(true);
     if (planet) {

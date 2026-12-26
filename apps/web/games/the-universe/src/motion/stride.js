@@ -1,4 +1,7 @@
+import { clamp } from '../sim/core.js';
+
 const TREAD_WATER = 2.6;
+const WIDEST_BY_A_JET = 0.6;
 
 export function airPose({ isSwimming, isFlying }) {
   if (isSwimming) {
@@ -15,3 +18,6 @@ export function stridePace(speed, isSwimming) {
 
   return isSwimming ? TREAD_WATER : 0;
 }
+
+// a leg that still runs swings up into the jets, so they wait until the legs come together
+export const legRoom = (swing) => clamp(1 - swing / WIDEST_BY_A_JET);

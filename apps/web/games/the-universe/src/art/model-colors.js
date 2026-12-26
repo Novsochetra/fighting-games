@@ -21,5 +21,7 @@ export const inShader = (color) => `vec3(${color.map((share) => share.toFixed(3)
 
 export const ENGINE_CORE = [1.9, 1.02, 0.16];
 export const ENGINE_RING = [0.85, 0.14, 0.004];
-export const GLOW = { core: [0.62, 0.27, 0.03], edge: [0.5, 0.13, 0.01], warp: [0.5, 1.5, 2.6] };
+export const GLOW = { core: [0.62, 0.27, 0.03], edge: [0.5, 0.13, 0.01] };
+export const ION = { core: [1.35, 1.95, 2.7], beam: [0.02, 0.5, 2.5], sheath: [0.3, 0.06, 0.9] };
+export const JET = { core: [1.6, 2, 2.3], body: [0.03, 0.75, 2.1], edge: [0.02, 0.14, 0.9] };
 export const RING_BLUE = [0.2, 1.5, 1.75];

@@ -1,9 +1,10 @@
 import * as THREE from '../vendor/three/three.module.min.js';
 import { propMaterial } from './flora.js';
 import { clamp } from '../sim/core.js';
-import { airPose, stridePace } from '../motion/stride.js';
+import { airPose, legRoom, stridePace } from '../motion/stride.js';
 import { swimLean } from '../motion/swim.js';
 import { EngineGlow } from './sculpt/engine-glow.js';
+import { jetFlame } from './sculpt/jet-flame.js';
 import { NOZZLES } from './suit/joints.js';
 import { suitFragment, suitVertex } from './suit/look.js';
 import { suitGeometry } from './suit/suit.js';
@@ -25,7 +26,7 @@ export class Astronaut {
       geo,
       propMaterial(shared, { uniforms: colors, wrap: '.2', ...suitVertex, ...suitFragment }),
     );
-    this.jets = new EngineGlow(NOZZLES);
+    this.jets = new EngineGlow(NOZZLES, jetFlame());
     this.spot = new THREE.Mesh(
       new THREE.TorusGeometry(0.75, 0.07, 8, 40),
       new THREE.MeshBasicMaterial({
@@ -105,7 +106,7 @@ export class Astronaut {
     this.jets.group.position.copy(foot);
     this.jets.group.quaternion.copy(q);
     this.jets.group.scale.setScalar(size);
-    this.jets.burn(this.body.visible ? thrust : 0, { time });
+    this.jets.burn(this.body.visible ? thrust * legRoom(this.amp) : 0, { time });
   }
 
   mark(at, up, time) {

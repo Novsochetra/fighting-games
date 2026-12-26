@@ -1,9 +1,10 @@
 import { NAVY, RUBBER, SCREEN_BLUE, SLATE } from '../../art/model-colors.js';
-import { NOZZLE, PARTS } from './joints.js';
+import { NOZZLE, PARTS, nozzleAim, nozzleRoot } from './joints.js';
 import { board, box, moved, plate } from '../sculpt/plates.js';
 import { seam } from '../sculpt/seams.js';
 import { band, strapProfile, wrap } from '../sculpt/shapes.js';
-import { limbSkin, spotOn } from '../sculpt/skins.js';
+import { laid, limbSkin, spotOn } from '../sculpt/skins.js';
+import { add, cross, unit } from '../sculpt/vectors.js';
 
 const BEHIND = [0, 0, -1];
 
@@ -115,18 +116,29 @@ function sculptTrim(clay) {
   }
 }
 
+function aimed(side) {
+  const root = nozzleRoot(side);
+  const aim = nozzleAim(side);
+  const back = unit(cross([1, 0, 0], aim));
+  const right = cross(aim, back);
+
+  return ([across, along, behind]) => add(add(add(root, right, across), aim, along), back, behind);
+}
+
 function sculptNozzle(clay, side) {
-  const ring = (y, wide) => ({ y, wide, x: side * NOZZLE.side, depth: NOZZLE.depth });
-  const skin = limbSkin([
-    ring(1.02, 0.03),
-    ring(1.0, 0.034),
-    ring(0.975, 0.047),
-    ring(0.97, 0.04),
-    ring(1.0, 0.02),
+  const { long } = NOZZLE;
+  const ring = (y, wide) => ({ y, wide });
+  const bell = limbSkin([
+    ring(-0.02, 0.03),
+    ring(0.012, 0.035),
+    ring(0.03, 0.041),
+    ring(long - 0.004, 0.063),
+    ring(long, 0.058),
+    ring(long + 0.001, 0.054),
   ]);
 
   clay.paint('paint', RUBBER);
-  wrap(clay, skin, { from: 1.02, to: 0.972, steps: 5, sides: 14 });
+  wrap(clay, laid(bell, aimed(side)), { from: -0.02, to: long, steps: 6, sides: 16 });
 }
 
 export function sculptPack(clay) {
