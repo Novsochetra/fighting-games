@@ -26,7 +26,8 @@ repo root).
 - The arrows turn the view too, up and down as well. The view goes all the way round the astronaut
   and the ship, and does not steer the ship: it stays where it was left until the ship is turned.
 - Press **C**, or the camera button, for photo mode: the world holds still while you look round it.
-  Pick a shape, a size up to 8K and a lens, then save, share or copy the picture.
+  Pick a shape, a size up to 8K and a lens, then save, share or copy the picture. Zooming out moves
+  the camera back, so a planet stays round.
 - Press **K** for every key. The keys of the moment are also at the edge of the screen.
 - Space is one view, and the ship flies in all of it. Zoom out from the ship to see the stars round it,
   then the galaxy, then the universe; zoom in to come back to the ship. **Close**, **Stars**,

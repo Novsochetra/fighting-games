@@ -21,7 +21,9 @@ function openPage({ isPhone = false } = {}) {
   document.body.innerHTML = PAGE.match(/<div id="photoFrame"[\s\S]*?<\/dialog>/)[0];
   game = {
     lens: 1,
-    mode: 'ground',
+    mode: 'ship',
+    sail: { dist: 34 },
+    view: { dist: 0.6 },
     size: { w: 1600, h: 1000 },
     look: { x: 0, y: 0 },
     renderer: { capabilities: { maxTextureSize: 16384 } },
@@ -105,8 +107,46 @@ describe('photo mode', () => {
   });
 });
 
+describe('zooming out in photo mode', () => {
+  it('comes back the same way before the long lens starts', () => {
+    photo.toggle();
+    photo.zoom(0.5);
+    photo.zoom(4);
+
+    expect(game.lens).toBe(2);
+    expect(game.sail.dist).toBe(34);
+  });
+
+  it('stops at the end of the slider', () => {
+    photo.toggle();
+    photo.zoom(0.01);
+
+    expect(game.sail.dist).toBe(136);
+    expect(find('photoLens').value).toBe('-2');
+  });
+
+  it('leaves the eyes of the astronaut to show them from behind', () => {
+    game.mode = 'ground';
+    photo.toggle();
+    photo.zoom(0.5);
+    expect(game.view.dist).toBeCloseTo(6.4);
+
+    photo.zoom(2);
+    expect(game.view.dist).toBe(0.6);
+  });
+
+  it('offers no zoom out where the camera has a path of its own', () => {
+    game.mode = 'flight';
+    photo.toggle();
+    photo.zoom(0.5);
+
+    expect(game.lens).toBe(1);
+    expect(find('photoLens').min).toBe('0');
+  });
+});
+
 describe('a drag in photo mode', () => {
-  it('turns the view slower through a long lens, and no faster through a wide one', () => {
+  it('turns the view slower through a long lens, and no faster from far back', () => {
     photo.toggle();
     photo.change({ lens: 4 });
     game.look = { x: 40, y: -20 };
