@@ -1,5 +1,6 @@
 import { along, apart, dot, minus, scale, size, unit } from '../vectors.js';
 import { caveSpace, nearPart, slopeAt } from './field.js';
+import { ballsAround, isInBall } from './part-balls.js';
 
 const FINEST = 0.12;
 const FARTHEST_DOWN = 160;
@@ -25,6 +26,7 @@ function isBefore({ kind, at, out, wide }, spot) {
 export class CaveSpace {
   constructor(plans, land) {
     this.plans = plans;
+    this.balls = new Map(plans.map((plan) => [plan, ballsAround(plan)]));
     this.land = land;
   }
 
@@ -57,11 +59,11 @@ export class CaveSpace {
     return !!plan && size(at) < this.land(unit(at)) && caveSpace(plan, at) < 0;
   }
 
-  isHole(up) {
-    const at = scale(up, this.land(up) - 0.4);
+  isHole(up, high = this.land(up)) {
+    const at = scale(up, high - 0.4);
     const plan = this.planAt(at);
 
-    return !!plan && caveSpace(plan, at) < 0;
+    return !!plan && isInBall(this.balls.get(plan), at) && caveSpace(plan, at) < 0;
   }
 
   isInFront(up) {

@@ -18,6 +18,7 @@ import { AG } from '../sim/life.js';
 import { PACK } from '../sim/engine.js';
 import { Caves } from '../land/cave/caves.js';
 import { bodyLight, easeLight, lightOn, shadeOf, waistOf } from '../land/cave/indoors.js';
+import { PatchStore } from '../land/patch/patch-store.js';
 import { landingSpots } from '../land/ridge/roads.js';
 import { unit } from '../land/vectors.js';
 import { mossTint } from '../art/cave-colors.js';
@@ -37,6 +38,8 @@ import { leanCamera, leanCloser } from './lean.js';
 import { createRehearsal } from './rehearsal.js';
 import { isSoftPicture } from './soft-picture.js';
 import { Flora, propMaterial } from './flora.js';
+import { PLANT_BUDGET, plantPace } from './plant-pace.js';
+import { SteadyPace } from './steady-pace.js';
 import { Fauna, creatureGeometry, creatureMaterial, bodyLength } from './fauna.js';
 import { plantGeometry } from './flora.js';
 import { Falling } from './falling.js';
@@ -91,6 +94,9 @@ export class Game {
     r.outputColorSpace = THREE.LinearSRGBColorSpace;
     r.debug.checkShaderErrors = !!window.debugShaders;
     this.post = new Post(r);
+    this.patches = new PatchStore();
+    this.pace = new SteadyPace();
+    canvas.addEventListener('webglcontextrestored', () => this.patches.forget());
     this.space = new THREE.Scene();
     this.far = new THREE.Scene();
     this.near = new THREE.Scene();
@@ -363,7 +369,7 @@ export class Game {
           v =
             p.kind === 'gas'
               ? new GasView(crust, this.light, p.look)
-              : new PlanetView(crust, this.light);
+              : new PlanetView(crust, this.light, this.patches);
         this.views.push(v);
         this.far.add(v.group);
         const pts = [];
@@ -389,6 +395,7 @@ export class Game {
       this.span = span;
       this.disk.userData.u.uSize.value = span * 1.15;
       this.renderer.compileAsync(this.far, this.cam).catch(() => {});
+      this.compileLand();
     }
 
     m.planets.forEach((p, i) => {
@@ -436,6 +443,13 @@ export class Game {
       const u = this.parked.at.clone().normalize(),
         v = this.views[this.focus];
       this.parked.at.copy(u).multiplyScalar(Math.max(v.height(u.x, u.y, u.z), v.seaR || 0) + CORE);
+    }
+  }
+
+  compileLand() {
+    const solid = this.views.find((view) => !(view instanceof GasView));
+    if (solid) {
+      this.patches.compile(this.renderer, solid.shapes).catch(() => {});
     }
   }
 
@@ -495,7 +509,6 @@ export class Game {
     cam.near = nearPlane({ height: this.alt, followedDistance: sail.dist, isSailing: true });
     cam.far = 9000;
     cam.updateProjectionMatrix();
-    renderer.setRenderTarget(this.post.main);
     renderer.render(this.near, cam);
   }
 
@@ -1197,21 +1210,14 @@ export class Game {
       return;
     }
 
-    this.pulse = lerp(this.pulse ?? 0.016, dt, 0.03);
-    this.sinceTune = (this.sinceTune || 0) + dt;
-    if (this.sinceTune < 4 || this.pulse < 0.03) {
+    const change = this.pace.watch(dt, this.mode, this.opt);
+    if (!change) {
       return;
     }
 
-    this.sinceTune = 0;
-    this.pulse = 0.02;
-    if (this.opt.drawFar > 0.75) {
-      this.opt.drawFar = 0.7;
-    } else if (this.opt.quality > 0.5) {
-      this.opt.quality = Math.max(0.5, this.opt.quality - 0.2);
+    Object.assign(this.opt, change);
+    if (change.quality) {
       this.resize();
-    } else {
-      this.opt.drawFar = Math.max(0.5, this.opt.drawFar - 0.1);
     }
   }
 
@@ -1238,7 +1244,6 @@ export class Game {
     cam.quaternion.copy(this.quat);
     const r = this.renderer;
     this.warmUp();
-    this.post.start({ isSoft: isSoftPicture({ mode: this.mode, time: this.T }) });
 
     const p = this.focus >= 0 && P ? P[this.focus] : null,
       v = p && this.views[this.focus];
@@ -1259,9 +1264,8 @@ export class Game {
     this.dayness = day;
     this.lowness = p ? smooth(1.16, 1.03, this.pos.length() / p.radius) : 0;
 
-    this.drawSpace(inv, day);
-    r.clearDepth();
-    if (P && this.T > 925) {
+    const isHere = P && this.T > 925;
+    if (isHere) {
       const reveal = smooth(925, 985, this.T),
         sunC = starColor(this.sun.temp);
       this.star.group.position.copy(sunLocal);
@@ -1308,6 +1312,7 @@ export class Game {
 
       const M = new THREE.Matrix4(),
         F = new THREE.Frustum();
+      this.patches.nextFrame();
       this.views.forEach((w, i) => {
         const q = P[i],
           wp = this.planetPos(q),
@@ -1387,10 +1392,25 @@ export class Game {
             M.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse),
           );
           w.lod(local, F, 1.15 * this.opt.drawFar * Math.max(1, this.lens));
-        } else {
+        } else if (w.group.visible) {
           w.lod(local, null, 0.5);
         }
       });
+      this.patches.draw(r);
+      if (p && shown(v)) {
+        this.tendCaves(dt, p, v);
+        if (this.flora) {
+          this.life3d(dt, p, v, sunLocal);
+        }
+      }
+    }
+
+    // a phone is slow to leave a picture and come back to it, so whatever is drawn elsewhere (the
+    // land's shape, the shadows) is done before the picture is begun
+    this.post.start({ isSoft: isSoftPicture({ mode: this.mode, time: this.T }) });
+    this.drawSpace(inv, day);
+    r.clearDepth();
+    if (isHere) {
       cam.position.copy(this.pos);
       cam.near = 60;
       cam.far = 4e6;
@@ -1398,14 +1418,10 @@ export class Game {
       r.render(this.far, cam);
       r.clearDepth();
       if (p && shown(v)) {
-        this.tendCaves(dt, p, v);
         const alt = Math.max(
           1.5,
           this.pos.length() - v.height(...this.pos.clone().normalize().toArray()),
         );
-        if (this.flora) {
-          this.life3d(dt, p, v, sunLocal);
-        }
 
         cam.near = nearPlane({
           height: alt,
@@ -1414,7 +1430,6 @@ export class Game {
         });
         cam.far = Math.max(9000, this.pos.length() + p.radius * (p.ring ? 4 : 1.6));
         cam.updateProjectionMatrix();
-        r.setRenderTarget(this.post.main);
         r.render(this.near, cam);
       } else if (!p && this.mode === 'ship') {
         this.drawShipAlone();
@@ -1679,13 +1694,16 @@ export class Game {
     this.fauna.max = this.opt.animals;
     this.fauna.speed = this.opt.animalSpeed;
     this.flora.far = Math.round(clamp((this.view.dist - 60) / 12, 0, 26) / 6) * 6;
-    if (this.flora.far !== this.farWas) {
+    const alt = this.pos.length() - g;
+    const pace = plantPace(alt, this.view.dist);
+    if (this.flora.far !== this.farWas || this.flora.hasGrass !== pace.hasGrass) {
       this.farWas = this.flora.far;
+      this.flora.hasGrass = pace.hasGrass;
       this.floraDirty = true;
     }
 
     if (
-      up.distanceTo(this.scan) * p.radius > 14 + this.view.dist * 0.08 ||
+      up.distanceTo(this.scan) * p.radius > pace.apart ||
       (this.floraDirty && !this.flora.job && this.time - (this.floraAt || 0) > 0.7)
     ) {
       this.scan.copy(up);
@@ -1694,10 +1712,9 @@ export class Game {
       this.floraAt = this.time;
     }
 
-    this.flora.work(this.flight ? 12 : 5);
+    this.flora.work(PLANT_BUDGET);
     this.fauna.update(dt, v, this.me, sunUp, this.flora);
     this.fauna.draw(p.g);
-    const alt = this.pos.length() - g;
     this.flora.group.visible = this.fauna.group.visible = alt < 1500;
     if (this.opt.shadows && sunUp > 0.03 && alt < 420) {
       const c = this.sunCam,

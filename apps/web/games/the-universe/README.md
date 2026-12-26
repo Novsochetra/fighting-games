@@ -63,6 +63,9 @@ repo root).
   skin between them (`nets.js`), the light in it (`light-grid.js`) and what grows there
   (`scatter.js`). `space.js` keeps bodies and the camera out of the rock. The land and the holes are
   drawn by the shader twins of the same shapes, `ridge-shader.js` and `hole-shader.js`.
+  `land/patch/` keeps the drawn land: the graphics chip works out each patch once (`patch-shader.js`)
+  and reads it back in every frame, until the land moves, as a phone cannot work it out 60 times a
+  second.
 - `src/view/`: everything drawn: planets, space, plants, animals, the astronaut, the ship, the map.
   `view/suit/` sculpts the astronaut and `view/craft/` the ship, part by part, each as one mesh made
   once while the game loads, with the tools of `view/sculpt/`.

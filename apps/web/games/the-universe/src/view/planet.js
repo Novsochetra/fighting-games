@@ -10,11 +10,12 @@ import { HOLES } from '../land/cave/hole-shader.js';
 import { ROCK } from '../land/rock-shader.js';
 import { RIDGE_WEATHER } from '../land/ridge/shape.js';
 import { num } from '../land/shader-number.js';
-import { RIDGE } from '../land/ridge/ridge-shader.js';
+import { SHAPE } from '../land/patch/patch-shader.js';
+import { GRID } from '../land/patch/patch-shape.js';
+import { shapeMaterial } from '../land/patch/patch-store.js';
 import { RidgeView } from '../land/ridge/ridge-view.js';
-import { NOISE, LAND_UNIFORMS, HEIGHT, AIR_UNIFORMS, AIR, LIGHT } from './glsl.js';
+import { NOISE, LAND_UNIFORMS, AIR_UNIFORMS, AIR, LIGHT } from './glsl.js';
 
-export const GRID = { n: 32 };
 const TRAIL = 2.6;
 const MAP_W = 160,
   MAP_H = 80;
@@ -99,11 +100,6 @@ export function faceDir(f, u, v, out = [0, 0, 0]) {
   return out;
 }
 
-const FACE = `
-attribute vec4 aPatch; attribute float aDetail; attribute vec3 aGrid;
-vec3 faceDir(float f,vec2 q){ q=tan(q*.7853981634); vec3 d; if(f<.5) d=vec3(1.,q.y,-q.x); else if(f<1.5) d=vec3(-1.,q.y,q.x); else if(f<2.5) d=vec3(q.x,1.,-q.y); else if(f<3.5) d=vec3(q.x,-1.,q.y); else if(f<4.5) d=vec3(q,1.); else d=vec3(-q.x,q.y,-1.); return normalize(d); }
-`;
-
 const CLIMATE = `
 uniform sampler2D uMapA; uniform sampler2D uMapB; uniform vec4 uTemp; uniform vec4 uWater;
 vec2 mapUv(vec3 d){ return vec2(atan(d.z,d.x)*.1591549431+.5,asin(clamp(d.y,-1.,1.))*.3183098862+.5); }
@@ -113,17 +109,15 @@ float tempAt(float y,float h){ return uTemp.x+uTemp.y*(.33333-y*y)-uTemp.z*max(0
 const LAND_VERT = `
 precision highp float; precision highp int;
 uniform float uRadius; uniform float uRelief;
-${LAND_UNIFORMS}${AIR_UNIFORMS}${FACE}${NOISE}${HEIGHT}${RIDGE}${AIR}
+${AIR_UNIFORMS}${SHAPE}${AIR}
 varying vec3 vRidge; varying vec3 vDir; varying vec3 vPos; varying vec3 vN; varying float vH; varying vec3 vAir; varying vec3 vSee; varying vec3 vSunC;
 void main(){
+  if(aSlot<0.){ gl_Position=vec4(2.,2.,2.,1.); return; }
+  uvec4 shape=shapeHere();
   vec3 d=faceDir(aPatch.w,aPatch.xy+aGrid.xy*aPatch.z);
-  float e=max(aPatch.z*.785/${GRID.n}.*.8,.35/uRadius);
-  vec3 t1=normalize(cross(abs(d.y)<.9?vec3(0.,1.,0.):vec3(1.,0.,0.),d)),t2=cross(d,t1);
-  vec4 bend=ridgeBend(d); float h=landAt(d,bend,aDetail,vRidge),hx=landAt(normalize(d+t1*e),bend,aDetail),hy=landAt(normalize(d+t2*e),bend,aDetail);
-  float k=uRelief/(e*uRadius);
-  vN=normalize(d-t1*(hx-h)*k-t2*(hy-h)*k);
-  vDir=d; vH=h; float drop=aGrid.z*aPatch.z*uRadius*.06;
-  vPos=d*(uRadius+h*uRelief-drop);
+  vN=normalOf(shape); vRidge=ridgeOf(shape);
+  vDir=d; vH=heightOf(shape); float drop=aGrid.z*aPatch.z*uRadius*.06;
+  vPos=d*(uRadius+vH*uRelief-drop);
   vec3 v=vPos-uCam; float l=length(v); vAir=air(uCam,v/l,l,6,vSee); vSunC=sunlight(vPos);
   gl_Position=projectionMatrix*modelViewMatrix*vec4(vPos,1.);
 }`;
@@ -174,11 +168,12 @@ void main(){
 const SEA_VERT = `
 precision highp float; precision highp int;
 uniform float uRadius; uniform float uRelief; uniform float uTime; uniform vec4 uWater;
-${LAND_UNIFORMS}${AIR_UNIFORMS}${FACE}${NOISE}${HEIGHT}${RIDGE}${AIR}
+${AIR_UNIFORMS}${SHAPE}${NOISE}${AIR}
 varying vec3 vDir; varying vec3 vPos; varying float vH; varying vec3 vAir; varying vec3 vSee; varying vec3 vSunC;
 void main(){
+  if(aSlot<0.){ gl_Position=vec4(2.,2.,2.,1.); return; }
   vec3 d=faceDir(aPatch.w,aPatch.xy+aGrid.xy*aPatch.z); vDir=d;
-  vH=landAt(d,ridgeBend(d),min(aDetail,60.));
+  vH=bedOf(shapeHere());
   float r=uRadius+uWater.x*uRelief,w=0.; float cell=aPatch.z*uRadius*.025;
   if(cell<2.5) w=(noise3(d*uRadius*.11+uTime*.25,90)*.5+noise3(d*uRadius*.31-uTime*.4,91)*.22)*smoothstep(0.,.05,uWater.x-vH);
   vPos=d*(r+w-aGrid.z*aPatch.z*uRadius*.02);
@@ -300,7 +295,8 @@ const MAX_PATCH = 420;
 const shellGeo = new THREE.IcosahedronGeometry(1, 18);
 
 export class PlanetView {
-  constructor(crust, light) {
+  constructor(crust, light, patches = null) {
+    this.patches = patches;
     this.crust = crust;
     this.group = new THREE.Group();
     this.mapA = this.tex();
@@ -356,6 +352,7 @@ export class PlanetView {
       ...this.climate,
       ...this.light,
       ...this.common,
+      uShapes: { value: patches?.texture ?? null },
     };
     this.u = Object.assign(all, {
       uRockA: { value: new V3() },
@@ -367,11 +364,12 @@ export class PlanetView {
     });
     const mat = (vertexShader, fragmentShader, o = {}) =>
       new THREE.ShaderMaterial({ uniforms: this.u, vertexShader, fragmentShader, ...o });
-    this.geo = patchGeometry(GRID.n);
+    this.shapes = shapeMaterial(this.u);
+    this.geo = patchGeometry(GRID);
     this.patch = new THREE.InstancedBufferAttribute(new Float32Array(MAX_PATCH * 4), 4);
-    this.detail = new THREE.InstancedBufferAttribute(new Float32Array(MAX_PATCH), 1);
+    this.slot = new THREE.InstancedBufferAttribute(new Float32Array(MAX_PATCH), 1);
     this.geo.setAttribute('aPatch', this.patch);
-    this.geo.setAttribute('aDetail', this.detail);
+    this.geo.setAttribute('aSlot', this.slot);
     const mesh = (g, m, order) => {
       const x = new THREE.Mesh(g, m);
       x.frustumCulled = false;
@@ -465,6 +463,7 @@ export class PlanetView {
 
   update(p, opt = {}) {
     this.p = p;
+    this.shape = JSON.stringify([p.shape, p.radius, p.relief]);
     const u = this.u,
       K = (this.K = crustAt(this.crust, p.shape));
     for (let i = 0; i < PLATES; i++) {
@@ -620,8 +619,8 @@ export class PlanetView {
     this.ridge.settle(this.p, this.K);
   }
 
-  isHole(x, y, z) {
-    return !!this.caves?.isHole([x, y, z]);
+  isHole(x, y, z, high) {
+    return !!this.caves?.isHole([x, y, z], high);
   }
 
   // nothing tall grows on a ridge trail or in front of a cave, so the way in is seen
@@ -646,6 +645,17 @@ export class PlanetView {
 
   get seaR() {
     return this.p.sea > -5 ? this.p.radius + this.p.sea * this.p.relief : 0;
+  }
+
+  // the shape of the land stays the same until its plates, its sea or its ridges move
+  landNow() {
+    if (this.ridge.key !== this.drawnRidge || this.shape !== this.drawnShape) {
+      this.drawnRidge = this.ridge.key;
+      this.drawnShape = this.shape;
+      this.landId = this.patches.newLand();
+    }
+
+    return this.landId;
   }
 
   lod(cam, frustum, sharp) {
@@ -699,17 +709,23 @@ export class PlanetView {
       visit(f, -1, -1, 2, 0);
     }
 
-    for (let i = 0; i < out.length; i++) {
-      this.patch.array.set(out[i], i * 4);
-      this.detail.array[i] = 0.5 / ((out[i][2] * 0.785) / GRID.n);
-    }
-
-    this.patch.needsUpdate = this.detail.needsUpdate = true;
+    out.forEach((patch, i) => this.patch.array.set(patch, i * 4));
+    this.patches.place(
+      {
+        land: this.landNow(),
+        material: this.shapes,
+        patches: out,
+        details: out.map(([, , size]) => 0.5 / ((size * 0.785) / GRID)),
+      },
+      this.slot.array,
+    );
+    this.patch.needsUpdate = this.slot.needsUpdate = true;
     this.geo.instanceCount = this.count = out.length;
   }
 
   dispose() {
     this.geo.dispose();
+    this.shapes.dispose();
     this.ridge.dispose();
     this.mapA.dispose();
     this.mapB.dispose();

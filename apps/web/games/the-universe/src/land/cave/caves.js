@@ -145,8 +145,8 @@ export class Caves {
     return !!this.space?.isInFront(unit(up));
   }
 
-  isHole(up) {
-    return !!this.space?.isHole(unit(up));
+  isHole(up, high) {
+    return !!this.space?.isHole(unit(up), high);
   }
 }
 

@@ -438,6 +438,7 @@ export class Flora {
       new THREE.InstancedBufferAttribute(new Float32Array(GRASS_MAX * 3), 3),
     );
     this.amount = 1;
+    this.hasGrass = true;
     this.job = null;
   }
 
@@ -490,7 +491,7 @@ export class Flora {
   }
 
   request(view, life, at) {
-    this.want = { view, life, at: at.clone(), far: this.far || 0 };
+    this.want = { view, life, at: at.clone(), far: this.far || 0, hasGrass: this.hasGrass };
     if (!this.job) {
       this.job = this.build(this.want);
     }
@@ -605,12 +606,12 @@ export class Flora {
             continue;
           }
 
-          if (view.isHole(x, y, z)) {
+          const { high: rad, path } = view.groundAt(x, y, z),
+            under = sea > 0 && rad < sea - 0.4;
+          if (view.isHole(x, y, z, rad)) {
             continue;
           }
 
-          const { high: rad, path } = view.groundAt(x, y, z),
-            under = sea > 0 && rad < sea - 0.4;
           if (layer === 0 && view.isWay(x, y, z, path)) {
             continue;
           }
@@ -684,9 +685,7 @@ export class Flora {
           }
         }
 
-        if (j % 2 === 0) {
-          yield;
-        }
+        yield;
       }
     }
 
@@ -698,7 +697,7 @@ export class Flora {
     let made = 0;
     const moves = [],
       tints = [];
-    for (let j = -GRASS_FAR; j <= GRASS_FAR && this.amount > 0.05; j++) {
+    for (let j = -GRASS_FAR; j <= GRASS_FAR && want.hasGrass && this.amount > 0.05; j++) {
       for (let i = -GRASS_FAR; i <= GRASS_FAR && made < GRASS_MAX; i++) {
         if (i * i + j * j > GRASS_FAR * GRASS_FAR) {
           continue;
@@ -723,14 +722,11 @@ export class Flora {
           continue;
         }
 
-        if (view.isHole(one.x, one.y, one.z)) {
-          continue;
-        }
-
         const { high: rad, airy, path } = view.groundAt(one.x, one.y, one.z),
           above = airy - (sea ? p.sea : -9);
         if (
           path < 1.5 ||
+          view.isHole(one.x, one.y, one.z, rad) ||
           (sea && rad < sea + 0.5) ||
           p.T + p.grad * (1 / 3 - one.y * one.y) - p.lapse * Math.max(0, sea ? above : 0) < 269
         ) {
@@ -770,9 +766,7 @@ export class Flora {
         made++;
       }
 
-      if (j % 3 === 0) {
-        yield;
-      }
+      yield;
     }
 
     moves.forEach((a, i) => {

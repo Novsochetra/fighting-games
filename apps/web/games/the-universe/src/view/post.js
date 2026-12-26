@@ -8,6 +8,7 @@ export class Post {
     this.film = null;
     this.cam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
     this.scene = new THREE.Scene();
+    this.nothing = new THREE.Scene();
     this.quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2));
     this.quad.frustumCulled = false;
     this.scene.add(this.quad);
@@ -58,6 +59,7 @@ export class Post {
       });
     this.sharp = rt(w, h, { depthBuffer: true, samples });
     this.soft = rt(w, h);
+    this.samples = samples;
     this.main = this.sharp;
     this.a = [rt(glow.w / 4, glow.h / 4), rt(glow.w / 4, glow.h / 4)];
     this.b = [rt(glow.w / 16, glow.h / 16), rt(glow.w / 16, glow.h / 16)];
@@ -73,9 +75,23 @@ export class Post {
 
   start({ isSoft }) {
     this.main = isSoft ? this.soft : this.sharp;
-    this.r.setRenderTarget(this.main);
+    this.aim();
     this.r.setClearColor(0x000000, 1);
     this.r.clear();
+  }
+
+  // Three copies a picture with smooth edges out after everything drawn into it, and a phone pays
+  // for each copy. A picture that says it has none is copied once, by finish().
+  aim() {
+    this.sharp.samples = this.samples;
+    this.r.setRenderTarget(this.main);
+    this.sharp.samples = 0;
+  }
+
+  finish() {
+    this.sharp.samples = this.samples;
+    this.r.setRenderTarget(this.main);
+    this.r.render(this.nothing, this.cam);
   }
 
   pass(m, target) {
@@ -85,6 +101,8 @@ export class Post {
   }
 
   run() {
+    this.finish();
+
     const { bright, blur, final, main, a, b } = this;
     bright.uniforms.a.value = main.texture;
     bright.uniforms.px.value.set(0.25 / a[0].width, 0.25 / a[0].height);
