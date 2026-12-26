@@ -1,0 +1,1 @@
+Paintings of the first round (22 December) that the game no longer uses: the first raider sheets and the first mermaid sheets. The figures come from `../rework/m-*.png` and `../rework/p-*.png` now. Kept only as a backup.

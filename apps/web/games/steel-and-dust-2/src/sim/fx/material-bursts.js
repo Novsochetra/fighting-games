@@ -12,6 +12,7 @@ const MATERIALS = {
     colors: [FX_COLORS.sandstone, FX_COLORS.sandstoneDark, FX_COLORS.sandstoneGold],
     count: 5,
   },
+  wood: { kind: 'chunk', colors: [FX_COLORS.boardWood, FX_COLORS.boardPaint], count: 5 },
   shell: { kind: 'chunk', colors: [FX_COLORS.shell, FX_COLORS.shellGlint], count: 4 },
   sand: { kind: 'mote', colors: [FX_COLORS.mirage, FX_COLORS.mirageLight], count: 5 },
 };

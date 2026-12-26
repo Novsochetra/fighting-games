@@ -1,11 +1,12 @@
 import { shoreToStrike } from '../../dev/tour/src/autopilot/shores.js';
+import { MISSIONS } from '../../src/data/missions/index.js';
 import { defaultSettings } from '../../src/data/settings.js';
 import { canAffordHeavy } from '../../src/sim/combat/ult-bar.js';
 import { createGame } from '../../src/sim/create-game.js';
 import { isFlat } from '../../src/sim/fighters/terrain-motion.js';
 import { continueRun, resumePlay, selectMission, startPlay } from '../../src/sim/stage/flow.js';
 import { spawnEnemy } from '../../src/sim/stage/spawn-enemy.js';
-import { isWall, waterAt } from '../../src/sim/stage/terrain.js';
+import { groundAt, isWall, waterAt } from '../../src/sim/stage/terrain.js';
 import { tick } from '../../src/sim/tick.js';
 import { snapshotGame } from './snapshot.js';
 import { startCoop } from '../../src/sim/coop/partner.js';
@@ -22,6 +23,7 @@ const ACTION_FOR_KEY = {
 };
 const MENU_ACTIONS = { play: startPlay, resume: resumePlay, continue: continueRun };
 const LOOK_AHEAD = 6;
+const WALKED_IN = 130;
 
 // the hero is on his feet at the face of a rise too tall to walk up, or at the edge of a moat;
 // never on a flat road
@@ -34,6 +36,19 @@ function wallAhead(game) {
   const aheadX = player.x + player.facing * LOOK_AHEAD;
 
   return isWall(terrain, aheadX, player.y) || waterAt(terrain, aheadX) !== null;
+}
+
+// a run may start at a later zone of its road, the hero stood where he walks in from the zone before
+function enterZone(game, index) {
+  const zone = MISSIONS[game.missionIndex].zones[index];
+  const x = zone.left + WALKED_IN;
+
+  Object.assign(game.stage, { zoneIndex: index, roadFrom: zone.left });
+  game.camera.x = zone.left;
+  game.crates = [];
+  for (const hero of game.fighters.filter((fighter) => fighter.side === 'player')) {
+    Object.assign(hero, { x, y: groundAt(game.terrain, x) });
+  }
 }
 
 // a `partner` Shade makes it a run for two
@@ -75,6 +90,7 @@ export function createGameDriver(game, renderFrame) {
     },
 
     act: (name) => MENU_ACTIONS[name](game),
+    enterZone: (index) => enterZone(game, index),
     spawn: (kind, side) => spawnEnemy(game, kind, side),
     steerPartner: (at) => steerPartner(game.coop.input, at),
     tick: () => tick(game),

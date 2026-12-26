@@ -18,7 +18,7 @@ export function isTelegraphing(fighter, tickCount) {
   return (
     windingUp &&
     !move.underground &&
-    !move.guard &&
+    !move.guard?.glintAt &&
     !move.calm &&
     !move.collapseAt &&
     move.startup - fighter.moveTime <= 10 &&

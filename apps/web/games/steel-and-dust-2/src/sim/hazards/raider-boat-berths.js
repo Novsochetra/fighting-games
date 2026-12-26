@@ -11,10 +11,12 @@ function alongside({ kind, target, side, width, berth }) {
   return side < 0 ? target.x - out : target.x + target.width + out - width;
 }
 
-export function offScreenStart(game, { side, width }) {
+// one that comes up from astern starts behind the deck whichever side it makes for
+export function offScreenStart(game, { kind, side, width }) {
   const { left, right } = screenEdges(game);
+  const fromBehind = side < 0 || BOAT_KINDS[kind].astern;
 
-  return side < 0 ? left - width - BOAT.offScreen : right + BOAT.offScreen;
+  return fromBehind ? left - width - BOAT.offScreen : right + BOAT.offScreen;
 }
 
 export function overLake(game, x, width) {

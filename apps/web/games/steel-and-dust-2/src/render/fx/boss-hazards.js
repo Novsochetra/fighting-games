@@ -1,5 +1,6 @@
 import { AP_HAZARD_DRAWERS } from './ap-hazards.js';
 import { drawFigRoot, drawGazePillar } from './bayon-hazards.js';
+import { FALSE_NAGA_DRAWERS } from './false-naga-hazards.js';
 import { drawSpout } from './flood-hazards.js';
 import { drawBlaze, drawFlameLance, drawLavaPool, drawSlagPot } from './forge-hazards.js';
 import {
@@ -61,4 +62,5 @@ export const BOSS_HAZARD_DRAWERS = {
   roarWave: drawRoarWave,
   perchShadow: drawPerchShadow,
   ...AP_HAZARD_DRAWERS,
+  ...FALSE_NAGA_DRAWERS,
 };

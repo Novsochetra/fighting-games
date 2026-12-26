@@ -1,4 +1,5 @@
 import { FLOOD } from '../../data/flood.js';
+import { basinShore } from './basin-shore.js';
 import { MOAT } from '../../data/moat.js';
 import { isDeep, surfaceAt } from '../../data/missions/floods.js';
 import { waterAt } from '../../data/missions/moats.js';
@@ -65,6 +66,11 @@ export function nearestShore(terrain, body) {
   const gap = waterAt(terrain, body.x);
   if (gap?.onward) {
     return farBank(terrain, gap);
+  }
+
+  const bank = basinShore(terrain, body);
+  if (bank) {
+    return bank;
   }
 
   const { ankle, wade, climb } = FLOOD;

@@ -1,5 +1,6 @@
 import { BOAT, BOAT_KINDS } from '../../data/boats.js';
 import { screenEdges } from '../fighters/arena-bounds.js';
+import { keepRow } from './astern.js';
 import { sinkAway } from './boat-wreck.js';
 import { sail, standsAboard } from './boat-motion.js';
 import { takeDecks } from './boat-roofs.js';
@@ -33,13 +34,14 @@ function raceIn(game, boat) {
     return;
   }
 
-  const raceSpeed = raceSpeedOf(boat);
+  const { raceSpeed = raceSpeedOf(boat) } = BOAT_KINDS[boat.kind];
   const berth = berthX(game, boat);
   const gap = berth - boat.x;
   const slowing = (Math.abs(gap) * raceSpeed) / BOAT.dockSlow;
   const speed = Math.min(raceSpeed, Math.max(BOAT.speed * 2, slowing));
 
   sail(game, boat, Math.sign(gap) * Math.min(speed, Math.abs(gap)));
+  keepRow(game, boat, gap);
   if (Math.abs(berth - boat.x) < 0.5) {
     boat.state = 'docked';
     boat.raiders.forEach((raider) => {
@@ -99,7 +101,7 @@ function wayOut(game, boat) {
 function raceAway(game, boat) {
   const { left, right } = screenEdges(game);
   const crew = (fighter) => boat.raiders.includes(fighter);
-  boat.away ??= wayOut(game, boat);
+  boat.away ??= BOAT_KINDS[boat.kind].fallsBack ? -1 : wayOut(game, boat);
 
   sail(game, boat, boat.away * raceSpeedOf(boat), crew);
   boat.gone = boat.x > right + BOAT.offScreen || boat.x + boat.width < left - BOAT.offScreen;

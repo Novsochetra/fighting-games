@@ -16,6 +16,7 @@ import {
 } from '../../../src/sim/stage/flow.js';
 import { spawnEnemy } from '../../../src/sim/stage/spawn-enemy.js';
 import { CLEAR_TICKS } from '../../../src/sim/stage/stage-clear.js';
+import { BREAKS_TICKS } from '../../support/false-naga-game.js';
 import { seededRandom } from '../../support/seeded-random.js';
 import { placeCrate } from '../../support/terrain-game.js';
 import { createPlayingGame, press, release, runTicks, tap } from '../../support/test-game.js';
@@ -249,13 +250,15 @@ describe('a fight, with every system running', () => {
     const game = createPlayingGame();
     selectMission(game, lastIndex);
     startPlay(game);
-    // the last boss floats over the reach of a blow from the road
     spawnEnemy(game, MISSIONS.at(-1).boss, 1);
-    game.boss.entering = false;
-    knockOut(game, game.boss, 1);
-    runTicks(game, 60);
+
+    const { boss } = game;
+    // the last boss keeps its health up till it has shown its moves, so no one blow fells it
+    knockOut(game, boss, 1);
+
+    expect(boss.state).toBe('ko');
     expect(game.lootTime).toBeGreaterThan(0);
-    runTicks(game, TO_NEXT_MISSION);
+    runTicks(game, BREAKS_TICKS + TO_NEXT_MISSION);
     expect(game.banner.text).toBe('All clear');
     expect(game.mode).toBe('clear');
     expect(game.missionIndex).toBe(lastIndex);

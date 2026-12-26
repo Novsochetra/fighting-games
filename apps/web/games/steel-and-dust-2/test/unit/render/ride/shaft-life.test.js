@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { driftLefts, flightOf, layerPicture } from '../../../../src/render/ride/shaft-life.js';
+import { layerTick } from '../../../../src/render/ride/shaft-windows.js';
 
 const frame = (id) => ({ ready: true, image: { width: 8, id } });
 const frames = [frame('sat'), frame('up'), frame('down')];
@@ -25,6 +26,15 @@ describe('a shaft layer that plays frames', () => {
     expect(layerPicture(rope, { tick: 9, flying: false }).image.id).toBe('up');
     expect(layerPicture({ picture: frames[2] }, { tick: 9 }).image.id).toBe('down');
     expect(flightOf(rope, { top: 500, direction: 1 }).flying).toBe(false);
+  });
+});
+
+describe('a shaft layer shown for some of the ride', () => {
+  it('plays from its own first tick, any other by the clock', () => {
+    const layout = { tick: 1234, time: 18 };
+
+    expect(layerTick({ ticks: [12, 40] }, layout)).toBe(6);
+    expect(layerTick({}, layout)).toBe(1234);
   });
 });
 

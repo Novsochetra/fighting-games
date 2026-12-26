@@ -58,11 +58,21 @@ function stepOn(game, partner) {
   puff(game, partner);
 }
 
+function bringUp(game, hero) {
+  const other = heroesOf(game).find((one) => one !== hero);
+  Object.assign(hero, { leftBehind: false, x: other.x, y: other.y });
+  attachScarf(hero);
+}
+
 // a hero who fell for good gets up again once the road's fight is won, to go on with the other
 function wakeTheFallen(game) {
   for (const hero of heroesOf(game)) {
     if (hero.out) {
       hero.out = false;
+      if (hero.leftBehind) {
+        bringUp(game, hero);
+      }
+
       reviveHero(game, hero);
     }
   }

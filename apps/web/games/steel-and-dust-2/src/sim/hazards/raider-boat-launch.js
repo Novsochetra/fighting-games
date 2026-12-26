@@ -65,8 +65,8 @@ const boatWithRoom = (game, { target, side }) =>
       boat.raiders.length < boat.seats,
   );
 
-// a crew stands spread along the deck, the first aboard at the end that comes alongside; on a roofed
-// boat the first rides in up on her roof
+// a crew stands spread along the deck or on its kind's own `seats`, the first aboard at the end that
+// comes alongside; on a roofed boat the first rides in up on her roof
 function placeAboard(boat) {
   const [roof] = boat.roofs ?? [];
   const onDeck = boat.raiders.length - (roof ? 1 : 0);
@@ -74,7 +74,7 @@ function placeAboard(boat) {
     return { x: roof.x + roof.width / 2, y: roof.y };
   }
 
-  const share = (onDeck + 0.5) / boat.seats;
+  const share = BOAT_KINDS[boat.kind].seats?.[onDeck] ?? (onDeck + 0.5) / boat.seats;
 
   return { x: boat.x + boat.width * (boat.side < 0 ? 1 - share : share), y: boat.y };
 }

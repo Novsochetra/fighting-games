@@ -33,7 +33,7 @@ function levelRunAround(mission, x) {
     to++;
   }
 
-  return to - from;
+  return to - from + 1;
 }
 
 // over a lake he comes by on a boat of the convoy: its deck and the roofs over it

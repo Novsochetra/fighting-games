@@ -6,6 +6,10 @@ import { readPngAlpha } from '../../support/png-alpha.js';
 
 const GAME = new URL('../../../', import.meta.url);
 const SOLID = 40;
+// the strip each of a boss's two close blows is played from; the False Naga bites and strikes with
+// its tail
+const BLOWS = { swipe: 'attack', slam: 'slam' };
+const OWN_BLOWS = { falseNaga: { falseNagaBite: 'bite', bladeTail: 'slap' } };
 
 // how far a frame's art reaches, in the boss's own units from its feet
 function artExtent(id, strip, frame) {
@@ -32,9 +36,8 @@ function artExtent(id, strip, frame) {
 // blades that passed through the hero without a hit, and took blows only on a sliver of its body
 describe("every boss's boxes against its art", () => {
   for (const [id, body] of Object.entries(BOSS_BODIES)) {
-    it(`fits ${id}'s swipe and slam to the weapon on their strike frames`, () => {
-      for (const strip of ['attack', 'slam']) {
-        const move = strip === 'attack' ? 'swipe' : 'slam';
+    it(`fits ${id}'s two close blows to the weapon on their strike frames`, () => {
+      for (const [move, strip] of Object.entries(OWN_BLOWS[id] ?? BLOWS)) {
         const [ahead, , width] = body.reach[move];
         const art = artExtent(id, strip, ENEMY_SPRITES[id].strips[strip].strike);
         expect(ahead + width, `${id} ${move}`).toBeGreaterThan(art.ahead - 8);

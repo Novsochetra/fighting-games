@@ -74,8 +74,13 @@ describe.each(ROAD)('loot on the ride %s', (_, ride) => {
     rideOut(game, exit);
 
     expect(game.stage.exit).toBeNull();
-    expect(game.loot).toEqual([]);
-    expect(game.coins).toBe(0);
+    expect(game.loot).not.toContain(left);
+    expect(left.taken).toBe(false);
+    // a ride with gifts of its own lands with fresh coins lying about
+    if (!exit.gifts) {
+      expect(game.loot).toEqual([]);
+      expect(game.coins).toBe(0);
+    }
   });
 
   it('that lies on what the heroes ride goes to them', () => {

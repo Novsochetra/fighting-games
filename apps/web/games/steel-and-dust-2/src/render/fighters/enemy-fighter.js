@@ -1,13 +1,18 @@
 import { COLORS } from '../../art/colors.js';
 import { FX_COLORS } from '../../art/fx-colors.js';
 import { ENEMY_SPRITES } from '../../data/enemies/enemy-sprites.js';
+import { LEAP_SHEET } from '../../data/enemies/neak-pean-sheets.js';
 import { enemyAnimation } from '../../sim/enemy-animation.js';
+import { leapFrame } from '../../sim/stage/ride-leap.js';
 import { drawApBehind, isGone } from './ap-light.js';
 import { drawApOver } from './ap-over.js';
+import { drawBoardCracks } from './board-cracks.js';
 import { crushedLook } from './crushed-look.js';
 import { drawDangerZone } from './danger-zone.js';
 import { drawEnemyHealth, drawWindupWarning } from './enemy-markers.js';
+import { enemySheetReady } from './enemy-sheets.js';
 import { drawEnemyFrame, spriteSize } from './enemy-sprites.js';
+import { drawFalseNagaBody } from './false-naga-body.js';
 import { drawGuardianBehind, drawGuardianOver } from './guardian-light.js';
 import { drawHair } from './hair-at-stone.js';
 import { hitTint, washOf } from './hit-wash.js';
@@ -106,6 +111,21 @@ function drawFigure(painter, options, at) {
 
   drawRim(painter, sheets, { at, rim: crushed.rim ?? rimOf(fighter, { zoneTint, tickCount }) });
   drawHair(painter, options, () => drawBody(painter, sheets, { fighter, at, tint }));
+  drawBoardCracks(painter, sheets, { hits: fighter.boardHits, at });
+  if (zoneTint) {
+    drawZoneTint(painter, sheets, { at, zoneTint });
+  }
+}
+
+function lookOf(sheets, fighter) {
+  const leap = leapFrame(fighter);
+  if (leap && enemySheetReady(sheets, LEAP_SHEET)) {
+    return { id: LEAP_SHEET, frame: leap };
+  }
+
+  const id = fighter.def.sprite;
+
+  return { id, frame: enemyAnimation(fighter, ENEMY_SPRITES[id]) };
 }
 
 export function drawSpriteEnemy(painter, options) {
@@ -115,15 +135,20 @@ export function drawSpriteEnemy(painter, options) {
   }
 
   drawAfterimages(painter, sheets, fighter);
-  const id = fighter.def.sprite;
   const at = {
-    id,
-    frame: enemyAnimation(fighter, ENEMY_SPRITES[id]),
+    ...lookOf(sheets, fighter),
     x: fighter.x + shakeX,
     y: fighter.y,
     facing: fighter.facing,
     size: spriteSize(fighter),
   };
+  if (fighter.def.inPools) {
+    drawFalseNagaBody(painter, sheets, { fighter, at, zoneTint });
+    drawWindupWarning(painter, fighter, tickCount);
+
+    return;
+  }
+
   if (options.ink) {
     drawEnemyFrame(painter, sheets, { ...at, tint: options.ink });
 
@@ -139,10 +164,6 @@ export function drawSpriteEnemy(painter, options) {
   }
 
   drawFigure(painter, options, at);
-  if (zoneTint) {
-    drawZoneTint(painter, sheets, { at, zoneTint });
-  }
-
   drawGuardianOver(painter, { fighter, tickCount });
   drawApOver(painter, { ...options, at });
   if (isTelegraphing(fighter, tickCount) && !fighter.def.wades) {

@@ -1433,7 +1433,7 @@ the run is posted, and one that fails is no loss: the run is on the board either
 
 ### Missions
 
-The second game is twenty-three missions (`src/data/missions/specs/`), of which players get the released ones, each a road of its own with a painted theme,
+The second game is twenty-four missions (`src/data/missions/specs/`), of which players get the released ones, each a road of its own with a painted theme,
 a boss, the raiders that boss calls in, crate contents, its way in and its closing wall. A spec only lists its zones
 and the raider kinds in each wave; `layoutMission` (`src/data/missions/layout.js`) turns that into
 places on the road: zone walls, where each wave starts, crates, its way in and wall, and the mission's
@@ -1722,7 +1722,11 @@ length.
   climb onto a nearby deck and throw down, their shots aimed by `src/sim/hazards/shot-aim.js`. On
   a mission with a `shotLook` in Steel & Dust 2 a fire pot and its fire wear strips of their own
   (`src/data/fx-sprites-road-shots.js`), the fire laid in tongues along the ledge, stair or water it
-  burns on (`src/render/fx/patch-fire.js`, `shot-surface.js`).
+  burns on (`src/render/fx/patch-fire.js`, `shot-surface.js`), and with a `knifeLook` so does a thrown
+  knife. A mission with a `crew` (Neak Pean's `RIVER_CREW`) has raiders who come down to a hero under
+  them (`come-down.js`), step out of each other's spot (`twins.js`), wait at the foot of a wall
+  (`face-stop.js`) and, a diver, dive where deep water sweeps them off (`dive-again.js`); a zone with
+  `keepsIn` holds its fights that far inside its end (`arena-bounds.js`, `come-in.js`).
   `test/unit/data/terrain-rules.test.js`
   keeps every road fair: level starts, zone walls and boss arenas, gentle lock screens, no wall over
   24px, platforms within jumping reach and every crate on level ground. The road is drawn from the
@@ -1888,6 +1892,14 @@ length.
   `src/render/fighters/zone-tint.js`). A zone's `lights`
   (`src/render/lights/`) lay cones of daylight and washes of colour on its world behind the
   fighters, the dark cut where the cones fall.
+- Water may stand at more than one height on a screen, as over the pools of Neak Pean: a zone's `flood`
+  lists `basins` (`[from, to, level]`, the level a rise, one for the start and each wave, or `null` for
+  a dry one; `src/data/missions/basins.js`, `src/sim/hazards/basins.js`), each held by walls, or by a
+  sill it falls over to the water below. A road whose backdrop says `clearWater` shows what lies under
+  the line, dimmer the deeper (`src/render/scene/clear-water/`). A raider whose type `dives` waits in
+  that water and bursts out of it (`surfaceIn(kinds, spots)`, `src/sim/hazards/lurkers.js`), and
+  `test/integration/sim/neak-pean-ways.test.js` walks both ways, over and through, of every place there
+  that has two.
 - A zone may end in a ride instead of a road (`exit`, `src/data/missions/exits.js`): a `lift` or a
   floor that gives way (`fall`). Once the zone is cleared the camera holds its last screen and the
   exit lights up or starts to crumble (`src/sim/stage/exits.js`, the cue in
@@ -1979,7 +1991,9 @@ cell is as big as the enemy's widest move and a browser keeps every pixel of a s
 the game loads each sheet packed: `tools/pack_enemy_sheets.py` cuts every frame to its paint with a
 clear pixel round it, packs the pieces into `assets/sprites/enemies/packed/` in the sheet's own
 palette and writes where each piece sat in its cell to `src/data/enemies/atlas/` (the 35 sheets
-take 47 MB unpacked instead of 291 MB). `drawEnemyFrame` lands each piece on the screen pixels its
+take 47 MB unpacked instead of 291 MB). A big figure whose limbs reach far says `bands`, so many rows
+high, and each of its frames is cut across into bands, as one box round all of it holds more air than
+paint. `drawEnemyFrame` lands each piece on the screen pixels its
 cell put it on, its edges drawn in to whole screen pixels and a centre exactly between two sheet
 pixels taking the first (`TIE_BREAK`). Run the tool again after changing a grid sheet:
 `test/unit/data/enemy-atlas.test.js` checks every packed piece against its cell, and

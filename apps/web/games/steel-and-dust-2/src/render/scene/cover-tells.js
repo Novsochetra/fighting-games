@@ -1,10 +1,11 @@
 import { FX_COLORS } from '../../art/fx-colors.js';
 import { HIDE } from '../../data/ambush.js';
 import { heroesOf, inFight } from '../../sim/coop/heroes.js';
+import { flushPlace, tellUnder } from './cover-flush.js';
 
 // a tell's frames step every `twitch` ticks; frame 0 is it at rest, the rest its twitch, played
 // from the start of every period. What the raider leaves the cover with plays its frames once,
-// every `flushTicks`, climbing `flushRise` a tick (a bird taking off)
+// every `flushTicks`, on the way cover-flush.js gives it (a bird taking off)
 const TWITCH = 6;
 const FLUSH_TICKS = 8;
 const GLINT_TICKS = 4;
@@ -76,8 +77,8 @@ function drawDrops(painter, { tell, spot, tick, seed }) {
   }
 }
 
-function drawHiding(painter, { cover, tiles, tick, heroes }) {
-  const { tell, ready } = cover.hider;
+function drawHiding(painter, { cover, tell, tiles, tick, heroes }) {
+  const { ready } = cover.hider;
   const spot = tellSpot(cover);
   const frames = picturesOf(tiles, tell?.sprite);
   const seed = Math.round(cover.x);
@@ -91,19 +92,20 @@ function drawHiding(painter, { cover, tiles, tick, heroes }) {
   drawGlints(painter, { cover, spot, tick, heroes });
 }
 
-function drawFlush(painter, { cover, tiles, tick }) {
-  const { tell } = cover.flushed;
+function drawFlush(painter, { cover, tell, tiles, tick }) {
   const frames = picturesOf(tiles, tell?.flush);
   const age = tick - cover.flushed.tick;
-  const index = Math.floor(age / (tell?.flushTicks ?? FLUSH_TICKS));
-  if (index >= frames.length) {
+  const ticks = tell?.flushTicks ?? FLUSH_TICKS;
+  const picture = frames[Math.floor(age / ticks)];
+  if (!picture) {
     return;
   }
 
   const spot = tellSpot(cover);
-  const bottom = Math.round(spot.top - age * (tell.flushRise ?? 0));
+  const height = picture.image?.height ?? 0;
+  const share = age / (frames.length * ticks);
 
-  drawPicture(painter.context, frames[index], { x: spot.x, bottom });
+  drawPicture(painter.context, picture, flushPlace(tell, { age, spot, height, share }));
 }
 
 // what gives a hidden raider away over his cover's top, and what he leaves it with; behind the
@@ -111,12 +113,15 @@ function drawFlush(painter, { cover, tiles, tick }) {
 export function drawCoverTells(painter, { game, tiles }) {
   const tick = game.tickCount;
   const heroes = heroesOf(game);
+  const tellOf = (tell, cover) => tellUnder(tell, cover, game.terrain);
 
   for (const cover of game.covers ?? []) {
     if (cover.hider && !cover.hider.fled) {
-      drawHiding(painter, { cover, tiles, tick, heroes });
+      const tell = tellOf(cover.hider.tell, cover);
+      drawHiding(painter, { cover, tell, tiles, tick, heroes });
     } else if (cover.flushed) {
-      drawFlush(painter, { cover, tiles, tick });
+      const tell = tellOf(cover.flushed.tell, cover);
+      drawFlush(painter, { cover, tell, tiles, tick });
     }
   }
 }

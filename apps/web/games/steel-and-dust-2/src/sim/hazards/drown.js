@@ -4,9 +4,9 @@ import { knockOut } from '../combat/knock-out.js';
 import { endMove } from '../fighters/actions.js';
 import { addFloatText } from '../fx/effects.js';
 
-// the hero or a boss hauls out onto the shore, and only the hero pays for the fall, unless he was
-// all but ashore (`unhurt`); a knocked-out body is laid there and stays down
-export function climbOut(game, fighter, { x, y, unhurt = false }) {
+// the hero or a boss hauls out onto the shore, and only the hero pays for the fall what the water
+// `costs`, unless he was all but ashore (`unhurt`); a knocked-out body is laid there and stays down
+export function climbOut(game, fighter, { x, y, unhurt = false, costs = MOAT.heroDamage }) {
   Object.assign(fighter, { x, y, vx: 0, vy: 0, airborne: false, airDashUsed: false, pogoCount: 0 });
   if (fighter.state === 'ko') {
     return;
@@ -14,7 +14,7 @@ export function climbOut(game, fighter, { x, y, unhurt = false }) {
 
   endMove(game, fighter);
   if (fighter.side === 'player' && !unhurt) {
-    fighter.hp = Math.max(1, fighter.hp - MOAT.heroDamage);
+    fighter.hp = Math.max(1, fighter.hp - costs);
     fighter.invincible = Math.max(fighter.invincible, MOAT.heroInvincible);
   }
 }

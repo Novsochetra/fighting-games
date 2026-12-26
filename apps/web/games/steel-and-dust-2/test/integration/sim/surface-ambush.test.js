@@ -13,14 +13,14 @@ const originalRandom = Math.random;
 const POOL = [232, 296];
 
 // a road of one wide zone cut by a pool, whose last wave, the one that locks it, comes out of the water
-const ROAD = {
+const poolRoad = (theme) => ({
   name: 'Pool Road',
-  theme: 'phnomDa',
+  theme,
   boss: 'yutthka',
   reinforcements: ['knife'],
   crates: ['ration', 'ration'],
   props: [],
-  endWall: 'phnomDaDoor',
+  endWall: `${theme}Door`,
   zones: [
     {
       screens: 2,
@@ -32,7 +32,7 @@ const ROAD = {
     },
     { boss: 'yutthka' },
   ],
-};
+});
 
 const raiders = (game) =>
   game.fighters.filter(({ side, state }) => side === 'enemy' && state !== 'ko');
@@ -68,9 +68,9 @@ function untilAshore(game) {
   return least;
 }
 
-describe('a wave that comes up out of the water', () => {
+describe.each(['phnomDa', 'neakPean'])('a wave that comes up out of the water of %s', (theme) => {
   beforeAll(() => {
-    MISSIONS.push(layoutMission(ROAD, MISSIONS.length));
+    MISSIONS.push(layoutMission(poolRoad(theme), MISSIONS.length));
   });
   beforeEach(() => {
     Math.random = seededRandom(5);

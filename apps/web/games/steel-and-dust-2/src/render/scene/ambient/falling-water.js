@@ -6,11 +6,11 @@ import { waterRowAt } from './water-row.js';
 const SPEED = 2;
 
 // falling water stops at its floor (`to`), or higher up at the water that has risen over it; one on
-// a far layer never meets the road's own water
+// a far layer, or down the outside of a pool's wall (`outside`), never meets the road's own water
 export function fallFoot(loop, { game, zoneLeft = 0 }) {
   const floor = loop.fall.to ?? VIEW_HEIGHT;
-  const isFar = (loop.parallax ?? 1) !== 1;
-  const water = isFar ? null : waterRowAt(game, zoneLeft + loop.x);
+  const isApart = (loop.parallax ?? 1) !== 1 || loop.fall.outside;
+  const water = isApart ? null : waterRowAt(game, zoneLeft + loop.x);
 
   return water === null ? floor : Math.min(floor, water);
 }

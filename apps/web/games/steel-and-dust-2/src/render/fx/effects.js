@@ -115,7 +115,16 @@ function cut(painter, effect, progress) {
   painter.alpha(1);
 }
 
-const DRAW_EFFECT = { ring, lines, impact, cut, fissure: drawFissure, screenCut: drawScreenCut };
+// loose gear lies on the road, under the fighters (fighters/loose-gear.js)
+const DRAW_EFFECT = {
+  ring,
+  lines,
+  impact,
+  cut,
+  fissure: drawFissure,
+  screenCut: drawScreenCut,
+  gear: () => {},
+};
 
 export function drawEffects(painter, effects) {
   for (const effect of effects) {

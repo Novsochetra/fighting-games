@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   arrivalRow,
+  carrierBob,
   rideCameras,
   ropeHeld,
   ropeSkyRow,
@@ -52,6 +53,25 @@ describe("a carrier's sway", () => {
 
     expect([0, 20, 40, 60].map((tick) => swayOf(carrier, tick) + 0)).toEqual([0, 3, 0, -3]);
     expect(swayOf(undefined, 20)).toBe(0);
+  });
+});
+
+describe('a carrier that rocks on what struck it', () => {
+  const struck = { amount: 4, ticks: [10, 50], every: 20 };
+
+  it('rocks less and less, and is still before and after', () => {
+    const rocks = Array.from({ length: 60 }, (_, time) => carrierBob(struck, time));
+
+    expect(rocks.slice(0, 11).every((row) => row === 0)).toBe(true);
+    expect(Math.max(...rocks.slice(10, 30))).toBeGreaterThan(Math.max(...rocks.slice(30, 50)));
+    expect(rocks.slice(50).every((row) => row === 0)).toBe(true);
+  });
+
+  it('takes several of them, and none', () => {
+    const later = { ...struck, ticks: [100, 140] };
+
+    expect(carrierBob([struck, later], 105)).toBe(carrierBob(struck, 15));
+    expect(carrierBob(undefined, 15)).toBe(0);
   });
 });
 

@@ -61,12 +61,18 @@ function pushApart(terrain, first, second) {
 // two heroes of a run for two pass through each other, so neither blocks the other's way
 const bothHeroes = (first, second) => first.side === 'player' && second.side === 'player';
 
-export function separateFighters(fighters, terrain) {
+// in a line (`crew.line`) one who walks to his place goes by the others
+const goesBy = (first, second) =>
+  first.side === 'enemy' &&
+  second.side === 'enemy' &&
+  (first.state === 'walk' || second.state === 'walk');
+
+export function separateFighters(fighters, terrain, line) {
   for (let i = 0; i < fighters.length; i++) {
     for (let j = i + 1; j < fighters.length; j++) {
       const first = fighters[i];
       const second = fighters[j];
-      if (bothHeroes(first, second)) {
+      if (bothHeroes(first, second) || (line && goesBy(first, second))) {
         continue;
       }
 

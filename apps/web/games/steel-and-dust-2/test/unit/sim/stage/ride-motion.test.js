@@ -33,6 +33,13 @@ describe('a ride on its way', () => {
     expect(fall).toBeGreaterThan(lift);
   });
 
+  it('lies still at its end for as long as it `rests`', () => {
+    const resting = (time) => rideProgress(ride(time, { rests: 30 }));
+
+    expect(resting(169)).toBeLessThan(1);
+    expect([170, 185, 200].map(resting)).toEqual([1, 1, 1]);
+  });
+
   it('takes the heroes feet from floor to floor, by way of the height they ride at', () => {
     expect(riderFloor(ride(0))).toBe(168);
     expect(riderFloor(ride(200))).toBe(136);

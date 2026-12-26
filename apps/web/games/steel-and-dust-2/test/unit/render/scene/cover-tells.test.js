@@ -177,12 +177,60 @@ describe('a cover a raider has left', () => {
     expect(leaves(60)).toEqual([]);
   });
 
+  it('carries a bird that flies away aside as well as up, so it leaves the picture', () => {
+    const { painter, drawn } = recorder();
+    const flushed = { tell: { ...TELL, flushAway: 2.5 }, tick: 50 };
+    drawCoverTells(painter, { game: gameWith({ flushed }, { tick: 58 }), tiles: TILES });
+
+    expect(drawn).toEqual([['bird-1', 235 + 20, 144 - 8 - 5]]);
+  });
+
   it('holds still where it burst for a tell whose flush does not climb', () => {
     const { painter, drawn } = recorder();
     const flushed = { tell: { ...TELL, flushRise: undefined }, tick: 50 };
     drawCoverTells(painter, { game: gameWith({ flushed }, { tick: 58 }), tiles: TILES });
 
     expect(drawn).toEqual([['bird-1', 235, 144 - 8]]);
+  });
+
+  it('levels a bird off at its ceiling, so it leaves by the side and not behind the panels', () => {
+    const { painter, drawn } = recorder();
+    const flushed = { tell: { ...TELL, flushAway: 2, flushCeiling: 130 }, tick: 0 };
+    drawCoverTells(painter, { game: gameWith({ flushed }, { tick: 15 }), tiles: TILES });
+
+    // 9 rows up from a top of 136 without a ceiling
+    expect(drawn[0][2]).toBe(130);
+  });
+
+  it('hops the way a flush that hops asks, and lands where it began', () => {
+    const tell = { sprite: 'tuft', flush: 'bird', flushTicks: 8, flushHop: 10 };
+    const topAt = (tick) => {
+      const { painter, drawn } = recorder();
+      drawCoverTells(painter, {
+        game: gameWith({ flushed: { tell, tick: 0 } }, { tick }),
+        tiles: TILES,
+      });
+
+      return drawn[0][2];
+    };
+
+    expect(topAt(0)).toBe(136);
+    expect(topAt(8)).toBe(126);
+  });
+
+  it('takes its roofed tell under a ceiling, in hiding and in leaving', () => {
+    const tell = { ...TELL, roofed: { sprite: 'bird', flush: 'tuft' } };
+    const terrain = { ceilings: [{ from: 200, to: 300, bottom: 90 }] };
+    const shown = (cover) => {
+      const { painter, drawn } = recorder();
+      drawCoverTells(painter, { game: { ...gameWith(cover, { tick: 0 }), terrain }, tiles: TILES });
+
+      return drawn[0][0];
+    };
+
+    expect(shown({ hider: { tell } })).toBe('bird-0');
+    expect(shown({ flushed: { tell, tick: 0 } })).toBe('tuft-0');
+    expect(shown({ x: 400, hider: { tell } })).toBe('tuft-0');
   });
 
   it('shows nothing for a tell with no bird', () => {

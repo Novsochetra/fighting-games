@@ -1,5 +1,6 @@
 import { VIEW_WIDTH } from '../../config.js';
 import { lastOf } from '../../lib/lists.js';
+import { drawStir } from './layer-stir.js';
 
 const PLUME_ROWS = 3;
 const RIPPLE_ROWS = 2;
@@ -94,9 +95,21 @@ function drawWhole(context, layer, { x, y }) {
   }
 }
 
+// a bank of cloud that goes a little way and comes back (`sway`), so it is never far from where
+// the picture was composed, however late the heroes come to it
+function swayOf({ sway }, tick) {
+  return sway ? Math.round(sway.amount * Math.sin((tick / sway.period) * Math.PI * 2)) : 0;
+}
+
+export function drawLayerPicture(context, layer, { x: left, y, tick, turn = 0 }) {
+  const x = left + swayOf(layer, tick);
+  drawPainted(context, layer, { x, y, tick, turn });
+  drawStir(context, layer, { x, y, tick });
+}
+
 // one that comes up from behind a far shore (`sinkY`) shows only down to that shore's water (`until`,
 // a row of the screen), or its feet would lie on the water before it
-export function drawLayerPicture(context, layer, { x, y, tick, turn = 0 }) {
+function drawPainted(context, layer, { x, y, tick, turn }) {
   const { until, image } = layer;
   if (until !== undefined) {
     drawRows(context, layer, { from: 0, to: Math.min(image.height, until - y), x, y });

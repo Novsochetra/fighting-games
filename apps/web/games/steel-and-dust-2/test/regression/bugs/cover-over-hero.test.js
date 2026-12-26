@@ -21,7 +21,10 @@ describe('a cover a raider rises from behind', () => {
   it('is drawn over the raiders and under the heroes', () => {
     drawn.length = 0;
 
-    drawFightersOnRoad({}, { game: { coverRising: true }, view: {}, mission: {}, cameraX: 0 });
+    drawFightersOnRoad(
+      {},
+      { game: { coverRising: true, effects: [] }, view: {}, mission: {}, cameraX: 0 },
+    );
 
     expect(drawn).toEqual(['fighters', 'cover', 'heroes']);
   });
@@ -29,7 +32,10 @@ describe('a cover a raider rises from behind', () => {
   it('draws the heroes once when no cover is drawn over anyone', () => {
     drawn.length = 0;
 
-    drawFightersOnRoad({}, { game: { coverRising: false }, view: {}, mission: {}, cameraX: 0 });
+    drawFightersOnRoad(
+      {},
+      { game: { coverRising: false, effects: [] }, view: {}, mission: {}, cameraX: 0 },
+    );
 
     expect(drawn).toEqual(['fighters', 'cover']);
   });

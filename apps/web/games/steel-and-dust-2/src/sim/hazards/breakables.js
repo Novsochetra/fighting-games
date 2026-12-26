@@ -10,6 +10,7 @@ const SHARD_COLORS = {
   rainJar: [LAKE_COLORS.clay, LAKE_COLORS.clayDark],
   finial: [LAKE_COLORS.stone, LAKE_COLORS.stoneDark],
   crate: [LAKE_COLORS.plank, LAKE_COLORS.stakeDark],
+  openCrate: [LAKE_COLORS.plank, LAKE_COLORS.stakeDark],
   basket: [LAKE_COLORS.wicker, LAKE_COLORS.stakeDark],
   fishTraps: [LAKE_COLORS.wicker, LAKE_COLORS.stakeDark],
   jarRack: [LAKE_COLORS.clay, LAKE_COLORS.stakeDark],

@@ -42,6 +42,10 @@ const LAKE_WASHES = {
     splash: 'bmSplash',
     foam: 'bmFoam',
   },
+  // Neak Pean's lake by day, clear jade: a hull is seen itself under its line (`seenInto`) in place of
+  // its mirror, and the wave and the foam its boats throw up are the Gallop's own
+  // (scene/gallop/raiders-wash.js), as its egrets are its scene's
+  jade: { fish: 'npFish', splash: 'jadeSplash', foam: 'jadeFoam', seenInto: true },
 };
 
 export const washNamed = (wash) => LAKE_WASHES[wash ?? 'clear'];

@@ -4,17 +4,20 @@ import { sceneSpan } from './zone-scenes.js';
 import { insideCut, zoneCut } from './zone-cut.js';
 import { createPainter } from '../painter.js';
 import { bossTurned } from '../../sim/brains/enemy/boss-kit.js';
+import { holdsWaterBack } from '../../sim/bosses/false-naga-freed.js';
 import { hushAir } from './boss-hush.js';
 import { isFightOver } from '../../sim/stage/loot-time.js';
 import { isCourtLit } from '../../sim/stage/lamps.js';
 import { daybreakShare, quenchAir } from './daybreak.js';
+import { airGoesWithLight, airUnderLight } from './robbed-light.js';
 
 const litAir = (game, zone, own) => (own?.whileLit && isCourtLit(game, zone) ? own.whileLit : []);
 
 // the air a zone adds while its court's lamps burn (`whileLit`), as its boss turns (`phaseTwo`, the
 // storm breaking) and once he is down (`afterBoss`)
 function laterAir(game, zone, own) {
-  const after = isFightOver(game) ? (own?.afterBoss ?? []) : [];
+  const isDown = isFightOver(game) && !holdsWaterBack(game.boss);
+  const after = isDown ? (own?.afterBoss ?? []) : [];
   const turned = bossTurned(game.boss) && game.boss.state !== 'ko' ? (own?.phaseTwo ?? []) : [];
 
   return [...litAir(game, zone, own), ...turned, ...after];
@@ -24,8 +27,9 @@ function zoneAir(game, zone, own) {
   const daybreak = own.daybreak;
   const share = daybreakShare(game, daybreak);
   const later = zone.boss ? hushAir(laterAir(game, zone, own), game) : [];
+  const air = [...own.ambient, ...later];
 
-  return quenchAir([...own.ambient, ...later], { daybreak, share });
+  return quenchAir(airGoesWithLight(own) ? airUnderLight(air, game) : air, { daybreak, share });
 }
 
 function airPlanes({ byName }) {

@@ -1,4 +1,5 @@
 import { GROUND_Y, VIEW_HEIGHT } from '../../config.js';
+import { floodsGap } from './basins-layout.js';
 
 // the water lies at the foot of the pit the breach cuts, just under the bottom of the screen and
 // deeper than the hardest shake lifts the screen, so all that is ever seen of it is the splash a
@@ -36,10 +37,11 @@ function carveSpan(left, [from, to, look, art], { gully, flooded }) {
 export function carveMoats(zoneSpecs, zones, heights) {
   return zoneSpecs.flatMap((spec, index) => {
     const left = zones[index].left;
-    const flooded = Boolean(spec.flood);
+    const carve = (gully) => (gap) =>
+      carveSpan(left, gap, { gully, flooded: floodsGap(spec.flood, gap) });
     const spans = [
-      ...(spec.moats ?? []).map((moat) => carveSpan(left, moat, { gully: false, flooded })),
-      ...(spec.gullies ?? []).map((gully) => carveSpan(left, gully, { gully: true, flooded })),
+      ...(spec.moats ?? []).map(carve(false)),
+      ...(spec.gullies ?? []).map(carve(true)),
     ];
 
     for (const span of spans) {

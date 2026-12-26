@@ -69,6 +69,14 @@ function whereNow(loop, { game, zoneLeft = 0 }) {
 
 const onScreen = ({ x, width }) => x < VIEW_WIDTH && x + width > 0;
 
+// one drawn behind a layer thins out with it (`air.share`, ../layer-air.js)
+function strengthOf({ loop, line, share }, air) {
+  const shown = shareShown(loop, line) * shareCome(loop, air.cameraX);
+  const lit = bracingShare(loop, air.game) * share * (air.share ?? 1);
+
+  return (loop.alpha ?? 1) * shown * lit;
+}
+
 function drawLoop(painter, placed, air) {
   const { loop, share } = byLamp(placed, air);
   const name = playingFrame(loop, air.tick);
@@ -97,9 +105,7 @@ function drawLoop(painter, placed, air) {
     return;
   }
 
-  const shown = shareShown(loop, line) * shareCome(loop, air.cameraX);
-  const lit = bracingShare(loop, air.game) * share;
-  const alpha = (loop.alpha ?? 1) * shown * lit;
+  const alpha = strengthOf({ loop, line, share }, air);
   const look = { alpha, blend: loop.blend ?? 'source-over', flip: loop.flip };
   drawFx(painter, air.sprites, name, { ...box, ...look });
 }

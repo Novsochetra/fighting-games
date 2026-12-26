@@ -14,7 +14,7 @@ import { drawTrail } from './fighters/trail.js';
 import { drawWaderMark } from './fighters/wader-mark.js';
 import { wades } from './fighters/wading.js';
 import { castingHero, heroDim, nightOf, raiderInk } from './fighters/world-dims.js';
-import { enemyTintOf } from './fighters/zone-tint.js';
+import { enemyTintOf, heroTintOf } from './fighters/zone-tint.js';
 import { drawCarvings } from './fx/carvings.js';
 import { drawEchoes } from './fx/echoes.js';
 import { drawFireShadows } from './fx/fire-shadows.js';
@@ -37,7 +37,7 @@ function drawBehindFighters(painter, { game, view }) {
 export function drawOneFighter(painter, { game, view, fighter, cameraX, shade = 1 }) {
   if (wades(fighter)) {
     drawRoadDusk(painter, { game, view, fighter });
-    drawWaderMark(painter, { game, fighter });
+    drawWaderMark(painter, { game, view, fighter });
 
     return;
   }
@@ -60,13 +60,29 @@ export function drawOneFighter(painter, { game, view, fighter, cameraX, shade = 
           shade,
           ground: groundAt(game.terrain, fighter.x),
           ink: raiderInk(game),
-          zoneTint: fighter.side === 'player' ? null : enemyTintOf(game, view, fighter),
+          zoneTint: (fighter.side === 'player' ? heroTintOf : enemyTintOf)(game, view, fighter),
           fx: view.backdrops?.[missionOf(game).theme]?.zoneScenes?.fx,
         }),
       ),
     );
     drawTrail(painter, { fighter, sheet });
   });
+}
+
+// on a deck that tips (`lowerAt`: how many rows it is down at a column) whoever stands on it goes with it
+function drawOnDeck(painter, { lowerAt, ...scene }) {
+  const { fighter } = scene;
+  const lower = lowerAt && !fighter.airborne ? lowerAt(fighter.x) : 0;
+  if (!lower) {
+    drawOneFighter(painter, scene);
+
+    return;
+  }
+
+  painter.context.save();
+  painter.context.translate(0, lower);
+  drawOneFighter(painter, scene);
+  painter.context.restore();
 }
 
 // loot lies on the road over the fallen but under everyone still standing
@@ -78,13 +94,13 @@ export function drawLootOnRoad(painter, { game, view, cameraX }) {
 // what stands behind the fighters stands there, but in the ultimate it stands in the hero's light,
 // over the dimmed world. An ultimate with its own night lays it behind every fighter, the fallen too,
 // and over the loot, which would shine on in the black
-export function drawFighters(painter, { game, view, cameraX, shade }) {
+export function drawFighters(painter, { game, view, cameraX, shade, lowerAt }) {
   const caster = castingHero(game);
   if (!caster) {
     drawBehindFighters(painter, { game, view });
   }
 
-  const onRoad = game.fighters.filter((fighter) => !isDrawnInBoat(game, fighter));
+  const onRoad = game.fighters.filter((fighter) => !fighter.rides && !isDrawnInBoat(game, fighter));
   const order = drawOrder(onRoad);
   const hasNight = Boolean(caster && nightOf(game, caster));
   const litFrom = hasNight ? order[0] : caster;
@@ -100,7 +116,7 @@ export function drawFighters(painter, { game, view, cameraX, shade }) {
       drawBehindFighters(painter, { game, view });
     }
 
-    drawOneFighter(painter, { game, view, fighter, cameraX, shade });
+    drawOnDeck(painter, { game, view, fighter, cameraX, shade, lowerAt });
   }
 
   if (!lootUnder) {
@@ -108,6 +124,17 @@ export function drawFighters(painter, { game, view, cameraX, shade }) {
   }
 
   drawWallOverHero(painter, { game, sheets: view.propSheets });
+}
+
+// raiders still on a raft of their own at a gallop are drawn with it, behind all that stands on the
+// heroes' deck (scene/boat-lanes.js), each swaying a little as it goes
+export function drawRiders(painter, { game, view, cameraX }) {
+  for (const fighter of game.fighters.filter(({ rides }) => rides)) {
+    painter.context.save();
+    painter.context.translate(fighter.sways, 0);
+    drawOneFighter(painter, { game, view, fighter, cameraX });
+    painter.context.restore();
+  }
 }
 
 // the hero always stands in front of the raiders, so he is drawn again over a cover laid over one

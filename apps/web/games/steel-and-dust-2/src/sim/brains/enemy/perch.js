@@ -1,3 +1,4 @@
+import { heroFaced } from '../../stage/crew.js';
 import { STEP_UP, faceAhead, platformUnder } from '../../stage/terrain.js';
 import { HOP_REACH, drop, hop, isResting } from './hop.js';
 import { walk } from './movement.js';
@@ -82,21 +83,22 @@ const sharesRoof = ({ roof, x, y, width }, hero) =>
 // 'moving' when the raider walked, hopped or dropped; 'perched' when it should hold still and
 // throw; null to fight as on a flat road. A hero who walks out of range takes it off its perch
 export function thinkPerch(game, raider, distance, keepAway) {
-  const { terrain, player } = game;
+  const { terrain } = game;
   if (!terrain.platforms.length) {
     return null;
   }
 
+  const hero = heroFaced(game, raider);
   const perch = platformUnder(terrain, raider.x, raider.y);
   if (perch) {
-    return sharesRoof(perch, player) ? null : holdPerch(game, raider, distance, keepAway);
+    return sharesRoof(perch, hero) ? null : holdPerch(game, raider, distance, keepAway);
   }
 
   if (isResting(raider)) {
     return null;
   }
 
-  const platform = choosePerch(terrain, raider, player, keepAway);
+  const platform = choosePerch(terrain, raider, hero, keepAway);
 
   return platform ? climbTo(game, raider, platform) : null;
 }

@@ -6,6 +6,7 @@ import { heroesOf, inFight, leadHero } from '../coop/heroes.js';
 import { isFightOver } from '../stage/loot-time.js';
 import { floorBelow } from '../stage/terrain.js';
 import { standingEnemies } from '../stage/zones.js';
+import { fillBasin, settleBasin } from './basins.js';
 import { rideDecks } from './flood-decks.js';
 import { easeLevel, floodTarget, wavesBefore, wavesDone } from './flood-target.js';
 
@@ -92,6 +93,11 @@ export function raise(game, flood) {
   }
 
   const progress = progressOf(game, flood);
+  if (flood.basin) {
+    fillBasin(game, flood, progress.done);
+    return;
+  }
+
   flood.fought = progress.fighting ? flood.fought + 1 : 0;
 
   const wanted = floodTarget(flood, { ...progress, fought: flood.fought });
@@ -105,6 +111,11 @@ export function raise(game, flood) {
 export function settleFloods(game, x) {
   for (const flood of game.terrain.floods ?? []) {
     const done = wavesBefore(flood, { zoneIndex: game.stage.zoneIndex, x });
+    if (flood.basin) {
+      settleBasin(flood, done);
+      continue;
+    }
+
     const level = floodTarget(flood, { done, fighting: false, fought: 0, turned: false, x });
     Object.assign(flood, { level, target: level, fought: 0, surge: null, stirs: [] });
     lieLevel(game, flood);

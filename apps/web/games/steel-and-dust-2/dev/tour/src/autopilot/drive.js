@@ -1,5 +1,6 @@
 import { pressAction, releaseAction } from '../../../../../../packages/input/src/actions.js';
 import { heroesOf } from '../../../../src/sim/coop/heroes.js';
+import { keptIn } from '../../../../src/sim/fighters/arena-bounds.js';
 import { releaseAll } from '../../../../src/sim/input/create-input.js';
 import { exitWaiting, isRiding } from '../../../../src/sim/stage/exits.js';
 import { currentZone } from '../../../../src/sim/stage/mission.js';
@@ -66,7 +67,8 @@ const isPastExit = ({ exit }, x) => Boolean(exit) && x > exit.x + exit.width;
 
 function stepPast(game, memory) {
   const hero = game.player;
-  const atEdge = game.arena && hero.x > game.arena.right - EDGE;
+  // a zone that keeps its fight inside the picture closes its edge sooner
+  const atEdge = game.arena && hero.x > Math.min(game.arena.right, keptIn(game).max) - EDGE;
   if (atEdge || isPastExit(currentZone(game), hero.x)) {
     return null;
   }

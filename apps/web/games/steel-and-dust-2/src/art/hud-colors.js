@@ -1,4 +1,7 @@
 export const HUD_COLORS = {
+  // the ribbon behind gold words over a gold sky (render/hud/banner-plate.js), and the line along it
+  waterPlate: '#0a3440',
+  plateLine: '#c99a3a',
   panelLine: '#2a2036',
   barBack: '#2a1f2e',
   barTrough: '#3a2f48',

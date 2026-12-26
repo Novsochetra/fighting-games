@@ -1,5 +1,6 @@
 import { VIEW_WIDTH } from '../../config.js';
 import { heroesOf, inFight } from '../coop/heroes.js';
+import { missionOf } from './mission.js';
 import { startRide } from './ride.js';
 
 const ON_FOOT = new Set(['idle', 'walk', 'run']);
@@ -26,13 +27,25 @@ function standsOn(hero, exit) {
   return !hero.airborne && ON_FOOT.has(hero.state) && aboard;
 }
 
+// one who has just fallen may be up again in a moment: a road that goes on without the fallen
+// (`leavesFallen`) waits to see it, or he would be set on his feet by the ride with no life in him
+const mayYetRise = (hero) => hero.state === 'ko' && !hero.out && !hero.away;
+
+const waitsForFallen = (game) =>
+  Boolean(missionOf(game).leavesFallen) && heroesOf(game).some(mayYetRise);
+
 // the ride waits for the camera to settle on the last screen, so the heroes reach the next zone
 // exactly where they stood on the screen
 export function everyHeroAboard(game, exit) {
   const fighting = heroesOf(game).filter(inFight);
   const settled = game.camera.x === exit.fromCameraX;
 
-  return settled && fighting.length > 0 && fighting.every((hero) => standsOn(hero, exit));
+  return (
+    settled &&
+    fighting.length > 0 &&
+    !waitsForFallen(game) &&
+    fighting.every((hero) => standsOn(hero, exit))
+  );
 }
 
 export function updateExit(game, zone) {

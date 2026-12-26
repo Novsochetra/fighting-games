@@ -1,13 +1,13 @@
 import { BOSS_KITS } from '../../../data/enemies/boss-kits/index.js';
 import { thinkAp } from './ap.js';
 import { startMove } from '../../fighters/actions.js';
+import { thinkByBeats } from './boss-beats.js';
 import { thinkKitBoss } from './boss-kit.js';
 import { standStill, walk } from './movement.js';
 import { heroNear } from '../../coop/heroes.js';
 import { holdAtDeckEnd } from '../../stage/boss-deck.js';
 
-// a boss who takes turns of her own has a brain of her own
-const OWN_BRAINS = { ap: thinkAp };
+const OWN_BRAINS = { ap: thinkAp, falseNaga: thinkByBeats };
 
 function chooseAttack(game, boss, distance) {
   if (distance < 46) {

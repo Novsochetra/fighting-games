@@ -1,5 +1,10 @@
 # Mission 25: Neak Pean (draft)
 
+> **The boss is another one since 26 December 2026.** The owner looked at the boss this file was written for and chose a
+> machine snake instead: the **False Naga** (`falseNaga`). Who it is, how it fights and how it ends are in
+> `notes/round6/snake-brief.md` and `notes/round6/made-false-naga.md`; whatever is said below of the first boss, her fish and
+> her gold no longer holds. What is said of the arena, its pools and its light still does.
+
 Steel & Dust 2, the island in the still water. From the red stone of Banteay Srei the road comes
 down to the Jayatataka, the great baray north of Angkor: a square lake a king dug eight hundred
 years ago, three and a half kilometres of flat water with drowned trees standing in it. In its

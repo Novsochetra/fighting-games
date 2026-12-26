@@ -36,4 +36,15 @@ export const NEW_ROAD_DOORS = {
     // its whole gable, and the pillar on the doorway's far side
     shownPast: 54,
   },
+  // Neak Pean's gate pavilion at the far end of the island
+  // (concepts/stages/neak-pean/scripts/np_door.py)
+  neakPeanDoor: {
+    file: 'neak-pean',
+    width: 272,
+    feetY: 206,
+    opening: [79, 88, 111, 161],
+    steps: [0, 45],
+    // as much of the wall as stands before its window
+    shownPast: 50,
+  },
 };

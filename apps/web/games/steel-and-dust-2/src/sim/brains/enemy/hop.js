@@ -1,7 +1,10 @@
 import { jump } from '../../fighters/actions.js';
 import { GRAVITY } from '../../fighters/physics.js';
 import { dropThrough } from '../../fighters/terrain-motion.js';
-import { STEP_UP } from '../../stage/terrain.js';
+import { drownedBetween } from '../../hazards/flood-shore.js';
+import { claimLeap } from '../../stage/crew.js';
+import { STEP_UP, groundAt, waterAt } from '../../stage/terrain.js';
+import { standStill } from './movement.js';
 
 const HOP_VY = -5.8;
 const HOP_SPEED = 1.4;
@@ -53,8 +56,35 @@ export function isResting(raider) {
   return raider.ai.hopWait > 0;
 }
 
+export function lipAhead(terrain, raider, side, reach) {
+  for (let step = 1; step <= reach; step++) {
+    if (groundAt(terrain, raider.x + side * step) - raider.y > STEP_UP) {
+      return raider.x + side * step;
+    }
+  }
+
+  return null;
+}
+
+export const isWet = (terrain, x) =>
+  waterAt(terrain, x) !== null || drownedBetween(terrain, x - STEP_UP, x + STEP_UP);
+
+function holdOnGround(game, raider) {
+  if (claimLeap(game, raider.def)) {
+    return false;
+  }
+
+  standStill(raider);
+
+  return true;
+}
+
 // `faceX` is where a face in the way begins, or null when the hop rises through a platform
 export function hop(game, raider, { toX, faceX, rise }) {
+  if (holdOnGround(game, raider)) {
+    return;
+  }
+
   const travel = toX - raider.x;
   const faceGap = faceX === null ? null : Math.abs(faceX - raider.x);
   jump(game, raider, { vy: -liftFor(rise), vx: hopSpeed({ travel, faceGap, rise }) });
@@ -63,6 +93,10 @@ export function hop(game, raider, { toX, faceX, rise }) {
 
 // a hop that comes down on the spot `toX` away at the height it left from, however far that is
 export function leap(game, raider, toX) {
+  if (holdOnGround(game, raider)) {
+    return;
+  }
+
   const travel = toX - raider.x;
   const { land } = hopTimes(0);
 

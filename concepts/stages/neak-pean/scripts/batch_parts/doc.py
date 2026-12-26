@@ -252,7 +252,7 @@ it lies:
 - **Set pieces sit in the kit's own colours.** `np-tile-edge-arches`, `np-tile-drain-holes` and
   `np-isle-pedestals` are folded to their zone's 24 colours after they are keyed.
 - **No engine change is needed.** The atlas layout stays as
-  `apps/web/games/steel-and-dust/src/render/tiles/tile-cells.js` has it; the second lips are
+  `apps/web/games/steel-and-dust-2/src/render/tiles/tile-cells.js` has it; the second lips are
   `dress` pictures and the small block a `decks` picture, and the engine draws both today.
 
 ## The jobs

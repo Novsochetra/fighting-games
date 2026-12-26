@@ -7,6 +7,8 @@ import { addImpact, addRing, addSpeedLines } from '../fx/effects.js';
 import { buzz } from '../fx/haptics.js';
 import { heavyImpact } from '../fx/heavy-feel.js';
 import { addSparks } from '../fx/particles.js';
+import { besideBody } from './beside-body.js';
+import { ringsOut } from './exposed.js';
 
 function shakeAmount(hitstop) {
   if (hitstop >= 9) {
@@ -67,19 +69,47 @@ export function showBigHit(game, hit, { direction, hitstop, color }) {
   });
 }
 
+// the numbers of blows on one who stands far over the heroes would hide its face, so they come up on
+// the side away from who struck it; those that count double as it rests are written largest, and leap
+// up over its head with a fine line round them
+const BESIDE_IT = { over: 48, aside: 27 };
+const OVER_IT = { over: 64, aside: 20 };
+
+const placeBeside = (target, { over, aside }, { direction, y }) => ({
+  x: target.x + direction * aside,
+  y: Math.min(y - 6, target.y - over),
+});
+
+function lookBeside(game, target, { direction, y }) {
+  if (target.hp <= 0) {
+    return { x: besideBody(game, target), y: target.y - OVER_IT.over };
+  }
+
+  return ringsOut(target)
+    ? { size: 3, rise: 1.2, fine: true, ...placeBeside(target, OVER_IT, { direction, y }) }
+    : placeBeside(target, BESIDE_IT, { direction, y });
+}
+
+function numberLook(game, { attacker, target, ...hit }, { direction, damage }) {
+  const y = hit.numberY ?? hit.y;
+  const size = isPlayer(attacker) && damage >= 14 ? 2 : 1;
+
+  return target.def?.inPools
+    ? { size, ...lookBeside(game, target, { direction, y }) }
+    : { size, y: y - 6 };
+}
+
 export function showDamageNumber(game, hit, { direction, damage }) {
   if (!game.settings.numbers) {
     return;
   }
 
-  const playerHit = isPlayer(hit.attacker);
   game.floaters.push({
     x: hit.x + randomBetween(-3, 3),
-    y: (hit.numberY ?? hit.y) - 6,
     text: String(Math.round(damage)),
     color: damageNumberColor(hit.attacker, damage),
     time: 0,
-    size: playerHit && damage >= 14 ? 2 : 1,
+    ...numberLook(game, hit, { direction, damage }),
     vx: direction * 0.25,
   });
 }

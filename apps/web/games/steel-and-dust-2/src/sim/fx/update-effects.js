@@ -1,6 +1,7 @@
 import { floorBelow } from '../stage/terrain.js';
 import { HEAVY_PARTICLE_MOVERS } from './heavy/index.js';
 import { RUBBLE_MOVERS } from './rubble.js';
+import { stepGear } from './loose-gear.js';
 import { SEA_PARTICLE_MOVERS } from './sea-spray.js';
 
 const MAX_PARTICLES = 500;
@@ -108,6 +109,9 @@ function updateParticles(game) {
 function updateFloaters(game) {
   for (const effect of game.effects) {
     effect.time++;
+    if (effect.kind === 'gear') {
+      stepGear(game, effect);
+    }
   }
 
   game.effects = game.effects.filter((effect) => effect.time < effect.duration);

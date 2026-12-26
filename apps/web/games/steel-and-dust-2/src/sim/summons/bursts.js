@@ -10,8 +10,8 @@ const WHOLE_STEP = 2;
 // when `beyond` is. One that `follow`s a fighter stays on the point `at` on its body and loops the
 // frames `loop` while the fighter's move has `whileMove`, while it can strike (`whileStriking`) or
 // while its ultimate shows the strip `whileStrip`, then plays out. One with a `flight` flies on along
-// the road, whole, for its `ticks`, then plays out, and one with a `hold` stays on its first frame for
-// that many ticks before it does
+// the road, whole, for its `ticks`, then plays out, one with a `hold` stays on its first frame for that
+// many ticks before it does, and one that has a `drift` goes so far aside in a tick
 export function addBurst(game, burst) {
   game.summons.push({ direction: 1, behind: false, ...burst, kind: 'burst', time: 0 });
 }
@@ -57,6 +57,10 @@ function flyOn(game, burst) {
 }
 
 export function updateBurst(game, burst) {
+  if (burst.drift) {
+    burst.x += burst.drift;
+  }
+
   if (burst.flight) {
     flyOn(game, burst);
   }

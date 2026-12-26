@@ -56,4 +56,24 @@ describe('the lanes of the boats', () => {
     expect(hull).toBeGreaterThan(-1);
     expect(log).toContain(`fillStyle=${FX_COLORS.siltFoam}`);
   });
+
+  it("draws the raiders' rafts of a gallop row by row, the farthest first", () => {
+    const { context, log } = createRecordingContext(null);
+    const rafts = [180, 170].map((y, i) => ({
+      ...boatOf('pdPunt', { raiders: [], side: -1, state: 'racing' }),
+      ...{ x: 60 + i * 90, y },
+    }));
+    const game = {
+      tickCount: 0,
+      boats: rafts,
+      terrain: { water: [lake] },
+      gallop: { mode: 'near' },
+    };
+    drawBoatLanes(createPainter(context), { game, cameraX: 0, boatSheets, lakeSheets, halo });
+    const hulls = log.filter((call) => call.startsWith('drawImage(img(pd-punt-canal.png)'));
+    const rows = hulls.map((call) => Number(call.match(/,(\d+)\)$/)[1]));
+
+    expect(new Set(rows).size).toBeGreaterThan(1);
+    expect(rows[0]).toBeLessThan(rows[rows.length - 1]);
+  });
 });

@@ -1,12 +1,13 @@
 import { RENDER_SCALE } from '../../config.js';
 import { FX_SCALE, FX_SPRITES } from '../../data/fx-sprites.js';
 import { createTintCache, frameSource } from '../fighters/tint.js';
+import { sheetsToLoad } from '../road-sheets.js';
 
 const DIRECTORY = 'assets/sprites/fx/';
 
 export function loadFxSheets({ createImage, createCanvas, baseUrl }) {
   const sheets = { images: {}, ready: {}, tints: createTintCache(createCanvas) };
-  for (const name of Object.keys(FX_SPRITES)) {
+  for (const [name] of sheetsToLoad(FX_SPRITES)) {
     const image = createImage();
     image.onload = () => {
       sheets.ready[name] = true;

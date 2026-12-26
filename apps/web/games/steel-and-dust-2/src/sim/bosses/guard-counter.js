@@ -19,9 +19,10 @@ const RECOIL = 1.6;
 const ABOVE_HERO = 44;
 const ABOVE_SHOT = 16;
 
+// a move's `guard` with a glint is the ox boss's; a number or a yes is only a board held up (guard.js)
 export const isParrying = (fighter) =>
   fighter.state === 'attack' &&
-  Boolean(fighter.move?.guard) &&
+  fighter.move?.guard?.glintAt !== undefined &&
   fighter.moveTime >= fighter.move.startup &&
   fighter.moveTime < activeEnd(fighter.move);
 

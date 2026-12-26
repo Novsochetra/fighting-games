@@ -1,8 +1,9 @@
 import { VIEW_WIDTH } from '../../config.js';
 import { FX_COLORS } from '../../art/fx-colors.js';
-import { BOAT_KINDS, downOf, emptyOf, wreckOf } from '../../data/boats.js';
+import { BOAT_DECK_Y, BOAT_KINDS, breakOf, downOf, emptyOf, wreckOf } from '../../data/boats.js';
 import { washNamed } from '../../data/lake-washes.js';
 import { ridesBoat } from '../../sim/hazards/boat-motion.js';
+import { sheetsToLoad } from '../road-sheets.js';
 import { duskShare } from './boat-dusk.js';
 import { drawFlecks, drawFounderFoam } from './boat-flecks.js';
 import {
@@ -13,12 +14,13 @@ import {
   drawWaterline,
 } from './boat-water.js';
 import { sailing, waterlineOf } from './boats-under-way.js';
+import { drawHullLaps } from './gallop/hull-laps.js';
 
 const DIRECTORY = 'assets/sprites/boats/';
 
 export function loadBoatSprites({ createImage, baseUrl }) {
   const sheets = { images: {}, ready: {} };
-  for (const [kind, sprite] of Object.entries(BOAT_KINDS)) {
+  for (const [kind, sprite] of sheetsToLoad(BOAT_KINDS)) {
     const image = createImage();
     image.onload = () => {
       sheets.ready[kind] = true;
@@ -30,34 +32,44 @@ export function loadBoatSprites({ createImage, baseUrl }) {
   return sheets;
 }
 
-const DRAWN_AS = { sinking: wreckOf, foundering: downOf };
+const sunkAs = ({ kind, sink = 0 }) =>
+  sink < BOAT_KINDS[kind].breaks ? breakOf(kind) : wreckOf(kind);
+
+const DRAWN_AS = { sinking: sunkAs, foundering: ({ kind }) => downOf(kind) };
 const isManned = (boat) =>
   boat.raiders?.some((raider) => raider.aboard === boat || ridesBoat(boat, raider));
 
 function kindDrawn(boat) {
   const { kind, state } = boat;
   if (DRAWN_AS[state]) {
-    return DRAWN_AS[state](kind);
+    return DRAWN_AS[state](boat);
   }
 
   return BOAT_KINDS[kind].inside && !isManned(boat) ? emptyOf(kind) : kind;
 }
 
+// a picture may be painted finer than the road, `density` of its pixels to one of the road's
+const sizeOf = (image, { frames = 1, density = 1 }) => [
+  image.width / frames / density,
+  image.height / density,
+];
+
 // where the sprite lies, and which frame of one that tips as she goes down: a raiders' boat in from
-// the right is turned round, its deck with it
+// the right is turned round, its deck with it, but for one come up from `astern`, whose prow is ahead
 export function placeOf(image, boat) {
   const sprite = BOAT_KINDS[kindDrawn(boat)];
-  const { frames } = sprite;
-  const width = image.width / (frames ?? 1);
-  const turned = boat.side > 0;
+  const { frames, density } = sprite;
+  const [width, height] = sizeOf(image, sprite);
+  const turned = boat.side > 0 && !sprite.astern;
   const deckLeft = turned ? width - sprite.deckLeft - sprite.width : sprite.deckLeft;
   const sink = Math.round(boat.sink ?? 0);
 
   return {
     x: Math.round(boat.x - deckLeft),
-    y: boat.y - sprite.topY + sink,
+    y: boat.y - sprite.topY + sink + (boat.bob ?? 0),
     turned,
     width,
+    ...(density && { size: [width, height] }),
     ...(frames && { frame: Math.min(frames - 1, Math.floor((boat.tilt ?? 0) * frames)) }),
   };
 }
@@ -68,8 +80,10 @@ const farSideFirst = (boats) => [
   ...boats.filter((boat) => !boat.raiders),
 ];
 
+const isCutOff = ({ kind }, wash) => wash.opaque || BOAT_KINDS[kind].astern;
+
 // a wreck going down is cut off at the waterline, so it sinks into the lake, not through it, and so
-// is every hull in water nothing is seen through
+// is every hull in water nothing is seen through, or too far off for the road's clear water to lie over
 function drawAfloat(context, { image, place, waterline }) {
   context.save();
   context.beginPath();
@@ -100,7 +114,9 @@ function drawFoam(painter, hull, wash) {
     return;
   }
 
-  drawWaterline(painter, hull);
+  // even dashes would read as stitching across a hull seen whole under the water
+  const drawLine = wash.seenInto ? drawHullLaps : drawWaterline;
+  drawLine(painter, hull);
   if (BOAT_KINDS[hull.boat.kind].calm && sailing(hull.boat)) {
     drawUnderWay(painter, hull);
   }
@@ -117,6 +133,10 @@ function drawGoingDown(painter, { image, hull, wash }) {
   }
 }
 
+// where one sees into the water by the road, a hull's mirror would lie over the hull itself
+const isMirrored = ({ kind, y }, wash) =>
+  !BOAT_KINDS[kind].likeness && (!wash.seenInto || y < BOAT_DECK_Y);
+
 function drawBoat(painter, { boat, sheets, tick, wash }) {
   const image = sheets.images[kindDrawn(boat)];
   const place = placeOf(image, boat);
@@ -130,11 +150,11 @@ function drawBoat(painter, { boat, sheets, tick, wash }) {
     return;
   }
 
-  if (!BOAT_KINDS[boat.kind].likeness) {
+  if (isMirrored(boat, wash)) {
     drawReflection(painter.context, image, place, waterline);
   }
 
-  if (wash.opaque) {
+  if (isCutOff(boat, wash)) {
     drawAfloat(painter.context, { image, place, waterline });
   } else {
     drawSprite(painter.context, image, place);

@@ -2,8 +2,9 @@ import { drawWaders } from './fighters/wading.js';
 import { drawReedsAhead } from './fx/lurkers.js';
 import { drawBehindDecks } from './scene/boat-lanes.js';
 import { drawBoatMirrors } from './scene/boat-mirrors.js';
+import { drawFloodBefore, drawFloodBehind } from './scene/clear-water/draw-water.js';
 import { drawFerryRipples } from './scene/ferry-rope.js';
-import { drawFloodBefore, drawFloodBehind } from './scene/flood/draw-flood.js';
+import { drawGallop } from './scene/gallop/draw-gallop.js';
 import { drawLake, drawLakeFront } from './scene/lake.js';
 import { drawMoats } from './scene/moats.js';
 
@@ -25,6 +26,8 @@ export function drawWaterBehind(painter, { game, view, palette, waterScene, floo
   if (riders) {
     drawWaders(painter, { ...flooded, view });
   }
+
+  drawGallop(painter, flooded, 'lake');
 }
 
 // the water that lies over who stands in it, and what grows or parts on it
@@ -36,6 +39,7 @@ export function drawWaterBefore(painter, { view, waterScene, flooded }) {
   drawLakeFront(painter, waterScene);
   drawBoatMirrors(painter, { boats, sheets: view.boatSheets, cameraX, tick });
   drawFloodBefore(painter, flooded);
+  drawGallop(painter, flooded, 'front');
   drawFerryRipples(painter, { boats, landings, cameraX, tick });
   drawReedsAhead(painter, { game, mission, sheets: view.fxSheets, cameraX });
 }

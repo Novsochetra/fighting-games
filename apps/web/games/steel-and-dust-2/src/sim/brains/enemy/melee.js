@@ -1,10 +1,13 @@
 import { randomBetween } from '../../../lib/math.js';
 import { startMove } from '../../fighters/actions.js';
 import { onOneLevel } from '../../fighters/terrain-motion.js';
+import { heroFaced } from '../../stage/crew.js';
 import { ledgeBehind } from './climb.js';
+import { keepLine } from './line.js';
 import { loiter } from './loiter.js';
 import { standStill, walk } from './movement.js';
 import { tryTug } from './tug.js';
+import { countBlow, mayStrike } from './turns.js';
 
 const LUNGE_RANGE = [40, 72];
 const SPACING = [40, 84];
@@ -35,14 +38,15 @@ function tryAttack(game, fighter, distance) {
 
 // a swing at a hero on a bank or a platform above, or on the road below, cannot land
 function isReady(game, fighter, playerDown) {
-  const { player } = game;
+  const hero = heroFaced(game, fighter);
 
   return (
     fighter.hasToken &&
     fighter.ai.cooldown <= 0 &&
     !playerDown &&
-    !player.airborne &&
-    onOneLevel(game.terrain, fighter, player)
+    !hero.airborne &&
+    onOneLevel(game.terrain, fighter, hero) &&
+    mayStrike(game, fighter)
   );
 }
 
@@ -52,10 +56,14 @@ function actsAtOnce(game, fighter, { distance, playerDown }) {
   }
 
   if (isReady(game, fighter, playerDown) && tryAttack(game, fighter, distance)) {
+    countBlow(game, fighter);
+
     return true;
   }
 
-  return Boolean(fighter.def.loiters) && !fighter.hasToken && loiter(game, fighter);
+  const loiters = Boolean(fighter.def.loiters) && !fighter.hasToken && loiter(game, fighter);
+
+  return loiters || keepLine(game, fighter, distance);
 }
 
 // a raider holding an attack token closes in; the rest circle at their own distance

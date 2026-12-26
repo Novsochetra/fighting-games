@@ -1,3 +1,4 @@
+import { falseNagaFrame } from './false-naga-frames.js';
 import { yieldingFrame } from './yield-frames.js';
 
 const RISE_STRIP_AT = [0, 0.5, 0.66, 0.82];
@@ -24,6 +25,10 @@ function risingFrame({ surfacing, def }) {
 
 // what one who wades plays where any other enemy would stand or lie, or null
 export function wadingFrame(fighter) {
+  if (fighter.def.inPools) {
+    return falseNagaFrame(fighter);
+  }
+
   if (fighter.yielding) {
     return yieldingFrame(fighter.yielding);
   }

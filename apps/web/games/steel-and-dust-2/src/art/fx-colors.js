@@ -57,6 +57,10 @@ export const FX_COLORS = {
   sandstoneGold: '#e2bd62',
   shell: '#2a1a22',
   shellGlint: '#e8c06a',
+  // the Prow Bearer's painted bow board: chips of it, and the spark a blade strikes off it
+  boardWood: '#b87030',
+  boardPaint: '#3aa48e',
+  boardSpark: '#f0a444',
   leaf: '#22b94d',
   leafLight: '#9df07a',
   iceBody: '#a8dcff',
@@ -108,6 +112,21 @@ export const FX_COLORS = {
   // the capping stones of a roof that gives way, light first
   roofDebris: ['#c9965a', '#8a5c34', '#3d2818'],
   ...HEAP_FX,
+  jadeFoam: '#e2f8ea',
+  jadeLap: '#8fbfb0',
+  // the marigold rope seen in the lake
+  marigoldSunk: '#b0632a',
+  marigoldDeep: '#7a4a30',
+  lakeShade: '#10403c',
+  // what noon is multiplied by as the False Naga overloads: the warm goes out of it first
+  lakeDusk: '#8cb0d8',
+  // the False Naga's one light, and the hard sparks a blade strikes off its plates
+  falseNagaLight: '#ff6a2a',
+  falseNagaSpark: '#ffb27a',
+  // the darkest of its water, round a mark that has to hold on cream stone
+  falseNagaDeep: '#124a54',
+  // the lake over what of it is under water, at its line and down where it is lost
+  falseNagaSunk: ['#0c303a50', '#06242cc0'],
   canopyLeaf: '#c2d86a',
   canopyLeafDark: '#6f9a3e',
   // the edge a boat's lamp draws round whoever fights by it in the storm

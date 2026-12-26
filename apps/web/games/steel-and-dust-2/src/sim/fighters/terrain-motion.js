@@ -1,4 +1,5 @@
 import { depthAt, isDeep } from '../../data/missions/floods.js';
+import { isOpenRoof, walksOffOpenRoof } from '../gallop/thatch.js';
 import {
   STEP_UP,
   bridgeAt,
@@ -100,6 +101,16 @@ function sinksAt(terrain, fighter, toX) {
   );
 }
 
+function stepsOffRoof(terrain, fighter, toX) {
+  if (isOpenRoof(terrain, fighter.y)) {
+    return walksOffOpenRoof(terrain, fighter, toX);
+  }
+
+  const floor = floorBelow(terrain, toX, fighter.y);
+
+  return Boolean(platformUnder(terrain, toX, floor)?.roofs);
+}
+
 // feet on the road or a deck stop at the edge of the water; only a body in the air can come down
 // in it. A deck over the water is floor like the road, and a boat moored against another or the
 // bank is walked onto, as is a boat's deck off a roof over it. The hero can walk off a dry gully's edge
@@ -113,9 +124,10 @@ function wadesIn(terrain, fighter, toX) {
     return false;
   }
 
-  const floor = floorBelow(terrain, toX, fighter.y);
-
-  return floor - fighter.y > STEP_UP && !platformUnder(terrain, toX, floor)?.roofs;
+  return (
+    floorBelow(terrain, toX, fighter.y) - fighter.y > STEP_UP &&
+    !stepsOffRoof(terrain, fighter, toX)
+  );
 }
 
 // a rise taller than a step, measured from where the feet were, or the edge of a moat sends the

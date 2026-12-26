@@ -7,6 +7,7 @@ import { randomBetween } from '../../lib/math.js';
 import { shake } from '../fx/camera-fx.js';
 import { buzz } from '../fx/haptics.js';
 import { addDust } from '../fx/particles.js';
+import { lowerFences } from '../hazards/low-fences.js';
 import { missionOf } from './mission.js';
 
 // the clear holds on the tick before its summary opens, its card down, while the hero runs off the
@@ -40,6 +41,7 @@ export function holdForWayOut(game) {
 
   if (!game.gateRun && wallOnScreen(game)) {
     game.gateRun = setOff(missionOf(game).wayOut);
+    lowerFences(game, { left: game.camera.x, right: game.camera.x + VIEW_WIDTH });
   }
 
   return Boolean(game.gateRun) && game.gateRun.phase !== 'gone';

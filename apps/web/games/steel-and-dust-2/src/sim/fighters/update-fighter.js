@@ -3,6 +3,7 @@ import { thinkPlayer } from '../brains/player/think-player.js';
 import { refreshPose } from '../pose/refresh-pose.js';
 import { updateScarf } from '../pose/scarf.js';
 import { strikePoints } from '../pose/weapon-line.js';
+import { missionOf } from '../stage/mission.js';
 import { isPlayer } from './loadout.js';
 import { addMotionEffects } from './motion-effects.js';
 import { applyPhysics } from './physics.js';
@@ -37,8 +38,11 @@ function inSwing(fighter) {
   );
 }
 
-function updateTrail(fighter) {
-  if (inSwing(fighter)) {
+// on a road that asks (`crew.plainBlows`) the raiders' own drawings carry their blows
+const leavesTrail = (game, fighter) => isPlayer(fighter) || !missionOf(game).crew?.plainBlows;
+
+function updateTrail(game, fighter) {
+  if (inSwing(fighter) && leavesTrail(game, fighter)) {
     const { tip, inner } = strikePoints(fighter);
     fighter.trail.push({ tipX: tip.x, tipY: tip.y, innerX: inner.x, innerY: inner.y });
     if (fighter.trail.length > 6) {
@@ -71,7 +75,7 @@ export function updateFighter(game, fighter) {
   updateState(game, fighter);
   applyPhysics(game, fighter);
   refreshPose(fighter);
-  updateTrail(fighter);
+  updateTrail(game, fighter);
   addMotionEffects(game, fighter);
   if (fighter.scarf) {
     updateScarf(fighter, game.tickCount);

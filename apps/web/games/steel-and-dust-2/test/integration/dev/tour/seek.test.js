@@ -12,6 +12,7 @@ import { spawnEnemy } from '../../../../src/sim/stage/spawn-enemy.js';
 import { floorBelow, groundAt } from '../../../../src/sim/stage/terrain.js';
 import { tick } from '../../../../src/sim/tick.js';
 import { createScenarioGame } from '../../../support/game-driver.js';
+import { ISLAND_ROAD, across, itIsUp, playMove } from '../../../support/false-naga-game.js';
 
 const KOH_KER = 16;
 const TA_PROHM = 14;
@@ -26,6 +27,21 @@ function playing(mission) {
 }
 
 describe('a seek on the tour timeline', () => {
+  it('finds the slabs of the island where they stood before the drones of the False Naga carried them off', () => {
+    const { game, boss } = itIsUp();
+    const slabs = () =>
+      game.terrain.platforms.filter(({ kind }) => kind === 'npPoolSlab28').map(({ x }) => x);
+    const stood = slabs();
+    const others = game.terrain.platforms.length - stood.length;
+    playMove(game, boss, 'slabsGo', 150);
+    expect(slabs()).toEqual([]);
+
+    seekTo(game, missionAt(ISLAND_ROAD), across(20));
+
+    expect(slabs()).toEqual(stood);
+    expect(game.terrain.platforms).toHaveLength(others + stood.length);
+  });
+
   it('sets the hero down on the road, in the zone there, with the camera on him', () => {
     const game = playing(KOH_KER);
     const mission = missionAt(KOH_KER);

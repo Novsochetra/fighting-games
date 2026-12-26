@@ -126,7 +126,7 @@ export function drawRideFronts(painter, { scene, ride, art, zones }) {
 
   const [left, ahead] = zones;
   if (art.carryFronts === 'clear') {
-    drawClearingFronts(painter, { scene, ride, zone: left });
+    drawClearingFronts(painter, { scene: { ...scene, hung: art.overhead }, ride, zone: left });
   } else {
     const riding = art.carryFronts === 'standing' && 'standing';
     drawBandFronts(painter, { scene, ...left, riding });

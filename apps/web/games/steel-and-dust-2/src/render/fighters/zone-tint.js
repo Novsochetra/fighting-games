@@ -1,6 +1,7 @@
 import { GROUND_Y } from '../../config.js';
 import { PAINTED_THEMES } from '../../art/painted-themes/index.js';
 import { missionOf } from '../../sim/stage/mission.js';
+import { isLostInCrowd } from './lost-in-crowd.js';
 
 const zoneAt = (mission, x) => mission.zones.find((each) => x >= each.left && x < each.right);
 
@@ -37,6 +38,19 @@ function sunkTintOf(scene, zone, fighter) {
   );
 
   return sunk && below && inside ? sunk : null;
+}
+
+// a hero lit up all white by a blow is lost in white water: a scene may keep him in his own colours,
+// with a line of light round him instead (`hitRim`); and with a paler one (`crowdRim`) while a dark body lies
+// behind him
+export function heroTintOf(game, view, fighter, themes = PAINTED_THEMES) {
+  const mission = missionOf(game);
+  const scene = mission ? sceneOf(mission, view, zoneAt(mission, fighter.x)) : null;
+  const isStruck = fighter.flashTime > 0;
+  const name = isStruck ? scene?.hitRim : scene?.crowdRim;
+  const rim = tintColor(mission, themes, name);
+
+  return rim && (isStruck || isLostInCrowd(game, fighter)) ? { rim } : null;
 }
 
 export function enemyTintOf(game, view, fighter, themes = PAINTED_THEMES) {

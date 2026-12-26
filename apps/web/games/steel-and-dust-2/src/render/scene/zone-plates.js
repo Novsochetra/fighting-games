@@ -2,6 +2,7 @@ import { VIEW_HEIGHT, VIEW_WIDTH } from '../../config.js';
 import { clamp } from '../../lib/math.js';
 import { cutBlend, cutLine, endsOnItsOwn, insideCut } from './zone-cut.js';
 import { daybreakOf, daybreakShare } from './daybreak.js';
+import { tonesOf } from './robbed-light.js';
 import { sceneSpan } from './zone-scenes.js';
 
 // how far before the end of a zone's stretch the next zone's plate starts to show through
@@ -34,8 +35,7 @@ function drawCutPair(context, { mission, zoneScenes, spans, cameraX, cut, game }
     const zone = mission.zones[index];
     const where = { span: spans[index], cameraX, fillLeft };
     insideCut(context, { cut: edges, cameraX }, (target) => {
-      drawPlate(target, zonePlate(zoneScenes, zone), where);
-      drawDaybreakPlate(target, { zoneScenes, zone, game }, where);
+      drawPlateNow(target, { zoneScenes, zone, game }, where);
     });
   }
 }
@@ -92,6 +92,14 @@ function drawPlateTop(context, plate, x) {
   context.restore();
 }
 
+function drawPlateNow(context, { zoneScenes, zone, game }, where) {
+  for (const { piece, alpha } of tonesOf(zonePlate(zoneScenes, zone), game)) {
+    drawPlate(context, piece, { ...where, alpha });
+  }
+
+  drawDaybreakPlate(context, { zoneScenes, zone, game }, where);
+}
+
 function drawDaybreakPlate(context, { zoneScenes, zone, game }, where) {
   const daybreak = daybreakOf(zoneScenes, zone);
   const alpha = daybreakShare(game, daybreak);
@@ -139,15 +147,8 @@ export function drawZonePlates(painter, setLayer, { mission, zoneScenes, cameraX
   }
 
   setLayer(0, false);
-  drawPlate(painter.context, plate, { span: spans[index], cameraX });
-  drawDaybreakPlate(
-    painter.context,
-    { zoneScenes, zone: mission.zones[index], game },
-    {
-      span: spans[index],
-      cameraX,
-    },
-  );
+  const where = { span: spans[index], cameraX };
+  drawPlateNow(painter.context, { zoneScenes, zone: mission.zones[index], game }, where);
 
   drawNextPlate(painter.context, { mission, zoneScenes, spans, index, cameraX });
 }

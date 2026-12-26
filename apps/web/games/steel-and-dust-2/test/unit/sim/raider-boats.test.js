@@ -136,6 +136,17 @@ describe("the raiders' own boats on a lake", () => {
     expect(game.terrain.platforms).not.toContain(boat);
   });
 
+  it('stand on the seats of their own boat where it names them', () => {
+    const game = chaseWith('npLogRaft');
+    launch(game, -1, 2);
+    const [raft] = boatsOf(game);
+    const along = raft.raiders.map(({ x }) => (x - raft.x) / raft.width);
+    const seats = BOAT_KINDS.npLogRaft.seats.map((seat) => (raft.side < 0 ? 1 - seat : seat));
+
+    expect(along[0]).toBeCloseTo(seats[0]);
+    expect(along[1]).toBeCloseTo(seats[1]);
+  });
+
   it('take nobody more once they are alongside', () => {
     const game = chaseWith('pdLongboat');
     launch(game, 1);

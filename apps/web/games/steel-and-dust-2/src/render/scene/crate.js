@@ -65,7 +65,18 @@ function drawPlain(painter, { x, y, colors }) {
   }
 }
 
-function drawCrate(painter, crate, look) {
+function drawPainted(painter, crate, { image }) {
+  const left = Math.round(crate.x - image.width / 2);
+  painter.context.drawImage(image, left, crate.y - image.height + 1);
+}
+
+function drawCrate(painter, crate, { look, art }) {
+  if (art?.ready) {
+    drawPainted(painter, crate, art);
+
+    return;
+  }
+
   const x = Math.round(crate.x - 8);
   const y = crate.y - 15;
   if (look?.board) {
@@ -75,8 +86,9 @@ function drawCrate(painter, crate, look) {
   }
 }
 
-// a zone whose light its road's crates do not suit has a picture of its own (`sheets`, by scene)
-export function drawCrates(painter, crates, { cameraX, look = null, game, sheets }) {
+// a zone whose light its road's crates do not suit has a picture of its own (`sheets`, by scene), and
+// a mission may bring one painted crate for all its zones (`art`, a piece of its dressing)
+export function drawCrates(painter, crates, { cameraX, look = null, game, sheets, art }) {
   for (const crate of crates) {
     if (crate.broken || crate.x <= cameraX - 20 || crate.x >= cameraX + VIEW_WIDTH + 20) {
       continue;
@@ -86,7 +98,7 @@ export function drawCrates(painter, crates, { cameraX, look = null, game, sheets
     if (sheets?.ready[name]) {
       drawLakeFrame(painter.context, sheets, { name, x: crate.x, y: crate.y });
     } else {
-      drawCrate(painter, crate, look);
+      drawCrate(painter, crate, { look, art });
     }
   }
 }

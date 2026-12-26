@@ -1,0 +1,7 @@
+Priority: 3 (the wall stands in the mist behind everything now, in seven tones; until then `o-ruin-far.png` stands there twice)
+
+# Wanted by "pools": the ruined garden wall again, Khmer this time
+
+`o-ruin-far-b.png`, 1536x1024, 4 px to a game px, magenta everywhere but the things. Input: `o-ruin-far.png` (keep its tones, its misty calm, its closed foot of ferns, the young tree, the creepers and the size of its strips), `refs/np-mock-pools.png` (the small chapels). The faults of `o-ruin-far.png`: the gate has a curled tiled roof as in China, and the panels and posts carry square meanders and signs like letters. This is Angkor: NO curled roof, NO tiles, NO meander, NO signs, NO letters, no faces.
+
+Two different stretches under each other, each 384 game px wide, 40 to 70 high, the wall itself of plain laterite blocks in low courses, brown-jade in the mist, under a rounded sandstone coping, broken low in places. (a) a small Khmer gate at one third: two square pilasters, a flat lintel, over it a stepped tower stump of three shrinking tiers with a worn lotus on top, one side fallen down to rubble, a young tree with its roots over the wall at two thirds; (b) a stretch with one false window with turned stone balusters, two breaches with fallen blocks, a leaning plain square boundary post, creepers over the coping. Pale misty jade-olive, 7 or 8 quiet tones, outlines only a little darker than the stone. (a)'s right edge joins (b)'s left edge, and (b)'s right edge joins (a)'s left edge.

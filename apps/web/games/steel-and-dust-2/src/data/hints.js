@@ -26,6 +26,14 @@ export const HINTS = {
     keys: 'bulwarks block light hits: use K heavy or hit them from behind',
     touch: 'Bulwarks block light hits: use HEAVY or get behind them',
   },
+  prow: {
+    keys: 'the prow board stops light hits: jump over it, or hit as he swings',
+    touch: 'The prow board stops light hits: jump over it, or hit as he swings',
+  },
+  oar: {
+    keys: 'the oar stops light hits: use K heavy or hit him from behind',
+    touch: 'The oar stops light hits: use HEAVY or get behind him',
+  },
   heavyBar: {
     keys: 'light hits fill the bar: each heavy uses a little, a ULT uses half',
     touch: 'ATTACK hits fill the bar: each HEAVY uses a little, a ULT uses half',

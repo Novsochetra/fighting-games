@@ -1,6 +1,7 @@
 import { VIEW_WIDTH } from '../../config.js';
 import { clamp } from '../../lib/math.js';
-import { leadHero } from '../coop/heroes.js';
+import { isOnTheWay, leadHero } from '../coop/heroes.js';
+import { gallopView, landingView } from '../gallop/view.js';
 import { holdsScreen } from '../ultimates/storm-timing.js';
 import { missionOf } from './mission.js';
 
@@ -10,20 +11,25 @@ const LANDED_HOLD = 24;
 // screen's edges hold each one in, so neither can walk off and leave the other behind
 function heroesMiddle(game) {
   const { player, partner } = game;
-  if (!partner || partner.away) {
-    return player.x - VIEW_WIDTH * 0.42;
+  if (isOnTheWay(player) && isOnTheWay(partner)) {
+    return (player.x + partner.x) / 2 - VIEW_WIDTH / 2;
   }
 
-  return (player.x + partner.x) / 2 - VIEW_WIDTH / 2;
+  return leadHero(game).x - VIEW_WIDTH * 0.42;
 }
 
 // the camera keeps the hero a little left of center, inside the zone when one is running; past a
 // ride it never looks back down the road the ride carried the heroes over
 export function cameraTarget(game) {
+  const riding = gallopView(game);
+  if (riding !== null) {
+    return riding;
+  }
+
   const road = { left: game.stage?.roadFrom ?? 0, right: missionOf(game).length };
   const { left, right } = game.arena ?? road;
 
-  return clamp(heroesMiddle(game), left, right - VIEW_WIDTH);
+  return clamp(Math.max(heroesMiddle(game), landingView(game)), left, right - VIEW_WIDTH);
 }
 
 const isCrossed = ({ fighters }) =>

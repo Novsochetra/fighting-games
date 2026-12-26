@@ -1,4 +1,5 @@
 import { RENDER_SCALE } from '../config.js';
+import { FALSE_NAGA_FX_SPRITES } from './false-naga-fx-sprites.js';
 import { ROAD_SHOT_FX_SPRITES } from './fx-sprites-road-shots.js';
 import { HEAVY_FX_SPRITES } from './heavy-fx-sprites/index.js';
 import { TOPPLE_FX_SPRITES } from './topple-fx-sprites.js';
@@ -86,6 +87,8 @@ export const FX_SPRITES = {
   // and in the teal of its old moat (sp_zone_raft_spray.py)
   spMoatSplash: { frameWidth: 78, frameHeight: 99, frames: 7, ticks: 3, anchorX: 39, anchorY: 96 },
   bmSplash: { frameWidth: 98, frameHeight: 72, frames: 8, ticks: 3, anchorX: 48, anchorY: 69 },
+  // and out of the clear jade of Neak Pean's lake
+  jadeSplash: { frameWidth: 124, frameHeight: 80, frames: 7, ticks: 3, anchorX: 62, anchorY: 76 },
   serpentRise: {
     frameWidth: 192,
     frameHeight: 195,
@@ -149,6 +152,7 @@ export const FX_SPRITES = {
   },
   ...TOPPLE_FX_SPRITES,
   ...HEAVY_FX_SPRITES,
+  ...FALSE_NAGA_FX_SPRITES,
   ...ROAD_SHOT_FX_SPRITES,
 };
 

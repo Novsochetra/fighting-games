@@ -11,7 +11,7 @@ const SHRUGS = [
   [78, 0],
 ];
 
-const risenFor = ({ def, surfacing }) => def.surfaces.ticks - surfacing;
+export const risenFor = ({ def, surfacing }) => def.surfaces.ticks - surfacing;
 
 export function playRise(game, boss) {
   const time = risenFor(boss);

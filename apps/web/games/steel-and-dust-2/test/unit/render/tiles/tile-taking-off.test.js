@@ -54,6 +54,15 @@ describe('a bird about the road', () => {
     expect(new Set(path.slice(10).map(([name]) => name))).toEqual(new Set(['up', 'down']));
   });
 
+  it('levels off at its ceiling and goes on sideways', () => {
+    const bird = heron({ ceiling: 100 });
+    const coming = hero(60);
+    const path = Array.from({ length: 90 }, (_, tick) => drawnWith(bird, lookAt(tick, coming)));
+
+    expect(Math.min(...path.map(([, , y]) => y))).toBe(100);
+    expect(path[89][1]).toBeGreaterThan(path[60][1]);
+  });
+
   it('flies back over the road from a hero who comes from its right', () => {
     const bird = heron();
     const coming = hero(170);

@@ -58,7 +58,12 @@ export function sail(game, boat, distance, aboard = () => true) {
   }
 }
 
+// a raft at a gallop goes as its run has it (sim/gallop/run.js)
 export function paceOf(game, boat) {
+  if (boat.run) {
+    return boat.run.step;
+  }
+
   const swell = Math.sin(game.tickCount * BOAT.surgeRate + boat.phase * 2.1);
 
   const speed = BOAT_KINDS[boat.kind]?.speed ?? BOAT.speed;

@@ -195,3 +195,20 @@ describe("a road's painted light", () => {
     expect(zoneScenePieces(zoneScenes)).toContain(zoneScenes.fx['fx-orb']);
   });
 });
+
+describe('the tints of a zone', () => {
+  it('reach the fighters just as its data names them', () => {
+    const loaders = { createImage: () => ({}), baseUrl: '/', createCanvas: () => null };
+    const tints = {
+      enemyTint: ['jade', 0.1],
+      raiderTint: ['jade', 0.2],
+      sunkTint: ['jade', 0.3],
+      hitRim: 'moonlit',
+      crowdRim: 'brass',
+    };
+
+    const { byName } = loadZoneScenes(loaders, { folder: 'np', scenes: { lake: tints } });
+
+    expect(byName.lake).toMatchObject(tints);
+  });
+});

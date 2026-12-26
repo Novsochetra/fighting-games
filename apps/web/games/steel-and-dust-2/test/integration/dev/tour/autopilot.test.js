@@ -9,7 +9,8 @@ import { createScenarioGame } from '../../../support/game-driver.js';
 import { stand } from '../../../support/ride-game.js';
 
 const BENG_MEALEA = MISSIONS.findIndex(({ theme }) => theme === 'bengMealea');
-const NEW_MISSIONS = [12, 13, 14, 15, 16, 17, 20, 21, BENG_MEALEA];
+const NEAK_PEAN = MISSIONS.findIndex(({ theme }) => theme === 'neakPean');
+const NEW_MISSIONS = [12, 13, 14, 15, 16, 17, 20, 21, BENG_MEALEA, NEAK_PEAN];
 const LIMIT = 60 * 60 * 8;
 
 // the autopilot plays a mission from its way in until the boss's zone, with nobody at the keys

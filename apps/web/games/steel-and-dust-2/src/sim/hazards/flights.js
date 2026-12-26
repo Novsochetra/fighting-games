@@ -26,6 +26,7 @@ import { flyGlob, soakPuddle } from './venom-globs.js';
 import { flyNagaBolt } from './naga-bolts.js';
 import { burstSerpent, sweepSpirit } from './spirit-nagas.js';
 import { rollTide } from './tides.js';
+import { FALSE_NAGA_FLIGHT } from './false-naga-hazards.js';
 import { burstSpout } from './spouts.js';
 import { spinOrb } from './rainbow-orb.js';
 import { fadeMark } from './pounce-mark.js';
@@ -73,4 +74,5 @@ export const FLIGHT = {
   roarWave: runRoarWave,
   perchShadow: followHeroBelow,
   ...AP_FLIGHTS,
+  ...FALSE_NAGA_FLIGHT,
 };

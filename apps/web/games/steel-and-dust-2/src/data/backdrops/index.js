@@ -10,6 +10,7 @@ import { IRON_WORKS } from './iron-works.js';
 import { KOH_KER } from './koh-ker.js';
 import { KOH_RONG } from './koh-rong.js';
 import { MIRAGE_TEMPLE } from './mirage-temple.js';
+import { NEAK_PEAN } from './neak-pean.js';
 import { OLD_GROVE } from './old-grove.js';
 import { PHNOM_DA } from './phnom-da.js';
 import { PHNOM_KULEN } from './phnom-kulen.js';
@@ -55,4 +56,5 @@ export const PAINTED_BACKDROPS = {
   phnomDa: PHNOM_DA,
   samborPreiKuk: SAMBOR_PREI_KUK,
   bengMealea: BENG_MEALEA,
+  neakPean: NEAK_PEAN,
 };

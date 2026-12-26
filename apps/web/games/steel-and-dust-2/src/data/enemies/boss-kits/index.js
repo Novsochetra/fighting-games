@@ -3,6 +3,7 @@ import { COBRA_KIT } from './cobra.js';
 import { COLOSSUS_KIT } from './colossus.js';
 import { CROC_KING_KIT } from './croc-king.js';
 import { DJINN_KIT } from './djinn.js';
+import { FALSE_NAGA_KIT } from './false-naga.js';
 import { FURNACE_KIT } from './furnace.js';
 import { GNOLL_KIT } from './gnoll.js';
 import { GUARDIAN_KIT } from './guardian.js';
@@ -47,4 +48,5 @@ export const BOSS_KITS = {
   singha: SINGHA_KIT,
   singhaMoss: SINGHA_MOSS_KIT,
   ap: AP_KIT,
+  falseNaga: FALSE_NAGA_KIT,
 };

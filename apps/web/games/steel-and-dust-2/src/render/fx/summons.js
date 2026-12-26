@@ -146,10 +146,13 @@ function drawBursts(painter, bursts, sheets) {
   }
 }
 
+// one in the pools behind the paving names its plane there in place of a plain `behind`
+const isInPools = ({ behind }) => typeof behind === 'string';
+
 export function drawBehindBursts(painter, summons, sheets) {
   drawBursts(
     painter,
-    summons.filter(({ behind, beyond }) => behind && !beyond),
+    summons.filter((burst) => burst.behind && !burst.beyond && !isInPools(burst)),
     sheets,
   );
 }
@@ -162,3 +165,16 @@ export function drawBeyondBursts(painter, summons, sheets) {
     sheets,
   );
 }
+
+const drawOnPlane = (plane) => (painter, summons, sheets) =>
+  drawBursts(
+    painter,
+    summons.filter(({ behind }) => behind === plane),
+    sheets,
+  );
+
+// drawn by the boss who stands in those pools (render/fighters/false-naga.js): behind it, before it
+// and under the paving's edge, and in the open pool
+export const drawBackBursts = drawOnPlane('back');
+export const drawPavingBursts = drawOnPlane('paving');
+export const drawPoolBursts = drawOnPlane('pools');

@@ -1,14 +1,17 @@
 import { heroNear } from '../coop/heroes.js';
 import { screenEdges } from '../fighters/arena-bounds.js';
 import { isBroken } from '../hazards/fences.js';
+import { drownedBetween } from '../hazards/flood-shore.js';
 import { propArt } from '../hazards/prop-art.js';
 import { letsRaidersBy } from '../hazards/stakes-hold.js';
 import { missionOf } from './mission.js';
 import { bridgeAt, groundAt, waterAt, waterBetween } from './terrain.js';
 
 // a raider walks in from this far outside the screen to this far inside it (arena-bounds.js)
-export const ENTRY_OUTSIDE = 18;
-export const ENTRY_INSIDE = 10;
+const ENTRY_OUTSIDE = 18;
+const ENTRY_INSIDE = 10;
+// no wall is narrower than this
+const STEP_WIDE = 4;
 
 // how a raider walking in comes over a gap (brains/enemy/leap.js, vault.js): the widest he clears, and how
 // near its edge he may start, or he is in it before he is off
@@ -21,6 +24,31 @@ export function entryX(game, side) {
   const { left, right } = screenEdges(game);
 
   return side < 0 ? left - ENTRY_OUTSIDE : right + ENTRY_OUTSIDE;
+}
+
+// ground above the top of the screen, as an end wall's: whoever climbed it would stand unseen
+function risesOffScreen(terrain, from, to) {
+  for (let x = from; x <= to; x += STEP_WIDE) {
+    if (groundAt(terrain, x) < 0) {
+      return true;
+    }
+  }
+
+  return groundAt(terrain, to) < 0;
+}
+
+// a raider never walks in over a moat, or, on a road that asks (`noEntryOverWalls`), a wall off the
+// screen
+export function isBarred(game, side) {
+  const x = entryX(game, side);
+  const path = ENTRY_OUTSIDE + ENTRY_INSIDE;
+  const [from, to] = side < 0 ? [x, x + path] : [x - path, x];
+
+  return (
+    waterBetween(game.terrain, from, to) ||
+    drownedBetween(game.terrain, from, to) ||
+    Boolean(missionOf(game).noEntryOverWalls && risesOffScreen(game.terrain, from, to))
+  );
 }
 
 // a gap in the road, with no bridge over it that is level with the bank he stands on; on a lake raiders

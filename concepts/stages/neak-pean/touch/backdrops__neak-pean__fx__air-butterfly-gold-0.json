@@ -1,0 +1,24 @@
+{
+  "size": [8, 7],
+  "pixels": [
+    [1, 1, "#fab500ff", "#d9a93aff"],
+    [1, 2, "#fab500ff", "#d9a93aff"],
+    [1, 4, "#ed8c00ff", "#c4842eff"],
+    [2, 1, "#fab500ff", "#d9a93aff"],
+    [2, 2, "#ed8c00ff", "#c4842eff"],
+    [2, 3, "#dc7400ff", "#b26e2cff"],
+    [2, 4, "#fab500ff", "#d9a93aff"],
+    [3, 2, "#ed8c00ff", "#c4842eff"],
+    [3, 3, "#dc7400ff", "#b26e2cff"],
+    [3, 4, "#dc7400ff", "#b26e2cff"],
+    [4, 2, "#ed8c00ff", "#c4842eff"],
+    [4, 3, "#dc7400ff", "#b26e2cff"],
+    [4, 4, "#fab500ff", "#d9a93aff"],
+    [5, 1, "#fab500ff", "#d9a93aff"],
+    [5, 2, "#fab500ff", "#d9a93aff"],
+    [5, 3, "#ed8c00ff", "#c4842eff"],
+    [5, 4, "#fab500ff", "#d9a93aff"],
+    [6, 1, "#fab500ff", "#d9a93aff"],
+    [6, 2, "#fab500ff", "#d9a93aff"]
+  ]
+}

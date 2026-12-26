@@ -11,6 +11,7 @@ import { rideStretches } from '../../../../dev/tour/src/timeline/road.js';
 import { MISSIONS, missionAt } from '../../../../src/data/missions/index.js';
 import { isRiding } from '../../../../src/sim/stage/exits.js';
 import { startPlay } from '../../../../src/sim/stage/flow.js';
+import { rideProgress } from '../../../../src/sim/stage/ride-motion.js';
 import { tick } from '../../../../src/sim/tick.js';
 import { createScenarioGame } from '../../../support/game-driver.js';
 
@@ -112,7 +113,11 @@ describe('a ride that raiders come aboard, previewed', () => {
 
     expect(rideShown(game).share).toBeCloseTo(0.45, 1);
     expect(game.fighters.filter((fighter) => fighter.onRide)).toEqual([]);
-    expect(game.stage.exit.fights).toEqual(fights.slice(1));
+
+    const due = fights.filter(({ at }) => at > rideProgress(game.stage.exit));
+    expect(due.length).toBeGreaterThan(0);
+    // a partial match: a fight whose raiders are seen waiting is handed them as the ride is laid out
+    expect(game.stage.exit.fights).toMatchObject(due);
 
     seekRide(game, mission, { zone, share: 0.95 });
     expect(game.stage.exit.fights).toEqual([]);

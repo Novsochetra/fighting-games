@@ -1,21 +1,22 @@
 import { VIEW_HEIGHT } from '../../config.js';
 
-// a raiders' boat in from the right is drawn turned round
-export function drawSprite(context, image, { x, y, turned, frame, width }) {
+// a raiders' boat in from the right is drawn turned round; one painted finer than the road says how
+// large it is there (`size`)
+export function drawSprite(context, image, { x, y, turned, frame, width, size = [] }) {
   if (frame !== undefined) {
     drawFrame(context, image, { x, y, turned, frame, width });
     return;
   }
 
   if (!turned) {
-    context.drawImage(image, x, y);
+    context.drawImage(image, x, y, ...size);
     return;
   }
 
   context.save();
-  context.translate(x + image.width, y);
+  context.translate(x + (size[0] ?? image.width), y);
   context.scale(-1, 1);
-  context.drawImage(image, 0, 0);
+  context.drawImage(image, 0, 0, ...size);
   context.restore();
 }
 
@@ -40,7 +41,7 @@ const lapped = (x) => Math.sin(x * 0.37) + Math.sin(x * 0.23 + 1) > 0.5;
 export function drawReflection(context, image, place, waterline) {
   context.save();
   context.beginPath();
-  context.rect(place.x, waterline, image.width, VIEW_HEIGHT - waterline);
+  context.rect(place.x, waterline, place.size?.[0] ?? image.width, VIEW_HEIGHT - waterline);
   context.clip();
   context.globalAlpha = REFLECTION_ALPHA;
   context.translate(0, waterline * 2);

@@ -1,5 +1,6 @@
 import { VIEW_HEIGHT } from '../../config.js';
 import { rideDirection, rideProgress, riderDrift } from '../../sim/stage/ride-motion.js';
+import { tiltOf } from '../../sim/stage/ride-swing.js';
 
 // how far the picture has scrolled: a screen and the shaft between the two zones, all told
 export function rideLayout(ride, art) {
@@ -8,6 +9,7 @@ export function rideLayout(ride, art) {
   const travel = VIEW_HEIGHT + shaftHeight;
 
   return {
+    time: ride.time,
     progress,
     travel,
     shaftHeight,
@@ -61,3 +63,29 @@ export function swayOf(carrier, tick) {
 
   return Math.round(amount * Math.sin((tick / period) * Math.PI * 2));
 }
+
+const ROCKS_EVERY = 6 * Math.PI;
+
+function rock({ amount, ticks: [from, to], every = ROCKS_EVERY }, time) {
+  if (time < from || time >= to) {
+    return 0;
+  }
+
+  const turn = ((time - from) / every) * Math.PI * 2;
+
+  return Math.round(amount * (1 - (time - from) / (to - from)) * Math.sin(turn));
+}
+
+// a carrier with `bob` ({ amount, ticks: [from, to], every }, or a list of them) rocks on what just
+// struck it, less and less
+export const carrierBob = (bob, time) =>
+  [bob ?? []].flat().reduce((sum, each) => sum + rock(each, time), 0);
+
+// how far a carrier's left end stands under its middle as it tips: on what struck it (`tilts`, told as
+// `bob` is), and on a deck that swings (sim/stage/ride-swing.js)
+export const carrierTilt = (carrier, ride) => carrierBob(carrier?.tilts, ride.time) + tiltOf(ride);
+
+export const lowerAt =
+  ({ x, width }, tilt) =>
+  (column) =>
+    Math.round((tilt * (x + width / 2 - column)) / (width / 2));

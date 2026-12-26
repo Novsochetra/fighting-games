@@ -5,6 +5,10 @@ export function runScenario(driver, scenario) {
   const samples = [];
   const renders = [];
   driver.act('play');
+  if (scenario.zone !== undefined) {
+    driver.enterZone(scenario.zone);
+  }
+
   for (let tick = 0; tick < scenario.ticks; tick++) {
     if (tick === scenario.spawnBossAt) {
       driver.spawn(scenario.boss ?? 'brute', 1);

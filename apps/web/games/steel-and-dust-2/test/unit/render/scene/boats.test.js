@@ -107,6 +107,23 @@ describe('the boats on the lake', () => {
     ).toBeGreaterThan(-1);
   });
 
+  it('mirror no hull that is itself seen under water one sees into, only one in the lane beyond', () => {
+    const jade = washNamed('jade');
+    const mirrored = (boats) => record(boats, 0, jade).includes('globalAlpha=0.28');
+
+    expect(mirrored([convoyBoat])).toBe(false);
+    expect(mirrored([raiderBoat])).toBe(true);
+  });
+
+  it('cut off at its waterline the raft that comes up far beyond the clear water, and only that one', () => {
+    const jade = washNamed('jade');
+    const far = { ...raiderBoat, kind: 'npLogRaft', side: -1, width: 86, y: BOAT_DECK_Y - 20 };
+    const near = { ...far, kind: 'npBuffaloRaft' };
+    const cutsOf = (boat) => record([boat], 0, jade).filter((call) => call === 'clip()').length;
+
+    expect(cutsOf(far)).toBe(cutsOf(near) + 1);
+  });
+
   it('draw nothing for boats off screen', () => {
     expect(record([convoyBoat], 2000)).toEqual([]);
   });
@@ -119,6 +136,25 @@ describe('the boats on the lake', () => {
     expect(wreck).toBeGreaterThan(-1);
     expect(log.slice(0, wreck)).toContain('clip()');
     expect(log.some((call) => call.startsWith('drawImage(img(speedboat.png)'))).toBe(false);
+  });
+
+  it('draw a boat painted finer than the road at its size on the road, and only that one with a size', () => {
+    const raft = { kind: 'npRaft', x: 100, y: BOAT_DECK_Y, width: 192 };
+    const { deckLeft, topY } = BOAT_KINDS.npRaft;
+    const { width, height } = sheets.images.npRaft;
+
+    expect(record([raft])).toContain(
+      `drawImage(img(np-raft.png),${100 - deckLeft},${BOAT_DECK_Y - topY},${width / 2},${height / 2})`,
+    );
+  });
+
+  it('show a raft that breaks with its back broken first, then as its wreck', () => {
+    const raft = { ...raiderBoat, kind: 'npBuffaloRaft', width: 90, side: -1, state: 'sinking' };
+    const shown = (sink) =>
+      record([{ ...raft, sink }]).find((call) => call.startsWith('drawImage(img(np-'));
+
+    expect(shown(1)).toContain('np-buffalo-raft-break.png');
+    expect(shown(12)).toContain('np-buffalo-raft-wreck.png');
   });
 });
 

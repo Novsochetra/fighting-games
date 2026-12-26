@@ -13,6 +13,7 @@ assets/sprites/enemies/packed/, and src/data/enemies/atlas/<id>.js gets each fra
 Run it again after changing a grid sheet: test/unit/data/enemy-atlas.test.js fails until you do.
 """
 
+import glob
 import json
 import os
 import subprocess
@@ -20,6 +21,8 @@ import sys
 
 from PIL import Image
 
+from atlas_halves import fitted
+from sheet_bands import pack_bands
 from sheet_packing import pack_sheet
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -36,15 +39,24 @@ const { ENEMY_SPRITES } = await import(process.argv[1]);
 const sizes = Object.entries(ENEMY_SPRITES).map(([id, s]) => [id, s.file, s.frameWidth, s.frameHeight]);
 console.log(JSON.stringify(sizes));
 """
+READ_BANDS = """
+const { ENEMY_SPRITES } = await import(process.argv[1]);
+const bands = Object.entries(ENEMY_SPRITES).filter(([, s]) => s.bands).map(([id, s]) => [id, s.bands]);
+console.log(JSON.stringify(Object.fromEntries(bands)));
+"""
 
 
-def read_sprites():
+def read_table(script):
     table = os.path.join(GAME, 'src', 'data', 'enemies', 'enemy-sprites.js')
     output = subprocess.run(
-        ['node', '--input-type=module', '-e', READ_SPRITES, '--', 'file://' + table],
+        ['node', '--input-type=module', '-e', script, '--', 'file://' + table],
         check=True, capture_output=True, text=True,
     ).stdout
     return json.loads(output)
+
+
+def read_sprites():
+    return read_table(READ_SPRITES)
 
 
 def module_text(file, atlas):
@@ -55,19 +67,27 @@ def module_text(file, atlas):
     return HEADER.format(file) + f'export const PIECES = [\n{rows},\n];\n'
 
 
+def frames_text(file, atlas):
+    """The same for frames of many pieces: the numbers of each on a line of its own."""
+    rows = ',\n'.join('  [\n' + ''.join(f"    '{' '.join(map(str, frame))}',\n" for frame in row) + '  ]' for row in atlas)
+    imports = "import { numbersOf } from './numbers-of.js';\n\n"
+
+    return HEADER.format(file) + imports + f'export const PIECES = numbersOf([\n{rows},\n]);\n'
+
+
 def index_text(ids):
     imports = ''.join(f"import {{ PIECES as {i} }} from './{i}.js';\n" for i in ids)
     return INDEX_HEADER + imports + '\nexport const ENEMY_ATLAS = {\n' + ''.join(
         f'  {i},\n' for i in ids) + '};\n'
 
 
-def pack(sprite_id, file, frame_width, frame_height):
+def pack(sprite_id, file, frame_width, frame_height, bands=None):
     sheet = Image.open(os.path.join(SHEETS, file))
-    atlas, (grid_pixels, packed_pixels) = pack_sheet(
-        sheet, frame_width, frame_height, os.path.join(PACKED, file))
+    layout = (sheet, frame_width, frame_height, os.path.join(PACKED, file))
+    atlas, (grid_pixels, packed_pixels) = pack_bands(*layout, bands) if bands else pack_sheet(*layout)
     path = os.path.join(ATLAS, f'{sprite_id}.js')
     with open(path, 'w') as out:
-        out.write(module_text(file, atlas))
+        out.write(frames_text(file, atlas) if bands else fitted(path, module_text(file, atlas)))
     print(f'{file:16s} {grid_pixels * 4 / 2**20:5.1f} MB -> {packed_pixels * 4 / 2**20:4.1f} MB')
 
     return path, grid_pixels, packed_pixels
@@ -78,8 +98,10 @@ def main():
     os.makedirs(ATLAS, exist_ok=True)
     sprites = read_sprites()
     chosen = [sprite for sprite in sprites if not sys.argv[1:] or sprite[0] in sys.argv[1:]]
-    packed = [pack(*sprite) for sprite in chosen]
+    bands = read_table(READ_BANDS)
+    packed = [pack(*sprite, bands.get(sprite[0])) for sprite in chosen]
     written = [path for path, *_ in packed]
+    written += [more for path in written for more in glob.glob(path.removesuffix('.js') + '-more*.js')]
     if len(chosen) == len(sprites):
         index = os.path.join(ATLAS, 'index.js')
         with open(index, 'w') as out:

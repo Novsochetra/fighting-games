@@ -1,20 +1,34 @@
 import { PAINTED_BOXES } from '../../data/backdrops/painted-boxes/index.js';
 import { loadBackdropImage as loadImage } from './backdrop-image.js';
 import { loadFlow } from './layer-flows.js';
+import { cutTufts } from './layer-stir.js';
 import { loadFx } from './ambient/fx-sprite.js';
 
 const boxOf = (folder, { name }) => PAINTED_BOXES[folder]?.[name] ?? null;
+
+// a crown that stirs has its tufts cut as its picture loads; its boxes are the layer's own, as a
+// picture already in hand loads before the layer's fields are on the piece
+const readied = (loaders, { stir }) =>
+  stir && ((piece) => Object.assign(piece, { tufts: cutTufts(loaders, { ...piece, stir }) }));
 
 // the loaded image marks this same object ready, so the layer's own fields go onto it, and the
 // water that pours over it is loaded beside it
 function loadLayers(loaders, folder, layers = []) {
   return layers.map((layer) =>
-    Object.assign(loadImage(loaders, `${folder}/${layer.name}.png`), layer, {
-      box: boxOf(folder, layer),
-      flow: layer.flow ? loadFlow(loaders, folder, layer.flow) : null,
-    }),
+    Object.assign(
+      loadImage(loaders, `${folder}/${layer.name}.png`, readied(loaders, layer)),
+      layer,
+      {
+        box: boxOf(folder, layer),
+        flow: layer.flow ? loadFlow(loaders, folder, layer.flow) : null,
+        robbed: loadRobbed(loaders, folder, layer),
+      },
+    ),
   );
 }
+
+const loadRobbed = (loaders, folder, { robbed, ...layer }) =>
+  robbed ? loadLayers(loaders, folder, [{ ...layer, name: robbed }])[0] : null;
 
 // the morning's plate is loaded with the scene, so it is in before the fight it ends
 function loadDaybreak(loaders, folder, daybreak) {
@@ -25,10 +39,18 @@ function loadDaybreak(loaders, folder, daybreak) {
   return { ...daybreak, plate: loadLayers(loaders, folder, [daybreak.plate])[0] };
 }
 
-const tintsOf = ({ enemyTint = null, raiderTint = null, sunkTint = null }) => ({
+const tintsOf = ({
+  enemyTint = null,
+  raiderTint = null,
+  sunkTint = null,
+  hitRim = null,
+  crowdRim = null,
+}) => ({
   enemyTint,
   raiderTint,
   sunkTint,
+  hitRim,
+  crowdRim,
 });
 
 export function loadZoneScenes(loaders, spec) {
@@ -79,9 +101,10 @@ export function zoneScenePieces(zoneScenes) {
     ...scene.layers,
     ...scene.fronts,
   ]);
-  const flows = layers.map((layer) => layer?.flow).filter(Boolean);
 
+  const flows = layers.map((layer) => layer?.flow).filter(Boolean);
+  const robbed = layers.map((layer) => layer?.robbed).filter(Boolean);
   const fx = Object.values(zoneScenes.fx ?? {});
 
-  return [...layers.filter(Boolean), ...flows, zoneScenes.halo, ...fx];
+  return [...layers.filter(Boolean), ...robbed, ...flows, zoneScenes.halo, ...fx];
 }

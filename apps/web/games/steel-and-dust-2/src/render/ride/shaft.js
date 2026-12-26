@@ -1,7 +1,9 @@
 import { VIEW_HEIGHT, VIEW_WIDTH } from '../../config.js';
-import { clamp } from '../../lib/math.js';
 import { isDrawable } from './ride-art.js';
-import { driftLefts, flightOf, layerPicture } from './shaft-life.js';
+import { driftLefts, fadeOf, flightOf, layerPicture } from './shaft-life.js';
+import { drawSurge } from './shaft-surge.js';
+import { drawWetLayer, isDry } from './shaft-water.js';
+import { clipBelow, clipToWindow, isInTicks, layerTick } from './shaft-windows.js';
 import { drawPlate, zonePlate } from '../scene/zone-plates.js';
 import { drawLights } from '../scene/scene-lights.js';
 import { sceneSpan } from '../scene/zone-scenes.js';
@@ -51,21 +53,6 @@ function layerLefts(layer, image, { tick = 0, aside = 0 }) {
   );
 }
 
-// a layer with `fade` ([in from, in to, out from, out to], shares of the ride) comes in and goes
-// out again over the ride, so it is not on screen as the ride starts or ends; one that is nothing but
-// light says how it is laid on (`blend`)
-function fadeOf(layer, progress) {
-  if (!layer.fade) {
-    return 1;
-  }
-
-  const [inFrom, inTo, outFrom, outTo] = layer.fade;
-  const coming = clamp((progress - inFrom) / Math.max(inTo - inFrom, 1e-6), 0, 1);
-  const going = clamp((outTo - progress) / Math.max(outTo - outFrom, 1e-6), 0, 1);
-
-  return Math.min(coming, going);
-}
-
 // a layer may end after its first `rows` (Koh Rong's shaft rock and the rock behind it, ending
 // under the grotto's top), so neither shows under the grotto's lip
 function drawPiece(context, { image, rows, x, y }) {
@@ -77,6 +64,25 @@ function drawPiece(context, { image, rows, x, y }) {
 
   const height = Math.min(rows, image.height);
   context.drawImage(image, 0, 0, image.width, height, x, y, image.width, height);
+}
+
+function drawShaftLayer(context, { layer, layout }) {
+  if (layer.wet) {
+    drawWetLayer(context, { layer, layout });
+
+    return;
+  }
+
+  if (layer.ceiling === undefined) {
+    drawLayer(context, { layer, layout });
+
+    return;
+  }
+
+  context.save();
+  clipToWindow(context, layer, layout);
+  drawLayer(context, { layer, layout });
+  context.restore();
 }
 
 function drawLayer(context, { layer, layout }) {
@@ -96,10 +102,16 @@ function drawLayer(context, { layer, layout }) {
 
   for (const top of layerTops(layer, { image, ...layout })) {
     const flight = flightOf(layer, { top, direction: layout.direction });
-    const piece = layerPicture(layer, { tick: layout.tick ?? 0, flying: flight.flying });
-    const y = top + flight.y;
-    const lights = (layer.lights ?? []).map(([lightX, lightY]) => [lightX, lightY + y]);
+    const piece = layerPicture(layer, { tick: layerTick(layer, layout), flying: flight.flying });
+    if (layer.surge) {
+      drawSurge(context, { layer, image: piece.image, top, layout });
+      continue;
+    }
 
+    const y = top + flight.y;
+    const lights = (layer.lights ?? [])
+      .map(([lightX, lightY]) => [lightX, lightY + y])
+      .filter(([, row]) => isDry(row, layout));
     layerLefts(layer, image, layout).forEach((left) => {
       drawPiece(context, { image: piece.image, rows: layer.rows, x: left + flight.x, y });
       drawLights(context, {
@@ -120,14 +132,6 @@ function drawLayer(context, { layer, layout }) {
   }
 }
 
-// the shaft's far plane may end at the walk line of the zone ahead (`below`, a row of the screen),
-// so none of it stands in that zone's sky
-function clipBelow(context, below) {
-  context.beginPath();
-  context.rect(0, below, VIEW_WIDTH, Math.max(0, VIEW_HEIGHT - below));
-  context.clip();
-}
-
 // behind the zones, in front of the riders (`front`), or over the zones and behind the riders
 // (`join`), where it hides the line a zone's picture ends on
 const planeOf = ({ front, join }) => {
@@ -140,12 +144,14 @@ const planeOf = ({ front, join }) => {
 
 function drawLayers(context, { art, layout, plane }) {
   for (const layer of art?.shaft.layers ?? []) {
-    if (planeOf(layer) === plane && isDrawable(layer.picture)) {
-      drawLayer(context, { layer, layout });
+    if (planeOf(layer) === plane && isInTicks(layer, layout) && isDrawable(layer.picture)) {
+      drawShaftLayer(context, { layer, layout });
     }
   }
 }
 
+// the shaft's far plane may end at the walk line of the zone ahead (`below`, a row of the screen),
+// so none of it stands in that zone's sky
 export function drawShaft(painter, { art, layout, plane, below = null }) {
   const { context } = painter;
   if (below === null) {

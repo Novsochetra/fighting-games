@@ -12,14 +12,25 @@ const loaders = {
 };
 
 describe('the pictures of a flood', () => {
+  const flooded = Object.values(PAINTED_BACKDROPS).filter(({ flood }) => flood);
+  const filesOf = (spec) => floodPieces(loadFlood(loaders, spec)).map(({ image }) => image.src);
+
   it('are loaded only by a road that has one, and are all on disk', () => {
     expect(loadFlood(loaders, { folder: 'bokor' })).toBeNull();
     expect(floodPieces(null)).toEqual([]);
 
-    for (const spec of Object.values(PAINTED_BACKDROPS).filter(({ flood }) => flood)) {
-      const files = floodPieces(loadFlood(loaders, spec)).map(({ image }) => image.src);
-      expect(files).toHaveLength(spec.floodLooks.length + 3);
-      expect(files.filter((file) => !existsSync(new URL(file, gameDirectory)))).toEqual([]);
+    for (const spec of flooded) {
+      const missing = filesOf(spec).filter((file) => !existsSync(new URL(file, gameDirectory)));
+      expect(missing).toEqual([]);
+    }
+  });
+
+  it('are no more than its silt needs, where the road is not seen into', () => {
+    const silty = flooded.filter(({ clearWater }) => !clearWater);
+
+    expect(silty.length).toBeGreaterThan(0);
+    for (const spec of silty) {
+      expect(filesOf(spec)).toHaveLength(spec.floodLooks.length + 3);
     }
   });
 

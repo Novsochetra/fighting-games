@@ -39,10 +39,13 @@ export function heroNear(game, x) {
   return Math.abs(partner.x - x) < Math.abs(player.x - x) ? partner : player;
 }
 
+// one left lying where he fell for good (falls.js) is no part of the road ahead
+export const isOnTheWay = (hero) => Boolean(hero) && !hero.away && !hero.leftBehind;
+
 // the hero furthest down the road opens its zones and calls its waves
 export function leadHero(game) {
   const { player, partner } = game;
-  if (!partner || partner.away || partner.x <= player.x) {
+  if (!isOnTheWay(partner) || (isOnTheWay(player) && partner.x <= player.x)) {
     return player;
   }
 

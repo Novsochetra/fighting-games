@@ -1,0 +1,21 @@
+// the frames of the sheet `npHorsePoses`, in the order it lays them out
+export const HORSE_POSES = {
+  stand: 0,
+  breathe: 1,
+  crouch: 2,
+  rise: 3,
+  half: 4,
+  top: 5,
+  blown: 6,
+  down: 7,
+  lower: 8,
+  fold: 9,
+  bow: 10,
+  bowOut: 11,
+  front: 12,
+  round: 13,
+  spring: 14,
+  over: 15,
+  reach: 16,
+  land: 17,
+};

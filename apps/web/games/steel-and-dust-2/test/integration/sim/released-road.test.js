@@ -1,4 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { LOOT_TIME } from '../../../src/data/loot.js';
 import {
   missionAtPlace,
   openReleasedRoad,
@@ -6,9 +7,16 @@ import {
   RELEASED,
 } from '../../../src/data/missions/road.js';
 import { sanitizeSavedRun } from '../../../src/data/saved-run.js';
-import { quitToTitle, resumeCheckpoint, selectMission } from '../../../src/sim/stage/flow.js';
+import { knockOut } from '../../../src/sim/combat/knock-out.js';
+import {
+  quitToTitle,
+  resumeCheckpoint,
+  selectMission,
+  startPlay,
+} from '../../../src/sim/stage/flow.js';
 import { missionOf } from '../../../src/sim/stage/mission.js';
 import { endRun } from '../../../src/sim/stage/run-end.js';
+import { spawnEnemy } from '../../../src/sim/stage/spawn-enemy.js';
 import { CLEAR_TICKS, stageClear } from '../../../src/sim/stage/stage-clear.js';
 import { continueSavedLabel, overNoteHtml } from '../../../src/ui/menus/menu-text.js';
 import { reachedLine } from '../../../src/ui/share/share-text.js';
@@ -56,6 +64,25 @@ describe('a run on the released road', () => {
     expect(game.banner.text).toBe('All clear');
     expect(game.lastRun.mission).toBe(RELEASED.length);
     expect(reachedLine(game.lastRun)).toMatch(/clear!$/);
+  });
+
+  it('is all clear once the boss of its last mission falls and the loot is in', () => {
+    const last = missionAtPlace(RELEASED.length);
+    const game = createPlayingGame();
+    selectMission(game, last.index);
+    startPlay(game);
+    spawnEnemy(game, last.boss, 1);
+    game.boss.entering = false;
+    knockOut(game, game.boss, 1);
+    runTicks(game, 60);
+
+    expect(game.lootTime).toBeGreaterThan(0);
+
+    runTicks(game, LOOT_TIME.limit + CLEAR_TICKS + 60);
+
+    expect(game.banner.text).toBe('All clear');
+    expect(game.mode).toBe('clear');
+    expect(game.missionIndex).toBe(last.index);
   });
 
   it('goes on from a saved run, and drops one saved on a mission still being made', () => {

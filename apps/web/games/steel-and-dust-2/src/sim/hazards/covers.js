@@ -1,6 +1,7 @@
 import { HIDE } from '../../data/ambush.js';
 import { overlaps } from '../combat/boxes.js';
 import { heroesOf, inFight } from '../coop/heroes.js';
+import { currentZone } from '../stage/mission.js';
 import { landFromCover, leapOut } from './cover-leap.js';
 import { hiddenWaves } from './cover-waves.js';
 
@@ -98,7 +99,12 @@ export function strikeCoversIn(game, area) {
   }
 }
 
+// while a raider who is met `alone` holds the road, those of the fights after him stay hidden
+const waitsHisTurn = (game, cover) =>
+  Boolean(currentZone(game)?.waves[game.stage.waveIndex]?.alone) && !wavesCome(game, cover);
+
 const heroComes = (game, cover) =>
+  !waitsHisTurn(game, cover) &&
   heroesOf(game).some((hero) => inFight(hero) && Math.abs(hero.x - cover.x) <= HIDE.reach);
 
 const leftAlone = (game, cover) =>

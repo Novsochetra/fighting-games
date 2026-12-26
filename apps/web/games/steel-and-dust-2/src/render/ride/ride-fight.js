@@ -1,3 +1,4 @@
+import { isOnRope } from '../../sim/stage/ride-leap.js';
 import { drawInFront } from '../draw-world.js';
 
 // what a fight on a ride's deck throws up, all of it drawn with the deck
@@ -21,7 +22,9 @@ export const sceneWithoutFight = (scene, ride) =>
 // end; whoever already waits in the zone ahead is drawn there, in its band
 export const fightersAboard = (game, ride) => [
   ...game.fighters.filter((fighter) => fighter.side === 'player' || fighter.onRide),
-  ...(ride.boarders ?? []).filter(({ wait }) => wait === 0).map(({ raider }) => raider),
+  ...(ride.boarders ?? [])
+    .filter((boarder) => boarder.wait === 0 || isOnRope(boarder))
+    .map(({ raider }) => raider),
 ];
 
 // the loot about lies in a zone's band, which draws it, but for what a fight leaves on the deck

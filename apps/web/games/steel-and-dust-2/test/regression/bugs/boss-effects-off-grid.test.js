@@ -47,6 +47,7 @@ const MISSION_OF = {
   khla: 13,
   yeak: 20,
   ap: MISSIONS.findIndex(({ theme }) => theme === 'bengMealea'),
+  falseNaga: MISSIONS.findIndex(({ theme }) => theme === 'neakPean'),
 };
 const PLAY_TICKS = 260;
 // off the screen-pixel grid on purpose, as fighters and the effects they leave mostly are
@@ -57,11 +58,12 @@ function movesOf(kit) {
   const swaps = Object.values(kit.phaseTwo?.swaps ?? {});
   const opener = kit.phaseTwo?.opener ? [kit.phaseTwo.opener] : [];
   const skills = kit.skills.map((skill) => skill.move);
+  const beats = Object.values(kit.beats ?? {}).flat();
 
   // a kit may have no ultimate (the Anchor Chief, who fights without the Colossus's rockfall)
   const ultimate = kit.ultimate ? [kit.ultimate.move] : [];
 
-  return [...new Set([...kit.close.moves, ...skills, ...swaps, ...ultimate, ...opener])];
+  return [...new Set([...kit.close.moves, ...skills, ...beats, ...swaps, ...ultimate, ...opener])];
 }
 
 function bossArena(kind) {

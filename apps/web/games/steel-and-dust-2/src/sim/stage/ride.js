@@ -7,6 +7,7 @@ import { placeOnGround } from '../fighters/terrain-motion.js';
 import { refreshPose } from '../pose/refresh-pose.js';
 import { attachScarf } from '../pose/scarf.js';
 import { waterAt } from '../../data/missions/moats.js';
+import { rideActs, stepActs } from './ride-acts.js';
 import { deckArena, holdForRaiders, rideFights } from './ride-fights.js';
 import { gatherAboard, leaveLoot, settleLoot } from './ride-loot.js';
 import { rideProgress } from './ride-motion.js';
@@ -25,14 +26,15 @@ export function floorAt(terrain, x) {
 }
 
 // every hero goes over to the next zone at once, where they stood on the screen: the ride is only
-// a picture of the way between, so nothing can strike them and no one is left behind
-function carryOver(game, hero, shift) {
-  if (hero.away) {
+// a picture of the way between, so nothing can strike them; only one who lies off the deck stays behind
+function carryOver(game, hero, { x, width, shift }) {
+  const isAboard = hero.x >= x && hero.x <= x + width;
+  if (hero.away || (hero.leftBehind && !isAboard)) {
     return;
   }
 
-  Object.assign(hero, { x: hero.x + shift, vx: 0, vy: 0, airborne: false, state: 'idle' });
-  Object.assign(hero, { move: null, stateTime: 0 });
+  Object.assign(hero, { x: hero.x + shift, vx: 0, vy: 0, airborne: false });
+  Object.assign(hero, { state: hero.leftBehind ? 'ko' : 'idle', move: null, stateTime: 0 });
   placeOnGround(game.terrain, hero);
   hero.y = waterAt(game.terrain, hero.x) ? floorAt(game.terrain, hero.x) : hero.y;
   attachScarf(hero);
@@ -52,7 +54,7 @@ function rideOf(game, exit) {
     ...(exit.standAboard && { standAboard: true }),
     ...(exit.jolt && { jolt: exit.jolt, jolted: false }),
     ...rideFights(exit),
-    ...(exit.driftOver && { driftOver: exit.driftOver }),
+    ...rideActs(exit),
     art: exit.art,
     opening: exit.opening,
     time: 0,
@@ -86,7 +88,7 @@ export function startRide(game, exit) {
   Object.assign(game, { projectiles: [], shockwaves: [] });
   gatherAboard(game, exit);
 
-  heroesOf(game).forEach((hero) => carryOver(game, hero, exit.shift));
+  heroesOf(game).forEach((hero) => carryOver(game, hero, exit));
   game.stage.exit = rideOf(game, exit);
   placeWaitingBoss(game, exit);
   manPosts(game, game.stage.zoneIndex + 1);
@@ -137,6 +139,7 @@ export function stepRide(game) {
   const ride = game.stage.exit;
   ride.time += holdForRaiders(game, ride) ? 0 : 1;
   standAboard(game, ride);
+  stepActs(game, ride);
 
   const isPicture = !ride.fights;
   if (isPicture) {

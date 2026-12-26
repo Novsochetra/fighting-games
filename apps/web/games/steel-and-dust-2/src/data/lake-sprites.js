@@ -1,6 +1,7 @@
 import { BENG_MEALEA_SPRITES } from './beng-mealea-sprites.js';
 import { CROSSING_SPRITES } from './crossing-sprites.js';
 import { HEAP_PROP_SPRITES } from './heap-prop-sprites.js';
+import { NEAK_PEAN_SPRITES } from './neak-pean-sprites.js';
 import { ROAD_PROP_SPRITES } from './road-prop-sprites.js';
 import { SAMBOR_LAKE_SPRITES } from './sambor-lake-sprites.js';
 
@@ -12,6 +13,7 @@ export const LAKE_SPRITES = {
   ...SAMBOR_LAKE_SPRITES,
   ...BENG_MEALEA_SPRITES,
   ...HEAP_PROP_SPRITES,
+  ...NEAK_PEAN_SPRITES,
   pierMarket: {
     file: 'pier-market.png',
     frameWidth: 280,
@@ -151,4 +153,5 @@ export const LAKE_PROP_SETS = {
     fence: 'bmThornFence',
     planks: 'bmOldSpan',
   },
+  neakPean: { breakables: 'npBreakables', fence: 'npFence', planks: 'npPlanks' },
 };

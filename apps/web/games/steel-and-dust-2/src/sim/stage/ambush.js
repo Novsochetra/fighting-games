@@ -1,6 +1,7 @@
 import { BURROW, DROP } from '../../data/ambush.js';
 import { ENEMY_TYPES } from '../../data/enemies/enemy-types.js';
 import { onScreen, screenEdges } from '../fighters/arena-bounds.js';
+import { sendAboard, yetToBoard } from '../gallop/climbers.js';
 import { markDrop } from '../hazards/drop-marks.js';
 import { launchRaiderBoat } from '../hazards/raider-boat-launch.js';
 import { burrowAt } from '../hazards/mounds.js';
@@ -69,6 +70,12 @@ function surfaceIn(game, { kind, side, spots }) {
   }
 }
 
+function boardFromLake(game, { kind, side, boat }) {
+  if (!sendAboard(game, kind)) {
+    launchRaiderBoat(game, { kind, side, boat });
+  }
+}
+
 export function startAmbush(game, { kind, ambush, slot, side, cover, tell, spots, boat }) {
   if (ambush === 'surface') {
     surfaceIn(game, { kind, side, spots });
@@ -77,7 +84,7 @@ export function startAmbush(game, { kind, ambush, slot, side, cover, tell, spots
   } else if (ambush === 'drop') {
     dropIn(game, { kind, slot });
   } else if (ambush === 'boat') {
-    launchRaiderBoat(game, { kind, side, boat });
+    boardFromLake(game, { kind, side, boat });
   } else {
     burrowAt(game, { kind, x: burrowSpot(game, slot) });
   }
@@ -90,5 +97,5 @@ const isWaiting = (shot) =>
 
 // raiders still in the trees, under the sand or the water, or behind a cover
 export function pendingAmbushes(game) {
-  return game.projectiles.filter(isWaiting).length + hidersWaiting(game);
+  return game.projectiles.filter(isWaiting).length + hidersWaiting(game) + yetToBoard(game);
 }

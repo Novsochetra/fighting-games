@@ -3,10 +3,18 @@ import { HUD_COLORS } from '../../art/hud-colors.js';
 import { bodyPoint } from '../../sim/fighters/body-point.js';
 import { drawText } from '../text/draw-text.js';
 
+const markScale = ({ move, def }) => move.mark?.scale ?? (def.boss ? 2 : 1);
+
 // raiders flash a "!" during the wind-up so the player can react
 export function drawWindupWarning(painter, fighter, tickCount) {
   const move = fighter.move;
-  if (fighter.state !== 'attack' || move.calm || fighter.moveTime >= Math.min(12, move.startup)) {
+  if (fighter.state !== 'attack' || move.calm) {
+    return;
+  }
+
+  // a move may ask for a mark of its own size and length
+  const ticks = move.mark?.ticks ?? 12;
+  if (fighter.moveTime >= Math.min(ticks, move.startup)) {
     return;
   }
 
@@ -15,7 +23,7 @@ export function drawWindupWarning(painter, fighter, tickCount) {
     x: head.x,
     y: head.y - 12 * fighter.scale,
     color: (tickCount >> 1) & 1 ? COLORS.gold : COLORS.red,
-    scale: fighter.def.boss ? 2 : 1,
+    scale: markScale(fighter),
     align: 'center',
   });
 }

@@ -1,4 +1,5 @@
 import { COLORS } from '../../art/colors.js';
+import { FX_COLORS } from '../../art/fx-colors.js';
 import { isParrying, parryHit } from '../bosses/guard-counter.js';
 import { isStone } from '../bosses/stone.js';
 import { isPlayer } from '../fighters/loadout.js';
@@ -6,7 +7,30 @@ import { addImpact } from '../fx/effects.js';
 import { addSparks } from '../fx/particles.js';
 import { showHint } from '../hints.js';
 import { isHero } from '../coop/heroes.js';
+import { missionOf } from '../stage/mission.js';
 import { hurtBox, overlaps, swingBox } from './boxes.js';
+import { sayGuard } from './say-block.js';
+import { boardContact, wearBoard } from './wood-board.js';
+
+// clear of his face
+const OVER_HEAD = 42;
+
+function strikeShield(game, target, { x, y }) {
+  const color = target.def.woodBoard ? FX_COLORS.boardSpark : COLORS.ice;
+  addSparks(game, { x, y, count: 7, color, speed: 2.4 });
+  addImpact(game, { x, y, big: false, color, bladed: false, direction: -target.facing });
+}
+
+function contactOf(game, target, hit) {
+  if (target.def.woodBoard) {
+    return boardContact(target, hit);
+  }
+
+  const y = target.y - 20 * target.scale;
+  const wordY = missionOf(game).crew ? target.y - OVER_HEAD * target.scale : y - 8;
+
+  return { x: target.x + target.facing * 9 * target.scale, y, wordY };
+}
 
 function bounceOff(attacker) {
   if (!isPlayer(attacker) || attacker.state !== 'attack') {
@@ -65,26 +89,21 @@ export function blockHit(game, hit) {
     return ringOffStone(game, hit);
   }
 
-  const x = target.x + target.facing * 9 * target.scale;
-  const y = target.y - 20 * target.scale;
+  const at = contactOf(game, target, hit);
   target.blockFlash = 10;
   target.vx = -target.facing * 0.9;
   attacker.hitstop = Math.max(attacker.hitstop || 0, 3);
   target.hitstop = 3;
-  addSparks(game, { x, y, count: 7, color: COLORS.ice, speed: 2.4 });
-  addImpact(game, {
-    x,
-    y,
-    big: false,
-    color: COLORS.ice,
-    bladed: false,
-    direction: -target.facing,
-  });
-  game.io.sfx(target.def.blockSound ?? 'armor', false, { x });
+  strikeShield(game, target, at);
+  game.io.sfx(target.def.blockSound ?? 'armor', false, { x: at.x });
   bounceOff(attacker);
 
-  game.floaters.push({ x, y: y - 8, text: 'block', color: COLORS.ice, time: 0 });
-  showHint(game, 'shield');
+  sayGuard(game, target, at);
+  if (target.def.woodBoard) {
+    wearBoard(game, target, at);
+  }
+
+  showHint(game, target.def.hint ?? missionOf(game).crew?.hints?.[target.kind] ?? 'shield');
 
   return true;
 }

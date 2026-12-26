@@ -3,6 +3,7 @@ import { AMBUSH_RULES } from './ambush-rules.js';
 import { AP_RULES } from './ap-rules.js';
 import { BAYON_RULES } from './bayon-rules.js';
 import { FORGE_RULES } from './forge-rules.js';
+import { FALSE_NAGA_RULES } from './false-naga-hazards.js';
 import { MOAT_RULES } from './moat-rules.js';
 import { SAMBOR_RULES } from './sambor-rules.js';
 import { STORM_RULES } from './storm-rules.js';
@@ -154,6 +155,7 @@ export const SHOT_RULES = {
   ...SPOUT_RULES,
   ...SAMBOR_RULES,
   ...AP_RULES,
+  ...FALSE_NAGA_RULES,
 };
 
 export function isDeflectable(shot) {

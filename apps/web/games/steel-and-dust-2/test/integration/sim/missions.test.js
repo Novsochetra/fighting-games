@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { GROUND_Y, VIEW_WIDTH } from '../../../src/config.js';
 import { AP_ARRIVAL } from '../../../src/data/ap.js';
 import { MISSIONS } from '../../../src/data/missions/index.js';
+import { openReleasedRoad, openWholeRoad } from '../../../src/data/missions/road.js';
 import { knockOut } from '../../../src/sim/combat/knock-out.js';
 import {
   enterNextMission,
@@ -10,6 +11,7 @@ import {
   startPlay,
 } from '../../../src/sim/stage/flow.js';
 import { spawnEnemy } from '../../../src/sim/stage/spawn-enemy.js';
+import { isFinalBoss } from '../../../src/sim/stage/mission.js';
 import { groundAt } from '../../../src/sim/stage/terrain.js';
 import { seededRandom } from '../../support/seeded-random.js';
 import { createTestGame, runTicks } from '../../support/test-game.js';
@@ -52,6 +54,7 @@ describe('missions and their zones', () => {
   });
   afterEach(() => {
     Math.random = originalRandom;
+    openWholeRoad();
   });
 
   it('scrolls a wide zone with the hero and holds each wave until the hero walks up to it', () => {
@@ -139,12 +142,21 @@ describe('missions and their zones', () => {
 
     const last = playMission(MISSIONS.length - 1);
     spawnEnemy(last, MISSIONS.at(-1).boss, 1);
-    // the Ap is announced only once she has come down out of the trees
-    for (let i = 0; i < COMES_IN + AP_ARRIVAL.card && last.banner?.sub !== 'Final boss'; i++) {
-      runTicks(last, 1);
+    expect(isFinalBoss(last, last.boss)).toBe(true);
+    // the False Naga is named only once it is seen, so the mission's own card is still up
+    expect(last.banner.sub).toBe(MISSIONS.at(-1).name);
+  });
+
+  // the False Naga is the last of the whole road, so the Ap ends the one players get
+  it("announces the Ap only once she has come down, as the released road's final boss", () => {
+    openReleasedRoad();
+    const moat = playMission(MISSIONS.findIndex(({ theme }) => theme === 'bengMealea'));
+    spawnEnemy(moat, 'ap', 1);
+    for (let i = 0; i < COMES_IN + AP_ARRIVAL.card && moat.banner?.sub !== 'Final boss'; i++) {
+      runTicks(moat, 1);
     }
 
-    expect(last.banner).toMatchObject({ text: 'The Ap', sub: 'Final boss' });
+    expect(moat.banner).toMatchObject({ text: 'The Ap', sub: 'Final boss' });
   });
 
   it('climbs the Bakan to a sanctuary above the road, where the Naga Raja fights', () => {

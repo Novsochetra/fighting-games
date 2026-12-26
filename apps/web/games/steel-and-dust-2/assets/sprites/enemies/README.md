@@ -135,3 +135,36 @@ poses are the tables at the top of `sp_raiders_<name>.py`. `sp_raiders_pack.py` 
 `singha-moss.png`. A standing lion is cut from its painting into parts (`sp_lions_cuts.py`), what each
 part hid is painted in, and every frame bends them on bones (`sp_lions_poses.py` holds the poses);
 the leap is one painting bent. `sp_lions_view.py <folder>` shows every strip large and playing.
+
+## The Prow Bearer
+
+`prow.png` (Neak Pean) has 160×118 frames with the feet at x = 72, y = 110. Its rows are
+`PROW_SHEET_STRIPS` (`src/data/enemies/types/prow-raiders.js`): him with his striped bow board, what
+flies off him (`loose`, `oar`, `halfHigh`, `halfLow`), and him without the board (`bare-idle` and so
+on), which he fights on as once it has broken. Under them come the cracks his board takes, one set of
+rows for each stage (`cracked-idle`, `split-idle` and so on), laid over him frame for frame. Every
+frame is a pose ChatGPT painted whole (`concepts/stages/neak-pean/chatgpt/rework/p-*.png`):
+`np_prow.py` in `concepts/stages/neak-pean/scripts/` cuts them so that the board is always 68 pixels
+long, stands them on one line and gathers them into one palette, and never turns or bends any of him.
+`worn-hop` and `worn-rush` are his leap and his charge with the board upright: no worn board was painted
+leaning, so he goes on in them once it has cracked (`looks.worn` in `neak-pean-sheets.js`).
+
+`boarders.png` is the Spear Diver and the Oarsman leaping aboard the hoist, in 160×96 frames:
+`diverWait` 4, `diverLeap` 7, `oarsmanWait` 4, `oarsmanLeap` 7 (two to gather, up, tucked, reaching,
+squat, rising), put together from their own sheets by `np_boarders.py` in the same folder.
+
+## The False Naga
+
+`falseNaga.png` (Neak Pean) has 560×500 frames with the anchor at x = 360, y = 260: the middle of its
+coil, on the row of the coil's top, which lies on the paving's top and on the water; the coil's foot
+under it stands in the pool. `density` 1.5 at scale 1.5, so two sheet pixels are a pixel of the
+384×216 screen, as in the heroes' sheets. Its strips are `FALSE_NAGA_STRIPS`
+(`src/data/enemies/false-naga-sheet.js`), in that order, one row each. Every frame is a pose ChatGPT
+painted whole (`concepts/stages/neak-pean/chatgpt/rework/x-*.png`): `np_false_naga.py` cuts them at
+one size, a square cell of the painting to a pixel, hangs each by its coil and puts them on one
+palette of the painter's own colours, and never draws, turns or bends a part of it. In `leap` its
+body runs through one bow that stands still from frame to frame: the anchor is the middle between the
+bow's two feet, 57 screen pixels from each, on the row of the water. In `end` 6 and 7, where it slides
+under, the neck is cut behind the anchor, where the pool stands up round it. Its frames are packed in
+bands of 20 rows (`bands`, `tools/sheet_bands.py`), as its neck and its blades reach far from its
+coil.

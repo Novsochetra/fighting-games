@@ -1,5 +1,8 @@
 import { swayBack } from '../bosses/ap-flight.js';
+import { isSteady } from '../bosses/false-naga-steady.js';
 import { releaseToken } from '../fighters/tokens.js';
+import { letGo } from '../fx/kept-gear.js';
+import { isShed } from './hit-damage.js';
 
 function launchOrKnock(target, { move, direction, knockback, knockdown }) {
   const decay = Math.max(0.4, 1 - target.juggleCount * 0.06);
@@ -38,21 +41,24 @@ function flinch(target, { move, direction, knockback }) {
 
   target.state = 'hurt';
   target.stateTime = move.hitstun;
-  target.vx = direction * knockback[0];
+  target.vx = direction * Math.min(knockback[0], target.def?.sways ?? Infinity);
 }
+
+// a blow is as heavy as it was struck, whatever its plates take of its harm
+const weightOf = (target, move, damage) => (isShed(target) ? move.damage : damage);
 
 export function absorbsHit(target, move, damage) {
   const heavyArmor =
     target.def.armor &&
     !move.launch &&
-    damage < 13 &&
+    weightOf(target, move, damage) < 13 &&
     target.state !== 'juggle' &&
     !target.airborne;
   const { move: own } = target;
   const moveArmor =
     target.state === 'attack' && own && own.armor && target.moveTime < own.startup + own.active;
 
-  return heavyArmor || moveArmor;
+  return heavyArmor || moveArmor || isSteady(target);
 }
 
 export function reactToHit(game, target, reaction) {
@@ -74,6 +80,7 @@ export function reactToHit(game, target, reaction) {
   }
 
   if (target.state === 'juggle') {
+    letGo(game, { bearer: target, direction: reaction.direction });
     target.juggleCount++;
     if (target.juggleCount > 16 && !reaction.move.launch) {
       target.vy = Math.max(target.vy, 0.5);

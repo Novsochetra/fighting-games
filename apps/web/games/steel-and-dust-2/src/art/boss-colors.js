@@ -24,4 +24,5 @@ export const BOSS_ULT_COLORS = {
   singha: { dim: '#160e06', title: '#ffb84a', ring: '#fff0c8' },
   singhaMoss: { dim: '#160e06', title: '#ffb84a', ring: '#fff0c8' },
   ap: { dim: '#04161c', title: '#d0f5d6', ring: '#f5ffee' },
+  falseNaga: { dim: '#0a1c2c', title: '#ff9a5a', ring: '#ffd0a8' },
 };

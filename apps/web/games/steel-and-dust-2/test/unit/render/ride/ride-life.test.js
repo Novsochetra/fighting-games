@@ -95,4 +95,8 @@ describe("a lift's own light", () => {
     expect(named).toContain('fillStyle=#abcdef');
     expect(named).not.toContain('fillStyle=#fff');
   });
+
+  it('stays away where its art has none, as its own painted sky comes down', () => {
+    expect(lift({ lotus: false, daylight: false })).not.toContain('fillStyle=#fff');
+  });
 });

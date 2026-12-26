@@ -1,8 +1,10 @@
 import { startMove } from '../../fighters/actions.js';
 import { arenaBounds } from '../../fighters/arena-bounds.js';
 import { currentZone } from '../../stage/mission.js';
+import { keepLine } from './line.js';
 import { standStill, walk } from './movement.js';
 import { thinkPerch } from './perch.js';
+import { countBlow, countToThrow } from './turns.js';
 import { heroNear } from '../../coop/heroes.js';
 
 const DEFAULT_KEEP_AWAY = [64, 125];
@@ -20,8 +22,7 @@ export function inLine(game, slinger) {
 
 function canThrow(game, slinger, { distance, playerDown }) {
   return (
-    slinger.hasToken &&
-    slinger.ai.cooldown <= 0 &&
+    countToThrow(game, slinger) &&
     !playerDown &&
     distance > NEAREST_THROW &&
     distance < slinger.def.range + 40 &&
@@ -52,9 +53,10 @@ export function thinkSlinger(game, slinger, situation) {
 
   if (canThrow(game, slinger, situation)) {
     startMove(game, slinger, slinger.def.rangedMove || 'toss');
+    countBlow(game, slinger);
   } else if (perch === 'perched') {
     standStill(slinger);
-  } else {
+  } else if (!keepLine(game, slinger, situation.distance)) {
     keepDistance(game, slinger, situation.distance, keepAway);
   }
 }

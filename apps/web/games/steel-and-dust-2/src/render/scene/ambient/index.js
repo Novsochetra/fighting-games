@@ -57,6 +57,10 @@ import { drawLoops } from './loops.js';
 import { drawSwallows } from './swallows.js';
 import { drawSwimmers } from './swimmers.js';
 import { drawBoatMirrors } from './boat-mirrors.js';
+import { drawNpIsland } from './np-island/index.js';
+import { drawNpLife } from './np-life.js';
+import { drawNpRefill } from './np-refill.js';
+import { drawLakeLanes } from '../gallop/lake-lanes.js';
 
 export { wrapX } from './motion.js';
 
@@ -120,6 +124,10 @@ const AMBIENT_EFFECTS = {
   swallows: { draw: drawSwallows, color: null },
   dropRings: { draw: drawDropRings, color: 'rain' },
   boatMirrors: { draw: drawBoatMirrors, color: 'glints' },
+  npIsland: { draw: drawNpIsland, color: 'cisternWater' },
+  npLife: { draw: drawNpLife, color: null },
+  npRefill: { draw: drawNpRefill, color: null },
+  lakeLanes: { draw: drawLakeLanes, color: null },
 };
 
 const hasColor = ({ color }, colors) => color === null || Boolean(colors?.[color]);

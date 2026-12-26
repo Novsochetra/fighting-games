@@ -92,6 +92,7 @@ function sinceLeap(cover, tick) {
   return struck ? tick - cover.flushed.tick : BURST_TICKS;
 }
 
+// a road without a hat's colors shows no man, only what falls from his cover as he stirs
 function drawGathering(painter, { part, ...spot }) {
   if (part === 'man') {
     drawBehind(painter, spot);
@@ -99,7 +100,7 @@ function drawGathering(painter, { part, ...spot }) {
     return;
   }
 
-  if (part !== 'straw') {
+  if (part !== 'straw' && spot.colors.hat) {
     drawOver(painter, spot);
   }
 

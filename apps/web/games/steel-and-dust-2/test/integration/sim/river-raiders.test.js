@@ -4,7 +4,8 @@ import { ENEMY_MOVES } from '../../../src/data/enemies/enemy-moves.js';
 import { moveLength } from '../../../src/data/moves/define-move.js';
 import { startMove } from '../../../src/sim/fighters/actions.js';
 import { spawnRaiderAt } from '../../../src/sim/stage/spawn-enemy.js';
-import { createPlayingGame, runTicks } from '../../support/test-game.js';
+import { standing } from '../../support/river-crew.js';
+import { createPlayingGame, runTicks, tap } from '../../support/test-game.js';
 
 function struckBy(kind, moveId, distance) {
   const game = createPlayingGame();
@@ -41,5 +42,25 @@ describe("the river raiders' blows", () => {
     expect(Math.abs(raider.x - 200)).toBeLessThan(12);
     expect(raider.airborne).toBe(false);
     expect(game.player.hp).toBe(before);
+  });
+});
+
+describe('the first light blow a river raider stops on the road of his crew', () => {
+  it.each([
+    ['prow', 'prow board'],
+    ['oarsman', 'oar'],
+  ])('tells the hero what the %s stops it with', (kind, guard) => {
+    const { game, putAt } = standing('causeway', 900);
+    const raider = putAt(kind, 926);
+    Object.assign(raider, { facing: -1, ai: { ...raider.ai, cooldown: 999 } });
+    game.player.facing = 1;
+
+    tap(game, 'light');
+    for (let i = 0; i < 40 && !game.hint?.keys.includes('stops'); i++) {
+      runTicks(game, 1);
+    }
+
+    expect(game.hint.keys).toContain(`the ${guard} stops light hits`);
+    expect(game.hint.touch).toContain(`The ${guard} stops light hits`);
   });
 });

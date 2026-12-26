@@ -1,4 +1,5 @@
-import { drawCarrierDust, drawSwayingRope, ropeLean } from './carrier-life.js';
+import { drawCarrierDust } from './carrier-life.js';
+import { drawRopes } from './carrier-ropes.js';
 import { isDrawable } from './ride-art.js';
 import { drawLights } from '../scene/scene-lights.js';
 import { drawFx } from '../scene/ambient/fx-sprite.js';
@@ -37,52 +38,19 @@ function pictureOf(carrier, { lit, bracing, progress, arrived, tick = 0 }) {
   return lit && isDrawable(carrier.lit) ? carrier.lit : carrier.picture;
 }
 
-// a rope of its own picture (`rope`, a strip one turn long) repeats up from the knot, so it meets
-// the knot on a whole turn wherever the top of the screen cuts it
-function drawRopePicture(context, { image, x, skyY, footY }) {
-  const left = Math.round(x - image.width / 2);
-  for (let top = footY - image.height; top + image.height > skyY; top -= image.height) {
-    const cut = Math.max(0, skyY - top);
-    context.drawImage(
-      image,
-      0,
-      cut,
-      image.width,
-      image.height - cut,
-      left,
-      top + cut,
-      image.width,
-      image.height - cut,
-    );
-  }
-}
-
-// a hanging carrier's ropes run from its knot up off the top of the screen, or to a pulley in sight
-// (`held`), where one that `ropeStills` hangs straight down
-function drawRopes(painter, { carrier, left, footY, skyY, held, colors, tick }) {
-  (carrier.ropes ?? []).forEach((offset, index) => {
-    const x = left + offset;
-    if (isDrawable(carrier.rope)) {
-      drawRopePicture(painter.context, { image: carrier.rope.image, x, skyY, footY });
-
-      return;
-    }
-
-    if (carrier.ropeSway) {
-      const lean = held && carrier.ropeStills ? 0 : ropeLean(carrier, { tick, index });
-      drawSwayingRope(painter, { x, top: skyY, foot: footY, lean, colors });
-
-      return;
-    }
-
-    painter.use(colors.ropeEdge).rect(x - 1, skyY, 3, footY - skyY);
-    painter.use(colors.rope).rect(x, skyY, 1, footY - skyY);
-  });
-}
-
 // once it has arrived there is no ride left to tell how far its lamp has paled
 const lampShare = ({ daylight }, { progress, arrived }) =>
   daylight && arrived ? 0 : lightLeft(daylight, progress);
+
+// ticks each of a glow's pictures (`names`) stays, for one whose light leaps with its flame
+const GLOW_PLAYS = 5;
+const playedName = ({ names, name }, tick) =>
+  names ? names[Math.floor(tick / GLOW_PLAYS) % names.length] : name;
+
+const lightsAt =
+  (progress) =>
+  ({ during }) =>
+    !during || (progress >= during[0] && progress < during[1]);
 
 function drawGlow(painter, { carrier, left, topY, look }) {
   const tick = look.tick ?? 0;
@@ -93,15 +61,27 @@ function drawGlow(painter, { carrier, left, topY, look }) {
   }
 
   // its painted lamp lights only once its zone is cleared (`lamp`, or else `lit`, as it waits for
-  // the heroes and rides), or burns low till then (`alight`, that share of its light)
+  // the heroes and rides), or burns low till then (`alight`, that share of its light), and one that
+  // lights only a stretch of the ride `during` that
   const share = day * ((look.lamp ?? look.lit) ? 1 : (carrier.alight ?? 0));
   const glows = share ? (carrier.glows ?? []) : [];
-  glows.forEach(({ name, at, size, alpha }, index) => {
+  const burning = glows.filter(lightsAt(look.progress));
+  burning.forEach(({ names, name, at, size, alpha, blend }, index) => {
     const [width, height] = size;
-    const box = { x: left + at[0] - width / 2, y: topY + at[1] - height / 2, width, height };
+    const box = { x: left + at[0] - width / 2, y: topY + at[1] - height / 2, width, height, blend };
     const strength = share * alpha * (0.9 + 0.1 * Math.sin(tick * 0.07 + index * 1.7));
-    drawFx(painter, look.fx, name, { ...box, alpha: strength });
+    drawFx(painter, look.fx, playedName({ names, name }, tick), { ...box, alpha: strength });
   });
+}
+
+const STRIP = 2;
+
+function drawTipped(context, { image, left, topY, lowerAt }) {
+  for (let x = 0; x < image.width; x += STRIP) {
+    const wide = Math.min(STRIP, image.width - x);
+    const top = topY + lowerAt(left + x);
+    context.drawImage(image, x, 0, wide, image.height, left + x, top, wide, image.height);
+  }
 }
 
 // the carrier sits centred on its spot, its deck (`top`, the picture's row the heroes stand on)
@@ -120,10 +100,15 @@ export function drawCarrier(painter, { carrier, spot, look, colors }) {
 
   // the ropes end at the top of the carrier's picture, where its knot or its rings are, or on the row of
   // its `knot`
-  const ropes = { footY: topY + (carrier.knot ?? 2), skyY: look.skyY, held: look.held };
-  drawRopes(painter, { carrier, left, ...ropes, colors, tick });
+  const footY = topY + (carrier.knot ?? 2);
+  drawRopes(painter, { carrier, left, footY, look, colors, tick });
 
-  painter.context.drawImage(image, left, topY);
+  if (look.lowerAt) {
+    drawTipped(painter.context, { image, left, topY, lowerAt: look.lowerAt });
+  } else {
+    painter.context.drawImage(image, left, topY);
+  }
+
   drawGlow(painter, { carrier, left, topY, look });
 
   const under = { left, width: image.width, bottom: topY + image.height };

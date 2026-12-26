@@ -84,4 +84,15 @@ export const BOSS_BODIES = {
     hurtShape: [22, 40, 54, 40],
     reach: { swipe: [4, -28, 37, 28], slam: [0, -30, 34, 30] },
   },
+  // it stands in the pools behind the paving: its boxes are measured from the top of its coil
+  falseNaga: {
+    halfWidth: 14,
+    head: { ahead: 12, up: 54 },
+    hurtShape: [9, 62, 18, 62],
+    reach: {
+      falseNagaBite: [34, -26, 20, 20],
+      falseNagaPeck: [18, -26, 18, 24],
+      bladeTail: [11, -14, 34, 14],
+    },
+  },
 };

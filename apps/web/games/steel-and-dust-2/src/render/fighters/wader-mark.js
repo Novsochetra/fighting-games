@@ -1,5 +1,6 @@
 import { stoneInWay } from '../../sim/combat/shelter.js';
 import { drawDangerZone } from './danger-zone.js';
+import { drawFalseNagaMark } from './false-naga.js';
 import { waterlineOf } from './wading.js';
 import { isBossWindingUp } from './windup.js';
 
@@ -21,7 +22,13 @@ export function markSpan(terrain, fighter) {
 
 // only the mark of what one who wades is about to strike lies on the road itself, or on the water over
 // it, and never across a stone that will take the blow
-export function drawWaderMark(painter, { game, fighter }) {
+export function drawWaderMark(painter, { game, view, fighter }) {
+  if (fighter.def.inPools) {
+    drawFalseNagaMark(painter, { game, view, fighter });
+
+    return;
+  }
+
   if (!isBossWindingUp(fighter)) {
     return;
   }

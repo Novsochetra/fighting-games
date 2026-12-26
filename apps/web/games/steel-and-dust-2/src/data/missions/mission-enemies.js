@@ -1,6 +1,7 @@
 import { BOSS_KITS } from '../enemies/boss-kits/index.js';
 import { ENEMY_MOVES } from '../enemies/enemy-moves.js';
 import { ENEMY_TYPES } from '../enemies/enemy-types.js';
+import { LEAP_SHEET } from '../enemies/neak-pean-sheets.js';
 import { missionAt } from './index.js';
 
 function kitMoves(kit) {
@@ -40,7 +41,13 @@ export function missionEnemyKinds(index) {
   return kinds;
 }
 
-// the sprite sheets those kinds are drawn from
+const leapsAboard = ({ exit }) => (exit?.fights ?? []).some(({ leaps }) => leaps);
+
+// the sprite sheets those kinds are drawn from: their own, and the one of the raiders who leap aboard
+// a ride
 export function missionEnemySheets(index) {
-  return new Set([...missionEnemyKinds(index)].map((kind) => ENEMY_TYPES[kind].sprite));
+  const sheets = [...missionEnemyKinds(index)].map((kind) => ENEMY_TYPES[kind].sprite);
+  const leaps = missionAt(index).zones.some(leapsAboard) ? [LEAP_SHEET] : [];
+
+  return new Set([...sheets, ...leaps]);
 }

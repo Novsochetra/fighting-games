@@ -43,8 +43,8 @@ export function addFloatText(game, { x, y, text, color }) {
 
 // a `stamp` banner is a mission's title card, its letters stamped in one by one; `x` is the middle of a
 // name that stands clear of who it names, in the picture, and it slides in from when it is shown, or a picture
-// taken later would have it over them
-export function showBanner(game, { text, color, time, sub, stamp, x }) {
+// taken later would have it over them. `place` sets one down elsewhere in the picture, at its own size
+export function showBanner(game, { text, color, time, sub, stamp, x, place }) {
   const aside = x === undefined ? {} : { x, startTime: time };
-  game.banner = { text, color, time, sub, stamp, ...aside, age: 0 };
+  game.banner = { text, color, time, sub, stamp, place, ...aside, age: 0 };
 }

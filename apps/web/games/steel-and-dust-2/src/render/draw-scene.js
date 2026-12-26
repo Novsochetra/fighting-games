@@ -2,10 +2,11 @@ import { drawWorld } from './draw-world.js';
 import { drawAmbient } from './scene/ambient/index.js';
 import { drawCanopyRustle } from './scene/canopy-rustle.js';
 import { drawCrownCover } from './scene/crown-cover.js';
-import { drawFloodBack } from './scene/flood/draw-flood.js';
+import { drawFloodBack, drawFloodNear } from './scene/clear-water/draw-water.js';
 import { drawForeground } from './scene/foreground/index.js';
 import { drawUnderDims } from './scene/front-dim.js';
 import { drawPaintedBackdrop, drawPaintedFronts } from './scene/painted-backdrop.js';
+import { drawGallop } from './scene/gallop/draw-gallop.js';
 import { drawZoneScenes } from './scene/zone-scenes.js';
 import { scenePalette } from './scene/scene-palette.js';
 import { drawSceneAir, zonesHaveAir } from './scene/scene-air.js';
@@ -28,9 +29,18 @@ function drawNearAir(painter, setLayer, scene) {
   }
 }
 
+// clear water goes on before the road, nearer the viewer; silt has nothing there
+function drawNearFlood(painter, setLayer, scene) {
+  if (scene.backdrop.flood?.clear) {
+    setLayer(0, true);
+    drawFloodNear(painter, { ...scene, art: scene.backdrop.flood });
+  }
+}
+
 // what hangs between the fight and the viewer: the road's and the zone's fronts, the light that
 // plays over them (air on the `over` plane: a bolt on a mast that stands in front) and the rubble
 function drawFronts(painter, setLayer, scene) {
+  drawNearFlood(painter, setLayer, scene);
   drawNearAir(painter, setLayer, scene);
   drawPaintedFronts(painter, setLayer, scene);
   drawZoneScenes(painter, setLayer, scene, 'front');
@@ -59,13 +69,21 @@ export function drawSky(painter, setLayer, scene) {
   drawAir(painter, setLayer, scene, 'back');
 }
 
+// who runs far out on a lake goes by behind what stands nearer than this, before what is further off
+const FAR_OUT = 0.5;
+
+const farOnTheLake = (painter, { view, scene: { game, cameraX } }) => ({
+  depth: FAR_OUT,
+  draw: () => drawGallop(painter, { game, view, cameraX }, 'far'),
+});
+
 // the road as the camera sees it, from the painted sky to the rubble in front of the fighters;
 // on a ride it is drawn once for the zone left and once for the zone ahead, each without the
 // heroes, who ride between them, and without what hangs in front, which would ride with the zone
 // (render/ride/), which lays each zone's sky apart (`sky` false)
 export function drawScene(painter, { view, setLayer, scene, riders = true, sky = true }) {
   if (sky) {
-    drawSky(painter, setLayer, scene);
+    drawSky(painter, setLayer, { ...scene, among: farOnTheLake(painter, { view, scene }) });
   }
 
   const { game, cameraX } = scene;

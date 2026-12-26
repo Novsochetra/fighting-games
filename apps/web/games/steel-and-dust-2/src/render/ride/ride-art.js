@@ -40,6 +40,7 @@ function loadShaft(loaders, folder, shaft) {
     endsAtArrival: Boolean(shaft.endsAtArrival),
     arrivalSky: shaft.arrivalSky ?? 0,
     seams: shaft.seams ?? true,
+    water: shaft.water,
     plates: (shaft.plates ?? []).map((plate) =>
       typeof plate === 'string'
         ? picture(loaders, folder, plate)
@@ -63,6 +64,7 @@ export function loadRides(loaders, spec) {
       hole: picture(loaders, spec.folder, ride.hole),
       holeShaft: picture(loaders, spec.folder, ride.holeShaft),
       breaks: loadBreaks(loaders, spec.folder, ride.breaks),
+      sack: picture(loaders, spec.folder, ride.sack),
       opening: ride.opening && {
         shaft: picture(loaders, spec.folder, ride.opening.shaft),
         curb: picture(loaders, spec.folder, ride.opening.curb),
@@ -76,7 +78,7 @@ export function loadRides(loaders, spec) {
 
 export function ridePieces(rides) {
   return Object.values(rides ?? {}).flatMap(
-    ({ carrier, shaft, hole, holeShaft, breaks, opening }) => [
+    ({ carrier, shaft, hole, holeShaft, breaks, opening, sack }) => [
       hole,
       holeShaft,
       ...(breaks ? [...breaks.pieces.map((piece) => piece.picture), ...breaks.puffs] : []),
@@ -91,6 +93,7 @@ export function ridePieces(rides) {
       ...carrier.frames.map((frame) => frame.picture),
       ...shaft.plates,
       ...shaft.layers.flatMap((layer) => [layer.picture, ...layer.frames]),
+      sack,
     ],
   );
 }

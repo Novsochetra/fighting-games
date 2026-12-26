@@ -4,7 +4,7 @@ import { drawCarrier } from '../../../../src/render/ride/carrier.js';
 const image = { width: 88, height: 84 };
 const lamp = { ready: true, image: { width: 31, height: 31 } };
 
-function picturesDrawn(carrier, look) {
+function drawnWith(carrier, look) {
   const drawn = [];
   const context = {
     save: () => {},
@@ -19,8 +19,10 @@ function picturesDrawn(carrier, look) {
 
   drawCarrier(painter, { carrier, spot, look: { tick: 0, ...look }, colors: {} });
 
-  return drawn.filter(({ glow }) => glow);
+  return { context, glows: drawn.filter(({ glow }) => glow) };
 }
+
+const picturesDrawn = (carrier, look) => drawnWith(carrier, look).glows;
 
 const glowsDrawn = (carrier, look) =>
   picturesDrawn(carrier, look).map(({ args }) => ['glow', ...args]);
@@ -42,6 +44,32 @@ describe("a carrier's own lamp", () => {
     expect(glowsDrawn(carrier, { fx: { lamp }, lit: true })).toEqual([
       ['glow', 0, 0, 31, 31, left + 45 - 22, top + 30 - 22, 44, 44],
     ]);
+  });
+
+  it('plays the pictures of a flame that leaps, each for a few ticks', () => {
+    const leaping = { ...carrier, glows: [{ names: ['low', 'high'], at: [0, 0], size: [8, 8] }] };
+    const wide = { ready: true, image: { width: 40, height: 40 } };
+    const widths = [0, 5, 10].map((tick) => {
+      const look = { fx: { low: lamp, high: wide }, lit: true, tick };
+
+      return glowsDrawn(leaping, look)[0][3];
+    });
+
+    expect(widths).toEqual([31, 40, 31]);
+  });
+
+  it('burns only for its stretch of the ride, and warms the wall behind it in its own way', () => {
+    const [glow] = carrier.glows;
+    const lampOf = (more) => ({ ...carrier, glows: [{ ...glow, ...more }] });
+    const at = (progress) => ({ fx: { lamp }, lit: true, progress });
+
+    const short = lampOf({ during: [0.1, 0.6] });
+    expect([0.05, 0.1, 0.5, 0.61].map((share) => glowsDrawn(short, at(share)).length)).toEqual([
+      0, 1, 1, 0,
+    ]);
+
+    const { context } = drawnWith(lampOf({ blend: 'color-dodge' }), at(0.2));
+    expect(context.globalCompositeOperation).toBe('color-dodge');
   });
 
   it('is dark until its zone is cleared and it waits for the heroes', () => {

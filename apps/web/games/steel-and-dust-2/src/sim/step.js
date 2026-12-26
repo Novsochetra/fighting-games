@@ -1,6 +1,7 @@
 import { isLastMission } from '../data/missions/road.js';
 import { clamp } from '../lib/math.js';
 import { commitScore, endCombo } from './combat/combo.js';
+import { lineOf } from './brains/enemy/line-order.js';
 import { updateMirages } from './bosses/mirage-run.js';
 import { directPairs } from './bosses/pair-director.js';
 import { resolveHits } from './combat/resolve-hits.js';
@@ -42,7 +43,7 @@ function updateWorld(game) {
   }
 
   resolveHits(game);
-  separateFighters(game.fighters, game.terrain);
+  separateFighters(game.fighters, game.terrain, lineOf(game));
   updateShockwaves(game);
   updateProjectiles(game);
   // from a ride's deck the road ahead is only a picture yet, its hazards with it

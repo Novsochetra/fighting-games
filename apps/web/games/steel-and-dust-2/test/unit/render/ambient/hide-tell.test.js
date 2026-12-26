@@ -88,6 +88,23 @@ describe('a raider hiding behind his cover', () => {
     expect(rowsOf(drawn('straw', HIDE.ready), 'b').length).toBe(3);
   });
 
+  it('draws no figure where the scene gives no hat, only the drops that fall as he stirs', () => {
+    const { painter, calls } = recorder();
+    const game = {
+      camera: { x: 0 },
+      tickCount: 0,
+      covers: [cover({ hider: { ready: HIDE.ready } })],
+    };
+    drawHideTell(painter, { tick: 0, colors: { bird: 'b' }, game, sprites });
+
+    const drawn = calls.filter(([kind]) => kind === 'rect');
+
+    expect(drawn.length).toBe(3);
+    expect(
+      drawn.every(([, colour, , , width, height]) => `${colour}${width}${height}` === 'b11'),
+    ).toBe(true);
+  });
+
   it('bursts the cover as he leaps, not when the crow fled', () => {
     const fled = { tell: { flees: true }, tick: 0 };
     const quiet = recorder();

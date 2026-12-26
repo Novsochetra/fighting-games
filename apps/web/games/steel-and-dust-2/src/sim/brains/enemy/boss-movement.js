@@ -1,4 +1,5 @@
 import { ventSteam } from '../../bosses/furnace.js';
+import { pools } from '../../bosses/false-naga-stay.js';
 import { stomp } from '../../bosses/stomp.js';
 import { slipAway } from './blink.js';
 import { glider } from './glider.js';
@@ -153,4 +154,5 @@ export const BOSS_MOVEMENT = {
   warden,
   stalker,
   lantern,
+  pools,
 };

@@ -1,4 +1,5 @@
 import { VIEW_WIDTH } from '../../config.js';
+import { clamp } from '../../lib/math.js';
 import { isDrawable } from './ride-art.js';
 
 // a bird sat on a shaft layer (`flies`) takes off once the ride brings its spot to a row of the
@@ -36,4 +37,19 @@ export function driftLefts(layer, image, tick) {
   const count = Math.ceil(VIEW_WIDTH / width) + 1;
 
   return Array.from({ length: count }, (_, i) => slid - width + i * width);
+}
+
+// a layer with `fade` ([in from, in to, out from, out to], shares of the ride) comes in and goes
+// out again over the ride, so it is not on screen as the ride starts or ends; one that is nothing but
+// light says how it is laid on (`blend`)
+export function fadeOf(layer, progress) {
+  if (!layer.fade) {
+    return 1;
+  }
+
+  const [inFrom, inTo, outFrom, outTo] = layer.fade;
+  const coming = clamp((progress - inFrom) / Math.max(inTo - inFrom, 1e-6), 0, 1);
+  const going = clamp((outTo - progress) / Math.max(outTo - outFrom, 1e-6), 0, 1);
+
+  return Math.min(coming, going);
 }

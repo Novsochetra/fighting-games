@@ -1,5 +1,6 @@
 import { VIEW_WIDTH } from '../../config.js';
 import { lastOf } from '../../lib/lists.js';
+import { pickSet } from '../../lib/objects.js';
 import { layoutExits, reachedByRide } from './exits.js';
 import { layoutFlood } from './floods.js';
 import { layoutRoadProps } from './hazards-layout.js';
@@ -64,9 +65,17 @@ function spreadWaves(waves, { left, from, to }) {
 }
 
 // what a zone keeps just as its spec says it
-const KEPT = ['dust', 'ambience', 'raiderBoat', 'crateAt', 'posted', 'throwsDown'];
-const keptOf = (spec) =>
-  Object.fromEntries(KEPT.filter((key) => spec[key]).map((key) => [key, spec[key]]));
+const KEPT = [
+  'dust',
+  'ambience',
+  'raiderBoat',
+  'crateAt',
+  'posted',
+  'throwsDown',
+  'gallop',
+  'crate',
+  'keepsIn',
+];
 
 // lists of places in a zone: how far its boss may go (`bossBounds`), and what stands behind the road
 // and still stops the Ap's hair (`pillars`, ap-lash.js)
@@ -78,7 +87,7 @@ const placesOf = (spec, left) =>
 
 function zoneExtras(spec, left) {
   return {
-    ...keptOf(spec),
+    ...pickSet(spec, KEPT),
     ...placesOf(spec, left),
     ...(spec.tiles && { tiles: layoutZoneTiles(spec, { left }) }),
     ...(spec.lights && { lights: layoutZoneLights(spec.lights, left) }),
@@ -136,11 +145,15 @@ function layoutZones(spec, number) {
   });
 }
 
+// where a crate waits, from its zone's left wall: before the Gallop well back from the jetty Balaha
+// rears beside; a zone whose road is not level at the usual spot says its own (`crate`)
+const crateSpot = ({ left, gallop, crate = gallop ? -252 : -120 }) => left + crate;
+
 // a crate on the road before every zone a hero walks into and one more inside the wide ones,
 // never out on the water
 function layoutCrates(zones, items, terrain) {
   const spots = zones.flatMap((zone, index) => {
-    const before = reachedByRide(zones, index) ? [] : [zone.left - 120];
+    const before = reachedByRide(zones, index) ? [] : [crateSpot(zone)];
 
     return zone.screens > 1 ? [...before, zone.left + (zone.crateAt ?? VIEW_WIDTH + 60)] : before;
   });

@@ -36,13 +36,21 @@ export function isOutOfReach(fighter) {
   return Boolean(span) && fighter.moveTime >= span[0] && fighter.moveTime < span[1];
 }
 
+// one that stretches out in a move can be struck there as well: `reachesOut` of the move, as [from,
+// until, shape]
+function reachedShape({ state, move, moveTime }) {
+  const [from, until, shape] = (state === 'attack' && move?.reachesOut) || [];
+
+  return moveTime >= from && moveTime <= until ? shape : null;
+}
+
 export function hurtBox(fighter) {
   if (fighter.removed || fighter.state === 'ko' || fighter.surfacing > 0 || isOutOfReach(fighter)) {
     return null;
   }
 
   const [left, top, width, height] =
-    HURT_SHAPES[fighter.state] || fighter.def?.hurtShape || STANDING_SHAPE;
+    HURT_SHAPES[fighter.state] || reachedShape(fighter) || fighter.def?.hurtShape || STANDING_SHAPE;
   const scale = fighter.scale;
   // a body drawn off its feet (a scorpion's tail behind her) is measured facing right
   const behind = fighter.facing < 0 ? width - left : left;

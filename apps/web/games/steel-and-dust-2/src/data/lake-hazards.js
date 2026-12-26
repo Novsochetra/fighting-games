@@ -73,6 +73,8 @@ export const BREAKABLE_KINDS = {
   // on Sambor Prei Kuk's sheet alone
   pot: { frame: 8, hits: 1, halfWidth: 11, height: 22, loot: ['coin', 'coin', 'coin'] },
   gourds: { frame: 10, hits: 1, halfWidth: 16, height: 28, loot: ['apple', 'apple', 'coin'] },
+  // only Neak Pean's sheet has this second crate, so that no two alike stand on one screen
+  openCrate: { frame: 8, hits: 1, halfWidth: 15, height: 24, loot: ['apple', 'coin', 'coin'] },
 };
 
 export const BREAKABLE = { cooldown: 10, shake: 8, score: 50 };

@@ -1,4 +1,5 @@
 import { SURFACE } from '../../data/ambush.js';
+import { ENEMY_TYPES } from '../../data/enemies/enemy-types.js';
 import { PAINTED_THEMES } from '../../art/painted-themes/index.js';
 import { overlaps } from '../combat/boxes.js';
 import { heroNear } from '../coop/heroes.js';
@@ -7,7 +8,9 @@ import { GRAVITY } from '../fighters/physics.js';
 import { shake } from '../fx/camera-fx.js';
 import { missionOf } from '../stage/mission.js';
 import { spawnEnemy, spawnRaiderAt } from '../stage/spawn-enemy.js';
+import { claimLeap } from '../stage/crew.js';
 import { addBurst } from '../summons/bursts.js';
+import { goUnder } from './go-under.js';
 import { strikeAsHeLands } from './leap-down.js';
 import { landingBeside, waterRowAt } from './water-spots.js';
 
@@ -43,25 +46,18 @@ export function lurkBy(game, { kind, spots = null }) {
     return false;
   }
 
-  game.projectiles.push({
-    kind: 'lurker',
-    raiderKind: kind,
-    x,
-    y: waterRowAt(game.terrain, x),
-    direction: heroNear(game, x).x >= x ? 1 : -1,
-    speed: 0,
-    side: 'enemy',
-    time: 0,
-    rise: null,
-    raider: null,
-    hitTargets: new Set(),
-  });
+  goUnder(game, x, { kind, spots });
 
   return true;
 }
 
 function splashOf(game) {
-  const silty = game.terrain.floods || PAINTED_THEMES[missionOf(game).theme].siltPools;
+  const theme = PAINTED_THEMES[missionOf(game).theme] ?? {};
+  if (theme.clearPools) {
+    return 'jadeSplash';
+  }
+
+  const silty = game.terrain.floods || theme.siltPools;
 
   return silty ? 'siltSplash' : 'splash';
 }
@@ -84,7 +80,8 @@ function burst(game, lurker, { dazed }) {
 
 // the hero has gone on, or the water has: he comes the way any raider does
 function walkIn(game, lurker) {
-  spawnEnemy(game, lurker.raiderKind, lurker.x < heroNear(game, lurker.x).x ? -1 : 1);
+  const side = lurker.x < heroNear(game, lurker.x).x ? -1 : 1;
+  Object.assign(spawnEnemy(game, lurker.raiderKind, side), stillHurt(lurker));
   lurker.dead = true;
 }
 
@@ -92,12 +89,16 @@ function ticksToFall({ y, vy, landing }) {
   return (-vy + Math.sqrt(vy * vy + 2 * GRAVITY * Math.max(0, landing.y - y))) / GRAVITY;
 }
 
+// one who only went under to come up again (dive-again.js) is as hurt as he was
+const stillHurt = ({ hp }) => (hp === undefined ? {} : { hp, hpLag: hp });
+
 // past the edge he is a fighter like any other, in the air and on his way down onto the floor
 function comeAshore(game, lurker) {
   const { x, rise } = lurker;
   const raider = spawnRaiderAt(game, lurker.raiderKind, { x, y: rise.y });
 
   Object.assign(raider, {
+    ...stillHurt(lurker),
     airborne: true,
     state: rise.dazed ? 'juggle' : 'air',
     vx: (rise.landing.x - x) / ticksToFall(rise),
@@ -132,7 +133,7 @@ function wait(game, lurker) {
     game.io.sfx('splash', false, { x: lurker.x, vol: 0.4 });
   }
 
-  if (lurker.time >= SURFACE.warn) {
+  if (lurker.time >= SURFACE.warn && claimLeap(game, ENEMY_TYPES[lurker.raiderKind])) {
     burst(game, lurker, { dazed: false });
   }
 }

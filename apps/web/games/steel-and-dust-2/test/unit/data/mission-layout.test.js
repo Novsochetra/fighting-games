@@ -103,6 +103,16 @@ describe('laying out a mission', () => {
     expect(mission.props).toEqual([{ kind: 'poolDoor', x: mission.length - 99, y: GROUND_Y }]);
   });
 
+  it('stands the crate before a zone where the zone says, if it does', () => {
+    const [first, ...others] = SPEC.zones;
+    const { crates, zones } = layoutMission(
+      { ...SPEC, zones: [{ ...first, crate: 64 }, ...others] },
+      4,
+    );
+    expect(crates[0].x).toBe(zones[0].left + 64);
+    expect(crates.slice(1)).toEqual(mission.crates.slice(1));
+  });
+
   it('puts the crate inside a wide zone where the zone asks for it', () => {
     const zones = [{ ...SPEC.zones[1], crateAt: 500 }];
     const own = layoutMission({ ...SPEC, zones, crates: ['ration'] }, 4);

@@ -151,3 +151,45 @@ describe('a floor that breaks into pieces of its own', () => {
     ]);
   });
 });
+
+describe('a cradle whose flame flickers, hoisted up again behind the heroes', () => {
+  const road = MISSIONS.find((one) => one.theme === 'neakPean');
+  const pools = road.zones.findIndex((zone) => zone.exit?.liftsOff);
+  const { exit } = road.zones[pools];
+  const looks = Array.from({ length: 8 }, (_, i) => ({
+    at: i / 8,
+    picture: { ready: true, image: { width: 80, height: 100, look: i } },
+  }));
+  const carrier = { top: 90, flickers: true, frames: looks };
+
+  function cradleDrawn(stage, tickCount = 0) {
+    const pictures = [];
+    const context = { drawImage: ({ look }, x, y) => pictures.push({ look, x, y }) };
+
+    const game = { terrain: road.terrain, tickCount, stage, missionIndex: road.index };
+    const cameraX = exit.x + (stage.zoneIndex > pools ? exit.shift : 0) - 100;
+    const backdrop = { rides: { npHoist: { carrier } } };
+    drawExits(createPainter(context), { game, mission: road, backdrop, cameraX });
+
+    return pictures;
+  }
+
+  it('burns in its first looks while it waits and in its last ones where it landed', () => {
+    const ticks = [0, 7, 14, 21];
+    const waiting = ticks.map((tick) => cradleDrawn({ zoneIndex: pools, exit: null }, tick)[0]);
+    const landed = ticks.map((tick) => cradleDrawn({ zoneIndex: pools + 1 }, tick)[0]);
+
+    expect(waiting.map(({ look }) => look)).toEqual([0, 1, 2, 3]);
+    expect(landed.map(({ look }) => look)).toEqual([4, 5, 6, 7]);
+  });
+
+  it('rises from where it stood and is drawn no more once it is out of the picture', () => {
+    const [standing] = cradleDrawn({ zoneIndex: pools + 1 });
+    const [rising] = cradleDrawn({ zoneIndex: pools + 1, liftOff: 80 });
+
+    expect(rising.x).toBe(standing.x);
+    expect(rising.y).toBeLessThan(standing.y - 30);
+    expect(cradleDrawn({ zoneIndex: pools + 1, liftOff: 240 })).toEqual([]);
+    expect(cradleDrawn({ zoneIndex: pools + 2 })).toEqual([]);
+  });
+});

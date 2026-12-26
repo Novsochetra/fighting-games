@@ -1,6 +1,14 @@
 import { FLOOD } from '../../data/flood.js';
+import { inBasin } from '../../data/missions/basins.js';
 import { waterAt } from '../../data/missions/moats.js';
 import { groundAt, highestSurfaceAt } from '../../data/missions/terrain.js';
+
+// where the road is walked on, the waters of two zones run into each other, unless the one further
+// along is still water, met in a step
+const joinedOf = (before, zone, after) => ({
+  before: Boolean(before && !before.exit && !zone.flood.still),
+  after: Boolean(after && !zone.exit && !after.flood?.still),
+});
 
 // a zone's water lies from the middle of the road before it to the middle of the road after, as
 // its tiles do; a road a ride carries the heroes over belongs to neither
@@ -12,8 +20,7 @@ function spanOf(zones, index) {
   return {
     from: before?.exit ? before.right : start,
     to: zone.exit && after ? zone.right : end,
-    // where the road is walked on, the waters of two zones run into each other
-    joined: { before: Boolean(before && !before.exit), after: Boolean(after && !zone.exit) },
+    joined: joinedOf(before, zone, after),
   };
 }
 
@@ -30,8 +37,12 @@ function floorOf(terrain, x) {
 const limitsOf = (floors) =>
   [...floors, null].map((_, done) => Math.max(-Infinity, ...floors.slice(done)) - FLOOD.ankle);
 
+// a wave fought in a basin has its floor minded by that basin's own levels
+const floorsOf = ({ terrain }, { flood, waves }) =>
+  flood.floors ?? waves.map(({ at }) => (inBasin(flood, at) ? -Infinity : floorOf(terrain, at)));
+
 function floodOf(mission, zone, index) {
-  const floors = zone.flood.floors ?? zone.waves.map(({ at }) => floorOf(mission.terrain, at));
+  const floors = floorsOf(mission, zone);
   const limits = limitsOf(floors);
   const level = Math.max(zone.flood.levels[0], limits[0]);
 
@@ -39,8 +50,8 @@ function floodOf(mission, zone, index) {
     ...zone.flood,
     ...spanOf(mission.zones, index),
     zone: index,
-    // its colours are its scene's (`floodLooks` in the theme)
-    look: zone.scene,
+    // its colours are those of its scene (`floodLooks` in the theme), unless it names another
+    look: zone.flood.look ?? zone.scene,
     boss: Boolean(zone.boss),
     lake: Boolean(zone.lake),
     floors,
@@ -59,6 +70,6 @@ export const hasFlood = (mission) => mission.zones.some((zone) => zone.flood);
 
 export function createFloods(mission) {
   return mission.zones.flatMap((zone, index) =>
-    zone.flood ? [floodOf(mission, zone, index)] : [],
+    zone.flood?.levels ? [floodOf(mission, zone, index)] : [],
   );
 }

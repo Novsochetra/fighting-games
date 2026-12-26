@@ -1,0 +1,7 @@
+# Wanted by "island": the noon sky, painted for this screen
+
+The one we have (`np-sky-noon`) stands behind a wood, so its clouds have no foot; a script had to model them anew and they went smooth. Input for all: `refs/np-mock-island.png` (mood), `refs/np-mock-pools.png` (hand).
+
+1. `il-cloud.png`, 1536x1024, 6 px to a game px (every pixel of the art is a square of 6 by 6). One great piled cumulus cloud alone on clear magenta, 170 wide and 100 high: a tall tower of billows left of the middle, lower shoulders to both sides, thinning to the right in torn wisps. Lit from the upper left: warm cream-white on the billows that face the sun, then pale grey-blue, deeper blue-grey hollows and undersides; broken, uneven edges of pixel clusters, small loose shreds beside it. Its foot is not flat: it frays out in level torn bands of paler blue. Not cotton balls, not smooth, no outline, nothing cut by the canvas.
+2. `il-clouds-small.png`, 1536x1024, 6 px to a game px, clear magenta, same manner: five small fair-weather clouds apart, 60, 48, 40, 30 and 20 wide and 10 to 22 high, each different, torn feet.
+3. `il-sky.png`, 1536x1024, full bleed, 4 px to a game px. The clear noon sky behind them: at the top a deep warm tropical blue, step by step lighter in broken bands of pixels, at 40 percent of the height pale milky turquoise haze, which goes on to the foot; low along that haze a long row of very far, very pale small clouds with flat grey-blue feet; two thin torn veils of high cloud. No sun, no birds, no land, no water. Joins itself left to right.

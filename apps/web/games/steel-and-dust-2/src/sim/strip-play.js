@@ -2,7 +2,8 @@ export function lastFrame(sprite, name) {
   return sprite.strips[name].frames - 1;
 }
 
-// the strip restarts whenever the state or the strip changes
+// the strip restarts whenever the state or the strip changes; one of a road's own crew plays a loop so
+// many frames on (`phase`, stage/crew.js)
 export function play(fighter, sprite, [name, ticksPerFrame, loop]) {
   const key = `${fighter.state}:${name}`;
   if (fighter.spriteName !== key) {
@@ -13,7 +14,7 @@ export function play(fighter, sprite, [name, ticksPerFrame, loop]) {
   const frame = Math.floor((fighter.animTime - fighter.spriteStart) / ticksPerFrame);
   const count = sprite.strips[name].frames;
 
-  return [name, loop ? frame % count : Math.min(count - 1, frame)];
+  return [name, loop ? (frame + (fighter.phase ?? 0)) % count : Math.min(count - 1, frame)];
 }
 
 // a move with a timeline of its own starts each frame of its strip on the tick it names; while it

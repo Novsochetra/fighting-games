@@ -22,6 +22,7 @@ import { AP_CUES } from './ap-cues.js';
 import { BAYON_CUES } from './bayon-cues.js';
 import { HEAP_CUES } from './heap-cues.js';
 import { KULEN_CUES } from './kulen-cues.js';
+import { NEAK_PEAN_CUES } from './neak-pean-cues.js';
 import { SAMBOR_CUES } from './sambor-cues.js';
 import {
   digIn,
@@ -149,6 +150,7 @@ const CUES = [
   ...SAMBOR_CUES,
   ...AP_CUES,
   ...HEAP_CUES,
+  ...NEAK_PEAN_CUES,
 ];
 
 export function playMoveCues(game, fighter, move, time) {

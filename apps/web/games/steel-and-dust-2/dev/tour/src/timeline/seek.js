@@ -1,5 +1,6 @@
 import { VIEW_WIDTH } from '../../../../src/config.js';
 import { settleFloods } from '../../../../src/sim/hazards/flood-rise.js';
+import { settleSlabs } from '../../../../src/sim/hazards/false-naga-stones.js';
 import { floorAt } from '../../../../src/sim/stage/ride.js';
 import { putBack } from './put-back.js';
 import { reachableX, roadStartAt, zoneIndexAt } from './road.js';
@@ -28,6 +29,7 @@ export function seekTo(game, mission, x) {
   putBack(game, mission);
 
   settleTopples(game, mission, to);
+  settleSlabs(game);
   placeHero(game, to);
   settleFloods(game, to);
 

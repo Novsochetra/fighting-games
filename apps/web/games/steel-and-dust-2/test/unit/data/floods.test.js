@@ -52,6 +52,14 @@ describe("a zone's flood, laid out", () => {
     });
   });
 
+  it('keeps what a zone says of a water seen into, as it is', () => {
+    const drowned = { things: [[80, 'jar', 216]] };
+    const seenInto = { look: 'pools', glints: 'glints', shade: 0.4, still: true, drowned };
+    const [{ flood }] = road(zone({ levels: [-8, 6], ...seenInto })).zones;
+    expect(flood).toMatchObject(seenInto);
+    expect(flood.drowned).toBe(drowned);
+  });
+
   it("shows at the road's back too, where it says how high", () => {
     const { mission, floods } = watersOf(zone({ levels: [-8], behind: 41 }));
     const terrain = { ...mission.terrain, floods };

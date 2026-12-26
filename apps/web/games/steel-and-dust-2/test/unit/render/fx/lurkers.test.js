@@ -12,6 +12,7 @@ const createCanvas = (width, height) => Object.assign(new RecordingCanvas(), { w
 const loaders = { createImage: () => new FakeImage(), createCanvas, baseUrl: '' };
 const SHEETS = loadFxSheets(loaders);
 const ROAD = { enemySheets: loadEnemySprites(loaders) };
+const SHAPES = FX_SPRITES.npReed.frames / 8;
 const LURKER = { raiderKind: 'diver', x: 330, y: 192, direction: 1, time: 20, rise: null };
 
 function drawn(draw) {
@@ -94,5 +95,51 @@ describe('what is seen of a diver', () => {
         'reedTell',
       ).length;
     expect([-1, 0, 1].map(seen)).toEqual([1, 1, 0]);
+  });
+
+  describe('on a road with reeds of its own', () => {
+    const { frameWidth, frames } = FX_SPRITES.npReed;
+    const shapesIn = (log) =>
+      images(log, 'npReed').map((entry) =>
+        Math.floor(Number(entry.split(',')[1]) / frameWidth / (frames / SHAPES)),
+      );
+    const waves = [330, 430].map((x) => ({ ambush: 'surface', spots: [x, x + 40] }));
+    const mission = { zones: [{ waves }], reedLook: 'npReed' };
+
+    it('is one reed in a basin until its wave is called, and another in the next', () => {
+      const scene = {
+        game: { terrain: floodedTerrain(-8), stage: { zoneIndex: 0, waveIndex: -1 }, tickCount: 0 },
+        mission,
+        sheets: SHEETS,
+        cameraX: 100,
+      };
+      const log = drawn((painter) => drawReedsAhead(painter, scene));
+
+      expect(shapesIn(log)).toEqual([0, 2 % SHAPES]);
+    });
+
+    it('comes up out of the water with its diver where none stood before', () => {
+      const late = { ...LURKER, look: 'npReed', shape: 1, late: true };
+      const heightAt = (time) => {
+        const log = drawn((painter) => drawReed(painter, { ...late, time }, SHEETS));
+
+        return Number(images(log, 'translate(')[0].slice(0, -1).split(',')[1]);
+      };
+
+      expect(heightAt(0)).toBeGreaterThan(heightAt(8));
+      expect(heightAt(8)).toBeGreaterThan(heightAt(60));
+      expect(heightAt(60)).toBe(heightAt(90));
+    });
+  });
+
+  it('is the same reed when its diver stirs under it', () => {
+    const stirred = { ...LURKER, look: 'npReed', shape: 1 };
+
+    expect(
+      images(
+        drawn((painter) => drawReed(painter, stirred, SHEETS)),
+        'npReed',
+      ),
+    ).toHaveLength(1);
   });
 });

@@ -1,0 +1,9 @@
+Priority: 1 (the four holy heads are the sign of the Four Pools, one on nearly every screen; until then a smooth old elephant and lion, toned to one sandstone, look out of the painted niches, and the horse's head is cut from `../stone-horse.png`)
+
+# Wanted by "pools": three holy heads and two lotus stones (this is number 20 of request 6, with sharper words: paint it once)
+
+`o-pedestals.png`, 1536x1024, 7 px to a game px, everything on flat magenta. Input: `../spout-ox.png` (its square frame, its size and how the head comes out of the slab are right; its smoothness is not), `o-corners.png` (this is the stone: pitted, stained, chipped, moss in the joints), `../stone-horse.png`.
+
+Row 1: three water spouts, each a square plaque of worn sandstone EXACTLY 46 by 50 game px, a flat moulded frame 4 wide round it, chipped at two corners. In each a head carved in high relief out of the slab, seen in strict profile and looking to the RIGHT, its mouth reaching over the right side of the frame by 3 to 6 game px, open and dark inside, with a hollowed wet lip and a dark stain running down from it: (a) an elephant, small tusk, its trunk lifted to the right and the opening at the trunk's end; (b) a guardian lion with a curled Khmer mane, bared teeth; (c) a horse with a plaited mane and a simple headband. All three by one stonemason 800 years ago: flat old carving with broken ears and rubbed noses, grain and pits all over, never round and smooth, no round highlights. No garland, no colour but grey-honey stone and a little moss. No water.
+
+Row 2: two different old sandstone lotus pedestals for standing in water, each 34 by 56 game px: an open lotus with a flat worn top, level at the very top, two rows of carved petals, some broken, a short turned neck, a square stepped foot, dark slime on the lower 20; the second has lost its petals on the right side, its top still level.

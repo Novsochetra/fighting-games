@@ -77,14 +77,15 @@ function deckExtras({ depth, solid, bare, hung, legsUp, roof, floats, sinks, tre
   };
 }
 
-// a platform's rise is measured from the ground under its left end, or its `top` from the road
+// a platform's rise is measured from the ground under its left end, or its `top` from the road; its
+// `art` is the picture it shows, where that is not its kind's own
 function layoutPlatforms(zoneSpecs, zones, heights) {
   return zoneSpecs.flatMap((spec, index) =>
-    (spec.platforms ?? []).map(({ at, width, rise, kind, ...deck }) => {
+    (spec.platforms ?? []).map(({ at, width, rise, kind, art, ...deck }) => {
       const x = zones[index].left + at;
       const y = deck.top === undefined ? heights[x] - rise : GROUND_Y - deck.top;
 
-      return { x, y, width, kind, ...deckExtras(deck) };
+      return { x, y, width, kind, ...deckExtras(deck), ...(art && { art }) };
     }),
   );
 }

@@ -1,6 +1,7 @@
 // written by tools/pack_enemy_sheets.py: run it again after adding an enemy sheet
 import { PIECES as ap } from './ap.js';
 import { PIECES as assassin } from './assassin.js';
+import { PIECES as boarders } from './boarders.js';
 import { PIECES as bomber } from './bomber.js';
 import { PIECES as bulwark } from './bulwark.js';
 import { PIECES as cobra } from './cobra.js';
@@ -9,6 +10,7 @@ import { PIECES as crocKing } from './crocKing.js';
 import { PIECES as cutter } from './cutter.js';
 import { PIECES as diver } from './diver.js';
 import { PIECES as djinn } from './djinn.js';
+import { PIECES as falseNaga } from './falseNaga.js';
 import { PIECES as furnace } from './furnace.js';
 import { PIECES as ghoul } from './ghoul.js';
 import { PIECES as gnoll } from './gnoll.js';
@@ -28,6 +30,7 @@ import { PIECES as oarsman } from './oarsman.js';
 import { PIECES as ox } from './ox.js';
 import { PIECES as pharaoh } from './pharaoh.js';
 import { PIECES as poler } from './poler.js';
+import { PIECES as prow } from './prow.js';
 import { PIECES as queen } from './queen.js';
 import { PIECES as raider } from './raider.js';
 import { PIECES as roller } from './roller.js';
@@ -49,6 +52,7 @@ import { PIECES as yeak } from './yeak.js';
 export const ENEMY_ATLAS = {
   ap,
   assassin,
+  boarders,
   bomber,
   bulwark,
   cobra,
@@ -65,6 +69,7 @@ export const ENEMY_ATLAS = {
   firepot: bomber,
   mantlet: bulwark,
   breaker: ox,
+  falseNaga,
   furnace,
   ghoul,
   gnoll,
@@ -84,6 +89,7 @@ export const ENEMY_ATLAS = {
   ox,
   pharaoh,
   poler,
+  prow,
   queen,
   raider,
   roller,

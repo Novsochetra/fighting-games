@@ -1,6 +1,7 @@
 import { GROUND_Y } from '../config.js';
 import { CANAL_BOATS } from './boats-canal.js';
 import { MOAT_BOATS } from './boats-moat.js';
+import { GALLOP_BOATS } from './gallop-boats.js';
 
 // the lake on the Tonle Sap road: its surface shows a little under the road's own level, so a
 // boat's hull sits in it and a body that falls off a deck goes under in sight; a fall costs what a
@@ -100,6 +101,7 @@ export const BOAT_KINDS = {
   bmDugoutOldMirror: { file: 'bm-dugout-old-mirror.png', width: 88, frames: 4 },
   bmDugoutBow: { file: 'bm-dugout-bow.png', width: 20, frames: 4 },
   bmDugoutWake: { file: 'bm-dugout-wake.png', width: 70, frames: 3 },
+  ...GALLOP_BOATS,
 };
 
 // a sinking boat is drawn as its own wreck, one that founders as she tips by the stern, and one they
@@ -107,6 +109,8 @@ export const BOAT_KINDS = {
 export const wreckOf = (kind) => `${kind}Wreck`;
 export const downOf = (kind) => `${kind}Down`;
 export const emptyOf = (kind) => `${kind}Empty`;
+// one that `breaks` is shown with its back broken first, till it is so many px down
+export const breakOf = (kind) => `${kind}Break`;
 
 export const BOAT = {
   // world px a tick, a walk; a boat that has reached its mooring stays there

@@ -1,7 +1,6 @@
 import { COLORS } from '../../art/colors.js';
 import { FX_COLORS } from '../../art/fx-colors.js';
 import { FX_SPRITES } from '../../data/fx-sprites.js';
-import { point } from '../painter.js';
 import { AP_GROUND_MARKS } from './ap-hazards.js';
 import { drawDropMark, drawMound } from './ambush-hazards.js';
 import { drawBolt, drawBomb, drawFire, drawSand, drawVenom } from './enemy-shots.js';
@@ -9,6 +8,8 @@ import { drawPillarMark, drawRootMark } from './bayon-hazards.js';
 import { BOSS_HAZARD_DRAWERS } from './boss-hazards.js';
 import { drawSpoutMark } from './flood-hazards.js';
 import { drawFxFrame } from './fx-sheets.js';
+import { FALSE_NAGA_MARKS } from './false-naga-hazards.js';
+import { drawKnife } from './knife.js';
 import { drawReed, drawRisingDiver } from './lurkers.js';
 import { drawLandingShadow } from './rock-hazards.js';
 import { drawSprayCrest } from './sea-spout.js';
@@ -57,17 +58,6 @@ export function drawShockwaves(painter, shockwaves, fxSheets) {
       drawShockRidge(painter, wave);
     }
   }
-}
-
-function drawKnife(painter, knife) {
-  const angle = knife.time * 0.55 * knife.direction;
-  const cos = Math.cos(angle);
-  const sin = Math.sin(angle);
-  const tip = point(knife.x + cos * 4, knife.y + sin * 4);
-  painter.use(COLORS.outline).line(point(knife.x - cos * 4, knife.y - sin * 4), tip, 3);
-  painter.use(knife.color).line(point(knife.x - cos * 1, knife.y - sin * 1), tip, 1);
-  const handle = knife.side === 'player' ? COLORS.gold : FX_COLORS.knifeHandle;
-  painter.use(handle).rect(knife.x - cos * 3 - 0.5, knife.y - sin * 3 - 0.5, 2, 2);
 }
 
 // the sword's slash wave: a travelling crescent that fades at the end of its flight
@@ -142,6 +132,7 @@ const GROUND_MARK = {
   gazePillar: drawPillarMark,
   figRoot: drawRootMark,
   spout: drawSpoutMark,
+  ...FALSE_NAGA_MARKS,
   // under the fighters and the water before the road, which hide what of him is still below
   lurker: drawRisingDiver,
   ...AP_GROUND_MARKS,

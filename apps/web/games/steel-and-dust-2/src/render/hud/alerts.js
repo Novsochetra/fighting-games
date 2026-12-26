@@ -2,20 +2,24 @@ import { COLORS } from '../../art/colors.js';
 import { VIEW_HEIGHT, VIEW_WIDTH } from '../../config.js';
 import { cardAge } from '../../data/mission-handoff.js';
 import { clamp } from '../../lib/math.js';
+import { isUnnamed } from '../../sim/bosses/false-naga-rise.js';
+import { hiddenShare } from '../../sim/bosses/false-naga-swim.js';
 import { currentZone, missionOf } from '../../sim/stage/mission.js';
 import { BANNER_FOREVER } from '../../sim/stage/stage-clear.js';
 import { drawText } from '../text/draw-text.js';
+import { drawBannerPlate } from './banner-plate.js';
 import { drawBar } from './bar.js';
+import { fainter } from './fainter.js';
 import { drawPairHeads } from './pair-heads.js';
 import { drawTitleCard } from './title-card.js';
 
-const isUnseen = (boss) => boss.entering || Boolean(boss.def.comesLate && !boss.shown);
+// what swims in the deep is seen through its plate
+const HIDES = 0.66;
 
-export function drawBossBar(painter, boss) {
-  if (!boss || boss.state === 'ko' || isUnseen(boss)) {
-    return;
-  }
+const isUnseen = (boss) =>
+  boss.entering || Boolean(boss.def.comesLate && !boss.shown) || isUnnamed(boss);
 
+function drawPlate(painter, boss) {
   painter
     .alpha(0.55)
     .use(COLORS.night)
@@ -34,6 +38,22 @@ export function drawBossBar(painter, boss) {
   if (boss.twin) {
     drawPairHeads(painter, boss);
   }
+}
+
+export function drawBossBar(painter, boss) {
+  if (!boss || boss.state === 'ko' || isUnseen(boss)) {
+    return;
+  }
+
+  const share = hiddenShare(boss);
+  if (share > 0) {
+    drawPlate(fainter(painter, 1 - HIDES * share), boss);
+    painter.alpha(1);
+
+    return;
+  }
+
+  drawPlate(painter, boss);
 }
 
 export function drawGoArrow(painter, game) {
@@ -91,11 +111,23 @@ export function drawOffscreenArrows(painter, game) {
   }
 }
 
+// a road all of a pale colour has an edge round all its words (`edgedWords`), or round its names only
+function isEdged(game) {
+  const { edgedNames, edgedWords } = missionOf(game);
+
+  return edgedNames ?? edgedWords ?? game.boss?.def.edgedText;
+}
+
+const SUB_OVER = 8;
+
+// most names cross the middle of the screen; a banner with a `place` keeps clear of what is there
 function drawNames(painter, { banner, slide, edged }) {
-  const { text, sub, color, x = VIEW_WIDTH / 2 } = banner;
-  drawText(painter, text, { x: x + slide, y: 78, color, scale: 3, align: 'center', edged });
+  const { text, sub, color, place } = banner;
+  const { x, y, scale } = place ?? { x: banner.x ?? VIEW_WIDTH / 2, y: 78, scale: 3 };
+  const style = { align: 'center', edged };
+  drawText(painter, text, { ...style, x: x + slide, y, color, scale });
   if (sub) {
-    drawText(painter, sub, { x: x - slide, y: 70, color: COLORS.sand, align: 'center', edged });
+    drawText(painter, sub, { ...style, x: x - slide, y: y - SUB_OVER, color: COLORS.sand });
   }
 }
 
@@ -117,9 +149,10 @@ export function drawBanner(painter, game) {
     return;
   }
 
+  drawBannerPlate(painter, { banner, age, over: banner.sub ? SUB_OVER : 0 });
   drawNames(painter, {
     banner,
     slide: age < 6 ? (6 - age) * 10 : 0,
-    edged: missionOf(game).edgedNames ?? game.boss?.def.edgedText,
+    edged: isEdged(game),
   });
 }

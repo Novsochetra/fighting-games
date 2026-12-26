@@ -1,6 +1,9 @@
 import { GROUND_Y, VIEW_HEIGHT } from '../../config.js';
+import { findLast } from '../../lib/lists.js';
 import { smoothstep } from '../../lib/math.js';
+import { pickSet } from '../../lib/objects.js';
 import { FLOOD } from '../flood.js';
+import { layoutBasins } from './basins-layout.js';
 import { CRESTS, fallenAt, inFalls } from './flood-falls.js';
 
 const rowOf = (rise) => GROUND_Y - rise;
@@ -26,16 +29,24 @@ function layoutLook({ floats = [], rushes = [] }, left) {
   };
 }
 
+// what a clear water keeps just as its zone says it: whose pictures it is laid from (`look`), the light
+// on it (`glints`), how dark it is under a roof (`shade`, 0 to 1), what lies and swims under it
+// (`drowned`), and that it meets the road before it in a step, not a slope (`still`)
+const KEPT = ['look', 'glints', 'shade', 'drowned', 'still'];
+
 // a zone's `flood`, in rises over the road like its `ground`: `levels`, where the water lies as the
 // zone starts and after each of its waves; `floors`, the floor each wave is fought on where it is
 // not the ground at the wave's own place; `past`, [offset, rise] places on the way that call the
 // water up; `turned`, where a boss below half health raises it to; and `behind`, where the water
-// that shows over the road, at its back, comes up to a boss who wades there
+// that shows over the road, at its back, comes up to a boss who wades there. Its `basins` are waters of
+// their own between two walls (basins-layout.js), which a zone may have without any `levels`
 export function layoutFlood({ levels, floors = null, past = [], ...rows }, left) {
-  const { turned = null, behind = null, ...look } = rows;
+  const { turned = null, behind = null, basins, ...look } = rows;
 
   return {
-    levels: levels.map(rowOf),
+    ...(basins && { basins: layoutBasins(basins, left) }),
+    ...pickSet(look, KEPT),
+    levels: levels && levels.map(rowOf),
     floors: floors && floors.map(rowOf),
     past: past.map(([offset, rise]) => ({ at: left + offset, row: rowOf(rise) })),
     turned: turned === null ? null : rowOf(turned),
@@ -44,10 +55,14 @@ export function layoutFlood({ levels, floors = null, past = [], ...rows }, left)
   };
 }
 
-// a road without a flood has no `floods` at all
-export function floodAt(terrain, x) {
-  return terrain.floods?.find((flood) => x >= flood.from && x < flood.to) ?? null;
+// a road without a flood has no `floods` at all; a basin comes after its zone's own water there
+export function floodAt({ floods }, x) {
+  return (floods && findLast(floods, (flood) => x >= flood.from && x < flood.to)) ?? null;
 }
+
+const waterOf = (floods, zone, edge) =>
+  findLast(floods, (flood) => flood.zone === zone && edge >= flood.from && edge <= flood.to) ??
+  null;
 
 const joinReach = (first, second) =>
   Math.min(FLOOD.joinMost, Math.abs(first - second) * FLOOD.joinRun);
@@ -71,7 +86,7 @@ export function joinAt(floods, flood, x) {
   }
 
   const [edge, side] = near === 'before' ? [flood.from, -1] : [flood.to, 1];
-  const beyond = floods.find((other) => other.zone === flood.zone + side) ?? null;
+  const beyond = waterOf(floods, flood.zone + side, edge);
   const level = beyond?.level ?? OUT_OF_SIGHT;
   const reach = joinReach(flood.level, level);
   const away = Math.abs(x - edge);
@@ -87,7 +102,7 @@ export function joinAt(floods, flood, x) {
 // where the waves stand that a water runs down over to the next one's: each one's place, the row of its
 // crest and the way the water goes; none where it does not go down in falls
 export function standingWaves(floods, flood) {
-  const next = flood.joined.after && floods.find(({ zone }) => zone === flood.zone + 1);
+  const next = flood.joined.after && waterOf(floods, flood.zone + 1, flood.to);
   if (!next || !inFalls(flood.level, next.level)) {
     return [];
   }

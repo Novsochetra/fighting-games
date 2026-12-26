@@ -48,9 +48,13 @@ export function halt(game, boss, move, time) {
 
 export const surfacesNow = (move, time) => Boolean(move.then) && time === moveLength(move) - 1;
 
-// she comes up facing the hero, in the move her burrow names
+// she comes up facing the hero, in the move her burrow names; a move that `keepsFacing` leads on to the
+// next without a turn
 export function surface(game, boss, move) {
-  boss.facing = heroNear(game, boss.x).x >= boss.x ? 1 : -1;
+  if (!move.keepsFacing) {
+    boss.facing = heroNear(game, boss.x).x >= boss.x ? 1 : -1;
+  }
+
   startMove(game, boss, move.then);
 }
 

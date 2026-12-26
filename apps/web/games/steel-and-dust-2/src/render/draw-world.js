@@ -3,7 +3,8 @@ import { PROP_SPRITES } from '../data/prop-sprites.js';
 import { isFightOver } from '../sim/stage/loot-time.js';
 import { drawOneFighter } from './draw-fighters.js';
 import { drawWaterBefore, drawWaterBehind } from './draw-waters.js';
-import { drawFightersOnRoad } from './fighters-on-road.js';
+import { drawFightersOnRoad, drawRidersOnRafts } from './fighters-on-road.js';
+import { drawRoadCrates } from './road-crates.js';
 import { drawDebugBoxes } from './fx/debug-boxes.js';
 import { drawEffects } from './fx/effects.js';
 import { drawFloaters } from './fx/floaters.js';
@@ -14,8 +15,8 @@ import { drawSummons } from './fx/summons.js';
 import { drawBoatLanes } from './scene/boat-lanes.js';
 import { drawCoverTells } from './scene/cover-tells.js';
 import { drawCoverStir } from './scene/cover-stir.js';
-import { drawCrates } from './scene/crate.js';
-import { drawFloodOnWalls } from './scene/flood/draw-flood.js';
+import { drawFloodOnWalls } from './scene/clear-water/draw-water.js';
+import { drawGallop } from './scene/gallop/draw-gallop.js';
 import { drawGround, floorUnderSky } from './scene/ground.js';
 import { drawRoadAir } from './scene/road-air.js';
 import { drawLandings } from './scene/landings.js';
@@ -73,6 +74,7 @@ function drawStanding(painter, { game, view, mission, backdrop, cameraX }) {
   const ripples = Boolean(backdrop?.poolRipples);
   drawPools(painter, { water: game.terrain.water, shallows, theme, cameraX, tick, ripples });
   drawExits(painter, { game, mission, backdrop, cameraX });
+  drawGallop(painter, { game, view, backdrop, cameraX }, 'behind');
   drawLakeLife(painter, { game, sheets: view.lakeSheets, cameraX });
   drawWakes(painter, { game, sheets: view.lakeSheets, cameraX });
   drawBoatLanes(painter, {
@@ -83,6 +85,7 @@ function drawStanding(painter, { game, view, mission, backdrop, cameraX }) {
     landings,
     halo,
     drawRider: (fighter) => drawOneFighter(painter, { game, view, fighter, cameraX }),
+    drawRiders: () => drawRidersOnRafts(painter, { game, view, cameraX }),
   });
   drawLakeWater(painter, { game, sheets: view.lakeSheets, cameraX });
   drawLakePropsOn('road', painter, { game, view, backdrop, cameraX });
@@ -98,7 +101,10 @@ export function drawInFront(painter, { game, view, riders }) {
   drawParticles(painter, game.particles);
   drawEffects(painter, game.effects);
   drawLootSparkles(painter, { game, sheets: view.lootSheets });
-  drawFloaters(painter, game.floaters, { edged: game.boss?.def.edgedText });
+  drawFloaters(painter, game.floaters, {
+    edged: game.boss?.def.edgedText,
+    all: missionOf(game).edgedWords,
+  });
   if (riders) {
     drawPlayerTags(painter, game);
   }
@@ -115,7 +121,7 @@ export function drawWorld(painter, { game, view, cameraX, riders = true }) {
   const backdrop = view.backdrops[mission.theme];
   const { terrain, tickCount: tick } = game;
   const waterScene = waterSceneOf({ terrain, backdrop, palette, cameraX, tick });
-  const flooded = { game, art: backdrop?.flood, backdrop, mission, cameraX };
+  const flooded = { game, view, art: backdrop?.flood, backdrop, mission, cameraX };
 
   drawWaterBehind(painter, { game, view, palette, waterScene, flooded, riders });
   drawLureLight(painter, { game, backdrop, cameraX, behind: true });
@@ -131,12 +137,7 @@ export function drawWorld(painter, { game, view, cameraX, riders = true }) {
   drawTimberProps(painter, { game, backdrop, mission, cameraX });
   drawCrumbles(painter, { game, mission, cameraX });
   drawFallingBlocks(painter, { game, backdrop, mission, cameraX });
-  drawCrates(painter, game.crates, {
-    cameraX,
-    look: palette.crate,
-    game,
-    sheets: view.lakeSheets,
-  });
+  drawRoadCrates(painter, { game, view, mission, backdrop, cameraX });
   drawRoadProps(painter, { game, view, backdrop, cameraX });
   drawPickups(painter, game.pickups);
   drawHazardsOnRoad(painter, { game, view, backdrop, cameraX });

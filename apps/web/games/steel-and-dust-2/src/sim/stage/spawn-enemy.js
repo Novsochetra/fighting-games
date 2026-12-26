@@ -5,12 +5,12 @@ import { giveTwin, layToSleep, wakeLead } from '../bosses/pair.js';
 import { createFighter } from '../fighters/create-fighter.js';
 import { shake } from '../fx/camera-fx.js';
 import { showBanner } from '../fx/effects.js';
-import { drownedBetween } from '../hazards/flood-shore.js';
 import { refreshPose } from '../pose/refresh-pose.js';
 import { isFinalBoss, isMissionBoss } from './mission.js';
-import { ENTRY_INSIDE, ENTRY_OUTSIDE, entryX, wayIn } from './entry-spots.js';
+import { joinCrew } from './crew.js';
+import { isBarred, wayIn } from './entry-spots.js';
 import { startSurfacing, surfaceSpot } from './surfacing.js';
-import { groundAt, waterBetween } from './terrain.js';
+import { groundAt } from './terrain.js';
 import { heroNear } from '../coop/heroes.js';
 
 function bossTitle(game, boss) {
@@ -32,26 +32,24 @@ export function spawnRaiderAt(game, kind, { x, y }) {
   const raider = createFighter('enemy', kind, x, y);
 
   raider.facing = heroNear(game, x).x >= x ? 1 : -1;
+  joinCrew(game, raider);
   refreshPose(raider);
   game.fighters.push(raider);
 
   return raider;
 }
 
-// a raider never walks in over a moat: one due in across the water comes in from the other side, but
-// for one with a pole to vault it from the bank beyond (`vaults`)
-function entrySide(game, side, { vaults }) {
+// one due in by a way that is barred comes in from the other side, but for one with a pole to vault the
+// water from the bank beyond (`vaults`); a shield bearer is brought in ahead of the road (`fromAhead`),
+// where his board is between him and the hero
+function entrySide(game, side, { vaults, fromAhead }) {
   if (vaults) {
     return side;
   }
 
-  const x = entryX(game, side);
-  const path = ENTRY_OUTSIDE + ENTRY_INSIDE;
-  const [from, to] = side < 0 ? [x, x + path] : [x - path, x];
+  const due = fromAhead ? 1 : side;
 
-  const wet = waterBetween(game.terrain, from, to) || drownedBetween(game.terrain, from, to);
-
-  return wet ? -side : side;
+  return isBarred(game, due) ? -due : due;
 }
 
 export function showBossCard(game, boss, { color = COLORS.red, x } = {}) {
@@ -70,8 +68,9 @@ function meetBoss(game, enemy) {
     giveTwin(game, enemy);
     wakeLead(game, enemy);
     game.boss = enemy;
-    // one who `comesLate` shows her own card once she is there to see
-    if (!enemy.def.comesLate) {
+    // one who `comesLate` shows her own card once she is there to see, and one who comes up out of the
+    // pools is named once it is seen (bosses/false-naga-rise.js)
+    if (!enemy.def.comesLate && !enemy.def.inPools) {
       announceBoss(game, enemy);
     }
   }
@@ -101,6 +100,7 @@ export function spawnEnemy(game, kind, side) {
   const enemy = createFighter('enemy', kind, x, groundAt(game.terrain, x));
   Object.assign(enemy, { facing: from.side < 0 ? 1 : -1, entering: true, state: 'walk' });
   enemy.byBridge = from.byBridge;
+  joinCrew(game, enemy);
 
   if (type.surfaces) {
     startSurfacing(game, enemy);
@@ -109,4 +109,6 @@ export function spawnEnemy(game, kind, side) {
   refreshPose(enemy);
   game.fighters.push(enemy);
   meetBoss(game, enemy);
+
+  return enemy;
 }

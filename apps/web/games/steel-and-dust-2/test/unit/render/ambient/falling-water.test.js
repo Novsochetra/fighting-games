@@ -56,6 +56,12 @@ describe('water falling down a face', () => {
     expect(fallFoot({ ...far, fall: {} }, { game: null })).toBe(216);
   });
 
+  it("keeps its own floor down the outside of a full pool's wall", () => {
+    const outside = { ...fall, fall: { ...fall.fall, outside: true } };
+
+    expect(fallFoot(outside, { game: poolGame(100) })).toBe(190);
+  });
+
   it('is gone once the water stands over its top', () => {
     expect(drawnBy(fall, { game: poolGame(50) })).toEqual([]);
   });

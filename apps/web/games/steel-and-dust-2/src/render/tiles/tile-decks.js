@@ -6,12 +6,15 @@ const onDeck = (deck, fighter) =>
   fighter.x >= deck.x &&
   fighter.x <= deck.x + deck.width;
 
+// a platform may show a picture that is not its kind's (`art`), its kind being what the game knows it by
+const pictureFor = (decks, deck) => decks?.[deck.art ?? deck.kind];
+
 // a deck drawn from a picture (a root bridge, a hanging stone), centred on its span, its walk row
 // on its surface; a hanging one sinks a little while someone stands on it; a lift's carrier left
 // where it arrived (`ride`) is drawn by the ride instead
 export function drawDecks(painter, { terrain, decks, cameraX, fighters }) {
   for (const deck of terrain.platforms) {
-    const art = decks?.[deck.kind];
+    const art = pictureFor(decks, deck);
     const inView = deck.x + deck.width > cameraX - 64 && deck.x < cameraX + VIEW_WIDTH + 64;
     if (art?.ready && inView && !art.ride) {
       const sink = art.sink && fighters.some((fighter) => onDeck(deck, fighter)) ? art.sink : 0;

@@ -42,6 +42,15 @@ describe('the enemies a mission can call onto its road', () => {
   });
 });
 
+describe('the sheets Neak Pean loads before it is played', () => {
+  const index = MISSIONS.findIndex((mission) => mission.theme === 'neakPean');
+
+  it('are also those of the leaps aboard the hoist', () => {
+    expect(missionEnemySheets(index)).toContain('boarders');
+    expect(missionEnemySheets(index - 1)).not.toContain('boarders');
+  });
+});
+
 describe('the raiders who come aboard a ride', () => {
   const aboard = (mission) => mission.zones.flatMap(({ exit }) => exit?.fights ?? []);
 

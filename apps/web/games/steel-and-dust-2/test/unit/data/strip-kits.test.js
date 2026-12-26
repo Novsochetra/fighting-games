@@ -9,6 +9,9 @@ import { readPngAlpha } from '../../support/png-alpha.js';
 const BACKDROPS = join(import.meta.dirname, '../../../assets/backdrops');
 const TILE = 16;
 const FILL_ROW = 3;
+// its floors and its vault are one painting over its tiles, whose own cells show nothing
+// (neak-pean-kits.test.js)
+const PAINTED_OVER = 'np-drain';
 // a long top is its lips and tops alone, or every run and both sides below them (strip-tops.js)
 const LONG_TOPS = [TILE * 2, TILE * 6];
 
@@ -43,7 +46,9 @@ it('Phnom Da has a strip kit for each of its zones, one for the old sluice and t
   ]);
 });
 
-describe.each(STRIP_KITS)('the strip kit $name', ({ theme, shade, backTone, tops, read }) => {
+describe.each(STRIP_KITS)('the strip kit $name', (kit) => {
+  const { name, theme, shade, backTone, tops, fringe: hangs, read } = kit;
+
   it('has its shades among its road’s own', () => {
     const { kitShades } = PAINTED_THEMES[theme].ground;
 
@@ -53,16 +58,18 @@ describe.each(STRIP_KITS)('the strip kit $name', ({ theme, shade, backTone, tops
 
   it('is laid from a whole tile of its material, on the grid of its cells', () => {
     const fill = read('fill');
+    const all = { x: 0, y: 0, width: fill.width, height: fill.height };
 
     expect([fill.width % TILE, fill.height % TILE]).toEqual([0, 0]);
-    expect(isOpaque(fill, { x: 0, y: 0, width: fill.width, height: fill.height })).toBe(true);
+    expect(isOpaque(fill, all)).toBe(name !== PAINTED_OVER);
   });
 
   it('keeps cells of that material in its atlas, for a ride and a block that falls', () => {
     const atlas = read('kit');
+    const cells = { x: 0, y: FILL_ROW * TILE, width: 128, height: TILE };
 
     expect([atlas.width, atlas.height]).toEqual([128, 176]);
-    expect(isOpaque(atlas, { x: 0, y: FILL_ROW * TILE, width: 128, height: TILE })).toBe(true);
+    expect(isOpaque(atlas, cells)).toBe(name !== PAINTED_OVER);
   });
 
   it('covers the walk line in every column of a long top, give or take a pixel', () => {
@@ -80,6 +87,12 @@ describe.each(STRIP_KITS)('the strip kit $name', ({ theme, shade, backTone, tops
 
   it('hangs a strip on the grid that ends with its longest tip, as tips are what a low gap keeps', () => {
     const fringe = read('fringe');
+    if (!fringe) {
+      expect(hangs).toBe(false);
+
+      return;
+    }
+
     const foot = Array.from({ length: fringe.width * 2 }, (_, i) =>
       fringe.alpha(i % fringe.width, fringe.height - 1 - Math.floor(i / fringe.width)),
     );

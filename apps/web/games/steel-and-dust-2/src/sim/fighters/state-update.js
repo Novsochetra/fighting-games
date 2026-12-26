@@ -10,6 +10,8 @@ import { shake } from '../fx/camera-fx.js';
 import { addSparks } from '../fx/particles.js';
 import { updateUlt } from '../ultimates/index.js';
 import { jump } from './actions.js';
+import { plantBoard } from './board-bearer.js';
+import { getupTicks } from './getup-ticks.js';
 import { themeOf } from './hero-colors.js';
 import { updateAttack } from './attack-state.js';
 import { heroFell } from '../coop/falls.js';
@@ -29,9 +31,9 @@ function updateDown(_game, fighter) {
   }
 }
 
-function updateGetup(_game, fighter) {
+function updateGetup(game, fighter) {
   fighter.stateTime++;
-  if (fighter.stateTime < 16) {
+  if (fighter.stateTime < getupTicks(fighter)) {
     return;
   }
 
@@ -45,6 +47,7 @@ function updateGetup(_game, fighter) {
     fighter.invincible = 50;
   } else {
     fighter.ai.cooldown = Math.max(fighter.ai.cooldown, 30);
+    plantBoard(game, fighter);
   }
 }
 

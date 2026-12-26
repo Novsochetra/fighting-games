@@ -4,6 +4,7 @@ import { COBRA_MOVES } from './moves/cobra-moves.js';
 import { COLOSSUS_MOVES } from './moves/colossus-moves.js';
 import { CROC_KING_MOVES } from './moves/croc-king-moves.js';
 import { DJINN_MOVES } from './moves/djinn-moves.js';
+import { FALSE_NAGA_MOVES } from './moves/false-naga-moves.js';
 import { FURNACE_MOVES } from './moves/furnace-moves.js';
 import { GNOLL_MOVES } from './moves/gnoll-moves.js';
 import { GUARDIAN_MOVES } from './moves/guardian-moves.js';
@@ -19,6 +20,7 @@ import { NAGA_MOVES } from './moves/naga-moves.js';
 import { PAIR_MOVES } from './moves/pair-moves.js';
 import { PHARAOH_MOVES } from './moves/pharaoh-moves.js';
 import { PHEH_MOVES } from './moves/pheh-moves.js';
+import { PROW_MOVES } from './moves/prow-moves.js';
 import { QUEEN_MOVES } from './moves/queen-moves.js';
 import { RAIDER_MOVES } from './moves/raider-moves.js';
 import { RANGED_MOVES } from './moves/ranged-moves.js';
@@ -55,4 +57,6 @@ export const ENEMY_MOVES = normalizeMoves({
   ...PAIR_MOVES,
   ...HEAP_MOVES,
   ...AP_MOVES,
+  ...PROW_MOVES,
+  ...FALSE_NAGA_MOVES,
 });

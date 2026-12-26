@@ -2,6 +2,7 @@ import { RENDER_SCALE } from '../../config.js';
 import { ENEMY_ATLAS } from '../../data/enemies/atlas/index.js';
 import { ENEMY_SPRITES } from '../../data/enemies/enemy-sprites.js';
 import { PIXEL, snap } from '../fx/fine-pixels.js';
+import { framePieces, wholeFrame } from './frame-pieces.js';
 import { frameSource } from './tint.js';
 
 // a span computed a hair past a whole screen pixel still ends on it
@@ -46,13 +47,9 @@ function landing(cellStart, step, { offset, length }) {
   };
 }
 
-function drawPiece(context, source, { across, down, x, y, facing }) {
-  context.save();
-  context.translate(snap(x), snap(y));
-  if (facing < 0) {
-    context.scale(-1, 1);
-  }
-
+function drawPiece(context, cell, { piece, source }) {
+  const across = landing(cell.left, cell.stepX, { offset: piece.left, length: piece.width });
+  const down = landing(cell.top, cell.stepY, { offset: piece.top, length: piece.height });
   context.drawImage(
     source.image,
     source.sx + across.skip,
@@ -64,38 +61,31 @@ function drawPiece(context, source, { across, down, x, y, facing }) {
     across.size,
     down.size,
   );
-  context.restore();
 }
 
 export function drawEnemyFrame(
-  painter,
+  { context },
   sheets,
   { id, frame: [name, index], x, y, facing, tint, recolour, size = 1 },
 ) {
   const sprite = ENEMY_SPRITES[id];
-  // [x, y, width, height, left, top]: the piece in the packed sheet and where it sat in its frame
-  const piece = ENEMY_ATLAS[id][sprite.strips[name].row]?.[index];
-  if (!piece) {
+  const entry = ENEMY_ATLAS[id][sprite.strips[name].row]?.[index];
+  if (!entry) {
     return;
   }
 
-  const [sx, sy, width, height, inLeft, inTop] = piece;
-  const source = frameSource(sheets.tints, {
-    image: sheets.images[id],
-    key: id,
-    color: tint,
-    recolour,
-    sx,
-    sy,
-    width,
-    height,
-  });
+  context.save();
+  context.translate(snap(x), snap(y));
+  if (facing < 0) {
+    context.scale(-1, 1);
+  }
+
+  const look = { image: sheets.images[id], key: id, color: tint, recolour };
+  const pieces = tint || recolour ? wholeFrame(entry) : framePieces(entry);
   const cell = cellPlacement(sprite, size);
-  drawPiece(painter.context, source, {
-    across: landing(cell.left, cell.stepX, { offset: inLeft, length: width }),
-    down: landing(cell.top, cell.stepY, { offset: inTop, length: height }),
-    x,
-    y,
-    facing,
-  });
+  for (const piece of pieces) {
+    drawPiece(context, cell, { piece, source: frameSource(sheets.tints, { ...look, ...piece }) });
+  }
+
+  context.restore();
 }

@@ -5,7 +5,9 @@ import { drawBrokenFloor, feetOn } from './broken-floor.js';
 import { bracesInZone, drawCarrier } from './carrier.js';
 import { drawCrackedFloor } from './cracked-floor.js';
 import { drawExitCue } from './exit-cue.js';
+import { liftedOff } from './lifted-off.js';
 import { drawBreakingFloor } from './fall.js';
+import { drawSinking } from './raft-sinks.js';
 import { rideColors } from './ride-colors.js';
 import { drawLiftOpening } from './seams.js';
 
@@ -46,6 +48,21 @@ function restingLean({ carrier }, place, tick) {
   const { amount = 0, period = 1 } = (place.arrived && carrier.restSway) || {};
 
   return Math.round(amount * Math.sin((tick / period) * Math.PI * 2));
+}
+
+// one whose flame `flickers` in its frames burns on where it stands: as it set out while it waits, and
+// as it came down once it has arrived
+const FLAME_TICKS = 7;
+const LOOKS = 4;
+
+function flameShare({ flickers, frames }, place, tick) {
+  if (!flickers) {
+    return 0;
+  }
+
+  const looks = place.arrived ? frames.slice(-LOOKS) : frames.slice(0, LOOKS);
+
+  return looks[Math.floor(tick / FLAME_TICKS) % LOOKS].at;
 }
 
 const lampOf = (place) => Boolean(place.lit || place.arrived);
@@ -93,14 +110,25 @@ function drawGiving(painter, { art, place, spot, game, kit, colors }) {
   }
 }
 
-function drawExit(painter, { game, exit, place, art, colors, kit, halo, fx }) {
-  const floor = floorAt(game.terrain, place.x + exit.width / 2);
-  const spot = { x: place.x, width: exit.width, floor };
+const spotOf = ({ game, exit, place }) => ({
+  x: place.x,
+  width: exit.width,
+  floor: floorAt(game.terrain, place.x + exit.width / 2),
+});
+
+// one that goes down behind the heroes is drawn on its way, and then no more
+const drawIfSinking = (painter, { game, exit, place, art, fx, decks }) =>
+  Boolean(place.arrived) &&
+  drawSinking(painter, { game, art, spot: spotOf({ game, exit, place }), fx, decks });
+
+function drawExit(painter, { game, exit, place, rows, art, colors, kit, halo, fx }) {
+  const spot = spotOf({ game, exit, place });
   drawGiving(painter, { art, place, spot, game, kit, colors });
   if (place.breaking) {
     return;
   }
 
+  const { floor } = spot;
   if (place.arrived && exit.opening === true && !art?.openAir) {
     const deck = { x: place.x, width: exit.width };
     const opening = { kit, deck, top: floor, bottom: VIEW_HEIGHT, colors, art: art?.opening };
@@ -113,7 +141,7 @@ function drawExit(painter, { game, exit, place, art, colors, kit, halo, fx }) {
       lit: place.lit,
       lamp: lampOf(place),
       arrived: place.arrived,
-      progress: 0,
+      progress: flameShare(art.carrier, place, game.tickCount),
       skyY: restingSky(art, place),
       held: restingSky(art, place) > 0,
       tick: game.tickCount,
@@ -121,7 +149,8 @@ function drawExit(painter, { game, exit, place, art, colors, kit, halo, fx }) {
       halo,
       fx,
     };
-    const hung = { ...spot, x: spot.x + restingLean(art, place, game.tickCount) };
+    const lean = restingLean(art, place, game.tickCount);
+    const hung = { ...spot, x: spot.x + lean, floor: floor - rows };
     drawCarrier(painter, { carrier: art.carrier, spot: hung, look, colors });
   }
 
@@ -136,18 +165,27 @@ const kitOf = (backdrop, exit) => {
   return kit?.ready ? kit.image : null;
 };
 
+const isInSight = ({ place, exit, rows, cameraX }) =>
+  rows < VIEW_HEIGHT && place.x < cameraX + VIEW_WIDTH && place.x + exit.width > cameraX;
+
 // every zone's lift or floor that gives way, on the road where it stands
 export function drawExits(painter, { game, mission, backdrop, cameraX }) {
   const colors = rideColors(mission.theme);
   const halo = backdrop?.zoneScenes?.halo ?? null;
   const fx = backdrop?.zoneScenes?.fx ?? null;
+  const decks = backdrop?.tiles?.decks;
   mission.zones.forEach((zone, index) => {
     const exit = zone.exit;
     const shown = exit && !isElsewhere(game.stage, mission.zones, index);
     const place = shown ? placeOf(game.stage, exit, index) : null;
-    if (place && place.x < cameraX + VIEW_WIDTH && place.x + exit.width > cameraX) {
+    const rows = place ? liftedOff(game.stage, exit, index) : Infinity;
+    if (isInSight({ place, exit, rows, cameraX })) {
       const art = backdrop?.rides?.[exit.art] ?? null;
-      drawExit(painter, { game, exit, place, art, colors, kit: kitOf(backdrop, exit), halo, fx });
+      const kit = kitOf(backdrop, exit);
+      const standing = { game, exit, place, rows, art, colors, kit, halo, fx };
+      if (!drawIfSinking(painter, { ...standing, decks })) {
+        drawExit(painter, standing);
+      }
     }
   });
 }

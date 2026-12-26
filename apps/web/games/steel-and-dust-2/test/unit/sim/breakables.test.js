@@ -72,6 +72,21 @@ describe('a breakable in the market', () => {
     expect(box).toEqual({ x: 85, y: 160, width: 30, height: 24 });
   });
 
+  it('breaks a second kind of crate as it breaks the first', () => {
+    const { game, thing } = marketGame('openCrate');
+
+    strikeBreakable(game, thing);
+
+    const { frame, hits, loot } = BREAKABLE_KINDS.openCrate;
+    expect(thing.broken).toBe(true);
+    expect(game.loot.map((piece) => piece.kind)).toEqual(loot);
+    expect({ hits, loot }).toEqual({
+      hits: BREAKABLE_KINDS.crate.hits,
+      loot: BREAKABLE_KINDS.crate.loot,
+    });
+    expect(frame).not.toBe(BREAKABLE_KINDS.crate.frame);
+  });
+
   it('is never struck again once broken', () => {
     const { game, thing } = marketGame('crate');
     strikeBreakable(game, thing);

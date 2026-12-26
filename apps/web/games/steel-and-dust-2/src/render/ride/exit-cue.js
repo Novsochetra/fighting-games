@@ -10,12 +10,12 @@ const HOP_TICKS = 50;
 const HALO_HEIGHT = 56;
 
 // a warm column of light stands over the deck, brightest at its foot, breathing slowly
-function drawColumn(painter, { x, width, floor, tick, colors }) {
+function drawColumn(painter, { x, width, floor, tick, colors, left = 1 }) {
   const { context } = painter;
   context.save();
   context.globalCompositeOperation = 'lighter';
 
-  const breath = 0.75 + 0.25 * Math.sin(tick / 22);
+  const breath = left * (0.75 + 0.25 * Math.sin(tick / 22));
   for (let band = 0; band < 6; band++) {
     const height = Math.round((COLUMN * (6 - band)) / 6);
     painter
@@ -125,4 +125,13 @@ export function drawExitCue(painter, spot) {
   }
 
   drawExitArrow(painter, spot);
+}
+
+// the light over a carrier that has just set off goes out over so many ticks, for one that asks
+// (`cueFades`)
+export function drawLastLight(painter, { ride, art, spot, tick, colors }) {
+  const left = 1 - ride.time / (art.cueFades ?? 1);
+  if (art.cueFades && left > 0) {
+    drawColumn(painter, { ...spot, tick, colors, left });
+  }
 }

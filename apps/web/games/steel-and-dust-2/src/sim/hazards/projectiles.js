@@ -5,6 +5,7 @@ import { trailColorOf } from '../fighters/hero-colors.js';
 import { showHint } from '../hints.js';
 import { breakCratesIn } from '../items/crates.js';
 import { strikeRoad } from './road-props.js';
+import { missionOf } from '../stage/mission.js';
 import { groundAt } from '../stage/terrain.js';
 import { FLIGHT } from './flights.js';
 import { diveToward } from './shot-aim.js';
@@ -33,6 +34,7 @@ export function spawnSlashWave(game, fighter, move) {
 
 export function tossKnife(game, fighter) {
   const x = fighter.x + fighter.facing * 10;
+  const { knifeLook } = missionOf(game);
   game.projectiles.push({
     kind: 'knife',
     x,
@@ -45,6 +47,7 @@ export function tossKnife(game, fighter) {
     speed: KNIFE_SPEED,
     hitTargets: new Set(),
     color: COLORS.steel,
+    ...(knifeLook ? { look: knifeLook } : {}),
   });
   game.io.sfx('swingSpear', false, { vol: 0.6, x: fighter.x, dir: fighter.facing });
 }

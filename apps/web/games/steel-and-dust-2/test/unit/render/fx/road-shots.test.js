@@ -84,3 +84,18 @@ describe('a fire pot in the air', () => {
     expect(drawn(pot)).toEqual([]);
   });
 });
+
+describe('a thrown knife in the air', () => {
+  const knife = { kind: 'knife', x: 200, y: 90, time: 5, direction: -1, side: 'enemy' };
+  const drawn = (shot) => {
+    const { painter, log } = recordingPainter();
+    drawProjectiles(painter, [shot], sheetsOf('npKnife'), { surfaceAt: flat });
+
+    return imagesIn(log);
+  };
+
+  it('is painted on the road that has one of its own, and the old one elsewhere', () => {
+    expect(drawn({ ...knife, look: 'npKnife' })).toEqual(['npKnife']);
+    expect(drawn(knife)).toEqual([]);
+  });
+});

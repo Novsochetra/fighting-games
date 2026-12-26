@@ -1,11 +1,15 @@
 import { screenEdges } from '../../fighters/arena-bounds.js';
-import { takeToken } from '../../fighters/tokens.js';
+import { playFalseNagaRise } from '../../bosses/false-naga-rise.js';
 import { playRise } from '../../bosses/rising.js';
 import { turnTo } from '../../bosses/wading.js';
 import { holdPost } from '../../hazards/posts.js';
 import { isFightOver } from '../../stage/loot-time.js';
 import { tryBlink } from './blink.js';
+import { paceEntry, standBraced } from './braced.js';
 import { thinkBoss } from './boss.js';
+import { stopAtFace } from './face-stop.js';
+import { keepUp } from './keep-up.js';
+import { comeOutLast } from './last-one.js';
 import { tryLeap } from './leap.js';
 import { goesAboard } from './left-behind.js';
 import { thinkMelee } from './melee.js';
@@ -17,7 +21,9 @@ import { riseFromWater } from '../../stage/surfacing.js';
 import { thinkSlinger } from './slinger.js';
 import { overStakes } from './stakes.js';
 import { thinkThief } from './thief.js';
+import { thinkTurn } from './turns.js';
 import { allHeroesDown, heroNear } from '../../coop/heroes.js';
+import { isLanding } from '../../shield-frames.js';
 
 function arenaMiddle(game) {
   const { left, right } = screenEdges(game);
@@ -27,10 +33,11 @@ function arenaMiddle(game) {
 
 // the camera can run on ahead of a raider still walking in, so it may meet a moat on the way
 function walkIntoArena(game, fighter) {
+  keepUp(game, fighter);
   const middle = arenaMiddle(game);
 
   fighter.facing = middle >= fighter.x ? 1 : -1;
-  walk(fighter, 1, paceIn(game, fighter));
+  walk(fighter, 1, paceIn(game, fighter) * paceEntry(game, fighter));
   if (!overStakes(game, fighter)) {
     tryLeap(game, fighter, middle);
   }
@@ -47,9 +54,16 @@ function standsAtPost(game, fighter) {
 }
 
 function stillComingIn(game, fighter) {
+  // one held in a pose rides his raft or gathers himself for a leap (sim/gallop/boarders.js)
+  if (fighter.posed) {
+    standStill(fighter);
+
+    return true;
+  }
+
   if (riseFromWater(fighter)) {
     if (fighter.def.wades) {
-      playRise(game, fighter);
+      (fighter.def.inPools ? playFalseNagaRise : playRise)(game, fighter);
     }
 
     return true;
@@ -87,12 +101,6 @@ function faceThePlayer(game, fighter) {
   return Math.abs(dx);
 }
 
-function maybeTakeToken(game, fighter, playerDown) {
-  if (!fighter.hasToken && fighter.ai.cooldown <= 0 && !playerDown && Math.random() < 0.03) {
-    takeToken(game, fighter);
-  }
-}
-
 function thinkRaider(game, fighter, situation) {
   if (fighter.def.thief && thinkThief(game, fighter)) {
     return;
@@ -112,7 +120,7 @@ export function thinkEnemy(game, fighter) {
   }
 
   const distance = faceThePlayer(game, fighter);
-  if (fightIsOff(game) || fighter.turning > 0) {
+  if (fightIsOff(game) || fighter.turning > 0 || isLanding(fighter)) {
     standStill(fighter);
     return;
   }
@@ -122,8 +130,17 @@ export function thinkEnemy(game, fighter) {
     return;
   }
 
+  if (standBraced(game, fighter, distance)) {
+    return;
+  }
+
+  fightOn(game, fighter, distance);
+}
+
+function fightOn(game, fighter, distance) {
   const playerDown = isPlayerDown(heroNear(game, fighter.x));
-  maybeTakeToken(game, fighter, playerDown);
+  comeOutLast(game, fighter, playerDown);
+  thinkTurn(game, fighter, { distance, playerDown });
   if (fighter.def.blink && tryBlink(game, fighter, distance)) {
     return;
   }
@@ -133,4 +150,5 @@ export function thinkEnemy(game, fighter) {
   }
 
   thinkRaider(game, fighter, { distance, playerDown });
+  stopAtFace(game, fighter);
 }

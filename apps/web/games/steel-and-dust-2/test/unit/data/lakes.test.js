@@ -49,11 +49,11 @@ describe('a lake on the road', () => {
     expect(ferry.mooring + ferry.width).toBe(1900);
   });
 
-  it('lies on the Tonle Sap, the old canal of Phnom Da, round Sambor Prei Kuk and before Beng Mealea alone, its boats on decks level with the road', () => {
+  it('lies on the Tonle Sap, the old canal of Phnom Da, round Sambor Prei Kuk, before Beng Mealea and on the baray of Neak Pean alone, its boats on decks level with the road', () => {
     const lakes = MISSIONS.filter((mission) => mission.terrain.water.some((span) => span.lake));
 
     expect(lakes.map((mission) => mission.theme)).toEqual([
-      ...['tonleSap', 'phnomDa', 'samborPreiKuk', 'bengMealea'],
+      ...['tonleSap', 'phnomDa', 'samborPreiKuk', 'bengMealea', 'neakPean'],
     ]);
     expect(lakes[0].boats.length).toBeGreaterThan(1);
     expect(lakes[2].boats.length).toBeGreaterThan(1);

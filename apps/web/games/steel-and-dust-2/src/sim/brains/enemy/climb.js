@@ -1,4 +1,5 @@
 import { isFlat, onOneLevel } from '../../fighters/terrain-motion.js';
+import { missionOf } from '../../stage/mission.js';
 import {
   STEP_UP,
   faceAhead,
@@ -41,10 +42,10 @@ function edgeUnder(terrain, raider, hero, side) {
   return faceX === null ? null : { edgeX: faceX, faceX };
 }
 
-function hopUp(terrain, raider, hero) {
+function hopUp(terrain, { raider, hero, reach }) {
   const dx = hero.x - raider.x;
   const rise = raider.y - hero.y;
-  if (rise > HOP_REACH || Math.abs(dx) >= HOP_RANGE) {
+  if (rise > reach || Math.abs(dx) >= HOP_RANGE) {
     return null;
   }
 
@@ -83,7 +84,7 @@ function dropDown(terrain, raider, hero) {
 }
 
 // only a raider walking at the hero hops a face; one backing away stops at it, as at a screen edge
-function hopWall(terrain, raider) {
+function hopWall(terrain, raider, reach) {
   if (raider.state !== 'walk' || raider.walkDirection <= 0) {
     return null;
   }
@@ -97,7 +98,7 @@ function hopWall(terrain, raider) {
   // the column just past where the face begins, on either side
   const rise = raider.y - groundAt(terrain, faceX + side / 2);
 
-  return rise > HOP_REACH ? null : { action: 'hop', toX: faceX + side * LAND_IN, faceX, rise };
+  return rise > reach ? null : { action: 'hop', toX: faceX + side * LAND_IN, faceX, rise };
 }
 
 // a melee raider backing off to its spacing stops at the lip of a drop, as at a screen edge,
@@ -114,7 +115,7 @@ export function ledgeBehind(terrain, raider) {
 
 // melee raiders follow the hero up and down; ranged ones keep their distance and perch instead, but
 // for a roof
-function changeLevel(terrain, raider, hero) {
+function changeLevel(terrain, { raider, hero, reach }) {
   if (hero.airborne || onOneLevel(terrain, raider, hero)) {
     return null;
   }
@@ -124,12 +125,29 @@ function changeLevel(terrain, raider, hero) {
     return roofward;
   }
 
-  return raider.y > hero.y ? hopUp(terrain, raider, hero) : dropDown(terrain, raider, hero);
+  return raider.y > hero.y
+    ? hopUp(terrain, { raider, hero, reach })
+    : dropDown(terrain, raider, hero);
 }
 
 // { action: 'hop', toX, faceX, rise }, { action: 'drop' } or null
-export function planClimb(terrain, raider, hero) {
-  return changeLevel(terrain, raider, hero) ?? hopWall(terrain, raider);
+// `reach` is the tallest face he goes up
+export function planClimb(terrain, raider, hero, reach = HOP_REACH) {
+  return changeLevel(terrain, { raider, hero, reach }) ?? hopWall(terrain, raider, reach);
+}
+
+// on a road that asks (`crew.apart`) nobody leaps up to where one just like him stands or comes down
+function isTwinThere(game, raider, { toX, rise }) {
+  const apart = missionOf(game).crew?.apart ?? 0;
+
+  return game.fighters.some(
+    (other) =>
+      other !== raider &&
+      other.kind === raider.kind &&
+      other.state !== 'ko' &&
+      Math.abs(other.x - toX) < apart &&
+      other.y < raider.y - rise + STEP_UP,
+  );
 }
 
 // runs before a raider's own brain and returns true when it hopped or dropped instead
@@ -147,13 +165,18 @@ export function tryClimb(game, raider) {
     return true;
   }
 
-  const plan = planClimb(game.terrain, raider, heroNear(game, raider.x));
+  const reach = missionOf(game).crew?.climbs;
+  const plan = planClimb(game.terrain, raider, heroNear(game, raider.x), reach);
   if (!plan) {
     return false;
   }
 
   if (plan.action === 'drop') {
     return drop(game, raider);
+  }
+
+  if (isTwinThere(game, raider, plan)) {
+    return false;
   }
 
   hop(game, raider, plan);

@@ -35,6 +35,13 @@ const BOSS_EFFECTS = {
   singha: ['lionHowl'],
   singhaMoss: [],
   ap: [],
+  falseNaga: [
+    ...['falseNagaWave', 'falseNagaColumn', 'falseNagaSmack', 'falseNagaTell', 'falseNagaPuddle'],
+    ...['falseNagaRing', 'falseNagaFoam', 'falseNagaPlop', 'falseNagaSwell', 'falseNagaShot'],
+    ...['falseNagaShotBurst', 'falseNagaSteam', 'falseNagaDrone', 'falseNagaDeep'],
+    ...['falseNagaTurn', 'falseNagaBurst', 'isleBreach'],
+    ...['falseNagaGush', 'falseNagaBlow', 'falseNagaJet', 'falseNagaFlash', 'falseNagaFire'],
+  ],
 };
 const MOST_SHEET_COLORS = 100;
 const MOST_EFFECT_COLORS = 32;

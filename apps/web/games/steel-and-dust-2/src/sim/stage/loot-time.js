@@ -1,6 +1,7 @@
 import { COLORS } from '../../art/colors.js';
 import { LOOT_TIME } from '../../data/loot.js';
 import { commitScore, endCombo } from '../combat/combo.js';
+import { isYetToFree } from '../bosses/false-naga-chest.js';
 import { isYielding } from '../bosses/yield.js';
 import { knockOut } from '../combat/knock-out.js';
 import { screenEdges } from '../fighters/arena-bounds.js';
@@ -14,6 +15,17 @@ export function isFightOver(game) {
   return game.lootTime > 0 || game.clearTime > 0;
 }
 
+// the banner for the boss's fall; one still moving as the last blow lands (`isToldLater`) is told of
+// once it lies still (sim/bosses/false-naga-freed.js)
+function tellOfFall(game, { name, yields, fallText }) {
+  if (yields?.isToldLater) {
+    return;
+  }
+
+  const text = yields?.banner ?? fallText ?? `${name} down`;
+  showBanner(game, { text, sub: 'Grab the loot', color: COLORS.gold, time: 120 });
+}
+
 // every raider still standing falls with the boss and none come after, so the road is the hero's
 export function startLootTime(game, boss) {
   game.lootTime = 1;
@@ -25,9 +37,7 @@ export function startLootTime(game, boss) {
     }
   }
 
-  const { name, yields, fallText } = boss.def;
-  const text = yields?.banner ?? fallText ?? `${name} down`;
-  showBanner(game, { text, sub: 'Grab the loot', color: COLORS.gold, time: 120 });
+  tellOfFall(game, boss.def);
   endCombo(game);
   commitScore(game);
 }
@@ -51,7 +61,7 @@ function shortenWhenBare(game) {
 
 // it waits while the continue menu is up; what it ends with still lying, off screen, is lost
 export function updateLootTime(game) {
-  if (!game.lootTime || game.mode !== 'play') {
+  if (!game.lootTime || game.mode !== 'play' || isYetToFree(game)) {
     return;
   }
 

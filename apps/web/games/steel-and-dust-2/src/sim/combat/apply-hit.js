@@ -1,5 +1,6 @@
 import { COLORS } from '../../art/colors.js';
 import { hairShare } from '../bosses/ap-hair.js';
+import { takenOf } from '../bosses/held-health.js';
 import { isPlayer } from '../fighters/loadout.js';
 import { addFloatText } from '../fx/effects.js';
 import { isFightOver } from '../stage/loot-time.js';
@@ -8,13 +9,15 @@ import { burstOnBlow } from '../summons/move-fires.js';
 import { burstMaterial } from '../fx/material-bursts.js';
 import { scatterFeathers } from '../fx/phoenix-feathers.js';
 import { afflictTarget } from './afflict.js';
+import { armorFlashOf } from './armor-flash.js';
 import { blockHit } from './block-hit.js';
 import { endCombo } from './combo.js';
+import { isExposed } from './exposed.js';
 import { blocksHit, canBeHit, isFacing, isGuarding } from './guard.js';
+import { answerHit, ringRest } from './hit-answer.js';
 import { damageOf } from './hit-damage.js';
 import { feelHit, showBigHit, showDamageNumber, showImpact } from './hit-feedback.js';
 import { absorbsHit, reactToHit } from './hit-reaction.js';
-import { playHitSound } from './hit-sound.js';
 import { knockOut } from './knock-out.js';
 import { shout } from './sounds.js';
 import { addUltMeter, meterForHit } from './ult-bar.js';
@@ -43,9 +46,9 @@ function chargeMeters(game, hit, damage) {
   addUltMeter(game, meterForHit(game, hit, damage));
 }
 
-function freezeOnHit({ attacker, target, move }, damage) {
+function freezeOnHit({ attacker, target, move }, taken) {
   const least = move.spares ? Math.min(target.hp, 1) : -Infinity;
-  target.hp = Math.max(target.hp - damage, least);
+  target.hp = Math.max(target.hp - taken, least);
   target.hpBarTime = 90;
   target.flashTime = 4;
   attacker.hitstop = move.hitstop;
@@ -89,9 +92,14 @@ function landHit(game, hit, damage, direction) {
   const lastMultiHit = isLastOfMultiHit(hit);
   const knockdown = move.knockdown && lastMultiHit;
   chargeMeters(game, hit, damage);
-  freezeOnHit(hit, damage);
+  const taken = takenOf(hit.target, damage);
+  freezeOnHit(hit, taken);
   const color = showImpact(game, hit, { direction, hitstop: move.hitstop });
   burstMaterial(game, hit, direction);
+  if (move.splinters) {
+    burstMaterial(game, { ...hit, target: { def: { material: move.splinters } } }, direction);
+  }
+
   scatterFeathers(game, hit, direction);
   burstOnBlow(game, hit);
   burstOnLanding(game, hit);
@@ -102,9 +110,13 @@ function landHit(game, hit, damage, direction) {
     game.camera.kickX += direction * 0.5;
   }
 
-  showDamageNumber(game, hit, { direction, damage });
+  const isHeld = damage > 0 && taken === 0;
+  if (!isHeld) {
+    showDamageNumber(game, hit, { direction, damage: taken });
+  }
+
   feelHit(game, hit, { direction, big });
-  playHitSound(game, hit, move.hitstop);
+  answerHit(game, hit, isHeld);
   scoreHit(game, hit, damage);
   const knockback = (lastMultiHit && move.finalKnockback) || move.knockback;
 
@@ -143,12 +155,13 @@ export function applyHit(game, hit) {
   }
 
   // an overheated boss takes every hit where it stands and stays overheated
-  if (target.move?.exposed) {
+  if (isExposed(target)) {
+    ringRest(game, target);
     return true;
   }
 
   if (absorbsHit(target, move, damage)) {
-    target.armorFlash = 6;
+    target.armorFlash = armorFlashOf(target);
     target.flashTime = 0;
     game.io.sfx('armor', false, { x: target.x });
     return true;

@@ -1,7 +1,15 @@
 import { readPngAlpha } from './png-alpha.js';
 
 // checks a packed sheet (tools/sheet_packing.py) against the grid sheet it was cut from: each
-// frame's piece is [x, y, width, height, left, top], where it is and where it sat in its cell
+// frame's piece is [x, y, width, height, left, top], where it is and where it sat in its cell, and a
+// frame cut into bands has six such numbers for each
+const NUMBERS = 6;
+
+export const piecesOf = (entry) =>
+  Array.from({ length: (entry?.length ?? 0) / NUMBERS }, (_, i) =>
+    entry.slice(i * NUMBERS, (i + 1) * NUMBERS),
+  );
+
 const sameColor = (first, second) => first.every((value, i) => value === second[i]);
 
 // the packed pixel a cell pixel was moved to, or null outside the cell's piece
@@ -21,13 +29,25 @@ function samePixel(grid, packed, from, to) {
   return alpha === 0 || sameColor(packed.rgb(to.x, to.y), grid.rgb(from.x, from.y));
 }
 
-// every pixel of the cell is in its piece, unchanged, or else clear
-function cellMismatches(grid, packed, cell, piece) {
+function findPacked(pieces, x, y) {
+  for (const piece of pieces) {
+    const at = packedAt(piece, x, y);
+    if (at) {
+      return at;
+    }
+  }
+
+  return null;
+}
+
+// every pixel of the cell is in one of its pieces, unchanged, or else clear
+function cellMismatches(grid, packed, cell, pieces) {
   let wrong = 0;
   for (let y = 0; y < cell.height; y++) {
+    const across = pieces.filter(([, , , height, , top]) => y >= top && y < top + height);
     for (let x = 0; x < cell.width; x++) {
       const from = { x: cell.left + x, y: cell.top + y };
-      const to = piece && packedAt(piece, x, y);
+      const to = findPacked(across, x, y);
       const fits = to ? samePixel(grid, packed, from, to) : grid.alpha(from.x, from.y) === 0;
       wrong += fits ? 0 : 1;
     }
@@ -66,10 +86,12 @@ export function packedMismatches({ gridPath, packedPath, frameWidth, frameHeight
         width: frameWidth,
         height: frameHeight,
       };
-      const piece = rows[row]?.[frame] ?? null;
-      const wrong =
-        cellMismatches(grid, packed, cell, piece) +
-        (piece ? borderMismatches(packed, cell, piece) : 0);
+      const pieces = piecesOf(rows[row]?.[frame]);
+      const borders = pieces.map((piece) => borderMismatches(packed, cell, piece));
+      const wrong = borders.reduce(
+        (sum, count) => sum + count,
+        cellMismatches(grid, packed, cell, pieces),
+      );
       if (wrong) {
         mismatches.push(`row ${row} frame ${frame}: ${wrong} pixels`);
       }

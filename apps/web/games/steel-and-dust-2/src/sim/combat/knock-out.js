@@ -3,12 +3,14 @@ import { restPair } from '../bosses/pair.js';
 import { punch } from '../fx/camera-fx.js';
 import { addFloatText, addRing, showBanner } from '../fx/effects.js';
 import { buzz } from '../fx/haptics.js';
+import { loseGear } from '../fx/kept-gear.js';
 import { addSparks } from '../fx/particles.js';
 import { startYielding } from '../bosses/yield.js';
 import { releaseToken } from '../fighters/tokens.js';
 import { dropLoot } from '../items/loot-drops.js';
 import { isMissionBoss } from '../stage/mission.js';
 import { isFightOver, startLootTime } from '../stage/loot-time.js';
+import { besideBody } from './beside-body.js';
 import { endCombo } from './combo.js';
 import { shout } from './sounds.js';
 
@@ -40,7 +42,7 @@ function knockOutEnemy(game, enemy, direction) {
   game.score += points;
   fall(game, enemy);
   addFloatText(game, {
-    x: enemy.x,
+    x: enemy.def.inPools ? besideBody(game, enemy) : enemy.x,
     y: enemy.y - 40 * enemy.scale,
     text: `+${points}`,
     color: COLORS.gold,
@@ -57,6 +59,8 @@ function knockOutEnemy(game, enemy, direction) {
   if (!enemy.def.yields?.ends) {
     dropLoot(game, enemy);
   }
+
+  loseGear(game, { bearer: enemy, direction });
 
   const standing = game.fighters.filter(
     (fighter) => fighter.side === 'enemy' && fighter.state !== 'ko' && !fighter.posted,

@@ -1,18 +1,22 @@
 import { RENDER_SCALE, VIEW_HEIGHT, VIEW_WIDTH } from '../../config.js';
 import { riderDrift, riderFloor } from '../../sim/stage/ride-motion.js';
-import { windState } from '../../sim/stage/wind.js';
+import { swingOf } from '../../sim/stage/ride-swing.js';
 import { createCameraTransform } from '../camera-transform.js';
 import { drawFighters } from '../draw-fighters.js';
 import { drawPlayerTags } from '../fighters/player-tags.js';
-import { bracesInZone, drawCarrier } from './carrier.js';
+import { bracesInZone } from './carrier.js';
 import { drawCounterweight } from './counterweight.js';
 import { rideColors } from './ride-colors.js';
 import { drawSlabs } from './fall.js';
 import { drawDroppedFloor } from './broken-floor.js';
-import { drawRideLife, drawUnderRiders } from './ride-life.js';
+import { drawRideLife } from './ride-life.js';
+import { drawRidingCarrier } from './riding-carrier.js';
+import { drawLurkers } from './ride-lurkers.js';
+import { drawSack } from './ride-sack-art.js';
 import { drawOpenSky } from './open-sky.js';
 import { drawJoins } from './ride-joins.js';
 import { drawPlates, drawShaft } from './shaft.js';
+import { waterRow } from './shaft-water.js';
 import { drawRideAir } from './ride-air.js';
 import { drawRideEvents } from './ride-events.js';
 import { drawFightOver, gameAboard, sceneWithoutFight } from './ride-fight.js';
@@ -22,10 +26,11 @@ import { shadeOfRiders } from './ride-shade.js';
 import { drawWash } from './ride-wash.js';
 import {
   arrivalRow,
+  carrierBob,
+  carrierTilt,
+  lowerAt,
   rideCameras,
   rideLayout,
-  ropeHeld,
-  ropeSkyRow,
   swayOf,
 } from './ride-layout.js';
 import { drawSkyAbove } from './band-top.js';
@@ -86,45 +91,27 @@ function drawBands(painter, { view, scene, ride, layout, art }) {
 
 const ridesCarrier = (art, ride) => Boolean(art) && !bracesInZone(art, ride);
 
-// the carrier under the heroes, a lift's lotus glowing all the way up
-function drawRidingCarrier(painter, { scene, ride, art, layout, offsetY }) {
-  const { progress } = layout;
-  const { game } = scene;
-  const colors = rideColors(scene.theme);
-  const spot = {
-    ...ride.carrier,
-    floor: ride.to.floor + (ride.kind === 'fall' ? Math.round(progress * 30) : 0),
-  };
-  const skyY = ropeSkyRow(art.carrier, { layout, offsetY });
-  const look = {
-    halo: scene.backdrop.zoneScenes?.halo ?? null,
-    fx: scene.backdrop.zoneScenes?.fx ?? null,
-    lit: true,
-    bracing: ride.time <= ride.brace,
-    progress,
-    skyY,
-    held: ropeHeld(skyY, offsetY),
-    tick: game.tickCount,
-    gusting: windState(game).phase === 'gusting',
-  };
-  drawCarrier(painter, { carrier: art.carrier, spot, look, colors });
+const riderOffset = (ride, art) =>
+  riderFloor(ride) - ride.to.floor + carrierBob(art?.carrier.bob, ride.time) + swingOf(ride).dip;
 
-  painter.context.save();
-  painter.context.setTransform(RENDER_SCALE, 0, 0, RENDER_SCALE, 0, 0);
-  drawUnderRiders(painter, { ride, art, colors });
-  painter.context.restore();
+function tippedOf(ride, art) {
+  const tilt = carrierTilt(art?.carrier, ride);
+
+  return tilt ? { lowerAt: lowerAt(ride.carrier, tilt) } : {};
 }
 
 // the heroes stay where they stood on the screen, on their carrier, while the zones scroll past
 function drawRiders(painter, { view, scene, ride, art, layout }) {
   const { game } = scene;
-  const offsetY = riderFloor(ride) - ride.to.floor;
-  const aside = swayOf(art?.carrier, ride.time) + riderDrift(ride);
+  const offsetY = riderOffset(ride, art);
+  const sway = swayOf(art?.carrier, ride.time) + swingOf(ride).aside;
+  const aside = sway + riderDrift(ride);
   const setLayer = createCameraTransform(painter.context, game, offsetY);
   setLayer(-ride.to.cameraX + aside, true);
 
+  const tipped = tippedOf(ride, art);
   if (ridesCarrier(art, ride)) {
-    drawRidingCarrier(painter, { scene, ride, art, layout, offsetY });
+    drawRidingCarrier(painter, { scene, ride, art, layout, offsetY, sway, ...tipped });
   }
 
   if (ride.kind === 'fall') {
@@ -139,7 +126,8 @@ function drawRiders(painter, { view, scene, ride, art, layout }) {
   // a fight's dimmed world and its loot are laid by the screen's own edges, wherever the deck is
   const cameraX = ride.to.cameraX - (ride.fights ? aside : 0);
   const shade = shadeOfRiders(ride, art, layout);
-  drawFighters(painter, { game: gameAboard(game, ride), view, cameraX, shade });
+  drawSack(painter, { ride, art, colors: rideColors(scene.theme) });
+  drawFighters(painter, { game: gameAboard(game, ride), view, cameraX, shade, ...tipped });
   drawFightOver(painter, { game, view, ride });
   drawPlayerTags(painter, game);
 }
@@ -153,6 +141,7 @@ export function drawRide(painter, { view, scene }) {
   const layout = rideLayout(ride, art);
   const { progress } = layout;
   layout.tick = game.tickCount;
+  layout.water = waterRow(art?.shaft, progress);
   layout.aside = riderDrift(ride);
   layout.halo = backdrop.zoneScenes?.halo ?? null;
 
@@ -169,6 +158,7 @@ export function drawRide(painter, { view, scene }) {
   const road = sceneWithoutFight(scene, ride);
   const zones = drawBands(painter, { view, scene: road, ride, layout, art });
   drawShaft(painter, { art, layout, plane: 'join' });
+  drawLurkers(painter, { view, scene, ride, art, layout });
 
   drawRiders(painter, { view, scene, ride, art, layout });
   drawRideFronts(painter, { scene, ride, art, zones });

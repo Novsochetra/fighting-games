@@ -1,5 +1,6 @@
 import { COLORS } from '../../art/colors.js';
 import { LAKE_COLORS } from '../../art/lake-colors.js';
+import { BOAT_KINDS } from '../../data/boats.js';
 import { BOAT_WRECK } from '../../data/lake-hazards.js';
 import { shake } from '../fx/camera-fx.js';
 import { addFloatText } from '../fx/effects.js';
@@ -62,7 +63,7 @@ export function hitRaiderBoat(game, boat) {
     color: LAKE_COLORS.stake,
     speed: 2,
   });
-  if (boat.hits >= BOAT_WRECK.hits) {
+  if (boat.hits >= (BOAT_KINDS[boat.kind].hits ?? BOAT_WRECK.hits)) {
     sinkRaiderBoat(game, boat);
   } else {
     game.io.sfx('blunt', false, { x: boat.x });

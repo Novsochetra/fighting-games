@@ -1,13 +1,15 @@
 import { FLOOD } from '../../data/flood.js';
-import { depthAt, floodAt, isDeep, surfaceAt } from '../../data/missions/floods.js';
+import { depthAt, floodAt, surfaceAt } from '../../data/missions/floods.js';
 import { waterAt } from '../../data/missions/moats.js';
-import { arenaBounds, screenEdges } from '../fighters/arena-bounds.js';
+import { arenaBounds } from '../fighters/arena-bounds.js';
 import { followFloor } from '../fighters/terrain-motion.js';
 import { isFightOver } from '../stage/loot-time.js';
+import { diveAgain } from './dive-again.js';
 import { climbOut, ringOut, sinkAway } from './drown.js';
 import { rideDecks } from './flood-decks.js';
 import { raise } from './flood-rise.js';
 import { nearestShore } from './flood-shore.js';
+import { stopStruckSwimmer, swimIn } from './swim-in.js';
 
 // a dash cuts through the water, and the ultimate places the hero itself
 const FREE = new Set(['dash', 'ult', 'ko']);
@@ -31,6 +33,10 @@ function carryOff(game, flood, fighter) {
   const shore = nearestShore(game.terrain, { x, min, max }) ?? { x, y, side: 1 };
 
   splash(game, flood, { kind: 'plunge', x });
+  if (fighter.side === 'enemy' && diveAgain(game, fighter)) {
+    return;
+  }
+
   if (fighter.side === 'enemy') {
     ringOut(game, fighter, {
       level: surfaceAt(game.terrain, x),
@@ -73,16 +79,6 @@ function meetWater(game, flood, fighter) {
   }
 }
 
-// a raider walks in along the ground; where that is drowned he swims in, to the first footing
-function swimIn(game, fighter) {
-  const { left, right } = screenEdges(game);
-  const inside = Math.min(fighter.x - left, right - fighter.x);
-  fighter.swims = isDeep(game.terrain, fighter.x, fighter.y) && inside < FLOOD.swimMost;
-  if (fighter.swims) {
-    fighter.y = surfaceAt(game.terrain, fighter.x) + FLOOD.swimDepth;
-  }
-}
-
 // a boss is too big for the flood to take, a body out for good lies where it is, and over a lake
 // the lake's own rules hold
 function isTaken(game, fighter) {
@@ -104,6 +100,7 @@ function meetFighter(game, fighter) {
     return;
   }
 
+  stopStruckSwimmer(game, fighter);
   if (fighter.entering) {
     swimIn(game, fighter);
   } else {

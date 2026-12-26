@@ -1,16 +1,19 @@
 import { hasOwn } from '../../lib/objects.js';
 import { AMBUSH_SOUNDS } from './ambush-sounds.js';
 import { AP_SOUNDS } from './ap-sounds.js';
+import { BALAHA_SOUNDS } from './balaha-sounds.js';
 import { BAYON_SOUNDS } from './bayon-sounds.js';
 import { BOSS_SOUNDS } from './boss-sounds.js';
 import { ELEMENT_SOUNDS } from './element-sounds.js';
 import { EVENT_SOUNDS } from './event-sounds.js';
+import { FALSE_NAGA_SOUNDS } from './false-naga-sounds.js';
 import { HANDOFF_SOUNDS } from './handoff-sounds.js';
 import { HAZARD_SOUNDS } from './hazard-sounds.js';
 import { HEAVY_SOUNDS } from './heavy/index.js';
 import { LURE_SOUNDS } from './lure-sounds.js';
 import { MENU_SOUNDS } from './menu-sounds.js';
 import { MOAT_SOUNDS } from './moat-sounds.js';
+import { PROW_SOUNDS } from './prow-sounds.js';
 import { SIGNATURE_SOUNDS } from './signature-sounds.js';
 import { SUMMARY_SOUNDS } from './summary-sounds.js';
 import { TEMPLE_FIELD_SOUNDS } from './temple-field-sounds.js';
@@ -23,6 +26,7 @@ import { WARDEN_SOUNDS } from './warden-sounds.js';
 export const LIVE_SOUNDS = {
   ...MENU_SOUNDS,
   ...EVENT_SOUNDS,
+  ...FALSE_NAGA_SOUNDS,
   ...HANDOFF_SOUNDS,
   ...SUMMARY_SOUNDS,
   ...SIGNATURE_SOUNDS,
@@ -40,6 +44,8 @@ export const LIVE_SOUNDS = {
   ...TEMPLE_FIELD_SOUNDS,
   ...LURE_SOUNDS,
   ...AP_SOUNDS,
+  ...BALAHA_SOUNDS,
+  ...PROW_SOUNDS,
 };
 
 export function isLiveSound(key) {

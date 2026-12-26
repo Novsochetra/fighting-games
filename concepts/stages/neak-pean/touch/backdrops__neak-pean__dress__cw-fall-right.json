@@ -1,0 +1,16 @@
+{
+  "size": [20, 64],
+  "pixels": [
+    [4, 40, "#baccacff", "#528274ff"],
+    [4, 41, "#baccacff", "#3a6860ff"],
+    [4, 42, "#baccacff", "#2c504cff"],
+    [4, 43, "#7ca892ff", "#2c504cff"],
+    [8, 40, "#baccacff", "#528274ff"],
+    [8, 41, "#baccacff", "#3a6860ff"],
+    [8, 42, "#baccacff", "#2c504cff"],
+    [8, 43, "#baccacff", "#2c504cff"],
+    [8, 44, "#baccacff", "#2c504cff"],
+    [8, 45, "#baccacff", "#3a6860ff"],
+    [8, 46, "#9cbca0ff", "#528274ff"]
+  ]
+}

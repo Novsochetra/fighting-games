@@ -70,3 +70,30 @@ describe("a zone's air under a ride's open sky", () => {
     expect(airOnRide([flames, birds], false)).toEqual([flames, birds]);
   });
 });
+
+describe("a zone's air that has nothing to do with the light a boss holds", () => {
+  // every zone of a road is asked in every frame, so on a phone each look at its air is felt
+  it('is looked through for it once, however many frames are drawn', () => {
+    let looks = 0;
+    const birds = {
+      ...fireflies,
+
+      get underLight() {
+        looks++;
+
+        return undefined;
+      },
+    };
+
+    const own = { zoneScenes: { byName: { court: { ambient: [birds] } } } };
+    const game = { tickCount: 120, lootTime: 0, clearTime: 0 };
+    const scene = { mission: MISSION, backdrop: own, cameraX: 400, game };
+
+    const painter = createPainter(createRecordingContext(null).context);
+    for (let frame = 0; frame < 5; frame++) {
+      drawSceneAir(painter, { scene, colors: ALL_COLORS, plane: 'front' });
+    }
+
+    expect(looks).toBe(1);
+  });
+});

@@ -116,7 +116,8 @@ export function drawFighter(painter, options) {
 
   const shakeX = hitShakeOffset(fighter);
   if (isPlayer(fighter) && sheet.ready) {
-    drawHeroFighter(painter, { sheet, fxSheets, fighter, shakeX, tickCount });
+    const rim = options.zoneTint?.rim;
+    drawHeroFighter(painter, { sheet, fxSheets, fighter, shakeX, tickCount, rim });
   } else if (!isPlayer(fighter) && enemySheetReady(sheets, fighter.def.sprite)) {
     drawSpriteEnemy(painter, { ...options, sheets, shakeX });
   } else {

@@ -1,5 +1,6 @@
 import { difficultyOf } from '../data/difficulty.js';
 import { START_LIVES } from '../data/player.js';
+import { withBasins } from '../data/missions/basins.js';
 import { missionAt } from '../data/missions/index.js';
 import { firstMission } from '../data/missions/road.js';
 import { createFighter } from './fighters/create-fighter.js';
@@ -47,7 +48,7 @@ export function terrainFor(mission, hazards) {
     ? {
         ...mission.terrain,
         platforms: floatingDecks(mission.terrain.platforms),
-        floods: createFloods(mission),
+        floods: withBasins(mission, createFloods(mission)),
       }
     : mission.terrain;
 

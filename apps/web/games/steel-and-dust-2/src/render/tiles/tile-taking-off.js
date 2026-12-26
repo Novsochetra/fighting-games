@@ -92,6 +92,9 @@ export function flightPath({ speed, rise }, airborne) {
   return { across: Math.round(speed * eased), up: Math.round(rise * eased) };
 }
 
+// one with a `ceiling`, a row, climbs no higher than that and goes on level
+const rowOf = (top, up, { ceiling = -Infinity }) => Math.max(top - up, Math.min(top, ceiling));
+
 function flightOf(art) {
   return { ...FLIGHT, ...(art.bolts === true ? {} : art.bolts), period: art.period ?? 6 };
 }
@@ -137,8 +140,8 @@ export function drawTakingOff(context, { piece, look }) {
   const leap = (art.frames.length - flight.rests - flight.wings) * flight.period;
   const { across, up } = flightPath(flight, since === null ? 0 : since - leap);
   const isTurned = flight.turns && (piece.away === -1) !== Boolean(piece.homeAt);
-  const place = { x: left + (piece.away ?? 1) * across, y: top - up, isTurned };
-
+  const x = left + (piece.away ?? 1) * across;
+  const place = { x, y: rowOf(top, up, flight), isTurned };
   const seenFor = piece.homeAt ? flight.comesBack : flight.ticks;
   context.globalAlpha = since === null ? 1 : strengthAt(seenFor - since);
   drawTurned(context, frame.image, place);

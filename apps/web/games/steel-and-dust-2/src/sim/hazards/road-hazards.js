@@ -13,6 +13,7 @@ import { updateWind } from '../stage/wind.js';
 import { createLamps, updateLamps } from '../stage/lamps.js';
 import { createLures, updateLures } from '../stage/lure.js';
 import { createLuresBelow, updateLuresBelow } from '../stage/lure-below.js';
+import { createGallop, updateGallop } from '../gallop/index.js';
 import { createFences, updateFences } from './fences.js';
 import { updateFloodDrift } from './flood-drift.js';
 import { updateFishLeap } from './fish-leaps.js';
@@ -48,6 +49,7 @@ export function createRoadHazards(mission) {
     towers: createTowers(mission.towers),
     nests: createNests(mission.nests),
     boats: createBoats(mission.boats),
+    gallop: createGallop(mission),
     fishLeap: null,
     breakables: createBreakables(mission.breakables),
     fences: createFences(mission.fences),
@@ -83,6 +85,7 @@ export function updateRoadHazards(game) {
   updateSlabs(game);
   updateTowers(game);
   updateNests(game);
+  updateGallop(game);
   updateBoats(game);
   updateFishLeap(game);
   updateBreakables(game);

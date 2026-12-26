@@ -1,5 +1,6 @@
 import { FX_COLORS } from '../../art/fx-colors.js';
 import { randomBetween } from '../../lib/math.js';
+import { takenOf } from '../bosses/held-health.js';
 import { knockOut } from '../combat/knock-out.js';
 import { addFloatText } from '../fx/effects.js';
 
@@ -9,7 +10,7 @@ const SCORCH_DAMAGE = 2;
 // the fire eats a little at a time and never staggers, so a burning raider keeps fighting
 function scorch(game, burn) {
   const { target } = burn;
-  target.hp = Math.max(0, target.hp - SCORCH_DAMAGE);
+  target.hp = Math.max(0, target.hp - takenOf(target, SCORCH_DAMAGE));
   target.hpBarTime = 90;
   target.flashTime = 2;
   addFloatText(game, {

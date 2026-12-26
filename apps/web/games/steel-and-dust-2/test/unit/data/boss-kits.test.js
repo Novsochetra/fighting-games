@@ -7,14 +7,21 @@ import { ENEMY_TYPES } from '../../../src/data/enemies/enemy-types.js';
 import { moveLength } from '../../../src/data/moves/define-move.js';
 import { BOSS_MOVEMENT } from '../../../src/sim/brains/enemy/boss-movement.js';
 
+function rareMoves({ beats, ultimate, phaseTwo }) {
+  return [
+    ...Object.values(beats ?? {}).flat(),
+    ...(ultimate ? [ultimate.move] : []),
+    ...(phaseTwo?.opener ? [phaseTwo.opener] : []),
+  ];
+}
+
 // a kit's moves, and every move one of them turns into, at the wall or by itself
 function kitMoves(kit) {
   const moves = [
     ...kit.close.moves,
     ...kit.skills.map((skill) => skill.move),
     ...Object.values(kit.phaseTwo?.swaps ?? {}),
-    ...(kit.ultimate ? [kit.ultimate.move] : []),
-    ...(kit.phaseTwo?.opener ? [kit.phaseTwo.opener] : []),
+    ...rareMoves(kit),
   ];
   for (const id of moves) {
     const next = [ENEMY_MOVES[id]?.wallNext?.move, ENEMY_MOVES[id]?.then].filter(Boolean);

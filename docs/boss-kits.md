@@ -371,3 +371,25 @@ What came back for Khan, and what the cleaning had to fix (worth asking for in t
     hero and four are false; hers has a ribbon, and the fireflies keep away from it. From the ground a
     blow finds only her hair while she is high, and counts half. Beaten, she is not knocked out: her
     light shrinks to a warm bead and goes home to the lamp over the gate (`sim/bosses/ap-end.js`).
+17. **False Naga** (Neak Pean, mission 25): done, a machine from another world that sank into the deepest pool,
+    took the shape of the island's two stone serpents and holds back its healing water. It is never
+    on the paving: it stands in the pools behind it (`inPools`, `sim/bosses/false-naga-*.js`), at its
+    left, its right or its middle, and goes from one to the next as a long dark shape with one
+    burning eye, rings over it, the tell of everything it does. Up close its neck winds back, holds
+    and bites (`falseNagaBite`). Its three tail blades stand up in a bow over its hood, come down on
+    the stones and send a low wave their whole length, both ways from the middle (`bladeTail`: jump
+    it, or stand on a pedestal's slab); then it has overheated (`overheats`) and lays its neck on the
+    kerb with its vents open, where every blow counts double, and struck down there it blows the
+    vents (`ventsBlow`: step back as they hiss). At any other time its plates turn part of a blow
+    aside (`shedsBlows`). It spits three hot shots with room to stand between them (`hotShots`),
+    signals for a pair of drones that skim across at knee height (`droneCall`), and after the dark
+    shape has gone round once leaps the paving from pool to pool, its shadow running ahead of it and
+    only the ends of the arc striking (`leapCall`). At 60% its drones carry off the two slabs
+    (`slabsGo`), drones come from both ends and it leaps there and back. At 30% it overloads
+    (`overload`): it stands up to its full height in the middle and water rises in four rounds of
+    columns, two of every six slots dry and the dry ones moving on by one; then it is burnt out. It
+    breaks (`yields`, `false-naga-end.js`): it jolts, its lights go out one by one, its neck falls
+    over the kerb and lies there, it slides under, and the water it held back rises clear and brings
+    up the two slabs as a way to the door, and the chest. Its sheet has 560×500 frames at `density`
+    1.5, packed in bands, cut by `np_false_naga.py` from ChatGPT's paintings into one palette;
+    the part of the coil under the paving's row is drawn too, as the pools' clear water shows it.

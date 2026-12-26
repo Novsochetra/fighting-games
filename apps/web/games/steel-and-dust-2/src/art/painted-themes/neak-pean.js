@@ -1,0 +1,110 @@
+// a hazy gold morning over a lake that is seen into, clear jade from the baray to the island's
+// pools: gold on the water and in the lamps, shade a deep jade-teal, never black and never plum
+export const NEAK_PEAN = {
+  ground: {
+    sand: '#c8a878',
+    rock: '#5e6a5e',
+    grass: '#7e8a48',
+    rim: '#f6e8c0',
+    // what each kit's deep ground darkens to, and the paler tone of its back walls
+    kitShades: {
+      npEdge: '#1e3434',
+      npCauseway: '#1c3a3c',
+      npPools: '#1e3836',
+      npDrain: '#143438',
+      npIsle: '#204248',
+      npEdgeBack: '#8a9a80',
+      npCausewayBack: '#8cb0a4',
+      npPoolsBack: '#86a08c',
+      npDrainBack: '#5c9490',
+      npIsleBack: '#a4c0b8',
+    },
+  },
+  // its own front layers stand before the fighters
+  foreground: 'none',
+  // whoever leaps out of its water comes up in a clear splash
+  clearPools: true,
+  debris: ['#b05a34', '#c8a878', '#7e8a48', '#e8c878'],
+  ambient: {
+    rain: '#d8ece4',
+    mist: '#f0ead0',
+    trickle: ['#eafaf2', '#6cbcb0'],
+    glints: ['#fff6d4', '#ffe29a', '#bfeee0'],
+    // deep, under the surface, surface line, glint
+    cisternWater: ['#0f4a50', '#2a8a88', '#a8ead8', '#f0fff4'],
+    seaGlow: '#d4f6e8',
+    fogTide: '#e8f0dc',
+    lightning: '#eef6ee',
+    strike: ['#f8fcf0', '#a8ccc0'],
+    steam: '#eef4e4',
+    smoke: '#a8aca0',
+    ash: ['#c8c4b0', '#a8a898'],
+    shaft: '#fff0c0',
+    shimmer: '#ffe8b0',
+    mote: '#fff4cc',
+    bird: '#3c5250',
+    bat: '#23383a',
+    leaves: ['#a4a858', '#d0b45c', '#7c8a4c', '#c89048'],
+    // cream lotus
+    petals: ['#fff8e4', '#f8ecc4', '#f0d890'],
+    butterflies: ['#fdf4c8', '#fff8e4', '#e8a848'],
+    fireflies: ['#fff0a8', '#e8c860'],
+    // flame, hot heart
+    lamps: ['#ffbe5c', '#fff2c8'],
+    flame: ['#e0702c', '#ffae48', '#fff4c0'],
+    glow: '#d89040',
+    embers: ['#ffe490', '#ffa444', '#d05c24'],
+    sparks: ['#fff6c0', '#ffc860', '#e07c34'],
+    liftDust: ['#c8b490', '#a89468', '#b05a34', '#ecdcb0'],
+  },
+  pool: { body: '#2a8a88', line: '#c4f0e0', glint: '#fff6d4' },
+  tints: {
+    morning: '#fff0d0',
+    jade: '#c0e4d8',
+    drain: '#94c4c0',
+    noon: '#fffaf0',
+    under: '#5cb4ac',
+    // round a hero struck in white water
+    struck: '#ffffff',
+    // and round one who stands before a body as dark as he is
+    crowd: '#8cc4b6',
+  },
+  // each zone's wash, and the light along the screen's left edge
+  grade: {
+    morning: '#fff2d8',
+    silver: '#f4f2e4',
+    clear: '#f8f6ea',
+    garden: '#eaf2dc',
+    aqua: '#c4e2dc',
+    noon: '#fffcf4',
+    goldRim: '#ffe0a0',
+    // the island's noon once half of the False Naga's strength is gone
+    goldNoon: '#ffd488',
+    goldLift: '#ffc86e',
+    paleGold: '#ffeec4',
+    aquaRim: '#b8f0e4',
+  },
+  lights: {
+    cone: '#f4f4d8',
+    dark: '#143438',
+    shade: '#1e4a4c',
+    amber: '#ffbe5c',
+    gold: '#ffe08c',
+    aqua: '#9cecdc',
+    mote: '#fff4cc',
+  },
+  ride: {
+    glow: '#d8a050',
+    core: '#f0c070',
+    ring: '#ffd884',
+    mote: '#fff4cc',
+    arrow: '#ffd070',
+    arrowEdge: '#23383a',
+    rope: '#a88c58',
+    ropeEdge: '#3a3a2c',
+    shaft: '#143438',
+    crack: '#143438',
+    dust: '#d8c090',
+    wash: '#1c3c3e',
+  },
+};

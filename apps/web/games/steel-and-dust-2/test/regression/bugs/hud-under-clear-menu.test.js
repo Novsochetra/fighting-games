@@ -1,11 +1,17 @@
-import { describe, expect, it } from 'vitest';
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { LOOT_TIME } from '../../../src/data/loot.js';
-import { MISSIONS } from '../../../src/data/missions/index.js';
+import {
+  missionAtPlace,
+  missionCount,
+  openReleasedRoad,
+  openWholeRoad,
+} from '../../../src/data/missions/road.js';
 import { createView } from '../../../src/render/create-view.js';
 import { renderFrame } from '../../../src/render/render-frame.js';
 import { knockOut } from '../../../src/sim/combat/knock-out.js';
 import { selectMission, startPlay } from '../../../src/sim/stage/flow.js';
 import { CLEAR_TICKS } from '../../../src/sim/stage/stage-clear.js';
+import { BREAKS_TICKS } from '../../support/false-naga-game.js';
 import { FakeImage } from '../../support/fake-image.js';
 import { spawnEnemy } from '../../support/loot-game.js';
 import { RecordingCanvas } from '../../support/recording-canvas.js';
@@ -18,13 +24,15 @@ import { createTestGame, runTicks } from '../../support/test-game.js';
 // the last boss felled, then on through its slow fall, the loot time and the clear until `reached`
 function afterLastBoss(reached) {
   const game = createTestGame();
-  selectMission(game, MISSIONS.length - 1);
+  const last = missionAtPlace(missionCount());
+  selectMission(game, last.index);
   startPlay(game);
   game.fighters = [game.player];
-  const boss = spawnEnemy(game, MISSIONS.at(-1).boss, game.player.x + 90);
+  const boss = spawnEnemy(game, last.boss, game.player.x + 90);
   game.boss = boss;
   knockOut(game, boss, 1);
-  for (let i = 0; i < 60 + LOOT_TIME.limit + CLEAR_TICKS && !reached(game); i++) {
+  const longest = BREAKS_TICKS + LOOT_TIME.limit + CLEAR_TICKS;
+  for (let i = 0; i < longest && !reached(game); i++) {
     runTicks(game, 1);
   }
 
@@ -44,10 +52,18 @@ function stampedTexts(game) {
   view.painter.stamps.cache.clear();
   renderFrame(game, view);
 
-  return [...view.painter.stamps.cache.keys()].filter((key) => key.startsWith('text|'));
+  // words over a pale road are stamped with a rim all round, under their own keys
+  return [...view.painter.stamps.cache.keys()].filter((key) => /^(text|rim)\|/.test(key));
 }
 
-describe('the road under the clear menu', () => {
+// players end on the last released mission, whose boss falls in a way of its own
+describe.each([
+  { road: 'whole', openRoad: openWholeRoad },
+  { road: 'released', openRoad: openReleasedRoad },
+])('the $road road under the clear menu', ({ openRoad }) => {
+  beforeAll(() => openRoad());
+  afterAll(openWholeRoad);
+
   it('still sums up the loot over the road while the clear plays', () => {
     const game = afterLastBoss((run) => run.clearTime === CLEAR_TICKS - 20);
     expect(game.mode).toBe('play');

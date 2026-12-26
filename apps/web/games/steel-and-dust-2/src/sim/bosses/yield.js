@@ -6,6 +6,7 @@ import { floodSplash, goldMotes } from '../fx/flood-fx.js';
 import { addSparks } from '../fx/particles.js';
 import { currentZone } from '../stage/mission.js';
 import { endOfAp } from './ap-end.js';
+import { FALSE_NAGA_END } from './false-naga-end.js';
 import { BREAKS_AT, CLIMB_TICKS, STONE_LASTS, climbAt, isInGold } from './yield-frames.js';
 
 const BOW_TICKS = 124;
@@ -27,7 +28,7 @@ function goTo(boss, phase) {
 }
 
 export function startYielding(boss) {
-  boss.yielding = { phase: 'bow', time: 0, sunk: 0 };
+  boss.yielding = { phase: boss.def.inPools ? 'falseNagaStops' : 'bow', time: 0, sunk: 0 };
 }
 
 const waterOverRoad = (game, { x, y }) =>
@@ -116,7 +117,7 @@ function turnToStone(game, boss, { time }) {
   goTo(boss, 'rest');
 }
 
-const PHASES = { bow, wade, sink, climb, stone: turnToStone, rest: () => {} };
+const PHASES = { bow, wade, sink, climb, stone: turnToStone, rest: () => {}, ...FALSE_NAGA_END };
 
 // an end of another kind than his, by the name the type gives it (`ends`)
 const OWN_ENDS = { ap: endOfAp };

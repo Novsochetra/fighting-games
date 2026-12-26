@@ -77,3 +77,20 @@ describe("a layer's share of the picture", () => {
     });
   });
 });
+
+describe('a layer of a scene cut where it starts and left open where it ends', () => {
+  const zones = [
+    { left: 0, right: 1000 },
+    { left: 1100, right: 2100 },
+    { left: 2200, right: 3200 },
+  ];
+  const cut = { from: 1050, to: Infinity };
+  const shareAt = (fade, cameraX) =>
+    layerShare({ fade }, { mission: { zones }, index: 1, zone: zones[1], cameraX, cut }).share;
+
+  it('fades at that end, and stays whole at its cut', () => {
+    expect(shareAt(true, 900)).toBe(1);
+    expect(shareAt(true, 1500)).toBe(1);
+    expect(shareAt(true, 2600)).toBe(0);
+  });
+});

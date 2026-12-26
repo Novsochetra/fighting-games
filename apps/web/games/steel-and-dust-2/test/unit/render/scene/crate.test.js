@@ -3,6 +3,7 @@ import { CRATE_COLORS } from '../../../../src/art/scene-colors.js';
 import { PAINTED_THEMES } from '../../../../src/art/painted-themes/index.js';
 import { createPainter } from '../../../../src/render/painter.js';
 import { drawCrates } from '../../../../src/render/scene/crate.js';
+import { sketchContext } from '../../../support/flood-art.js';
 import { createRecordingContext } from '../../../support/recording-canvas.js';
 
 const CRATE = { x: 100, y: 184 };
@@ -34,5 +35,26 @@ describe('ration crates', () => {
   it('are left out once broken or out of view', () => {
     expect(recorded([{ ...CRATE, broken: true }])).toBe(recorded([]));
     expect(recorded([{ ...CRATE, x: 900 }])).toBe(recorded([]));
+  });
+});
+
+describe('a painted crate', () => {
+  function drawnWith(art) {
+    const context = sketchContext();
+    context.beginPath = context.moveTo = context.lineTo = context.stroke = () => {};
+    drawCrates(createPainter(context), [CRATE], { cameraX: 0, art });
+
+    return context.drawn;
+  }
+
+  const painted = { ready: true, image: { name: 'crate', width: 19, height: 18 } };
+
+  it("is a mission's own picture, its foot on the crate's row", () => {
+    expect(drawnWith(painted)).toMatchObject([{ name: 'crate', at: [91, 167] }]);
+  });
+
+  it('gives way to the plain crate where a mission has none, or it has not loaded', () => {
+    expect(drawnWith().length).toBeGreaterThan(4);
+    expect(drawnWith({ ...painted, ready: false })).toEqual(drawnWith());
   });
 });

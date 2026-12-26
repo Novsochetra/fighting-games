@@ -10,7 +10,15 @@ export function isGuarding(fighter) {
     return true;
   }
 
-  return fighter.state === 'attack' && fighter.move && fighter.moveTime < fighter.move.startup;
+  return fighter.state === 'attack' && fighter.move && isGuardingThrough(fighter);
+}
+
+// a move may say itself how its shield is held (`guard`): up or down for the whole of it, or up
+// to the tick it names
+function isGuardingThrough({ move, moveTime }) {
+  const { guard = moveTime < move.startup } = move;
+
+  return typeof guard === 'number' ? moveTime < guard : guard;
 }
 
 export function isFacing(target, attacker) {
@@ -30,6 +38,12 @@ function breaksGuard(move) {
   );
 }
 
+// a shield with a top (`shieldTop`, world pixels over its bearer's feet) lets a blow from over it
+// past: one struck by a hero whose feet are that high
+function comesOver(attacker, target) {
+  return Boolean(attacker.airborne) && attacker.y <= target.y - (target.def.shieldTop ?? Infinity);
+}
+
 // a boss's guard turns every blow from the front but an ultimate (guard-counter.js)
 export function blocksHit(attacker, target, move) {
   if (isStone(target)) {
@@ -44,7 +58,7 @@ export function blocksHit(attacker, target, move) {
     return false;
   }
 
-  if (breaksGuard(move)) {
+  if (breaksGuard(move) || comesOver(attacker, target)) {
     return false;
   }
 

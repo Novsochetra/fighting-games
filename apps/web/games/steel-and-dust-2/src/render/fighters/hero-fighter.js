@@ -22,6 +22,13 @@ const INNER_GLOW = [
   [0, 0.5],
 ];
 
+const RIM = [
+  [-1, 0],
+  [1, 0],
+  [0, -1],
+  [0, 1],
+];
+
 // dim glow while charging, full glow at level 1, flickering gold at max; the ultimate's own color;
 // a heavy's own wind-up glow (heavy-glow.js)
 function glowColor(fighter, { tickCount, theme, heroId }) {
@@ -75,8 +82,16 @@ function drawGlow(painter, sheet, { fighter, frame, row, shakeX, color }) {
   painter.alpha(1);
 }
 
+// a line of light round a hero his scene would lose (`rim`, zone-tint.js), a pixel out on every side
+function drawRim(painter, sheet, { at, rim }) {
+  for (const [dx, dy] of RIM) {
+    drawHeroFrame(painter, sheet, { ...at, x: at.x + dx, y: at.y + dy, tint: rim });
+  }
+}
+
 // an ultimate frame may name its own weapon row: Bokator rushes bare-handed whatever he holds
-export function drawHeroFighter(painter, { sheet, fxSheets, fighter, shakeX: shake, tickCount }) {
+export function drawHeroFighter(painter, options) {
+  const { sheet, fxSheets, fighter, shakeX: shake, tickCount } = options;
   const shakeX = shake + heavyLeanX(fighter, sheet.heroId);
   drawHeroAfterimages(painter, sheet, fighter);
   drawSweeps(painter, fxSheets, fighter.sweeps);
@@ -91,7 +106,12 @@ export function drawHeroFighter(painter, { sheet, fxSheets, fighter, shakeX: sha
   }
 
   const at = { frame, x: fighter.x + shakeX, y: fighter.y, facing: fighter.facing, row };
-  drawHeroFrame(painter, sheet, { ...at, tint: hitTint(fighter) });
+  const { rim } = options;
+  if (rim) {
+    drawRim(painter, sheet, { at, rim });
+  }
+
+  drawHeroFrame(painter, sheet, { ...at, tint: rim ? null : hitTint(fighter) });
   // turned slow as stone by the guardian's gaze: grey stone washed over the hero
   if (fighter.stoned) {
     painter.alpha(0.62);

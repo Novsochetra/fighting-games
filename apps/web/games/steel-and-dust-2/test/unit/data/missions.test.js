@@ -2,7 +2,6 @@ import { describe, expect, it } from 'vitest';
 import { PAINTED_THEMES } from '../../../src/art/painted-themes/index.js';
 import { VIEW_WIDTH } from '../../../src/config.js';
 import { PAINTED_BACKDROPS } from '../../../src/data/backdrops/index.js';
-import { ENEMY_SPRITES } from '../../../src/data/enemies/enemy-sprites.js';
 import { ENEMY_TYPES } from '../../../src/data/enemies/enemy-types.js';
 import { MISSIONS } from '../../../src/data/missions/index.js';
 import { PROP_SPRITES } from '../../../src/data/prop-sprites.js';
@@ -24,16 +23,16 @@ const bossTypes = Object.entries(ENEMY_TYPES).filter(
 
 const BAYON = MISSIONS.findIndex((mission) => mission.theme === 'bayon');
 
-describe('the twenty-three missions', () => {
-  it('are twenty-three, each with its own name and a scene theme that exists', () => {
-    expect(MISSIONS).toHaveLength(23);
-    expect(new Set(MISSIONS.map((mission) => mission.name)).size).toBe(23);
+describe('the twenty-four missions', () => {
+  it('are twenty-four, each with its own name and a scene theme that exists', () => {
+    expect(MISSIONS).toHaveLength(24);
+    expect(new Set(MISSIONS.map((mission) => mission.name)).size).toBe(24);
     for (const mission of MISSIONS) {
       expect(PAINTED_THEMES[mission.theme], mission.name).toBeDefined();
     }
   });
 
-  it('walk through the six forests from sunrise to night, out into the desert, to the temples, across the lake, up the holy mountain, into Ta Prohm, up the cliff to the mountain temple, up the jungle pyramid, into the fog on Bokor, over to the island of Koh Rong, into the rose-stone citadel, through the flood to Phnom Da, up through the brick city and across the moat into Beng Mealea', () => {
+  it('walk through the six forests from sunrise to night, out into the desert, to the temples, across the lake, up the holy mountain, into Ta Prohm, up the cliff to the mountain temple, up the jungle pyramid, into the fog on Bokor, over to the island of Koh Rong, into the rose-stone citadel, through the flood to Phnom Da, up through the brick city and across the moat into Beng Mealea, and over the baray to Neak Pean', () => {
     expect(MISSIONS.slice(0, 6).map((mission) => mission.theme)).toEqual([
       'pineRidge',
       'oldGrove',
@@ -63,6 +62,7 @@ describe('the twenty-three missions', () => {
       'phnomDa',
       'samborPreiKuk',
       'bengMealea',
+      'neakPean',
     ]);
   });
 
@@ -80,7 +80,7 @@ describe('the twenty-three missions', () => {
     }
   });
 
-  it('ambush from overhead on every road with trees or towers to wait on, out of the sand on the desert ones, by boat on the lake and the old canal, out of the flood, and from behind cover on the roads from the jungle pyramid on', () => {
+  it('ambush from overhead on every road with trees or towers to wait on, out of the sand on the desert ones, by boat on the lake, the old canal and the baray, out of the flood and the pools of Neak Pean, and from behind cover on the roads from the jungle pyramid on', () => {
     expect(MISSIONS.flatMap(ambushesIn)).toEqual([
       ['Pine Ridge', 'drop'],
       ['Old Grove', 'drop'],
@@ -122,6 +122,14 @@ describe('the twenty-three missions', () => {
         ...['hide', 'hide'],
         ...['hide', 'hide'],
       ].map((ambush) => ['Beng Mealea', ambush]),
+      // the edge, the gallop, the causeway, the pools and the conduit, zone by zone
+      ...[
+        ...['surface', 'hide', 'surface'],
+        ...['boat', 'boat', 'boat'],
+        ...['surface', 'hide', 'hide'],
+        ...['surface', 'hide', 'surface'],
+        ...['surface', 'hide', 'surface'],
+      ].map((ambush) => ['Neak Pean', ambush]),
     ]);
   });
 
@@ -198,6 +206,7 @@ describe('the twenty-three missions', () => {
       'yeak',
       'singha',
       'ap',
+      'falseNaga',
     ]);
   });
 
@@ -244,7 +253,8 @@ describe('the twenty-three missions', () => {
       ).toBe(true);
     }
 
-    expect(MISSIONS.at(-2).length).toBe(Math.max(...MISSIONS.map((mission) => mission.length)));
+    const longest = MISSIONS.find((mission) => mission.theme === 'samborPreiKuk');
+    expect(longest.length).toBe(Math.max(...MISSIONS.map((mission) => mission.length)));
   });
 
   it('fill their crates with rations only, while weapon crates are off', () => {
@@ -253,28 +263,6 @@ describe('the twenty-three missions', () => {
       for (const crate of mission.crates) {
         expect(crate.item, mission.name).toBe('ration');
       }
-    }
-  });
-});
-
-describe('the enemy sprite sheets', () => {
-  it('draw every enemy type with the strips it needs', () => {
-    for (const type of Object.values(ENEMY_TYPES)) {
-      const sprite = ENEMY_SPRITES[type.sprite];
-      expect(sprite, type.name).toBeDefined();
-      for (const strip of ['idle', 'walk', 'attack', 'hurt', 'ko']) {
-        expect(sprite.strips[strip], `${type.name} ${strip}`).toBeDefined();
-      }
-
-      expect(sprite.strips.ko.frames, type.name).toBeGreaterThanOrEqual(9);
-    }
-  });
-
-  it('give every boss who stands on the ground a slam and a charge strip', () => {
-    // the lions have moves of their own only, and rush at no one, and the Ap is a ghost afloat
-    for (const [, type] of bossTypes.filter(([, { reach, floats }]) => reach && !floats)) {
-      expect(ENEMY_SPRITES[type.sprite].strips.slam, type.name).toBeDefined();
-      expect(ENEMY_SPRITES[type.sprite].strips.charge, type.name).toBeDefined();
     }
   });
 });

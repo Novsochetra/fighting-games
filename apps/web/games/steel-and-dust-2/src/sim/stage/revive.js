@@ -4,6 +4,7 @@ import { isStone } from '../bosses/stone.js';
 import { floorUnder } from '../fighters/terrain-motion.js';
 import { releaseToken } from '../fighters/tokens.js';
 import { shake } from '../fx/camera-fx.js';
+import { letGo } from '../fx/kept-gear.js';
 import { addSparks } from '../fx/particles.js';
 
 const RISE_GRACE = 150;
@@ -20,6 +21,7 @@ function throwBack(game, enemy, side) {
 
   Object.assign(enemy, { move: null, state: 'juggle', airborne: true, vy: -3 });
   enemy.vx = side * 3;
+  letGo(game, { bearer: enemy, direction: side });
 }
 
 function knockBackNearby(game, hero) {

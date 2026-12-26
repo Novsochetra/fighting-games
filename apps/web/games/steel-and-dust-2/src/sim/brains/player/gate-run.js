@@ -1,6 +1,7 @@
 import { RUN_SPEED } from '../../../config.js';
 import { jump, startMove } from '../../fighters/actions.js';
-import { missionOf } from '../../stage/mission.js';
+import { fencesIn } from '../../hazards/fences.js';
+import { currentZone, missionOf } from '../../stage/mission.js';
 import { faceAhead } from '../../stage/terrain.js';
 import { smashWall } from '../../stage/way-out.js';
 import {
@@ -19,7 +20,8 @@ const SMASH_REACH = 18;
 const ON_FOOT = new Set(['idle', 'walk', 'run', 'win']);
 
 // a raised deck between the hero and the door (a boss arena's stern, a chimney's base) is too tall
-// to walk up, so the hero jumps it as a player would, or it would run on the spot under it
+// to walk up, and a thicket (the Ap's court) holds whoever is on foot, so the hero jumps them as a
+// player would, or it would run on the spot under them
 const HOP = { vy: -6.6 };
 const HOP_REACH = 12;
 
@@ -57,14 +59,35 @@ function smash(game, player, run) {
   Object.assign(run, { phase: 'through', free: true, runUpFrom: player.x });
 }
 
+const isFenced = (game, { x, y }) =>
+  fencesIn(game, { x, y: y - 1, width: HOP_REACH, height: 1 }).length > 0;
+
+// a deck to climb, a thicket, or the edge of a deck high over a basin, where feet stop and he would run
+// on the spot
+function isHeldUp(game, player, wasAt) {
+  const isStuck = Boolean(currentZone(game).flood?.basins) && wasAt === player.x;
+
+  return (
+    isStuck || isFenced(game, player) || faceAhead(game.terrain, player, 1, HOP_REACH) !== null
+  );
+}
+
+function hopIfHeldUp(game, player, run) {
+  const { wasAt } = run;
+  run.wasAt = player.x;
+  if (isHeldUp(game, player, wasAt)) {
+    jump(game, player, HOP);
+  }
+}
+
 // the stride that would carry the hero to the doorway ends where its way through starts, where it
 // steps into a door's dark or takes off over a fence
 function runToDoorway(game, player, run) {
   const { doorway } = missionOf(game).wayOut;
   const start = startOf(doorway);
 
-  if (!player.airborne && faceAhead(game.terrain, player, 1, HOP_REACH) !== null) {
-    jump(game, player, HOP);
+  if (!player.airborne) {
+    hopIfHeldUp(game, player, run);
   }
 
   runToward(player, 1);

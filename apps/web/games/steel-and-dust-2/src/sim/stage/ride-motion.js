@@ -2,8 +2,9 @@
 // up: [ticks gathering speed, ticks slowing], unless the zone's `exit` gives its own `ease`
 const EASE = { lift: [40, 40], fall: [12, 20] };
 
+// a ride may lie still at its end for its last ticks (`rests`), its heroes still aboard
 function phaseOf(ride) {
-  const total = Math.max(1, ride.length - ride.brace);
+  const total = Math.max(1, ride.length - ride.brace - (ride.rests ?? 0));
   const [easeIn, easeOut] = ride.ease ?? EASE[ride.kind];
   const time = Math.min(total, Math.max(0, ride.time - ride.brace));
 

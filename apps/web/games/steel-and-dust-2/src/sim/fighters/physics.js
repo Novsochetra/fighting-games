@@ -1,4 +1,7 @@
 import { applyFloat } from '../bosses/ap-flight.js';
+import { letGo } from '../bosses/false-naga-lean.js';
+import { takeSeat } from '../bosses/false-naga-seat.js';
+import { countStagger } from '../bosses/false-naga-steady.js';
 import { shake } from '../fx/camera-fx.js';
 import { addDust } from '../fx/particles.js';
 import { floorBelow } from '../stage/terrain.js';
@@ -95,6 +98,12 @@ function wade(game, fighter) {
   stayInBounds(game, fighter);
   if (fighter.dripping > 0) {
     fighter.dripping--;
+  }
+
+  if (fighter.pool) {
+    countStagger(fighter);
+    letGo(game, fighter);
+    takeSeat(game, fighter);
   }
 }
 

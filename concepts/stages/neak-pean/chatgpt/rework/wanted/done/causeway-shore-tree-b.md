@@ -1,0 +1,17 @@
+Priority: 1 (the owner's own first remark, twice: "the root, the tree over the rock is cut off and so bad"; today's tree floats over the paving and looks like a Japanese garden pine)
+
+# Wanted by "causeway": the old fig that leans over the ferry's water, with the stone it grips
+
+Read `STYLE.md` in this folder first. Input pictures: `g-landing.png` (HOW: tree, roots and stones are one grown thing in one painting; its dull olive leaves and grey-brown bark) and `cw-wall-b.png` (the STONE: the same old honey-brown blocks, dark joints, stains and lichen). `../leaning-tree.png` is today's tree: only its lean to one side is wanted, NOT its flat cloud pads, its bright green or its red bark.
+
+`cw-shore-tree-b.png`, 1536x1024, 8 picture px to a game px (every art pixel is a square of 8 by 8 picture pixels, the same everywhere), so 192 by 128 px of art. One thing alone, strict flat side view at eye level, on flat pure magenta #FF00FF, touching no edge of the canvas. In the game it is about 168 wide and 122 high.
+
+ONE old Cambodian lakeside fig, not a bonsai, not a pine, not an umbrella tree:
+
+- THE TRUNK stands at the right third of the picture (its foot 118 to 146 px of art from the left edge). It is short, thick (16 to 20 px of art at the foot), split and twisted out of two or three grown-together stems, and LEANS TO THE LEFT, out over the water that is there in the game. Two heavy boughs go to the left, one short one goes up and to the right. Every bough comes out of the trunk, bends and thins to twigs. A few bare dead twigs stick out of the crown.
+- THE CROWN is loose, wide and uneven: four or five ragged masses of broad leaves of different size at different heights, open gaps of sky between and inside them, twigs and boughs seen in the gaps, thin at the edges. Hanging lower at the left over the water. About 160 px of art wide. Dull olive in three or four tones: light #8E8A52, middle #6B6C42, shade #474D34, deepest #2F3A2E. No bright green, no yellow-green, no even round balls, no flat horizontal pads in steps.
+- THE BARK is grey-brown (#7A6A55, #5C4E40, #3E352D), stained, split, with dry moss on the light side. No red, no orange.
+- THE STONE, painted in the same picture: a piece of old quay wall under the trunk's foot, 74 px of art wide (from about 92 to 166 from the left edge) and 26 high. Its TOP IS ONE LEVEL WALKED LINE, a kerb of worn blocks, free of stones and bumps, exactly 26 px of art over the piece's lowest pixel. Under the kerb two courses of old uneven blocks as in `cw-wall-b.png`: warm honey brown (#8F7655, #75603F, #5B4A34), dark joints, stains, a little lichen. Its left and right side are toothed: each course ends at another length with the whole end of a stone, never one upright line. Its lowest edge is uneven too.
+- THE ROOTS: the trunk's foot spreads. Five or six roots run out over the level kerb to both sides, lie flat on it (not higher than 5 px of art, a man walks there) and grip its edge. Four of them bend over the edge and go down the stone's face in the joints, fork, grow thinner all the way and END IN POINTS, 10 to 24 px of art down, each at another height; the longest one may hang free under the stone. No root is cut off, none ends in a straight line, none begins without the trunk. A little dry grass where the roots leave the kerb.
+
+Light from the upper left, soft morning; the darkest tone a dull brown-green, not black; matte. About 28 colours. No water, no ground shadow, no birds, no figure, no hanging lianas with leaves.

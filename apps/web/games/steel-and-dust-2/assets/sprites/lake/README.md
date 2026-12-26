@@ -32,6 +32,34 @@ palette of its own. Run it again after changing a cut-out.
 | `torch.png` | 4 × 16×22 | the flame burning on the forest pier's torch, in place of the still one painted on it (`pier-forest.png` has it taken off); its fire cut off the black and the wooden frame it was painted in | `r5/r5-torch-flame-loose.png` |
 | `egret.png` | 4 × 23×22 | an egret flapping, a flock crossing the lake's sky | `r4/r4-life-egret.png`, cut at fixed columns (its frames touch) |
 | `fish.png` | 4 × 26×27 | a fish leaping from a ring of water and diving back, between the hulls | `r4/r4-life-fish.png` |
+| `np-breakables.png` | 10 × 48×30 | Neak Pean's clay jar, roped crate, fish basket, ash pot and open crate, each whole then broken | `np_small_breakables.py` |
+| `np-fence.png` | 3 × 52×62 | Neak Pean's bamboo stake barricade: whole, leaning, stumps | the painting `barricade-break-r2b`, cut by `concepts/stages/neak-pean/scripts/np_fence.py` |
+| `np-planks.png` | 3 × 80×87 | the raiders' bamboo boardwalk that gives way: whole, cracked, snapped | `np_zone_causeway_bamboo.py` |
+| `np-horse.png`, `np-horse-poses.png`, `np-horse-far.png` | 8 × 148×116, 18 × 148×140, 8 × 54×44 | the white horse Balaha: his gallop, his poses (standing, rearing, kneeling, turning by the front, his leap ashore) and his gallop far out | `np_gallop_horse.py`, `np_gallop_poses.py` |
+| `np-buffalo.png` | 4 × 138×90 | the buffalo that swims before a raiders' raft | `np_gallop_buffalo.py` |
+| `np-tow.png` | 4 × 140×56 | the rope he draws the raft by and the loop round his neck, one for each stroke | the cradle's painted rope, bent, `np_gallop_tow.py` |
+| `np-buffalo-turn.png` | 4 × 138×90 | the same buffalo turning about in the water | `np_gallop_buffalo.py` |
+| `np-egrets.png`, `np-egrets-far.png` | 6 × 68×60, 6 × 42×38 | egrets going up from the sandbar, near and far | `np_small_egrets.py` |
+| `np-hoof-rings.png` | 4 × 48×14 | the ring where a hoof strikes the water | `np_gallop_small.py` |
+| `np-hoof-spray.png` | 4 × 36×28 | the spray off a fore hoof | ChatGPT painting `w-spouts`, `np_water_raft.py` |
+| `np-marigolds.png`, `np-gift.png` | 8 × 9×9, 4 × 32×32 | the flowers of the garland rope (six open, two wilted), and the basket the stranded throw | `np_gallop_flowers.py` |
+| `np-raft-lamp.png` | 8 × 26×40 | the lamp of the heroes' raft | `np_gallop_small.py` |
+| `np-sandbar.png` | 415×114 | the sandbar the raft goes by | `np_gallop_small.py` |
+| `np-false-naga.png` | 4 × 224×64 | the False Naga far down, that passes under the raft in the lotus field | ChatGPT's `x-swim` through the lake's tone, `np_false_naga_lake.py` |
+| `np-spray-fan.png` | 6 × 88×50 | the spray off a hind hoof | ChatGPT painting `g-bow-b`, `np_water_raft.py` |
+| `np-bow-wave.png`, `np-stern-foam.png`, `np-great-spray.png` | 6 × 104×36, 5 × 332×36, 8 × 92×78 | the wave before the raft's jars, the foam behind them, and the sheet thrown up as the rope first draws tight | ChatGPT paintings `g-bow-b`, `g-wake`, `g-sheet-b`, `np_water_raft.py` |
+| `np-leap-fish.png` | 7 × 60×56 | the water a fish breaks, and the fish going up, over and down | `np_small_fish.py` |
+| `np-fish.png` | 4 × 60×56 | the lake's own leap, at two pixels to one: the crown, then the painted carp up, over and in | `np_water_wash.py` |
+| `np-limb.png` | 364×230 | the drowned tree whose limb rakes the deck | `np_gallop_limb.py` |
+| `np-climb.png` | 5 × 124×132 | the diver coming out of the lake and up over the raft's edge | `np_gallop_climb.py` |
+| `np-covers.png` | 2 × 264×176 | the trees that pass before the island changes: the great one with its bells, and three sugar palms | `np_gallop_covers.py` |
+| `np-light-silver.png`, `np-light-gold.png` | 384×152 | the mist of the drowned forest and the low sun over the lotus field, laid over the far lake | `np_gallop_light.py` |
+| `np-elder.png`, `np-hat-man.png`, `np-boy.png`, `np-pole-boy.png`, `np-rower.png` | 7 × 88×96 each | the stranded, in seven painted poses: three of calling, ready, thrown, two of thanks (`ACTS` in `src/data/gallop-people.js`) | `np_gallop_people.py` |
+| `np-horse-mirror.png`, `np-horse-poses-mirror.png` | 8 × 148×58, 18 × 148×76 | Balaha in the lake, upside down; the game breaks him up row by row | `np_gallop_extra.py` |
+
+The rafts of the Gallop, in `../boats/`, have two of their pixels to one of the road's: `np-raft.png` (the
+heroes', 401×148, `np_gallop_raft.py`), `np-buffalo-raft.png` and `np-log-raft.png`, each with a `-break` and a
+`-wreck` (`np_gallop_rafts.py`).
 
 Phnom Da's pieces come out of `concepts/stages/phnom-da/scripts/`, and
 `src/data/crossing-sprites.js` gives their frames (`src/data/road-prop-sprites.js` those of the

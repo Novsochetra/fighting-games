@@ -6,11 +6,16 @@ export function createTintCache(createCanvas) {
   return { createCanvas, frames: new Map() };
 }
 
-function paintTint(canvas, { image, sx, sy, width, height, color }) {
+// a frame lies in its sheet as one piece, or as `parts` put together at their places in it
+function paintTint(canvas, { image, sx, sy, width, height, color, parts }) {
   const context = canvas.getContext('2d');
   context.globalCompositeOperation = 'source-over';
   context.clearRect(0, 0, width, height);
-  context.drawImage(image, sx, sy, width, height, 0, 0, width, height);
+  for (const part of parts ?? [{ sx, sy, width, height, x: 0, y: 0 }]) {
+    const { width: wide, height: tall } = part;
+    context.drawImage(image, part.sx, part.sy, wide, tall, part.x, part.y, wide, tall);
+  }
+
   context.globalCompositeOperation = 'source-in';
   context.fillStyle = color;
   context.fillRect(0, 0, width, height);

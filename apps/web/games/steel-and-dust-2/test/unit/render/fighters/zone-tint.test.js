@@ -1,7 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import { GROUND_Y } from '../../../../src/config.js';
 import { MISSIONS } from '../../../../src/data/missions/index.js';
-import { enemyTintOf, zoneEnemyTint } from '../../../../src/render/fighters/zone-tint.js';
+import {
+  enemyTintOf,
+  heroTintOf,
+  zoneEnemyTint,
+} from '../../../../src/render/fighters/zone-tint.js';
 
 const mission = MISSIONS[0];
 const [zone] = mission.zones;
@@ -112,5 +116,36 @@ describe("a zone's raiders down in its sunk places", () => {
     expect(enemyTintOf(game, view, raider(150, GROUND_Y - 32), themes)).toEqual(own);
     expect(enemyTintOf(game, view, raider(240, GROUND_Y + 16), themes)).toEqual(own);
     expect(enemyTintOf(game, view, raider(150, GROUND_Y + 16, true), themes)).toEqual(own);
+  });
+});
+
+describe('a hero struck where all round him is white water', () => {
+  const viewOf = (scene) => ({
+    backdrops: { [mission.theme]: { zoneScenes: { byName: { [zone.scene]: scene } } } },
+  });
+  const struck = { x: zone.left + 10, flashTime: 4 };
+
+  it('has a line of light round him for as long as the blow lights him up', () => {
+    const view = viewOf({ hitRim: 'brass' });
+
+    expect(heroTintOf(game, view, struck, themes)).toEqual({ rim: 'peru' });
+    expect(heroTintOf(game, view, { ...struck, flashTime: 0 }, themes)).toBeNull();
+  });
+
+  it('has a paler one while he stands with another hero, both of them dark', () => {
+    const view = viewOf({ hitRim: 'moonlit', crowdRim: 'brass' });
+    const [player, partner] = [10, 14].map((aside) => ({ x: zone.left + aside, y: 136 }));
+    const both = { ...game, player, partner, fighters: [player, partner] };
+
+    expect(heroTintOf(both, view, player, themes)).toEqual({ rim: 'peru' });
+    expect(heroTintOf(both, view, { ...player, flashTime: 4 }, themes)).toEqual({
+      rim: 'slateblue',
+    });
+    partner.x += 60;
+    expect(heroTintOf(both, view, player, themes)).toBeNull();
+  });
+
+  it('is lit up as everywhere else where the scene names none', () => {
+    expect(heroTintOf(game, viewOf({}), struck, themes)).toBeNull();
   });
 });
