@@ -2086,9 +2086,10 @@ Each Shade fights in its own style and has its own ultimate:
   strike his blow again. His ultimate has a `night` of its own, laid behind every fighter rather than
   over the raiders; where it is pitch dark, nothing in front of the fight is drawn (`isPitchDark` in
   `src/render/fighters/world-dims.js`), and its `sidePanel` is the face down the side of the screen in
-  place of the cut-in's portrait (`src/render/overlays/ult-side-panel.js`). Red Storm's Hook Pull is a
-  move with a `reel`: the blow that waits for whoever it hit, whose startup drags them in
-  (`src/sim/fighters/reel.js`). The camera stands still while he crosses the screen in his ultimate
+  place of the cut-in's portrait (`src/render/overlays/ult-side-panel.js`). Red Storm's
+  pulls are moves with a `reel`: the move that waits for whoever they hit, whose startup drags them in
+  (`src/sim/fighters/reel.js`): a kick in Pull and Kick, and no blow at all in the two that cost no
+  power (`src/data/styles/redstorm-pull.js`), so the player picks what follows. The camera stands still while he crosses the screen in his ultimate
   (`holdsScreen`), and while its cuts light up the night turns to his theme's `blackout` and the raiders
   to shapes of its `ink` (`src/sim/ultimates/black-out.js`, `raiderInk`). Thunder Master's ultimate throws nobody up once he
   has slammed them down: they lie flat until it ends (`src/sim/ultimates/throw-down.js`). A move's signature

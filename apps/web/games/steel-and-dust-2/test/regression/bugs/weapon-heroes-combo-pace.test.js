@@ -24,7 +24,7 @@ function fightWith(hero) {
 function lightStringStarts(hero) {
   const game = fightWith(hero);
   const starts = [];
-  let move = null;
+  let last = null;
   for (let i = 0; i < 200 && starts.length < STARTS_TO_SECOND_STRING; i++) {
     if (i % PRESS_EVERY === 0) {
       tap(game, 'light');
@@ -32,11 +32,12 @@ function lightStringStarts(hero) {
       runTicks(game, 1);
     }
 
-    if (game.player.move && game.player.move !== move) {
-      starts.push({ id: game.player.move.id, tick: i });
+    const id = game.player.move?.id;
+    if (id && id !== last) {
+      starts.push({ id, tick: i });
     }
 
-    move = game.player.move;
+    last = id;
   }
 
   return starts;

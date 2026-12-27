@@ -1,3 +1,4 @@
+import { REDSTORM_PULLS } from './redstorm-pull.js';
 import { REDSTORM_TECHNIQUES } from './techniques/redstorm.js';
 
 // a street fighter with a hook on a chain: the reach of a spear and the edge of a sword. He strikes
@@ -5,16 +6,17 @@ import { REDSTORM_TECHNIQUES } from './techniques/redstorm.js';
 // the sword's moves, which his grew from, are ever used
 export const REDSTORM_STYLE = {
   name: 'Crimson Chain',
-  summary: 'A hook on a long chain. Hits from far away, pulls raiders in and kicks them out.',
+  summary: 'A hook on a long chain. Pulls raiders to his feet, then he picks how to finish them.',
   tempo: { startup: 0.8, recovery: 0.85, damage: 1, hitstop: -2, reach: 5 },
   moves: {
     L1: { name: 'Hook Slash' },
-    L2: { name: 'Chain Whip', hitbox: [4, -34, 26, 22] },
+    L2: { name: 'Hook Upcut', hitbox: [4, -38, 22, 28] },
     L3: { name: 'Hook Spin' },
-    L4: { name: 'Hook Thrust', hitbox: [6, -34, 36, 14] },
+    L4: REDSTORM_PULLS.L4,
+    DL: REDSTORM_PULLS.DL,
     L5: { name: 'Rising Hook' },
     LLK: { name: 'Red Dragon' },
-    // his first two heavies keep a raider on his feet and near, in reach of the whirl or the lash
+    // his first two heavies keep a raider on his feet and near, in reach of the whirl or the rip
     K1: { name: 'Reaper', knockback: [1.2, 0] },
     K2: {
       name: 'Hook Cyclone',
@@ -26,7 +28,7 @@ export const REDSTORM_STYLE = {
       cycleTicks: 3,
       settle: 5,
     },
-    K3: { name: 'Chain Lash', hitbox: [2, -38, 34, 34], waveDamage: 0, damage: 14 },
+    K3: { name: 'Hook Rip', hitbox: [2, -40, 30, 38], waveDamage: 0, damage: 14 },
     C1: {
       name: 'Chain Throw',
       startup: 12,
@@ -64,8 +66,9 @@ export const REDSTORM_STYLE = {
   },
   techniques: REDSTORM_TECHNIQUES,
   tryCombos: [
-    'K J: Hook Pull, the hook drags them in and a kick sends them flying',
-    'J J J J J, hold ↑ to follow, Air J J J, then Air K J: the Diving Hook',
+    '↓ J: Long Pull, the hook drags them to your feet. It needs no power',
+    '↓ J, then J J J J J, hold ↑ to follow, Air J J J, then Air K J: the Diving Hook',
+    'K J: Pull and Kick, the hook drags them in and a kick sends them flying',
     'K K J: Red Whirl, a chain that hits on both sides',
     'Hold K: Chain Throw, a long hit straight ahead. Hold K to max: Red Cyclone',
   ],

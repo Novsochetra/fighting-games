@@ -1,11 +1,11 @@
 import { defineMove, normalizeMoves } from '../../moves/define-move.js';
 import { DIVE, LIFT, SPIN, THRUST } from '../technique-poses.js';
 
-// the second half of Hook Pull: the chain comes in through its startup (sim/fighters/reel.js), and
+// the second half of Pull and Kick: the chain comes in through its startup (sim/fighters/reel.js), and
 // the kick lands on whoever it brought. It answers to the same input, so it goes by the same id
 const { S1: HOOK_KICK } = normalizeMoves({
   S1: defineMove({
-    name: 'Hook Pull',
+    name: 'Pull and Kick',
     frames: [14, 5, 18],
     damage: 12,
     hitbox: [-4, -40, 32, 36],
@@ -19,7 +19,7 @@ const { S1: HOOK_KICK } = normalizeMoves({
 
 export const REDSTORM_TECHNIQUES = {
   S1: defineMove({
-    name: 'Hook Pull',
+    name: 'Pull and Kick',
     frames: [16, 7, 18],
     damage: 5,
     hitstun: 40,

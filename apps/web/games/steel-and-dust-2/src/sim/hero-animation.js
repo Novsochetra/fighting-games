@@ -81,7 +81,9 @@ function attackFrame(fighter) {
   }
 
   if (moveTime < move.startup) {
-    return [name, Math.floor((moveTime / move.startup) * strike)];
+    const from = move.drawnFrom ?? 0;
+
+    return [name, from + Math.floor((moveTime / move.startup) * (strike - from))];
   }
 
   if (move.multiHit && moveTime < move.startup + move.active) {

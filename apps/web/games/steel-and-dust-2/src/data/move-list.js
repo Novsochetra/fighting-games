@@ -65,6 +65,7 @@ export const MOVE_TAGS = [
   ['waveDamage', 'Projectile'],
   ['quakeDamage', 'Hits whole screen'],
   ['pull', 'Pulls in'],
+  ['reel', 'Drags them to you'],
   ['multiHit', 'Multi-hit'],
   ['dive', 'Dive'],
   ['low', 'Low, under shields'],

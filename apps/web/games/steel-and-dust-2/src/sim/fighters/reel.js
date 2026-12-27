@@ -1,8 +1,8 @@
 import { nudge } from './terrain-motion.js';
 
-// px ahead of him a raider he has pulled in stands, in reach of the kick that follows
+// px ahead of him a raider he has pulled in stands, in reach of whatever blow follows
 const HELD_AHEAD = 18;
-// ticks before the kick by which the chain is in
+// ticks before his next move by which the chain is in
 const IN_EARLY = 2;
 // the frame of the chain coming in for a raider at least so many px away
 const FRAMES = [
@@ -27,7 +27,7 @@ function chainFrame(fighter) {
   return ['hook_pull', frame];
 }
 
-// the hook has bitten: everyone on the chain comes in, and `move` is the blow that waits for them
+// the hook has bitten: everyone on the chain comes in, and `move` is what he does as they arrive
 export function startReel(fighter, move) {
   const caught = [...fighter.hitTargets].filter(isRaider);
   if (!caught.length) {

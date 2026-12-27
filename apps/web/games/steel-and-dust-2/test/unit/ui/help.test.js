@@ -84,7 +84,7 @@ describe('help text', () => {
     expect(html).not.toContain('id="wTabs"');
     expect(html).toContain('<b>Hook.</b> A crimson hook on a long chain.');
     expect(html).not.toContain(WEAPONS.sword.description);
-    expect(html).toContain('Own techniques: Hook Pull, Red Whirl, Storm Rise, Diving Hook.');
+    expect(html).toContain('Own techniques: Pull and Kick, Red Whirl, Storm Rise, Diving Hook.');
   });
 
   it('offers every take of the voices in the sound test', () => {

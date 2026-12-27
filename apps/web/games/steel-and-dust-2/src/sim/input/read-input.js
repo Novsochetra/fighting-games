@@ -93,11 +93,14 @@ export function expireBuffer(buffer) {
   }
 }
 
-// the hero cannot act in a hit's freeze, so a press made on impact waits it out; aging it there let
-// the freeze eat the buffer and dropped the next move of a string
+const isReelingIn = ({ state, move, moveTime }) =>
+  state === 'attack' && Boolean(move?.reelsIn) && moveTime <= move.startup;
+
+// the hero cannot act in a hit's freeze or while his chain comes in, so a press made on impact waits
+// it out; aging it there let the freeze eat the buffer and dropped the next move of a string
 export function ageBuffer(game) {
   for (const hero of heroesOf(game)) {
-    if (hero.hitstop <= 0) {
+    if (hero.hitstop <= 0 && !isReelingIn(hero)) {
       expireBuffer(inputOf(game, hero).buffer);
     }
   }
