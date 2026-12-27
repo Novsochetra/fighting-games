@@ -35,6 +35,8 @@ export const THE_CONDUIT = {
   tiles: 'np-drain',
   ambience: {
     cave: 0.7,
+    echo: 0.35,
+    calls: { bats: 16 },
     water: [
       [300, 0.35],
       [640, 0.6],

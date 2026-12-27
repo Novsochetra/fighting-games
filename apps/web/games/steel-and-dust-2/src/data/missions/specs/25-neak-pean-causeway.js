@@ -47,7 +47,7 @@ export const DROWNED_CAUSEWAY = {
   // before the last gap, or the ones on the far bank would be out of a hero's reach
   keepsIn: [60, 92],
   tiles: 'np-causeway',
-  ambience: { water: 0.35 },
+  ambience: { water: 0.35, insects: 0.06, calls: { creak: 18 } },
   ground: floors({ from: 0, to: 1152 }, GROUND),
   moats: [[at(66), at(68), 'air']],
   // up on the weir's level head: Balaha kneels before the stair

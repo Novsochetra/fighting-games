@@ -23,13 +23,12 @@ const ANSWERS = {
 // how loud each layer is with nobody about, in a fight and at its worst
 const LOUD = { walk: [1, 0.8, 0.75], fight: [0, 1, 1], fierce: [0, 0, 1] };
 
-// sixteen bars on a loop. Its layers are one song, so they start together and only their loudness
-// changes
-export const songOf = (name, { bpm, layers = Object.keys(LOUD) }) => ({
+// its layers are one song, so they start together and only their loudness changes
+export const songOf = (name, { bpm, bars = 16, layers = Object.keys(LOUD) }) => ({
   bpm,
   // the loop sits inside its file with a little of itself on both ends, so the silence an MP3
   // decoder adds in front never reaches the seam
-  loop: [100, 16 * barAt(bpm)],
+  loop: [100, bars * barAt(bpm)],
   layers: Object.fromEntries(layers.map((layer) => [`${CLIPS}${name}-${layer}.mp3`, LOUD[layer]])),
   answers: ANSWERS,
 });

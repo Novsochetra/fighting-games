@@ -57,7 +57,16 @@ export const BARAYS_EDGE = {
   screens: 3,
   keepsIn: [60, 60],
   tiles: 'np-dyke',
-  ambience: { water: 0.25 },
+  ambience: {
+    water: 0.25,
+    insects: 0.1,
+    // in the reeds of the terrace
+    frogs: [
+      [560, 0.04],
+      [760, 0.18],
+    ],
+    calls: { bell: 26 },
+  },
   ground: floors({ from: 0, to: 1152 }, GROUND),
   flood: {
     look: 'edge',

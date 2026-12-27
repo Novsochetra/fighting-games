@@ -9,6 +9,7 @@ import { FOUR_POOLS } from './25-neak-pean-pools.js';
 export const NEAK_PEAN = {
   name: 'Neak Pean',
   theme: 'neakPean',
+  score: 'neakPean',
   boss: 'falseNaga',
   shotLook: 'pk',
   knifeLook: 'npKnife',

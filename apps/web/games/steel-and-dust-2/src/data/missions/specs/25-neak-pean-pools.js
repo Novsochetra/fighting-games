@@ -18,7 +18,7 @@ export const FOUR_POOLS = {
   screens: 3,
   keepsIn: [60, 60],
   tiles: 'np-pools',
-  ambience: { water: 0.5 },
+  ambience: { water: 0.5, insects: 0.16, frogs: 0.07 },
   ground: POOLS_GROUND,
   flood: {
     look: 'pools',

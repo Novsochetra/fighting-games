@@ -15,7 +15,7 @@ export const THE_ISLAND = {
   label: 'The Island',
   scene: 'island',
   tiles: 'np-isle',
-  ambience: { water: 0.3 },
+  ambience: { water: 0.3, echo: 0.08, calls: { bell: 24 } },
   flood: {
     levels: [POOL, POOL],
     look: 'island',

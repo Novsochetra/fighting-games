@@ -35,7 +35,7 @@ export const THE_GALLOP = {
   screens: 4,
   tiles: 'np-dyke',
   materials: [[LAKE[1], at(120), 'np-causeway']],
-  ambience: { water: 0.45 },
+  ambience: { water: 0.45, calls: { creak: 12 } },
   ground: floors({ from: 0, to: 1536 }, GROUND),
   lake: LAKE,
   wash: 'jade',
