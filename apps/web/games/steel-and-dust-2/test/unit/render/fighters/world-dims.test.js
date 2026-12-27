@@ -6,6 +6,7 @@ import {
   raiderInk,
 } from '../../../../src/render/fighters/world-dims.js';
 import { HERO_THEMES } from '../../../../src/art/hero-themes.js';
+import { LAND_ALL_AT, STILL_AT } from '../../../../src/sim/ultimates/blossom-timing.js';
 import { LAND_AT, WAVE_AT } from '../../../../src/sim/ultimates/crew-timing.js';
 import {
   BLAST_AT as GREAT_CROSS_AT,
@@ -62,6 +63,14 @@ describe('the dark an ultimate lays over the world', () => {
     expect(isPitchDark(loosing('bluetiger', { stateTime: CYCLONE_DARK_AT }))).toBe(true);
     expect(isPitchDark(loosing('bluetiger', { stateTime: CYCLONE_DARK_AT - 1 }))).toBe(false);
     expect(isPitchDark(loosing('bluetiger', { stateTime: BLAST_AT }))).toBe(false);
+  });
+
+  it('is only the tree, the moon and the fighters while Blossom Ronin stands still, the raiders dark shapes', () => {
+    const { ink } = HERO_THEMES.blossomronin.ult;
+    expect(isPitchDark(loosing('blossomronin', { stateTime: STILL_AT - 1 }))).toBe(false);
+    expect(isPitchDark(loosing('blossomronin', { stateTime: STILL_AT }))).toBe(true);
+    expect(raiderInk(loosing('blossomronin', { stateTime: STILL_AT }))).toBe(ink);
+    expect(isPitchDark(loosing('blossomronin', { stateTime: LAND_ALL_AT }))).toBe(false);
   });
 
   it('leaves the raiders their own colours in every other black', () => {

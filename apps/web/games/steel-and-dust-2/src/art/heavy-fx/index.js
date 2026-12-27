@@ -10,6 +10,7 @@ import { REDSTORM_HEAVY_ART } from './redstorm.js';
 import { THUNDERMASTER_HEAVY_ART } from './thundermaster.js';
 import { BLUETIGER_HEAVY_ART } from './bluetiger.js';
 import { NIGHTVIPER_HEAVY_ART } from './nightviper.js';
+import { BLOSSOMRONIN_HEAVY_ART } from './blossomronin.js';
 
 export const HEAVY_ART = {
   moss: MOSS_HEAVY_ART,
@@ -24,4 +25,5 @@ export const HEAVY_ART = {
   thundermaster: THUNDERMASTER_HEAVY_ART,
   bluetiger: BLUETIGER_HEAVY_ART,
   nightviper: NIGHTVIPER_HEAVY_ART,
+  blossomronin: BLOSSOMRONIN_HEAVY_ART,
 };

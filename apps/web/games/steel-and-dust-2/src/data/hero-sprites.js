@@ -77,6 +77,16 @@ export const HERO_SPRITES = {
     twin_lunge: 5,
     blade_dance: 11,
     blade_air: 10,
+    moon_slide: 11,
+    petal_ring: 12,
+    rising_blossom: 11,
+    falling_petal: 8,
+    twin_moons: 7,
+    turning_cut: 8,
+    low_moon: 6,
+    running_cut: 6,
+    white_moon: 7,
+    blossom_drop: 8,
   },
 };
 
@@ -96,6 +106,9 @@ export const frameCount = (name) => HERO_SPRITES.frames[name] ?? HERO_SPRITES.ow
 
 // a hero's feet stand in the middle of his frame, however wide it is
 export const frameWidthOf = (hero) => hero.frameWidth ?? HERO_SPRITES.frameWidth;
+
+// px from his feet to the bottom of his frame, however tall it is
+export const footRoomOf = (hero) => hero.footRoom ?? HERO_SPRITES.frameHeight - HERO_SPRITES.feetY;
 
 export const stripRows = (name, hero) =>
   ONE_ROW_STRIPS.has(name) || hero.keepsWeapon ? 1 : WEAPON_IDS.length;

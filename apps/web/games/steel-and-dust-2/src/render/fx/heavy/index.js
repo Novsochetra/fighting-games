@@ -10,6 +10,7 @@ import { REDSTORM_HEAVY_RENDER } from './redstorm.js';
 import { THUNDERMASTER_HEAVY_RENDER } from './thundermaster.js';
 import { BLUETIGER_HEAVY_RENDER } from './bluetiger.js';
 import { NIGHTVIPER_HEAVY_RENDER } from './nightviper.js';
+import { BLOSSOMRONIN_HEAVY_RENDER } from './blossomronin.js';
 
 export const HEAVY_RENDERS = {
   moss: MOSS_HEAVY_RENDER,
@@ -24,6 +25,7 @@ export const HEAVY_RENDERS = {
   thundermaster: THUNDERMASTER_HEAVY_RENDER,
   bluetiger: BLUETIGER_HEAVY_RENDER,
   nightviper: NIGHTVIPER_HEAVY_RENDER,
+  blossomronin: BLOSSOMRONIN_HEAVY_RENDER,
 };
 
 // every Shade's own particle kinds, drawn beside the shared ones (particles.js)

@@ -40,6 +40,13 @@ describe('a boss who is beaten', () => {
   });
 });
 
+describe('a hero gone in the middle of his ultimate', () => {
+  it('is not drawn, nor his shadow', () => {
+    expect(drawn('khan', { vanished: false }).isSeen).toBe(true);
+    expect(drawn('khan', { vanished: true })).toEqual({ isSeen: false, shadows: [] });
+  });
+});
+
 describe("a boss's shadow", () => {
   it('lies on the road under one who stands on it', () => {
     const [shadow, ...more] = drawn('khan').shadows;

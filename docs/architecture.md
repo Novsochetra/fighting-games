@@ -2049,13 +2049,15 @@ the Angkor Warrior's gold dav, a sword too, and Bokator's and Break Spin's fists
 (`takeOwnWeapon` in `src/sim/fighters/loadout.js`, given by `resetRun` and again by `startPlay`,
 since the road is set up before the hero is picked); a weapon picked up breaks after its hits and
 leaves the hero their own again. A hero marked `keepsWeapon` (Break Spin, Red Storm, Thunder Master, Blue
-Tiger, Night Viper) takes up no other: a weapon he finds fills his ULT bar a little (`burnWeapon` in `src/sim/items/pickups.js`), his strips
+Tiger, Night Viper, Blossom Ronin) takes up no other: a weapon he finds fills his ULT bar a little (`burnWeapon` in `src/sim/items/pickups.js`), his strips
 have one row for every weapon (`stripRows`), and strips only he has are named in his `ownStrips`. Red
 Storm and Thunder Master fight with the sword's moves, reshaped, but an `ownWeapon` gives the name and
 the painted icon of the hook or the staff (`shownWeapon` in `src/data/weapons/own-weapon.js`), the
 staff's says how it sounds too (`weaponOf` in `src/sim/fighters/loadout.js`). Blue Tiger fights with the
 bare-hand moves, reshaped, and his `ownWeapon` is his nunchaku; Night Viper with the sword's, and hers
-is her pair of short swords. All four need frames of a `frameWidth` of their own.
+is her pair of short swords; Blossom Ronin with the sword's too, and his is his very long sword. All five
+need frames of a `frameWidth` of their own, and Blossom Ronin's cuts sweep lower than his feet, so his
+frames leave a `footRoom` under them.
 
 Each Shade fights in its own style and has its own ultimate:
 
@@ -2094,11 +2096,14 @@ Each Shade fights in its own style and has its own ultimate:
   (`holdsScreen`), and while its cuts light up the night turns to his theme's `blackout` and the raiders
   to shapes of its `ink` (`src/sim/ultimates/black-out.js`, `raiderInk`). Thunder Master's ultimate throws nobody up once he
   has slammed them down: they lie flat until it ends (`src/sim/ultimates/throw-down.js`).
-  He, Blue Tiger and Night Viper go from raider to raider blow by blow: each lists its blows in its data,
-  and `blow-list.js`, `blow-rush.js` and `keep-up.js` in `src/sim/ultimates/` time them, move the hero and
-  hold the raiders in the air; `air-lift.js` has the lift, the climb and the drop that Blue Tiger and Night
-  Viper share. She then stands in one place after another round the raiders in her storm of cuts, so the
-  camera stands still for it (`blowRush.still`). A move's signature
+  He, Blue Tiger, Night Viper and Blossom Ronin go from raider to raider blow by blow: each lists its blows
+  in its data, and `blow-list.js`, `blow-rush.js` and `keep-up.js` in `src/sim/ultimates/` time them, move
+  the hero and hold the raiders in the air; `air-lift.js` has the lift, the climb and the drop that Blue
+  Tiger and Night Viper share. She then stands in one place after another round the raiders in her storm of
+  cuts, and he is on every side of them in turn, so the camera stands still for both (`blowRush.still`).
+  He is `vanished` between the first petals and his first cut, so nobody draws him or his shadow, and his
+  cherry tree is one burst `behind` the fighters, held as long as they hang there
+  (`src/sim/ultimates/silent-blossom.js`). A move's signature
   (`thorns`, `fireflies`, `stags`, `pillars`, `lions`, `soldiers`, and the name call-out of a
   `technique`) fires on its first active frame; a style's `weapons` patch marks every move of one
   weapon (the Ember Shade's spear moves all carry `feathers`, a burst where each hit lands); what a landed move leaves on the raider is in

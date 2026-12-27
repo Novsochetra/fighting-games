@@ -1,0 +1,66 @@
+import { BLOSSOMRONIN_TECHNIQUES } from './techniques/blossomronin.js';
+
+// a masterless swordsman with a sword as long as he is tall: he strikes from outside a raider's reach
+// and moves on before they turn. He keeps to his own weapon, so only the sword's moves, which his grew
+// from, are ever used
+export const BLOSSOMRONIN_STYLE = {
+  name: 'Falling Blossom',
+  summary: 'A very long sword. Wide, fast cuts that leave a trail of petals.',
+  tempo: { startup: 0.8, recovery: 0.85, damage: 1, hitstop: -2, reach: 3 },
+  moves: {
+    L1: { name: 'Rising Cut', hitbox: [0, -42, 32, 40] },
+    L2: { name: 'Falling Cut', hitbox: [2, -44, 30, 44] },
+    L3: { name: 'Turning Moon', hitbox: [-32, -30, 66, 22] },
+    L4: { name: 'Needle', hitbox: [4, -28, 54, 14] },
+    L5: { name: 'Moonrise' },
+    LLK: { name: 'White Moonrise' },
+    K1: { name: 'Overhead Cut', hitbox: [2, -48, 27, 48] },
+    K2: {
+      name: 'Twin Moons',
+      active: 14,
+      multiHit: 5,
+      knockback: [0.5, 0],
+      finalKnockback: [0.8, 0],
+      knockdown: false,
+      hitbox: [-6, -46, 50, 46],
+      sprite: ['twin_moons', 1],
+      cycle: [1, 4],
+      cycleTicks: 4,
+      settle: 5,
+    },
+    K3: {
+      name: 'Turning Blossom',
+      hitbox: [-22, -38, 84, 38],
+      knockback: [0.3, -4.6],
+      waveDamage: 0,
+      damage: 14,
+      sprite: ['turning_cut', 4],
+      settle: 5,
+    },
+    C1: { name: 'Straight Needle', hitbox: [4, -28, 58, 14] },
+    C2: {
+      name: 'White Moon',
+      hitbox: [-14, -48, 70, 48],
+      waveDamage: 0,
+      sprite: ['white_moon', 2],
+      settle: 3,
+    },
+    UK: { name: 'Sky Moon', hitbox: [-4, -56, 40, 56] },
+    UL: { name: 'Lifting Moon' },
+    DA: { name: 'Running Cut', hitbox: [-6, -46, 34, 46], sprite: ['running_cut', 2], settle: 3 },
+    DL: { name: 'Low Moon', hitbox: [-20, -16, 48, 16], sprite: ['low_moon', 2], settle: 3 },
+    AL: { name: 'Air Cut', hitbox: [0, -34, 28, 34] },
+    AL2: { name: 'Air Moon', hitbox: [-14, -28, 42, 30] },
+    AL3: { name: 'Air Turn' },
+    AK: { name: 'Falling Moon', hitbox: [0, -40, 28, 42] },
+    ADK: { name: 'Blossom Drop', sprite: ['blossom_drop', 3], settle: 4 },
+    ADL: { name: 'Pogo Point' },
+  },
+  techniques: BLOSSOMRONIN_TECHNIQUES,
+  tryCombos: [
+    'K J: Moon Cut, he slides past them behind one great pink moon',
+    'K K J: Petal Ring, the long sword goes round him and hits on both sides',
+    'J J J J J, hold ↑ to follow, Air J J J, then Air K J: Falling Petal',
+    'Hold K to max: White Moon, one wide cut that reaches far',
+  ],
+};

@@ -26,6 +26,7 @@ describe('the ultimates', () => {
       'Wrath of Thunder',
       'Blue Cyclone',
       'Night of Blades',
+      'Silent Blossom',
     ]);
     expect(ultimateOf('nobody')).toBe(ULTIMATES.moss);
   });
@@ -68,6 +69,7 @@ describe('the ultimates', () => {
       'thundermaster',
       'bluetiger',
       'nightviper',
+      'blossomronin',
     ]);
   });
 

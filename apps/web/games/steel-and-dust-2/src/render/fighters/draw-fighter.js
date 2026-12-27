@@ -20,15 +20,17 @@ import { isBossWindingUp, isTelegraphing } from './windup.js';
 // beaten, one who yields and lions that go home stay whole in sight
 const staysInSight = ({ resting, yielding }) => Boolean(resting || yielding);
 
-// knocked-out raiders blink out; the hero blinks while invincible after a hit
+const isBlinkingAway = (fighter) =>
+  fighter.state === 'ko' &&
+  !fighter.airborne &&
+  !staysInSight(fighter) &&
+  fighter.stateTime > 30 &&
+  Boolean((fighter.stateTime >> 2) % 2);
+
+// knocked-out raiders blink out; the hero blinks while invincible after a hit, and is not there at all
+// while he has `vanished` in his ultimate
 export function isBlinkedOut(fighter, tickCount) {
-  if (
-    fighter.state === 'ko' &&
-    !fighter.airborne &&
-    !staysInSight(fighter) &&
-    fighter.stateTime > 30 &&
-    (fighter.stateTime >> 2) % 2
-  ) {
+  if (fighter.vanished || isBlinkingAway(fighter)) {
     return true;
   }
 

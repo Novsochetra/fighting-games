@@ -13,6 +13,7 @@ import { REDSTORM_STYLE } from './redstorm.js';
 import { THUNDERMASTER_STYLE } from './thundermaster.js';
 import { BLUETIGER_STYLE } from './bluetiger.js';
 import { NIGHTVIPER_STYLE } from './nightviper.js';
+import { BLOSSOMRONIN_STYLE } from './blossomronin.js';
 
 export const STYLES = {
   moss: MOSS_STYLE,
@@ -27,6 +28,7 @@ export const STYLES = {
   thundermaster: THUNDERMASTER_STYLE,
   bluetiger: BLUETIGER_STYLE,
   nightviper: NIGHTVIPER_STYLE,
+  blossomronin: BLOSSOMRONIN_STYLE,
 };
 
 // every Shade's take on every weapon, built once: STYLED_MOVES[heroId][weaponId][moveId]

@@ -100,6 +100,10 @@
   color: var(--color-hero-nightviper);
 }
 
+.board-hero[data-hero='blossomronin'] {
+  color: var(--color-hero-blossomronin);
+}
+
 .board-empty,
 .board-note {
   margin: 10px 0 0;

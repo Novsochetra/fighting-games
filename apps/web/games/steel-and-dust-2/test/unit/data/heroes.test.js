@@ -5,7 +5,7 @@ import { DEFAULT_HERO, HEROES, heroById } from '../../../src/data/heroes.js';
 import { defaultSettings } from '../../../src/data/settings.js';
 
 describe('the heroes', () => {
-  it('offers five Shades, two Khmer fighters, four street fighters and an old master, each with its own sprite folder and colors', () => {
+  it('offers five Shades, two Khmer fighters, four street fighters, an old master and a ronin, each with its own sprite folder and colors', () => {
     expect(HEROES.map((hero) => hero.id)).toEqual([
       'moss',
       'firefly',
@@ -19,8 +19,9 @@ describe('the heroes', () => {
       'thundermaster',
       'bluetiger',
       'nightviper',
+      'blossomronin',
     ]);
-    expect(new Set(HEROES.map((hero) => hero.directory)).size).toBe(12);
+    expect(new Set(HEROES.map((hero) => hero.directory)).size).toBe(13);
     for (const hero of HEROES) {
       expect(HERO_THEMES[hero.id], hero.id).toBeDefined();
     }

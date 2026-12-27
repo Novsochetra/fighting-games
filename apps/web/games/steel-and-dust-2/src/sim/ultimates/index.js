@@ -13,6 +13,7 @@ import { runThousandCuts } from './thousand-cuts.js';
 import { runPhoenixPyre } from './phoenix-pyre.js';
 import { runPoundingLion } from './pounding-lion.js';
 import { runShadowCrew } from './shadow-crew.js';
+import { runSilentBlossom } from './silent-blossom.js';
 import { runStampede } from './stampede.js';
 import { runSwarmNova } from './swarm-nova.js';
 import { runThornwood } from './thornwood.js';
@@ -32,6 +33,7 @@ const RUN_BY_HERO = {
   thundermaster: runWrathOfThunder,
   bluetiger: runBlueCyclone,
   nightviper: runNightOfBlades,
+  blossomronin: runSilentBlossom,
 };
 
 export function startUlt(game, player) {

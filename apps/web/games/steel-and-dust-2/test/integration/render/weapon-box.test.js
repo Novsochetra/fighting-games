@@ -59,6 +59,13 @@ describe('the weapon box', () => {
     expect(boxStamps(view)).toEqual([expect.stringContaining('weapon|Twin Swords|')]);
   });
 
+  it("shows Blossom Ronin's own painted sword, by its own name", () => {
+    const { images, view, draw } = weaponBoxOf('blossomronin');
+    images.loadAll();
+    expect(draw().some((call) => call.includes('img(blossomroninSword.png'))).toBe(true);
+    expect(boxStamps(view)).toEqual([expect.stringContaining('weapon|Nodachi|')]);
+  });
+
   it('makes the box again once the hook has loaded', () => {
     const { images, view, draw } = weaponBoxOf('redstorm');
     images.loadWhere((src) => !isHook(src));

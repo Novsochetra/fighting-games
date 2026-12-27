@@ -7,6 +7,7 @@ import { NIGHT_OF_BLADES } from './night-of-blades.js';
 import { PHOENIX_PYRE } from './phoenix-pyre.js';
 import { POUNDING_LION } from './pounding-lion.js';
 import { SHADOW_CREW } from './shadow-crew.js';
+import { SILENT_BLOSSOM } from './silent-blossom.js';
 import { STAMPEDE } from './stampede.js';
 import { SWARM_NOVA } from './swarm-nova.js';
 import { THORNWOOD } from './thornwood.js';
@@ -25,6 +26,7 @@ export const ULTIMATES = {
   thundermaster: WRATH_OF_THUNDER,
   bluetiger: BLUE_CYCLONE,
   nightviper: NIGHT_OF_BLADES,
+  blossomronin: SILENT_BLOSSOM,
 };
 
 export const ULT_START_STATES = new Set([

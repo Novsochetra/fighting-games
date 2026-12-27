@@ -1,6 +1,7 @@
 // written by tools/pack_hero_strips.py: run it again after adding a Shade
 import { PIECES as angkor } from './angkor.js';
 import { PIECES as antler } from './antler.js';
+import { PIECES as blossomronin } from './blossomronin.js';
 import { PIECES as blue } from './blue.js';
 import { PIECES as bluetiger } from './bluetiger.js';
 import { PIECES as bokator } from './bokator.js';
@@ -15,6 +16,7 @@ import { PIECES as thundermaster } from './thundermaster.js';
 export const HERO_ATLAS = {
   angkor,
   antler,
+  blossomronin,
   blue,
   bluetiger,
   bokator,

@@ -14,4 +14,5 @@ export const FACE_FX_SPRITES = {
   thundermasterFace: face(404),
   bluetigerFace: face(404),
   nightviperFace: face(432),
+  blossomroninFace: face(432),
 };

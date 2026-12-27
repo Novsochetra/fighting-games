@@ -4,10 +4,9 @@ export const drawnCards = (folder) => ({
   middle: `${folder}card_pose.png`,
 });
 
-// the heroes who are no Shades and no Khmer fighters, laid out as HEROES's: four street fighters,
-// Break Spin the dancer, Red Storm with his hook on a chain, Blue Tiger with his nunchaku and Night
-// Viper with her two swords, and Thunder Master, an old master with an iron staff; each keeps to a
-// weapon of their own
+// the first of the heroes who are no Shades and no Khmer fighters, laid out as HEROES's: three street
+// fighters, Break Spin the dancer, Red Storm with his hook on a chain and Blue Tiger with his nunchaku,
+// and Thunder Master, an old master with an iron staff; each keeps to a weapon of his own
 export const FIGHTER_HEROES = [
   {
     id: 'breakspin',
@@ -102,33 +101,5 @@ export const FIGHTER_HEROES = [
     ],
     frameWidth: 256,
     cards: drawnCards('assets/sprites/heroes/bluetiger/'),
-  },
-  {
-    id: 'nightviper',
-    name: 'Night Viper',
-    tagline: 'Two swords, and you see neither coming',
-    weapon: 'sword',
-    keepsWeapon: true,
-    ownWeapon: {
-      name: 'Twin Swords',
-      shortName: 'Twins',
-      description: 'Two short swords that never rest. Close and very fast, violet in the dark.',
-      icon: 'nightviperSwords',
-    },
-    directory: 'assets/sprites/heroes/nightviper/arsenal/',
-    ultStrip: 'assets/sprites/heroes/nightviper/arsenal/hero_ult.png',
-    ownStrips: [
-      'violet_arrow',
-      'viper_ring',
-      'violet_rise',
-      'fang_drop',
-      'cross_cuts',
-      'moon_cut',
-      'twin_lunge',
-      'blade_dance',
-      'blade_air',
-    ],
-    frameWidth: 288,
-    cards: drawnCards('assets/sprites/heroes/nightviper/'),
   },
 ];

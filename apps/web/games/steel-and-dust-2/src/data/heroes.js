@@ -1,4 +1,5 @@
 import { drawnCards, FIGHTER_HEROES } from './heroes-fighters.js';
+import { SWORD_HEROES } from './heroes-swords.js';
 
 // the hero select's art: the side cards' idle loop and the middle card's; a Shade's are the sword
 // row of its own idle and win strips, cut out by tools/pack_hero_strips.py (`cutFrom`), so the menu
@@ -10,17 +11,18 @@ const shadeCards = (folder) => ({
 });
 
 // the heroes the player can pick, five Shades, two Khmer fighters, Bokator and the Angkor Warrior, and
-// the fighters of heroes-fighters.js; each has its own sprite set and effect colors, a fighting style
-// (data/styles/) and an ultimate (data/ultimates/); the Moss, Firefly, Antler Spirit and Blue Shades'
-// ultimate is dressed in their
-// element by the same bake as their other strips, so it is drawn from their arsenal too; Bokator
-// fights his bare-handed from his own strips, so he has no ultimate strip; `weapon` is the hero's
+// the fighters of heroes-fighters.js and heroes-swords.js; each has its own sprite set and effect
+// colors, a fighting style (data/styles/) and an ultimate (data/ultimates/); the Moss, Firefly,
+// Antler Spirit and Blue Shades' ultimate is dressed in their element by the same bake as their
+// other strips, so it is drawn from their arsenal too; Bokator fights his bare-handed from his own
+// strips, so he has no ultimate strip; `weapon` is the hero's
 // own, in hand from the start and never broken: the Shades' sword, Bokator's fists and the Angkor
 // Warrior's gold dav, drawn in his sword row as on his card and in his ultimate; `keepsWeapon` marks
 // one who takes up no other (a weapon he finds fills his ULT bar), so his strips have one row, and
 // `ownWeapon` is what his is called where it is not one of the four, and how it sounds where it
-// sounds like none of them, its `shortName` what the weapon box has room for; `ownStrips` are the strips only he has, and `frameWidth` the width of his
-// frames where a chain or a staff needs more room than the others'
+// sounds like none of them, its `shortName` what the weapon box has room for; `ownStrips` are the
+// strips only he has, `frameWidth` the width of his frames where a chain or a staff needs more room
+// than the others', and `footRoom` the px under his feet where his blade sweeps lower than them
 export const HEROES = [
   {
     id: 'moss',
@@ -87,6 +89,7 @@ export const HEROES = [
     cards: drawnCards('assets/sprites/heroes/angkor/'),
   },
   ...FIGHTER_HEROES,
+  ...SWORD_HEROES,
 ];
 
 export const DEFAULT_HERO = 'moss';

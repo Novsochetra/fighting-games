@@ -34,6 +34,7 @@ const HEROES_WITH_DRAWN_CARDS = [
   'thundermaster',
   'bluetiger',
   'nightviper',
+  'blossomronin',
 ];
 const LOOPS = HEROES_WITH_DRAWN_CARDS.flatMap((hero) => [
   [hero, 'card_pose.png'],

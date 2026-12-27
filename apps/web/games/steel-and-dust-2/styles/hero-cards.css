@@ -76,6 +76,10 @@
   --accent: var(--color-hero-nightviper);
 }
 
+.hero-card[data-hero='blossomronin'] {
+  --accent: var(--color-hero-blossomronin);
+}
+
 /* the middle hero stands in a pool of their own light */
 .hero-card[data-depth='0'] {
   z-index: 3;
@@ -152,16 +156,18 @@
     drop-shadow(0 0 var(--glow-spread) color-mix(in srgb, var(--accent) 55%, transparent));
 }
 
-/* Bokator's, the Angkor Warrior's, Break Spin's, Red Storm's, Thunder Master's, Blue Tiger's and Night
-   Viper's frames are 112 px tall with their feet in the same place, so their window starts 32 px lower;
-   on the side cards they bounce in their guard, one row of six drawn frames (card_idle.png, from tools/hero_cards) */
+/* Bokator's, the Angkor Warrior's, Break Spin's, Red Storm's, Thunder Master's, Blue Tiger's, Night
+   Viper's and Blossom Ronin's frames are 112 px tall with their feet in the same place, so their window
+   starts 32 px lower; on the side cards they bounce in their guard, one row of six drawn frames
+   (card_idle.png, from tools/hero_cards) */
 .hero-card[data-hero='bokator'] .hero-art,
 .hero-card[data-hero='angkor'] .hero-art,
 .hero-card[data-hero='breakspin'] .hero-art,
 .hero-card[data-hero='redstorm'] .hero-art,
 .hero-card[data-hero='thundermaster'] .hero-art,
 .hero-card[data-hero='bluetiger'] .hero-art,
-.hero-card[data-hero='nightviper'] .hero-art {
+.hero-card[data-hero='nightviper'] .hero-art,
+.hero-card[data-hero='blossomronin'] .hero-art {
   background-size: calc(var(--px) * 768px) calc(var(--px) * 112px);
   background-position: 0 calc(var(--px) * -32px);
 }
@@ -175,7 +181,8 @@
 .hero-card[data-hero='redstorm'][data-depth='0'] .hero-art,
 .hero-card[data-hero='thundermaster'][data-depth='0'] .hero-art,
 .hero-card[data-hero='bluetiger'][data-depth='0'] .hero-art,
-.hero-card[data-hero='nightviper'][data-depth='0'] .hero-art {
+.hero-card[data-hero='nightviper'][data-depth='0'] .hero-art,
+.hero-card[data-hero='blossomronin'][data-depth='0'] .hero-art {
   position: relative;
   z-index: 1;
   animation: hero-idle var(--duration-sprite-idle) var(--easing-step-6) infinite;

@@ -21,25 +21,53 @@ describe('the hero carousel on the real page', () => {
 
   it('opens on the hero played last, in the middle, with the others round it', () => {
     expect(middle()).toBe('moss');
-    expect(slots()).toEqual(['0', '1', '2', '3', '4', '5', '6', '-5', '-4', '-3', '-2', '-1']);
-    expect(card('nightviper').dataset.depth).toBe('1');
-    expect(card('bluetiger').dataset.depth).toBe('2');
+    expect(slots()).toEqual([
+      '0',
+      '1',
+      '2',
+      '3',
+      '4',
+      '5',
+      '6',
+      '-6',
+      '-5',
+      '-4',
+      '-3',
+      '-2',
+      '-1',
+    ]);
+    expect(card('blossomronin').dataset.depth).toBe('1');
+    expect(card('nightviper').dataset.depth).toBe('2');
     expect(card('blue').dataset.depth).toBe('3');
-    expect(card('thundermaster').dataset.depth).toBe('3');
+    expect(card('bluetiger').dataset.depth).toBe('3');
   });
 
   it('loops round the heroes with left and right, never landing on Back', () => {
     page.key('ArrowLeft');
-    expect(middle()).toBe('nightviper');
-    expect(selected().dataset.hero).toBe('nightviper');
-    for (let step = 0; step < 12; step++) {
+    expect(middle()).toBe('blossomronin');
+    expect(selected().dataset.hero).toBe('blossomronin');
+    for (let step = 0; step < 13; step++) {
       page.key('ArrowRight');
     }
 
-    expect(middle()).toBe('nightviper');
+    expect(middle()).toBe('blossomronin');
     page.key('ArrowRight');
     expect(middle()).toBe('moss');
-    expect(slots()).toEqual(['0', '1', '2', '3', '4', '5', '-6', '-5', '-4', '-3', '-2', '-1']);
+    expect(slots()).toEqual([
+      '0',
+      '1',
+      '2',
+      '3',
+      '4',
+      '5',
+      '6',
+      '-6',
+      '-5',
+      '-4',
+      '-3',
+      '-2',
+      '-1',
+    ]);
     expect(document.querySelector('.hero-card.wrap')).toBeNull();
   });
 
@@ -69,7 +97,7 @@ describe('the hero carousel on the real page', () => {
     expect(middle()).toBe('firefly');
     document.querySelector('[data-step="-1"]').click();
     document.querySelector('[data-step="-1"]').click();
-    expect(middle()).toBe('nightviper');
+    expect(middle()).toBe('blossomronin');
     expect(page.game.mode).toBe('title');
   });
 

@@ -115,4 +115,23 @@ export const FIGHTER_THEMES = {
       flash: '#f8f0ff',
     },
   },
+  // cherry pink over a plum night. Under the tree the night is `blackout`, the colour the picture ends
+  // in, and the raiders stand in `ink`
+  blossomronin: {
+    blade: '#ff5fae',
+    glow: '#ff8ac6',
+    glowDim: '#a01460',
+    spark: '#ffe6f3',
+    aura: { every: 9, color: '#ffb3d9' },
+    ult: {
+      dim: '#0d0310',
+      blackout: '#16091b',
+      ink: '#2c0c2b',
+      band: '#3a0a2a',
+      edge: '#ffb3d9',
+      streak: '#dc1f86',
+      title: '#ffe6f3',
+      flash: '#fff3fa',
+    },
+  },
 };

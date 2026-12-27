@@ -1,6 +1,12 @@
 import { RENDER_SCALE } from '../../config.js';
 import { HERO_ATLAS } from '../../data/hero-atlas/index.js';
-import { frameWidthOf, HERO_SPRITES, packedStripPath, stripsOf } from '../../data/hero-sprites.js';
+import {
+  footRoomOf,
+  frameWidthOf,
+  HERO_SPRITES,
+  packedStripPath,
+  stripsOf,
+} from '../../data/hero-sprites.js';
 import { createTintCache, frameSource } from './tint.js';
 
 // a strip that fails to load settles the sheet too, so a missing file cannot hold the loading
@@ -30,7 +36,8 @@ export function loadHeroSprites({ createImage, createCanvas, baseUrl, hero, them
   const tints = createTintCache(createCanvas);
   const pieces = HERO_ATLAS[hero.id];
   const feetX = frameWidthOf(hero) / 2;
-  const sheet = { images: {}, pieces, feetX, tints, ready: false, settled: false, theme };
+  const footRoom = footRoomOf(hero);
+  const sheet = { images: {}, pieces, feetX, footRoom, tints, ready: false, settled: false, theme };
   const names = stripsOf(hero);
   for (const name of names) {
     sheet.images[name] = createImage();
@@ -45,12 +52,11 @@ export function loadHeroSprites({ createImage, createCanvas, baseUrl, hero, them
 }
 
 // a hero whose sword reaches higher than the Shades' frames has taller ones, and the feet keep the
-// same gap above the frame's bottom edge
+// same gap above the frame's bottom edge (`footRoom`, wider where his arcs sweep under his feet)
 export function frameBox(sheet, name) {
-  const { frameHeight, feetY } = HERO_SPRITES;
   const height = sheet.pieces[name][0];
 
-  return { frameHeight: height, feetX: sheet.feetX, feetY: height - (frameHeight - feetY) };
+  return { frameHeight: height, feetX: sheet.feetX, feetY: height - sheet.footRoom };
 }
 
 function drawPiece(context, source, { piece, box, x, y, facing }) {

@@ -52,7 +52,7 @@ describe('the light strings of the heroes with long weapons', () => {
     Math.random = originalRandom;
   });
 
-  it.each(['redstorm', 'thundermaster', 'bluetiger', 'nightviper'])(
+  it.each(['redstorm', 'thundermaster', 'bluetiger', 'nightviper', 'blossomronin'])(
     'keep near the pace of Break Spin: %s',
     (hero) => {
       const quick = lightStringStarts('breakspin');

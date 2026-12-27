@@ -61,6 +61,13 @@ describe("the strips a hero's sheet loads", () => {
     expect(frameWidthOf(viper)).toBe(288);
   });
 
+  it("loads Blossom Ronin's own strips in frames wide enough for his very long sword", () => {
+    const ronin = heroById('blossomronin');
+    expect(stripsOf(ronin)).toEqual(expect.arrayContaining(ronin.ownStrips));
+    expect(ronin.ownStrips.map(frameCount)).toEqual([11, 12, 11, 8, 7, 8, 6, 6, 7, 8]);
+    expect(frameWidthOf(ronin)).toBe(272);
+  });
+
   it('has a row for every weapon, but one for a hero who keeps his own and for an ultimate', () => {
     expect(stripRows('idle', heroById('moss'))).toBe(WEAPON_IDS.length);
     expect(stripRows('ult', heroById('moss'))).toBe(1);
@@ -69,5 +76,6 @@ describe("the strips a hero's sheet loads", () => {
     expect(stripRows('idle', heroById('thundermaster'))).toBe(1);
     expect(stripRows('idle', heroById('bluetiger'))).toBe(1);
     expect(stripRows('idle', heroById('nightviper'))).toBe(1);
+    expect(stripRows('idle', heroById('blossomronin'))).toBe(1);
   });
 });
