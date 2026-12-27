@@ -3,8 +3,9 @@ import { missionAt } from '../../../data/missions/index.js';
 import { findLast, lastOf } from '../../../lib/lists.js';
 import { clamp } from '../../../lib/math.js';
 import { rideProgress } from '../../../sim/stage/ride-motion.js';
+import { windState } from '../../../sim/stage/wind.js';
 
-const WEATHER = ['rain', 'water', 'cave', 'wind', 'frogs', 'insects', 'echo'];
+const WEATHER = ['rain', 'water', 'cave', 'wind', 'dryWind', 'frogs', 'insects', 'echo'];
 
 const mix = (from, to, share) => from + (to - from) * share;
 
@@ -56,6 +57,15 @@ export const loudestWeather = (zones) =>
     WEATHER.map((kind) => [kind, Math.max(...zones.map(({ ambience }) => mostOf(ambience[kind])))]),
   );
 
+function gustNow(game) {
+  const { phase, share } = windState(game);
+  if (phase === 'calm') {
+    return 0;
+  }
+
+  return phase === 'warning' ? share : clamp((1 - share) * 4, 0, 1);
+}
+
 export function weatherAt(game) {
   const silence = Object.fromEntries(WEATHER.map((kind) => [kind, 0]));
   if (game.mode !== 'play' || !missionWeather(game).length) {
@@ -64,14 +74,14 @@ export function weatherAt(game) {
 
   const heard = zonesHeard(game, missionAt(game.missionIndex).zones);
   const { from, to, fromX, toX, share } = heard;
-  const levels = WEATHER.map((kind) => [
-    kind,
-    mix(heardAt(from, kind, fromX), heardAt(to, kind, toX), share),
-  ]);
+  const levels = Object.fromEntries(
+    WEATHER.map((kind) => [kind, mix(heardAt(from, kind, fromX), heardAt(to, kind, toX), share)]),
+  );
   const nearer = share < 0.5 ? from : to;
 
   return {
-    ...Object.fromEntries(levels),
+    ...levels,
+    gust: levels.dryWind > 0 ? gustNow(game) : 0,
     thunder: nearer.ambience?.thunder ?? null,
     calls: nearer.ambience?.calls ?? null,
   };

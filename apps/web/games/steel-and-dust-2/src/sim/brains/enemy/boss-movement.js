@@ -7,6 +7,7 @@ import { illusionist } from './illusionist.js';
 import { lantern } from './lantern.js';
 import { lurker } from './lurker.js';
 import { standStill, walk } from './movement.js';
+import { soar } from './soar.js';
 import { stalker } from './stalker.js';
 import { warden } from './warden.js';
 
@@ -155,4 +156,5 @@ export const BOSS_MOVEMENT = {
   stalker,
   lantern,
   pools,
+  soar,
 };

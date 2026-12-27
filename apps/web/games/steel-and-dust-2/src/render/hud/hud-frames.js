@@ -45,11 +45,11 @@ export function drawHudFrame(painter, sheets, kind, rect) {
 }
 
 // the dark fill keeps the text readable on a bright sky
-export function drawPlaque(painter, sheets, kind, rect) {
+export function drawPlaque(painter, sheets, kind, { share = 1, ...rect }) {
   painter
-    .alpha(0.55)
+    .alpha(0.55 * share)
     .use(COLORS.night)
     .rect(rect.x + 2, rect.y + 2, rect.width - 4, rect.height - 4);
-  painter.alpha(1);
+  painter.alpha(share);
   drawHudFrame(painter, sheets, kind, rect);
 }

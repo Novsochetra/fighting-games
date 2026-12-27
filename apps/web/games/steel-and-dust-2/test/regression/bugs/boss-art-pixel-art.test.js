@@ -42,6 +42,26 @@ const BOSS_EFFECTS = {
     ...['falseNagaTurn', 'falseNagaBurst', 'isleBreach'],
     ...['falseNagaGush', 'falseNagaBlow', 'falseNagaJet', 'falseNagaFlash', 'falseNagaFire'],
   ],
+  krut: [
+    'krutFeather',
+    'krutFeatherStuck',
+    'krutPlumes',
+    'krutKeepsake',
+    'krutDustRing',
+    'krutDustCrest',
+    'krutDustCrestLeft',
+    'krutDustDevil',
+    'krutDustDevilB',
+    'krutDustBow',
+    'krutDustBowThin',
+    'krutDustStroke',
+    'krutPassStreak',
+    'krutFallStreak',
+    'krutShadowSmall',
+    'krutShadowMiddle',
+    'krutShadowLarge',
+    'krutDustGouge',
+  ],
 };
 const MOST_SHEET_COLORS = 100;
 const MOST_EFFECT_COLORS = 32;

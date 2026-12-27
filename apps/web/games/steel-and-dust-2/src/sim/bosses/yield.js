@@ -1,12 +1,12 @@
 import { FX_COLORS } from '../../art/fx-colors.js';
 import { surfaceAt } from '../../data/missions/floods.js';
-import { shake } from '../fx/camera-fx.js';
-import { addRing } from '../fx/effects.js';
 import { floodSplash, goldMotes } from '../fx/flood-fx.js';
 import { addSparks } from '../fx/particles.js';
 import { currentZone } from '../stage/mission.js';
 import { endOfAp } from './ap-end.js';
 import { FALSE_NAGA_END } from './false-naga-end.js';
+import { endOfKrut } from './krut/calm.js';
+import { flashStone } from './stone-light.js';
 import { BREAKS_AT, CLIMB_TICKS, STONE_LASTS, climbAt, isInGold } from './yield-frames.js';
 
 const BOW_TICKS = 124;
@@ -28,7 +28,8 @@ function goTo(boss, phase) {
 }
 
 export function startYielding(boss) {
-  boss.yielding = { phase: boss.def.inPools ? 'falseNagaStops' : 'bow', time: 0, sunk: 0 };
+  const { ends, from = 'bow' } = boss.def.yields;
+  boss.yielding = { phase: from, time: 0, sunk: 0, ends };
 }
 
 const waterOverRoad = (game, { x, y }) =>
@@ -109,18 +110,14 @@ function turnToStone(game, boss, { time }) {
     return;
   }
 
-  const y = row - TALL / 2;
-  addRing(game, { x, y, color: FX_COLORS.gazeGold, big: true });
-  addSparks(game, { x, y, count: 26, color: FX_COLORS.gazeGold, speed: 3 });
-  shake(game, 2, 14);
-  game.io.sfx('heavy', false, { x });
+  flashStone(game, { x, y: row - TALL / 2 });
   goTo(boss, 'rest');
 }
 
 const PHASES = { bow, wade, sink, climb, stone: turnToStone, rest: () => {}, ...FALSE_NAGA_END };
 
-// an end of another kind than his, by the name the type gives it (`ends`)
-const OWN_ENDS = { ap: endOfAp };
+// an end of another kind than his, by the name the type gives it (`ends`), and its first phase (`from`)
+const OWN_ENDS = { ap: endOfAp, krut: endOfKrut };
 
 // beaten, he is not killed: he bows to the hero, wades to the pedestal he came down from, climbs it
 // and is stone again; a road with no pedestal of his takes him back under the flood
@@ -140,6 +137,13 @@ const GOING_UNDER = new Set(['bow', 'wade', 'sink']);
 
 export const goesUnder = (game) => GOING_UNDER.has(game.boss?.yielding?.phase);
 
-// the loot time waits until he is stone, so the road never closes on him half way
-export const isYielding = (game) =>
-  Boolean(game.boss?.yielding) && game.boss.yielding.phase !== 'rest';
+// the loot time waits until he is stone, and has been looked at (`still`), so the road never closes on
+// him half way
+export function isYielding(game) {
+  const { yielding, def } = game.boss ?? {};
+  if (!yielding) {
+    return false;
+  }
+
+  return yielding.phase !== 'rest' || yielding.time < (def?.yields?.still ?? 0);
+}

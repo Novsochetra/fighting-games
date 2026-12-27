@@ -2,7 +2,7 @@ import { FX_COLORS } from '../../art/fx-colors.js';
 import { POUNDING_LION } from '../../data/ultimates/pounding-lion.js';
 import { shake } from '../fx/camera-fx.js';
 import { addSparks } from '../fx/particles.js';
-import { groundAt } from '../stage/terrain.js';
+import { footingAt } from '../stage/terrain.js';
 import { addBurst } from './bursts.js';
 import { strikeTarget } from './strike.js';
 
@@ -47,7 +47,7 @@ function strikeAgain(game, echo) {
 // the echo flares and bursts into gold as the lion rises out of it
 function burstIntoGold(game, echo) {
   addSparks(game, { x: echo.x, y: echo.y - 20, count: 12, color: FX_COLORS.lionGold, speed: 3 });
-  addBurst(game, { sprite: 'awaken', x: echo.x, y: groundAt(game.terrain, echo.x), scale: 0.8 });
+  addBurst(game, { sprite: 'awaken', x: echo.x, y: footingAt(game.terrain, echo.x), scale: 0.8 });
 }
 
 // it wakes in step with a lion released now with `delay`, on the tick that lion starts to rise

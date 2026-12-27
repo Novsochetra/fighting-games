@@ -106,6 +106,20 @@ describe('fighters pushing apart', () => {
     expect(fighters[1].x).toBeGreaterThan(226);
   });
 
+  it('stand further from one another on a road that asks for it', () => {
+    const settled = (road) => {
+      const fighters = pair(GROUND_Y - 32, GROUND_Y - 32);
+      for (let i = 0; i < 40; i++) {
+        separateFighters(fighters, ROAD, road);
+      }
+
+      return fighters[1].x - fighters[0].x;
+    };
+
+    expect(settled()).toBeCloseTo(10);
+    expect(settled({ raidersApart: 7 })).toBeCloseTo(14);
+  });
+
   it('leave each other alone a step or more apart in height', () => {
     const fighters = pair(GROUND_Y - 32, LOG_TOP + 30);
     separateFighters(fighters, ROAD);

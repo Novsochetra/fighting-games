@@ -1,4 +1,5 @@
 import { VIEW_WIDTH } from '../../../config.js';
+import { shareOver } from '../../../lib/math.js';
 import { tileHash } from '../../tiles/tile-cells.js';
 import { turnShare } from '../boss-turn.js';
 import { stirOf } from '../last-fall.js';
@@ -66,6 +67,24 @@ function shareLit(light, { game, zoneLeft = 0 }) {
   return line === null ? 1 : shareShown(light, line);
 }
 
+// what comes into sight with the road (`seen`: the camera's offsets it comes up over, then those it goes out over)
+export function shareSeen({ seen }, cameraX) {
+  if (!seen) {
+    return 1;
+  }
+
+  return shareOver(seen.slice(0, 2), cameraX) * (1 - shareOver(seen.slice(2), cameraX));
+}
+
+// how much of it shows where its zone's air gives way to the next one's (`lit` effects, scene-air.js)
+function shareAcross(light, middle, shares) {
+  if (!shares) {
+    return 1;
+  }
+
+  return light.parallax === undefined ? shares.onSpot(middle) : shares.plate;
+}
+
 // the pale light a frightened lamp shrinks to (`cold`, a picture of its own) in the middle of its own
 function drawCold(painter, { light, box, sprites, alpha }) {
   const { width = 0, height = 0 } = sprites?.[light.cold]?.image ?? {};
@@ -83,13 +102,15 @@ function drawLight(painter, { light, index, stir }, air) {
   }
 
   const { warm, cold } = glowOf(light, air);
-  const alpha = strengthAt(light, { tick, index }) * shareLit(light, air) * warm * stir;
+  const across = shareAcross(light, box.x + box.width / 2, air.shares);
+  const shown = shareSeen(light, air.cameraX) * across;
+  const alpha = strengthAt(light, { tick, index }) * shareLit(light, air) * warm * stir * shown;
   if (alpha > 0) {
-    drawFx(painter, sprites, light.name, { ...box, alpha });
+    drawFx(painter, sprites, light.name, { ...box, alpha, blend: light.blend });
   }
 
   if (light.cold && cold > 0) {
-    drawCold(painter, { light, box, sprites, alpha: light.alpha * cold });
+    drawCold(painter, { light, box, sprites, alpha: light.alpha * cold * shown });
   }
 }
 
@@ -100,7 +121,8 @@ export function drawLightSprites(painter, air) {
   const stir = stirOf(effect.stirs, game) * (effect.turns ? turnShare(game) : 1);
   effect.lights.forEach((light, index) => {
     if (burns(light, game)) {
-      drawLight(painter, { light, index, stir }, air);
+      // a light with a `beat` of its own keeps it when another goes from the list
+      drawLight(painter, { light, index: light.beat ?? index, stir }, air);
     }
   });
 }

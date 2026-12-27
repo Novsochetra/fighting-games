@@ -1,8 +1,8 @@
 import { WEAPONS } from '../../data/weapons/index.js';
 import { randomBetween } from '../../lib/math.js';
 import { enemySpriteFrame } from '../enemy-animation.js';
+import { heelDust } from '../fx/landing-dust.js';
 import { wadeStep } from '../hazards/wading.js';
-import { addDust } from '../fx/particles.js';
 import { RUN_STRIDE_TICKS, heroAnimation } from '../hero-animation.js';
 import { hasFightTrail, updateFightTrail } from './fight-trail.js';
 import { isPlayer } from './loadout.js';
@@ -61,21 +61,22 @@ function addWindLine(game, fighter) {
   });
 }
 
-function footfall(game, fighter, { back, count }) {
+// only a run throws up a road's own strip of dust (fx/landing-dust.js), and only as it sets off (`ran`)
+function footfall(game, fighter, { back, count, ran = Infinity }) {
   if (fighter.wading) {
     wadeStep(game, fighter);
     return;
   }
 
   const y = floorUnder(game.terrain, fighter);
-  addDust(game, { x: fighter.x - fighter.facing * back, y, count });
+  heelDust(game, { x: fighter.x, y, way: fighter.facing, count, ran, back });
 }
 
 // a run kicks dust up and sounds a footstep with each stride, and streams the air past the hero
 function addRunEffects(game, fighter) {
   const strideTime = fighter.animTime - fighter.spriteStart;
   if (strideTime % RUN_STRIDE_TICKS === 0) {
-    footfall(game, fighter, { back: 6, count: 2 });
+    footfall(game, fighter, { back: 6, count: 2, ran: strideTime });
     if (!fighter.wading) {
       game.io.sfx('step', false, { x: fighter.x });
     }

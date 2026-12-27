@@ -2,16 +2,17 @@ import { COLORS } from '../../art/colors.js';
 import { VIEW_WIDTH } from '../../config.js';
 import { strikePharaohSpells } from '../bosses/pharaoh-targets.js';
 import { trailColorOf } from '../fighters/hero-colors.js';
-import { showHint } from '../hints.js';
 import { breakCratesIn } from '../items/crates.js';
 import { strikeRoad } from './road-props.js';
 import { missionOf } from '../stage/mission.js';
 import { groundAt } from '../stage/terrain.js';
 import { FLIGHT } from './flights.js';
 import { diveToward } from './shot-aim.js';
+import { hintAtShot } from './shot-hint.js';
 import { hitArea } from './shot-hits.js';
 import { leaveTrail } from './shot-trails.js';
 import { SHOT_RULES } from './shot-rules.js';
+import { standInStakes, stopAtStakes } from './stuck-shots.js';
 import { heroNear } from '../coop/heroes.js';
 
 const DEFAULT_SPEED = 4.6;
@@ -89,24 +90,38 @@ function stillFlying(game, shot) {
   );
 }
 
+const isFired = ({ kind, side }) => (kind === 'knife' || kind === 'bolt') && side === 'enemy';
+
+function flyOn(game, shot) {
+  moveShot(game, shot);
+  leaveTrail(game, shot);
+  const rules = SHOT_RULES[shot.kind];
+  const area = rules.area(shot);
+  if (isFired(shot)) {
+    hintAtShot(game, shot);
+  }
+
+  if (isFired(shot) && stopAtStakes(game, shot, area)) {
+    return;
+  }
+
+  if (rules.hit && (!rules.armed || rules.armed(shot))) {
+    hitArea(game, { shot, area, hit: rules.hit });
+  }
+
+  if (shot.side === 'player') {
+    breakCratesIn(game, area);
+    strikeRoad(game, area, shot.direction);
+    strikePharaohSpells(game, shot, area);
+  }
+}
+
 export function updateProjectiles(game) {
   for (const shot of game.projectiles.slice()) {
-    moveShot(game, shot);
-    leaveTrail(game, shot);
-    const rules = SHOT_RULES[shot.kind];
-    const area = rules.area(shot);
-    if ((shot.kind === 'knife' || shot.kind === 'bolt') && shot.side === 'enemy') {
-      showHint(game, 'sling');
-    }
-
-    if (rules.hit && (!rules.armed || rules.armed(shot))) {
-      hitArea(game, { shot, area, hit: rules.hit });
-    }
-
-    if (shot.side === 'player') {
-      breakCratesIn(game, area);
-      strikeRoad(game, area, shot.direction);
-      strikePharaohSpells(game, shot, area);
+    if (shot.stuckIn) {
+      standInStakes(shot);
+    } else {
+      flyOn(game, shot);
     }
   }
 

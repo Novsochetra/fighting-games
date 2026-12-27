@@ -52,6 +52,8 @@ function rideOf(game, exit) {
     kind: exit.kind,
     down: exit.down,
     ...(exit.standAboard && { standAboard: true }),
+    ...(exit.dropPose && { dropPose: true }),
+    ...(exit.leavesStones && { leavesStones: true }),
     ...(exit.jolt && { jolt: exit.jolt, jolted: false }),
     ...rideFights(exit),
     ...rideActs(exit),
@@ -103,9 +105,12 @@ export function startRide(game, exit) {
   game.io.sfx(exit.kind === 'fall' ? 'crumble' : 'creak');
 }
 
-function drop(game) {
+function drop(game, ride) {
   for (const hero of heroesOf(game)) {
     Object.assign(hero, { state: 'air', airborne: true, vy: FALL_SPEED });
+    if (ride.dropPose) {
+      refreshPose(hero);
+    }
   }
 
   game.io.sfx('break');
@@ -117,6 +122,10 @@ function arrive(game, ride) {
   // no wave of the zone ridden to has come until the hero walks into it
   stage.waveIndex = -1;
   stage.landed = leadHero(game).x;
+  if (ride.leavesStones) {
+    stage.strewn = { ride, at: game.tickCount };
+  }
+
   game.arena = null;
   leaveLoot(game, ride);
 
@@ -150,7 +159,7 @@ export function stepRide(game) {
   stepWaiting(game, ride);
 
   if (ride.kind === 'fall' && ride.time === ride.brace) {
-    drop(game);
+    drop(game, ride);
   }
 
   if (ride.jolt && !ride.jolted && rideProgress(ride) >= ride.jolt) {

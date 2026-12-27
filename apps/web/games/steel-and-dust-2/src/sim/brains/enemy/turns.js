@@ -4,9 +4,8 @@ import { releaseToken, takeToken } from '../../fighters/tokens.js';
 import { missionOf } from '../../stage/mission.js';
 import { heroNear } from '../../coop/heroes.js';
 import { standsFirst } from './line-order.js';
+import { maybeTakeTurn } from './pass-turn.js';
 
-// how often, a tick, a raider who may strike takes a turn that is free
-const TAKES = 0.03;
 // nobody is struck at by more than two at once, whatever the difficulty
 const MOST_AT_ONCE = 2;
 // ticks a turn is kept by one the hero has just got away from
@@ -54,8 +53,8 @@ export function thinkTurn(game, raider, { distance, playerDown }) {
     giveBack(game, raider, { distance, rule });
   } else if (rule && !playerDown) {
     askForTurn(game, raider, { distance, rule });
-  } else if (!raider.hasToken && raider.ai.cooldown <= 0 && !playerDown && Math.random() < TAKES) {
-    takeToken(game, raider);
+  } else {
+    maybeTakeTurn(game, raider, playerDown);
   }
 }
 
@@ -87,6 +86,8 @@ export function countToThrow(game, raider) {
 
 // whoever begins a blow has had his turn, and waits behind the others for the next
 export function countBlow(game, raider) {
-  raider.ai.waited = 0;
-  raider.ai.throwsIn = turnsOf(game)?.throwsEvery ?? 0;
+  const rule = turnsOf(game);
+  if (rule) {
+    Object.assign(raider.ai, { waited: 0, throwsIn: rule.throwsEvery });
+  }
 }

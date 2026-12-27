@@ -2,6 +2,7 @@ import { LOOT_COLORS } from '../../art/loot-colors.js';
 import { CHEST_FRAMES } from '../../data/loot-sprites.js';
 import { CHEST_TIMING as TIMING } from '../../data/loot.js';
 import { chestAge } from '../../sim/items/loot-chest.js';
+import { missionOf } from '../../sim/stage/mission.js';
 import { floorBelow } from '../../sim/stage/terrain.js';
 import { drawLootFrame } from './loot-sheets.js';
 
@@ -42,21 +43,27 @@ function drawShadow(painter, { chest, terrain, fade }) {
   painter.rect(chest.x - SHADOW_WIDTH / 2, floor - 1, SHADOW_WIDTH, 2);
 }
 
-function drawChest(painter, { sheets, chest, terrain }) {
+// nothing shines beside a boss who is stone by the time his chest comes up (`yields.holdsLoot`)
+const shines = ({ boss }) => !(boss?.yielding && boss.def.yields?.holdsLoot);
+
+function drawChest(painter, { sheets, chest, terrain, isLit, name }) {
   const age = chestAge(chest);
   const fade = age < 0 ? 1 : fadeOf(age);
   drawShadow(painter, { chest, terrain, fade });
   painter.alpha(fade);
   const y = chest.y + rattleLift(chest);
-  drawLootFrame(painter, sheets, { name: 'chest', frame: chest.frame, x: chest.x, y });
+  drawLootFrame(painter, sheets, { name, frame: chest.frame, x: chest.x, y });
   painter.alpha(1);
-  if (age >= TIMING.openAt) {
+  if (isLit && age >= TIMING.openAt) {
     drawBeam(painter, chest, age);
   }
 }
 
 export function drawChests(painter, { game, sheets }) {
+  const isLit = shines(game);
+  const name = missionOf(game)?.chestLook ?? 'chest';
+
   for (const chest of game.chests) {
-    drawChest(painter, { sheets, chest, terrain: game.terrain });
+    drawChest(painter, { sheets, chest, terrain: game.terrain, isLit, name });
   }
 }

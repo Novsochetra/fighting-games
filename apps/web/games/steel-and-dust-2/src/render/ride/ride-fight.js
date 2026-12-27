@@ -1,5 +1,5 @@
 import { isOnRope } from '../../sim/stage/ride-leap.js';
-import { drawInFront } from '../draw-world.js';
+import { drawInFront } from '../draw-in-front.js';
 
 // what a fight on a ride's deck throws up, all of it drawn with the deck
 const NOTHING = {

@@ -25,3 +25,12 @@ export function turnShare(game) {
 
   return clamp((game.tickCount - turnedAt.get(boss)) / TURN_FADE, 0, 1);
 }
+
+// one who yields and stays on the road takes the dark of his second half back as he bows
+export function clearedShare({ yielding }) {
+  if (!yielding) {
+    return 0;
+  }
+
+  return yielding.phase === 'bow' ? clamp(yielding.time / TURN_FADE, 0, 1) : 1;
+}

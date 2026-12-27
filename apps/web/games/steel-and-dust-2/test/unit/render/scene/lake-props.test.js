@@ -1,15 +1,17 @@
 import { describe, expect, it } from 'vitest';
-import { LAKE_PROP_SETS, LAKE_SPRITES } from '../../../../src/data/lake-sprites.js';
+import { LAKE_PROP_SETS } from '../../../../src/data/lake-prop-sets.js';
+import { LAKE_SPRITES } from '../../../../src/data/lake-sprites.js';
 import { BREAKABLE_KINDS } from '../../../../src/data/lake-hazards.js';
 import { COLORS } from '../../../../src/art/colors.js';
 import { MISSIONS } from '../../../../src/data/missions/index.js';
 import { createPainter } from '../../../../src/render/painter.js';
 import { drawLakeProps, drawLakePropsOn } from '../../../../src/render/scene/lake-props.js';
 import { loadLakeSprites } from '../../../../src/render/scene/lake-sprites.js';
+import { withEverySheet } from '../../../support/every-sheet.js';
 import { FakeImage } from '../../../support/fake-image.js';
 import { createRecordingContext } from '../../../support/recording-canvas.js';
 
-const sheets = loadLakeSprites({ createImage: () => new FakeImage(), baseUrl: '' });
+const sheets = withEverySheet(loadLakeSprites({ createImage: () => new FakeImage(), baseUrl: '' }));
 
 function record(props) {
   const { context, log } = createRecordingContext(null);
@@ -49,6 +51,28 @@ describe('the lake props drawn on the road', () => {
     );
   });
 
+  it('give the jars of a road that has several their looks in turn, each breaking as what it is', () => {
+    const { file, frameWidth } = LAKE_SPRITES.pkBreakables;
+    const missionIndex = MISSIONS.findIndex((mission) => mission.lakeProps === 'preahKhan');
+    const looks = LAKE_PROP_SETS.preahKhan.wholes.jar;
+    const xs = looks.map((_, i) => 40 + i * 30);
+    const jars = [...xs, 300].map((x) => ({ x, y: 184, kind: 'jar', shake: 0 }));
+    const framesOf = (breakables) =>
+      record({ missionIndex, breakables })
+        .filter((line) => line.startsWith(`drawImage(img(${file})`))
+        .map((line) => Number(line.split(',')[1]) / frameWidth);
+
+    const whole = framesOf(jars);
+    const broken = framesOf(jars.map((jar) => ({ ...jar, broken: true })));
+
+    expect(new Set(whole).size).toBe(looks.length);
+    expect(whole.at(-1)).toBe(whole[0]);
+    // a pot lies in its own clay, bowls as bowls, a gourd in its halves; only the two round pots leave one heap
+    expect(new Set(broken).size).toBe(looks.length - 1);
+    expect(broken.at(-1)).toBe(broken[0]);
+    expect(whole[broken.indexOf(15)]).toBe(14);
+  });
+
   it('draw the fence whole, half broken after a blow, and as stumps once broken', () => {
     const fence = { x: 100, y: 184, hits: 0, shake: 0 };
     const frames = [0, 1, 2, 3].map((hits) =>
@@ -81,6 +105,69 @@ describe('the lake props drawn on the road', () => {
       [1, true],
       [2, true],
     ]);
+  });
+
+  it("draw a stretch in its road's other look, one of stone from its left end, in pieces once it falls", () => {
+    const name = LAKE_PROP_SETS.preahKhan.looks.slab;
+    const { file, anchorX } = LAKE_SPRITES[name];
+    const plank = { x: 200, y: 136, look: 'slab', time: 0, platform: { width: 48 } };
+    Object.assign(LAKE_PROP_SETS.lake, { looks: { slab: name }, stones: ['slab'] });
+    const [lying, falling] = ['whole', 'falling'].map((state) =>
+      record({ fallingPlanks: [{ ...plank, state }] }),
+    );
+    delete LAKE_PROP_SETS.lake.looks;
+    delete LAKE_PROP_SETS.lake.stones;
+
+    const drawn = lying.filter((line) => line.startsWith(`drawImage(img(${file})`));
+    expect(drawn.map((line) => Number(line.split(',')[5]))).toEqual([176 + 32 - anchorX]);
+    expect(lying).toContain('clip()');
+    expect(falling).toEqual([]);
+  });
+
+  it("draw a fence in its road's other look, shut, struck and down", () => {
+    const name = LAKE_PROP_SETS.preahKhan.looks.gate;
+    const file = LAKE_SPRITES[name].file;
+    LAKE_PROP_SETS.lake.looks = { gate: name };
+    const logs = [0, 1, 3].map((hits) =>
+      record({ fences: [{ x: 160, y: 184, look: 'gate', hits, shake: 0 }] }),
+    );
+    delete LAKE_PROP_SETS.lake.looks;
+
+    const frames = logs.map((log) => {
+      const call = log.find((line) => line.startsWith(`drawImage(img(${file})`));
+
+      return Number(call.split(',')[1]) / LAKE_SPRITES[name].frameWidth;
+    });
+    expect(frames).toEqual([0, 1, 2]);
+    expect(logs.flat().some((line) => line.includes('img(fence.png)'))).toBe(false);
+  });
+
+  describe('draw a gate', () => {
+    const { file, frameWidth, frames } = LAKE_SPRITES.pkGate;
+    const missionIndex = MISSIONS.findIndex((mission) => mission.lakeProps === 'preahKhan');
+    const { held, down } = LAKE_PROP_SETS.preahKhan.falls.gate;
+    const gateFrameOf = (state, tickCount = 0) => {
+      const fence = { x: 160, y: 184, look: 'gate', shake: 0, ...state };
+      const log = record({ missionIndex, tickCount, fences: [fence] });
+      const call = log.find((line) => line.startsWith(`drawImage(img(${file})`));
+
+      return Number(call.split(',')[1]) / frameWidth;
+    };
+
+    // Bug: the second blow showed the picture of the first, so it seemed to do nothing.
+    it('that is broken a little more by each blow', () => {
+      expect([0, 1, 2].map((hits) => gateFrameOf({ hits }))).toEqual([0, 1, 2]);
+    });
+
+    it('that comes down frame by frame, and lies as it fell from then on', () => {
+      const frameAt = (tick, fellAt) => gateFrameOf({ hits: 3, fellAt }, tick);
+
+      expect([0, held - 1, held, held * 3].map((age) => frameAt(500 + age, 500))).toEqual([
+        ...[down, down, down + 1, down + 3],
+      ]);
+      expect(frameAt(5000, 500)).toBe(frames - 1);
+      expect(frameAt(5000)).toBe(frames - 1);
+    });
   });
 
   it("draw Phnom Kulen's obstacles from its own sheets, never the lake's", () => {

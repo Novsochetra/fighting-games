@@ -41,10 +41,11 @@ function colonyOf(crossing) {
   };
 }
 
-// bats never fly straight: each one darts back and forth and bobs on its own beat
-function batAt(colony, { i, progress, tick }) {
+// bats never fly straight: each one darts back and forth and bobs on its own beat; `apart` keeps so many columns more
+// between one and the next
+function batAt(colony, { i, progress, tick, apart }) {
   const seed = colony.seed * 7 + i;
-  const along = progress * TRAVEL - BAT_WIDTH - trait(seed, 2) * SPREAD;
+  const along = progress * TRAVEL - BAT_WIDTH - trait(seed, 2) * SPREAD - i * apart;
   const dart = Math.sin(tick * (0.05 + trait(seed, 3) * 0.04) + i * 2.1) * 10;
   const x = colony.heading > 0 ? along + dart : VIEW_WIDTH - along + dart;
   const bob = Math.sin(tick * 0.13 + i * 1.3) * 3 + Math.sin(tick * 0.031 + i) * 7;
@@ -65,11 +66,12 @@ export function drawBats(painter, { effect, tick, colors, sprites }) {
     return;
   }
 
+  const { apart = 0 } = effect;
   const colony = colonyOf(crossing);
   const draw = effect.frames ? drawPaintedBat : drawBat;
   painter.use(colors.bat);
   for (let i = 0; i < colony.size; i++) {
-    const bat = batAt(colony, { i, progress: elapsed / crossTicks, tick });
+    const bat = batAt(colony, { i, progress: elapsed / crossTicks, tick, apart });
     draw(painter, { ...bat, y: effect.y + bat.y }, { effect, sprites });
   }
 }

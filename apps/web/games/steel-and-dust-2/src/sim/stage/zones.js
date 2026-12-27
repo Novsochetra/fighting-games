@@ -1,26 +1,32 @@
 import { COLORS } from '../../art/colors.js';
+import { crossesAlone } from '../../data/boats.js';
 import { ENEMY_TYPES } from '../../data/enemies/enemy-types.js';
 import { showBanner } from '../fx/effects.js';
-import { isPosted, postRaiders } from '../hazards/posts.js';
+import { isConvoy } from '../hazards/boat-motion.js';
+import { postRaiders } from '../hazards/posts.js';
 import { gallopCalls } from '../gallop/calls.js';
 import { pendingAmbushes, startAmbush } from './ambush.js';
 import { openExit, updateExit } from './exits.js';
 import { keepBossOnDeck, updateTurnRaiders } from './boss-deck.js';
+import { slideLock } from './lock-screen.js';
+import { endLull } from './lull.js';
 import { isFightOver } from './loot-time.js';
 import { stepLiftOff } from './lift-off.js';
 import { currentZone } from './mission.js';
-import { manPosts, relievePosts } from './posts.js';
+import { isNextWaveDue } from './next-wave.js';
+import { isBeforeHisWave, manPosts, relievePosts } from './posts.js';
 import { callReinforcements } from './reinforcements.js';
 import { releaseWave } from './release-wave.js';
 import { spawnEnemy, spawnWaiting } from './spawn-enemy.js';
 import { leadHero } from '../coop/heroes.js';
 
 const WAVE_PAUSE = 45;
+export const GO = 'Go!';
 
 // a raider still in the trees or under the sand stands in the zone as much as one on the road
 export function standingEnemies(game) {
   const standing = game.fighters.filter(
-    (fighter) => fighter.side === 'enemy' && fighter.state !== 'ko' && !fighter.posted,
+    (one) => one.side === 'enemy' && one.state !== 'ko' && !isBeforeHisWave(game, one),
   ).length;
 
   return standing + pendingAmbushes(game);
@@ -86,28 +92,28 @@ function leaveZone(game, zone) {
   Object.assign(game.stage, { zoneIndex: game.stage.zoneIndex + 1, waveIndex: -1 });
   game.arena = null;
   game.goArrowTime = 200;
-  showBanner(game, { text: 'Go!', color: COLORS.amber, time: 60 });
+  showBanner(game, { text: GO, color: COLORS.amber, time: 60 });
   game.io.sfx('go');
 }
 
-// in a wide zone the next wave comes once the hero walks up to it and at most one raider is
-// left; on a single screen, and before and after one who is met `alone`, the field has to be clear
-function nextWaveReady(game, standing, zone) {
-  const { waveIndex } = game.stage;
-  const wave = zone.waves[waveIndex + 1];
-  const isMetAlone = wave?.alone || zone.waves[waveIndex]?.alone;
-  const mostLeft = zone.screens > 1 && !isMetAlone ? 1 : 0;
-  const fighting = standing - game.fighters.filter(isPosted).length;
+// a lone boat carries its heroes on after its last raider: the zone is theirs until it has landed, or
+// the next one's wind would blow over them out on the way
+const stillCrossing = (game) => {
+  const convoy = game.boats.filter(
+    (boat) => isConvoy(boat) && boat.convoy === game.stage.zoneIndex,
+  );
 
-  return wave && leadHero(game).x >= wave.at && fighting <= mostLeft;
-}
+  return crossesAlone(convoy.map(({ kind }) => kind)) && convoy[0].x < convoy[0].mooring;
+};
 
 function advanceWaves(game, zone) {
   const { stage } = game;
   const standing = standingEnemies(game);
   const waiting = stage.spawnQueue.length > 0;
-  const cleared = !waiting && standing === 0 && stage.waveIndex >= zone.waves.length - 1;
-  const ready = !waiting && (zone.gallop ? gallopCalls : nextWaveReady)(game, standing, zone);
+  const beaten = !waiting && standing === 0 && stage.waveIndex >= zone.waves.length - 1;
+  const cleared = beaten && !stillCrossing(game);
+  const isDue = zone.gallop ? gallopCalls : isNextWaveDue;
+  const ready = !waiting && isDue(game, standing, zone);
   if (!cleared && !ready) {
     stage.waveDelay = 0;
     return;
@@ -140,6 +146,7 @@ export function updateZones(game) {
     return;
   }
 
+  slideLock(game);
   spawnFromQueue(game);
   if (isFightOver(game)) {
     return;
@@ -149,4 +156,5 @@ export function updateZones(game) {
   keepBossOnDeck(game, currentZone(game));
   advanceWaves(game, currentZone(game));
   callReinforcements(game);
+  endLull(game);
 }

@@ -11,10 +11,12 @@ import { isPadMode, startPadMode } from './pad/pad-mode.js';
 import { TICK_MS } from './config.js';
 import { MISSIONS } from './data/missions/index.js';
 import { drawChangedFrame } from './render/draw-changed-frame.js';
+import { isToldRoundHim } from './render/hud/clear-layout.js';
 import { missionWait, sceneLoaded } from './render/scene-loaded.js';
 import { canAffordHeavy, ultReady } from './sim/combat/ult-bar.js';
 import { isFightOver } from './sim/stage/loot-time.js';
 import { beginTick, runTick } from './sim/tick.js';
+import { createPadGivesWay } from './ui/screen/pad-gives-way.js';
 import { installTitleScene } from './ui/screen/title-scene.js';
 
 openRoad(window.location);
@@ -51,6 +53,7 @@ if (padMode) {
 }
 
 const titleScene = installTitleScene(window);
+const givePadWay = createPadGivesWay({ elements, game });
 let view = null;
 let clock = null;
 
@@ -63,6 +66,8 @@ function syncDom() {
     }
   }
 
+  elements.touch.classList.toggle('aside', isToldRoundHim(game));
+  givePadWay();
   supporters.followRun(game);
   const playing = game.mode === 'play';
   // a skin may have no such button, and the pad is drawn again when the skin changes

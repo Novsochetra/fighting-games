@@ -1,13 +1,15 @@
-import { BOSS_KITS } from '../../../data/enemies/boss-kits/index.js';
 import { startMove } from '../../fighters/actions.js';
 import { holdsForTwin, standsReady } from '../../bosses/pair-director.js';
-import { hasMirages } from '../../bosses/mirage.js';
+import { stormOver } from '../../bosses/storm-front.js';
 import { isMissionBoss } from '../../stage/mission.js';
 import { BOSS_MOVEMENT } from './boss-movement.js';
+import { bossTurned, healthShare, phaseOf } from './kit-phase.js';
+import { payTurn, trySkill } from './kit-skills.js';
+import { noteMove, noteShown, oweSkill, owesOpening } from './kit-turns.js';
 import { standStill } from './movement.js';
 import { heroNear } from '../../coop/heroes.js';
 
-const CALM = { pace: 1, cooldown: 1 };
+export { bossTurned };
 
 function kitState(boss) {
   boss.ai.kit ??= { readyAt: {}, ultReadyAt: 0, chain: null };
@@ -15,49 +17,16 @@ function kitState(boss) {
   return boss.ai.kit;
 }
 
-function healthShare(boss) {
-  return boss.hp / boss.maxHp;
-}
-
-export function bossTurned(boss) {
-  const below = boss && BOSS_KITS[boss.kind]?.phaseTwo?.below;
-
-  return Boolean(below) && healthShare(boss) <= below;
-}
-
-// below half health a boss moves quicker, uses its skills more often and may chain them
-function phaseOf(boss, kit) {
-  return kit.phaseTwo && healthShare(boss) <= kit.phaseTwo.below ? kit.phaseTwo : CALM;
-}
-
-function standsAlone(game) {
-  return !game.fighters.some(
-    (fighter) => fighter.side === 'enemy' && !fighter.def.boss && fighter.state !== 'ko',
-  );
-}
-
-function canUse(game, skill, { boss, state, distance }) {
-  const [near, far] = skill.range;
-
-  return (
-    game.tickCount >= (state.readyAt[skill.move] ?? 0) &&
-    distance >= near &&
-    distance <= far &&
-    (!skill.alone || standsAlone(game)) &&
-    (!skill.noMirages || !hasMirages(boss)) &&
-    (!skill.airborne || heroNear(game, boss.x).airborne)
-  );
-}
-
 // a boss whose phase two opens with a move of its own (crumbling and reforming) plays it once, as
 // soon as it is free after falling below the line
 function tryOpener(game, boss, { kit, state }) {
-  const opener = kit.phaseTwo?.opener;
-  if (!opener || state.opened || healthShare(boss) > kit.phaseTwo.below) {
+  const { opener } = phaseOf(boss, kit);
+  if (!opener || state.opened) {
     return false;
   }
 
   state.opened = true;
+  noteMove(game, boss, opener);
 
   return startMove(game, boss, opener);
 }
@@ -79,24 +48,13 @@ function tryUltimate(game, boss, { kit, state }) {
     ultimate &&
     isMissionBoss(game, boss) &&
     healthShare(boss) <= ultimate.below &&
+    !owesOpening(boss, kit) &&
     game.tickCount >= state.ultReadyAt;
   if (ready && startMove(game, boss, ultimate.move)) {
     state.ultReadyAt = game.tickCount + ultimate.every;
+    noteShown(game, boss, ultimate.move);
+
     return true;
-  }
-
-  return false;
-}
-
-function trySkill(game, boss, { kit, state, distance, phase }) {
-  for (const skill of kit.skills) {
-    if (canUse(game, skill, { boss, state, distance }) && Math.random() < skill.chance) {
-      startMove(game, boss, phase.swaps?.[skill.move] ?? skill.move);
-      state.readyAt[skill.move] = game.tickCount + Math.round(skill.cooldown * phase.cooldown);
-      const repeats = (phase.chains?.[skill.move] ?? 1) - 1;
-      state.chain = repeats > 0 ? { move: skill.move, left: repeats } : null;
-      return true;
-    }
   }
 
   return false;
@@ -112,16 +70,29 @@ function continueChain(game, boss, state) {
   startMove(game, boss, chain.move);
 }
 
+function strikeClose(game, boss, { kit, distance, phase }) {
+  if (distance >= kit.close.range) {
+    return false;
+  }
+
+  const { moves } = kit.close;
+  const picked = moves[(Math.random() * moves.length) | 0];
+  const id = phase.swaps?.[picked] ?? picked;
+  startMove(game, boss, id);
+  noteMove(game, boss, id);
+  oweSkill(boss);
+
+  return true;
+}
+
 function attackOrMove(game, boss, context) {
   const { kit, distance, phase } = context;
-  if (tryUltimate(game, boss, context) || trySkill(game, boss, context)) {
+  if (tryUltimate(game, boss, context) || payTurn(game, boss, context)) {
     return;
   }
 
-  if (distance < kit.close.range) {
-    const moves = kit.close.moves;
-    const picked = moves[(Math.random() * moves.length) | 0];
-    startMove(game, boss, phase.swaps?.[picked] ?? picked);
+  const inDust = Boolean(kit.keepsClear && stormOver(game, boss.x));
+  if (!inDust && (trySkill(game, boss, context) || strikeClose(game, boss, context))) {
     return;
   }
 

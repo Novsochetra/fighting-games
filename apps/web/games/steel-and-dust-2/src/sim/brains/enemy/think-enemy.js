@@ -7,20 +7,24 @@ import { isFightOver } from '../../stage/loot-time.js';
 import { tryBlink } from './blink.js';
 import { paceEntry, standBraced } from './braced.js';
 import { thinkBoss } from './boss.js';
+import { stepIn } from './brink.js';
 import { stopAtFace } from './face-stop.js';
 import { keepUp } from './keep-up.js';
 import { comeOutLast } from './last-one.js';
 import { tryLeap } from './leap.js';
 import { goesAboard } from './left-behind.js';
+import { makesRoom } from './make-room.js';
 import { thinkMelee } from './melee.js';
 import { standStill, walk } from './movement.js';
 import { paceIn } from './outrun.js';
 import { takeOwnWay } from './own-ways.js';
 import { keepsPost } from '../../stage/posts.js';
 import { riseFromWater } from '../../stage/surfacing.js';
+import { waitsOutside } from './one-by-one.js';
 import { thinkSlinger } from './slinger.js';
 import { overStakes } from './stakes.js';
 import { thinkThief } from './thief.js';
+import { passTurnOn } from './pass-turn.js';
 import { thinkTurn } from './turns.js';
 import { allHeroesDown, heroNear } from '../../coop/heroes.js';
 import { isLanding } from '../../shield-frames.js';
@@ -37,6 +41,11 @@ function walkIntoArena(game, fighter) {
   const middle = arenaMiddle(game);
 
   fighter.facing = middle >= fighter.x ? 1 : -1;
+  if (waitsOutside(game, fighter)) {
+    standStill(fighter);
+    return;
+  }
+
   walk(fighter, 1, paceIn(game, fighter) * paceEntry(game, fighter));
   if (!overStakes(game, fighter)) {
     tryLeap(game, fighter, middle);
@@ -110,6 +119,19 @@ function thinkRaider(game, fighter, situation) {
   think(game, fighter, situation);
 }
 
+function goAbout(game, fighter, situation) {
+  if (makesRoom(game, fighter)) {
+    return;
+  }
+
+  if (!takeOwnWay(game, fighter, situation)) {
+    thinkRaider(game, fighter, situation);
+    stopAtFace(game, fighter);
+  }
+
+  stepIn(game, fighter);
+}
+
 export function thinkEnemy(game, fighter) {
   if (fighter.state !== 'idle' && fighter.state !== 'walk') {
     return;
@@ -140,15 +162,11 @@ export function thinkEnemy(game, fighter) {
 function fightOn(game, fighter, distance) {
   const playerDown = isPlayerDown(heroNear(game, fighter.x));
   comeOutLast(game, fighter, playerDown);
+  passTurnOn(game, fighter);
   thinkTurn(game, fighter, { distance, playerDown });
   if (fighter.def.blink && tryBlink(game, fighter, distance)) {
     return;
   }
 
-  if (takeOwnWay(game, fighter, { distance, playerDown })) {
-    return;
-  }
-
-  thinkRaider(game, fighter, { distance, playerDown });
-  stopAtFace(game, fighter);
+  goAbout(game, fighter, { distance, playerDown });
 }

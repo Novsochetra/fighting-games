@@ -9,7 +9,7 @@ const BAYER = [
 ];
 const CELL = 4;
 
-const thresholdAt = (column, row) => (BAYER[row % 4][column % 4] + 0.5) / 16;
+export const thresholdAt = (column, row) => (BAYER[row % 4][column % 4] + 0.5) / 16;
 
 export function ditherCells({ line, width, keep, cell = CELL }) {
   const start = Math.round(line - width / 2);

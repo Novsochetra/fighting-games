@@ -371,7 +371,7 @@ What came back for Khan, and what the cleaning had to fix (worth asking for in t
     hero and four are false; hers has a ribbon, and the fireflies keep away from it. From the ground a
     blow finds only her hair while she is high, and counts half. Beaten, she is not knocked out: her
     light shrinks to a warm bead and goes home to the lamp over the gate (`sim/bosses/ap-end.js`).
-17. **False Naga** (Neak Pean, mission 25): done, a machine from another world that sank into the deepest pool,
+17. **False Naga** (Neak Pean, mission 24): done, a machine from another world that sank into the deepest pool,
     took the shape of the island's two stone serpents and holds back its healing water. It is never
     on the paving: it stands in the pools behind it (`inPools`, `sim/bosses/false-naga-*.js`), at its
     left, its right or its middle, and goes from one to the next as a long dark shape with one
@@ -393,3 +393,29 @@ What came back for Khan, and what the cleaning had to fix (worth asking for in t
     up the two slabs as a way to the door, and the chest. Its sheet has 560×500 frames at `density`
     1.5, packed in bands, cut by `np_false_naga.py` from ChatGPT's paintings into one palette;
     the part of the coil under the paving's row is drawn too, as the pools' clear water shows it.
+18. **Krut** (គ្រុឌ, Preah Khan of Kampong Svay, mission 25): done, after the twelve, the guardian
+    of the temple's walls, pried out by the raiders and awake; he fights from the air, and is
+    calmed, not killed. A `soar`er, he holds a row of his own over the hero's reach (`hover`: no
+    gravity, and his armor still holds), drifts from spot to spot round them and never stands. A
+    blow of 13 or more, or one that launches, brings him down on a knee (`kneels`), open for three
+    quarters of a second; then he takes wing, armored, to well away from the hero, so nobody can
+    hold him on the floor. Up close he dips and beats a wing across the hero (**Wing Blow**),
+    armored too: get out from under it. His skills: a **Swoop**, his shadow running the whole floor
+    half a second before him in place of the red lane (jump it, or stand behind a stone: he lifts
+    over it); a **Stoop**, up out of sight, a shadow that draws in under the hero from wide to small
+    and lies still for half a second, the drop with a ring of dust and a short shockwave, then two
+    seconds on the ground with his wings spread, `exposed`: the opening; **Feather Blades**, a fan
+    of three that stand upright in the paving for some seconds, in a walker's way, and that a blow
+    sends back at him from the air or the floor, hard enough to bring him down from anywhere; a
+    **Wing Storm**, rearing back at the far end and then a gale away from him for three seconds with
+    two dust devils in it; and a rest on a **Perch**, a low one a jumping blow reaches or a high one
+    where nothing does but his own feather, thrown from up there. Phase two: the dust takes both
+    ends of the screen; he goes **into the storm**, two gold glints kindle at the end he will come
+    out of (on a road without the dust his shadow runs ahead of him instead), and he swoops out of
+    it twice. His ultimate, the **Storm of Feathers**: from the middle of the screen he shakes his
+    feathers over the whole floor in five ranks, each marked first and about half a step from the
+    last, no spot missed by all of them, then comes down spent, `exposed`. Beaten, he glides to the
+    middle of the court, folds his wings, looks at the hero, bows, walks to his empty niche, steps
+    up into it, raises his arms to the cornice and is stone. His perches, niche and the stones to
+    stand behind are the zone's (`perches`, `niche`, `shelters`); a road with none gives him places
+    on the screen instead.

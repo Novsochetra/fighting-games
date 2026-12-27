@@ -1,6 +1,6 @@
 import { VIEW_HEIGHT, VIEW_WIDTH } from '../../config.js';
 import { ditherCells } from './dither-edge.js';
-import { drawFaded, scratchOf } from './soft-cut.js';
+import { drawFaded, scratchOf, softEdges } from './soft-cut.js';
 
 // a zone whose scene ends on something standing in front of the road (`cutAt`, an offset from its
 // left wall: a pair of forest giants before an open lake) does not fade into the next one: its
@@ -21,6 +21,13 @@ const fading = (mission, zoneScenes, index) =>
   [index - 1, index].some((at) => zoneScenes?.byName[mission.zones[at]?.scene]?.cutFades)
     ? { fades: true }
     : {};
+
+// the two scenes give way to one another pixel by pixel over the blend (`cutGrain`), neither ever half there
+const isGrained = (mission, zoneScenes, index) =>
+  Boolean(zoneScenes?.byName[mission.zones[index]?.scene]?.cutGrain);
+
+export const cutGrain = (mission, zoneScenes, index) =>
+  isGrained(mission, zoneScenes, index - 1) || isGrained(mission, zoneScenes, index);
 
 const between = (before, after) => (before.right + after.left) / 2;
 
@@ -50,6 +57,8 @@ const startOf = (mission, zoneScenes, index) =>
 const endOf = (mission, zoneScenes, index) =>
   cutLine(mission, zoneScenes, index) ?? ownEnd(mission, zoneScenes, index);
 
+const blendOf = (name, line, blend) => (line !== null && blend ? { [name]: blend } : {});
+
 export function zoneCut(mission, zoneScenes, index) {
   const from = startOf(mission, zoneScenes, index);
   const to = endOf(mission, zoneScenes, index);
@@ -57,21 +66,43 @@ export function zoneCut(mission, zoneScenes, index) {
     return null;
   }
 
-  const blendFrom = from === null ? 0 : cutBlend(mission, zoneScenes, index - 1);
-  const blendTo = to === null ? 0 : cutBlend(mission, zoneScenes, index);
-
   return {
     from: from ?? -Infinity,
     to: to ?? Infinity,
     ...fading(mission, zoneScenes, index),
-    ...(blendFrom && { blendFrom }),
-    ...(blendTo && { blendTo }),
+    ...blendOf('blendFrom', from, cutBlend(mission, zoneScenes, index - 1)),
+    ...blendOf('blendTo', to, cutBlend(mission, zoneScenes, index)),
+    ...(cutGrain(mission, zoneScenes, index) && { grain: true }),
   };
 }
 
+// what stands on the cut itself (`uncut`, the trees the cut hides behind) is never cut, and what already shows from the
+// zone before (`uncut: 'start'`, a storm coming up over the lake) only where its own zone ends, and what shows on into the
+// next one (`uncut: 'end'`, the towers over the lake) only where it starts
+const OPEN = {
+  start: { from: -Infinity, blendFrom: 0 },
+  end: { to: Infinity, blendTo: 0 },
+};
+
+// a layer may end on a line of its own, whole up to it (`endsAt`, an offset from its zone's left wall): behind something
+// that stands on the road and hides both sides of it
+const ownLine = ({ endsAt }, zone) =>
+  endsAt === undefined ? null : { to: zone.left + endsAt, blendTo: 0 };
+
+export function layerCut(layer, { mission, zoneScenes, index }) {
+  const cut = layer.uncut === true ? null : zoneCut(mission, zoneScenes, index);
+  const end = ownLine(layer, mission.zones[index]);
+  if (!cut) {
+    return end && { from: -Infinity, ...end };
+  }
+
+  return { ...cut, ...OPEN[layer.uncut], ...end };
+}
+
 function coreOf({ cut, cameraX }) {
-  const left = Math.max(0, cut.from + (cut.blendFrom ?? 0) / 2 - cameraX);
-  const right = Math.min(VIEW_WIDTH, cut.to - (cut.blendTo ?? 0) / 2 - cameraX);
+  const lay = cut.grain ? Math.round : (x) => x;
+  const left = Math.max(0, lay(cut.from + (cut.blendFrom ?? 0) / 2 - cameraX));
+  const right = Math.min(VIEW_WIDTH, lay(cut.to - (cut.blendTo ?? 0) / 2 - cameraX));
 
   return { left, right };
 }
@@ -83,11 +114,7 @@ function clipSoft(context, { cut, cameraX }) {
     context.rect(left, 0, right - left, VIEW_HEIGHT);
   }
 
-  const edges = [
-    { line: cut.from, width: cut.blendFrom ?? 0, keep: 'after' },
-    { line: cut.to, width: cut.blendTo ?? 0, keep: 'before' },
-  ];
-  for (const edge of edges.filter(({ width, line }) => width > 0 && Number.isFinite(line))) {
+  for (const edge of softEdges(cut)) {
     for (const [x, y, size] of ditherCells({ ...edge, line: edge.line - cameraX })) {
       context.rect(x, y, size, size);
     }
@@ -100,18 +127,30 @@ function clipSoft(context, { cut, cameraX }) {
 const softOnScreen = (line, width = 0, cameraX) =>
   width > 0 && line + width / 2 - cameraX > 0 && line - width / 2 - cameraX < VIEW_WIDTH;
 
-export function insideCut(context, { cut, cameraX }, draw) {
+// a grained edge lies on whole columns, as its mask does, or half a column of the scene shows beside it
+function endsOf({ cut, cameraX }) {
+  const lay = cut.grain ? Math.round : (x) => x;
+
+  return {
+    left: Math.max(0, lay(cut.from - (cut.blendFrom ?? 0) / 2 - cameraX)),
+    right: Math.min(VIEW_WIDTH, lay(cut.to + (cut.blendTo ?? 0) / 2 - cameraX)),
+  };
+}
+
+// a fade is a picture as large as the screen laid over it, so one with nothing on it (`isEmpty`) is left out
+export function insideCut(context, { cut, cameraX, isEmpty = false }, draw) {
   const soft =
     softOnScreen(cut.from, cut.blendFrom, cameraX) || softOnScreen(cut.to, cut.blendTo, cameraX);
-  const left = Math.max(0, cut.from - (cut.blendFrom ?? 0) / 2 - cameraX);
-  const right = Math.min(VIEW_WIDTH, cut.to + (cut.blendTo ?? 0) / 2 - cameraX);
+  const { left, right } = endsOf({ cut, cameraX });
   if (right <= left) {
     return;
   }
 
   const scratch = soft ? scratchOf(context) : null;
   if (scratch) {
-    drawFaded(context, { scratch, cut, cameraX, left, right }, draw);
+    if (!isEmpty) {
+      drawFaded(context, { scratch, cut, cameraX, left, right }, draw);
+    }
 
     return;
   }

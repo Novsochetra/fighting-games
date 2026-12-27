@@ -12,10 +12,10 @@ const terrain = buildTerrain({
   ],
 });
 
-function shadesOf({ masses = [], look = stripLook(), ...spec } = {}) {
+function shadesOf({ masses = [], look = stripLook(), road = terrain, ...spec } = {}) {
   const { context, log } = createRecordingContext(null);
   let alpha = 1;
-  shadeStrip(context, { layer: gridOf(terrain, spec), terrain, looks: [null, look], masses });
+  shadeStrip(context, { layer: gridOf(road, spec), terrain: road, looks: [null, look], masses });
 
   return log.flatMap((call) => {
     alpha = call.startsWith('globalAlpha=') ? Number(call.slice(12)) : alpha;
@@ -24,13 +24,15 @@ function shadesOf({ masses = [], look = stripLook(), ...spec } = {}) {
       .split(',')
       .map(Number);
 
-    return box ? [{ x: box[0], y: box[1], height: box[3], alpha }] : [];
+    return box ? [{ x: box[0], y: box[1], width: box[2], height: box[3], alpha }] : [];
   });
 }
 
 const alphaAt = (shades, x, y) =>
-  shades.findLast((shade) => shade.x === x && y >= shade.y && y < shade.y + shade.height)?.alpha ??
-  0;
+  shades.findLast(
+    (shade) =>
+      x >= shade.x && x < shade.x + shade.width && y >= shade.y && y < shade.y + shade.height,
+  )?.alpha ?? 0;
 
 describe('the depth shade of a strip kit', () => {
   it('eases in under the walk line down to the kit’s own deepest', () => {
@@ -58,6 +60,26 @@ describe('the depth shade of a strip kit', () => {
     expect(alphaAt(shades, 96, 50)).toBeLessThan(alphaAt(shades, 96, 30));
     expect(alphaAt(shades, 96, 80)).toBe(0);
     expect(alphaAt(shades, 96, 100)).toBe(0);
+  });
+
+  it('goes from one column to the next in finer steps for a kit that asks for `depthParts`', () => {
+    const stair = buildTerrain({
+      ground: [
+        [0, 160],
+        [96, 16],
+        [600, 16],
+      ],
+    });
+    const own = stripLook();
+    const steepest = (depthParts) => {
+      const look = { ...own, shading: { ...own.shading, depthParts } };
+      const shades = shadesOf({ look, road: stair });
+      const across = Array.from({ length: 48 }, (_, i) => alphaAt(shades, 112 + i, 206));
+
+      return Math.max(...across.slice(1).map((alpha, i) => Math.abs(alpha - across[i])));
+    };
+
+    expect(steepest(4)).toBeLessThan(steepest(1) / 2);
   });
 
   it('is not laid for a kit that asks for none', () => {

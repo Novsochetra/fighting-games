@@ -10,22 +10,32 @@ const rowsOf = (left, [from, to, topRise, bottomRise]) => ({
 });
 
 // a block of a zone's tile kit standing free of the ground: an overhang, a cornice or a ceiling
-// (one whose top is above the screen); a `solid` one stops a rising head, and a `bare` one is part of
-// the zone's own painting, so the kit lays no stones there
-function placeBlock(left, [from, to, topRise, bottomRise, { solid = false, bare = false } = {}]) {
-  return { ...rowsOf(left, [from, to, topRise, bottomRise]), solid, ...(bare && { bare }) };
+// (one whose top is above the screen); a `solid` one stops a rising head, and a `bare` one is not
+// drawn, for a zone that dresses it in a picture of its own; nothing of a strip kit hangs under one whose underside is
+// such a picture (`paintedUnder`)
+function placeBlock(left, [from, to, topRise, bottomRise, options = {}]) {
+  const { solid = false, bare = false, paintedUnder = false } = options;
+
+  return {
+    ...rowsOf(left, [from, to, topRise, bottomRise]),
+    solid,
+    ...(bare && { bare }),
+    ...(paintedUnder && { paintedUnder }),
+  };
 }
 
 // where the ground ends in the air (`hollows`: [from, to, underside's rise]): it is drawn down to
 // that underside only, its fighters' floor as solid as ever; the ground closes again on the
-// hollow's own `floor`, or under the screen, where a ride may show it
+// hollow's own `floor`, or under the screen, where a ride may show it. Nothing of a strip kit hangs
+// under a `bare` one, which wears a picture of its own
 const HOLLOW_FLOOR = -56;
 
-const placeHollow = (left, [from, to, bottomRise, floorRise = HOLLOW_FLOOR]) => ({
+const placeHollow = (left, [from, to, bottomRise, floorRise = HOLLOW_FLOOR, options = {}]) => ({
   from: left + from,
   to: left + to,
   bottom: GROUND_Y - bottomRise,
   floor: GROUND_Y - floorRise,
+  ...(options.bare && { bare: true }),
 });
 
 // a back wall, with its own painting over its stones if it names one (`texture`), and a broken

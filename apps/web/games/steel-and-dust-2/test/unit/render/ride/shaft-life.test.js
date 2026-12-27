@@ -1,5 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { driftLefts, flightOf, layerPicture } from '../../../../src/render/ride/shaft-life.js';
+import {
+  burstFrame,
+  driftLefts,
+  flightOf,
+  layerPicture,
+} from '../../../../src/render/ride/shaft-life.js';
 import { layerTick } from '../../../../src/render/ride/shaft-windows.js';
 
 const frame = (id) => ({ ready: true, image: { width: 8, id } });
@@ -35,6 +40,21 @@ describe('a shaft layer shown for some of the ride', () => {
 
     expect(layerTick({ ticks: [12, 40] }, layout)).toBe(6);
     expect(layerTick({}, layout)).toBe(1234);
+  });
+});
+
+describe('what the heroes break through on their way', () => {
+  const cloud = { frames, bursts: { at: 100, step: 10 } };
+  const shownAt = (top, direction) => burstFrame(cloud, { top, direction })?.image.id ?? null;
+
+  it('plays its frames once as the ride scrolls on from its row, down the shaft', () => {
+    expect([101, 100, 91, 90, 80, 71, 70].map((top) => shownAt(top, -1))).toEqual([
+      ...[null, 'sat', 'sat', 'up', 'down', 'down', null],
+    ]);
+  });
+
+  it('and up it', () => {
+    expect([99, 100, 110, 130].map((top) => shownAt(top, 1))).toEqual([null, 'sat', 'up', null]);
   });
 });
 

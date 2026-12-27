@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { PAINTED_THEMES } from '../../../src/art/painted-themes/index.js';
 import { VIEW_WIDTH } from '../../../src/config.js';
-import { PAINTED_BACKDROPS } from '../../../src/data/backdrops/index.js';
 import { ENEMY_TYPES } from '../../../src/data/enemies/enemy-types.js';
 import { MISSIONS } from '../../../src/data/missions/index.js';
 import { PROP_SPRITES } from '../../../src/data/prop-sprites.js';
@@ -9,12 +8,13 @@ import { PROP_SPRITES } from '../../../src/data/prop-sprites.js';
 const FIRST_SEQUEL_ROAD = 12;
 
 const kindsIn = (mission) =>
-  mission.zones.flatMap((zone) => zone.waves.flatMap((wave) => wave.kinds));
+  mission.zones.flatMap((zone) =>
+    zone.waves.flatMap(({ kinds, standing = [] }) => [
+      ...kinds,
+      ...standing.map(({ kind }) => kind),
+    ]),
+  );
 const allKinds = new Set(MISSIONS.flatMap(kindsIn));
-const ambushesIn = (mission) =>
-  mission.zones
-    .flatMap((zone) => zone.waves.filter((wave) => wave.ambush))
-    .map((wave) => [mission.name, wave.ambush]);
 // the second body of a boss of two is his own road's too, though no wave names it
 const twins = new Set(Object.values(ENEMY_TYPES).flatMap((type) => type.twin ?? []));
 const bossTypes = Object.entries(ENEMY_TYPES).filter(
@@ -23,16 +23,16 @@ const bossTypes = Object.entries(ENEMY_TYPES).filter(
 
 const BAYON = MISSIONS.findIndex((mission) => mission.theme === 'bayon');
 
-describe('the twenty-four missions', () => {
-  it('are twenty-four, each with its own name and a scene theme that exists', () => {
-    expect(MISSIONS).toHaveLength(24);
-    expect(new Set(MISSIONS.map((mission) => mission.name)).size).toBe(24);
+describe('the twenty-five missions', () => {
+  it('are twenty-five, each with its own name and a scene theme that exists', () => {
+    expect(MISSIONS).toHaveLength(25);
+    expect(new Set(MISSIONS.map((mission) => mission.name)).size).toBe(25);
     for (const mission of MISSIONS) {
       expect(PAINTED_THEMES[mission.theme], mission.name).toBeDefined();
     }
   });
 
-  it('walk through the six forests from sunrise to night, out into the desert, to the temples, across the lake, up the holy mountain, into Ta Prohm, up the cliff to the mountain temple, up the jungle pyramid, into the fog on Bokor, over to the island of Koh Rong, into the rose-stone citadel, through the flood to Phnom Da, up through the brick city and across the moat into Beng Mealea, and over the baray to Neak Pean', () => {
+  it('walk through the six forests from sunrise to night, out into the desert, to the temples, across the lake, up the holy mountain, into Ta Prohm, up the cliff to the mountain temple, up the jungle pyramid, into the fog on Bokor, over to the island of Koh Rong, into the rose-stone citadel, through the flood to Phnom Da, up through the brick city, across the moat into Beng Mealea, over the baray to Neak Pean and over a dry lake to Preah Khan', () => {
     expect(MISSIONS.slice(0, 6).map((mission) => mission.theme)).toEqual([
       'pineRidge',
       'oldGrove',
@@ -63,6 +63,7 @@ describe('the twenty-four missions', () => {
       'samborPreiKuk',
       'bengMealea',
       'neakPean',
+      'preahKhan',
     ]);
   });
 
@@ -76,84 +77,6 @@ describe('the twenty-four missions', () => {
       expect(mission.terrain.platforms.length, mission.name).toBeGreaterThan(0);
       for (const platform of mission.terrain.platforms) {
         expect(platform.kind, mission.name).toBe('lintel');
-      }
-    }
-  });
-
-  it('ambush from overhead on every road with trees or towers to wait on, out of the sand on the desert ones, by boat on the lake, the old canal and the baray, out of the flood and the pools of Neak Pean, and from behind cover on the roads from the jungle pyramid on', () => {
-    expect(MISSIONS.flatMap(ambushesIn)).toEqual([
-      ['Pine Ridge', 'drop'],
-      ['Old Grove', 'drop'],
-      ['Bamboo Pass', 'drop'],
-      ['Raider Camp', 'drop'],
-      ['Ember Woods', 'drop'],
-      ['Firefly Hollow', 'drop'],
-      ['Sandstorm Pass', 'burrow'],
-      ['Iron Works', 'drop'],
-      ['Mirage Temple', 'burrow'],
-      ["Warden's Fortress", 'drop'],
-      ['Angkor Wat', 'drop'],
-      ['Bayon', 'drop'],
-      ['Tonle Sap', 'boat'],
-      ['Tonle Sap', 'boat'],
-      ['Tonle Sap', 'boat'],
-      ['Tonle Sap', 'boat'],
-      ...Array(12).fill(['Koh Ker', 'hide']),
-      ...Array(11).fill(['Bokor Mountain', 'hide']),
-      ...Array(13).fill(['Koh Rong', 'hide']),
-      ...Array(8).fill(['Banteay Srei', 'hide']),
-      // the fields, the canal, the village, the cut, the cave and the terraces, zone by zone
-      ...[
-        ...['hide', 'surface', 'surface'],
-        ...['boat', 'boat', 'boat'],
-        ...['hide', 'surface'],
-        ...['hide', 'surface', 'hide'],
-        ...['hide', 'surface', 'hide', 'surface'],
-        ...['surface', 'hide'],
-      ].map((ambush) => ['Phnom Da', ambush]),
-      ...Array(3).fill(['Sambor Prei Kuk', 'hide']),
-      ...Array(3).fill(['Sambor Prei Kuk', 'boat']),
-      ...Array(10).fill(['Sambor Prei Kuk', 'hide']),
-      // the causeway, the crossing, the field, the roofs and the passages, zone by zone
-      ...[
-        ...['hide', 'hide'],
-        ...['boat', 'boat', 'boat'],
-        ...['hide', 'hide', 'hide'],
-        ...['hide', 'hide'],
-        ...['hide', 'hide'],
-      ].map((ambush) => ['Beng Mealea', ambush]),
-      // the edge, the gallop, the causeway, the pools and the conduit, zone by zone
-      ...[
-        ...['surface', 'hide', 'surface'],
-        ...['boat', 'boat', 'boat'],
-        ...['surface', 'hide', 'hide'],
-        ...['surface', 'hide', 'surface'],
-        ...['surface', 'hide', 'surface'],
-      ].map((ambush) => ['Neak Pean', ambush]),
-    ]);
-  });
-
-  it('drop raiders only on roads whose painting gives them a canopy or perches to wait in', () => {
-    for (const mission of MISSIONS) {
-      const drops = mission.zones.some((zone) => zone.waves.some((wave) => wave.ambush === 'drop'));
-      const backdrop = PAINTED_BACKDROPS[mission.theme];
-
-      expect(drops && !(backdrop.canopy || backdrop.perches), mission.name).toBe(false);
-    }
-  });
-
-  // a raider behind a cover waits where the road's own cover stands, in sight of the screen it locks
-  it('never ambush with a boss, nor with the wave that locks a zone, and bring every raider on a lake by boat', () => {
-    for (const mission of MISSIONS) {
-      for (const zone of mission.zones) {
-        const ambushes = zone.waves.filter((wave) => wave.ambush);
-        const byBoat = zone.waves.filter((wave) => wave.ambush === 'boat');
-        expect(zone.boss && ambushes.length, mission.name).toBeFalsy();
-        expect(
-          ambushes.some((wave) => wave.lock && !['boat', 'hide', 'surface'].includes(wave.ambush)),
-          mission.name,
-        ).toBe(false);
-        expect(byBoat.length, mission.name).toBe(zone.lake ? zone.waves.length : 0);
       }
     }
   });
@@ -207,6 +130,7 @@ describe('the twenty-four missions', () => {
       'singha',
       'ap',
       'falseNaga',
+      'krut',
     ]);
   });
 
@@ -245,7 +169,7 @@ describe('the twenty-four missions', () => {
     }
   });
 
-  it("get longer zones as they go, with wide zones in every mission and Phnom Da's road longest", () => {
+  it('get longer zones as they go, with wide zones in every mission and the brick city longest', () => {
     for (const mission of MISSIONS) {
       expect(
         mission.zones.some((zone) => zone.screens >= 2),

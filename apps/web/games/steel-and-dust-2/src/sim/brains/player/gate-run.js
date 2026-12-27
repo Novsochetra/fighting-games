@@ -1,6 +1,6 @@
 import { RUN_SPEED } from '../../../config.js';
 import { jump, startMove } from '../../fighters/actions.js';
-import { fencesIn } from '../../hazards/fences.js';
+import { isBroken } from '../../hazards/fences.js';
 import { currentZone, missionOf } from '../../stage/mission.js';
 import { faceAhead } from '../../stage/terrain.js';
 import { smashWall } from '../../stage/way-out.js';
@@ -24,6 +24,8 @@ const ON_FOOT = new Set(['idle', 'walk', 'run', 'win']);
 // player would, or it would run on the spot under them
 const HOP = { vy: -6.6 };
 const HOP_REACH = 12;
+// stakes and thorns hold him from their edge on, and he has to be over their tops by then
+const FENCE_REACH = 24;
 
 // a hero already up against the wall, or standing over its picture, backs off to swing at it
 function runToWall(game, player, run) {
@@ -59,8 +61,8 @@ function smash(game, player, run) {
   Object.assign(run, { phase: 'through', free: true, runUpFrom: player.x });
 }
 
-const isFenced = (game, { x, y }) =>
-  fencesIn(game, { x, y: y - 1, width: HOP_REACH, height: 1 }).length > 0;
+const isFencedOff = ({ fences }, { x }) =>
+  fences.some((fence) => fence.low && !isBroken(fence) && fence.x > x && fence.x - x < FENCE_REACH);
 
 // a deck to climb, a thicket, or the edge of a deck high over a basin, where feet stop and he would run
 // on the spot
@@ -68,7 +70,7 @@ function isHeldUp(game, player, wasAt) {
   const isStuck = Boolean(currentZone(game).flood?.basins) && wasAt === player.x;
 
   return (
-    isStuck || isFenced(game, player) || faceAhead(game.terrain, player, 1, HOP_REACH) !== null
+    isStuck || isFencedOff(game, player) || faceAhead(game.terrain, player, 1, HOP_REACH) !== null
   );
 }
 

@@ -1,23 +1,16 @@
-import { COLORS } from '../../art/colors.js';
 import { activeEnd } from '../../data/moves/define-move.js';
-import { isHeavyMove } from '../../data/moves/heavy-moves.js';
 import { strikePharaohSpells } from '../bosses/pharaoh-targets.js';
 import { isPlayer } from '../fighters/loadout.js';
 import { startReel } from '../fighters/reel.js';
-import { addFloatText, addRing } from '../fx/effects.js';
-import { addSparks } from '../fx/particles.js';
 import { strikeRoad } from '../hazards/road-props.js';
-import { reverseDive } from '../hazards/shot-aim.js';
-import { isDeflectable } from '../hazards/shot-rules.js';
 import { breakCrate } from '../items/crates.js';
 import { shatterIceOn } from '../summons/ice.js';
 import { applyHit } from './apply-hit.js';
-import { crateBox, hurtBox, knifeBox, overlapCenter, overlaps, swingBox } from './boxes.js';
+import { crateBox, hurtBox, overlapCenter, overlaps, swingBox } from './boxes.js';
+import { deflectShots } from './deflect-shots.js';
 import { useDurability } from './durability.js';
 import { isSheltered } from './shelter.js';
-import { addUltMeter } from './ult-bar.js';
 
-const DEFLECT_SPEED = 4.6;
 // how long a dive that bounces off a raider shows its back flip
 const FLIP_TICKS = 12;
 
@@ -60,36 +53,6 @@ function hitCrates(game, attacker, area) {
     if (!crate.broken && !attacker.hitTargets.has(crate) && overlaps(area, crateBox(crate))) {
       attacker.hitTargets.add(crate);
       breakCrate(game, crate);
-    }
-  }
-}
-
-function deflectKnife(game, attacker, knife) {
-  reverseDive(knife, DEFLECT_SPEED);
-  Object.assign(knife, {
-    side: 'player',
-    direction: attacker.facing,
-    speed: DEFLECT_SPEED,
-    damage: 10,
-  });
-  knife.color = COLORS.gold;
-  knife.time = 0;
-  knife.hitTargets.clear();
-  attacker.hitstop = Math.max(attacker.hitstop, 5);
-  addSparks(game, { x: knife.x, y: knife.y, count: 10, color: COLORS.gold, speed: 2.8 });
-  addRing(game, { x: knife.x, y: knife.y, color: COLORS.gold });
-  game.io.sfx('armor');
-  addFloatText(game, { x: knife.x, y: knife.y - 10, text: 'deflect!', color: COLORS.gold });
-  // a knife turned with a light blow charges the bar, as the blow itself would
-  if (!isHeavyMove(attacker.move)) {
-    addUltMeter(game, 4);
-  }
-}
-
-function deflectKnives(game, attacker, area) {
-  for (const shot of game.projectiles) {
-    if (isDeflectable(shot) && overlaps(area, knifeBox(shot))) {
-      deflectKnife(game, attacker, shot);
     }
   }
 }
@@ -157,7 +120,7 @@ function resolveAttacker(game, attacker) {
   hitCrates(game, attacker, area);
   strikeRoad(game, area, attacker.facing, attacker.hitTargets);
   strikePharaohSpells(game, attacker, area);
-  deflectKnives(game, attacker, area);
+  deflectShots(game, attacker, area);
   if (connected) {
     followUpOnHit(game, swing);
   }

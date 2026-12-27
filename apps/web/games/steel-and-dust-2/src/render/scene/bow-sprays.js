@@ -44,12 +44,12 @@ export function drawBowSprays(painter, { game, sheets, cameraX, raiders }) {
     return;
   }
 
-  const ends = openWaterBetweenPiers(game.terrain.water);
-  const name = washOf(game.terrain.water).spray;
+  const { water } = game.terrain;
+  const name = washOf(water).spray;
   const { context } = painter;
   for (const boat of underWay) {
     const spray = sprayOf(boat, game.tickCount);
-    context.globalAlpha = sprayAlpha(spray, ends);
+    context.globalAlpha = sprayAlpha(spray, openWaterBetweenPiers(water, boat));
     drawLakeFrame(context, sheets, { name, ...spray });
   }
 

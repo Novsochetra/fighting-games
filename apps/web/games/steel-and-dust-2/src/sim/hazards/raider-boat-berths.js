@@ -2,10 +2,25 @@ import { BOAT, BOAT_KINDS } from '../../data/boats.js';
 import { screenEdges } from '../fighters/arena-bounds.js';
 import { waterAt } from '../stage/terrain.js';
 
+// one that keeps `apart` lies clear of the deck, and the next one clear of its stern or its team
+function endToEnd({ kind, target, side, width, berth }) {
+  const { apart, leads = 0 } = BOAT_KINDS[kind];
+  const next = berth * (width + leads + apart.next);
+
+  return side < 0
+    ? target.x - apart.behind - width - next
+    : target.x + target.width + apart.ahead + next;
+}
+
 // it comes alongside in its lane half over the deck's end, its raiders stepping down onto it, or
 // only its bow over it (`bowOver`), end on, so two hulls never lie over one another; a second boat
 // on the same side comes alongside the first, its raiders crossing its deck
-function alongside({ kind, target, side, width, berth }) {
+export function alongside(boat) {
+  const { kind, target, side, width, berth } = boat;
+  if (BOAT_KINDS[kind].apart) {
+    return endToEnd(boat);
+  }
+
   const out = width * (berth + 1) - (BOAT_KINDS[kind].bowOver ?? width / 2);
 
   return side < 0 ? target.x - out : target.x + target.width + out - width;
@@ -19,14 +34,20 @@ export function offScreenStart(game, { kind, side, width }) {
   return fromBehind ? left - width - BOAT.offScreen : right + BOAT.offScreen;
 }
 
-export function overLake(game, x, width) {
+export function lakeUnder(game, x) {
   const water = waterAt(game.terrain, x);
 
-  return water !== null && Boolean(water.lake) && x + width <= water.to;
+  return water?.lake ? water : null;
+}
+
+export function overLake(game, x, width) {
+  const lake = lakeUnder(game, x);
+
+  return lake !== null && x + width <= lake.to;
 }
 
 function reachOf(game, { target, width }) {
-  const lake = waterAt(game.terrain, target.x);
+  const lake = lakeUnder(game, target.x);
 
   return { least: lake.from, most: lake.to - width };
 }

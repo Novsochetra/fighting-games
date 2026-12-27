@@ -1,5 +1,4 @@
 import { SUMMARY_COLORS as COLORS } from '../../art/mission-summary.js';
-import { VIEW_WIDTH } from '../../config.js';
 import { LOOT_SPRITES } from '../../data/loot-sprites.js';
 import {
   countDoneAt,
@@ -12,23 +11,17 @@ import {
 } from '../../data/mission-summary.js';
 import { clamp, easeOutBack, easeOutCubic } from '../../lib/math.js';
 import { drawLootFrame } from '../scene/loot-sheets.js';
-import { drawText, textWidth } from '../text/draw-text.js';
-import { drawPanelLabel, drawPanelRule, drawSummaryPanel } from './summary-panel.js';
+import { drawText } from '../text/draw-text.js';
+import { clearLayout } from './clear-layout.js';
+import { drawPanelLabel, drawPanelRule, drawRowLabel, drawSummaryPanel } from './summary-panel.js';
+import { countWidth, ICON, summaryPlaces } from './summary-places.js';
 
-// under the clear card, clear of its second line
-export const SUMMARY_BOX = { x: (VIEW_WIDTH - 208) / 2, y: 121, width: 208, height: 58 };
-const CELL_WIDTH = 64;
-const KIND_ROW_Y = 9;
 const RULE_Y = 33;
-const TAKE_ROW_Y = 37;
 const ICON_ZOOM = 2;
-const ICON_SIZE = 16;
-const ICON_GAP = 3;
-const TEXT_SCALE = 2;
 const RISE = 6;
 const FADE_TICKS = 4;
+const WAITING = 0.3;
 const FLASH_TICKS = 6;
-const SPARKLE_SPREAD = 38;
 const SPARKLE = LOOT_SPRITES.sparkle;
 
 // a count flashes white as it lands; a kind the hero took none of stays dim
@@ -58,68 +51,87 @@ function rowEntry(clearTime, row) {
   return { since, lift, alpha: clamp(since / FADE_TICKS, 0, 1) };
 }
 
-// an icon and its count side by side, centered on x
-function drawCount(painter, sheets, { name, x, y, text, color, frame }) {
-  const width = ICON_SIZE + ICON_GAP + textWidth(text, TEXT_SCALE);
-  const left = Math.round(x - width / 2);
-  const icon = { name, frame, x: left + ICON_SIZE / 2, y: y + ICON_SIZE - 1, zoom: ICON_ZOOM };
-  drawLootFrame(painter, sheets, icon);
-  drawText(painter, text, { x: left + ICON_SIZE + ICON_GAP, y: y + 4, color, scale: TEXT_SCALE });
+const iconOf = ({ name, frame, left, y }) => ({
+  ...{ name, frame, zoom: ICON_ZOOM },
+  ...{ x: left + ICON.size / 2, y: y + ICON.size - 1 },
+});
+
+// an icon and its count side by side, centered on x, or from `left` on
+function drawCount(painter, sheets, { text, color, ...count }) {
+  const { x, y, left = Math.round(x - countWidth(text) / 2) } = count;
+  drawLootFrame(painter, sheets, iconOf({ ...count, left }));
+  drawText(painter, text, {
+    x: left + ICON.size + ICON.gap,
+    y: y + 4,
+    color,
+    scale: ICON.textScale,
+  });
 }
 
-function drawKind(painter, { sheets, clearTime, values }, row) {
-  const { since, lift, alpha } = rowEntry(clearTime, row);
-  if (since < 0) {
+// a count of the row that has not come up yet leaves its icon there, dim, or the panel would be half empty
+function drawWaiting(painter, { sheets, spots }, { row, name }) {
+  if (spots[row].left === undefined) {
     return;
   }
 
-  const name = SUMMARY_KINDS[row];
+  painter.alpha(WAITING);
+  drawLootFrame(painter, sheets, iconOf({ ...spots[row], name, frame: 0 }));
+  painter.alpha(1);
+}
+
+function drawRow(painter, scene, { row, name, sign = '', color }) {
+  const { sheets, clearTime, values, spots } = scene;
+  const { since, lift, alpha } = rowEntry(clearTime, row);
+  if (since < 0) {
+    drawWaiting(painter, scene, { row, name });
+    return;
+  }
+
   const value = values[row];
   painter.alpha(alpha);
   drawCount(painter, sheets, {
+    ...spots[row],
     name,
-    x: VIEW_WIDTH / 2 + (row - 1) * CELL_WIDTH,
-    y: SUMMARY_BOX.y + KIND_ROW_Y + lift,
-    text: String(shownValue(value, since)),
-    color: countColor({ value, since, color: COLORS.count[name] }),
+    y: spots[row].y + lift,
+    text: `${sign}${shownValue(value, since)}`,
+    color: countColor({ value, since, color }),
     frame: iconFrame(name, { value, since }),
   });
   painter.alpha(1);
 }
 
 // a sparkle flares at either side of the take as it lands
-function drawTakeSparkles(painter, sheets, { value, since }) {
+function drawTakeSparkles(painter, { sheets, spots, sparkles }, { value, since }) {
   const age = since - countDoneAt(value);
   if (!value || age < 0 || age >= SPARKLE.frames * SPARKLE.ticks) {
     return;
   }
 
   const frame = Math.floor(age / SPARKLE.ticks);
-  const y = SUMMARY_BOX.y + TAKE_ROW_Y + ICON_SIZE - 2;
+  const y = spots[TOTAL_ROW].y + ICON.size - 2;
   for (const side of [-1, 1]) {
-    const x = VIEW_WIDTH / 2 + side * SPARKLE_SPREAD;
+    const x = spots[TOTAL_ROW].x + side * sparkles;
     drawLootFrame(painter, sheets, { name: 'sparkle', frame, x, y, zoom: ICON_ZOOM });
   }
 }
 
-function drawTake(painter, { sheets, clearTime, values }) {
-  const { since, lift, alpha } = rowEntry(clearTime, TOTAL_ROW);
-  if (since < 0) {
+function drawTake(painter, scene) {
+  drawRow(painter, scene, { row: TOTAL_ROW, name: 'coin', sign: '+', color: COLORS.take });
+  const { since } = rowEntry(scene.clearTime, TOTAL_ROW);
+  drawTakeSparkles(painter, scene, { value: scene.values[TOTAL_ROW], since });
+}
+
+function drawPane(painter, { box: { y, ...pane }, labelAt }, opacity) {
+  const rise = Math.round((1 - opacity) * RISE);
+  const box = { ...pane, y: y + rise };
+  drawSummaryPanel(painter, { box, opacity });
+  if (labelAt) {
+    drawRowLabel(painter, { text: 'Loot', x: labelAt.x, y: labelAt.y + rise, opacity });
     return;
   }
 
-  const value = values[TOTAL_ROW];
-  painter.alpha(alpha);
-  drawCount(painter, sheets, {
-    name: 'coin',
-    x: VIEW_WIDTH / 2,
-    y: SUMMARY_BOX.y + TAKE_ROW_Y + lift,
-    text: `+${shownValue(value, since)}`,
-    color: countColor({ value, since, color: COLORS.take }),
-    frame: iconFrame('coin', { value, since }),
-  });
-  painter.alpha(1);
-  drawTakeSparkles(painter, sheets, { value, since });
+  drawPanelLabel(painter, { text: 'Loot', box, opacity });
+  drawPanelRule(painter, { box, y: box.y + RULE_Y, opacity });
 }
 
 // what the hero gathered on the road, under the clear card (data/mission-summary.js times it)
@@ -130,15 +142,12 @@ export function drawMissionSummary(painter, game, view) {
   }
 
   const opacity = easeOutCubic(Math.min(1, open));
-  const box = { ...SUMMARY_BOX, y: SUMMARY_BOX.y + Math.round((1 - opacity) * RISE) };
-  drawSummaryPanel(painter, { box, opacity });
-  drawPanelLabel(painter, { text: 'Loot', box, opacity });
-  drawPanelRule(painter, { box, y: box.y + RULE_Y, opacity });
-  const scene = {
-    sheets: view.lootSheets,
-    clearTime: game.clearTime,
-    values: summaryValues(game.missionLoot),
-  };
-  SUMMARY_KINDS.forEach((_, row) => drawKind(painter, scene, row));
+  const values = summaryValues(game.missionLoot);
+  const places = summaryPlaces(clearLayout(game).summary, values);
+  drawPane(painter, places, opacity);
+  const scene = { sheets: view.lootSheets, clearTime: game.clearTime, values, ...places };
+  SUMMARY_KINDS.forEach((name, row) =>
+    drawRow(painter, scene, { row, name, color: COLORS.count[name] }),
+  );
   drawTake(painter, scene);
 }

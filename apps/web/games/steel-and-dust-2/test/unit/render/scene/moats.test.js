@@ -124,4 +124,22 @@ describe('a breach in the road', () => {
     expect(fills(log).map(({ color }) => color)).not.toContain(colors.earth);
     expect(images(log, 'deep.png')).toEqual([]);
   });
+
+  // Bug: a white star flashed in the copper light of the Lily Moat.
+  it('lays no light of its own on water that lies still', () => {
+    const lightsOn = (more) => {
+      const { context, log } = createRecordingContext(null);
+      for (let tick = 0; tick < 600; tick += 20) {
+        drawMoats(createPainter(context), {
+          water: [{ ...SPAN, ...more }],
+          ...{ cameraX: 100, tick, glints: ['#ffffff'], summons: [] },
+        });
+      }
+
+      return fills(log).length;
+    };
+
+    expect(lightsOn({})).toBeGreaterThan(0);
+    expect(lightsOn({ wash: 'still' })).toBe(0);
+  });
 });

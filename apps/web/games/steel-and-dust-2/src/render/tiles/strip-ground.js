@@ -3,6 +3,7 @@ import { finishSteps } from '../../lib/steps.js';
 import { groundAt } from '../../sim/stage/terrain.js';
 import { HALF } from './auto-grid.js';
 import { lipOf } from './auto-pieces.js';
+import { drawLowEnds } from './low-ends.js';
 import { shadeStrip } from './strip-depth.js';
 import { drawFringes } from './strip-fringe.js';
 import { drawJoins } from './strip-joins.js';
@@ -17,8 +18,20 @@ function keepEdges(layer, { index, row, cell, look }, edges) {
     edges.lips.push({ cell, look, piece: lipOf(pieces.mask) });
   }
 
-  if (!(closedSides(pieces) & EDGE.down) && isOpen(layer, index, row + 1)) {
+  const hangs = !layer.bare?.[index];
+  if (hangs && !(closedSides(pieces) & EDGE.down) && isOpen(layer, index, row + 1)) {
     edges.undersides.push({ index, row, look });
+  }
+}
+
+// a course is laid whole from one look, so it is its own top that says which
+const lookAt = (look, { pieces }) =>
+  look.low && pieces.course.top * HALF >= look.low.from ? look.low : look;
+
+function drawCell(context, layer, place) {
+  drawStripCell(context, place.look, place.cell);
+  if (place.look.from !== undefined) {
+    drawLowEnds(context, layer, place);
   }
 }
 
@@ -26,8 +39,9 @@ function drawColumn(context, layer, { index, look }, edges) {
   for (let row = 0; row < layer.rows; row++) {
     if (!isOpen(layer, index, row)) {
       const cell = cellAt(layer, index, row);
-      drawStripCell(context, look, cell);
-      keepEdges(layer, { index, row, cell, look }, edges);
+      const place = { index, row, cell, look: lookAt(look, cell) };
+      drawCell(context, layer, place);
+      keepEdges(layer, place, edges);
     }
   }
 }

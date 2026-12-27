@@ -140,7 +140,7 @@ RAIDER = (
 )
 RAIDER_LIGHT = 'warm gold rim light from the upper right on his front and dusty teal shade on his back'
 
-RAIDERS = ('Raiders (reference pictures)', [
+RAIDERS = ('Raiders (painted, and not used)', [
     job('pk-lancer', R1, True,
         f'{RAIDER}, standing ready pose holding a very long bamboo ox goad level in both hands, its tip an iron spike with a curved iron hook, a tall rangy raider cart driver with sun-browned skin, a wide flat straw hat tied under his chin, a faded red checkered krama over his nose and mouth against the dust, a sleeveless rawhide jerkin, a short rust-brown wrapped kilt, cloth wraps from ankle to knee, bare feet, a coiled rope at his belt and a small round hide shield slung on his back, {RAIDER_LIGHT}, {BODY}',
         '`lancer` concept and stance: the Goad Lancer fights from a cart\'s stage with a long hooked goad and pulls a fighter toward the deck\'s edge (stand-in: `vulture`, with the chain hook\'s pull) (1:1, magenta)', '1.0', 'body 60 s tall, goad 110 s long',

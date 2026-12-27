@@ -3,6 +3,7 @@ import { VIEW_WIDTH } from '../../config.js';
 import { currentZone } from '../../sim/stage/mission.js';
 import { drawText, textWidth } from '../text/draw-text.js';
 import { drawPlaque } from './hud-frames.js';
+import { drawClearing } from './plate-share.js';
 import { LOWER_BOX, TOP_BAR_HEIGHT } from './top-bar.js';
 
 const DIGIT_SCALE = 2;
@@ -16,6 +17,7 @@ export function formatClock(ticks) {
   return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
 }
 
+// a wave with nobody in it only holds a zone open (a boat's way in to land): it is not counted
 export function waveText(game) {
   const { waveIndex } = game.stage;
   const zone = currentZone(game);
@@ -23,7 +25,9 @@ export function waveText(game) {
     return null;
   }
 
-  return `WAVE ${Math.min(waveIndex + 1, zone.waves.length)}/${zone.waves.length}`;
+  const count = zone.waves.filter(({ kinds }) => kinds.length > 0).length;
+
+  return count > 0 ? `WAVE ${Math.min(waveIndex + 1, count)}/${count}` : null;
 }
 
 function centeredBox({ width, y, height }) {
@@ -43,21 +47,38 @@ function drawWave(painter, game, view) {
   }
 
   const box = centeredBox({ width: textWidth(text, 1) + PADDING * 2, ...LOWER_BOX });
-  drawPlaque(painter, view.hudFrames, 'score', box);
-  drawText(painter, text, { x: VIEW_WIDTH / 2, y: box.y + 5, color: COLORS.sand, align: 'center' });
+  const place = { x: VIEW_WIDTH / 2, y: box.y + 5, color: COLORS.sand, align: 'center' };
+  drawClearing(painter, game, {
+    box,
+
+    draw: (share) => {
+      drawPlaque(painter, view.hudFrames, 'score', { ...box, share });
+      drawText(painter, text, place);
+    },
+  });
+}
+
+function drawDigits(painter, text) {
+  drawText(painter, text, {
+    x: VIEW_WIDTH / 2,
+    y: (TOP_BAR_HEIGHT - 5 * DIGIT_SCALE) / 2,
+    color: COLORS.sand,
+    scale: DIGIT_SCALE,
+    align: 'center',
+  });
 }
 
 // the run's clock in the middle of the top, an arcade timer with no label
 export function drawClock(painter, game, view) {
   const text = formatClock(game.playTime);
-  drawPlaque(painter, view.hudFrames, 'score', clockPlaque(text));
-  const digitsTop = (TOP_BAR_HEIGHT - 5 * DIGIT_SCALE) / 2;
-  drawText(painter, text, {
-    x: VIEW_WIDTH / 2,
-    y: digitsTop,
-    color: COLORS.sand,
-    scale: DIGIT_SCALE,
-    align: 'center',
+  const box = clockPlaque(text);
+  drawClearing(painter, game, {
+    box,
+
+    draw: (share) => {
+      drawPlaque(painter, view.hudFrames, 'score', { ...box, share });
+      drawDigits(painter, text);
+    },
   });
   drawWave(painter, game, view);
 }

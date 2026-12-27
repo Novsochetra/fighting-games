@@ -1,6 +1,7 @@
 import { LOOT_COLORS } from '../../art/loot-colors.js';
 import { CHEST_FRAMES } from '../../data/loot-sprites.js';
 import { CHEST_POP, CHEST_TIMING as TIMING, LOOT_MOTION } from '../../data/loot.js';
+import { clamp } from '../../lib/math.js';
 import { screenEdges } from '../fighters/arena-bounds.js';
 import { punch } from '../fx/camera-fx.js';
 import { addRing } from '../fx/effects.js';
@@ -10,11 +11,17 @@ import { scatterPieces } from './loot-pieces.js';
 
 const EDGE_MARGIN = 18;
 
-// the chest pops up out of the fallen boss, kept far enough in that it opens on screen
-export function dropChest(game, { x, y, contents }) {
+// the fastest a chest is thrown to the place it is to land on
+const THROW = 3.2;
+
+// the chest pops up out of the fallen boss, kept far enough in that it opens on screen, and lands
+// under him or at `to`
+export function dropChest(game, { x, y, contents, to = x }) {
   const { left, right } = screenEdges(game);
+  const onScreen = (place) => Math.min(right - EDGE_MARGIN, Math.max(left + EDGE_MARGIN, place));
   game.chests.push({
-    x: Math.min(right - EDGE_MARGIN, Math.max(left + EDGE_MARGIN, x)),
+    x: onScreen(x),
+    to: onScreen(to),
     y: y - CHEST_POP.height,
     vy: CHEST_POP.speed,
     time: 0,
@@ -34,6 +41,7 @@ function landChest(game, chest) {
 
 function fall(game, chest) {
   chest.vy += LOOT_MOTION.gravity;
+  chest.x += clamp(chest.to - chest.x, -THROW, THROW);
   const floor = floorBelow(game.terrain, chest.x, chest.y - 1);
   chest.y = Math.min(floor, chest.y + chest.vy);
   if (chest.vy > 0 && chest.y >= floor) {

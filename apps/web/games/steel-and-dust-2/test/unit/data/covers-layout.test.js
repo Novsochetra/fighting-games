@@ -61,6 +61,11 @@ describe('a cover that stirs before its raider', () => {
     expect(coverOf({ stir: true })).not.toHaveProperty('front');
     expect(coverOf({ front: true })).not.toHaveProperty('front');
   });
+
+  it('keeps how high it hides him, if it is open under its load', () => {
+    expect(coverOf({ stir: true, crest: 80 })).toMatchObject({ stir: true, crest: 80 });
+    expect(coverOf({ stir: true })).not.toHaveProperty('crest');
+  });
 });
 
 describe('a mission with a hiding wave', () => {

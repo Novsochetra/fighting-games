@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { GROUND_Y } from '../../../../src/config.js';
 import { MISSIONS } from '../../../../src/data/missions/index.js';
+import { FX_COLORS } from '../../../../src/art/fx-colors.js';
 import {
+  bossRimOf,
   enemyTintOf,
   heroTintOf,
   zoneEnemyTint,
@@ -147,5 +149,26 @@ describe('a hero struck where all round him is white water', () => {
 
   it('is lit up as everywhere else where the scene names none', () => {
     expect(heroTintOf(game, viewOf({}), struck, themes)).toBeNull();
+  });
+});
+
+describe('a low sun behind the fight', () => {
+  const scene = { bossRim: { color: 'sunRim', sun: 276 } };
+  const view = {
+    backdrops: { [mission.theme]: { zoneScenes: { byName: { [zone.scene]: scene } } } },
+  };
+  const rimAt = (at, def = { boss: true }) =>
+    bossRimOf(game, view, { def, x: zone.left + at })?.side ?? null;
+
+  it('draws its thread on the side of the boss that looks to it', () => {
+    expect([rimAt(100), rimAt(320)]).toEqual([1, -1]);
+    expect(bossRimOf(game, view, { def: { boss: true }, x: zone.left }).color).toBe(
+      FX_COLORS.sunRim,
+    );
+  });
+
+  it('draws none on a raider, nor in a zone that names none', () => {
+    expect(rimAt(100, {})).toBeNull();
+    expect(bossRimOf(game, viewWith(null), { def: { boss: true }, x: zone.left })).toBeNull();
   });
 });

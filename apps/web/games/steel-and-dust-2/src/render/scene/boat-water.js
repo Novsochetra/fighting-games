@@ -1,31 +1,29 @@
 import { VIEW_HEIGHT } from '../../config.js';
 
-// a raiders' boat in from the right is drawn turned round; one painted finer than the road says how
-// large it is there (`size`)
-export function drawSprite(context, image, { x, y, turned, frame, width, size = [] }) {
-  if (frame !== undefined) {
-    drawFrame(context, image, { x, y, turned, frame, width });
-    return;
-  }
-
-  if (!turned) {
+// a picture drawn one pixel to a world pixel goes on whole, one painted finer than the road at the size
+// it has there (`size`); a frame of a strip is cut out and laid to its size in the world
+function lay(context, image, { x, y, width, height = image.height, frame, size = [] }) {
+  if (frame === undefined) {
     context.drawImage(image, x, y, ...size);
     return;
   }
 
-  context.save();
-  context.translate(x + (size[0] ?? image.width), y);
-  context.scale(-1, 1);
-  context.drawImage(image, 0, 0, ...size);
-  context.restore();
+  const cut = Math.round((image.height / height) * width);
+  context.drawImage(image, frame * cut, 0, cut, image.height, x, y, width, height);
 }
 
-function drawFrame(context, image, { x, y, turned, frame, width }) {
-  const { height } = image;
+// a raiders' boat in from the right is drawn turned round
+export function drawSprite(context, image, place) {
+  const { turned, frame, x, y, width = image.width } = place;
+  if (!turned && frame === undefined) {
+    lay(context, image, place);
+    return;
+  }
+
   context.save();
   context.translate(turned ? x + width : x, y);
   context.scale(turned ? -1 : 1, 1);
-  context.drawImage(image, frame * width, 0, width, height, 0, 0, width, height);
+  lay(context, image, { ...place, x: 0, y: 0 });
   context.restore();
 }
 
@@ -41,7 +39,7 @@ const lapped = (x) => Math.sin(x * 0.37) + Math.sin(x * 0.23 + 1) > 0.5;
 export function drawReflection(context, image, place, waterline) {
   context.save();
   context.beginPath();
-  context.rect(place.x, waterline, place.size?.[0] ?? image.width, VIEW_HEIGHT - waterline);
+  context.rect(place.x, waterline, place.width, VIEW_HEIGHT - waterline);
   context.clip();
   context.globalAlpha = REFLECTION_ALPHA;
   context.translate(0, waterline * 2);

@@ -8,8 +8,9 @@ import { hiddenWaves } from './cover-waves.js';
 // the covers on the road a raider may hide behind (covers-layout.js), each with the raider hiding
 // behind it (`hider`), the wave that put him there (`claim`), the one leaping out of it (`leaper`)
 // and when and how the last one left it (`flushed`)
-const freshCover = ({ x, y, halfWidth, height, tuft = null, rise }) => ({
+const freshCover = ({ x, y, halfWidth, height, tuft = null, rise, crest }) => ({
   ...(rise && { rise }),
+  ...(crest && { crest }),
   x,
   y,
   halfWidth,
@@ -107,6 +108,10 @@ const heroComes = (game, cover) =>
   !waitsHisTurn(game, cover) &&
   heroesOf(game).some((hero) => inFight(hero) && Math.abs(hero.x - cover.x) <= HIDE.reach);
 
+// one may wait till the zone's name is off the screen (`afterName`)
+const seesHim = (game, cover) =>
+  heroComes(game, cover) && !(cover.hider.tell?.afterName && game.banner);
+
 const leftAlone = (game, cover) =>
   wavesCome(game, cover) &&
   !game.stage.spawnQueue.length &&
@@ -139,7 +144,7 @@ function wait(game, cover) {
 
   hider.time++;
   hider.alone = leftAlone(game, cover) ? hider.alone + 1 : 0;
-  if (hider.ready || heroComes(game, cover)) {
+  if (hider.ready || seesHim(game, cover)) {
     hider.ready++;
   }
 

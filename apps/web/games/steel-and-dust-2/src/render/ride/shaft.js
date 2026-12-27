@@ -1,12 +1,10 @@
 import { VIEW_HEIGHT, VIEW_WIDTH } from '../../config.js';
 import { isDrawable } from './ride-art.js';
-import { driftLefts, fadeOf, flightOf, layerPicture } from './shaft-life.js';
+import { burstFrame, driftLefts, fadeOf, flightOf, layerPicture } from './shaft-life.js';
 import { drawSurge } from './shaft-surge.js';
 import { drawWetLayer, isDry } from './shaft-water.js';
 import { clipBelow, clipToWindow, isInTicks, layerTick } from './shaft-windows.js';
-import { drawPlate, zonePlate } from '../scene/zone-plates.js';
 import { drawLights } from '../scene/scene-lights.js';
-import { sceneSpan } from '../scene/zone-scenes.js';
 
 // a shaft layer is a tall picture standing `from` pixels past the edge of the zone left (above it
 // on a lift, below it in a fall), scrolled at its own `parallax` share of the ride; `repeat`
@@ -66,26 +64,16 @@ function drawPiece(context, { image, rows, x, y }) {
   context.drawImage(image, 0, 0, image.width, height, x, y, image.width, height);
 }
 
-function drawShaftLayer(context, { layer, layout }) {
-  if (layer.wet) {
-    drawWetLayer(context, { layer, layout });
-
-    return;
+function drawBurstLayer(context, { layer, layout }) {
+  const { image } = layer.picture;
+  const [top] = layerTops(layer, { image, ...layout });
+  const frame = top === undefined ? null : burstFrame(layer, { top, direction: layout.direction });
+  if (isDrawable(frame)) {
+    context.drawImage(frame.image, layer.x ?? 0, top);
   }
-
-  if (layer.ceiling === undefined) {
-    drawLayer(context, { layer, layout });
-
-    return;
-  }
-
-  context.save();
-  clipToWindow(context, layer, layout);
-  drawLayer(context, { layer, layout });
-  context.restore();
 }
 
-function drawLayer(context, { layer, layout }) {
+function drawCopies(context, { layer, layout }) {
   const alpha = fadeOf(layer, layout.progress);
   if (alpha <= 0) {
     return;
@@ -132,6 +120,34 @@ function drawLayer(context, { layer, layout }) {
   }
 }
 
+function drawLayer(context, scene) {
+  if (scene.layer.bursts) {
+    drawBurstLayer(context, scene);
+  } else {
+    drawCopies(context, scene);
+  }
+}
+
+function drawShaftLayer(context, scene) {
+  const { layer, layout } = scene;
+  if (layer.wet) {
+    drawWetLayer(context, scene);
+
+    return;
+  }
+
+  if (layer.ceiling === undefined) {
+    drawLayer(context, scene);
+
+    return;
+  }
+
+  context.save();
+  clipToWindow(context, layer, layout);
+  drawLayer(context, scene);
+  context.restore();
+}
+
 // behind the zones, in front of the riders (`front`), or over the zones and behind the riders
 // (`join`), where it hides the line a zone's picture ends on
 const planeOf = ({ front, join }) => {
@@ -164,26 +180,4 @@ export function drawShaft(painter, { art, layout, plane, below = null }) {
   clipBelow(context, below);
   drawLayers(context, { art, layout, plane });
   context.restore();
-}
-
-// the far plates behind the shaft, the one of the zone left fading into the one of the zone ahead:
-// the ride's own (`plates`), or else the two zones' own plates where their cameras left them
-export function drawPlates(painter, { art, progress, scene, ride }) {
-  const { context } = painter;
-  const [from, to] = art?.shaft.plates ?? [];
-  if (from || to) {
-    const span = { from: 0 };
-    drawPlate(context, from && { ...from, parallax: 0 }, { span, cameraX: 0 });
-    drawPlate(context, to && { ...to, parallax: 0 }, { span, cameraX: 0, alpha: progress });
-
-    return;
-  }
-
-  const { mission, backdrop, game } = scene;
-  const index = game.stage.zoneIndex;
-  const zoneScenes = backdrop.zoneScenes;
-  const left = { span: sceneSpan(mission, index), cameraX: ride.from.cameraX };
-  const ahead = { span: sceneSpan(mission, index + 1), cameraX: ride.to.cameraX, alpha: progress };
-  drawPlate(context, zonePlate(zoneScenes, mission.zones[index]), left);
-  drawPlate(context, zonePlate(zoneScenes, mission.zones[index + 1]), ahead);
 }

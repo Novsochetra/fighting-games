@@ -1,0 +1,112 @@
+// where each stone of the roof lay (its middle, from the hole's left edge and the walk line), its row of the
+// sheet, half its height, how it goes down (`stone-path.js`), and what it breaks into (`STREWN`)
+const stone = (row, at, half, how) => ({ row, at, half, turn: 0, ...how });
+
+// what comes down with him as the roof of the gate goes; how each is painted: `pk_hall_painted_fallen.py`
+export const STONES = [
+  // the loose ones out of its core are not seen until the dust is round them; these two go behind the slabs
+  stone(10, [44, 20], 7, {
+    late: 4,
+    leaves: 'crumb',
+    over: -30,
+    ahead: 52,
+    follow: 0.96,
+    spread: 26,
+    spin: 0.22,
+  }),
+  stone(11, [30, 26], 8, {
+    leaves: 'crumb',
+    over: 50,
+    ahead: 70,
+    follow: 0.98,
+    spread: 8,
+    spin: -0.26,
+    late: 4,
+  }),
+  stone(0, [23, 11], 9, {
+    leaves: 'crumb',
+    over: -52,
+    ahead: 40,
+    follow: 0.96,
+    spread: -34,
+    spin: -0.24,
+  }),
+  stone(1, [41, 13], 9, {
+    leaves: 'petal',
+    over: 74,
+    ahead: 62,
+    follow: 1.02,
+    spread: -40,
+    spin: 0.18,
+  }),
+  stone(2, [62, 11], 9, {
+    leaves: 'shard',
+    over: 26,
+    ahead: 48,
+    follow: 0.9,
+    spread: 34,
+    spin: 0.28,
+  }),
+  stone(3, [52, 8], 5, {
+    late: 5,
+    leaves: 'tile',
+    over: -84,
+    ahead: 30,
+    follow: 0.92,
+    spread: -6,
+    spin: 0.44,
+  }),
+  stone(4, [16, 28], 6, {
+    leaves: 'shard',
+    over: 44,
+    ahead: 66,
+    follow: 1,
+    spread: -29,
+    spin: -0.2,
+  }),
+  stone(5, [34, 30], 6, {
+    leaves: 'shard',
+    over: 62,
+    ahead: 84,
+    follow: 0.98,
+    spread: -12,
+    spin: 0.16,
+  }),
+  stone(6, [55, 27], 5, {
+    leaves: 'crumb',
+    over: 18,
+    ahead: 58,
+    follow: 0.84,
+    spread: 52,
+    spin: 0.26,
+  }),
+  stone(7, [60, 24], 6, {
+    late: 5,
+    over: -64,
+    ahead: 56,
+    follow: 0.94,
+    spread: 62,
+    // it comes down flat
+    spin: 0.184,
+    leaves: 'coping',
+    front: true,
+  }),
+  stone(8, [20, 24], 7, {
+    leaves: 'crumb',
+    over: -14,
+    ahead: 44,
+    follow: 0.98,
+    spread: -34,
+    spin: -0.36,
+    late: 5,
+  }),
+  stone(9, [66, 26], 6, {
+    leaves: 'crumb',
+    over: 78,
+    ahead: 72,
+    follow: 0.94,
+    spread: 14,
+    spin: 0.32,
+    late: 5,
+  }),
+];

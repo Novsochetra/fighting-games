@@ -16,6 +16,14 @@ export function flightOf(layer, { top, direction }) {
   return { x: Math.round(dx * passed), y: Math.round(dy * passed), flying: passed > 0 };
 }
 
+// what the heroes break through on their way (`bursts`): its `frames`, one for every `step` pixels the ride scrolls on
+// from where it has brought the layer's top to the row `at`, and nothing before and after
+export function burstFrame({ frames, bursts }, { top, direction }) {
+  const passed = direction > 0 ? top - bursts.at : bursts.at - top;
+
+  return passed < 0 ? null : (frames[Math.floor(passed / bursts.step)] ?? null);
+}
+
 // the picture a shaft layer shows: one of its `frames` every `period` ticks (a rope's end
 // swinging), or, for a bird, its first frame sat still and the others in flight
 export function layerPicture(layer, { tick, flying }) {

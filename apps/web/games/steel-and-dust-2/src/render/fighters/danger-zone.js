@@ -5,6 +5,7 @@ import { rootLineReach } from '../../sim/hazards/fig-roots.js';
 import { spikeLineReach } from '../../sim/hazards/spikes.js';
 import { snap } from '../fx/fine-pixels.js';
 import { drawText } from '../text/draw-text.js';
+import { drawWindMark } from './wind-mark.js';
 
 // a lane runs as far as the rush or wave goes; a tail sweep's as far as the tail reaches, and a
 // spike line's as far as its spikes rise, both growing with the boss
@@ -53,6 +54,16 @@ function slamZone(painter, fighter, floor) {
   painter.use(FX_COLORS.dangerLight).rect(box.x - extra, floor - 1, width, 1);
 }
 
+function windZone(painter, fighter, { floor, progress }) {
+  const { x, width } = swingBox(fighter);
+  const { facing, moveTime: time } = fighter;
+  drawWindMark(painter, { from: Math.round(x), width, floor, progress, time, facing });
+}
+
+// a leap or a drop marks its spot itself, and a pass its whole way with his shadow (krut-shadow.js)
+const isMarkedOtherwise = (move) =>
+  Boolean(move.leapAt || move.skyDive || move.pass || move.landsHardAt === 0);
+
 // boss wind-ups mark the ground they are about to hit, on the floor the boss stands on; a rush or
 // a wave marks the lane it runs down, and a leap or a drop from above only the spot it lands on
 // (pounce-mark.js)
@@ -65,7 +76,9 @@ export function drawDangerZone(painter, fighter, tickCount, floor) {
     if (move.laneBothWays) {
       chargeLane(painter, fighter, { floor, direction: -fighter.facing });
     }
-  } else if (move.hitbox && !move.leapAt && !move.skyDive) {
+  } else if (move.marks === 'wind') {
+    windZone(painter, fighter, { floor, progress });
+  } else if (move.hitbox && !isMarkedOtherwise(move)) {
     slamZone(painter, fighter, floor);
   }
 

@@ -1,8 +1,12 @@
 import { BOAT_KINDS } from '../../data/boats.js';
 import { washOf } from '../../data/lake-washes.js';
-import { missionOf } from '../../sim/stage/mission.js';
-import { drawBoats } from './boats.js';
+import { currentZone, missionOf } from '../../sim/stage/mission.js';
+import { drawBurstsUnderfoot } from '../fx/summons.js';
+import { farSideFirst, inFarLane } from './boat-pictures.js';
+import { drawBoatsReady } from './boat-ready.js';
 import { ridersInside } from './boat-riders.js';
+import { drawBoatShades } from './boat-shade.js';
+import { drawBoats } from './boats.js';
 import { drawBowSprays } from './bow-sprays.js';
 import { drawFerryRope } from './ferry-rope.js';
 import { drawPullers } from './gallop/pullers.js';
@@ -36,8 +40,9 @@ function rowsOf({ gallop }, boats, raiders) {
   return rows.map((row) => boats.filter(({ y }) => y === row));
 }
 
-function drawRow(painter, boats, { game, drawRider, ...look }) {
-  for (const boat of boats) {
+// whoever stands inside a boat is drawn before its hull (`drawRider`)
+function drawHulls(painter, boats, { game, drawRider, ...look }) {
+  for (const boat of farSideFirst(boats)) {
     for (const rider of ridersInside(game, boat)) {
       drawRider(rider);
     }
@@ -46,32 +51,46 @@ function drawRow(painter, boats, { game, drawRider, ...look }) {
   }
 }
 
+// one lane of the water: the raiders' far one, or the convoy's with the carts that chase it
+function drawLane(painter, raiders, { game, cameraX, tick, wash, looks }) {
+  const { boatSheets, lakeSheets, landings, halo, drawRider, drawRiders } = looks;
+  const lane = (game.boats ?? []).filter((boat) => inFarLane(boat) === raiders);
+  const boats = lane.filter((boat) => Boolean(boat.raiders) === raiders);
+  if (!raiders) {
+    drawFerryRope(painter, { boats, landings, cameraX, tick });
+  }
+
+  for (const row of rowsOf(game, lane, raiders)) {
+    drawHulls(painter, row, { game, drawRider, cameraX, sheets: boatSheets, tick, wash });
+    drawPullers(painter, {
+      ...{ game, boats: row, raiders, boatSheets, cameraX, tick },
+      sheets: lakeSheets,
+    });
+  }
+
+  drawBowSprays(painter, { game, sheets: lakeSheets, cameraX, raiders });
+  if (raiders) {
+    drawRiders?.();
+  }
+
+  drawBoatLights(painter.context, { boats, halo, tick });
+  if (!raiders) {
+    drawBoatsReady(painter, { boats, tick });
+  }
+}
+
 // the raiders' far lane first, its spray with it, then the convoy's hulls over both: a raider's
 // spray lies under the decks in front of it, never on them. `drawRiders` draws who stands on the rafts
 // of that lane, under the convoy's hulls too
 export function drawBoatLanes(painter, { game, cameraX, ...looks }) {
-  const { boatSheets, lakeSheets, landings, halo, drawRider, drawRiders } = looks;
+  const { fxSheets } = looks;
   const tick = game.tickCount;
   const wash = washOf(game.terrain?.water);
+  const roads = game.stage && currentZone(game)?.tiles?.materials;
+  drawBoatShades(painter, { boats: game.boats, cameraX, sheets: fxSheets, roads });
+  drawBurstsUnderfoot(painter, game.summons ?? [], fxSheets);
+
   for (const raiders of [true, false]) {
-    const boats = (game.boats ?? []).filter((boat) => Boolean(boat.raiders) === raiders);
-    if (!raiders) {
-      drawFerryRope(painter, { boats, landings, cameraX, tick });
-    }
-
-    for (const row of rowsOf(game, boats, raiders)) {
-      drawRow(painter, row, { game, drawRider, cameraX, sheets: boatSheets, tick, wash });
-      drawPullers(painter, {
-        ...{ game, boats: row, raiders, boatSheets, cameraX, tick },
-        sheets: lakeSheets,
-      });
-    }
-
-    drawBowSprays(painter, { game, sheets: lakeSheets, cameraX, raiders });
-    if (raiders) {
-      drawRiders?.();
-    }
-
-    drawBoatLights(painter.context, { boats, halo, tick });
+    drawLane(painter, raiders, { game, cameraX, tick, wash, looks });
   }
 }

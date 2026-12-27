@@ -2,6 +2,11 @@ import { COLORS } from '../../art/colors.js';
 import { randomBetween } from '../../lib/math.js';
 import { crateBox, overlaps } from '../combat/boxes.js';
 import { shake } from '../fx/camera-fx.js';
+import { breaksInPieces, throwPieces } from '../fx/goods-pieces.js';
+
+const CRATE = { ware: 'wood', above: 10 };
+// the bowl of rice before the great face: few and small shards that never fall past its stone, for sparrows sit on the wall below
+const RICE_BOWL = { ware: 'clay', above: 6, shapes: [1, 2, 2, 1, 2], grain: 'rice', brief: true };
 
 export function createCrates(crates) {
   return crates.map((crate) => ({
@@ -10,14 +15,18 @@ export function createCrates(crates) {
     item: crate.item,
     broken: false,
     hit: 0,
+    ...(crate.low && { low: true }),
   }));
 }
 
-export function breakCrate(game, crate) {
-  crate.broken = true;
-  game.score += 50;
-  game.io.sfx('break');
-  shake(game, 1, 4);
+function scatterBoards(game, crate) {
+  if (breaksInPieces(game)) {
+    const { above, ...pieces } = crate.low ? RICE_BOWL : CRATE;
+    throwPieces(game, { ...pieces, x: crate.x, y: crate.y - above, floor: crate.y });
+
+    return;
+  }
+
   for (let i = 0; i < 14; i++) {
     game.particles.push({
       kind: 'chunk',
@@ -30,6 +39,14 @@ export function breakCrate(game, crate) {
       color: i % 3 ? COLORS.crateWood : COLORS.crateDark,
     });
   }
+}
+
+export function breakCrate(game, crate) {
+  crate.broken = true;
+  game.score += 50;
+  game.io.sfx('break');
+  shake(game, 1, 4);
+  scatterBoards(game, crate);
 
   game.pickups.push({
     x: crate.x,

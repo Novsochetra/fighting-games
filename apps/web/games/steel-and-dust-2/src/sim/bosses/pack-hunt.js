@@ -1,6 +1,6 @@
 import { COLORS } from '../../art/colors.js';
 import { arenaBounds } from '../fighters/arena-bounds.js';
-import { moveFrameAt } from '../enemy-animation.js';
+import { moveFrameAt } from '../move-frames.js';
 import { bodyPoint, bodySize } from '../fighters/body-point.js';
 import { GRAVITY } from '../fighters/physics.js';
 import { floorUnder } from '../fighters/terrain-motion.js';

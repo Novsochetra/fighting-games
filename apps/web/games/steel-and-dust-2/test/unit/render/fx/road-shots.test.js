@@ -1,12 +1,15 @@
 import { describe, expect, it } from 'vitest';
+import { FX_SPRITES } from '../../../../src/data/fx-sprites.js';
 import { drawBomb } from '../../../../src/render/fx/enemy-shots.js';
 import { drawProjectiles } from '../../../../src/render/fx/hazards.js';
+import { drawLandingMark } from '../../../../src/render/fx/landing-mark.js';
 import { fireTongues } from '../../../../src/render/fx/patch-fire.js';
 import { shotSurface } from '../../../../src/render/fx/shot-surface.js';
 import { createTintCache } from '../../../../src/render/fighters/tint.js';
 import { floodedTerrain, rowAt } from '../../../support/flood-game.js';
 import { recordingPainter } from './fx-recorder.js';
 
+// a ledge at 120 that ends at 100, over a road at 184
 const overEdge = (x, from) => (x < 100 && from <= 120 ? 120 : 184);
 const flat = () => 184;
 
@@ -97,5 +100,18 @@ describe('a thrown knife in the air', () => {
   it('is painted on the road that has one of its own, and the old one elsewhere', () => {
     expect(drawn({ ...knife, look: 'npKnife' })).toEqual(['npKnife']);
     expect(drawn(knife)).toEqual([]);
+  });
+});
+
+describe('the mark of a stone that comes down', () => {
+  it('is cut to the ledge the stone will hit', () => {
+    const { painter, log } = recordingPainter();
+    const stone = { x: 94, y: 60, floor: 120, time: 4 };
+    drawLandingMark(painter, stone, sheetsOf('pkMark'), { surfaceAt: overEdge });
+    const clips = log.filter((line) => line.startsWith('rect(')).map((line) => line.slice(5, -1));
+    const [from, , width] = clips[0].split(',').map(Number);
+
+    expect(from).toBe(94 - FX_SPRITES.pkMark.anchorX);
+    expect(from + width).toBe(100);
   });
 });

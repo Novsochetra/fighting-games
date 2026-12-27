@@ -1,3 +1,4 @@
+import { drawHoppingSand } from './hopping-sand.js';
 import { CYCLE_WIDTH, TAU, fillClipped, scrollX, trait } from './motion.js';
 
 const SALT = 21000;
@@ -21,7 +22,15 @@ function streakAt(i, { effect, tick, cameraX }) {
   };
 }
 
-export function drawSandDrift(painter, { effect, tick, cameraX, colors }) {
+// `hops`: a road's sand is grains that hop along its floor, no streaks
+export function drawSandDrift(painter, air) {
+  const { effect, tick, cameraX, colors } = air;
+  if (effect.hops) {
+    drawHoppingSand(painter, air);
+
+    return;
+  }
+
   const gust = gustOf(tick);
   for (let i = 0; i < effect.count; i++) {
     const streak = streakAt(i, { effect, tick, cameraX });

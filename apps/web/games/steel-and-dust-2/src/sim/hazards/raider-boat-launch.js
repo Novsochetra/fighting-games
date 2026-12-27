@@ -1,41 +1,59 @@
-import { BOAT_DECK_Y, BOAT_KINDS, RAIDER_LANE } from '../../data/boats.js';
+import { BOAT_KINDS, RAIDER_LANE } from '../../data/boats.js';
 import { lastOf } from '../../lib/lists.js';
 import { leadHero } from '../coop/heroes.js';
 import { spawnEnemy, spawnRaiderAt } from '../stage/spawn-enemy.js';
 import { currentZone } from '../stage/mission.js';
 import { nearestConvoyBoat } from './boat-motion.js';
 import { decksOf, roofed } from './boat-roofs.js';
+import { placeOnCart } from './cart-crew.js';
+import { cartHasRoom, cartStart, isCart, keepsBerth } from './cart-places.js';
+import { callBack } from './ox-carts.js';
 import { offScreenStart, openWater } from './raider-boat-berths.js';
 
 const berthsTaken = (game, target, side) =>
-  game.boats.filter((boat) => boat.target === target && boat.side === side).length;
+  game.boats.filter((boat) => boat.target === target && boat.side === side && keepsBerth(boat))
+    .length;
+
+// the kind of the cart one more would come up behind: the last of its row, or the last that came
+function cartBefore(game, { target, side }) {
+  const row = game.boats
+    .filter((boat) => boat.target === target && boat.side === side && keepsBerth(boat))
+    .sort((first, second) => first.berth - second.berth);
+
+  return lastOf(row)?.kind ?? target.lastCart;
+}
 
 // the raiders' boats on a lake: their engine boat, the zone's own (`raiderBoat`) or the wave's
 // (`boatIn`'s second), a kind, or the one from behind and the one from ahead; a list of them for
-// either is taken in turn by the boats that lie side by side
-function raiderKind(game, { side, wanted, berth }) {
+// either is taken in turn by the boats that lie side by side, and by ox-carts so that no two alike follow each other
+function raiderKind(game, { target, side, wanted, berth }) {
   const kinds = [wanted ?? currentZone(game)?.raiderBoat ?? 'speedboat'].flat();
   const fromSide = [side < 0 ? kinds[0] : lastOf(kinds)].flat();
 
-  return fromSide[berth % fromSide.length];
+  const turn = isCart({ kind: fromSide[0] })
+    ? fromSide.indexOf(cartBefore(game, { target, side })) + 1
+    : berth;
+
+  return fromSide[turn % fromSide.length];
 }
 
 function planFrom(game, { target, side, wanted }) {
   const berth = berthsTaken(game, target, side);
-  const kind = raiderKind(game, { side, wanted, berth });
+  const kind = raiderKind(game, { target, side, wanted, berth });
   const { width, alone, lane = RAIDER_LANE } = BOAT_KINDS[kind];
-  const y = BOAT_DECK_Y - lane;
   const place = { target, side, berth: alone ? 0 : berth };
+  const boat = { kind, y: target.y - lane, width, ...place };
 
-  return { kind, y, width, ...place, state: 'racing', wait: 0, afloat: true };
+  return { ...boat, state: 'racing', wait: 0, afloat: true, ...(target.dry && { dry: true }) };
 }
 
 // a boat due alongside a deck by the bank, or in from a side where a pier is, comes in on the
 // other side instead
 function planRaiderBoat(game, due) {
   const near = planFrom(game, due);
+  const open = isCart(near) ? cartHasRoom : openWater;
 
-  return openWater(game, near) ? near : planFrom(game, { ...due, side: -due.side });
+  return open(game, near) ? near : planFrom(game, { ...due, side: -due.side });
 }
 
 // the rest of a wave that is due in from the same side comes along in a boat that is `alone` there,
@@ -68,6 +86,10 @@ const boatWithRoom = (game, { target, side }) =>
 // a crew stands spread along the deck or on its kind's own `seats`, the first aboard at the end that
 // comes alongside; on a roofed boat the first rides in up on her roof
 function placeAboard(boat) {
+  if (isCart(boat)) {
+    return { x: placeOnCart(boat, boat.raiders.length), y: boat.y };
+  }
+
   const [roof] = boat.roofs ?? [];
   const onDeck = boat.raiders.length - (roof ? 1 : 0);
   if (onDeck < 0) {
@@ -94,7 +116,9 @@ export function launchRaiderBoat(game, { kind, side, boat: wanted }) {
     return;
   }
 
-  const plan = planRaiderBoat(game, { target, side, wanted });
+  const due = { target, side, wanted };
+  const planned = planRaiderBoat(game, due);
+  const plan = callBack(game, planned) ? planRaiderBoat(game, due) : planned;
   const roomy = boatWithRoom(game, plan);
   if (roomy) {
     board(game, roomy, kind);
@@ -102,8 +126,10 @@ export function launchRaiderBoat(game, { kind, side, boat: wanted }) {
   }
 
   const { crew, seats } = wholeCrew(game, { kind, plan });
-  const boat = roofed({ ...plan, x: offScreenStart(game, plan), raiders: [], seats });
+  const startOf = isCart(plan) ? cartStart : offScreenStart;
+  const boat = roofed({ ...plan, x: startOf(game, plan), raiders: [], seats });
   crew.forEach((one) => board(game, boat, one));
   game.boats.push(boat);
+  target.lastCart = isCart(plan) ? plan.kind : null;
   game.terrain.platforms.push(...decksOf(boat));
 }

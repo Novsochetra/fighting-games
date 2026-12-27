@@ -19,10 +19,11 @@ const top = GROUND_Y - 64;
 const hollow = { from: 96, to: 208, bottom: GROUND_Y - 24, floor: 240 };
 const looks = [null, stripLook()];
 
-const lay = (spec = {}) =>
+const lay = (spec = {}, worn = looks) =>
   drawnBy((context) => {
+    const { masses = [] } = spec;
     const layer = gridOf(terrain, spec);
-    finishSteps(stripGroundSteps(context, { layer, terrain, looks, masses: spec.masses ?? [] }));
+    finishSteps(stripGroundSteps(context, { layer, terrain, looks: worn, masses }));
   });
 
 const at = (draws, name, x, y) =>
@@ -78,12 +79,40 @@ describe('ground laid from a strip kit', () => {
     ).toBe(true);
   });
 
+  it('hangs nothing in a bare hollow, whose crown is a picture of its own', () => {
+    const { draws } = lay({ hollows: [{ ...hollow, bare: true }] });
+    const laid = new Set(draws.map(([name]) => name));
+
+    expect(laid).toContain('kit-fill');
+    expect(laid).not.toContain('kit-fringe');
+  });
+
+  it('draws a block whose underside is painted (`paintedUnder`), and hangs nothing under it', () => {
+    const block = { from: 272, to: 368, top: GROUND_Y - 104, bottom: GROUND_Y - 56 };
+    const fringed = ({ draws }) => draws.some(([name]) => name === 'kit-fringe');
+    const { draws } = lay({ masses: [{ ...block, paintedUnder: true }] });
+
+    expect(fringed(lay({ masses: [block] }))).toBe(true);
+    expect(fringed({ draws })).toBe(false);
+    expect(at(draws, 'kit', 304, block.top)).toHaveLength(1);
+  });
+
   it('shades only its own paint, so the air of a hollow stays clear', () => {
     const { log } = lay({ hollows: [hollow] });
     const atop = log.indexOf('globalCompositeOperation=source-atop');
 
     expect(atop).toBeGreaterThan(0);
     expect(log.findIndex((call) => call.startsWith('fillRect('))).toBeGreaterThan(atop);
+  });
+
+  it('lays the tops under a height from a look of their own, whole courses of it', () => {
+    const low = { ...stripLook('low'), from: GROUND_Y - 56 };
+    const { draws } = lay({}, [null, stripLook('kit', { low })]);
+
+    expect(at(draws, 'kit', 128, top)).toHaveLength(1);
+    expect(at(draws, 'kit', 128, top + 8)).toHaveLength(1);
+    expect(at(draws, 'low', 288, GROUND_Y)).toHaveLength(1);
+    expect(at(draws, 'kit', 288, GROUND_Y)).toHaveLength(0);
   });
 
   it('gives back the lips of its tops, to be laid over the shade', () => {

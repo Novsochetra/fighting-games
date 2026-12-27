@@ -100,6 +100,23 @@ describe("the things of Koh Ker's scene the editor can pick", () => {
   });
 });
 
+describe("the things of Preah Khan's scene the editor can pick", () => {
+  it('boxes a fence with a look of its own by that look, and names it so', () => {
+    const at = MISSIONS.findIndex(({ theme }) => theme === 'preahKhan');
+    const view = { backdrops: {}, lakeSheets: { ready: {}, images: {} } };
+    const [gate, barricade] = sceneObjects({
+      spec: MISSION_SPECS[at],
+      mission: MISSIONS[at],
+      view,
+      picks: new Set(['fences']),
+    });
+    const { x, y } = MISSIONS[at].fences[0];
+
+    expect(gate).toMatchObject({ name: 'gate', box: { left: x - 68, top: y - 71, width: 150 } });
+    expect(barricade.name).toBe('fence');
+  });
+});
+
 describe("the things of Phnom Kulen's scene the editor can pick", () => {
   it('boxes a fence of a finer sheet as large as the road shows it, read at its own pixels', () => {
     const mission = MISSIONS[PHNOM_KULEN];

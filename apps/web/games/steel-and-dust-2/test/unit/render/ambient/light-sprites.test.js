@@ -71,6 +71,20 @@ describe('a light that breathes, or sits on a far plate', () => {
       alphas.push({ x: args[4] ?? args[0], alpha: context.globalAlpha }),
   };
 
+  it('is laid over the scene as it is painted where it is no light (`blend`)', () => {
+    const blends = [undefined, 'source-over'].map((blend) => {
+      const { painter } = recorder();
+      let laid = null;
+      painter.context.drawImage = () => (laid = painter.context.globalCompositeOperation);
+      const effect = { lights: [{ ...ring, flicker: 0, blend }] };
+      drawLightSprites(painter, { effect, tick: 0, cameraX: 0, sprites });
+
+      return laid;
+    });
+
+    expect(blends).toEqual(['lighter', 'source-over']);
+  });
+
   it('swells and fades once every `pulse` ticks', () => {
     alphas.length = 0;
 
@@ -150,6 +164,20 @@ describe('a light that breathes, or sits on a far plate', () => {
     drawLightSprites({ context }, { effect, tick: 0, cameraX: 200, sprites });
 
     expect(alphas[0].x).toBe(100 - 50 - 30);
+  });
+
+  it('comes up over the first two of the road it is `seen` on, and goes out over the last two', () => {
+    const strengthsOf = (seen) =>
+      [499, 500, 538, 576, 600, 650, 710, 770, 771].map((cameraX) => {
+        alphas.length = 0;
+        const effect = { lights: [{ ...ring, x: 200, parallax: 0.25, flicker: 0, seen }] };
+        drawLightSprites({ context }, { effect, tick: 0, cameraX, sprites });
+
+        return alphas[0]?.alpha ?? 0;
+      });
+
+    expect(strengthsOf([500, 576, 650, 770])).toEqual([0, 0, 0.5, 1, 1, 1, 0.5, 0, 0]);
+    expect(strengthsOf()).toEqual(Array(9).fill(1));
   });
 
   it('sways from side to side as the leaves it comes through do', () => {

@@ -20,7 +20,12 @@ export function pictureRecorder() {
   };
   const painter = {
     context,
-    use: () => painter,
+
+    use: (color) => {
+      painter.color = color;
+
+      return painter;
+    },
 
     alpha: (value) => {
       context.globalAlpha = value;
@@ -29,7 +34,7 @@ export function pictureRecorder() {
     },
 
     rect: (x, y, width, height) => {
-      rects.push({ x, y, width, height, alpha: context.globalAlpha });
+      rects.push({ x, y, width, height, alpha: context.globalAlpha, color: painter.color });
 
       return painter;
     },

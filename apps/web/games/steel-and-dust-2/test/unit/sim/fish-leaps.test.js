@@ -11,7 +11,13 @@ function lakeGame({ water = lake, boats } = {}) {
     { x: 790, width: 112 },
   ];
 
-  return { tickCount: LAKE_LIFE.leapEvery * 3, boats: convoy, terrain: { water }, fishLeap: null };
+  return {
+    tickCount: LAKE_LIFE.leapEvery * 3,
+    player: { x: 700 },
+    boats: convoy,
+    terrain: { water },
+    fishLeap: null,
+  };
 }
 
 const periodsOf = (game, count) =>

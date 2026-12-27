@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  airInShare,
   daybreakAge,
   daybreakLook,
   daybreakShare,
@@ -80,5 +81,22 @@ describe('the morning after the last boss falls', () => {
       out: dress['basket-out'],
     });
     expect(daybreakLook(game, { zoneScenes: { byName: { moat: {} } }, dress })).toBeNull();
+  });
+
+  it('lets its own air in over its ticks, or at once where it names none', () => {
+    const game = { ...gameAt(500, true), daybreakAt: undefined };
+    daybreakAge(game);
+    game.tickCount = 530;
+
+    expect(airInShare(game, { airIn: 60 })).toBeCloseTo(0.5);
+    expect(airInShare(game, DAYBREAK)).toBe(1);
+  });
+
+  it('takes away whole what the new sky has no more of', () => {
+    const clearing = { ...DAYBREAK, clears: ['court/streamers-high'] };
+
+    expect(thinnedBy(clearing, { name: 'court/streamers-high' }, 0.25)).toBe(0.75);
+    expect(thinnedBy(clearing, { name: 'court/streamers-high' }, 1)).toBe(0);
+    expect(thinnedBy(DAYBREAK, { name: 'court/streamers-high' }, 1)).toBe(1);
   });
 });

@@ -12,16 +12,15 @@ function openSpans(wash, { y, cones, view }) {
     .sort((first, second) => first.left - second.left);
 
   const spans = [];
+  const end = Math.min(wash.to, view.to);
   let x = Math.max(wash.from, view.from);
   for (const { left, right } of crossing) {
-    if (left > x) {
-      spans.push([x, Math.min(left, view.to)]);
+    if (left > x && x < end) {
+      spans.push([x, Math.min(left, end)]);
     }
 
     x = Math.max(x, right);
   }
-
-  const end = Math.min(wash.to, view.to);
 
   return end > x ? [...spans, [x, end]] : spans;
 }

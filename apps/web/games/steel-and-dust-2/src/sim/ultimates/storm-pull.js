@@ -6,7 +6,7 @@ import { arenaBounds } from '../fighters/arena-bounds.js';
 import { CHAIN_REACH, chainFrame, isTooBig } from '../fighters/reel.js';
 import { nudge } from '../fighters/terrain-motion.js';
 import { shake } from '../fx/camera-fx.js';
-import { groundAt } from '../stage/terrain.js';
+import { footingAt } from '../stage/terrain.js';
 import { ultTargets } from './common.js';
 import { rushTargets } from './lion-rush.js';
 import { moveAlong } from './rush-spot.js';
@@ -49,7 +49,7 @@ function dragTo(game, target, { x, left }) {
   nudge(game.terrain, target, (x - target.x) / left);
   Object.assign(target, { vx: 0, vy: 0 });
   if (target.airborne) {
-    target.y += (groundAt(game.terrain, target.x) - target.y) / left;
+    target.y += (footingAt(game.terrain, target.x) - target.y) / left;
   }
 }
 

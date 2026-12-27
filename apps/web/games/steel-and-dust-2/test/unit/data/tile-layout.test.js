@@ -80,6 +80,29 @@ describe('a tiled zone', () => {
     expect(layoutZoneTiles({ tiles: 'kit' }, ZONE).hollows).toEqual([]);
   });
 
+  it('marks what wears a picture of its own (`bare`), which stops a head all the same', () => {
+    const spec = {
+      tiles: 'kit',
+      blocks: [[0, 96, 216, 136, { solid: true, bare: true }]],
+      hollows: [[16, 64, 24, -40, { bare: true }]],
+    };
+    const { blocks, hollows } = layoutZoneTiles(spec, ZONE);
+
+    expect([blocks[0].bare, hollows[0].bare]).toEqual([true, true]);
+    expect(layoutCeilings([spec], [ZONE])).toEqual([{ from: 300, to: 396, bottom: 48 }]);
+  });
+
+  it('keeps that the underside of a block is painted (`paintedUnder`), and of no other', () => {
+    const blocks = [
+      [0, 96, 72, 32, { paintedUnder: true }],
+      [96, 192, 72, 32],
+    ];
+    const placed = layoutZoneTiles({ tiles: 'kit', blocks }, ZONE).blocks;
+
+    expect(placed[0].paintedUnder).toBe(true);
+    expect('paintedUnder' in placed[1]).toBe(false);
+  });
+
   it('gives the terrain a ceiling only for its solid blocks, and none to a road without', () => {
     const zoneSpec = {
       ground: [[0, 0]],

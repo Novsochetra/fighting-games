@@ -7,6 +7,7 @@ import { addDust } from '../fx/particles.js';
 import { floorBelow } from '../stage/terrain.js';
 import { arenaBounds } from './arena-bounds.js';
 import { bumpCeiling } from './ceilings.js';
+import { holdRow, isHovering, keepUnder } from './hover.js';
 import { land } from './landing.js';
 import { blockWall, followFloor, leaveGround } from './terrain-motion.js';
 
@@ -27,6 +28,11 @@ function wallHit(game, fighter, side) {
 }
 
 function applyGravity(fighter, floor) {
+  if (isHovering(fighter)) {
+    holdRow(fighter);
+    return;
+  }
+
   if (!fighter.airborne && fighter.y < floor - 0.5) {
     leaveGround(fighter);
   }
@@ -37,6 +43,8 @@ function applyGravity(fighter, floor) {
     if (fighter.state === 'juggle') {
       fighter.vx *= 0.985;
     }
+
+    keepUnder(fighter);
   }
 }
 

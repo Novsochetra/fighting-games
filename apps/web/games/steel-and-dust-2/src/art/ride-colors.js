@@ -18,3 +18,14 @@ export const RIDE_COLORS = {
   wash: '#3a485c',
   ropeEdge: '#2a1c12',
 };
+
+// the same ring, motes and arrow in gold, over the deck of a boat that waits for its heroes
+export const BOAT_READY_COLORS = {
+  core: '#fff0b8',
+  ring: '#ffc83d',
+  mote: '#ffe9a0',
+  arrow: '#ffc83d',
+  arrowEdge: '#120c0c',
+  board: '#ffdc8a',
+  boardShade: '#eda850',
+};

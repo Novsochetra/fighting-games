@@ -12,6 +12,8 @@ export function track(live, node, { source = false } = {}) {
 
 export function envelopeGain(live, { destination, start, attack, peak, decay, hold }) {
   const node = track(live, live.context.createGain());
+  // a source may start a sample before the envelope's first event, at a new gain's full 1: a tick
+  node.gain.value = 0.0001;
   node.gain.setValueAtTime(0.0001, start);
   node.gain.linearRampToValueAtTime(peak, start + attack);
   if (hold) {

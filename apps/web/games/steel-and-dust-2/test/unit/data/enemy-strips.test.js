@@ -7,6 +7,16 @@ const bossTypes = Object.entries(ENEMY_TYPES).filter(
   ([kind, type]) => type.boss && !twins.has(kind),
 );
 
+// the last of them show him getting up, but for one who has a strip of his own for it; one who only
+// kneels has no frames of lying down
+function leastDownFrames(type, sprite) {
+  if (type.kneels) {
+    return 5;
+  }
+
+  return sprite.strips.getup ? 7 : 9;
+}
+
 describe('the strips of the enemy sheets', () => {
   it('draw every enemy type with the strips it needs', () => {
     for (const type of Object.values(ENEMY_TYPES).filter(({ inPools }) => !inPools)) {
@@ -16,9 +26,9 @@ describe('the strips of the enemy sheets', () => {
         expect(sprite.strips[strip], `${type.name} ${strip}`).toBeDefined();
       }
 
-      // the last of them show him getting up, but for one who has a strip of his own for it
-      const least = sprite.strips.getup ? 7 : 9;
-      expect(sprite.strips.ko.frames, type.name).toBeGreaterThanOrEqual(least);
+      expect(sprite.strips.ko.frames, type.name).toBeGreaterThanOrEqual(
+        leastDownFrames(type, sprite),
+      );
     }
   });
 

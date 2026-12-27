@@ -89,6 +89,33 @@ describe('a bird about the road', () => {
     expect(drawnWith(bird, lookAt(901, next))).toEqual(['stand', 100, 120]);
   });
 
+  it('may wait a while once it has seen him, so a flock goes one after another', () => {
+    const bird = heron({ after: 12 });
+    const coming = hero(60);
+    const names = [0, 11, 12].map((tick) => drawnWith(bird, lookAt(tick, coming))[0]);
+
+    expect(names).toEqual(['stand', 'stand', 'crouch']);
+    expect(drawnWith(bird, lookAt(72, coming))[1]).toBeGreaterThan(160);
+  });
+
+  it('leaves a gate it sits on at the first blow on it, however far off he stands', () => {
+    const far = hero(500);
+    const struckAt = (x, hits) => ({ ...lookAt(0, far), fences: [{ x, hits }] });
+
+    expect(drawnWith(heron({ perch: 'fence' }), struckAt(130, 0))[0]).toBe('stand');
+    expect(drawnWith(heron({ perch: 'fence' }), struckAt(400, 1))[0]).toBe('stand');
+    expect(drawnWith(heron(), struckAt(130, 1))[0]).toBe('stand');
+    expect(drawnWith(heron({ perch: 'fence' }), struckAt(130, 1))[0]).toBe('crouch');
+  });
+
+  it('may have a way of its own, whichever side he comes from', () => {
+    const bird = heron({ way: -1 });
+    const coming = hero(60);
+    drawnWith(bird, lookAt(0, coming));
+
+    expect(bird.away).toBe(-1);
+  });
+
   it('flies from a giant who comes up beside it too, and stays gone once he has fallen', () => {
     const bird = heron({ ticks: 80 });
     const far = hero(500);

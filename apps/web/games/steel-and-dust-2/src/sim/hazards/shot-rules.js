@@ -4,6 +4,8 @@ import { AP_RULES } from './ap-rules.js';
 import { BAYON_RULES } from './bayon-rules.js';
 import { FORGE_RULES } from './forge-rules.js';
 import { FALSE_NAGA_RULES } from './false-naga-hazards.js';
+import { isFeather } from './krut-feather-back.js';
+import { KRUT_RULES } from './krut-rules.js';
 import { MOAT_RULES } from './moat-rules.js';
 import { SAMBOR_RULES } from './sambor-rules.js';
 import { STORM_RULES } from './storm-rules.js';
@@ -24,6 +26,7 @@ const BAMBOO_HIT = { knockback: [2, -3], knockdown: true, hitstop: 7, hitstun: 2
 const VENOM_HIT = { knockback: [1.8, -0.8], hitstop: 4, hitstun: 18 };
 const PUDDLE_HIT = { knockback: [0.4, 0], hitstop: 2, hitstun: 10 };
 const WASP_HIT = { knockback: [2.2, -2.2], hitstop: 5, hitstun: 18 };
+const atPoint = ({ x, y }) => ({ x, y, width: 0, height: 0 });
 
 // how each kind of thrown or fired thing flies, what it covers and what a hit does
 export const SHOT_RULES = {
@@ -132,12 +135,7 @@ export const SHOT_RULES = {
     armed: (shot) => shot.time >= shot.warn,
   },
   // the spot a pounce lands on (pounce-mark.js)
-  pounceMark: {
-    range: 80,
-    area: (shot) => ({ x: shot.x, y: shot.y, width: 0, height: 0 }),
-    hit: null,
-    enemyWeapon: 'none',
-  },
+  pounceMark: { range: 80, area: atPoint, hit: null, enemyWeapon: 'none' },
   fire: {
     range: 110,
     area: (shot) => ({ x: shot.x - 16, y: shot.y - 10, width: 32, height: 10 }),
@@ -156,8 +154,11 @@ export const SHOT_RULES = {
   ...SAMBOR_RULES,
   ...AP_RULES,
   ...FALSE_NAGA_RULES,
+  ...KRUT_RULES,
 };
 
 export function isDeflectable(shot) {
-  return (shot.kind === 'knife' || shot.kind === 'bolt') && shot.side === 'enemy';
+  const thrown = (shot.kind === 'knife' || shot.kind === 'bolt') && shot.side === 'enemy';
+
+  return (thrown && !shot.stuckIn) || isFeather(shot);
 }

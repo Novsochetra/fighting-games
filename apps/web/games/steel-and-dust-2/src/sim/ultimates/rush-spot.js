@@ -1,6 +1,6 @@
 import { clamp } from '../../lib/math.js';
 import { arenaBounds } from '../fighters/arena-bounds.js';
-import { groundAt } from '../stage/terrain.js';
+import { footingAt } from '../stage/terrain.js';
 
 export function rushTarget({ targets }, index) {
   const alive = targets.filter((target) => target.state !== 'ko' && !target.removed);
@@ -16,7 +16,7 @@ export function rushSpot(game, player, { target, reach, stepOn }) {
   if (!target) {
     const x = clamp(player.x + player.facing * stepOn, min, max);
 
-    return { x, y: groundAt(game.terrain, x), target, facing: player.facing };
+    return { x, y: footingAt(game.terrain, x), target, facing: player.facing };
   }
 
   const side = target.x >= player.x ? 1 : -1;
@@ -26,7 +26,7 @@ export function rushSpot(game, player, { target, reach, stepOn }) {
 
   return {
     x: clamp(x, min, max),
-    y: Math.min(target.y, groundAt(game.terrain, x)),
+    y: Math.min(target.y, footingAt(game.terrain, x)),
     target,
     facing: target.x >= x ? 1 : -1,
   };

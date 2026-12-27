@@ -126,4 +126,44 @@ describe('a raider hiding behind his cover', () => {
     expect(quiet.calls.some((call) => call[0] === 'puff')).toBe(false);
     expect(leaping.calls.some((call) => call[0] === 'puff')).toBe(true);
   });
+
+  it("stands a road's own burst so many rows down over the cover's rim (`burstFoot`)", () => {
+    const image = { width: 60, height: 50 };
+    const own = { 'jar-0': { ready: true, image } };
+    const topOf = (effect) => {
+      const { painter } = recorder();
+      const drawn = [];
+      painter.context.drawImage = (_image, ...args) =>
+        drawn.push(args.length > 4 ? args[5] : args[1]);
+      const covers = [cover({ flushed: { tell: {}, tick: 30 }, leaper: {} })];
+      const game = { camera: { x: 0 }, tickCount: 30, covers };
+      const burst = { burst: 'jar', burstFrames: 1, ...effect };
+      drawHideTell(painter, { tick: 30, colors, game, sprites: own, effect: burst });
+
+      return drawn[0];
+    };
+
+    expect(topOf({})).toBe(148 + 8 - 50);
+    expect(topOf({ burstFoot: 26 })).toBe(148 + 26 - 50);
+  });
+
+  // Bug: the cloud was gone from one picture to the next when the leaper was struck down in it.
+  it("plays a road's own burst to its end, whatever becomes of him", () => {
+    const own = { ready: true, image: { width: 92, height: 76 } };
+    const effect = { burst: 'own', burstFrames: 2, burstTicks: 20 };
+    const place = cover({ leaper: {} });
+    const puffsAt = (tickCount) => {
+      const { painter, calls } = recorder();
+      const game = { camera: { x: 0 }, tickCount, covers: [place] };
+      const pictures = { 'own-0': own, 'own-1': own };
+      drawHideTell(painter, { tick: tickCount, colors, game, sprites: pictures, effect });
+
+      return calls.filter(([kind]) => kind === 'puff').length;
+    };
+
+    expect(puffsAt(30)).toBe(1);
+    place.leaper = null;
+    expect(puffsAt(40)).toBe(1);
+    expect(puffsAt(50)).toBe(0);
+  });
 });

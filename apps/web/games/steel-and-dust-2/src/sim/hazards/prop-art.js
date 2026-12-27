@@ -1,4 +1,5 @@
-import { LAKE_PROP_SETS, LAKE_SPRITES } from '../../data/lake-sprites.js';
+import { LAKE_PROP_SETS } from '../../data/lake-prop-sets.js';
+import { LAKE_SPRITES } from '../../data/lake-sprites.js';
 import { missionOf } from '../stage/mission.js';
 
 // the picture a road draws its fences or its planks from: what those do there beyond the usual (thorns

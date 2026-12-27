@@ -1,11 +1,10 @@
 import { COLORS } from '../../art/colors.js';
 import { FX_COLORS } from '../../art/fx-colors.js';
-import { FX_SPRITES } from '../../data/fx-sprites.js';
 import { BLAZE_OUT } from '../../sim/hazards/blazes.js';
 import { SHOT_RULES } from '../../sim/hazards/shot-rules.js';
 import { point } from '../painter.js';
 import { drawBlaze } from './forge-hazards.js';
-import { drawFxFrame } from './fx-sheets.js';
+import { drawFxLoop } from './fx-sheets.js';
 import { drawPatchFire } from './patch-fire.js';
 
 export function drawBolt(painter, bolt) {
@@ -42,9 +41,7 @@ export function drawVenom(painter, venom) {
 }
 
 function drawRoadPot(painter, { x, y, time, direction }, sheets) {
-  const { frames, ticks } = FX_SPRITES.pkPot;
-  const frame = Math.floor(time / ticks) % frames;
-  drawFxFrame(painter, sheets, { name: 'pkPot', frame, x, y, facing: direction });
+  drawFxLoop(painter, sheets, { name: 'pkPot', time, x, y, facing: direction });
 }
 
 export function drawBomb(painter, bomb, sheets) {

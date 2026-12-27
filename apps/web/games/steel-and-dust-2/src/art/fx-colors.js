@@ -4,6 +4,7 @@ export const FX_COLORS = {
   enemyTrail: '#ffe6c8',
   dangerLight: '#ffb09a',
   dustHighlight: '#f6dcb0',
+  dustRimDim: '#a8642e',
   shockLight: '#f3e0a8',
   shockDark: '#c9a46a',
   knifeHandle: '#a3302a',
@@ -12,6 +13,9 @@ export const FX_COLORS = {
   zap: '#7fd8ff',
   slag: '#ff7a1e',
   telegraph: '#ff4a2a',
+  // the same in the light tones alone of one who keeps his dark lines, and the edge of light round him
+  tellGlow: '#96481c',
+  tellRim: '#ffc83a',
   mirage: '#62e6d4',
   mirageDust: '#c9b48a',
   mirageLight: '#d8fff6',
@@ -63,6 +67,13 @@ export const FX_COLORS = {
   boardSpark: '#f0a444',
   leaf: '#22b94d',
   leafLight: '#9df07a',
+  // the light of a blow on a boss who keeps his own colours in it
+  blowWhite: '#907888',
+  blowGold: '#8e7058',
+  // and on a Shade, who is all but black
+  shadeWhite: '#b9ab9c',
+  shadeGold: '#b08a3c',
+  shadeLine: '#1a1420',
   iceBody: '#a8dcff',
   iceShard: '#d8ecff',
   iceDeep: '#5aa8ff',
@@ -86,8 +97,18 @@ export const FX_COLORS = {
   stoneSkin: '#9c9a88',
   stoneSkinDark: '#5d5a4c',
   rootDust: '#8f8a5a',
+  lateriteDust: '#a06c46',
   rootCrack: '#1d180c',
   footDust: '#bdb592',
+  // the baray's bed and its banks, and the brown stone of the galleries
+  baraySand: '#cfac72',
+  galleryDust: '#936a47',
+  stoneGrit: '#75634e',
+  stoneGritLight: '#c2ad84',
+  // the sand on the Garuda Court's floor, lit, body and shade
+  courtSand: ['#d9b684', '#c39b68', '#ab7f50'],
+  // what comes off its stones, lit and in shade
+  courtStone: ['#ba8250', '#70482d'],
   // the old city's brick coming down: its dust, its lumps and a dead trunk's splinters (lit, body,
   // shade), and the dry forest's leaves shaken loose by the blow
   brickDust: '#e8c890',
@@ -100,6 +121,13 @@ export const FX_COLORS = {
     ['#b8a47c', '#5c5a48'],
   ],
   dryLeaves: ['#c8a050', '#a8783a', '#8a8a48'],
+  // the floor a wing is about to sweep: the glow round it, its body, and the heat in its middle
+  windWarn: ['#a8402a', '#e2622e', '#ffc850'],
+  // what runs out of goods as they break, by their ware (goods-pieces.js)
+  wareGrains: {
+    ...{ clay: '#a5653f', glaze: '#836b53', krama: '#c9ab80', gourd: '#d2bf96', wood: '#b37f49' },
+    ...{ staves: '#b37f49', wicker: '#b88c48', mats: '#cbb070', cloth: '#e9dcb4', rice: '#fff5ce' },
+  },
   // paving a fig root heaves before it bursts: the split's lit lip, the slabs, their dust, the warning
   heaveLip: '#e6d2a0',
   heaveSlab: '#b4a274',
@@ -131,6 +159,8 @@ export const FX_COLORS = {
   canopyLeafDark: '#6f9a3e',
   // the edge a boat's lamp draws round whoever fights by it in the storm
   lampRim: '#ffc878',
+  // the thread of a low sun along the edge of the boss who stands before it
+  sunRim: '#ffeab0',
   // a shadow multiplies what it lies on by this, deepening it a little toward a cool dusk
   dropShadow: '#1c1830',
   // the dark edge round a painted storm light, so a bolt still reads against a pale sky

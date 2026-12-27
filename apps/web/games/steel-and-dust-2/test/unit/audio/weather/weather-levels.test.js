@@ -76,6 +76,16 @@ describe('the weather heard now', () => {
     expect(riding(200)).toMatchObject({ rain: 0, cave: 1 });
   });
 
+  it('rises with a gust of the dry wind it is a bed for, and falls as it ends', () => {
+    zones[0].ambience = { dryWind: 0.6 };
+    zones[0].wind = { strength: -0.4, period: 300, gust: 100, warn: 60, cover: [] };
+    const gustAt = (tickCount) => weatherAt(gameAt(zones[0].left, { tickCount })).gust;
+
+    expect([10, 170, 220].map(gustAt)).toEqual([0, 0.5, 1]);
+    expect(gustAt(295)).toBeCloseTo(0.2, 5);
+    delete zones[0].wind;
+  });
+
   it('is silent out of play, and on a road that names none', () => {
     expect(weatherAt(gameAt(zones[0].left))).toMatchObject({ rain: 0, water: 0, cave: 0 });
 

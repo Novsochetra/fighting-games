@@ -1,17 +1,14 @@
 import { VIEW_WIDTH } from '../../config.js';
-import { clamp } from '../../lib/math.js';
+import { shareOver } from '../../lib/math.js';
 import { zoneShare } from './zone-plates.js';
 import { sceneSpan } from './zone-scenes.js';
 
-const shareAlong = ([from, to], zone, cameraX) =>
-  clamp((cameraX - zone.left - from) / (to - from), 0, 1);
-
 // a layer may give way within its own zone (`fadeOut`: from and to, the camera's offset into it),
 // where the view comes too close for it, or come in on the way (`fadeIn`: a lamp lit as the storm
-// darkens, the storm's own curtains)
-function ownShare({ fadeIn, fadeOut }, zone, cameraX) {
-  const come = fadeIn ? shareAlong(fadeIn, zone, cameraX) : 1;
-  const gone = fadeOut ? shareAlong(fadeOut, zone, cameraX) : 0;
+// darkens, the storm's own curtains, the same trees in a later light)
+function ownShare({ fadeIn, fadeOut }, offset) {
+  const come = fadeIn ? shareOver(fadeIn, offset) : 1;
+  const gone = fadeOut ? shareOver(fadeOut, offset) : 0;
 
   return come * (1 - gone);
 }
@@ -21,8 +18,8 @@ function ownShare({ fadeIn, fadeOut }, zone, cameraX) {
 const isOpenAhead = ({ cut, zone, cameraX }) =>
   cut.to === Infinity && !zone.exit && cameraX > zone.left;
 
-// a scene cut on one side only (`cutFades`, zone-cut.js) is whole beside its cut, and fades as ever
-// where the road goes on with no cut
+// a scene cut on one side only (`cutFades` or `cutGrain`, zone-cut.js) is whole beside its cut, and fades
+// as ever where the road goes on with no cut
 function shareBesideCut(mission, index, { cut, cameraX }) {
   const { from, to } = sceneSpan(mission, index);
   const start = Number.isFinite(cut.from) ? Math.max(cameraX, from - VIEW_WIDTH / 2) : cameraX;
@@ -39,7 +36,7 @@ function plateShare(layer, { mission, index, zone, cameraX, cut }) {
     return 1;
   }
 
-  if (cut?.fades) {
+  if (cut?.fades || cut?.grain) {
     return shareBesideCut(mission, index, { cut, cameraX });
   }
 
@@ -53,7 +50,7 @@ export function layerShare(layer, { mission, index, zone, cameraX, cut = null })
   const plate = plateShare(layer, { mission, index, zone, cameraX, cut });
 
   return {
-    share: plate * ownShare(layer, zone, cameraX),
+    share: plate * ownShare(layer, cameraX - zone.left),
     veiled: Boolean(layer.fade || layer.fadeOut || layer.fadeIn),
   };
 }

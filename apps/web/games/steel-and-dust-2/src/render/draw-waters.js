@@ -6,12 +6,14 @@ import { drawFloodBefore, drawFloodBehind } from './scene/clear-water/draw-water
 import { drawFerryRipples } from './scene/ferry-rope.js';
 import { drawGallop } from './scene/gallop/draw-gallop.js';
 import { drawLake, drawLakeFront } from './scene/lake.js';
+import { drawStillWakes } from './scene/lake-water.js';
 import { drawMoats } from './scene/moats.js';
 
 // the lake behind the boats, then the water a moat shows: the water lies behind the road, so each
 // bank's rock face stands over its edge and runs on down into it, and so does who wades in it
 export function drawWaterBehind(painter, { game, view, palette, waterScene, flooded, riders }) {
   drawLake(painter, waterScene);
+  drawStillWakes(painter, { game, cameraX: waterScene.cameraX });
   drawBehindDecks(painter, { game, cameraX: waterScene.cameraX });
   drawFloodBehind(painter, flooded);
   drawMoats(painter, {

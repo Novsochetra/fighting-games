@@ -1,5 +1,6 @@
 import { VIEW_HEIGHT } from '../../config.js';
 import { clamp } from '../../lib/math.js';
+import { grainMask } from './grain-mask.js';
 
 const scratches = new WeakMap();
 
@@ -24,6 +25,12 @@ export function scratchOf(context) {
   return scratch;
 }
 
+export const softEdges = (cut) =>
+  [
+    { line: cut.from, width: cut.blendFrom ?? 0, keep: 'after' },
+    { line: cut.to, width: cut.blendTo ?? 0, keep: 'before' },
+  ].filter(({ width, line }) => width > 0 && Number.isFinite(line));
+
 export function shownAt(x, { cut, cameraX }) {
   const blendFrom = cut.blendFrom ?? 0;
   const blendTo = cut.blendTo ?? 0;
@@ -33,24 +40,38 @@ export function shownAt(x, { cut, cameraX }) {
   return clamp(Math.min(coming, going), 0, 1);
 }
 
-function fadeMask(target, { cut, cameraX, left, right }) {
-  const fromX = cut.from - cameraX;
-  const edges = [
-    left,
-    fromX - (cut.blendFrom ?? 0) / 2,
-    fromX + (cut.blendFrom ?? 0) / 2,
-    cut.to - cameraX - (cut.blendTo ?? 0) / 2,
-    cut.to - cameraX + (cut.blendTo ?? 0) / 2,
-    right,
-  ].filter((x) => x >= left && x <= right);
+const fades = new Map();
 
-  const gradient = target.createLinearGradient(left, 0, right, 0);
-  edges.forEach((x) => {
-    const shown = shownAt(x, { cut, cameraX });
-    gradient.addColorStop((x - left) / (right - left), `rgba(0, 0, 0, ${shown})`);
-  });
+// how much of the scene is gone in each column of a band `width` wide. A gradient over the whole of a picture kept on the
+// CPU took ten times as long as all the rest of a frame; a strip laid over the band alone takes next to nothing
+function fadeStrip(page, { width, keep }) {
+  const key = `${width}-${keep}`;
+  if (!fades.has(key)) {
+    const strip = Object.assign(page.createElement('canvas'), { width, height: 1 });
+    const context = strip.getContext('2d');
+    for (let x = 0; x < width; x++) {
+      const come = (x + 0.5) / width;
+      context.globalAlpha = keep === 'after' ? 1 - come : come;
+      context.fillRect(x, 0, 1, 1);
+    }
 
-  return gradient;
+    fades.set(key, strip);
+  }
+
+  return fades.get(key);
+}
+
+// in a `grain` each pixel of the band is one scene's or the other's: a sky at half strength is no sky
+function takeOut(target, { cut, cameraX, page }) {
+  target.globalCompositeOperation = 'destination-out';
+  for (const { line, width, keep } of softEdges(cut)) {
+    const left = line - width / 2 - cameraX;
+    if (cut.grain) {
+      target.drawImage(grainMask(page, { width, keep }), Math.round(left), 0);
+    } else {
+      target.drawImage(fadeStrip(page, { width, keep }), left, 0, width, VIEW_HEIGHT);
+    }
+  }
 }
 
 // a scene with a soft edge is drawn on its own and laid over the picture fading out across that
@@ -74,9 +95,7 @@ export function drawFaded(context, { scratch, cut, cameraX, left, right }, draw)
   target.restore();
 
   target.globalAlpha = 1;
-  target.globalCompositeOperation = 'destination-in';
-  target.fillStyle = fadeMask(target, { cut, cameraX, left, right });
-  target.fillRect(left, 0, right - left, VIEW_HEIGHT);
+  takeOut(target, { cut, cameraX, page: context.canvas.ownerDocument });
   target.globalCompositeOperation = 'source-over';
 
   context.save();

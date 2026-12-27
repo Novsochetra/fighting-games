@@ -4,15 +4,16 @@ import { LAKE_SPRITES } from '../../../../src/data/lake-sprites.js';
 import { createPainter } from '../../../../src/render/painter.js';
 import { drawLandings } from '../../../../src/render/scene/landings.js';
 import { loadLakeSprites } from '../../../../src/render/scene/lake-sprites.js';
+import { withEverySheet } from '../../../support/every-sheet.js';
 import { FakeImage } from '../../../support/fake-image.js';
 import { createRecordingContext } from '../../../support/recording-canvas.js';
 
-const sheets = loadLakeSprites({ createImage: () => new FakeImage(), baseUrl: '' });
+const sheets = withEverySheet(loadLakeSprites({ createImage: () => new FakeImage(), baseUrl: '' }));
 const halo = { ready: true, image: { width: 40, height: 40, recordingId: () => 'img(halo)' } };
 
-function record(landings, cameraX = 0, tick = 0) {
+function record(landings, cameraX = 0, tick = 0, boats = undefined) {
   const { context, log } = createRecordingContext(null);
-  drawLandings(createPainter(context), { landings, cameraX, sheets, tick, halo });
+  drawLandings(createPainter(context), { landings, cameraX, sheets, tick, halo, boats });
 
   return log;
 }
@@ -71,5 +72,36 @@ describe('the landings drawn on the road', () => {
     });
 
     expect(frames).toEqual([0, 1, 0]);
+  });
+
+  it('turn a drum by the ferry on its rope, and not by a boat of another ride that lies moored', () => {
+    const { frameWidth, winds } = LAKE_SPRITES.pkFerryPostFar;
+    const moored = { kind: 'elephant', x: 40 };
+    const frames = [0, 1, 2].map((turn) => {
+      const boats = [moored, { kind: 'ropeRaft', x: turn * winds }];
+      const log = record([{ kind: 'pkFerryPostFar', x: 40, y: GROUND_Y }], 0, 0, boats);
+      const draw = log.find((call) => call.startsWith('drawImage(img(pk-ferry-post-far.png)'));
+
+      return Number(draw.split(',')[1]) / frameWidth;
+    });
+
+    expect(frames).toEqual([0, 1, 2]);
+  });
+
+  it("turn a drum that winds the ferry's rope as far as she has come, and hold it still while she lies", () => {
+    const { frameWidth, frames, winds } = LAKE_SPRITES.pkFerryPostFar;
+    const ferry = (x) => [{ kind: 'ropeRaft', x }];
+    const frameAt = (tick, boats) => {
+      const log = record([{ kind: 'pkFerryPostFar', x: 40, y: GROUND_Y }], 0, tick, boats);
+      const draw = log.find((call) => call.startsWith('drawImage(img(pk-ferry-post-far.png)'));
+
+      return Number(draw.split(',')[1]) / frameWidth;
+    };
+
+    const hauled = [0, 1, 2, frames].map((turn) => frameAt(turn, ferry(turn * winds)));
+
+    expect(hauled).toEqual([0, 1, 2, 0]);
+    expect(frameAt(7, ferry(winds))).toBe(frameAt(90, ferry(winds)));
+    expect(frameAt(50)).toBe(0);
   });
 });

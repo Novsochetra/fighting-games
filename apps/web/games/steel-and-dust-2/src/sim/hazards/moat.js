@@ -1,9 +1,10 @@
 import { FX_COLORS } from '../../art/fx-colors.js';
 import { FX_SCALE, FX_SPRITES } from '../../data/fx-sprites.js';
 import { MOAT, MOAT_SPLASH } from '../../data/moat.js';
-import { addSparks } from '../fx/particles.js';
+import { addDust, addSparks } from '../fx/particles.js';
 import { groundAt, waterAt } from '../stage/terrain.js';
 import { addSplash } from '../summons/splashes.js';
+import { fallOnBed } from './bed-fall.js';
 import { nearestConvoyBoat } from './boat-motion.js';
 import { climbOut, ringOut, sinkAway } from './drown.js';
 
@@ -63,16 +64,47 @@ function sinks(game, piece) {
     return false;
   }
 
-  if (!water.air) {
+  if (water.dry) {
+    addDust(game, { x: piece.x, y: water.level, count: 2 });
+  } else if (!water.air) {
     addSparks(game, { x: piece.x, y: water.level, count: 2, color: FX_COLORS.foam, speed: 1 });
   }
 
   return true;
 }
 
+const BURST = [-14, -7, 0, 7, 14];
+
+function burstInDust(game, x, { level }) {
+  for (const dx of BURST) {
+    const over = 14 - Math.abs(dx);
+    addDust(game, { x: x + dx, y: level, count: 5 });
+    addDust(game, { x: x + dx, y: level - over, count: 3 });
+  }
+
+  game.io.sfx('dustBurst', false, { x });
+}
+
+// where the bed itself is a place to fall on (`bedFall`) a hero who still stands is not whisked off it
+function fallsOnBed(game, fighter, water) {
+  const falls = water.bedFall && fighter.side === 'player' && fighter.state !== 'ko';
+  const boat = falls ? nearestConvoyBoat(game, fighter.x) : null;
+  if (boat) {
+    fallOnBed(game, fighter, { water, boat });
+  }
+
+  return Boolean(boat);
+}
+
 // a gap open to the air below (`air`) swallows a body without a splash
 function plunge(game, fighter, water) {
-  if (!water.air) {
+  if (fallsOnBed(game, fighter, water)) {
+    return;
+  }
+
+  if (water.dry) {
+    burstInDust(game, fighter.x, water);
+  } else if (!water.air) {
     splash(game, fighter.x, water);
   }
 
@@ -81,13 +113,15 @@ function plunge(game, fighter, water) {
     climbOut(game, fighter, { ...shoreFor(game, water, fighter), unhurt });
   } else {
     const shore = shoreFor(game, water, { x: fighter.x });
-    ringOut(game, fighter, { level: water.level, shore });
+    ringOut(game, fighter, { level: water.level, shore, dry: water.dry });
   }
 }
 
-// the ultimate places the hero itself, wherever it likes
+// the ultimate places the hero itself, wherever it likes, and one who lies on the bed is down already
 function fallsIn(fighter, water) {
-  return water !== null && fighter.y >= water.level && !fighter.removed && fighter.state !== 'ult';
+  const isPlaced = fighter.state === 'ult' || Boolean(fighter.fallen);
+
+  return water !== null && fighter.y >= water.level && !fighter.removed && !isPlaced;
 }
 
 export function updateMoat(game) {

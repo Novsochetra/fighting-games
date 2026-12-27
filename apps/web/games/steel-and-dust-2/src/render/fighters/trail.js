@@ -19,12 +19,14 @@ function fillSmear(context, trail) {
   context.fill();
 }
 
-// hero sprites have their own smear drawn in
-const hasOwnSmear = (fighter, sheet) => isPlayer(fighter) && sheet.ready;
+// hero sprites have their own smear drawn in, and so have the raiders of a road whose blows are all thrusts
+// (`drawnBlows`): the sheet of light a skeleton's club would sweep lies across them
+const hasOwnSmear = ({ fighter, sheet, drawnBlows }) =>
+  isPlayer(fighter) ? sheet.ready : Boolean(drawnBlows);
 
-export function drawTrail(painter, { fighter, sheet }) {
+export function drawTrail(painter, { fighter, sheet, drawnBlows }) {
   const trail = fighter.trail;
-  if (trail.length < 2 || hasOwnSmear(fighter, sheet)) {
+  if (trail.length < 2 || hasOwnSmear({ fighter, sheet, drawnBlows })) {
     return;
   }
 

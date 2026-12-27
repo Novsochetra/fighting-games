@@ -94,3 +94,21 @@ describe('a layer of a scene cut where it starts and left open where it ends', (
     expect(shareAt(true, 2600)).toBe(0);
   });
 });
+
+describe('a layer of a zone cut at one end by a grained line', () => {
+  const zones = [
+    { left: 0, right: 1000 },
+    { left: 1000, right: 2000 },
+    { left: 2000, right: 3000 },
+  ];
+  const share = (cameraX, cut) =>
+    layerShare({ fade: true }, { mission: { zones }, index: 1, zone: zones[1], cameraX, cut })
+      .share;
+  const grained = { from: 950, to: Infinity, grain: true };
+
+  it('is whole up to the line and still fades at its open end', () => {
+    expect(share(700, grained)).toBe(1);
+    expect(share(1712, grained)).toBeCloseTo(0.5);
+    expect(share(1808, grained)).toBeCloseTo(0);
+  });
+});

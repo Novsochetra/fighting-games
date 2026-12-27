@@ -1,4 +1,5 @@
 import { emitterSpots } from './emitters.js';
+import { drawGrainFall } from './grain-fall.js';
 import { fillClipped, wrapX } from './motion.js';
 import { drawSift } from './sift.js';
 
@@ -81,20 +82,36 @@ function drawStream(painter, spot, { tick, fall, colors }) {
   fillClipped(painter, { x: spot.x - 1, y: spot.y + fall, width: 3, height: 1 });
 }
 
+const isDown = ({ state }) => state === 'falling' || state === 'gone';
+
+// whether the slab over this spot has come down; there is no fight under a title or a ride
+function hasLostItsSlab(spot, game) {
+  const x = spot.x + (game?.camera.x ?? 0);
+
+  return (game?.fallingPlanks ?? []).some(
+    (slab) => isDown(slab) && Math.abs(slab.x - x) <= slab.platform.width / 2,
+  );
+}
+
+const drawSand = (painter, spot, { tick, fall, colors, runsDry }) =>
+  drawGrainFall(painter, spot, { tick, fall, colors, flow: runsDry ? 0 : flowOf(spot, tick) });
+
 function drawOf({ drops, sifts }) {
   if (sifts) {
-    return drawSift;
+    return sifts === 'sand' ? drawSand : drawSift;
   }
 
   return drops ? drawDrip : drawStream;
 }
 
-// sand off a ledge, or water in `drops`, or dry earth that `sifts` out of a crack in loose grains
-export function drawTrickle(painter, { effect, tick, cameraX, colors }) {
+// sand off a ledge, or water in `drops`, or dry earth that `sifts` out of a crack in loose grains, or
+// sand that does (`sifts: 'sand'`), which stops with the slab it runs out of (`fromSlabs`) and leaves its heap
+export function drawTrickle(painter, { effect, tick, cameraX, colors, game }) {
   const draw = drawOf(effect);
   for (const spot of emitterSpots(effect, cameraX)) {
     const fall = effect.emitters[spot.index].fall;
-    draw(painter, spot, { tick, fall, colors: colors.trickle });
+    const runsDry = Boolean(effect.fromSlabs) && hasLostItsSlab(spot, game);
+    draw(painter, spot, { tick, fall, colors: colors.trickle, runsDry });
   }
 
   painter.alpha(1);

@@ -27,6 +27,14 @@ export function chestContents({ coins, gems, apples }) {
   return [...repeatKind('coin', coins), ...repeatKind('gem', gems), ...repeatKind('apple', apples)];
 }
 
+export function lootOf(game, enemy) {
+  if (!enemy.def.boss) {
+    return raiderKinds(game);
+  }
+
+  return chestContents(isMissionBoss(game, enemy) ? CHEST_DROP.missionBoss : CHEST_DROP.midBoss);
+}
+
 // a raider spills its coins where it falls; a boss leaves a chest that bursts open, but the
 // water the False Naga held back brings its own up (bosses/false-naga-chest.js)
 export function dropLoot(game, enemy) {
@@ -39,12 +47,12 @@ export function dropLoot(game, enemy) {
     return;
   }
 
+  const { x, y } = enemy;
+  const kinds = lootOf(game, enemy);
   if (enemy.def.boss) {
-    const drop = isMissionBoss(game, enemy) ? CHEST_DROP.missionBoss : CHEST_DROP.midBoss;
-    dropChest(game, { x: enemy.x, y: enemy.y, contents: chestContents(drop) });
+    dropChest(game, { x, y, contents: kinds });
     return;
   }
 
-  const middleY = enemy.y - 16 * enemy.scale;
-  spillPieces(game, { kinds: raiderKinds(game), x: enemy.x, y: middleY, spread: 1.5 });
+  spillPieces(game, { kinds, x, y: y - 16 * enemy.scale, spread: 1.5 });
 }

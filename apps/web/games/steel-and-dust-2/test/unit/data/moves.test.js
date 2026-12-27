@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { ENEMY_TYPES } from '../../../src/data/enemies/enemy-types.js';
 import { ENEMY_MOVES } from '../../../src/data/enemies/enemy-moves.js';
+import { KRUT_MOVES } from '../../../src/data/enemies/moves/krut-moves.js';
 import { MOVE_ORDER } from '../../../src/data/move-list.js';
 import { defineMove, normalizeMoves } from '../../../src/data/moves/define-move.js';
 import { WEAPONS } from '../../../src/data/weapons/index.js';
@@ -237,6 +238,7 @@ describe('move tables', () => {
       'leapRise',
       'slabsGo',
       'overload',
+      ...Object.keys(KRUT_MOVES),
     ]);
   });
 

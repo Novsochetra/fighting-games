@@ -8,7 +8,8 @@ import {
   yieldingFrame,
 } from '../../../src/sim/bosses/yield-frames.js';
 import { ENEMY_SPRITES } from '../../../src/data/enemies/enemy-sprites.js';
-import { isYielding } from '../../../src/sim/bosses/yield.js';
+import { ENEMY_TYPES } from '../../../src/data/enemies/enemy-types.js';
+import { isYielding, startYielding } from '../../../src/sim/bosses/yield.js';
 import { knockOut } from '../../../src/sim/combat/knock-out.js';
 import { createLootGame, soundKeys, spawnEnemy } from '../../support/loot-game.js';
 
@@ -130,5 +131,25 @@ describe('isYielding', () => {
     expect(isYielding({ boss: { yielding: { phase: 'rest' } } })).toBe(false);
     expect(isYielding({ boss: {} })).toBe(false);
     expect(isYielding({ boss: null })).toBe(false);
+  });
+
+  it('holds on for as long as one is to be looked at once he is stone (`still`)', () => {
+    const def = { yields: { still: 180 } };
+
+    expect(isYielding({ boss: { def, yielding: { phase: 'rest', time: 179 } } })).toBe(true);
+    expect(isYielding({ boss: { def, yielding: { phase: 'rest', time: 180 } } })).toBe(false);
+  });
+});
+
+describe('a boss with an end of his own (`ends`)', () => {
+  it('goes through its phases and wears its frames, not the wader’s', () => {
+    const { krut } = ENEMY_TYPES;
+    const boss = { def: krut };
+    startYielding(boss);
+
+    expect(boss.yielding).toMatchObject({ phase: 'start', time: 0, ends: 'krut' });
+    const [strip, frame] = yieldingFrame({ ...boss.yielding, phase: 'rest' });
+    expect(ENEMY_SPRITES.krut.strips[strip].frames).toBeGreaterThan(frame);
+    expect(strip).not.toBe('stone');
   });
 });

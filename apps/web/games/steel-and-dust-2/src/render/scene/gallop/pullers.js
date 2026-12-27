@@ -33,8 +33,8 @@ function drawRunning(painter, look) {
 }
 
 function drawRaft(painter, look, image) {
-  const { deckLeft, topY, density } = BOAT_KINDS[look.raft.kind];
-  const raft = { ...look.raft, deckLeft, topY, density };
+  const { deckLeft, topY, finer } = BOAT_KINDS[look.raft.kind];
+  const raft = { ...look.raft, deckLeft, topY, finer };
   drawThatchSway(painter.context, { ...look, raft, image });
   drawLamp(painter, look);
 }

@@ -3,6 +3,9 @@ import { GROUND_Y } from '../../../../src/config.js';
 import { layoutMission } from '../../../../src/data/missions/layout.js';
 import { missionAt } from '../../../../src/data/missions/index.js';
 import { missionEnemyKinds } from '../../../../src/data/missions/mission-enemies.js';
+import { createFighter } from '../../../../src/sim/fighters/create-fighter.js';
+import { separateFighters } from '../../../../src/sim/fighters/separate.js';
+import { isBeforeHisWave, relievePosts } from '../../../../src/sim/stage/posts.js';
 import { restartRun } from '../../../../src/sim/stage/flow.js';
 import { standingEnemies } from '../../../../src/sim/stage/zones.js';
 import { createTerrainGame } from '../../../support/terrain-game.js';
@@ -119,5 +122,135 @@ describe('a raider of a wave who stands somewhere from the start', () => {
     runTicks(game, 1);
 
     expect(raider.posted).toBeNull();
+  });
+});
+
+describe('one at his post on a road with alert posts', () => {
+  afterEach(() => {
+    delete missionAt(0).alertPosts;
+    delete missionAt(0).zones[0].waves[1].standing;
+  });
+
+  function alertGame() {
+    missionAt(0).alertPosts = true;
+
+    return postedGame();
+  }
+
+  const comeUp = ({ game }) => {
+    Object.assign(game.player, { x: 645, y: GROUND_Y - 96 });
+    game.camera.x = 420;
+    relievePosts(game);
+  };
+
+  it('wakes to a hero who comes right up to him before his wave; elsewhere he does not', () => {
+    const alert = alertGame();
+    Object.assign(alert.game.player, { x: 610, y: GROUND_Y - 96 });
+    relievePosts(alert.game);
+    expect(alert.raider.posted).not.toBeNull();
+
+    comeUp(alert);
+    expect(alert.raider.posted).toBeNull();
+
+    delete missionAt(0).alertPosts;
+    const other = postedGame();
+    comeUp(other);
+    expect(other.raider.posted).not.toBeNull();
+  });
+
+  it('holds back no wave before his own once woken', () => {
+    const { game, raider } = alertGame();
+    raider.hp -= 5;
+    relievePosts(game);
+    expect(isBeforeHisWave(game, raider)).toBe(true);
+
+    game.stage.waveIndex = 1;
+    expect(isBeforeHisWave(game, raider)).toBe(false);
+  });
+
+  it('is not shoved off it by the raiders who pass him', () => {
+    const { game, raider } = alertGame();
+    const passing = createFighter('enemy', 'grunt', raider.x - 3, raider.y);
+    separateFighters([raider, passing], game.terrain, missionAt(0));
+    expect(raider.x).toBe(680);
+  });
+});
+
+describe('a thrower at his post on a road that leaves them behind', () => {
+  const KIND = 'sling';
+  afterEach(() => {
+    delete missionAt(0).leavesBehind;
+    delete missionAt(0).zones[0].waves[1].standing;
+  });
+
+  function throwerGame({ leavesBehind = true, kind = KIND } = {}) {
+    missionAt(0).leavesBehind = leavesBehind;
+    missionAt(0).zones[0].waves[1].standing = [{ kind, x: 680 }];
+    const game = createTerrainGame({ length: 3000, platforms: [] });
+    game.crates = [];
+    runTicks(game, 1);
+    const raider = game.fighters.find((one) => one.kind === kind);
+    game.fighters = [game.player, raider];
+    Object.assign(game, { arena: { left: 300, right: 2400 } });
+    Object.assign(game.stage, { waveIndex: 1, spawnQueue: [] });
+    game.player.x = 700;
+    game.camera.x = 500;
+    relievePosts(game);
+
+    return { game, raider };
+  }
+
+  // the screen runs on past him with the hero, and takes along whoever it may
+  function runOn({ game, raider }, to) {
+    for (let left = game.camera.x; left <= to; left += 2) {
+      game.camera.x = left;
+      game.player.x = left + 161;
+      raider.x = raider.posted ? raider.x : Math.max(raider.x, left + 6);
+      relievePosts(game);
+    }
+  }
+
+  it('is not taken along by the edge of the screen, nor does he hold a wave back from then on', () => {
+    const scene = throwerGame();
+    expect(scene.raider.posted).toBeNull();
+    runOn(scene, 900);
+
+    expect(scene.raider.x).toBeLessThan(690);
+    expect(isBeforeHisWave(scene.game, scene.raider)).toBe(true);
+    expect(standingEnemies(scene.game)).toBe(0);
+  });
+
+  it('fights on when the hero comes back to him, or a shot finds him', () => {
+    const scene = throwerGame();
+    runOn(scene, 900);
+    scene.game.camera.x = 600;
+    relievePosts(scene.game);
+    expect(scene.raider.posted).toBeNull();
+
+    runOn(scene, 900);
+    expect(scene.raider.posted).not.toBeNull();
+    scene.raider.hp -= 5;
+    relievePosts(scene.game);
+    expect(scene.raider.posted).toBeNull();
+  });
+
+  it('is gone with his zone', () => {
+    const scene = throwerGame();
+    runOn(scene, 900);
+    scene.game.stage.zoneIndex = 1;
+    relievePosts(scene.game);
+
+    expect(scene.raider.removed).toBe(true);
+  });
+
+  it.each([
+    ['one with a blade', { kind: 'knife' }],
+    ['anyone on every other road', { leavesBehind: false }],
+  ])('comes on with the screen all the same: %s', (_who, how) => {
+    const scene = throwerGame(how);
+    runOn(scene, 900);
+
+    expect(scene.raider.posted).toBeNull();
+    expect(scene.raider.x).toBeGreaterThan(900);
   });
 });

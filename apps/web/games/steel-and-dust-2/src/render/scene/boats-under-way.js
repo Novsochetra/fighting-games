@@ -42,7 +42,8 @@ export function wakePoints(boat, tick) {
   };
 }
 
-const isSeen = (boat, cameraX) => onScreen(boat.x + boat.width / 2, cameraX, boat.width);
+const isSeen = (boat, cameraX) =>
+  !boat.dry && onScreen(boat.x + boat.width / 2, cameraX, boat.width);
 
 export const boatsOnScreen = ({ boats, cameraX }) => boats.filter((boat) => isSeen(boat, cameraX));
 
@@ -64,8 +65,17 @@ export function boatsWithWakes({ boats, cameraX }) {
 // a boat hauled over on a rope leaves a wake, and no wave at its bow, nor does one poled off
 export const throwsSpray = (boat) => !BOAT_KINDS[boat.kind]?.calm && boat.state !== 'sailingOff';
 
-export function openWaterBetweenPiers(water) {
-  const lake = (water ?? []).find((span) => span.lake);
+// the lake the boat is on, as a road may have more than one, or the only one, before it is over it
+export function lakeUnderBoat(water, boat) {
+  const lakes = (water ?? []).filter((span) => span.lake && !span.dry);
 
-  return lake && { from: lake.from + PIER_END, to: lake.to - PIER_END };
+  return lakes.find(({ from, to }) => boat.x + boat.width > from && boat.x < to) ?? lakes[0];
+}
+
+export const openWaterOf = ({ from, to }) => ({ from: from + PIER_END, to: to - PIER_END });
+
+export function openWaterBetweenPiers(water, boat) {
+  const lake = lakeUnderBoat(water, boat);
+
+  return lake && openWaterOf(lake);
 }

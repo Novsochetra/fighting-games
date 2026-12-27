@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 
 import { describeStep, nameOf, tagOf } from '../../../../../dev/tour/src/editor/describe.js';
+import { BENG_MEALEA } from '../../../../../src/data/missions/specs/24-beng-mealea.js';
+import { PREAH_KHAN } from '../../../../../src/data/missions/specs/23-preah-khan.js';
 
 const SPEC = {
   zones: [
@@ -23,6 +25,20 @@ describe('the words for an edit', () => {
   it('names a thing by its zone and its piece', () => {
     expect(nameOf(SPEC, ref('dress', 0), LABELS)).toBe('The Moat · egret');
     expect(nameOf(SPEC, ref('dress', 0), [])).toBe('Zone 1 · egret');
+  });
+
+  it('names a fence by its look, and a plain one, whatever else is said of it, a fence', () => {
+    const fencesOf = (spec) =>
+      spec.zones.flatMap(({ fences = [] }, zone) =>
+        fences.map((_, index) => nameOf(spec, { zone, list: 'fences', index }, LABELS)),
+      );
+    const looked = { zones: [{ fences: [[40, 0, { look: 'gate' }]] }] };
+
+    expect(new Set(fencesOf(BENG_MEALEA).map((name) => name.split(' · ')[1]))).toEqual(
+      new Set(['fence']),
+    );
+    expect(fencesOf(PREAH_KHAN)[0]).toBe('The Moat · gate');
+    expect(fencesOf(looked)).toEqual(['The Moat · gate']);
   });
 
   it('says what each step did, in the fields its zone writes', () => {

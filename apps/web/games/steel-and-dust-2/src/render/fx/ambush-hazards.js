@@ -4,6 +4,8 @@ import { drawFxFrame } from './fx-sheets.js';
 import { drawPerchedRaider } from './perched-raider.js';
 
 const MOUND_SCALE = 0.75;
+// a road's own mound (`look`) is drawn a pixel to a world pixel
+const OWN_SCALE = 2;
 
 // a raider waiting overhead shows as its shadow on the road under it, and itself too while it
 // waits on a ledge in sight; one waiting its turn on a perch is not up there yet
@@ -24,17 +26,18 @@ export function drawMound(painter, mound, sheets) {
     return;
   }
 
-  const { frames, ticks } = FX_SPRITES.mound;
+  const name = mound.look ?? 'mound';
+  const { frames, ticks } = FX_SPRITES[name];
   const rumbling = mound.haltAt > 0;
   const frame = Math.floor(mound.time / (rumbling ? 3 : ticks)) % frames;
   const shakeX = rumbling ? ((mound.time >> 1) & 1) * 2 - 1 : 0;
 
   drawFxFrame(painter, sheets, {
-    name: 'mound',
+    name,
     frame,
     x: mound.x + shakeX,
     y: mound.y,
-    scale: MOUND_SCALE,
+    scale: mound.look ? OWN_SCALE : MOUND_SCALE,
     facing: mound.direction,
   });
 }

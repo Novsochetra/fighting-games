@@ -30,12 +30,17 @@ function glintAt(i, { effect, tick, cameraX }) {
   // a road's glints spread over the whole water; `left` and `span` gather them into one stretch
   const across = (effect.left ?? 0) + trait(seed, 0) * (effect.span ?? CYCLE_WIDTH);
   const baseX = across + (trait(flashSeed, 6) - 0.5) * 6;
+  // the light of one thing (`stays`) lies before that thing alone and does not come round again
+  const x = effect.stays
+    ? baseX - cameraX * effect.drift
+    : scrollX(baseX, { cameraX, drift: effect.drift });
 
   return {
-    x: Math.round(scrollX(baseX, { cameraX, drift: effect.drift })),
+    x: Math.round(x),
     y: effect.top + Math.round(depth * (effect.bottom - effect.top)),
     length: Math.max(1, Math.round(reach * intensity)),
     intensity,
+    lit,
     star: trait(seed, 7) < STAR_SHARE && trait(flashSeed, 8) < 0.6,
   };
 }
@@ -68,11 +73,31 @@ function drawGlint(painter, glint, colors) {
   painter.use(shadeOf(colors, glint.intensity)).rect(left, glint.y, glint.length, 1);
 }
 
+// a light that lies on still water (`onWater`) is a level stroke on a ripple, which then draws apart into two; an arm up
+// or down is for metal
+const PARTS_AT = 0.55;
+
+function drawOnWater(painter, { x, y, lit, intensity, length }, colors) {
+  const wide = Math.max(2, length);
+  const left = x - (wide >> 1);
+  painter.use(shadeOf(colors, intensity));
+  if (lit < PARTS_AT) {
+    painter.rect(left, y, wide, 1);
+    return;
+  }
+
+  const apart = 1 + Math.floor((lit - PARTS_AT) * 6);
+  const half = Math.max(1, wide >> 1);
+  painter.rect(left - apart + 1, y, half, 1).rect(left + half + apart, y, half, 1);
+}
+
 export function drawGlints(painter, { effect, tick, cameraX, colors }) {
+  const draw = effect.onWater ? drawOnWater : drawGlint;
+
   for (let i = 0; i < effect.count; i++) {
     const glint = glintAt(i, { effect, tick, cameraX });
     if (glint && isOnScreen(glint.x - 3, glint.y, 7)) {
-      drawGlint(painter, glint, colors.glints);
+      draw(painter, glint, colors.glints);
     }
   }
 }

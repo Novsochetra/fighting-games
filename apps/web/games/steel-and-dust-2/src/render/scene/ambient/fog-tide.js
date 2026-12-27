@@ -5,6 +5,7 @@ import { drawLampDiscs } from './fog-tide-lights.js';
 import { drawPartingPuffs } from './fog-tide-partings.js';
 import { tideOnWaves } from './fog-tide-waves.js';
 import { drawTideBank } from './fog-tide-bank.js';
+import { drawStormSides } from './storm-sides.js';
 
 const ROW = 2;
 // a thinner edge ahead and out of step, so the front rolls rather than stands as a wall
@@ -90,8 +91,14 @@ function drawDrawnTide(painter, { front, tick, share, colors, effect, cameraX, g
   drawLampDiscs(painter, { front, effect, cameraX, tick, share, amber });
 }
 
-// the title has no waves to follow, so there the tide runs on its own beat (`period`, `offset`)
+// the title has no waves to follow, so there the tide runs on its own beat (`period`, `offset`); a
+// boss's storm (`storm`) comes in from either end as the sim says
 export function drawFogTide(painter, { effect, tick, cameraX, colors, game, sprites }) {
+  if (effect.storm) {
+    drawStormSides(painter, { effect, tick, cameraX, game, sprites });
+    return;
+  }
+
   const { share, cover } =
     effect.waves && game
       ? tideOnWaves(effect, { game, tick })

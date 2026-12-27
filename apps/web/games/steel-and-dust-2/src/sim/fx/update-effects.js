@@ -122,7 +122,7 @@ function updateFloaters(game) {
     }
   }
 
-  game.floaters = game.floaters.filter((floater) => floater.time < (floater.big ? 70 : 40));
+  game.floaters = game.floaters.filter(({ time, big, lasts }) => time < (lasts ?? (big ? 70 : 40)));
 }
 
 function settleCamera(camera) {

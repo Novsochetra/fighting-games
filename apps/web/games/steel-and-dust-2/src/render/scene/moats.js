@@ -14,6 +14,8 @@ const STAR_ARM = 2;
 const GULLY_SHADES = [0.45, 0.6, 0.75, 0.9];
 const GULLY_BAND = 8;
 const GULLY_LIP = 2;
+// a moat that lies still under the last of the evening has its own light painted on it
+const STILL = 'still';
 
 // the moat painted on the back plate shows through the breach, so all that is drawn in it is the
 // light on its ripples, cut off at its banks
@@ -106,7 +108,7 @@ export function drawMoats(painter, { water, cameraX, tick, glints, gully, summon
     if (!span.air && span.to > cameraX && span.from < cameraX + VIEW_WIDTH) {
       if (gully && !span.pool) {
         drawGully(painter, span, gully);
-      } else if (!span.pool) {
+      } else if (!span.pool && span.wash !== STILL) {
         drawMoat(painter, span, { cameraX, tick, glints });
       }
 

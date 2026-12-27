@@ -1,9 +1,14 @@
 import { LAKE_COLORS } from '../../art/lake-colors.js';
+import { breakableLook } from '../../data/breakable-looks.js';
+import { wareOf } from '../../data/goods-pieces.js';
 import { BREAKABLE, BREAKABLE_KINDS } from '../../data/lake-hazards.js';
+import { LAKE_PROP_SETS } from '../../data/lake-prop-sets.js';
 import { randomBetween } from '../../lib/math.js';
 import { overlaps } from '../combat/boxes.js';
 import { shake } from '../fx/camera-fx.js';
+import { breaksInPieces, throwPieces } from '../fx/goods-pieces.js';
 import { spillPieces } from '../items/loot-pieces.js';
+import { missionOf } from '../stage/mission.js';
 
 const SHARD_COLORS = {
   jar: [LAKE_COLORS.clay, LAKE_COLORS.clayDark],
@@ -31,11 +36,8 @@ const SHARD_COLORS = {
 };
 
 export function createBreakables(breakables = []) {
-  return breakables.map(({ x, y, kind, sheet }) => ({
-    x,
-    y,
-    kind,
-    ...(sheet && { sheet }),
+  return breakables.map((thing) => ({
+    ...thing,
     hits: 0,
     broken: false,
     cooldown: 0,
@@ -65,12 +67,23 @@ function scatterShards(game, thing) {
   }
 }
 
+function breakOwnWare(game, thing) {
+  const { wholes } = LAKE_PROP_SETS[missionOf(game).lakeProps];
+  const { whole } = breakableLook(thing, game.breakables.indexOf(thing), wholes);
+  throwPieces(game, { ware: wareOf(whole), x: thing.x, y: thing.y - 11, floor: thing.y });
+}
+
 function smash(game, thing) {
   const { loot, height } = BREAKABLE_KINDS[thing.kind];
 
   thing.broken = true;
   game.score += BREAKABLE.score;
-  scatterShards(game, thing);
+  if (breaksInPieces(game)) {
+    breakOwnWare(game, thing);
+  } else {
+    scatterShards(game, thing);
+  }
+
   spillPieces(game, { kinds: loot, x: thing.x, y: thing.y - height / 2, spread: 1.2 });
   shake(game, 1, 4);
   game.io.sfx('break', false, { x: thing.x });

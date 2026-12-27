@@ -6,7 +6,6 @@ import { knockOut } from '../../../src/sim/combat/knock-out.js';
 import { selectMission } from '../../../src/sim/stage/flow.js';
 import { CLEAR_TICKS } from '../../../src/sim/stage/stage-clear.js';
 import { tick } from '../../../src/sim/tick.js';
-import { BREAKS_TICKS } from '../../support/false-naga-game.js';
 import { spawnEnemy } from '../../support/loot-game.js';
 import { openMenu, openPage } from '../../support/menu-page.js';
 
@@ -170,7 +169,8 @@ describe('the credits once the last mission is clear', () => {
     expect(fetch).toHaveBeenCalledTimes(2);
     await vi.waitFor(() => expect(page.supporters.gifts).toHaveLength(2));
 
-    const longest = BREAKS_TICKS + LOOT_TIME.limit + CLEAR_TICKS;
+    // a last boss who yields has his own ending, and the loot time waits for it past its limit
+    const longest = LOOT_TIME.limit * 3 + CLEAR_TICKS;
     for (let i = 0; i < longest && page.game.mode !== 'clear'; i++) {
       frame(page);
     }

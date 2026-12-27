@@ -121,6 +121,15 @@ describe('laying out a mission', () => {
     expect(own.crates.map((crate) => crate.x)).toEqual([zone.left - 120, zone.left + 500]);
   });
 
+  it('has a low bowl before a zone that asks for it, in the place of its crate', () => {
+    const wide = SPEC.zones[1];
+    const cratesOf = (zone) =>
+      layoutMission({ ...SPEC, zones: [zone], crates: ['ration'] }, 4).crates;
+    const [before, inside] = cratesOf(wide);
+
+    expect(cratesOf({ ...wide, crateLow: true })).toEqual([{ ...before, low: true }, inside]);
+  });
+
   it('stands every crate and prop on the ground of a hilly road', () => {
     const hilly = layoutMission(
       {

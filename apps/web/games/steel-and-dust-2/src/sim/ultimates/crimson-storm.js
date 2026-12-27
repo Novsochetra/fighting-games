@@ -2,7 +2,7 @@ import { CRIMSON_STORM } from '../../data/ultimates/crimson-storm.js';
 import { applyHit } from '../combat/apply-hit.js';
 import { playUltStrike } from '../combat/hit-sound.js';
 import { shake } from '../fx/camera-fx.js';
-import { groundAt } from '../stage/terrain.js';
+import { footingAt } from '../stage/terrain.js';
 import { addBurst } from '../summons/bursts.js';
 import { endSlowMotion, finishUlt, hitEveryTarget, ultTargets } from './common.js';
 import { moveAlong, rushSpot, rushTarget } from './rush-spot.js';
@@ -81,7 +81,7 @@ function runBlows(game, player, time) {
 }
 
 function holdThem(game, player) {
-  player.y = groundAt(game.terrain, player.x);
+  player.y = footingAt(game.terrain, player.x);
   for (const target of ultTargets(game)) {
     Object.assign(target, { hitstop: FALL_AT - KNEEL_AT, hitShake: 0 });
   }

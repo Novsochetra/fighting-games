@@ -15,6 +15,7 @@ import { OLD_GROVE } from './old-grove.js';
 import { PHNOM_DA } from './phnom-da.js';
 import { PHNOM_KULEN } from './phnom-kulen.js';
 import { PINE_RIDGE } from './pine-ridge.js';
+import { PREAH_KHAN } from './preah-khan.js';
 import { PREAH_VIHEAR } from './preah-vihear.js';
 import { RAIDER_CAMP } from './raider-camp.js';
 import { SAMBOR_PREI_KUK } from './sambor-prei-kuk.js';
@@ -50,4 +51,5 @@ export const PAINTED_THEMES = {
   samborPreiKuk: SAMBOR_PREI_KUK,
   bengMealea: BENG_MEALEA,
   neakPean: NEAK_PEAN,
+  preahKhan: PREAH_KHAN,
 };

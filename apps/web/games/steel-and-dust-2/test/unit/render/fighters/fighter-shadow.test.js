@@ -18,6 +18,33 @@ function shadowOf(fighter) {
 
 const lionAt = (y, held) => ({ x: 226, y, def: ENEMY_TYPES.singhaMoss, ai: { held } });
 
+describe("a man's shadow", () => {
+  const widthsOf = (x, shadowEnds) => {
+    const rects = [];
+    const context = { fillRect: (left, _, width) => rects.push([left, left + width]) };
+    const man = { scale: 1, x, y: FLOOR };
+    drawShadow(createPainter(context, null), man, { floor: FLOOR, shadowEnds });
+
+    return rects[0];
+  };
+  // a step down at 320, a wall from 280
+  const floorAt = (x) => {
+    const beside = x < 280 ? FLOOR - 40 : FLOOR + 8;
+
+    return x >= 280 && x < 320 ? FLOOR : beside;
+  };
+
+  it('goes as far to either side as it is wide', () => {
+    expect(widthsOf(318)).toEqual([311, 325]);
+    expect(widthsOf(300, floorAt)).toEqual([293, 307]);
+  });
+
+  it('ends where the ground under it does, on a road that asks for that', () => {
+    expect(widthsOf(318, floorAt)).toEqual([311, 320]);
+    expect(widthsOf(282, floorAt)).toEqual([280, 289]);
+  });
+});
+
 describe("a guardian lion's shadow", () => {
   it('lies on the plinth it sits on, and leaves the floor in front of it in the light', () => {
     // its weight has pulled it down a little before it is held again

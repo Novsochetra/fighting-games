@@ -1,7 +1,6 @@
-import { FX_COLORS } from '../../art/fx-colors.js';
 import { FALLING_PLANKS } from '../../data/lake-hazards.js';
 import { shake } from '../fx/camera-fx.js';
-import { addDust } from '../fx/particles.js';
+import { addDust, rubbleDust } from '../fx/particles.js';
 import { pulledDown, splashDown } from './bridge-planks.js';
 import { landBoards, spillRaiders } from './dropped-spans.js';
 import { propArt } from './prop-art.js';
@@ -9,10 +8,11 @@ import { propArt } from './prop-art.js';
 // the planks are a deck flush with the road over a gap, never one a hero drops through; raised over a
 // road (`roof`), raiders leap up onto them and come down
 export function createFallingPlanks(planks = []) {
-  return planks.map(({ x, y, place, width = FALLING_PLANKS.width, roof }) => ({
+  return planks.map(({ x, y, place, width = FALLING_PLANKS.width, roof, look }) => ({
     x,
     y,
     ...(place !== undefined && { place }),
+    ...(look && { look }),
     state: 'whole',
     time: 0,
     platform: {
@@ -54,7 +54,7 @@ function giveWay(game, plank) {
 
   const half = plank.platform.width / 2;
   for (let x = plank.x - half; x <= plank.x + half; x += 16) {
-    addDust(game, { x, y: plank.y, count: 3, color: FX_COLORS.rootDust });
+    addDust(game, { x, y: plank.y, count: 3, color: rubbleDust(game) });
   }
 
   shake(game, 3, 10);

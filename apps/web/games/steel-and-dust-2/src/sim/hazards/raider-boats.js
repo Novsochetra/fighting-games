@@ -4,7 +4,9 @@ import { keepRow } from './astern.js';
 import { sinkAway } from './boat-wreck.js';
 import { sail, standsAboard } from './boat-motion.js';
 import { takeDecks } from './boat-roofs.js';
+import { isCart } from './cart-places.js';
 import { founder } from './founder.js';
+import { CART_STATES } from './ox-carts.js';
 import { berthX, offScreenStart, openWater, overLake } from './raider-boat-berths.js';
 import { sailOff } from './sail-off.js';
 
@@ -121,5 +123,5 @@ const STATES = {
 
 export function updateRaiderBoat(game, boat) {
   boat.cooldown = Math.max(0, (boat.cooldown ?? 0) - 1);
-  STATES[boat.state](game, boat);
+  (isCart(boat) ? CART_STATES : STATES)[boat.state](game, boat);
 }

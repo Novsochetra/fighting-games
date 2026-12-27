@@ -43,14 +43,26 @@ const tintsOf = ({
   enemyTint = null,
   raiderTint = null,
   sunkTint = null,
+  bossRim = null,
   hitRim = null,
   crowdRim = null,
 }) => ({
+  bossRim,
   enemyTint,
   raiderTint,
   sunkTint,
   hitRim,
   crowdRim,
+});
+
+const cutOf = (scene) => ({
+  cutAt: scene.cutAt,
+  cutBlend: scene.cutBlend ?? 0,
+  cutFades: Boolean(scene.cutFades),
+  cutGrain: Boolean(scene.cutGrain),
+  skyTurn: scene.skyTurn ?? null,
+  cutOwnStart: Boolean(scene.cutOwnStart),
+  cutOwnEnd: Boolean(scene.cutOwnEnd),
 });
 
 export function loadZoneScenes(loaders, spec) {
@@ -62,6 +74,7 @@ export function loadZoneScenes(loaders, spec) {
     name,
     {
       plate: scene.plate ? loadLayers(loaders, spec.folder, [scene.plate])[0] : null,
+      later: loadLayers(loaders, spec.folder, scene.later),
       layers: loadLayers(loaders, spec.folder, scene.layers),
       fronts: loadLayers(loaders, spec.folder, scene.fronts),
       ambient: scene.ambient ?? null,
@@ -70,11 +83,7 @@ export function loadZoneScenes(loaders, spec) {
       afterBoss: scene.afterBoss ?? null,
       phaseTwo: scene.phaseTwo ?? null,
       daybreak: loadDaybreak(loaders, spec.folder, scene.daybreak),
-      cutAt: scene.cutAt,
-      cutBlend: scene.cutBlend ?? 0,
-      cutFades: Boolean(scene.cutFades),
-      cutOwnStart: Boolean(scene.cutOwnStart),
-      cutOwnEnd: Boolean(scene.cutOwnEnd),
+      ...cutOf(scene),
       frontsDim: Boolean(scene.frontsDim),
       airBlend: scene.airBlend ?? 0,
       roadDusk: scene.roadDusk ?? null,
@@ -98,6 +107,7 @@ export function zoneScenePieces(zoneScenes) {
   const layers = scenes.flatMap((scene) => [
     scene.plate,
     scene.daybreak?.plate,
+    ...(scene.later ?? []),
     ...scene.layers,
     ...scene.fronts,
   ]);

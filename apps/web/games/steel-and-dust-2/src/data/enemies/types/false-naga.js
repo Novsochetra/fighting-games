@@ -28,6 +28,7 @@ export const FALSE_NAGA = {
     shedsBlows: 0.55,
     surfaces: { ticks: 292, depth: 96 },
     yields: {
+      from: 'falseNagaStops',
       banner: 'The False Naga is still',
       sub: 'The healing water is free',
       time: 94,

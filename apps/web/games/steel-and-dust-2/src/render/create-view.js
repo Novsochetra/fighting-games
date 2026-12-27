@@ -39,7 +39,7 @@ export function createView({
     loadingFrames: 0,
     drawnTick: null,
     laidRoad: null,
-    vignette: null,
+    vignettes: {},
     diamonds: new Map(),
     mosaic: null,
     edgeCopy: null,

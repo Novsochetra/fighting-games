@@ -29,6 +29,11 @@ import { rollTide } from './tides.js';
 import { FALSE_NAGA_FLIGHT } from './false-naga-hazards.js';
 import { burstSpout } from './spouts.js';
 import { spinOrb } from './rainbow-orb.js';
+import { flyBack } from './krut-feather-back.js';
+import { fadeGouge, flyFeather, standFeather } from './krut-feathers.js';
+import { floatDown } from './krut-keepsake.js';
+import { fallRain } from './krut-rain.js';
+import { moveShadow } from './krut-shadow.js';
 import { fadeMark } from './pounce-mark.js';
 import { followHeroBelow } from './perch-shadow.js';
 import { runRoarWave } from './roar-waves.js';
@@ -75,4 +80,11 @@ export const FLIGHT = {
   perchShadow: followHeroBelow,
   ...AP_FLIGHTS,
   ...FALSE_NAGA_FLIGHT,
+  krutFeather: flyFeather,
+  krutFeatherStuck: standFeather,
+  krutFeatherBack: flyBack,
+  krutRain: fallRain,
+  krutShadow: moveShadow,
+  krutGouge: fadeGouge,
+  krutKeepsake: floatDown,
 };

@@ -66,7 +66,7 @@ function drawPiece(context, cell, { piece, source }) {
 export function drawEnemyFrame(
   { context },
   sheets,
-  { id, frame: [name, index], x, y, facing, tint, recolour, size = 1 },
+  { id, frame: [name, index], x, y, facing, tint, recolour, relief, lit, size = 1 },
 ) {
   const sprite = ENEMY_SPRITES[id];
   const entry = ENEMY_ATLAS[id][sprite.strips[name].row]?.[index];
@@ -80,7 +80,7 @@ export function drawEnemyFrame(
     context.scale(-1, 1);
   }
 
-  const look = { image: sheets.images[id], key: id, color: tint, recolour };
+  const look = { image: sheets.images[id], key: id, color: tint, recolour, relief, lit };
   const pieces = tint || recolour ? wholeFrame(entry) : framePieces(entry);
   const cell = cellPlacement(sprite, size);
   for (const piece of pieces) {

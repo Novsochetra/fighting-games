@@ -1,8 +1,8 @@
 import { VIEW_WIDTH } from '../../config.js';
 import { propReach, propTop, propWarning } from '../../sim/hazards/timber-props.js';
 import { rideColors } from '../ride/ride-colors.js';
+import { artOf, lookOf, pictureOf } from './block-art.js';
 import { drawDangerMark } from './danger-mark.js';
-import { artOf, lookOf, pictureOf } from './falling-blocks.js';
 
 const MARGIN = 60;
 

@@ -4,7 +4,7 @@ import { randomBetween } from '../../lib/math.js';
 import { addRing } from '../fx/effects.js';
 import { shake } from '../fx/camera-fx.js';
 import { addDust, addSparks } from '../fx/particles.js';
-import { groundAt } from '../stage/terrain.js';
+import { footingAt } from '../stage/terrain.js';
 import { addBurst } from '../summons/bursts.js';
 import { wakeEcho } from '../summons/echoes.js';
 import { releaseLion } from '../summons/lions.js';
@@ -22,7 +22,7 @@ const FIST_REACH = 14;
 function fistPoint(game, player) {
   const x = player.x + player.facing * FIST_REACH;
 
-  return { x, y: groundAt(game.terrain, x) };
+  return { x, y: footingAt(game.terrain, x) };
 }
 
 function slam(game, player) {
@@ -53,7 +53,7 @@ function channel(game, player) {
 function wakePride(game, player) {
   const echoes = game.summons.filter((summon) => summon.kind === 'echo');
   const heap = heapAt(player.x, player.facing);
-  const ground = (x) => groundAt(game.terrain, x);
+  const ground = (x) => footingAt(game.terrain, x);
   addRing(game, { x: player.x, y: player.y - 40, color: FX_COLORS.lionGold, big: true });
   prideSchedule().forEach(({ scale, delay, appear, run }, rank) => {
     const echo = echoes[rank];
@@ -75,7 +75,7 @@ function wakePride(game, player) {
 
 function pounce(game, player) {
   const x = heapAt(player.x, player.facing);
-  const y = groundAt(game.terrain, x);
+  const y = footingAt(game.terrain, x);
   hitEveryTarget(game, player, POUNDING_LION.pounce);
   addBurst(game, { sprite: 'pounce', x, y, scale: 1.5 });
   addSparks(game, { x, y: y - 20, count: 32, color: FX_COLORS.lionGold, speed: 5 });

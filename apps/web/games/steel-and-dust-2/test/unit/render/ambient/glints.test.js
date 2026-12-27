@@ -91,4 +91,21 @@ describe('ambient glints', () => {
       recordEffect(oneGlint, { tick, cameraX: IN_VIEW }).log,
     );
   });
+
+  // Bug: a flash on the still pool of the galleries stood up out of the water as a small cross
+  it('lie flat on still water (`onWater`), and draw apart in two as they go out', () => {
+    const onWater = { ...oneGlint, onWater: true };
+    const seen = ticksUpTo(2400, 2).map((tick) => rectsOf(onWater, { tick, cameraX: IN_VIEW }));
+    const lit = seen.filter((frame) => frame.length > 0);
+
+    expect(lit.flat().every(({ height }) => height === 1)).toBe(true);
+    expect(lit.some((frame) => frame.length === 1)).toBe(true);
+
+    const parted = lit.filter((frame) => frame.length === 2);
+    expect(parted.length).toBeGreaterThan(3);
+    for (const [near, far] of parted) {
+      expect(far.y).toBe(near.y);
+      expect(far.x).toBeGreaterThan(near.x + near.width);
+    }
+  });
 });

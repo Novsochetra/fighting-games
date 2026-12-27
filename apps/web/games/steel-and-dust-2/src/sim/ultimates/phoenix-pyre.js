@@ -4,7 +4,7 @@ import { PHOENIX_PYRE } from '../../data/ultimates/phoenix-pyre.js';
 import { floorUnder } from '../fighters/terrain-motion.js';
 import { shake } from '../fx/camera-fx.js';
 import { addSparks } from '../fx/particles.js';
-import { groundAt } from '../stage/terrain.js';
+import { footingAt } from '../stage/terrain.js';
 import { addBurst } from '../summons/bursts.js';
 import { igniteTarget } from '../summons/burn.js';
 import { releasePhoenix } from '../summons/phoenix.js';
@@ -43,7 +43,7 @@ function flightOf(game, player) {
     [ahead, low - 30],
     [behind, low],
     [middle, high - 10],
-    [middle, groundAt(game.terrain, middle) - 8],
+    [middle, footingAt(game.terrain, middle) - 8],
   ];
 
   return [[0, player.x, player.y - 46], ...points.map(([x, y], i) => [legs[i], x, y])];
@@ -64,7 +64,7 @@ function riseOfThePhoenix(game, player) {
 
 function inferno(game, player) {
   const x = game.camera.x + VIEW_WIDTH / 2;
-  addBurst(game, { sprite: 'inferno', x, y: groundAt(game.terrain, x), scale: 1.5 });
+  addBurst(game, { sprite: 'inferno', x, y: footingAt(game.terrain, x), scale: 1.5 });
   for (const target of ultTargets(game)) {
     igniteTarget(game, target, burn);
   }
@@ -72,7 +72,7 @@ function inferno(game, player) {
   hitEveryTarget(game, player, PHOENIX_PYRE.inferno);
   addSparks(game, {
     x,
-    y: groundAt(game.terrain, x) - 30,
+    y: footingAt(game.terrain, x) - 30,
     count: 30,
     color: FX_COLORS.emberGold,
     speed: 5,

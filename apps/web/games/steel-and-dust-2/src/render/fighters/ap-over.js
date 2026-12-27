@@ -38,8 +38,8 @@ function drawFading(painter, sheets, { at, look, share }) {
 }
 
 // a blow that turns her white leaves nothing of her own on it, and the gold of one she shrugs off lies over the jade
-function drawTurnedUnder(painter, sheets, { fighter, at, turned }) {
-  const tint = hitTint(fighter);
+function drawTurnedUnder(painter, sheets, { fighter, at, turned, tick }) {
+  const tint = hitTint(fighter, tick);
   const wash = tint ? washOf(fighter.def, tint) : 0;
   if (wash === 1) {
     return;
@@ -52,7 +52,7 @@ function drawTurnedUnder(painter, sheets, { fighter, at, turned }) {
   }
 }
 
-function drawLightOnHer(painter, sheets, { fighter, at, look, share }) {
+function drawLightOnHer(painter, sheets, { fighter, at, look, share, tick }) {
   if (isLined(at.frame)) {
     drawLines(painter, sheets, { at, share, turned: look?.turned });
     painter.alpha(1);
@@ -60,7 +60,7 @@ function drawLightOnHer(painter, sheets, { fighter, at, look, share }) {
   }
 
   if (look?.turned) {
-    drawTurnedUnder(painter, sheets, { fighter, at, turned: look.turned * share });
+    drawTurnedUnder(painter, sheets, { fighter, at, turned: look.turned * share, tick });
   }
 
   if (share < 1) {
@@ -94,13 +94,14 @@ export function drawApOver(painter, options) {
 
   const look = lookOf(fighter);
   const share = bodyShare(fighter);
-  drawHair(painter, options, () => drawLightOnHer(painter, sheets, { fighter, at, look, share }));
+  const lit = { fighter, look, share, tick };
+  drawHair(painter, options, () => drawLightOnHer(painter, sheets, { ...lit, at }));
   drawEdges(painter, options, share);
   drawStoneStruck(painter, { fighter, turned: look?.turned });
   drawWound(painter, options, (ends) => {
     painter.alpha(1);
     drawEnemyFrame(painter, sheets, ends);
-    drawLightOnHer(painter, sheets, { fighter, at: ends, look, share });
+    drawLightOnHer(painter, sheets, { ...lit, at: ends });
   });
   if (look && !isOverFace(fighter, look)) {
     drawRibbon(painter, fighter, { ...look, tick });

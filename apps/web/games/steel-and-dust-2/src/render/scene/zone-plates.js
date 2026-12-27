@@ -1,21 +1,26 @@
-import { VIEW_HEIGHT, VIEW_WIDTH } from '../../config.js';
-import { clamp } from '../../lib/math.js';
+import { VIEW_WIDTH } from '../../config.js';
+import { clamp, shareOver } from '../../lib/math.js';
 import { cutBlend, cutLine, endsOnItsOwn, insideCut } from './zone-cut.js';
 import { daybreakOf, daybreakShare } from './daybreak.js';
+import { drawPlate } from './plate-picture.js';
 import { tonesOf } from './robbed-light.js';
 import { sceneSpan } from './zone-scenes.js';
 
 // how far before the end of a zone's stretch the next zone's plate starts to show through
 const FADE = VIEW_WIDTH / 2;
 
+function cutOf(mission, zoneScenes, left) {
+  const x = cutLine(mission, zoneScenes, left);
+  const { cutGrain, skyTurn = null } = zoneScenes?.byName[mission.zones[left]?.scene] ?? {};
+  const blend = cutBlend(mission, zoneScenes, left);
+
+  return { left, x, blend, grain: Boolean(cutGrain), skyTurn };
+}
+
 // cut at its farther line, a zone's own sky would run on past the nearer one, while that is on the screen
 function cutAround(mission, zoneScenes, index, middle) {
   const cuts = [index, index - 1]
-    .map((left) => ({
-      left,
-      x: cutLine(mission, zoneScenes, left),
-      blend: cutBlend(mission, zoneScenes, left),
-    }))
+    .map((left) => cutOf(mission, zoneScenes, left))
     .filter(({ x }) => x !== null);
   const [first, second] = cuts;
 
@@ -26,78 +31,54 @@ function cutAround(mission, zoneScenes, index, middle) {
 // cross-fade with nothing from behind showing through; with a soft cut each plate also fills the
 // screen's left edge, which its drift leaves open before its stretch starts (Koh Rong's village)
 function drawCutPair(context, { mission, zoneScenes, spans, cameraX, cut, game }) {
+  if (cut.skyTurn) {
+    drawTurningPair(context, { mission, zoneScenes, spans, cameraX, cut });
+
+    return;
+  }
+
   const sides = [
     { index: cut.left, from: -Infinity, to: cut.x + (cut.blend ?? 0) / 2 },
-    { index: cut.left + 1, from: cut.x, to: Infinity, blendFrom: cut.blend },
+    { index: cut.left + 1, from: cut.x, to: Infinity, blendFrom: cut.blend, grain: cut.grain },
   ];
   const fillLeft = Boolean(cut.blend);
   for (const { index, ...edges } of sides) {
     const zone = mission.zones[index];
     const where = { span: spans[index], cameraX, fillLeft };
     insideCut(context, { cut: edges, cameraX }, (target) => {
-      drawPlateNow(target, { zoneScenes, zone, game }, where);
+      drawPlateTones(target, { zoneScenes, zone, game }, where);
+      drawLaterPlates(target, { zoneScenes, zone }, where);
+      drawDaybreakPlate(target, { zoneScenes, zone, game }, where);
     });
   }
 }
 
-export const plateLeft = (plate, { span, cameraX }) =>
-  Math.round((span.from - cameraX) * plate.parallax) + (plate.shiftX ?? 0);
-
-// a zone's far plate (`plate` in its scene) fills the screen behind its layers, its left edge on
-// the screen's left as its stretch starts (or `shiftX` along), drifting at its own `parallax`,
-// `offsetY` rows down
-export function drawPlate(context, plate, { span, cameraX, alpha = 1, fillLeft = false }) {
-  if (!plate?.ready || plate.image.width <= 0 || alpha <= 0) {
-    return;
+// two skies of one shape, only the hour another (`skyTurn`: from and to, the camera's offset into the first zone), turn
+// into one another over the whole screen: a line between them has nothing in an open sky to stand behind
+function drawTurningPair(context, { mission, zoneScenes, spans, cameraX, cut }) {
+  const [before, after] = [mission.zones[cut.left], mission.zones[cut.left + 1]];
+  const [first, next] = [cut.left, cut.left + 1].map((index) => ({
+    span: spans[index],
+    cameraX,
+    fillLeft: true,
+  }));
+  const turned = shareOver(cut.skyTurn, cameraX - before.left);
+  if (turned < 1) {
+    drawPlate(context, zonePlate(zoneScenes, before), first);
+    drawLaterPlates(context, { zoneScenes, zone: before }, first);
   }
 
-  context.globalAlpha = alpha;
-  const x = plateLeft(plate, { span, cameraX });
-  context.drawImage(plate.image, x, plate.offsetY ?? 0);
-  drawPlateTop(context, plate, x);
-  if (fillLeft && x > 0) {
-    drawPlateLeft(context, plate, x);
+  drawPlate(context, zonePlate(zoneScenes, after), { ...next, alpha: turned });
+  if (turned === 1) {
+    drawLaterPlates(context, { zoneScenes, zone: after }, next);
   }
-
-  context.globalAlpha = 1;
 }
 
-// a plate whose left edge stands in from the screen's left (`fillLeft`) has its first columns
-// turned over into the gap, its mirrored top rows with them, so its own sky reaches the edge
-function drawPlateLeft(context, plate, x) {
-  context.save();
-  context.beginPath();
-  context.rect(0, 0, x, VIEW_HEIGHT);
-  context.clip();
-  context.translate(2 * x, 0);
-  context.scale(-1, 1);
-  context.drawImage(plate.image, x, plate.offsetY ?? 0);
-  drawPlateTop(context, plate, x);
-  context.restore();
-}
-
-// a plate set down from the screen's top (`offsetY` over 0) has its top rows mirrored above it,
-// so its sky goes on to the screen's edge, never the road's own sky showing over it as a band
-function drawPlateTop(context, plate, x) {
-  const rows = plate.offsetY ?? 0;
-  if (rows <= 0) {
-    return;
-  }
-
-  const { width } = plate.image;
-  context.save();
-  context.translate(0, rows);
-  context.scale(1, -1);
-  context.drawImage(plate.image, 0, 0, width, rows, x, 0, width, rows);
-  context.restore();
-}
-
-function drawPlateNow(context, { zoneScenes, zone, game }, where) {
+// the zone's plate, in the tones the light of the place has now
+function drawPlateTones(context, { zoneScenes, zone, game }, where) {
   for (const { piece, alpha } of tonesOf(zonePlate(zoneScenes, zone), game)) {
     drawPlate(context, piece, { ...where, alpha });
   }
-
-  drawDaybreakPlate(context, { zoneScenes, zone, game }, where);
 }
 
 function drawDaybreakPlate(context, { zoneScenes, zone, game }, where) {
@@ -105,6 +86,26 @@ function drawDaybreakPlate(context, { zoneScenes, zone, game }, where) {
   const alpha = daybreakShare(game, daybreak);
   if (alpha > 0) {
     drawPlate(context, daybreak.plate, { ...where, alpha });
+  }
+}
+
+// a zone long enough for the light to change in it has more plates (`later`), each from a column of the road on (`at`, an
+// offset from its left wall), coming in over `blend` columns pixel by pixel, or over the whole sky as the camera goes
+// (`turn`); it hangs just where the first one does
+function drawLaterPlates(context, { zoneScenes, zone }, where) {
+  for (const later of zoneScenes?.byName[zone?.scene]?.later ?? []) {
+    if (later.turn) {
+      drawPlate(context, later, {
+        ...where,
+        alpha: shareOver(later.turn, where.cameraX - zone.left),
+      });
+      continue;
+    }
+
+    const cut = { from: zone.left + later.at, to: Infinity, blendFrom: later.blend, grain: true };
+    insideCut(context, { cut, cameraX: where.cameraX }, (target) =>
+      drawPlate(target, later, { ...where, alpha: 1 }),
+    );
   }
 }
 
@@ -148,8 +149,9 @@ export function drawZonePlates(painter, setLayer, { mission, zoneScenes, cameraX
 
   setLayer(0, false);
   const where = { span: spans[index], cameraX };
-  drawPlateNow(painter.context, { zoneScenes, zone: mission.zones[index], game }, where);
-
+  const shown = { zoneScenes, zone: mission.zones[index], game };
+  drawPlateTones(painter.context, shown, where);
+  drawDaybreakPlate(painter.context, shown, where);
   drawNextPlate(painter.context, { mission, zoneScenes, spans, index, cameraX });
 }
 

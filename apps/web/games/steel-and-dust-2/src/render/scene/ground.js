@@ -8,6 +8,7 @@ import {
   insideEdges,
   zoneGroundStretches,
 } from './zone-grounds.js';
+import { sheetsLap } from '../tiles/sheet-lap.js';
 import { groundShade } from '../tiles/stretch-shading.js';
 import { drawTileStretches, tileStretches } from '../tiles/tile-stretches.js';
 import { daybreakLook } from './daybreak.js';
@@ -36,11 +37,13 @@ function tileLook({ backdrop, tick, colors, game, mission }) {
     tick,
     shade: groundShade(colors),
     fighters: game?.fighters ?? [],
+    fences: game?.fences,
     bossAwake: Boolean(game?.boss) && game.boss.state !== 'ko',
     flushAge: sinceFlush(game),
     startled: sinceFlush(game) < STARTLED,
     sprungAt: (game?.covers ?? []).filter((cover) => cover.leapt).map((cover) => cover.x),
     holes: wallHoles({ game, backdrop, mission }),
+    laps: sheetsLap(game, mission),
     falls: fallsOf(game),
     ...weatherLook(game, backdrop),
   };

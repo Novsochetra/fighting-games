@@ -6,6 +6,7 @@ import { heroAnimation } from '../../sim/hero-animation.js';
 import { drawHeroAfterimages } from './afterimages.js';
 import { drawHeavyLayer, heavyGlowColor, heavyLeanX } from './heavy-glow.js';
 import { drawHeroFrame } from './hero-sprites.js';
+import { drawStruckHero } from './hero-struck.js';
 import { drawBlowBursts, drawSweeps } from './sweeps.js';
 
 const OUTER_GLOW = [
@@ -91,7 +92,7 @@ function drawRim(painter, sheet, { at, rim }) {
 
 // an ultimate frame may name its own weapon row: Bokator rushes bare-handed whatever he holds
 export function drawHeroFighter(painter, options) {
-  const { sheet, fxSheets, fighter, shakeX: shake, tickCount } = options;
+  const { sheet, fxSheets, fighter, shakeX: shake, tickCount, litBlows, rim } = options;
   const shakeX = shake + heavyLeanX(fighter, sheet.heroId);
   drawHeroAfterimages(painter, sheet, fighter);
   drawSweeps(painter, fxSheets, fighter.sweeps);
@@ -106,12 +107,13 @@ export function drawHeroFighter(painter, options) {
   }
 
   const at = { frame, x: fighter.x + shakeX, y: fighter.y, facing: fighter.facing, row };
-  const { rim } = options;
   if (rim) {
     drawRim(painter, sheet, { at, rim });
   }
 
-  drawHeroFrame(painter, sheet, { ...at, tint: rim ? null : hitTint(fighter) });
+  const tint = rim ? null : hitTint(fighter);
+  const drawHim = tint && litBlows ? drawStruckHero : drawHeroFrame;
+  drawHim(painter, sheet, { ...at, tint });
   // turned slow as stone by the guardian's gaze: grey stone washed over the hero
   if (fighter.stoned) {
     painter.alpha(0.62);

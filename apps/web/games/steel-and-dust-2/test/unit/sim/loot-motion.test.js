@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { GROUND_Y, VIEW_WIDTH } from '../../../src/config.js';
+import { BOAT_KINDS } from '../../../src/data/boats.js';
+import { MISSIONS } from '../../../src/data/missions/index.js';
 import { fallAndBounce } from '../../../src/sim/items/loot-motion.js';
 import { createLootGame, piece } from '../../support/loot-game.js';
 import { buildTerrain } from '../../support/terrain-game.js';
@@ -44,6 +46,31 @@ describe('a loot piece falling', () => {
     const coin = piece({ x: 150, y: GROUND_Y, landed: true });
     expect(fallAndBounce(coin, game)).toBe(false);
     expect(coin).toMatchObject({ x: 150, y: GROUND_Y });
+  });
+
+  it('falls again when what it lies on goes from under it, on a road that asks', () => {
+    const { game } = createLootGame();
+    game.missionIndex = MISSIONS.findIndex((mission) => mission.lootFalls);
+    const plank = { x: 130, y: GROUND_Y - 40, width: 40 };
+    game.terrain = { ...game.terrain, platforms: [plank] };
+    const coin = piece({ x: 150, y: GROUND_Y - 40, landed: true });
+    fallAndBounce(coin, game);
+    expect(coin).toMatchObject({ landed: true, y: GROUND_Y - 40 });
+
+    game.terrain.platforms = [];
+    fallAndBounce(coin, game);
+    settle(game, coin);
+
+    expect(coin).toMatchObject({ landed: true, y: GROUND_Y });
+  });
+
+  it('stays where it lay on any other road, as on Phnom Da and Sambor Prei Kuk', () => {
+    const { game } = createLootGame();
+    game.missionIndex = MISSIONS.findIndex((mission) => mission.theme === 'phnomDa');
+    const coin = piece({ x: 150, y: GROUND_Y - 40, landed: true });
+    fallAndBounce(coin, game);
+
+    expect(coin).toMatchObject({ landed: true, y: GROUND_Y - 40 });
   });
 
   it('bounces off the edge of the screen instead of leaving it', () => {
@@ -103,5 +130,19 @@ describe('a loot piece falling', () => {
     settle(game, coin);
     expect(coin.x).toBeGreaterThan(deck.x + deck.width);
     expect(coin.y).toBe(GROUND_Y);
+  });
+
+  // an apple lay half over the end of the bull's deck
+  it('rolls in from the end of a deck that keeps it, and lies there', () => {
+    const { game } = createLootGame();
+    game.terrain = buildTerrain({
+      platforms: [{ at: 100, width: 104, rise: 30, kind: 'elephant' }],
+    });
+    const { x, y, width } = game.terrain.platforms[0];
+    const { lootIn } = BOAT_KINDS.elephant;
+    const coins = [x + 2, x + width - 3, x + 50].map((at) => piece({ x: at, y, rolling: true }));
+    coins.forEach((coin) => settle(game, coin));
+
+    expect(coins.map((coin) => coin.x)).toEqual([x + lootIn, x + width - lootIn, x + 50]);
   });
 });

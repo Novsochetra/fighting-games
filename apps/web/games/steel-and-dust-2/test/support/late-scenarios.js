@@ -6,6 +6,11 @@ import { KOH_KER_SCENARIO } from './koh-ker-scenario.js';
 import { KOH_RONG_SCENARIO } from './koh-rong-scenario.js';
 import { KULEN_SCENARIO } from './kulen-scenario.js';
 import { PHNOM_DA_SCENARIO, YEAK_SCENARIO } from './phnom-da-scenario.js';
+import {
+  KRUT_SCENARIO,
+  PREAH_KHAN_SCENARIO,
+  PREAH_KHAN_TEMPLE_SCENARIO,
+} from './preah-khan-scenario.js';
 import { SAMBOR_PREI_KUK_SCENARIO, SINGHA_SCENARIO } from './sambor-prei-kuk-scenario.js';
 import { NEAK_PEAN_SCENARIOS } from './neak-pean-scenario.js';
 import { TA_PROHM_SCENARIO } from './ta-prohm-scenario.js';
@@ -27,4 +32,7 @@ export const LATE_SCENARIOS = {
   bengMealea: BENG_MEALEA_SCENARIO,
   ap: AP_SCENARIO,
   ...NEAK_PEAN_SCENARIOS,
+  preahKhan: PREAH_KHAN_SCENARIO,
+  preahKhanTemple: PREAH_KHAN_TEMPLE_SCENARIO,
+  krut: KRUT_SCENARIO,
 };

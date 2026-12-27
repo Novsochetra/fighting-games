@@ -12,7 +12,8 @@ const FILL_ROW = 3;
 // its floors and its vault are one painting over its tiles, whose own cells show nothing
 // (neak-pean-kits.test.js)
 const PAINTED_OVER = 'np-drain';
-// a long top is its lips and tops alone, or every run and both sides below them (strip-tops.js)
+// a long top (`mat-` in a kit that says `mat`) is its lips and tops alone, or every run and both sides
+// below them (strip-tops.js)
 const LONG_TOPS = [TILE * 2, TILE * 6];
 
 const STRIP_KITS = Object.entries(PAINTED_BACKDROPS).flatMap(([theme, { folder, tileKits }]) =>
@@ -47,7 +48,7 @@ it('Phnom Da has a strip kit for each of its zones, one for the old sluice and t
 });
 
 describe.each(STRIP_KITS)('the strip kit $name', (kit) => {
-  const { name, theme, shade, backTone, tops, fringe: hangs, read } = kit;
+  const { name, theme, shade, backTone, tops, fringe: hangs, mat, read } = kit;
 
   it('has its shades among its road’s own', () => {
     const { kitShades } = PAINTED_THEMES[theme].ground;
@@ -73,7 +74,7 @@ describe.each(STRIP_KITS)('the strip kit $name', (kit) => {
   });
 
   it('covers the walk line in every column of a long top, give or take a pixel', () => {
-    const turf = read('top');
+    const turf = read(mat ? 'mat' : 'top');
     if (!turf) {
       expect(tops).toBe(false);
 

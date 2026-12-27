@@ -1,5 +1,6 @@
 import { thinkEnemy } from '../brains/enemy/think-enemy.js';
 import { thinkPlayer } from '../brains/player/think-player.js';
+import { updateFallen } from '../hazards/bed-fall.js';
 import { refreshPose } from '../pose/refresh-pose.js';
 import { updateScarf } from '../pose/scarf.js';
 import { strikePoints } from '../pose/weapon-line.js';
@@ -58,14 +59,7 @@ function easeHealthBar(fighter) {
     fighter.hpLag > fighter.hp ? Math.max(fighter.hp, fighter.hpLag - 0.5) : fighter.hp;
 }
 
-// a fighter in hitstop is frozen: logic and pose both pause
-export function updateFighter(game, fighter) {
-  if (fighter.hitstop > 0) {
-    fighter.hitstop--;
-    return;
-  }
-
-  tickTimers(fighter);
+function live(game, fighter) {
   if (isPlayer(fighter)) {
     thinkPlayer(game, fighter);
   } else {
@@ -74,6 +68,22 @@ export function updateFighter(game, fighter) {
 
   updateState(game, fighter);
   applyPhysics(game, fighter);
+}
+
+// a fighter in hitstop is frozen: logic and pose both pause
+export function updateFighter(game, fighter) {
+  if (fighter.hitstop > 0) {
+    fighter.hitstop--;
+    return;
+  }
+
+  tickTimers(fighter);
+  if (fighter.fallen) {
+    updateFallen(game, fighter);
+  } else {
+    live(game, fighter);
+  }
+
   refreshPose(fighter);
   updateTrail(game, fighter);
   addMotionEffects(game, fighter);

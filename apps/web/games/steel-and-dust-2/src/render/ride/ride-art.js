@@ -1,4 +1,5 @@
 import { loadBackdropImage } from '../scene/backdrop-image.js';
+import { breaksPictures, loadBreaks } from './floor-art.js';
 
 const picture = (loaders, folder, name) =>
   name ? loadBackdropImage(loaders, `${folder}/${name}.png`) : null;
@@ -23,16 +24,6 @@ function loadCarrier(loaders, folder, carrier = {}) {
     })),
   };
 }
-
-// a floor that gives in pieces of its own, and the puffs of dust out of its cracks
-const loadBreaks = (loaders, folder, breaks) =>
-  breaks && {
-    pieces: breaks.pieces.map((piece) => ({
-      ...piece,
-      picture: picture(loaders, folder, piece.name),
-    })),
-    puffs: breaks.puffs.map((name) => picture(loaders, folder, name)),
-  };
 
 function loadShaft(loaders, folder, shaft) {
   return {
@@ -63,7 +54,7 @@ export function loadRides(loaders, spec) {
       carrier: loadCarrier(loaders, spec.folder, ride.carrier),
       hole: picture(loaders, spec.folder, ride.hole),
       holeShaft: picture(loaders, spec.folder, ride.holeShaft),
-      breaks: loadBreaks(loaders, spec.folder, ride.breaks),
+      breaks: loadBreaks((file) => picture(loaders, spec.folder, file), ride.breaks),
       sack: picture(loaders, spec.folder, ride.sack),
       opening: ride.opening && {
         shaft: picture(loaders, spec.folder, ride.opening.shaft),
@@ -81,7 +72,7 @@ export function ridePieces(rides) {
     ({ carrier, shaft, hole, holeShaft, breaks, opening, sack }) => [
       hole,
       holeShaft,
-      ...(breaks ? [...breaks.pieces.map((piece) => piece.picture), ...breaks.puffs] : []),
+      ...breaksPictures(breaks),
       opening?.shaft,
       opening?.curb,
       carrier.picture,

@@ -5,8 +5,11 @@ import { openExit } from '../../src/sim/stage/exits.js';
 import { startCoop } from '../../src/sim/coop/partner.js';
 import { createTestGame } from './test-game.js';
 
-const missionWithExit = (kind) =>
-  MISSIONS.findIndex((mission) => mission.zones.some((zone) => zone.exit?.kind === kind));
+const missionWithExit = (kind, onlyTheme) =>
+  MISSIONS.findIndex(
+    ({ theme, zones }) =>
+      (!onlyTheme || theme === onlyTheme) && zones.some((zone) => zone.exit?.kind === kind),
+  );
 
 export const hasExit = (kind) => missionWithExit(kind) >= 0;
 
@@ -28,15 +31,15 @@ export function stand(game, hero, x) {
   });
 }
 
-// a game on the first mission with an exit of this kind, its zone with it cleared, the camera
+// a game on the first mission with an exit of this kind, or on the one named (`theme`), its zone with it cleared, the camera
 // settled on its last screen and the hero off to one side of the exit
-export function clearedZoneGame(kind, { partner, ...options } = {}) {
+export function clearedZoneGame(kind, { partner, theme, ...options } = {}) {
   const game = createTestGame(options);
   if (partner) {
     startCoop(game, partner);
   }
 
-  selectMission(game, missionWithExit(kind));
+  selectMission(game, missionWithExit(kind, theme));
   startPlay(game);
   game.gateRun = null;
 

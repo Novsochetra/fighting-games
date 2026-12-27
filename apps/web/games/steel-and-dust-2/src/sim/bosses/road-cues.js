@@ -1,0 +1,20 @@
+import { AP_CUES } from './ap-cues.js';
+import { BAYON_CUES } from './bayon-cues.js';
+import { HEAP_CUES } from './heap-cues.js';
+import { KRUT_CUES } from './krut/cues.js';
+import { KULEN_CUES } from './kulen-cues.js';
+import { NEAK_PEAN_CUES } from './neak-pean-cues.js';
+import { SAMBOR_CUES } from './sambor-cues.js';
+import { YEAK_CUES } from './yeak-cues.js';
+
+// read with the first bosses' beats in move-cues.js
+export const ROAD_CUES = [
+  ...BAYON_CUES,
+  ...KULEN_CUES,
+  ...YEAK_CUES,
+  ...SAMBOR_CUES,
+  ...AP_CUES,
+  ...HEAP_CUES,
+  ...NEAK_PEAN_CUES,
+  ...KRUT_CUES,
+];

@@ -23,6 +23,7 @@ import { PIECES as jackal } from './jackal.js';
 import { PIECES as juggernaut } from './juggernaut.js';
 import { PIECES as khan } from './khan.js';
 import { PIECES as khla } from './khla.js';
+import { PIECES as krut } from './krut.js';
 import { PIECES as macaque } from './macaque.js';
 import { PIECES as monk } from './monk.js';
 import { PIECES as naga } from './naga.js';
@@ -82,6 +83,7 @@ export const ENEMY_ATLAS = {
   juggernaut,
   khan,
   khla,
+  krut,
   macaque,
   monk,
   naga,

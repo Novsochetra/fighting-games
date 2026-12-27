@@ -1,4 +1,6 @@
+import { drawAgain } from './draw-fighters.js';
 import { drawWorld } from './draw-world.js';
+import { fallenOnPlates } from './fighters/fallen.js';
 import { drawAmbient } from './scene/ambient/index.js';
 import { drawCanopyRustle } from './scene/canopy-rustle.js';
 import { drawCrownCover } from './scene/crown-cover.js';
@@ -34,6 +36,15 @@ function drawNearFlood(painter, setLayer, scene) {
   if (scene.backdrop.flood?.clear) {
     setLayer(0, true);
     drawFloodNear(painter, { ...scene, art: scene.backdrop.flood });
+  }
+}
+
+// one who fell off a ride lies on the bed's own line, in front of the plates of it that lie before the ride's feet
+function drawFallen(painter, setLayer, { game, view, cameraX }) {
+  const fallen = fallenOnPlates(game);
+  if (fallen.length > 0) {
+    setLayer(-cameraX, true);
+    drawAgain(painter, { game, view, shapeOnly: true }, fallen);
   }
 }
 
@@ -88,7 +99,7 @@ export function drawScene(painter, { view, setLayer, scene, riders = true, sky =
 
   const { game, cameraX } = scene;
   setLayer(-cameraX, true);
-  drawWorld(painter, { game, view, cameraX, riders });
+  drawWorld(painter, { game, view, cameraX, riders, setLayer });
 
   drawCrownCover(painter, setLayer, scene);
   drawUnderDims(painter, setLayer, scene, (front, setFront) => {
@@ -101,6 +112,7 @@ export function drawScene(painter, { view, setLayer, scene, riders = true, sky =
 
     if (riders) {
       drawFronts(front, setFront, scene);
+      drawFallen(front, setFront, { game, view, cameraX });
     }
   });
 }

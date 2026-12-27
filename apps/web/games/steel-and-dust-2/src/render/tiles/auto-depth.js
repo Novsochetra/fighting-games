@@ -33,18 +33,18 @@ export function depthAlpha(depth, depthMax = 1) {
   return depthMax * eased;
 }
 
-export function shadeColumn(context, { x, surface, base, bottom, depthMax }) {
+export function shadeColumn(context, { x, surface, base, bottom, depthMax, width = TILE }) {
   for (let y = Math.max(surface, Math.ceil(base + RAMP_FROM)); y < bottom; y += BAND) {
     const alpha = depthAlpha(y - base, depthMax);
     context.globalAlpha = alpha;
 
     if (alpha >= depthMax) {
-      context.fillRect(x, y, TILE, bottom - y);
+      context.fillRect(x, y, width, bottom - y);
 
       return;
     }
 
-    context.fillRect(x, y, TILE, Math.min(BAND, bottom - y));
+    context.fillRect(x, y, width, Math.min(BAND, bottom - y));
   }
 }
 

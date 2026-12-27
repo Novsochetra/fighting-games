@@ -5,6 +5,7 @@ import { drawBraziers } from './braziers.js';
 import { drawCloudFlash } from './cloud-flash.js';
 import { drawButterflies } from './butterflies.js';
 import { drawDevil } from './devil.js';
+import { DRY_AIR } from './dry-air.js';
 import { drawDropRings } from './drop-rings.js';
 import { drawEmbers } from './embers.js';
 import { drawFireflies } from './fireflies.js';
@@ -53,6 +54,7 @@ import { drawSeaStrip } from './sea-strip.js';
 import { drawGlowSteps } from './glow-steps.js';
 import { drawBeamSweep } from './beam-sweep.js';
 import { drawSeaTrails } from './sea-trails.js';
+import { drawPerchedFlock } from './perched-flock.js';
 import { drawLoops } from './loops.js';
 import { drawSwallows } from './swallows.js';
 import { drawSwimmers } from './swimmers.js';
@@ -119,6 +121,8 @@ const AMBIENT_EFFECTS = {
   glowSteps: { draw: drawGlowSteps, color: 'seaGlow' },
   beamSweep: { draw: drawBeamSweep, color: 'seaGlow' },
   seaTrails: { draw: drawSeaTrails, color: 'seaGlow' },
+  perchedFlock: { draw: drawPerchedFlock, color: 'bird' },
+  ...DRY_AIR,
   loops: { draw: drawLoops, color: null },
   swimmers: { draw: drawSwimmers, color: 'glints' },
   swallows: { draw: drawSwallows, color: null },

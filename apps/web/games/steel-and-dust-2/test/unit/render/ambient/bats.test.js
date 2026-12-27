@@ -42,6 +42,17 @@ describe('ambient bats', () => {
     expect(Math.max(...tops) - Math.min(...tops)).toBeGreaterThan(4);
   });
 
+  // Bug: in the fall through the gate three of them flew as one black heap.
+  it('keep so many columns more between one and the next where they are told to', () => {
+    const spreadOf = (effect) => {
+      const across = rectsOf(effect, { tick: 300 }).map(({ x }) => x);
+
+      return Math.max(...across) - Math.min(...across);
+    };
+
+    expect(spreadOf({ ...bats, apart: 34 })).toBeGreaterThan(spreadOf(bats) + 34);
+  });
+
   it('show a body and filled wings where they come near, on the same way across', () => {
     const near = { ...bats, look: 'broad' };
     const areaOf = (rects) => rects.reduce((sum, { width, height }) => sum + width * height, 0);

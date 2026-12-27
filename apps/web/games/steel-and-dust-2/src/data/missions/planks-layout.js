@@ -18,7 +18,8 @@ function placedInBridges(planks) {
 
 // a zone's `fallingPlanks` are the middles of gaps they bridge, flush with the bank beside the gap,
 // or [middle, rise] at that height over the road, written from the near end on, or [middle, rise,
-// width] for a loose stretch between two decks, itself one to leap up onto (`roof`)
+// width, look] for a loose stretch between two decks, itself one to leap up onto (`roof`), drawn as
+// another of its mission's `lakeProps` looks than its planks if it names one (`slab`, a roof's)
 export function layoutFallingPlanks(zoneSpecs, zones, terrain) {
   return zoneSpecs.flatMap((spec, index) => {
     const planks = spec.fallingPlanks ?? [];
@@ -29,10 +30,11 @@ export function layoutFallingPlanks(zoneSpecs, zones, terrain) {
         x: left + offset,
         y: groundAt(terrain, left + offset - width / 2 - 1),
       }));
-    const raised = planks.filter(Array.isArray).map(([offset, rise, own]) => ({
+    const raised = planks.filter(Array.isArray).map(([offset, rise, own, look]) => ({
       x: left + offset,
       y: GROUND_Y - rise,
       ...(own && { width: own, roof: true }),
+      ...(look && { look }),
     }));
 
     return [...flush, ...placedInBridges(raised)];

@@ -2,6 +2,7 @@ import { RENDER_SCALE, VIEW_WIDTH } from '../../config.js';
 import { riderDrift, riderFloor } from '../../sim/stage/ride-motion.js';
 import { drawAmbient } from '../scene/ambient/index.js';
 import { scenePalette } from '../scene/scene-palette.js';
+import { drawFallGrains } from './fall-grains.js';
 import { lightLeft } from './open-day.js';
 
 const MOTES = 14;
@@ -120,20 +121,25 @@ function drawLeaves(painter, { scene, ride, progress }) {
   context.globalAlpha = 1;
 }
 
-// falling, dust streaks up past the heroes, and for the first of the way the daylight of the hole
-// they fell through follows them down
-function drawFallLife(painter, { ride, colors, progress, holeLight }) {
-  const left = carrierLeft(ride);
-  const feet = riderFloor(ride);
-  painter.use(colors.dust);
+function drawStreaks(painter, { left, right, feet, time }) {
   for (let i = 0; i < STREAKS; i++) {
-    const x = left + (i % 2 ? -10 - i * 3 : ride.carrier.width + 6 + i * 3);
-    const y = feet - 60 + ((ride.time * 9 + i * 41) % 120);
+    const x = i % 2 ? left - 10 - i * 3 : right + 6 + i * 3;
+    const y = feet - 60 + ((time * 9 + i * 41) % 120);
     painter.alpha(0.5).rect(x, y, 1, 10 + (i % 3) * 4);
   }
+}
+
+// falling, dust streaks up past the heroes (in `grains` where the ride's art asks for that), and for the first of the way
+// the daylight of the hole they fell through follows them down
+function drawFallLife(painter, { ride, colors, progress, art }) {
+  const left = carrierLeft(ride);
+  const feet = riderFloor(ride);
+  const drawDust = art?.grains ? drawFallGrains : drawStreaks;
+  painter.use(colors.dust);
+  drawDust(painter, { left, right: left + ride.carrier.width, feet, time: ride.time, colors });
 
   const share = 1 - progress / HOLE_LIGHT_UNTIL;
-  if (share > 0 && holeLight) {
+  if (share > 0 && art?.holeLight !== false) {
     const { context } = painter;
     context.save();
     context.globalCompositeOperation = 'lighter';
@@ -162,7 +168,7 @@ export function drawRideLife(painter, { scene, ride, art = null, progress, color
       drawDaylight(painter, { progress, ...daylightOf(art ?? {}, colors) });
     }
   } else if (ride.time >= ride.brace) {
-    drawFallLife(painter, { ride, colors, progress, holeLight: art?.holeLight !== false });
+    drawFallLife(painter, { ride, colors, progress, art });
   }
 }
 

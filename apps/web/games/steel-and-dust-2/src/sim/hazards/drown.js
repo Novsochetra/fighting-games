@@ -28,10 +28,11 @@ function washAshore(pieces, shore) {
 
 // a raider already knocked out just sinks; one still fighting is out at once. Either sinks on
 // down through the water, out of sight under its splash, rather than hopping up off it as a body
-// knocked out on the road does
-export function ringOut(game, raider, { level, shore, text = 'Ring out!' }) {
+// knocked out on the road does; the dust of a `dry` bed has him where he lands
+export function ringOut(game, raider, { level, shore, dry = false, text = 'Ring out!' }) {
   const height = MOAT.raiderHeight * raider.scale;
-  const sinking = { vx: 0, vy: Math.max(0, raider.vy), sinksTo: level + height };
+  const under = dry ? 0 : height;
+  const sinking = { vx: 0, vy: Math.max(0, raider.vy), sinksTo: level + under };
 
   if (raider.state !== 'ko') {
     const spilled = game.loot.length;

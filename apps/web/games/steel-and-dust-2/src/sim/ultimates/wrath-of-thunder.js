@@ -1,7 +1,7 @@
 import { VIEW_WIDTH } from '../../config.js';
 import { WRATH_OF_THUNDER } from '../../data/ultimates/wrath-of-thunder.js';
 import { shake } from '../fx/camera-fx.js';
-import { groundAt } from '../stage/terrain.js';
+import { footingAt } from '../stage/terrain.js';
 import { addBurst } from '../summons/bursts.js';
 import { endSlowMotion, finishUlt, hitEveryTarget } from './common.js';
 import { slamDown, throwDown } from './throw-down.js';
@@ -32,7 +32,7 @@ function faceMiddle(game, player) {
 }
 
 function slamThem(game, player) {
-  player.y = groundAt(game.terrain, player.x);
+  player.y = footingAt(game.terrain, player.x);
   throwDown(game, () => hitEveryTarget(game, player, slam));
   shake(game, 5, 14);
   game.io.sfx('heavy');

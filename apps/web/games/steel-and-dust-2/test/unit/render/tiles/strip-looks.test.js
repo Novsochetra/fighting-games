@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { GROUND_Y } from '../../../../src/config.js';
 import { stripLooks } from '../../../../src/render/tiles/strip-looks.js';
 
 const loaded = (width, height) => ({ ready: true, image: { width, height } });
@@ -34,6 +35,21 @@ describe('the looks a strip zone wears', () => {
 
     expect(look.fill).toEqual({ image: 'atlas', sy: 48, width: 128, height: 16 });
     expect(look.fringe).toBeNull();
+  });
+
+  it('have another atlas and other runs for the tops under a height, and all else the same', () => {
+    const low = { atlas: loaded(128, 176), tops: loaded(512, 96) };
+    const [, look] = stripLooks([kit({ low, shading: { shade: 'clay', low: 56 } })], shade);
+
+    expect(look.low).toMatchObject({ from: GROUND_Y - 56, tops: { width: 512 }, fill: look.fill });
+    expect(look.low.atlas).toBe(low.atlas.image);
+    expect(stripLooks([kit()], shade)[1].low).toBeNull();
+  });
+
+  it('keep to the one atlas when the other failed to load', () => {
+    const low = { atlas: { ready: false }, tops: { ready: false } };
+
+    expect(stripLooks([kit({ low, shading: { low: 56 } })], shade)[1].low).toBeNull();
   });
 
   it('lay their tops from a long picture only where the kit has one', () => {

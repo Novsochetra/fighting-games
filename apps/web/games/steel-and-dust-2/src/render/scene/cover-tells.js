@@ -1,7 +1,9 @@
 import { FX_COLORS } from '../../art/fx-colors.js';
 import { HIDE } from '../../data/ambush.js';
 import { heroesOf, inFight } from '../../sim/coop/heroes.js';
+import { drawFlight } from './cover-flight.js';
 import { flushPlace, tellUnder } from './cover-flush.js';
+import { drawPeek } from './cover-peek.js';
 
 // a tell's frames step every `twitch` ticks; frame 0 is it at rest, the rest its twitch, played
 // from the start of every period. What the raider leaves the cover with plays its frames once,
@@ -77,12 +79,17 @@ function drawDrops(painter, { tell, spot, tick, seed }) {
   }
 }
 
-function drawHiding(painter, { cover, tell, tiles, tick, heroes }) {
+function drawHiding(painter, { cover, tell, piece, tiles, tick, heroes }) {
   const { ready } = cover.hider;
   const spot = tellSpot(cover);
   const frames = picturesOf(tiles, tell?.sprite);
   const seed = Math.round(cover.x);
   const frame = tellFrame(frames, { tick, tell, seed, ready });
+  if (tell?.peeks) {
+    const { density } = tiles?.dress[tell.sprite] ?? {};
+    drawPeek(painter, { cover, piece, frame, spot, tick, density });
+    return;
+  }
 
   drawPicture(painter.context, frame, { x: spot.x, bottom: spot.top + (tell?.sink ?? SINK) });
   if (tell) {
@@ -92,9 +99,14 @@ function drawHiding(painter, { cover, tell, tiles, tick, heroes }) {
   drawGlints(painter, { cover, spot, tick, heroes });
 }
 
-function drawFlush(painter, { cover, tell, tiles, tick }) {
+function drawFlush(painter, { cover, tell, tiles, tick, heroes }) {
   const frames = picturesOf(tiles, tell?.flush);
   const age = tick - cover.flushed.tick;
+  if (tell?.fliesOff) {
+    drawFlight(painter, { cover, frames, spot: tellSpot(cover), age, heroes });
+    return;
+  }
+
   const ticks = tell?.flushTicks ?? FLUSH_TICKS;
   const picture = frames[Math.floor(age / ticks)];
   if (!picture) {
@@ -108,20 +120,27 @@ function drawFlush(painter, { cover, tell, tiles, tick }) {
   drawPicture(painter.context, picture, flushPlace(tell, { age, spot, height, share }));
 }
 
+// what he carries stays over the edge as the bird it frightened flies off, until he leaps
+const isSigned = ({ hider }) => Boolean(hider) && (!hider.fled || Boolean(hider.tell?.peeks));
+const hasFlushed = ({ hider, flushed }) => Boolean(flushed) && (!hider || Boolean(hider.fled));
+
 // what gives a hidden raider away over his cover's top, and what he leaves it with; behind the
-// fighters, in front of the cover
-export function drawCoverTells(painter, { game, tiles }) {
+// fighters, in front of the cover, or from behind it (`peeks`)
+export function drawCoverTells(painter, { game, tiles, mission }) {
   const tick = game.tickCount;
   const heroes = heroesOf(game);
   const tellOf = (tell, cover) => tellUnder(tell, cover, game.terrain);
 
-  for (const cover of game.covers ?? []) {
-    if (cover.hider && !cover.hider.fled) {
+  for (const [index, cover] of (game.covers ?? []).entries()) {
+    if (isSigned(cover)) {
       const tell = tellOf(cover.hider.tell, cover);
-      drawHiding(painter, { cover, tell, tiles, tick, heroes });
-    } else if (cover.flushed) {
+      const piece = tiles?.dress[mission?.covers?.[index]?.piece];
+      drawHiding(painter, { cover, tell, piece, tiles, tick, heroes });
+    }
+
+    if (hasFlushed(cover)) {
       const tell = tellOf(cover.flushed.tell, cover);
-      drawFlush(painter, { cover, tell, tiles, tick });
+      drawFlush(painter, { cover, tell, tiles, tick, heroes });
     }
   }
 }

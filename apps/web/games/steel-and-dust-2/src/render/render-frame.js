@@ -4,6 +4,7 @@ import { drawScene } from './draw-scene.js';
 import { drawRide } from './ride/draw-ride.js';
 import { isRiding } from '../sim/stage/exits.js';
 import { drawHud } from './hud/draw-hud.js';
+import { drawPlayWords } from './hud/play-words.js';
 import { drawLoadingScreen } from './overlays/loading-screen.js';
 import { pixelate } from './overlays/mosaic.js';
 import { drawOverlays, drawScreenFlashes } from './overlays/overlays.js';
@@ -53,6 +54,7 @@ export function renderFrame(game, view) {
   drawZoneGrade(painter, scene);
   drawScreenFlashes(painter, game);
   drawVignette(painter, game, view);
+  drawPlayWords(painter, game);
   const wipe = missionWipe(game);
   if (wipe) {
     pixelate(painter, view, mosaicBlock(wipe));

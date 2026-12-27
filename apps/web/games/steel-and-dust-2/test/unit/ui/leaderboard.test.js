@@ -49,10 +49,9 @@ describe('the leaderboard panel', () => {
     expect(leaderboardHtml(board, null)).toContain('The best 10 runs played on this device.');
   });
 
-  it('calls a run that cleared a shorter road than there is now by its last mission', () => {
-    const [shorter] = cells(leaderboardHtml([run(900, { cleared: true, mission: 3 })], null));
-
-    expect(shorter.cells[3]).toBe('Mission 3');
+  it('says how far a run got that cleared the game when it had fewer missions', () => {
+    const rows = cells(leaderboardHtml([run(9000, { cleared: true, mission: 2 })], null));
+    expect(rows[0].cells[3]).toBe('Mission 2');
   });
 
   it('marks the run that just ended', () => {

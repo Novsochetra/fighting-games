@@ -1,4 +1,4 @@
-import { FX_SPRITES } from '../../data/fx-sprites.js';
+import { FX_SPRITES, WORLD_SIZE } from '../../data/fx-sprites.js';
 import { STEP_UP } from '../../sim/stage/terrain.js';
 import { floorLevels } from './floor-levels.js';
 import { drawFxFrame } from './fx-sheets.js';
@@ -11,7 +11,6 @@ const TALL_FRAMES = 4;
 const CATCHES = 8;
 const SINKS = 78;
 const COALS = 98;
-const WORLD_SIZE = 2;
 
 function tonguesAlong({ from, to, y }) {
   const reach = to - from - FOOT * 2;

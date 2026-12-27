@@ -3,7 +3,7 @@
 const ASTERN = { row: 16, over: 44 };
 
 // the boats of the Gallop (their pictures by concepts/stages/neak-pean/scripts/np_gallop_raft.py and
-// np_gallop_rafts.py), `density` pixels of theirs to one of the road's:
+// np_gallop_rafts.py), painted `finer` than the road, so many of their pixels to one of its own:
 // Balaha's long raft on clay jars, whose thatch is a second deck, and the raiders' rafts. A
 // `puller` is an animal on a rope before the boat: its sheet, how far before the deck's end it is
 // tied and the rope's own end on the deck (render/scene/gallop/pullers.js); `astern` is for a boat
@@ -14,7 +14,7 @@ export const GALLOP_BOATS = {
     width: 192,
     deckLeft: 4,
     topY: 46,
-    density: 2,
+    finer: 2,
     calm: true,
     // where its lantern hangs; no halo about it, as it is day
     lamp: [86, 13],
@@ -28,7 +28,7 @@ export const GALLOP_BOATS = {
     width: 90,
     deckLeft: 0,
     topY: 25,
-    density: 2,
+    finer: 2,
     crew: 3,
     // it stands more hits than the engine boats, or its whole crew would go down with it unfought
     hits: 6,
@@ -43,18 +43,18 @@ export const GALLOP_BOATS = {
   },
   npBuffaloRaftBreak: {
     file: 'np-buffalo-raft-break.png',
-    ...{ width: 90, deckLeft: 5, topY: 25, density: 2 },
+    ...{ width: 90, deckLeft: 5, topY: 25, finer: 2 },
   },
   npBuffaloRaftWreck: {
     file: 'np-buffalo-raft-wreck.png',
-    ...{ width: 90, deckLeft: 9, topY: 25, density: 2 },
+    ...{ width: 90, deckLeft: 9, topY: 25, finer: 2 },
   },
   npLogRaft: {
     file: 'np-log-raft.png',
     width: 86,
     deckLeft: 2,
     topY: 25,
-    density: 2,
+    finer: 2,
     crew: 2,
     hits: 6,
     breaks: 5,
@@ -68,10 +68,10 @@ export const GALLOP_BOATS = {
   },
   npLogRaftBreak: {
     file: 'np-log-raft-break.png',
-    ...{ width: 86, deckLeft: 6, topY: 25, density: 2, astern: ASTERN },
+    ...{ width: 86, deckLeft: 6, topY: 25, finer: 2, astern: ASTERN },
   },
   npLogRaftWreck: {
     file: 'np-log-raft-wreck.png',
-    ...{ width: 86, deckLeft: 12, topY: 25, density: 2, astern: ASTERN },
+    ...{ width: 86, deckLeft: 12, topY: 25, finer: 2, astern: ASTERN },
   },
 };

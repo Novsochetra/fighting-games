@@ -4,8 +4,8 @@ import { VIEW_WIDTH } from '../../config.js';
 import { LOOT_SPRITES } from '../../data/loot-sprites.js';
 import { drawLootFrame } from '../scene/loot-sheets.js';
 import { drawText } from '../text/draw-text.js';
-import { drawBoxStamped } from './box-stamp.js';
 import { drawPlaque } from './hud-frames.js';
+import { drawClearingBox } from './plate-share.js';
 import { LOWER_BOX } from './top-bar.js';
 
 const WIDTH = 56;
@@ -49,7 +49,7 @@ export function drawPurse(painter, game, view) {
     text: String(Math.min(view.shownCoins, 99999)).padStart(5, '0'),
     color: game.purseBump > 5 ? COLORS.white : LOOT_COLORS.coinText,
   };
-  drawBoxStamped(painter, {
+  drawClearingBox(painter, game, {
     key: `purse|${face.text}|${face.frame}|${face.lift}|${face.color}`,
     box: PURSE_BOX,
     ready: `${Boolean(view.hudFrames.ready.panel)}${Boolean(view.lootSheets.ready.coin)}`,

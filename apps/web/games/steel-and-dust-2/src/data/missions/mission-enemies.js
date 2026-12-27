@@ -23,8 +23,12 @@ function calledIn(kind) {
 // a boss of two bodies brings his twin
 const bodiesOf = (kind) => [kind, ENEMY_TYPES[kind].twin ?? []].flat();
 
-// a wave's raiders and the ones it has standing about from the start
-const kindsOf = ({ kinds, standing = [] }) => [...kinds, ...standing.map(({ kind }) => kind)];
+// a wave's raiders, the ones it has standing about from the start, and those it adds from Normal on
+const kindsOf = ({ kinds = [], standing = [], fromNormal }) => [
+  ...kinds,
+  ...standing.map(({ kind }) => kind),
+  ...(fromNormal ? kindsOf(fromNormal) : []),
+];
 
 const waveKinds = ({ waves, exit }) => [...waves, ...(exit?.fights ?? [])].flatMap(kindsOf);
 

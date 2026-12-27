@@ -5,7 +5,7 @@ import { arenaBounds } from '../fighters/arena-bounds.js';
 import { bodyPoint } from '../fighters/body-point.js';
 import { shake } from '../fx/camera-fx.js';
 import { addDust } from '../fx/particles.js';
-import { groundAt } from '../stage/terrain.js';
+import { footingAt } from '../stage/terrain.js';
 import { addBurst } from '../summons/bursts.js';
 import { castFireShadow } from '../summons/fire-shadows.js';
 import { endSlowMotion, finishUlt, hitEveryTarget } from './common.js';
@@ -38,7 +38,7 @@ function lightFist(game, player) {
 }
 
 function callCrew(game, player) {
-  player.y = groundAt(game.terrain, player.x);
+  player.y = footingAt(game.terrain, player.x);
   crew.forEach((sprite, index) => {
     const direction = index % 2 ? -1 : 1;
     castFireShadow(game, {
@@ -85,14 +85,14 @@ function fly(game, player, time) {
     player.x = clamp(player.x + (player.facing * diveReach) / diveTicks, min, max);
   }
 
-  player.y = groundAt(game.terrain, player.x) - crewLift(time);
+  player.y = footingAt(game.terrain, player.x) - crewLift(time);
   if (time % IMAGE_EVERY === 0) {
     fireImage(player, time / IMAGE_EVERY);
   }
 }
 
 function land(game, player) {
-  player.y = groundAt(game.terrain, player.x);
+  player.y = footingAt(game.terrain, player.x);
   hitEveryTarget(game, player, SHADOW_CREW.landing);
   player.hitstop = blackTicks;
 

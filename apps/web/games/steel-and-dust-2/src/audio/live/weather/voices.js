@@ -11,6 +11,7 @@ const GAINS = {
   gusts: ({ wind }) => 0.12 * wind,
   frogs: ({ frogs }) => 0.09 * frogs,
   insects: ({ insects }) => 0.05 * insects,
+  breeze: ({ dryWind, gust = 0 }) => 0.07 * dryWind * (1 + 1.6 * gust),
 };
 
 const LOOP_NAMES = Object.keys(GAINS);

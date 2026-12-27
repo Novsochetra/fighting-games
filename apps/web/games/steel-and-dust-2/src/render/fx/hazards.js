@@ -1,5 +1,4 @@
 import { COLORS } from '../../art/colors.js';
-import { FX_COLORS } from '../../art/fx-colors.js';
 import { FX_SPRITES } from '../../data/fx-sprites.js';
 import { AP_GROUND_MARKS } from './ap-hazards.js';
 import { drawDropMark, drawMound } from './ambush-hazards.js';
@@ -10,55 +9,11 @@ import { drawSpoutMark } from './flood-hazards.js';
 import { drawFxFrame } from './fx-sheets.js';
 import { FALSE_NAGA_MARKS } from './false-naga-hazards.js';
 import { drawKnife } from './knife.js';
+import { drawRainMark } from './krut-hazards.js';
 import { drawReed, drawRisingDiver } from './lurkers.js';
-import { drawLandingShadow } from './rock-hazards.js';
-import { drawSprayCrest } from './sea-spout.js';
+import { drawLandingShadow, drawRoadMark } from './rock-hazards.js';
 import { drawStoneFaceLight } from './stone-face-draw.js';
 import { drawStrikeMark } from './storm-hazards.js';
-
-function drawShockPeak(painter, { x, y, height }) {
-  for (let row = 0; row <= height; row++) {
-    const half = Math.round(((height - row) / height) * 3);
-    painter.use(COLORS.outline).rect(x - half - 1, y - row, half * 2 + 3, 1);
-  }
-
-  for (let row = 0; row < height; row++) {
-    const half = Math.round(((height - row) / height) * 3) - 1;
-    if (half >= 0) {
-      painter.use(FX_COLORS.shockLight).rect(x - half, y - row, half + 1, 1);
-      painter.use(FX_COLORS.shockDark).rect(x + 1, y - row, half, 1);
-    }
-  }
-}
-
-function drawShockRidge(painter, wave) {
-  const size = Math.max(4, 14 - wave.time * 0.4);
-  for (let peak = 0; peak < 3; peak++) {
-    const height = Math.round(size - peak * 3.5);
-    if (height >= 3) {
-      const x = Math.round(wave.x - wave.direction * peak * 6);
-      drawShockPeak(painter, { x, y: wave.y, height });
-    }
-  }
-}
-
-function drawShockSprite(painter, { sprite, time, x, y, direction }, sheets) {
-  const { frames, ticks } = FX_SPRITES[sprite];
-  const frame = Math.floor(time / ticks) % frames;
-  drawFxFrame(painter, sheets, { name: sprite, frame, x, y, facing: direction });
-}
-
-export function drawShockwaves(painter, shockwaves, fxSheets) {
-  for (const wave of shockwaves) {
-    if (wave.sprite) {
-      drawShockSprite(painter, wave, fxSheets);
-    } else if (wave.style) {
-      drawSprayCrest(painter, wave);
-    } else {
-      drawShockRidge(painter, wave);
-    }
-  }
-}
 
 // the sword's slash wave: a travelling crescent that fades at the end of its flight
 function drawSlashWave(painter, wave) {
@@ -124,7 +79,14 @@ const ON_GROUND = new Set([
   'canopic',
   'stoneFace',
   'perchShadow',
+  'krutShadow',
+  'krutGouge',
+  'krutKeepsake',
+  'krutFeatherStuck',
 ]);
+// a road's own dust devil (`look`) stands behind whoever it takes, or it would hide him
+const isUnder = ({ kind, look }) => ON_GROUND.has(kind) || (kind === 'dustDevil' && Boolean(look));
+
 // what strikes from above has its spot marked on the road under the fighters, and itself over them
 const GROUND_MARK = {
   stormStrike: drawStrikeMark,
@@ -135,15 +97,18 @@ const GROUND_MARK = {
   ...FALSE_NAGA_MARKS,
   // under the fighters and the water before the road, which hide what of him is still below
   lurker: drawRisingDiver,
+  krutRain: drawRainMark,
+  boulder: drawRoadMark,
   ...AP_GROUND_MARKS,
 };
 
 // the light a thing on the road throws is drawn over the fighters, with what flies
 const LIGHT_OVER = { stoneFace: drawStoneFaceLight };
 
+// `road` tells which row a mark or a fire lies on in a column (`surfaceAt`, shot-surface.js)
 export function drawProjectiles(painter, projectiles, fxSheets, road) {
   for (const shot of projectiles) {
-    if (!ON_GROUND.has(shot.kind)) {
+    if (!isUnder(shot)) {
       DRAW_SHOT[shot.kind](painter, shot, fxSheets, road);
     }
 
@@ -152,10 +117,11 @@ export function drawProjectiles(painter, projectiles, fxSheets, road) {
 }
 
 // `road` has what a raider waiting overhead is drawn by: what its shadow falls on in each column
-// (`floorAt`), the raiders' sheets, the camera, where the hero stands and the road's `backdrop`
+// (`floorAt`), the raiders' sheets, the camera, where the hero stands and the road's `backdrop`; and
+// `surfaceAt`, as above
 export function drawGroundHazards(painter, projectiles, fxSheets, road) {
   for (const shot of projectiles) {
-    if (ON_GROUND.has(shot.kind)) {
+    if (isUnder(shot)) {
       DRAW_SHOT[shot.kind](painter, shot, fxSheets, road);
     }
 

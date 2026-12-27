@@ -4,10 +4,13 @@ import { floorUnder } from '../fighters/terrain-motion.js';
 import { shake } from '../fx/camera-fx.js';
 import { addDust } from '../fx/particles.js';
 import { floorBelow } from '../stage/terrain.js';
-import { addBurst } from '../summons/bursts.js';
+import { addZoneBurst } from '../summons/bursts.js';
+import { addPoolSplash } from '../summons/splashes.js';
 import { hitArea } from './shot-hits.js';
 import { heroNear } from '../coop/heroes.js';
-import { sheetOf } from '../../data/fx-sprites.js';
+import { FX_SPRITES, rockScale, sheetOf } from '../../data/fx-sprites.js';
+import { standsInWater } from '../../data/missions/moats.js';
+import { missionOf } from '../stage/mission.js';
 
 const GRAVITY = 0.18;
 const LOB_LIFT = -4.2;
@@ -54,7 +57,7 @@ export function lobBoulder(game, fighter, lob = COLOSSUS_LOB) {
     shards: true,
     size,
     damage: lob.damage,
-    look: lob.look ?? null,
+    look: missionOf(game).rockLook ?? lob.look ?? null,
   });
   game.io.sfx('swingAxeBig', false, { x: fighter.x, dir: direction });
 }
@@ -81,10 +84,24 @@ function scatterShards(game, rock) {
   }
 }
 
+// it flies to pieces in dust, or in a pool of a road with splashes of its own (`poolSplash`) in water
+function burst(game, rock) {
+  const { x, floor } = rock;
+  const mission = missionOf(game);
+  if (mission.poolSplash && standsInWater(mission, rock)) {
+    addPoolSplash(game, mission.poolSplash.stone, x);
+    return;
+  }
+
+  const sprite = sheetOf(rock, 'shards');
+  const { behind = false } = FX_SPRITES[sprite];
+  addZoneBurst(game, { sprite, x, y: floor, scale: rockScale(rock, 'shards'), behind });
+  addDust(game, { x, y: floor, count: 8 });
+}
+
 function shatter(game, rock) {
   rock.dead = true;
-  addBurst(game, { sprite: sheetOf(rock, 'shards'), x: rock.x, y: rock.floor, scale: rock.size });
-  addDust(game, { x: rock.x, y: rock.floor, count: 8 });
+  burst(game, rock);
   shake(game, 3, 10);
   game.io.sfx('break', false, { x: rock.x });
   const half = LANDING_HALF * rock.size;

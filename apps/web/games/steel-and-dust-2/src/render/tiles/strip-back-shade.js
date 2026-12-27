@@ -6,6 +6,9 @@ import { TILE } from './tile-cells.js';
 const BACK_SHADE = 0.3;
 const HOLLOW_SHADE = 0.55;
 
+// beside the ground a wall goes on this far behind it, as the ground's own edge is ragged
+export const TUCK = 8;
+
 // under each thing that stands over it the wall is darker still, easing out over this many rows
 const CAST = 28;
 const CAST_SHADE = 0.42;
@@ -26,6 +29,24 @@ function eachColumn(context, looks, { fromColumn, toColumn, materials }, shade) 
   context.restore();
 }
 
+// a kit with `tuckedShade`: the shade of a hollow behind the ends of the ground over it and at its two
+// sides, down to where the hollow beside it begins
+function shadeTucked(context, { x, hollows }, { bottom, floor }) {
+  const top = bottom - TUCK;
+  context.fillRect(x, top, TILE, TUCK);
+
+  for (const [strip, beside] of [
+    [x - TUCK, x - TILE / 2],
+    [x + TILE, x + TILE * 1.5],
+  ]) {
+    const next = hollows.find(({ from, to }) => beside >= from && beside < to);
+    const end = next ? Math.min(floor, next.bottom - TUCK) : floor;
+    if (end > top) {
+      context.fillRect(strip, top, TUCK, end - top);
+    }
+  }
+}
+
 export function shadeWalls(context, looks, spec) {
   eachColumn(context, looks, spec, ({ x, shading, isOver }) => {
     context.fillStyle = shading.backColor;
@@ -34,9 +55,12 @@ export function shadeWalls(context, looks, spec) {
 
     context.fillStyle = shading.color;
     context.globalAlpha = HOLLOW_SHADE;
-    spec.hollows
-      .filter(isOver)
-      .forEach(({ bottom, floor }) => context.fillRect(x, bottom, TILE, floor - bottom));
+    spec.hollows.filter(isOver).forEach((hollow) => {
+      context.fillRect(x, hollow.bottom, TILE, hollow.floor - hollow.bottom);
+      if (shading.tuckedShade) {
+        shadeTucked(context, { x, hollows: spec.hollows }, hollow);
+      }
+    });
   });
 }
 

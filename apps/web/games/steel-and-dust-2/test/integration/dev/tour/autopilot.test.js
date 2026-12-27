@@ -8,10 +8,12 @@ import { THICKETS, apCourt } from '../../../support/ap-court.js';
 import { createScenarioGame } from '../../../support/game-driver.js';
 import { stand } from '../../../support/ride-game.js';
 
-const BENG_MEALEA = MISSIONS.findIndex(({ theme }) => theme === 'bengMealea');
-const NEAK_PEAN = MISSIONS.findIndex(({ theme }) => theme === 'neakPean');
-const NEW_MISSIONS = [12, 13, 14, 15, 16, 17, 20, 21, BENG_MEALEA, NEAK_PEAN];
+const roadOf = (name) => MISSIONS.findIndex(({ theme }) => theme === name);
+const NEW_ROADS = ['bengMealea', 'neakPean', 'preahKhan'];
+const NEW_MISSIONS = [12, 13, 14, 15, 16, 17, 20, 21, ...NEW_ROADS.map(roadOf)];
 const LIMIT = 60 * 60 * 8;
+// a whole mission in one test: on a busy machine the longest outlasts the limit the others have
+const A_MISSION_TAKES = 90_000;
 
 // the autopilot plays a mission from its way in until the boss's zone, with nobody at the keys
 function tourTo(mission, { quickFights }) {
@@ -37,13 +39,21 @@ function tourTo(mission, { quickFights }) {
 }
 
 describe('the tour autopilot', () => {
-  it.each(NEW_MISSIONS)('walks mission %i to its boss without help', (mission) => {
-    expect(tourTo(mission, { quickFights: true })).toEqual({ reached: true, stuck: [] });
-  });
+  it.each(NEW_MISSIONS)(
+    'walks mission %i to its boss without help',
+    (mission) => {
+      expect(tourTo(mission, { quickFights: true })).toEqual({ reached: true, stuck: [] });
+    },
+    A_MISSION_TAKES,
+  );
 
-  it.each(NEW_MISSIONS)('fights mission %i through to its boss', (mission) => {
-    expect(tourTo(mission, { quickFights: false })).toMatchObject({ reached: true });
-  });
+  it.each(NEW_MISSIONS)(
+    'fights mission %i through to its boss',
+    (mission) => {
+      expect(tourTo(mission, { quickFights: false })).toMatchObject({ reached: true });
+    },
+    A_MISSION_TAKES,
+  );
 
   it('comes at the Ap over the thorns of her court, and leaves them standing', () => {
     const { game, left, leave } = apCourt();

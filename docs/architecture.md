@@ -1239,8 +1239,8 @@ The sheets of effects, props, boats and lake load as the game starts and stay (`
 `src/render/load-sheets.js`), but for those one road alone draws. `ROAD_SHEETS`
 (`src/data/road-sheets.js`) names these by the road's theme: they load with that road, or once the
 road before it is in, and are let go on every other (`src/render/road-sheets.js`), as Neak Pean's
-alone are 13 MB of a phone's memory. The loading screen waits for the road's own, as it does for its
-raiders.
+alone are 13 MB of a phone's memory and Preah Khan's (its elephant and ox-carts, Krut and the dust of
+its dry lake) 31 MB. The loading screen waits for the road's own, as it does for its raiders.
 
 The touch controls are drawn by the touch pad (see Touch pad and skins) from a skin in
 `src/data/skins/`: `classic` is the controls as they always stood, placing nothing, so
@@ -1442,7 +1442,7 @@ the run is posted, and one that fails is no loss: the run is on the board either
 
 ### Missions
 
-The second game is twenty-four missions (`src/data/missions/specs/`), of which players get the released ones, each a road of its own with a painted theme,
+The second game is twenty-five missions (`src/data/missions/specs/`), of which players get the released ones, each a road of its own with a painted theme,
 a boss, the raiders that boss calls in, crate contents, its way in and its closing wall. A spec only lists its zones
 and the raider kinds in each wave; `layoutMission` (`src/data/missions/layout.js`) turns that into
 places on the road: zone walls, where each wave starts, crates, its way in and wall, and the mission's
@@ -1692,7 +1692,13 @@ length.
   `src/sim/stage/posts.js`);
   a cover that `stir`s shakes as its raider gathers himself, lets him rise from behind it and
   throws off its loose part (`sprung`, `cover-stir.js`). A grade may hand over to the next zone's
-  over a longer stretch (`fadeOver`, `zone-grade.js`).
+  over a longer stretch (`fadeOver`, `zone-grade.js`), and lay its sun round about a row (`sunAt`,
+  `zone-sun.js`). Preah Khan's air is dust: devils far off (`far-devils.js`), the gust as the sim tells
+  of it, a painted bank that rolls along the very footing the wind blows over (`gust-bank.js`,
+  `wind-floors.js`) with wisps of sand and leaves over it (`sand-gust.js`), and its boss's storm at
+  either end of the court (`fogTide` with `storm`: `storm-sides.js`, `storm-bank.js`, `storm-bursts.js`).
+  Light a zone adds on (`lit`) is laid straight on the picture where two zones' airs fade into each
+  other (`scene-air.js`).
   Bokor's ground fog, veil and sea of fog are no effect
   but plain drifting layers: fog painted on black turned to pale paint whose cover is its
   brightness (`concepts/stages/bokor/scripts/`). Each is worked out from the tick count and the
@@ -1732,10 +1738,12 @@ length.
   a mission with a `shotLook` in Steel & Dust 2 a fire pot and its fire wear strips of their own
   (`src/data/fx-sprites-road-shots.js`), the fire laid in tongues along the ledge, stair or water it
   burns on (`src/render/fx/patch-fire.js`, `shot-surface.js`), and with a `knifeLook` so does a thrown
-  knife. A mission with a `crew` (Neak Pean's `RIVER_CREW`) has raiders who come down to a hero under
-  them (`come-down.js`), step out of each other's spot (`twins.js`), wait at the foot of a wall
-  (`face-stop.js`) and, a diver, dive where deep water sweeps them off (`dive-again.js`); a zone with
-  `keepsIn` holds its fights that far inside its end (`arena-bounds.js`, `come-in.js`).
+  knife, and on one with a `rockLook` a thrown stone wears the road's own, with its shards and dust
+  (`src/sim/hazards/boulders.js`). A mission with a `crew` (Neak Pean's `RIVER_CREW`) has raiders who
+  come down to a hero under them (`come-down.js`), step out of each other's spot (`twins.js`), wait at
+  the foot of a wall (`face-stop.js`) and, a diver, dive where deep water sweeps them off
+  (`dive-again.js`); a zone with `keepsIn` holds its fights that far inside its end
+  (`arena-bounds.js`, `come-in.js`).
   `test/unit/data/terrain-rules.test.js`
   keeps every road fair: level starts, zone walls and boss arenas, gentle lock screens, no wall over
   24px, platforms within jumping reach and every crate on level ground. The road is drawn from the
@@ -1792,12 +1800,12 @@ length.
   zone's edges to the 8 px cells. Ta Prohm's zones have one each, their stones 24 or 32 px
   long in courses of 16, cut with their caps and plants from pictures made in ChatGPT by
   `concepts/stages/ta-prohm/scripts/chatgpt_<zone>.py`.
-- An autotile kit (`autotile: true`: Koh Ker, Phnom Da, Sambor Prei Kuk) lays ground, blocks and
-  `tile` decks as one grid of half blocks and picks each cell's piece from its neighbours (`auto-grid.js`,
-  `auto-pieces.js`), so a cave, a step and a ledge come out of the same stone. A strip kit (`strip`,
-  every zone of Phnom Da and Sambor Prei Kuk) has clear rims: its material is one tile
-  (`fill-<name>.png`) laid in the
-  world's own pixels under them, its variants are painted runs taken by their place, and `fringe`
+- An autotile kit (`autotile: true`: Koh Ker, Phnom Da, Sambor Prei Kuk, Beng Mealea, Preah Khan)
+  lays ground, blocks and `tile` decks as one grid of half blocks and picks each cell's piece from its
+  neighbours (`auto-grid.js`, `auto-pieces.js`), so a cave, a step and a ledge come out of the same
+  stone. A strip kit (`strip`, every zone of Phnom Da, Sambor Prei Kuk, Beng Mealea and Preah Khan)
+  has clear rims: its material is one tile (`fill-<name>.png`) laid in the world's own pixels under
+  them, its variants are painted runs taken by their place, and `fringe`
   hangs one strip (`fringe-<name>.png`) under every underside, growing in from open ends and stopping
   clear of a head (`strip-ground.js`, `strip-rims.js`, `strip-fringe.js`). A zone's `hollows`
   (`[from, to, underside's rise, floor's rise]`) end the ground's picture in the air, never the ground:
@@ -1965,17 +1973,23 @@ length.
   (`raiderBoat`, an engine boat unless the zone names another, as Sambor Prei Kuk's canoes, with
   their own wreck and `speed`). A boat that is hauled or paddled is `calm`: no spray, and a slow
   wake. The wake, the splashes, the birds and the fish are the Tonle Sap's unless the zone's water
-  has its own (`wash`, Phnom Da's `silt`, Sambor Prei Kuk's `teal`).
+  has its own (`wash`, Phnom Da's `silt`, Sambor Prei Kuk's `teal`). A road may have two lakes, each
+  with its own convoy, and one may be `dry` (Preah Khan's baray): a bare bed, dust where the water
+  was, crossed on a war elephant whose deck stands high over the road (`deck`) and who wades a pool on
+  his way (`wallow`), with raiders after him on ox-carts and dust devils over the bed (`dustDevils`,
+  `src/sim/hazards/deck-devils.js`).
 - Roads of tiles have hazards of their own: blocks the roots let go once the lead hero passes their
   `trigger`, one that `stays` becoming a step (`falling-blocks.js`), timber props one blow knocks out
   from under their block (`timber-props.js`), fig roots that strike through the road while a zone's
-  last wave fights (`rootStrikes`, `root-strikes.js`), wind that pushes whoever stands in the open
-  (`wind`, `src/sim/stage/wind.js`), a ledge that gives way in a boss's second phase
-  (`crumble`, `src/sim/hazards/crumbles.js`: its deck leaves the run's terrain and its stones fall),
-  and things to fell (`topples`, `src/data/topples.js`, `src/sim/hazards/topples.js`): a tower, a
-  pier or a dead tree held up by timber shores, or by its own trunk. One shore struck out makes it
-  lean, the last brings it down on everyone under it (`topple-crush.js`), and one with a `deck` lies
-  there as the way across from then on.
+  last wave fights (`rootStrikes`, `root-strikes.js`), wind that pushes whoever stands in the open to
+  the right or the left (`wind`, `src/sim/stage/wind.js`; one that is `sparesFooting` lifts nobody up a
+  wall, off a boat's deck or off his post), a boss's own gale over it (`gale.js`) and
+  his dust front, which hides whoever stands in it (`src/sim/bosses/storm-front.js`), a ledge that
+  gives way in a boss's second phase (`crumble`, `src/sim/hazards/crumbles.js`: its deck leaves the
+  run's terrain and its stones fall), and things to fell (`topples`, `src/data/topples.js`,
+  `src/sim/hazards/topples.js`): a tower, a pier or a dead tree held up by timber shores, or by its
+  own trunk. One shore struck out makes it lean, the last brings it down on everyone under it
+  (`topple-crush.js`), and one with a `deck` lies there as the way across from then on.
 - A roped block may swing over the road from its wave on (`derricks`, `src/sim/hazards/derrick-swing.js`):
   it strikes whoever it comes at once a pass, and only hangs at its ends. Shallows with a `wade` hold back
   whoever walks in them (`src/sim/hazards/wading.js`), their water drawn half behind and half over the
@@ -2165,7 +2179,7 @@ glides at the middle distance and, crowded, steps out of the sand at the far end
 Bayon Guardian's `colossus` stomps in, never steps back, and shakes the road at each footfall,
 `src/sim/bosses/stomp.js`; the Warden Ox's `warden` comes on in measured strides and never gives
 ground; the Kulen Tiger's `stalker`, `stalker.js`, paces to and fro at the edge of its pounce and
-stops to watch), swings its
+stops to watch; Krut's `soar`, `soar.js`, drifts round the hero on the wing), swings its
 `close` moves in reach, picks its `skills` by range, chance and cooldown, and on its own road (never as
 a mid-boss) looses its `ultimate` below a share of its health, again every so often. Below half
 health its `phaseTwo` moves quicker, shortens the cooldowns, may chain a skill and may `swap` one for
@@ -2183,7 +2197,8 @@ move its `wallNext` names (`src/sim/bosses/wall-hit.js`): Ironhorn is left dazed
 misses, and his Stampede turns and runs back twice; every wall hit bursts and knocks a bamboo stalk
 into the arena (`src/sim/hazards/bamboo.js`), unless the turn is `soft`, as the Gnoll's five frenzy
 lunges are. What a move does at
-set ticks is in `src/sim/bosses/move-cues.js`: the sword `glint` (a burst), the ultimate's call-out
+set ticks is in `src/sim/bosses/move-cues.js` (a later road's boss keeps its cues in a file of its own,
+listed in `road-cues.js`): the sword `glint` (a burst), the ultimate's call-out
 (`announce.js`), the war `horn` that calls the road's raiders (`war-horn.js`), the `crescents`, waves
 that skim the road (`src/sim/hazards/crescents.js`), the lobbed `boulder` and the landslide's
 `rockfall` (`src/sim/hazards/boulders.js`, `src/sim/bosses/rockfall.js`: a boulder breaks where it lands,
@@ -2340,11 +2355,12 @@ Long sessions must not grow:
   song is loaded while this one plays, and the one before it leaves memory once it has faded, so no
   more than three are ever held. All songs of a road share a key, as they share the answers.
 - A zone may name its weather sound (`ambience`: `rain`, `water`, `cave`, `thunder`;
-  `src/audio/live/weather.js`). In Steel & Dust 2 it may also name `wind`, `frogs`, `insects`,
-  `echo` (how much of every blow the walls give back) and `calls` (bats, a bell, a creaking boat, each
-  about every so many seconds, hushed in a fight). Its few loops are made once, one by one as the
-  road starts, eased by where the screen is between two zones, silent out of play and let go on the
-  title or on a road without any; thunder answers the `cloudFlash` of the same `period`.
+  `src/audio/live/weather.js`). In Steel & Dust 2 it may also name `wind`, `dryWind` (Preah Khan's, with
+  sand in it, which rises with each gust of the zone's own `wind`), `frogs`, `insects`, `echo` (how
+  much of every blow the walls give back) and `calls` (bats, a bell, a creaking boat, each about every
+  so many seconds, hushed in a fight). Its few loops are made once, one by one as the road starts,
+  eased by where the screen is between two zones, silent out of play and let go on the title or on a
+  road without any; thunder answers the `cloudFlash` of the same `period`.
 - Flashes, glows and afterimages tint one frame at a time into a small least-recently-used cache
   (`src/render/fighters/tint.js`), never a whole sprite sheet.
 - `test/regression/bugs/audio-node-leak.test.js`, `songs-held-in-safari.test.js`,
@@ -2360,7 +2376,7 @@ with a gem among them, and on its own odds an apple; every boss leaves a chest (
 `src/data/loot.js`). The pieces live in `game.loot`, the chests in `game.chests`: a piece fountains
 up, bounces lower each time on the floor under it, off a sheer rise and off the screen's edges, then
 rolls on along the floor, slowing until it rests, and drops off the end of a deck it rolls over
-(`loot-motion.js`). The hero takes a piece only by touching it with their body (their hurt
+(`loot-motion.js`); on a mission whose `lootFalls` it falls again once what it lies on is gone. The hero takes a piece only by touching it with their body (their hurt
 box), once it has been out a moment: nothing is pulled in from afar, so a piece jumped clear over
 stays where it lies (`loot.js`); one no one takes, a raider's or the boss's, blinks out after five
 seconds. Phnom Kulen's Thief Monkey (`thief`, `src/sim/brains/enemy/thief.js`) runs for a piece lying

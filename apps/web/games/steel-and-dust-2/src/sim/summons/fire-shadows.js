@@ -1,6 +1,6 @@
 import { HERO_MOVE_SPRITES } from '../../data/hero-sprites.js';
 import { heroIdOf } from '../coop/heroes.js';
-import { groundAt } from '../stage/terrain.js';
+import { footingAt } from '../stage/terrain.js';
 import { strikeArea, strikeTarget } from './strike.js';
 
 // ticks it takes to run in on its blow, how far it comes, and how long it holds the strike
@@ -47,7 +47,7 @@ export function castFireShadow(
 
 function followTarget(game, shadow) {
   const { target, direction } = shadow;
-  const ground = groundAt(game.terrain, target.x);
+  const ground = footingAt(game.terrain, target.x);
   shadow.x = target.x - direction * REACH * target.scale;
   shadow.y = Math.min(target.y, ground);
 }

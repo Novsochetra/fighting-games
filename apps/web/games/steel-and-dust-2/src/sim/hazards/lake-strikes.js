@@ -1,3 +1,4 @@
+import { BOAT_KINDS } from '../../data/boats.js';
 import { overlaps } from '../combat/boxes.js';
 import { breakablesIn, strikeBreakable } from './breakables.js';
 import { fencesIn, strikeFence } from './fences.js';
@@ -39,9 +40,12 @@ function strikeProps(game, area, struck) {
   }
 }
 
+// no blow finds a cart, or the oxen that draw it
 function strikeBoats(game, area, struck) {
-  for (const boat of game.boats ?? []) {
-    if (boat.raiders && overlaps(area, hullBox(boat)) && firstTouch(struck, boat)) {
+  for (const boat of (game.boats ?? []).filter(
+    ({ raiders, kind }) => raiders && !BOAT_KINDS[kind].cart,
+  )) {
+    if (overlaps(area, hullBox(boat)) && firstTouch(struck, boat)) {
       hitRaiderBoat(game, boat);
     }
   }

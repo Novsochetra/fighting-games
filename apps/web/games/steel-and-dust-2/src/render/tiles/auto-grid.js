@@ -82,10 +82,20 @@ export function autoLayer(terrain, { fromColumn, toColumn, height, ...spec }) {
   return layer;
 }
 
+function underPicture(layer, { hollows = [], masses = [] }, index) {
+  const x = (layer.first + index) * TILE + TILE / 2;
+  const painted = [
+    ...hollows.filter(({ bare }) => bare),
+    ...masses.filter(({ paintedUnder }) => paintedUnder),
+  ];
+
+  return painted.some(({ from, to }) => x >= from && x < to);
+}
+
 // a strip kit's grid is one mass whatever it is laid in, so two materials meet with no edge
 // between them: each column only knows which of them it wears (`looks`). Its courses are counted
 // from each run's own top (`ownCourses`), as its fill keeps the joints level by itself, so a cap
-// is never cut through at a half step
+// is never cut through at a half step. Nothing hangs in its `bare` columns, whose undersides are pictures
 export function stripLayer(terrain, { openTreads = false, ...spec }) {
   const layer = autoLayer(terrain, spec);
   const looks = Array.from({ length: layer.columns }, (_, index) =>
@@ -94,5 +104,7 @@ export function stripLayer(terrain, { openTreads = false, ...spec }) {
 
   const data = layer.data.map((tile) => (tile === EMPTY_TILE ? EMPTY_TILE : 1));
 
-  return { ...layer, data, looks, ownCourses: true, openTreads };
+  const bare = looks.map((_, index) => underPicture(layer, spec, index));
+
+  return { ...layer, data, looks, bare, ownCourses: true, openTreads };
 }

@@ -1,11 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import { GROUND_Y } from '../../../src/config.js';
+import { FALLING_BLOCK } from '../../../src/data/falling-blocks.js';
 import {
   layoutFallingBlocks,
   layoutRootStrikes,
   layoutTimberProps,
 } from '../../../src/data/missions/root-hazards-layout.js';
 import { layoutTerrain } from '../../../src/data/missions/terrain.js';
+import { createFallingBlocks } from '../../../src/sim/hazards/falling-blocks.js';
 
 const ZONE = { left: 300, right: 1068, waves: [{}, {}, {}] };
 const SPEC = {
@@ -43,6 +45,35 @@ describe('the hazards the roots hold over a tiled zone', () => {
     ]);
   });
 
+  it('hangs a block by its own foot where it says how high, one that stays under the grip that holds it', () => {
+    const spec = {
+      ...SPEC,
+      fallingBlocks: [
+        { at: 220, trigger: 100, stays: true, foot: 92, size: [24, 20] },
+        { at: 220, trigger: 100, foot: 92 },
+      ],
+    };
+    const [load, plug] = layoutFallingBlocks([spec], [ZONE], terrain);
+
+    expect(load).toMatchObject({ ceiling: GROUND_Y - 92 - FALLING_BLOCK.held, size: [24, 20] });
+    expect(plug).toEqual({
+      ...{ x: 520, trigger: 400, stays: false },
+      ...{ ceiling: GROUND_Y - 92, floor: GROUND_Y },
+    });
+    expect(createFallingBlocks([load, plug]).map(({ y }) => y)).toEqual([
+      GROUND_Y - 92,
+      GROUND_Y - 92,
+    ]);
+  });
+
+  it('keeps the dust a block names for the stones it lands on', () => {
+    const spec = { ...SPEC, fallingBlocks: [{ at: 220, dust: 'lateriteDust' }, { at: 400 }] };
+    const [onRed, plain] = layoutFallingBlocks([spec], [ZONE], terrain);
+
+    expect(onRed.dust).toBe('lateriteDust');
+    expect(plain).not.toHaveProperty('dust');
+  });
+
   it('keeps the picture a block names for itself', () => {
     const spec = { fallingBlocks: [{ at: 220, trigger: 100, stone: 'long-stone' }] };
 
@@ -55,6 +86,21 @@ describe('the hazards the roots hold over a tiled zone', () => {
     expect(props).toEqual([
       { x: 800, floor: GROUND_Y },
       { x: 1020, floor: GROUND_Y - 16 },
+    ]);
+  });
+
+  it('finds the floor a crane drops its block onto, `drop` beside its post', () => {
+    const spec = {
+      ...SPEC,
+      timberProps: [
+        { at: 690, drop: 36, rise: 22 },
+        { at: 720, drop: -40 },
+      ],
+    };
+
+    expect(layoutTimberProps([spec], [ZONE], terrain)).toEqual([
+      { x: 990, floor: GROUND_Y, drop: 36, rise: 22, dropFloor: GROUND_Y - 16 },
+      { x: 1020, floor: GROUND_Y - 16, drop: -40, dropFloor: GROUND_Y },
     ]);
   });
 

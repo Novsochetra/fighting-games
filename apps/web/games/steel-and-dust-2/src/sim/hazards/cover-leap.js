@@ -3,6 +3,7 @@ import { HIDE } from '../../data/ambush.js';
 import { GRAVITY } from '../fighters/physics.js';
 import { burstLeaves } from '../fx/canopy-fx.js';
 import { burstGrit } from '../fx/grit-fx.js';
+import { soilOf } from '../fx/soil.js';
 import { heroNear } from '../coop/heroes.js';
 import { missionOf } from '../stage/mission.js';
 import { spawnRaiderAt } from '../stage/spawn-enemy.js';
@@ -11,7 +12,7 @@ import { strikeAsHeLands } from './leap-down.js';
 const roadOf = (game) => PAINTED_THEMES[missionOf(game).theme];
 
 function burst(game, cover, tell) {
-  const { ambient, debris, ground } = roadOf(game);
+  const { ambient, debris } = roadOf(game);
   const top = cover.y - cover.height;
   const leaves = tell?.burst !== 'grit' && (ambient.leaves ?? debris);
 
@@ -23,7 +24,8 @@ function burst(game, cover, tell) {
     return;
   }
 
-  burstGrit(game, { x: cover.x, y: top, colors: debris, dust: ground.sand });
+  const y = cover.y - (cover.crest ?? cover.height);
+  burstGrit(game, { x: cover.x, y, colors: debris, dust: soilOf(game) });
   game.io.sfx('perchLeap', false, { x: cover.x });
 }
 
@@ -31,12 +33,17 @@ function burst(game, cover, tell) {
 // as fast as it takes to clear it by as much as a leap from its top would
 const riseOver = (vy, height) => -Math.sqrt(vy * vy + 2 * GRAVITY * height);
 
+// whose own weapon shows over the cover (`peeks`) crouches under it, not in the cover's middle, which may be
+// the gap between two jars
+const crouchedAt = (cover, tell) => cover.x + (tell?.peeks ? (cover.tuft?.[0] ?? 0) : 0);
+
 // he vaults over the cover's top toward the nearest hero, weapon up, or, struck out of hiding,
 // tumbles out over it to lie dazed at the hero's feet
 export function leapOut(game, cover, { dazed }) {
   const { kind, tell } = cover.hider;
-  const side = heroNear(game, cover.x).x >= cover.x ? 1 : -1;
-  const raider = spawnRaiderAt(game, kind, { x: cover.x, y: cover.y - (cover.rise ?? 0) });
+  const x = crouchedAt(cover, tell);
+  const side = heroNear(game, x).x >= x ? 1 : -1;
+  const raider = spawnRaiderAt(game, kind, { x, y: cover.y - (cover.rise ?? 0) });
   const [vx, vy] = dazed ? [HIDE.dazedVx, HIDE.dazedVy] : [HIDE.leapVx, HIDE.leapVy];
 
   Object.assign(raider, {

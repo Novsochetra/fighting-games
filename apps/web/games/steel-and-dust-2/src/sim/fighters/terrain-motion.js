@@ -10,6 +10,7 @@ import {
   platformUnder,
   waterAt,
 } from '../stage/terrain.js';
+import { isHovering } from './hover.js';
 
 // a flat road keeps the old arithmetic exactly, so every helper here leaves it alone
 export function isFlat(terrain) {
@@ -50,10 +51,10 @@ export function leaveGround(fighter) {
 }
 
 // one who comes in over a gap keeps to its bridge (stage/entry-spots.js)
-function entryFloor(terrain, { x, y, byBridge }) {
+function entryFloor(terrain, { x, y, byBridge, footX = x }) {
   const bridge = byBridge ? bridgeAt(terrain, x, y) : null;
 
-  return bridge?.y ?? groundAt(terrain, x);
+  return bridge?.y ?? groundAt(terrain, footX);
 }
 
 // a deck only catches what is over it, so a `tread` no higher than a step is looked for from there
@@ -63,8 +64,11 @@ function floorAfoot(terrain, { x, y }) {
   return over < y && platformUnder(terrain, x, over)?.tread ? over : floorBelow(terrain, x, y);
 }
 
-// a boss who wades or floats minds no floor either
-const keepsOwnHeight = ({ state, def }) => state === 'ult' || Boolean(def?.wades || def?.floats);
+// a boss who wades, floats or is on the wing minds no floor either
+const keepsOwnHeight = (fighter) =>
+  fighter.state === 'ult' ||
+  Boolean(fighter.def?.wades || fighter.def?.floats) ||
+  isHovering(fighter);
 
 // a fighter on its feet keeps them on slopes and small steps and falls off anything taller;
 // raiders walking in from off screen stay on the ground whatever it does, and the ultimate places
@@ -130,6 +134,13 @@ function wadesIn(terrain, fighter, toX) {
   );
 }
 
+// a foot goes before its fighter: a deck may stop him that far from its end (`brink`)
+function footAhead(terrain, fighter, from) {
+  const brink = platformUnder(terrain, from.x, from.y)?.brink ?? 0;
+
+  return fighter.x + Math.sign(fighter.x - from.x) * brink;
+}
+
 // a rise taller than a step, measured from where the feet were, or the edge of a moat sends the
 // fighter back to where it stood; returns the side it ran into, or 0
 export function blockWall(terrain, fighter, from) {
@@ -137,7 +148,8 @@ export function blockWall(terrain, fighter, from) {
     return 0;
   }
 
-  if (!isWall(terrain, fighter.x, from.y) && !wadesIn(terrain, fighter, fighter.x)) {
+  const footX = footAhead(terrain, fighter, from);
+  if (!isWall(terrain, fighter.x, from.y) && !wadesIn(terrain, fighter, footX)) {
     return 0;
   }
 

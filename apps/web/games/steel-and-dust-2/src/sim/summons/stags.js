@@ -2,7 +2,7 @@ import { FX_COLORS } from '../../art/fx-colors.js';
 import { randomBetween } from '../../lib/math.js';
 import { shake } from '../fx/camera-fx.js';
 import { addDust, addSparks } from '../fx/particles.js';
-import { groundAt } from '../stage/terrain.js';
+import { footingAt } from '../stage/terrain.js';
 import { strikeArea } from './strike.js';
 
 const COMBO_STAG = { damage: 7, knockback: [3.4, -2.8], knockdown: true, hitstop: 6, hitstun: 24 };
@@ -12,7 +12,7 @@ export function sendStag(game, { x, lane, direction, speed, scale, hit, range, d
   game.summons.push({
     kind: 'stag',
     x,
-    y: groundAt(game.terrain, x) + lane,
+    y: footingAt(game.terrain, x) + lane,
     lane,
     direction,
     side: 'player',
@@ -58,7 +58,7 @@ export function updateStag(game, stag) {
 
   stag.x += stag.direction * stag.speed;
   stag.range -= stag.speed;
-  const ground = groundAt(game.terrain, stag.x);
+  const ground = footingAt(game.terrain, stag.x);
   stag.y = ground + stag.lane;
   spiritWisps(game, stag, ground);
   const struck = strikeArea(game, stag, stagArea(stag, ground));

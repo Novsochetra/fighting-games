@@ -1,22 +1,29 @@
+const VINE_RAIDER = {
+  name: 'Vine Raider',
+  sprite: 'vineman',
+  hp: 34,
+  speed: 0.95,
+  range: 26,
+  palette: 'cutter',
+  weapon: 'knife',
+  voicePitch: 1.08,
+  attackMove: 'chop',
+  guardPose: { frontArm: 1.2, frontForearm: 0.2, weaponAngle: 0.1 },
+};
+
 // the raiders of the Phnom Kulen jungle: one drops in on a rope and hacks with a machete, one
 // heaves rocks from afar, and a monkey they trained snatches the hero's dropped loot and runs
 export const JUNGLE_RAIDERS = {
   vineman: {
-    name: 'Vine Raider',
-    sprite: 'vineman',
-    hp: 34,
-    speed: 0.95,
-    range: 26,
-    palette: 'cutter',
-    weapon: 'knife',
-    voicePitch: 1.08,
-    attackMove: 'chop',
+    ...VINE_RAIDER,
     // it always drops in out of the trees (sim/stage/zones.js), hanging from its rope
     // (render/fighters/drop-rope.js)
     dropsIn: true,
     dropStrip: 'rope',
-    guardPose: { frontArm: 1.2, frontForearm: 0.2, weaponAngle: 0.1 },
   },
+  // where there are no trees to drop out of (Preah Khan) he comes on foot, and in as close as a hero on the
+  // stage of a cart reaches, or neither would come nearer
+  runner: { ...VINE_RAIDER, range: 20 },
   roller: {
     name: 'Boulder Thrower',
     sprite: 'roller',

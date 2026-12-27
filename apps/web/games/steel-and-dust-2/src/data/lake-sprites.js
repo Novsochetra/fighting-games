@@ -135,23 +135,3 @@ export const LAKE_SPRITES = {
   },
   torch: { file: 'torch.png', frameWidth: 16, frameHeight: 22, frames: 4, anchorX: 8, anchorY: 21 },
 };
-
-// the sheets a road's jars, stakes and planks are drawn from: the lake's, or a road's own in the
-// same frames, named by its mission's `lakeProps`
-export const LAKE_PROP_SETS = {
-  lake: { breakables: 'breakables', fence: 'fence', planks: 'planks' },
-  kulen: { breakables: 'kulenBreakables', fence: 'kulenFence', planks: 'kulenPlanks' },
-  kohKer: { breakables: 'kkBreakables', fence: 'fence', planks: 'planks' },
-  bokor: { breakables: 'bokorBreakables', fence: 'kulenFence', planks: 'kulenPlanks' },
-  kohRong: { breakables: 'krBreakables', fence: 'fence', planks: 'planks' },
-  taProhm: { breakables: 'tpBreakables', fence: 'tpFence', planks: 'planks' },
-  phnomDa: { breakables: 'pdBreakables', fence: 'pdFence', planks: 'pdBridge' },
-  sambor: { breakables: 'spBreakables', fence: 'spFence', planks: 'spPlanks' },
-  bengMealea: {
-    breakables: 'bmBreakables',
-    stores: 'bmStores',
-    fence: 'bmThornFence',
-    planks: 'bmOldSpan',
-  },
-  neakPean: { breakables: 'npBreakables', fence: 'npFence', planks: 'npPlanks' },
-};

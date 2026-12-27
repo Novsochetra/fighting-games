@@ -2,7 +2,7 @@
 // Sap's clear blue at night, or a zone's `wash`: a flood's ochre silt by day, which nothing under its
 // surface is seen through (`opaque`), whose foam lies along a hull in flecks (`flecks`), an old moat's
 // still teal by day, where no fish leaps and the egrets fly at their own height (`flockY`) in a line
-// drawn out as far as they ask (`flockStep`), or a moat
+// drawn out as far as they ask (`flockStep`), a moat, or a pool that keeps `still`, where none leaps either
 const CLEAR = {
   wake: 'wake',
   spray: 'spray',
@@ -34,6 +34,7 @@ const LAKE_WASHES = {
     flockY: [84, 90],
     flockStep: [26, 7],
   },
+  still: { ...CLEAR, fish: null, splash: 'pkMoatSplash' },
   // Beng Mealea's moat by day: gold on jade. The egrets over it are its scene's own (`egrets: false`)
   moat: {
     wake: 'bmWake',
@@ -50,4 +51,5 @@ const LAKE_WASHES = {
 
 export const washNamed = (wash) => LAKE_WASHES[wash ?? 'clear'];
 
-export const washOf = (water) => washNamed((water ?? []).find((span) => span.lake)?.wash);
+export const washOf = (water) =>
+  washNamed((water ?? []).find((span) => span.lake && !span.dry)?.wash);

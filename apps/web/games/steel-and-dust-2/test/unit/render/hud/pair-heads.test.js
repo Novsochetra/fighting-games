@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { LION_HEADS, LION_HEAD_COLORS } from '../../../../src/art/lion-heads.js';
-import { drawBossBar } from '../../../../src/render/hud/alerts.js';
+import { drawBossBar } from '../../../../src/render/hud/boss-bar.js';
 import { createPainter } from '../../../../src/render/painter.js';
 import { textWidth } from '../../../../src/render/text/draw-text.js';
 import { createRecordingContext } from '../../../support/recording-canvas.js';

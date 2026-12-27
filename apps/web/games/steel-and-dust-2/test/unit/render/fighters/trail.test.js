@@ -6,9 +6,10 @@ import { createRecordingContext } from '../../../support/recording-canvas.js';
 
 const SWING = [0, 4, 8].map((tipX) => ({ tipX, tipY: 0, innerX: tipX, innerY: 6 }));
 
-function smearOf(fighter, ready = true) {
+function smearOf(fighter, { ready = true, drawnBlows } = {}) {
   const { context, log } = createRecordingContext(null);
-  drawTrail(createPainter(context), { fighter: { ...fighter, trail: SWING }, sheet: { ready } });
+  const swinging = { ...fighter, trail: SWING };
+  drawTrail(createPainter(context), { fighter: swinging, sheet: { ready }, drawnBlows });
 
   return log;
 }
@@ -20,5 +21,10 @@ describe('the smear of a swing', () => {
 
   it('is left to the sheet of a hero', () => {
     expect(smearOf({ side: 'player' })).toEqual([]);
+  });
+
+  it('is left out on a road whose raiders have theirs drawn in', () => {
+    const raider = { side: 'enemy', def: ENEMY_TYPES.assassin };
+    expect(smearOf(raider, { drawnBlows: true })).toEqual([]);
   });
 });

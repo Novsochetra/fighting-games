@@ -78,3 +78,31 @@ describe('dry earth that sifts out of a crack', () => {
     expect(frames.flat().every(({ y, height }) => y + height <= 131)).toBe(true);
   });
 });
+
+describe('sand out of the joints of a slab', () => {
+  const slab = (state) => ({ x: 640, state, platform: { width: 48 } });
+  const fightOver = (state) => ({ camera: { x: 440 }, fallingPlanks: [slab(state)] });
+  const under = { ...ledge, sifts: 'sand', fromSlabs: true };
+  const inTheAir = (effect, state) =>
+    ticksUpTo(1200, 7)
+      .flatMap((tick) => rectsOf(effect, { tick, game: fightOver(state) }))
+      .filter(({ y }) => y < 125);
+
+  it('runs while the slab hangs there, and while it shakes', () => {
+    expect(inTheAir(under, 'whole').length).toBeGreaterThan(100);
+    expect(inTheAir(under, 'shaking').length).toBeGreaterThan(100);
+  });
+
+  it('stops with it, and leaves the heap it has made', () => {
+    expect(inTheAir(under, 'falling')).toEqual([]);
+    expect(inTheAir(under, 'gone')).toEqual([]);
+    expect(rectsOf(under, { tick: 7, game: fightOver('gone') }).length).toBeGreaterThan(0);
+  });
+
+  it('runs on out of what no slab holds, and with no fight under it', () => {
+    const beside = { ...under, emitters: [{ x: 120, y: 80, fall: 50 }] };
+
+    expect(inTheAir(beside, 'gone').length).toBeGreaterThan(100);
+    expect(rectsOf(under, { tick: 300 }).some(({ y }) => y < 125)).toBe(true);
+  });
+});

@@ -1,8 +1,9 @@
 import { jump } from '../../fighters/actions.js';
 import { GRAVITY } from '../../fighters/physics.js';
-import { dropThrough } from '../../fighters/terrain-motion.js';
+import { dropThrough, nudge } from '../../fighters/terrain-motion.js';
 import { drownedBetween } from '../../hazards/flood-shore.js';
 import { claimLeap } from '../../stage/crew.js';
+import { missionOf } from '../../stage/mission.js';
 import { STEP_UP, groundAt, waterAt } from '../../stage/terrain.js';
 import { standStill } from './movement.js';
 
@@ -79,12 +80,33 @@ function holdOnGround(game, raider) {
   return true;
 }
 
+// a hair short of a face, by rounding, a hop carries him no way at all, and he would spring up and down
+// there for good: after a few in vain he takes the next from a step back, on a road whose raiders find a
+// way (`raidersFindAWay` on its mission)
+const IN_VAIN = 3;
+const STEP_BACK = 1;
+
+function standOff(game, raider, faceX) {
+  if (!missionOf(game).raidersFindAWay) {
+    return;
+  }
+
+  const { ai } = raider;
+  ai.hopsInVain = ai.hopFrom === raider.x ? ai.hopsInVain + 1 : 0;
+  if (faceX !== null && ai.hopsInVain >= IN_VAIN) {
+    nudge(game.terrain, raider, STEP_BACK * (Math.sign(raider.x - faceX) || -raider.facing));
+  }
+
+  ai.hopFrom = raider.x;
+}
+
 // `faceX` is where a face in the way begins, or null when the hop rises through a platform
 export function hop(game, raider, { toX, faceX, rise }) {
   if (holdOnGround(game, raider)) {
     return;
   }
 
+  standOff(game, raider, faceX);
   const travel = toX - raider.x;
   const faceGap = faceX === null ? null : Math.abs(faceX - raider.x);
   jump(game, raider, { vy: -liftFor(rise), vx: hopSpeed({ travel, faceGap, rise }) });
@@ -113,7 +135,7 @@ export function drop(game, raider) {
     return false;
   }
 
-  raider.ai.hopWait = HOP_WAIT;
+  Object.assign(raider.ai, { hopWait: HOP_WAIT, landsAt: null });
 
   return true;
 }

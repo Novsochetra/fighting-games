@@ -3,6 +3,7 @@ import { floorAt } from '../../sim/stage/ride.js';
 import { windState } from '../../sim/stage/wind.js';
 import { drawBrokenFloor, feetOn } from './broken-floor.js';
 import { bracesInZone, drawCarrier } from './carrier.js';
+import { clearArrow } from './clear-arrow.js';
 import { drawCrackedFloor } from './cracked-floor.js';
 import { drawExitCue } from './exit-cue.js';
 import { liftedOff } from './lifted-off.js';
@@ -155,7 +156,8 @@ function drawExit(painter, { game, exit, place, rows, art, colors, kit, halo, fx
   }
 
   if (place.lit) {
-    drawExitCue(painter, { ...spot, tick: game.tickCount, colors, style: art?.cue, halo });
+    const look = { tick: game.tickCount, colors, style: art?.cue, halo };
+    drawExitCue(painter, { ...spot, ...look, ...clearArrow(game, spot) });
   }
 }
 

@@ -1,4 +1,4 @@
-import { groundAt } from '../stage/terrain.js';
+import { footingAt } from '../stage/terrain.js';
 import { ultTargets } from './common.js';
 
 const THROWN = new Set(['juggle', 'down', 'ko']);
@@ -9,7 +9,7 @@ function layFlat(game, target) {
   }
 
   const lying = target.state === 'ko' ? { koBounced: true } : { state: 'down', stateTime: 0 };
-  const y = groundAt(game.terrain, target.x);
+  const y = footingAt(game.terrain, target.x);
   Object.assign(target, { ...lying, y, airborne: false, vx: 0, vy: 0 });
 }
 

@@ -1,5 +1,5 @@
 import { VIEW_HEIGHT } from '../../config.js';
-import { LAKE } from '../../data/boats.js';
+import { BOAT_KINDS, LAKE } from '../../data/boats.js';
 import { BOMB, DRIFT_LOG } from '../../data/lake-hazards.js';
 import { LAKE_SPRITES } from '../../data/lake-sprites.js';
 import { washOf } from '../../data/lake-washes.js';
@@ -7,12 +7,15 @@ import { logBob } from '../../sim/hazards/drift-logs.js';
 import { drawBombMarks } from './bomb-marks.js';
 import {
   SPRAY_ALPHA,
+  boatsUnderWay,
   boatsWithWakes,
+  lakeUnderBoat,
   onScreen,
-  openWaterBetweenPiers,
+  openWaterOf,
   wakePoints,
 } from './boats-under-way.js';
 import { drawLakeFrame } from './lake-sprites.js';
+import { drawRipples } from './raft-ripples.js';
 
 const FIRE_FADE = 20;
 // foam is thin water over the hulls: it must not read as solid white
@@ -104,31 +107,49 @@ export function drawLakeWater(painter, { game, sheets, cameraX }) {
   drawSpouts(painter.context, sheets, raid);
 }
 
-// under the boats, so the wake a boat trails runs under the hull behind it, not over its paint
-export function drawWakes(painter, { game, sheets, cameraX }) {
-  const boats = boatsWithWakes({ boats: game.boats, cameraX });
-  if (!boats.length) {
-    return;
+function clipToLake(context, lake) {
+  if (lake) {
+    const { from, to } = openWaterOf(lake);
+    context.beginPath();
+    context.rect(from, 0, to - from, VIEW_HEIGHT);
+    context.clip();
   }
+}
 
-  const { wake: name, wakeAlpha = WAKE_ALPHA } = washOf(game.terrain.water);
-  const { context } = painter;
+function drawWakesOn(context, sheets, { lake, boats, tick, wash }) {
   context.save();
-  clipToLake(context, game.terrain.water);
-  context.globalAlpha = wakeAlpha;
+  clipToLake(context, lake);
+  context.globalAlpha = wash.wakeAlpha ?? WAKE_ALPHA;
   for (const boat of boats) {
-    const { facing, stern, flicker, waterline } = wakePoints(boat, game.tickCount);
-    drawLakeFrame(context, sheets, { name, x: stern, y: waterline + flicker, facing });
+    const { facing, stern, flicker, waterline } = wakePoints(boat, tick);
+    drawLakeFrame(context, sheets, { name: wash.wake, x: stern, y: waterline + flicker, facing });
   }
 
   context.restore();
 }
 
-function clipToLake(context, water) {
-  const ends = openWaterBetweenPiers(water);
-  if (ends) {
-    context.beginPath();
-    context.rect(ends.from, 0, ends.to - ends.from, VIEW_HEIGHT);
-    context.clip();
+// one hauled along so slowly that the water only opens behind it (`ripples` on its kind)
+const ripples = ({ kind }) => Boolean(BOAT_KINDS[kind].ripples);
+
+// under the boats, so the wake a boat trails runs under the hull behind it, not over its paint
+export function drawWakes(painter, { game, sheets, cameraX }) {
+  const { water } = game.terrain;
+  const wakes = boatsWithWakes({ boats: game.boats, cameraX })
+    .filter((boat) => !ripples(boat))
+    .map((boat) => ({ boat, lake: lakeUnderBoat(water, boat) }));
+
+  const scene = { tick: game.tickCount, wash: washOf(water) };
+  for (const lake of new Set(wakes.map((wake) => wake.lake))) {
+    const boats = wakes.filter((wake) => wake.lake === lake).map(({ boat }) => boat);
+    drawWakesOn(painter.context, sheets, { lake, boats, ...scene });
+  }
+}
+
+// on the open water itself, before the steps, the stems and the lamps that stand in it
+export function drawStillWakes(painter, { game, cameraX }) {
+  const tick = game.tickCount;
+  for (const boat of boatsUnderWay({ boats: game.boats ?? [], cameraX }).filter(ripples)) {
+    const { from } = lakeUnderBoat(game.terrain.water, boat);
+    drawRipples(painter, { ...wakePoints(boat, tick), tick, from });
   }
 }

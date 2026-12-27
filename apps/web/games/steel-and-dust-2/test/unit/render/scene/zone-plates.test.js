@@ -165,3 +165,74 @@ describe("the morning's plate over a zone whose boss is down", () => {
     expect(laidAt(game, 25)).toBeCloseTo(0.25);
   });
 });
+
+describe('the plates of a zone between two grained lines', () => {
+  const zones = [
+    { left: 0, right: 1000, scene: 'lake' },
+    { left: 1000, right: 2000, scene: 'wall' },
+    { left: 2000, right: 3000, scene: 'hall' },
+  ];
+  const grained = { cutAt: 1000, cutBlend: 100, cutGrain: true };
+  const byName = {
+    lake: { plate: plate('lake'), ...grained },
+    wall: { plate: plate('wall'), ...grained, later: [{ ...plate('dusk'), at: 500, blend: 60 }] },
+    hall: { plate: plate('hall') },
+  };
+  const namesAt = (middle) => {
+    const { context, log } = createRecordingContext(null);
+    const cameraX = middle - VIEW_WIDTH / 2;
+    const scene = { mission: { length: 3000, zones }, zoneScenes: { byName }, cameraX };
+    drawZonePlates({ context }, () => {}, scene);
+
+    return ['lake', 'wall', 'dusk', 'hall'].filter((name) =>
+      log.some((entry) => entry.startsWith(`drawImage(img(${name})`)),
+    );
+  };
+
+  it('are those of the nearer line, so the one behind is not wiped off the screen half way', () => {
+    expect(namesAt(1050)).toEqual(['lake', 'wall']);
+    expect(namesAt(1950)).toContain('hall');
+    expect(namesAt(1950)).not.toContain('lake');
+  });
+
+  it('are joined by a later one from its own column of the road on', () => {
+    expect(namesAt(1200)).not.toContain('dusk');
+    expect(namesAt(1400)).toEqual(['wall', 'dusk']);
+  });
+});
+
+describe('two skies of one shape', () => {
+  const zones = [
+    { left: 0, right: 1000, scene: 'lake' },
+    { left: 1000, right: 2000, scene: 'wall' },
+  ];
+  const later = [{ ...plate('dusk'), turn: [100, 200] }];
+  const byName = {
+    lake: { plate: plate('lake'), cutAt: 1000, skyTurn: [400, 600], later },
+    wall: { plate: plate('wall') },
+  };
+  const alphasAt = (cameraX) => {
+    const { context, log } = createRecordingContext(null);
+    const scene = { mission: { length: 2000, zones }, zoneScenes: { byName }, cameraX };
+    drawZonePlates({ context }, () => {}, scene);
+
+    const alphas = log.filter((call, i) => log[i + 1]?.startsWith('drawImage'));
+
+    return alphas.filter((call) => call.startsWith('globalAlpha=')).map((call) => +call.slice(12));
+  };
+
+  it('turn into one another over the whole screen as the camera goes, on no line', () => {
+    expect(alphasAt(0)).toEqual([1]);
+    expect(alphasAt(150)).toEqual([1, 0.5]);
+    expect(alphasAt(500)).toEqual([1, 1, 0.5]);
+    expect(alphasAt(700)).toEqual([1]);
+  });
+
+  it('let the hours of the second one come over it, though the line between them is still near', () => {
+    const evening = [{ ...plate('evening'), turn: [100, 300] }];
+    byName.wall = { plate: plate('wall'), later: evening };
+
+    expect(alphasAt(1050)).toEqual([1]);
+    expect(alphasAt(1200)).toEqual([1, 0.5]);
+  });
+});

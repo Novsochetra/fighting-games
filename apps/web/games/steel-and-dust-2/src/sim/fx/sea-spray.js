@@ -1,4 +1,5 @@
 import { FX_COLORS } from '../../art/fx-colors.js';
+import { WADE_COLORS } from '../../art/lake-colors.js';
 import { randomBetween } from '../../lib/math.js';
 import { floorBelow } from '../stage/terrain.js';
 
@@ -14,6 +15,21 @@ export function addSeaSpray(game, { x, y, count, direction = 0, style = 'sea' })
       life: 30,
       maxLife: 30,
       color: i % 3 ? water[1] : water[0],
+    });
+  }
+}
+
+// what a foot treads up out of shallow water, gone again where it falls back into it (`level`)
+export function addDrops(game, { x, level, count }) {
+  for (let i = 0; i < count; i++) {
+    game.particles.push({
+      kind: 'drop',
+      ...{ x: x + randomBetween(-5, 5), y: level - 1, level },
+      vx: randomBetween(-0.7, 0.7),
+      vy: -randomBetween(0.8, 1.9),
+      life: 24,
+      maxLife: 24,
+      color: i % 2 ? WADE_COLORS.pale : WADE_COLORS.foam,
     });
   }
 }
@@ -38,7 +54,7 @@ function drop(particle, terrain) {
   particle.vy = Math.min(4, particle.vy + 0.22);
   particle.x += particle.vx;
   particle.y += particle.vy;
-  if (particle.y >= floorBelow(terrain, particle.x, lastY)) {
+  if (particle.y >= (particle.level ?? floorBelow(terrain, particle.x, lastY))) {
     particle.life = 0;
   }
 }

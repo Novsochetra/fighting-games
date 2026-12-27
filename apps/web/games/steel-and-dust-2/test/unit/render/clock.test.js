@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { VIEW_WIDTH } from '../../../src/config.js';
+import { MISSIONS } from '../../../src/data/missions/index.js';
 import { clockPlaque, formatClock, waveText } from '../../../src/render/hud/clock.js';
 import { currentZone } from '../../../src/sim/stage/mission.js';
 import { createPlayingGame } from '../../support/test-game.js';
@@ -25,6 +26,27 @@ describe('the wave under the clock', () => {
     game.stage.zoneIndex = 0;
     game.stage.waveIndex = 1;
     expect(waveText(game)).toBe(`WAVE 2/${currentZone(game).waves.length}`);
+  });
+
+  it('leaves out a wave of nobody, and says nothing in a zone with no other', () => {
+    const game = createPlayingGame();
+    const open = (theme, scene) => {
+      game.missionIndex = MISSIONS.findIndex((mission) => mission.theme === theme);
+      game.stage.zoneIndex = MISSIONS[game.missionIndex].zones.findIndex(
+        (zone) => zone.scene === scene,
+      );
+      game.arena = { left: 0, right: VIEW_WIDTH };
+
+      return currentZone(game).waves;
+    };
+
+    const fought = open('preahKhan', 'baray').filter(({ kinds }) => kinds.length > 0).length;
+    game.stage.waveIndex = fought;
+    expect(waveText(game)).toBe(`WAVE ${fought}/${fought}`);
+
+    open('preahKhan', 'moat');
+    game.stage.waveIndex = 0;
+    expect(waveText(game)).toBe(null);
   });
 
   it('shows nothing on the open road', () => {

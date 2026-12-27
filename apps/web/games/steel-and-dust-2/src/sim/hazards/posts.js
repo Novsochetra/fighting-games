@@ -5,6 +5,7 @@ import { clamp } from '../../lib/math.js';
 import { GRAVITY } from '../fighters/physics.js';
 import { dropThrough } from '../fighters/terrain-motion.js';
 import { burstGrit } from '../fx/grit-fx.js';
+import { soilOf } from '../fx/soil.js';
 import { PAINTED_THEMES } from '../../art/painted-themes/index.js';
 import { currentZone, missionOf } from '../stage/mission.js';
 import { spawnRaiderAt } from '../stage/spawn-enemy.js';
@@ -46,11 +47,11 @@ function leapSpeed(raider, deck, heroX) {
 }
 
 function leapDown(game, raider, vx) {
-  const { debris, ground } = PAINTED_THEMES[missionOf(game).theme];
+  const { debris } = PAINTED_THEMES[missionOf(game).theme];
 
   Object.assign(raider, { airborne: true, state: 'air', vx, vy: LEAP_VY, dropping: true });
   Object.assign(raider.post, { leaptWith: raider.hp, perch: raider.y });
-  burstGrit(game, { x: raider.x, y: raider.y, colors: debris, dust: ground.sand });
+  burstGrit(game, { x: raider.x, y: raider.y, colors: debris, dust: soilOf(game) });
   game.io.sfx('perchLeap', false, { x: raider.x });
 }
 

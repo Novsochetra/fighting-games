@@ -34,9 +34,9 @@ function drawConvoyWake(painter, { effect, tick, sprites, boats, worldX }) {
 }
 
 export function drawBoatMirrors(painter, { effect, tick, cameraX, sprites, game, zoneLeft = 0 }) {
-  const water = openWaterBetweenPiers(game?.terrain?.water);
   const boats = (game?.boats ?? []).filter(isConvoy);
-  if (!water || !boats.length) {
+  const water = boats.length ? openWaterBetweenPiers(game.terrain?.water, boats[0]) : null;
+  if (!water) {
     return;
   }
 

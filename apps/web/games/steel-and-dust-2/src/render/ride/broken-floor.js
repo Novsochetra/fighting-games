@@ -2,10 +2,12 @@ import { smoothstep } from '../../lib/math.js';
 import { heroesOf } from '../../sim/coop/heroes.js';
 import { createCameraTransform } from '../camera-transform.js';
 import { drawFloorDust } from './floor-dust.js';
+import { drawFramedFloor } from './framed-floor.js';
 import { isDrawable } from './ride-art.js';
 
-// a floor that gives in pieces of its own (a ride's `breaks`): each sinks from its own share of the
-// brace on, by its own rows and tilt, and once the brace is over they all drop
+// a floor that gives in stone of its own (a ride's `breaks`), in `frames` (framed-floor.js) or in
+// `pieces`: each sinks from its own share of the brace on, by its own rows and tilt, and once the brace
+// is over they all drop
 const FOOT = 2;
 const RAGGED = 4;
 const AHEAD = 0.3;
@@ -66,6 +68,12 @@ function drawPieces(painter, { pieces, middle, floor, ride, feet, scroll }) {
 }
 
 export function drawBrokenFloor(painter, { breaks, hole, spot, ride, feet, look }) {
+  if (breaks.frames) {
+    drawFramedFloor(painter, { spot, floor: breaks, ride, ...look });
+
+    return;
+  }
+
   const middle = Math.round(spot.x + spot.width / 2);
   if (ride && isDrawable(hole?.picture)) {
     const { image } = hole.picture;
@@ -83,7 +91,7 @@ export function drawBrokenFloor(painter, { breaks, hole, spot, ride, feet, look 
 // ride, over the shaft they fall down
 export function drawDroppedFloor(painter, { scene, ride, art, zone, scroll }) {
   const since = ride.time - ride.brace;
-  if (!art?.breaks || since <= 0 || since > GONE) {
+  if (!art?.breaks?.pieces || since <= 0 || since > GONE) {
     return;
   }
 

@@ -2,6 +2,7 @@ import { GROUND_Y } from '../config.js';
 import { CANAL_BOATS } from './boats-canal.js';
 import { MOAT_BOATS } from './boats-moat.js';
 import { GALLOP_BOATS } from './gallop-boats.js';
+import { PREAH_KHAN_BOATS } from './preah-khan-boats.js';
 
 // the lake on the Tonle Sap road: its surface shows a little under the road's own level, so a
 // boat's hull sits in it and a body that falls off a deck goes under in sight; a fall costs what a
@@ -13,6 +14,10 @@ export const LAKE = {
   surface: GROUND_Y + 2,
   swell: GROUND_Y + 12,
 };
+
+// a dry lake (`dry` on the zone) has a bed in its place, drawn this high over the road's line: what
+// falls off a deck ends in the dust there
+export const DRY_BED = { level: GROUND_Y - 6 };
 
 // what it throws on the water is painted in the moat's own inks (`likeness`), never its hull mirrored.
 // The old stones stand between the far lane and the raft: it lies this side of them, its deck a row
@@ -35,7 +40,12 @@ const mirrorOf = (hull) => ({ hull, bow: 'bmDugoutBow', wake: 'bmDugoutWake', in
 
 // the boats' decks: as wide as a fighter walks on, starting `deckLeft` columns into the sprite, on
 // its row `topY`. A sprite is drawn one pixel to one world pixel, like the road's paintings
-// (assets/sprites/boats/), its prow to the right; the raiders' boat from the right is turned round
+// (assets/sprites/boats/), its prow to the right; the raiders' boat from the right is turned round.
+// One the heroes cross on may take the swell on its own (`surge`), or go by whole world pixels, the
+// screen with it, so that nobody aboard trembles (`steady`); wait for every hero, and for an ultimate
+// (`waitsForAll`); and ring as it waits and call out as it leaves and lands (`calls`). A raider's leap
+// for a `slow` deck is thrown to where it will be, and one that keeps `apart` lies clear of the deck it
+// makes for, `behind` and `ahead`
 export const BOAT_KINDS = {
   // its frame runs 3 px further left than its painting, for the stern curl the painting cut off
   longboat: { file: 'longboat.png', width: 168, deckLeft: 19, topY: 40 },
@@ -102,6 +112,7 @@ export const BOAT_KINDS = {
   bmDugoutBow: { file: 'bm-dugout-bow.png', width: 20, frames: 4 },
   bmDugoutWake: { file: 'bm-dugout-wake.png', width: 70, frames: 3 },
   ...GALLOP_BOATS,
+  ...PREAH_KHAN_BOATS,
 };
 
 // a sinking boat is drawn as its own wreck, one that founders as she tips by the stern, and one they
@@ -111,6 +122,13 @@ export const downOf = (kind) => `${kind}Down`;
 export const emptyOf = (kind) => `${kind}Empty`;
 // one that `breaks` is shown with its back broken first, till it is so many px down
 export const breakOf = (kind) => `${kind}Break`;
+
+// a kind may go over in more ways than one, by turns, so that two wrecks are not alike
+export const wrecksOf = (kind) => [wreckOf(kind), ...(BOAT_KINDS[kind].moreWrecks ?? [])];
+
+// nobody left on the bank could catch up a boat that is the only one on its lake
+export const crossesAlone = (kinds) =>
+  kinds.length === 1 && Boolean(BOAT_KINDS[kinds[0]].waitsForAll);
 
 export const BOAT = {
   // world px a tick, a walk; a boat that has reached its mooring stays there

@@ -38,6 +38,13 @@ function gusts(track) {
   bed(track, { low: 600, high: 1500, level: 0.3, swell: swells(0.95, [0.13, 0.4]) });
 }
 
+function breeze(track) {
+  bed(track, { low: 110, high: 420, level: 1.5, swell: swells(0.8, [0.13, 0.31, 0.47]) });
+  bed(track, { low: 620, high: 980, level: 0.5, swell: swells(1, [0.19, 0.43, 0.71]) });
+  bed(track, { low: 3200, high: 7000, level: 0.12, swell: swells(1, [0.29, 0.53]) });
+  scatter(track, { play: drop, perSecond: 14, low: 3800, high: 7200, level: 0.05 });
+}
+
 function clapsOver(seconds) {
   return Array.from({ length: 7 }, (_, i) => ({
     at: i ? randomBetween(0.3, seconds * 0.55) : 0.05,
@@ -78,5 +85,6 @@ export const PAINTS = {
   gusts: { paint: gusts, seconds: 8.3, rate: DULL },
   frogs: { paint: frogs, seconds: 7.1, rate: DULL },
   insects: { paint: insects, seconds: 5.3, rate: FULL },
+  breeze: { paint: breeze, seconds: 8.3, rate: FULL },
   thunder: { paint: thunder, seconds: 5.5, rate: DULL, once: true },
 };

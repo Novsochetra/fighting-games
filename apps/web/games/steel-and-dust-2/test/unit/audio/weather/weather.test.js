@@ -63,6 +63,15 @@ describe("the sound of a zone's weather", () => {
     expect(loopsOf(audio).every((node) => reaches(node, audio.chain.effectsBus))).toBe(true);
   });
 
+  it('hears a dry wind as one loop of its own, not as the wind in the leaves', () => {
+    zone.ambience = { dryWind: 1 };
+    const audio = runningAudio();
+    playOn(audio, gameIn());
+
+    expect(Object.keys(audio.weather.voices)).toEqual(['breeze']);
+    expect(lastLevel(audio.weather.voices.breeze)).toBeGreaterThan(0);
+  });
+
   it('makes no two sounds in one tick', () => {
     zone.ambience = { rain: 1, water: 1, cave: 1 };
     const audio = runningAudio();

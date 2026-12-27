@@ -94,7 +94,8 @@ describe('the scenery of each mission', () => {
     for (const mission of MISSIONS.filter((one) => !PAINTED.includes(one))) {
       const { log } = renderMission(mission.index);
       const { scenes, tileKits } = PAINTED_BACKDROPS[mission.theme];
-      const plate = scenes[mission.zones[0].scene].plate.name;
+      // a road with many pictures keeps each zone's in a folder of its own
+      const plate = scenes[mission.zones[0].scene].plate.name.split('/').pop();
       const kit = mission.zones[0].tiles.kit;
 
       expect(

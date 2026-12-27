@@ -1,11 +1,15 @@
 import { COLORS } from '../../art/colors.js';
 import { FX_COLORS } from '../../art/fx-colors.js';
-import { FX_SPRITES, sheetOf } from '../../data/fx-sprites.js';
+import { rockScale, sheetOf } from '../../data/fx-sprites.js';
 import { clamp } from '../../lib/math.js';
-import { drawFxFrame, fxFrameAt } from './fx-sheets.js';
+import { drawFxFrame, drawFxLoop, fxFrameAt } from './fx-sheets.js';
+import { drawLandingMark } from './landing-mark.js';
+import { drawRockTrail } from './rock-trail.js';
 import { drawSeaSpout } from './sea-spout.js';
 
 const SHARD_BOUNCE = [0, 1, 2, 3, 2, 1];
+// a stone drawn from the road's own strips (`rockLook` on its mission, fx-sprites-road-shots.js)
+const ROAD_LOOK = 'pk';
 
 // the spot a boulder will land on is marked like every boss danger, a blinking red bar on the
 // ground as wide as the boulder, under a shadow that grows and darkens as it comes down
@@ -24,22 +28,27 @@ export function drawLandingShadow(painter, rock) {
 const RUST = [FX_COLORS.rockDark, FX_COLORS.rock, FX_COLORS.rockLight];
 const STONE = [FX_COLORS.greyStoneDark, FX_COLORS.greyStone, FX_COLORS.greyStoneLight];
 
+// the road's own mark lies under the fighters' feet, the older one over them
+export function drawRoadMark(painter, rock, sheets, road) {
+  if (rock.look === ROAD_LOOK) {
+    drawLandingMark(painter, rock, sheets, road);
+  }
+}
+
 function drawTumbling(painter, sheets, { rock, name, scale }) {
-  const { frames, ticks } = FX_SPRITES[name];
-  const frame = Math.floor(rock.time / ticks) % frames;
-  drawFxFrame(painter, sheets, {
-    name,
-    frame,
-    x: rock.x,
-    y: rock.y,
-    scale,
-    facing: rock.direction,
-  });
+  const { x, y, time, direction } = rock;
+  drawFxLoop(painter, sheets, { name, time, x, y, scale, facing: direction });
 }
 
 export function drawBoulder(painter, rock, sheets) {
-  drawLandingShadow(painter, rock);
-  drawTumbling(painter, sheets, { rock, name: sheetOf(rock, 'boulder'), scale: rock.size });
+  if (rock.look === ROAD_LOOK) {
+    drawRockTrail(painter, rock);
+  } else {
+    drawLandingShadow(painter, rock);
+  }
+
+  const [name, scale] = [sheetOf(rock, 'boulder'), rockScale(rock, 'boulder')];
+  drawTumbling(painter, sheets, { rock, name, scale });
 }
 
 // a thrown brick is as big as the one in the Brick Hod's hand
@@ -53,7 +62,17 @@ export function drawFigFruit(painter, fig, sheets) {
   drawTumbling(painter, sheets, { rock: fig, name: 'figFruit', scale: 1 });
 }
 
-export function drawShard(painter, shard) {
+function drawRoadShard(painter, { x, y, time, direction }, sheets) {
+  const bounce = SHARD_BOUNCE[time % SHARD_BOUNCE.length];
+  drawFxLoop(painter, sheets, { name: 'pkShard', time, x, y: y - bounce, facing: direction });
+}
+
+export function drawShard(painter, shard, sheets) {
+  if (shard.look === ROAD_LOOK) {
+    drawRoadShard(painter, shard, sheets);
+    return;
+  }
+
   const y = Math.round(shard.y - 3 - SHARD_BOUNCE[shard.time % SHARD_BOUNCE.length]);
   const [dark, rock, light] = shard.look === 'stone' ? STONE : RUST;
   painter.use(dark).rect(shard.x - 2, y - 1, 4, 4);

@@ -1,6 +1,9 @@
+import { BOAT_KINDS } from '../../data/boats.js';
 import { LOOT_MOTION as MOTION } from '../../data/loot.js';
+import { clamp } from '../../lib/math.js';
 import { screenEdges } from '../fighters/arena-bounds.js';
-import { floorBelow, isWall } from '../stage/terrain.js';
+import { currentZone, missionOf } from '../stage/mission.js';
+import { floorBelow, isWall, platformUnder } from '../stage/terrain.js';
 
 const EDGE_MARGIN = 4;
 
@@ -31,10 +34,35 @@ function land(piece, floor) {
   return true;
 }
 
+const ROLLS_IN = 0.5;
+
+// a deck may keep what falls on it so far from its ends (`lootIn`): there it would lie half over them; and a zone
+// its heroes so far from its edges (`heroMargin`): past them it would lie out of reach
+function restsBetween(game, { x, y }) {
+  const deck = platformUnder(game.terrain, x, y);
+  const least = BOAT_KINDS[deck?.kind]?.lootIn;
+  if (least) {
+    return [deck.x + least, deck.x + deck.width - least];
+  }
+
+  const { left, right } = screenEdges(game);
+  const margin = currentZone(game)?.heroMargin;
+
+  return margin ? [left + margin, right - margin] : [x, x];
+}
+
+const wayIn = (game, piece) => clamp(piece.x, ...restsBetween(game, piece)) - piece.x;
+
 // a rolling piece slows on the floor and comes to rest; it follows small dips and drops off a ledge
 function roll(piece, game) {
   piece.vx *= MOTION.rollFriction;
   if (Math.abs(piece.vx) < MOTION.rollStop) {
+    const way = wayIn(game, piece);
+    if (way !== 0) {
+      piece.x += clamp(way, -ROLLS_IN, ROLLS_IN);
+      return;
+    }
+
     Object.assign(piece, { vx: 0, rolling: false, landed: true });
     return;
   }
@@ -49,9 +77,22 @@ function roll(piece, game) {
   piece.y = floor;
 }
 
+// what it lay on has gone from under it: a cart tipped over, a plank fallen; only on a road that asks
+// (`lootFalls` on its mission), as on the older ones a coin stays where it lay
+function loseFloor(piece, game) {
+  if (!missionOf(game).lootFalls) {
+    return;
+  }
+
+  if (floorBelow(game.terrain, piece.x, piece.y - 1) - piece.y > MOTION.rollDip) {
+    Object.assign(piece, { landed: false, rolling: false, vy: 0 });
+  }
+}
+
 // returns true on the tick a piece strikes the floor hard enough to bounce, for its clink
 export function fallAndBounce(piece, game) {
   if (piece.landed) {
+    loseFloor(piece, game);
     return false;
   }
 

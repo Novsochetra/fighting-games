@@ -26,4 +26,13 @@ function hammerSlam(live, start) {
   hiss(live, { start: start + 0.03, ...blowOut, attack: 0.01, duration: 0.5, volume: 0.08 });
 }
 
-export const HAZARD_SOUNDS = { creak, timber, hammerSlam };
+function stoneCrack(live, start) {
+  click(live, { start, volume: 0.14, frequency: 2600 });
+  crunch(live, { start, duration: 0.08, volume: 0.2, frequency: 1300 });
+  crunch(live, { start: start + 0.15, duration: 0.16, volume: 0.24, frequency: 620 });
+  thump(live, { start: start + 0.15, from: 120, to: 58, duration: 0.2, volume: 0.16 });
+  const grit = { type: 'highpass', from: 3400, to: 1900, resonance: 0.7 };
+  hiss(live, { start: start + 0.2, ...grit, attack: 0.05, duration: 0.6, volume: 0.035 });
+}
+
+export const HAZARD_SOUNDS = { creak, timber, hammerSlam, stoneCrack };

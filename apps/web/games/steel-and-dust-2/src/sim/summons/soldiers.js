@@ -2,7 +2,7 @@ import { FX_COLORS } from '../../art/fx-colors.js';
 import { randomBetween } from '../../lib/math.js';
 import { shake } from '../fx/camera-fx.js';
 import { addDust } from '../fx/particles.js';
-import { groundAt } from '../stage/terrain.js';
+import { footingAt } from '../stage/terrain.js';
 import { strikeArea } from './strike.js';
 import { heroIdOf } from '../coop/heroes.js';
 
@@ -25,7 +25,7 @@ export function raiseSoldier(game, { x, direction, hit, hero, delay = 0 }) {
     kind: 'soldier',
     hero,
     x,
-    y: groundAt(game.terrain, x),
+    y: footingAt(game.terrain, x),
     direction,
     side: 'player',
     time: -delay,

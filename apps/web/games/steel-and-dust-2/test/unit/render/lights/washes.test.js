@@ -49,6 +49,15 @@ describe('the light laid on a zone', () => {
     );
   });
 
+  it('ends a cut wash at its own end when the next cone stands farther along', () => {
+    const { painter, rects } = recordingPainter();
+    const wash = { from: 0, to: 120, top: 100, bottom: 104, alpha: 0.3, cut: true };
+
+    drawWash(painter, { wash, color: 'dark', cones: [cone], cameraX: 0, lit: false });
+
+    expect(rects).toEqual([expect.objectContaining({ x: 0, width: 120 })]);
+  });
+
   it('grows a wash across its width, and brighter while the exit waits', () => {
     const { painter, rects } = recordingPainter();
     const wash = {

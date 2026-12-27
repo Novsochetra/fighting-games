@@ -1,5 +1,6 @@
 import { RENDER_SCALE, VIEW_HEIGHT } from '../../config.js';
-import { plateLeft, zonePlate } from '../scene/zone-plates.js';
+import { plateLeft } from '../scene/plate-picture.js';
+import { zonePlate } from '../scene/zone-plates.js';
 import { sceneSpan } from '../scene/zone-scenes.js';
 
 const PLAIN_ROWS = 16;

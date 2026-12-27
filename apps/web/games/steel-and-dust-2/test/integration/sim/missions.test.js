@@ -11,7 +11,7 @@ import {
   startPlay,
 } from '../../../src/sim/stage/flow.js';
 import { spawnEnemy } from '../../../src/sim/stage/spawn-enemy.js';
-import { isFinalBoss } from '../../../src/sim/stage/mission.js';
+import { isFinalBoss, isMissionBoss } from '../../../src/sim/stage/mission.js';
 import { groundAt } from '../../../src/sim/stage/terrain.js';
 import { seededRandom } from '../../support/seeded-random.js';
 import { createTestGame, runTicks } from '../../support/test-game.js';
@@ -143,12 +143,28 @@ describe('missions and their zones', () => {
     const last = playMission(MISSIONS.length - 1);
     spawnEnemy(last, MISSIONS.at(-1).boss, 1);
     expect(isFinalBoss(last, last.boss)).toBe(true);
-    // the False Naga is named only once it is seen, so the mission's own card is still up
-    expect(last.banner.sub).toBe(MISSIONS.at(-1).name);
+    expect(last.banner).toMatchObject({ text: 'Krut', sub: 'Final boss' });
   });
 
-  // the False Naga is the last of the whole road, so the Ap ends a road that stops at hers
-  it('announces the Ap only once she has come down, as the final boss where her road is the last', () => {
+  it('names the False Naga only once it is seen, so the card of its mission is still up till then', () => {
+    const island = playMission(MISSIONS.findIndex(({ boss }) => boss === 'falseNaga'));
+    spawnEnemy(island, 'falseNaga', 1);
+    expect(isMissionBoss(island, island.boss)).toBe(true);
+    expect(island.banner.sub).toBe('Neak Pean');
+  });
+
+  it('announces the Ap only once she has come down out of the trees', () => {
+    const court = playMission(MISSIONS.findIndex(({ boss }) => boss === 'ap'));
+    spawnEnemy(court, 'ap', 1);
+    expect(court.banner?.text).not.toBe('The Ap');
+    for (let i = 0; i < COMES_IN + AP_ARRIVAL.card && court.banner?.text !== 'The Ap'; i++) {
+      runTicks(court, 1);
+    }
+
+    expect(court.banner).toMatchObject({ text: 'The Ap', sub: 'Boss' });
+  });
+
+  it('announces her as the final boss where her road is the last', () => {
     openReleasedRoad(['bengMealea']);
     const moat = playMission(MISSIONS.findIndex(({ theme }) => theme === 'bengMealea'));
     spawnEnemy(moat, 'ap', 1);

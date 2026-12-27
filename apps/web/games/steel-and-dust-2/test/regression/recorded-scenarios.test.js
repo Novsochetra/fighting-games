@@ -1,4 +1,5 @@
 import { afterEach, describe, expect, it } from 'vitest';
+import { openReleasedRoad, openWholeRoad } from '../../src/data/missions/road.js';
 import { createGameDriver, createScenarioGame } from '../support/game-driver.js';
 import { portableCos, portableSin } from '../support/portable-trig.js';
 import { createRecordedRenderer } from '../support/recorded-view.js';
@@ -15,6 +16,10 @@ const originalMath = { random: Math.random, sin: Math.sin, cos: Math.cos };
 
 function play(scenario) {
   Object.assign(Math, { random: seededRandom(scenario.seed), sin: portableSin, cos: portableCos });
+  if (scenario.road) {
+    openReleasedRoad(scenario.road);
+  }
+
   const game = createScenarioGame(scenario.hero, scenario.mission, scenario.partner);
   const result = runScenario(createGameDriver(game, createRecordedRenderer()), scenario);
 
@@ -24,6 +29,7 @@ function play(scenario) {
 describe('recorded scenarios', () => {
   afterEach(() => {
     Object.assign(Math, originalMath);
+    openWholeRoad();
   });
 
   for (const [name, scenario] of Object.entries(SCENARIOS)) {

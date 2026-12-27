@@ -50,7 +50,7 @@ export const KINDS = {
     label: 'Fence',
     x: (entry) => [typeof entry === 'number' ? [] : [0]],
     height: fenceHeight,
-    name: () => 'fence',
+    name: (entry) => (typeof entry[2] === 'string' ? entry[2] : (entry[2]?.look ?? 'fence')),
   },
   // it moves with the shores that hold it up, so a copy would leave its own behind
   topples: {

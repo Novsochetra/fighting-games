@@ -5,7 +5,8 @@ import { ENEMY_TYPES } from '../../../src/data/enemies/enemy-types.js';
 import { HEAP_MOVES } from '../../../src/data/enemies/moves/heap-moves.js';
 import { HEAP_RAIDERS } from '../../../src/data/enemies/types/heap-raiders.js';
 import { moveLength } from '../../../src/data/moves/define-move.js';
-import { enemyAnimation, moveFrameAt } from '../../../src/sim/enemy-animation.js';
+import { enemyAnimation } from '../../../src/sim/enemy-animation.js';
+import { moveFrameAt } from '../../../src/sim/move-frames.js';
 
 const { vaulter, beamsman } = HEAP_RAIDERS;
 const HALF_A_SECOND = 30;

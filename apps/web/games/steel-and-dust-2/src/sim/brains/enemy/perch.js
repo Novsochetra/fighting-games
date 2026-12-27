@@ -1,5 +1,5 @@
-import { heroFaced } from '../../stage/crew.js';
 import { STEP_UP, faceAhead, platformUnder } from '../../stage/terrain.js';
+import { heroToFight } from './hero-to-fight.js';
 import { HOP_REACH, drop, hop, isResting } from './hop.js';
 import { walk } from './movement.js';
 
@@ -88,7 +88,7 @@ export function thinkPerch(game, raider, distance, keepAway) {
     return null;
   }
 
-  const hero = heroFaced(game, raider);
+  const hero = heroToFight(game, raider);
   const perch = platformUnder(terrain, raider.x, raider.y);
   if (perch) {
     return sharesRoof(perch, hero) ? null : holdPerch(game, raider, distance, keepAway);

@@ -168,3 +168,18 @@ bow's two feet, 57 screen pixels from each, on the row of the water. In `end` 6 
 under, the neck is cut behind the anchor, where the pool stands up round it. Its frames are packed in
 bands of 20 rows (`bands`, `tools/sheet_bands.py`), as its neck and its blades reach far from its
 coil.
+
+## Preah Khan's raiders
+
+They have no sheets of their own: the raider who waits behind a cover is the Vine Raider (`vineman.png`) come on
+foot, the one with the hook is the Rope Hauler (`hauler.png`) and the heavy one is the Bulwark (`bulwark.png`), each
+as he is on every road. `test/unit/data/preah-khan-raiders.test.js` holds the mission to that.
+
+## Krut
+
+`krut.png`, the guardian of Preah Khan's walls, is drawn by `concepts/stages/preah-khan-kampong-svay/scripts/pk_krut.py`
+from the paintings `pk-boss`, `pk-boss-fly`, `pk-boss-swoop` and `pk-boss-parts`, his wings feather by feather, in
+364×296 frames with the feet at (178, 292), half as fine again (`density` 1.5, at scale 1.5, so a sheet
+pixel is a screen pixel). Strips: `idle` 8 (the hover), `walk` 8, `attack` 6, `hurt` 3, `ko` 5 (he kneels, and
+never lies down), `windup` 3, `gale` 4, `swoop` 4, `rise` 3, `stoop` 3, `land` 4, `perch` 4, `bow` 3, `ascend` 4.
+`pk_krut_pack.py` packs it and writes its atlas.

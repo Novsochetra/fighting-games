@@ -26,6 +26,16 @@ function drawFaded(painter, shown, draw) {
   }
 }
 
+// how much of the hero shows on the way through a door's dark
+export function shownInDoorway(game, fighter) {
+  const run = fighter === game.player ? game.gateRun : null;
+  if (!run || (!run.inDoorway && !UNSEEN.has(run.phase))) {
+    return 1;
+  }
+
+  return UNSEEN.has(run.phase) ? 0 : run.alpha;
+}
+
 // a hero on a door's steps or its porch is drawn that much higher than the road it stands on
 function drawLifted(painter, lift, draw) {
   const rise = Math.round(lift ?? 0);

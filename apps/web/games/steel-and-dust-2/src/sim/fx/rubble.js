@@ -1,4 +1,7 @@
 import { FX_COLORS } from '../../art/fx-colors.js';
+import { WADE_COLORS } from '../../art/lake-colors.js';
+import { PIECE_CRUMBS } from '../../data/goods-pieces.js';
+import { POOL_LEVEL, waterAt } from '../../data/missions/moats.js';
 import { floorBelow } from '../stage/terrain.js';
 import { fxBetween, fxRandom } from './fx-random.js';
 
@@ -58,4 +61,24 @@ function deadwood(particle, terrain) {
   lump(particle, terrain);
 }
 
-export const RUBBLE_MOVERS = { lump, deadwood };
+const isOver = (x) => (span) => x >= span.from && x < span.to;
+
+const waterUnder = ({ x, shallows }, terrain) =>
+  shallows.some(isOver(x)) ? POOL_LEVEL : (waterAt(terrain, x)?.level ?? Infinity);
+
+// a piece of goods lies flat once it has come down, or goes in crumbs as it falls past `goesAt`, and one that comes down on
+// water goes under in a leaping drop
+function piece(particle, terrain) {
+  lump(particle, terrain);
+  if (particle.y >= particle.goesAt) {
+    particle.life = Math.min(particle.life, PIECE_CRUMBS);
+  }
+
+  const level = waterUnder(particle, terrain);
+  if (particle.y > level) {
+    Object.assign(particle, { kind: 'drop', level, y: level - 1, vy: -1.6, vx: particle.vx / 3 });
+    Object.assign(particle, { life: 24, maxLife: 24, color: WADE_COLORS.foam });
+  }
+}
+
+export const RUBBLE_MOVERS = { lump, deadwood, piece };

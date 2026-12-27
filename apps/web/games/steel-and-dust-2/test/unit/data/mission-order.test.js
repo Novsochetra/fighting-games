@@ -42,6 +42,7 @@ describe('the order of the missions', () => {
       samborPreiKuk: 21,
       bengMealea: 22,
       neakPean: 23,
+      preahKhan: 24,
     });
   });
 });

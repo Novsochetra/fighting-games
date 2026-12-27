@@ -1,6 +1,7 @@
 import { VIEW_HEIGHT } from '../../config.js';
 import { TILE } from './tile-cells.js';
 import { placeHanger } from './tile-dress.js';
+import { drawnMasses } from './tile-masses.js';
 
 export function tilePlatforms(terrain, { from, to }) {
   return terrain.platforms
@@ -36,11 +37,11 @@ export function piecesOf(stretch, { terrain, tiles }) {
     (block) =>
       !(terrain.gone ?? []).some((gone) => gone.from === block.from && gone.top === block.top),
   );
-  const decks = tilePlatforms(terrain, stretch);
-  const masses = [...standing.filter(({ bare }) => !bare), ...decks];
-  const undersides = undersidesOf(stretch.zone, [...standing, ...decks]);
+  const masses = [...standing, ...tilePlatforms(terrain, stretch)];
+  const undersides = undersidesOf(stretch.zone, masses);
+  const placed = placedDressOf(stretch, { terrain, tiles, undersides });
 
-  return { masses, placed: placedDressOf(stretch, { terrain, tiles, undersides }) };
+  return { masses: drawnMasses(masses), placed };
 }
 
 // two runs over the same road lay the same pieces, though each has a list of decks of its own

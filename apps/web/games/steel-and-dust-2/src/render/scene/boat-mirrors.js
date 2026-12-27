@@ -1,7 +1,7 @@
 import { BOAT_KINDS } from '../../data/boats.js';
+import { goesDown, placeOf } from './boat-pictures.js';
 import { drawSprite } from './boat-water.js';
 import { boatsOnScreen, sailing, wakePoints, waterlineOf } from './boats-under-way.js';
-import { goesDown, placeOf } from './boats.js';
 
 const RIPPLE_TICKS = 13;
 const CURL_TICKS = 6;
@@ -23,8 +23,9 @@ function drawSheet(context, { sheets, kind, line, period, tick, left, turned, wa
 }
 
 function drawMirror(painter, { boat, sheets, tick }) {
-  const { mirror } = BOAT_KINDS[boat.kind];
-  const hull = placeOf(sheets.images[boat.kind], boat);
+  const kind = BOAT_KINDS[boat.kind];
+  const { mirror } = kind;
+  const hull = placeOf(sheets.images[boat.kind], { boat, picture: kind, kind, tick });
   const look = { sheets, tick, waterline: waterlineOf(boat) };
   const middle = hull.x + hull.width / 2;
   drawSheet(painter.context, {

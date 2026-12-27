@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { drawBossBar } from '../../../src/render/hud/alerts.js';
+import { drawBossBar } from '../../../src/render/hud/boss-bar.js';
 import { hiddenShare } from '../../../src/sim/bosses/false-naga-swim.js';
 import { recordingPainter } from './fx/fx-recorder.js';
 

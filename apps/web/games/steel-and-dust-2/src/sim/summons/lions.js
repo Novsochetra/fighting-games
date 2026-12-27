@@ -3,7 +3,7 @@ import { lastOf } from '../../lib/lists.js';
 import { randomBetween } from '../../lib/math.js';
 import { shake } from '../fx/camera-fx.js';
 import { addDust, addSparks } from '../fx/particles.js';
-import { groundAt } from '../stage/terrain.js';
+import { footingAt } from '../stage/terrain.js';
 import { legAt, pointOnLeg, progressOnLeg } from './flight.js';
 import { strikeArea } from './strike.js';
 
@@ -82,7 +82,7 @@ function maul(game, lion) {
 }
 
 function landed(game, lion) {
-  addDust(game, { x: lion.x, y: groundAt(game.terrain, lion.x), count: 5 });
+  addDust(game, { x: lion.x, y: footingAt(game.terrain, lion.x), count: 5 });
   game.io.sfx('pounce', false, { x: lion.x });
 }
 
@@ -136,7 +136,7 @@ export function updateLion(game, lion) {
 
 // a finisher calls up a lion behind the hero that leaps over its shoulder and pounces on the raiders ahead
 export function pounceComboLions(game, fighter, count) {
-  const ground = groundAt(game.terrain, fighter.x);
+  const ground = footingAt(game.terrain, fighter.x);
   const ahead = (distance) => fighter.x + fighter.facing * distance;
   for (let i = 0; i < count; i++) {
     const reach = 110 + i * 30;

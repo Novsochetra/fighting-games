@@ -21,6 +21,9 @@ import { createTestGame, runTicks } from '../../support/test-game.js';
 // the road under the All missions clear menu, over its stats and buttons, and would have run
 // through the credits rolling over it.
 
+// a boss who yields is stone, and his loot comes up, only this long after he is struck down
+const YIELDS = 480;
+
 // the last boss felled, then on through its slow fall, the loot time and the clear until `reached`
 function afterLastBoss(reached) {
   const game = createTestGame();
@@ -31,7 +34,7 @@ function afterLastBoss(reached) {
   const boss = spawnEnemy(game, last.boss, game.player.x + 90);
   game.boss = boss;
   knockOut(game, boss, 1);
-  const longest = BREAKS_TICKS + LOOT_TIME.limit + CLEAR_TICKS;
+  const longest = Math.max(BREAKS_TICKS, YIELDS) + LOOT_TIME.limit + CLEAR_TICKS;
   for (let i = 0; i < longest && !reached(game); i++) {
     runTicks(game, 1);
   }
@@ -52,8 +55,8 @@ function stampedTexts(game) {
   view.painter.stamps.cache.clear();
   renderFrame(game, view);
 
-  // words over a pale road are stamped with a rim all round, under their own keys
-  return [...view.painter.stamps.cache.keys()].filter((key) => /^(text|rim)\|/.test(key));
+  // letters and a deep edge under them are one stamp, under a key of its own
+  return [...view.painter.stamps.cache.keys()].filter((key) => /^(text|deep)\|/.test(key));
 }
 
 // players end on the last released mission, whose boss falls in a way of its own

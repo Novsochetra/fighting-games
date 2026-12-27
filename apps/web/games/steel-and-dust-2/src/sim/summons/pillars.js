@@ -2,7 +2,7 @@ import { FX_COLORS } from '../../art/fx-colors.js';
 import { FX_SPRITES, fxLength } from '../../data/fx-sprites.js';
 import { shake } from '../fx/camera-fx.js';
 import { addSparks } from '../fx/particles.js';
-import { groundAt } from '../stage/terrain.js';
+import { footingAt } from '../stage/terrain.js';
 import { igniteTarget } from './burn.js';
 import { strikeArea } from './strike.js';
 
@@ -16,7 +16,7 @@ export function raisePillar(game, { x, scale, hit, burn = COMBO_BURN, delay = 0 
   game.summons.push({
     kind: 'pillar',
     x,
-    y: groundAt(game.terrain, x),
+    y: footingAt(game.terrain, x),
     direction: 1,
     side: 'player',
     time: -delay,

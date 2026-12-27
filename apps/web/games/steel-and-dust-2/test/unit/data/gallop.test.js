@@ -63,13 +63,13 @@ describe('the boats of the Gallop', () => {
 
   it('are pictures whose deck is a whole row where it says', () => {
     for (const [name, kind] of Object.entries(GALLOP_BOATS)) {
-      const { density } = kind;
+      const { finer } = kind;
       const { width, alpha } = pictureOf(kind);
       const isWhole = !/(Break|Wreck)$/.test(name);
 
-      expect(width / density, name).toBeGreaterThanOrEqual(kind.deckLeft + kind.width);
+      expect(width / finer, name).toBeGreaterThanOrEqual(kind.deckLeft + kind.width);
       for (let along = 4; isWhole && along < kind.width - 4; along += 8) {
-        const [x, y] = [(kind.deckLeft + along) * density, (kind.topY + 1) * density];
+        const [x, y] = [(kind.deckLeft + along) * finer, (kind.topY + 1) * finer];
         expect(alpha(x, y), `${name} at ${along}`).toBeGreaterThan(200);
       }
     }
@@ -86,10 +86,10 @@ describe('the boats of the Gallop', () => {
     const { npRaft } = GALLOP_BOATS;
     const { alpha } = pictureOf(npRaft);
     const [[left, width, rise]] = npRaft.roofs;
-    const row = (npRaft.topY - rise) * npRaft.density;
+    const row = (npRaft.topY - rise) * npRaft.finer;
 
     for (let along = 0; along < width; along += 2) {
-      const x = (npRaft.deckLeft + left + along) * npRaft.density;
+      const x = (npRaft.deckLeft + left + along) * npRaft.finer;
       expect(alpha(x, row + 2), `pole at ${along}`).toBeGreaterThan(200);
     }
 

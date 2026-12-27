@@ -74,6 +74,16 @@ describe('life on the open lake', () => {
     expect(draws(record(LEAP_START, { water }), 'fish.png')).toBe(0);
   });
 
+  it('is still, with neither birds nor fish, where its lake says so, and over a dry bed', () => {
+    const tick = LAKE_LIFE.flockEvery * 3 + 200;
+    for (const more of [{ wash: 'still', egrets: false }, { dry: true }]) {
+      const water = [{ ...lake[0], ...more }];
+
+      expect(record(tick, { water })).toEqual([]);
+      expect(record(LEAP_START, { water })).toEqual([]);
+    }
+  });
+
   it('has a fish leap for a moment, then the water is still until the next', () => {
     const leaping = [0, LAKE_LIFE.leapTicks * 3, LAKE_LIFE.leapTicks * 4].map((age) =>
       draws(record(LEAP_START + age), 'fish.png'),

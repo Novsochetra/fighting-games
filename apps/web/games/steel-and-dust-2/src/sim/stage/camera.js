@@ -2,8 +2,9 @@ import { VIEW_WIDTH } from '../../config.js';
 import { clamp } from '../../lib/math.js';
 import { isOnTheWay, leadHero } from '../coop/heroes.js';
 import { gallopView, landingView } from '../gallop/view.js';
+import { deckWay } from '../hazards/boat-motion.js';
 import { holdsScreen } from '../ultimates/storm-timing.js';
-import { missionOf } from './mission.js';
+import { currentZone, missionOf } from './mission.js';
 
 const LANDED_HOLD = 24;
 
@@ -18,18 +19,28 @@ function heroesMiddle(game) {
   return leadHero(game).x - VIEW_WIDTH * 0.42;
 }
 
+// a zone may let the screen look on past its end (`looksOn`), so the bank ahead comes into view while a boat still
+// carries the heroes to it, not all at once as it lands
+function endOf(game, road) {
+  const looksOn = game.stage && currentZone(game)?.looksOn;
+
+  return game.arena && !looksOn ? game.arena.right : road.right;
+}
+
 // the camera keeps the hero a little left of center, inside the zone when one is running; past a
-// ride it never looks back down the road the ride carried the heroes over
-export function cameraTarget(game) {
+// ride it never looks back down the road the ride carried the heroes over. `back`: where it would be with
+// the heroes that much further back
+export function cameraTarget(game, back = 0) {
   const riding = gallopView(game);
   if (riding !== null) {
     return riding;
   }
 
   const road = { left: game.stage?.roadFrom ?? 0, right: missionOf(game).length };
-  const { left, right } = game.arena ?? road;
+  const { left } = game.arena ?? road;
+  const wished = Math.max(heroesMiddle(game) - back, landingView(game));
 
-  return clamp(Math.max(heroesMiddle(game), landingView(game)), left, right - VIEW_WIDTH);
+  return clamp(wished, left, endOf(game, road) - VIEW_WIDTH);
 }
 
 // Red Storm's cuts cross the screen's own edges, and Night Viper and Blossom Ronin are all over it at
@@ -62,8 +73,10 @@ export function updateCamera(game) {
     game.stage.landed = null;
   }
 
+  // it goes along with a deck that carries them, as easing after it would have the deck tremble on the screen
   const camera = game.camera;
   const target = cameraTarget(game);
+  camera.x += target - cameraTarget(game, deckWay(game));
   camera.x += (target - camera.x) * 0.12;
   if (Math.abs(target - camera.x) < 0.3) {
     camera.x = target;

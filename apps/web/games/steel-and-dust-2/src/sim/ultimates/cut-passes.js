@@ -4,7 +4,7 @@ import { clamp, randomBetween } from '../../lib/math.js';
 import { playUltStrike } from '../combat/hit-sound.js';
 import { arenaBounds } from '../fighters/arena-bounds.js';
 import { themeOf } from '../fighters/hero-colors.js';
-import { groundAt } from '../stage/terrain.js';
+import { footingAt } from '../stage/terrain.js';
 import { leaveCarving } from '../summons/carvings.js';
 import { hangCut } from '../summons/hanging-cuts.js';
 import { strikeTarget } from '../summons/strike.js';
@@ -79,7 +79,7 @@ function sandstoneImage(player) {
 function cross(game, player, since) {
   const { fromX, toX } = player.cuts.pass;
   player.x = fromX + (toX - fromX) * Math.min(1, (since + 1) / crossTicks);
-  player.y = groundAt(game.terrain, player.x);
+  player.y = footingAt(game.terrain, player.x);
   sandstoneImage(player);
 }
 

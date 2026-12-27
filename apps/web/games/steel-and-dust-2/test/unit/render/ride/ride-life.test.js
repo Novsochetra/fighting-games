@@ -58,6 +58,28 @@ describe("the hole's daylight over a fall", () => {
   });
 });
 
+describe('the dust that goes up past the fallers', () => {
+  const dustOf = (art) => {
+    const { context, log } = createRecordingContext(null);
+    drawRideLife(createPainter(context), { scene: {}, ride, art, progress: 0.9, colors });
+
+    return log
+      .filter((line) => line.startsWith('fillRect'))
+      .map((line) => line.match(/-?[\d.]+/g).map(Number));
+  };
+  const tallest = (rects) => Math.max(...rects.map((rect) => rect.at(-1)));
+
+  it('is drawn as streaks', () => {
+    expect(dustOf(null)).toHaveLength(6);
+    expect(tallest(dustOf(null))).toBeGreaterThanOrEqual(10);
+  });
+
+  it('is short grains, none of them a stick, where the ride art asks for that', () => {
+    expect(dustOf({ grains: true }).length).toBeGreaterThan(12);
+    expect(tallest(dustOf({ grains: true }))).toBeLessThanOrEqual(3);
+  });
+});
+
 describe("a lift's own light", () => {
   const rising = {
     ...ride,

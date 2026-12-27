@@ -1,5 +1,6 @@
 import { VIEW_WIDTH } from '../../config.js';
 import { LAKE_SPRITES } from '../../data/lake-sprites.js';
+import { ferryOf } from './ferry-rope.js';
 import { drawLakeFrame, lakeSpriteOnScreen } from './lake-sprites.js';
 import { drawLights } from './scene-lights.js';
 
@@ -32,17 +33,20 @@ function drawLandingFlames(context, { landing, sheets, tick }) {
   });
 }
 
-function frameNow(kind, tick) {
-  const { frames = 1, period = 1 } = LAKE_SPRITES[kind];
+// a drum that `winds` the ferry's rope stands still when she does
+function frameNow(kind, { tick, boats }) {
+  const { frames = 1, period = 1, winds } = LAKE_SPRITES[kind];
+  const turned = winds ? (ferryOf(boats)?.x ?? 0) / winds : tick / period;
 
-  return Math.floor(tick / period) % frames;
+  return Math.floor(turned) % frames;
 }
 
-export function drawLandings(painter, { landings, cameraX, sheets, tick, halo }) {
+export function drawLandings(painter, { landings, cameraX, sheets, tick, halo, boats }) {
   for (const landing of landings ?? []) {
     if (lakeSpriteOnScreen(landing.kind, landing.x, cameraX, VIEW_WIDTH)) {
       const { kind, x, y } = landing;
-      drawLakeFrame(painter.context, sheets, { name: kind, frame: frameNow(kind, tick), x, y });
+      const frame = frameNow(kind, { tick, boats });
+      drawLakeFrame(painter.context, sheets, { name: kind, frame, x, y });
       drawLandingFlames(painter.context, { landing, sheets, tick });
       drawLandingLights(painter.context, { landing, halo, tick });
     }

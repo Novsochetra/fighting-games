@@ -26,6 +26,18 @@ describe("a zone's fences, kegs and trees", () => {
   });
 });
 
+describe("a zone's fence with a look of its own", () => {
+  it('carries the name of its look to the road', () => {
+    const spec = { ground: [[0, 0]], fences: [[100, 0, 'gate'], 200] };
+    const terrain = layoutTerrain([spec], [ZONE], 1400);
+
+    expect(layoutRoadProps([spec], [ZONE], terrain).fences).toEqual([
+      { x: 400, y: GROUND_Y, look: 'gate' },
+      { x: 500, y: GROUND_Y },
+    ]);
+  });
+});
+
 describe("a zone's breakables", () => {
   it('stand raised over the road or the deck by a number, as the map tour sets them', () => {
     const spec = {
@@ -82,7 +94,7 @@ describe("a zone's planks that give way", () => {
       [400, -16],
       [768, -16],
     ],
-    fallingPlanks: [300, [500, 64], [600, 64, 32]],
+    fallingPlanks: [300, [500, 64], [600, 64, 32], [700, 64, 48, 'slab']],
   };
   const terrain = layoutTerrain([spec], [ZONE], 1400);
 
@@ -91,6 +103,7 @@ describe("a zone's planks that give way", () => {
       { x: 600, y: GROUND_Y },
       { x: 800, y: GROUND_Y - 64, place: 0 },
       { x: 900, y: GROUND_Y - 64, width: 32, roof: true, place: 0 },
+      { x: 1000, y: GROUND_Y - 64, width: 48, roof: true, look: 'slab', place: 0 },
     ]);
   });
 });

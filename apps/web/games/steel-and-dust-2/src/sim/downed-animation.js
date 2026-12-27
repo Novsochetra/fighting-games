@@ -1,5 +1,6 @@
 import { hopOf, restStrip } from './bosses/pair-home.js';
 import { getupTicks } from './fighters/getup-ticks.js';
+import { reelFrame } from './flier-frames.js';
 import { lastFrame, play, timelineFrame } from './strip-play.js';
 
 // the ko strip: frame 0 stands, 1-4 fly backward, the rest land and lie still
@@ -15,6 +16,10 @@ const fallStrip = (fighter, sprite) =>
   fighter.state === 'ko' && sprite.strips.dead ? 'dead' : 'ko';
 
 export function airFrame(fighter, sprite) {
+  if (fighter.def?.flies) {
+    return reelFrame(fighter);
+  }
+
   const name = fallStrip(fighter, sprite);
   // one with a `dead` strip bounces flat on his back, never half upright again
   if (name === 'dead' && fighter.koBounced) {
@@ -45,7 +50,7 @@ export function getupFrame(fighter, sprite) {
   const span = last - FIRST_GROUND_FRAME + 1;
   const risen = Math.floor(share * span);
 
-  return ['ko', Math.max(FIRST_GROUND_FRAME, last - risen)];
+  return ['ko', Math.min(last, Math.max(FIRST_GROUND_FRAME, last - risen))];
 }
 
 function restFrame(fighter, sprite) {

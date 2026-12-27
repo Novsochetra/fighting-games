@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { drawShockwaves } from '../../../../src/render/fx/hazards.js';
+import { drawShockwaves } from '../../../../src/render/fx/shockwaves.js';
 
 const wave = { x: 100, y: 184, direction: -1, time: 4 };
 

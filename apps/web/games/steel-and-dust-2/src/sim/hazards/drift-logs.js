@@ -24,15 +24,15 @@ export function launchDriftLog(game, { flotsam = {}, count = 0 } = {}) {
   game.io.sfx('splash', false, { x });
 }
 
-function inItsWay(log, fighter) {
+export function inItsWay(log, fighter, { height, halfWidth } = DRIFT_LOG) {
   return (
     !fighter.removed &&
     fighter.state !== 'ko' &&
     fighter.state !== 'ult' &&
     !fighter.entering &&
-    fighter.y > log.y - DRIFT_LOG.height &&
+    fighter.y > log.y - height &&
     fighter.y <= log.y + 1 &&
-    Math.abs(fighter.x - log.x) <= DRIFT_LOG.halfWidth
+    Math.abs(fighter.x - log.x) <= halfWidth
   );
 }
 
@@ -59,8 +59,8 @@ function strike(game, log, fighter) {
 
 const ON_FOOT = new Set(['idle', 'walk', 'run']);
 
-function seesItComing(log, raider) {
-  const ahead = raider.x - (log.x - DRIFT_LOG.halfWidth);
+export function seesItComing(log, raider, { halfWidth, hopAhead } = DRIFT_LOG) {
+  const ahead = raider.x - (log.x - halfWidth);
 
   return (
     isRaider(raider) &&
@@ -69,7 +69,7 @@ function seesItComing(log, raider) {
     !raider.entering &&
     Math.abs(raider.y - log.y) <= 8 &&
     ahead <= 0 &&
-    ahead >= -DRIFT_LOG.hopAhead
+    ahead >= -hopAhead
   );
 }
 

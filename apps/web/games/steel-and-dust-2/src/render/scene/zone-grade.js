@@ -1,27 +1,21 @@
 import { PAINTED_THEMES } from '../../art/painted-themes/index.js';
-import { RENDER_SCALE, VIEW_HEIGHT, VIEW_WIDTH } from '../../config.js';
+import { VIEW_HEIGHT, VIEW_WIDTH } from '../../config.js';
 import { clamp } from '../../lib/math.js';
 import { rideProgress } from '../../sim/stage/ride-motion.js';
-import { drawStamped } from '../stamps.js';
 import { sceneSpan } from './zone-scenes.js';
-import { turnShare } from './boss-turn.js';
+import { clearedShare, turnShare } from './boss-turn.js';
 import { daybreakShare } from './daybreak.js';
+import { drawSun } from './zone-sun.js';
 
 // a zone's grade (`grade` in its scene: `multiply` and `sun`, each [colour name, alpha], the
 // colour from its theme's `grade` palette) lies over the whole picture under the HUD: a wash that
 // darkens it, and the low sun's glow along the screen's right edge, or its left (`sun`'s third
-// entry, 'left'), strongest a little above the middle. Walking on along a road the next zone's fades in over its last half screen, and a ride
-// fades from the zone left to the zone ahead. A grade may darken further once the boss of the zone
-// the heroes are in turns (`phaseTwo`, a grade of its own, fading in over a second as the boss
-// falls under its kit's `phaseTwo.below` share of health)
+// entry, 'left'; zone-sun.js). Walking on along a road the next zone's fades in over its last half
+// screen, and a ride fades from the zone left to the zone ahead. A grade may darken further once the
+// boss of the zone the heroes are in turns (`phaseTwo`, a grade of its own, fading in over a second as
+// the boss falls under its kit's `phaseTwo.below` share of health), and clear again as he bows
+// (`clearsAtBow`) where he stays in it as stone
 const FADE = VIEW_WIDTH / 2;
-const SUN_WIDTH = 180;
-const SUN_STEP = 12;
-const SUN_ROWS = [
-  [0, 60, 0.5],
-  [60, 130, 1],
-  [130, VIEW_HEIGHT, 0.5],
-];
 
 function weights(game, { mission, cameraX, byName }) {
   const ride = game.stage?.exit?.phase === 'ride' ? game.stage.exit : null;
@@ -47,49 +41,6 @@ function weights(game, { mission, cameraX, byName }) {
   ];
 }
 
-function drawSun({ context }, { color, alpha, side }) {
-  context.fillStyle = color;
-  for (let x = 0; x < SUN_WIDTH; x += SUN_STEP) {
-    const share = 1 - x / SUN_WIDTH;
-    const left = side === 'left' ? x : VIEW_WIDTH - x - SUN_STEP;
-    for (const [top, bottom, strength] of SUN_ROWS) {
-      context.globalAlpha = alpha * share * share * strength;
-      context.fillRect(left, top, SUN_STEP, bottom - top);
-    }
-  }
-}
-
-// over a smooth sky the steps of that glow show as squares: a grade may ask for one round fall of
-// light instead (`sun`'s fourth entry, 'round')
-const SUN_REACH = 236;
-const SUN_MIDDLE = 95;
-
-function drawRoundSun(painter, { color, alpha, side }) {
-  painter.context.globalAlpha = alpha;
-
-  // made once: a gradient made and filled anew every frame doubled the work of a phone's GPU
-  const isLeft = side === 'left';
-  drawStamped(painter, {
-    key: `sun|${color}|${side}`,
-    x: isLeft ? 0 : VIEW_WIDTH - SUN_REACH,
-    y: 0,
-    width: SUN_REACH,
-    height: VIEW_HEIGHT,
-    resolution: RENDER_SCALE,
-
-    draw: (context, x, y) => {
-      const middle = [isLeft ? x : x + SUN_REACH, y + SUN_MIDDLE];
-      const glow = context.createRadialGradient(...middle, 0, ...middle, SUN_REACH);
-      glow.addColorStop(0, color);
-      glow.addColorStop(0.5, `${color}50`);
-      glow.addColorStop(1, `${color}00`);
-
-      context.fillStyle = glow;
-      context.fillRect(x, y, SUN_REACH, VIEW_HEIGHT);
-    },
-  });
-}
-
 function drawOne(painter, { grade, colors, weight }) {
   const { context } = painter;
   const { multiply } = grade;
@@ -112,18 +63,19 @@ function drawOne(painter, { grade, colors, weight }) {
   const { sun } = grade;
   if (sun && colors[sun[0]]) {
     context.globalCompositeOperation = 'lighter';
-    const drawGlow = sun[3] === 'round' ? drawRoundSun : drawSun;
-    drawGlow(painter, { color: colors[sun[0]], alpha: sun[1] * weight, side: sun[2] });
+    drawSun(painter, grade, { color: colors[sun[0]], alpha: sun[1] * weight });
   }
 }
 
 // the zone the heroes are in shows its phase-two grade as its boss turns, in place of its own
-function withTurn(graded, { game, turn }) {
+function withTurn(graded, { game, turn: turned }) {
   return graded.flatMap((entry) => {
     const { grade, weight, index } = entry;
-    if (!grade.phaseTwo || index !== game.stage.zoneIndex || turn <= 0) {
+    if (!grade.phaseTwo || index !== game.stage.zoneIndex || turned <= 0) {
       return [entry];
     }
+
+    const turn = grade.phaseTwo.clearsAtBow ? turned * (1 - clearedShare(game.boss)) : turned;
 
     return [
       { grade, weight: weight * (1 - turn) },

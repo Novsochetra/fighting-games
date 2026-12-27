@@ -33,10 +33,11 @@ function faceColor(letter, { x, y, row }) {
 }
 
 // one letter of a title card, a block a glyph pixel: a dark outline that runs deeper under it, its
-// pressed depth, then its face; `shine` is how far a band of light has run from `shineFrom`
+// pressed depth, then its face; `shine` is how far a band of light has run from `shineFrom`, `outline` how wide the
+// dark is round it
 export function drawCardLetter(painter, letter) {
   const { context } = painter;
-  const { char, x, y, scale } = letter;
+  const { char, x, y, scale, outline = 1 } = letter;
   const blocks = glyphPixels(char).map(({ column, row }) => ({
     x: x + column * scale,
     y: y + row * scale,
@@ -45,7 +46,8 @@ export function drawCardLetter(painter, letter) {
   }));
   context.fillStyle = TITLE_CARD_COLORS.outline;
   for (const block of blocks) {
-    context.fillRect(block.x - 1, block.y - 1, block.size + 2, block.size + 2 + DEPTH);
+    const size = block.size + outline * 2;
+    context.fillRect(block.x - outline, block.y - outline, size, size + DEPTH);
   }
 
   context.fillStyle = TITLE_CARD_COLORS.depth;

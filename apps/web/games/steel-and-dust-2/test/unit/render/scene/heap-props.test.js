@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it } from 'vitest';
-import { LAKE_PROP_SETS, LAKE_SPRITES } from '../../../../src/data/lake-sprites.js';
+import { LAKE_PROP_SETS } from '../../../../src/data/lake-prop-sets.js';
+import { LAKE_SPRITES } from '../../../../src/data/lake-sprites.js';
 import { missionAt } from '../../../../src/data/missions/index.js';
 import { createPainter } from '../../../../src/render/painter.js';
 import { drawLakeProps } from '../../../../src/render/scene/lake-props.js';

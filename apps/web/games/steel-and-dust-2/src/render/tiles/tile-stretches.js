@@ -2,6 +2,7 @@ import { VIEW_WIDTH } from '../../config.js';
 import { drawLights } from '../scene/scene-lights.js';
 import { sceneSpan } from '../scene/zone-scenes.js';
 import { laidStretch } from './laid-stretches.js';
+import { lapUnder } from './sheet-lap.js';
 import { drawLampGlows } from './stone-light.js';
 import { loadedStretch } from './stretch-ground.js';
 import { roadMaterials } from './strip-neighbours.js';
@@ -68,6 +69,10 @@ export function drawTileStretches(painter, { stretches, terrain, tiles, cameraX,
     const sourceX = left - stretch.from;
 
     painter.context.drawImage(canvas, sourceX, 0, width, height, left, 0, width, height);
+    if (look.laps) {
+      lapUnder(painter.context, { canvas, height, to: stretch.to });
+    }
+
     drawLampGlows(painter.context, { glows: laid.glows, tick: look.tick, cameraX });
     drawWallHoles(painter.context, { holes: look.holes, stretch, tiles, laid });
     drawLights(painter.context, { halo: look.halo, lights, x: 0, tick: look.tick, flicker: FLAME });

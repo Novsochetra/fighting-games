@@ -6,6 +6,7 @@ import { updateMirages } from './bosses/mirage-run.js';
 import { directPairs } from './bosses/pair-director.js';
 import { resolveHits } from './combat/resolve-hits.js';
 import { arenaBounds } from './fighters/arena-bounds.js';
+import { settleFooting } from './fighters/footing.js';
 import { separateFighters } from './fighters/separate.js';
 import { followFloor } from './fighters/terrain-motion.js';
 import { updateFighter } from './fighters/update-fighter.js';
@@ -25,6 +26,7 @@ import { updateCamera } from './stage/camera.js';
 import { enterNextMission } from './stage/flow.js';
 import { cueHandoff } from './stage/handoff-cues.js';
 import { isFightOver, updateLootTime } from './stage/loot-time.js';
+import { missionOf } from './stage/mission.js';
 import { endRun } from './stage/run-end.js';
 import { updateSummons } from './summons/update-summons.js';
 import { BANNER_FOREVER, CLEAR_TICKS } from './stage/stage-clear.js';
@@ -43,7 +45,7 @@ function updateWorld(game) {
   }
 
   resolveHits(game);
-  separateFighters(game.fighters, game.terrain, lineOf(game));
+  separateFighters(game.fighters, game.terrain, missionOf(game), lineOf(game));
   updateShockwaves(game);
   updateProjectiles(game);
   // from a ride's deck the road ahead is only a picture yet, its hazards with it
@@ -66,6 +68,7 @@ function updateWorld(game) {
     followFloor(game.terrain, fighter);
   }
 
+  settleFooting(game);
   updateMoat(game);
   updateFlood(game);
   game.fighters = game.fighters.filter((fighter) => !fighter.removed);

@@ -1,63 +1,11 @@
-import { toppleSpan } from '../../../../src/data/topples.js';
-import { isFlat } from '../../../../src/sim/fighters/terrain-motion.js';
-import { drownedBetween } from '../../../../src/sim/hazards/flood-shore.js';
-import { isBroken } from '../../../../src/sim/hazards/fences.js';
 import { exitWaiting, isRiding } from '../../../../src/sim/stage/exits.js';
 import { isFightingRide } from '../../../../src/sim/stage/ride-fights.js';
-import { isWall, waterAt } from '../../../../src/sim/stage/terrain.js';
+import { steerBridge } from './felling.js';
 import { nearestFoe } from './foes.js';
-import { shoreToStrike, toppleComing } from './shores.js';
+import { wayToMiddle } from './on-deck.js';
+import { HIGH_ABOVE, REACH, hasToJump, idle, isFencedIn, strikesNow, walkOn } from './walking.js';
 
-const REACH = 26;
-const LOOK_AHEAD = 6;
 const ABOARD = 4;
-const JUMP_EVERY = 24;
-const SMASH_AFTER = 90;
-const NUDGE_AFTER = 300;
-const ATTACK_EVERY = 8;
-// a raider this far over the hero's head is on a ledge: the hero jumps to strike it
-const HIGH_ABOVE = 40;
-// how near a shore he strikes it from, and how far past its ends he stands clear of a falling one
-const SHORE_REACH = 20;
-const CLEAR = 14;
-// a shore he cannot get at in this long is left up, and he goes on without the bridge
-const GIVE_UP_AFTER = 420;
-
-const idle = () => ({ move: 0, jump: false, light: false, nudge: false });
-
-function wallAhead(game) {
-  const { player, terrain } = game;
-  if (isFlat(terrain) || player.airborne) {
-    return false;
-  }
-
-  const aheadX = player.x + player.facing * LOOK_AHEAD;
-
-  return (
-    isWall(terrain, aheadX, player.y) ||
-    waterAt(terrain, aheadX) !== null ||
-    drownedBetween(terrain, aheadX, aheadX)
-  );
-}
-
-// on a deck that leads over the fence (`ownFloor`) his blows would not reach it
-const isOverFence = ({ ownFloor, y }, hero) => Boolean(ownFloor) && y - hero.y > HIGH_ABOVE;
-
-function isInWay({ player }, fence, direction) {
-  const ahead = (fence.x - player.x) * direction;
-
-  return !isBroken(fence) && ahead > 0 && ahead < REACH;
-}
-
-const isFencedIn = (game, direction) =>
-  game.fences.some(
-    (fence) => !fence.low && !isOverFence(fence, game.player) && isInWay(game, fence, direction),
-  );
-
-const hasToJump = (game, direction) =>
-  wallAhead(game) || game.fences.some((fence) => fence.low && isInWay(game, fence, direction));
-
-const strikesNow = (game) => game.tickCount % ATTACK_EVERY === 0;
 
 function fight(game, foe) {
   const hero = game.player;
@@ -68,6 +16,7 @@ function fight(game, foe) {
     intent.move = Math.sign(gap);
     intent.jump = hasToJump(game, intent.move);
     intent.light = isFencedIn(game, intent.move) && strikesNow(game);
+
     return intent;
   }
 
@@ -91,58 +40,11 @@ function boardExit(game, memory, exit) {
   return walkOn(game, memory, Math.sign(gap));
 }
 
-function walkOn(game, memory, direction = 1) {
-  const intent = idle();
-  intent.move = direction;
-  intent.jump = hasToJump(game, direction) || memory.still % JUMP_EVERY === JUMP_EVERY - 1;
-  // a strike breaks a wall a jump cannot clear, and stakes or thorns across the way
-  const strikes = memory.still > SMASH_AFTER || isFencedIn(game, direction);
-  intent.light = strikes && strikesNow(game);
-  intent.nudge = memory.still > NUDGE_AFTER && direction > 0;
+// what the road itself asks of him before he goes on: to be carried over a lake, or to fell his bridge
+function crossOver(game, memory) {
+  const way = wayToMiddle(game);
 
-  return intent;
-}
-
-function keepClear(game, topple) {
-  const { from, to } = toppleSpan(topple);
-  const { x } = game.player;
-  const intent = idle();
-  if (x > from - CLEAR && x < to + CLEAR) {
-    intent.move = x < (from + to) / 2 ? -1 : 1;
-    intent.jump = wallAhead(game);
-  }
-
-  return intent;
-}
-
-function fellShore(game, memory, shore) {
-  const hero = game.player;
-  const gap = shore.x - hero.x;
-  if (Math.abs(gap) > SHORE_REACH) {
-    return walkOn(game, memory, Math.sign(gap));
-  }
-
-  const intent = idle();
-  intent.move = gap && Math.sign(gap) !== hero.facing ? Math.sign(gap) : 0;
-  intent.light = game.tickCount % ATTACK_EVERY === 0;
-  intent.jump = hero.y - shore.y > HIGH_ABOVE;
-
-  return intent;
-}
-
-function steerBridge(game, memory) {
-  const coming = toppleComing(game);
-  if (coming) {
-    return keepClear(game, coming);
-  }
-
-  const shore = shoreToStrike(game, memory.leftUp);
-  if (shore && memory.still > GIVE_UP_AFTER) {
-    memory.leftUp.add(shore);
-    memory.still = 0;
-  }
-
-  return shore && fellShore(game, memory, shore);
+  return way === null ? steerBridge(game, memory) : { ...idle(), move: way };
 }
 
 const onlyRides = (game) => isRiding(game) && !isFightingRide(game);
@@ -161,9 +63,9 @@ export function steer(game, memory, zone) {
     return idle();
   }
 
-  const felling = steerBridge(game, memory);
-  if (felling) {
-    return felling;
+  const crossing = crossOver(game, memory);
+  if (crossing) {
+    return crossing;
   }
 
   if (exitWaiting(game) && zone?.exit) {

@@ -34,7 +34,7 @@ function drawColumn(painter, { x, width, floor, tick, colors, left = 1 }) {
 }
 
 // motes rise through the column, each on its own beat, so the light looks alive
-function drawMotes(painter, { x, width, floor, tick, colors }) {
+export function drawMotes(painter, { x, width, floor, tick, colors }) {
   painter.use(colors.mote);
   for (let i = 0; i < MOTES; i++) {
     const rise = (tick * 0.6 + i * 37) % COLUMN;
@@ -47,7 +47,7 @@ function drawMotes(painter, { x, width, floor, tick, colors }) {
 }
 
 // a ring of light spreads over the deck and fades, again and again
-function drawRing(painter, { x, width, floor, tick, colors }) {
+export function drawRing(painter, { x, width, floor, tick, colors }) {
   const phase = (tick % RING_PERIOD) / RING_PERIOD;
   const half = Math.round((width / 2) * (0.4 + 0.6 * phase));
   const middle = Math.round(x + width / 2);

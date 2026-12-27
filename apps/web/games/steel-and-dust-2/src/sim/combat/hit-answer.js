@@ -3,8 +3,9 @@ import { ringsOut } from './exposed.js';
 import { isShed } from './hit-damage.js';
 import { playHitSound } from './hit-sound.js';
 
-export function answerHit(game, hit, isHeld) {
-  if (isHeld) {
+// a blow at one who is `held` (bosses/held.js) glances off his plates, if he has any
+export function answerHit(game, hit, held) {
+  if (held && hit.target.def.shedsBlows) {
     turnAside(game, hit);
 
     return;

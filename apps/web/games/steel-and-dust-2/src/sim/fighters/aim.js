@@ -4,7 +4,7 @@ import { isOutOfReach } from '../combat/boxes.js';
 const AIM_RANGE = 120;
 const AIM_HEIGHT = 60;
 
-// nothing turns the hero to a lion that is stone, which no blow hurts
+// nothing turns the hero to a boss who is stone, whom no blow hurts
 function canBeAimedAt(fighter) {
   return (
     fighter.side === 'enemy' &&

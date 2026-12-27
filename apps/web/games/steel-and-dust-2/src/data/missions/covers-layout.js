@@ -20,9 +20,18 @@ export function coverDress(spec) {
 }
 
 // and one standing on legs (a sail on its frame) lets its raider rise from `rise` px over its foot,
-// so his feet never show under it; one standing before a deck's legs stays in `front` of them
-const stirOf = ({ stir, sprung, rise, front }) =>
-  stir ? { stir, ...(sprung && { sprung }), ...(rise && { rise }), ...(front && { front }) } : {};
+// so his feet never show under it; one standing before a deck's legs stays in `front` of them; and one
+// open under its load hides him up to its `crest`, so many px over its foot, until he is down again
+const stirOf = ({ stir, sprung, rise, front, crest }) =>
+  stir
+    ? {
+        stir,
+        ...(sprung && { sprung }),
+        ...(rise && { rise }),
+        ...(front && { front }),
+        ...(crest && { crest }),
+      }
+    : {};
 
 export function layoutCovers(zoneSpecs, zones, terrain) {
   return zoneSpecs.flatMap((spec, index) =>

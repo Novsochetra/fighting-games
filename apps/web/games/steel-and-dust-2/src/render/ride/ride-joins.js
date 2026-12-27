@@ -1,4 +1,5 @@
 import { VIEW_HEIGHT } from '../../config.js';
+import { drawLipUnder } from './framed-floor.js';
 import { rideColors } from './ride-colors.js';
 import { drawBlockSeam } from './seam-blocks.js';
 import { drawHoleShaft, drawLiftOpening, drawSeam } from './seams.js';
@@ -30,6 +31,14 @@ function drawZoneSeam(painter, { zone, below, gap, shade, terrain }) {
   drawSeam(painter, { kit, cameraX, edge, below, gap, shade });
 }
 
+// what the hole's sides show under the zone the heroes fall out of
+function drawHole(painter, { ride, zoneTop, art, gap }) {
+  drawHoleShaft(painter, { picture: art?.holeShaft, gap, edge: zoneTop + VIEW_HEIGHT });
+  if (art?.breaks?.lip) {
+    drawLipUnder(painter, { floor: art.breaks, ride, zoneTop });
+  }
+}
+
 // the zone below may have no course of stone laid over its top (`seams: 'under'`): one under open
 // sky, where it would hang across the sky as a band, or one whose own wall goes on up as the shaft;
 // the zone above still shows its underside
@@ -45,7 +54,7 @@ function drawSeams(painter, { ride, lower, upper, art, shade, terrain }) {
     drawZoneSeam(painter, { zone: lower, below: false });
   }
 
-  drawHoleShaft(painter, { picture: art?.holeShaft, gap, edge: upper.offsetY + VIEW_HEIGHT });
+  drawHole(painter, { ride, zoneTop: upper.offsetY, art, gap });
 }
 
 export function drawJoins(painter, { scene, ride, lower, upper, art }) {

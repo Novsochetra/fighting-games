@@ -39,3 +39,32 @@ describe('the pictures of a floor that gives in pieces of its own', () => {
     expect(waitedFor(load({ hole: 'hole' }))).toEqual(['hole.png']);
   });
 });
+
+describe('the pictures of a floor that gives as a whole, frame by frame', () => {
+  const WHOLE = {
+    frames: ['whole-0', 'whole-1'],
+    ends: 'ends',
+    burst: { name: 'burst', x: 2 },
+    stones: { name: 'stones', at: [4] },
+  };
+
+  it('are its frames, and what it leaves, throws up and drops, with its own numbers kept', () => {
+    const rides = load({ breaks: { ...WHOLE, sags: [0, 1] } });
+
+    expect(waitedFor(rides)).toEqual([
+      'whole-0.png',
+      'whole-1.png',
+      'ends.png',
+      'burst.png',
+      'stones.png',
+    ]);
+    expect(rides.fall.breaks).toMatchObject({ sags: [0, 1], burst: { x: 2 }, stones: { at: [4] } });
+  });
+
+  it('are its birds and its lip too, where it has them', () => {
+    const birds = { frames: ['bird-0'], at: [[3, 0]] };
+    const names = waitedFor(load({ breaks: { ...WHOLE, birds, lip: { name: 'lip' } } }));
+
+    expect(names).toEqual(expect.arrayContaining(['bird-0.png', 'lip.png']));
+  });
+});

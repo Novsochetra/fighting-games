@@ -1,5 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { PAINTED_THEMES } from '../../../../src/art/painted-themes/index.js';
+import { VIEW_WIDTH } from '../../../../src/config.js';
+import { MISSIONS } from '../../../../src/data/missions/index.js';
 import { POOL_LEVEL } from '../../../../src/data/missions/moats.js';
 import { drawPools } from '../../../../src/render/scene/pool-water.js';
 
@@ -52,6 +54,19 @@ describe("a moat's seen water", () => {
     expect(rects).toContainEqual(['pale', 100, POOL_LEVEL, 32, 1]);
   });
 
+  it('darkens in steps toward the viewer where its colours name a fade', () => {
+    PAINTED_THEMES[THEME].pool.fade = ['mist', 'reed'];
+    const { painter, rects } = recorder();
+    const water = [{ from: 100, to: 132, level: POOL_LEVEL, pool: true }];
+    drawPools(painter, { water, theme: THEME, cameraX: 0, tick: 0 });
+
+    expect(rects.slice(0, 3)).toEqual([
+      ['mist', 100, POOL_LEVEL, 32, 3],
+      ['reed', 100, POOL_LEVEL + 3, 32, 3],
+      ['jade', 100, POOL_LEVEL + 6, 32, 210],
+    ]);
+  });
+
   it('runs along the shallows, and draws a pool inside them only once', () => {
     const { painter, rects } = recorder();
     const water = [{ from: 140, to: 160, level: POOL_LEVEL, pool: true }];
@@ -95,5 +110,33 @@ describe("a moat's seen water", () => {
     });
 
     expect([...far.rects, ...plain.rects]).toEqual([]);
+  });
+});
+
+describe('the water of a zone with colours of its own', () => {
+  const { pools } = PAINTED_THEMES.preahKhan;
+  const galleries = MISSIONS.find(({ theme }) => theme === 'preahKhan').shallows;
+  const colorsAt = (cameraX) => {
+    const { painter, rects } = recorder();
+    drawPools(painter, { shallows: galleries, theme: 'preahKhan', cameraX, tick: 0 });
+
+    return new Set(rects.map(([color]) => color));
+  };
+
+  it('is drawn in them, its body, its strokes and its lapping edge', () => {
+    const seen = colorsAt(5323);
+
+    const { body, strokes, line, fade, lap } = pools.hall;
+
+    expect(seen).toEqual(new Set([body, ...strokes, line, ...fade, ...lap]));
+  });
+
+  it("is the moat's own where the scene of the moat begins", () => {
+    const [{ to }] = galleries;
+    const seen = colorsAt(to - VIEW_WIDTH);
+
+    const { body, strokes, line, fade } = pools.moat;
+
+    expect(seen).toEqual(new Set([body, ...strokes, line, ...fade]));
   });
 });

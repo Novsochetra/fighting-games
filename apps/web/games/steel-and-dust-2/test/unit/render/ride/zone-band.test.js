@@ -174,13 +174,13 @@ describe("the fronts at a ride's two ends", () => {
     { cameraX: 0, offsetY: 0 },
     { cameraX: 0, offsetY: -300 },
   ];
-  const at = (time, carryFronts, shown = scene) =>
+  const at = (time, carryFronts, { shown = scene, left = zones[0] } = {}) =>
     drawn((painter) =>
       drawRideFronts(painter, {
         scene: shown,
         ride: { time, brace: 20, length: 420 },
         art: { carryFronts },
-        zones,
+        zones: [left, zones[1]],
       }),
     );
 
@@ -193,8 +193,21 @@ describe("the fronts at a ride's two ends", () => {
   });
 
   it('go with the zone left but for what hangs, for one that carries only what stands', () => {
-    expect(frontRows(at(200, true, sceneWithHangingRoots()))).toEqual({ grass: 0, roots: 0 });
-    expect(frontRows(at(200, 'standing', sceneWithHangingRoots()))).toEqual({ grass: 0 });
+    expect(frontRows(at(200, true, { shown: sceneWithHangingRoots() }))).toEqual({
+      grass: 0,
+      roots: 0,
+    });
+    expect(frontRows(at(200, 'standing', { shown: sceneWithHangingRoots() }))).toEqual({
+      grass: 0,
+    });
+  });
+
+  it('go at a speed of their own, by whole rows, where only the zone left has any', () => {
+    const own = { speed: 1.3, arriving: false };
+    const from = (offsetY) => frontRows(at(420, own, { left: { cameraX: 0, offsetY } }));
+
+    expect(from(-30)).toEqual({ grass: -39, leaves: -39, crane: -39 });
+    expect(from(-31)).toEqual({ grass: -40, leaves: -40, crane: -40 });
   });
 
   it('are shaken out of sight while the ride braces, for one that clears them', () => {

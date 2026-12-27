@@ -56,6 +56,12 @@ export function drawFxFrame(painter, sheets, { name, frame, x, y, scale = 1, fac
   context.restore();
 }
 
+export function drawFxLoop(painter, sheets, { name, time, ...at }) {
+  const { frames, ticks } = FX_SPRITES[name];
+
+  drawFxFrame(painter, sheets, { name, frame: Math.floor(time / ticks) % frames, ...at });
+}
+
 export function fxFrameAt(name, time) {
   const { frames, ticks } = FX_SPRITES[name];
 

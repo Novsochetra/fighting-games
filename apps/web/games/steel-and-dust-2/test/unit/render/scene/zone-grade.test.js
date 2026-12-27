@@ -20,9 +20,9 @@ function bossGame(hp) {
 }
 
 // how strongly each grade colour lies over the picture
-function washes(game) {
+function washes(game, backdrop = BACKDROP) {
   const { context, log } = createRecordingContext({ width: 384, height: 216 });
-  drawZoneGrade(createPainter(context), { game, mission: MISSION, backdrop: BACKDROP, cameraX: 0 });
+  drawZoneGrade(createPainter(context), { game, mission: MISSION, backdrop, cameraX: 0 });
 
   return Object.fromEntries(
     log
@@ -67,6 +67,26 @@ describe('a zone grade that turns with its boss', () => {
     expect(washes(game)).toEqual({ crimson: 0.4 });
   });
 
+  it('clears as a boss who yields bows, where it says so, though he stays on the road as stone', () => {
+    const clears = { ...GRADE, phaseTwo: { ...GRADE.phaseTwo, clearsAtBow: true } };
+    const washesOf = (game) =>
+      washes(game, { zoneScenes: { byName: { edge: { grade: clears } } } });
+    const game = bossGame(40);
+    washesOf(game);
+    game.tickCount = 200;
+    game.boss.yielding = { phase: 'bow', time: 0 };
+    expect(washesOf(game)).toEqual({ crimson: 0.4 });
+
+    game.boss.yielding.time = 30;
+    expect(washesOf(game).crimson).toBeCloseTo(0.2);
+
+    for (const phase of ['walk', 'stone', 'rest']) {
+      game.boss.yielding = { phase, time: 0 };
+      expect(washesOf(game), phase).toEqual({ navy: 0.2 });
+      expect(washes(game), phase).toEqual({ crimson: 0.4 });
+    }
+  });
+
   it('goes back to its own grade with no boss on the road', () => {
     const game = bossGame(40);
     game.fighters = [];
@@ -84,8 +104,8 @@ describe("a zone grade's sun", () => {
     delete PAINTED_THEMES[THEME];
   });
 
-  function sunLog(sun) {
-    const backdrop = { zoneScenes: { byName: { edge: { grade: { sun } } } } };
+  function sunLog(sun, more) {
+    const backdrop = { zoneScenes: { byName: { edge: { grade: { sun, ...more } } } } };
     const { context, log } = createRecordingContext({ width: 384, height: 216 });
     drawZoneGrade(createPainter(context), {
       game: bossGame(100),
@@ -117,6 +137,13 @@ describe("a zone grade's sun", () => {
 
     expect(log.filter((call) => call.startsWith('fillRect('))).toHaveLength(1);
     expect(log.some((call) => call.startsWith('createRadialGradient(0,95,0,0,95,'))).toBe(true);
+  });
+
+  it('is round about the row the sun stands on where a grade names one', () => {
+    const log = sunLog(['gold', 0.1], { sunAt: 60 });
+
+    expect(log.filter((call) => call.startsWith('fillRect('))).toEqual(['fillRect(164,0,220,216)']);
+    expect(log.some((call) => call.startsWith('createRadialGradient(384,60,0,384,60'))).toBe(true);
   });
 });
 

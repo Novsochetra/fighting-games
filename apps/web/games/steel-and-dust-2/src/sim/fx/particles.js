@@ -1,12 +1,17 @@
 import { COLORS } from '../../art/colors.js';
 import { FX_COLORS } from '../../art/fx-colors.js';
 import { randomBetween } from '../../lib/math.js';
-import { currentZone } from '../stage/mission.js';
+import { POOL_LEVEL, standsInWater } from '../../data/missions/moats.js';
+import { currentZone, missionOf } from '../stage/mission.js';
 import { waterRound } from '../stage/waded-water.js';
+import { addDrops } from './sea-spray.js';
 
 const zoneDust = (game) => (game.stage ? (FX_COLORS[currentZone(game)?.dust] ?? null) : null);
 
 export const dustColor = (game) => zoneDust(game) ?? COLORS.dustTan;
+
+// what comes down with old stone and wood: the zone's own dust, or the grey-green of old roots
+export const rubbleDust = (game) => zoneDust(game) ?? FX_COLORS.rootDust;
 
 export function addSparks(game, { x, y, count, color, speed }) {
   for (let i = 0; i < count; i++) {
@@ -25,7 +30,16 @@ export function addSparks(game, { x, y, count, color, speed }) {
   }
 }
 
+export const isInWater = (game, { x, y }) =>
+  Boolean(game.stage) && standsInWater(missionOf(game), { x, floor: y });
+
 export function addDust(game, { x, y, count, color }) {
+  if (isInWater(game, { x, y })) {
+    addDrops(game, { x, level: POOL_LEVEL, count: count + 1 });
+
+    return;
+  }
+
   // none rises off a floor under water
   if (game.wading?.spans.length && waterRound(game.wading.spans, { x, y })) {
     return;

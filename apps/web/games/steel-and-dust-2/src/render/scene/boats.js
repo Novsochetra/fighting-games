@@ -1,11 +1,12 @@
 import { VIEW_WIDTH } from '../../config.js';
 import { FX_COLORS } from '../../art/fx-colors.js';
-import { BOAT_DECK_Y, BOAT_KINDS, breakOf, downOf, emptyOf, wreckOf } from '../../data/boats.js';
+import { BOAT_DECK_Y, BOAT_KINDS } from '../../data/boats.js';
 import { washNamed } from '../../data/lake-washes.js';
-import { ridesBoat } from '../../sim/hazards/boat-motion.js';
+import { picturesUnder } from '../../data/preah-khan-boats.js';
 import { filesIn, loadSheets } from '../load-sheets.js';
 import { duskShare } from './boat-dusk.js';
 import { drawFlecks, drawFounderFoam } from './boat-flecks.js';
+import { farSideFirst, goesDown, kindDrawn, placeOf } from './boat-pictures.js';
 import {
   drawReflection,
   drawSinkFoam,
@@ -15,58 +16,17 @@ import {
 } from './boat-water.js';
 import { sailing, waterlineOf } from './boats-under-way.js';
 import { drawHullLaps } from './gallop/hull-laps.js';
+import { drawRaftLaps } from './raft-laps.js';
 
 const DIRECTORY = 'assets/sprites/boats/';
 
-export const loadBoatSprites = (loaders) => loadSheets(loaders, filesIn(DIRECTORY, BOAT_KINDS));
+// a kind's own picture goes by its name, the ones drawn under it by their files
+const BOAT_SPRITES = {
+  ...BOAT_KINDS,
+  ...Object.fromEntries(picturesUnder(BOAT_KINDS).map((file) => [file, { file }])),
+};
 
-const sunkAs = ({ kind, sink = 0 }) =>
-  sink < BOAT_KINDS[kind].breaks ? breakOf(kind) : wreckOf(kind);
-
-const DRAWN_AS = { sinking: sunkAs, foundering: ({ kind }) => downOf(kind) };
-const isManned = (boat) =>
-  boat.raiders?.some((raider) => raider.aboard === boat || ridesBoat(boat, raider));
-
-function kindDrawn(boat) {
-  const { kind, state } = boat;
-  if (DRAWN_AS[state]) {
-    return DRAWN_AS[state](boat);
-  }
-
-  return BOAT_KINDS[kind].inside && !isManned(boat) ? emptyOf(kind) : kind;
-}
-
-// a picture may be painted finer than the road, `density` of its pixels to one of the road's
-const sizeOf = (image, { frames = 1, density = 1 }) => [
-  image.width / frames / density,
-  image.height / density,
-];
-
-// where the sprite lies, and which frame of one that tips as she goes down: a raiders' boat in from
-// the right is turned round, its deck with it, but for one come up from `astern`, whose prow is ahead
-export function placeOf(image, boat) {
-  const sprite = BOAT_KINDS[kindDrawn(boat)];
-  const { frames, density } = sprite;
-  const [width, height] = sizeOf(image, sprite);
-  const turned = boat.side > 0 && !sprite.astern;
-  const deckLeft = turned ? width - sprite.deckLeft - sprite.width : sprite.deckLeft;
-  const sink = Math.round(boat.sink ?? 0);
-
-  return {
-    x: Math.round(boat.x - deckLeft),
-    y: boat.y - sprite.topY + sink + (boat.bob ?? 0),
-    turned,
-    width,
-    ...(density && { size: [width, height] }),
-    ...(frames && { frame: Math.min(frames - 1, Math.floor((boat.tilt ?? 0) * frames)) }),
-  };
-}
-
-// the raiders' boats come alongside on the far side of the convoy, so they are drawn behind it
-const farSideFirst = (boats) => [
-  ...boats.filter((boat) => boat.raiders),
-  ...boats.filter((boat) => !boat.raiders),
-];
+export const loadBoatSprites = (loaders) => loadSheets(loaders, filesIn(DIRECTORY, BOAT_SPRITES));
 
 const isCutOff = ({ kind }, wash) => wash.opaque || BOAT_KINDS[kind].astern;
 
@@ -97,6 +57,12 @@ function drawDusk(context, { boat, sheets, place, waterline }) {
 
 // flecks part and slip on their own under a hull that sails; in clear water she shows it otherwise
 function drawFoam(painter, hull, wash) {
+  const { ripples, calm } = BOAT_KINDS[hull.boat.kind];
+  if (ripples) {
+    drawRaftLaps(painter, hull);
+    return;
+  }
+
   if (wash.flecks) {
     drawFlecks(painter, hull);
     return;
@@ -105,12 +71,10 @@ function drawFoam(painter, hull, wash) {
   // even dashes would read as stitching across a hull seen whole under the water
   const drawLine = wash.seenInto ? drawHullLaps : drawWaterline;
   drawLine(painter, hull);
-  if (BOAT_KINDS[hull.boat.kind].calm && sailing(hull.boat)) {
+  if (calm && sailing(hull.boat)) {
     drawUnderWay(painter, hull);
   }
 }
-
-export const goesDown = ({ state }) => state === 'sinking' || state === 'foundering';
 
 // the water churns over her as she goes, but for one that never threw any up (`calm`)
 function drawGoingDown(painter, { image, hull, wash }) {
@@ -126,8 +90,9 @@ const isMirrored = ({ kind, y }, wash) =>
   !BOAT_KINDS[kind].likeness && (!wash.seenInto || y < BOAT_DECK_Y);
 
 function drawBoat(painter, { boat, sheets, tick, wash }) {
-  const image = sheets.images[kindDrawn(boat)];
-  const place = placeOf(image, boat);
+  const name = kindDrawn(boat);
+  const [image, kind] = [sheets.images[name], BOAT_KINDS[name]];
+  const place = placeOf(image, { boat, picture: kind, kind, tick });
   // a boat in the raiders' lane, further off, meets the water as much higher as its deck is
   const waterline = waterlineOf(boat);
   const { width } = place;
@@ -152,11 +117,25 @@ function drawBoat(painter, { boat, sheets, tick, wash }) {
   drawFoam(painter, hull, wash);
 }
 
+// a cart on a dry bed, or the beast that carries a deck: its pictures one over the other
+function drawDry(painter, { boat, sheets, tick }) {
+  const name = kindDrawn(boat);
+  const kind = BOAT_KINDS[name];
+  const under = (kind.under ?? []).map((picture) => [sheets.images[picture.file], picture]);
+  for (const [image, picture] of [...under, [sheets.images[name], kind]]) {
+    const place = placeOf(image, { boat, picture, kind, tick });
+    if (place.frame !== null) {
+      drawSprite(painter.context, image, place);
+    }
+  }
+}
+
 export function drawBoats(painter, { boats, cameraX, sheets, tick, wash = washNamed() }) {
   for (const boat of farSideFirst(boats ?? [])) {
     const onScreen = boat.x + boat.width + 60 > cameraX && boat.x - 60 < cameraX + VIEW_WIDTH;
     if (onScreen && sheets.ready[kindDrawn(boat)]) {
-      drawBoat(painter, { boat, sheets, tick, wash });
+      const draw = boat.dry ? drawDry : drawBoat;
+      draw(painter, { boat, sheets, tick, wash });
     }
   }
 }

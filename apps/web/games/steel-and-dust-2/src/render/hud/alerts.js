@@ -2,77 +2,59 @@ import { COLORS } from '../../art/colors.js';
 import { VIEW_HEIGHT, VIEW_WIDTH } from '../../config.js';
 import { cardAge } from '../../data/mission-handoff.js';
 import { clamp } from '../../lib/math.js';
-import { isUnnamed } from '../../sim/bosses/false-naga-rise.js';
-import { hiddenShare } from '../../sim/bosses/false-naga-swim.js';
+import { isStone } from '../../sim/bosses/stone.js';
 import { currentZone, missionOf } from '../../sim/stage/mission.js';
 import { BANNER_FOREVER } from '../../sim/stage/stage-clear.js';
-import { drawText } from '../text/draw-text.js';
+import { GO } from '../../sim/stage/zones.js';
+import { drawZoneName } from './banner-place.js';
 import { drawBannerPlate } from './banner-plate.js';
-import { drawBar } from './bar.js';
-import { fainter } from './fainter.js';
-import { drawPairHeads } from './pair-heads.js';
+import { drawBossWords } from './boss-words.js';
+import { clearLayout } from './clear-layout.js';
+import { drawLoudText, loudWords } from './loud-words.js';
 import { drawTitleCard } from './title-card.js';
+import { HUD_BOTTOM } from './top-bar.js';
 
-// what swims in the deep is seen through its plate
-const HIDES = 0.66;
+// the highest row of an arrow at the edge: beside the purse, and under it where words keep clear of the panels
+const EDGE_TOP = { plain: 40, clear: HUD_BOTTOM + 6 };
+const LOW = { y: 194, short: 12 };
+const OVER_PAD = 98;
 
-const isUnseen = (boss) =>
-  boss.entering || Boolean(boss.def.comesLate && !boss.shown) || isUnnamed(boss);
+// the word itself stands over the road for a moment first, and once is enough
+const isCalled = (game) => Boolean(loudWords(game).outlined) && game.banner?.text === GO;
 
-function drawPlate(painter, boss) {
-  painter
-    .alpha(0.55)
-    .use(COLORS.night)
-    .rect(36, VIEW_HEIGHT - 22, VIEW_WIDTH - 72, 19);
-  painter.alpha(1);
-  drawText(painter, boss.def.name, { x: 40, y: VIEW_HEIGHT - 19, color: COLORS.coral });
-  drawBar(painter, {
-    x: 40,
-    y: VIEW_HEIGHT - 11,
-    width: VIEW_WIDTH - 80,
-    height: 5,
-    fraction: boss.hp / boss.maxHp,
-    lag: boss.hpLag / boss.maxHp,
-    color: COLORS.red,
-  });
-  if (boss.twin) {
-    drawPairHeads(painter, boss);
-  }
-}
+const showsGo = (game) =>
+  game.goArrowTime > 0 && !game.arena && Boolean(currentZone(game)) && !isCalled(game);
 
-export function drawBossBar(painter, boss) {
-  if (!boss || boss.state === 'ko' || isUnseen(boss)) {
-    return;
-  }
-
-  const share = hiddenShare(boss);
-  if (share > 0) {
-    drawPlate(fainter(painter, 1 - HIDES * share), boss);
-    painter.alpha(1);
-
-    return;
-  }
-
-  drawPlate(painter, boss);
-}
+// GO and its arrows: what else is written keeps off them
+export const goBox = (game) =>
+  showsGo(game) ? { left: VIEW_WIDTH - 41, top: loudWords(game).goY, width: 37, height: 10 } : null;
 
 export function drawGoArrow(painter, game) {
-  if (game.goArrowTime <= 0 || game.arena || !currentZone(game)) {
+  if (!showsGo(game)) {
     return;
   }
 
   const step = (game.tickCount >> 2) % 6;
   const color = (game.goArrowTime >> 4) & 1 ? COLORS.amber : COLORS.butter;
-  drawText(painter, 'GO', { x: VIEW_WIDTH - 26, y: 92, color, scale: 2, align: 'right' });
+  const { draw, goY } = loudWords(game);
+  draw(painter, 'GO', { x: VIEW_WIDTH - 26, y: goY, color, scale: 2, align: 'right' });
   for (let i = 0; i < 3; i++) {
     const arrowColor = i === step % 3 ? COLORS.white : COLORS.amber;
-    drawText(painter, '>', {
+    draw(painter, '>', {
       x: VIEW_WIDTH - 20 + i * 5 + (step >> 1),
-      y: 92,
+      y: goY,
       color: arrowColor,
       scale: 2,
     });
   }
+}
+
+// a phone's stick and its buttons lie over the lower half of both edges
+function lowestArrow(game) {
+  const { device } = game;
+  const isOverPad = loudWords(game).outlined && (device.touchUsed || device.coarsePointer);
+
+  return isOverPad ? OVER_PAD : VIEW_HEIGHT - 30;
 }
 
 function drawEdgeArrow(painter, game, enemy) {
@@ -82,7 +64,8 @@ function drawEdgeArrow(painter, game, enemy) {
   }
 
   const onLeft = screenX < 0;
-  const y = clamp(enemy.y - 18 * enemy.scale, 40, VIEW_HEIGHT - 30);
+  const highest = loudWords(game).outlined ? EDGE_TOP.clear : EDGE_TOP.plain;
+  const y = clamp(enemy.y - 18 * enemy.scale, highest, lowestArrow(game));
   const x = onLeft ? 4 : VIEW_WIDTH - 5;
   if (!((game.tickCount >> 3) & 1)) {
     return;
@@ -98,6 +81,9 @@ function drawEdgeArrow(painter, game, enemy) {
   painter.alpha(1);
 }
 
+// a stone lion keeps his arrow; a boss who flies off where nobody can find him (`roams`) has none
+const isGoneOff = (enemy) => isStone(enemy) && Boolean(enemy.move.roams);
+
 // raiders still off screen get an arrow at the edge
 export function drawOffscreenArrows(painter, game) {
   if (game.mode !== 'play') {
@@ -105,10 +91,22 @@ export function drawOffscreenArrows(painter, game) {
   }
 
   for (const enemy of game.fighters) {
-    if (enemy.side === 'enemy' && enemy.state !== 'ko' && !enemy.posted) {
+    if (enemy.side === 'enemy' && enemy.state !== 'ko' && !enemy.posted && !isGoneOff(enemy)) {
       drawEdgeArrow(painter, game, enemy);
     }
   }
+}
+
+// over the paving at the screen's foot, for an end that is not to be written across
+function drawLowBanner(painter, { text, color }, age) {
+  const scale = text.length > LOW.short ? 2 : 3;
+  drawLoudText(painter, text, {
+    x: VIEW_WIDTH / 2,
+    y: LOW.y + Math.max(0, 4 - age) * 2,
+    color,
+    scale,
+    align: 'center',
+  });
 }
 
 // a road all of a pale colour has an edge round all its words (`edgedWords`), or round its names only
@@ -121,15 +119,42 @@ function isEdged(game) {
 const SUB_OVER = 8;
 
 // most names cross the middle of the screen; a banner with a `place` keeps clear of what is there
-function drawNames(painter, { banner, slide, edged }) {
+function drawNames(painter, { banner, draw, slide, edged }) {
   const { text, sub, color, place } = banner;
   const { x, y, scale } = place ?? { x: banner.x ?? VIEW_WIDTH / 2, y: 78, scale: 3 };
   const style = { align: 'center', edged };
-  drawText(painter, text, { ...style, x: x + slide, y, color, scale });
+  draw(painter, text, { ...style, x: x + slide, y, color, scale });
   if (sub) {
-    drawText(painter, sub, { ...style, x: x - slide, y: y - SUB_OVER, color: COLORS.sand });
+    draw(painter, sub, { ...style, x: x - slide, y: y - SUB_OVER, color: COLORS.sand });
   }
 }
+
+function drawLoudBanner(painter, game, age) {
+  const { banner } = game;
+  const { draw, outlined, nameRows } = loudWords(game);
+  if (outlined && drawBossWords(painter, game, age)) {
+    return;
+  }
+
+  const slide = age < 6 ? (6 - age) * 10 : 0;
+  if (nameRows && !banner.sub) {
+    // the last combo's card may still be leaving on the right
+    drawZoneName(painter, game, { rows: nameRows, slide: -slide });
+    return;
+  }
+
+  drawBannerPlate(painter, { banner, age, over: banner.sub ? SUB_OVER : 0 });
+  drawNames(painter, { banner, draw, slide, edged: isEdged(game) });
+}
+
+function drawStamped(painter, game) {
+  const { banner } = game;
+  const age = cardAge(banner, game.clearTime > 0);
+  const place = clearLayout(game).card;
+  drawTitleCard(painter, { banner, age, place, loud: loudWords(game).outlined });
+}
+
+const isBlinkedOut = ({ time }) => time < BANNER_FOREVER && time < 20 && (time >> 1) % 2;
 
 export function drawBanner(painter, game) {
   const { banner } = game;
@@ -139,20 +164,15 @@ export function drawBanner(painter, game) {
 
   banner.startTime ||= banner.time;
   const age = banner.startTime - banner.time;
-  const blink = banner.time < BANNER_FOREVER && banner.time < 20 && (banner.time >> 1) % 2;
-  if (blink) {
+  if (isBlinkedOut(banner)) {
     return;
   }
 
   if (banner.stamp) {
-    drawTitleCard(painter, { banner, age: cardAge(banner, game.clearTime > 0) });
-    return;
+    drawStamped(painter, game);
+  } else if (banner.low) {
+    drawLowBanner(painter, banner, age);
+  } else {
+    drawLoudBanner(painter, game, age);
   }
-
-  drawBannerPlate(painter, { banner, age, over: banner.sub ? SUB_OVER : 0 });
-  drawNames(painter, {
-    banner,
-    slide: age < 6 ? (6 - age) * 10 : 0,
-    edged: isEdged(game),
-  });
 }

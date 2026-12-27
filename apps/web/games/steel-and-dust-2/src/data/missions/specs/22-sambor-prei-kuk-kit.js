@@ -43,7 +43,7 @@ export const ledge = (col, [from, to], top, extra = {}) => ({
   ...extra,
 });
 
-// a deck with a picture of its own (sambor-prei-kuk-decks.js), as wide as its columns
+// a deck with a picture of its own (its mission's decks or pieces file), as wide as its columns
 export const deck = (col, [from, to], top, { kind, ...extra }) => ({
   at: col(from),
   width: (to - from) * COLUMN,

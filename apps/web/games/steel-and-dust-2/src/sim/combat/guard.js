@@ -44,7 +44,8 @@ function comesOver(attacker, target) {
   return Boolean(attacker.airborne) && attacker.y <= target.y - (target.def.shieldTop ?? Infinity);
 }
 
-// a boss's guard turns every blow from the front but an ultimate (guard-counter.js)
+// a boss's guard turns every blow from the front but an ultimate (guard-counter.js), and a boss
+// turned to stone turns every blow there is
 export function blocksHit(attacker, target, move) {
   if (isStone(target)) {
     return true;

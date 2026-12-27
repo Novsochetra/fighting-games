@@ -3,6 +3,7 @@ import { COLORS } from '../../../../src/art/colors.js';
 import { GROUND_Y } from '../../../../src/config.js';
 import { DROP } from '../../../../src/data/ambush.js';
 import { loadFxSheets } from '../../../../src/render/fx/fx-sheets.js';
+import { requestSheet } from '../../../../src/render/load-sheets.js';
 import { drawDropMark, drawMound } from '../../../../src/render/fx/ambush-hazards.js';
 import { loadEnemySprites } from '../../../../src/render/fighters/enemy-sheets.js';
 import { FakeImage } from '../../../support/fake-image.js';
@@ -66,6 +67,14 @@ describe('a mound crawling under the sand', () => {
       true,
     );
     expect(drawn(drawMound, mound({ time: 60, eruptAt: 50 }))).toEqual([]);
+  });
+
+  it("is the road's own heap of earth where it has one, a pixel to a world pixel", () => {
+    requestSheet(SHEETS, 'pkMound');
+    const log = drawn(drawMound, mound({ time: 4, look: 'pkMound' }));
+
+    expect(log.some((entry) => entry.includes('pkMound.png'))).toBe(true);
+    expect(log).toContain('scale(1,1)');
   });
 
   it('shakes from side to side once it stops', () => {

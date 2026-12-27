@@ -4,6 +4,7 @@ import { settleSlabs } from '../../../../src/sim/hazards/false-naga-stones.js';
 import { floorAt } from '../../../../src/sim/stage/ride.js';
 import { putBack } from './put-back.js';
 import { reachableX, roadStartAt, zoneIndexAt } from './road.js';
+import { placeDecks } from './seek-decks.js';
 import { settleTopples } from './settle-topples.js';
 
 // the camera keeps the hero this far into the screen, as the game's own camera does
@@ -24,12 +25,14 @@ export function seekTo(game, mission, x) {
 
   game.fighters = game.fighters.filter((fighter) => fighter.side !== 'enemy');
   Object.assign(game, { projectiles: [], shockwaves: [], arena: null, banner: null, boss: null });
+  game.wingShadow = null;
   Object.assign(game.stage, { spawnQueue: [], exit: null, landed: null, roadFrom });
   game.stage.zoneIndex = zoneIndexAt(mission, to);
   putBack(game, mission);
 
   settleTopples(game, mission, to);
   settleSlabs(game);
+  placeDecks(game, mission, to);
   placeHero(game, to);
   settleFloods(game, to);
 

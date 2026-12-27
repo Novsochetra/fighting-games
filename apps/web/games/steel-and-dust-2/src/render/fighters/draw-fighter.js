@@ -10,22 +10,35 @@ import { drawSkeletonAfterimages } from './afterimages.js';
 import { drawBody } from './body.js';
 import { drawDangerZone } from './danger-zone.js';
 import { drawDropRope } from './drop-rope.js';
-import { drawEnemyHealth, drawWindupWarning } from './enemy-markers.js';
+import { drawMarks } from './enemy-markers.js';
 import { drawSpriteEnemy } from './enemy-fighter.js';
 import { enemySheetReady } from './enemy-sheets.js';
 import { drawShadow } from './fighter-shadow.js';
 import { drawHeroFighter } from './hero-fighter.js';
+import { drawFooting } from './perch-footing.js';
+import { drawKrutTurning } from './krut-stone.js';
+import { drawWingLight, drawWingShadow } from './wing-light.js';
 import { isBossWindingUp, isTelegraphing } from './windup.js';
 
 // beaten, one who yields and lions that go home stay whole in sight
 const staysInSight = ({ resting, yielding }) => Boolean(resting || yielding);
+
+const blinksOff = (ticks) => (ticks >> 2) % 2;
+
+// while invincible after a hit, but not where he fell off a ride (`fallen`), where he must be seen
+const isBlinkingHero = (fighter) =>
+  fighter.invincible > 0 &&
+  isPlayer(fighter) &&
+  !fighter.fallen &&
+  fighter.state !== 'dash' &&
+  fighter.state !== 'ult';
 
 const isBlinkingAway = (fighter) =>
   fighter.state === 'ko' &&
   !fighter.airborne &&
   !staysInSight(fighter) &&
   fighter.stateTime > 30 &&
-  Boolean((fighter.stateTime >> 2) % 2);
+  Boolean(blinksOff(fighter.stateTime));
 
 // knocked-out raiders blink out; the hero blinks while invincible after a hit, and is not there at all
 // while he has `vanished` in his ultimate
@@ -34,9 +47,7 @@ export function isBlinkedOut(fighter, tickCount) {
     return true;
   }
 
-  const blinking = isPlayer(fighter) && fighter.state !== 'dash' && fighter.state !== 'ult';
-
-  return fighter.invincible > 0 && blinking && (tickCount >> 2) % 2;
+  return isBlinkingHero(fighter) && blinksOff(tickCount);
 }
 
 function hitShakeOffset(fighter) {
@@ -63,7 +74,7 @@ function bodyPalette(fighter, tickCount) {
   return isTelegraphing(fighter, tickCount) ? TELEGRAPH_PALETTE : fighter.palette;
 }
 
-function drawSkeletonFighter(painter, { fighter, shakeX, tickCount, floor }) {
+function drawSkeletonFighter(painter, { fighter, shakeX, tickCount, floor, marks = true }) {
   if (isBossWindingUp(fighter)) {
     drawDangerZone(painter, fighter, tickCount, floor);
   }
@@ -87,42 +98,59 @@ function drawSkeletonFighter(painter, { fighter, shakeX, tickCount, floor }) {
     painter.context.translate(-shakeX, 0);
   }
 
-  if (fighter.side === 'enemy') {
-    drawWindupWarning(painter, fighter, tickCount);
-    drawEnemyHealth(painter, fighter);
+  if (fighter.side === 'enemy' && marks) {
+    drawMarks(painter, fighter, tickCount);
   }
 }
 
+function drawUnderWings(painter, { fighter, fxSheets, floor, floorAt, ink }) {
+  drawWingShadow(painter, fxSheets, { fighter, floor, floorAt });
+  drawFooting(painter, fxSheets, { fighter });
+  if (!ink) {
+    drawWingLight(painter, fxSheets, { fighter, floor, floorAt });
+  }
+}
+
+const castsShadow = ({ def, dropping }) => !dropping && !def?.wades && !def?.floats;
+
 // a raider dropping from overhead has its shadow drawn on the spot it falls on (drop-shadow.js),
 // and one coming down on a rope hangs from it
-function drawUnder(painter, fighter, under) {
+function drawUnder(painter, options) {
+  const { fighter, fxSheets, aloft } = options;
+  if (fighter.def?.flies && fxSheets) {
+    drawUnderWings(painter, options);
+    return;
+  }
+
   if (fighter.dropping && fighter.def.dropStrip) {
     drawDropRope(painter, fighter);
   }
 
-  const { def } = fighter;
-  if (!isOutOfReach(fighter) && !fighter.dropping && !def?.wades && !def?.floats) {
-    drawShadow(painter, fighter, under);
+  if (!aloft && castsShadow(fighter) && !isOutOfReach(fighter)) {
+    drawShadow(painter, fighter, options);
   }
 }
 
 // the floor is the surface under the fighter, a deck or the `ground` itself, both worked out by the
-// caller from the terrain
+// caller from the terrain; one who falls with none under him (`aloft`) throws no shadow
 export function drawFighter(painter, options) {
-  const { fighter, sheet, fxSheets, enemySheets: sheets, tickCount, floor } = options;
+  const { fighter, sheet, enemySheets: sheets, tickCount } = options;
   if (!fighter.joints || isBlinkedOut(fighter, tickCount)) {
     return;
   }
 
-  drawUnder(painter, fighter, options);
+  if (!options.shapeOnly) {
+    drawUnder(painter, options);
+  }
 
   const shakeX = hitShakeOffset(fighter);
   if (isPlayer(fighter) && sheet.ready) {
-    const rim = options.zoneTint?.rim;
-    drawHeroFighter(painter, { sheet, fxSheets, fighter, shakeX, tickCount, rim });
+    drawHeroFighter(painter, { ...options, shakeX, rim: options.zoneTint?.rim });
   } else if (!isPlayer(fighter) && enemySheetReady(sheets, fighter.def.sprite)) {
-    drawSpriteEnemy(painter, { ...options, sheets, shakeX });
+    drawKrutTurning(painter, options, () =>
+      drawSpriteEnemy(painter, { ...options, sheets, shakeX }),
+    );
   } else {
-    drawSkeletonFighter(painter, { fighter, shakeX, tickCount, floor });
+    drawSkeletonFighter(painter, { ...options, shakeX });
   }
 }

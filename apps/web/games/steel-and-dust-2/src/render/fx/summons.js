@@ -3,6 +3,7 @@ import { FX_SPRITES } from '../../data/fx-sprites.js';
 import { drawFxFrame, fxFrameAt } from './fx-sheets.js';
 import { drawHangingCut } from './hanging-cuts.js';
 import { drawLion } from './lion.js';
+import { drawLyingDust } from './lying-dust.js';
 
 // the encasing spikes grow, then hold at full height until the ice shatters
 const ICE_HOLD_FRAMES = [4, 5, 6, 7];
@@ -103,9 +104,15 @@ function drawPhoenix(painter, sheets, phoenix) {
 }
 
 function drawBurst(painter, sheets, burst) {
+  if (burst.lies) {
+    drawLyingDust(painter, sheets, burst);
+
+    return;
+  }
+
   const frame = fxFrameAt(burst.sprite, burst.time);
   drawFxFrame(painter, sheets, {
-    name: burst.sprite,
+    name: burst.look ?? burst.sprite,
     frame,
     x: burst.x,
     y: burst.y,
@@ -138,43 +145,31 @@ export function drawSummons(painter, summons, sheets) {
   }
 }
 
-function drawBursts(painter, bursts, sheets) {
-  for (const burst of bursts) {
-    if (burst.kind === 'burst' && burst.time > 0) {
+const drawBurstsThat = (isThere) => (painter, summons, sheets) => {
+  for (const burst of summons) {
+    if (burst.kind === 'burst' && burst.time > 0 && isThere(burst)) {
       drawBurst(painter, sheets, burst);
     }
   }
-}
+};
 
 // one in the pools behind the paving names its plane there in place of a plain `behind`
 const isInPools = ({ behind }) => typeof behind === 'string';
 
-export function drawBehindBursts(painter, summons, sheets) {
-  drawBursts(
-    painter,
-    summons.filter((burst) => burst.behind && !burst.beyond && !isInPools(burst)),
-    sheets,
-  );
-}
+export const drawBehindBursts = drawBurstsThat(
+  (burst) => burst.behind && !burst.beyond && !burst.underfoot && !isInPools(burst),
+);
 
 // those in the water at the road's back, which the road then hides the foot of
-export function drawBeyondBursts(painter, summons, sheets) {
-  drawBursts(
-    painter,
-    summons.filter(({ beyond }) => beyond),
-    sheets,
-  );
-}
+export const drawBeyondBursts = drawBurstsThat(({ beyond }) => beyond);
 
-const drawOnPlane = (plane) => (painter, summons, sheets) =>
-  drawBursts(
-    painter,
-    summons.filter(({ behind }) => behind === plane),
-    sheets,
-  );
+// what a beast or a wheel throws up behind its own feet
+export const drawBurstsUnderfoot = drawBurstsThat(({ underfoot }) => underfoot);
+
+const drawBurstsOn = (plane) => drawBurstsThat(({ behind }) => behind === plane);
 
 // drawn by the boss who stands in those pools (render/fighters/false-naga.js): behind it, before it
 // and under the paving's edge, and in the open pool
-export const drawBackBursts = drawOnPlane('back');
-export const drawPavingBursts = drawOnPlane('paving');
-export const drawPoolBursts = drawOnPlane('pools');
+export const drawBackBursts = drawBurstsOn('back');
+export const drawPavingBursts = drawBurstsOn('paving');
+export const drawPoolBursts = drawBurstsOn('pools');

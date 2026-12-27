@@ -5,7 +5,7 @@ import { applyHit } from '../combat/apply-hit.js';
 import { playUltStrike } from '../combat/hit-sound.js';
 import { arenaBounds } from '../fighters/arena-bounds.js';
 import { addSparks } from '../fx/particles.js';
-import { groundAt } from '../stage/terrain.js';
+import { footingAt } from '../stage/terrain.js';
 import { addBurst } from '../summons/bursts.js';
 import { leaveEcho } from '../summons/echoes.js';
 import { ultTargets } from './common.js';
@@ -43,7 +43,7 @@ function blowSpot(game, player, index) {
       bounds.min,
       bounds.max,
     );
-    return { x, y: groundAt(game.terrain, x), target, facing: Math.sign(x - player.x) || 1 };
+    return { x, y: footingAt(game.terrain, x), target, facing: Math.sign(x - player.x) || 1 };
   }
 
   const side = (index % 2 ? -1 : 1) * (target.x >= player.x ? 1 : -1);
@@ -52,7 +52,7 @@ function blowSpot(game, player, index) {
     x = clamp(target.x + side * REACH * target.scale, bounds.min, bounds.max);
   }
 
-  const ground = groundAt(game.terrain, x);
+  const ground = footingAt(game.terrain, x);
   const y = index === LAST ? ground : Math.min(target.y, ground);
 
   return { x, y, target, facing: target.x >= x ? 1 : -1 };
@@ -150,7 +150,7 @@ export function zipBack(game, player, time) {
     game.io.sfx('warp');
   }
 
-  const to = { x: rush.fromX, y: groundAt(game.terrain, rush.fromX) };
+  const to = { x: rush.fromX, y: footingAt(game.terrain, rush.fromX) };
   player.ultFrame = rushFrame(time);
   zip(game, player, { from: rush.from, to, since: time - RUSH_END });
 }

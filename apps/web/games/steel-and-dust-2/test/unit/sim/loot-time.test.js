@@ -78,6 +78,17 @@ describe('the loot time', () => {
     expect(game.chests).toEqual([{ spilled: true }]);
   });
 
+  it('waits past its limit only for a boss who is to be looked at once he is stone', () => {
+    const yielding = { phase: 'rest', time: 0 };
+    const looked = lootTimeGame({});
+    looked.boss = { yielding, def: { yields: { still: 90 } } };
+    expect(ticksToClear(looked)).toBeNull();
+
+    const other = lootTimeGame({});
+    other.boss = { yielding: { phase: 'kneel', time: 0 }, def: { yields: {} } };
+    expect(ticksToClear(other)).toBe(LOOT_TIME.limit - 1);
+  });
+
   it('pays no mind to pieces left behind off the screen', () => {
     const game = lootTimeGame({ loot: [piece({ x: -400 })] });
     expect(ticksToClear(game)).toBe(LOOT_TIME.settle);

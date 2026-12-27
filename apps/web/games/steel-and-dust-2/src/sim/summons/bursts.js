@@ -1,6 +1,7 @@
 import { FX_SPRITES, fxLength } from '../../data/fx-sprites.js';
 import { bodyPoint } from '../fighters/body-point.js';
-import { groundAt } from '../stage/terrain.js';
+import { currentZone } from '../stage/mission.js';
+import { footingAt } from '../stage/terrain.js';
 
 // the step of a sweep's strip that shows it whole
 const WHOLE_STEP = 2;
@@ -14,6 +15,12 @@ const WHOLE_STEP = 2;
 // many ticks before it does, and one that has a `drift` goes so far aside in a tick
 export function addBurst(game, burst) {
   game.summons.push({ direction: 1, behind: false, ...burst, kind: 'burst', time: 0 });
+}
+
+// the same burst in the colours of the zone it goes off in, where the zone names one (its `burstLooks`)
+export function addZoneBurst(game, burst) {
+  const look = game.stage && currentZone(game)?.burstLooks?.[burst.sprite];
+  addBurst(game, { ...burst, ...(look && { look }) });
 }
 
 function stillFollows({ fighter, whileMove, whileStriking, whileStrip }) {
@@ -46,7 +53,7 @@ function followBody(burst) {
 function flyOn(game, burst) {
   const { flight } = burst;
   burst.x += burst.direction * flight.speed;
-  burst.y = groundAt(game.terrain, burst.x) - flight.up;
+  burst.y = footingAt(game.terrain, burst.x) - flight.up;
 
   burst.time = WHOLE_STEP * FX_SPRITES[burst.sprite].ticks;
 

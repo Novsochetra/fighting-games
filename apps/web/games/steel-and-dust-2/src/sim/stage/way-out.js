@@ -41,6 +41,7 @@ export function holdForWayOut(game) {
 
   if (!game.gateRun && wallOnScreen(game)) {
     game.gateRun = setOff(missionOf(game).wayOut);
+    // the hero has no time to break what still stands between him and the door, so he jumps it (gate-run.js)
     lowerFences(game, { left: game.camera.x, right: game.camera.x + VIEW_WIDTH });
   }
 

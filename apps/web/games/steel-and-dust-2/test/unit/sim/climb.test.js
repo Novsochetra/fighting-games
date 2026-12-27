@@ -170,3 +170,28 @@ describe('a hero on a roof far over a raider', () => {
     expect(planClimb(ROOFED, raider({ x: 230, y: GROUND_Y - 80 }), onRoof)).toBeNull();
   });
 });
+
+describe('a roof that leads on to a bank', () => {
+  // the bank goes on level with the roof over the hall before it, whose end lies on it
+  const HALL = buildTerrain({
+    ground: [
+      [400, 0],
+      [400, 80],
+      [1200, 80],
+    ],
+    platforms: [{ at: 200, width: 210, rise: 80, kind: 'log', roof: true }],
+  });
+  const onBank = hero({ x: 480, y: GROUND_Y - 80 });
+  const findsAWay = { raidersFindAWay: true };
+
+  it('draws a raider under it up through it, where the raiders of the road find a way', () => {
+    const leap = { action: 'hop', toX: 230, faceX: null, rise: 80 };
+    expect(planClimb(HALL, raider({ x: 230 }), onBank, findsAWay)).toEqual(leap);
+    expect(planClimb(HALL, raider({ x: 230 }), onBank, {})).toBeNull();
+  });
+
+  it('draws nobody when the hero stands on another level than it leads to', () => {
+    const above = hero({ x: 480, y: GROUND_Y - 120 });
+    expect(planClimb(HALL, raider({ x: 230 }), above, findsAWay)).toBeNull();
+  });
+});

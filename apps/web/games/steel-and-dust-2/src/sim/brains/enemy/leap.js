@@ -1,7 +1,9 @@
 import { BOAT, BOAT_KINDS } from '../../../data/boats.js';
 import { drownedSpan } from '../../hazards/flood-shore.js';
 import { STEP_UP, floorBelow, platformUnder, waterAt } from '../../stage/terrain.js';
+import { keepsToCart } from '../../hazards/cart-crew.js';
 import { LEAP_REACH, hopTimes, leap } from './hop.js';
+import { isLandingTaken } from './landing-spot.js';
 import { vaultAcross } from './vault.js';
 
 // a raider leaps from no further back from the water than this, and comes down this far past it
@@ -14,13 +16,13 @@ const SAILS_ON = BOAT.speed * hopTimes(0).land;
 
 const hasFloor = (terrain, x, y) => floorBelow(terrain, x, y) - y <= STEP_UP;
 
-// one deck of a slow convoy, a raft that a fight slows (`laden`) or the canoe beside it (`alone`): a
-// raider who leaps for it has to catch it up
+// one deck of a slow convoy, a raft that a fight slows (`laden`), the canoe beside it (`alone`) or any other
+// kind that is `slow`: a raider who leaps for it has to catch it up
 const slowDeck = (terrain, x, y) => {
   const deck = platformUnder(terrain, x, floorBelow(terrain, x, y));
-  const { laden, alone } = BOAT_KINDS[deck?.kind] ?? {};
+  const { laden, alone, slow } = BOAT_KINDS[deck?.kind] ?? {};
 
-  return laden || alone ? deck : null;
+  return laden || alone || slow ? deck : null;
 };
 
 // a canoe on its way in or out is gone again before he comes down
@@ -64,7 +66,7 @@ export function planLeap(terrain, raider, targetX) {
   }
 
   if (water.lake) {
-    return nextDeck(terrain, raider, side);
+    return keepsToCart(terrain, raider) ? null : nextDeck(terrain, raider, side);
   }
 
   const [nearEdge, farEdge] = side > 0 ? [water.from, water.to] : [water.to, water.from];
@@ -79,7 +81,7 @@ export function tryLeap(game, raider, targetX) {
 
   const toX = planLeap(game.terrain, raider, targetX);
 
-  if (toX === null) {
+  if (toX === null || isLandingTaken(game, raider, toX)) {
     return false;
   }
 

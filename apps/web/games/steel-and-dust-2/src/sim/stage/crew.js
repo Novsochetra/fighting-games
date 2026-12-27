@@ -1,4 +1,3 @@
-import { heroNear } from '../coop/heroes.js';
 import { missionOf } from './mission.js';
 
 // on a road with a crew of its own each raider's idle and walk start on another frame than the last
@@ -29,8 +28,3 @@ export function claimLeap(game, def) {
 
   return true;
 }
-
-// whom a raider watches before he strikes or takes a perch: one of a road's own crew watches the hero
-// he is after, any other only the first of two
-export const heroFaced = (game, raider) =>
-  missionOf(game).crew ? heroNear(game, raider.x) : game.player;

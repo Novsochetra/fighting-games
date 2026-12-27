@@ -1,58 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import { MISSIONS } from '../../../src/data/missions/index.js';
 import { knockOut } from '../../../src/sim/combat/knock-out.js';
-import { startCoop } from '../../../src/sim/coop/partner.js';
 import { openExit } from '../../../src/sim/stage/exits.js';
-import { selectMission, startPlay } from '../../../src/sim/stage/flow.js';
+import { VIEW, knockOutForGood, moveDownRoad, pairOn, quietly } from '../../support/fallen-pair.js';
 import { stand } from '../../support/ride-game.js';
-import { createTestGame, runTicks } from '../../support/test-game.js';
+import { runTicks } from '../../support/test-game.js';
 
-const VIEW = 384;
 const road = (theme) => MISSIONS.find((one) => one.theme === theme);
-
-function pairOn(mission, scene, offsets) {
-  const game = createTestGame();
-  startCoop(game, 'ember');
-  selectMission(game, mission.index);
-  startPlay(game);
-  game.gateRun = null;
-
-  const index = scene ? mission.zones.findIndex((zone) => zone.scene === scene) : 0;
-  const zone = mission.zones[index];
-  Object.assign(game.stage, { zoneIndex: index, waveIndex: zone.waves.length - 1, spawnQueue: [] });
-  game.arena = { left: zone.left, right: zone.right };
-  runTicks(game, 2);
-  [game.player, game.partner].forEach((hero, i) => stand(game, hero, zone.left + offsets[i]));
-  game.camera.x = zone.left + offsets[0] - VIEW / 2;
-
-  return { game, zone };
-}
-
-function knockOutForGood(game, hero) {
-  game.lives = 1;
-  hero.hp = 0;
-  knockOut(game, hero, 1);
-  for (let i = 0; i < 400 && !hero.out; i++) {
-    runTicks(game, 1);
-  }
-}
-
-// kept from every fight, and the wave that would come held back
-function quietly(game, ticks) {
-  for (let i = 0; i < ticks; i++) {
-    game.stage.waveDelay = 0;
-    game.fighters = game.fighters.filter(({ side }) => side === 'player');
-    runTicks(game, 1);
-  }
-}
-
-// down the road in steps the camera can follow
-function moveDownRoad(game, hero, to) {
-  while (hero.x < to - 1) {
-    stand(game, hero, Math.min(to, hero.x + 60));
-    quietly(game, 16);
-  }
-}
 
 describe('a hero of two who falls for good on this road', () => {
   const pair = [300, 330];

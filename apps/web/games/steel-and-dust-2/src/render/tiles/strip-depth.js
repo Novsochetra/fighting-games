@@ -11,12 +11,27 @@ const surfacesRound = (heightAt, column) =>
 
 const baseAt = (heightAt, column) => smoothedSurface(surfacesRound(heightAt, column), REACH);
 
-function shadeGround(context, { terrain, column, depthMax, bottom }) {
+// a column in so many parts, each as deep as it lies between this column's middle and the next one's, or on a
+// level floor beside a high wall the shade stands in uprights a tile broad
+function partsOf(heightAt, column, count) {
+  const base = baseAt(heightAt, column);
+
+  return Array.from({ length: count }, (_, i) => {
+    const off = (i + 0.5) / count - 0.5;
+    const beside = off ? baseAt(heightAt, column + Math.sign(off)) : base;
+
+    return { over: (i * TILE) / count, base: base + (beside - base) * Math.abs(off) };
+  });
+}
+
+function shadeGround(context, { terrain, column, depthMax, bottom, count }) {
   const heightAt = (at) => surfaceOf(terrain, at);
   const surface = heightAt(column);
   if (Number.isFinite(surface)) {
-    const base = baseAt(heightAt, column);
-    shadeColumn(context, { x: column * TILE, surface, base, bottom, depthMax });
+    const shared = { surface, bottom, depthMax, width: TILE / count };
+    for (const { over, base } of partsOf(heightAt, column, count)) {
+      shadeColumn(context, { x: column * TILE + over, base, ...shared });
+    }
   }
 }
 
@@ -54,11 +69,11 @@ export function shadeStrip(context, { layer, terrain, looks, masses }) {
   context.save();
   context.globalCompositeOperation = 'source-atop';
   for (let index = 1; index < layer.columns - 1; index++) {
-    const { depthShade, depthMax = 1, color } = looks[layer.looks[index]].shading;
+    const { depthShade, depthMax = 1, depthParts = 1, color } = looks[layer.looks[index]].shading;
     const column = layer.first + index;
     if (depthShade && color) {
       context.fillStyle = color;
-      shadeGround(context, { terrain, column, depthMax, bottom });
+      shadeGround(context, { terrain, column, depthMax, bottom, count: depthParts });
       shadeRoof(context, { masses, column, depthMax });
     }
   }

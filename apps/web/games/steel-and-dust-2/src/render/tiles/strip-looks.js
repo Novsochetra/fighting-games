@@ -1,3 +1,4 @@
+import { GROUND_Y } from '../../config.js';
 import { AUTO_CELLS } from './auto-cells.js';
 import { stretchShading } from './stretch-shading.js';
 import { TILE } from './tile-cells.js';
@@ -22,13 +23,26 @@ const wallShading = (shading, { kits }) => ({
   backColor: kits?.[shading.backTone] ?? shading.color,
 });
 
-const lookOf = (kit, shade) => ({
-  atlas: kit.atlas,
-  fill: pictureOf(kit.fill) ?? fillCells(kit),
-  fringe: pictureOf(kit.fringe),
-  tops: pictureOf(kit.tops),
-  shading: wallShading(stretchShading(kit.shading, shade), shade),
-});
+// how a kit's tops look from a row down (`from`), when it has a look of their own for them
+function lowLook({ low, shading }, look) {
+  const atlas = pictureOf(low?.atlas);
+
+  return atlas
+    ? { ...look, atlas: atlas.image, tops: pictureOf(low.tops), from: GROUND_Y - shading.low }
+    : null;
+}
+
+function lookOf(kit, shade) {
+  const look = {
+    atlas: kit.atlas,
+    fill: pictureOf(kit.fill) ?? fillCells(kit),
+    fringe: pictureOf(kit.fringe),
+    tops: pictureOf(kit.tops),
+    shading: wallShading(stretchShading(kit.shading, shade), shade),
+  };
+
+  return { ...look, low: lowLook(kit, look) };
+}
 
 // what a strip zone's ground is laid from, numbered as its grid's `looks` are: the zone's own kit
 // 1, its materials 2 and on; a kit worn twice is one look, so it joins itself without a seam

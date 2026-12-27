@@ -11,7 +11,7 @@ function placed(piece, { x, y }) {
   return { left: Math.round(x - width / 2), top: Math.round(y - height + (piece.sink ?? 0)) };
 }
 
-function drawPiece(context, piece, at, alpha = 1) {
+export function drawPiece(context, piece, at, alpha = 1) {
   if (!piece?.ready) {
     return;
   }
@@ -76,7 +76,7 @@ const sprungPiece = (piece) =>
 export function drawCoversOver(painter, { game, tiles, mission }) {
   let drawn = false;
   for (const { cover, laid } of stirring(game, mission)) {
-    const early = cover.leapt && game.tickCount - cover.leapt.tick < BEHIND_TICKS;
+    const early = !cover.crest && cover.leapt && game.tickCount - cover.leapt.tick < BEHIND_TICKS;
     if (early && cover.leaper) {
       drawPiece(painter.context, sprungPiece(tiles?.dress[laid.piece]), { x: cover.x, y: cover.y });
       drawn = true;

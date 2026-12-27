@@ -23,6 +23,7 @@ import { PHNOM_DA } from './specs/21-phnom-da.js';
 import { SAMBOR_PREI_KUK } from './specs/22-sambor-prei-kuk.js';
 import { BENG_MEALEA } from './specs/24-beng-mealea.js';
 import { NEAK_PEAN } from './specs/25-neak-pean.js';
+import { PREAH_KHAN } from './specs/23-preah-khan.js';
 
 // the missions as written; the map tour's editor lays an edited copy out again from these
 export const MISSION_SPECS = [
@@ -50,6 +51,7 @@ export const MISSION_SPECS = [
   SAMBOR_PREI_KUK,
   BENG_MEALEA,
   NEAK_PEAN,
+  PREAH_KHAN,
 ];
 
 export const MISSIONS = MISSION_SPECS.map(layoutMission);

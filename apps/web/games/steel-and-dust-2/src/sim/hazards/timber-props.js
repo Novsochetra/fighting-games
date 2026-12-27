@@ -1,6 +1,5 @@
-import { FX_COLORS } from '../../art/fx-colors.js';
 import { overlaps } from '../combat/boxes.js';
-import { addDust } from '../fx/particles.js';
+import { addDust, rubbleDust } from '../fx/particles.js';
 
 // a timber prop is this tall with the block it holds, the block's underside this far over the road,
 // and the road either side of it its block strikes as it comes down
@@ -16,7 +15,7 @@ export function createTimberProps(props = []) {
   return props.map((prop) => ({ ...prop, state: 'standing' }));
 }
 
-export const propTop = ({ floor }) => floor - BLOCK_RISE;
+export const propTop = ({ floor, rise = BLOCK_RISE }) => floor - rise;
 
 export const propWarning = (prop) => (prop.state === 'giving' ? prop.time / PROP_WARN : 0);
 
@@ -24,16 +23,21 @@ export function timberPropBox({ x, floor }) {
   return { x: x - HALF_WIDTH, y: floor - HEIGHT, width: HALF_WIDTH * 2, height: HEIGHT };
 }
 
-// a block with a size of its own strikes no wider than it is
-export const propReach = ({ size }) => (size ? size[0] / 2 : REACH);
+// a block with a size of its own strikes no wider than it is, and one that comes down `drop` beside its
+// post nothing back to it, or whoever struck the post would be under it
+export const propReach = ({ size, drop }) => {
+  const reach = size ? size[0] / 2 : REACH;
+
+  return drop ? Math.min(reach, Math.abs(drop) - HALF_WIDTH) : reach;
+};
 
 function letGo(game, prop) {
   prop.state = 'fallen';
-  addDust(game, { x: prop.x, y: prop.floor, count: 6, color: FX_COLORS.rootDust });
+  addDust(game, { x: prop.x, y: prop.floor, count: 6, color: rubbleDust(game) });
   game.io.sfx('timber', false, { x: prop.x });
 
   game.fallingBlocks.push({
-    x: prop.x,
+    x: prop.x + (prop.drop ?? 0),
     trigger: Infinity,
     stays: prop.stays ?? false,
     ...(prop.size && { size: prop.size }),
@@ -42,7 +46,7 @@ function letGo(game, prop) {
     propped: true,
     reach: propReach(prop),
     ceiling: propTop(prop),
-    floor: prop.floor,
+    floor: prop.dropFloor ?? prop.floor,
     state: 'falling',
     time: 0,
     y: propTop(prop),
@@ -58,7 +62,7 @@ export function knockProp(game, prop) {
   }
 
   Object.assign(prop, { state: 'giving', time: 0 });
-  addDust(game, { x: prop.x, y: propTop(prop), count: 4, color: FX_COLORS.rootDust });
+  addDust(game, { x: prop.x, y: propTop(prop), count: 4, color: rubbleDust(game) });
   game.io.sfx('creak', false, { x: prop.x });
 }
 

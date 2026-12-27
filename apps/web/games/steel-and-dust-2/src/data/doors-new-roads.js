@@ -35,6 +35,20 @@ export const NEW_ROAD_DOORS = {
     steps: [0, 24],
     // its whole gable, and the pillar on the doorway's far side
     shownPast: 54,
+    // the gate behind the next road's start is a painting of its own, narrower than this one's mirror
+    turned: { opening: [116, 168, 142, 248], steps: [226, 182] },
+  },
+  // Preah Khan's rest house, the last door of its road: its lit room is laid behind its open doorway
+  // (concepts/stages/preah-khan-kampong-svay/scripts/pk_court_painted_house.py)
+  preahKhanDoor: {
+    file: 'preah-khan-painted',
+    width: 232,
+    // a pixel of the world over its base, whose lit edge is the floor's
+    feetY: 230,
+    opening: [56, 96, 108, 190],
+    steps: [0, 50],
+    // whole, to the screen's edge
+    shownPast: 124,
   },
   // Neak Pean's gate pavilion at the far end of the island
   // (concepts/stages/neak-pean/scripts/np_door.py)

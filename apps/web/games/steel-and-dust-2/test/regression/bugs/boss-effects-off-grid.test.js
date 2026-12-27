@@ -6,11 +6,8 @@ import { createView } from '../../../src/render/create-view.js';
 import { dimForBossUltimate, isBossUltimate } from '../../../src/render/fighters/boss-ultimate.js';
 import { drawFighter } from '../../../src/render/fighters/draw-fighter.js';
 import { drawEffects } from '../../../src/render/fx/effects.js';
-import {
-  drawGroundHazards,
-  drawProjectiles,
-  drawShockwaves,
-} from '../../../src/render/fx/hazards.js';
+import { drawGroundHazards, drawProjectiles } from '../../../src/render/fx/hazards.js';
+import { drawShockwaves } from '../../../src/render/fx/shockwaves.js';
 import { drawParticles } from '../../../src/render/fx/particles.js';
 import { drawBehindBursts, drawSummons } from '../../../src/render/fx/summons.js';
 import { startMove } from '../../../src/sim/fighters/actions.js';
@@ -102,7 +99,7 @@ function drawBossLayers(view, { game, boss }) {
     floor: floorBelow(game.terrain, boss.x, boss.y),
   });
   drawSummons(painter, game.summons, view.fxSheets);
-  drawShockwaves(painter, game.shockwaves);
+  drawShockwaves(painter, game.shockwaves, view.fxSheets);
   drawProjectiles(painter, game.projectiles, view.fxSheets);
   drawParticles(painter, game.particles);
   drawEffects(painter, game.effects);

@@ -1,8 +1,10 @@
 import { FX_COLORS } from '../../art/fx-colors.js';
 import { clamp, randomBetween } from '../../lib/math.js';
+import { clearOfStorm } from '../bosses/storm-front.js';
 import { screenEdges } from '../fighters/arena-bounds.js';
 import { nudge } from '../fighters/terrain-motion.js';
 import { groundAt } from '../stage/terrain.js';
+import { dustColor } from '../fx/particles.js';
 import { heroNear } from '../coop/heroes.js';
 
 // frames 0-2 of its strip grow it, 3-5 spin while it lives, 6-7 blow it away
@@ -20,9 +22,13 @@ const MARGIN = 16;
 // the devil rises where his push sends it, in his own units (body-point.js)
 const PUSHED_OUT = 30;
 
-function raiseDevil(game, boss, x) {
+// `look`: another strip than the storm's own funnel (the road's column of blown sand, whose second is its `B`); `inSight` keeps it out
+// of a boss's dust front
+function raiseDevil(game, boss, { x, look, inSight, hitTargets = new Set() }) {
   game.projectiles.push({
     kind: 'dustDevil',
+    look,
+    inSight,
     x,
     y: groundAt(game.terrain, x),
     direction: 1,
@@ -32,17 +38,25 @@ function raiseDevil(game, boss, x) {
     time: 0,
     endAt: LIFE,
     damage: DAMAGE,
-    hitTargets: new Set(),
+    hitTargets,
   });
 }
 
-// one rises in front of him; with two, the second rises on the far side of the hero
+function withinReach(game, { inSight }, x) {
+  const { left, right } = inSight ? clearOfStorm(game) : screenEdges(game);
+
+  return clamp(x, left + MARGIN, right - MARGIN);
+}
+
+// one rises in front of him; with two, the second rises on the far side of the hero. Of two that are
+// `devilsTogether` the one blows out with the other, so neither comes over a hero whom the other has thrown
 export function raiseDustDevils(game, boss, move) {
-  raiseDevil(game, boss, boss.x + boss.facing * PUSHED_OUT * boss.scale);
+  const { devilLook: look, devilsInSight: inSight } = move;
+  const devil = { look, inSight, ...(move.devilsTogether && { hitTargets: new Set() }) };
+  raiseDevil(game, boss, { ...devil, x: boss.x + boss.facing * PUSHED_OUT * boss.scale });
   if (move.devils > 1) {
-    const { left, right } = screenEdges(game);
     const x = heroNear(game, boss.x).x + boss.facing * BEHIND_HERO;
-    raiseDevil(game, boss, clamp(x, left + MARGIN, right - MARGIN));
+    raiseDevil(game, boss, { ...devil, look: look && `${look}B`, x: withinReach(game, devil, x) });
   }
 
   game.io.sfx('gust', false, { x: boss.x });
@@ -65,8 +79,7 @@ function pullHero(game, devil) {
 function driftAfterHero(game, devil) {
   const target = Math.sign(heroNear(game, devil.x).x - devil.x) * TOP_SPEED;
   devil.vx += clamp(target - devil.vx, -STEER, STEER);
-  const { left, right } = screenEdges(game);
-  devil.x = clamp(devil.x + devil.vx, left + MARGIN, right - MARGIN);
+  devil.x = withinReach(game, devil, devil.x + devil.vx);
 }
 
 function kickUpSand(game, devil) {
@@ -80,7 +93,7 @@ function kickUpSand(game, devil) {
     life: 18,
     maxLife: 18,
     size: 2,
-    color: FX_COLORS.mirageDust,
+    color: devil.look ? dustColor(game) : FX_COLORS.mirageDust,
   });
 }
 

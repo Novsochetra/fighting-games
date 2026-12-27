@@ -88,7 +88,7 @@ function drawPiece(context, source, { piece, box, x, y, facing }) {
 export function drawHeroFrame(
   painter,
   sheet,
-  { frame: [name, index], x, y, facing, tint, relief, recolour, row },
+  { frame: [name, index], x, y, facing, tint, relief, recolour, raised, row },
 ) {
   // a strip still on its way draws nothing, and one that failed would throw
   if (!sheet.ready) {
@@ -109,6 +109,7 @@ export function drawHeroFrame(
     color: tint,
     relief,
     recolour,
+    raised,
     sx,
     sy,
     width,

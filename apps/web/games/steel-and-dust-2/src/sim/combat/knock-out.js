@@ -6,8 +6,10 @@ import { buzz } from '../fx/haptics.js';
 import { loseGear } from '../fx/kept-gear.js';
 import { addSparks } from '../fx/particles.js';
 import { startYielding } from '../bosses/yield.js';
+import { takeRow } from '../fighters/hover.js';
 import { releaseToken } from '../fighters/tokens.js';
-import { dropLoot } from '../items/loot-drops.js';
+import { holdLoot, holdsLoot } from '../items/held-loot.js';
+import { dropLoot, lootOf } from '../items/loot-drops.js';
 import { isMissionBoss } from '../stage/mission.js';
 import { isFightOver, startLootTime } from '../stage/loot-time.js';
 import { besideBody } from './beside-body.js';
@@ -23,6 +25,35 @@ function flashFall(game, enemy) {
 
   addRing(game, { x: enemy.x, y, color: COLORS.gold, big: true });
   addSparks(game, { x: enemy.x, y, count, color: COLORS.gold, speed: 3.6 });
+}
+
+// the points and what he drops, or kept for a boss who holds them till he is stone (held-loot.js)
+function payOut(game, enemy, points) {
+  if (holdsLoot(game)) {
+    holdLoot(game, { points, kinds: lootOf(game, enemy) });
+
+    return;
+  }
+
+  addFloatText(game, {
+    x: enemy.def.inPools ? besideBody(game, enemy) : enemy.x,
+    y: enemy.y - 40 * enemy.scale,
+    text: `+${points}`,
+    color: COLORS.gold,
+  });
+  // one whose end is a story of its own leaves their loot in it
+  if (!enemy.def.yields?.ends) {
+    dropLoot(game, enemy);
+  }
+}
+
+function slowIfLast(game) {
+  const standing = game.fighters.filter(
+    (fighter) => fighter.side === 'enemy' && fighter.state !== 'ko' && !fighter.posted,
+  );
+  if (standing.length === 0 && !game.stage.spawnQueue.length) {
+    game.slowMotion = Math.max(game.slowMotion, 42);
+  }
 }
 
 // one who yields is only stopped: nothing bursts off him
@@ -41,12 +72,6 @@ function knockOutEnemy(game, enemy, direction) {
   const points = boss ? 5000 : 300;
   game.score += points;
   fall(game, enemy);
-  addFloatText(game, {
-    x: enemy.def.inPools ? besideBody(game, enemy) : enemy.x,
-    y: enemy.y - 40 * enemy.scale,
-    text: `+${points}`,
-    color: COLORS.gold,
-  });
   punch(game, {
     x: enemy.x - game.camera.x,
     y: enemy.y - 16,
@@ -55,20 +80,9 @@ function knockOutEnemy(game, enemy, direction) {
     kickY: 0,
   });
   buzz(game, boss ? 'bossKnockOut' : 'knockOut');
-  // one whose end is a story of its own leaves their loot in it
-  if (!enemy.def.yields?.ends) {
-    dropLoot(game, enemy);
-  }
-
+  payOut(game, enemy, points);
   loseGear(game, { bearer: enemy, direction });
-
-  const standing = game.fighters.filter(
-    (fighter) => fighter.side === 'enemy' && fighter.state !== 'ko' && !fighter.posted,
-  );
-  if (standing.length === 0 && !game.stage.spawnQueue.length) {
-    game.slowMotion = Math.max(game.slowMotion, 42);
-  }
-
+  slowIfLast(game);
   if (boss) {
     bossDown(game, enemy);
   }
@@ -91,6 +105,15 @@ function knockOutPlayer(game, player) {
   endCombo(game);
 }
 
+// neither a wader nor one who yields is thrown, and a flier's wings hold him where he is
+function holdFast(fighter) {
+  Object.assign(fighter, { airborne: false, vx: 0, vy: 0 });
+  if (fighter.def.flies) {
+    fighter.koBounced = true;
+    takeRow(fighter, fighter.y);
+  }
+}
+
 // a pair falls through its leader whichever of the two took the last blow, and neither is thrown
 export function knockOut(game, struck, direction) {
   const fighter = struck.lead ?? struck;
@@ -107,7 +130,7 @@ export function knockOut(game, struck, direction) {
   fighter.stateTime = 0;
   fighter.koBounced = false;
   if (fighter.def?.wades || fighter.def?.yields) {
-    Object.assign(fighter, { airborne: false, vx: 0, vy: 0 });
+    holdFast(fighter);
   }
 
   fighter.move = null;

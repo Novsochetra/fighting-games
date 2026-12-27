@@ -64,7 +64,7 @@ function drawBanks(context, layer, span, { cameraX, y, drift }) {
   context.globalAlpha = 1;
 }
 
-const lakesOf = (water) => (water ?? []).filter((span) => span.lake);
+const lakesOf = (water) => (water ?? []).filter((span) => span.lake && !span.dry);
 
 // where the swell laps past the banks the water behind it does too, or the far scenery shows through
 // between a landing's last leg and the lake's own end

@@ -130,6 +130,14 @@ describe('the water and the decks under the raid', () => {
     expect(log.indexOf('clip()')).toBeLessThan(log.findIndex((line) => line.includes('wake.png')));
   });
 
+  it('trail the wakes of all boats on a lake inside one clip', () => {
+    const { game } = createChaseGame();
+    const log = recordWakes({ ...game, camera: { x: game.boats[0].x - 40 } });
+
+    expect(draws(log, 'wake.png')).toBeGreaterThan(1);
+    expect(log.filter((line) => line === 'clip()')).toHaveLength(1);
+  });
+
   it('trail foam behind the boats under way, not behind boats still moored', () => {
     const { game } = createChaseGame();
     expect(draws(recordWakes(game), 'wake.png')).toBeGreaterThan(0);

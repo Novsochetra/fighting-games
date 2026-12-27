@@ -69,6 +69,22 @@ describe('tinted frames', () => {
     ]);
   });
 
+  it('lights a copy, its tones raised and its black lines left as they are', () => {
+    const { cache, created } = countingCache();
+    const flat = tintedFrame(cache, frame(0, '#94867a'));
+
+    expect(tintedFrame(cache, { ...frame(0, '#94867a'), lit: true })).not.toBe(flat);
+    expect(created[1].recording.log).toContain('globalCompositeOperation=color-dodge');
+  });
+
+  it('raises a copy out of the dark, its black tones too', () => {
+    const { cache, created } = countingCache();
+    const flat = tintedFrame(cache, frame(0, '#94867a'));
+
+    expect(tintedFrame(cache, { ...frame(0, '#94867a'), raised: true })).not.toBe(flat);
+    expect(created[1].recording.log).toContain('globalCompositeOperation=lighter');
+  });
+
   it('holds at most 64 copies, dropping the least recently used and reusing its canvas', () => {
     const { cache, created } = countingCache();
     const kept = tintedFrame(cache, frame(0, '#000001'));

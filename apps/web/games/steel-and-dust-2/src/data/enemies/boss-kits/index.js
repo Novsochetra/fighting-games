@@ -11,6 +11,7 @@ import { IRONHORN_KIT } from './ironhorn.js';
 import { KHAN_KIT } from './khan.js';
 import { KHLA_KIT } from './khla.js';
 import { KHLENG_KIT } from './khleng.js';
+import { KRUT_KIT } from './krut.js';
 import { OX_KIT } from './ox.js';
 import { NAGA_KIT } from './naga.js';
 import { PHARAOH_KIT } from './pharaoh.js';
@@ -49,4 +50,5 @@ export const BOSS_KITS = {
   singhaMoss: SINGHA_MOSS_KIT,
   ap: AP_KIT,
   falseNaga: FALSE_NAGA_KIT,
+  krut: KRUT_KIT,
 };

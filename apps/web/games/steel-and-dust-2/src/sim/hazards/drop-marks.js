@@ -3,7 +3,8 @@ import { DROP } from '../../data/ambush.js';
 import { startMove } from '../fighters/actions.js';
 import { onScreen } from '../fighters/arena-bounds.js';
 import { shake } from '../fx/camera-fx.js';
-import { kickLeaves, puffSoil } from '../fx/canopy-fx.js';
+import { kickLeaves } from '../fx/canopy-fx.js';
+import { puffWhereHeLands } from '../fx/soil.js';
 import { missionOf } from '../stage/mission.js';
 import { spawnEnemy, spawnRaiderAt } from '../stage/spawn-enemy.js';
 import { floorBelow } from '../stage/terrain.js';
@@ -50,12 +51,12 @@ function release(game, mark) {
 // it lands striking, on the spot round both its sides
 function land(game, mark) {
   const { raider } = mark;
-  const { ambient, ground } = PAINTED_THEMES[missionOf(game).theme];
+  const { ambient } = PAINTED_THEMES[missionOf(game).theme];
 
   Object.assign(mark, { x: raider.x, y: raider.y, dead: true });
   raider.dropping = false;
   startMove(game, raider, 'dropSlam');
-  puffSoil(game, { x: raider.x, y: raider.y, soil: ground.sand });
+  puffWhereHeLands(game, raider);
   if (ambient.leaves) {
     kickLeaves(game, { x: raider.x, y: raider.y, colors: ambient.leaves });
   }

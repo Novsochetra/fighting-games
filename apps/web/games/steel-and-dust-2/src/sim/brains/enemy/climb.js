@@ -8,8 +8,12 @@ import {
   platformUnder,
   waterAt,
 } from '../../stage/terrain.js';
+import { keepWalking } from './brink.js';
 import { HOP_REACH, drop, hop, isResting } from './hop.js';
+import { landingSpot } from './landing-spot.js';
 import { tryLeap } from './leap.js';
+import { standsInLine } from './one-by-one.js';
+import { planRoofLeap } from './roof-leap.js';
 import { heroNear } from '../../coop/heroes.js';
 
 // how close the hero must be for a raider to hop up to him or drop down to him
@@ -58,17 +62,6 @@ function hopUp(terrain, { raider, hero, reach }) {
   return { action: 'hop', toX: landingX(raider.x, edge.edgeX, side), faceX: edge.faceX, rise };
 }
 
-// a roof (`roof`) is a road of its own: whoever stands under it leaps up through it, from however far
-// down, so a hero up there never leaves his raiders waiting below
-function leapToRoof(terrain, raider, hero) {
-  const roof = platformUnder(terrain, hero.x, hero.y);
-  const isUnder = roof?.roof && raider.x > roof.x && raider.x < roof.x + roof.width;
-
-  return isUnder && raider.y > roof.y
-    ? { action: 'hop', toX: raider.x, faceX: null, rise: raider.y - roof.y }
-    : null;
-}
-
 // stones that stand alone in a lake (`loneStones`) are left only for a deck passing under them
 const isOverOpenLake = (terrain, { x, y }) =>
   Boolean(waterAt(terrain, x)?.loneStones) &&
@@ -90,7 +83,7 @@ function hopWall(terrain, raider, reach) {
   }
 
   const side = raider.facing;
-  const faceX = faceAhead(terrain, raider, side, WALL_LOOKAHEAD);
+  const faceX = faceAhead(terrain, raider, side, Math.max(WALL_LOOKAHEAD, raider.ai?.atBrink ?? 0));
   if (faceX === null) {
     return null;
   }
@@ -113,27 +106,29 @@ export function ledgeBehind(terrain, raider) {
   return floorBelow(terrain, behindX, raider.y) - raider.y > STEP_UP;
 }
 
+// a road whose crew leaps higher says so (`crew.climbs`)
+const tallestFace = (road) => road?.crew?.climbs ?? HOP_REACH;
+
 // melee raiders follow the hero up and down; ranged ones keep their distance and perch instead, but
 // for a roof
-function changeLevel(terrain, { raider, hero, reach }) {
+function changeLevel(terrain, raider, hero, road) {
   if (hero.airborne || onOneLevel(terrain, raider, hero)) {
     return null;
   }
 
-  const roofward = leapToRoof(terrain, raider, hero);
+  const roofward = planRoofLeap(terrain, raider, { hero, road });
   if (roofward || raider.def.ranged) {
     return roofward;
   }
 
   return raider.y > hero.y
-    ? hopUp(terrain, { raider, hero, reach })
+    ? hopUp(terrain, { raider, hero, reach: tallestFace(road) })
     : dropDown(terrain, raider, hero);
 }
 
 // { action: 'hop', toX, faceX, rise }, { action: 'drop' } or null
-// `reach` is the tallest face he goes up
-export function planClimb(terrain, raider, hero, reach = HOP_REACH) {
-  return changeLevel(terrain, { raider, hero, reach }) ?? hopWall(terrain, raider, reach);
+export function planClimb(terrain, raider, hero, road) {
+  return changeLevel(terrain, raider, hero, road) ?? hopWall(terrain, raider, tallestFace(road));
 }
 
 // on a road that asks (`crew.apart`) nobody leaps up to where one just like him stands or comes down
@@ -156,17 +151,21 @@ export function tryClimb(game, raider) {
     return false;
   }
 
+  keepWalking(raider);
   if (isResting(raider)) {
     raider.ai.hopWait--;
-    return false;
+    return standsInLine(game, raider, planClimb);
   }
 
   if (tryLeap(game, raider, heroNear(game, raider.x).x)) {
     return true;
   }
 
-  const reach = missionOf(game).crew?.climbs;
-  const plan = planClimb(game.terrain, raider, heroNear(game, raider.x), reach);
+  if (standsInLine(game, raider, planClimb)) {
+    return true;
+  }
+
+  const plan = planClimb(game.terrain, raider, heroNear(game, raider.x), missionOf(game));
   if (!plan) {
     return false;
   }
@@ -179,7 +178,9 @@ export function tryClimb(game, raider) {
     return false;
   }
 
-  hop(game, raider, plan);
+  const toX = landingSpot(game, raider, plan) ?? plan.toX;
+  hop(game, raider, { ...plan, toX });
+  raider.ai.landsAt = toX;
 
   return true;
 }

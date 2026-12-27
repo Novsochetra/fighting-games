@@ -73,3 +73,28 @@ describe('bitmap text', () => {
     ]);
   });
 });
+
+describe('words that lie on any sky', () => {
+  it('stand in one stamp on a deep edge, a pixel round every stroke and two under it', () => {
+    const { context, log } = createRecordingContext(null);
+    drawText(createPainter(context), '-', {
+      x: 50,
+      y: 10,
+      color: 'gold',
+      scale: 2,
+      edged: 'deep',
+    });
+    const boxes = log
+      .filter((call) => call.startsWith('fillRect'))
+      .map((call) => call.slice(9, -1).split(',').map(Number));
+
+    expect(boxes).toEqual([
+      [49, 13, 4, 5],
+      [51, 13, 4, 5],
+      [53, 13, 4, 5],
+      [50, 14, 2, 2],
+      [52, 14, 2, 2],
+      [54, 14, 2, 2],
+    ]);
+  });
+});

@@ -1,5 +1,6 @@
 import { VIEW_WIDTH } from '../../../../src/config.js';
 import { knockOut } from '../../../../src/sim/combat/knock-out.js';
+import { isOneDeckLake } from './on-deck.js';
 
 const SCREEN_MARGIN = 8;
 
@@ -15,10 +16,14 @@ export function standingFoes(game) {
   );
 }
 
+// where the hero has one deck to stand on, a raider still coming up on his boat is met when he is alongside
+const isOutOfReach = ({ player, terrain }, { aboard }) =>
+  Boolean(aboard) && isOneDeckLake(terrain, player.x);
+
 export function nearestFoe(game) {
   const heroX = game.player.x;
   let best = null;
-  for (const foe of standingFoes(game)) {
+  for (const foe of standingFoes(game).filter((one) => !isOutOfReach(game, one))) {
     if (!best || Math.abs(foe.x - heroX) < Math.abs(best.x - heroX)) {
       best = foe;
     }

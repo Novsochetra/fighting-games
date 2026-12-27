@@ -76,7 +76,17 @@ function boardFromLake(game, { kind, side, boat }) {
   }
 }
 
-export function startAmbush(game, { kind, ambush, slot, side, cover, tell, spots, boat }) {
+// a wave that digs in where most of the road is stone names its `earth`, stretches of the road: its raiders
+// keep to the one nearest the hero
+function earthNear(game, earth) {
+  const { x } = leadHero(game);
+  const gap = ([from, to]) => Math.max(from - x, x - to, 0);
+
+  return earth?.reduce((best, span) => (gap(span) < gap(best) ? span : best));
+}
+
+export function startAmbush(game, raider) {
+  const { kind, ambush, slot, side, cover, tell, spots, boat, earth } = raider;
   if (ambush === 'surface') {
     surfaceIn(game, { kind, side, spots });
   } else if (ambush === 'hide') {
@@ -86,7 +96,7 @@ export function startAmbush(game, { kind, ambush, slot, side, cover, tell, spots
   } else if (ambush === 'boat') {
     boardFromLake(game, { kind, side, boat });
   } else {
-    burrowAt(game, { kind, x: burrowSpot(game, slot) });
+    burrowAt(game, { kind, x: burrowSpot(game, slot), earth: earthNear(game, earth) });
   }
 }
 

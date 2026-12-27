@@ -3,7 +3,7 @@ import { CRIMSON_STORM } from '../../data/ultimates/crimson-storm.js';
 import { clamp } from '../../lib/math.js';
 import { arenaBounds } from '../fighters/arena-bounds.js';
 import { shake } from '../fx/camera-fx.js';
-import { groundAt } from '../stage/terrain.js';
+import { footingAt } from '../stage/terrain.js';
 import { addBurst } from '../summons/bursts.js';
 import { hitEveryTarget } from './common.js';
 import { CROSS_AT, crossingAt, CUT_AT, FALL_AT } from './storm-timing.js';
@@ -21,7 +21,7 @@ function placeOf(game, player, { side, up }) {
   const { min, max } = arenaBounds(game, player);
   const x = clamp(middleOf(game) + side * crossReach, min, max);
 
-  return { x, y: groundAt(game.terrain, x) - up };
+  return { x, y: footingAt(game.terrain, x) - up };
 }
 
 // the painted cut rises to the right, and its mirror image to the left
@@ -79,7 +79,7 @@ function lightUp(game, { sprite, x, y, facing }, time) {
 
 function lightCrescent(game, player, time) {
   const x = middleOf(game);
-  const y = groundAt(game.terrain, player.x) - CRESCENT_UP;
+  const y = footingAt(game.terrain, player.x) - CRESCENT_UP;
   lightUp(game, { sprite: 'redstormCrescent', x, y, facing: player.facing }, time);
   shake(game, 3, FALL_AT - time);
   game.io.sfx('sever');

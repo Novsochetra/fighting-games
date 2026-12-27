@@ -20,6 +20,17 @@ body.touch-on .shell {
 
 body.touch-on .touch.live {
   display: block;
+  transition: opacity var(--duration-quick);
+}
+
+/* the road is summed up where the buttons lie, and there is nothing left to press them for */
+body.touch-on .touch.aside {
+  opacity: 0;
+}
+
+/* a hero stands under it (src/ui/screen/pad-gives-way.js); a filter, so a control keeps its own opacity */
+.touch .over-hero {
+  filter: opacity(0.4);
 }
 
 :root {

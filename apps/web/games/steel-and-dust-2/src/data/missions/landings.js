@@ -1,11 +1,13 @@
 import { GROUND_Y } from '../../config.js';
 
+// a pier stands on the road's line, or on a step above or below it: [kind, rise]
 function zoneLandings(spec, zone) {
   const landings = [];
   if (spec.lake && spec.piers) {
-    const [near, far] = spec.piers;
-    landings.push({ kind: near, x: zone.left + spec.lake[0], y: GROUND_Y });
-    landings.push({ kind: far, x: zone.left + spec.lake[1], y: GROUND_Y });
+    spec.piers.forEach((pier, end) => {
+      const [kind, rise = 0] = [pier].flat();
+      landings.push({ kind, x: zone.left + spec.lake[end], y: GROUND_Y - rise });
+    });
   }
 
   if (spec.raft) {

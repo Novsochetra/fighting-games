@@ -28,7 +28,7 @@ describe('the landings on the lake', () => {
     ]);
   });
 
-  it('lie at each lake, two on its banks, and one more in the pool of the Tonle Sap', () => {
+  it('lie at each lake that is crossed on the water, two on its banks, and one more in the pool of the Tonle Sap', () => {
     const withLandings = MISSIONS.filter((mission) => mission.landings.length);
     const lake = tonleSap.terrain.water.find((span) => span.lake);
 
@@ -37,6 +37,11 @@ describe('the landings on the lake', () => {
       'phnomDa',
       'samborPreiKuk',
       'bengMealea',
+      'preahKhan',
+    ]);
+    expect(withLandings[4].landings.map(({ kind }) => kind)).toEqual([
+      'pkFerryPostNear',
+      'pkFerryPostFar',
     ]);
     expect(tonleSap.landings.map((landing) => [landing.kind, landing.x])).toEqual([
       ['pierMarket', lake.from],

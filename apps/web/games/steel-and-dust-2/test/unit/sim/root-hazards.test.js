@@ -1,38 +1,11 @@
 import { describe, expect, it } from 'vitest';
+import { FX_COLORS } from '../../../src/art/fx-colors.js';
 import { FALLING_BLOCK } from '../../../src/data/falling-blocks.js';
 import { FX_SPRITES } from '../../../src/data/fx-sprites.js';
-import {
-  createFallingBlocks,
-  updateFallingBlocks,
-} from '../../../src/sim/hazards/falling-blocks.js';
 import { createRootStrikes, updateRootStrikes } from '../../../src/sim/hazards/root-strikes.js';
-import {
-  PROP_WARN,
-  createTimberProps,
-  knockProp,
-  timberPropsIn,
-  updateTimberProps,
-} from '../../../src/sim/hazards/timber-props.js';
-import { strikeLakeProps } from '../../../src/sim/hazards/lake-strikes.js';
 import { groundAt } from '../../../src/sim/stage/terrain.js';
+import { blockGame, runBlocks } from '../../support/block-game.js';
 import { createTerrainGame } from '../../support/terrain-game.js';
-
-function blockGame(stays) {
-  const game = createTerrainGame({ ground: [[0, 0]] });
-  game.terrain = { ...game.terrain, platforms: [...game.terrain.platforms] };
-  game.fallingBlocks = createFallingBlocks([
-    { x: 300, trigger: 200, stays, ceiling: 40, floor: 184 },
-  ]);
-  game.player.x = 100;
-
-  return game;
-}
-
-function runBlocks(game, ticks) {
-  for (let i = 0; i < ticks; i++) {
-    updateFallingBlocks(game);
-  }
-}
 
 describe('a block the roots let go', () => {
   it('hangs until the lead hero passes its trigger, warns, falls and stays as a step', () => {
@@ -52,6 +25,47 @@ describe('a block the roots let go', () => {
     expect(game.terrain.platforms.at(-1)).toMatchObject({ x: 284, y: 152, width: 32 });
   });
 
+  it('gives the warning it has of its own, with a crack', () => {
+    const game = blockGame(false);
+    const heard = [];
+    game.io.sfx = (key) => heard.push(key);
+    game.fallingBlocks[0].warn = 60;
+    game.player.x = 210;
+
+    runBlocks(game, 60);
+
+    expect(game.fallingBlocks[0].state).toBe('warning');
+    expect(heard).toEqual(['stoneCrack']);
+
+    runBlocks(game, 1);
+
+    expect(game.fallingBlocks[0].state).toBe('falling');
+  });
+
+  it('leaves a step of its own size where it has one', () => {
+    const game = blockGame(true);
+    game.fallingBlocks[0].size = [24, 20];
+    game.player.x = 210;
+
+    runBlocks(game, FALLING_BLOCK.warnStays + 60);
+
+    expect(game.terrain.platforms.at(-1)).toMatchObject({ x: 288, y: 164, width: 24 });
+  });
+
+  it("lands in a root's earth, or in the dust its road has of its own", () => {
+    const dustOf = (dust) => {
+      const game = blockGame(true);
+      Object.assign(game.fallingBlocks[0], { dust });
+      game.player.x = 210;
+      runBlocks(game, FALLING_BLOCK.warnStays + 60);
+
+      return new Set(game.particles.map(({ color }) => color));
+    };
+
+    expect(dustOf()).toEqual(new Set([FX_COLORS.rootDust]));
+    expect(dustOf('lateriteDust')).toEqual(new Set([FX_COLORS.lateriteDust]));
+  });
+
   it('strikes the hero under it, and one that shatters leaves nothing behind', () => {
     const game = blockGame(false);
     game.player.x = 300;
@@ -62,145 +76,6 @@ describe('a block the roots let go', () => {
     expect(game.fallingBlocks[0].state).toBe('gone');
     expect(game.player.hp).toBeLessThan(hp);
     expect(game.terrain.platforms).toHaveLength(0);
-  });
-});
-
-describe('a timber prop', () => {
-  it('stands in the way of a blow, falls at one, and drops its block where it stood', () => {
-    const game = blockGame(false);
-    game.timberProps = createTimberProps([{ x: 400, floor: 184 }]);
-    const swing = { x: 390, y: 150, width: 20, height: 20 };
-
-    expect(timberPropsIn(game, swing)).toHaveLength(1);
-
-    knockProp(game, game.timberProps[0]);
-
-    expect(timberPropsIn(game, swing)).toHaveLength(0);
-    expect(game.fallingBlocks.at(-1)).toMatchObject({ x: 400, state: 'falling', reach: 36 });
-  });
-
-  it('gives its block its own look, and crumbs and dust if it says so', () => {
-    const game = { ...blockGame(false), fxSeed: 3 };
-    game.fallingBlocks = [];
-    game.timberProps = createTimberProps([{ x: 400, floor: 184, look: 'b', crumbs: true }]);
-
-    knockProp(game, game.timberProps[0]);
-    runBlocks(game, 60);
-
-    const [block] = game.fallingBlocks;
-    expect(block.look).toBe('b');
-    expect(Number.isFinite(block.landedAt)).toBe(true);
-    expect(game.particles.some(({ kind }) => kind === 'lump')).toBe(true);
-  });
-
-  it('leaves its block at rest on the road where it stood, and nothing to stand on', () => {
-    const game = blockGame(false);
-    game.fallingBlocks = [];
-    game.timberProps = createTimberProps([{ x: 400, floor: 184 }]);
-
-    knockProp(game, game.timberProps[0]);
-    runBlocks(game, 60);
-
-    expect(game.fallingBlocks).toEqual([expect.objectContaining({ state: 'rested', y: 184 })]);
-    expect(game.terrain.platforms).toHaveLength(0);
-  });
-
-  it('leaves a block that stays as a step where it stood, its own size, held by no root', () => {
-    const game = blockGame(false);
-    game.fallingBlocks = [];
-    game.timberProps = createTimberProps([
-      { x: 400, floor: 184, stays: true, size: [28, 24] },
-      { x: 500, floor: 184, stays: true },
-    ]);
-
-    game.timberProps.forEach((prop) => knockProp(game, prop));
-
-    expect(game.fallingBlocks[0].y).toBe(144);
-
-    runBlocks(game, 60);
-
-    expect(game.fallingBlocks.map(({ state }) => state)).toEqual(['landed', 'landed']);
-    expect(game.terrain.platforms).toEqual([
-      { x: 386, y: 160, width: 28, kind: 'fallenBlock' },
-      { x: 484, y: 152, width: 32, kind: 'fallenBlock' },
-    ]);
-  });
-
-  it('is knocked out by a blow that lands on it', () => {
-    const game = blockGame(false);
-    game.timberProps = createTimberProps([{ x: 400, floor: 184 }]);
-    const blocks = game.fallingBlocks.length;
-
-    strikeLakeProps(
-      game,
-      { x: 390, y: 150, width: 20, height: 20 },
-      { direction: 1, struck: new Set() },
-    );
-
-    expect(game.timberProps[0].state).not.toBe('standing');
-    expect(game.fallingBlocks).toHaveLength(blocks + 1);
-  });
-});
-
-describe('a timber prop that warns before its block comes down', () => {
-  const warnedGame = (prop = {}) => {
-    const sounds = [];
-    const game = blockGame(false);
-    game.io = { ...game.io, sfx: (key) => sounds.push(key) };
-    game.fallingBlocks = [];
-    game.timberProps = createTimberProps([{ x: 400, floor: 184, warns: true, ...prop }]);
-    knockProp(game, game.timberProps[0]);
-
-    return { game, sounds };
-  };
-
-  const runProps = (game, ticks) => {
-    for (let i = 0; i < ticks; i++) {
-      updateTimberProps(game);
-      updateFallingBlocks(game);
-    }
-  };
-
-  it('creaks and leans with its block still on it, then lets it go', () => {
-    const { game, sounds } = warnedGame();
-    runProps(game, PROP_WARN - 1);
-
-    expect(game.timberProps[0].state).toBe('giving');
-    expect(game.fallingBlocks).toEqual([]);
-    expect(sounds).toEqual(['creak']);
-
-    runProps(game, 1);
-
-    expect(game.timberProps[0].state).toBe('fallen');
-    expect(game.fallingBlocks).toEqual([expect.objectContaining({ x: 400, state: 'falling' })]);
-    expect(sounds).toEqual(['creak', 'timber']);
-  });
-
-  it('takes no second blow while it gives', () => {
-    const { game } = warnedGame();
-    runProps(game, 5);
-
-    expect(timberPropsIn(game, { x: 390, y: 150, width: 20, height: 20 })).toEqual([]);
-  });
-
-  it('gives a hero on foot the time to walk out from under it', () => {
-    const { game } = warnedGame({ stays: true, size: [40, 32] });
-    game.player.x = 400;
-    runProps(game, PROP_WARN);
-    game.player.x = 400 + 20 + 16;
-    runProps(game, 60);
-
-    expect(game.fallingBlocks[0].state).toBe('landed');
-    expect(game.player.hp).toBe(game.player.maxHp);
-  });
-
-  it('strikes no wider than the block it holds, and still strikes who stays under it', () => {
-    const { game } = warnedGame({ stays: true, size: [40, 32] });
-    game.player.x = 400;
-    runProps(game, PROP_WARN + 60);
-
-    expect(game.fallingBlocks[0].reach).toBe(20);
-    expect(game.player.hp).toBeLessThan(game.player.maxHp);
   });
 });
 

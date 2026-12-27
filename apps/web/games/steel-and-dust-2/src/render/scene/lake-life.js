@@ -10,8 +10,10 @@ import { drawLakeFrame } from './lake-sprites.js';
 const FLOCK_SALT = 5100;
 const FISH_FRAMES = 4;
 
+const isWet = (span) => Boolean(span.lake && !span.dry);
+
 const lakeOnScreen = (water, cameraX) =>
-  water.some((span) => span.lake && span.to > cameraX && span.from < cameraX + VIEW_WIDTH);
+  water.some((span) => isWet(span) && span.to > cameraX && span.from < cameraX + VIEW_WIDTH);
 
 function drawFlock(context, sheets, { tick, cameraX, wash }) {
   const period = Math.floor(tick / LAKE_LIFE.flockEvery);
@@ -75,7 +77,7 @@ function flockShare({ from, to, egrets }, cameraX) {
 // out mid-flight as the lake's last stretch leaves the screen
 export function drawLakeLife(painter, { game, sheets, cameraX }) {
   const water = game.terrain.water ?? [];
-  const lake = water.find((span) => span.lake);
+  const lake = water.find(isWet);
   if (!lake) {
     return;
   }

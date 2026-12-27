@@ -63,6 +63,20 @@ describe("a road's way out and way in", () => {
     });
   }
 
+  const sequels = MISSIONS.slice(12).filter(({ entry }) => DOOR_SPRITES[entry]);
+
+  it.each(sequels.map(({ name, entry }) => [name, entry]))(
+    'sets the hero on the road where the painted base of the door %s opens on ends',
+    (_name, entry) => {
+      const { file, feetY, doorway } = PROP_SPRITES[entry];
+      const { width, height, alpha } = readPngAlpha(join(PROPS, file));
+      const row = Math.min(height, feetY) - 1;
+      const baseEnd = Array.from({ length: width }, (_, x) => x).findLast((x) => alpha(x, row)) + 1;
+
+      expect(Math.abs(doorway.steps[0] - baseEnd)).toBeLessThanOrEqual(2);
+    },
+  );
+
   for (const mission of gates) {
     const wall = mission.props.at(-1);
 

@@ -38,6 +38,18 @@ export const HINTS = {
     keys: 'light hits fill the bar: each heavy uses a little, a ULT uses half',
     touch: 'ATTACK hits fill the bar: each HEAVY uses a little, a ULT uses half',
   },
+  feather: {
+    keys: 'hit a feather to send it back at Krut, even on his perch',
+    touch: 'hit a feather to send it back at Krut, even on his perch',
+  },
+  shelter: {
+    keys: 'his eyes light in the dust: hide behind a stone, or jump',
+    touch: 'his eyes light in the dust: hide behind a stone, or JUMP',
+  },
+  bolt: {
+    keys: 'jump or dash over bolts, or hit them back',
+    touch: 'JUMP or DASH over bolts, or hit them back',
+  },
   sling: {
     keys: 'jump or dash over thrown knives, or hit them back',
     touch: 'JUMP or DASH over thrown knives, or hit them back',

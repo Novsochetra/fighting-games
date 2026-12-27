@@ -6,7 +6,7 @@ import { shake } from '../fx/camera-fx.js';
 
 const POSE_LAST_FRAME = 8;
 
-// a lion that is stone is none of them: the blows meant for it go to the one awake
+// a boss who is stone is none of them: the blows meant for one lion go to the other, awake
 export function ultTargets(game) {
   const left = game.camera.x - 8;
   const right = game.camera.x + VIEW_WIDTH + 8;

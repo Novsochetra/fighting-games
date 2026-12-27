@@ -6,6 +6,7 @@ import { isConvoy } from '../../sim/hazards/boat-motion.js';
 import { entriesOf, hangingRow, hangOf } from './ferry-rope-hang.js';
 import { drawRopeRipples } from './ferry-rope-ripples.js';
 import { drawRopeRags } from './rope-rags.js';
+import { drawTwistedStretch } from './rope-twist.js';
 
 const CREAK_TICKS = 11;
 const WET_ROWS = 6;
@@ -24,20 +25,29 @@ function landingPost(landing) {
   return ropeAt ? [onPost(landing, { ropeAt, left: anchorX, top: anchorY })] : [];
 }
 
+// a boat may hold it by more posts than one (`ropeAt` a list), so it runs on between them
+const wheelsOf = (ropeAt) => (Array.isArray(ropeAt[0]) ? ropeAt : [ropeAt]);
+
+// a road may have boats of other rides on it, moored or yet to come: hers is the one with a post for the rope
+export const ferryOf = (boats) =>
+  (boats ?? []).find((boat) => isConvoy(boat) && BOAT_KINDS[boat.kind].ropeAt);
+
 const isHauled = (ferry) => ferry.sailing && ferry.x < ferry.mooring;
 
 // the stretches of the rope a ferry is hauled over on, from the near landing's post to the wheel on
-// the ferry and from there to the far landing's; it trembles while she is hauled
+// the ferry (`ropeAt`) and from there to the far landing's; it trembles while she is hauled
 function stretchesOf({ boats, landings, tick }) {
-  const ferry = (boats ?? []).find((boat) => isConvoy(boat) && BOAT_KINDS[boat.kind].ropeAt);
+  const ferry = ferryOf(boats);
   const ashore = (landings ?? []).flatMap(landingPost);
   if (!ferry || !ashore.length) {
     return [];
   }
 
   const { ropeAt, deckLeft, topY, rope } = BOAT_KINDS[ferry.kind];
-  const wheel = onPost(ferry, { ropeAt, left: deckLeft, top: topY });
-  const posts = [...ashore, wheel].sort((first, second) => first.x - second.x);
+  const wheels = wheelsOf(ropeAt).map((at) =>
+    onPost(ferry, { ropeAt: at, left: deckLeft, top: topY }),
+  );
+  const posts = [...ashore, ...wheels].sort((first, second) => first.x - second.x);
   const hauled = isHauled(ferry);
   const sway = hauled ? Math.sin(tick / CREAK_TICKS) * 0.8 : 0;
 
@@ -61,6 +71,11 @@ function drawStretch(painter, { hang, rope, near, tick, cameraX }) {
   const inks = ROPE_INKS[rope.inks];
   const start = Math.max(hang.from.x, cameraX);
   const end = Math.min(hang.to.x, cameraX + VIEW_WIDTH);
+  if (rope.twisted) {
+    drawTwistedStretch(painter, { hang, start, end, inks });
+    return;
+  }
+
   let last = hangingRow(hang, start);
   for (let x = start; x < end; x++) {
     const row = hangingRow(hang, x);

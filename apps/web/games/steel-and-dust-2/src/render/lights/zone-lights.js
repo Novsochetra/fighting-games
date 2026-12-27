@@ -1,5 +1,7 @@
 import { PAINTED_THEMES } from '../../art/painted-themes/index.js';
 import { VIEW_WIDTH } from '../../config.js';
+import { shareSeen } from '../scene/ambient/light-sprites.js';
+import { laidWith } from '../scene/layer-laying.js';
 import { drawCone } from './cones.js';
 import { drawWash } from './washes.js';
 
@@ -29,13 +31,25 @@ function drawZone(painter, { zone, colors, cameraX, tick, lit }) {
   }
 }
 
-function drawGlows(context, { zone, pieces, cameraX }) {
+// one with `frames` plays them, each such light on a beat of its own
+function frameOf(art, { x }, tick) {
+  if (!art?.frames?.length || !art.period) {
+    return art;
+  }
+
+  return art.frames[Math.floor((tick + Math.round(x) * 7) / art.period) % art.frames.length];
+}
+
+// one that lies there for as long as what throws it is in sight (`seen`, camera offsets of its zone) comes and goes with it
+function drawGlows(context, { zone, pieces, cameraX, tick }) {
   for (const glow of zone.lights.filter((light) => light.kind === 'glow')) {
-    const art = pieces?.[glow.piece];
+    const art = frameOf(pieces?.[glow.piece], glow, tick);
     const half = art?.ready ? art.image.width / 2 : 0;
-    if (half && inView(glow.x - half, glow.x + half, cameraX)) {
+    const share = shareSeen(glow, cameraX - zone.left);
+    if (half && share > 0 && inView(glow.x - half, glow.x + half, cameraX)) {
       const top = Math.round(glow.y - art.image.height / 2);
-      context.drawImage(art.image, Math.round(glow.x - half), top);
+      const left = Math.round(glow.x - half);
+      laidWith(context, { alpha: share }, () => context.drawImage(art.image, left, top));
     }
   }
 }
@@ -52,7 +66,7 @@ export function drawZoneLights(painter, { game, mission, cameraX, pieces = null 
     if (zone.lights) {
       const lit = game.stage.zoneIndex === index && game.stage.exit?.phase === 'wait';
       drawZone(painter, { zone, colors, cameraX, tick: game.tickCount, lit });
-      drawGlows(painter.context, { zone, pieces, cameraX });
+      drawGlows(painter.context, { zone, pieces, cameraX, tick: game.tickCount });
     }
   });
 }

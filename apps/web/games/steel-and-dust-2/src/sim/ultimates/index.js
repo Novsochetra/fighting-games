@@ -5,6 +5,8 @@ import { themeOf } from '../fighters/hero-colors.js';
 import { shake } from '../fx/camera-fx.js';
 import { buzz } from '../fx/haptics.js';
 import { addSparks } from '../fx/particles.js';
+import { placeOnGround } from '../fighters/terrain-motion.js';
+import { waterAt } from '../stage/terrain.js';
 import { runAbsoluteZero } from './absolute-zero.js';
 import { runBlueCyclone } from './blue-cyclone.js';
 import { runCrimsonStorm } from './crimson-storm.js';
@@ -49,8 +51,18 @@ export function startUlt(game, player) {
   addSparks(game, { x: player.x, y: player.y - 24, count: 16, color, speed: 3.4 });
 }
 
+// a rush over a lake may end beside the deck it began on, and he would drop off it
+function setDown({ terrain }, player) {
+  if (waterAt(terrain, player.x)?.footing !== undefined) {
+    placeOnGround(terrain, player);
+  }
+}
+
 // each hero runs its own ultimate; the world stands still while its cut-in plays
 export function updateUlt(game, player) {
   const time = ++player.stateTime;
   RUN_BY_HERO[heroById(heroIdOf(game, player)).id](game, player, time);
+  if (player.state !== 'ult') {
+    setDown(game, player);
+  }
 }

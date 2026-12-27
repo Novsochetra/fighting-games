@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { drawInFront } from '../../../../src/render/draw-world.js';
+import { drawInFront } from '../../../../src/render/draw-in-front.js';
 import {
   drawFightOver,
   fightersAboard,
@@ -7,7 +7,7 @@ import {
   sceneWithoutFight,
 } from '../../../../src/render/ride/ride-fight.js';
 
-vi.mock('../../../../src/render/draw-world.js', () => ({ drawInFront: vi.fn() }));
+vi.mock('../../../../src/render/draw-in-front.js', () => ({ drawInFront: vi.fn() }));
 
 const hero = { side: 'player' };
 const raider = { side: 'enemy', onRide: true };

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { LAKE_COLORS } from '../../../../src/art/lake-colors.js';
+import { LAKE_COLORS, ROPE_INKS } from '../../../../src/art/lake-colors.js';
 import { BOAT_DECK_Y, BOAT_KINDS, LAKE } from '../../../../src/data/boats.js';
 import { LAKE_SPRITES } from '../../../../src/data/lake-sprites.js';
 import { createPainter } from '../../../../src/render/painter.js';
@@ -10,7 +10,9 @@ const LANDINGS = [
   { kind: 'pdStageNear', x: 100, y: BOAT_DECK_Y },
   { kind: 'pdStageFar', x: 700, y: BOAT_DECK_Y },
 ];
-const STRANDS = ['rope', 'ropeLight', 'ropeWet', 'ropeWetLight'].map((name) => LAKE_COLORS[name]);
+const { rope, ropeLight, ropeWet, ropeWetLight } = LAKE_COLORS;
+const TWISTED = ROPE_INKS.evening;
+const STRANDS = [rope, ropeLight, ropeWet, ropeWetLight, TWISTED.light, TWISTED.body];
 const ferryAt = (x) => ({ kind: 'pdFerry', x, y: BOAT_DECK_Y, width: 112, mooring: 588 });
 
 function rowsOf(boats, { cameraX = 0, landings = LANDINGS, tick = 0 } = {}) {
@@ -23,8 +25,10 @@ function rowsOf(boats, { cameraX = 0, landings = LANDINGS, tick = 0 } = {}) {
     if (call.startsWith('fillStyle=')) {
       color = call.slice('fillStyle='.length);
     } else if (call.startsWith('fillRect(') && STRANDS.includes(color)) {
-      const [x, y, , height] = call.slice('fillRect('.length, -1).split(',').map(Number);
-      rows[x] = y + height - 1;
+      const [x, y, width, height] = call.slice('fillRect('.length, -1).split(',').map(Number);
+      for (let i = 0; i < width; i++) {
+        rows[x + i] = y + height - 1;
+      }
     }
   }
 
@@ -105,5 +109,98 @@ describe("the ferry's rope", () => {
     expect(rowsOf([{ ...boat, kind: 'ferry' }])).toEqual({});
     expect(rowsOf([boat], { landings: [] })).toEqual({});
     expect(rowsOf(undefined)).toEqual({});
+  });
+});
+
+const POSTS = [
+  { kind: 'pkFerryPostNear', x: 100, y: BOAT_DECK_Y },
+  { kind: 'pkFerryPostFar', x: 700, y: BOAT_DECK_Y },
+];
+const RAFT = BOAT_KINDS.ropeRaft;
+const raftAt = (x) => ({ kind: 'ropeRaft', x, y: BOAT_DECK_Y, width: 96, mooring: 604 });
+
+describe('the light rope of a raft', () => {
+  const boat = raftAt(300);
+  const rows = rowsOf([boat], { landings: POSTS });
+  const heads = RAFT.ropeAt.map((ropeAt) =>
+    wheelOf({ ropeAt }, boat, { left: RAFT.deckLeft, top: RAFT.topY }),
+  );
+
+  it('runs from post to post over the heads of both on the raft, with no column left out', () => {
+    const { pkFerryPostNear: near, pkFerryPostFar: far } = LAKE_SPRITES;
+    const [from] = wheelOf(near, POSTS[0], { left: near.anchorX, top: near.anchorY });
+    const [to] = wheelOf(far, POSTS[1], { left: far.anchorX, top: far.anchorY });
+    const columns = Object.keys(rows).map(Number);
+
+    expect(heads.slice(0, 1).map(([x]) => rows[x])).toEqual([heads[0][1]]);
+    expect([Math.min(...columns), columns.length]).toEqual([from, Math.min(384, to) - from]);
+  });
+
+  // near its post it hangs steeper than a row a column, and lay there in crumbs
+  it('holds together where it is steep', () => {
+    const { context, log } = createRecordingContext(null);
+    drawFerryRope(createPainter(context), {
+      ...{ boats: [raftAt(118)], landings: POSTS, cameraX: 0, tick: 0 },
+    });
+    const taken = new Set();
+    for (const call of log.filter((line) => line.startsWith('fillRect('))) {
+      const [x, y, width, height] = call.slice('fillRect('.length, -1).split(',').map(Number);
+      for (let i = 0; i < width * height; i++) {
+        taken.add(`${x + (i % width)},${y + Math.floor(i / width)}`);
+      }
+    }
+
+    const reached = new Set();
+    const next = [[...taken][0]];
+    while (next.length) {
+      const cell = next.pop();
+      if (taken.has(cell) && !reached.has(cell)) {
+        reached.add(cell);
+        const [x, y] = cell.split(',').map(Number);
+        next.push(`${x - 1},${y}`, `${x + 1},${y}`, `${x},${y - 1}`, `${x},${y + 1}`);
+      }
+    }
+
+    expect(reached.size).toBe(taken.size);
+  });
+
+  it('keeps its dark edge beside it where it is steep', () => {
+    const { context, log } = createRecordingContext(null);
+    drawFerryRope(createPainter(context), {
+      ...{ boats: [raftAt(100)], landings: POSTS, cameraX: 0, tick: 0 },
+    });
+    const tall = log.findIndex((line) => /^fillRect\([^)]*,1,[2-9]\)$/.test(line));
+
+    expect(tall).toBeGreaterThan(0);
+    expect(log.slice(0, tall).findLast((line) => line.startsWith('fillStyle='))).toBe(
+      `fillStyle=${TWISTED.edge}`,
+    );
+  });
+
+  // drawn a column at a time, its seams showed while the picture shook, and it looked dotted
+  it('is one piece as long as it lies on one row', () => {
+    const { context, log } = createRecordingContext(null);
+    drawFerryRope(createPainter(context), { boats: [boat], landings: POSTS, cameraX: 0, tick: 0 });
+    const lengthsOf = (color) => {
+      const from = log.map((line, i) => (line === `fillStyle=${color}` ? i + 1 : -1));
+
+      return from.map((i) => /,(\d+),1\)$/.exec(log[i])).map((found) => Number(found?.[1] ?? 0));
+    };
+
+    expect(Math.max(...lengthsOf(TWISTED.body))).toBeGreaterThan(20);
+    expect(Math.max(...lengthsOf(TWISTED.edge))).toBeGreaterThan(20);
+  });
+
+  it('hangs between them, clear of the water', () => {
+    const [stern, bow] = heads;
+    const middle = rows[Math.round((stern[0] + Math.min(bow[0], 383)) / 2)];
+
+    expect(middle).toBeGreaterThan((stern[1] + bow[1]) / 2);
+    expect(Math.max(...Object.values(rows))).toBeLessThan(BOAT_DECK_Y);
+  });
+
+  it('follows the raft over', () => {
+    const [[x, y]] = heads;
+    expect(rowsOf([raftAt(400)], { landings: POSTS, cameraX: 200 })[x + 100]).toBe(y);
   });
 });

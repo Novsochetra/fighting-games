@@ -1,5 +1,11 @@
+import { forgetOldRun, headHome, sinceLeft, watchFor } from './tile-startling.js';
+
+// `after`: how long it takes to start once somebody is near, so that a flock is no row of twins;
+// `way`: -1 or 1 for one that always leaves to the left or to the right, and not away from them
 const FLIGHT = {
   near: 70,
+  after: 0,
+  way: null,
   speed: 2.1,
   rise: 1.2,
   ticks: 200,
@@ -11,65 +17,6 @@ const FLIGHT = {
 // a bird gathers pace over this many ticks after it leaves the ground
 const GATHER = 24;
 const FADE = 20;
-
-const isHero = (fighter) => fighter.side === 'player';
-const isStoneAgain = (fighter) => fighter.yielding?.phase === 'rest';
-// a giant who comes up out of the water beside a bird is as good a reason to leave
-const startles = (fighter) =>
-  isHero(fighter) || Boolean(fighter.def?.wades && !isStoneAgain(fighter));
-
-// a run starts with heroes of its own, and with its birds back where they stood
-function forgetOldRun(piece, look) {
-  if (piece.startledBy && !look.fighters.includes(piece.startledBy)) {
-    settle(piece);
-  }
-}
-
-const settle = (piece) =>
-  Object.assign(piece, { startledBy: null, leftAt: null, away: null, homeAt: null });
-
-const middleOf = ({ left, art }) => left + art.image.width / 2;
-
-const startlerNear = (piece, look, near) =>
-  look.fighters.find(
-    (fighter) => startles(fighter) && Math.abs(fighter.x - middleOf(piece)) < near,
-  );
-
-// one that `comesBack` flies home the way it left, over so many ticks, once the giant who startled it
-// is stone again and nobody stands where it stood
-function headHome(piece, look, { ticks, near, comesBack }) {
-  const isGone = piece.startledBy && look.tick - piece.leftAt >= ticks;
-  if (!comesBack || !isGone) {
-    return;
-  }
-
-  if (!piece.homeAt && look.fighters.some(isStoneAgain) && !startlerNear(piece, look, near)) {
-    piece.homeAt = look.tick + comesBack;
-  }
-
-  if (piece.homeAt && look.tick >= piece.homeAt) {
-    settle(piece);
-  }
-}
-
-// ticks it has been away from its perch, counted down again on its way home
-function sinceLeft(piece, look) {
-  if (!piece.startledBy) {
-    return null;
-  }
-
-  return piece.homeAt ? piece.homeAt - look.tick : look.tick - piece.leftAt;
-}
-
-// what it keeps is a hero, who is there as long as the run is, even where a giant startled it
-function watchFor(piece, look, near) {
-  const close = startlerNear(piece, look, near);
-  if (close && !piece.startledBy) {
-    const away = middleOf(piece) < close.x ? -1 : 1;
-    const startledBy = look.fighters.find(isHero) ?? close;
-    Object.assign(piece, { startledBy, leftAt: look.tick, away });
-  }
-}
 
 // its frames in turn: it sits on the first `rests`, plays the leap once, then beats its last
 // `wings` for as long as it is seen
@@ -124,9 +71,9 @@ export function drawTakingOff(context, { piece, look }) {
   const flight = flightOf(art);
   forgetOldRun(piece, look);
   headHome(piece, look, flight);
-  watchFor(piece, look, flight.near);
+  watchFor(piece, look, flight);
 
-  const since = sinceLeft(piece, look);
+  const since = sinceLeft(piece, look, flight);
   if (since !== null && since >= flight.ticks) {
     return;
   }

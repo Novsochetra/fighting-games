@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { MISSIONS } from '../../../src/data/missions/index.js';
+import { updateZones } from '../../../src/sim/stage/zones.js';
 import { stand } from '../../support/ride-game.js';
 import { routeGame } from '../../support/route-walker.js';
 import { runTicks } from '../../support/test-game.js';
@@ -70,5 +71,45 @@ describe('the waves of a zone', () => {
         from,
       ).toBe(true);
     }
+  });
+
+  // so many raiders of the wave before still stand as the hero walks up to where it comes `atLatest`
+  const comesThough = (left) => {
+    const mission = MISSIONS.find(({ zones }) =>
+      zones.some(({ waves = [] }) => waves.some(({ atLatest }) => atLatest)),
+    );
+    const zoneIndex = mission.zones.findIndex(({ waves = [] }) =>
+      waves.some((wave) => wave.atLatest),
+    );
+    const zone = mission.zones[zoneIndex];
+    const waveIndex = zone.waves.findIndex(({ atLatest }) => atLatest);
+    const wave = zone.waves[waveIndex];
+    const { game } = routeGame(mission.theme, zoneIndex);
+    const { player } = game;
+    const others = Array.from({ length: wave.atLatest.left + left }, () => ({
+      ...{ side: 'enemy', state: 'down', def: {}, x: player.x },
+    }));
+    Object.assign(game, { arena: { left: zone.left, right: zone.right } });
+    Object.assign(game.stage, { zoneIndex, waveIndex: waveIndex - 1, waveDelay: 0 });
+    game.stage.spawnQueue = [];
+    game.stage.posted = zoneIndex;
+
+    const comesAt = (x) => {
+      game.stage.waveIndex = waveIndex - 1;
+      player.x = x;
+      game.fighters = [player, ...others];
+      for (let i = 0; i < 60; i++) {
+        updateZones(game);
+      }
+
+      return game.stage.waveIndex === waveIndex;
+    };
+
+    return { before: comesAt(wave.atLatest.at - 4), by: comesAt(wave.atLatest.at) };
+  };
+
+  it('comes at the latest where it says, though more than one raider still stands', () => {
+    expect(comesThough(0)).toEqual({ before: false, by: true });
+    expect(comesThough(1)).toEqual({ before: false, by: false });
   });
 });

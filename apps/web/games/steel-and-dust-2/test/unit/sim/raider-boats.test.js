@@ -173,6 +173,34 @@ describe("the raiders' own boats on a lake", () => {
     expect(outside - second.x).toBeCloseTo(second.width);
   });
 
+  it('lie half over the deck they make for, or end on with only their bow over it', () => {
+    const over = ['speedboat', 'pdPunt'].map((kind) => {
+      const game = chaseWith(kind);
+      launch(game, 1);
+      const [boat] = boatsOf(game);
+      run(game, boat, 200);
+
+      return boat.target.x + boat.target.width - boat.x;
+    });
+
+    expect(over).toEqual([BOAT_KINDS.speedboat.width / 2, BOAT_KINDS.pdPunt.bowOver]);
+  });
+
+  it('race at the pace of their kind', () => {
+    const paces = ['spCanoe', 'speedboat'].map((kind) => {
+      const game = chaseWith(kind);
+      launch(game, 1);
+      const [boat] = boatsOf(game);
+      const { x } = boat;
+      run(game, boat, 1);
+
+      return x - boat.x;
+    });
+
+    expect(paces[0]).toBeCloseTo(BOAT_KINDS.spCanoe.speed);
+    expect(paces[1]).toBe(BOAT.raceSpeed);
+  });
+
   it('keep off the landings: a poled boat berths on the water, and leaves over it', () => {
     const game = chaseWith('pdLongboat');
     const lake = game.terrain.water.find((span) => span.lake);

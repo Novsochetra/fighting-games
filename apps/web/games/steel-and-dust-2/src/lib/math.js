@@ -10,6 +10,9 @@ export function clamp(value, min, max) {
   return value;
 }
 
+// how far a value has come from one bound to the other, 0 before the first and 1 past the second
+export const shareOver = ([from, to], value) => clamp((value - from) / (to - from), 0, 1);
+
 export function randomBetween(min, max) {
   return min + Math.random() * (max - min);
 }

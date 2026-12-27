@@ -11,6 +11,8 @@ const OPTIONS = [
   'jolt',
   'board',
   'standAboard',
+  'dropPose',
+  'leavesStones',
   'fights',
   'driftOver',
   'carriesOn',

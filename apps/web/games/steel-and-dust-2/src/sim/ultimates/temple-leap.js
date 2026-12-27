@@ -1,7 +1,7 @@
 import { THOUSAND_CUTS } from '../../data/ultimates/thousand-cuts.js';
 import { clamp } from '../../lib/math.js';
 import { arenaBounds } from '../fighters/arena-bounds.js';
-import { groundAt } from '../stage/terrain.js';
+import { footingAt } from '../stage/terrain.js';
 import { ultTargets } from './common.js';
 import { SWORD_ROW } from './cut-timing.js';
 
@@ -51,7 +51,7 @@ function startLeap(game, player) {
     fromX: player.x,
     fromY: player.y,
     toX,
-    toY: groundAt(game.terrain, toX),
+    toY: footingAt(game.terrain, toX),
   };
 }
 

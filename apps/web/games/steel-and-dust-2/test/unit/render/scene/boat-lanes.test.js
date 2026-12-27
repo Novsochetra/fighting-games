@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { FX_COLORS } from '../../../../src/art/fx-colors.js';
 import { BOAT_DECK_Y, BOAT_KINDS } from '../../../../src/data/boats.js';
+import { MISSIONS } from '../../../../src/data/missions/index.js';
 import { createPainter } from '../../../../src/render/painter.js';
 import { drawBoatLanes } from '../../../../src/render/scene/boat-lanes.js';
 import { loadBoatSprites } from '../../../../src/render/scene/boats.js';
@@ -24,9 +25,9 @@ const boatOf = (kind, extra = {}) => ({
   ...extra,
 });
 
-function record(boats, wash) {
+function record(boats, wash, played = {}) {
   const { context, log } = createRecordingContext(null);
-  const game = { tickCount: 0, boats, terrain: { water: [{ ...lake, wash }] } };
+  const game = { tickCount: 0, boats, terrain: { water: [{ ...lake, wash }] }, ...played };
   drawBoatLanes(createPainter(context), { game, cameraX: 0, boatSheets, lakeSheets, halo });
 
   return log;
@@ -75,5 +76,15 @@ describe('the lanes of the boats', () => {
 
     expect(new Set(rows).size).toBeGreaterThan(1);
     expect(rows[0]).toBeLessThan(rows[rows.length - 1]);
+  });
+
+  // Bug: the last zone done, the stage counts one more, and the picture stopped with an error.
+  it('are drawn after the last zone of a mission too', () => {
+    const missionIndex = MISSIONS.length - 1;
+    const stage = { zoneIndex: MISSIONS[missionIndex].zones.length };
+
+    expect(record([boatOf('ferry')], undefined, { missionIndex, stage })).toEqual(
+      record([boatOf('ferry')]),
+    );
   });
 });

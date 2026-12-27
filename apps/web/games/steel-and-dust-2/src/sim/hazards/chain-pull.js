@@ -5,6 +5,7 @@ import { startMove } from '../fighters/actions.js';
 import { isFlat } from '../fighters/terrain-motion.js';
 import { shake } from '../fx/camera-fx.js';
 import { addSparks } from '../fx/particles.js';
+import { missionOf } from '../stage/mission.js';
 import { STEP_UP, floorBelow } from '../stage/terrain.js';
 import { fistOf } from './chain-fist.js';
 
@@ -24,6 +25,8 @@ const PULL_SPEED = 6;
 const LIFT_SPEED = STEP_UP * 1.5;
 // let go as he raises the hammer, a hero stays reeling till the chop comes down
 const LET_GO_STUN = 18;
+// over a gap the blow comes so many ticks after he lets go, before a hero has fallen out of its way
+const STRIKES_IN = 4;
 
 // the ring sits on the hero's near side, so the hook's curve closes round them; a hero dragged in
 // close would put it behind his fist, and the chain would run back into his own legs
@@ -48,15 +51,23 @@ export function grab(game, hook) {
   game.io.sfx('blunt', false, { x: hook.x });
 }
 
+// on a road that asks (`yanksOverGaps` on its mission) nobody on his line sags into a gap, or drops into it as
+// he lets go
+const hangsOverGap = (game, hero) =>
+  Boolean(missionOf(game).yanksOverGaps) &&
+  floorBelow(game.terrain, hero.x, hero.y - STEP_UP) > hero.y + STEP_UP;
+
 // a caught hero is brought to the level he stands on himself, a deck as much as the road; over a gap
 // the line holds them up
-function level(terrain, hero, boss) {
+function level(game, hero, boss) {
+  const { terrain } = game;
   if (isFlat(terrain)) {
     return;
   }
 
   const floor = floorBelow(terrain, hero.x, boss.y - STEP_UP);
-  const to = Math.min(floor, Math.max(hero.y, boss.y));
+  const line = hangsOverGap(game, hero) ? boss.y : Math.max(hero.y, boss.y);
+  const to = Math.min(floor, line);
   hero.y += clamp(to - hero.y, -LIFT_SPEED, LIFT_SPEED);
   Object.assign(hero, { vy: 0, airborne: false });
 }
@@ -68,7 +79,7 @@ export function dragIn(game, hook) {
   const gap = boss.x + boss.facing * HOLD_AT * boss.scale - hero.x;
   hero.x += Math.sign(gap) * Math.min(PULL_SPEED, Math.abs(gap));
   Object.assign(hero, { vx: 0, stateTime: HELD });
-  level(game.terrain, hero, boss);
+  level(game, hero, boss);
   pinHook(hook, hero);
   if (Math.abs(gap) <= PULL_SPEED) {
     hook.state = 'held';
@@ -95,12 +106,20 @@ export function loseHero(game, hook) {
   }
 }
 
+// the blow sends them back to the floor they came from
+function strikeOverGap(game, { owner, hero }) {
+  if (hangsOverGap(game, hero)) {
+    owner.moveTime = Math.max(owner.moveTime, owner.move.startup - STRIKES_IN);
+  }
+}
+
 export function holdHero(game, hook) {
   const { hero } = hook;
   hero.vx = 0;
-  level(game.terrain, hero, hook.owner);
+  level(game, hero, hook.owner);
   pinHook(hook, hero);
   if (hook.owner.moveTime >= hook.owner.move.letGoAt) {
+    strikeOverGap(game, hook);
     letGo(game, hook);
   }
 }

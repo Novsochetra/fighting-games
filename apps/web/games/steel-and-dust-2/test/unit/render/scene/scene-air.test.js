@@ -97,3 +97,81 @@ describe("a zone's air that has nothing to do with the light a boss holds", () =
     expect(looks).toBe(1);
   });
 });
+
+describe("a zone's own lights where its air gives way to the next one's", () => {
+  const light = { name: 'halo', y: 60, alpha: 1, flicker: 0 };
+  const lit = (more, x) => ({
+    ...{ kind: 'lightSprites', plane: 'front', lit: true },
+    lights: [{ ...light, x, ...more }],
+  });
+  const road = {
+    theme: 'any',
+    length: 1600,
+    zones: [
+      { left: 0, right: 600, scene: 'dusk' },
+      { left: 900, right: 1500, scene: 'night' },
+    ],
+  };
+
+  function alphasOf(effect, cameraX) {
+    const drawn = [];
+    const context = {
+      ...{ canvas: null, save: () => {}, restore: () => {}, beginPath: () => {} },
+      ...{ rect: () => {}, clip: () => {}, globalAlpha: 1 },
+      drawImage: () => drawn.push([context.globalAlpha, context.globalCompositeOperation]),
+    };
+    const dusk = { ambient: [effect], airBlend: 160 };
+    const fx = { halo: { ready: true, image: { width: 40, height: 40 } } };
+    const own = { zoneScenes: { byName: { dusk, night: { ambient: [] } }, fx } };
+    const game = { tickCount: 0, lootTime: 0, clearTime: 0 };
+    const scene = { mission: road, backdrop: own, cameraX, game };
+    drawSceneAir({ context }, { scene, colors: ALL_COLORS, plane: 'front' });
+
+    return drawn;
+  }
+
+  it('are added onto the picture, one on a spot as strong as the air is there', () => {
+    expect(alphasOf(lit({}, 500), 400)).toEqual([[1, 'lighter']]);
+    expect(alphasOf(lit({}, 750), 600)[0][0]).toBeCloseTo(0.5, 5);
+  });
+
+  it("fade with the zone's plate where they stand on it", () => {
+    const sun = lit({ parallax: 0 }, 300);
+
+    expect(alphasOf(sun, 300)[0][0]).toBe(1);
+    expect(alphasOf(sun, 462)[0][0]).toBeCloseTo(0.5, 5);
+  });
+});
+
+describe("what stands on a zone's far scenery, the last to have any", () => {
+  // the last scene ends on its own layers, and its cut has no end on the right
+  const bird = {
+    ...{ kind: 'perchedFlock', plane: 'back', withLayers: true, parallax: 1, shiftX: 0 },
+    ...{ frames: ['bird'], rests: 1, wings: 0, birds: [{ x: 40, y: 60 }] },
+    flight: { speed: 1, rise: 0 },
+  };
+  const road = {
+    theme: 'any',
+    length: 1600,
+    zones: [
+      { left: 0, right: 600, scene: 'dusk' },
+      { left: 900, right: 1500, scene: 'night' },
+    ],
+  };
+
+  it('is drawn, inside a clip the canvas can take', () => {
+    const { context, log } = createRecordingContext(null);
+    const fx = { bird: { ready: true, image: { width: 10, height: 10 } } };
+    const byName = { dusk: { ambient: [], cutAt: 0 }, night: { ambient: [bird], layers: [{}] } };
+    const scene = { mission: road, backdrop: { zoneScenes: { byName, fx } }, cameraX: 900 };
+    const game = { tickCount: 0, lootTime: 0, clearTime: 0 };
+    drawSceneAir(createPainter(context), {
+      ...{ scene: { ...scene, game }, colors: ALL_COLORS, plane: 'back' },
+    });
+    const clips = log.filter((entry) => entry.startsWith('rect('));
+
+    expect(clips.length).toBeGreaterThan(0);
+    expect(clips.join()).not.toMatch(/Infinity|NaN/);
+    expect(log.some((entry) => entry.startsWith('drawImage('))).toBe(true);
+  });
+});

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { drawShaft, layerTopOf } from '../../../../src/render/ride/shaft.js';
+import { createRecordingContext } from '../../../support/recording-canvas.js';
 
 const image = { width: 384, height: 216 };
 const layer = (extra = {}) => ({ name: 'vista', picture: { ready: true, image }, ...extra });
@@ -66,6 +67,37 @@ describe('a shaft layer that ends after its first `rows`', () => {
     drawShaft({ context }, { art, layout, plane: 'back' });
 
     expect(calls[0]).toEqual([0, 0, 384, 100, 0, 0, 384, 100]);
+  });
+});
+
+// what a shaft of this one layer writes on the canvas
+function drawnWith(shaftLayer, layout) {
+  const { context, log } = createRecordingContext(null);
+  const way = { scroll: 216, direction: 1, shaftHeight: 216, travel: 432, progress: 0.5 };
+  drawShaft(
+    { context },
+    { art: { shaft: { layers: [shaftLayer] } }, layout: { ...way, ...layout }, plane: 'back' },
+  );
+
+  return log;
+}
+
+const named = (name) => ({ ready: true, image: { ...image, recordingId: () => name } });
+
+describe('a shaft layer the heroes break through', () => {
+  const cloud = {
+    ...{ picture: named('thick'), frames: [named('thick'), named('thin')] },
+    ...{ from: 0, x: 36, bursts: { at: 100, step: 60 } },
+  };
+  const falling = (scroll) => drawnWith(layer(cloud), { scroll, direction: -1, shaftHeight: 648 });
+
+  it('is there only while it plays, at its own column', () => {
+    expect([100, 130, 180, 240].map(falling)).toEqual([
+      [],
+      ['drawImage(thick,36,86)'],
+      ['drawImage(thin,36,36)'],
+      [],
+    ]);
   });
 });
 

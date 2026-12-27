@@ -1,5 +1,6 @@
 import { difficultyOf } from '../../data/difficulty.js';
 import { randomBetween } from '../../lib/math.js';
+import { heelDust } from '../fx/landing-dust.js';
 import { addDust } from '../fx/particles.js';
 import { burstFrame, burstsInDash } from './burst-dash.js';
 import { movesetOf } from './loadout.js';
@@ -91,7 +92,8 @@ export function dash(game, fighter, direction) {
     fighter.airDashUsed = true;
     fighter.vy = 0;
   } else {
-    addDust(game, { x: fighter.x, y: floorUnder(game.terrain, fighter), count: 4 });
+    const { x, facing: way } = fighter;
+    heelDust(game, { x, y: floorUnder(game.terrain, fighter), way, count: 4 });
   }
 }
 

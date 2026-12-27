@@ -4,10 +4,11 @@ import { createPainter } from '../../../../src/render/painter.js';
 import { drawBoatLanes } from '../../../../src/render/scene/boat-lanes.js';
 import { isDrawnInBoat } from '../../../../src/render/scene/boat-riders.js';
 import { loadBoatSprites } from '../../../../src/render/scene/boats.js';
+import { withEverySheet } from '../../../support/every-sheet.js';
 import { FakeImage } from '../../../support/fake-image.js';
 import { createRecordingContext } from '../../../support/recording-canvas.js';
 
-const sheets = loadBoatSprites({ createImage: () => new FakeImage(), baseUrl: '' });
+const sheets = withEverySheet(loadBoatSprites({ createImage: () => new FakeImage(), baseUrl: '' }));
 const LANE = BOAT_DECK_Y - RAIDER_LANE;
 const raft = { kind: 'spRaft', x: 160, y: BOAT_DECK_Y, width: 104 };
 

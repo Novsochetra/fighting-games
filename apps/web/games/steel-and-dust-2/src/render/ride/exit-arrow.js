@@ -20,9 +20,11 @@ const SHAPE = [
 ];
 const WIDTH = SHAPE[0].length;
 const INKS = { E: 'arrowEdge', A: 'arrow', H: 'core' };
+const BOB = 3;
 const BOB_PERIOD = 40;
-// how far over the deck the arrow's tip hangs
-const LIFT = 64;
+export const ARROW = { width: WIDTH, height: SHAPE.length, bob: BOB };
+// how far over the deck the arrow's tip hangs, unless its place says (`lift`)
+export const LIFT = 64;
 
 // each row's runs of one ink, so a row is a few rects, not a rect a pixel
 function runsOf(line, row) {
@@ -42,10 +44,11 @@ function runsOf(line, row) {
 
 const RUNS = SHAPE.flatMap(runsOf);
 
-export function drawExitArrow(painter, { x, width, floor, tick, colors }) {
-  const bob = Math.round(Math.sin((tick / BOB_PERIOD) * Math.PI * 2) * 3);
-  const left = Math.round(x + width / 2 - WIDTH / 2);
-  const top = floor - LIFT - SHAPE.length + bob;
+export function drawExitArrow(painter, spot) {
+  const { x, width, floor, tick, colors, lift = LIFT, aside = 0 } = spot;
+  const bob = Math.round(Math.sin((tick / BOB_PERIOD) * Math.PI * 2) * BOB);
+  const left = Math.round(x + width / 2 - WIDTH / 2) - aside;
+  const top = floor - lift - SHAPE.length + bob;
 
   RUNS.forEach(({ ink, row, from, to }) => {
     painter.use(colors[ink]).rect(left + from, top + row, to - from, 1);

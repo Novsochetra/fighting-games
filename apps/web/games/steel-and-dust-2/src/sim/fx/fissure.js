@@ -1,6 +1,6 @@
 import { VIEW_WIDTH } from '../../config.js';
 import { hashInt } from '../../lib/math.js';
-import { groundAt } from '../stage/terrain.js';
+import { footingAt } from '../stage/terrain.js';
 
 const STEP = 4;
 const DEPTH = 4;
@@ -10,7 +10,7 @@ const DEPTH = 4;
 export function fissurePoints(terrain, { left, right }) {
   const points = [];
   for (let x = Math.floor(left / STEP) * STEP; x <= right + STEP; x += STEP) {
-    points.push([x, groundAt(terrain, x) + 1 + (hashInt(x / STEP) % DEPTH)]);
+    points.push([x, footingAt(terrain, x) + 1 + (hashInt(x / STEP) % DEPTH)]);
   }
 
   return points;

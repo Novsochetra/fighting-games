@@ -1,6 +1,6 @@
 import { COLORS } from '../../art/colors.js';
 import { hairShare } from '../bosses/ap-hair.js';
-import { takenOf } from '../bosses/held-health.js';
+import { countedOf, hpAfter, isHeld } from '../bosses/held.js';
 import { isPlayer } from '../fighters/loadout.js';
 import { addFloatText } from '../fx/effects.js';
 import { isFightOver } from '../stage/loot-time.js';
@@ -9,15 +9,13 @@ import { burstOnBlow } from '../summons/move-fires.js';
 import { burstMaterial } from '../fx/material-bursts.js';
 import { scatterFeathers } from '../fx/phoenix-feathers.js';
 import { afflictTarget } from './afflict.js';
-import { armorFlashOf } from './armor-flash.js';
 import { blockHit } from './block-hit.js';
 import { endCombo } from './combo.js';
-import { isExposed } from './exposed.js';
 import { blocksHit, canBeHit, isFacing, isGuarding } from './guard.js';
-import { answerHit, ringRest } from './hit-answer.js';
+import { answerHit } from './hit-answer.js';
 import { damageOf } from './hit-damage.js';
 import { feelHit, showBigHit, showDamageNumber, showImpact } from './hit-feedback.js';
-import { absorbsHit, reactToHit } from './hit-reaction.js';
+import { reactToHit, standsThrough } from './hit-reaction.js';
 import { knockOut } from './knock-out.js';
 import { shout } from './sounds.js';
 import { addUltMeter, meterForHit } from './ult-bar.js';
@@ -46,9 +44,8 @@ function chargeMeters(game, hit, damage) {
   addUltMeter(game, meterForHit(game, hit, damage));
 }
 
-function freezeOnHit({ attacker, target, move }, taken) {
-  const least = move.spares ? Math.min(target.hp, 1) : -Infinity;
-  target.hp = Math.max(target.hp - taken, least);
+function freezeOnHit(game, { attacker, target, move }, damage) {
+  target.hp = hpAfter(game, target, damage, move.spares);
   target.hpBarTime = 90;
   target.flashTime = 4;
   attacker.hitstop = move.hitstop;
@@ -91,9 +88,10 @@ function landHit(game, hit, damage, direction) {
   const { move } = hit;
   const lastMultiHit = isLastOfMultiHit(hit);
   const knockdown = move.knockdown && lastMultiHit;
+  const held = isHeld(game, hit.target);
   chargeMeters(game, hit, damage);
-  const taken = takenOf(hit.target, damage);
-  freezeOnHit(hit, taken);
+  const counted = countedOf(game, hit.target, damage);
+  freezeOnHit(game, hit, damage);
   const color = showImpact(game, hit, { direction, hitstop: move.hitstop });
   burstMaterial(game, hit, direction);
   if (move.splinters) {
@@ -110,17 +108,16 @@ function landHit(game, hit, damage, direction) {
     game.camera.kickX += direction * 0.5;
   }
 
-  const isHeld = damage > 0 && taken === 0;
-  if (!isHeld) {
-    showDamageNumber(game, hit, { direction, damage: taken });
+  if (!held) {
+    showDamageNumber(game, hit, { direction, damage: counted });
   }
 
-  feelHit(game, hit, { direction, big });
-  answerHit(game, hit, isHeld);
+  feelHit(game, hit, { direction, big, damage });
+  answerHit(game, hit, held);
   scoreHit(game, hit, damage);
   const knockback = (lastMultiHit && move.finalKnockback) || move.knockback;
 
-  return { big, knockdown, knockback };
+  return { big, knockdown, knockback, held };
 }
 
 // once the mission's boss is down, a shot still in flight or a pool still burning on the road
@@ -143,7 +140,7 @@ export function applyHit(game, hit) {
   announceGuardBreak(game, hit);
   const direction = hitDirection(hit);
   const damage = damageOf(game, target, move) * hairShare(game, hit);
-  const { big, knockdown, knockback } = landHit(game, hit, damage, direction);
+  const { big, knockdown, knockback, held } = landHit(game, hit, damage, direction);
   if (target.hp <= 0) {
     target.hp = 0;
     knockOut(game, target, direction);
@@ -154,16 +151,7 @@ export function applyHit(game, hit) {
     shout(game, target, big ? 'big' : 'hurt');
   }
 
-  // an overheated boss takes every hit where it stands and stays overheated
-  if (isExposed(target)) {
-    ringRest(game, target);
-    return true;
-  }
-
-  if (absorbsHit(target, move, damage)) {
-    target.armorFlash = armorFlashOf(target);
-    target.flashTime = 0;
-    game.io.sfx('armor', false, { x: target.x });
+  if (standsThrough(game, target, { move, damage, held })) {
     return true;
   }
 

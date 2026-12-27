@@ -11,9 +11,11 @@ import { floorBelow, isWall } from '../stage/terrain.js';
 import { hazardAttacker } from './hazard-attacker.js';
 import { leavesCauseway } from './tides.js';
 
+const RUNS_FOR = 24;
 const SHOCK_HIT = { knockback: [2.5, -3.5], knockdown: true, hitstop: 5, hitstun: 20 };
 
-export function spawnShockwave(game, fighter) {
+// `ticks` is how long it runs, a whole wave's length if left out
+export function spawnShockwave(game, fighter, ticks) {
   for (const direction of [-1, 1]) {
     // a long body sends its waves out from its ends, not up through its own belly
     const x = fighter.x + direction * (fighter.def?.halfWidth ?? 12) * fighter.scale;
@@ -26,6 +28,7 @@ export function spawnShockwave(game, fighter) {
       hitTargets: new Set(),
       damage: fighter.side === 'player' ? 8 : 12,
       ...(fighter.def?.fxStyle && { style: fighter.def.fxStyle }),
+      ...(ticks && { ticks }),
       ...(fighter.move?.shockSprite && { sprite: fighter.move.shockSprite }),
     });
   }
@@ -44,10 +47,17 @@ function throwUp(game, fighter) {
     return;
   }
 
-  addDust(game, { ...at, count: 10 });
+  // a blow of sand brings all its dust in its own pictures
+  if (fighter.def?.fxStyle !== 'sand') {
+    addDust(game, { ...at, count: 10 });
+  }
 }
 
 function trailDust(game, wave) {
+  if (wave.style === 'sand') {
+    return;
+  }
+
   if (wave.style) {
     const { x, y, direction, style } = wave;
     addSeaSpray(game, { x, y, count: 1, direction, style });
@@ -128,5 +138,7 @@ export function updateShockwaves(game) {
     }
   }
 
-  game.shockwaves = game.shockwaves.filter((wave) => wave.time < 24 && !wave.broken);
+  game.shockwaves = game.shockwaves.filter(
+    (wave) => wave.time < (wave.ticks ?? RUNS_FOR) && !wave.broken,
+  );
 }

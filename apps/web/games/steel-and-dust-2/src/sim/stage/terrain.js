@@ -6,6 +6,10 @@ export { groundAt, waterAt, waterBetween };
 // the tallest step a fighter walks up or down without jumping or falling
 export const STEP_UP = 8;
 
+// the row a hero's ultimate runs on and its beasts, thorns and flames rise from: the ground, or over a lake
+// crossed on one deck that deck's own (`footing`), as the bed is far under it
+export const footingAt = (terrain, x) => waterAt(terrain, x)?.footing ?? groundAt(terrain, x);
+
 function spans(platform, x) {
   return x >= platform.x && x <= platform.x + platform.width;
 }

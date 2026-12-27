@@ -14,16 +14,19 @@ function loadAutoKit(loaders, folder, { file, strip }) {
   });
 }
 
+const loadLow = (load, name) => ({ atlas: load(`kit-${name}-low`), tops: load(`mat-${name}-low`) });
+
 // a kit is its name, or { name, depthShade, depthMax, fillCourses } for how its courses are laid;
 // a kit with `blocks` lays its ground from one tile of its wall, `block-<name>.png` (block-sheet.js),
 // and one with `caps` tops it with `cap-<name>.png` (block-cap.js); an autotile kit with `strip`
 // is laid over one tile of its material, `fill-<name>.png` (strip-ground.js), and one with
 // `fringe` hangs `fringe-<name>.png` under its undersides (strip-fringe.js); `tops` lays its tops
-// from the long `top-<name>.png` (strip-tops.js)
+// from the long `top-<name>.png` (strip-tops.js), and `mat` from a `mat-<name>.png` of the same rows;
+// one whose tops under a height look otherwise (`low`, in raise) has another atlas and other runs
 function loadKits(loaders, spec) {
   return spec.tileKits.map((kit) => {
     const { name, file, blocks, caps, ...shading } = typeof kit === 'string' ? { name: kit } : kit;
-    const { autotile, strip, fringe, tops } = shading;
+    const { autotile, strip, fringe, tops, mat, low } = shading;
     const own = { file: file ?? `kit-${name}`, strip };
     const piece = autotile
       ? loadAutoKit(loaders, spec.folder, own)
@@ -39,14 +42,17 @@ function loadKits(loaders, spec) {
         cap: besides('cap', caps),
         fill: besides('fill', strip),
         fringe: besides('fringe', fringe),
-        tops: besides('top', tops),
+        tops: besides('top', tops) ?? besides('mat', mat),
+        low: low ? loadLow((part) => picture(loaders, spec.folder, part), name) : null,
       }),
     ];
   });
 }
 
 export const kitPictures = (kit) =>
-  [kit.block, kit.cap, kit.fill, kit.fringe, kit.tops].filter(Boolean);
+  [kit.block, kit.cap, kit.fill, kit.fringe, kit.tops, kit.low?.atlas, kit.low?.tops].filter(
+    Boolean,
+  );
 
 // a piece of dressing may wake (`awake`, its picture while the zone's boss is up, or a while after
 // a raider bursts out of cover with `wakes: 'flush'`) or play

@@ -5,6 +5,7 @@ import { missionAt } from '../data/missions/index.js';
 import { firstMission } from '../data/missions/road.js';
 import { createFighter } from './fighters/create-fighter.js';
 import { takeOwnWeapon } from './fighters/loadout.js';
+import { clearStorm } from './bosses/storm-front.js';
 import { plankPlatforms } from './hazards/falling-planks.js';
 import { floatingDecks } from './hazards/flood-decks.js';
 import { createRoadHazards } from './hazards/road-hazards.js';
@@ -91,8 +92,10 @@ function resetWorld(game, player, missionIndex) {
     ...hazards,
     terrain: terrainFor(mission, hazards),
     arena: null,
+    wingShadow: null,
     missionIndex,
   });
+  clearStorm(game);
   game.stage = { zoneIndex: 0, waveIndex: -1, spawnQueue: [], waveDelay: 0, reinforcementTimer: 0 };
 }
 

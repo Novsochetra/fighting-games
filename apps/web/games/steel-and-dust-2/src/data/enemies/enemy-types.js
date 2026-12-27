@@ -20,6 +20,7 @@ import { STONE_BOSSES } from './types/stone-bosses.js';
 import { SUMMIT_BOSSES } from './types/summit-bosses.js';
 import { TEMPLE_BOSSES } from './types/temple-bosses.js';
 import { TEMPLE_RAIDERS } from './types/temple-raiders.js';
+import { WALL_BOSSES } from './types/wall-bosses.js';
 import { WARLORD_BOSSES } from './types/warlord-bosses.js';
 
 export const ENEMY_TYPES = {
@@ -46,4 +47,5 @@ export const ENEMY_TYPES = {
   ...GHOST_BOSSES,
   ...PROW_RAIDERS,
   ...FALSE_NAGA,
+  ...WALL_BOSSES,
 };

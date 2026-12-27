@@ -28,7 +28,7 @@ function letGoOfOthers(view, kept) {
   kindsOf(view).forEach((sheets) => others.forEach((name) => releaseSheet(sheets, name)));
 }
 
-// a sheet stays decoded for as long as it is held, and one road's own can be 13 MB of a phone's
+// a sheet stays decoded for as long as it is held, and one road's own can be 31 MB of a phone's
 // memory: a run holds those of the road it is on and of the one it goes to
 export function keepRoadSheets(view, missionIndex) {
   if (view.roadSheets.mission !== missionIndex) {

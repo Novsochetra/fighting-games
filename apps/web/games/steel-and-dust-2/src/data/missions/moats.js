@@ -11,6 +11,15 @@ const MOAT_BED = MOAT_LEVEL + 120;
 // a pool's water is seen: it lies this little under the road, in the gaps between its piers
 export const POOL_LEVEL = GROUND_Y + 12;
 
+// whether a floor lies under the water a zone's `shallows` show at that spot; waded ones (`wade`) stand at a line of
+// their own, and rings and spray are all that rises there (wading.js)
+export const isUnderShallows = ({ shallows = [] }, { x, floor }) =>
+  floor > POOL_LEVEL && shallows.some(({ from, to, wade }) => !wade && x >= from && x < to);
+
+// on a road that `wades`, the shallows come over the feet of whoever stands in them
+export const standsInWater = (mission, spot) =>
+  Boolean(mission.wades) && isUnderShallows(mission, spot);
+
 // a zone's `moats` are [from, to] offsets from its left wall, cut through the road to the water,
 // or [from, to, 'air'], a gap with nothing under it but the far scenery, or [from, to, 'pool'], a
 // gap whose water is seen, just under the road; its `gullies` are cut the same way, but the hero

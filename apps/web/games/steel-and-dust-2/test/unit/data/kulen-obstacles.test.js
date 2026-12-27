@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { BREAKABLE_KINDS, FALLING_PLANKS, FENCE } from '../../../src/data/lake-hazards.js';
-import { LAKE_PROP_SETS, LAKE_SPRITES } from '../../../src/data/lake-sprites.js';
+import { LAKE_PROP_SETS } from '../../../src/data/lake-prop-sets.js';
+import { LAKE_SPRITES } from '../../../src/data/lake-sprites.js';
 import { MISSIONS } from '../../../src/data/missions/index.js';
 import { groundAt, waterAt } from '../../../src/sim/stage/terrain.js';
 

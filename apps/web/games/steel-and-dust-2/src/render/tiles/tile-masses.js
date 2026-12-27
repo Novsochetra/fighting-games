@@ -4,6 +4,10 @@ import { TILE, drawCell, tileHash } from './tile-cells.js';
 
 const FILL_COURSES = 2;
 
+// a `bare` block is only there to stop heads and to hang things from: its zone draws it in a
+// picture of its own
+export const drawnMasses = (masses) => masses.filter(({ bare }) => !bare);
+
 // about two cells in three carry roots, moss or a drip under them
 const hangs = (seed) => seed % 3 !== 0;
 

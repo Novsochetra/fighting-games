@@ -58,6 +58,7 @@ describe('the hand-off between two missions on the pixel grid', () => {
     for (const banner of banners) {
       for (let age = -20; age < 140; age++) {
         drawTitleCard(painter, { banner, age });
+        drawTitleCard(painter, { banner, age, loud: true });
       }
     }
 

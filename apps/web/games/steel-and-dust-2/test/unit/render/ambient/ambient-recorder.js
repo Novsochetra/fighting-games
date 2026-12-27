@@ -3,9 +3,12 @@ import { createPainter } from '../../../../src/render/painter.js';
 import { drawAmbient } from '../../../../src/render/scene/ambient/index.js';
 import { createRecordingContext } from '../../../support/recording-canvas.js';
 
+// an effect in the colours of the first road that had it, whatever a later one paints it in
 export const ALL_COLORS = Object.assign(
   {},
-  ...Object.values(PAINTED_THEMES).map((theme) => theme.ambient),
+  ...Object.values(PAINTED_THEMES)
+    .reverse()
+    .map((theme) => theme.ambient),
 );
 
 export const SAMPLE_EFFECTS = {
@@ -198,9 +201,9 @@ export const SAMPLE_EFFECTS = {
 };
 
 export function recordAmbient(effects, options = {}) {
-  const { plane = 'back', tick = 0, cameraX = 0, colors = ALL_COLORS } = options;
+  const { plane = 'back', tick = 0, cameraX = 0, colors = ALL_COLORS, game = null } = options;
   const { context, log } = createRecordingContext(null);
-  drawAmbient(createPainter(context), { effects, plane, tick, cameraX, colors });
+  drawAmbient(createPainter(context), { effects, plane, tick, cameraX, colors, game });
 
   return { log, alpha: context.globalAlpha };
 }

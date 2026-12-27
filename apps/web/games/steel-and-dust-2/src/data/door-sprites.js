@@ -32,7 +32,7 @@ function doorPair([kind, door]) {
     file: `doors/${file}-out.png`,
     feetX: WAY_IN_FEET_X + width - screenEdgeOf(door),
     feetY: baseY,
-    doorway: { ...turnedRound(door), dark: true },
+    doorway: { ...turnedRound(door), ...door.turned, dark: true },
   };
 
   return [

@@ -55,6 +55,8 @@ export const TEMPLE_RAIDERS = {
     lunge: true,
     lungeMove: 'ropeHook',
     lungeRange: [48, 165],
+    // come up on a cart, he fights from its stage for so many hooks, or ticks (hazards/cart-crew.js)
+    staysAboard: { hooks: 2, ticks: 210 },
     // loose brick hanging over a hero he pulls down instead (brains/enemy/tug.js)
     tugMove: 'ropeTug',
     // the hook on his rope (hazards/chain-hook.js): where the rope leaves his hands on each frame that

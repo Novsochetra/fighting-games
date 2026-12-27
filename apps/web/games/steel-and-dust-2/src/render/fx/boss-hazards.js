@@ -3,6 +3,7 @@ import { drawFigRoot, drawGazePillar } from './bayon-hazards.js';
 import { FALSE_NAGA_DRAWERS } from './false-naga-hazards.js';
 import { drawSpout } from './flood-hazards.js';
 import { drawBlaze, drawFlameLance, drawLavaPool, drawSlagPot } from './forge-hazards.js';
+import { KRUT_HAZARD_DRAWERS } from './krut-hazards.js';
 import {
   drawNagaBolt,
   drawRainbowOrb,
@@ -63,4 +64,5 @@ export const BOSS_HAZARD_DRAWERS = {
   perchShadow: drawPerchShadow,
   ...AP_HAZARD_DRAWERS,
   ...FALSE_NAGA_DRAWERS,
+  ...KRUT_HAZARD_DRAWERS,
 };

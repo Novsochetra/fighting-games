@@ -1,6 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import { BOAT_KINDS, LAKE, BOAT_DECK_Y } from '../../../src/data/boats.js';
-import { CONVOY_GAP, carveLakes, layoutBoats } from '../../../src/data/missions/lakes.js';
+import { GROUND_Y } from '../../../src/config.js';
+import { BOAT_KINDS, DRY_BED, LAKE, BOAT_DECK_Y } from '../../../src/data/boats.js';
+import {
+  CONVOY_GAP,
+  LAKE_BED,
+  carveLakes,
+  layoutBoats,
+  onLakeBed,
+} from '../../../src/data/missions/lakes.js';
 import { MISSIONS } from '../../../src/data/missions/index.js';
 
 const ZONE = { left: 1000 };
@@ -15,6 +22,21 @@ describe('a lake on the road', () => {
     expect(heights[1059]).toBe(184);
     expect(heights[1060]).toBeGreaterThan(LAKE.level);
     expect(heights[1900]).toBe(184);
+  });
+
+  it('may have water where its boat lands', () => {
+    const [boat] = layoutBoats([{ ...SPEC, boats: ['elephant'], drinks: true }], [ZONE]);
+
+    expect(boat.drinks).toBe(true);
+  });
+
+  it('has a bed that what dresses it is lifted from, to a height over the road', () => {
+    const heights = new Int16Array(2000).fill(GROUND_Y);
+    carveLakes([SPEC], [ZONE], heights);
+
+    expect([heights[1100], LAKE_BED]).toEqual([316, 316]);
+    expect(LAKE_BED - onLakeBed()).toBe(GROUND_Y);
+    expect(LAKE_BED - onLakeBed(6)).toBe(DRY_BED.level);
   });
 
   it('keeps the color of its water, the reach of its egrets and its shallows, where the zone names them', () => {
@@ -49,13 +71,33 @@ describe('a lake on the road', () => {
     expect(ferry.mooring + ferry.width).toBe(1900);
   });
 
-  it('lies on the Tonle Sap, the old canal of Phnom Da, round Sambor Prei Kuk, before Beng Mealea and on the baray of Neak Pean alone, its boats on decks level with the road', () => {
+  it('may be dry, its bed where the water was, its decks high over it, and a pool on the way', () => {
+    const spec = { ...SPEC, boats: ['elephant'], dry: true, deck: 72, wallow: [300, 400, 0.4] };
+    const [span] = carveLakes([spec], [ZONE], new Int16Array(2000).fill(184));
+    const [elephant] = layoutBoats([spec], [ZONE]);
+
+    expect(span).toMatchObject({ level: DRY_BED.level, lake: true, dry: true });
+    expect(elephant).toMatchObject({ y: BOAT_DECK_Y - 72, dry: true });
+    expect(elephant.wallow).toEqual({ from: 1300, to: 1400, speed: 0.4 });
+    expect('drinks' in elephant).toBe(false);
+    expect(elephant.y + BOAT_KINDS.elephant.gait.feet).toBe(DRY_BED.level);
+    expect(span.footing).toBe(elephant.y);
+  });
+
+  it('gives the boats of each lake a convoy of their own', () => {
+    const boats = layoutBoats([SPEC, {}, SPEC], [ZONE, ZONE, { left: 3000 }]);
+
+    expect(boats.map(({ convoy }) => convoy)).toEqual([0, 0, 2, 2]);
+  });
+
+  it('lies on the Tonle Sap, the old canal of Phnom Da, round Sambor Prei Kuk, before Beng Mealea, on the baray of Neak Pean and twice on the road to Preah Khan, its boats on decks level with the road', () => {
     const lakes = MISSIONS.filter((mission) => mission.terrain.water.some((span) => span.lake));
 
     expect(lakes.map((mission) => mission.theme)).toEqual([
-      ...['tonleSap', 'phnomDa', 'samborPreiKuk', 'bengMealea', 'neakPean'],
+      ...['tonleSap', 'phnomDa', 'samborPreiKuk', 'bengMealea', 'neakPean', 'preahKhan'],
     ]);
     expect(lakes[0].boats.length).toBeGreaterThan(1);
     expect(lakes[2].boats.length).toBeGreaterThan(1);
+    expect(lakes[5].boats.map(({ kind }) => kind)).toEqual(['elephant', 'ropeRaft']);
   });
 });

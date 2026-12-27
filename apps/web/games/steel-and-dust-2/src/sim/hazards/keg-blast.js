@@ -4,6 +4,7 @@ import { randomBetween } from '../../lib/math.js';
 import { applyHit } from '../combat/apply-hit.js';
 import { hurtBox, overlaps } from '../combat/boxes.js';
 import { shake } from '../fx/camera-fx.js';
+import { breaksInPieces, throwPieces } from '../fx/goods-pieces.js';
 import { addBurst } from '../summons/bursts.js';
 import { hazardAttacker } from './hazard-attacker.js';
 
@@ -33,6 +34,12 @@ function strike(game, keg, target) {
 }
 
 function scatterStaves(game, keg) {
+  if (breaksInPieces(game)) {
+    throwPieces(game, { ware: 'staves', x: keg.x, y: keg.y - 16, floor: keg.y, count: 14 });
+
+    return;
+  }
+
   for (let i = 0; i < 16; i++) {
     game.particles.push({
       kind: 'chunk',

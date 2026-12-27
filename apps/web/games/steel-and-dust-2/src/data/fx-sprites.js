@@ -1,7 +1,9 @@
 import { RENDER_SCALE } from '../config.js';
 import { FACE_FX_SPRITES } from './face-fx-sprites.js';
 import { FALSE_NAGA_FX_SPRITES } from './false-naga-fx-sprites.js';
+import { KRUT_FX_SPRITES } from './fx-sprites-krut.js';
 import { ROAD_SHOT_FX_SPRITES } from './fx-sprites-road-shots.js';
+import { STEP_FX_SPRITES } from './fx-sprites-steps.js';
 import { HEAVY_FX_SPRITES } from './heavy-fx-sprites/index.js';
 import { TOPPLE_FX_SPRITES } from './topple-fx-sprites.js';
 
@@ -124,6 +126,9 @@ export const FX_SPRITES = {
   sever: { frameWidth: 55, frameHeight: 55, frames: 7, ticks: 2, anchorX: 24, anchorY: 27 },
   rubble: { frameWidth: 105, frameHeight: 92, frames: 11, ticks: 2, anchorX: 53, anchorY: 46 },
   keg: { frameWidth: 39, frameHeight: 62, frames: 3, ticks: 1, anchorX: 20, anchorY: 61 },
+  // Preah Khan's, two of its pixels to each side of a pixel of the scene, a burnt band in place of the sign; it
+  // stands on a coping, not down in the grass
+  pkKeg: { frameWidth: 60, frameHeight: 72, frames: 3, ticks: 1, anchorX: 30, anchorY: 80 },
   blast: { frameWidth: 79, frameHeight: 69, frames: 8, ticks: 4, anchorX: 40, anchorY: 68 },
   hammerHead: { frameWidth: 101, frameHeight: 85, frames: 1, ticks: 1, anchorX: 50, anchorY: 84 },
   hammerPipe: { frameWidth: 53, frameHeight: 143, frames: 1, ticks: 1, anchorX: 26, anchorY: 143 },
@@ -140,14 +145,19 @@ export const FX_SPRITES = {
   faceTower: { frameWidth: 92, frameHeight: 128, frames: 4, ticks: 1, anchorX: 45, anchorY: 127 },
   campfire: { frameWidth: 52, frameHeight: 96, frames: 6, ticks: 5, anchorX: 26, anchorY: 95 },
   deadTree: { frameWidth: 169, frameHeight: 117, frames: 4, ticks: 1, anchorX: 38, anchorY: 116 },
-  ...FACE_FX_SPRITES,
   ...TOPPLE_FX_SPRITES,
   ...HEAVY_FX_SPRITES,
   ...FALSE_NAGA_FX_SPRITES,
   ...ROAD_SHOT_FX_SPRITES,
+  ...KRUT_FX_SPRITES,
+  ...STEP_FX_SPRITES,
+  ...FACE_FX_SPRITES,
 };
 
 export const FX_SCALE = 1 / RENDER_SCALE;
+
+// the scale of a strip painted at a pixel to a world pixel
+export const WORLD_SIZE = RENDER_SCALE;
 
 // ticks an effect takes to play through once
 export function fxLength(name) {
@@ -160,3 +170,6 @@ export function fxLength(name) {
 export function sheetOf(rock, name) {
   return rock.look ? `${rock.look}${name[0].toUpperCase()}${name.slice(1)}` : name;
 }
+
+// how big such a rock's sheet is drawn: a `whole` one always at its own size
+export const rockScale = (rock, name) => (FX_SPRITES[sheetOf(rock, name)].whole ? 1 : rock.size);

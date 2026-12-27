@@ -4,7 +4,7 @@ import { breakIntoRubble } from './auto-backs.js';
 import { stripLayer } from './auto-grid.js';
 import { lipOf } from './auto-pieces.js';
 import { letGoCanvas, stretchCanvas } from './stretch-canvas.js';
-import { castShade, shadeWalls } from './strip-back-shade.js';
+import { TUCK, castShade, shadeWalls } from './strip-back-shade.js';
 import { layWorldTile } from './strip-cells.js';
 import { layCrest } from './strip-crest.js';
 import { breakReturns } from './strip-returns.js';
@@ -17,9 +17,6 @@ const HEIGHT = VIEW_HEIGHT + UNDER_SCREEN;
 
 // a strip kit's back wall is the zone's own material a little out of step with the ground in front
 const STEP = { x: 40, y: 24 };
-
-// beside the ground it goes on this far behind it, as the ground's own edge is ragged
-const TUCK = 8;
 
 const isLaid = (layer, index, row) => (tileAt(layer, index, row) ?? EMPTY_TILE) !== EMPTY_TILE;
 

@@ -18,12 +18,6 @@ import { releaseTide } from '../hazards/tides.js';
 import { releaseWasp, slamPincers, waspAt } from '../hazards/wasps.js';
 import { addBurst } from '../summons/bursts.js';
 import { announceBossUltimate } from './announce.js';
-import { AP_CUES } from './ap-cues.js';
-import { BAYON_CUES } from './bayon-cues.js';
-import { HEAP_CUES } from './heap-cues.js';
-import { KULEN_CUES } from './kulen-cues.js';
-import { NEAK_PEAN_CUES } from './neak-pean-cues.js';
-import { SAMBOR_CUES } from './sambor-cues.js';
 import {
   digIn,
   erupt,
@@ -40,12 +34,12 @@ import { circleHeldHero, flashGaze, warnOfGaze, whileHeld } from './hypnotic-gaz
 import { blinkEndToEnd, castMirages } from './mirage.js';
 import { callSerpent, callSpirit, crashCoil, crashesAt, serpentRisesAt, sweepAt } from './naga.js';
 import { feed, howl, leap, smashBones, trailEyes } from './pack-hunt.js';
+import { ROAD_CUES } from './road-cues.js';
 import { dropRockfall, rockfallIndex } from './rockfall.js';
 import { castCurse, curseReleases, cursingNow, releaseCurse, watchJars } from './sun-curse.js';
 import { cleave, spinWhirl, whirlsAt, whoosh, whooshesAt } from './executioner.js';
 import { raiseGuard } from './guard-counter.js';
 import { blowWarHorn } from './war-horn.js';
-import { YEAK_CUES } from './yeak-cues.js';
 
 // the blade drawn back behind him, his head, and the size of what sparkles there, in his own units
 const BLADE_BEHIND = { ahead: -18, up: 14 };
@@ -144,13 +138,7 @@ const CUES = [
   [whirlsAt, spinWhirl],
   [whooshesAt, whoosh],
   [atStrike('cleave'), cleave],
-  ...BAYON_CUES,
-  ...KULEN_CUES,
-  ...YEAK_CUES,
-  ...SAMBOR_CUES,
-  ...AP_CUES,
-  ...HEAP_CUES,
-  ...NEAK_PEAN_CUES,
+  ...ROAD_CUES,
 ];
 
 export function playMoveCues(game, fighter, move, time) {

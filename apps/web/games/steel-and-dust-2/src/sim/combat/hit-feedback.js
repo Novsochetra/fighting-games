@@ -8,7 +8,9 @@ import { buzz } from '../fx/haptics.js';
 import { heavyImpact } from '../fx/heavy-feel.js';
 import { addSparks } from '../fx/particles.js';
 import { besideBody } from './beside-body.js';
+import { addToRow, isGathered } from './blow-row.js';
 import { ringsOut } from './exposed.js';
+import { washOf } from './hurt-wash.js';
 
 function shakeAmount(hitstop) {
   if (hitstop >= 9) {
@@ -90,13 +92,10 @@ function lookBeside(game, target, { direction, y }) {
     : placeBeside(target, BESIDE_IT, { direction, y });
 }
 
-function numberLook(game, { attacker, target, ...hit }, { direction, damage }) {
+function numberPlace(game, { target, ...hit }, { direction }) {
   const y = hit.numberY ?? hit.y;
-  const size = isPlayer(attacker) && damage >= 14 ? 2 : 1;
 
-  return target.def?.inPools
-    ? { size, ...lookBeside(game, target, { direction, y }) }
-    : { size, y: y - 6 };
+  return target.def?.inPools ? lookBeside(game, target, { direction, y }) : { y: y - 6 };
 }
 
 export function showDamageNumber(game, hit, { direction, damage }) {
@@ -104,23 +103,32 @@ export function showDamageNumber(game, hit, { direction, damage }) {
     return;
   }
 
+  const color = damageNumberColor(hit.attacker, damage);
+  const size = isPlayer(hit.attacker) && damage >= 14 ? 2 : 1;
+  if (isGathered(game)) {
+    addToRow(game, hit, { direction, damage, color, size });
+    return;
+  }
+
   game.floaters.push({
     x: hit.x + randomBetween(-3, 3),
     text: String(Math.round(damage)),
-    color: damageNumberColor(hit.attacker, damage),
+    color,
     time: 0,
-    ...numberLook(game, hit, { direction, damage }),
+    size,
+    ...numberPlace(game, hit, { direction }),
     vx: direction * 0.25,
   });
 }
 
-export function feelHit(game, hit, { direction, big }) {
+export function feelHit(game, hit, { direction, big, damage }) {
   if (isPlayer(hit.attacker)) {
     buzz(game, big ? 'bigHit' : 'hit');
   }
 
   if (isPlayer(hit.target)) {
     game.hurtFlash = 14;
+    game.hurtWash = washOf(game, damage);
     buzz(game, 'hurt');
     punch(game, {
       x: hit.target.x - game.camera.x,

@@ -15,12 +15,12 @@ export function kegFrame(keg, tick) {
   return keg.fuse <= KEG.flashFrom && Math.floor(tick / BEAT) % 2 ? 2 : 1;
 }
 
-export function drawKegs(painter, sheets, { kegs, cameraX, tick }) {
+export function drawKegs(painter, sheets, { kegs, cameraX, tick, name = 'keg' }) {
   for (const keg of kegs) {
     if (!keg.gone && keg.x > cameraX - MARGIN && keg.x < cameraX + VIEW_WIDTH + MARGIN) {
       const frame = kegFrame(keg, tick);
 
-      drawFxFrame(painter, sheets, { name: 'keg', frame, x: keg.x, y: keg.y + KEG.setIn });
+      drawFxFrame(painter, sheets, { name, frame, x: keg.x, y: keg.y + KEG.setIn });
     }
   }
 }

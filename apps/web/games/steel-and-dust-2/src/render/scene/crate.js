@@ -86,14 +86,12 @@ function drawCrate(painter, crate, { look, art }) {
   }
 }
 
+export const isSeen = ({ x }, cameraX) => x > cameraX - 20 && x < cameraX + VIEW_WIDTH + 20;
+
 // a zone whose light its road's crates do not suit has a picture of its own (`sheets`, by scene), and
 // a mission may bring one painted crate for all its zones (`art`, a piece of its dressing)
 export function drawCrates(painter, crates, { cameraX, look = null, game, sheets, art }) {
-  for (const crate of crates) {
-    if (crate.broken || crate.x <= cameraX - 20 || crate.x >= cameraX + VIEW_WIDTH + 20) {
-      continue;
-    }
-
+  for (const crate of crates.filter((one) => !one.broken && isSeen(one, cameraX))) {
     const name = look?.sheets?.[sceneAt(game, crate.x)];
     if (sheets?.ready[name]) {
       drawLakeFrame(painter.context, sheets, { name, x: crate.x, y: crate.y });

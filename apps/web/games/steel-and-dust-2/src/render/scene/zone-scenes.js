@@ -3,23 +3,22 @@ import { clamp } from '../../lib/math.js';
 import { rideProgress } from '../../sim/stage/ride-motion.js';
 import { daybreakOf, daybreakShare, thinnedBy } from './daybreak.js';
 import { drawAirBehind } from './layer-air.js';
+import { drawAmong } from './layer-among.js';
 import { byDepth, drawInDepth } from './layer-depth.js';
 import { drawFlow } from './layer-flows.js';
 import { floodShift } from './layer-float.js';
 import { laidWith, layerStrength } from './layer-laying.js';
 import { drawRuns, passedBy } from './layer-loops.js';
+import { layerTiles, placedTiles } from './layer-tiles.js';
 import { isBandOnly, shownOnRide } from './ride-layers.js';
 import { drawLayerTones } from './robbed-light.js';
 import { drawLights } from './scene-lights.js';
 import { layerShare } from './layer-share.js';
 import { turnShare } from './boss-turn.js';
 import { drawZonePlates } from './zone-plates.js';
-import { insideCut, zoneCut } from './zone-cut.js';
+import { insideCut, layerCut } from './zone-cut.js';
 
-// a layer lines up with the road where the screen's middle is, so the scenes of two zones meet
-// at the road between them whatever their drift
-const MIDDLE = VIEW_WIDTH / 2;
-
+export { layerTiles };
 export { loadZoneScenes, zoneScenePieces } from './zone-scenes-load.js';
 
 export function sceneSpan(mission, index) {
@@ -31,39 +30,6 @@ export function sceneSpan(mission, index) {
     from: before ? (before.right + zone.left) / 2 : -VIEW_WIDTH,
     to: after ? (zone.right + after.left) / 2 : mission.length + VIEW_WIDTH,
   };
-}
-
-// whole copies of the layer side by side, as many as fit the span at its drift, so one never
-// runs on into the next zone's; a layer lines up with the road at the screen's middle, or, in a
-// zone a ride reaches or for a layer that says so (`anchor: 'zone'`), with its left edge on the
-// screen's left as the zone starts.
-// `shiftX` moves a layer that far along from there
-export function layerTiles(layer, span, cameraX, anchored = null) {
-  const width = layer.image.width;
-  const start =
-    (anchored === null
-      ? (span.from - cameraX) * layer.parallax + MIDDLE * (1 - layer.parallax)
-      : (anchored - cameraX) * layer.parallax) + (layer.shiftX ?? 0);
-  const count = layer.once
-    ? 1
-    : Math.max(1, Math.floor(((span.to - span.from) * layer.parallax) / width));
-
-  return Array.from({ length: count }, (_, i) => Math.round(start + i * width)).filter(
-    (x) => x < VIEW_WIDTH && x + width > 0,
-  );
-}
-
-// a layer that drifts on its own (`drift`, px a tick, + to the right: a sea of cloud) moves while
-// the camera holds, each copy followed by the next so no gap opens
-function driftedTiles(layer, tiles, tick) {
-  if (!layer.drift) {
-    return tiles;
-  }
-
-  const width = layer.image.width;
-  const shift = (((tick * layer.drift) % width) + width) % width;
-
-  return tiles.flatMap((x) => [Math.round(x + shift), Math.round(x + shift - width)]);
 }
 
 // a layer with `sinkY` sinks that many rows as the camera crosses its zone, as far ridges do
@@ -84,11 +50,24 @@ export function sinkOf(layer, zone, { cameraX, rideShare }) {
 // a layer may be shown only while the road is so (`shown`: the Gallop's island as it nears)
 const isShown = ({ shown }, game) => shown?.(game) !== false;
 
+function drawTiles(context, { layer, zone }, { look, tiles, offsetY }) {
+  const { cameraX, tick, halo, turn, game } = look;
+  const lights = (layer.lights ?? []).map(([x, y]) => [x, y + offsetY]);
+  const passed = passedBy(layer, game);
+  for (const tile of tiles) {
+    drawRuns(context, { layer, x: tile, passed }, (x) => {
+      drawLayerTones(context, layer, { x, y: offsetY, tick, turn, game });
+      drawFlow(context, layer.flow, { x, y: offsetY, tick, cameraX: cameraX - zone.left });
+      drawLights(context, { halo, lights, x, tick });
+    });
+  }
+}
+
 function drawLayer(context, placed, look) {
   drawAirBehind(context, placed, look);
 
-  const { cameraX, tick, halo, mission } = look;
-  const { layer, span, zone, anchored, index } = placed;
+  const { cameraX, tick, mission } = look;
+  const { layer, zone, index } = placed;
   const { share, veiled } = layerShare(layer, { mission, index, zone, cameraX, cut: placed.cut });
   if (share <= 0 || !isShown(layer, look.game)) {
     return;
@@ -100,17 +79,9 @@ function drawLayer(context, placed, look) {
   const bob = layer.bob ? Math.round(layer.bob * Math.sin(tick / 55)) : 0;
   const carried = sinkOf(layer, zone, look) + floodShift(layer, look.game, cameraX);
   const offsetY = (layer.offsetY ?? 0) + carried + bob;
-  const lights = (layer.lights ?? []).map(([x, y]) => [x, y + offsetY]);
-  const passed = passedBy(layer, look.game);
+  const tiles = placedTiles(placed, look);
   laidWith(context, { alpha, veiled, blend: layer.blend }, () => {
-    for (const tile of driftedTiles(layer, layerTiles(layer, span, cameraX, anchored), tick)) {
-      drawRuns(context, { layer, x: tile, passed }, (x) => {
-        const at = { x, y: offsetY, tick, turn: look.turn, game: look.game };
-        drawLayerTones(context, layer, at);
-        drawFlow(context, layer.flow, { x, y: offsetY, tick, cameraX: cameraX - zone.left });
-        drawLights(context, { halo, lights, x, tick });
-      });
-    }
+    drawTiles(context, placed, { look, tiles, offsetY });
   });
 }
 
@@ -138,8 +109,7 @@ function placedLayers(mission, zoneScenes, plane) {
       zone,
       index,
       anchored: reached || layer.anchor === 'zone' ? zone.left : null,
-      // what stands on the cut itself (`uncut`, the trees the cut hides behind) is never cut
-      cut: layer.uncut ? null : zoneCut(mission, zoneScenes, index),
+      cut: layerCut(layer, { mission, zoneScenes, index }),
     }));
   });
 
@@ -172,6 +142,8 @@ function drawPlaced(context, placed, look) {
   } else {
     drawLayer(context, placed, look);
   }
+
+  drawAmong(context, placed, look);
 }
 
 export function drawZoneScenes(painter, setLayer, scene, plane) {

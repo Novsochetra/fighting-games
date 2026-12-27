@@ -2,6 +2,7 @@ import { PAINTED_THEMES } from '../../art/painted-themes/index.js';
 import { DROP } from '../../data/ambush.js';
 import { burstLeaves, shedLeaf, startleFireflies } from '../fx/canopy-fx.js';
 import { burstGrit, trickleGrit } from '../fx/grit-fx.js';
+import { soilOf } from '../fx/soil.js';
 import { missionOf } from '../stage/mission.js';
 
 // the leaves rustle as the raider settles on the branch, and again as it gets ready to jump; grit
@@ -80,10 +81,10 @@ const LEDGE = {
   },
 
   leave(game, mark) {
-    const { debris, ground } = roadOf(game);
+    const { debris } = roadOf(game);
     const y = edgeOf(mark.perch);
 
-    burstGrit(game, { x: mark.x, y, colors: debris, dust: ground.sand });
+    burstGrit(game, { x: mark.x, y, colors: debris, dust: soilOf(game) });
     game.io.sfx(mark.perch.leap ?? 'perchLeap', false, { x: mark.x });
   },
 };

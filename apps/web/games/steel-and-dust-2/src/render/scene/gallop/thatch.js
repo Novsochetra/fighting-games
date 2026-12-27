@@ -26,7 +26,7 @@ export function drawThatchSway(context, { gallop, raft, image }) {
       const from = left + i * clump;
       const x = Math.round(raft.x) - raft.deckLeft + from;
       const y = raft.y + (raft.bob ?? 0) - raft.topY + top + hangs;
-      const cut = [from, top, clump, high].map((side) => side * raft.density);
+      const cut = [from, top, clump, high].map((side) => side * raft.finer);
       context.drawImage(image, ...cut, x, y, clump, high);
     }
   }

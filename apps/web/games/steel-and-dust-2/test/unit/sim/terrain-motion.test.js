@@ -108,6 +108,14 @@ describe('a fighter on its feet', () => {
     expect(walker.airborne).toBe(false);
   });
 
+  it('is not caught by a tread it walks in under from further below', () => {
+    const tread = { at: 400, width: 40, rise: 72, kind: 'planks', tread: true };
+    const walker = fighter({ x: 420, y: GROUND_Y - 20, state: 'walk' });
+    followFloor(buildTerrain({ platforms: [tread] }), walker);
+
+    expect(walker).toMatchObject({ y: GROUND_Y - 20, airborne: true });
+  });
+
   it('keeps a raider walking in from off screen on the ground, whatever it rises to', () => {
     const raider = fighter({ x: 310, entering: true, state: 'walk' });
     followFloor(ROAD, raider);
@@ -162,6 +170,44 @@ describe('dropping through a platform', () => {
     expect(dropThrough({ terrain: ROAD }, fighter({ x: 430, y: LOG_TOP, airborne: true }))).toBe(
       false,
     );
+  });
+});
+
+describe('the end of a deck over a lake', () => {
+  const lakeWith = (deck) => ({
+    ...buildTerrain({
+      ground: [
+        [100, 0],
+        [100, -80],
+        [600, -80],
+        [600, 0],
+      ],
+    }),
+    water: [{ from: 100, to: 600, level: GROUND_Y + 40, lake: true }],
+    platforms: [{ x: 200, y: GROUND_Y, width: 100, afloat: true, ...deck }],
+  });
+  const walkTo = (terrain, x, fromX) => {
+    const walker = fighter({ x });
+
+    return { side: blockWall(terrain, walker, { x: fromX, y: GROUND_Y }), x: walker.x };
+  };
+
+  it('stops his middle, and one with a `brink` stops him while his foot is still on it', () => {
+    expect(walkTo(lakeWith({}), 299, 296)).toEqual({ side: 0, x: 299 });
+    expect(walkTo(lakeWith({}), 302, 299)).toEqual({ side: 1, x: 299 });
+
+    const terrain = lakeWith({ brink: 8 });
+    expect(walkTo(terrain, 291, 288)).toEqual({ side: 0, x: 291 });
+    expect(walkTo(terrain, 294, 291)).toEqual({ side: 1, x: 291 });
+    expect(walkTo(terrain, 205, 209)).toEqual({ side: -1, x: 209 });
+  });
+
+  it('lets him come back from it, and walk on over a deck that lies against it', () => {
+    const terrain = lakeWith({ brink: 8 });
+    expect(walkTo(terrain, 296, 299)).toEqual({ side: 0, x: 296 });
+
+    terrain.platforms.push({ x: 300, y: GROUND_Y, width: 60, afloat: true });
+    expect(walkTo(terrain, 302, 299)).toEqual({ side: 0, x: 302 });
   });
 });
 

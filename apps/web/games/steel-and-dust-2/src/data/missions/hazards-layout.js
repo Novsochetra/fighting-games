@@ -16,35 +16,39 @@ import { layoutSlabs } from './slabs-layout.js';
 import { groundAt, highestSurfaceAt } from './terrain.js';
 import { layoutTopples } from './topples-layout.js';
 
+// what else a thing of a zone's list is, said last: an object, or a name alone for the usual one of them (`key`)
+const extrasOf = (extra, key) => (typeof extra === 'string' ? { [key]: extra } : extra);
+
 // a zone's `kegs`, `trees` and the like are offsets from its left wall, like its platforms', each
 // standing on the road, or [offset, height] raised that far over it (as the map tour sets them), and after
-// that what else one of them is: a fence with a deck over it for a way past it is `{ ownFloor: true }`
+// that what else one of them is: a fence with a deck over it for a way past it is `{ ownFloor: true }`, one
+// of another look of its mission's `lakeProps` (a gate) `{ look: 'gate' }`, or 'gate' alone
 export function layoutOnRoad(zoneSpecs, zones, { terrain, key }) {
   return zoneSpecs.flatMap((spec, index) =>
     (spec[key] ?? []).map((written) => {
-      const [offset, raise = 0, extra] = typeof written === 'number' ? [written] : written;
+      const [offset, raise = 0, extra] = [written].flat();
       const x = zones[index].left + offset;
 
-      return { x, y: groundAt(terrain, x) - raise, ...extra };
+      return { x, y: groundAt(terrain, x) - raise, ...extrasOf(extra, 'look') };
     }),
   );
 }
 
 // a zone's `breakables` are [offset, kind], or [offset, kind, 'top'] to stand on the deck over the
-// spot, raised that many pixels by a number in place of 'top' or after it, and after that the sheet it is
-// drawn from where it is not its road's; planks-layout.js lays its `fallingPlanks`
+// spot, raised that many pixels by a number in place of 'top' or after it, and after that what else it is:
+// the sheet it is drawn from where it is not its road's, or { look, aboard }, the frame it is drawn as, and
+// that it lies on a boat and goes along with it; planks-layout.js lays its `fallingPlanks`
 function layoutLakeProps(zoneSpecs, zones, terrain) {
   const at = (index, offset) => zones[index].left + offset;
 
   return {
     breakables: zoneSpecs.flatMap((spec, index) =>
-      (spec.breakables ?? []).map(([offset, kind, where, lift = 0, sheet]) => {
+      (spec.breakables ?? []).map(([offset, kind, where, lift = 0, extra]) => {
         const x = at(index, offset);
         const floor = where === 'top' ? highestSurfaceAt(terrain, x) : groundAt(terrain, x);
-
         const y = floor - (typeof where === 'number' ? where : lift);
 
-        return { x, y, kind, ...(sheet && { sheet }) };
+        return { x, y, kind, ...extrasOf(extra, 'sheet') };
       }),
     ),
     fences: layoutOnRoad(zoneSpecs, zones, { terrain, key: 'fences' }),

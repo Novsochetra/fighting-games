@@ -2,7 +2,7 @@ import { inputOf } from '../../coop/heroes.js';
 import { DASH_TICKS, RUN_SPEED } from '../../../config.js';
 import { dash, jump, startRun } from '../../fighters/actions.js';
 import { dropThrough, floorUnder } from '../../fighters/terrain-motion.js';
-import { addDust } from '../../fx/particles.js';
+import { heelDust } from '../../fx/landing-dust.js';
 import { stoneDrag } from '../../summons/stone-skin.js';
 import { consumeBuffer, dashDirection } from './controls.js';
 import { isAttack } from './dash-attack.js';
@@ -61,7 +61,8 @@ function act(game, player, intent) {
 
 // letting go skids to a stop; holding the other way skids and runs back
 function stop(game, player, direction) {
-  addDust(game, { x: player.x, y: floorUnder(game.terrain, player), count: 3 });
+  const { x, facing: way } = player;
+  heelDust(game, { x, y: floorUnder(game.terrain, player), way, count: 3 });
   if (direction) {
     runBack(player, direction);
   } else {

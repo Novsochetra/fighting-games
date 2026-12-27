@@ -1,22 +1,35 @@
 import { PAINTED_THEMES } from '../../art/painted-themes/index.js';
 import { VIEW_HEIGHT, VIEW_WIDTH } from '../../config.js';
 import { POOL_LEVEL } from '../../data/missions/moats.js';
+import { poolColors } from './pool-colors.js';
+import { drawPoolLine } from './pool-line.js';
 import { drawPoolRipples } from './pool-ripples.js';
+import { drawPoolStrokes, drawWaterEdge } from './pool-strokes.js';
 
 // a pool's water is seen in the gaps between its piers, and along the shallows its causeway stands
 // in: a band from its level to the screen's foot, laid over the feet of what stands in it, with a
-// pale line along its top and slow glints on it (the theme's `pool`: body, line, glint)
+// pale line along its top and slow glints on it (the theme's `pool`: body, line, glint), or, where the
+// theme names `strokes`, light to dark, still water with a lapping edge
 const ALPHA = 0.85;
 // waded water (its `foot` is the floor under it) is clear, as its nearer half lies over whoever stands
 // in it (wade-water.js)
 const CLEAR = 0.42;
 const GLINT_EVERY = 11;
 const GLINT_LENGTH = 3;
-// a little standing water has no whole line along its top (a span's `dashed`): it lies in lengths, none
-// as long as the next, that draw together and apart
-const DASHES = [9, 4, 14, 3, 6, 19, 5];
-const GAPS = [4, 7, 3, 6];
-const BETWEEN = 0.16;
+// where the theme names a `fade`, the water is as light at its edge as what lies behind it, and darker in
+// steps of so many rows toward the viewer
+const FADE_ROWS = 3;
+
+function drawBody(painter, { from, to, level, rows }, { body, fade = [] }) {
+  const steps = fade.filter((color) => color !== body);
+  [...steps, body].forEach((color, step) => {
+    const down = step * FADE_ROWS;
+    const high = step < steps.length ? Math.min(FADE_ROWS, rows - down) : rows - down;
+    if (high > 0) {
+      painter.use(color).rect(from, level + down, to - from, high);
+    }
+  });
+}
 
 function drawGlints(painter, span, { tick, color }) {
   painter.use(color).alpha(0.7);
@@ -29,40 +42,55 @@ function drawGlints(painter, span, { tick, color }) {
   }
 }
 
-function drawDashes(painter, span, tick) {
-  let x = span.from;
-  for (let turn = 0; x < span.to; turn++) {
-    const long = DASHES[turn % DASHES.length] + Math.round(Math.sin(tick / 46 + turn * 2));
-    painter.rect(x, span.level, Math.min(long, span.to - x), 1);
-    x += long + GAPS[turn % GAPS.length];
-  }
-}
-
-function drawLine(painter, span, tick) {
-  painter.alpha(span.dashed ? BETWEEN : 1);
-  painter.rect(span.from, span.level, span.to - span.from, 1);
-  if (span.dashed) {
+function drawEdge(painter, span, { colors, tick, cameraX }) {
+  if (colors.strokes) {
+    drawWaterEdge(painter, span, { colors, tick, cameraX });
     painter.alpha(1);
-    drawDashes(painter, span, tick);
+  } else {
+    drawPoolLine(painter, span, { color: colors.line, tick });
   }
 }
 
-// the water of one span, down to the screen's foot or, waded, to its own floor
-function drawWater(painter, span, { colors, tick }) {
-  const width = span.to - span.from;
-  const depth = span.foot ? span.foot - span.level : VIEW_HEIGHT;
+// the water over the foot of a thing that is drawn after the pools, down to the `floor` it rests on
+export function drawWaterOver(painter, { from, to, floor }, { theme, cameraX, tick }) {
+  const colors = poolColors(theme, cameraX + VIEW_WIDTH / 2);
+  if (!colors) {
+    return;
+  }
 
-  painter.alpha(span.foot ? CLEAR : ALPHA).use(colors.body);
-  painter.rect(span.from, span.level, width, depth);
-  painter.use(colors.line);
-  drawLine(painter, span, tick);
+  const foot = { from, to, level: POOL_LEVEL };
+  painter.alpha(ALPHA);
+  drawBody(painter, { ...foot, rows: floor - POOL_LEVEL }, colors);
+  drawEdge(painter, foot, { colors, tick, cameraX });
+}
+
+function drawSurface(painter, span, { colors, tick, cameraX, ripples }) {
+  if (colors.strokes) {
+    drawPoolStrokes(painter, span, { colors, tick, cameraX });
+
+    return;
+  }
+
+  drawPoolLine(painter, span, { color: colors.line, tick });
+  drawGlints(painter, span, { tick, color: colors.glint });
+  if (ripples) {
+    drawPoolRipples(painter, span, { tick, color: colors.line });
+  }
+}
+
+function drawWater(painter, span, look) {
+  const rows = span.foot ? span.foot - span.level : VIEW_HEIGHT;
+
+  painter.alpha(span.foot ? CLEAR : ALPHA);
+  drawBody(painter, { ...span, rows }, look.colors);
+  drawSurface(painter, span, look);
 }
 
 const inView = ({ from, to }, cameraX) => to > cameraX && from < cameraX + VIEW_WIDTH;
 
 export function drawPools(painter, { water, shallows = [], theme, cameraX, tick, ripples }) {
-  const look = PAINTED_THEMES[theme];
-  if (!look?.pool) {
+  const pool = poolColors(theme, cameraX + VIEW_WIDTH / 2);
+  if (!pool) {
     return;
   }
 
@@ -73,12 +101,8 @@ export function drawPools(painter, { water, shallows = [], theme, cameraX, tick,
     ...shallows.map((span) => ({ level: POOL_LEVEL, ...span })),
   ];
   for (const span of wet.filter((each) => inView(each, cameraX))) {
-    const colors = look[span.water] ?? look.pool;
-    drawWater(painter, span, { colors, tick });
-    drawGlints(painter, span, { tick, color: colors.glint });
-    if (ripples) {
-      drawPoolRipples(painter, span, { tick, color: colors.line });
-    }
+    const colors = PAINTED_THEMES[theme][span.water] ?? pool;
+    drawWater(painter, span, { colors, tick, cameraX, ripples });
   }
 
   painter.alpha(1);

@@ -1,9 +1,9 @@
 import { drawBar } from './bar.js';
-import { drawBoxStamped } from './box-stamp.js';
 import { healthColor } from './health-color.js';
 import { drawPlaque } from './hud-frames.js';
 import { drawLives, LIVES_WIDTH } from './lives.js';
 import { drawPartnerPanel } from './partner-panel.js';
+import { drawClearingBox } from './plate-share.js';
 import { LIVES_BOX, ROW_ONE, ROW_TWO, VITALS_BOX } from './top-bar.js';
 import { drawUltGauge } from './ult-gauge.js';
 import { drawWeaponBox } from './weapon-box.js';
@@ -26,7 +26,7 @@ function drawHealth(painter, player, tickCount) {
 }
 
 function drawLivesBox(painter, game, view) {
-  drawBoxStamped(painter, {
+  drawClearingBox(painter, game, {
     key: `lives|${game.lives}`,
     box: LIVES_BOX,
     ready: Boolean(view.hudFrames.ready.panel),

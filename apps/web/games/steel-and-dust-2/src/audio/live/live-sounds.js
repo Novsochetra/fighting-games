@@ -4,6 +4,7 @@ import { AP_SOUNDS } from './ap-sounds.js';
 import { BALAHA_SOUNDS } from './balaha-sounds.js';
 import { BAYON_SOUNDS } from './bayon-sounds.js';
 import { BOSS_SOUNDS } from './boss-sounds.js';
+import { DUST_SOUNDS } from './dust-sounds.js';
 import { ELEMENT_SOUNDS } from './element-sounds.js';
 import { EVENT_SOUNDS } from './event-sounds.js';
 import { FALSE_NAGA_SOUNDS } from './false-naga-sounds.js';
@@ -46,6 +47,7 @@ export const LIVE_SOUNDS = {
   ...AP_SOUNDS,
   ...BALAHA_SOUNDS,
   ...PROW_SOUNDS,
+  ...DUST_SOUNDS,
 };
 
 export function isLiveSound(key) {

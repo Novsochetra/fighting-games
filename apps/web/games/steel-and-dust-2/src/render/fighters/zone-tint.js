@@ -1,4 +1,5 @@
 import { GROUND_Y } from '../../config.js';
+import { FX_COLORS } from '../../art/fx-colors.js';
 import { PAINTED_THEMES } from '../../art/painted-themes/index.js';
 import { missionOf } from '../../sim/stage/mission.js';
 import { isLostInCrowd } from './lost-in-crowd.js';
@@ -19,6 +20,16 @@ function tintFrom(mission, entry, themes, rimName = null) {
   const rim = tintColor(mission, themes, ownRim);
 
   return color ? { color, alpha, ...(blend && { blend }), ...(rim && { rim }) } : null;
+}
+
+// where the zone's sun stands low behind the fight (`bossRim` of its scene: the colour's name and the sun's column with the
+// screen locked), its boss has a thread of light along the edges that look to it
+export function bossRimOf(game, view, { def, x }) {
+  const mission = missionOf(game);
+  const zone = def?.boss && mission ? zoneAt(mission, x) : null;
+  const rim = zone && sceneOf(mission, view, zone)?.bossRim;
+
+  return rim ? { color: FX_COLORS[rim.color], side: x > zone.left + rim.sun ? -1 : 1 } : null;
 }
 
 // for raiders whose sheets were painted for another light than their zone's

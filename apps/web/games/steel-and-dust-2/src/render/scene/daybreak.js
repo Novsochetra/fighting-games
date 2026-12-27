@@ -31,10 +31,20 @@ export function daybreakShare(game, daybreak) {
   return age < 0 ? 0 : clamp(age / (daybreak.fade ?? FADE), 0, 1);
 }
 
+// how far the air after the fight has come in, over a daybreak's `airIn` ticks; without them it is there at once
+export function airInShare(game, daybreak) {
+  return daybreak?.airIn ? clamp(daybreakAge(game) / daybreak.airIn, 0, 1) : 1;
+}
+
 export const daybreakOf = (zoneScenes, zone) => zoneScenes?.byName[zone?.scene]?.daybreak ?? null;
 
-// a wisp of the smoke stays, so the fires read as just put out rather than never lit
+// a wisp of the smoke stays, so the fires read as just put out rather than never lit; what the new sky has no more of goes
+// whole (`clears`)
 export function thinnedBy(daybreak, layer, share) {
+  if (daybreak?.clears?.includes(layer.name)) {
+    return 1 - share;
+  }
+
   return daybreak?.thin?.includes(layer.name) ? 1 - THIN * share : 1;
 }
 

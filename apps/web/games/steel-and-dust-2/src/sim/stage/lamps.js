@@ -70,8 +70,8 @@ function goOut(game, lamp) {
   }
 }
 
-// a boss whose end lights the lamp themselves (`ends`) has a sound of their own for it
-const isLitByBoss = ({ boss }) => Boolean(boss?.def.yields?.ends);
+// a boss whose end lights the lamp herself has a sound of her own for it
+const isLitByBoss = ({ boss }) => boss?.def.yields?.ends === 'ap';
 
 function lightGate(game, lamp) {
   if (lamp.lit === 1 || !isFightOver(game) || isYielding(game)) {

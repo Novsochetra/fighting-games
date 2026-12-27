@@ -1,7 +1,8 @@
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { GROUND_Y, RENDER_SCALE, VIEW_HEIGHT } from '../../../src/config.js';
-import { LAKE_PROP_SETS, LAKE_SPRITES } from '../../../src/data/lake-sprites.js';
+import { LAKE_PROP_SETS } from '../../../src/data/lake-prop-sets.js';
+import { LAKE_SPRITES } from '../../../src/data/lake-sprites.js';
 import { MISSIONS } from '../../../src/data/missions/index.js';
 import { PLATFORM_SPRITES } from '../../../src/data/platform-sprites.js';
 import { PROP_SPRITES } from '../../../src/data/prop-sprites.js';

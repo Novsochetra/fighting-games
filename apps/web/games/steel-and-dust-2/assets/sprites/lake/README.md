@@ -94,3 +94,16 @@ The tool also builds `../boats/speedboat-wreck.png` from `../boats/speedboat.png
 raiders' engine boat with its planks burnt in patches, two ragged holes knocked in its side, its
 flag's fly end torn away and the deck fire's flame on its engine, in the same frame, drawn where a
 boat lies as it sinks. Two paintings of a wreck came out as other boats.
+
+Preah Khan's own set, `pk-breakables.png` (jar, roped crate, palm-sugar tub, tied sack, each whole and broken, then seven more looks of the whole jar, the gourds' own broken frame, and whole and broken the food's braced crate, a tool chest, rolled mats and a cane basket: `wholes` in `lake-prop-sets.js`; and from the thirtieth cell on two glazed jars, a clay pot and a roped stone out of ChatGPT's paintings, whole and broken, by `pk_wall_painted_goods.py` and `pk_wall_painted_shards.py`; two jars with their mouths and another pot between them, by the same; and the low wares, a bowl of rice and two small pots side by side, by `pk_breakables_low_wares.py`: a road asks for these by their `look`; cells 25 and 29, what is left of the moat's two jars in narrow places, are painted too, by `pk_moat_painted_shards.py`) and `pk-planks.png` (5 × 106×87, the
+middle of the rope bridge with its rope from post to post, the planks' tops on row 24), is written by
+`concepts/stages/preah-khan-kampong-svay/scripts/pk_breakables.py` (`_pots`, `_crate`, `_goods`), the bridge by `pk_shared_bridge.py`.
+`pk-torn.png` (7 × 106×62, what hangs from the bridge's two ends once its planks are gone: three frames of a rope
+that whips, four that sway) is by `pk_shared_bridge.py` with `pk_wall_torn.py`.
+`pk-barricade.png` (3 × 72×46, their barricade at the east gate: whole, struck, down) is cut out of ChatGPT's painting
+by `pk_wall_right_raiders.py` there, which `pk_wall_painted.py` runs.
+`pk-gate.png` (10 × 150×72, their timber gate: shut, after one blow, after two, and seven frames in which its boards
+fly and lie as a heap) is cut out of ChatGPT's paintings by `pk_road_painted_gate.py` beside it.
+`pk-slab.png` and `pk-slab-b.png` (3 × 66×92 each, a weak stretch of the galleries' roof: whole, cracked, torn) are by
+`pk_hall_painted_roofs.py`, and `pk-ferry-post-near.png` (33×55) and `pk-ferry-post-far.png` (6 × 36×73, its drum winding)
+by `pk_moat_painted_posts.py`.

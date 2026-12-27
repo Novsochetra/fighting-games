@@ -117,20 +117,24 @@ function drawClearingFronts(painter, { scene, ride, zone }) {
 }
 
 // the fronts of the zones at a ride's two ends, for a ride that asks (`carryFronts`: true, 'standing'
-// to have the zone left take only what stands in it, or 'clear' to have its own out of the way before
-// it sets off)
+// to have the zone left take only what stands in it, 'clear' to have its own out of the way before it
+// sets off, or { speed, arriving }: the zone left's at a `speed` of its band's own scroll, as they are
+// nearer than its ground, and `arriving: false` where the zone ahead has none to bring in)
 export function drawRideFronts(painter, { scene, ride, art, zones }) {
   if (!art?.carryFronts) {
     return;
   }
 
   const [left, ahead] = zones;
+  const { speed = 1, arriving = true } = art.carryFronts;
   if (art.carryFronts === 'clear') {
     drawClearingFronts(painter, { scene: { ...scene, hung: art.overhead }, ride, zone: left });
   } else {
     const riding = art.carryFronts === 'standing' && 'standing';
-    drawBandFronts(painter, { scene, ...left, riding });
+    drawBandFronts(painter, { scene, ...left, offsetY: Math.round(left.offsetY * speed), riding });
   }
 
-  drawArrivingFronts(painter, { scene, ride, zone: ahead });
+  if (arriving) {
+    drawArrivingFronts(painter, { scene, ride, zone: ahead });
+  }
 }

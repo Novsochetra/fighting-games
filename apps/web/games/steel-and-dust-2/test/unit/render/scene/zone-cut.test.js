@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { insideCut, zoneCut } from '../../../../src/render/scene/zone-cut.js';
+import { insideCut, layerCut, zoneCut } from '../../../../src/render/scene/zone-cut.js';
 import { createRecordingContext } from '../../../support/recording-canvas.js';
 
 const mission = {
@@ -65,5 +65,53 @@ describe("a zone's scene cut on a line instead of fading", () => {
 
     expect(drawn).toBe(1);
     expect(log).toContain('rect(104,0,280,216)');
+  });
+
+  it('gives way pixel by pixel where the scene asks for it, for the zones on both sides', () => {
+    const grained = { byName: { road: { cutAt: 1004, cutBlend: 90, cutGrain: true }, moat: {} } };
+
+    expect(zoneCut(mission, grained, 0)).toMatchObject({ to: 1304, blendTo: 90, grain: true });
+    expect(zoneCut(mission, grained, 1)).toMatchObject({ from: 1304, blendFrom: 90, grain: true });
+  });
+
+  // the column a whole mask left half covered stood in the galleries' storm as an upright hairline
+  it('starts and ends a grained edge on whole columns, as its mask does, wherever the camera is', () => {
+    const { context, log } = createRecordingContext(null);
+    const edges = { from: 1000, to: 1400, blendFrom: 90, blendTo: 60, grain: true };
+    insideCut(context, { cut: { ...edges, blendFrom: 0, blendTo: 0 }, cameraX: 999.6 }, () => {});
+    insideCut(context, { cut: { ...edges, to: Infinity }, cameraX: 700.3 }, () => {});
+    const rects = log.filter((call) => call.startsWith('rect('));
+
+    expect(rects.length).toBeGreaterThan(1);
+    expect(rects.every((call) => !call.includes('.'))).toBe(true);
+  });
+
+  it('leaves whole what stands on the line, and what already shows from the zone before it', () => {
+    const own = { mission, zoneScenes, index: 1 };
+
+    expect(layerCut({ uncut: true }, own)).toBeNull();
+    expect(layerCut({ uncut: 'start' }, own)).toMatchObject({ from: -Infinity, to: Infinity });
+    expect(layerCut({}, own)).toEqual({ from: 1304, to: Infinity });
+  });
+
+  it('lets what shows on into the next zone start on its own line only', () => {
+    const scenes = { byName: { road: { cutAt: 1004 }, moat: { cutAt: 900 }, tiers: {} } };
+    const own = { mission, zoneScenes: scenes, index: 1 };
+
+    expect(layerCut({ uncut: 'end' }, own)).toMatchObject({ from: 1304, to: Infinity });
+    expect(layerCut({}, own)).toMatchObject({ from: 1304, to: 2460 });
+  });
+
+  it('ends a layer hard on a line of its own, in a cut scene or not', () => {
+    const wall = { endsAt: 700 };
+
+    expect(layerCut(wall, { mission, zoneScenes, index: 1 })).toMatchObject({
+      from: 1304,
+      to: 2260,
+    });
+    expect(layerCut(wall, { mission, zoneScenes, index: 2 })).toMatchObject({
+      from: -Infinity,
+      to: 3700,
+    });
   });
 });

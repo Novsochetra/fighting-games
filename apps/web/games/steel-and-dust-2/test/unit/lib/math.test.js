@@ -8,6 +8,7 @@ import {
   easeOutCubic,
   hashInt,
   randomBetween,
+  shareOver,
 } from '../../../src/lib/math.js';
 
 describe('math helpers', () => {
@@ -55,5 +56,11 @@ describe('math helpers', () => {
   it('points from one x to another', () => {
     expect(directionOf(10, 20)).toBe(1);
     expect(directionOf(20, 10)).toBe(-1);
+  });
+
+  it('says how far a value has come from one bound to the other', () => {
+    expect([100, 200, 250, 300, 400].map((value) => shareOver([200, 300], value))).toEqual([
+      0, 0, 0.5, 1, 1,
+    ]);
   });
 });

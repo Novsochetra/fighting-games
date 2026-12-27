@@ -10,7 +10,7 @@ import { themeOf } from '../fighters/hero-colors.js';
 import { floorUnder } from '../fighters/terrain-motion.js';
 import { addCutLine } from '../fx/effects.js';
 import { addSparks } from '../fx/particles.js';
-import { groundAt } from '../stage/terrain.js';
+import { footingAt } from '../stage/terrain.js';
 import { shatterIce } from '../summons/ice.js';
 import { finaleFlash, finishUlt, ultTargets } from './common.js';
 
@@ -35,7 +35,7 @@ function blinkTo(game, player, target, side) {
   const bounds = arenaBounds(game, player);
   player.x = clamp(target.x + side * 16 * target.scale, bounds.min, bounds.max);
   // level with the raider, but never inside a rise beside it
-  player.y = Math.min(target.y, groundAt(game.terrain, player.x));
+  player.y = Math.min(target.y, footingAt(game.terrain, player.x));
   Object.assign(player, { airborne: player.y < floorUnder(game.terrain, player), vx: 0, vy: 0 });
   player.facing = target.x >= player.x ? 1 : -1;
   game.io.sfx('warp');
@@ -70,7 +70,7 @@ function returnToCenter(game, player) {
   leaveAfterimage(game, player);
   const bounds = arenaBounds(game, player);
   player.x = clamp(game.camera.x + VIEW_WIDTH / 2, bounds.min, bounds.max);
-  Object.assign(player, { y: groundAt(game.terrain, player.x), airborne: false, vx: 0, vy: 0 });
+  Object.assign(player, { y: footingAt(game.terrain, player.x), airborne: false, vx: 0, vy: 0 });
   game.io.sfx('warp');
 }
 

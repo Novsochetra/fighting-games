@@ -41,6 +41,13 @@ export function drawPanelLabel(painter, { text, box, opacity }) {
   painter.alpha(1);
 }
 
+// in a panel of one row it stands in front of the counts
+export function drawRowLabel(painter, { text, x, y, opacity }) {
+  painter.alpha(opacity);
+  drawText(painter, text, { x, y, color: COLORS.label });
+  painter.alpha(1);
+}
+
 // a faint gold rule across the panel
 export function drawPanelRule(painter, { box, y, opacity }) {
   painter.alpha(opacity * COLORS.ruleAlpha).use(COLORS.rule);

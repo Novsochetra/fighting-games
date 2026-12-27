@@ -7,6 +7,8 @@ import { DEADWOOD_PARTICLE_DRAWS } from './deadwood-particles.js';
 import { HEAVY_PARTICLE_DRAWS } from './heavy/index.js';
 import { RUBBLE_PARTICLE_DRAWS } from './rubble-particles.js';
 import { SEA_PARTICLE_DRAWS } from './sea-particles.js';
+import { drawGoodsPiece } from './goods-pieces.js';
+import { drawSolidChip, drawSolidDust, drawSolidGrain } from './solid-dust.js';
 
 function spark(painter, particle) {
   const tail = point(particle.x - particle.vx * 1.5, particle.y - particle.vy * 1.5);
@@ -90,10 +92,26 @@ const DRAW_PARTICLE = {
   ...SEA_PARTICLE_DRAWS,
   ...RUBBLE_PARTICLE_DRAWS,
   ...DEADWOOD_PARTICLE_DRAWS,
+  piece: drawGoodsPiece,
 };
 
-export function drawParticles(painter, particles) {
-  for (const particle of particles) {
-    DRAW_PARTICLE[particle.kind](painter, particle);
+const SOLID_DRAWS = {
+  ...DRAW_PARTICLE,
+  dust: drawSolidDust,
+  grit: drawSolidGrain,
+  chunk: drawSolidChip,
+};
+
+// how far a puff may sink into the floor before it is on the face of a step instead
+const SINKS = 2;
+const isInFloor = ({ kind, x, y }, floorAt) => kind === 'dust' && y > floorAt(x) + SINKS;
+
+// `solidDust`: a mission's dust is whole pixels to the end (solid-dust.js), and none that drifts into a step is seen on it
+export function drawParticles(painter, particles, { solidDust = false, sheets, floorAt } = {}) {
+  const draws = solidDust ? SOLID_DRAWS : DRAW_PARTICLE;
+  const shown =
+    solidDust && floorAt ? particles.filter((one) => !isInFloor(one, floorAt)) : particles;
+  for (const particle of shown) {
+    draws[particle.kind](painter, particle, sheets);
   }
 }

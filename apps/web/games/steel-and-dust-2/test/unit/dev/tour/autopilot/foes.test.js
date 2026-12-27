@@ -39,6 +39,19 @@ describe('the raiders the autopilot sees', () => {
     expect(nearestFoe(game)).toBe(near);
   });
 
+  it('passes over one still coming up on his boat only where there is one deck to stand on', () => {
+    const game = playing();
+    const far = raiderAt(game, game.player.x + 150);
+    const near = raiderAt(game, game.player.x + 40);
+    near.aboard = {};
+
+    expect(nearestFoe(game)).toBe(near);
+
+    game.terrain = { ...game.terrain, water: [{ from: 0, to: 2000, footing: game.player.y }] };
+
+    expect(nearestFoe(game)).toBe(far);
+  });
+
   it('adds up their health', () => {
     const game = playing();
     const first = raiderAt(game, game.player.x + 80);

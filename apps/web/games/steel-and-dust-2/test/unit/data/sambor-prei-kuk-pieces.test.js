@@ -6,7 +6,8 @@ import { SAMBOR_PREI_KUK_DECKS } from '../../../src/data/backdrops/sambor-prei-k
 import { SAMBOR_PREI_KUK_DRESS } from '../../../src/data/backdrops/sambor-prei-kuk-dress.js';
 import * as lamps from '../../../src/data/backdrops/sambor-prei-kuk-lamps.js';
 import { BREAKABLE_KINDS } from '../../../src/data/lake-hazards.js';
-import { LAKE_PROP_SETS, LAKE_SPRITES } from '../../../src/data/lake-sprites.js';
+import { LAKE_PROP_SETS } from '../../../src/data/lake-prop-sets.js';
+import { LAKE_SPRITES } from '../../../src/data/lake-sprites.js';
 import { COVERS } from '../../../src/data/missions/specs/22-sambor-prei-kuk-tells.js';
 import { SAMBOR_PREI_KUK as ROAD } from '../../../src/data/missions/specs/22-sambor-prei-kuk.js';
 import { loadPaintedBackdrop } from '../../../src/render/scene/painted-backdrop.js';

@@ -1,3 +1,5 @@
+import { KRUT_FRAMES } from './krut/calm-frames.js';
+
 // the ticks his frames of yielding begin on: struck, he steadies himself, lets the club's head sink
 // under his hands and bows
 const BOW_AT = [0, 10, 22, 34, 48, 56, 64, 112];
@@ -57,7 +59,10 @@ const FRAMES = {
   rest: () => ['stone', STONE_FRAMES - 1],
 };
 
-export const yieldingFrame = (yielding) => FRAMES[yielding.phase](yielding);
+const OWN_FRAMES = { krut: KRUT_FRAMES };
+
+export const yieldingFrame = (yielding) =>
+  (OWN_FRAMES[yielding.ends] ?? FRAMES)[yielding.phase](yielding);
 
 const ACROSS = new Set(['climb', 'stone', 'rest']);
 

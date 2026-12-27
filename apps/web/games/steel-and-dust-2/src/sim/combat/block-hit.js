@@ -8,7 +8,7 @@ import { addSparks } from '../fx/particles.js';
 import { showHint } from '../hints.js';
 import { isHero } from '../coop/heroes.js';
 import { missionOf } from '../stage/mission.js';
-import { hurtBox, overlaps, swingBox } from './boxes.js';
+import { hurtBox, isOutOfReach, overlaps, swingBox } from './boxes.js';
 import { sayGuard } from './say-block.js';
 import { boardContact, wearBoard } from './wood-board.js';
 
@@ -54,13 +54,31 @@ function reachesTwin(game, { attacker, target, move }) {
   return Boolean(body) && overlaps(swingBox(attacker, move), body);
 }
 
+function glance(game, { target, x, y }) {
+  target.armorFlash = 4;
+  addSparks(game, { x, y, count: 8, color: COLORS.gold, speed: 2.8 });
+  addImpact(game, {
+    x,
+    y,
+    big: false,
+    color: COLORS.gold,
+    bladed: false,
+    direction: -target.facing,
+  });
+}
+
+function ringOut(game, { x, y }) {
+  addSparks(game, { x, y, count: 8, color: COLORS.cream, speed: 2.8 });
+  game.floaters.push({ x, y: y - 8, text: 'stone', color: COLORS.slate, time: 0 });
+}
+
 // a flurry of blows on stone rings out now and then, not at every one of them
 function ringOffStone(game, hit) {
   if (reachesTwin(game, hit)) {
     return true;
   }
 
-  const { attacker, target, x, y } = hit;
+  const { attacker, target, x } = hit;
   attacker.hitstop = Math.max(attacker.hitstop || 0, 3);
   bounceOff(attacker);
   if (target.blockFlash > 0) {
@@ -68,12 +86,14 @@ function ringOffStone(game, hit) {
   }
 
   target.blockFlash = 10;
-  addSparks(game, { x, y, count: 8, color: COLORS.cream, speed: 2.8 });
   game.io.sfx('armor', false, { x, rate: 0.8 });
-  game.floaters.push({ x, y: y - 8, text: 'stone', color: COLORS.slate, time: 0 });
+  (target.def.glances ? glance : ringOut)(game, hit);
 
   return true;
 }
+
+// one who is not there (up out of sight, or gone into the dust) gives nothing to ring off
+const meetStone = (game, hit) => !isOutOfReach(hit.target) && ringOffStone(game, hit);
 
 // whether the blow connected: a block does, so the striker's follow-up plays; the hero's parried
 // blow does not, the hero already reeling (guard-counter.js), but a parried shot or summon is
@@ -86,7 +106,7 @@ export function blockHit(game, hit) {
   }
 
   if (isStone(target)) {
-    return ringOffStone(game, hit);
+    return meetStone(game, hit);
   }
 
   const at = contactOf(game, target, hit);

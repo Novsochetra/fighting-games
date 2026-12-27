@@ -24,6 +24,8 @@ import { createPlayingGame, press, release, runTicks, tap } from '../../support/
 const originalRandom = Math.random;
 // the loot time at its longest, then the clear, with the boss's fall in slow motion before them
 const TO_NEXT_MISSION = LOOT_TIME.limit + CLEAR_TICKS + 60;
+// Krut walks home and is stone before his loot falls
+const TO_HIS_NICHE = 300;
 const enemies = (game) => game.fighters.filter((fighter) => fighter.side === 'enemy');
 
 function walkInto(game, x) {
@@ -245,20 +247,36 @@ describe('a fight, with every system running', () => {
     expect(game.terrain).toBe(MISSIONS[10].terrain);
   });
 
-  it("clears the whole game when the last mission's boss falls", () => {
-    const lastIndex = MISSIONS.length - 1;
+  it('walks on from the False Naga once it has sunk and freed the water it held back', () => {
+    const index = MISSIONS.findIndex(({ boss }) => boss === 'falseNaga');
     const game = createPlayingGame();
-    selectMission(game, lastIndex);
+    selectMission(game, index);
     startPlay(game);
-    spawnEnemy(game, MISSIONS.at(-1).boss, 1);
+    spawnEnemy(game, 'falseNaga', 1);
 
     const { boss } = game;
-    // the last boss keeps its health up till it has shown its moves, so no one blow fells it
+    // it keeps its health up till it has shown its moves, so no one blow fells it
     knockOut(game, boss, 1);
 
     expect(boss.state).toBe('ko');
     expect(game.lootTime).toBeGreaterThan(0);
     runTicks(game, BREAKS_TICKS + TO_NEXT_MISSION);
+    expect(game.mode).toBe('play');
+    expect(game.missionIndex).toBe(index + 1);
+  });
+
+  it("clears the whole game when the last mission's boss falls", () => {
+    const lastIndex = MISSIONS.length - 1;
+    const game = createPlayingGame();
+    selectMission(game, lastIndex);
+    startPlay(game);
+    // the last boss flies in over the reach of a blow from the road
+    spawnEnemy(game, MISSIONS.at(-1).boss, 1);
+    game.boss.entering = false;
+    knockOut(game, game.boss, 1);
+    runTicks(game, 60);
+    expect(game.lootTime).toBeGreaterThan(0);
+    runTicks(game, TO_NEXT_MISSION + TO_HIS_NICHE);
     expect(game.banner.text).toBe('All clear');
     expect(game.mode).toBe('clear');
     expect(game.missionIndex).toBe(lastIndex);

@@ -14,6 +14,8 @@ export const LOOT_SPRITES = {
     scale: 0.5,
   },
   chest: { file: 'chest.png', frameWidth: 32, frameHeight: 32, frames: 4, ticks: 1, scale: 1 },
+  // seen from the front, for a road whose things all are (a mission's `chestLook`)
+  pkChest: { file: 'pk-chest.png', frameWidth: 32, frameHeight: 32, frames: 4, ticks: 1, scale: 1 },
 };
 
 export const CHEST_FRAMES = { closed: 0, rattle: 1, opening: 2, open: 3 };

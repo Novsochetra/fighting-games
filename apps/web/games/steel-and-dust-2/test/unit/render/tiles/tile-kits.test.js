@@ -68,6 +68,19 @@ describe('a road’s tile kits', () => {
     expect(kit.shading).toMatchObject({ strip: true, shade: 'pdCut' });
   });
 
+  it('load the atlas and the runs of a kit’s low tops when it has them (`low`)', () => {
+    const { tiles, loaded } = load({
+      tileKits: [{ name: 'pk-wall', autotile: true, strip: true, mat: true, low: 56 }],
+    });
+    const { low } = tiles.kits['pk-wall'];
+
+    expect(loaded).toContain('assets/backdrops/bokor/kit-pk-wall-low.png');
+    expect(loaded).toContain('assets/backdrops/bokor/mat-pk-wall-low.png');
+    expect(kitPictures(tiles.kits['pk-wall'])).toEqual(
+      expect.arrayContaining([low.atlas, low.tops]),
+    );
+  });
+
   it('load a strip kit’s long tops only where it asks for them', () => {
     const { tiles, loaded } = load({
       tileKits: [{ name: 'pd-fields', autotile: true, strip: true, tops: true }],
@@ -75,6 +88,16 @@ describe('a road’s tile kits', () => {
     const kit = tiles.kits['pd-fields'];
 
     expect(loaded.at(-1)).toBe('assets/backdrops/bokor/top-pd-fields.png');
+    expect(kitPictures(kit)).toEqual([kit.fill, kit.tops]);
+  });
+
+  it('load the same long runs from a picture that goes by `mat-`, for a kit that says `mat`', () => {
+    const { tiles, loaded } = load({
+      tileKits: [{ name: 'pk-road', autotile: true, strip: true, mat: true }],
+    });
+    const kit = tiles.kits['pk-road'];
+
+    expect(loaded.at(-1)).toBe('assets/backdrops/bokor/mat-pk-road.png');
     expect(kitPictures(kit)).toEqual([kit.fill, kit.tops]);
   });
 });

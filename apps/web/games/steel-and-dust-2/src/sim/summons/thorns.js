@@ -3,7 +3,7 @@ import { FX_SPRITES, fxLength } from '../../data/fx-sprites.js';
 import { randomBetween } from '../../lib/math.js';
 import { shake } from '../fx/camera-fx.js';
 import { addDust } from '../fx/particles.js';
-import { groundAt } from '../stage/terrain.js';
+import { footingAt } from '../stage/terrain.js';
 import { strikeArea } from './strike.js';
 
 const STRIKE_TICK = FX_SPRITES.thorns.ticks * 2;
@@ -14,7 +14,7 @@ export function raiseThorn(game, { x, scale, hit, delay = 0 }) {
   game.summons.push({
     kind: 'thorn',
     x,
-    y: groundAt(game.terrain, x),
+    y: footingAt(game.terrain, x),
     direction: 1,
     side: 'player',
     time: -delay,

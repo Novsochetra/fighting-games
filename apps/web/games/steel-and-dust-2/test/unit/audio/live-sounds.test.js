@@ -74,6 +74,7 @@ describe('live sounds', () => {
         'thunder',
         'flame',
         'steam',
+        'stoneCrack',
         'sizzle',
         'mirage',
         'scarabs',
@@ -174,6 +175,12 @@ describe('live sounds', () => {
         'boardStamp',
         'paddleRaise',
         'boardCrack',
+        'trumpet',
+        'bell',
+        'wingBeat',
+        'oxCart',
+        'dustBurst',
+        'sandGust',
       ].sort(),
     );
   });
