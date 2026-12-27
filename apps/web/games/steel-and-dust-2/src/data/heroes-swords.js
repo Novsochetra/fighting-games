@@ -9,6 +9,7 @@ export const SWORD_HEROES = [
     tagline: 'Two swords, and you see neither coming',
     weapon: 'sword',
     keepsWeapon: true,
+    burstDash: true,
     ownWeapon: {
       name: 'Twin Swords',
       shortName: 'Twins',
