@@ -141,6 +141,8 @@ export const HEROES = [
       'staff_whirl',
       'thunder_roll',
       'thunder_shade',
+      'iron_stab',
+      'hammer_rain',
     ],
     frameWidth: 304,
     cards: drawnCards('assets/sprites/heroes/thundermaster/'),

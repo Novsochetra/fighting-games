@@ -136,6 +136,55 @@ describe('Thunder Master', () => {
     expect([...frames]).toEqual(expect.arrayContaining(all));
   });
 
+  it.each([
+    ['L4', 'iron_stab', 4],
+    ['C1', 'iron_stab', 4],
+    ['AK', 'hammer_rain', 3],
+  ])(
+    'plays the lightning of %s from its first frame to its last, its burst as the blow lands',
+    (id, strip, burst) => {
+      const { game } = fight();
+      const { player } = game;
+      if (id === 'AK') {
+        Object.assign(player, { y: player.y - 90, airborne: true, state: 'air', vy: 0 });
+      }
+
+      startMove(game, player, id);
+      const shown = new Set();
+      while (player.move?.id === id) {
+        const [name, frame] = heroAnimation(player);
+        const { startup, active } = player.move;
+        expect(name).toBe(strip);
+        if (player.moveTime >= startup && player.moveTime < startup + active) {
+          expect(frame).toBe(burst);
+        }
+
+        shown.add(frame);
+        runTicks(game, 1);
+      }
+
+      expect(shown).toContain(0);
+      expect(shown).toContain(11);
+    },
+  );
+
+  it.each([
+    ['L4', 58],
+    ['C1', 58],
+    ['AK', 44],
+  ])('hurts a raider who stands in the lightning of %s, %i ahead', (id, ahead) => {
+    const { game, raiders } = fight([ahead]);
+    const { player } = game;
+    if (id === 'AK') {
+      Object.assign(player, { y: player.y - 24, airborne: true, state: 'air', vy: 0 });
+    }
+
+    player.x -= heroMoves('thundermaster', 'sword')[id].forward ?? 0;
+    startMove(game, player, id);
+    runTicks(game, 24);
+    expect(hurt(raiders[0])).toBeGreaterThan(8);
+  });
+
   it('holds the raiders in the air from the lift to the slam, then lays them flat at once', () => {
     const { game, raiders } = ultimate([60, 110, -50]);
     runTo(game, SPIN_AT + 12);

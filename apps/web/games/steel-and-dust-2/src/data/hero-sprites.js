@@ -50,6 +50,8 @@ export const HERO_SPRITES = {
     staff_whirl: 8,
     thunder_roll: 3,
     thunder_shade: 3,
+    iron_stab: 12,
+    hammer_rain: 12,
   },
 };
 

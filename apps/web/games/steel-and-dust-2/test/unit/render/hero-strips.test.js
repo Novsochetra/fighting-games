@@ -41,7 +41,7 @@ describe("the strips a hero's sheet loads", () => {
   it("loads Thunder Master's own strips in frames wide enough for his spear of lightning", () => {
     const master = heroById('thundermaster');
     expect(stripsOf(master)).toEqual(expect.arrayContaining(master.ownStrips));
-    expect(master.ownStrips.map(frameCount)).toEqual([8, 10, 10, 9, 8, 3, 3]);
+    expect(master.ownStrips.map(frameCount)).toEqual([8, 10, 10, 9, 8, 3, 3, 12, 12]);
     expect(frameWidthOf(master)).toBe(304);
   });
 

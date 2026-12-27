@@ -17,7 +17,7 @@ export const THUNDERMASTER_FIGHT_TRAIL = {
     ...bursts,
     L5: { shadows: true, shadowFrame: ['rising_dragon', 4], burst: BURST },
     DA: { shadows: true, shadowFrame: ['dash', 2], burst: BURST },
-    C1: { shadows: true, shadowFrame: ['thrust', 3], burst: BURST },
+    C1: { shadows: true, shadowFrame: ['iron_stab', 10], burst: BURST },
     ADK: { shadows: true, shadowFrame: ['plunge', 1], burst: BURST },
     S1: { shadows: true, shadowFrame: ['thunder_lance', 2], burst: BURST },
     AS: { shadows: true, shadowFrame: ['falling_thunder', 3], burst: BURST },

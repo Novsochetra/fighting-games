@@ -11,7 +11,8 @@ export const THUNDERMASTER_STYLE = {
     L1: { name: 'Staff Swing', hitbox: [2, -34, 32, 26] },
     L2: { name: 'Rising Swing', hitbox: [2, -42, 28, 38] },
     L3: { name: 'Staff Spin', hitbox: [-8, -36, 42, 30] },
-    L4: { name: 'Iron Stab', hitbox: [4, -32, 30, 16] },
+    // L4, C1 and AK reach past the staff, as a raider standing in their lightning must be hurt
+    L4: { name: 'Iron Stab', hitbox: [4, -40, 50, 28], sprite: ['iron_stab', 4] },
     L5: { name: 'Sky Breaker' },
     LLK: { name: 'Storm Lift' },
     // his first two heavies keep a raider on his feet and near, in reach of what follows
@@ -28,7 +29,7 @@ export const THUNDERMASTER_STYLE = {
       settle: 5,
     },
     K3: { name: 'Thunder Sweep', hitbox: [2, -42, 30, 40], waveDamage: 0, damage: 14 },
-    C1: { name: 'Iron Rush' },
+    C1: { name: 'Iron Rush', hitbox: [0, -40, 54, 32], sprite: ['iron_stab', 4] },
     C2: {
       name: 'Earth Thunder',
       hitbox: [2, -42, 36, 42],
@@ -50,7 +51,7 @@ export const THUNDERMASTER_STYLE = {
       cycleTicks: 2,
       settle: 7,
     },
-    AK: { name: 'Hammer of Rain' },
+    AK: { name: 'Hammer of Rain', hitbox: [0, -56, 36, 56], sprite: ['hammer_rain', 3] },
     ADK: { name: 'Lightning Rod' },
     ADL: { name: 'Pole Vault' },
   },
