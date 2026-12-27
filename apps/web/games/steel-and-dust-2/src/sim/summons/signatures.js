@@ -3,7 +3,6 @@ import { castComboShadows } from './fire-shadows.js';
 import { releaseComboFireflies } from './fireflies.js';
 import { pounceComboLions } from './lions.js';
 import { raiseComboPillars } from './pillars.js';
-import { raiseComboSoldiers } from './soldiers.js';
 import { chargeComboStags } from './stags.js';
 import { raiseComboThorns } from './thorns.js';
 
@@ -35,10 +34,6 @@ export const SIGNATURE_STRIKES = [
   [
     (_fighter, move) => move.lions,
     (game, fighter, move) => pounceComboLions(game, fighter, move.lions),
-  ],
-  [
-    (_fighter, move) => move.soldiers,
-    (game, fighter, move) => raiseComboSoldiers(game, fighter, move.soldiers),
   ],
   [(_fighter, move) => move.shadows, castComboShadows],
 ];

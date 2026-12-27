@@ -1,14 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import { HERO_SPRITES } from '../../../src/data/hero-sprites.js';
 import { THOUSAND_CUTS } from '../../../src/data/ultimates/thousand-cuts.js';
-import { WEAPONS } from '../../../src/data/weapons/index.js';
 import {
   passAt,
   passFrame,
   PASSES,
   PASSES_END,
   STILL_FRAME,
-  SWORD_ROW,
 } from '../../../src/sim/ultimates/cut-timing.js';
 
 const { passesAt, passes, windTicks, crossTicks, releaseAt, leapAt } = THOUSAND_CUTS;
@@ -47,19 +45,12 @@ describe("Thousand Cuts' passes", () => {
     });
   });
 
-  it('draws him with the dav, the sword row, whatever he holds', () => {
-    expect(SWORD_ROW).toBe(WEAPONS.sword.spriteRow);
-    for (let time = passesAt; time < leapAt; time++) {
-      expect(passFrame(time)[2], `tick ${time}`).toBe(SWORD_ROW);
-    }
-  });
-
   it('winds up on the frame before the strike, crosses on it, holds the one after', () => {
     const [first] = PASSES;
     const [strip, strike] = first.sprite;
-    expect(passFrame(first.start)).toEqual([strip, strike - 1, SWORD_ROW]);
-    expect(passFrame(first.crossAt)).toEqual([strip, strike, SWORD_ROW]);
-    expect(passFrame(first.end - 1)).toEqual([strip, strike + 1, SWORD_ROW]);
+    expect(passFrame(first.start)).toEqual([strip, strike - 1]);
+    expect(passFrame(first.crossAt)).toEqual([strip, strike]);
+    expect(passFrame(first.end - 1)).toEqual([strip, strike + 1]);
     expect(passFrame(PASSES_END)).toEqual(STILL_FRAME);
   });
 

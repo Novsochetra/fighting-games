@@ -43,9 +43,8 @@ const LOOPS = HEROES_WITH_DRAWN_CARDS.flatMap((hero) => [
 const FRAME = { width: 128, height: 112 };
 const FEET_LINE = 108;
 const FEET_ROWS = 5;
-// the share of the first frame's feet a frame's feet cover, out of both; a slide of three pixels
-// leaves about half
-const SAME_SPOT = 0.6;
+// the share of the first frame's feet a frame covers; light may lie over the road round them
+const SAME_SPOT = 0.7;
 
 describe('the hero select cards', () => {
   const css = ['heroes.css', 'hero-cards.css', 'hero-frames.css', 'hero-scene.css']
@@ -204,8 +203,7 @@ describe('the hero select cards', () => {
       ).toBe(true);
       const own = feet(frame);
       const both = own.filter((solid, at) => solid && standing[at]).length;
-      const either = own.filter((solid, at) => solid || standing[at]).length;
-      expect(both / either, `frame ${frame}`).toBeGreaterThan(SAME_SPOT);
+      expect(both / standing.filter(Boolean).length, `frame ${frame}`).toBeGreaterThan(SAME_SPOT);
     }
   });
 });

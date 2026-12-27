@@ -2040,8 +2040,8 @@ also dresses the Moss, Firefly, Antler Spirit and Blue Shades and their ultimate
 (`tools/shade_fx/`: grove moss and spores, a firefly swarm, teal ghost fire, frost), drawn into the
 pixels of every frame the way the Ember Shade's frames burn. A strip drawn for one weapon's row
 alone, in `heroes/<id>/<weapon>/`, takes that row in place of the baked one: the Ember Shade's spear
-moves, Bokator's bare-hand moves, and the Angkor Warrior's run and dash with his dav gripped in his
-trailing fist. The two Khmer fighters' select cards play loops drawn for them, `card_pose.png` and
+moves, Bokator's bare-hand moves, and in the first game the Angkor Warrior's run and dash with his dav
+gripped in his trailing fist. The two Khmer fighters' select cards play loops drawn for them, `card_pose.png` and
 `card_idle.png`, cut from their sheets and lit by `tools/hero_cards/`.
 
 Every hero sets out with their own weapon (`weapon` in `src/data/heroes.js`: the Shades' sword,
@@ -2049,15 +2049,15 @@ the Angkor Warrior's gold dav, a sword too, and Bokator's and Break Spin's fists
 (`takeOwnWeapon` in `src/sim/fighters/loadout.js`, given by `resetRun` and again by `startPlay`,
 since the road is set up before the hero is picked); a weapon picked up breaks after its hits and
 leaves the hero their own again. A hero marked `keepsWeapon` (Break Spin, Red Storm, Thunder Master, Blue
-Tiger, Night Viper, Blossom Ronin) takes up no other: a weapon he finds fills his ULT bar a little (`burnWeapon` in `src/sim/items/pickups.js`), his strips
+Tiger, Night Viper, Blossom Ronin, and in Steel & Dust 2 the Angkor Warrior) takes up no other: a weapon he finds fills his ULT bar a little (`burnWeapon` in `src/sim/items/pickups.js`), his strips
 have one row for every weapon (`stripRows`), and strips only he has are named in his `ownStrips`. Red
 Storm and Thunder Master fight with the sword's moves, reshaped, but an `ownWeapon` gives the name and
 the painted icon of the hook or the staff (`shownWeapon` in `src/data/weapons/own-weapon.js`), the
 staff's says how it sounds too (`weaponOf` in `src/sim/fighters/loadout.js`). Blue Tiger fights with the
 bare-hand moves, reshaped, and his `ownWeapon` is his nunchaku; Night Viper with the sword's, and hers
-is her pair of short swords; Blossom Ronin with the sword's too, and his is his very long sword. All five
-need frames of a `frameWidth` of their own, and Blossom Ronin's cuts sweep lower than his feet, so his
-frames leave a `footRoom` under them.
+is her pair of short swords; Blossom Ronin with the sword's too, and his is his very long sword; the Angkor
+Warrior's is his gold dav. All six need frames of a `frameWidth` of their own, and the cuts of the last two
+sweep lower than their feet, so their frames leave a `footRoom` under them.
 
 Each Shade fights in its own style and has its own ultimate:
 
@@ -2066,16 +2066,17 @@ Each Shade fights in its own style and has its own ultimate:
   A Shade's own techniques (`src/data/styles/techniques/`) join every weapon's set unscaled, linked
   off the heavies' free light follow-ups (`technique-links.js`): `K J`, `K K J`, `K K K J`, `Air K J`.
 - `src/sim/summons/` runs what a Shade calls up: thorns, fireflies, spirit stags, ice, flame
-  pillars, the fire on a burning raider, the phoenix, the golden lion, the Angkor Warrior's carved
-  soldiers and one-shot bursts, kept in `game.summons`; the phoenix and the lion fly a list of points
+  pillars, the fire on a burning raider, the phoenix, the golden lion, in the first game the Angkor
+  Warrior's carved soldiers, and one-shot bursts, kept in `game.summons`; the phoenix and the lion fly a list of points
   (`flight.js`), and a point may carry a hop, so the lion bounds to it in an arc and lands there. A carved soldier is drawn from the strips of the hero who raised it, carved in
   sandstone (the frame's own light and shade under the stone's color, a `relief` copy in
   `src/render/fighters/tint.js`), rising out of the ground behind the fighters
   (`src/render/fx/soldiers.js`, the carving itself in `carved.js`); a finisher's soldier thrusts
   once. The Angkor Warrior's ultimate leaves `hangingCut`s of gold on the raiders he cuts through
   (`src/sim/summons/hanging-cuts.js`, drawn by `src/render/fx/hanging-cuts.js`), riding them until
-  they all land at once, and a `carving` of him in sandstone where he stopped after each cut
-  (`src/sim/summons/carvings.js`, `src/render/fx/carvings.js`), which swings with them and crumbles.
+  they all land at once, and a shape of himself where he stopped after each cut, which swings with them
+  and goes: in the first game a `carving` in sandstone (`carvings.js` in the same two folders), in Steel
+  & Dust 2 a `lightCopy` in the pale gold of his `statue` inks (`light-copies.js`).
   What stands behind the fighters stands in the hero's light over the dimmed world in an ultimate.
   Bokator's ultimate leaves gold `echo`es of him where his rush lands each blow
   (`src/sim/summons/echoes.js`), drawn the same way from his strips in gold behind the fighters
@@ -2112,9 +2113,11 @@ Each Shade fights in its own style and has its own ultimate:
   flinching (`src/sim/summons/burn.js`).
 - `src/sim/ultimates/` holds one timeline per Shade, picked by `game.settings.hero`; the numbers are in
   `src/data/ultimates/`. The effect strips are in `assets/sprites/fx/` (`src/data/fx-sprites.js`).
-  The Angkor Warrior's last chop follows his leap (`temple-leap.js`) and sends his sweep along the
-  road both ways (`blade-wave.js`): a burst with a `flight` (`src/sim/summons/bursts.js`), which
-  strikes each raider as it reaches it.
+  The first game's Angkor Warrior ends his with a chop after a leap (`temple-leap.js`), which sends his
+  sweep along the road both ways (`blade-wave.js`): a burst with a `flight` (`src/sim/summons/bursts.js`),
+  which strikes each raider as it reaches it. In Steel & Dust 2 he turns over in the air instead, his
+  blade striking on every turn (`wheel-leap.js`), and light springs out of the road where he lands
+  (`light-road.js`).
 - Light fills the ULT bar and Heavy spends it (`src/sim/combat/ult-bar.js`). The bar holds two
   ultimates (`ULT_MAX`); a ULT spends one (`ULT_FULL`). Only the hero's own light blows fill it
   (`meterForHit`: not heavies, ultimates, or the summons and shots they leave), and so do blows

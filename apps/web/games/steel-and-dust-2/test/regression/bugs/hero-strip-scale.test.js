@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { HEROES } from '../../../src/data/heroes.js';
 import { frameWidthOf, HERO_SPRITES, stripRows } from '../../../src/data/hero-sprites.js';
-import { WEAPON_IDS } from '../../../src/data/weapons/index.js';
 import { readPngAlpha } from '../../support/png-alpha.js';
 
 // Bug: the Angkor Warrior grew when he dashed and when he landed from a jump. Each of his sheets was
@@ -12,8 +11,9 @@ const MOST_COVER = 1.4;
 const MOVEMENT_STRIPS = ['walk', 'dash', 'land', 'jump'];
 // His attacks and ultimate too: the cleave's wind-up stood nearly a third bigger than his stance,
 // the rising dragon and the ultimate a fifth. The glow of his dav and its arcs and his flying cape are no part of his size, so
-// only the rest of him is weighed, the arms flung out on a strike allowed a little more
-const MOST_BODY = 1.2;
+// only the rest of him is weighed, the arms flung out or held up and the darker rays of his light
+// allowed a little more
+const MOST_BODY = 1.23;
 const ANGKOR_ATTACKS = ['slash1', 'slash2', 'spin_slash', 'thrust', 'rising_dragon', 'cleave'];
 const GAME = new URL('../../../', import.meta.url);
 
@@ -84,12 +84,12 @@ function isBody([red, green, blue]) {
 
 const ANGKOR = HEROES.find(({ id }) => id === 'angkor');
 
-// his sword row, the one every other weapon's row is baked from, or the one row of his ultimate
+// his strips have one row, as he keeps to his own dav
 function bodySizes(strip) {
   const ult = strip === 'ult';
   const path = ult ? ANGKOR.ultStrip : `${ANGKOR.directory}hero_${strip}.png`;
   const image = readPngAlpha(new URL(path, GAME));
-  const height = ult ? image.height : image.height / WEAPON_IDS.length;
+  const { height } = image;
   const frameWidth = frameWidthOf(ANGKOR);
 
   return Array.from({ length: HERO_SPRITES.frames[strip] }, (_, frame) => {

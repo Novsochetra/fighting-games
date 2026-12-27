@@ -15,20 +15,20 @@ export const FIGHTER_THEMES = {
       flash: '#fff8e0',
     },
   },
-  // his blade's pale gold, sandstone dust, and the lotus pink of dawn over Angkor for his ultimate
+  // his blade's pale gold, near white where it is brightest, over a black night
   angkor: {
     blade: '#ffe08a',
-    glow: '#ffb7c9',
-    glowDim: '#b0607a',
-    spark: '#fff1c8',
-    aura: { every: 10, color: '#e6c49a' },
+    glow: '#ffe9b0',
+    glowDim: '#8f7434',
+    spark: '#fff6d8',
+    aura: { every: 10, color: '#ffe08a' },
     ult: {
-      dim: '#160c12',
-      band: '#26131d',
-      edge: '#f29ab2',
-      streak: '#5c2a3c',
-      title: '#ffe0ea',
-      flash: '#fff3f6',
+      dim: '#0a0a14',
+      band: '#2a2110',
+      edge: '#ffe08a',
+      streak: '#a8843a',
+      title: '#fff6d8',
+      flash: '#fffaea',
     },
   },
   // clean street fire: yellow at the heart, orange at the edge, over a black night

@@ -36,7 +36,6 @@ export const HERO_SPRITES = {
     side_kick: 5,
     handstand_kick: 11,
     drop_kick: 6,
-    blade_plant: 6,
     hook_pull: 15,
     hook_kick: 3,
     red_whirl: 12,
@@ -87,11 +86,19 @@ export const HERO_SPRITES = {
     running_cut: 6,
     white_moon: 7,
     blossom_drop: 8,
+    low_sweep: 5,
+    dav_whirl: 8,
+    dav_line: 9,
+    dav_storm: 13,
+    dav_needles: 10,
+    dav_rush: 7,
+    dav_wheel: 12,
+    dav_roll: 8,
   },
 };
 
 // an ultimate's strips have a single row: every Shade calls up its own blade for it, whatever it holds
-export const ONE_ROW_STRIPS = new Set(['ult', 'blade_plant']);
+export const ONE_ROW_STRIPS = new Set(['ult']);
 
 // a hero whose ultimate is drawn from its other strips (Bokator, bare-handed) has none of its own
 export function stripsOf(hero) {

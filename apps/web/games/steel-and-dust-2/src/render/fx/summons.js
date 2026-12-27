@@ -127,8 +127,8 @@ const DRAW_BY_KIND = {
   hangingCut: drawHangingCut,
 };
 
-// relief soldiers, carvings and echoes are drawn from a hero's own sheet, behind the fighters
-// (soldiers.js, carvings.js, echoes.js), and so are bursts that rise behind the hero
+// copies in light and echoes are drawn from a hero's own sheet, behind the fighters
+// (light-copies.js, echoes.js), and so are bursts that rise behind the hero
 export function drawSummons(painter, summons, sheets) {
   for (const summon of summons) {
     const draw = DRAW_BY_KIND[summon.kind];

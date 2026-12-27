@@ -3,7 +3,7 @@ import { heroById } from '../../data/heroes.js';
 import { loadHeroSprites } from './hero-sprites.js';
 
 // a Shade's strips load the first time it is asked for: the picked one, or one whose echo or
-// carved soldier is still on the road after the run went on as another
+// copy in light is still on the road after the run went on as another
 export function heroSheetFor(view, id) {
   const hero = heroById(id);
   if (!view.heroSheets[hero.id]) {

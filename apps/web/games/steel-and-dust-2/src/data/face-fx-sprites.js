@@ -15,4 +15,5 @@ export const FACE_FX_SPRITES = {
   bluetigerFace: face(404),
   nightviperFace: face(432),
   blossomroninFace: face(432),
+  angkorFace: face(404),
 };

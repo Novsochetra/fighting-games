@@ -73,8 +73,7 @@ export const SCENARIOS = {
     renderEvery: 240,
     scheduled: { 500: ['fill'], 900: ['w2'], 1700: ['fill'] },
   },
-  // the Angkor Warrior: carved soldiers out of the stone on his finishers with his dav, his fists,
-  // the spear and the axe, and his ultimate twice
+  // the Angkor Warrior: his gold dav, whatever he is handed, and his ultimate twice
   angkor: {
     hero: 'angkor',
     seed: 1181,
