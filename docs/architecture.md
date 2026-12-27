@@ -2144,7 +2144,7 @@ Each Shade fights in its own style and has its own ultimate:
 - A hero may have a trail of his own (`src/data/fight-trails/`, Bokator and the Angkor Warrior): for
   each move by id, a painted `sweep` behind the limb that strikes, `shadows` of his body recoloured in
   the metal of his heavy art's `statue` inks, and a `burst` where the blow lands; `dash` spaces those
-  of his dash. A hero who fights with every weapon names it by the strip a move is drawn with
+  of his dash, and `untilSkid` in it leaves none as he brakes. A hero who fights with every weapon names it by the strip a move is drawn with
   (`strips`), which the weapons share, and by id only where a move differs (`move-trail.js`). He then
   leaves none of the plain echoes and none of the heavy ones. `src/sim/fighters/fight-trail.js` runs
   it and `src/render/fighters/sweeps.js` and `afterimages.js` draw it. It lives on the fighter and not

@@ -37,6 +37,7 @@ export const SWORD_HEROES = [
     tagline: 'When the petals fall, it is already over',
     weapon: 'sword',
     keepsWeapon: true,
+    burstDash: true,
     ownWeapon: {
       name: 'Nodachi',
       shortName: 'Blade',

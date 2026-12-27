@@ -4,6 +4,7 @@ import { WEAPONS } from '../../data/weapons/index.js';
 import { heroIdOf, isHero } from '../coop/heroes.js';
 import { heroAnimation } from '../hero-animation.js';
 import { bodyPoint } from './body-point.js';
+import { isSkidding } from './burst-dash.js';
 import { moveTrailOf } from './move-trail.js';
 
 // the step of a sweep's strip that shows it whole: it is there as the blow lands
@@ -79,8 +80,12 @@ function trailMove(fighter, trail) {
   }
 }
 
-function trailDash(fighter, trail) {
-  if (trail.dash && fighter.stateTime % trail.dash.every === 0) {
+function trailDash(fighter, { dash, ...trail }) {
+  if (!dash || (dash.untilSkid && isSkidding(fighter))) {
+    return;
+  }
+
+  if (fighter.stateTime % dash.every === 0) {
     leaveShadow(fighter, { trail });
   }
 }
