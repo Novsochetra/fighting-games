@@ -1,7 +1,7 @@
 import { CRIMSON_STORM } from '../../data/ultimates/crimson-storm.js';
 import { lastOf } from '../../lib/lists.js';
 
-const { throwAt, flight, zipTicks, blows, crossings, crossTicks } = CRIMSON_STORM;
+const { throwAt, flight, haulTicks, blows, crossings, crossTicks } = CRIMSON_STORM;
 const { kneelTicks, riseTicks, fallAfter, winAfter, whirlTicks } = CRIMSON_STORM;
 const WHIRL_FRAMES = 5;
 const [ZIP, SWUNG, KNEELING, RISEN] = [5, 6, 7, 8].map((frame) => ['ult', frame]);
@@ -9,10 +9,12 @@ const WIN_TICKS = 8;
 
 const ticksOf = (list) => list.reduce((sum, ticks) => sum + ticks, 0);
 
-export const ZIP_AT = throwAt + ticksOf(flight.map(([, ticks]) => ticks));
+export const HAUL_AT = throwAt + ticksOf(flight.map(([, ticks]) => ticks));
+export const BITE_AT = HAUL_AT - lastOf(flight)[1];
+export const HAULED_AT = HAUL_AT + haulTicks;
 
 export const STORM_BLOWS = blows.reduce((list, blow) => {
-  const start = list.length ? lastOf(list).end : ZIP_AT + zipTicks;
+  const start = list.length ? lastOf(list).end : HAULED_AT;
   list.push({ ...blow, start, strikeAt: start + blow.lead, end: start + blow.ticks });
 
   return list;
@@ -59,8 +61,8 @@ function crossFrame(time) {
 // [until this tick, his frame], in order
 const FRAMES = [
   [throwAt, (time) => ['ult', whirlFrame(time)]],
-  [ZIP_AT, flightFrame],
-  [ZIP_AT + zipTicks, () => ZIP],
+  [HAUL_AT, flightFrame],
+  [HAULED_AT, () => ZIP],
   [CROSS_AT, blowFrame],
   [KNEEL_AT, crossFrame],
   [KNEEL_AT + kneelTicks, () => KNEELING],

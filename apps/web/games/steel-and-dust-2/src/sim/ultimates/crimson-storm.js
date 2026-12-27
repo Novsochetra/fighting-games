@@ -5,23 +5,26 @@ import { shake } from '../fx/camera-fx.js';
 import { groundAt } from '../stage/terrain.js';
 import { addBurst } from '../summons/bursts.js';
 import { endSlowMotion, finishUlt, hitEveryTarget, ultTargets } from './common.js';
-import { rushTargets } from './lion-rush.js';
 import { moveAlong, rushSpot, rushTarget } from './rush-spot.js';
 import { lightCuts, runCrossings, startCrossings } from './storm-crossings.js';
+import { biteAll, haul, stormTargets } from './storm-pull.js';
+import { struckTogether } from './storm-reach.js';
 import {
+  BITE_AT,
   CROSS_AT,
   CUT_AT,
   FALL_AT,
+  HAUL_AT,
+  HAULED_AT,
   KNEEL_AT,
   STORM_BLOWS,
   stormBlowAt,
   stormFrame,
   whirlFrame,
-  ZIP_AT,
 } from './storm-timing.js';
 import { leaveUltShadow, openShadowFan } from './ult-shadows.js';
 
-const { throwAt, zipTicks, blow: BLOW, reckoning } = CRIMSON_STORM;
+const { throwAt, blow: BLOW, reckoning } = CRIMSON_STORM;
 // px from a raider he strikes it from, and how far on he goes with nobody there
 const REACH = 24;
 const STEP_ON = 10;
@@ -37,24 +40,20 @@ function headFor(game, player, index) {
 }
 
 function throwChain(game, player) {
-  player.storm = { targets: rushTargets(game, player), from: null, spot: null, crossings: [] };
+  player.storm = { targets: stormTargets(game, player), from: null, spot: null, crossings: [] };
   headFor(game, player, 0);
   game.io.sfx('heavyRedstormRelease');
 }
 
-function zip(game, player, time) {
-  moveAlong(player, player.storm, (time - ZIP_AT + 1) / zipTicks);
-  leaveUltShadow(player);
-}
-
 function strike(game, player, target) {
   const x = target ? target.x : player.x + player.facing * REACH;
-  const y = target ? target.y - 20 * target.scale : player.y - 24;
   playUltStrike(game, BLOW, x);
-  if (target) {
-    applyHit(game, { attacker: player, target, move: BLOW, x, y });
+  for (const struck of struckTogether(game, player, target)) {
+    const at = { x: struck.x, y: struck.y - 20 * struck.scale };
+    applyHit(game, { attacker: player, target: struck, move: BLOW, ...at });
   }
 
+  const y = target ? target.y - 20 * target.scale : player.y - 24;
   player.blowBursts.push({
     sprite: 'redstormBlast',
     x,
@@ -106,6 +105,7 @@ function letThemFall(game, player) {
 const MOMENTS = {
   1: endSlowMotion,
   [throwAt]: throwChain,
+  [BITE_AT]: biteAll,
   [CROSS_AT]: startCrossings,
   [KNEEL_AT]: holdThem,
   [CUT_AT]: turnCrimson,
@@ -118,8 +118,8 @@ const PHASES = [
     throwAt,
     (_game, player, time) => openShadowFan(player, time, ['storm_shade', whirlFrame(time)]),
   ],
-  [ZIP_AT, () => {}],
-  [ZIP_AT + zipTicks, zip],
+  [HAUL_AT, () => {}],
+  [HAULED_AT, haul],
   [CROSS_AT, runBlows],
   [KNEEL_AT, runCrossings],
   [CUT_AT, () => {}],

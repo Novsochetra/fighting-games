@@ -6,20 +6,20 @@ import {
   crossingAt,
   CUT_AT,
   FALL_AT,
+  HAUL_AT,
   inReckoning,
   KNEEL_AT,
   STORM_BLOWS,
   stormBlowAt,
   stormFrame,
   whirlFrame,
-  ZIP_AT,
 } from '../../../src/sim/ultimates/storm-timing.js';
 
 const { intro, throwAt, crossings, crossTicks, end } = CRIMSON_STORM;
 
 describe("the timing of Red Storm's ultimate", () => {
-  it('goes from the whirl to the throw, the blows, the crossings, the kneel, the cuts and the fall', () => {
-    const order = [intro, throwAt, ZIP_AT, STORM_BLOWS[0].start, CROSS_AT, KNEEL_AT];
+  it('goes from the whirl to the throw, the pull, the blows, the crossings, the kneel, the cuts and the fall', () => {
+    const order = [intro, throwAt, HAUL_AT, STORM_BLOWS[0].start, CROSS_AT, KNEEL_AT];
     order.push(CUT_AT, FALL_AT, end);
     expect(order).toEqual([...order].sort((early, late) => early - late));
     expect(new Set(order).size).toBe(order.length);

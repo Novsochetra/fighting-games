@@ -5,8 +5,8 @@ const CUT = { ...JUGGLE, damage: 4, spares: true };
 export const CRIMSON_STORM = {
   name: 'Crimson Storm',
   summary:
-    'His chain pulls him into the raiders for six blows, then he cuts across the whole screen eight times. He kneels, every cut lights up at once, and they all fall.',
-  damageText: '4 per blow, 4 per crossing, then 40',
+    'His hook bites everyone on the screen and drags them all to his feet for six blows, then he cuts across the whole screen eight times. He kneels, every cut lights up at once, and they all fall.',
+  damageText: '4 for the hook, 4 per blow, 4 per crossing, then 40',
   intro: 54,
   sidePanel: 'redstormFace',
   // the night laid behind every fighter: all of it at first and as the cuts light up
@@ -21,7 +21,7 @@ export const CRIMSON_STORM = {
     [6, 3],
     [7, 5],
   ],
-  zipTicks: 7,
+  haulTicks: 12,
   // each blow in his own strips: the frame it comes from, the one it strikes in, the ticks before it
   // strikes and those it takes in all
   blows: [
@@ -54,7 +54,8 @@ export const CRIMSON_STORM = {
   crescentAfter: 23,
   fallAfter: 42,
   winAfter: 20,
-  end: 326,
+  end: 331,
+  bite: { ...CUT, launch: false, knockback: [0, 0], hitstop: 4 },
   blow: { ...CUT, knockback: [0.4, -2.6], hitstop: 2, inTurn: true },
   crossing: { ...CUT, knockback: [0, -2.4], hitstop: 1 },
   reckoning: { ...JUGGLE, damage: 40, knockback: [3, -6.4], knockAway: true, hitstop: 8 },

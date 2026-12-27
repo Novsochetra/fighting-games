@@ -64,10 +64,10 @@ describe('two lions with one health', () => {
 });
 
 // what one ultimate takes from the bar, with both lions up, one of them stone, or one there alone
-function ultimateTakes(hero, { stone = false, alone = false } = {}) {
+function ultimateTakes(hero, { stone = false, alone = false, twinAt = 260 } = {}) {
   Math.random = seededRandom(5);
   const share = stone ? 0.9 : 0.48;
-  const { game, lead, twin } = standOff({ hero, share, leadAt: 130, twinAt: 260, heroAt: 195 });
+  const { game, lead, twin } = standOff({ hero, share, leadAt: 130, twinAt, heroAt: 195 });
   if (stone) {
     startMove(game, twin, 'lionAsleep');
   }
@@ -85,7 +85,7 @@ function ultimateTakes(hero, { stone = false, alone = false } = {}) {
 }
 
 describe('an ultimate that goes from raider to raider', () => {
-  it.each(['blue', 'bokator', 'angkor'])(
+  it.each(['blue', 'bokator', 'angkor', 'redstorm'])(
     'takes from the pair what it would from one (%s)',
     (hero) => {
       const one = ultimateTakes(hero, { alone: true });
@@ -95,6 +95,12 @@ describe('an ultimate that goes from raider to raider', () => {
       expect(ultimateTakes(hero, { stone: true }) / one).toBeCloseTo(1, 1);
     },
   );
+
+  it('takes no more from a pair so close that one blow reaches both', () => {
+    const one = ultimateTakes('redstorm', { alone: true });
+
+    expect(ultimateTakes('redstorm', { twinAt: 160 }) / one).toBeCloseTo(1, 1);
+  });
 });
 
 describe('a lion that is stone', () => {

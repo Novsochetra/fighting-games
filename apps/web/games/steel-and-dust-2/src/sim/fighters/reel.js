@@ -5,8 +5,9 @@ const HELD_AHEAD = 18;
 // ticks before his next move by which the chain is in
 const IN_EARLY = 2;
 // the frame of the chain coming in for a raider at least so many px away
+export const CHAIN_REACH = 70;
 const FRAMES = [
-  [70, 9],
+  [CHAIN_REACH, 9],
   [57, 10],
   [43, 11],
   [31, 12],
@@ -16,15 +17,20 @@ const FRAMES = [
 const isRaider = (target) => target.side === 'enemy' && target.state !== 'ko';
 
 // a boss, or one who wades or floats, is too big to be pulled: the chain takes the hero to him
-const isTooBig = ({ def }) => Boolean(def.boss || def.wades || def.floats);
+export const isTooBig = ({ def }) => Boolean(def.boss || def.wades || def.floats);
 
 const gapTo = (fighter, target) => (target.x - fighter.x) * fighter.facing - HELD_AHEAD;
 
-function chainFrame(fighter) {
-  const farthest = Math.max(...fighter.reeled.map((target) => gapTo(fighter, target)));
-  const [, frame] = FRAMES.find(([least]) => farthest + HELD_AHEAD >= least);
+export function chainFrame(away) {
+  const [, frame] = FRAMES.find(([least]) => away >= least);
 
   return ['hook_pull', frame];
+}
+
+function reelFrame(fighter) {
+  const farthest = Math.max(...fighter.reeled.map((target) => gapTo(fighter, target)));
+
+  return chainFrame(farthest + HELD_AHEAD);
 }
 
 // the hook has bitten: everyone on the chain comes in, and `move` is what he does as they arrive
@@ -35,7 +41,7 @@ export function startReel(fighter, move) {
   }
 
   Object.assign(fighter, { move, moveTime: 0, hitboxActive: false, reeled: caught });
-  fighter.reelFrame = chainFrame(fighter);
+  fighter.reelFrame = reelFrame(fighter);
   fighter.hitTargets.clear();
 }
 
@@ -50,5 +56,5 @@ export function reelIn(game, fighter) {
     }
   }
 
-  fighter.reelFrame = chainFrame(fighter);
+  fighter.reelFrame = reelFrame(fighter);
 }
