@@ -11,8 +11,8 @@ const SKID_AT = 11;
 export const burstsInDash = (game, fighter) =>
   isHero(game, fighter) && Boolean(heroById(heroIdOf(game, fighter)).burstDash);
 
-// he pushes off low, shoots ahead almost flat, and skids to a stop on one hand; in the air, or with
-// his way still held so that he runs on, there is nothing to stop for
+// he pushes off low, shoots ahead almost flat, and skids to a stop; in the air, or with his way
+// still held so that he runs on, there is nothing to stop for
 export function burstFrame({ stateTime, airborne, facing }, direction) {
   if (stateTime < PUSH_TICKS && !airborne) {
     return PUSH;

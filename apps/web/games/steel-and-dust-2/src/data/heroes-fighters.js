@@ -73,6 +73,7 @@ export const FIGHTER_HEROES = [
     tagline: 'You hear the chain, then the tiger',
     weapon: 'fists',
     keepsWeapon: true,
+    burstDash: true,
     ownWeapon: {
       name: 'Nunchaku',
       shortName: 'Chain',
