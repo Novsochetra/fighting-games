@@ -99,4 +99,20 @@ export const FIGHTER_THEMES = {
       flash: '#eefcff',
     },
   },
+  // pale violet over a night with a little of it left; her storm of cuts lights up the dark
+  nightviper: {
+    blade: '#9a4dff',
+    glow: '#b57aff',
+    glowDim: '#4a1a9a',
+    spark: '#f3e8ff',
+    aura: { every: 9, color: '#b57aff' },
+    ult: {
+      dim: '#0a0316',
+      band: '#2a0c5c',
+      edge: '#d3b0ff',
+      streak: '#7a34e0',
+      title: '#f3e8ff',
+      flash: '#f8f0ff',
+    },
+  },
 };

@@ -96,6 +96,10 @@
   color: var(--color-hero-bluetiger);
 }
 
+.board-hero[data-hero='nightviper'] {
+  color: var(--color-hero-nightviper);
+}
+
 .board-empty,
 .board-note {
   margin: 10px 0 0;

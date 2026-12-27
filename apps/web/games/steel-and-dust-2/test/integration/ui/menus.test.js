@@ -110,6 +110,7 @@ describe('game menus on the real page', () => {
       'redstorm',
       'thundermaster',
       'bluetiger',
+      'nightviper',
     ]);
     expect(document.querySelector('.hero-card.picked').dataset.hero).toBe('moss');
     expect(cards[1].getAttribute('style')).toContain('heroes/firefly/card_idle.png');
@@ -125,6 +126,7 @@ describe('game menus on the real page', () => {
       'Red Storm',
       'Thunder Master',
       'Blue Tiger',
+      'Night Viper',
     ]);
     key('ArrowRight');
     expect(selected().dataset.hero).toBe('firefly');

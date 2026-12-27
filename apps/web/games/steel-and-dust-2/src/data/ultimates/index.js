@@ -3,6 +3,7 @@ import { ABSOLUTE_ZERO } from './absolute-zero.js';
 import { BLUE_CYCLONE } from './blue-cyclone.js';
 import { CRIMSON_STORM } from './crimson-storm.js';
 import { THOUSAND_CUTS } from './thousand-cuts.js';
+import { NIGHT_OF_BLADES } from './night-of-blades.js';
 import { PHOENIX_PYRE } from './phoenix-pyre.js';
 import { POUNDING_LION } from './pounding-lion.js';
 import { SHADOW_CREW } from './shadow-crew.js';
@@ -23,6 +24,7 @@ export const ULTIMATES = {
   redstorm: CRIMSON_STORM,
   thundermaster: WRATH_OF_THUNDER,
   bluetiger: BLUE_CYCLONE,
+  nightviper: NIGHT_OF_BLADES,
 };
 
 export const ULT_START_STATES = new Set([

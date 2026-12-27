@@ -32,9 +32,12 @@ export function cameraTarget(game) {
   return clamp(Math.max(heroesMiddle(game), landingView(game)), left, right - VIEW_WIDTH);
 }
 
+// Red Storm's cuts cross the screen's own edges, and Night Viper is all over it at once
+// (`blowRush.still`), so it must not follow them
 const isCrossed = ({ fighters }) =>
   fighters.some(
-    ({ state, storm, stateTime }) => state === 'ult' && storm && holdsScreen(stateTime),
+    ({ state, storm, blowRush, stateTime }) =>
+      state === 'ult' && (blowRush?.still || (storm && holdsScreen(stateTime))),
   );
 
 const hasLanded = (stage) => stage?.landed !== undefined && stage?.landed !== null;

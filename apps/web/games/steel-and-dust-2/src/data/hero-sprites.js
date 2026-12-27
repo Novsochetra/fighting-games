@@ -68,6 +68,15 @@ export const HERO_SPRITES = {
     chain_air: 6,
     chain_slam: 8,
     chain_last: 3,
+    violet_arrow: 10,
+    viper_ring: 10,
+    violet_rise: 11,
+    fang_drop: 9,
+    cross_cuts: 7,
+    moon_cut: 6,
+    twin_lunge: 5,
+    blade_dance: 11,
+    blade_air: 10,
   },
 };
 

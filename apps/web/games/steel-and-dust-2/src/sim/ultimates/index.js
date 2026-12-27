@@ -8,6 +8,7 @@ import { addSparks } from '../fx/particles.js';
 import { runAbsoluteZero } from './absolute-zero.js';
 import { runBlueCyclone } from './blue-cyclone.js';
 import { runCrimsonStorm } from './crimson-storm.js';
+import { runNightOfBlades } from './night-of-blades.js';
 import { runThousandCuts } from './thousand-cuts.js';
 import { runPhoenixPyre } from './phoenix-pyre.js';
 import { runPoundingLion } from './pounding-lion.js';
@@ -30,6 +31,7 @@ const RUN_BY_HERO = {
   redstorm: runCrimsonStorm,
   thundermaster: runWrathOfThunder,
   bluetiger: runBlueCyclone,
+  nightviper: runNightOfBlades,
 };
 
 export function startUlt(game, player) {

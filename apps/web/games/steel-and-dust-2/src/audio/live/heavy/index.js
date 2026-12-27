@@ -9,6 +9,7 @@ import { MOSS_HEAVY_SOUNDS } from './moss.js';
 import { REDSTORM_HEAVY_SOUNDS } from './redstorm.js';
 import { THUNDERMASTER_HEAVY_SOUNDS } from './thundermaster.js';
 import { BLUETIGER_HEAVY_SOUNDS } from './bluetiger.js';
+import { NIGHTVIPER_HEAVY_SOUNDS } from './nightviper.js';
 import { track } from '../nodes.js';
 import { heavyEmpty } from './shared.js';
 
@@ -40,6 +41,7 @@ const SOUNDS = {
   ...REDSTORM_HEAVY_SOUNDS,
   ...THUNDERMASTER_HEAVY_SOUNDS,
   ...BLUETIGER_HEAVY_SOUNDS,
+  ...NIGHTVIPER_HEAVY_SOUNDS,
 };
 
 // each Shade's heavy charge (and release, where it has one), and the fizzle of a heavy with no bar

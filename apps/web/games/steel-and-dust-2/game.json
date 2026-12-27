@@ -2,7 +2,7 @@
   "id": "steel-and-dust-2",
   "title": "Steel & Dust 2",
   "tagline": "Pixel brawler",
-  "description": "Fight through the monsoon flood to the old brick tower on Phnom Da, then up through Sambor Prei Kuk, a city of brick older than Angkor, into Beng Mealea, the temple that fell and was never put up again, and over the water to Neak Pean, a small island temple where a machine from another world has woken in the deepest pool. Pick one of eleven heroes and cross drowned fields, a stilt village, two old moats, a ruin held up by fig roots, the roofs of a fallen gallery and a lake on a racing raft to the boss at the end of each road, alone or with a friend beside you on one screen. More missions are on the way.",
+  "description": "Fight through the monsoon flood to the old brick tower on Phnom Da, then up through Sambor Prei Kuk, a city of brick older than Angkor, into Beng Mealea, the temple that fell and was never put up again, and over the water to Neak Pean, a small island temple where a machine from another world has woken in the deepest pool. Pick one of twelve heroes and cross drowned fields, a stilt village, two old moats, a ruin held up by fig roots, the roofs of a fallen gallery and a lake on a racing raft to the boss at the end of each road, alone or with a friend beside you on one screen. More missions are on the way.",
   "genre": "Beat 'em up",
   "players": "1-2 players",
   "year": 2026,
@@ -23,7 +23,8 @@
       { "id": "breakspin", "name": "Break Spin" },
       { "id": "redstorm", "name": "Red Storm" },
       { "id": "thundermaster", "name": "Thunder Master" },
-      { "id": "bluetiger", "name": "Blue Tiger" }
+      { "id": "bluetiger", "name": "Blue Tiger" },
+      { "id": "nightviper", "name": "Night Viper" }
     ],
     "missions": 4,
     "difficulties": ["Easy", "Normal", "Hard"],

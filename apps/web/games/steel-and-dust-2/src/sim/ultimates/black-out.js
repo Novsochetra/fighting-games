@@ -1,3 +1,4 @@
+import { inStorm } from './blades-timing.js';
 import { inBlack } from './crew-timing.js';
 import { inCyclone } from './cyclone-timing.js';
 import { inReckoning } from './storm-timing.js';
@@ -8,6 +9,7 @@ const BLACK_OUTS = {
   redstorm: inReckoning,
   thundermaster: inThunder,
   bluetiger: inCyclone,
+  nightviper: inStorm,
 };
 
 // the ticks of an ultimate in which its night hides all but the fighters

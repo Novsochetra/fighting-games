@@ -52,6 +52,13 @@ describe('the weapon box', () => {
     expect(boxStamps(view)).toEqual([expect.stringContaining('weapon|Nunchaku|')]);
   });
 
+  it("shows Night Viper's own painted swords", () => {
+    const { images, view, draw } = weaponBoxOf('nightviper');
+    images.loadAll();
+    expect(draw().some((call) => call.includes('img(nightviperSwords.png'))).toBe(true);
+    expect(boxStamps(view)).toEqual([expect.stringContaining('weapon|Twin Swords|')]);
+  });
+
   it('makes the box again once the hook has loaded', () => {
     const { images, view, draw } = weaponBoxOf('redstorm');
     images.loadWhere((src) => !isHook(src));

@@ -9,6 +9,7 @@ import { MOSS_HEAVY_FX_SPRITES } from './moss.js';
 import { REDSTORM_HEAVY_FX_SPRITES } from './redstorm.js';
 import { THUNDERMASTER_HEAVY_FX_SPRITES } from './thundermaster.js';
 import { BLUETIGER_HEAVY_FX_SPRITES } from './bluetiger.js';
+import { NIGHTVIPER_HEAVY_FX_SPRITES } from './nightviper.js';
 
 // every Shade's heavy strips, joined to FX_SPRITES so bursts can play them
 export const HEAVY_FX_SPRITES = {
@@ -23,4 +24,5 @@ export const HEAVY_FX_SPRITES = {
   ...REDSTORM_HEAVY_FX_SPRITES,
   ...THUNDERMASTER_HEAVY_FX_SPRITES,
   ...BLUETIGER_HEAVY_FX_SPRITES,
+  ...NIGHTVIPER_HEAVY_FX_SPRITES,
 };

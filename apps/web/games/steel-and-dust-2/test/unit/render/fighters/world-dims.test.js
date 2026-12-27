@@ -8,6 +8,10 @@ import {
 import { HERO_THEMES } from '../../../../src/art/hero-themes.js';
 import { LAND_AT, WAVE_AT } from '../../../../src/sim/ultimates/crew-timing.js';
 import {
+  BLAST_AT as GREAT_CROSS_AT,
+  DARK_AT as BLADES_DARK_AT,
+} from '../../../../src/sim/ultimates/blades-timing.js';
+import {
   BLAST_AT,
   DARK_AT as CYCLONE_DARK_AT,
 } from '../../../../src/sim/ultimates/cyclone-timing.js';
@@ -46,6 +50,12 @@ describe('the dark an ultimate lays over the world', () => {
     expect(isPitchDark(loosing('thundermaster', { stateTime: DARK_AT }))).toBe(true);
     expect(isPitchDark(loosing('thundermaster', { stateTime: DARK_AT - 1 }))).toBe(false);
     expect(isPitchDark(loosing('thundermaster', { stateTime: WRATH_AT }))).toBe(false);
+  });
+
+  it("goes black as Night Viper's storm of cuts closes, until the great cross", () => {
+    expect(isPitchDark(loosing('nightviper', { stateTime: BLADES_DARK_AT }))).toBe(true);
+    expect(isPitchDark(loosing('nightviper', { stateTime: BLADES_DARK_AT - 1 }))).toBe(false);
+    expect(isPitchDark(loosing('nightviper', { stateTime: GREAT_CROSS_AT }))).toBe(false);
   });
 
   it("goes black as Blue Tiger's cyclone turns, until it goes up in the blast", () => {

@@ -1,4 +1,5 @@
 import { RENDER_SCALE } from '../config.js';
+import { FACE_FX_SPRITES } from './face-fx-sprites.js';
 import { FALSE_NAGA_FX_SPRITES } from './false-naga-fx-sprites.js';
 import { ROAD_SHOT_FX_SPRITES } from './fx-sprites-road-shots.js';
 import { HEAVY_FX_SPRITES } from './heavy-fx-sprites/index.js';
@@ -139,18 +140,7 @@ export const FX_SPRITES = {
   faceTower: { frameWidth: 92, frameHeight: 128, frames: 4, ticks: 1, anchorX: 45, anchorY: 127 },
   campfire: { frameWidth: 52, frameHeight: 96, frames: 6, ticks: 5, anchorX: 26, anchorY: 95 },
   deadTree: { frameWidth: 169, frameHeight: 117, frames: 4, ticks: 1, anchorX: 38, anchorY: 116 },
-  // Break Spin's face, Red Storm's, Thunder Master's and Blue Tiger's, painted down the side of the screen as their ultimates start
-  breakspinFace: { frameWidth: 268, frameHeight: 478, frames: 1, ticks: 1, anchorX: 0, anchorY: 0 },
-  redstormFace: { frameWidth: 268, frameHeight: 437, frames: 1, ticks: 1, anchorX: 0, anchorY: 0 },
-  thundermasterFace: {
-    frameWidth: 268,
-    frameHeight: 404,
-    frames: 1,
-    ticks: 1,
-    anchorX: 0,
-    anchorY: 0,
-  },
-  bluetigerFace: { frameWidth: 268, frameHeight: 404, frames: 1, ticks: 1, anchorX: 0, anchorY: 0 },
+  ...FACE_FX_SPRITES,
   ...TOPPLE_FX_SPRITES,
   ...HEAVY_FX_SPRITES,
   ...FALSE_NAGA_FX_SPRITES,

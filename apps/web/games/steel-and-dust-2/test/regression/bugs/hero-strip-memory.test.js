@@ -14,7 +14,7 @@ import { TrackedImage } from '../../support/tracked-image.js';
 // cost as much memory as painted ones.
 const GAME_ROOT = join(import.meta.dirname, '../../../');
 const MEGABYTE = 1024 * 1024;
-const MOST_MEGABYTES = 64;
+const MOST_MEGABYTES = 6 * HEROES.length;
 const LEAST_PAINTED = 0.25;
 const MOST_MEGABYTES_HELD = 10;
 
@@ -30,7 +30,7 @@ function loadedStrips(hero) {
 }
 
 describe("the Shades' strips the game loads", () => {
-  it('take a few dozen megabytes unpacked, not more than a hundred', () => {
+  it('take a few megabytes a hero unpacked, not a dozen or more', () => {
     const strips = HEROES.flatMap(loadedStrips);
     const bytes = strips.reduce((sum, image) => sum + image.width * image.height * 4, 0);
     expect(bytes / MEGABYTE).toBeLessThan(MOST_MEGABYTES);
