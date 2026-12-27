@@ -124,6 +124,35 @@ describe('Red Storm', () => {
     }
   });
 
+  it('swings the hook round him as he rises, taking up raiders on both sides', () => {
+    const { game, raiders } = fight([34, -34]);
+    const from = raiders.map(({ y }) => y);
+    startMove(game, game.player, 'S3');
+    runTicks(game, 24);
+    raiders.forEach((raider, i) => {
+      expect(hurt(raider)).toBeGreaterThan(4);
+      expect(raider.y).toBeLessThan(from[i] - 8);
+    });
+  });
+
+  it.each([
+    ['S2', 'red_whirl', [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]],
+    ['C2', 'red_whirl', [4, 5, 6, 7, 8, 9, 10, 11]],
+    ['S3', 'storm_rise', [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]],
+  ])('turns his whole body through every frame of the spin in %s', (id, strip, frames) => {
+    const { game } = fight();
+    startMove(game, game.player, id);
+    const shown = new Set();
+    while (game.player.move?.id === id) {
+      const [name, frame] = heroAnimation(game.player);
+      expect(name).toBe(strip);
+      shown.add(frame);
+      runTicks(game, 1);
+    }
+
+    expect([...shown]).toEqual(expect.arrayContaining(frames));
+  });
+
   it('keeps them near through heavy, heavy, light: the whirl hits those the cyclone hit', () => {
     const { game, raiders } = fight([24, 34]);
     game.ultMeter = 200;

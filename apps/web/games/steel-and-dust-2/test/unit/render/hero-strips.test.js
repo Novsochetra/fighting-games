@@ -33,7 +33,7 @@ describe("the strips a hero's sheet loads", () => {
   it("loads Red Storm's own strips in frames wide enough for his chain, his feet in the middle", () => {
     const own = ['hook_pull', 'hook_kick', 'red_whirl', 'storm_rise', 'diving_hook', 'storm_shade'];
     expect(stripsOf(heroById('redstorm'))).toEqual(expect.arrayContaining(own));
-    expect(own.map(frameCount)).toEqual([15, 3, 11, 6, 8, 5]);
+    expect(own.map(frameCount)).toEqual([15, 3, 12, 17, 8, 5]);
     expect(frameWidthOf(heroById('redstorm'))).toBe(352);
     expect(frameWidthOf(heroById('moss'))).toBe(HERO_SPRITES.frameWidth);
   });
