@@ -1,22 +1,14 @@
 import { RENDER_SCALE } from '../../config.js';
 import { FX_SCALE, FX_SPRITES } from '../../data/fx-sprites.js';
 import { createTintCache, frameSource } from '../fighters/tint.js';
-import { sheetsToLoad } from '../road-sheets.js';
+import { filesIn, loadSheets } from '../load-sheets.js';
 
 const DIRECTORY = 'assets/sprites/fx/';
 
 export function loadFxSheets({ createImage, createCanvas, baseUrl }) {
-  const sheets = { images: {}, ready: {}, tints: createTintCache(createCanvas) };
-  for (const [name] of sheetsToLoad(FX_SPRITES)) {
-    const image = createImage();
-    image.onload = () => {
-      sheets.ready[name] = true;
-    };
-    image.src = `${baseUrl}${DIRECTORY}${name}.png`;
-    sheets.images[name] = image;
-  }
+  const sheets = loadSheets({ createImage, baseUrl }, filesIn(DIRECTORY, FX_SPRITES));
 
-  return sheets;
+  return { ...sheets, tints: createTintCache(createCanvas) };
 }
 
 // a frame drawn `pixels` screen pixels to each of its own, grown with a boss or spreading, has its

@@ -1,23 +1,11 @@
 import { RENDER_SCALE } from '../../../config.js';
 import { PROP_SPRITES } from '../../../data/prop-sprites.js';
 import { hasOwn } from '../../../lib/objects.js';
-import { sheetsToLoad } from '../../road-sheets.js';
+import { filesIn, loadSheets } from '../../load-sheets.js';
 
 const DIRECTORY = 'assets/sprites/props/';
 
-export function loadPropSprites({ createImage, baseUrl }) {
-  const sheets = { images: {}, ready: {} };
-  for (const [kind, sprite] of sheetsToLoad(PROP_SPRITES)) {
-    const image = createImage();
-    image.onload = () => {
-      sheets.ready[kind] = true;
-    };
-    image.src = `${baseUrl}${DIRECTORY}${sprite.file}`;
-    sheets.images[kind] = image;
-  }
-
-  return sheets;
-}
+export const loadPropSprites = (loaders) => loadSheets(loaders, filesIn(DIRECTORY, PROP_SPRITES));
 
 export function isSpriteProp(kind) {
   return hasOwn(PROP_SPRITES, kind);

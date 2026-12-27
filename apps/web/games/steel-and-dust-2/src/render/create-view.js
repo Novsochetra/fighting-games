@@ -25,6 +25,7 @@ export function createView({
     loaders: { createImage, createCanvas, baseUrl },
     roadLoaders: { createImage: createRoadImage, createCanvas, baseUrl },
     roadsKeptFor: null,
+    roadSheets: { mission: null, needed: [], upcoming: [] },
     enemySheets: loadEnemySprites({ createImage, createCanvas, baseUrl }),
     fxSheets: loadFxSheets({ createImage, createCanvas, baseUrl }),
     propSheets: loadPropSprites({ createImage, baseUrl }),

@@ -4,13 +4,14 @@ import { loadEnemySprites } from '../../../../src/render/fighters/enemy-sheets.j
 import { loadFxSheets } from '../../../../src/render/fx/fx-sheets.js';
 import { drawReed, drawReedsAhead, drawRisingDiver } from '../../../../src/render/fx/lurkers.js';
 import { floodedTerrain } from '../../../support/flood-game.js';
+import { withEverySheet } from '../../../support/every-sheet.js';
 import { FakeImage } from '../../../support/fake-image.js';
 import { RecordingCanvas } from '../../../support/recording-canvas.js';
 import { recordingPainter } from './fx-recorder.js';
 
 const createCanvas = (width, height) => Object.assign(new RecordingCanvas(), { width, height });
 const loaders = { createImage: () => new FakeImage(), createCanvas, baseUrl: '' };
-const SHEETS = loadFxSheets(loaders);
+const SHEETS = withEverySheet(loadFxSheets(loaders));
 const ROAD = { enemySheets: loadEnemySprites(loaders) };
 const SHAPES = FX_SPRITES.npReed.frames / 8;
 const LURKER = { raiderKind: 'diver', x: 330, y: 192, direction: 1, time: 20, rise: null };

@@ -1,5 +1,6 @@
 import { DIFFICULTIES } from '../../data/difficulty.js';
 import { heroById } from '../../data/heroes.js';
+import { missionCount } from '../../data/missions/road.js';
 import { formatClock } from '../../render/hud/clock.js';
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -25,13 +26,17 @@ export function heroHtml(heroId) {
   return `<span class="board-hero" data-hero="${hero.id}">${hero.name}</span>`;
 }
 
+// a run from before the newest mission cleared a shorter road than there is now
+const reachedLabel = ({ cleared, mission }) =>
+  cleared && mission === missionCount() ? 'All clear' : `Mission ${mission}`;
+
 // a run's cells after its place: its score, who played it, how far it got, its difficulty, its
 // time and its day
 export function runCells(entry, who, day) {
   return [
     entry.score,
     who,
-    entry.cleared ? 'All clear' : `Mission ${entry.mission}`,
+    reachedLabel(entry),
     DIFFICULTIES[entry.difficulty].name,
     formatClock(entry.time),
     day,

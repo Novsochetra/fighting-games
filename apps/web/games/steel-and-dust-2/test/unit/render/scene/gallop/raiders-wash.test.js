@@ -2,11 +2,12 @@ import { describe, expect, it } from 'vitest';
 import { createPainter } from '../../../../../src/render/painter.js';
 import { drawRaidersWash } from '../../../../../src/render/scene/gallop/raiders-wash.js';
 import { loadLakeSprites } from '../../../../../src/render/scene/lake-sprites.js';
+import { withEverySheet } from '../../../../support/every-sheet.js';
 import { FakeImage } from '../../../../support/fake-image.js';
 import { gallopParts } from '../../../../support/gallop-game.js';
 import { createRecordingContext } from '../../../../support/recording-canvas.js';
 
-const sheets = loadLakeSprites({ createImage: () => new FakeImage(), baseUrl: '' });
+const sheets = withEverySheet(loadLakeSprites({ createImage: () => new FakeImage(), baseUrl: '' }));
 
 function washOf({ speed = 2, ...boat }) {
   const { context, log } = createRecordingContext(null);

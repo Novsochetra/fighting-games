@@ -2,10 +2,11 @@ import { describe, expect, it } from 'vitest';
 import { PLUNGE } from '../../../../../src/data/gallop-plunges.js';
 import { drawPlungeFoam, drawPlunges } from '../../../../../src/render/scene/gallop/plunges.js';
 import { loadLakeSprites } from '../../../../../src/render/scene/lake-sprites.js';
+import { withEverySheet } from '../../../../support/every-sheet.js';
 import { FakeImage } from '../../../../support/fake-image.js';
 import { createRecordingContext } from '../../../../support/recording-canvas.js';
 
-const sheets = loadLakeSprites({ createImage: () => new FakeImage(), baseUrl: '' });
+const sheets = withEverySheet(loadLakeSprites({ createImage: () => new FakeImage(), baseUrl: '' }));
 const raft = { x: 1000, y: 184, width: 192 };
 const always = () => true;
 

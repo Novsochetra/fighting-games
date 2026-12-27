@@ -14,7 +14,9 @@ they are fought. Players see only those, numbered from 1, and the last of them e
 map tour (`games/steel-and-dust-2/dev/tour/`) opens every mission, ready or not.
 
 To release a mission, add its theme to the end of `RELEASED` and raise `leaderboard.missions` in
-`game.json` to the new count (`test/unit/data/catalog-entry.test.js` checks they agree).
+`game.json` to the new count (`test/unit/data/catalog-entry.test.js` checks they agree). A new
+mission goes at the end of `MISSION_SPECS` in `src/data/missions/index.js`, never before one that
+players have: a saved run holds its mission's index (`test/unit/data/mission-order.test.js`).
 
 ## Controls
 

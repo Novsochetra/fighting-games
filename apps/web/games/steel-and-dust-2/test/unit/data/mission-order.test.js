@@ -1,5 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import { MISSIONS } from '../../../src/data/missions/index.js';
+import { RELEASED } from '../../../src/data/missions/road.js';
 
 const source = readFileSync(
   new URL('../../../src/data/missions/index.js', import.meta.url),
@@ -19,11 +21,27 @@ function listedNames() {
 }
 
 describe('the order of the missions', () => {
-  it('follows the numbers of their files, so none takes the place of another', () => {
+  it('has each mission once, with a number no other has', () => {
     const numbers = numbersByName();
-    const order = listedNames().map((name) => numbers.get(name));
+    const names = listedNames();
 
-    expect(order).toEqual([...new Set(order)].sort((first, second) => first - second));
-    expect(order).toHaveLength(numbers.size);
+    expect([...names].sort()).toEqual([...numbers.keys()].sort());
+    expect(new Set(numbers.values()).size).toBe(names.length);
+  });
+
+  // a saved run holds its mission's index, and the boss's health and the loot go by it: a mission put
+  // in before one players have would open saved runs on another road
+  it('never moves a mission that players have', () => {
+    const indexes = RELEASED.map((theme) => [
+      theme,
+      MISSIONS.findIndex((mission) => mission.theme === theme),
+    ]);
+
+    expect(Object.fromEntries(indexes)).toEqual({
+      phnomDa: 20,
+      samborPreiKuk: 21,
+      bengMealea: 22,
+      neakPean: 23,
+    });
   });
 });

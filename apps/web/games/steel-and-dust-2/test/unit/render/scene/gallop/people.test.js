@@ -9,11 +9,12 @@ import { STRANDED, TOSS } from '../../../../../src/data/gallop-run.js';
 import { createPainter } from '../../../../../src/render/painter.js';
 import { actOf, drawStranded } from '../../../../../src/render/scene/gallop/people.js';
 import { loadLakeSprites } from '../../../../../src/render/scene/lake-sprites.js';
+import { withEverySheet } from '../../../../support/every-sheet.js';
 import { FakeImage } from '../../../../support/fake-image.js';
 import { gallopParts } from '../../../../support/gallop-game.js';
 import { createRecordingContext } from '../../../../support/recording-canvas.js';
 
-const sheets = loadLakeSprites({ createImage: () => new FakeImage(), baseUrl: '' });
+const sheets = withEverySheet(loadLakeSprites({ createImage: () => new FakeImage(), baseUrl: '' }));
 const lasts = (steps) => steps.reduce((sum, [, ticks]) => sum + ticks, 0);
 const shown = (ticks, act) => Array.from({ length: ticks }, (_, tick) => act(tick));
 const each = Object.entries(ACTS);

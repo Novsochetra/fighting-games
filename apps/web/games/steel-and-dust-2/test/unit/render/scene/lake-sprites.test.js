@@ -1,10 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import { LAKE_SPRITES } from '../../../../src/data/lake-sprites.js';
 import { drawLakeFrame, loadLakeSprites } from '../../../../src/render/scene/lake-sprites.js';
+import { withEverySheet } from '../../../support/every-sheet.js';
 import { FakeImage } from '../../../support/fake-image.js';
 import { createRecordingContext } from '../../../support/recording-canvas.js';
 
-const sheets = loadLakeSprites({ createImage: () => new FakeImage(), baseUrl: '' });
+const sheets = withEverySheet(loadLakeSprites({ createImage: () => new FakeImage(), baseUrl: '' }));
 
 describe('a lake sprite', () => {
   it('loads every strip', () => {

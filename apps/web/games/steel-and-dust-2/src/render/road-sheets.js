@@ -1,21 +1,56 @@
-import { FALSE_NAGA_FX_SPRITES } from '../data/false-naga-fx-sprites.js';
-import { GALLOP_BOATS } from '../data/gallop-boats.js';
-import { MISSIONS } from '../data/missions/index.js';
-import { isOnRoad } from '../data/missions/road.js';
-import { NEAK_PEAN_SPRITES } from '../data/neak-pean-sprites.js';
+import { missionAt } from '../data/missions/index.js';
+import { nextMission } from '../data/missions/road.js';
+import { ROAD_SHEETS } from '../data/road-sheets.js';
+import { hasOwn } from '../lib/objects.js';
+import { releaseSheet, requestSheet } from './load-sheets.js';
 
-const NEAK_PEAN_SHEETS = new Set([
-  ...Object.keys(NEAK_PEAN_SPRITES),
-  ...Object.keys(GALLOP_BOATS),
-  ...Object.keys(FALSE_NAGA_FX_SPRITES),
-  ...['jadeSplash', 'npKnife', 'npReed', 'neakPeanDoor', 'neakPeanDoorOut'],
-]);
+const kindsOf = ({ fxSheets, propSheets, boatSheets, lakeSheets }) => [
+  fxSheets,
+  propSheets,
+  boatSheets,
+  lakeSheets,
+];
 
-// the sheets loaded as the game starts stay decoded for as long as it is open, so Neak Pean's, 13 MB of
-// a phone's memory, are left out for as long as no player's road leads there
-export function sheetsToLoad(sprites) {
-  const leadsThere = isOnRoad(MISSIONS.findIndex(({ theme }) => theme === 'neakPean'));
-  const sheets = Object.entries(sprites);
+function ownSheets(view, missionIndex) {
+  const names = ROAD_SHEETS[missionAt(missionIndex).theme] ?? [];
 
-  return leadsThere ? sheets : sheets.filter(([name]) => !NEAK_PEAN_SHEETS.has(name));
+  return kindsOf(view).flatMap((sheets) =>
+    names.filter((name) => hasOwn(sheets.files, name)).map((name) => [sheets, name]),
+  );
+}
+
+function letGoOfOthers(view, kept) {
+  const names = new Set(kept.map(([, name]) => name));
+  const others = Object.values(ROAD_SHEETS)
+    .flat()
+    .filter((name) => !names.has(name));
+
+  kindsOf(view).forEach((sheets) => others.forEach((name) => releaseSheet(sheets, name)));
+}
+
+// a sheet stays decoded for as long as it is held, and one road's own can be 13 MB of a phone's
+// memory: a run holds those of the road it is on and of the one it goes to
+export function keepRoadSheets(view, missionIndex) {
+  if (view.roadSheets.mission !== missionIndex) {
+    const needed = ownSheets(view, missionIndex);
+    const next = nextMission(missionIndex);
+    const upcoming = next === undefined ? [] : ownSheets(view, next);
+
+    view.roadSheets = { mission: missionIndex, needed, upcoming };
+    letGoOfOthers(view, [...needed, ...upcoming]);
+    needed.forEach(([sheets, name]) => requestSheet(sheets, name));
+  }
+
+  return view.roadSheets;
+}
+
+// the next road's sheets wait, or they would slow down the ones the player is waiting for
+export function roadSheetsSettled(view, missionIndex) {
+  const { needed, upcoming } = keepRoadSheets(view, missionIndex);
+  const settled = needed.every(([sheets, name]) => sheets.settled[name]);
+  if (settled) {
+    upcoming.forEach(([sheets, name]) => requestSheet(sheets, name));
+  }
+
+  return settled;
 }

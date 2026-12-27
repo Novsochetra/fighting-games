@@ -19,6 +19,10 @@ function presentPoster(poster) {
   };
 }
 
+// a run from before the newest mission cleared a shorter road than there is now
+const reachedLabel = ({ cleared, mission }, { missions }) =>
+  cleared && mission === missions ? 'All clear' : `Mission ${mission}`;
+
 // A run as the board shows it: its place and medal, who played it and as whom, the score, how far
 // it got on which difficulty, its time and its day, its poster and its avatar (the hero cut out of
 // the poster, or the player's initials). A hero or difficulty the catalog does not name shows nothing
@@ -31,7 +35,7 @@ function presentRun(run, place, { board, locale }) {
     name: run.name,
     heroName: board.heroes[run.hero] ?? '',
     scoreLabel: formatCount(run.score, locale),
-    reachedLabel: run.cleared ? 'All clear' : `Mission ${run.mission}`,
+    reachedLabel: reachedLabel(run, board),
     difficultyName: board.difficulties[run.difficulty] ?? '',
     timeLabel: formatClock(run.seconds),
     dateLabel: formatDay(run.date, locale, { withYear: false }),

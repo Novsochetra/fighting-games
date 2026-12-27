@@ -3,11 +3,12 @@ import { FALSE_NAGA } from '../../../../../src/data/gallop-passers.js';
 import { createPainter } from '../../../../../src/render/painter.js';
 import { drawFalseNaga } from '../../../../../src/render/scene/gallop/swimmers.js';
 import { loadLakeSprites } from '../../../../../src/render/scene/lake-sprites.js';
+import { withEverySheet } from '../../../../support/every-sheet.js';
 import { FakeImage } from '../../../../support/fake-image.js';
 import { gallopParts } from '../../../../support/gallop-game.js';
 import { createRecordingContext } from '../../../../support/recording-canvas.js';
 
-const sheets = loadLakeSprites({ createImage: () => new FakeImage(), baseUrl: '' });
+const sheets = withEverySheet(loadLakeSprites({ createImage: () => new FakeImage(), baseUrl: '' }));
 const marks = [0, 900, 1500, 2000].map((way) => ({ way, field: 'lotus' }));
 
 function drawnAt(share, tick = 0) {

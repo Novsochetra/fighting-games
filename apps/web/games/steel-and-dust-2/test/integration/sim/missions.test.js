@@ -147,9 +147,9 @@ describe('missions and their zones', () => {
     expect(last.banner.sub).toBe(MISSIONS.at(-1).name);
   });
 
-  // the False Naga is the last of the whole road, so the Ap ends the one players get
-  it("announces the Ap only once she has come down, as the released road's final boss", () => {
-    openReleasedRoad();
+  // the False Naga is the last of the whole road, so the Ap ends a road that stops at hers
+  it('announces the Ap only once she has come down, as the final boss where her road is the last', () => {
+    openReleasedRoad(['bengMealea']);
     const moat = playMission(MISSIONS.findIndex(({ theme }) => theme === 'bengMealea'));
     spawnEnemy(moat, 'ap', 1);
     for (let i = 0; i < COMES_IN + AP_ARRIVAL.card && moat.banner?.sub !== 'Final boss'; i++) {

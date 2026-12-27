@@ -3,7 +3,7 @@ import { FX_COLORS } from '../../art/fx-colors.js';
 import { BOAT_DECK_Y, BOAT_KINDS, breakOf, downOf, emptyOf, wreckOf } from '../../data/boats.js';
 import { washNamed } from '../../data/lake-washes.js';
 import { ridesBoat } from '../../sim/hazards/boat-motion.js';
-import { sheetsToLoad } from '../road-sheets.js';
+import { filesIn, loadSheets } from '../load-sheets.js';
 import { duskShare } from './boat-dusk.js';
 import { drawFlecks, drawFounderFoam } from './boat-flecks.js';
 import {
@@ -18,19 +18,7 @@ import { drawHullLaps } from './gallop/hull-laps.js';
 
 const DIRECTORY = 'assets/sprites/boats/';
 
-export function loadBoatSprites({ createImage, baseUrl }) {
-  const sheets = { images: {}, ready: {} };
-  for (const [kind, sprite] of sheetsToLoad(BOAT_KINDS)) {
-    const image = createImage();
-    image.onload = () => {
-      sheets.ready[kind] = true;
-    };
-    image.src = `${baseUrl}${DIRECTORY}${sprite.file}`;
-    sheets.images[kind] = image;
-  }
-
-  return sheets;
-}
+export const loadBoatSprites = (loaders) => loadSheets(loaders, filesIn(DIRECTORY, BOAT_KINDS));
 
 const sunkAs = ({ kind, sink = 0 }) =>
   sink < BOAT_KINDS[kind].breaks ? breakOf(kind) : wreckOf(kind);

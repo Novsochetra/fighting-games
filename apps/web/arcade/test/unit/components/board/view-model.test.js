@@ -5,6 +5,7 @@ import { sampleBoard } from '../../../support/leaderboard-harness.js';
 
 const BOARD = {
   heroes: { bokator: 'Bokator', angkor: 'Angkor Warrior', moss: 'Moss Shade' },
+  missions: 12,
   difficulties: ['Easy', 'Normal', 'Hard'],
 };
 
@@ -24,6 +25,14 @@ describe('boardView', () => {
       dateLabel: 'Oct 28',
     });
     expect(view.rows[3]).toMatchObject({ place: 4, medal: '', heroName: '', timeLabel: '1:02:05' });
+  });
+
+  it('calls a run that cleared a shorter road than there is now by its last mission', () => {
+    const [cleared] = readBoard(sampleBoard()).week;
+    const reachedOn = (missions) =>
+      boardView([cleared], { board: { ...BOARD, missions }, locale: 'en-US' }).rows[0].reachedLabel;
+
+    expect([reachedOn(12), reachedOn(13)]).toEqual(['All clear', 'Mission 12']);
   });
 
   it("offers a run's poster at its smallest and in every size, and its hero as its avatar", () => {

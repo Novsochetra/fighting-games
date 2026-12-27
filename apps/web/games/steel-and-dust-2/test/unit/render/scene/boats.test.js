@@ -11,11 +11,12 @@ import {
 import { washNamed } from '../../../../src/data/lake-washes.js';
 import { createPainter } from '../../../../src/render/painter.js';
 import { drawBoats, loadBoatSprites } from '../../../../src/render/scene/boats.js';
+import { withEverySheet } from '../../../support/every-sheet.js';
 import { FakeImage } from '../../../support/fake-image.js';
 import { createRecordingContext } from '../../../support/recording-canvas.js';
 import { boundsOf, drawnRects } from '../fx/fx-recorder.js';
 
-const sheets = loadBoatSprites({ createImage: () => new FakeImage(), baseUrl: '' });
+const sheets = withEverySheet(loadBoatSprites({ createImage: () => new FakeImage(), baseUrl: '' }));
 const convoyBoat = { kind: 'longboat', x: 100, y: BOAT_DECK_Y, width: 168 };
 const raiderBoat = {
   kind: 'speedboat',

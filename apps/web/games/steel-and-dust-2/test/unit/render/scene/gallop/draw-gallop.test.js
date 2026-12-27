@@ -7,11 +7,12 @@ import { drawHorseMirror } from '../../../../../src/render/scene/gallop/horse.js
 import { drawLeaving, drawPullers } from '../../../../../src/render/scene/gallop/pullers.js';
 import { streaksOf } from '../../../../../src/render/scene/gallop/speed-water.js';
 import { loadLakeSprites } from '../../../../../src/render/scene/lake-sprites.js';
+import { withEverySheet } from '../../../../support/every-sheet.js';
 import { FakeImage } from '../../../../support/fake-image.js';
 import { gallopParts } from '../../../../support/gallop-game.js';
 import { createRecordingContext } from '../../../../support/recording-canvas.js';
 
-const sheets = loadLakeSprites({ createImage: () => new FakeImage(), baseUrl: '' });
+const sheets = withEverySheet(loadLakeSprites({ createImage: () => new FakeImage(), baseUrl: '' }));
 const drawnOf = (log, name) => log.filter((call) => call.includes(name)).length;
 
 function recordPullers({ boats, raiders = false, ...parts }) {

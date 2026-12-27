@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { missionCount } from '../../../src/data/missions/road.js';
 import { dayLabel } from '../../../src/ui/leaderboard/board-table.js';
 import { leaderboardHtml } from '../../../src/ui/leaderboard/device-board-html.js';
 import { continueSavedLabel, overNoteHtml } from '../../../src/ui/menus/menu-text.js';
@@ -33,7 +34,7 @@ describe('the leaderboard panel', () => {
 
   it('lists each run with its place, score, hero, how far it got, difficulty, time and day', () => {
     const board = [
-      run(48210, { cleared: true, mission: 12, hero: 'angkor', difficulty: 0 }),
+      run(48210, { cleared: true, mission: missionCount(), hero: 'angkor', difficulty: 0 }),
       run(6200),
     ];
     const rows = cells(leaderboardHtml(board, null));
@@ -46,6 +47,12 @@ describe('the leaderboard panel', () => {
     expect(rows[0].cells.slice(3)).toEqual(['All clear', 'Easy', '4:02', '24 Oct']);
     expect(rows[1].cells.slice(3)).toEqual(['Mission 5', 'Hard', '4:02', '24 Oct']);
     expect(leaderboardHtml(board, null)).toContain('The best 10 runs played on this device.');
+  });
+
+  it('calls a run that cleared a shorter road than there is now by its last mission', () => {
+    const [shorter] = cells(leaderboardHtml([run(900, { cleared: true, mission: 3 })], null));
+
+    expect(shorter.cells[3]).toBe('Mission 3');
   });
 
   it('marks the run that just ended', () => {

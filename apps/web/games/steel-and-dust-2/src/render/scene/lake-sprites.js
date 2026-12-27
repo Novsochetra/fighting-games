@@ -1,21 +1,9 @@
 import { LAKE_SPRITES } from '../../data/lake-sprites.js';
-import { sheetsToLoad } from '../road-sheets.js';
+import { filesIn, loadSheets } from '../load-sheets.js';
 
 const DIRECTORY = 'assets/sprites/lake/';
 
-export function loadLakeSprites({ createImage, baseUrl }) {
-  const sheets = { images: {}, ready: {} };
-  for (const [name, sprite] of sheetsToLoad(LAKE_SPRITES)) {
-    const image = createImage();
-    image.onload = () => {
-      sheets.ready[name] = true;
-    };
-    image.src = `${baseUrl}${DIRECTORY}${sprite.file}`;
-    sheets.images[name] = image;
-  }
-
-  return sheets;
-}
+export const loadLakeSprites = (loaders) => loadSheets(loaders, filesIn(DIRECTORY, LAKE_SPRITES));
 
 export function drawLakeFrame(context, sheets, { name, frame = 0, x, y, facing = 1 }) {
   if (!sheets?.ready[name]) {

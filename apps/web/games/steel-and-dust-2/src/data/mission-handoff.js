@@ -33,7 +33,8 @@ export function cardDoneAt(letterCount) {
 }
 
 // the announcer's calls, one recorded clip each in assets/audio/announcer/ (voiced by
-// tools/announcer_voice.py); the last mission's clear call ends "All clear!"
+// tools/announcer_voice.py). Only the last of the whole list ends "All clear!", and the released
+// road calls its missions by their place on it, so no player hears that one yet
 function call(missionNumber, kind) {
   return `mission-${String(missionNumber).padStart(2, '0')}-${kind}`;
 }

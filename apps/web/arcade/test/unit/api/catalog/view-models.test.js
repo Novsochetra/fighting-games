@@ -49,7 +49,7 @@ describe('toGameCard', () => {
     });
   });
 
-  it("names a game's board: its heroes and difficulties as the game calls them", () => {
+  it("names a game's board: its heroes, missions and difficulties as the game calls them", () => {
     const leaderboard = {
       heroes: [{ id: 'moss', name: 'Moss Shade' }, { id: 'bad', name: '' }, null],
       missions: 12,
@@ -57,6 +57,7 @@ describe('toGameCard', () => {
     };
     expect(toGameCard(apiGame({ leaderboard })).board).toEqual({
       heroes: { moss: 'Moss Shade' },
+      missions: 12,
       difficulties: ['Easy', 'Normal', 'Hard'],
     });
     expect(toGameCard(apiGame({ leaderboard: { heroes: 'all' } })).board).toBeNull();

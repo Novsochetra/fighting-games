@@ -24,6 +24,7 @@ export interface GameCard {
 
 export interface GameBoard {
   heroes: Record<string, string>;
+  missions: number;
   difficulties: string[];
 }
 

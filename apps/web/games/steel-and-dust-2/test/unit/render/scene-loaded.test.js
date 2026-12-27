@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { MISSIONS } from '../../../src/data/missions/index.js';
 import { missionWait, sceneLoaded, sceneProgress } from '../../../src/render/scene-loaded.js';
 import { createLateView } from '../../support/late-images.js';
 
@@ -6,6 +7,12 @@ const heroStrip = (folder) => (src) => src.includes(`sprites/${folder}`);
 const game = (hero, mode = 'play') => ({ missionIndex: 0, settings: { hero }, mode });
 const firstRoad = (src) => src.includes('backdrops/') && !src.includes('old-grove');
 const enemySheet = (src) => src.includes('sprites/enemies/');
+const raftHorse = (src) => src.includes('sprites/lake/np-horse');
+
+const onNeakPean = {
+  ...game('moss'),
+  missionIndex: MISSIONS.findIndex(({ theme }) => theme === 'neakPean'),
+};
 
 describe('the scene gate', () => {
   it("waits for the mission's road and the picked Shade's strips", () => {
@@ -50,6 +57,19 @@ describe('the scene gate', () => {
     ).toEqual(['jackal.png', 'slinger.png', 'colossus.png']);
   });
 
+  it('waits for the sheets that its road alone draws, and goes on where one fails to load', () => {
+    const { view, images } = createLateView();
+    sceneLoaded(view, onNeakPean);
+    images.loadWhere((src) => !raftHorse(src));
+
+    expect(images.waiting().filter(raftHorse).length).toBeGreaterThan(0);
+    expect(sceneLoaded(view, onNeakPean)).toBe(false);
+
+    images.failAll();
+
+    expect(sceneLoaded(view, onNeakPean)).toBe(true);
+  });
+
   it('lets the game go on when a Shade fails to load, but never draws from its strips', () => {
     const { view, images } = createLateView();
     sceneLoaded(view, game('antler'));
@@ -72,6 +92,19 @@ describe("the loading screen's share of the scene", () => {
     expect(sceneProgress(view, game('moss'))).toBe(8 / 31);
     images.loadWhere(heroStrip('hero/'));
     expect(sceneProgress(view, game('moss'))).toBe(1);
+  });
+
+  it('counts the sheets that its road alone draws, so it is not full before they are in', () => {
+    const { view, images } = createLateView();
+    sceneProgress(view, onNeakPean);
+    images.loadWhere((src) => !raftHorse(src));
+
+    expect(sceneProgress(view, onNeakPean)).toBeGreaterThan(0.9);
+    expect(sceneProgress(view, onNeakPean)).toBeLessThan(1);
+
+    images.loadAll();
+
+    expect(sceneProgress(view, onNeakPean)).toBe(1);
   });
 
   it('counts a file that failed as in, as the game goes on without it', () => {

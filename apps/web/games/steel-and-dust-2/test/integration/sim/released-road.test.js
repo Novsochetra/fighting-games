@@ -22,6 +22,9 @@ import { continueSavedLabel, overNoteHtml } from '../../../src/ui/menus/menu-tex
 import { reachedLine } from '../../../src/ui/share/share-text.js';
 import { createPlayingGame, createTestGame, runTicks } from '../../support/test-game.js';
 
+// a boss may take this long to fall apart before its loot lies there (the False Naga 320)
+const LONGEST_FALL = 400;
+
 beforeEach(() => openReleasedRoad());
 afterEach(openWholeRoad);
 
@@ -78,7 +81,7 @@ describe('a run on the released road', () => {
 
     expect(game.lootTime).toBeGreaterThan(0);
 
-    runTicks(game, LOOT_TIME.limit + CLEAR_TICKS + 60);
+    runTicks(game, LOOT_TIME.limit + CLEAR_TICKS + LONGEST_FALL);
 
     expect(game.banner.text).toBe('All clear');
     expect(game.mode).toBe('clear');

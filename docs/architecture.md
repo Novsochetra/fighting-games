@@ -1167,7 +1167,9 @@ numbered from 1, the last one ends the run, and a run saved on any other mission
 mission keeps its index in `MISSIONS`, which its boss's health and its loot go by, so it plays as it
 does in the map tour. `openRoad` (`src/boot/open-road.js`) opens the released road before anything
 else starts; the map tour (`dev/tour/`) frames the game with `?missions=all`, which opens every
-mission. The board's rules in `game.json` count the released missions only.
+mission. The board's rules in `game.json` count the released missions only. So a new mission joins at
+the end of `MISSION_SPECS`: put in before a released one, it would move that one's index, and open
+saved runs on another road.
 
 The game keeps a strict split:
 
@@ -1232,6 +1234,13 @@ In Steel & Dust 2 only Chromium gets the bitmaps, and only for sprites, never fo
 pictures. Safari keeps its pictures decoded by itself; there each bitmap is a second copy in memory
 that it turns to the screen's format draw after draw, and a road of two thousand pictures ran at two
 frames a second and heated the phone.
+
+The sheets of effects, props, boats and lake load as the game starts and stay (`loadSheets` in
+`src/render/load-sheets.js`), but for those one road alone draws. `ROAD_SHEETS`
+(`src/data/road-sheets.js`) names these by the road's theme: they load with that road, or once the
+road before it is in, and are let go on every other (`src/render/road-sheets.js`), as Neak Pean's
+alone are 13 MB of a phone's memory. The loading screen waits for the road's own, as it does for its
+raiders.
 
 The touch controls are drawn by the touch pad (see Touch pad and skins) from a skin in
 `src/data/skins/`: `classic` is the controls as they always stood, placing nothing, so
