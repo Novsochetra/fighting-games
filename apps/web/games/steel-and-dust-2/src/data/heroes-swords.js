@@ -9,6 +9,7 @@ export const SWORD_HEROES = [
     tagline: 'Two swords, and you see neither coming',
     weapon: 'sword',
     keepsWeapon: true,
+    burstDash: true,
     ownWeapon: {
       name: 'Twin Swords',
       shortName: 'Twins',
@@ -37,6 +38,7 @@ export const SWORD_HEROES = [
     tagline: 'When the petals fall, it is already over',
     weapon: 'sword',
     keepsWeapon: true,
+    burstDash: true,
     ownWeapon: {
       name: 'Nodachi',
       shortName: 'Blade',

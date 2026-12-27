@@ -58,7 +58,8 @@ describe('what the Ap feels of a blow', () => {
 });
 
 describe('an ultimate on the Ap', () => {
-  const ON_KHAN = { moss: 20, firefly: 38, antler: 36.5, angkor: 48 };
+  // the Angkor Warrior is left out: she drifts out of reach of the first turns of his blade
+  const ON_KHAN = { moss: 20, firefly: 38, antler: 36.5 };
 
   // a full bar on her as she drifts out of a standing blow's reach
   function costs(hero) {

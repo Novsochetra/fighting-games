@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { HERO_SPRITES, ONE_ROW_STRIPS } from '../../../src/data/hero-sprites.js';
+import { frameCount, frameWidthOf, HERO_SPRITES } from '../../../src/data/hero-sprites.js';
 import { HEROES } from '../../../src/data/heroes.js';
-import { WEAPON_IDS } from '../../../src/data/weapons/index.js';
 import { readPngAlpha } from '../../support/png-alpha.js';
 
 // Bug: some of the Angkor Warrior's effects ran off their frame and were drawn cut straight across:
@@ -11,25 +10,18 @@ import { readPngAlpha } from '../../support/png-alpha.js';
 const MOST_ON_AN_EDGE = 3;
 const GAME = new URL('../../../', import.meta.url);
 const ANGKOR = HEROES.find(({ id }) => id === 'angkor');
-const { frameWidth } = HERO_SPRITES;
+const frameWidth = frameWidthOf(ANGKOR);
+const STRIPS = [...Object.keys(HERO_SPRITES.frames), ...ANGKOR.ownStrips];
 
-function stripImage(strip) {
-  const path = ONE_ROW_STRIPS.has(strip) ? ANGKOR.ultStrip : `${ANGKOR.directory}hero_${strip}.png`;
-  const image = readPngAlpha(new URL(path, GAME));
-  const rows = ONE_ROW_STRIPS.has(strip) ? 1 : WEAPON_IDS.length;
-
-  return { image, rows, height: image.height / rows };
-}
-
-function onEdges({ image, height }, { left, top }) {
-  const filled = (x, y) => (image.alpha(left + x, top + y) > 0 ? 1 : 0);
+function onEdges(image, left) {
+  const filled = (x, y) => (image.alpha(left + x, y) > 0 ? 1 : 0);
   const edges = { top: 0, bottom: 0, left: 0, right: 0 };
   for (let x = 0; x < frameWidth; x++) {
     edges.top += filled(x, 0);
-    edges.bottom += filled(x, height - 1);
+    edges.bottom += filled(x, image.height - 1);
   }
 
-  for (let y = 0; y < height; y++) {
+  for (let y = 0; y < image.height; y++) {
     edges.left += filled(0, y);
     edges.right += filled(frameWidth - 1, y);
   }
@@ -38,22 +30,17 @@ function onEdges({ image, height }, { left, top }) {
 }
 
 function cutFrames(strip) {
-  const sheet = stripImage(strip);
-  const cut = [];
-  for (let row = 0; row < sheet.rows; row++) {
-    for (let frame = 0; frame < HERO_SPRITES.frames[strip]; frame++) {
-      const edges = onEdges(sheet, { left: frame * frameWidth, top: row * sheet.height });
-      if (Object.values(edges).some((count) => count > MOST_ON_AN_EDGE)) {
-        cut.push({ row, frame, edges });
-      }
-    }
-  }
+  const image = readPngAlpha(new URL(`${ANGKOR.directory}hero_${strip}.png`, GAME));
+  const frames = Array.from({ length: frameCount(strip, 'angkor') }, (_, frame) => ({
+    frame,
+    edges: onEdges(image, frame * frameWidth),
+  }));
 
-  return cut;
+  return frames.filter(({ edges }) => Object.values(edges).some((most) => most > MOST_ON_AN_EDGE));
 }
 
 describe("the Angkor Warrior's frames", () => {
-  it.each(Object.keys(HERO_SPRITES.frames))('keep every %s effect inside its frame', (strip) => {
+  it.each(STRIPS)('keep every %s effect inside its frame', (strip) => {
     expect(cutFrames(strip)).toEqual([]);
   });
 });

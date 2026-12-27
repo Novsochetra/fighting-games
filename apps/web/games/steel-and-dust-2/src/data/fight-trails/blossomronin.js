@@ -12,7 +12,9 @@ const bursts = Object.fromEntries(
 export const BLOSSOMRONIN_FIGHT_TRAIL = {
   shadowEvery: 3,
   shadowLife: 9,
-  dash: { every: 4 },
+  // he skids leaning further ahead than the stance he comes out of it in, so a shadow of the skid would
+  // stand in front of him
+  dash: { every: 4, untilSkid: true },
   moves: {
     ...bursts,
     L5: { shadows: true, shadowFrame: ['rising_dragon', 4], burst: BURST },

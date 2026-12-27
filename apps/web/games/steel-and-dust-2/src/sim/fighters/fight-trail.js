@@ -4,6 +4,7 @@ import { WEAPONS } from '../../data/weapons/index.js';
 import { heroIdOf, isHero } from '../coop/heroes.js';
 import { heroAnimation } from '../hero-animation.js';
 import { bodyPoint } from './body-point.js';
+import { isSkidding } from './burst-dash.js';
 import { moveTrailOf } from './move-trail.js';
 
 // the step of a sweep's strip that shows it whole: it is there as the blow lands
@@ -56,15 +57,23 @@ function startSweep(fighter, { sprite, turned = false, again, ahead, up }, time)
   });
 }
 
+// a blow struck many times over may have a sweep of its own for each of its `turns`, and none after
+// the last of them
+function startTurn(fighter, sweep, { turn, time }) {
+  if (!sweep.turns || sweep.turns[turn]) {
+    startSweep(fighter, { ...sweep, ...sweep.turns?.[turn] }, time);
+  }
+}
+
 // it is whole on the tick the blow strikes, so a quick blow joins it part way
 function swing(fighter, sweep) {
   const { move, moveTime } = fighter;
   const lead = Math.min(move.startup, wholeAt(sweep));
   const since = moveTime - (move.startup - lead + 1);
   if (since === 0) {
-    startSweep(fighter, sweep, wholeAt(sweep) - lead);
+    startTurn(fighter, sweep, { turn: 0, time: wholeAt(sweep) - lead });
   } else if (fighter.hitboxActive && since % sweep.again === 0) {
-    startSweep(fighter, sweep, 0);
+    startTurn(fighter, sweep, { turn: since / sweep.again, time: 0 });
   }
 }
 
@@ -79,8 +88,12 @@ function trailMove(fighter, trail) {
   }
 }
 
-function trailDash(fighter, trail) {
-  if (trail.dash && fighter.stateTime % trail.dash.every === 0) {
+function trailDash(fighter, { dash, ...trail }) {
+  if (!dash || (dash.untilSkid && isSkidding(fighter))) {
+    return;
+  }
+
+  if (fighter.stateTime % dash.every === 0) {
     leaveShadow(fighter, { trail });
   }
 }

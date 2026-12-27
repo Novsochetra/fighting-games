@@ -1,16 +1,15 @@
 import { updateBurn } from './burn.js';
 import { updateBurst } from './bursts.js';
-import { updateCarving } from './carvings.js';
 import { updateEcho } from './echoes.js';
 import { updateFireShadow } from './fire-shadows.js';
 import { updateFirefly } from './fireflies.js';
 import { updateHangingCut } from './hanging-cuts.js';
 import { updateIce } from './ice.js';
+import { updateLightCopy } from './light-copies.js';
 import { updateLion } from './lions.js';
 import { updatePhoenix } from './phoenix.js';
 import { updatePillar } from './pillars.js';
 import { updatePoison } from './poison.js';
-import { updateSoldier } from './soldiers.js';
 import { updateSplash } from './splashes.js';
 import { updateStag } from './stags.js';
 import { updateStoneSkin } from './stone-skin.js';
@@ -28,10 +27,9 @@ const UPDATE_BY_KIND = {
   stoneSkin: updateStoneSkin,
   phoenix: updatePhoenix,
   lion: updateLion,
-  soldier: updateSoldier,
   echo: updateEcho,
   hangingCut: updateHangingCut,
-  carving: updateCarving,
+  lightCopy: updateLightCopy,
   splash: updateSplash,
   fireShadow: updateFireShadow,
 };

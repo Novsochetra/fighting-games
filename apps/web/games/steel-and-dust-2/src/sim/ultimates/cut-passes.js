@@ -1,16 +1,16 @@
-import { FX_COLORS } from '../../art/fx-colors.js';
 import { THOUSAND_CUTS } from '../../data/ultimates/thousand-cuts.js';
 import { clamp, randomBetween } from '../../lib/math.js';
 import { playUltStrike } from '../combat/hit-sound.js';
 import { arenaBounds } from '../fighters/arena-bounds.js';
 import { themeOf } from '../fighters/hero-colors.js';
 import { footingAt } from '../stage/terrain.js';
-import { leaveCarving } from '../summons/carvings.js';
 import { hangCut } from '../summons/hanging-cuts.js';
+import { leaveLightCopy } from '../summons/light-copies.js';
 import { strikeTarget } from '../summons/strike.js';
 import { ultTargets } from './common.js';
-import { passAt, passFrame, PASSES, SWORD_ROW } from './cut-timing.js';
+import { passAt, PASSES } from './cut-timing.js';
 import { heroIdOf } from '../coop/heroes.js';
+import { leaveUltShadow } from './ult-shadows.js';
 
 const { beyond, crossTicks, cut: CUT } = THOUSAND_CUTS;
 // with no raider on screen he cuts through the air, this far either side of where he stood
@@ -64,28 +64,16 @@ function startPass(game, player, index) {
   player.facing = toX >= player.x ? 1 : -1;
 }
 
-function sandstoneImage(player) {
-  player.afterimages.push({
-    x: player.x,
-    y: player.y,
-    facing: player.facing,
-    sprite: player.ultFrame,
-    row: SWORD_ROW,
-    color: FX_COLORS.reliefStone,
-    life: 10,
-  });
-}
-
 function cross(game, player, since) {
   const { fromX, toX } = player.cuts.pass;
   player.x = fromX + (toX - fromX) * Math.min(1, (since + 1) / crossTicks);
   player.y = footingAt(game.terrain, player.x);
-  sandstoneImage(player);
+  leaveUltShadow(player);
 }
 
-// the cut lands lightly in passing, with the dav whatever he holds, staggering the raider where it
-// stands, and a crescent of gold flares and is left hanging on it, bowing the way he went, each a
-// little apart from the last on the same raider
+// the cut lands lightly in passing, staggering the raider where it stands, and a crescent of gold
+// flares and is left hanging on it, bowing the way he went, each a little apart from the last on the
+// same raider
 function cutThrough(game, player, index) {
   const { target } = player.cuts.pass;
   const [strip] = PASSES[index].sprite;
@@ -108,20 +96,18 @@ function cutThrough(game, player, index) {
   hangCut(game, { target, angle, bow: player.facing, color, offset });
 }
 
-// each pass: he winds up, crosses through his raider in a blur of sandstone images and holds the
-// follow-through; where he stood before it, his shape is left carved in the stone
+// each pass: he winds up, crosses through his raider in a blur of gold shadows and holds the
+// follow-through; where he stood before it, a copy of him in light is left
 export function runPass(game, player, time) {
   const index = passAt(time);
   const pass = PASSES[index];
-  player.ultFrame = passFrame(time);
   if (time === pass.start) {
     if (index > 0) {
-      const sprite = [...PASSES[index - 1].sprite, SWORD_ROW];
-      leaveCarving(game, {
+      leaveLightCopy(game, {
         x: player.x,
         y: player.y,
         facing: player.facing,
-        sprite,
+        sprite: PASSES[index - 1].sprite,
         hero: heroIdOf(game, player),
       });
     }

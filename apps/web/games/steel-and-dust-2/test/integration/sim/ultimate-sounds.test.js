@@ -9,7 +9,9 @@ const WEAPON_HITS = ['blade', 'blunt', 'pierce'];
 // a hero's whole ultimate against three raiders, with every sound it asks for, in order
 function ultimateSounds(hero) {
   const played = [];
-  const game = createPlayingGame({ settings: { hero }, io: { sfx: (key) => played.push(key) } });
+  // a raider thrown against the edge of the arena thuds too, the one sound with no place of its own
+  const sfx = (key, _vary, at) => (key === 'blunt' && !at ? null : played.push(key));
+  const game = createPlayingGame({ settings: { hero }, io: { sfx } });
   runTicks(game, 30);
   spawnEnemy(game, 'grunt', 1);
   spawnEnemy(game, 'scrapper', 1);

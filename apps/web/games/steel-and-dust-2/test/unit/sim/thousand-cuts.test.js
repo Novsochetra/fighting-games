@@ -1,30 +1,28 @@
 import { describe, expect, it } from 'vitest';
 import { frameCount } from '../../../src/data/hero-sprites.js';
 import { THOUSAND_CUTS } from '../../../src/data/ultimates/thousand-cuts.js';
-import { PASSES, STILL_FRAME, SWORD_ROW } from '../../../src/sim/ultimates/cut-timing.js';
-import { leapLift } from '../../../src/sim/ultimates/temple-leap.js';
-import { cutsFrame } from '../../../src/sim/ultimates/thousand-cuts.js';
+import { cutsFrame, inDark, PASSES, STILL_FRAME } from '../../../src/sim/ultimates/cut-timing.js';
 
-const { poseTicks, passesAt, releaseAt, leapAt, leapHeight, chopAt, end } = THOUSAND_CUTS;
+const { poseTicks, passesAt, releaseAt, leapAt, turnAfter, landAt, end } = THOUSAND_CUTS;
 const framesBetween = (from, to) => {
   const frames = new Set();
   for (let time = from; time < to; time++) {
     frames.add(cutsFrame(time).join(' '));
   }
 
-  return frames;
+  return [...frames];
 };
 
 describe("Thousand Cuts' frames", () => {
-  it('raises the dav, then its blade blazes through the cut-in', () => {
+  it('raises the dav, then light climbs round him through the cut-in', () => {
     expect(cutsFrame(0)).toEqual(['ult', 0]);
     expect(cutsFrame(poseTicks)).toEqual(['ult', 1]);
-    expect(framesBetween(poseTicks * 2, passesAt)).toEqual(new Set(['ult 2', 'ult 3', 'ult 4']));
+    expect(cutsFrame(passesAt - 1)).toEqual(['ult', frameCount('ult', 'angkor') - 1]);
   });
 
-  it('cuts each pass with his own sword strips, in the sword row', () => {
+  it('cuts each pass with his own sword strips', () => {
     for (const { cutAt, sprite } of PASSES) {
-      expect(cutsFrame(cutAt)).toEqual([...sprite, SWORD_ROW]);
+      expect(cutsFrame(cutAt)).toEqual(sprite);
     }
   });
 
@@ -33,19 +31,29 @@ describe("Thousand Cuts' frames", () => {
     expect(cutsFrame(leapAt - 1)).toEqual(STILL_FRAME);
   });
 
-  it('leaps, drops with the dav over his head, drives it in and stands up from it', () => {
-    expect(framesBetween(leapAt, chopAt)).toEqual(new Set(['ult 5', 'blade_plant 0']));
-    const after = [1, 2, 3, 4, 5].map((frame) => `blade_plant ${frame}`);
-    expect([...framesBetween(chopAt, end + 1)]).toEqual(after);
-    expect(after).toHaveLength(frameCount('blade_plant') - 1);
+  it('leaps, turns over in the air behind his blade, lands and stays low to the end', () => {
+    expect(framesBetween(leapAt, leapAt + turnAfter)).toEqual(['dav_wheel 0']);
+    expect(framesBetween(leapAt + turnAfter, landAt)).toEqual(
+      [1, 2, 3, 4, 5].map((frame) => `dav_wheel ${frame}`),
+    );
+    expect(framesBetween(landAt, end)).toEqual(
+      [6, 7, 8, 9, 10, 11].map((frame) => `dav_wheel ${frame}`),
+    );
   });
-});
 
-describe('his leap', () => {
-  it('rises off the ground to its height halfway and lands back on the chop', () => {
-    expect(leapLift(leapAt)).toBe(0);
-    expect(leapLift(leapAt + 2)).toBeGreaterThan(0);
-    expect(leapLift((leapAt + chopAt) / 2)).toBe(leapHeight);
-    expect(leapLift(chopAt)).toBe(0);
+  it('has every frame it shows on its strip', () => {
+    for (let time = 0; time <= end; time++) {
+      const [strip, frame] = cutsFrame(time);
+      expect(frame, `${strip} at ${time}`).toBeLessThan(frameCount(strip, 'angkor'));
+    }
+  });
+
+  it('is dark from the first pass until the cuts land', () => {
+    expect([passesAt - 1, passesAt, releaseAt - 1, releaseAt].map(inDark)).toEqual([
+      false,
+      true,
+      true,
+      false,
+    ]);
   });
 });

@@ -15,10 +15,9 @@ import { drawWaderMark } from './fighters/wader-mark.js';
 import { wades } from './fighters/wading.js';
 import { castingHero, heroDim, nightOf, raiderInk } from './fighters/world-dims.js';
 import { bossRimOf, enemyTintOf, heroTintOf } from './fighters/zone-tint.js';
-import { drawCarvings } from './fx/carvings.js';
 import { drawEchoes } from './fx/echoes.js';
 import { drawFireShadows } from './fx/fire-shadows.js';
-import { drawSoldiers } from './fx/soldiers.js';
+import { drawLightCopies } from './fx/light-copies.js';
 import { drawBehindBursts } from './fx/summons.js';
 import { isInDevil } from './scene/deck-devils.js';
 import { drawGroundLoot } from './scene/loot.js';
@@ -27,10 +26,9 @@ import { isBehindCrest } from './scene/cover-crest.js';
 import { drawChests } from './scene/loot-chest.js';
 import { drawInPool } from './scene/wading/feet-in-pool.js';
 
-// relief soldiers, carvings, the hero's echoes and fire shadows and the bursts rising behind him
+// the hero's copies in light, his echoes and fire shadows and the bursts rising behind him
 function drawBehindFighters(painter, { game, view }) {
-  drawSoldiers(painter, { summons: game.summons, view });
-  drawCarvings(painter, { summons: game.summons, view });
+  drawLightCopies(painter, { summons: game.summons, view });
   drawEchoes(painter, { summons: game.summons, view });
   drawFireShadows(painter, { summons: game.summons, view });
   drawBehindBursts(painter, game.summons, view.fxSheets);

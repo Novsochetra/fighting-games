@@ -17,7 +17,7 @@ const shadeCards = (folder) => ({
 // other strips, so it is drawn from their arsenal too; Bokator fights his bare-handed from his own
 // strips, so he has no ultimate strip; `weapon` is the hero's
 // own, in hand from the start and never broken: the Shades' sword, Bokator's fists and the Angkor
-// Warrior's gold dav, drawn in his sword row as on his card and in his ultimate; `keepsWeapon` marks
+// Warrior's gold dav; `keepsWeapon` marks
 // one who takes up no other (a weapon he finds fills his ULT bar), so his strips have one row, and
 // `ownWeapon` is what his is called where it is not one of the four, and how it sounds where it
 // sounds like none of them, its `shortName` what the weapon box has room for; `ownStrips` are the
@@ -81,11 +81,29 @@ export const HEROES = [
   {
     id: 'angkor',
     name: 'Angkor Warrior',
-    tagline: 'Steps out of the Bayon walls',
+    tagline: 'One gold blade, a thousand cuts',
     weapon: 'sword',
+    keepsWeapon: true,
+    ownWeapon: {
+      name: 'Gold Dav',
+      shortName: 'Dav',
+      description: 'A long gold sword held in both hands. Long reach, pale light behind every cut.',
+      icon: 'angkorDav',
+    },
     directory: 'assets/sprites/heroes/angkor/arsenal/',
-    ultStrip: 'assets/sprites/heroes/angkor/hero_ult.png',
-    ownStrips: ['blade_plant'],
+    ultStrip: 'assets/sprites/heroes/angkor/arsenal/hero_ult.png',
+    ownStrips: [
+      'low_sweep',
+      'dav_whirl',
+      'dav_line',
+      'dav_storm',
+      'dav_needles',
+      'dav_rush',
+      'dav_wheel',
+      'dav_roll',
+    ],
+    frameWidth: 272,
+    footRoom: 12,
     cards: drawnCards('assets/sprites/heroes/angkor/'),
   },
   ...FIGHTER_HEROES,

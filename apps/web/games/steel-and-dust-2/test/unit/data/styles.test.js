@@ -133,9 +133,7 @@ describe('the Shades fight in their own styles', () => {
     expect(heroMoves('ember', 'axe').K3).toMatchObject({ pillars: 3, burn: 150 });
     expect(heroMoves('bokator', 'fists').C2.lions).toBe(2);
     expect(heroMoves('bokator', 'spear').K3.lions).toBe(1);
-    expect(heroMoves('angkor', 'sword').L4.soldiers).toBe(1);
-    expect(heroMoves('angkor', 'axe').C2.soldiers).toBe(3);
-    expect(heroMoves('angkor', 'fists').K1.armor).toBe(true);
+    expect(heroMoves('angkor', 'sword').K1.armor).toBe(true);
     expect(heroMoves('ember', 'spear').L1.feathers).toBe(true);
     expect(heroMoves('ember', 'sword').L1.feathers).toBeUndefined();
     expect(heroMoves('moss', 'spear').L1.feathers).toBeUndefined();
@@ -164,8 +162,7 @@ describe('the Shades fight in their own styles', () => {
     expect(heroMoves('ember', 'fists').S3).toMatchObject({ pillars: 1, pillarRing: true });
     expect(heroMoves('bokator', 'fists').S1).toMatchObject({ name: 'Elbow Crush', armor: true });
     expect(heroMoves('bokator', 'sword').S3).toMatchObject({ name: "Lion's Pounce", lions: 1 });
-    expect(heroMoves('angkor', 'spear').S1).toMatchObject({ name: 'Gate of Victory', armor: true });
-    expect(heroMoves('angkor', 'sword').S3).toMatchObject({ name: 'Bayon March', soldiers: 2 });
-    expect(heroMoves('angkor', 'axe').AS).toMatchObject({ shockwave: true, aerial: true });
+    expect(heroMoves('angkor', 'sword').S1).toMatchObject({ name: 'Golden Line', sustain: true });
+    expect(heroMoves('angkor', 'sword').AS).toMatchObject({ name: 'Falling Wheel', aerial: true });
   });
 });

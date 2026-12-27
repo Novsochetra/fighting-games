@@ -1,21 +1,23 @@
-// the Angkor Warrior: he raises his dav and cuts through the raiders again and again, too fast to
-// follow; each pass leaves a cut of gold hanging on its raider and his own shape carved in sandstone
-// where he stopped, like the Bayon's reliefs. He stands still, and every cut lands at once as the
-// carvings swing with him and crumble; then he leaps at the raiders and drives the dav into the road,
-// and the sweep of gold flies off it along the road to both edges of the screen
+// the Angkor Warrior: he raises his dav and light climbs round him, then all goes black and he cuts
+// through the raiders again and again, too fast to follow; each pass leaves a cut of gold hanging on
+// its raider and a copy of himself in light where he stopped. He stands still, and every cut lands at
+// once as the copies swing with him; then he leaps and turns over in the air with his dav drawing a
+// ring round him, lands, and light springs out of the road away from him to both edges of the screen
 export const THOUSAND_CUTS = {
   name: 'Thousand Cuts',
   summary:
-    'Cuts through the raiders again and again, leaving gold cuts hanging and his shape carved in stone; every cut lands at once, then he leaps and sends a great blade of gold along the ground.',
-  damageText: '3 + 7 per cut + 26',
+    'Cuts through the raiders again and again in the dark, leaving gold cuts hanging and copies of himself in light; every cut lands at once, then he rolls through the air behind his blade and light springs out of the road where he lands.',
+  damageText: '3 + 7 per cut, 3 per turn in the air, then 20',
   intro: 46,
-  poseTicks: 10,
+  sidePanel: 'angkorFace',
+  night: { intro: 1, fight: 0.5 },
+  poseTicks: 5,
   passesAt: 50,
   // ticks he winds up on the frame before a pass's strike, and ticks he takes to cross the raider
   windTicks: 2,
   crossTicks: 4,
-  // the passes, in his sword row whatever he holds: each one's [strip, strike frame] and the ticks it
-  // takes, quicker as they go; the overhead cut that ends them is held longest
+  // the passes: each one's [strip, strike frame] and the ticks it takes, quicker as they go; the
+  // overhead cut that ends them is held longest
   passes: [
     { sprite: ['slash1', 2], ticks: 12 },
     { sprite: ['slash2', 3], ticks: 11 },
@@ -29,22 +31,27 @@ export const THOUSAND_CUTS = {
   beyond: 36,
   // he stands still with the dav lowered; then every cut lands at once
   releaseAt: 145,
-  // ticks after the cuts land that the carvings crumble
-  crumbleAfter: 10,
+  // ticks after the cuts land that the copies go out
+  fadeAfter: 10,
   leapAt: 158,
-  leapHeight: 52,
-  // px he leaps: up to `short` of the nearest raider on the side with more of them, within `reach`,
-  // or `open` with nobody there
-  leapShort: 34,
-  leapReach: [24, 96],
-  leapOpen: 48,
-  chopAt: 176,
-  // px the sweep flies along the road in a tick, for how many ticks (the width of the screen), and
-  // px from his feet to where it starts
-  waveSpeed: 14,
-  waveTicks: 28,
-  waveStart: 22,
-  end: 230,
+  leapHeight: 58,
+  // px he leaps, into the middle of the raiders on the side with more of them, or `open` with nobody
+  // there
+  leapReach: [24, 110],
+  leapOpen: 60,
+  // ticks he leaps before he starts to turn over, and between the blows of his turning blade, which
+  // reaches `turnReach` px to each side
+  turnAfter: 4,
+  turnEvery: 8,
+  turnReach: 60,
+  landAt: 192,
+  // the light runs `lightStep` px further along the road every `lightEvery` ticks, from `lightStart`
+  // px beside him, and springs `lightSprings` times on each side, each a little lower
+  lightStart: 44,
+  lightStep: 38,
+  lightEvery: 3,
+  lightSprings: 8,
+  end: 244,
   cut: {
     damage: 3,
     knockback: [0, 0],
@@ -62,8 +69,17 @@ export const THOUSAND_CUTS = {
     ultimate: true,
     inTurn: true,
   },
-  split: {
-    damage: 26,
+  turn: {
+    damage: 3,
+    knockback: [0.3, -3],
+    launch: true,
+    hitstop: 1,
+    hitstun: 30,
+    ultimate: true,
+    spares: true,
+  },
+  burst: {
+    damage: 20,
     knockback: [3, -7],
     launch: true,
     knockAway: true,

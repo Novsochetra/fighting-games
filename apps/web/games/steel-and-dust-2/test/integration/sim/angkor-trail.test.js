@@ -1,11 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { FIGHT_TRAILS } from '../../../src/data/fight-trails/index.js';
 import { heroMoves } from '../../../src/data/styles/index.js';
-import { WEAPON_IDS } from '../../../src/data/weapons/index.js';
 import { dash, startMove } from '../../../src/sim/fighters/actions.js';
 import { moveTrailOf } from '../../../src/sim/fighters/move-trail.js';
-
-import { equipWeapon } from '../../../src/sim/stage/flow.js';
 import { spawnEnemy } from '../../../src/sim/stage/spawn-enemy.js';
 import { seededRandom } from '../../support/seeded-random.js';
 import { snapshotGame } from '../../support/snapshot.js';
@@ -13,17 +10,15 @@ import { createPlayingGame, press, runTicks } from '../../support/test-game.js';
 
 const originalRandom = Math.random;
 const { angkor: TRAIL } = FIGHT_TRAILS;
-const everyMove = WEAPON_IDS.flatMap((weapon) =>
-  Object.keys(heroMoves('angkor', weapon)).map((id) => [weapon, id]),
-);
+const everyMove = Object.keys(heroMoves('angkor', 'sword'));
+const shadowed = everyMove.filter((id) => TRAIL.moves[id].shadows);
 
-function standWith(weapon, { facing = 1, airborne = false } = {}) {
+function stand({ airborne = false } = {}) {
   const game = createPlayingGame({ settings: { hero: 'angkor' } });
   runTicks(game, 30);
   const { player } = game;
-  equipWeapon(game, weapon);
   player.x += 120;
-  player.facing = facing;
+  player.facing = 1;
   if (airborne) {
     Object.assign(player, { airborne: true, state: 'air', y: player.y - 90, vy: 0 });
   }
@@ -40,16 +35,14 @@ function addRaider(game) {
   raider.ai.cooldown = 999;
 }
 
-function trailOver(game, ticks) {
-  const seen = { sweeps: new Set(), shadows: new Set(), most: 0 };
+function shadowsOver(game, ticks) {
+  const seen = new Set();
   for (let i = 0; i < ticks; i++) {
     runTicks(game, 1);
-    seen.most = Math.max(seen.most, game.player.sweeps.length);
-    game.player.sweeps.forEach((sweep) => seen.sweeps.add(sweep));
-    game.player.afterimages.forEach((image) => seen.shadows.add(image));
+    game.player.afterimages.forEach((image) => seen.add(image));
   }
 
-  return seen;
+  return [...seen];
 }
 
 const isAerial = (id) => id.startsWith('A');
@@ -63,72 +56,63 @@ describe('the pale gold the Angkor Warrior leaves', () => {
     FIGHT_TRAILS.angkor = TRAIL;
   });
 
-  it.each(everyMove)('with the %s is there in %s, and gone after it', (weapon, id) => {
-    const game = standWith(weapon, { airborne: isAerial(id) });
+  it.each(shadowed)('is his own shape, clear of any arc, as he rushes in %s', (id) => {
+    const game = stand({ airborne: isAerial(id) });
     startMove(game, game.player, id);
-    const { sweep, shadows } = moveTrailOf(TRAIL, game.player.move);
-    const seen = trailOver(game, 70);
-    expect(Boolean(sweep || shadows)).toBe(true);
-    expect(seen.sweeps.size > 0).toBe(Boolean(sweep));
-    expect(seen.shadows.size > 0).toBe(Boolean(shadows));
-    expect([...seen.shadows].every((image) => image.statue)).toBe(true);
-    expect(seen.most).toBeLessThanOrEqual(3);
+    const { shadowFrame } = moveTrailOf(TRAIL, game.player.move);
+    const shadows = shadowsOver(game, 70);
+    expect(shadows.length).toBeGreaterThan(0);
+    shadows.forEach((image) => expect(image).toMatchObject({ statue: true, sprite: shadowFrame }));
     runTicks(game, 40);
-    expect(game.player.sweeps).toEqual([]);
     expect(game.player.afterimages).toEqual([]);
   });
 
-  it.each([
-    [1, false],
-    [-1, false],
-    [1, true],
-    [-1, true],
-  ])('is ahead of him as the blow strikes, facing %i, in the air: %s', (facing, airborne) => {
-    const game = standWith('sword', { facing, airborne });
-    const { player } = game;
-    startMove(game, player, airborne ? 'AL' : 'K1');
-    runTicks(game, player.move.startup + 1);
-    const { sweep } = moveTrailOf(TRAIL, player.move);
-    expect(player.hitboxActive).toBe(true);
-    expect(player.sweeps[0].facing).toBe(facing);
-    expect(player.sweeps[0].x).toBeCloseTo(player.x + facing * sweep.ahead);
+  it('follows him as he dashes', () => {
+    const game = stand();
+    dash(game, game.player, 1);
+    expect(shadowsOver(game, 17).length).toBeGreaterThan(1);
   });
 
-  it('shows the weapon he holds in his shadows', () => {
-    const rows = WEAPON_IDS.map((weapon) => {
-      const game = standWith(weapon);
-      dash(game, game.player, 1);
-      const { shadows } = trailOver(game, 17);
-      expect(shadows.size).toBeGreaterThan(1);
+  // one more came out at his feet when the last stab was done
+  it('throws needles off his blade for each stab of Hundred Needles, ringed ones last', () => {
+    const game = stand();
+    startMove(game, game.player, 'S3');
+    const { turns } = moveTrailOf(TRAIL, game.player.move).sweep;
+    const seen = new Set();
+    for (let i = 0; i < 80; i++) {
+      runTicks(game, 1);
+      game.player.sweeps.forEach((sweep) => seen.add(sweep));
+    }
 
-      return [...shadows][0].row;
-    });
-    expect(new Set(rows).size).toBe(WEAPON_IDS.length);
+    const thrown = [...seen];
+    expect(thrown).toHaveLength(6);
+    expect(thrown.map(({ sprite }) => sprite)).toEqual([
+      ...Array(5).fill('angkorNeedles'),
+      'angkorLance',
+    ]);
+    expect(thrown.map(({ at }) => at.up)).toEqual(turns.map(({ up }) => up));
   });
 
   // the recorded fights hold only if a trail is drawn and nothing more. He runs on after it, as the
   // dust of his strides is timed by when his animation started and draws from Math.random
-  it.each([...everyMove, ['sword', 'dash']])(
-    'changes nothing in the fight: %s %s',
-    (weapon, id) => {
-      const fight = () => {
-        Math.random = seededRandom(31);
-        const game = standWith(weapon, { airborne: isAerial(id) });
-        addRaider(game);
-        const start = id === 'dash' ? dash : startMove;
-        start(game, game.player, id === 'dash' ? 1 : id);
-        press(game, 'right');
-        const seen = [];
-        for (let i = 0; i < 160; i++) {
-          runTicks(game, 1);
-          seen.push(snapshotGame(game));
-        }
+  it.each([...everyMove, 'dash'])('changes nothing in the fight: %s', (id) => {
+    const fight = () => {
+      Math.random = seededRandom(31);
+      const game = stand({ airborne: isAerial(id) });
+      addRaider(game);
+      const start = id === 'dash' ? dash : startMove;
+      start(game, game.player, id === 'dash' ? 1 : id);
+      press(game, 'right');
+      const seen = [];
+      for (let i = 0; i < 160; i++) {
+        runTicks(game, 1);
+        seen.push(snapshotGame(game));
+      }
 
-        return seen;
-      };
-      const withTrail = fight();
-      delete FIGHT_TRAILS.angkor;
-      expect(fight()).toEqual(withTrail);
-    },
-  );
+      return seen;
+    };
+    const withTrail = fight();
+    delete FIGHT_TRAILS.angkor;
+    expect(fight()).toEqual(withTrail);
+  });
 });

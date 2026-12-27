@@ -53,7 +53,6 @@ describe('live sounds', () => {
         'pounce',
         'echo',
         'sever',
-        'relief',
         'technique',
         'warHorn',
         'bossUltimate',

@@ -20,7 +20,7 @@ Paths: `G` = `apps/web/games/steel-and-dust-2`, `C` = `concepts/stages/preah-kha
   better without them.
 - **2026-12-27.** PixelLab painted anew most small moving things that scripts had still drawn: dust devils,
   dust, falling stone, Krut's feathers, the chest, birds (`../pixellab/orders.md`). The mission joined the
-  whole list behind Neak Pean, version 1.44.0.
+  whole list behind Neak Pean, version 1.45.0.
 
 What was thrown away on the way is in no commit.
 

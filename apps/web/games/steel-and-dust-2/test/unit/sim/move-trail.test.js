@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { moveTrailOf } from '../../../src/sim/fighters/move-trail.js';
 
-const SWEEP = { sprite: 'angkorSweep', ahead: 1, up: 2 };
+const SWEEP = { sprite: 'bokatorSweep', ahead: 1, up: 2 };
 const TRAIL = {
   moves: { DL: { burst: 'low' } },
   strips: { cleave: { sweep: SWEEP }, plunge: { shadows: true } },
