@@ -6,6 +6,7 @@ import { shake } from '../fx/camera-fx.js';
 import { buzz } from '../fx/haptics.js';
 import { addSparks } from '../fx/particles.js';
 import { runAbsoluteZero } from './absolute-zero.js';
+import { runBlueCyclone } from './blue-cyclone.js';
 import { runCrimsonStorm } from './crimson-storm.js';
 import { runThousandCuts } from './thousand-cuts.js';
 import { runPhoenixPyre } from './phoenix-pyre.js';
@@ -28,6 +29,7 @@ const RUN_BY_HERO = {
   breakspin: runShadowCrew,
   redstorm: runCrimsonStorm,
   thundermaster: runWrathOfThunder,
+  bluetiger: runBlueCyclone,
 };
 
 export function startUlt(game, player) {

@@ -52,11 +52,14 @@ describe('the light strings of the heroes with long weapons', () => {
     Math.random = originalRandom;
   });
 
-  it.each(['redstorm', 'thundermaster'])('keep near the pace of Break Spin: %s', (hero) => {
-    const quick = lightStringStarts('breakspin');
-    const long = lightStringStarts(hero);
-    expect(long.map(({ id }) => id)).toEqual(['L1', 'L2', 'L3', 'L4', 'L5', 'L1']);
-    expect(long[1].tick - quick[1].tick).toBeLessThanOrEqual(2);
-    expect(long[5].tick / quick[5].tick).toBeLessThan(1.2);
-  });
+  it.each(['redstorm', 'thundermaster', 'bluetiger'])(
+    'keep near the pace of Break Spin: %s',
+    (hero) => {
+      const quick = lightStringStarts('breakspin');
+      const long = lightStringStarts(hero);
+      expect(long.map(({ id }) => id)).toEqual(['L1', 'L2', 'L3', 'L4', 'L5', 'L1']);
+      expect(long[1].tick - quick[1].tick).toBeLessThanOrEqual(2);
+      expect(long[5].tick / quick[5].tick).toBeLessThan(1.2);
+    },
+  );
 });

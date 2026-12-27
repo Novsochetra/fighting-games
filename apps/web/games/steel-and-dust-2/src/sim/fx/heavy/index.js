@@ -8,6 +8,7 @@ import { FIREFLY_HEAVY_KIT } from './firefly.js';
 import { MOSS_HEAVY_KIT } from './moss.js';
 import { REDSTORM_HEAVY_KIT } from './redstorm.js';
 import { THUNDERMASTER_HEAVY_KIT } from './thundermaster.js';
+import { BLUETIGER_HEAVY_KIT } from './bluetiger.js';
 
 export const HEAVY_KITS = {
   moss: MOSS_HEAVY_KIT,
@@ -20,6 +21,7 @@ export const HEAVY_KITS = {
   breakspin: BREAKSPIN_HEAVY_KIT,
   redstorm: REDSTORM_HEAVY_KIT,
   thundermaster: THUNDERMASTER_HEAVY_KIT,
+  bluetiger: BLUETIGER_HEAVY_KIT,
 };
 
 // every Shade's own particle kinds, moved beside the shared ones (update-effects.js)

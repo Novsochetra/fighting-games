@@ -27,7 +27,7 @@ function rowMismatches(card, source) {
 
   return wrong;
 }
-const HEROES_WITH_DRAWN_CARDS = [...KHMER, 'breakspin', 'redstorm', 'thundermaster'];
+const HEROES_WITH_DRAWN_CARDS = [...KHMER, 'breakspin', 'redstorm', 'thundermaster', 'bluetiger'];
 const LOOPS = HEROES_WITH_DRAWN_CARDS.flatMap((hero) => [
   [hero, 'card_pose.png'],
   [hero, 'card_idle.png'],

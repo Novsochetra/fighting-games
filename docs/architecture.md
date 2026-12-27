@@ -2048,13 +2048,14 @@ Every hero sets out with their own weapon (`weapon` in `src/data/heroes.js`: the
 the Angkor Warrior's gold dav, a sword too, and Bokator's and Break Spin's fists), which never breaks
 (`takeOwnWeapon` in `src/sim/fighters/loadout.js`, given by `resetRun` and again by `startPlay`,
 since the road is set up before the hero is picked); a weapon picked up breaks after its hits and
-leaves the hero their own again. A hero marked `keepsWeapon` (Break Spin, Red Storm, Thunder Master) takes up
-no other: a weapon he finds fills his ULT bar a little (`burnWeapon` in `src/sim/items/pickups.js`), his strips
+leaves the hero their own again. A hero marked `keepsWeapon` (Break Spin, Red Storm, Thunder Master, Blue
+Tiger) takes up no other: a weapon he finds fills his ULT bar a little (`burnWeapon` in `src/sim/items/pickups.js`), his strips
 have one row for every weapon (`stripRows`), and strips only he has are named in his `ownStrips`. Red
 Storm and Thunder Master fight with the sword's moves, reshaped, but an `ownWeapon` gives the name and
 the painted icon of the hook or the staff (`shownWeapon` in `src/data/weapons/own-weapon.js`), the
-staff's says how it sounds too (`weaponOf` in `src/sim/fighters/loadout.js`), and both need frames of a
-`frameWidth` of their own.
+staff's says how it sounds too (`weaponOf` in `src/sim/fighters/loadout.js`). Blue Tiger fights with the
+bare-hand moves, reshaped, and his `ownWeapon` is his nunchaku. All three need frames of a `frameWidth`
+of their own.
 
 Each Shade fights in its own style and has its own ultimate:
 
@@ -2092,7 +2093,10 @@ Each Shade fights in its own style and has its own ultimate:
   power (`src/data/styles/redstorm-pull.js`), so the player picks what follows. The camera stands still while he crosses the screen in his ultimate
   (`holdsScreen`), and while its cuts light up the night turns to his theme's `blackout` and the raiders
   to shapes of its `ink` (`src/sim/ultimates/black-out.js`, `raiderInk`). Thunder Master's ultimate throws nobody up once he
-  has slammed them down: they lie flat until it ends (`src/sim/ultimates/throw-down.js`). A move's signature
+  has slammed them down: they lie flat until it ends (`src/sim/ultimates/throw-down.js`).
+  He and Blue Tiger go from raider to raider blow by blow: each lists its blows in its data, and
+  `blow-list.js`, `blow-rush.js` and `keep-up.js` in `src/sim/ultimates/` time them, move the hero and
+  hold the raiders in the air. A move's signature
   (`thorns`, `fireflies`, `stags`, `pillars`, `lions`, `soldiers`, and the name call-out of a
   `technique`) fires on its first active frame; a style's `weapons` patch marks every move of one
   weapon (the Ember Shade's spear moves all carry `feathers`, a burst where each hit lands); what a landed move leaves on the raider is in

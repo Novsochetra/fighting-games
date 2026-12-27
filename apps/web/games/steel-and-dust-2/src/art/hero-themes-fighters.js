@@ -82,4 +82,21 @@ export const FIGHTER_THEMES = {
       flash: '#eefaff',
     },
   },
+  // flame blue over a deep night; the cyclone turns in the dark
+  bluetiger: {
+    blade: '#2b8cff',
+    glow: '#5cb4ff',
+    glowDim: '#0f3fae',
+    spark: '#e2fbff',
+    weapons: { fists: { trail: '#2b8cff', spark: '#e2fbff' } },
+    aura: { every: 9, color: '#5cb4ff' },
+    ult: {
+      dim: '#01030f',
+      band: '#071a5c',
+      edge: '#8fe6ff',
+      streak: '#1f66dc',
+      title: '#e2fbff',
+      flash: '#eefcff',
+    },
+  },
 };

@@ -102,7 +102,7 @@ function drawWeaponParts(painter, game, view) {
   const weapon = game.player.weapon;
   const def = heldBy(game);
   const pop = drawSlot(painter, { weapon, def, popup: game.weaponPopup, view });
-  drawText(painter, def.name, {
+  drawText(painter, def.shortName ?? def.name, {
     x: COLUMN_X,
     y: ROW_ONE,
     color: pop ? def.trailColor : COLORS.sand,

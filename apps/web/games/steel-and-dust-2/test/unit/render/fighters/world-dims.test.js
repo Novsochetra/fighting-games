@@ -7,6 +7,10 @@ import {
 } from '../../../../src/render/fighters/world-dims.js';
 import { HERO_THEMES } from '../../../../src/art/hero-themes.js';
 import { LAND_AT, WAVE_AT } from '../../../../src/sim/ultimates/crew-timing.js';
+import {
+  BLAST_AT,
+  DARK_AT as CYCLONE_DARK_AT,
+} from '../../../../src/sim/ultimates/cyclone-timing.js';
 import { CUT_AT, FALL_AT, KNEEL_AT } from '../../../../src/sim/ultimates/storm-timing.js';
 import { DARK_AT, WRATH_AT } from '../../../../src/sim/ultimates/thunder-timing.js';
 
@@ -42,6 +46,12 @@ describe('the dark an ultimate lays over the world', () => {
     expect(isPitchDark(loosing('thundermaster', { stateTime: DARK_AT }))).toBe(true);
     expect(isPitchDark(loosing('thundermaster', { stateTime: DARK_AT - 1 }))).toBe(false);
     expect(isPitchDark(loosing('thundermaster', { stateTime: WRATH_AT }))).toBe(false);
+  });
+
+  it("goes black as Blue Tiger's cyclone turns, until it goes up in the blast", () => {
+    expect(isPitchDark(loosing('bluetiger', { stateTime: CYCLONE_DARK_AT }))).toBe(true);
+    expect(isPitchDark(loosing('bluetiger', { stateTime: CYCLONE_DARK_AT - 1 }))).toBe(false);
+    expect(isPitchDark(loosing('bluetiger', { stateTime: BLAST_AT }))).toBe(false);
   });
 
   it('leaves the raiders their own colours in every other black', () => {

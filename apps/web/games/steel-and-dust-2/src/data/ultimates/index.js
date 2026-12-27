@@ -1,5 +1,6 @@
 import { heroById } from '../heroes.js';
 import { ABSOLUTE_ZERO } from './absolute-zero.js';
+import { BLUE_CYCLONE } from './blue-cyclone.js';
 import { CRIMSON_STORM } from './crimson-storm.js';
 import { THOUSAND_CUTS } from './thousand-cuts.js';
 import { PHOENIX_PYRE } from './phoenix-pyre.js';
@@ -21,6 +22,7 @@ export const ULTIMATES = {
   breakspin: SHADOW_CREW,
   redstorm: CRIMSON_STORM,
   thundermaster: WRATH_OF_THUNDER,
+  bluetiger: BLUE_CYCLONE,
 };
 
 export const ULT_START_STATES = new Set([

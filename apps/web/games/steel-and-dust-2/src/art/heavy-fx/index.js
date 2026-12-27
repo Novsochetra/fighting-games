@@ -8,6 +8,7 @@ import { FIREFLY_HEAVY_ART } from './firefly.js';
 import { MOSS_HEAVY_ART } from './moss.js';
 import { REDSTORM_HEAVY_ART } from './redstorm.js';
 import { THUNDERMASTER_HEAVY_ART } from './thundermaster.js';
+import { BLUETIGER_HEAVY_ART } from './bluetiger.js';
 
 export const HEAVY_ART = {
   moss: MOSS_HEAVY_ART,
@@ -20,4 +21,5 @@ export const HEAVY_ART = {
   breakspin: BREAKSPIN_HEAVY_ART,
   redstorm: REDSTORM_HEAVY_ART,
   thundermaster: THUNDERMASTER_HEAVY_ART,
+  bluetiger: BLUETIGER_HEAVY_ART,
 };

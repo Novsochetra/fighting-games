@@ -45,6 +45,13 @@ describe('the weapon box', () => {
     expect(boxStamps(view)).toEqual([expect.stringContaining('weapon|Staff|')]);
   });
 
+  it("shows Blue Tiger's own painted nunchaku, though he fights with bare-hand moves", () => {
+    const { images, view, draw } = weaponBoxOf('bluetiger');
+    images.loadAll();
+    expect(draw().some((call) => call.includes('img(bluetigerNunchaku.png'))).toBe(true);
+    expect(boxStamps(view)).toEqual([expect.stringContaining('weapon|Nunchaku|')]);
+  });
+
   it('makes the box again once the hook has loaded', () => {
     const { images, view, draw } = weaponBoxOf('redstorm');
     images.loadWhere((src) => !isHook(src));

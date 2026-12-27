@@ -11,6 +11,7 @@ import { FIREFLY_STYLE } from './firefly.js';
 import { MOSS_STYLE } from './moss.js';
 import { REDSTORM_STYLE } from './redstorm.js';
 import { THUNDERMASTER_STYLE } from './thundermaster.js';
+import { BLUETIGER_STYLE } from './bluetiger.js';
 
 export const STYLES = {
   moss: MOSS_STYLE,
@@ -23,6 +24,7 @@ export const STYLES = {
   breakspin: BREAKSPIN_STYLE,
   redstorm: REDSTORM_STYLE,
   thundermaster: THUNDERMASTER_STYLE,
+  bluetiger: BLUETIGER_STYLE,
 };
 
 // every Shade's take on every weapon, built once: STYLED_MOVES[heroId][weaponId][moveId]

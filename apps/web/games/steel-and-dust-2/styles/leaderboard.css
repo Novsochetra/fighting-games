@@ -92,6 +92,10 @@
   color: var(--color-hero-thundermaster);
 }
 
+.board-hero[data-hero='bluetiger'] {
+  color: var(--color-hero-bluetiger);
+}
+
 .board-empty,
 .board-note {
   margin: 10px 0 0;

@@ -202,7 +202,7 @@ describe('Thunder Master', () => {
       runTicks(game, 1);
     }
 
-    expect(game.player.wrath).toBeNull();
+    expect(game.player.blowRush).toBeNull();
     expect(onRoad(game, game.player)).toBe(true);
   });
 

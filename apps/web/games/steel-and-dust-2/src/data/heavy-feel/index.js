@@ -8,6 +8,7 @@ import { FIREFLY_HEAVY_FEEL } from './firefly.js';
 import { MOSS_HEAVY_FEEL } from './moss.js';
 import { REDSTORM_HEAVY_FEEL } from './redstorm.js';
 import { THUNDERMASTER_HEAVY_FEEL } from './thundermaster.js';
+import { BLUETIGER_HEAVY_FEEL } from './bluetiger.js';
 
 export const HEAVY_FEEL = {
   moss: MOSS_HEAVY_FEEL,
@@ -20,4 +21,5 @@ export const HEAVY_FEEL = {
   breakspin: BREAKSPIN_HEAVY_FEEL,
   redstorm: REDSTORM_HEAVY_FEEL,
   thundermaster: THUNDERMASTER_HEAVY_FEEL,
+  bluetiger: BLUETIGER_HEAVY_FEEL,
 };

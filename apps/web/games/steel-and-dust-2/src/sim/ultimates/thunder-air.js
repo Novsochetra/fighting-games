@@ -1,11 +1,10 @@
 import { WRATH_OF_THUNDER } from '../../data/ultimates/wrath-of-thunder.js';
 import { bodyPoint } from '../fighters/body-point.js';
-import { TUMBLE_GRAVITY } from '../fighters/physics.js';
 import { shake } from '../fx/camera-fx.js';
-import { groundAt } from '../stage/terrain.js';
-import { hitEveryTarget, ultTargets } from './common.js';
+import { headFor, middleOf, sparkAt, strikeOne } from './blow-rush.js';
+import { hitEveryTarget } from './common.js';
+import { keepThemUp, roadUnder } from './keep-up.js';
 import { moveAlong, rushTarget } from './rush-spot.js';
-import { headFor, middleOf, sparkAt, strikeOne } from './thunder-rush.js';
 import { DIVE_AT, HANG_AT, LIFT_AT, ROLL_AT, SPIN_AT } from './thunder-timing.js';
 import { leaveUltShadow } from './ult-shadows.js';
 
@@ -20,17 +19,6 @@ const STAFF_ENDS = [
   { ahead: 9, up: 48 },
 ];
 const SPARK_EVERY = 6;
-
-const roadUnder = (game, { x }) => groundAt(game.terrain, x);
-
-// as much speed up as the pull down the physics adds on this tick, so they hang still
-export function keepThemUp(game) {
-  for (const target of ultTargets(game)) {
-    if (target.state === 'juggle') {
-      target.vy = Math.min(target.vy, -TUMBLE_GRAVITY);
-    }
-  }
-}
 
 export function lift(game, player, time) {
   if (time === LIFT_AT) {
@@ -66,7 +54,7 @@ export function spin(game, player, time) {
   }
 
   const index = since / shadowEvery;
-  const target = rushTarget(player.wrath, index);
+  const target = rushTarget(player.blowRush, index);
   if (target) {
     castShadow(game, player, { index, target });
     strikeOne(game, player, { target, move: shadow });
@@ -80,15 +68,15 @@ export function rollThrough(game, player, time) {
   const step = since % rollTicks;
   if (step === 0) {
     headFor(game, player, { index: since / rollTicks, reach: ROLL_REACH });
-    const { spot } = player.wrath;
+    const { spot } = player.blowRush;
     spot.y = Math.min(spot.y, roadUnder(game, spot) - spinUp);
     game.io.sfx('warp');
   }
 
-  moveAlong(player, player.wrath, Math.min(1, (step + 1) / ROLL_STRIKES_ON));
+  moveAlong(player, player.blowRush, Math.min(1, (step + 1) / ROLL_STRIKES_ON));
   leaveUltShadow(player, { sprite: ['falling_thunder', player.ultFrame[1]] });
   if (step === ROLL_STRIKES_ON) {
-    strikeOne(game, player, { target: player.wrath.spot.target, move: roll, ahead: ROLL_REACH });
+    strikeOne(game, player, { target: player.blowRush.spot.target, move: roll, ahead: ROLL_REACH });
   }
 }
 
@@ -96,10 +84,10 @@ export function hang(game, player, time) {
   keepThemUp(game);
 
   const since = time - HANG_AT;
-  const from = player.wrath.spot.y;
+  const from = player.blowRush.spot.y;
   const top = Math.min(from, roadUnder(game, player) - hangUp);
   player.y = from + (top - from) * Math.min(1, (since * 2) / hangTicks);
-  player.wrath.top = player.y;
+  player.blowRush.top = player.y;
 
   if (since % SPARK_EVERY === 0) {
     STAFF_ENDS.forEach((end) => sparkAt(game, player, bodyPoint(player, end)));
@@ -108,7 +96,7 @@ export function hang(game, player, time) {
 }
 
 export function dive(game, player, time) {
-  const { top } = player.wrath;
+  const { top } = player.blowRush;
   const along = (time - DIVE_AT + 1) / diveTicks;
   player.y = top + (roadUnder(game, player) - top) * along;
   leaveUltShadow(player);

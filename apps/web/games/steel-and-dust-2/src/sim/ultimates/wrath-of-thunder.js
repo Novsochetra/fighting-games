@@ -95,7 +95,7 @@ export function runWrathOfThunder(game, player, time) {
   MOMENTS[time]?.(game, player);
   PHASES.find(([until]) => time < until)?.[1](game, player, time);
   if (time >= WRATH_OF_THUNDER.end) {
-    player.wrath = null;
+    player.blowRush = null;
     finishUlt(player);
   }
 }
