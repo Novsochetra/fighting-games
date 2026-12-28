@@ -1,4 +1,20 @@
+import { basicDemosOf } from '../../data/move-demos/basics.js';
+import { pickDemo } from '../../data/move-demos/index.js';
+import { demoPage } from './demo-page.js';
 import { keycap as key, table } from './key-label.js';
+
+const KINDS = [
+  ['move', 'Move'],
+  ['fight', 'Fight'],
+  ['ultimate', 'Ultimate'],
+];
+
+export function controlDemosHtml({ heroId, demoId, touch }) {
+  const demos = basicDemosOf(heroId);
+  const picked = pickDemo(demos, demoId);
+
+  return demoPage({ kinds: KINDS, demos, picked, about: picked.tip, touch });
+}
 
 function runRow(stick, dpad) {
   if (dpad) {

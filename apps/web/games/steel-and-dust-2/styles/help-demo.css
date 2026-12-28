@@ -1,0 +1,119 @@
+.demo {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  gap: 16px;
+}
+
+/* the picture stays in sight as the list beside it is scrolled */
+.demo-show {
+  position: sticky;
+  top: 0;
+  align-self: start;
+}
+
+.demo-screen {
+  aspect-ratio: 16 / 9;
+  background: var(--color-night-deep);
+  border: 2px solid var(--color-line);
+}
+
+.demo-screen canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+}
+
+.demo-keys {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 8px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.demo-key {
+  font-size: var(--font-size-2xs);
+  color: var(--color-text-muted);
+  opacity: 0.6;
+}
+
+.demo-key.done {
+  opacity: 1;
+}
+
+.demo-key.now {
+  filter: drop-shadow(0 0 4px var(--color-gold));
+}
+
+.demo-key.now .k {
+  color: var(--color-ink);
+  background: var(--color-gold);
+}
+
+.demo-tip {
+  margin: 0;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+.demo-tip b {
+  color: var(--color-text);
+}
+
+.demo-list .tabs {
+  flex-direction: column;
+}
+
+.demo-list .tabs button {
+  text-align: left;
+}
+
+.demo-note {
+  float: right;
+  margin-left: 12px;
+  color: var(--color-gold);
+}
+
+.demo-tags {
+  display: block;
+  min-height: 1.8em;
+  margin-top: 4px;
+}
+
+.demo + .wmeta {
+  margin-top: 16px;
+}
+
+@media (max-width: 640px), (max-height: 440px) {
+  .demo {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .demo-show {
+    position: static;
+  }
+
+  .demo-list .tabs {
+    flex-flow: row wrap;
+  }
+}
+
+/* a phone on its side is too low for the words under the picture, so they stand beside it */
+@media (max-height: 440px) and (min-width: 641px) {
+  .demo-show {
+    display: grid;
+    grid-template: auto minmax(0, 1fr) / 300px minmax(0, 1fr);
+    column-gap: 14px;
+  }
+
+  .demo-screen {
+    grid-row: 1 / 3;
+    align-self: start;
+  }
+
+  .demo-keys {
+    margin-top: 0;
+  }
+}

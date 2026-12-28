@@ -35,7 +35,7 @@ export function openPage({ records, checkpoint, leaderboard, api, storage } = {}
   const elements = findElements(document);
   const phones = createTestPhones();
   const seats = createPlayerSeats();
-  const { menus, act, layout, supporters } = installUi({
+  const { menus, act, layout, supporters, demoStage } = installUi({
     window,
     elements,
     game,
@@ -72,6 +72,7 @@ export function openPage({ records, checkpoint, leaderboard, api, storage } = {}
     act,
     layout,
     supporters,
+    demoStage,
     saveSettings,
     saveRun,
     saveLeaderboard,

@@ -34,16 +34,9 @@ function drawRoad(painter, { view, scene }) {
   coverShakenEdges(painter.context, { game, view, shake: setLayer.shake });
 }
 
-export function renderFrame(game, view) {
-  const painter = view.painter;
-  const context = painter.context;
-  context.setTransform(RENDER_SCALE, 0, 0, RENDER_SCALE, 0, 0);
-  context.globalAlpha = 1;
-  if (!sceneLoaded(view, game)) {
-    drawLoadingScreen(painter, view);
-    return;
-  }
-
+export function drawFight(game, view) {
+  const { painter } = view;
+  const { context } = painter;
   const cameraX = Math.round(game.camera.x);
   const mission = missionOf(game);
   const { theme } = mission;
@@ -54,6 +47,19 @@ export function renderFrame(game, view) {
   drawZoneGrade(painter, scene);
   drawScreenFlashes(painter, game);
   drawVignette(painter, game, view);
+}
+
+export function renderFrame(game, view) {
+  const painter = view.painter;
+  const context = painter.context;
+  context.setTransform(RENDER_SCALE, 0, 0, RENDER_SCALE, 0, 0);
+  context.globalAlpha = 1;
+  if (!sceneLoaded(view, game)) {
+    drawLoadingScreen(painter, view);
+    return;
+  }
+
+  drawFight(game, view);
   drawPlayWords(painter, game);
   const wipe = missionWipe(game);
   if (wipe) {

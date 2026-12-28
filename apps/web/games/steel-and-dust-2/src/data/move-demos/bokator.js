@@ -1,0 +1,48 @@
+// Bokator fights bare-handed here, as he starts every run. `raiders` is how far from him his raiders
+// stand, and `waits` the ticks a step holds back so that its blow lands
+export const BOKATOR_DEMOS = {
+  combos: [
+    {
+      id: 'sky',
+      name: 'Dragon Fist to the sky',
+      steps: ['L1', 'L2', 'L3', 'L4', 'L5', 'follow', 'AL', 'AL2', 'AL3', 'AK'],
+      raiders: [22, 50],
+      waits: { AL: 12 },
+      tip: 'The fifth hit throws them up. Keep ↑ held and you jump after them.',
+    },
+    {
+      id: 'knee',
+      name: 'Rising Knee chase',
+      steps: ['L1', 'L2', 'LLK', 'follow', 'AL', 'AL2', 'AL3', 'AK'],
+      waits: { AL: 8 },
+      tip: 'The quick way into the air: two light hits, one heavy, then go after him.',
+    },
+    {
+      id: 'dash',
+      name: 'Dash and lion',
+      steps: ['dash', 'DA'],
+      raiders: [70, 100],
+      tip: 'Nothing can hit you in the dash. A gold lion jumps in after the elbow.',
+    },
+    {
+      id: 'rush',
+      name: 'Tiger Rush',
+      steps: ['C2'],
+      raiders: [22, 50],
+      tip: 'Hold it until the sparks turn gold, then let go. Two gold lions run in with you.',
+    },
+  ],
+  techniques: {
+    S1: { tip: 'Small hits do not stop him in this one. The raider falls down.' },
+    S2: {
+      raiders: [22, 74],
+      tip: 'The kick carries you on to the next raider, and the knee throws him up.',
+    },
+    S3: {
+      raiders: [22, 50],
+      tip: 'He rushes in, and a gold lion jumps on the raiders ahead.',
+    },
+    AS: { tip: 'Start it high in the jump. He drops on the raider and bounces off.' },
+  },
+  ultimate: 'Use it when raiders stand all round you. He goes to each one.',
+};

@@ -45,14 +45,9 @@ function rebuildHelp(menus, panels) {
 }
 
 function handleHelpClick(event, { menus, panels, audio }) {
-  const tab = event.target.closest('[data-tab]');
-  const weapon = event.target.closest('[data-w]');
+  const button = event.target.closest('button');
   const sound = event.target.closest('[data-snd]');
-  if (tab) {
-    panels.help.state.tab = tab.dataset.tab;
-    rebuildHelp(menus, panels);
-  } else if (weapon) {
-    panels.help.state.weapon = weapon.dataset.w;
+  if (button && panels.help.pick(button)) {
     rebuildHelp(menus, panels);
   } else if (sound) {
     audio.unlock();

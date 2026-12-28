@@ -60,7 +60,9 @@ export function navigableItems(document, top) {
 }
 
 export function tabKey(item) {
-  return item.dataset.tab || item.dataset.w;
+  const { tab, w: weapon, demoHero, demo } = item.dataset;
+
+  return tab || weapon || demoHero || demo;
 }
 
 export function isSettingRow(item) {

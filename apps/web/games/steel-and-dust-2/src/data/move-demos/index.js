@@ -1,0 +1,44 @@
+import { heroById } from '../heroes.js';
+import { styleOf } from '../styles/index.js';
+import { BOKATOR_DEMOS } from './bokator.js';
+import { ultimateDemo } from './ultimate.js';
+
+const DEMOS = { bokator: BOKATOR_DEMOS };
+
+// every hero's own techniques answer to the same keys
+const TECHNIQUE_STEPS = {
+  S1: ['K1', 'S1'],
+  S2: ['K1', 'K2', 'S2'],
+  S3: ['K1', 'K2', 'K3', 'S3'],
+  AS: ['jump', 'AK', 'AS'],
+};
+
+export const DEMO_HEROES = Object.keys(DEMOS).map(heroById);
+
+export const hasDemos = (heroId) => Boolean(DEMOS[heroId]);
+
+export const demoHeroFor = (heroId) => (hasDemos(heroId) ? heroId : DEMO_HEROES[0].id);
+
+function techniqueDemos(heroId) {
+  const { techniques } = styleOf(heroId);
+
+  return Object.entries(TECHNIQUE_STEPS).map(([id, steps]) => ({
+    id,
+    kind: 'special',
+    name: techniques[id].name,
+    steps,
+    ...DEMOS[heroId].techniques[id],
+  }));
+}
+
+export function demosOf(heroId) {
+  const { combos, ultimate } = DEMOS[heroId];
+
+  return [
+    ...combos.map((combo) => ({ ...combo, kind: 'combo' })),
+    ...techniqueDemos(heroId),
+    { ...ultimateDemo(heroId), kind: 'ultimate', tip: ultimate },
+  ];
+}
+
+export const pickDemo = (demos, id) => demos.find((demo) => demo.id === id) ?? demos[0];

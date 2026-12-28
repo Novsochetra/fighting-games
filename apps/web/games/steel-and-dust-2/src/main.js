@@ -24,7 +24,7 @@ const elements = findElements(document);
 const { game, audio, ui, online, phones, seats } = createSession({ window });
 const padMode = startPadMode({ window, game });
 const pad = { connected: false };
-const { layout, fullscreen, menus, act, supporters } = installUi({
+const { layout, fullscreen, menus, act, supporters, demoStage } = installUi({
   window,
   elements,
   game,
@@ -93,9 +93,9 @@ function runTicks(count) {
 
 // the menus' painting is opaque, so the game screen under it is not drawn at all; drawing it there
 // kept the phone's GPU busy for nothing on the title and the hero select. A phone that is another
-// game's pad shows no fight at all
+// game's pad shows no fight at all, and a demo in How to play is a fight of its own to draw
 function screenCovered() {
-  return elements.menus.dataset.scene === 'on' || isPadMode(game);
+  return elements.menus.dataset.scene === 'on' || isPadMode(game) || demoStage.isOn();
 }
 
 // nothing moves behind the loading screen; the clock still keeps time there, so play does not
@@ -112,6 +112,7 @@ function frame(now) {
     drawChangedFrame(game, view);
   }
 
+  demoStage.frame(due, view);
   bootLoading.loader.update(now, missionWait(view, game));
   titleScene.frame(now);
   requestAnimationFrame(frame);

@@ -1,10 +1,15 @@
 import { heroById } from '../../data/heroes.js';
-import { MOVE_INPUTS, MOVE_ORDER, MOVE_TAGS, TECHNIQUE_ORDER } from '../../data/move-list.js';
+import { DEMO_HEROES, hasDemos } from '../../data/move-demos/index.js';
+import { MOVE_ORDER, TECHNIQUE_ORDER } from '../../data/move-list.js';
 import { heroMoves, styleOf } from '../../data/styles/index.js';
-import { ultimateOf } from '../../data/ultimates/index.js';
 import { WEAPONS } from '../../data/weapons/index.js';
 import { shownWeapon } from '../../data/weapons/own-weapon.js';
-import { inputLabel, touchWords } from './key-label.js';
+import { heroTabs } from './demo-page.js';
+import { touchWords } from './key-label.js';
+import { moveDemosHtml } from './move-demos.js';
+import { moveNotes, ultimateNotes } from './move-notes.js';
+
+export const weaponShown = (hero, picked) => (hero.keepsWeapon ? hero.weapon : picked);
 
 // a hero who keeps his own weapon has one moveset, so there is no weapon to choose
 function weaponTabs(selected, hero) {
@@ -38,38 +43,36 @@ function styleSummary(heroId) {
   return `<p class="wmeta"><b>${hero.name}: ${style.name}.</b> ${style.summary} Own techniques${where}: ${techniques}.</p>`;
 }
 
-function moveRow(id, move, touch) {
-  const hits = move.multiHit ? Math.ceil(move.active / move.multiHit) : 1;
-  const tags = MOVE_TAGS.filter(([property]) => move[property])
-    .map(([, label]) => `<span class="tag-l">${label}</span>`)
-    .join('');
-  const damage = hits > 1 ? `${move.damage}×${hits}` : move.damage;
+const rowHtml = ({ input, name, damage, tags }) =>
+  `<tr><td>${input}</td><td>${name}</td><td class="num">${damage}</td><td>${tags || '–'}</td></tr>`;
 
-  return `<tr><td>${inputLabel(MOVE_INPUTS[id], touch)}</td><td>${move.name}</td><td class="num">${damage}</td><td>${tags || '–'}</td></tr>`;
-}
-
-function ultimateRow(heroId, touch) {
-  const ult = ultimateOf(heroId);
-  const tags = '<span class="tag-l">Ultimate</span><span class="tag-l">Invincible</span>';
-
-  return `<tr><td>${inputLabel('L', touch)} (full bar)</td><td>${ult.name}</td><td class="num">${ult.damageText}</td><td>${tags}</td></tr>`;
-}
-
-// the chosen Shade's take on the weapon: its style reshapes every move, and its ultimate closes the list
-export function movesHtml({ weaponId: picked, heroId, touch }) {
-  const hero = heroById(heroId);
-  const weaponId = hero.keepsWeapon ? hero.weapon : picked;
-  const weapon = shownWeapon(hero, weaponId);
+function movesTable({ heroId, weaponId, touch }) {
   const moves = heroMoves(heroId, weaponId);
-  const rows = [...MOVE_ORDER, ...TECHNIQUE_ORDER]
-    .map((id) => moveRow(id, moves[id], touch))
-    .join('');
+  const rows = [...MOVE_ORDER, ...TECHNIQUE_ORDER].map((id) => moveNotes(id, moves[id], touch));
   const header =
     '<thead><tr><th>Input</th><th>Move</th><th style="text-align:right">Dmg</th><th>Notes</th></tr></thead>';
-  const tries = (styleOf(heroId).tryCombos ?? weapon.tryCombos)
-    .map((combo) => `<p class="try"><b>TRY</b>${touchWords(combo, touch)}</p>`)
-    .join('');
-  const table = `<table class="moves">${header}<tbody>${rows}${ultimateRow(heroId, touch)}</tbody></table>`;
+  const body = [...rows, ultimateNotes(heroId, touch)].map(rowHtml).join('');
 
-  return `${weaponTabs(weaponId, hero)}${styleSummary(heroId)}${weaponSummary(weapon)}${table}${tries}`;
+  return `<table class="moves">${header}<tbody>${body}</tbody></table>`;
+}
+
+const triesHtml = (combos, touch) =>
+  combos.map((combo) => `<p class="try"><b>TRY</b>${touchWords(combo, touch)}</p>`).join('');
+
+// the player's own hero is there to choose too, even while his moves are not played out yet
+const heroesToShow = (ownHero) => (hasDemos(ownHero.id) ? DEMO_HEROES : [ownHero, ...DEMO_HEROES]);
+
+export function movesHtml({ weaponId: picked, heroId, ownHeroId = heroId, demoId, touch }) {
+  const hero = heroById(heroId);
+  const weaponId = weaponShown(hero, picked);
+  const weapon = shownWeapon(hero, weaponId);
+
+  const heroes = heroTabs(heroesToShow(heroById(ownHeroId)), heroId);
+  const tabs = heroes + weaponTabs(weaponId, hero);
+  const summary = styleSummary(heroId) + weaponSummary(weapon);
+  const tries = triesHtml(styleOf(heroId).tryCombos ?? weapon.tryCombos, touch);
+
+  return hasDemos(heroId)
+    ? tabs + moveDemosHtml({ heroId, weaponId, demoId, touch }) + summary + tries
+    : tabs + summary + movesTable({ heroId, weaponId, touch }) + tries;
 }

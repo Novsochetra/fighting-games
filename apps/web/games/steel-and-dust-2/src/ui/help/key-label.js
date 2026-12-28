@@ -1,5 +1,6 @@
 export const keycap = (label) => `<kbd class="k">${label}</kbd>`;
 
+const KEYS = new Set(['↑', '↓', '←', '→', 'Space', 'Shift', 'JUMP', 'DASH']);
 const TOUCH_NAMES = { J: 'ATTACK', K: 'HEAVY', L: 'ULT' };
 
 // move inputs are written with keyboard keys; touch players see the button names instead
@@ -11,7 +12,7 @@ export function inputLabel(input, touch) {
         return keycap(touch ? TOUCH_NAMES[word] : word);
       }
 
-      return word === '↑' || word === '↓' ? keycap(word) : word;
+      return KEYS.has(word) ? keycap(word) : word;
     })
     .join(' ');
 }

@@ -1,6 +1,7 @@
 import { canVibrate } from '../../../../packages/input/src/rumble.js';
 import { createCreditsPanel, installCreditsEnd } from '../ui/credits/credits-panel.js';
 import { createSupportersFeed } from '../ui/credits/supporters-feed.js';
+import { createDemoStage } from '../ui/help/demo-stage.js';
 import { createHelpPanel } from '../ui/help/help-panel.js';
 import { installCarouselEvents } from '../ui/heroes/carousel-events.js';
 import { installPhoneSeats } from '../ui/players/phone-seats.js';
@@ -38,6 +39,7 @@ function isIos(navigator) {
 
 function createPanels(context) {
   const { elements, game, audio, layout, ui, window, supporters, online, seats, phones } = context;
+  const { demoStage } = context;
   const panels = {
     ...createSettingsPanels({ elements, game, audio, layout, ui, canVibrate: canVibrate(window) }),
     help: createHelpPanel({
@@ -46,6 +48,7 @@ function createPanels(context) {
       game,
       ui,
       layout,
+      demoStage,
     }),
     heroes: createHeroPanel({ list: elements.heroList, game, seats }),
     players: createPlayersPanel({ root: elements.players, game, ui, seats, phones }),
@@ -95,8 +98,9 @@ export function installUi({ window, elements, game, audio, ui, pad, online, phon
   installScreenFit(window, layout);
   const fullscreen = createFullscreen({ document, screen: window.screen, ui });
   const supporters = createSupportersFeed((address) => window.fetch(address));
+  const demoStage = createDemoStage(game);
   const parts = { elements, game, audio, layout, ui, window, supporters, online, seats, phones };
-  const panels = createPanels(parts);
+  const panels = createPanels({ ...parts, demoStage });
   const exits = createExits(window);
   panels.join = createJoinPanel({ root: elements.joinGame, joinPad: exits.joinPad });
   const share = createShare({ window, document });
@@ -124,5 +128,5 @@ export function installUi({ window, elements, game, audio, ui, pad, online, phon
   });
   installMenuTapFix(elements.menus);
 
-  return { layout, fullscreen, menus, act, supporters };
+  return { layout, fullscreen, menus, act, supporters, demoStage };
 }
