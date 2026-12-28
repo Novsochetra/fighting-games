@@ -1,10 +1,12 @@
 import { heroById } from '../heroes.js';
 import { styleOf } from '../styles/index.js';
 import { ANGKOR_DEMOS } from './angkor.js';
+import { ANTLER_DEMOS } from './antler.js';
 import { BLOSSOMRONIN_DEMOS } from './blossomronin.js';
 import { BLUETIGER_DEMOS } from './bluetiger.js';
 import { BOKATOR_DEMOS } from './bokator.js';
 import { BREAKSPIN_DEMOS } from './breakspin.js';
+import { EMBER_DEMOS } from './ember.js';
 import { MOSS_DEMOS } from './moss.js';
 import { NIGHTVIPER_DEMOS } from './nightviper.js';
 import { REDSTORM_DEMOS } from './redstorm.js';
@@ -13,6 +15,8 @@ import { ultimateDemo } from './ultimate.js';
 
 const DEMOS = {
   moss: MOSS_DEMOS,
+  antler: ANTLER_DEMOS,
+  ember: EMBER_DEMOS,
   bokator: BOKATOR_DEMOS,
   angkor: ANGKOR_DEMOS,
   breakspin: BREAKSPIN_DEMOS,

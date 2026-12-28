@@ -32,6 +32,7 @@ describe('the demos of How to play', () => {
   let view;
   beforeEach(() => {
     page = openPage();
+    page.game.settings.hero = 'bokator';
     view = createGameView();
     page.game.settings.hero = 'bokator';
     page.act('help');

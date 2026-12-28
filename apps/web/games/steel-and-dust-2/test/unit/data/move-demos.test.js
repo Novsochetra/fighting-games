@@ -12,20 +12,20 @@ import {
 import { moveDemosOf } from '../../../src/data/move-demos/moves.js';
 import { DEMO_PRESSES } from '../../../src/data/move-demos/presses.js';
 
-const SHADES = ['firefly', 'antler', 'blue', 'ember'];
+const SHADES_WITHOUT_DEMOS = ['firefly', 'blue'];
 
 describe('move demos', () => {
-  it('leaves out the Shades who are not played out yet', () => {
+  it('leaves out the Shades with no demos yet', () => {
     const shown = DEMO_HEROES.map(({ id }) => id);
 
     expect(shown).toEqual(expect.arrayContaining(['moss', 'bokator']));
-    expect(shown.filter((id) => SHADES.includes(id))).toEqual([]);
+    expect(shown.filter((id) => SHADES_WITHOUT_DEMOS.includes(id))).toEqual([]);
     expect(HEROES).toEqual(expect.arrayContaining(DEMO_HEROES));
   });
 
   it("opens on the player's own hero, or on the first one when his has no demo", () => {
     expect(demoHeroFor('bokator')).toBe('bokator');
-    expect(demoHeroFor(SHADES[0])).toBe(DEMO_HEROES[0].id);
+    expect(demoHeroFor(SHADES_WITHOUT_DEMOS[0])).toBe(DEMO_HEROES[0].id);
   });
 
   it.each(DEMO_HEROES)('gives every demo of $name a name, a tip and keys to press', ({ id }) => {
@@ -57,7 +57,7 @@ describe('move demos', () => {
   it('knows which heroes have demos', () => {
     expect(hasDemos('moss')).toBe(true);
     expect(hasDemos('bokator')).toBe(true);
-    expect(SHADES.some(hasDemos)).toBe(false);
+    expect(SHADES_WITHOUT_DEMOS.some(hasDemos)).toBe(false);
   });
 
   it('shows every move in the list once, and the ultimate, with keys to press', () => {
