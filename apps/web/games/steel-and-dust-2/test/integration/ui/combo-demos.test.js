@@ -1,5 +1,7 @@
 // @vitest-environment happy-dom
-import { beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { HEROES } from '../../../src/data/heroes.js';
+import { hasDemos } from '../../../src/data/move-demos/index.js';
 import { createView } from '../../../src/render/create-view.js';
 import { FakeImage } from '../../support/fake-image.js';
 import { openMenu, openPage, selected } from '../../support/menu-page.js';
@@ -32,9 +34,12 @@ describe('the demos of How to play', () => {
     page = openPage();
     page.game.settings.hero = 'bokator';
     view = createGameView();
+    page.game.settings.hero = 'bokator';
     page.act('help');
     press('[data-tab="combos"]');
   });
+
+  afterEach(() => vi.restoreAllMocks());
 
   function playFrames(count) {
     for (let i = 0; i < count; i++) {
@@ -122,12 +127,44 @@ describe('the demos of How to play', () => {
     playUntilLit(2);
   });
 
+  it('keeps the picked hero in the middle of the row of heroes, and brings the picture in sight', () => {
+    vi.spyOn(HTMLElement.prototype, 'offsetLeft', 'get').mockReturnValue(500);
+    vi.spyOn(HTMLElement.prototype, 'offsetWidth', 'get').mockReturnValue(100);
+    vi.spyOn(HTMLElement.prototype, 'clientWidth', 'get').mockReturnValue(200);
+    const broughtInSight = vi.spyOn(HTMLElement.prototype, 'scrollIntoView');
+    const isPictureShown = () =>
+      broughtInSight.mock.contexts.some(({ classList }) => classList.contains('demo-show'));
+
+    press('[data-tab="moves"]');
+    expect(isPictureShown()).toBe(false);
+
+    press('[data-demo-hero="moss"]');
+    expect(document.querySelector('.hero-tabs').scrollLeft).toBe(450);
+    expect(isPictureShown()).toBe(true);
+  });
+
   it("keeps the table of moves for the player's own hero while his are not played out", () => {
-    page.game.settings.hero = 'moss';
+    const { id } = HEROES.find((hero) => !hasDemos(hero.id));
+    page.game.settings.hero = id;
     press('[data-tab="moves"]');
 
     expect(document.querySelector('table.moves')).not.toBeNull();
-    expect(document.querySelector('[data-demo-hero="moss"]')).not.toBeNull();
+    expect(document.querySelector(`[data-demo-hero="${id}"]`)).not.toBeNull();
     expect(page.demoStage.isOn()).toBe(false);
+  });
+
+  it("opens on the player's new hero after one without demos was picked", () => {
+    const { id } = HEROES.find((hero) => !hasDemos(hero.id));
+    page.game.settings.hero = id;
+    press('[data-tab="moves"]');
+    press(`[data-demo-hero="${id}"]`);
+    page.key('Escape');
+
+    page.game.settings.hero = 'moss';
+    page.act('help');
+
+    expect(document.querySelector('[data-demo-hero][aria-selected="true"]').dataset.demoHero).toBe(
+      'moss',
+    );
   });
 });

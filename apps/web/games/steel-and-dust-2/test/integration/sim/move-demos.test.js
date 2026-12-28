@@ -19,6 +19,8 @@ const NOT_BLOWS = new Set(['runRight', 'runLeft', 'jump', 'leap', 'follow', 'das
 const LANDS_UNSEEN = { AS: ['AK'], ADK: ['ADK'], dive: ['ADK'] };
 // the heroes who bounce off the raider with their falling technique too, or dive in a combo
 const OWN_UNSEEN = {
+  moss: { AS: ['AK', 'AS'] },
+  antler: { AS: ['AK', 'AS'], sky: ['AS'] },
   ember: { AS: ['AK', 'AS'], sky: ['AS'], ring: ['ADK'] },
   bokator: { AS: ['AK', 'AS'] },
   breakspin: { AS: ['AK', 'AS'] },
@@ -33,11 +35,11 @@ const demos = DEMO_HEROES.flatMap(({ id }) => [
 
 const demoOf = (heroId, demoId) => pickDemo(demosOf(heroId), demoId);
 
-function openDemo(heroId, demo, missionIndex = missionAtPlace(1).index) {
+function openDemo(heroId, demo, { missionIndex = missionAtPlace(1).index, aim = false } = {}) {
   const { settings, device } = createPlayingGame();
 
   return createDemoPlayer(
-    createDemoGame({ settings, device, missionIndex }, { heroId, demo }),
+    createDemoGame({ settings: { ...settings, aim }, device, missionIndex }, { heroId, demo }),
     demo,
   );
 }
@@ -80,10 +82,26 @@ describe('move demos in the fight itself', () => {
     expect(player.game.arena).toBeNull();
   });
 
+  it.each(demosOf('moss'))(
+    "reaches every raider with Moss's thorns in $id, with auto-aim off and on",
+    (demo) => {
+      for (const aim of [false, true]) {
+        const player = openDemo('moss', demo, { aim });
+        const raiders = player.game.fighters.filter(({ side }) => side === 'enemy');
+        playOnce(player);
+
+        expect(
+          raiders.filter(({ hp, maxHp }) => hp === maxHp),
+          `auto-aim ${aim}`,
+        ).toEqual([]);
+      }
+    },
+  );
+
   it('plays on the road of every mission players have', () => {
     for (let place = 1; place <= RELEASED.length; place++) {
       const demo = demoOf('bokator', 'sky');
-      const player = openDemo('bokator', demo, missionAtPlace(place).index);
+      const player = openDemo('bokator', demo, { missionIndex: missionAtPlace(place).index });
 
       expect(playOnce(player).order, `mission ${place}`).toEqual(demo.steps);
     }

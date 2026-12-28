@@ -11,7 +11,7 @@ const DEMOS_OF_TAB = {
 // the player's own hero first. The Moves tab lists the moves of any hero; the others have only the
 // ones who are played out
 export function heroShown({ tab, demoHero }, ownHeroId) {
-  const heroId = demoHero ?? ownHeroId;
+  const heroId = hasDemos(demoHero) ? demoHero : ownHeroId;
 
   return tab === 'moves' ? heroId : demoHeroFor(heroId);
 }
