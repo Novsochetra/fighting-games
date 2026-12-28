@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-import { beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createView } from '../../../src/render/create-view.js';
 import { FakeImage } from '../../support/fake-image.js';
 import { openMenu, openPage, selected } from '../../support/menu-page.js';
@@ -30,11 +30,13 @@ describe('the demos of How to play', () => {
   let view;
   beforeEach(() => {
     page = openPage();
-    view = createGameView();
     page.game.settings.hero = 'bokator';
+    view = createGameView();
     page.act('help');
     press('[data-tab="combos"]');
   });
+
+  afterEach(() => vi.restoreAllMocks());
 
   function playFrames(count) {
     for (let i = 0; i < count; i++) {
@@ -81,6 +83,7 @@ describe('the demos of How to play', () => {
   });
 
   it('is played from the keyboard too', () => {
+    press('[data-demo-hero="bokator"]');
     page.key('ArrowDown');
     for (let i = 0; i < 20 && selected()?.dataset.demo !== 'knee'; i++) {
       page.key('ArrowDown');
@@ -121,12 +124,19 @@ describe('the demos of How to play', () => {
     playUntilLit(2);
   });
 
-  it("keeps the table of moves for the player's own hero while his are not played out", () => {
-    page.game.settings.hero = 'moss';
-    press('[data-tab="moves"]');
+  it('keeps the picked hero in the middle of the row of heroes, and brings the picture in sight', () => {
+    vi.spyOn(HTMLElement.prototype, 'offsetLeft', 'get').mockReturnValue(500);
+    vi.spyOn(HTMLElement.prototype, 'offsetWidth', 'get').mockReturnValue(100);
+    vi.spyOn(HTMLElement.prototype, 'clientWidth', 'get').mockReturnValue(200);
+    const broughtInSight = vi.spyOn(HTMLElement.prototype, 'scrollIntoView');
+    const isPictureShown = () =>
+      broughtInSight.mock.contexts.some(({ classList }) => classList.contains('demo-show'));
 
-    expect(document.querySelector('table.moves')).not.toBeNull();
-    expect(document.querySelector('[data-demo-hero="moss"]')).not.toBeNull();
-    expect(page.demoStage.isOn()).toBe(false);
+    press('[data-tab="moves"]');
+    expect(isPictureShown()).toBe(false);
+
+    press('[data-demo-hero="moss"]');
+    expect(document.querySelector('.hero-tabs').scrollLeft).toBe(450);
+    expect(isPictureShown()).toBe(true);
   });
 });
