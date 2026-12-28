@@ -80,6 +80,7 @@ describe('the demos of How to play', () => {
   });
 
   it('is played from the keyboard too', () => {
+    press('[data-demo-hero="bokator"]');
     page.key('ArrowDown');
     for (let i = 0; i < 20 && selected()?.dataset.demo !== 'knee'; i++) {
       page.key('ArrowDown');

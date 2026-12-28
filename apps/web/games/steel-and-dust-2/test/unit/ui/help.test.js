@@ -46,7 +46,7 @@ describe('help text', () => {
     expect(blue).toContain('Blue Shade: Frost Iai.');
     expect(blue).toContain('Freezes');
     expect(blue).toContain('Absolute Zero');
-    const firefly = movesHtml({ heroId: 'firefly', touch: false });
+    const firefly = movesHtml({ heroId: 'firefly', demoId: 'L4', touch: false });
     expect(firefly).toContain('Fireflies');
     expect(firefly).toContain('Swarm Nova');
     expect(firefly).not.toContain('Thornwood Requiem');
