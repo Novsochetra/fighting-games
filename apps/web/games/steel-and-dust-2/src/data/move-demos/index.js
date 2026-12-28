@@ -1,6 +1,7 @@
 import { heroById } from '../heroes.js';
 import { styleOf } from '../styles/index.js';
 import { ANGKOR_DEMOS } from './angkor.js';
+import { BLOSSOMRONIN_DEMOS } from './blossomronin.js';
 import { BLUETIGER_DEMOS } from './bluetiger.js';
 import { BOKATOR_DEMOS } from './bokator.js';
 import { REDSTORM_DEMOS } from './redstorm.js';
@@ -13,6 +14,7 @@ const DEMOS = {
   redstorm: REDSTORM_DEMOS,
   thundermaster: THUNDERMASTER_DEMOS,
   bluetiger: BLUETIGER_DEMOS,
+  blossomronin: BLOSSOMRONIN_DEMOS,
 };
 
 // every hero's own techniques answer to the same keys
