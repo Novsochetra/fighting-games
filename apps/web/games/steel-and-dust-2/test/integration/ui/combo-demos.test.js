@@ -22,7 +22,7 @@ const createGameView = () =>
   });
 
 const press = (query) => document.querySelector(query).click();
-const picked = () => document.querySelector('[data-demo][aria-selected="true"]').dataset.demo;
+const picked = () => document.querySelector('[data-demo][aria-pressed="true"]').dataset.demo;
 const litKeys = () => document.querySelectorAll('.demo-key.done').length;
 
 describe('the demos of How to play', () => {
@@ -33,7 +33,8 @@ describe('the demos of How to play', () => {
     page.game.settings.hero = 'bokator';
     view = createGameView();
     page.act('help');
-    press('[data-tab="combos"]');
+    press('[data-page="heroes"]');
+    press('[data-help-hero="bokator"]');
   });
 
   afterEach(() => vi.restoreAllMocks());
@@ -63,27 +64,22 @@ describe('the demos of How to play', () => {
 
   it('plays the move picked, from its first key', () => {
     playFrames(200);
-    press('[data-demo="S1"]');
+    press('[data-demo="knee"]');
 
-    expect(picked()).toBe('S1');
+    expect(picked()).toBe('knee');
     expect(litKeys()).toBe(0);
 
-    playUntilLit(2);
+    playUntilLit(1);
   });
 
-  it('stops as the player leaves the tab or the menu', () => {
-    press('[data-tab="tips"]');
-    expect(page.demoStage.isOn()).toBe(false);
-
-    press('[data-tab="combos"]');
-    expect(page.demoStage.isOn()).toBe(true);
+  it('stops as the player goes back to the heroes', () => {
     page.key('Escape');
-    expect(openMenu().id).toBe('m-title');
+
+    expect(openMenu().id).toBe('m-help');
     expect(page.demoStage.isOn()).toBe(false);
   });
 
   it('is played from the keyboard too', () => {
-    press('[data-demo-hero="bokator"]');
     page.key('ArrowDown');
     for (let i = 0; i < 20 && selected()?.dataset.demo !== 'knee'; i++) {
       page.key('ArrowDown');
@@ -92,6 +88,13 @@ describe('the demos of How to play', () => {
     page.key('Enter');
     expect(picked()).toBe('knee');
     expect(selected().dataset.demo).toBe('knee');
+  });
+
+  it('leaves the list where it was scrolled to as a move is picked', () => {
+    document.querySelector('.demo-list').scrollTop = 120;
+    press('[data-demo="knee"]');
+
+    expect(document.querySelector('.demo-list').scrollTop).toBe(120);
   });
 
   it("keeps the player's own game and hero as they were", () => {
@@ -105,38 +108,26 @@ describe('the demos of How to play', () => {
     expect(page.saveRun).not.toHaveBeenCalled();
   });
 
-  it('plays what a button does on the Controls tab, over the tables of keys', () => {
-    press('[data-tab="controls"]');
+  it('plays what a button does on the Controls page', () => {
+    page.act('back');
+    page.act('back');
+    press('[data-page="controls"]');
     expect(picked()).toBe('run');
-    expect(document.getElementById('helpBody').textContent).toContain('Gamepad');
 
     playUntilLit(1);
     press('[data-demo="light"]');
     playUntilLit(5);
   });
 
-  it('plays the moves of a hero on the Moves tab', () => {
-    press('[data-tab="moves"]');
-    press('[data-demo-hero="bokator"]');
+  it('plays the moves and the special moves of a hero on tabs of their own', () => {
+    press('[data-help-tab="moves"]');
     expect(picked()).toBe('L1');
 
     press('[data-demo="K2"]');
     playUntilLit(2);
-  });
 
-  it('keeps the picked hero in the middle of the row of heroes, and brings the picture in sight', () => {
-    vi.spyOn(HTMLElement.prototype, 'offsetLeft', 'get').mockReturnValue(500);
-    vi.spyOn(HTMLElement.prototype, 'offsetWidth', 'get').mockReturnValue(100);
-    vi.spyOn(HTMLElement.prototype, 'clientWidth', 'get').mockReturnValue(200);
-    const broughtInSight = vi.spyOn(HTMLElement.prototype, 'scrollIntoView');
-    const isPictureShown = () =>
-      broughtInSight.mock.contexts.some(({ classList }) => classList.contains('demo-show'));
-
-    press('[data-tab="moves"]');
-    expect(isPictureShown()).toBe(false);
-
-    press('[data-demo-hero="moss"]');
-    expect(document.querySelector('.hero-tabs').scrollLeft).toBe(450);
-    expect(isPictureShown()).toBe(true);
+    press('[data-help-tab="special"]');
+    expect(picked()).toBe('S1');
+    playUntilLit(2);
   });
 });

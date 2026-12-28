@@ -82,9 +82,9 @@ export class MenuController {
 
   // a panel whose items change under the highlight (the Skins screen, as a control is picked) puts
   // it on one
-  select(item) {
+  select(item, scroll = true) {
     this.state.selected = Math.max(0, this.items().indexOf(item));
-    this.highlight(true);
+    this.highlight(scroll);
   }
 
   open(id) {

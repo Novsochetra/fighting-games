@@ -1,32 +1,22 @@
 export const keycap = (label) => `<kbd class="k">${label}</kbd>`;
 
-const KEYS = new Set(['↑', '↓', '←', '→', 'Space', 'Shift', 'JUMP', 'DASH']);
-const TOUCH_NAMES = { J: 'ATTACK', K: 'HEAVY', L: 'ULT' };
+const BUTTONS = {
+  touch: { J: 'ATTACK', K: 'HEAVY', L: 'ULT', Space: 'JUMP', Shift: 'DASH' },
+  keys: {},
+  pad: { J: 'X', K: 'Y', L: 'RB', Space: 'A', Shift: 'B' },
+};
 
-// move inputs are written with keyboard keys; touch players see the button names instead
-export function inputLabel(input, touch) {
-  return input
-    .split(' ')
-    .map((word) => {
-      if (TOUCH_NAMES[word]) {
-        return keycap(touch ? TOUCH_NAMES[word] : word);
-      }
+const KEY = /\b(J|K|L|Space|Shift)\b/g;
 
-      return KEYS.has(word) ? keycap(word) : word;
-    })
-    .join(' ');
-}
+// moves are written with keyboard keys; a player on a touch screen or a gamepad reads the names of
+// the buttons they have
+export const buttonWords = (text, device) =>
+  text.replace(KEY, (key) => BUTTONS[device][key] ?? key);
 
-export function touchWords(text, touch) {
-  if (!touch) {
-    return text;
+export function deviceOf(ui) {
+  if (ui.lastInput === 'pad') {
+    return 'pad';
   }
 
-  return text.replace(/\bJ\b/g, 'ATTACK').replace(/\bK\b/g, 'HEAVY');
-}
-
-export function table(title, rows) {
-  const body = rows.map(([name, value]) => `<tr><td>${name}</td><td>${value}</td></tr>`).join('');
-
-  return `<div class="group">${title}</div><table class="keys">${body}</table>`;
+  return ui.isTouchOn() ? 'touch' : 'keys';
 }

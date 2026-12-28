@@ -29,24 +29,6 @@
   filter: drop-shadow(0 0 4px var(--color-gold));
 }
 
-.keys {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: var(--font-size-sm);
-}
-
-.keys td {
-  padding: 6px 4px;
-  border-bottom: 1px solid color-mix(in srgb, var(--color-gold) 22%, transparent);
-  vertical-align: top;
-}
-
-.keys td:first-child {
-  color: var(--color-text-muted);
-  padding-right: 14px;
-  white-space: nowrap;
-}
-
 kbd.k {
   font-family: var(--font-display);
   font-size: var(--font-size-2xs);
@@ -57,52 +39,4 @@ kbd.k {
   background: color-mix(in srgb, var(--color-night-deep) 70%, transparent);
   color: var(--color-text);
   white-space: nowrap;
-}
-
-.wmeta {
-  color: var(--color-text-muted);
-  margin: 0 0 8px;
-  font-size: var(--font-size-sm);
-}
-
-.wmeta b {
-  color: var(--color-text);
-}
-
-.tag-l {
-  display: inline-block;
-  font-size: var(--font-size-2xs);
-  color: var(--color-teal);
-  border: 1px solid var(--color-teal-deep);
-  border-radius: var(--radius-md);
-  padding: 0 5px;
-  margin: 1px 3px 1px 0;
-  white-space: nowrap;
-}
-
-.tips {
-  margin: 0;
-  padding-left: 18px;
-}
-
-.tips li {
-  margin: 0 0 8px;
-  color: var(--color-text);
-}
-
-.tips b {
-  color: var(--color-accent);
-}
-
-.try {
-  margin: 10px 0 0;
-  font-size: var(--font-size-sm);
-  color: var(--color-text-muted);
-}
-
-.try b {
-  font-family: var(--font-display);
-  font-size: var(--font-size-xs);
-  color: var(--color-accent);
-  margin-right: 6px;
 }

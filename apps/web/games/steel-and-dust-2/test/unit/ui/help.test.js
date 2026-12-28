@@ -1,99 +1,78 @@
 import { describe, expect, it } from 'vitest';
-import { WEAPONS } from '../../../src/data/weapons/index.js';
-import { controlsHtml } from '../../../src/ui/help/controls.js';
-import { inputLabel, touchWords } from '../../../src/ui/help/key-label.js';
-import { movesHtml } from '../../../src/ui/help/moves.js';
-import { soundTestHtml } from '../../../src/ui/help/sound-test.js';
+import { TIPS } from '../../../src/data/help-tips.js';
+import { createHelpState } from '../../support/help-state.js';
+import { helpPage } from '../../../src/ui/help/help-pages.js';
+import { buttonWords, deviceOf } from '../../../src/ui/help/key-label.js';
+import { keyRuns, runsText } from '../../../src/ui/help/key-runs.js';
+import { rosterRow } from '../../../src/ui/help/help-roster.js';
 
-describe('help text', () => {
-  it('names keys for keyboard players and buttons for touch players', () => {
-    expect(inputLabel('↑ + J', false)).toBe('<kbd class="k">↑</kbd> + <kbd class="k">J</kbd>');
-    expect(inputLabel('J J K', true)).toContain('ATTACK');
-    expect(touchWords('J J K', true)).toBe('ATTACK ATTACK HEAVY');
-    expect(touchWords('J J K', false)).toBe('J J K');
+const bodyOf = (state, player) => helpPage(createHelpState(state), player).body;
+
+const player = ({ hero = 'bokator', touch = false } = {}) => ({
+  game: { settings: { hero, stick: 'fixed' } },
+  ui: { lastInput: touch ? 'touch' : 'key', isTouchOn: () => touch },
+  layout: { padLayout: () => ({ items: [] }) },
+});
+
+describe('the names of the buttons', () => {
+  it('are those of what the player holds', () => {
+    expect(buttonWords('↓ + K, then J', 'keys')).toBe('↓ + K, then J');
+    expect(buttonWords('↓ + K, then J', 'touch')).toBe('↓ + HEAVY, then ATTACK');
+    expect(buttonWords('Shift, Space, L', 'pad')).toBe('B, A, RB');
   });
 
-  it('lists the touch controls first on touch screens', () => {
-    expect(controlsHtml({ touch: true, stick: 'fixed' }).indexOf('Touch')).toBeLessThan(
-      controlsHtml({ touch: true, stick: 'fixed' }).indexOf('Keyboard'),
-    );
-    expect(controlsHtml({ touch: false, stick: 'float' })).toContain('drag anywhere');
+  it('follow the player from the screen to a gamepad', () => {
+    expect(deviceOf({ lastInput: 'touch', isTouchOn: () => true })).toBe('touch');
+    expect(deviceOf({ lastInput: 'pad', isTouchOn: () => true })).toBe('pad');
+    expect(deviceOf({ lastInput: 'mouse', isTouchOn: () => false })).toBe('keys');
   });
 
-  it('steers with the d-pad for a skin that has one', () => {
-    const touchTable = controlsHtml({ touch: true, stick: 'fixed', dpad: true }).split(
-      'Keyboard',
-    )[0];
-    expect(touchTable).toContain('press left or right on the d-pad');
-    expect(touchTable).toContain('push the d-pad up or down, then HEAVY');
-    expect(touchTable).not.toContain('stick');
+  it('count a button pressed over and over once', () => {
+    const runs = keyRuns(['L1', 'L2', 'L3', 'K1', 'L1'], 'touch');
+
+    expect(runs.map(({ count }) => count)).toEqual([3, 1, 1]);
+    expect(runsText(runs)).toBe('ATTACK x3, HEAVY, ATTACK');
+  });
+});
+
+describe('the first page', () => {
+  it('has a door to each of the others, and no page of sounds', () => {
+    const doors = [...bodyOf({}, player()).matchAll(/data-page="(\w+)"/g)].map(([, page]) => page);
+
+    expect(doors).toEqual(['controls', 'heroes', 'tips']);
+  });
+});
+
+describe('the Tips pages', () => {
+  it('show a picture of each enemy beside how to beat it', () => {
+    const html = bodyOf({ page: 'tips', tab: 'enemies' }, player());
+
+    expect(html.match(/class="help-foe"/g)).toHaveLength(TIPS.enemies.length);
+    expect(html).toContain('Bulwark');
   });
 
-  it('shows every move with its damage and notes', () => {
-    const html = movesHtml({ heroId: 'moss', demoId: 'C2', touch: false });
-    expect(html).toContain('Crescent Moon.</b>');
-    expect(html).toContain('Damage <b>20</b>');
-    expect(html).toContain('Raises thorns');
-    expect(html).toContain('Thornwood Requiem');
+  it('name the buttons the player has', () => {
+    const basics = { page: 'tips', tab: 'basics' };
+
+    expect(bodyOf(basics, player())).toContain('↓ + K throws');
+    expect(bodyOf(basics, player({ touch: true }))).toContain('↓ + HEAVY throws');
+  });
+});
+
+describe('the keys up and down over the heroes', () => {
+  const from = (index, step) => rosterRow({ index, step, columns: 3, count: 14 });
+
+  it("go from the player's own hero to the rows of the others", () => {
+    expect(from(0, 1)).toBe(1);
+    expect(from(2, 1)).toBe(5);
+    expect(from(5, -1)).toBe(2);
+    expect(from(2, -1)).toBe(0);
   });
 
-  it("does not say that a hero's own weapon breaks, as it never does", () => {
-    expect(movesHtml({ heroId: 'moss', touch: false })).toContain('<b>Sword.</b>');
-    expect(movesHtml({ heroId: 'moss', touch: false })).not.toContain('Breaks');
-  });
-
-  it("shows the chosen Shade's style, signatures and ultimate", () => {
-    const blue = movesHtml({ heroId: 'blue', demoId: 'K1', touch: false });
-    expect(blue).toContain('Blue Shade: Frost Iai.');
-    expect(blue).toContain('Freezes');
-    expect(blue).toContain('Absolute Zero');
-    const firefly = movesHtml({ heroId: 'firefly', demoId: 'L4', touch: false });
-    expect(firefly).toContain('Fireflies');
-    expect(firefly).toContain('Swarm Nova');
-    expect(firefly).not.toContain('Thornwood Requiem');
-    const ember = movesHtml({ heroId: 'ember', demoId: 'K3', touch: false });
-    expect(ember).toContain('Ember Shade: Wildfire.');
-    expect(ember).toContain('Flame pillars');
-    expect(ember).toContain('Burns');
-    expect(ember).toContain('Phoenix Pyre');
-    expect(ember).toContain('Own techniques: Cinder Sweep, Flame Wall');
-  });
-
-  it("lists the chosen Shade's four techniques with their inputs", () => {
-    const blue = movesHtml({ heroId: 'blue', demoId: 'S3', touch: false });
-    const keys = ['K', 'K', 'K', 'J'].map(
-      (key) => `<li class="demo-key"><kbd class="k">${key}</kbd></li>`,
-    );
-    expect(blue).toContain('Own techniques: Hoarfrost Draw, Winter Edge');
-    expect(blue).toContain(`<ol class="demo-keys">${keys.join('')}</ol>`);
-    expect(blue).toContain('<b>Shatterpoint.</b>');
-    expect(blue).toContain('Shatters ice');
-    expect(blue).toContain('Shade technique');
-    const moss = movesHtml({ heroId: 'moss', demoId: 'AS', touch: true });
-    expect(moss).toContain(
-      'Seedfall.</b> Air <kbd class="k">HEAVY</kbd> <kbd class="k">ATTACK</kbd>',
-    );
-    expect(moss).toContain('Shade technique');
-  });
-
-  it("shows a bare-handed hero's own moves and combos", () => {
-    const html = movesHtml({ heroId: 'breakspin', touch: false });
-    expect(html).toContain('Own techniques: Side Kick, ');
-    expect(html).toContain('Axe Kick, Windmill, then Flying Kick with a fire shadow behind it');
-    expect(html).toContain(WEAPONS.fists.description);
-    expect(html).not.toContain(WEAPONS.fists.tryCombos[0]);
-  });
-
-  it('names the weapon a hero has of his own, not the one his moves grew from', () => {
-    const html = movesHtml({ heroId: 'redstorm', touch: false });
-    expect(html).toContain('<b>Hook.</b> A crimson hook on a long chain.');
-    expect(html).not.toContain(WEAPONS.sword.description);
-    expect(html).toContain('Own techniques: Pull and Kick, Red Whirl, Storm Rise, Diving Hook.');
-  });
-
-  it('offers every take of the voices in the sound test', () => {
-    const html = soundTestHtml();
-    expect(html).toContain('Scream 5');
-    expect(html).toContain('data-snd="voiceBossKo"');
+  it('come to Back past the last row, and round to the top again', () => {
+    expect(from(11, 1)).toBe(13);
+    expect(from(13, 1)).toBe(0);
+    expect(from(13, -1)).toBe(12);
+    expect(from(0, -1)).toBe(13);
   });
 });

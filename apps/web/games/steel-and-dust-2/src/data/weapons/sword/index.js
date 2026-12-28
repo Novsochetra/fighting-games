@@ -14,11 +14,5 @@ export const SWORD = {
   bladed: true,
   guardPose: { frontArm: 1, frontForearm: -0.2, weaponAngle: -1.25 },
   description: 'Balanced speed and reach. The all-rounder.',
-  tryCombos: [
-    'J J J J J, hold ↑, Air J J J K, then J J J J off the bounce',
-    'K K K: the last cut sends a slash wave after them',
-    '↓+J trips them, ↑+J lifts you both, Air J J J K',
-    'Hold K to gold: Crescent Moon, a wave across the screen',
-  ],
   moves: normalizeMoves({ ...SWORD_STRING_MOVES, ...SWORD_HEAVY_MOVES, ...SWORD_AIR_MOVES }),
 };

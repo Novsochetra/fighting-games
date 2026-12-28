@@ -57,10 +57,4 @@ export const BLOSSOMRONIN_STYLE = {
     ADL: { name: 'Pogo Point' },
   },
   techniques: BLOSSOMRONIN_TECHNIQUES,
-  tryCombos: [
-    'K J: Moon Cut, he slides past them behind one great pink moon',
-    'K K J: Petal Ring, the long sword goes round him and hits on both sides',
-    'J J J J J, hold ↑ to follow, Air J J J, then Air K J: Falling Petal',
-    'Hold K to max: White Moon, one wide cut that reaches far',
-  ],
 };

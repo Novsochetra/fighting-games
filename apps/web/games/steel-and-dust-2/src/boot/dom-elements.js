@@ -12,6 +12,7 @@ export function findElements(document) {
     settingsSections: byId('settingsSections'),
     sectionTitle: byId('sectionTitle'),
     sectionRows: byId('sectionRows'),
+    helpTitle: byId('helpTitle'),
     helpTabs: byId('helpTabs'),
     helpBody: byId('helpBody'),
     leaderboardList: byId('leaderboardList'),

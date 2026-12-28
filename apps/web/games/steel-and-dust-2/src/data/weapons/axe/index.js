@@ -14,11 +14,5 @@ export const AXE = {
   bladed: false,
   guardPose: { frontArm: 1.35, frontForearm: -0.95, weaponAngle: -2.4 },
   description: 'Slow and brutal. Ground Smash ignores hits and sends shockwaves.',
-  tryCombos: [
-    'K K: Ground Smash, then Executioner slams them off the ground for J J J',
-    'K K K: Rampage pulls the crowd in and launches them. Hold ↑ to follow',
-    '↑+J, Air J J, ↓+J Skull Hop, Air J J K',
-    'Hold K to max: Cataclysm launches every raider on the ground',
-  ],
   moves: normalizeMoves({ ...AXE_STRING_MOVES, ...AXE_HEAVY_MOVES, ...AXE_AIR_MOVES }),
 };

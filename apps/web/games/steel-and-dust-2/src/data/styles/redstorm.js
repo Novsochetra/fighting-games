@@ -65,11 +65,4 @@ export const REDSTORM_STYLE = {
     ADL: { name: 'Pogo Hook' },
   },
   techniques: REDSTORM_TECHNIQUES,
-  tryCombos: [
-    '↓ J: Long Pull, the hook drags them to your feet. It needs no power',
-    '↓ J, then J J J J J, hold ↑ to follow, Air J J J, then Air K J: the Diving Hook',
-    'K J: Pull and Kick, the hook drags them in and a kick sends them flying',
-    'K K J: Red Whirl, a chain that hits on both sides',
-    'Hold K: Chain Throw, a long hit straight ahead. Hold K to max: Red Cyclone',
-  ],
 };

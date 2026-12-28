@@ -279,8 +279,10 @@ describe('touch skins on the real page', () => {
   it('tells a Dusk player to steer with the d-pad', () => {
     page.game.settings.skin = 'dusk';
     page.act('help');
+    document.querySelector('[data-page="controls"]').click();
+    document.querySelector('[data-help-tab="touch"]').click();
     expect(document.getElementById('helpBody').textContent).toContain(
-      'press left or right on the d-pad',
+      'Press left or right on the d-pad',
     );
   });
 });

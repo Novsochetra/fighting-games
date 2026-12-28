@@ -7,8 +7,8 @@ const LIGHT = { action: 'light', keys: 'J' };
 const HEAVY = { action: 'heavy', keys: 'K' };
 const RIGHT = { with: 'right', keys: '→', keeps: RUN_ON };
 const LEFT = { with: 'left', keys: '←', keeps: RUN_ON };
-const JUMP = { action: 'jump', keys: 'Space', touch: 'JUMP' };
-const DASH = { action: 'dash', keys: 'Shift', touch: 'DASH' };
+const JUMP = { action: 'jump', keys: 'Space' };
+const DASH = { action: 'dash', keys: 'Shift' };
 // up held as a launcher lands jumps after the raider
 const FOLLOW = { with: 'up', keys: 'hold ↑' };
 
@@ -46,7 +46,7 @@ export const DEMO_PRESSES = {
   runRight: RIGHT,
   runLeft: LEFT,
   jump: JUMP,
-  leap: { ...JUMP, with: 'right', keys: '→ + Space', touch: '→ + JUMP' },
+  leap: { ...JUMP, with: 'right', keys: '→ + Space' },
   dash: DASH,
   follow: FOLLOW,
   ult: { action: 'ult', keys: 'L' },

@@ -35,10 +35,4 @@ export const BREAKSPIN_STYLE = {
     AL3: { sprite: ['air_slash', 2] },
   },
   techniques: BREAKSPIN_TECHNIQUES,
-  tryCombos: [
-    'J J J J J: a fire shadow kicks with you, then the Handstand launches. Hold ↑ to follow, Air J J J K',
-    'K K K: Axe Kick, Windmill, then Flying Kick with a fire shadow behind it',
-    'K J, K K J, K K K J: Side Kick, Floor Sweep, Handstand Kick',
-    'J J J J, hold K to max: Head Spin',
-  ],
 };

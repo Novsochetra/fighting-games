@@ -14,11 +14,5 @@ export const FISTS = {
   bladed: false,
   guardPose: { frontArm: 1.1, frontForearm: -0.7, weaponAngle: 0 },
   description: 'Fast and short. Always with you, never breaks.',
-  tryCombos: [
-    'J J J J J: Dragon Fist chases them down and launches. Hold ↑ to follow, Air J J J K',
-    '↑+J lifts you both, Air J J J, ↓+J stomp, Air J J K',
-    'K K K: Roundhouse, Hurricane Kick, then Meteor Fist into the wall',
-    'J J J J, hold K to max: Tiger Rush',
-  ],
   moves: normalizeMoves({ ...FISTS_STRING_MOVES, ...FISTS_HEAVY_MOVES, ...FISTS_AIR_MOVES }),
 };

@@ -53,10 +53,4 @@ export const ANGKOR_STYLE = {
     ADL: { name: 'Point Drop' },
   },
   techniques: ANGKOR_TECHNIQUES,
-  tryCombos: [
-    'K J: Golden Line, he rushes in behind one great cut',
-    'K K J: Blade Storm, rings of gold that cut on both sides',
-    'J J J J J, hold ↑ to follow, Air J J J, then Air K J: Falling Wheel',
-    'K K K J: Hundred Needles, many quick thrusts, then one long one',
-  ],
 };

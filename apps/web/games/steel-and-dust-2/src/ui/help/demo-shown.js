@@ -1,19 +1,25 @@
-import { heroById } from '../../data/heroes.js';
 import { basicDemosOf } from '../../data/move-demos/basics.js';
 import { demosOf, pickDemo } from '../../data/move-demos/index.js';
 import { moveDemosOf } from '../../data/move-demos/moves.js';
 
-const DEMOS_OF_TAB = {
-  controls: basicDemosOf,
-  combos: demosOf,
-  moves: moveDemosOf,
+const ofKinds = (demos, kinds) => demos.filter(({ kind }) => kinds.includes(kind));
+
+const HERO_DEMOS = {
+  combos: (heroId) => ofKinds(demosOf(heroId), ['combo']),
+  moves: (heroId) => ofKinds(moveDemosOf(heroId), ['light', 'heavy', 'air']),
+  special: (heroId) => ofKinds(demosOf(heroId), ['special', 'ultimate']),
 };
 
-export const heroShown = ({ demoHero }, ownHeroId) => heroById(demoHero ?? ownHeroId).id;
+function demosOn({ page, tab }, heroId) {
+  if (page === 'controls' && tab !== 'two') {
+    return basicDemosOf(heroId);
+  }
 
-export function demoShown(state, ownHeroId) {
-  const heroId = heroShown(state, ownHeroId);
-  const demos = DEMOS_OF_TAB[state.tab];
+  return page === 'hero' ? HERO_DEMOS[tab](heroId) : [];
+}
 
-  return demos ? { heroId, demo: pickDemo(demos(heroId), state.demo) } : null;
+export function demosShown(state, heroId) {
+  const demos = demosOn(state, heroId);
+
+  return { demos, demo: demos.length > 0 ? pickDemo(demos, state.demo) : null };
 }
