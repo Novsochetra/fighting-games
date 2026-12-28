@@ -10,6 +10,7 @@ export const NEAK_PEAN = {
   name: 'Neak Pean',
   theme: 'neakPean',
   boss: 'falseNaga',
+  score: 'neakPean',
   shotLook: 'pk',
   knifeLook: 'npKnife',
   reedLook: 'npReed',
