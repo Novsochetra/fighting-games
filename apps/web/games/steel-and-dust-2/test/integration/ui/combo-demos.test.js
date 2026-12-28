@@ -31,6 +31,7 @@ describe('the demos of How to play', () => {
   beforeEach(() => {
     page = openPage();
     view = createGameView();
+    page.game.settings.hero = 'bokator';
     page.act('help');
     press('[data-tab="combos"]');
   });
