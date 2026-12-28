@@ -101,7 +101,7 @@
 
 .help-words {
   font-size: var(--font-size-xs);
-  line-height: 1.35;
+  line-height: var(--leading-snug);
   color: var(--color-text-muted);
 }
 
@@ -211,7 +211,7 @@
   gap: 10px;
   padding: 10px;
   font-size: var(--font-size-xs);
-  line-height: 1.4;
+  line-height: var(--leading-snug);
   background: color-mix(in srgb, var(--color-night-deep) 55%, transparent);
   border: 1px solid color-mix(in srgb, var(--color-gold) 22%, transparent);
 }
@@ -301,5 +301,19 @@
 
   #m-help header {
     padding-bottom: 4px;
+  }
+
+  .help-hub .help-art {
+    gap: 4px;
+  }
+
+  .help-hub .help-face,
+  .help-hub .help-foe {
+    margin-inline: -14px;
+  }
+
+  .help-hub .k {
+    padding: 9px 7px;
+    font-size: var(--font-size-2xs);
   }
 }

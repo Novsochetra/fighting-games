@@ -6,7 +6,7 @@ export function keyRuns(steps, device) {
 
   for (const step of steps) {
     const label = buttonWords(DEMO_PRESSES[step].keys, device);
-    const last = runs.at(-1);
+    const last = runs[runs.length - 1];
 
     if (last?.label === label) {
       last.count++;
