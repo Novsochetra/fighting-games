@@ -4,6 +4,7 @@ import { GAMES_ROOT } from './paths.js';
 import { chooseRoute } from './router.js';
 import { createApiRoutes } from './routes/api-routes.js';
 import { createSourceFiles } from './routes/app-files.js';
+import { withSharedPages } from './routes/shared-pages.js';
 import { createStaticHandler } from './routes/static-files.js';
 import { isFromOtherSite } from './security/request-origin.js';
 import { splitRequestTarget } from './static-path.js';
@@ -42,8 +43,10 @@ export function createArcadeServer({
     now,
   });
   const routes = [...apiRoutes, ...devRoutes];
-  const serveStatic =
-    serveFiles ?? (webRoot ? createStaticHandler({ webRoot }) : createSourceFiles());
+  const serveStatic = withSharedPages({
+    storage: stores.storage,
+    serveStatic: serveFiles ?? (webRoot ? createStaticHandler({ webRoot }) : createSourceFiles()),
+  });
 
   return http.createServer((request, response) => {
     dispatch({ request, response, routes, serveStatic }).catch((error) => {

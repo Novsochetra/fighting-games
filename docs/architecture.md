@@ -679,6 +679,13 @@ sent as an attachment under that name.
 
 `npm run storage:check` puts a small file under `checks/` and reads it back through CloudFront.
 
+**Shared pages.** `/shared/<secret>` (`routes/shared-pages.js`; the secret is 32 letters `a` to `f`
+and digits) sends a page kept in the bucket as `shared/<secret>/index.html`, for the people its
+link was sent to. The secret in the address is all that hides it, so it is never written in this
+repo, no page or sitemap links to it, and it is sent with `noindex`, `no-store` and `no-referrer`.
+The page names its own files by their CloudFront addresses, as only the page itself comes from the
+arcade's address. A page is put up and taken down in the bucket, without a deploy.
+
 ## Offline
 
 The arcade works offline like an installed app, and so does each game once it has been played here
