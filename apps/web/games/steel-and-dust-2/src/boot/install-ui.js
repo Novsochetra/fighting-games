@@ -43,12 +43,14 @@ function createPanels(context) {
   const panels = {
     ...createSettingsPanels({ elements, game, audio, layout, ui, canVibrate: canVibrate(window) }),
     help: createHelpPanel({
+      title: elements.helpTitle,
       tabs: elements.helpTabs,
       body: elements.helpBody,
       game,
       ui,
       layout,
       demoStage,
+      audio,
     }),
     heroes: createHeroPanel({ list: elements.heroList, game, seats }),
     players: createPlayersPanel({ root: elements.players, game, ui, seats, phones }),
@@ -114,6 +116,7 @@ export function installUi({ window, elements, game, audio, ui, pad, online, phon
   });
   const menus = new MenuController({ document, game, audio, ui, context, panels });
   panels.skins.select = (item) => menus.select(item);
+  panels.help.select = (item) => menus.select(item, ui.usesButtons());
   installPhoneSeats({ phones, seats, menus });
   online.onChange = () => ['leaderboard', 'post'].forEach((id) => menus.redraw(id));
   const services = { game, audio, ui, fullscreen, menus, online, share, exits, seats };

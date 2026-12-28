@@ -72,6 +72,7 @@
     <link rel="stylesheet" href="styles/phone-pad.css" />
     <link rel="stylesheet" href="styles/help.css" />
     <link rel="stylesheet" href="styles/help-demo.css" />
+    <link rel="stylesheet" href="styles/help-pages.css" />
     <link rel="stylesheet" href="styles/leaderboard.css" />
     <link rel="stylesheet" href="styles/post.css" />
     <link rel="stylesheet" href="styles/credits.css" />
@@ -351,13 +352,11 @@
         <section class="menu sub" id="m-help" aria-label="How to play">
           <div class="box stone-panel">
             <header>
-              <h2>How to play</h2>
+              <h2 id="helpTitle">How to play</h2>
+              <div class="tabs" role="tablist" id="helpTabs"></div>
               <button class="xbtn stone-btn" data-act="back">Back</button>
             </header>
-            <div class="scroll">
-              <div class="tabs" role="tablist" id="helpTabs"></div>
-              <div id="helpBody"></div>
-            </div>
+            <div id="helpBody"></div>
           </div>
         </section>
 

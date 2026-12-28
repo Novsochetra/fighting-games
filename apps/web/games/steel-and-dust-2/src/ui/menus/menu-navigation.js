@@ -19,7 +19,7 @@ function stepTab(menus, current, step, audio) {
 }
 
 // left and right change a setting or a tab there, and step through nothing else
-const NO_SIDEWAYS_STEP = new Set(['settings', 'section', 'help']);
+const NO_SIDEWAYS_STEP = new Set(['settings', 'section']);
 
 function adjust(menus, { current, step, audio }) {
   if (menus.panels[menus.top()]?.sideways?.(step)) {
@@ -58,6 +58,20 @@ function move(menus, step, audio) {
     menus.state.selected = (menus.state.selected + step + count) % count;
   }
 
+  menus.highlight(true);
+  audio.sfx('ui');
+}
+
+// a panel laid out in rows of several (the heroes of How to play) says where up and down go
+function moveRow(menus, step, audio) {
+  const next = menus.panels[menus.top()]?.rowFrom?.(menus.state.selected, step) ?? null;
+
+  if (next === null) {
+    move(menus, step, audio);
+    return;
+  }
+
+  menus.state.selected = next;
   menus.highlight(true);
   audio.sfx('ui');
 }
@@ -113,7 +127,7 @@ export function createNavigator({ menus, audio, act }) {
     const current = items[menus.state.selected];
     const context = { current, step, audio };
     const handlers = {
-      move: () => move(menus, step, audio),
+      move: () => moveRow(menus, step, audio),
       adjust: () => adjust(menus, context),
       ok: () => choose(menus, context),
       back: () => menus.back(),

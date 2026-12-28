@@ -56,10 +56,4 @@ export const THUNDERMASTER_STYLE = {
     ADL: { name: 'Pole Vault' },
   },
   techniques: THUNDERMASTER_TECHNIQUES,
-  tryCombos: [
-    'K J: Thunder Lance, a long lunge with a spear of lightning at the tip',
-    'K K J: Storm Wheel, he swings round his staff and kicks on both sides',
-    'J J J J J, hold ↑ to follow, Air J J J, then Air K J: Falling Thunder',
-    'Hold K to max: Earth Thunder, a slam that sends a shock down the road both ways',
-  ],
 };

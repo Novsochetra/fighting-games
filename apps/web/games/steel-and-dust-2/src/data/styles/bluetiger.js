@@ -53,10 +53,4 @@ export const BLUETIGER_STYLE = {
     ADL: { name: 'Tiger Stomp' },
   },
   techniques: BLUETIGER_TECHNIQUES,
-  tryCombos: [
-    'K J: Tiger Rush, he flies at them in one long kick with blue fire on his foot',
-    'K K J: Nunchaku Storm, the long chain goes round him and hits on both sides',
-    'J J J J J, hold ↑ to follow, Air J J J, then Air K J: Comet Kick',
-    'Hold K to max: Great Wheel, the chain turns round him like a wheel',
-  ],
 };

@@ -32,26 +32,10 @@ export function installMenuEvents({ document, menus, act, ui, panels, audio }) {
       audio.sfx('ui');
     }
   });
-  document
-    .getElementById('m-help')
-    .addEventListener('click', (event) => handleHelpClick(event, { menus, panels, audio }));
-}
-
-function rebuildHelp(menus, panels) {
-  const keep = menus.state.selected;
-  panels.help.build();
-  menus.state.selected = keep;
-  menus.highlight(false);
-}
-
-function handleHelpClick(event, { menus, panels, audio }) {
-  const button = event.target.closest('button');
-  const sound = event.target.closest('[data-snd]');
-  if (button && panels.help.pick(button)) {
-    rebuildHelp(menus, panels);
-  } else if (sound) {
-    audio.unlock();
-    const take = sound.dataset.take === undefined ? undefined : Number(sound.dataset.take);
-    audio.sfx(sound.dataset.snd, false, { take });
-  }
+  document.getElementById('m-help').addEventListener('click', (event) => {
+    const button = event.target.closest('button');
+    if (button) {
+      panels.help.pick(button);
+    }
+  });
 }

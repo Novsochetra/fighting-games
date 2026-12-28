@@ -14,11 +14,5 @@ export const SPEAR = {
   bladed: true,
   guardPose: { frontArm: 1.3, frontForearm: 0.2, weaponAngle: -0.1 },
   description: 'Longest reach. Keep raiders at the tip.',
-  tryCombos: [
-    '↓+J trips a raider, then J J J J J',
-    'K K K: Dragon Tail hooks them back up. Hold ↑, Air J J J K',
-    '↑+J, Air J J, ↓+J pogo, Air J J K',
-    'Hold K to max for Cyclone: it drags raiders in and launches them all',
-  ],
   moves: normalizeMoves({ ...SPEAR_STRING_MOVES, ...SPEAR_HEAVY_MOVES, ...SPEAR_AIR_MOVES }),
 };

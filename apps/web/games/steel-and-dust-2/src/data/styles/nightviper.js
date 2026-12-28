@@ -55,10 +55,4 @@ export const NIGHTVIPER_STYLE = {
     ADL: { name: 'Pogo Twins' },
   },
   techniques: NIGHTVIPER_TECHNIQUES,
-  tryCombos: [
-    'K J: Violet Arrow, she rushes in behind both swords and cuts four times',
-    'J J J J J, hold ↑ to follow, Air J J J, then Air K J: Fang Drop',
-    'K K J: Viper Ring, a ring of blades that cuts on both sides',
-    'Hold K to max: Violet Moon, a great cut that sends a wave across the screen',
-  ],
 };

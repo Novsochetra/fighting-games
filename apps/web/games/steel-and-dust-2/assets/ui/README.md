@@ -12,6 +12,7 @@ sizes by keeping the most common color in each block, snapped to one palette and
 | `kit/`      | `title-crest.png`, `title-rule.png`                                  | `styles/stone-menus.css`    |
 | `kit/`      | `button.png`, `button-primary.png`: the menu buttons                 | `styles/stone-menus.css`    |
 | `loading/`  | `bg.png` (384×216, Angkor Wat at dusk from the causeway), `naga-*.png` (each piece's stone look over its gold one), `bokator-run.png` (8 frames of 76×59), `dust.png` (5 frames of 32×18) | `styles/loading*.css` |
+| `help/`     | `foes.png` (10 frames of 80×72, one frame of each enemy, cut from `assets/sprites/enemies/`) | `styles/help-pages.css` |
 | `hud/`      | `panel-frame.png`, `score-frame.png`                                 | `src/data/hud-frames.js`    |
 | `hud/`      | `panel-frame.png`: the Skins screen's bar                            | `styles/layout-editor.css`  |
 

@@ -23,7 +23,7 @@ const ITEMS_BEFORE_BACK = {
   section: '.setrow',
   heroes: '.hero-card',
   leaderboard: '.tabs button, .board-row',
-  help: '.tabs button',
+  help: 'button:not(.xbtn)',
 };
 
 // what arrow keys and the d-pad step through in the open menu
@@ -60,9 +60,9 @@ export function navigableItems(document, top) {
 }
 
 export function tabKey(item) {
-  const { tab, w: weapon, demoHero, demo } = item.dataset;
+  const { tab, w: weapon } = item.dataset;
 
-  return tab || weapon || demoHero || demo;
+  return tab || weapon;
 }
 
 export function isSettingRow(item) {

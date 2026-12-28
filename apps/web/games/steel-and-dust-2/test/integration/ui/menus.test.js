@@ -35,7 +35,7 @@ describe('game menus on the real page', () => {
     expect(selected().textContent).toBe('How to play');
     key('Enter');
     expect(openMenu().id).toBe('m-help');
-    expect(document.getElementById('helpBody').innerHTML).toContain('Keyboard');
+    expect(document.getElementById('helpBody').textContent).toContain('Controls');
     key('Escape');
     expect(openMenu().id).toBe('m-title');
   });

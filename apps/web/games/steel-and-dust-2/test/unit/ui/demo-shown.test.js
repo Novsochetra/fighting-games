@@ -1,24 +1,30 @@
 import { describe, expect, it } from 'vitest';
-import { HEROES } from '../../../src/data/heroes.js';
-import { demoShown } from '../../../src/ui/help/demo-shown.js';
+import { demosShown } from '../../../src/ui/help/demo-shown.js';
 
-const shownOn = (tab, { demoHero = null, own = 'blue' } = {}) =>
-  demoShown({ tab, demoHero, demo: null }, own);
+const shownOn = (page, tab, demo = null) => demosShown({ page, tab, demo }, 'blue');
 
-describe('the demo How to play opens on', () => {
-  it("is of the player's own hero until another is picked", () => {
-    expect(shownOn('combos').heroId).toBe('blue');
-    expect(shownOn('combos', { demoHero: 'moss' }).heroId).toBe('moss');
+describe('the move How to play opens on', () => {
+  it.each([
+    ['controls', 'touch'],
+    ['hero', 'combos'],
+    ['hero', 'moves'],
+    ['hero', 'special'],
+  ])('is the first of the list on %s, %s', (page, tab) => {
+    const { demos, demo } = shownOn(page, tab);
+
+    expect(demo).toBe(demos[0]);
   });
 
-  it.each(['controls', 'combos', 'moves'])(
-    'is of the first hero on %s for a saved hero the game does not know',
-    (tab) => {
-      expect(shownOn(tab, { own: 'gone' }).heroId).toBe(HEROES[0].id);
-    },
-  );
+  it('is the one picked', () => {
+    expect(shownOn('hero', 'moves', 'K2').demo.id).toBe('K2');
+  });
 
-  it('is none on a tab without demos', () => {
-    expect(shownOn('tips')).toBeNull();
+  it.each([
+    ['hub', null],
+    ['heroes', null],
+    ['tips', 'basics'],
+    ['controls', 'two'],
+  ])('is none on %s, %s', (page, tab) => {
+    expect(shownOn(page, tab)).toEqual({ demos: [], demo: null });
   });
 });
