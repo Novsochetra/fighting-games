@@ -33,13 +33,24 @@ function bodyHtml(state, { game, ui, layout }) {
 }
 
 const PICKS = [
-  ['tab', (tab) => ({ tab, demo: null })],
-  ['demoHero', (demoHero) => ({ demoHero, demo: null })],
-  ['demo', (demo) => ({ demo })],
+  ['tab', (tab) => ({ tab, demo: null, toPicture: false })],
+  ['demoHero', (demoHero) => ({ demoHero, demo: null, toPicture: true })],
+  ['demo', (demo) => ({ demo, toPicture: true })],
 ];
 
+// on a phone the heroes are one row that scrolls sideways, and a page built again starts at its left end
+function showPickedHero(body) {
+  const row = body.querySelector('.hero-tabs');
+  if (!row) {
+    return;
+  }
+
+  const picked = row.querySelector('[aria-selected="true"]');
+  row.scrollLeft = picked.offsetLeft - (row.clientWidth - picked.offsetWidth) / 2;
+}
+
 export function createHelpPanel({ tabs, body, game, ui, layout, demoStage }) {
-  const state = { tab: 'controls', demoHero: null, demo: null };
+  const state = { tab: 'controls', demoHero: null, demo: null, toPicture: false };
 
   return {
     state,
@@ -54,7 +65,7 @@ export function createHelpPanel({ tabs, body, game, ui, layout, demoStage }) {
     },
 
     leave() {
-      state.demo = null;
+      Object.assign(state, { demo: null, toPicture: false });
       demoStage.clear();
     },
 
@@ -64,6 +75,7 @@ export function createHelpPanel({ tabs, body, game, ui, layout, demoStage }) {
           `<button type="button" role="tab" data-tab="${id}" aria-selected="${id === state.tab}">${label}</button>`,
       ).join('');
       body.innerHTML = bodyHtml(state, { game, ui, layout });
+      showPickedHero(body);
 
       const shown = demoShown(state, game.settings.hero);
       if (shown) {
@@ -72,8 +84,9 @@ export function createHelpPanel({ tabs, body, game, ui, layout, demoStage }) {
         demoStage.clear();
       }
 
-      // on a phone the list is under the picture, so a pick from it brings the picture back in sight
-      if (shown && state.demo) {
+      // on a phone the picture is out of sight from the list under it, and on its side from the heroes
+      // over it too, so a pick brings it back
+      if (shown && state.toPicture) {
         body.querySelector('.demo-show').scrollIntoView({ block: 'nearest' });
       }
     },

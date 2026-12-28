@@ -87,6 +87,22 @@
 }
 
 @media (max-width: 640px), (max-height: 440px) {
+  .hero-tabs {
+    position: relative;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+  }
+
+  .hero-tabs button {
+    flex: none;
+  }
+
+  #menus .box .hero-tabs,
+  #menus .box .hero-tabs * {
+    touch-action: pan-x pan-y;
+  }
+
   .demo {
     grid-template-columns: minmax(0, 1fr);
   }

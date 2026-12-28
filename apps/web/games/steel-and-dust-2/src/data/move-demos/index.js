@@ -4,11 +4,13 @@ import { BLOSSOMRONIN_DEMOS } from './blossomronin.js';
 import { BLUETIGER_DEMOS } from './bluetiger.js';
 import { BOKATOR_DEMOS } from './bokator.js';
 import { BREAKSPIN_DEMOS } from './breakspin.js';
+import { MOSS_DEMOS } from './moss.js';
 import { REDSTORM_DEMOS } from './redstorm.js';
 import { THUNDERMASTER_DEMOS } from './thundermaster.js';
 import { ultimateDemo } from './ultimate.js';
 
 const DEMOS = {
+  moss: MOSS_DEMOS,
   bokator: BOKATOR_DEMOS,
   breakspin: BREAKSPIN_DEMOS,
   redstorm: REDSTORM_DEMOS,

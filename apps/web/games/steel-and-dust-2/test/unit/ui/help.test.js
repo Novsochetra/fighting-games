@@ -30,8 +30,9 @@ describe('help text', () => {
   });
 
   it('shows every move with its damage and notes', () => {
-    const html = movesHtml({ heroId: 'moss', touch: false });
-    expect(html).toContain('Crescent Moon');
+    const html = movesHtml({ heroId: 'moss', demoId: 'C2', touch: false });
+    expect(html).toContain('Crescent Moon.</b>');
+    expect(html).toContain('Damage <b>20</b>');
     expect(html).toContain('Raises thorns');
     expect(html).toContain('Thornwood Requiem');
   });
@@ -65,11 +66,12 @@ describe('help text', () => {
       '<td><kbd class="k">K</kbd> <kbd class="k">K</kbd> <kbd class="k">K</kbd> <kbd class="k">J</kbd></td><td>Shatterpoint</td>',
     );
     expect(blue).toContain('Shatters ice');
-    const moss = movesHtml({ heroId: 'moss', touch: true });
+    expect(blue.match(/Shade technique/g)).toHaveLength(4);
+    const moss = movesHtml({ heroId: 'moss', demoId: 'AS', touch: true });
     expect(moss).toContain(
-      'Air <kbd class="k">HEAVY</kbd> <kbd class="k">ATTACK</kbd></td><td>Seedfall',
+      'Seedfall.</b> Air <kbd class="k">HEAVY</kbd> <kbd class="k">ATTACK</kbd>',
     );
-    expect(moss.match(/Shade technique/g)).toHaveLength(4);
+    expect(moss).toContain('Shade technique');
   });
 
   it("shows a bare-handed hero's own moves and combos", () => {
