@@ -5,7 +5,6 @@ export function missionOf(game) {
   return missionAt(game.missionIndex);
 }
 
-// a road may ask its raiders to keep far apart; a demo sets its own `crowdRules`, as its raiders keep their spots
 export const crowdRulesOf = (game) => game.crowdRules ?? missionOf(game);
 
 export function currentZone(game) {
