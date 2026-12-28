@@ -1,5 +1,11 @@
 const BOTH_SIDES = [18, 42, -14];
 
+const VIOLET_RISE = {
+  steps: ['DL', 'K1', 'K2', 'K3', 'S3'],
+  raiders: [12, 32],
+  waits: { S3: 20 },
+};
+
 export const NIGHTVIPER_DEMOS = {
   combos: [
     {
@@ -40,11 +46,11 @@ export const NIGHTVIPER_DEMOS = {
       tip: 'She turns with both swords out. They cut in front of her and behind her.',
     },
     S3: {
-      raiders: [16, 40],
-      tip: 'The third heavy throws the raiders away, so she spins up alone here. Some bosses do not fly so far, and she can catch them.',
+      ...VIOLET_RISE,
+      tip: 'The special is K K K J. The sweep comes first, so a raider lies near her. He gets up, and she spins up and takes him with her.',
     },
     AS: { tip: 'Start it high in the jump. She drops down and forward, with both blades first.' },
   },
-  tuned: { S2: { raiders: BOTH_SIDES } },
+  tuned: { S2: { raiders: BOTH_SIDES }, S3: VIOLET_RISE },
   ultimate: 'Use it when raiders stand all round her. She cuts every one of them, near and far.',
 };

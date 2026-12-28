@@ -17,9 +17,12 @@ const NOT_BLOWS = new Set(['runRight', 'runLeft', 'jump', 'leap', 'follow', 'das
 // he bounces off the raider the moment a dive lands, so it never shows as a blow that has landed, and
 // the heavy before the falling technique only opens it up, high over the raider
 const LANDS_UNSEEN = { AS: ['AK'], ADK: ['ADK'], dive: ['ADK'] };
-// Bokator bounces off the raider with his falling technique too, and Night Viper's third heavy throws
-// every raider who stands still out of the reach of her rise
-const OWN_UNSEEN = { bokator: { AS: ['AK', 'AS'] }, nightviper: { S3: ['S3'] } };
+// the heroes who bounce off the raider with their falling technique too
+const OWN_UNSEEN = {
+  bokator: { AS: ['AK', 'AS'] },
+  breakspin: { AS: ['AK', 'AS'] },
+  bluetiger: { AS: ['AK', 'AS'], comet: ['AS'] },
+};
 
 const demos = DEMO_HEROES.flatMap(({ id }) => [
   ...demosOf(id).map((demo) => [id, `combo ${demo.id}`, demo]),
