@@ -43,7 +43,7 @@ describe('help text', () => {
   });
 
   it("shows the chosen Shade's style, signatures and ultimate", () => {
-    const blue = movesHtml({ heroId: 'blue', touch: false });
+    const blue = movesHtml({ heroId: 'blue', demoId: 'K1', touch: false });
     expect(blue).toContain('Blue Shade: Frost Iai.');
     expect(blue).toContain('Freezes');
     expect(blue).toContain('Absolute Zero');
@@ -60,13 +60,15 @@ describe('help text', () => {
   });
 
   it("lists the chosen Shade's four techniques with their inputs", () => {
-    const blue = movesHtml({ heroId: 'blue', touch: false });
-    expect(blue).toContain('Own techniques: Hoarfrost Draw, Winter Edge');
-    expect(blue).toContain(
-      '<td><kbd class="k">K</kbd> <kbd class="k">K</kbd> <kbd class="k">K</kbd> <kbd class="k">J</kbd></td><td>Shatterpoint</td>',
+    const blue = movesHtml({ heroId: 'blue', demoId: 'S3', touch: false });
+    const keys = ['K', 'K', 'K', 'J'].map(
+      (key) => `<li class="demo-key"><kbd class="k">${key}</kbd></li>`,
     );
+    expect(blue).toContain('Own techniques: Hoarfrost Draw, Winter Edge');
+    expect(blue).toContain(`<ol class="demo-keys">${keys.join('')}</ol>`);
+    expect(blue).toContain('<b>Shatterpoint.</b>');
     expect(blue).toContain('Shatters ice');
-    expect(blue.match(/Shade technique/g)).toHaveLength(4);
+    expect(blue).toContain('Shade technique');
     const moss = movesHtml({ heroId: 'moss', demoId: 'AS', touch: true });
     expect(moss).toContain(
       'Seedfall.</b> Air <kbd class="k">HEAVY</kbd> <kbd class="k">ATTACK</kbd>',

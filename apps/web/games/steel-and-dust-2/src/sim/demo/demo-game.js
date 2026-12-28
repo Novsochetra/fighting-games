@@ -11,6 +11,9 @@ const HERO_X = 96;
 const NEAR = [22];
 const TOUGH = 9999;
 
+// no road's own rules, so bodies part as they do on most roads and a blow placed to land does on all
+const PLAIN_CROWD = {};
+
 const allSeen = () => Object.fromEntries(Object.keys(HINTS).map((id) => [id, 1]));
 
 // one who stands behind his board for good (brains/enemy/braced.js) neither walks nor strikes
@@ -40,7 +43,7 @@ export function createDemoGame({ settings, device, missionIndex }, { heroId, dem
     hintsSeen: allSeen(),
     io: {},
   });
-  game.missionIndex = missionIndex;
+  Object.assign(game, { missionIndex, crowdRules: PLAIN_CROWD });
   setUpDemo(game, demo);
 
   return game;

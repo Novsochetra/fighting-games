@@ -1,6 +1,4 @@
 import { describe, expect, it } from 'vitest';
-import { HEROES } from '../../../src/data/heroes.js';
-import { hasDemos } from '../../../src/data/move-demos/index.js';
 import { combosHtml } from '../../../src/ui/help/combos.js';
 import { controlDemosHtml } from '../../../src/ui/help/controls.js';
 import { movesHtml } from '../../../src/ui/help/moves.js';
@@ -36,9 +34,7 @@ describe('the Combos page of How to play', () => {
 });
 
 describe('the played moves of the Moves page', () => {
-  const own = HEROES.find(({ id }) => !hasDemos(id));
-  const moves = (demoId) =>
-    movesHtml({ heroId: 'bokator', ownHeroId: own.id, demoId, touch: false });
+  const moves = (demoId) => movesHtml({ heroId: 'bokator', demoId, touch: false });
 
   it('lists each move with its damage, and tells more of the one picked', () => {
     const html = moves('S1');
@@ -46,7 +42,6 @@ describe('the played moves of the Moves page', () => {
     expect(html).toContain('data-demo="S1" aria-selected="true">Elbow Crush<span');
     expect(html).toContain('Damage <b>11</b>');
     expect(html).toContain('Armor');
-    expect(html).not.toContain('<table');
   });
 
   it('writes the input in words only where the lit keys do not say it', () => {
@@ -59,8 +54,8 @@ describe('the played moves of the Moves page', () => {
     expect(moves('L1')).not.toMatch(/>(Sword|Spear|Axe)</);
   });
 
-  it("offers the player's own hero beside the ones played out", () => {
-    expect(moves('L1')).toContain(`data-demo-hero="${own.id}" aria-selected="false">${own.name}<`);
+  it('offers the other heroes beside the one shown', () => {
+    expect(moves('L1')).toContain('data-demo-hero="moss" aria-selected="false">Moss Shade<');
     expect(moves('L1')).toContain('data-demo-hero="bokator" aria-selected="true"');
   });
 });

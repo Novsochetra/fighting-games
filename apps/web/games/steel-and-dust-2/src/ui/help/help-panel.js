@@ -16,15 +16,14 @@ const TABS = [
 
 function bodyHtml(state, { game, ui, layout }) {
   const touch = ui.isTouchOn();
-  const ownHeroId = game.settings.hero;
-  const shown = { heroId: heroShown(state, ownHeroId), demoId: state.demo, touch };
+  const shown = { heroId: heroShown(state, game.settings.hero), demoId: state.demo, touch };
   const bodies = {
     controls: () =>
       controlDemosHtml(shown) +
       controlsHtml({ touch, stick: game.settings.stick, dpad: steersWithDpad(layout.padLayout()) }),
 
     combos: () => combosHtml(shown),
-    moves: () => movesHtml({ ...shown, ownHeroId }),
+    moves: () => movesHtml(shown),
     tips: tipsHtml,
     sounds: soundTestHtml,
   };

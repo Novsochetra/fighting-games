@@ -5,6 +5,8 @@ export function missionOf(game) {
   return missionAt(game.missionIndex);
 }
 
+export const crowdRulesOf = (game) => game.crowdRules ?? missionOf(game);
+
 export function currentZone(game) {
   return missionOf(game).zones[game.stage.zoneIndex];
 }

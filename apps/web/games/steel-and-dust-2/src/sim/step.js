@@ -26,7 +26,7 @@ import { updateCamera } from './stage/camera.js';
 import { enterNextMission } from './stage/flow.js';
 import { cueHandoff } from './stage/handoff-cues.js';
 import { isFightOver, updateLootTime } from './stage/loot-time.js';
-import { missionOf } from './stage/mission.js';
+import { crowdRulesOf } from './stage/mission.js';
 import { endRun } from './stage/run-end.js';
 import { updateSummons } from './summons/update-summons.js';
 import { BANNER_FOREVER, CLEAR_TICKS } from './stage/stage-clear.js';
@@ -45,7 +45,7 @@ function updateWorld(game) {
   }
 
   resolveHits(game);
-  separateFighters(game.fighters, game.terrain, missionOf(game), lineOf(game));
+  separateFighters(game.fighters, game.terrain, crowdRulesOf(game), lineOf(game));
   updateShockwaves(game);
   updateProjectiles(game);
   // from a ride's deck the road ahead is only a picture yet, its hazards with it
