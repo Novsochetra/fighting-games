@@ -18,7 +18,11 @@ const NOT_BLOWS = new Set(['runRight', 'runLeft', 'jump', 'leap', 'follow', 'das
 // the heavy before the falling technique only opens it up, high over the raider
 const LANDS_UNSEEN = { AS: ['AK'], ADK: ['ADK'], dive: ['ADK'] };
 // the heroes who bounce off the raider with their falling technique too
-const OWN_UNSEEN = { bokator: { AS: ['AK', 'AS'] }, breakspin: { AS: ['AK', 'AS'] } };
+const OWN_UNSEEN = {
+  bokator: { AS: ['AK', 'AS'] },
+  breakspin: { AS: ['AK', 'AS'] },
+  bluetiger: { AS: ['AK', 'AS'], comet: ['AS'] },
+};
 
 const demos = DEMO_HEROES.flatMap(({ id }) => [
   ...demosOf(id).map((demo) => [id, `combo ${demo.id}`, demo]),
