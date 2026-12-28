@@ -134,8 +134,8 @@ describe('the Shades fight differently with the same weapon', () => {
     expect(summonsOf(game, 'pillar')).toHaveLength(2);
   });
 
-  it("Bokator's fourth light hit sends a golden lion pouncing on the raider ahead", () => {
-    const { game, raider } = fightOneRaider('bokator', 'fists');
+  it("Bokator's fourth light hit with a sword sends a golden lion pouncing on the raider ahead", () => {
+    const { game, raider } = fightOneRaider('bokator', 'sword');
     lightString(game, 4);
     let struck = false;
     for (let tick = 0; tick < 40; tick++) {

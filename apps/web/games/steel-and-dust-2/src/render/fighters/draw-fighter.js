@@ -25,12 +25,14 @@ const staysInSight = ({ resting, yielding }) => Boolean(resting || yielding);
 
 const blinksOff = (ticks) => (ticks >> 2) % 2;
 
-// while invincible after a hit, but not where he fell off a ride (`fallen`), where he must be seen
+// while invincible after a hit, but not where he fell off a ride (`fallen`), where he must be seen, nor
+// in the blow out of a dash (`DA`), which would hide its wind-up in what the dash leaves him
 const isBlinkingHero = (fighter) =>
   fighter.invincible > 0 &&
   isPlayer(fighter) &&
   !fighter.fallen &&
   fighter.state !== 'dash' &&
+  fighter.move?.id !== 'DA' &&
   fighter.state !== 'ult';
 
 const isBlinkingAway = (fighter) =>

@@ -20,7 +20,14 @@ describe("the strips a hero's sheet loads", () => {
   it('loads no ultimate strip for Bokator, who fights his bare-handed from his other strips', () => {
     const strips = stripsOf(heroById('bokator'));
     expect(strips).not.toContain('ult');
-    expect(strips).toHaveLength(Object.keys(HERO_SPRITES.frames).length - 1);
+    expect(strips).toEqual(expect.arrayContaining(['idle', 'cleave', 'plunge']));
+  });
+
+  it("draws Bokator's bare-hand strikes in one row each, and the strips he holds a weapon in in four", () => {
+    const bokator = heroById('bokator');
+    expect(bokator.ownStrips).toHaveLength(17);
+    bokator.ownStrips.forEach((name) => expect(stripRows(name, bokator), name).toBe(1));
+    expect(stripRows('cleave', bokator)).toBe(4);
   });
 
   it('loads the strips only Break Spin has for him alone, each as long as its frames say', () => {

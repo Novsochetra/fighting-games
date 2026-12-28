@@ -66,9 +66,10 @@ export function startSquat(fighter, direction) {
   clearMove(fighter);
 }
 
-export function startCharge(fighter) {
+export function startCharge(game, fighter) {
   fighter.state = 'charge';
   fighter.stateTime = 0;
+  fighter.chargeFrame = movesetOf(game, fighter).C1?.heldIn;
   clearMove(fighter);
   fighter.trail.length = 0;
 }

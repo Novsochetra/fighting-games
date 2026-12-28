@@ -1,16 +1,43 @@
 // the Bokator's own effect strips, in assets/sprites/fx/, laid out as FX_SPRITES's; each name starts
-// with `bokator`: the sweep of gold behind a blow, big for a heavy one and small for a quick one,
-// anchored on the middle of its curve, and
-// the burst of gold where a blow lands, thrown on ahead of it
+// with `bokator`: the sweep of fire behind a kick, big, small and flat, anchored on the middle of its
+// curve; the plume a rising knee climbs, from the ground; the comet of a fist, by its tip; and the
+// burst where a blow lands, thrown on ahead of it. Each opens in two steps and is whole on the
+// third, but a burst, which is whole at once
 export const BOKATOR_HEAVY_FX_SPRITES = {
-  bokatorSweep: { frameWidth: 98, frameHeight: 77, frames: 6, ticks: 2, anchorX: 90, anchorY: 38 },
+  bokatorSweep: {
+    frameWidth: 100,
+    frameHeight: 100,
+    frames: 8,
+    ticks: 2,
+    anchorX: 92,
+    anchorY: 48,
+  },
   bokatorSweepSmall: {
-    frameWidth: 63,
-    frameHeight: 50,
+    frameWidth: 64,
+    frameHeight: 64,
+    frames: 8,
+    ticks: 2,
+    anchorX: 58,
+    anchorY: 31,
+  },
+  bokatorRing: { frameWidth: 112, frameHeight: 32, frames: 8, ticks: 2, anchorX: 104, anchorY: 16 },
+  bokatorRise: {
+    frameWidth: 128,
+    frameHeight: 128,
+    frames: 8,
+    ticks: 2,
+    anchorX: 58,
+    anchorY: 126,
+  },
+  bokatorFist: { frameWidth: 88, frameHeight: 88, frames: 6, ticks: 2, anchorX: 78, anchorY: 48 },
+  bokatorFistSmall: {
+    frameWidth: 52,
+    frameHeight: 52,
     frames: 6,
     ticks: 2,
-    anchorX: 57,
-    anchorY: 25,
+    anchorX: 45,
+    anchorY: 29,
   },
-  bokatorBurst: { frameWidth: 61, frameHeight: 63, frames: 6, ticks: 3, anchorX: 1, anchorY: 31 },
+  bokatorBurst: { frameWidth: 44, frameHeight: 44, frames: 6, ticks: 2, anchorX: 10, anchorY: 22 },
+  bokatorHit: { frameWidth: 76, frameHeight: 76, frames: 6, ticks: 2, anchorX: 17, anchorY: 38 },
 };

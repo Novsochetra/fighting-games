@@ -28,6 +28,10 @@ colors.
 | `strike.png`  | 7 × 67×53    | Bokator: Pounding the Lion's blows and his echoes striking again | VFX workbench, "Lion Fist Strike" (`848a0eee-7e9e-463c-8064-dd5f05585558`) |
 | `awaken.png`  | 10 × 60×100  | Bokator: an echo flaring into gold as a lion rises out of it | VFX workbench, "Lion Awakening" (`e3e52c54-dbb8-4788-a737-f008bebabba1`) |
 | `gather.png`  | 8 × 67×84    | Bokator: the gold flame he coils in before the rush, drawn behind him | VFX workbench, "Lion Breath Gather" (`9fd9cbe6-9ed9-4200-9d51-4ece36c6f546`), frames 5–12 |
+| `bokatorSweep.png`, `bokatorSweepSmall.png`, `bokatorRing.png` | 8 × 100×100, 8 × 64×64, 8 × 112×32 | Bokator: the fire behind a kick or a knee, big, small and flat | PixelLab image in the style of Break Spin's fire, burnt out by PixMiniMax, made smaller by Pixelize |
+| `bokatorRise.png` | 8 × 128×128 | Bokator: the fire a flying knee, an uppercut and a high kick throw up | the same way |
+| `bokatorFist.png`, `bokatorFistSmall.png` | 6 × 88×88, 6 × 52×52 | Bokator: the fire that trails a fist | the same way, turned over to trail behind the knuckles |
+| `bokatorHit.png`, `bokatorBurst.png` | 6 × 76×76, 6 × 44×44 | Bokator: a heavy and a light blow landing | the same way |
 | `sever.png`   | 7 × 55×55    | Angkor Warrior: Thousand Cuts' cuts landing, a crescent sweeping away from him | VFX workbench, "Bayon Sever" (`82e5a97e-a33c-498b-ac6d-8d16c66dc303`) |
 | `rubble.png`  | 11 × 105×92  | Angkor Warrior: his sandstone carvings crumbling | VFX workbench, "Sandstone Crumble" (`dce5b391-7fdc-4752-bdbf-b3ebc7721860`) |
 | `crescent.png` | 6 × 96×64   | Gravel Khan: Khan's Tempest's waves skimming the road (loops) | ChatGPT image, keyed out, shrunk and cut into frames |

@@ -1,7 +1,9 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { FIGHT_TRAILS } from '../../../src/data/fight-trails/index.js';
 import { HEROES } from '../../../src/data/heroes.js';
+import { heroMoves } from '../../../src/data/styles/index.js';
 import { dash, startMove } from '../../../src/sim/fighters/actions.js';
+import { moveTrailOf } from '../../../src/sim/fighters/move-trail.js';
 import { spawnEnemy } from '../../../src/sim/stage/spawn-enemy.js';
 import { seededRandom } from '../../support/seeded-random.js';
 import { snapshotGame } from '../../support/snapshot.js';
@@ -9,7 +11,10 @@ import { createPlayingGame, press, runTicks } from '../../support/test-game.js';
 
 const originalRandom = Math.random;
 const { bokator: TRAIL } = FIGHT_TRAILS;
-const moves = Object.entries(TRAIL.moves);
+const moves = Object.values(heroMoves('bokator', 'fists')).map((move) => [
+  move.id,
+  moveTrailOf(TRAIL, move),
+]);
 const isAerial = (id) => id.startsWith('A');
 
 function fightAs(hero, { facing = 1, airborne = false, gap } = {}) {
@@ -77,8 +82,8 @@ describe('the gold Bokator leaves', () => {
     runTicks(game, player.move.startup + 1);
     const [sweep] = player.sweeps;
     expect(player.hitboxActive).toBe(true);
-    expect(sweep.x).toBe(player.x + facing * TRAIL.moves.K1.sweep.ahead);
-    expect(sweep).toMatchObject({ facing, turned: true });
+    expect(sweep.x).toBe(player.x + facing * TRAIL.strips.head_kick.sweep.ahead);
+    expect(sweep).toMatchObject({ facing, sprite: 'bokatorSweep' });
   });
 
   it('swings again and again in a spin, and never more than a few at once', () => {

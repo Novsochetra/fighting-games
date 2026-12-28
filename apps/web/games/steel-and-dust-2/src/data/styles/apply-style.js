@@ -69,6 +69,13 @@ function withWeaponPatch(styled, patch) {
   );
 }
 
+// moves a hero makes his own way with one weapon only; what they name is taken as it is, past the tempo
+function withOwnMoves(styled, own = {}) {
+  return Object.fromEntries(
+    Object.entries(styled).map(([id, move]) => [id, { ...move, ...own[id] }]),
+  );
+}
+
 // a Shade's style reworks a weapon's moves: its tempo scales every move, its patches add signatures
 export function applyStyle(moves, style, weaponId) {
   const tempo = { ...NO_TEMPO, ...style.tempo };
@@ -79,5 +86,7 @@ export function applyStyle(moves, style, weaponId) {
 
   addTechniques(styled, style.techniques);
 
-  return normalizeMoves(withWeaponPatch(styled, style.weapons?.[weaponId]));
+  const own = withOwnMoves(styled, style.ownMoves?.[weaponId]);
+
+  return normalizeMoves(withWeaponPatch(own, style.weapons?.[weaponId]));
 }

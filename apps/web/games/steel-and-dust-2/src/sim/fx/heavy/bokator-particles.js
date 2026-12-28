@@ -47,30 +47,6 @@ export function kickDust(game, { x, y, direction, count, speed }) {
   }
 }
 
-// the lion's roar as a blow is let go: two waves rolling out ahead of him from the chest, the
-// second a beat behind the first
-const ROAR_WAVES = [
-  { radius: 10, grow: 3.2, life: 9 },
-  { radius: 5, grow: 2.8, life: 10 },
-];
-
-export function roarWaves(game, at, direction) {
-  for (const wave of ROAR_WAVES) {
-    game.particles.push({
-      kind: 'bokatorRoar',
-      x: at.x,
-      y: at.y,
-      vx: 0,
-      vy: 0,
-      direction,
-      radius: wave.radius,
-      grow: wave.grow,
-      life: wave.life,
-      maxLife: wave.life,
-    });
-  }
-}
-
 // gold leaf flaking off the blow, turning in the light as it flutters down
 export function shedLeaf(game, at, { count, lift, direction }) {
   for (let i = 0; i < count; i++) {
@@ -89,12 +65,6 @@ export function shedLeaf(game, at, { count, lift, direction }) {
   }
 }
 
-// a lion's rake left across the blow: three slashes that strike in and cool; it outlasts the
-// shared impact flash drawn over it, so the rake is still there once the flash has gone
-export function rakeClaw(game, { x, y, direction, life }) {
-  game.particles.push({ kind: 'bokatorClaw', x, y, vx: 0, vy: 0, direction, life, maxLife: life });
-}
-
 function bokatorBreath(particle) {
   particle.angle += particle.spin;
   particle.radius = Math.max(0, particle.radius - particle.shrink);
@@ -107,11 +77,6 @@ function bokatorDust(particle) {
   particle.y += particle.vy;
   particle.vx *= 0.84;
   particle.vy *= 0.86;
-}
-
-function bokatorRoar(particle) {
-  particle.radius += particle.grow;
-  particle.grow *= 0.84;
 }
 
 // a leaf that reaches the ground lies there and glints until it fades
@@ -131,12 +96,8 @@ function bokatorLeaf(particle, terrain) {
   }
 }
 
-function bokatorClaw() {}
-
 export const BOKATOR_PARTICLE_MOVERS = {
   bokatorBreath,
   bokatorDust,
-  bokatorRoar,
   bokatorLeaf,
-  bokatorClaw,
 };
