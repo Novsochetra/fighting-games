@@ -1,4 +1,5 @@
 import { RENDER_SCALE } from '../config.js';
+import { HERO_OWN_FRAMES } from './hero-own-frames.js';
 import { WEAPON_IDS } from './weapons/index.js';
 
 export const HERO_SPRITES = {
@@ -31,70 +32,7 @@ export const HERO_SPRITES = {
     plunge: 4,
     ult: 9,
   },
-  // strips only the hero who names them in `ownStrips` has
-  ownFrames: {
-    side_kick: 5,
-    handstand_kick: 11,
-    drop_kick: 6,
-    hook_pull: 15,
-    hook_kick: 3,
-    red_whirl: 12,
-    storm_rise: 17,
-    diving_hook: 8,
-    storm_shade: 5,
-    thunder_lance: 8,
-    storm_wheel: 10,
-    sky_spin: 10,
-    falling_thunder: 9,
-    staff_whirl: 8,
-    thunder_roll: 3,
-    thunder_shade: 3,
-    iron_stab: 12,
-    hammer_rain: 12,
-    tiger_rush: 11,
-    nunchaku_storm: 11,
-    rising_claw: 10,
-    comet_kick: 9,
-    nunchaku_twirl: 8,
-    chain_wheel: 8,
-    crescent_kick: 7,
-    blue_flame: 7,
-    chain_throw: 5,
-    chain_catch: 4,
-    chain_combo: 7,
-    chain_eight: 6,
-    chain_lift: 6,
-    chain_air: 6,
-    chain_slam: 8,
-    chain_last: 3,
-    violet_arrow: 10,
-    viper_ring: 10,
-    violet_rise: 11,
-    fang_drop: 9,
-    cross_cuts: 7,
-    moon_cut: 6,
-    twin_lunge: 5,
-    blade_dance: 11,
-    blade_air: 10,
-    moon_slide: 11,
-    petal_ring: 12,
-    rising_blossom: 11,
-    falling_petal: 8,
-    twin_moons: 7,
-    turning_cut: 8,
-    low_moon: 6,
-    running_cut: 6,
-    white_moon: 7,
-    blossom_drop: 8,
-    low_sweep: 5,
-    dav_whirl: 8,
-    dav_line: 9,
-    dav_storm: 13,
-    dav_needles: 10,
-    dav_rush: 7,
-    dav_wheel: 12,
-    dav_roll: 8,
-  },
+  ownFrames: HERO_OWN_FRAMES,
 };
 
 // an ultimate's strips have a single row: every Shade calls up its own blade for it, whatever it holds
@@ -117,8 +55,11 @@ export const frameWidthOf = (hero) => hero.frameWidth ?? HERO_SPRITES.frameWidth
 // px from his feet to the bottom of his frame, however tall it is
 export const footRoomOf = (hero) => hero.footRoom ?? HERO_SPRITES.frameHeight - HERO_SPRITES.feetY;
 
-export const stripRows = (name, hero) =>
-  ONE_ROW_STRIPS.has(name) || hero.keepsWeapon ? 1 : WEAPON_IDS.length;
+const hasOneRow = (name, hero) =>
+  ONE_ROW_STRIPS.has(name) || hero.keepsWeapon || hero.ownStrips?.includes(name);
+
+// a strip only one hero has shows him with his own weapon, whatever else he may take up
+export const stripRows = (name, hero) => (hasOneRow(name, hero) ? 1 : WEAPON_IDS.length);
 
 // the grid strip the art is drawn in, which the hero select shows
 export function stripPath(hero, name) {

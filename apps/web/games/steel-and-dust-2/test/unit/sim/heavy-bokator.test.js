@@ -1,5 +1,4 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { BOKATOR_HEAVY_ART as ART } from '../../../src/art/heavy-fx/bokator.js';
 import { BOKATOR_HEAVY_FEEL } from '../../../src/data/heavy-feel/bokator.js';
 import { fxLength } from '../../../src/data/fx-sprites.js';
 import { activeEnd, moveLength } from '../../../src/data/moves/define-move.js';
@@ -155,9 +154,9 @@ describe("the Bokator's heavy", () => {
   });
 
   // the owner found the hand-drawn lion face behind him wrong; his ultimate's own strips dress it
-  it('draws no face behind him: the gold flame of his ultimate rises there instead', () => {
+  it('draws no face behind him: a charged blow has the gold flame of his ultimate instead', () => {
     const game = freshGame(2);
-    windUp(game, hero(), FISTS.K1);
+    windUp(game, hero(), FISTS.C1);
     const [flame] = bursts(game, 'gather');
     expect(BOKATOR_HEAVY_RENDER.under).toBeNull();
     expect(bursts(game, 'gather')).toHaveLength(1);
@@ -165,53 +164,39 @@ describe("the Bokator's heavy", () => {
     expect(flame.x).toBeLessThan(100);
   });
 
+  it('lights the flame for a charged blow alone, taller for the longer charge, and never in the air', () => {
+    const flameOf = (move, fighter = hero()) => {
+      const game = freshGame(4);
+      windUp(game, fighter, move);
+
+      return bursts(game, 'gather')[0];
+    };
+    expect(flameOf(FISTS.K1)).toBeUndefined();
+    expect(flameOf(FISTS.C1, hero({ airborne: true, y: FLOOR - 30 }))).toBeUndefined();
+    expect(flameOf(FISTS.C2).scale).toBeGreaterThan(flameOf(FISTS.C1).scale);
+  });
+
   it('lights the flame so it burns fullest as he strikes, however short the wind-up', () => {
-    const peak = fxLength('gather') / 2;
-    expect(FISTS.K1.startup - flameTick(FISTS.K1)).toBe(peak);
-    expect(flameTick(FISTS.K3)).toBe(0);
-    expect(flameTick(heroMoves('bokator', 'axe').K1)).toBe(
-      heroMoves('bokator', 'axe').K1.startup - peak,
-    );
-  });
-
-  it('coils a fully charged blow in the full flame and cracks the road as he plants', () => {
-    const plain = freshGame(4);
-    const charged = freshGame(4);
-    windUp(plain, hero(), FISTS.K1);
-    windUp(charged, hero(), FISTS.C2);
-    dressTick(charged, { fighter: hero(), move: FISTS.C2, time: FISTS.C2.startup });
-    expect(bursts(charged, 'gather')[0].scale).toBeGreaterThan(bursts(plain, 'gather')[0].scale);
-    expect(bursts(charged, 'pounce')).toHaveLength(1);
-    expect(bursts(plain, 'pounce')).toEqual([]);
-  });
-
-  it('leaves no flame hanging in the air, and flares a gold star from his chest instead', () => {
-    const game = freshGame(6);
-    const fighter = hero({ airborne: true, y: FLOOR - 30 });
-    windUp(game, fighter, FISTS.AK);
-    expect(game.summons).toEqual([]);
-    dressTick(game, { fighter, move: FISTS.AK, time: FISTS.AK.startup });
-    expect(bursts(game, 'strike')).toEqual([
-      expect.objectContaining({ x: 103, y: FLOOR - 50, behind: false }),
-    ]);
-    expect(bursts(game, 'gather')).toEqual([]);
+    const slow = { ...FISTS.C1, startup: 40 };
+    expect(slow.startup - flameTick(slow)).toBe(fxLength('gather') / 2);
+    expect(flameTick({ ...FISTS.C1, startup: 2 })).toBe(0);
   });
 
   it('spends the flame into the blow that lands, breaking it into gold leaf', () => {
     const game = freshGame(8);
     const fighter = hero();
-    windUp(game, fighter, FISTS.K1);
+    windUp(game, fighter, FISTS.C1);
     const leaves = game.particles.filter((particle) => particle.kind === 'bokatorLeaf').length;
-    KIT.impact(game, blow(fighter, FISTS.K1));
+    KIT.impact(game, blow(fighter, FISTS.C1));
     const after = game.particles.filter((particle) => particle.kind === 'bokatorLeaf').length;
     expect(burning(game, 'gather')).toEqual([]);
-    expect(after).toBeGreaterThan(leaves + 3);
+    expect(after).toBeGreaterThan(leaves);
   });
 
   it('spends the flame all the same a few ticks after a strike that lands nothing', () => {
     const game = freshGame(9);
     const fighter = hero();
-    const move = FISTS.K2;
+    const move = FISTS.C2;
     windUp(game, fighter, move);
     for (let time = move.startup; time < move.startup + FLAME_HOLD; time++) {
       dressTick(game, { fighter, move, time });
@@ -222,44 +207,25 @@ describe("the Bokator's heavy", () => {
     expect(burning(game, 'gather')).toEqual([]);
   });
 
-  it('lands a gold fist-star on each blow, and on a flurry only now and then', () => {
+  it('leaves the blow to its painted burst, with a few sparks and no more, fewer from a spin', () => {
     const single = freshGame(10);
-    const flurry = freshGame(10);
+    const spin = freshGame(10);
     KIT.impact(single, blow(hero(), FISTS.K1));
-    KIT.impact(flurry, blow(hero(), FISTS.K2));
-    KIT.impact(flurry, blow(hero(), FISTS.K2));
-    expect(bursts(single, 'strike')).toHaveLength(1);
-    expect(bursts(flurry, 'strike')).toHaveLength(1);
-    expect(bursts(flurry, 'strike')[0].scale).toBeLessThan(bursts(single, 'strike')[0].scale);
+    KIT.impact(spin, blow(hero(), FISTS.K2));
+    expect(single.summons).toEqual([]);
+    expect(spin.particles.length).toBeLessThan(single.particles.length);
+    expect(single.particles.length).toBeLessThan(10);
   });
 
-  it('lifts a launched raider on a column of gold rising from the ground under him', () => {
-    const launched = freshGame(12);
-    const struck = freshGame(12);
-    const aloft = freshGame(12);
-    KIT.impact(launched, blow(hero(), FISTS.UK));
-    KIT.impact(struck, blow(hero(), FISTS.K1));
-    KIT.impact(aloft, blow(hero({ airborne: true, y: FLOOR - 30 }), FISTS.UK));
-    expect(bursts(launched, 'awaken')).toEqual([
-      expect.objectContaining({ x: 120, y: FLOOR, behind: true }),
-    ]);
-    expect(bursts(struck, 'awaken')).toEqual([]);
-    expect(bursts(aloft, 'awaken')).toEqual([]);
-  });
-
-  it('draws every kind of its own and the chest star without Math.random', () => {
+  it('draws every kind of its own without Math.random', () => {
     const game = freshGame(5);
-    const fighter = hero();
-    const move = FISTS.K1;
-    playMove(game, { fighter, move, hits: [move.startup], ticks: move.startup + 1 });
+    const move = FISTS.C1;
+    playMove(game, { fighter: hero(), move, hits: [move.startup], ticks: move.startup + 1 });
     const painter = recordingPainter();
     for (const particle of game.particles) {
       BOKATOR_HEAVY_RENDER.particles[particle.kind]?.(painter, particle);
     }
 
-    const time = move.startup - 1;
-    BOKATOR_HEAVY_RENDER.over(painter, { fighter, move, time, art: ART, tickCount: 0 });
-    expect(painter.rects.some((rect) => rect.color === ART.core)).toBe(true);
     expect(painter.rects.length).toBeGreaterThan(10);
   });
 

@@ -54,6 +54,19 @@ describe('applyStyle', () => {
     expect(heroMoves('ember', 'spear').S3.feathers).toBe(true);
   });
 
+  it('takes what a hero does his own way with one weapon as it is, past the tempo, and with no other', () => {
+    const style = {
+      tempo: { damage: 2 },
+      moves: {},
+      ownMoves: { fists: { L1: { name: 'Jab', damage: 5 } } },
+    };
+    const fists = applyStyle(BASE, style, 'fists');
+    const sword = applyStyle(BASE, style, 'sword');
+    expect(fists.L1).toMatchObject({ name: 'Jab', damage: 5 });
+    expect(sword.L1).toMatchObject({ name: BASE.L1.name, damage: BASE.L1.damage * 2 });
+    expect(fists.L2).toEqual(sword.L2);
+  });
+
   it('adds techniques as they are, linked off a heavy only where its light was free', () => {
     const chop = { frames: [8, 2, 10], damage: 10, hitbox: [4, -28, 14, 7] };
     const base = normalizeMoves({
@@ -131,7 +144,8 @@ describe('the Shades fight in their own styles', () => {
     expect(heroMoves('blue', 'sword').L1.hitbox[2]).toBe(WEAPONS.sword.moves.L1.hitbox[2] + 8);
     expect(heroMoves('ember', 'sword').L4.pillars).toBe(2);
     expect(heroMoves('ember', 'axe').K3).toMatchObject({ pillars: 3, burn: 150 });
-    expect(heroMoves('bokator', 'fists').C2.lions).toBe(2);
+    expect(heroMoves('bokator', 'axe').C2.lions).toBe(2);
+    expect(heroMoves('bokator', 'fists').C2.lions).toBe(0);
     expect(heroMoves('bokator', 'spear').K3.lions).toBe(1);
     expect(heroMoves('angkor', 'sword').K1.armor).toBe(true);
     expect(heroMoves('ember', 'spear').L1.feathers).toBe(true);

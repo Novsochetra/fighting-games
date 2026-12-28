@@ -124,7 +124,9 @@ const FRAME_BY_STATE = {
   squat: (fighter) => hold(fighter, 'jump', fighter.stateTime < 2 ? 0 : 1),
 
   charge: (fighter) =>
-    fighter.stateTime < CHARGE_TAP ? play(fighter, 'idle', 8, true) : hold(fighter, 'cleave', 1),
+    fighter.stateTime < CHARGE_TAP
+      ? play(fighter, 'idle', 8, true)
+      : hold(fighter, ...(fighter.chargeFrame ?? ['cleave', 1])),
 
   ult: (fighter) => {
     fighter.spriteName = fighter.ultFrame[0];

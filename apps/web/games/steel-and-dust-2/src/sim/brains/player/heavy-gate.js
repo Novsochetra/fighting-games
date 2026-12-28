@@ -44,7 +44,7 @@ export function tryCharge(game, player) {
     return false;
   }
 
-  startCharge(player);
+  startCharge(game, player);
 
   return true;
 }
