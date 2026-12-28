@@ -19,18 +19,16 @@ export function moveNotes(id, move, touch) {
 
   return {
     input: inputLabel(MOVE_INPUTS[id], touch),
-    name: move.name,
     damage: damageOf(move),
     tags,
   };
 }
 
 export function ultimateNotes(heroId, touch) {
-  const { name, damageText } = ultimateOf(heroId);
+  const { damageText } = ultimateOf(heroId);
 
   return {
     input: `${inputLabel('L', touch)} (full bar)`,
-    name,
     damage: damageText,
     tags: ULTIMATE_TAGS,
   };

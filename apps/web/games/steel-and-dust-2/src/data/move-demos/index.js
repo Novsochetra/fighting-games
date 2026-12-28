@@ -3,6 +3,7 @@ import { styleOf } from '../styles/index.js';
 import { ANGKOR_DEMOS } from './angkor.js';
 import { ANTLER_DEMOS } from './antler.js';
 import { BLOSSOMRONIN_DEMOS } from './blossomronin.js';
+import { BLUE_DEMOS } from './blue.js';
 import { BLUETIGER_DEMOS } from './bluetiger.js';
 import { BOKATOR_DEMOS } from './bokator.js';
 import { BREAKSPIN_DEMOS } from './breakspin.js';
@@ -18,6 +19,7 @@ const DEMOS = {
   moss: MOSS_DEMOS,
   firefly: FIREFLY_DEMOS,
   antler: ANTLER_DEMOS,
+  blue: BLUE_DEMOS,
   ember: EMBER_DEMOS,
   bokator: BOKATOR_DEMOS,
   angkor: ANGKOR_DEMOS,
@@ -38,10 +40,6 @@ const TECHNIQUE_STEPS = {
 };
 
 export const DEMO_HEROES = Object.keys(DEMOS).map(heroById);
-
-export const hasDemos = (heroId) => Boolean(DEMOS[heroId]);
-
-export const demoHeroFor = (heroId) => (hasDemos(heroId) ? heroId : DEMO_HEROES[0].id);
 
 function techniqueDemos(heroId) {
   const { techniques } = styleOf(heroId);
