@@ -30,6 +30,7 @@ describe('the demos of How to play', () => {
   let view;
   beforeEach(() => {
     page = openPage();
+    page.game.settings.hero = 'bokator';
     view = createGameView();
     page.act('help');
     press('[data-tab="combos"]');
@@ -51,7 +52,6 @@ describe('the demos of How to play', () => {
   }
 
   it('plays the first combo of the hero on a screen of its own', () => {
-    press('[data-demo-hero="bokator"]');
     expect(page.demoStage.isOn()).toBe(true);
     expect(picked()).toBe('sky');
 
@@ -81,7 +81,6 @@ describe('the demos of How to play', () => {
   });
 
   it('is played from the keyboard too', () => {
-    press('[data-demo-hero="bokator"]');
     page.key('ArrowDown');
     for (let i = 0; i < 20 && selected()?.dataset.demo !== 'knee'; i++) {
       page.key('ArrowDown');

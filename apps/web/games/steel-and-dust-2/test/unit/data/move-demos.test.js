@@ -12,10 +12,10 @@ import {
 import { moveDemosOf } from '../../../src/data/move-demos/moves.js';
 import { DEMO_PRESSES } from '../../../src/data/move-demos/presses.js';
 
-const SHADES_WITHOUT_DEMOS = ['moss', 'firefly', 'blue', 'ember'];
+const SHADES_WITHOUT_DEMOS = ['moss', 'firefly', 'blue'];
 
 describe('move demos', () => {
-  it('leaves out the Shades without demos', () => {
+  it('leaves out the Shades with no demos yet', () => {
     const shown = DEMO_HEROES.map(({ id }) => id);
 
     expect(shown).toContain('bokator');
