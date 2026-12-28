@@ -1,0 +1,103 @@
+.marks-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.marks {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.marks-title {
+  margin: 0;
+  font-size: var(--font-size-sm);
+}
+
+.marks-list,
+.marks-done ul {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.marks-list {
+  gap: 6px;
+}
+
+.marks-list li {
+  padding: 8px;
+  border-radius: var(--radius-md);
+  background: var(--color-panel);
+}
+
+.marks-list li:has([aria-current='true']) {
+  outline: 1px solid var(--color-amber);
+}
+
+.marks-list p {
+  margin: 0 0 6px;
+}
+
+.marks-numbers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.marks .marks-number {
+  min-width: 1.8rem;
+  padding: 2px 5px;
+  background: var(--color-red);
+  color: var(--color-night-deep);
+  font-weight: var(--font-weight-bold);
+}
+
+.marks .marks-number[aria-current='true'] {
+  border-color: var(--color-cream);
+  background: var(--color-amber);
+}
+
+.marks-answers {
+  display: flex;
+  gap: 4px;
+  margin-top: 6px;
+}
+
+.marks-answers button {
+  flex: 1;
+}
+
+.marks[hidden],
+.marks [hidden] {
+  display: none;
+}
+
+.marks-done summary {
+  cursor: pointer;
+}
+
+.marks-status,
+.marks-unchecked {
+  margin: 0;
+  color: var(--color-lilac-muted);
+  font-size: var(--font-size-xs);
+}
+
+.marks-status:empty {
+  display: none;
+}
+
+.marks-status[data-tone='bad'] {
+  color: var(--color-red);
+}
+
+.marks-status[data-tone='good'] {
+  color: var(--color-green);
+}

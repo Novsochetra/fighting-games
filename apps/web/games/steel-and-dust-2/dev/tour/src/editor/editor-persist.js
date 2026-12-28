@@ -7,6 +7,7 @@ import { changedDocs, restoreSteps, specOf } from './edit-session.js';
 import { docLabel } from './describe.js';
 import { showDoc } from './live-mission.js';
 import { saveEdits } from './save-edits.js';
+import { pickMission } from '../panel.js';
 
 export function keep(context, notice = '') {
   const { editor, live, session, win } = context;
@@ -55,7 +56,7 @@ export function restore(context) {
   showStatus(context.panel, { text, tone: gone || text.includes('not saved') ? 'bad' : 'good' });
 
   if (kept.view?.editing && MISSIONS[kept.view.mission]) {
-    controls.mission.value = String(kept.view.mission);
+    pickMission(controls, kept.view.mission);
     context.start();
     startEditing(context, { cameraX: kept.view.cameraX });
   }

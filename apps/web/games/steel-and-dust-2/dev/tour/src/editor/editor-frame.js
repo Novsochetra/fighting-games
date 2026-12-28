@@ -3,23 +3,12 @@ import { holdAgainOnStart, holdWhenShown } from './edit-mode.js';
 import { currentSpec, missionOf, notify, pickedTag, rebuildThings } from './editor.js';
 import { editedKeys } from './edited.js';
 import { drawOverlay } from './overlay-draw.js';
-import { gameBox } from './screen-map.js';
+import { gameBox, sizeOverlay } from './screen-map.js';
 import { valueAt } from './spec-ops.js';
 import { drawTimelineMarks } from './timeline-marks.js';
 
 // the things are found again now and then while editing, as pictures still loading come in
 const REFIND_FRAMES = 20;
-
-function sizeOverlay(overlay) {
-  const scale = overlay.ownerDocument.defaultView.devicePixelRatio || 1;
-  const width = Math.round(overlay.clientWidth * scale);
-  const height = Math.round(overlay.clientHeight * scale);
-  if (overlay.width !== width || overlay.height !== height) {
-    Object.assign(overlay, { width, height });
-  }
-
-  return scale;
-}
 
 export function geometryOf({ overlay, frame }) {
   return gameBox(overlay, frame, frame.contentDocument?.getElementById('game') ?? frame);

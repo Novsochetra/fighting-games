@@ -1171,6 +1171,22 @@ mission. The board's rules in `game.json` count the released missions only. So a
 the end of `MISSION_SPECS`: put in before a released one, it would move that one's index, and open
 saved runs on another road.
 
+**Finding weird spots in a scene.** The scene checker is a program of its own, in the pixel-ai-engine
+repository beside this one; it reads pictures and data and writes marks. Here is what joins it to the
+second game, all of it under `npm run dev` only:
+
+- `dev/scan/` is a page that puts the real game at a fixed moment, stands the camera from wall to wall
+  of each zone and gives each view as three pictures (`full`, `plain` with no people or air, `ground`),
+  with what the mission's specs and the game's code say of it: solid blocks, the walk line, water and
+  things. A ride between two zones is a zone of its own (`ride-3`), with `full` pictures only.
+- `apps/server/src/dev/scan/` opens that page in Chrome without a window and writes the scan to
+  `.scene-scans/<game>/<mission>/`, which git ignores: `npm run scene:scan -- phnomDa --zone 2`.
+- `apps/server/src/dev/marks/` runs the checker and answers the map tour. The checker alone writes
+  `marks.json`, as it also remembers what the user said of a mark for the scans to come. It is found
+  beside this repository, or where `SCENE_CHECKER` says.
+- The map tour draws the marks over the running game (`dev/tour/src/marks/`). "Check this zone" scans
+  and checks the zone in view, "Fixed" and "It is fine" settle a mark, and a note (N) becomes one too.
+
 The game keeps a strict split:
 
 | Folder        | Job                                                                    | May touch the DOM, canvas or audio? |

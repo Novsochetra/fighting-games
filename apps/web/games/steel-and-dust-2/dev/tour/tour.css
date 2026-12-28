@@ -7,23 +7,54 @@ body {
   background: var(--color-night-deep);
   color: var(--color-cream);
   font-family: var(--font-display);
-  font-size: var(--font-size-sm);
+  font-size: var(--font-size-xs);
 }
 
 .tour {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 22rem;
-  gap: 12px;
+  grid-template: 'bar bar' auto 'stage side' minmax(0, 1fr) / minmax(0, 1fr) auto;
+  gap: 8px;
   height: 100vh;
-  padding: 12px;
+  padding: 8px;
   box-sizing: border-box;
+}
+
+.tour-bar {
+  display: flex;
+  grid-area: bar;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  align-items: center;
+}
+
+.tour-group,
+.tour-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  align-items: center;
 }
 
 .tour-stage {
   display: flex;
+  grid-area: stage;
   flex-direction: column;
-  gap: 8px;
+  gap: 4px;
   min-height: 0;
+}
+
+/* the game takes this room too while there is nothing to list and nothing is edited */
+.tour-side {
+  display: none;
+  grid-area: side;
+  flex-direction: column;
+  gap: 12px;
+  width: 17rem;
+  overflow-y: auto;
+}
+
+.tour-side:has(> .marks:not([hidden]), .edit-body:not([hidden])) {
+  display: flex;
 }
 
 .tour-screen {
@@ -41,23 +72,10 @@ body {
   background: var(--color-black);
 }
 
-.tour-bar {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  overflow-y: auto;
-}
-
-.tour-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  align-items: center;
-}
-
-.tour-bar button,
-.tour-bar select {
-  padding: 6px 10px;
+.tour button,
+.tour select,
+.tour-more > summary {
+  padding: 5px 8px;
   border: 1px solid var(--color-line);
   border-radius: var(--radius-md);
   background: var(--color-panel);
@@ -66,20 +84,39 @@ body {
   cursor: pointer;
 }
 
-.tour-bar button:hover:not(:disabled) {
+.tour-bar select {
+  max-width: 13rem;
+}
+
+.tour button:hover:not(:disabled),
+.tour-more > summary:hover {
   border-color: var(--color-amber);
 }
 
-.tour-bar button:disabled {
+.tour button:disabled {
   opacity: 0.5;
   cursor: default;
 }
 
-.tour-main {
-  flex: 1;
+.tour button[aria-pressed='true'] {
+  border-color: var(--color-amber);
+  color: var(--color-amber);
+}
+
+.tour .tour-main {
   background: var(--color-amber);
   color: var(--color-ink);
   font-weight: var(--font-weight-bold);
+}
+
+.tour-zones {
+  display: flex;
+  gap: 2px;
+}
+
+.tour-zones button {
+  position: relative;
+  min-width: 1.9rem;
 }
 
 .tour-zones button[aria-current='true'] {
@@ -87,19 +124,61 @@ body {
   color: var(--color-amber);
 }
 
-.tour-status {
-  margin: 0;
-  padding: 8px 10px;
+.tour-zones button:not([data-count=''])::after {
+  position: absolute;
+  z-index: 1;
+  top: -6px;
+  right: -4px;
+  padding: 0 3px;
   border-radius: var(--radius-md);
-  background: var(--color-panel);
-  color: var(--color-sand);
+  background: var(--color-red);
+  color: var(--color-night-deep);
+  font-size: var(--font-size-2xs);
+  content: attr(data-count);
+}
+
+.tour-more {
+  position: relative;
+}
+
+.tour-more > summary {
+  list-style: none;
+}
+
+.tour-more > summary::after {
+  content: ' ▾';
+}
+
+.tour-menu {
+  position: absolute;
+  z-index: 2;
+  top: calc(100% + 4px);
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 22rem;
+  max-height: 80vh;
+  padding: 12px;
+  overflow-y: auto;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  background: var(--color-night);
+}
+
+.tour-status {
+  color: var(--color-lilac-muted);
 }
 
 .tour-stuck p,
-.tour-help {
+.tour-help,
+.tour-help p {
   margin: 0;
   color: var(--color-lilac-muted);
-  font-size: var(--font-size-xs);
+}
+
+.tour-stuck:has(ol:empty) {
+  display: none;
 }
 
 .tour-stuck ol {
@@ -107,14 +186,20 @@ body {
   padding-left: 20px;
 }
 
-.tour-stuck button {
-  padding: 2px 6px;
+.tour-menu .tour-help {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
 }
 
 @media (width < 900px) {
   .tour {
-    grid-template-columns: 1fr;
+    grid-template: 'bar' auto 'stage' auto 'side' auto / minmax(0, 1fr);
     height: auto;
+  }
+
+  .tour-side {
+    width: auto;
   }
 
   .tour-screen {

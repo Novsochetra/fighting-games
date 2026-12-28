@@ -11,15 +11,6 @@
   color: var(--color-sand);
 }
 
-.timeline-head select {
-  padding: 2px 6px;
-  border: 1px solid var(--color-line);
-  border-radius: var(--radius-md);
-  background: var(--color-panel);
-  color: var(--color-cream);
-  font: inherit;
-}
-
 .timeline-scroll {
   overflow-x: auto;
   border-radius: var(--radius-md);
@@ -148,10 +139,4 @@
   color: var(--color-cream);
   font-size: var(--font-size-xs);
   white-space: nowrap;
-}
-
-.timeline-help {
-  margin: 0;
-  color: var(--color-lilac-muted);
-  font-size: var(--font-size-xs);
 }

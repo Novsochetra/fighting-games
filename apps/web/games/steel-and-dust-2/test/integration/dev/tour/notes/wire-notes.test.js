@@ -17,6 +17,8 @@ let game;
 let time;
 let notes;
 let sent;
+let marked;
+let markAnswer;
 let answer;
 
 // happy-dom paints nothing and lays nothing out: the view is twice the game's size, at the corner
@@ -63,6 +65,8 @@ beforeEach(() => {
   game = { mode: 'play', missionIndex: KOH_KER, camera: { x: 300 }, stage: { zoneIndex: 0 } };
   time = { paused: false };
   sent = [];
+  marked = [];
+  markAnswer = { ok: true };
   answer = { ok: true, status: 200, json: async () => ({ key: 'SAD-8', picture: true }) };
   window.fetch = async (_, { body: text }) => {
     sent.push(JSON.parse(text));
@@ -75,6 +79,12 @@ beforeEach(() => {
     frame,
     tour: { time, refreshPause: () => {} },
     piecesIn: (area) => [`piece at ${area.left}`],
+
+    mark: async ({ area, cameraX }, words) => {
+      marked.push({ area, cameraX, words });
+
+      return markAnswer;
+    },
   });
 });
 
@@ -96,6 +106,33 @@ describe('a note on the map tour', () => {
     expect(part('status').textContent).toBe('Saved as SAD-8.');
     expect(notes.isOpen()).toBe(false);
     expect(time.paused).toBe(false);
+  });
+
+  it('is a mark for the scene checker too, once its ticket is saved', async () => {
+    mark();
+    await saveWith('tree floats');
+
+    const area = { left: 50, top: 40, width: 50, height: 40 };
+    expect(marked).toEqual([{ area, cameraX: 300, words: 'tree floats' }]);
+  });
+
+  it('keeps its ticket when it cannot be a mark, and says why', async () => {
+    markAnswer = { ok: false, message: 'There is no scan yet.' };
+    mark();
+    await saveWith('tree floats');
+
+    expect(part('status').textContent).toBe(
+      'Saved as SAD-8. It is not a mark: There is no scan yet.',
+    );
+    expect(notes.isOpen()).toBe(false);
+  });
+
+  it('is no mark while its ticket is not saved', async () => {
+    answer = { ok: false, status: 502, json: async () => ({ error: 'Log in first.' }) };
+    mark();
+    await saveWith('tree floats');
+
+    expect(marked).toEqual([]);
   });
 
   it('says which ride it is about when it is written on one', async () => {

@@ -38,3 +38,15 @@ export function pointIn(overlay, event) {
 
   return { x: event.clientX - box.left, y: event.clientY - box.top };
 }
+
+// the overlay's canvas has the screen's own pixels, so its lines are sharp
+export function sizeOverlay(overlay) {
+  const scale = overlay.ownerDocument.defaultView.devicePixelRatio || 1;
+  const width = Math.round(overlay.clientWidth * scale);
+  const height = Math.round(overlay.clientHeight * scale);
+  if (overlay.width !== width || overlay.height !== height) {
+    Object.assign(overlay, { width, height });
+  }
+
+  return scale;
+}

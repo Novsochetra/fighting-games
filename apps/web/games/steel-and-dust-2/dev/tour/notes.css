@@ -69,31 +69,6 @@
   resize: vertical;
 }
 
-.note-form button {
-  padding: 6px 10px;
-  border: 1px solid var(--color-line);
-  border-radius: var(--radius-md);
-  background: var(--color-panel-raised);
-  color: var(--color-cream);
-  font: inherit;
-  cursor: pointer;
-}
-
-.note-form .tour-main {
-  background: var(--color-amber);
-  color: var(--color-ink);
-}
-
-.note-form button:disabled {
-  opacity: 0.5;
-  cursor: default;
-}
-
-.tour-bar .note-open[aria-pressed='true'] {
-  border-color: var(--color-amber);
-  color: var(--color-amber);
-}
-
 .note-problem,
 .note-status {
   margin: 0;

@@ -18,3 +18,5 @@ export const PACKAGES_ROOT = path.join(WEB_ROOT, 'packages');
 export const DIST_ROOT = path.resolve(SOURCE_FOLDER, '../../../dist');
 // The arcade's package.json, whose version is the arcade's release (build-version.js).
 export const ARCADE_PACKAGE = path.resolve(SOURCE_FOLDER, '../../../package.json');
+// The scene checker's pictures and marks of a game's missions, kept out of git (dev/scan/).
+export const SCANS_ROOT = path.resolve(SOURCE_FOLDER, '../../../.scene-scans');

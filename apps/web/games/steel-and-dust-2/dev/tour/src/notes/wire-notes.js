@@ -52,8 +52,14 @@ async function save(notes) {
     return;
   }
 
+  const marked = notes.mark({ ...notes }, words);
   close(notes);
   showNoteStatus(panel, savedText(result), result.picture ? 'good' : 'bad');
+
+  const { ok, message } = await marked;
+  if (!ok) {
+    showNoteStatus(panel, `${savedText(result)} It is not a mark: ${message}`, 'bad');
+  }
 }
 
 function wireForm(notes) {
@@ -81,12 +87,12 @@ function readColors(doc) {
   };
 }
 
-export function wireNotes({ doc, game, frame, tour, piecesIn }) {
+export function wireNotes({ doc, game, frame, tour, piecesIn, mark }) {
   const canvas = frame.contentDocument.getElementById('game');
   const notes = {
     ...CLOSED,
     ...tour,
-    ...{ game, frame, canvas, piecesIn },
+    ...{ game, frame, canvas, piecesIn, mark },
     panel: findNotePanel(doc),
     colors: readColors(doc),
     fetch: (...request) => doc.defaultView.fetch(...request),

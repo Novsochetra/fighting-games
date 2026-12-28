@@ -92,7 +92,7 @@ function showChanges(panel, { steps, undone, docs }) {
 
 export function renderPanel(panel, state) {
   panel.toggle.setAttribute('aria-pressed', String(state.editing));
-  panel.toggle.textContent = state.editing ? 'Stop editing' : 'Edit scene';
+  panel.toggle.textContent = state.editing ? 'Stop editing (E)' : 'Edit (E)';
   panel.body.hidden = !state.editing;
   showPicked(panel, state);
   showChanges(panel, state);

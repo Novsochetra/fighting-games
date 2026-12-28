@@ -13,6 +13,11 @@ Open it from the arcade home page, or go straight to `games/steel-and-dust-2/` o
 they are fought. Players see only those, numbered from 1, and the last of them ends the game. The
 map tour (`games/steel-and-dust-2/dev/tour/`) opens every mission, ready or not.
 
+The map tour also looks for weird spots: "Check this zone" takes pictures of the zone in view, has the
+scene checker look at them and draws its marks over the game. ↑ and ↓ go from mark to mark, M hides
+them, and a note (N) becomes a mark too. `npm run scene:scan -- <mission>` takes the pictures of a
+whole mission. See "Finding weird spots in a scene" in `docs/architecture.md`.
+
 To release a mission, add its theme to the end of `RELEASED` and raise `leaderboard.missions` in
 `game.json` to the new count (`test/unit/data/catalog-entry.test.js` checks they agree). A new
 mission goes at the end of `MISSION_SPECS` in `src/data/missions/index.js`, never before one that

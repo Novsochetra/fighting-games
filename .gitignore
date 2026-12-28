@@ -5,3 +5,5 @@ coverage/
 .DS_Store
 # Claude Code's own worktrees, copies of this repo
 .claude/worktrees/
+# what the scene checker reads and writes (npm run scene:scan)
+.scene-scans/

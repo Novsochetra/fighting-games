@@ -18,6 +18,7 @@ changing structure.
 | `npm run live`          | the live service (parties, voice tickets) on http://localhost:8766           |
 | `npm run db:migrate`    | applies new migrations to the Postgres at `DATABASE_URL`                     |
 | `npm run storage:check` | uploads one small file to the S3 bucket and reads it back through CloudFront |
+| `npm run scene:scan`    | pictures and data of a mission for the scene checker, while `dev` runs       |
 
 ## Coding
 
