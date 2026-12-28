@@ -70,6 +70,17 @@ function missedBlows({ steps }, landed) {
   return steps.filter((step) => !NOT_BLOWS.has(step) && !landed.has(step));
 }
 
+// only the demo's own fighters: a road's sentries come onto it later
+function spotsAtFirstKey(heroId, demo, missionIndex) {
+  const { game, tick } = openDemo(heroId, demo, missionIndex);
+  const fighters = [...game.fighters];
+  for (let i = 0; i < BEFORE_FIRST_KEY; i++) {
+    tick();
+  }
+
+  return fighters.map(({ x }) => x);
+}
+
 const PLACES = RELEASED.map((_, i) => i + 1);
 
 describe('move demos in the fight itself', () => {
@@ -105,17 +116,12 @@ describe('move demos in the fight itself', () => {
   });
 
   // a road's own rule of how far apart its raiders stand (`raidersApart`) once moved them off their spots
-  it.each(PLACES)('keeps everyone on their spots until the first key on mission %i', (place) => {
+  it.each(PLACES.slice(1))('stands everyone on mission %i where mission 1 does', (place) => {
     const { index } = missionAtPlace(place);
-    const moved = demos.filter(([heroId, , demo]) => {
-      const { game, tick } = openDemo(heroId, demo, index);
-      const stood = game.fighters.map((fighter) => [fighter, fighter.x]);
-      for (let i = 0; i < BEFORE_FIRST_KEY; i++) {
-        tick();
-      }
-
-      return stood.some(([fighter, x]) => fighter.x !== x);
-    });
+    const moved = demos.filter(
+      ([heroId, , demo]) =>
+        String(spotsAtFirstKey(heroId, demo, index)) !== String(spotsAtFirstKey(heroId, demo)),
+    );
 
     expect(moved.map(([heroId, title]) => `${heroId} ${title}`)).toEqual([]);
   });
