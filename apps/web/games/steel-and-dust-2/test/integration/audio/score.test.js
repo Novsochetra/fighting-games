@@ -15,6 +15,7 @@ const phnomDa = (missions) => missions.findIndex(({ theme }) => theme === 'phnom
 const samborPreiKuk = (missions) => missions.findIndex(({ theme }) => theme === 'samborPreiKuk');
 const bengMealea = (missions) => missions.findIndex(({ theme }) => theme === 'bengMealea');
 const neakPean = (missions) => missions.findIndex(({ theme }) => theme === 'neakPean');
+const preahKhan = (missions) => missions.findIndex(({ theme }) => theme === 'preahKhan');
 
 const raider = () => ({ side: 'enemy', state: 'idle', hp: 9, maxHp: 9 });
 
@@ -61,6 +62,13 @@ const ROADS = [
     boss: 'falseNaga',
     layers: [3, 3, 3, 3, 3, 2, 3, 1],
     beats: [102, 112, 94, 118, 84, 96, 156, 76],
+  },
+  {
+    name: 'Preah Khan',
+    road: preahKhan,
+    boss: 'krut',
+    layers: [3, 3, 3, 3, 1, 1, 3, 1],
+    beats: [110, 130, 122, 86, 98, 164, 150, 90],
   },
 ];
 

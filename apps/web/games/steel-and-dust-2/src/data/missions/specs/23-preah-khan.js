@@ -10,6 +10,7 @@ export const PREAH_KHAN = {
   name: 'Preah Khan',
   theme: 'preahKhan',
   boss: 'krut',
+  score: 'preahKhan',
   reinforcements: ['runner', 'shield'],
   // his dust and a phone's buttons lie over the court's right end
   reinforcedFrom: 'left',
