@@ -20,6 +20,7 @@ const LANDS_UNSEEN = { AS: ['AK'], ADK: ['ADK'], dive: ['ADK'] };
 // the heroes who bounce off the raider with their falling technique too
 const OWN_UNSEEN = {
   bokator: { AS: ['AK', 'AS'] },
+  breakspin: { AS: ['AK', 'AS'] },
   bluetiger: { AS: ['AK', 'AS'], comet: ['AS'] },
 };
 
