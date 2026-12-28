@@ -13,6 +13,7 @@ import { createDemoPlayer } from '../../../src/sim/demo/demo-player.js';
 import { createPlayingGame, runTicks } from '../../support/test-game.js';
 
 const LONGEST = 1200;
+const BEFORE_FIRST_KEY = 40;
 const NOT_BLOWS = new Set(['runRight', 'runLeft', 'jump', 'leap', 'follow', 'dash', 'ult']);
 // he bounces off the raider the moment a dive lands, so it never shows as a blow that has landed, and
 // the heavy before the falling technique only opens it up, high over the raider
@@ -28,6 +29,8 @@ const demos = DEMO_HEROES.flatMap(({ id }) => [
   ...basicDemosOf(id).map((demo) => [id, `button ${demo.id}`, demo]),
   ...moveDemosOf(id).map((demo) => [id, `move ${demo.id}`, demo]),
 ]);
+
+const missedAnyway = (heroId, { id }) => OWN_UNSEEN[heroId]?.[id] ?? LANDS_UNSEEN[id] ?? [];
 
 const demoOf = (heroId, demoId) => pickDemo(demosOf(heroId), demoId);
 
@@ -62,6 +65,12 @@ function playOnce(player) {
   return { landed, order, hits };
 }
 
+function missedBlows({ steps }, landed) {
+  return steps.filter((step) => !NOT_BLOWS.has(step) && !landed.has(step));
+}
+
+const PLACES = RELEASED.map((_, i) => i + 1);
+
 describe('move demos in the fight itself', () => {
   beforeAll(() => openReleasedRoad());
   afterAll(() => openWholeRoad());
@@ -69,22 +78,45 @@ describe('move demos in the fight itself', () => {
   it.each(demos)('plays %s: %s to its end, and every blow lands', (heroId, _, demo) => {
     const player = openDemo(heroId, demo);
     const { landed, order, hits } = playOnce(player);
-    const blows = demo.steps.filter((step) => !NOT_BLOWS.has(step));
-    const missed = blows.filter((step) => !landed.has(step));
 
     expect(order).toEqual(demo.steps);
-    expect(missed).toEqual(OWN_UNSEEN[heroId]?.[demo.id] ?? LANDS_UNSEEN[demo.id] ?? []);
+    expect(missedBlows(demo, landed)).toEqual(missedAnyway(heroId, demo));
     expect(hits > 0).toBe(player.game.fighters.length > 1);
     expect(player.game.arena).toBeNull();
   });
 
-  it('plays on the road of every mission players have', () => {
-    for (let place = 1; place <= RELEASED.length; place++) {
-      const demo = demoOf('bokator', 'sky');
-      const player = openDemo('bokator', demo, missionAtPlace(place).index);
+  it.each(PLACES)('lands every blow of every hero on the road of mission %i', (place) => {
+    const { index } = missionAtPlace(place);
+    const played = demos.map(([heroId, title, demo]) => {
+      const { landed, order } = playOnce(openDemo(heroId, demo, index));
 
-      expect(playOnce(player).order, `mission ${place}`).toEqual(demo.steps);
-    }
+      return { heroId, title, order, missed: missedBlows(demo, landed) };
+    });
+
+    expect(played).toEqual(
+      demos.map(([heroId, title, demo]) => ({
+        heroId,
+        title,
+        order: demo.steps,
+        missed: missedAnyway(heroId, demo),
+      })),
+    );
+  });
+
+  // a road's own rule of how far apart its raiders stand (`raidersApart`) once moved them off their spots
+  it.each(PLACES)('keeps everyone on their spots until the first key on mission %i', (place) => {
+    const { index } = missionAtPlace(place);
+    const moved = demos.filter(([heroId, , demo]) => {
+      const { game, tick } = openDemo(heroId, demo, index);
+      const stood = game.fighters.map((fighter) => [fighter, fighter.x]);
+      for (let i = 0; i < BEFORE_FIRST_KEY; i++) {
+        tick();
+      }
+
+      return stood.some(([fighter, x]) => fighter.x !== x);
+    });
+
+    expect(moved.map(([heroId, title]) => `${heroId} ${title}`)).toEqual([]);
   });
 
   it('starts over by itself, with the ultimate ready again', () => {
