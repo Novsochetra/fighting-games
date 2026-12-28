@@ -1,6 +1,6 @@
 import { moveDemosOf } from '../../data/move-demos/moves.js';
 import { pickDemo } from '../../data/move-demos/index.js';
-import { heroMoves } from '../../data/styles/index.js';
+import { ownMoves } from '../../data/styles/index.js';
 import { demoPage, keysOf } from './demo-page.js';
 import { moveNotes, ultimateNotes } from './move-notes.js';
 
@@ -23,12 +23,12 @@ function inputHtml({ steps }, { input }, touch) {
 const aboutHtml = (demo, notes, touch) =>
   `${inputHtml(demo, notes, touch)}Damage <b>${notes.damage}</b><br><span class="demo-tags">${notes.tags}</span>`;
 
-export function moveDemosHtml({ heroId, weaponId, demoId, touch }) {
-  const moves = heroMoves(heroId, weaponId);
+export function moveDemosHtml({ heroId, demoId, touch }) {
+  const moves = ownMoves(heroId);
   const notesOf = ({ id }) =>
     id === 'ult' ? ultimateNotes(heroId, touch) : moveNotes(id, moves[id], touch);
 
-  const demos = moveDemosOf(heroId, weaponId).map((demo) => ({
+  const demos = moveDemosOf(heroId).map((demo) => ({
     ...demo,
     note: demo.id === 'ult' ? null : notesOf(demo).damage,
   }));

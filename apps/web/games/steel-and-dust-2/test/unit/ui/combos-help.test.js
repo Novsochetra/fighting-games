@@ -35,7 +35,7 @@ describe('the Combos page of How to play', () => {
 
 describe('the played moves of the Moves page', () => {
   const moves = (demoId) =>
-    movesHtml({ heroId: 'bokator', ownHeroId: 'moss', weaponId: 'fists', demoId, touch: false });
+    movesHtml({ heroId: 'bokator', ownHeroId: 'moss', demoId, touch: false });
 
   it('lists each move with its damage, and tells more of the one picked', () => {
     const html = moves('S1');
@@ -49,6 +49,11 @@ describe('the played moves of the Moves page', () => {
   it('writes the input in words only where the lit keys do not say it', () => {
     expect(moves('S1')).toContain('</b> Damage');
     expect(moves('C2')).toContain(`</b> hold ${cap('K')} to max<br>Damage`);
+  });
+
+  it("shows the hero's own weapon and no other to choose", () => {
+    expect(moves('L1')).toContain('<b>Fists.</b>');
+    expect(moves('L1')).not.toMatch(/>(Sword|Spear|Axe)</);
   });
 
   it("offers the player's own hero beside the ones played out", () => {

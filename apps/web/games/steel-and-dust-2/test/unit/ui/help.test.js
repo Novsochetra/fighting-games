@@ -30,49 +30,50 @@ describe('help text', () => {
   });
 
   it('shows every move with its damage and notes', () => {
-    const html = movesHtml({ weaponId: 'spear', heroId: 'moss', touch: false });
-    expect(html).toContain('Cyclone');
-    expect(html).toContain('Pulls in');
-    expect(html).toContain('Breaks after <b>40 hits</b>');
+    const html = movesHtml({ heroId: 'moss', touch: false });
+    expect(html).toContain('Crescent Moon');
+    expect(html).toContain('Raises thorns');
     expect(html).toContain('Thornwood Requiem');
   });
 
+  it("does not say that a hero's own weapon breaks, as it never does", () => {
+    expect(movesHtml({ heroId: 'moss', touch: false })).toContain('<b>Sword.</b>');
+    expect(movesHtml({ heroId: 'moss', touch: false })).not.toContain('Breaks');
+  });
+
   it("shows the chosen Shade's style, signatures and ultimate", () => {
-    const blue = movesHtml({ weaponId: 'sword', heroId: 'blue', touch: false });
+    const blue = movesHtml({ heroId: 'blue', touch: false });
     expect(blue).toContain('Blue Shade: Frost Iai.');
     expect(blue).toContain('Freezes');
     expect(blue).toContain('Absolute Zero');
-    const firefly = movesHtml({ weaponId: 'fists', heroId: 'firefly', touch: false });
+    const firefly = movesHtml({ heroId: 'firefly', touch: false });
     expect(firefly).toContain('Fireflies');
     expect(firefly).toContain('Swarm Nova');
     expect(firefly).not.toContain('Thornwood Requiem');
-    const ember = movesHtml({ weaponId: 'spear', heroId: 'ember', touch: false });
+    const ember = movesHtml({ heroId: 'ember', touch: false });
     expect(ember).toContain('Ember Shade: Wildfire.');
     expect(ember).toContain('Flame pillars');
     expect(ember).toContain('Burns');
     expect(ember).toContain('Phoenix Pyre');
-    expect(ember).toContain('Own techniques on every weapon: Cinder Sweep, Flame Wall');
+    expect(ember).toContain('Own techniques: Cinder Sweep, Flame Wall');
   });
 
   it("lists the chosen Shade's four techniques with their inputs", () => {
-    const blue = movesHtml({ weaponId: 'axe', heroId: 'blue', touch: false });
-    expect(blue).toContain('Own techniques on every weapon: Hoarfrost Draw, Winter Edge');
+    const blue = movesHtml({ heroId: 'blue', touch: false });
+    expect(blue).toContain('Own techniques: Hoarfrost Draw, Winter Edge');
     expect(blue).toContain(
       '<td><kbd class="k">K</kbd> <kbd class="k">K</kbd> <kbd class="k">K</kbd> <kbd class="k">J</kbd></td><td>Shatterpoint</td>',
     );
     expect(blue).toContain('Shatters ice');
-    const moss = movesHtml({ weaponId: 'axe', heroId: 'moss', touch: true });
+    const moss = movesHtml({ heroId: 'moss', touch: true });
     expect(moss).toContain(
       'Air <kbd class="k">HEAVY</kbd> <kbd class="k">ATTACK</kbd></td><td>Seedfall',
     );
     expect(moss.match(/Shade technique/g)).toHaveLength(4);
   });
 
-  it("shows a bare-handed hero's own moves and combos, whatever weapon was picked", () => {
-    const help = { heroId: 'breakspin', touch: false };
-    const html = movesHtml({ ...help, weaponId: 'axe' });
-    expect(html).toBe(movesHtml({ ...help, weaponId: 'fists' }));
-    expect(html).not.toContain('id="wTabs"');
+  it("shows a bare-handed hero's own moves and combos", () => {
+    const html = movesHtml({ heroId: 'breakspin', touch: false });
     expect(html).toContain('Own techniques: Side Kick, ');
     expect(html).toContain('Axe Kick, Windmill, then Flying Kick with a fire shadow behind it');
     expect(html).toContain(WEAPONS.fists.description);
@@ -80,8 +81,7 @@ describe('help text', () => {
   });
 
   it('names the weapon a hero has of his own, not the one his moves grew from', () => {
-    const html = movesHtml({ heroId: 'redstorm', weaponId: 'axe', touch: false });
-    expect(html).not.toContain('id="wTabs"');
+    const html = movesHtml({ heroId: 'redstorm', touch: false });
     expect(html).toContain('<b>Hook.</b> A crimson hook on a long chain.');
     expect(html).not.toContain(WEAPONS.sword.description);
     expect(html).toContain('Own techniques: Pull and Kick, Red Whirl, Storm Rise, Diving Hook.');

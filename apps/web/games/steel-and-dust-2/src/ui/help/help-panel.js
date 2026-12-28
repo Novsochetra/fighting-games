@@ -24,7 +24,7 @@ function bodyHtml(state, { game, ui, layout }) {
       controlsHtml({ touch, stick: game.settings.stick, dpad: steersWithDpad(layout.padLayout()) }),
 
     combos: () => combosHtml(shown),
-    moves: () => movesHtml({ ...shown, weaponId: state.weapon, ownHeroId }),
+    moves: () => movesHtml({ ...shown, ownHeroId }),
     tips: tipsHtml,
     sounds: soundTestHtml,
   };
@@ -34,13 +34,12 @@ function bodyHtml(state, { game, ui, layout }) {
 
 const PICKS = [
   ['tab', (tab) => ({ tab, demo: null })],
-  ['w', (weapon) => ({ weapon })],
   ['demoHero', (demoHero) => ({ demoHero, demo: null })],
   ['demo', (demo) => ({ demo })],
 ];
 
 export function createHelpPanel({ tabs, body, game, ui, layout, demoStage }) {
-  const state = { tab: 'controls', weapon: 'fists', demoHero: null, demo: null };
+  const state = { tab: 'controls', demoHero: null, demo: null };
 
   return {
     state,

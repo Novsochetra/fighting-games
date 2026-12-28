@@ -27,11 +27,7 @@ export function setUpDemo(game, demo) {
   Object.assign(game, { mode: 'play', crates: [], ultMeter: ULT_MAX });
   game.player.x = HERO_X;
 
-  const { raiders = NEAR, weapon } = demo;
-  if (weapon) {
-    game.player.weapon = { id: weapon, durability: Infinity };
-  }
-
+  const { raiders = NEAR } = demo;
   raiders.forEach((offset) => placeRaider(game, HERO_X + offset));
 }
 

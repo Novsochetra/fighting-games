@@ -41,4 +41,6 @@ export function demosOf(heroId) {
   ];
 }
 
+export const tunedDemo = (heroId, demo) => ({ ...demo, ...DEMOS[heroId].tuned?.[demo.id] });
+
 export const pickDemo = (demos, id) => demos.find((demo) => demo.id === id) ?? demos[0];

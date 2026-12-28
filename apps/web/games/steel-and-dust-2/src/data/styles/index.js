@@ -51,3 +51,5 @@ export function styleOf(heroId) {
 export function heroMoves(heroId, weaponId) {
   return STYLED_MOVES[heroById(heroId).id][weaponId];
 }
+
+export const ownMoves = (heroId) => heroMoves(heroId, heroById(heroId).weapon);

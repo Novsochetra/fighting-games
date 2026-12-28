@@ -1,5 +1,5 @@
-// Bokator fights bare-handed here, as he starts every run. `raiders` is how far from him his raiders
-// stand, and `waits` the ticks a step holds back so that its blow lands
+// `raiders` is how far from him his raiders stand, and `waits` the ticks a step holds back so that its
+// blow lands; `tuned` is the same for a demo of the Moves or Controls tab, by its id
 export const BOKATOR_DEMOS = {
   combos: [
     {
@@ -44,5 +44,6 @@ export const BOKATOR_DEMOS = {
     },
     AS: { tip: 'Start it high in the jump. He drops on the raider and bounces off.' },
   },
+  tuned: { S2: { raiders: [16, 74] } },
   ultimate: 'Use it when raiders stand all round you. He goes to each one.',
 };

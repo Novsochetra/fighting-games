@@ -111,14 +111,12 @@ describe('the demos of How to play', () => {
     playUntilLit(5);
   });
 
-  it('plays the moves of a hero with the weapon picked on the Moves tab', () => {
+  it('plays the moves of a hero on the Moves tab', () => {
     press('[data-tab="moves"]');
     press('[data-demo-hero="bokator"]');
     expect(picked()).toBe('L1');
 
-    press('[data-w="axe"]');
     press('[data-demo="K2"]');
-    expect(document.querySelector('[data-w="axe"]').getAttribute('aria-selected')).toBe('true');
     playUntilLit(2);
   });
 

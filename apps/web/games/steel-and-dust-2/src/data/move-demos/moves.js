@@ -1,5 +1,6 @@
 import { TECHNIQUE_ORDER } from '../move-list.js';
-import { heroMoves } from '../styles/index.js';
+import { ownMoves } from '../styles/index.js';
+import { tunedDemo } from './index.js';
 import { ultimateDemo } from './ultimate.js';
 
 // the presses that bring each move out; a blow in the air is shown on a raider thrown up for it
@@ -33,7 +34,7 @@ const MOVE_STEPS = {
 
 const CLOSE_TWO = [16, 34];
 
-// how far from the hero the raiders stand, so that the whole string lands with every weapon
+// how far from the hero the raiders stand, so that the whole string lands
 const PLACES = {
   L3: CLOSE_TWO,
   L4: CLOSE_TWO,
@@ -41,14 +42,8 @@ const PLACES = {
   K3: [22, 40],
   DA: [70],
   S1: [16],
-  S2: [16, 74],
   S3: [16, 40],
 };
-
-// the spear's heavy blows throw a raider too far off for the knee, which meets one further on
-const SPEAR_PLACES = { ...PLACES, S2: [34, 122] };
-
-const placesWith = (weapon) => (weapon === 'spear' ? SPEAR_PLACES : PLACES);
 
 const MOVE_KINDS = {
   light: ['L1', 'L2', 'L3', 'L4', 'L5', 'LLK', 'UL', 'DL'],
@@ -57,20 +52,19 @@ const MOVE_KINDS = {
   special: TECHNIQUE_ORDER,
 };
 
-const moveDemo = ({ id, kind, moves, weapon }) => ({
+const moveDemo = (id, kind, name) => ({
   id,
   kind,
-  name: moves[id].name,
+  name,
   steps: MOVE_STEPS[id],
-  raiders: placesWith(weapon)[id],
-  weapon,
+  raiders: PLACES[id],
 });
 
-export function moveDemosOf(heroId, weapon) {
-  const moves = heroMoves(heroId, weapon);
+export function moveDemosOf(heroId) {
+  const moves = ownMoves(heroId);
   const demos = Object.entries(MOVE_KINDS).flatMap(([kind, ids]) =>
-    ids.map((id) => moveDemo({ id, kind, moves, weapon })),
+    ids.map((id) => tunedDemo(heroId, moveDemo(id, kind, moves[id].name))),
   );
 
-  return [...demos, { ...ultimateDemo(heroId), kind: 'ultimate', weapon }];
+  return [...demos, { ...ultimateDemo(heroId), kind: 'ultimate' }];
 }

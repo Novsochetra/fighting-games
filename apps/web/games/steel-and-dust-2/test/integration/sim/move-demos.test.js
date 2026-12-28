@@ -1,9 +1,7 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { heroById } from '../../../src/data/heroes.js';
 import { basicDemosOf } from '../../../src/data/move-demos/basics.js';
 import { DEMO_HEROES, demosOf, pickDemo } from '../../../src/data/move-demos/index.js';
 import { moveDemosOf } from '../../../src/data/move-demos/moves.js';
-import { WEAPON_IDS } from '../../../src/data/weapons/index.js';
 import {
   missionAtPlace,
   openReleasedRoad,
@@ -16,24 +14,16 @@ import { createPlayingGame, runTicks } from '../../support/test-game.js';
 
 const LONGEST = 1200;
 const NOT_BLOWS = new Set(['runRight', 'runLeft', 'jump', 'leap', 'follow', 'dash', 'ult']);
-// he bounces off the raider the moment these land, so they never show as a blow that has landed, and
-// the kick before the falling elbow only opens it up, high over the raider
-const LANDS_UNSEEN = { AS: ['AK', 'AS'], ADK: ['ADK'], dive: ['ADK'] };
-// these weapons' heavy blows throw every raider out of the reach of the blow after them
-const OUT_OF_REACH = { 'sword S2': ['S2'], 'spear S1': ['S1'], 'spear S2': ['K2'] };
-
-const weaponsOf = (heroId) => {
-  const { keepsWeapon, weapon } = heroById(heroId);
-
-  return keepsWeapon ? [weapon] : WEAPON_IDS;
-};
+// he bounces off the raider the moment a dive lands, so it never shows as a blow that has landed, and
+// the heavy before the falling technique only opens it up, high over the raider
+const LANDS_UNSEEN = { AS: ['AK'], ADK: ['ADK'], dive: ['ADK'] };
+// the heroes who bounce off the raider with their falling technique too
+const OWN_UNSEEN = { bokator: { AS: ['AK', 'AS'] } };
 
 const demos = DEMO_HEROES.flatMap(({ id }) => [
   ...demosOf(id).map((demo) => [id, `combo ${demo.id}`, demo]),
   ...basicDemosOf(id).map((demo) => [id, `button ${demo.id}`, demo]),
-  ...weaponsOf(id).flatMap((weapon) =>
-    moveDemosOf(id, weapon).map((demo) => [id, `${weapon} ${demo.id}`, demo]),
-  ),
+  ...moveDemosOf(id).map((demo) => [id, `move ${demo.id}`, demo]),
 ]);
 
 const demoOf = (heroId, demoId) => pickDemo(demosOf(heroId), demoId);
@@ -73,14 +63,14 @@ describe('move demos in the fight itself', () => {
   beforeAll(() => openReleasedRoad());
   afterAll(() => openWholeRoad());
 
-  it.each(demos)('plays %s: %s to its end, and every blow lands', (heroId, label, demo) => {
+  it.each(demos)('plays %s: %s to its end, and every blow lands', (heroId, _, demo) => {
     const player = openDemo(heroId, demo);
     const { landed, order, hits } = playOnce(player);
     const blows = demo.steps.filter((step) => !NOT_BLOWS.has(step));
     const missed = blows.filter((step) => !landed.has(step));
 
     expect(order).toEqual(demo.steps);
-    expect(missed).toEqual(LANDS_UNSEEN[demo.id] ?? OUT_OF_REACH[label] ?? []);
+    expect(missed).toEqual(OWN_UNSEEN[heroId]?.[demo.id] ?? LANDS_UNSEEN[demo.id] ?? []);
     expect(hits > 0).toBe(player.game.fighters.length > 1);
     expect(player.game.arena).toBeNull();
   });

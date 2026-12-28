@@ -1,13 +1,11 @@
-import { heroById } from '../../data/heroes.js';
 import { basicDemosOf } from '../../data/move-demos/basics.js';
 import { demoHeroFor, demosOf, hasDemos, pickDemo } from '../../data/move-demos/index.js';
 import { moveDemosOf } from '../../data/move-demos/moves.js';
-import { weaponShown } from './moves.js';
 
 const DEMOS_OF_TAB = {
   controls: basicDemosOf,
   combos: demosOf,
-  moves: (heroId, weapon) => moveDemosOf(heroId, weaponShown(heroById(heroId), weapon)),
+  moves: moveDemosOf,
 };
 
 // the player's own hero first. The Moves tab lists the moves of any hero; the others have only the
@@ -25,5 +23,5 @@ export function demoShown(state, ownHeroId) {
     return null;
   }
 
-  return { heroId, demo: pickDemo(demos(heroId, state.weapon), state.demo) };
+  return { heroId, demo: pickDemo(demos(heroId), state.demo) };
 }

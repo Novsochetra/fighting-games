@@ -1,3 +1,4 @@
+import { tunedDemo } from './index.js';
 import { ultimateDemo } from './ultimate.js';
 
 const NOBODY = [];
@@ -91,7 +92,7 @@ const BASICS = [
 ];
 
 export const basicDemosOf = (heroId) => [
-  ...BASICS,
+  ...BASICS.map((demo) => tunedDemo(heroId, demo)),
   {
     ...ultimateDemo(heroId),
     kind: 'ultimate',

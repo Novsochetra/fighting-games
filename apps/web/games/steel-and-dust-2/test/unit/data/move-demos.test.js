@@ -60,11 +60,10 @@ describe('move demos', () => {
   });
 
   it('shows every move in the list once, and the ultimate, with keys to press', () => {
-    const demos = moveDemosOf('bokator', 'spear');
+    const demos = moveDemosOf('bokator');
     const ids = demos.map(({ id }) => id);
 
     expect(ids.toSorted()).toEqual([...MOVE_ORDER, ...TECHNIQUE_ORDER, 'ult'].toSorted());
-    expect(demos.every(({ weapon }) => weapon === 'spear')).toBe(true);
     expect(demos.flatMap(({ steps }) => steps).filter((step) => !DEMO_PRESSES[step])).toEqual([]);
   });
 
