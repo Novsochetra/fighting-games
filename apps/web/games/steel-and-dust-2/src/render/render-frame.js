@@ -14,6 +14,7 @@ import { missionOf } from '../sim/stage/mission.js';
 import { sceneLoaded } from './scene-loaded.js';
 import { coverShakenEdges } from './shake-edges.js';
 import { backdropFor } from './scene/backdrop.js';
+import { drawEclipseLight } from './scene/eclipse/draw-light.js';
 import { drawZoneGrade } from './scene/zone-grade.js';
 
 // the title has no run to show, and once the last mission clears the run is over: the credits and
@@ -44,7 +45,8 @@ export function drawFight(game, view) {
   drawRoad(painter, { view, scene });
 
   context.setTransform(RENDER_SCALE, 0, 0, RENDER_SCALE, 0, 0);
-  drawZoneGrade(painter, scene);
+  // a road whose sun is eaten has one light for all its zones, in place of a grade for each
+  (scene.backdrop?.eclipse ? drawEclipseLight : drawZoneGrade)(painter, scene);
   drawScreenFlashes(painter, game);
   drawVignette(painter, game, view);
 }

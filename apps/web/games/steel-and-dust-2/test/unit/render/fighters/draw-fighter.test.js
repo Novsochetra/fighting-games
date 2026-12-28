@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { BODY_ART } from '../../../../src/art/weapon-art.js';
+import { ENEMY_SPRITES } from '../../../../src/data/enemies/enemy-sprites.js';
+import { YIELDING } from '../../../../src/data/wall-soldiers.js';
 import { drawFighter } from '../../../../src/render/fighters/draw-fighter.js';
 import { loadEnemySprites } from '../../../../src/render/fighters/enemy-sheets.js';
 import { createFighter } from '../../../../src/sim/fighters/create-fighter.js';
@@ -13,13 +15,15 @@ const enemySheets = loadEnemySprites({
   baseUrl: '',
 });
 
+const pictureOf = (kind) => ENEMY_SPRITES[kind].file.split('/').at(-1);
+
 function drawn(kind, fields = {}) {
   const { painter, log } = recordingPainter();
   const fighter = { ...createFighter('enemy', kind, 200, ROAD), joints: {}, ...fields };
   drawFighter(painter, { fighter, sheet: null, enemySheets, tickCount: 0, floor: ROAD });
 
   return {
-    isSeen: log.some((call) => call.startsWith(`drawImage(img(${kind}.png)`)),
+    isSeen: log.some((call) => call.startsWith(`drawImage(img(${pictureOf(kind)})`)),
     shadows: drawnRects(log).filter(({ color }) => color === BODY_ART.shadow),
   };
 }
@@ -37,6 +41,7 @@ describe('a boss who is beaten', () => {
     expect(seenAt('yeak')).toEqual(blinking);
     expect(seenAt('yeak', { yielding: { phase: 'bow', time: 40, sunk: 0 } })).toEqual(ticks);
     expect(seenAt('singha', { resting: { step: 'shake', time: 40 } })).toEqual(ticks);
+    expect(seenAt('stonespear', { goingHome: { parts: YIELDING, time: 20 } })).toEqual(ticks);
   });
 });
 

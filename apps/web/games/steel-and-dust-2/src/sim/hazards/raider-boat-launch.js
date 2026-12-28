@@ -4,6 +4,7 @@ import { leadHero } from '../coop/heroes.js';
 import { spawnEnemy, spawnRaiderAt } from '../stage/spawn-enemy.js';
 import { currentZone } from '../stage/mission.js';
 import { nearestConvoyBoat } from './boat-motion.js';
+import { takeNiche, withNiches } from './boat-niches.js';
 import { decksOf, roofed } from './boat-roofs.js';
 import { placeOnCart } from './cart-crew.js';
 import { cartHasRoom, cartStart, isCart, keepsBerth } from './cart-places.js';
@@ -105,6 +106,7 @@ function board(game, boat, kind) {
   const raider = spawnRaiderAt(game, kind, placeAboard(boat));
   boat.raiders.push(raider);
   raider.aboard = boat;
+  takeNiche(boat, raider);
 }
 
 // a raider due in on the lake comes in standing in an engine boat from its side of the screen,
@@ -127,7 +129,7 @@ export function launchRaiderBoat(game, { kind, side, boat: wanted }) {
 
   const { crew, seats } = wholeCrew(game, { kind, plan });
   const startOf = isCart(plan) ? cartStart : offScreenStart;
-  const boat = roofed({ ...plan, x: startOf(game, plan), raiders: [], seats });
+  const boat = withNiches(roofed({ ...plan, x: startOf(game, plan), raiders: [], seats }));
   crew.forEach((one) => board(game, boat, one));
   game.boats.push(boat);
   target.lastCart = isCart(plan) ? plan.kind : null;

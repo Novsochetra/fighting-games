@@ -11,7 +11,9 @@ import { FALSE_NAGA_MARKS } from './false-naga-hazards.js';
 import { drawKnife } from './knife.js';
 import { drawRainMark } from './krut-hazards.js';
 import { drawReed, drawRisingDiver } from './lurkers.js';
+import { drawDuskMark } from './hive-titan-hazards.js';
 import { drawLandingShadow, drawRoadMark } from './rock-hazards.js';
+import { drawStoneSack } from './stone-sack.js';
 import { drawStoneFaceLight } from './stone-face-draw.js';
 import { drawStrikeMark } from './storm-hazards.js';
 
@@ -66,6 +68,7 @@ const DRAW_SHOT = {
   dropMark: drawDropMark,
   mound: drawMound,
   lurker: drawReed,
+  stoneSack: drawStoneSack,
   ...BOSS_HAZARD_DRAWERS,
 };
 
@@ -95,6 +98,7 @@ const GROUND_MARK = {
   figRoot: drawRootMark,
   spout: drawSpoutMark,
   ...FALSE_NAGA_MARKS,
+  duskStone: drawDuskMark,
   // under the fighters and the water before the road, which hide what of him is still below
   lurker: drawRisingDiver,
   krutRain: drawRainMark,

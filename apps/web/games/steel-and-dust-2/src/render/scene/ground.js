@@ -9,6 +9,7 @@ import {
   zoneGroundStretches,
 } from './zone-grounds.js';
 import { sheetsLap } from '../tiles/sheet-lap.js';
+import { burnsFor } from './eclipse/passed-lamps.js';
 import { groundShade } from '../tiles/stretch-shading.js';
 import { drawTileStretches, tileStretches } from '../tiles/tile-stretches.js';
 import { daybreakLook } from './daybreak.js';
@@ -51,6 +52,7 @@ function tileLook({ backdrop, tick, colors, game, mission }) {
 
 function weatherLook(game, backdrop) {
   return {
+    burns: game && burnsFor(game),
     gusting: game ? windState(game).phase === 'gusting' : false,
     turned: turnShare(game) > 0,
     daybreak: daybreakLook(game, {

@@ -13,7 +13,9 @@ import {
 } from './root-hazards-layout.js';
 import { layoutShallows } from './shallows-layout.js';
 import { layoutSlabs } from './slabs-layout.js';
+import { layoutSwingBlocks } from './swing-blocks-layout.js';
 import { groundAt, highestSurfaceAt } from './terrain.js';
+import { layoutWallPlaces } from './wall-places.js';
 import { layoutTopples } from './topples-layout.js';
 
 // what else a thing of a zone's list is, said last: an object, or a name alone for the usual one of them (`key`)
@@ -84,6 +86,8 @@ export function layoutRoadProps(zoneSpecs, zones, terrain) {
     lures: layoutLures(zoneSpecs, zones),
     luresBelow: layoutLuresBelow(zoneSpecs, zones),
     lamps: layoutLamps(zoneSpecs, zones),
+    wallPlaces: layoutWallPlaces(zoneSpecs, zones),
+    swingBlocks: layoutSwingBlocks(zoneSpecs, zones, terrain),
     ...layoutLakeProps(zoneSpecs, zones, terrain),
   };
 }

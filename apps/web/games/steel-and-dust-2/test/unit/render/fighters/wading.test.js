@@ -1,6 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import { ENEMY_TYPES } from '../../../../src/data/enemies/enemy-types.js';
-import { standOf, wadingDrop, waterlineOf } from '../../../../src/render/fighters/wading.js';
+import {
+  drawWaders,
+  standOf,
+  wadingDrop,
+  waterlineOf,
+} from '../../../../src/render/fighters/wading.js';
 import { drawFoamCollar, drawRunOff } from '../../../../src/render/fighters/water-off-him.js';
 import { drawnRects, offGrid, recordingPainter } from '../fx/fx-recorder.js';
 
@@ -87,5 +92,16 @@ describe('the water a wader wears', () => {
     expect(rects.length).toBeGreaterThan(100);
     expect(offGrid(rects)).toEqual([]);
     expect(rects.every(({ y, height }) => y + height <= 148)).toBe(true);
+  });
+});
+
+describe('a boss who is only a head and two claws', () => {
+  it('is not drawn as one who wades, for all that he stands behind the road as they do', () => {
+    const { painter, log } = recordingPainter();
+    const titan = { ...boss(), def: ENEMY_TYPES.hiveTitan };
+    const game = { fighters: [titan], summons: [], terrain: {}, tickCount: 1 };
+    drawWaders(painter, { game, view: {}, mission: { zones: [] }, cameraX: 0 });
+
+    expect(log).toEqual([]);
   });
 });

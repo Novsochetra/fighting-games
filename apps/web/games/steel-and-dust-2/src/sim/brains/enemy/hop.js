@@ -113,6 +113,18 @@ export function hop(game, raider, { toX, faceX, rise }) {
   raider.ai.hopWait = HOP_WAIT;
 }
 
+// a man of stone (`heavyFooted`) throws himself over low and fast, no higher than it takes to come
+// down on the far side
+const STONE_SPEED = 3.1;
+const LOWEST = 2.4;
+const lowestLift = (travel) =>
+  Math.min(-HOP_VY, Math.max(LOWEST, (travel * GRAVITY) / (2 * STONE_SPEED) + GRAVITY));
+
+const leapOf = ({ heavyFooted }, travel) =>
+  heavyFooted
+    ? { lift: lowestLift(travel), most: STONE_SPEED }
+    : { lift: -HOP_VY, most: LEAP_SPEED };
+
 // a hop that comes down on the spot `toX` away at the height it left from, however far that is
 export function leap(game, raider, toX) {
   if (holdOnGround(game, raider)) {
@@ -120,11 +132,12 @@ export function leap(game, raider, toX) {
   }
 
   const travel = toX - raider.x;
-  const { land } = hopTimes(0);
+  const { lift, most } = leapOf(raider.def, Math.abs(travel));
+  const land = Math.floor((2 * lift) / GRAVITY);
 
   jump(game, raider, {
-    vy: HOP_VY,
-    vx: Math.sign(travel) * Math.min(LEAP_SPEED, Math.abs(travel) / land),
+    vy: -lift,
+    vx: Math.sign(travel) * Math.min(most, Math.abs(travel) / land),
   });
 
   raider.ai.hopWait = HOP_WAIT;

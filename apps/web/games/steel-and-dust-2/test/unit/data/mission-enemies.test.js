@@ -31,6 +31,18 @@ describe('the enemies a mission can call onto its road', () => {
     expect(kinds).toEqual(expect.arrayContaining([...standing, 'singha', 'singhaMoss']));
   });
 
+  it('are also the soldiers carved in its walls, whom no wave has to name', () => {
+    const mission = MISSIONS[FIREFLY_HOLLOW];
+    const { wallPlaces } = mission;
+    expect(missionEnemyKinds(FIREFLY_HOLLOW)).not.toContain('stonedrum');
+
+    mission.wallPlaces = [{ kind: 'stonedrum', x: 100, y: 178, facing: 1, zone: 0 }];
+    const kinds = missionEnemyKinds(FIREFLY_HOLLOW);
+    mission.wallPlaces = wallPlaces;
+
+    expect(kinds).toContain('stonedrum');
+  });
+
   it('are known enemies, each drawn from a sheet', () => {
     MISSIONS.forEach((mission, index) => {
       for (const kind of missionEnemyKinds(index)) {

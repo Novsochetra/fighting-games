@@ -1800,10 +1800,12 @@ length.
   zone's edges to the 8 px cells. Ta Prohm's zones have one each, their stones 24 or 32 px
   long in courses of 16, cut with their caps and plants from pictures made in ChatGPT by
   `concepts/stages/ta-prohm/scripts/chatgpt_<zone>.py`.
-- An autotile kit (`autotile: true`: Koh Ker, Phnom Da, Sambor Prei Kuk, Beng Mealea, Preah Khan)
+- An autotile kit (`autotile: true`: Koh Ker, Phnom Da, Sambor Prei Kuk, Beng Mealea, Preah Khan,
+  Banteay Chhmar)
   lays ground, blocks and `tile` decks as one grid of half blocks and picks each cell's piece from its
   neighbours (`auto-grid.js`, `auto-pieces.js`), so a cave, a step and a ledge come out of the same
-  stone. A strip kit (`strip`, every zone of Phnom Da, Sambor Prei Kuk, Beng Mealea and Preah Khan)
+  stone. A strip kit (`strip`, every zone of Phnom Da, Sambor Prei Kuk, Beng Mealea, Preah Khan and
+  Banteay Chhmar)
   has clear rims: its material is one tile (`fill-<name>.png`) laid in the world's own pixels under
   them, its variants are painted runs taken by their place, and `fringe`
   hangs one strip (`fringe-<name>.png`) under every underside, growing in from open ends and stopping
@@ -2359,7 +2361,7 @@ Long sessions must not grow:
   more than three are ever held. All songs of a road share a key, as they share the answers.
 - A zone may name its weather sound (`ambience`: `rain`, `water`, `cave`, `thunder`;
   `src/audio/live/weather.js`). In Steel & Dust 2 it may also name `wind`, `dryWind` (Preah Khan's, with
-  sand in it, which rises with each gust of the zone's own `wind`), `frogs`, `insects`, `echo` (how
+  sand in it, which rises with each gust of the zone's own `wind`), `frogs`, `insects`, `crickets`, `echo` (how
   much of every blow the walls give back) and `calls` (bats, a bell, a creaking boat, each about every
   so many seconds, hushed in a fight). Its few loops are made once, one by one as the road starts,
   eased by where the screen is between two zones, silent out of play and let go on the title or on a

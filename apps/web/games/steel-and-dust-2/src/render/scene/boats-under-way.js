@@ -59,7 +59,10 @@ const isDrawnAlong = (boat) =>
   sailing(boat.target);
 
 export function boatsWithWakes({ boats, cameraX }) {
-  return boats.filter((boat) => (sailing(boat) || isDrawnAlong(boat)) && isSeen(boat, cameraX));
+  // the stone boats lay their own water (bc-boats/)
+  const wakes = (boat) => !BOAT_KINDS[boat.kind]?.ownWater && (sailing(boat) || isDrawnAlong(boat));
+
+  return boats.filter((boat) => wakes(boat) && isSeen(boat, cameraX));
 }
 
 // a boat hauled over on a rope leaves a wake, and no wave at its bow, nor does one poled off

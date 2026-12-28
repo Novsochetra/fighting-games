@@ -119,7 +119,8 @@ function wade(game, fighter) {
 // platform only catches what comes down onto it from above. The screen edge moves the fighter
 // before the landing check, or a scrolling camera drags a falling body into a slope.
 export function applyPhysics(game, fighter) {
-  if (fighter.state === 'ult') {
+  // the wall holds a soldier who is still in it or steps between it and the road (sim/wall/)
+  if (fighter.state === 'ult' || fighter.inStone) {
     return;
   }
 

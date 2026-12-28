@@ -3,6 +3,7 @@ import { surfaceAt } from '../../data/missions/floods.js';
 import { floodSplash, goldMotes } from '../fx/flood-fx.js';
 import { addSparks } from '../fx/particles.js';
 import { currentZone } from '../stage/mission.js';
+import { updateHiveTitanEnd } from './hive-titan/end.js';
 import { endOfAp } from './ap-end.js';
 import { FALSE_NAGA_END } from './false-naga-end.js';
 import { endOfKrut } from './krut/calm.js';
@@ -122,6 +123,12 @@ const OWN_ENDS = { ap: endOfAp, krut: endOfKrut };
 // beaten, he is not killed: he bows to the hero, wades to the pedestal he came down from, climbs it
 // and is stone again; a road with no pedestal of his takes him back under the flood
 export function updateYielding(game, boss) {
+  if (boss.def.apart) {
+    updateHiveTitanEnd(game, boss);
+
+    return;
+  }
+
   const { yielding } = boss;
   const ownEnd = OWN_ENDS[boss.def.yields.ends];
   if (ownEnd) {

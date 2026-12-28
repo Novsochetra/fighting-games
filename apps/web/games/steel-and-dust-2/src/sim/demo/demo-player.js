@@ -113,6 +113,14 @@ function noteStep(player) {
   }
 }
 
+// the fight goes on open ground, and the road is drawn with all that stands on its terraces
+function tickOnOpenGround(game) {
+  const { terrain } = game;
+  game.terrain = game.openGround;
+  tick(game);
+  game.terrain = terrain;
+}
+
 export function createDemoPlayer(game, demo) {
   const player = { game, demo, ...FROM_THE_START };
 
@@ -123,7 +131,7 @@ export function createDemoPlayer(game, demo) {
       }
 
       advance(player);
-      tick(game);
+      tickOnOpenGround(game);
       noteStep(player);
     },
   });

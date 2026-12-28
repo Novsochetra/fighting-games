@@ -15,6 +15,7 @@ import { LURE_SOUNDS } from './lure-sounds.js';
 import { MENU_SOUNDS } from './menu-sounds.js';
 import { MOAT_SOUNDS } from './moat-sounds.js';
 import { PROW_SOUNDS } from './prow-sounds.js';
+import { HIVE_TITAN_SOUNDS } from './hive-titan-sounds.js';
 import { SIGNATURE_SOUNDS } from './signature-sounds.js';
 import { SUMMARY_SOUNDS } from './summary-sounds.js';
 import { TEMPLE_FIELD_SOUNDS } from './temple-field-sounds.js';
@@ -48,6 +49,7 @@ export const LIVE_SOUNDS = {
   ...BALAHA_SOUNDS,
   ...PROW_SOUNDS,
   ...DUST_SOUNDS,
+  ...HIVE_TITAN_SOUNDS,
 };
 
 export function isLiveSound(key) {

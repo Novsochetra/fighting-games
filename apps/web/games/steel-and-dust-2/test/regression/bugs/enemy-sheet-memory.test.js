@@ -12,9 +12,9 @@ import { TrackedImage } from '../../support/tracked-image.js';
 const GAME_ROOT = join(import.meta.dirname, '../../../');
 const MEGABYTE = 1024 * 1024;
 // every road's sheets together, which no run holds at once (enemy-sheets-per-mission.test.js keeps a
-// run's at 26), so this limit rises as roads bring raiders and bosses of their own: Krut's open wings
-// alone take 11.7
-const MOST_MEGABYTES = 96;
+// run's at 27), so this limit rises as roads bring raiders and bosses of their own: Krut's open wings
+// alone take 11.7, and the Hive Titan's face and hands with the eclipse road's five raiders 9
+const MOST_MEGABYTES = 106;
 const LEAST_PAINTED = 0.25;
 
 // every sheet the game can load, whichever road asks for it

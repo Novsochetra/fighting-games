@@ -1,0 +1,26 @@
+Make sixteen pixel art pictures of one video game boss with your image generation tool, one at a time, in the order below. Save each as a PNG file in /private/tmp/claude-501/s/892901101939/scratchpad/pics/boss/ under the name given.
+Read only this file and the reference pictures in /private/tmp/claude-501/s/892901101939/scratchpad/pics/refs/ . Do not change, run or read anything else on this computer, do not use the Downloads folder and do not control any app. If a limit stops you, stop and say which pictures are done.
+
+THE BOSS is the machine in refs/reahu-machine.png: a colossal ancient alien eclipse machine with a Khmer demon face, dark slate-teal carved plates, gold bronze trim, amber light in the seams, floating bronze crown rings, black-sun eyes, an iris of black blades as mouth. Use that picture as the reference for EVERY picture and keep the design, the colours, the pixel size, the light from the upper left and the outline exactly.
+
+RULES FOR EVERY PICTURE: crisp 1990s arcade pixel art, hard square pixels, no blur, no smooth gradients. Flat solid magenta background #FF00FF and nothing else. No text. Nothing cut off at the edges: leave a clear margin on all sides. No light rays or glow painted on the magenta: light stays inside the outline.
+
+HEADS, pictures 1 to 11: ONLY THE HEAD, no hands, square picture, straight from the front. The head has the same size, the same place and the same outline in every one, as frames of one animation: change only what is said.
+1. head-calm.png: at rest: the mouth iris nearly shut, only a small dark hole in its middle; the black-sun eyes with a thin corona; seams a soft amber.
+2. head-turn.png: the same as 1, but the three crown rings have turned and tilted a little and the seams are a little brighter.
+3. head-wrath.png: furious: the brows pushed down hard over the eyes, the coronas of the eyes bigger and hotter, the seams bright, the plates of the face pushed a little apart, the iris nearly shut.
+4. head-open-1.png: furious as 3, the mouth iris one third open.
+5. head-open-2.png: furious, the iris two thirds open, the lower jaw plates slid down a little.
+6. head-open-3.png: furious, the iris fully open: a huge round black hole ringed by a thin white-gold corona, the blades drawn back to the rim, the jaw plates slid down as far as they go.
+7. head-full.png: a captured sun shut inside: the iris shut tight, blazing white-gold light through every gap between its blades, the cheek plates pushed outwards, all seams blazing.
+8. head-blow.png: the iris open to a small round bright white-gold hole, the lips pushed forward round it, brows raised.
+9. head-stun.png: knocked out: the eyes only half open, their coronas gone out to a dull ember, the crown rings hanging crooked and low, most seams dark, the iris hanging loose, half open and dark.
+10. head-peace.png: at peace: the eyes shut by smooth carved lids, brows calm and high, the mouth iris closed like a lotus bud, seams a faint warm glow, crown rings level and low.
+11. head-carving.png: the same face as 10 as a plain old stone relief: all grey-buff sandstone, no light, no metal, a little moss.
+
+HANDS, pictures 12 to 16: his RIGHT hand only, of the same floating plates with gold rings between the joints and a broad gold cuff at the wrist, no arm. refs/reahu-hands-a.png and refs/reahu-hands-b.png show the poses, from an old design: take only the pose from them, never the look. Exactly two poses side by side in each picture, a wide gap between them, the hand at the same size in all five pictures.
+12. hands-1.png: the hand hanging relaxed, back of the hand to us, fingers down; the clenched fist hanging, knuckles down, seams blazing, about to fall.
+13. hands-2.png: the fist pressed on the ground, wide and flat underneath; the hand lying open on its back on the ground, palm to us, the black-sun disc in the palm bare and burning.
+14. hands-3.png: the hand on its edge like a wall, fingers up, seams blazing; the hand leaning forward flat and low, fingers first to the left, sweeping over the ground.
+15. hands-4.png: the hand lying limp on the ground, palm down, fingers spread, seams dark; the hand lying limp, palm down, plates apart and amber light bursting out of the cracks.
+16. hands-5.png: the hand cupped, palm up, as if it holds something; the open hand raised, palm to us, the black-sun disc in the palm.

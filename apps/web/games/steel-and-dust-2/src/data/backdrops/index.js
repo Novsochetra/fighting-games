@@ -1,5 +1,6 @@
 import { ANGKOR_WAT } from './angkor-wat.js';
 import { BAMBOO_PASS } from './bamboo-pass.js';
+import { BANTEAY_CHHMAR } from './banteay-chhmar.js';
 import { BANTEAY_SREI } from './banteay-srei.js';
 import { BAYON } from './bayon.js';
 import { BENG_MEALEA } from './beng-mealea.js';
@@ -59,4 +60,5 @@ export const PAINTED_BACKDROPS = {
   bengMealea: BENG_MEALEA,
   neakPean: NEAK_PEAN,
   preahKhan: PREAH_KHAN,
+  banteayChhmar: BANTEAY_CHHMAR,
 };

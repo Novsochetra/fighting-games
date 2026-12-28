@@ -18,6 +18,7 @@ import { drawGuardianBehind, drawGuardianOver } from './guardian-light.js';
 import { drawHair } from './hair-at-stone.js';
 import { hitTint, washOf } from './hit-wash.js';
 import { drawMirages } from './mirages.js';
+import { drawStoneGlow } from '../wall/stone-glow.js';
 import { isBossWindingUp, isTelegraphing } from './windup.js';
 
 function drawAfterimages(painter, sheets, fighter) {
@@ -149,5 +150,6 @@ export function drawSpriteEnemy(painter, options) {
   drawFigure(painter, options, at);
   drawGuardianOver(painter, { fighter, tickCount });
   drawApOver(painter, { ...options, at });
+  drawStoneGlow(painter, sheets, { fighter, at, tickCount });
   drawTells(painter, options, at);
 }

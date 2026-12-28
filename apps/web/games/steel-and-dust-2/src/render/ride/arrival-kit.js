@@ -11,7 +11,11 @@ export function kitLine({ ride, art, offsetY }) {
   return art?.kitCourses ? offsetY + ride.to.floor + art.kitCourses * TILE : null;
 }
 
-export function clipAboveKitLine(context, line) {
+// the zone left under open sky is cut off at its own screen's foot for a ride that asks (`cutsFoot`), or the
+// ground that goes on under it would hide the wall the ride goes down
+export const footLine = ({ art, offsetY }) => (art?.cutsFoot ? offsetY + VIEW_HEIGHT : null);
+
+export function clipAboveLine(context, line) {
   if (line === null) {
     return;
   }

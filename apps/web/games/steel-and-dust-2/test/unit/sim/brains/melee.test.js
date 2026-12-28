@@ -28,6 +28,12 @@ describe('a raider with his turn to strike', () => {
     expect(thinking('oarsman', { distance: 34, roll: 1 })).toBe('oarSweep');
   });
 
+  it('strikes with the second blow of his type now and then, where it has one', () => {
+    expect(thinking('stonespear', { distance: 30, roll: 0.37 })).toBe('stoneSweep');
+    expect(thinking('stonespear', { distance: 30, roll: 0.39 })).toBe('stoneThrust');
+    expect(thinking('diver', { distance: 30, roll: 0 })).toBe('fishSpear');
+  });
+
   it('goes for one just out of reach now and then, as often as his type says', () => {
     expect(thinking('diver', { distance: 60, roll: 0.039 })).toBe('spearRush');
     expect(thinking('poler', { distance: 60, roll: 0.029 })).toBe('poleVault');

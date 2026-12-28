@@ -114,6 +114,35 @@ describe('a fire basket the morning puts out', () => {
   });
 });
 
+describe('a lamp that waits to be passed', () => {
+  const lamp = {
+    art: {
+      image: image('unlit'),
+      frames: [{ ready: true, image: image('flame') }],
+      period: 6,
+      wakes: 'passed',
+    },
+    left: 50,
+    top: 40,
+  };
+
+  function shown(look) {
+    const { context, log } = createRecordingContext(null);
+    drawLive(context, { live: [lamp], look: { tick: 0, ...look } });
+
+    return log.filter((call) => call.startsWith('drawImage('));
+  }
+
+  it('stands dark until it burns, and then in its flame', () => {
+    expect(shown({ burns: () => false })).toEqual(['drawImage(unlit,50,40)']);
+    expect(shown({ burns: (piece) => piece === lamp })).toEqual(['drawImage(flame,50,40)']);
+  });
+
+  it('stands dark on a road that lights none', () => {
+    expect(shown({})).toEqual(['drawImage(unlit,50,40)']);
+  });
+});
+
 describe('a thing that hovers on its wings', () => {
   const frame = { ready: true, image: image('dragonfly') };
   const dragonfly = {

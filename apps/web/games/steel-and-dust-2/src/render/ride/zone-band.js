@@ -3,14 +3,14 @@ import { createCameraTransform } from '../camera-transform.js';
 import { drawScene } from '../draw-scene.js';
 import { drawZoneScenes } from '../scene/zone-scenes.js';
 import { drawFighters } from '../draw-fighters.js';
-import { clipAboveKitLine } from './arrival-kit.js';
+import { clipAboveLine } from './arrival-kit.js';
 
 // how a ride's art draws the zone left and the zone ahead: whoever waits in the zone ahead is seen as it
 // comes, or he would be there all at once where the ride ends
-export const bandLook = (art, { isAhead, kitLine }) => ({
+export const bandLook = (art, { isAhead, cutLine }) => ({
   openAir: Boolean(art?.openAir),
   grounded: Boolean(art?.carryLayers),
-  kitLine: isAhead ? kitLine : null,
+  cutLine,
   waiting: isAhead,
 });
 
@@ -20,8 +20,8 @@ export const bandLook = (art, { isAhead, kitLine }) => ({
 // air, and what hangs off it a screen away still rides with it; its sky is laid apart and still
 // (open-sky.js); a ride that asks (`carryLayers`) has each band carry the layers that stand on its
 // zone's ground (`grounded`), so the zone left takes them away with it and the zone ahead brings
-// its own, and nothing comes or goes at either end of the ride; an arriving band stops at its
-// ride's `kitLine`, the shaft's painting carrying on under it
+// its own, and nothing comes or goes at either end of the ride; a band stops at its `cutLine`, the
+// shaft's painting carrying on under it
 export function drawZoneBand(painter, { view, scene, cameraX, offsetY, openAir, ...band }) {
   if (Math.abs(offsetY) >= VIEW_HEIGHT * (openAir ? 2 : 1)) {
     return;
@@ -35,7 +35,7 @@ export function drawZoneBand(painter, { view, scene, cameraX, offsetY, openAir, 
     context.rect(0, offsetY, VIEW_WIDTH, VIEW_HEIGHT);
     context.clip();
   } else {
-    clipAboveKitLine(context, band.kitLine ?? null);
+    clipAboveLine(context, band.cutLine ?? null);
   }
 
   const setLayer = createCameraTransform(context, scene.game, offsetY);

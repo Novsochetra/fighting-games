@@ -4,6 +4,7 @@ import { acrossFlood, isInGold } from '../../sim/bosses/yield-frames.js';
 import { drawBeyondBursts } from '../fx/summons.js';
 import { dimForBossUltimate, isBossUltimate } from './boss-ultimate.js';
 import { drawFighter } from './draw-fighter.js';
+import { drawHiveTitanBehind, isHiveTitan } from './hive-titan/draw-hive-titan.js';
 import { drawFalseNaga } from './false-naga.js';
 import { cutByWater, drawRingAhead, drawRingBehind } from './wade-ring.js';
 import { drawFoamCollar, drawRunOff } from './water-off-him.js';
@@ -129,7 +130,8 @@ function drawWader(painter, { game, view, mission, fighter, cameraX }) {
 
 // one who wades stands in the flood behind the road he fights beside, and is drawn under it
 export function drawWaders(painter, scene) {
-  for (const fighter of scene.game.fighters.filter(wades)) {
+  drawHiveTitanBehind(painter, scene);
+  for (const fighter of scene.game.fighters.filter((each) => wades(each) && !isHiveTitan(each))) {
     const draw = fighter.def.inPools ? drawFalseNaga : drawWader;
     draw(painter, { ...scene, fighter });
   }

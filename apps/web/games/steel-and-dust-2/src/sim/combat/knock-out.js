@@ -13,6 +13,7 @@ import { dropLoot, lootOf } from '../items/loot-drops.js';
 import { isMissionBoss } from '../stage/mission.js';
 import { isFightOver, startLootTime } from '../stage/loot-time.js';
 import { besideBody } from './beside-body.js';
+import { startYieldingHome } from '../wall/going-home.js';
 import { endCombo } from './combo.js';
 import { shout } from './sounds.js';
 
@@ -56,13 +57,13 @@ function slowIfLast(game) {
   }
 }
 
-// one who yields is only stopped: nothing bursts off him
+// one who yields is only stopped, and one who goes home as light is not killed: nothing bursts off them
 function fall(game, enemy) {
   const { yields } = enemy.def;
   game.io.sfx(yields?.sound ?? 'ko', false, { x: enemy.x });
   if (yields) {
     startYielding(enemy);
-  } else {
+  } else if (!enemy.def.goesHome) {
     flashFall(game, enemy);
   }
 }
@@ -123,6 +124,7 @@ export function knockOut(game, struck, direction) {
     return;
   }
 
+  const thrown = struck.airborne;
   fighter.state = 'ko';
   fighter.airborne = true;
   fighter.vy = -3.6;
@@ -131,6 +133,10 @@ export function knockOut(game, struck, direction) {
   fighter.koBounced = false;
   if (fighter.def?.wades || fighter.def?.yields) {
     holdFast(fighter);
+  }
+
+  if (fighter.def?.goesHome) {
+    startYieldingHome(fighter, { direction, thrown });
   }
 
   fighter.move = null;

@@ -1,0 +1,21 @@
+[
+  ["he-doorway-propped", "backdrops/banteay-chhmar/dress/he-doorway-propped.png", 5, 5, 75, 99],
+  ["he-pillar", "backdrops/banteay-chhmar/dress/he-pillar.png", 85, 5, 25, 84],
+  ["he-niche-1", "backdrops/banteay-chhmar/dress/he-niche-1.png", 115, 5, 57, 71],
+  ["he-niche-2", "backdrops/banteay-chhmar/dress/he-niche-2.png", 177, 5, 55, 71],
+  ["he-niche-3", "backdrops/banteay-chhmar/dress/he-niche-3.png", 237, 5, 54, 67],
+  ["he-pillar-low", "backdrops/banteay-chhmar/dress/he-pillar-low.png", 296, 5, 25, 60],
+  ["hide-roots", "backdrops/banteay-chhmar/dress/hide-roots.png", 326, 5, 58, 49],
+  ["he-face", "backdrops/banteay-chhmar/dress/he-face.png", 5, 109, 97, 48],
+  ["he-curtain-thin-48", "backdrops/banteay-chhmar/dress/he-curtain-thin-48.png", 107, 109, 40, 48],
+  ["he-spring", "backdrops/banteay-chhmar/dress/he-spring.png", 152, 109, 96, 48],
+  ["hide-lintel", "backdrops/banteay-chhmar/dress/hide-lintel.png", 253, 109, 58, 48],
+  ["he-root-nest", "backdrops/banteay-chhmar/dress/he-root-nest.png", 316, 109, 92, 47],
+  ["he-lotus", "backdrops/banteay-chhmar/dress/he-lotus.png", 5, 162, 100, 45],
+  ["he-fern-bed", "backdrops/banteay-chhmar/dress/he-fern-bed.png", 110, 162, 100, 44],
+  ["he-pillar-stump", "backdrops/banteay-chhmar/dress/he-pillar-stump.png", 215, 162, 25, 39],
+  ["he-lintel", "backdrops/banteay-chhmar/dress/he-lintel.png", 245, 162, 106, 37],
+  ["he-fern-dark", "backdrops/banteay-chhmar/dress/he-fern-dark.png", 356, 162, 22, 18],
+  ["he-fern", "backdrops/banteay-chhmar/dress/he-fern.png", 383, 162, 27, 17],
+  ["he-mushrooms", "backdrops/banteay-chhmar/dress/he-mushrooms.png", 415, 162, 15, 14]
+]

@@ -25,9 +25,20 @@ function placeRaider(game, x) {
   game.fighters.push(raider);
 }
 
+// a terrace behind a road's start would catch a blow that comes down from the sky
+const withoutTerraces = (terrain) => ({
+  ...terrain,
+  platforms: terrain.platforms.filter(({ bare }) => !bare),
+});
+
 export function setUpDemo(game, demo) {
   selectMission(game, game.missionIndex);
-  Object.assign(game, { mode: 'play', crates: [], ultMeter: ULT_MAX });
+  Object.assign(game, {
+    mode: 'play',
+    crates: [],
+    ultMeter: ULT_MAX,
+    openGround: withoutTerraces(game.terrain),
+  });
   game.player.x = HERO_X;
 
   const { raiders = NEAR } = demo;

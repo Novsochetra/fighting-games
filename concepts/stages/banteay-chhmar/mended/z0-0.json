@@ -1,0 +1,18 @@
+[
+  ["br-palm-tall", "backdrops/banteay-chhmar/dress/br-palm-tall.png", 5, 5, 66, 148],
+  ["br-tree", "backdrops/banteay-chhmar/dress/br-tree.png", 76, 5, 150, 128],
+  ["br-house", "backdrops/banteay-chhmar/dress/br-house.png", 231, 5, 107, 112],
+  ["br-house-dark", "backdrops/banteay-chhmar/dress/br-house-dark.png", 343, 5, 103, 92],
+  ["hide-cart", "backdrops/banteay-chhmar/dress/hide-cart.png", 5, 158, 64, 42],
+  ["br-lotus-dry", "backdrops/banteay-chhmar/dress/br-lotus-dry.png", 74, 158, 27, 38],
+  ["br-mortar", "backdrops/banteay-chhmar/dress/br-mortar.png", 179, 158, 22, 34],
+  ["br-basket-stack", "backdrops/banteay-chhmar/dress/br-basket-stack.png", 206, 158, 22, 30],
+  ["br-winnow", "backdrops/banteay-chhmar/dress/br-winnow.png", 233, 158, 24, 30],
+  ["br-roots-short", "backdrops/banteay-chhmar/dress/br-roots-short.png", 262, 158, 24, 23],
+  ["br-marigold-pot", "backdrops/banteay-chhmar/dress/br-marigold-pot.png", 291, 158, 20, 22],
+  ["br-jar-lidded", "backdrops/banteay-chhmar/dress/br-jar-lidded.png", 316, 158, 12, 13],
+  ["br-rice-tray", "backdrops/banteay-chhmar/dress/br-rice-tray.png", 333, 158, 24, 9],
+  ["br-pebbles-few", "backdrops/banteay-chhmar/dress/br-pebbles-few.png", 362, 158, 15, 8],
+  ["br-cracks-wide", "backdrops/banteay-chhmar/dress/br-cracks-wide.png", 382, 158, 47, 7],
+  ["br-shells", "backdrops/banteay-chhmar/dress/br-shells.png", 434, 158, 20, 6]
+]

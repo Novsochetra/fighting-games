@@ -27,6 +27,8 @@ import { createQuicksand, updateQuicksand } from './quicksand.js';
 import { createSlabs, updateSlabs } from './slabs.js';
 import { createSpikeTraps, updateSpikeTraps } from './spike-traps.js';
 import { updateStepBlocks } from './step-blocks.js';
+import { updateEclipseRoad } from './eclipse-road.js';
+import { createSwingBlocks } from './swing-blocks.js';
 import { createTempleBoulders, updateTempleBoulders } from './temple-boulders.js';
 import { createTopples, updateTopples } from './topples.js';
 import { updateThornPricks } from './thorn-pricks.js';
@@ -34,6 +36,7 @@ import { createTowers, updateTowers } from './towers.js';
 import { createTrees, updateTrees } from './trees.js';
 import { createVents, updateVents } from './vents.js';
 import { createWading, updateWading } from './wading.js';
+import { createWallPlaces } from '../wall/places.js';
 
 // a fresh set of the mission's road hazards for a run, from where its layout put them
 export function createRoadHazards(mission) {
@@ -62,8 +65,11 @@ export function createRoadHazards(mission) {
     crumbles: createCrumbles(mission.crumbles),
     topples: createTopples(mission.topples),
     covers: createCovers(mission.covers, mission.zones),
+    wallPlaces: createWallPlaces(mission.wallPlaces),
+    wallPeace: 0,
     lakeRaid: createLakeRaid(),
     stepBlocks: [],
+    swingBlocks: createSwingBlocks(mission.swingBlocks),
     floodDrift: null,
     derricks: createDerricks(mission.derricks),
     wading: createWading(mission.shallows),
@@ -111,4 +117,5 @@ export function updateRoadHazards(game) {
   updateLures(game);
   updateLuresBelow(game);
   updateLamps(game);
+  updateEclipseRoad(game);
 }

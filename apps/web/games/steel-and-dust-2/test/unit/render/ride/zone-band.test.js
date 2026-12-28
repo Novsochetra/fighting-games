@@ -75,10 +75,11 @@ function frontRows(log) {
 const ZONES = [false, true];
 
 describe('the zones at the two ends of a ride', () => {
-  const looks = (art) => ZONES.map((isAhead) => bandLook(art, { isAhead, kitLine: 40 }));
+  const looks = (art) => ZONES.map((isAhead) => bandLook(art, { isAhead, cutLine: 40 }));
 
-  it("cut only the zone ahead at the line of the ride's own stone", () => {
-    expect(looks({}).map(({ kitLine }) => kitLine)).toEqual([null, 40]);
+  it('are each cut at the line the ride gives them, or not at all', () => {
+    expect(looks({}).map(({ cutLine }) => cutLine)).toEqual([40, 40]);
+    expect(bandLook({}, { isAhead: false, cutLine: null }).cutLine).toBeNull();
   });
 
   // Bug: the raider on the bed rolls under the Gallery Roofs was there all at once as the hero landed
@@ -130,8 +131,8 @@ describe("the zone ahead's near fronts at the end of a ride", () => {
 });
 
 describe('an arriving band under open sky', () => {
-  it("is cut at its ride's kit line, the shaft's painting carrying on under it", () => {
-    const band = { view: {}, scene, cameraX: 0, offsetY: -40, openAir: true, kitLine: 200 };
+  it("is cut at the line its ride gives it, the shaft's painting carrying on under it", () => {
+    const band = { view: {}, scene, cameraX: 0, offsetY: -40, openAir: true, cutLine: 200 };
 
     const log = drawn((painter) => drawZoneBand(painter, band));
 
@@ -142,7 +143,7 @@ describe('an arriving band under open sky', () => {
     expect(height).toBeGreaterThan(VIEW_HEIGHT * 2);
   });
 
-  it('is not cut at all without a kit line', () => {
+  it('is not cut at all without a line', () => {
     const band = { view: {}, scene, cameraX: 0, offsetY: -40, openAir: true };
 
     const log = drawn((painter) => drawZoneBand(painter, band));

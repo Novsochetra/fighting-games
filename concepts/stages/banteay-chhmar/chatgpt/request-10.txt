@@ -1,0 +1,5 @@
+Three pictures again, as the pixels of the first ones are too large beside the boss. Keep the designs of fx-orb.png, fx-burst.png and fx-jet.png, but paint them FINE: pixels as small as those of claws-1.png, with several shades of cyan, deep blue and violet inside the flames, thin tongues and small sparks. The frames are BIG and fill the picture. All other rules of request-9.txt stay (flat magenta background, no glow on the magenta, nothing cut off, even spacing, clear gaps, no text). Save them in /private/tmp/claude-501/s/892901101939/scratchpad/pics/boss/.
+
+1. fx-orb-2.png: SIX frames, two rows of three. The ball with its ring is about 260 pixels across in every frame and stands at the same place of its cell.
+2. fx-burst-2.png: EIGHT frames, two rows of four, each burst about twice as wide as high and nearly as wide as its cell, its flat foot on one line in each row.
+3. fx-jet-2.png: SIX frames in one row, each flame about 200 pixels wide at its flat top and up to 800 pixels long, all tops on one line, the lengths different.

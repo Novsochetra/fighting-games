@@ -22,7 +22,7 @@ export function hitArea(game, { shot, area, hit }) {
       continue;
     }
 
-    const body = hurtBox(target);
+    const body = hurtBox(target, area);
     if (
       body &&
       overlaps(area, body) &&

@@ -40,6 +40,16 @@ describe('a poled boat lying astern of the ferry she came for', () => {
   });
 });
 
+describe('the stone boats, which lay water of their own', () => {
+  it.each(['bcWarBoat', 'bcSoldierBoat'])('get no wake under a sailing %s', (kind) => {
+    const underWay = { kind, x: 208, y: BOAT_DECK_Y, width: BOAT_KINDS[kind].width, sailing: true };
+    const boats = [{ ...underWay, mooring: 900 }];
+
+    expect(boatsUnderWay({ boats, cameraX: 100 })).toEqual(boats);
+    expect(boatsWithWakes({ boats, cameraX: 100 })).toEqual([]);
+  });
+});
+
 describe('any other boat alongside', () => {
   it('has no wake, ahead of the ferry or with an engine of her own', () => {
     expect(hasWake({ side: 1 })).toBe(false);

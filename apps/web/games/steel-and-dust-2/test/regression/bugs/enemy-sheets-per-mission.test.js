@@ -9,8 +9,9 @@ import { TrackedImage } from '../../support/tracked-image.js';
 // Bug: every enemy's sheet loaded at the start and stayed for the whole run, though a road only
 // ever sees its own raiders and bosses: the first road's boss still took memory on the last road
 const MEGABYTE = 1024 * 1024;
-// Neak Pean holds its own boss and, as the road before Krut's, his open wings too, 11.7 of its 25.5
-const MOST_MEGABYTES_HELD = 26;
+// Preah Khan holds Krut's open wings, 11.7 of its 26.5, and, as the road before the eclipse's, the face and
+// hands of the Hive Titan too
+const MOST_MEGABYTES_HELD = 27;
 
 function playingView() {
   const createCanvas = (width, height) => Object.assign(new RecordingCanvas(), { width, height });

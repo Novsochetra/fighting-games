@@ -19,12 +19,12 @@ const MISSION = {
 const zoneScenes = { byName: { yard: { plate: plate('yard') }, roof: { plate: plate('roof') } } };
 
 // the alpha each plate is laid at, with the middle of the screen at `middle`
-function platesAt(middle) {
+function platesAt(middle, scenes = zoneScenes) {
   const { context, log } = createRecordingContext(null);
   const painter = { context };
   drawZonePlates(painter, () => {}, {
     mission: MISSION,
-    zoneScenes,
+    zoneScenes: scenes,
     cameraX: middle - VIEW_WIDTH / 2,
   });
 
@@ -51,6 +51,18 @@ describe("the zones' far plates", () => {
   it("fade the next zone's in over that last half screen", () => {
     expect(platesAt(end - VIEW_WIDTH / 4)).toEqual({ yard: 1, roof: 0.5 });
     expect(platesAt(end + 10)).toEqual({ roof: 1 });
+  });
+
+  it("fade the next zone's in between two places of the zone's own where it names them", () => {
+    const [{ left }] = MISSION.zones;
+    const turning = {
+      byName: { ...zoneScenes.byName, yard: { plate: { ...plate('yard'), turnAt: [200, 400] } } },
+    };
+
+    expect(platesAt(left + 200, turning)).toEqual({ yard: 1 });
+    expect(platesAt(left + 250, turning)).toEqual({ yard: 1, roof: 0.25 });
+    expect(platesAt(left + 400, turning)).toEqual({ yard: 1, roof: 1 });
+    expect(platesAt(end - VIEW_WIDTH / 4, turning)).toEqual({ yard: 1, roof: 1 });
   });
 });
 

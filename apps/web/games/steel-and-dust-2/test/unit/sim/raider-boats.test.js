@@ -201,6 +201,43 @@ describe("the raiders' own boats on a lake", () => {
     expect(paces[1]).toBe(BOAT.raceSpeed);
   });
 
+  it("wait for the last of the wall's soldiers to go home, then leave at a pace of their own", () => {
+    const game = chaseWith('bcSoldierBoat');
+    launch(game, 1, 2);
+    const [boat] = boatsOf(game);
+    const [first, last] = boat.raiders;
+    Object.assign(boat, { state: 'docked', wait: 0 });
+
+    // both have stepped off her, and one of them is home
+    first.removed = true;
+    last.x = boat.x - 200;
+    run(game, boat, BOAT.emptyWait + 10);
+    expect(boat).toMatchObject({ state: 'docked', wait: 0 });
+
+    last.removed = true;
+    run(game, boat, BOAT.emptyWait + 1);
+    expect(boat.state).toBe('leaving');
+
+    const { x } = boat;
+    run(game, boat, 1);
+    expect(boat.x - x).toBeCloseTo(BOAT_KINDS.bcSoldierBoat.leaveSpeed);
+  });
+
+  it("give each of the wall's soldiers a niche of his own to go home to, which goes where she goes", () => {
+    const game = chaseWith('bcSoldierBoat');
+    launch(game, 1, 2);
+    const [boat] = boatsOf(game);
+    const { homes, raiders } = boat;
+    const offBow = () => homes.map(({ x }) => x - boat.x);
+    const [from, places] = [boat.x, offBow()];
+
+    expect(raiders.map(({ home }) => homes.indexOf(home))).toEqual([0, 1]);
+
+    run(game, boat, 5);
+    expect(boat.x).not.toBe(from);
+    offBow().forEach((place, i) => expect(place).toBeCloseTo(places[i]));
+  });
+
   it('keep off the landings: a poled boat berths on the water, and leaves over it', () => {
     const game = chaseWith('pdLongboat');
     const lake = game.terrain.water.find((span) => span.lake);

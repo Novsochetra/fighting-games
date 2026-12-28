@@ -1,5 +1,8 @@
 # Mission 27: Banteay Chhmar (draft)
 
+The boss is no longer Reahu, as written below. He is the Hive Titan, a machine from beyond the sky
+(`notes/made-hive-titan.md`): the owner asked for a purely science-fiction boss.
+
 Steel & Dust 2, the last road. From the hill of Phnom Banan the hero goes north to the edge of
 the country, where the plain is dry forest and the Thai border is a day's walk. There stands
 Banteay Chhmar (បន្ទាយឆ្មារ): a vast temple of the late 12th century in the Bayon style, far

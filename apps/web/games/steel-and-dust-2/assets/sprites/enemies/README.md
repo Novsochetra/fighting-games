@@ -183,3 +183,18 @@ from the paintings `pk-boss`, `pk-boss-fly`, `pk-boss-swoop` and `pk-boss-parts`
 pixel is a screen pixel). Strips: `idle` 8 (the hover), `walk` 8, `attack` 6, `hurt` 3, `ko` 5 (he kneels, and
 never lies down), `windup` 3, `gale` 4, `swoop` 4, `rise` 3, `stoop` 3, `land` 4, `perch` 4, `bow` 3, `ascend` 4.
 `pk_krut_pack.py` packs it and writes its atlas.
+
+## Banteay Chhmar's raiders
+
+`sawyer.png` (Stone Sawyer) and `crater.png` (Crate Bearer, with `craterCracked`, `craterSplit` and `craterBare` for
+his crate as it breaks) are made by `bc_raiders.py` in `concepts/stages/banteay-chhmar/scripts/` from ChatGPT's strips.
+`stonespear.png`, `stoneshield.png` and `stonedrum.png`, the soldiers of the carved wall, are made by `bc_soldiers.py`
+there.
+
+## The Hive Titan
+
+`hiveTitan.png` (Banteay Chhmar) has 244×244 frames with the anchor at x = 122, y = 152: the middle of its throat for a
+head, the floor under a claw. Its rows are `HIVE_TITAN_STRIPS` (`src/data/enemies/hive-titan-sheet.js`): the head's
+looks, then the poses of one claw (the other is its mirror). `bc_hive_titan_sheet.py` cuts them from ChatGPT's paintings
+(`head-*.png`, `claws-*.png`) through Pixelize, nothing drawn.
+

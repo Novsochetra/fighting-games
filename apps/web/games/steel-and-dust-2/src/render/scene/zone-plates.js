@@ -109,6 +109,11 @@ function drawLaterPlates(context, { zoneScenes, zone }, where) {
   }
 }
 
+// the next zone's plate comes in over the last half screen of the stretch, or between two places of its
+// own (`turnAt`, the middle of the screen from the zone's left wall): the weather turns on the way
+const turnOf = ({ turnAt }, { zone, span, middle }) =>
+  shareOver(turnAt ? turnAt.map((at) => zone.left + at) : [span.to - FADE, span.to], middle);
+
 export const zonePlate = (zoneScenes, zone) => zoneScenes?.byName[zone?.scene]?.plate ?? null;
 
 function drawNextPlate(context, { mission, zoneScenes, spans, index, cameraX }) {
@@ -118,7 +123,9 @@ function drawNextPlate(context, { mission, zoneScenes, spans, index, cameraX }) 
   }
 
   const middle = cameraX + VIEW_WIDTH / 2;
-  const alpha = clamp((middle - (spans[index].to - FADE)) / FADE, 0, 1);
+  const zone = mission.zones[index];
+  const here = zonePlate(zoneScenes, zone) ?? {};
+  const alpha = turnOf(here, { zone, span: spans[index], middle });
   drawPlate(context, next, { span: spans[index + 1], cameraX, alpha });
 }
 

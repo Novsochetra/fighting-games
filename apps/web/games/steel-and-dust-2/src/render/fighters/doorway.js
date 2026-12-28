@@ -1,3 +1,4 @@
+import { drawGate } from '../scene/props/bc-gate.js';
 import { drawPropSprite } from '../scene/props/prop-sprites.js';
 import { clipAtFarJamb, sideDoorway, stepRise } from './side-door.js';
 
@@ -147,5 +148,6 @@ export function drawWallOverHero(painter, { game, sheets }) {
   context.rect(x, y, width, height);
   context.clip('evenodd');
   drawPropSprite(painter, sheets, wall);
+  drawGate(painter, { game, sheets, props: [wall] });
   context.restore();
 }

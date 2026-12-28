@@ -25,6 +25,9 @@ export function isFacing(target, attacker) {
   return (attacker.x - target.x) * target.facing > 0;
 }
 
+// one with a smaller shield turns a single blow, then lowers it for a while (`shieldRest`)
+export const holdsShield = ({ def, shieldRest }) => Boolean(def.shield) && !(shieldRest > 0);
+
 // heavy, charged, launching, diving and low hits get past a shield
 function breaksGuard(move) {
   return (
@@ -55,7 +58,7 @@ export function blocksHit(attacker, target, move) {
     return !move.ultimate && isFacing(target, attacker);
   }
 
-  if (!target.def.shield || !isGuarding(target)) {
+  if (!holdsShield(target) || !isGuarding(target)) {
     return false;
   }
 

@@ -8,6 +8,7 @@ import { tryBlink } from './blink.js';
 import { paceEntry, standBraced } from './braced.js';
 import { thinkBoss } from './boss.js';
 import { stepIn } from './brink.js';
+import { thinkDrummer } from './drummer.js';
 import { stopAtFace } from './face-stop.js';
 import { keepUp } from './keep-up.js';
 import { comeOutLast } from './last-one.js';
@@ -104,10 +105,18 @@ function faceThePlayer(game, fighter) {
   }
 
   if (fighter.ai.cooldown > 0) {
-    fighter.ai.cooldown--;
+    fighter.ai.cooldown -= fighter.quickened > 0 ? 2 : 1;
   }
 
   return Math.abs(dx);
+}
+
+function brainOf({ drums, ranged }) {
+  if (drums) {
+    return thinkDrummer;
+  }
+
+  return ranged ? thinkSlinger : thinkMelee;
 }
 
 function thinkRaider(game, fighter, situation) {
@@ -115,7 +124,7 @@ function thinkRaider(game, fighter, situation) {
     return;
   }
 
-  const think = fighter.def.ranged ? thinkSlinger : thinkMelee;
+  const think = brainOf(fighter.def);
   think(game, fighter, situation);
 }
 

@@ -1,0 +1,14 @@
+[
+  ["great-wall-foot", "backdrops/banteay-chhmar/ride/great-wall-foot.png", 5, 5, 384, 232],
+  ["yd-crane", "backdrops/banteay-chhmar/dress/yd-crane.png", 5, 242, 129, 141],
+  ["yd-gantry", "backdrops/banteay-chhmar/dress/yd-gantry.png", 139, 242, 240, 109],
+  ["yd-heap-leaf", "backdrops/banteay-chhmar/dress/yd-heap-leaf.png", 5, 388, 91, 69],
+  ["yd-hide-sand", "backdrops/banteay-chhmar/dress/yd-hide-sand.png", 101, 388, 100, 56],
+  ["yd-hide-stack", "backdrops/banteay-chhmar/dress/yd-hide-stack.png", 206, 388, 62, 46],
+  ["yd-saw-horse", "backdrops/banteay-chhmar/dress/yd-saw-horse.png", 273, 388, 44, 42],
+  ["yd-hook", "backdrops/banteay-chhmar/dress/yd-hook.png", 322, 388, 11, 40],
+  ["yd-hat", "backdrops/banteay-chhmar/dress/yd-hat.png", 338, 388, 25, 32],
+  ["yd-water-jar", "backdrops/banteay-chhmar/dress/yd-water-jar.png", 368, 388, 27, 24],
+  ["yd-wedges", "backdrops/banteay-chhmar/dress/yd-wedges.png", 400, 388, 23, 22],
+  ["yd-chips", "backdrops/banteay-chhmar/dress/yd-chips.png", 428, 388, 24, 22]
+]

@@ -46,12 +46,14 @@ function widestWater(mission, { from, to, level }) {
 }
 
 describe('the flood of every zone that has one', () => {
-  it('has a level for the start and after each wave, and only climbs', () => {
+  it('has a level for the start and after each wave, and only climbs until the last fight ends', () => {
     for (const { flood, zone, label } of flooded()) {
       expect(flood.levels, label).toHaveLength(zone.waves.length + 1);
       if (!zone.boss) {
-        const climbing = [...flood.levels].sort((one, two) => two - one);
-        expect(flood.levels, label).toEqual(climbing);
+        // still water may sink to the next zone's height once nobody fights in it
+        const fought = flood.still ? flood.levels.slice(0, -1) : flood.levels;
+        const climbing = [...fought].sort((one, two) => two - one);
+        expect(fought, label).toEqual(climbing);
       }
     }
   });

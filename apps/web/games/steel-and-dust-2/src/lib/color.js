@@ -19,3 +19,5 @@ function blend(from, to, amount) {
 export function shadeColor(hex, amount) {
   return toHex(blend(channels(hex), amount < 0 ? BLACK : WHITE, Math.abs(amount)));
 }
+
+export const mixColors = (from, to, amount) => toHex(blend(channels(from), channels(to), amount));

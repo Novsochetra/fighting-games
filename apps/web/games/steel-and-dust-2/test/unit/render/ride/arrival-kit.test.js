@@ -1,10 +1,12 @@
 import { describe, expect, it, vi } from 'vitest';
 import { createPainter } from '../../../../src/render/painter.js';
 import {
-  clipAboveKitLine,
+  clipAboveLine,
   drawArrivingSky,
+  footLine,
   kitLine,
 } from '../../../../src/render/ride/arrival-kit.js';
+import { VIEW_HEIGHT } from '../../../../src/config.js';
 import { drawOpenSky } from '../../../../src/render/ride/open-sky.js';
 import { TILE } from '../../../../src/render/tiles/tile-cells.js';
 import { createRecordingContext } from '../../../support/recording-canvas.js';
@@ -46,9 +48,17 @@ describe("a ride's kit line", () => {
   it('clips nothing when there is no line', () => {
     const { context, log } = createRecordingContext(null);
 
-    clipAboveKitLine(context, null);
+    clipAboveLine(context, null);
 
     expect(log).toEqual([]);
+  });
+});
+
+describe('the foot of the zone a ride leaves', () => {
+  it("is not cut unless the ride asks, and then at the zone's own screen's foot", () => {
+    expect(footLine({ art: {}, offsetY: 30 })).toBeNull();
+    expect(footLine({ art: null, offsetY: 30 })).toBeNull();
+    expect(footLine({ art: { cutsFoot: true }, offsetY: 30 })).toBe(30 + VIEW_HEIGHT);
   });
 });
 

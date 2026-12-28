@@ -23,16 +23,16 @@ const bossTypes = Object.entries(ENEMY_TYPES).filter(
 
 const BAYON = MISSIONS.findIndex((mission) => mission.theme === 'bayon');
 
-describe('the twenty-five missions', () => {
-  it('are twenty-five, each with its own name and a scene theme that exists', () => {
-    expect(MISSIONS).toHaveLength(25);
-    expect(new Set(MISSIONS.map((mission) => mission.name)).size).toBe(25);
+describe('the twenty-six missions', () => {
+  it('are twenty-six, each with its own name and a scene theme that exists', () => {
+    expect(MISSIONS).toHaveLength(26);
+    expect(new Set(MISSIONS.map((mission) => mission.name)).size).toBe(26);
     for (const mission of MISSIONS) {
       expect(PAINTED_THEMES[mission.theme], mission.name).toBeDefined();
     }
   });
 
-  it('walk through the six forests from sunrise to night, out into the desert, to the temples, across the lake, up the holy mountain, into Ta Prohm, up the cliff to the mountain temple, up the jungle pyramid, into the fog on Bokor, over to the island of Koh Rong, into the rose-stone citadel, through the flood to Phnom Da, up through the brick city, across the moat into Beng Mealea, over the baray to Neak Pean and over a dry lake to Preah Khan', () => {
+  it('walk through the six forests from sunrise to night, out into the desert, to the temples, across the lake, up the holy mountain, into Ta Prohm, up the cliff to the mountain temple, up the jungle pyramid, into the fog on Bokor, over to the island of Koh Rong, into the rose-stone citadel, through the flood to Phnom Da, up through the brick city, across the moat into Beng Mealea, over the baray to Neak Pean, over a dry lake to Preah Khan and up to Banteay Chhmar under the eclipse', () => {
     expect(MISSIONS.slice(0, 6).map((mission) => mission.theme)).toEqual([
       'pineRidge',
       'oldGrove',
@@ -64,6 +64,7 @@ describe('the twenty-five missions', () => {
       'bengMealea',
       'neakPean',
       'preahKhan',
+      'banteayChhmar',
     ]);
   });
 
@@ -131,6 +132,7 @@ describe('the twenty-five missions', () => {
       'ap',
       'falseNaga',
       'krut',
+      'hiveTitan',
     ]);
   });
 

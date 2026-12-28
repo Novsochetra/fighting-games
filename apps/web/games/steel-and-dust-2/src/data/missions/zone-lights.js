@@ -25,6 +25,7 @@ function placeWash(left, light) {
 
 // a lamp's own `glow`, a picture of the road's dressing (`piece`) centred on `at`, its middle row
 // on `rise`, laid over the washes so a lantern's pool lies on the dark
+// so is a `pool` of warm light, `size` 'small', 'middle' or 'large', on a road that lights its own (`eclipse`)
 function placeGlow(left, light) {
   return { ...light, x: left + light.at, y: GROUND_Y - light.rise };
 }
@@ -37,7 +38,7 @@ function placeLamp(left, light) {
   return { ...light, x: left + at, y: GROUND_Y - rise, floor };
 }
 
-const PLACE = { cone: placeCone, glow: placeGlow, lamp: placeLamp };
+const PLACE = { cone: placeCone, glow: placeGlow, pool: placeGlow, lamp: placeLamp };
 
 export function layoutZoneLights(lights, left) {
   return lights.map((light) => (PLACE[light.kind] ?? placeWash)(left, light));

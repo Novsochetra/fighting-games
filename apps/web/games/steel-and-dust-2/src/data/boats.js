@@ -1,4 +1,5 @@
 import { GROUND_Y } from '../config.js';
+import { BANTEAY_CHHMAR_BOATS } from './boats-banteay-chhmar.js';
 import { CANAL_BOATS } from './boats-canal.js';
 import { MOAT_BOATS } from './boats-moat.js';
 import { GALLOP_BOATS } from './gallop-boats.js';
@@ -113,6 +114,7 @@ export const BOAT_KINDS = {
   bmDugoutWake: { file: 'bm-dugout-wake.png', width: 70, frames: 3 },
   ...GALLOP_BOATS,
   ...PREAH_KHAN_BOATS,
+  ...BANTEAY_CHHMAR_BOATS,
 };
 
 // a sinking boat is drawn as its own wreck, one that founders as she tips by the stern, and one they

@@ -20,7 +20,13 @@ const SPACING = [40, 84];
 // how often, a tick, a raider just out of reach lunges, unless its type has a chance of its own
 const LUNGE = 0.04;
 
+const SECOND_MOVE_CHANCE = 0.38;
+
 function basicAttack(fighter) {
+  if (fighter.def.secondMove && Math.random() < SECOND_MOVE_CHANCE) {
+    return fighter.def.secondMove;
+  }
+
   return fighter.def.attackMove || (fighter.def.weapon === 'knife' ? 'stab' : 'punch');
 }
 

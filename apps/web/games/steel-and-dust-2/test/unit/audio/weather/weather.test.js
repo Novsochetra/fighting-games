@@ -183,6 +183,18 @@ describe('a cave', () => {
   });
 });
 
+describe('crickets', () => {
+  it('are made a chirp at a time, through the same gate as the other sounds of a place', () => {
+    zone.ambience = { crickets: 1 };
+    const audio = runningAudio();
+    updateWeather(audio, gameIn());
+    const chirp = nodesOfKind(audio.context, 'oscillator');
+
+    expect(chirp.length).toBeGreaterThan(0);
+    expect(chirp.every((node) => reaches(node, audio.weather.cues.gate))).toBe(true);
+  });
+});
+
 describe('the title', () => {
   it('hushes a drip that has begun, and lets it go only once it has ended', () => {
     zone.ambience = { cave: 1 };

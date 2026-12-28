@@ -1,6 +1,7 @@
 import { RENDER_SCALE } from '../config.js';
 import { FACE_FX_SPRITES } from './face-fx-sprites.js';
 import { FALSE_NAGA_FX_SPRITES } from './false-naga-fx-sprites.js';
+import { BANTEAY_CHHMAR_FX_SPRITES } from './fx-sprites-banteay-chhmar.js';
 import { KRUT_FX_SPRITES } from './fx-sprites-krut.js';
 import { ROAD_SHOT_FX_SPRITES } from './fx-sprites-road-shots.js';
 import { STEP_FX_SPRITES } from './fx-sprites-steps.js';
@@ -151,6 +152,7 @@ export const FX_SPRITES = {
   ...KRUT_FX_SPRITES,
   ...STEP_FX_SPRITES,
   ...FACE_FX_SPRITES,
+  ...BANTEAY_CHHMAR_FX_SPRITES,
 };
 
 export const FX_SCALE = 1 / RENDER_SCALE;

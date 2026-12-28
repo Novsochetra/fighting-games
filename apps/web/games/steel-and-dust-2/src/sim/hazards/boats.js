@@ -4,11 +4,13 @@ import { waterAt } from '../stage/terrain.js';
 import { callOut, tread } from './boat-cues.js';
 import { carries, isConvoy, ridesBoat } from './boat-motion.js';
 import { roofed } from './boat-roofs.js';
+import { countCastOffWait, mayCastOff } from './crossing.js';
 import { sailConvoy } from './convoy-pace.js';
 import { updateRaiderBoat } from './raider-boats.js';
+import { awaitingHeroes, updateWarBoat } from './war-boat.js';
 
 export const createBoats = (boats = []) =>
-  boats.map((boat) => ({ ...roofed(boat), sailing: false }));
+  boats.map((boat) => ({ ...roofed(awaitingHeroes(boat)), sailing: false }));
 
 // each lake's boats go by themselves, whatever another lake of the road does
 function convoysOf(game) {
@@ -34,6 +36,15 @@ function castOffAlone(game, boat) {
   }
 }
 
+function castOffTogether(game, convoy) {
+  countCastOffWait(convoy);
+  if (mayCastOff(game, convoy)) {
+    convoy.forEach((boat) => {
+      boat.sailing = true;
+    });
+  }
+}
+
 // a convoy casts off once a hero is aboard any of its boats, and never waits again
 function castOff(game, convoy) {
   const boarded = convoy.some((boat) => heroesOf(game).some((hero) => carries(boat, hero)));
@@ -41,9 +52,7 @@ function castOff(game, convoy) {
   if (isAlone(convoy)) {
     castOffAlone(game, convoy[0]);
   } else if (boarded) {
-    convoy.forEach((boat) => {
-      boat.sailing = true;
-    });
+    castOffTogether(game, convoy);
   }
 }
 
@@ -59,6 +68,8 @@ export function updateBoats(game) {
     castOff(game, convoy);
     sailConvoy(game, convoy, standsStill(game, convoy));
   }
+
+  updateWarBoat(game);
 
   for (const boat of game.boats.filter((one) => !isConvoy(one))) {
     updateRaiderBoat(game, boat);

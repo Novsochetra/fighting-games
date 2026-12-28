@@ -86,7 +86,7 @@ function strike(game, wave, area) {
       continue;
     }
 
-    const body = hurtBox(target);
+    const body = hurtBox(target, area);
     if (
       body &&
       overlaps(area, body) &&

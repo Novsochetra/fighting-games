@@ -9,6 +9,7 @@ import { layWorldTile } from './strip-cells.js';
 import { layCrest } from './strip-crest.js';
 import { breakReturns } from './strip-returns.js';
 import { cellAt, drawLips, drawRims, fillBoxOf } from './strip-rims.js';
+import { laySnugTexture } from './strip-snug.js';
 import { TILE } from './tile-cells.js';
 
 // a wall that reaches the screen's foot goes on under it, to the floor its hollow closes on
@@ -77,8 +78,14 @@ function layWalls(context, { road, looks, spec }) {
 
 // a wall's own painting (its `texture`) tiles sideways from its left end, its bottom row on the
 // wall's bottom, and is shown as it was painted
-function layTexture(context, texture, back) {
+function layTexture(context, texture, back, isSnug) {
   if (!texture?.ready) {
+    return;
+  }
+
+  if (isSnug) {
+    laySnugTexture(context, texture.image, back);
+
     return;
   }
 
@@ -113,7 +120,8 @@ export function* stripBackSteps(context, { stretch, terrain, tiles, looks, masse
   yield;
 
   shadeWalls(sheet.context, looks, spec);
-  backs.forEach((back) => layTexture(sheet.context, tiles.backs[back.texture], back));
+  const isSnug = looks.some((look) => look?.shading.snug);
+  backs.forEach((back) => layTexture(sheet.context, tiles.backs[back.texture], back, isSnug));
   castShade(sheet.context, looks, spec);
   yield;
 

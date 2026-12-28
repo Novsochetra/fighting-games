@@ -111,6 +111,7 @@ export function blockHit(game, hit) {
 
   const at = contactOf(game, target, hit);
   target.blockFlash = 10;
+  target.shieldRest = target.def.shieldRest;
   target.vx = -target.facing * 0.9;
   attacker.hitstop = Math.max(attacker.hitstop || 0, 3);
   target.hitstop = 3;

@@ -24,7 +24,7 @@ export const isSinking = (boat) => boat.state === 'sinking' || boat.state === 'f
 // nobody stands on a boat going down: its deck is taken away at once, and whoever was aboard
 // goes into the lake with it
 export function sinkRaiderBoat(game, boat) {
-  if (isSinking(boat) || !boat.raiders) {
+  if (isSinking(boat) || !boat.raiders || BOAT_KINDS[boat.kind].stone) {
     return;
   }
 

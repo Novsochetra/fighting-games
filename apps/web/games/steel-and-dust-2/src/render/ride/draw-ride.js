@@ -19,7 +19,7 @@ import { bandLook, drawRideFronts, drawZoneBand } from './zone-band.js';
 import { drawWash } from './ride-wash.js';
 import { arrivalRow, rideCameras, rideLayout } from './ride-layout.js';
 import { drawSkyAbove } from './band-top.js';
-import { drawArrivingSky, kitLine } from './arrival-kit.js';
+import { drawArrivingSky, footLine, kitLine } from './arrival-kit.js';
 import { zoneOnRide } from './zone-kit.js';
 
 const skyOf = (art) => art?.shaft?.arrivalSky ?? 0;
@@ -54,9 +54,12 @@ function drawBands(painter, { view, scene, ride, layout, art }) {
   ];
   // the zone ahead of a ride out of a cave is drawn first, behind the shaft (drawArrivalUnder)
   const bands = skyOf(art) > 0 ? zones.slice(0, 1) : zones;
-  const line = kitLine({ ride, art, offsetY: zones[1].offsetY });
+  const lines = [
+    footLine({ art, offsetY: zones[0].offsetY }),
+    kitLine({ ride, art, offsetY: zones[1].offsetY }),
+  ];
   bands.forEach((zone, i) => {
-    const look = bandLook(art, { isAhead: i === 1, kitLine: line });
+    const look = bandLook(art, { isAhead: i === 1, cutLine: lines[i] });
     drawZoneBand(painter, { view, scene, ...zone, ...look });
   });
 

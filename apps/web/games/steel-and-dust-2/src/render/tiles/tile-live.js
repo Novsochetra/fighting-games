@@ -17,6 +17,11 @@ function wokenOf(piece, look) {
     return sprungUnder(piece, look);
   }
 
+  // a lamp that waits to be passed is drawn apart until it is lit
+  if (wakes === 'passed') {
+    return true;
+  }
+
   return wakes === 'flush' ? look.startled : look.bossAwake;
 }
 
@@ -89,24 +94,26 @@ function drawSwaying(context, { piece, look }) {
   context.drawImage(art.image, left + sway, top);
 }
 
+// a lamp nobody has come by yet (`wakes: 'passed'`) stands unlit in its own picture, its frames the flame
+const isUnlit = (piece, look) => piece.art.wakes === 'passed' && !look.burns?.(piece);
+
+const drawUnlit = (context, { piece }) => context.drawImage(piece.art.image, piece.left, piece.top);
+
+const WAYS = [
+  [isUnlit, drawUnlit],
+  [({ art }) => art.flies, drawFlying],
+  [({ art }) => art.bolts && art.frames.length, drawTakingOff],
+  [({ art }) => art.flees, drawFleeing],
+  [({ art }) => art.stirs, drawStirring],
+  [({ art }) => art.frames.length, drawPlaying],
+  [({ sways }) => sways, drawSwaying],
+  [({ art }) => art.bolts, drawBolting],
+  [() => true, drawAwake],
+];
+
 export function drawLive(context, { live, look }) {
   for (const piece of live) {
-    if (piece.art.flies) {
-      drawFlying(context, { piece, look });
-    } else if (piece.art.bolts && piece.art.frames.length) {
-      drawTakingOff(context, { piece, look });
-    } else if (piece.art.flees) {
-      drawFleeing(context, { piece, look });
-    } else if (piece.art.stirs) {
-      drawStirring(context, { piece, look });
-    } else if (piece.art.frames.length) {
-      drawPlaying(context, { piece, look });
-    } else if (piece.sways) {
-      drawSwaying(context, { piece, look });
-    } else if (piece.art.bolts) {
-      drawBolting(context, { piece, look });
-    } else {
-      drawAwake(context, { piece, look });
-    }
+    const [, draw] = WAYS.find(([does]) => does(piece, look));
+    draw(context, { piece, look });
   }
 }

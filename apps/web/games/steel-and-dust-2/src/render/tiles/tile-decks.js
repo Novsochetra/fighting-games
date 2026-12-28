@@ -9,18 +9,27 @@ const onDeck = (deck, fighter) =>
 // a platform may show a picture that is not its kind's (`art`), its kind being what the game knows it by
 const pictureFor = (decks, deck) => decks?.[deck.art ?? deck.kind];
 
-// a deck drawn from a picture (a root bridge, a hanging stone), centred on its span, its walk row
-// on its surface; a hanging one sinks a little while someone stands on it; a lift's carrier left
-// where it arrived (`ride`) is drawn by the ride instead
+// a lift's carrier left where it arrived (`ride`) is drawn by the ride instead
+export const decksInView = ({ terrain, decks, cameraX }) =>
+  terrain.platforms
+    .filter((deck) => deck.x + deck.width > cameraX - 64 && deck.x < cameraX + VIEW_WIDTH + 64)
+    .map((deck) => ({ deck, art: pictureFor(decks, deck) }))
+    .filter(({ art }) => art?.ready && !art.ride);
+
+// a picture lies centred on its deck's span, its walk row on the deck's surface; a hanging one sinks a
+// little while someone stands on it
+export function deckSpot(deck, { art, fighters }) {
+  const sink = art.sink && fighters.some((fighter) => onDeck(deck, fighter)) ? art.sink : 0;
+
+  return {
+    left: Math.round(deck.x + (deck.width - art.image.width) / 2),
+    top: deck.y - art.walk + sink,
+  };
+}
+
 export function drawDecks(painter, { terrain, decks, cameraX, fighters }) {
-  for (const deck of terrain.platforms) {
-    const art = pictureFor(decks, deck);
-    const inView = deck.x + deck.width > cameraX - 64 && deck.x < cameraX + VIEW_WIDTH + 64;
-    if (art?.ready && inView && !art.ride) {
-      const sink = art.sink && fighters.some((fighter) => onDeck(deck, fighter)) ? art.sink : 0;
-      const left = Math.round(deck.x + (deck.width - art.image.width) / 2);
-      drawDeck(painter.context, { art, left, top: deck.y - art.walk + sink, hung: deck.hung });
-    }
+  for (const { deck, art } of decksInView({ terrain, decks, cameraX })) {
+    drawDeck(painter.context, { art, ...deckSpot(deck, { art, fighters }), hung: deck.hung });
   }
 }
 

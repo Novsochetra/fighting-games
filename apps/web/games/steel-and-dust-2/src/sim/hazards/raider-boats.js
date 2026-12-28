@@ -1,6 +1,7 @@
 import { BOAT, BOAT_KINDS } from '../../data/boats.js';
 import { screenEdges } from '../fighters/arena-bounds.js';
 import { keepRow } from './astern.js';
+import { placeNiches } from './boat-niches.js';
 import { sinkAway } from './boat-wreck.js';
 import { sail, standsAboard } from './boat-motion.js';
 import { takeDecks } from './boat-roofs.js';
@@ -71,6 +72,12 @@ function closeUp(game, boat) {
 // out is never left standing over open water as it goes
 const keptBy = (game, boat) => (BOAT_KINDS[boat.kind].poled ? game.fighters : boat.raiders);
 
+// a boat that brought the wall's soldiers (`stays`) waits until the last of them has gone home
+const isCrewed = (game, boat) =>
+  BOAT_KINDS[boat.kind].stays
+    ? boat.raiders.some((raider) => !raider.removed)
+    : keptBy(game, boat).some((fighter) => standsAboard(boat, fighter));
+
 // how an empty boat goes: an engine boat races off, and one poled over founders, or is seen off over
 // clear water (`sailsOff`)
 function goingOf({ poled, sailsOff }) {
@@ -82,10 +89,8 @@ function goingOf({ poled, sailsOff }) {
 }
 
 function waitAlongside(game, boat) {
-  const crewed = keptBy(game, boat).some((fighter) => standsAboard(boat, fighter));
-
   sail(game, boat, closeUp(game, boat));
-  boat.wait = crewed ? 0 : boat.wait + 1;
+  boat.wait = isCrewed(game, boat) ? 0 : boat.wait + 1;
   if (boat.wait > BOAT.emptyWait) {
     boat.state = goingOf(BOAT_KINDS[boat.kind]);
   }
@@ -105,7 +110,7 @@ function raceAway(game, boat) {
   const crew = (fighter) => boat.raiders.includes(fighter);
   boat.away ??= BOAT_KINDS[boat.kind].fallsBack ? -1 : wayOut(game, boat);
 
-  sail(game, boat, boat.away * raceSpeedOf(boat), crew);
+  sail(game, boat, boat.away * (BOAT_KINDS[boat.kind].leaveSpeed ?? raceSpeedOf(boat)), crew);
   boat.gone = boat.x > right + BOAT.offScreen || boat.x + boat.width < left - BOAT.offScreen;
   if (boat.gone) {
     takeDecks(game, boat);
@@ -124,4 +129,5 @@ const STATES = {
 export function updateRaiderBoat(game, boat) {
   boat.cooldown = Math.max(0, (boat.cooldown ?? 0) - 1);
   (isCart(boat) ? CART_STATES : STATES)[boat.state](game, boat);
+  placeNiches(boat);
 }

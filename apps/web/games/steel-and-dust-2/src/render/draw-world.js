@@ -13,7 +13,7 @@ import { drawBoatLanes } from './scene/boat-lanes.js';
 import { drawCoverTells } from './scene/cover-tells.js';
 import { drawCoverStir } from './scene/cover-stir.js';
 import { drawDeckDevils, drawDevilSkirts } from './scene/deck-devils.js';
-import { drawFloodOnWalls } from './scene/clear-water/draw-water.js';
+import { drawEclipseOnRoad } from './scene/eclipse/draw-on-road.js';
 import { drawGallop } from './scene/gallop/draw-gallop.js';
 import { drawGround, floorUnderSky } from './scene/ground.js';
 import { drawRoadAir } from './scene/road-air.js';
@@ -26,6 +26,7 @@ import { drawNestTrees } from './scene/nest-trees.js';
 import { drawPlatforms } from './scene/platforms.js';
 import { drawPools } from './scene/pool-water.js';
 import { drawOverheadProps, drawRoadProps } from './scene/road-props.js';
+import { drawSwingBlocks } from './scene/swing-blocks.js';
 import { drawTrees } from './scene/trees.js';
 import { drawWadeWater } from './scene/wade-water.js';
 import { waterSceneOf } from './scene/water-scene.js';
@@ -38,6 +39,7 @@ import { drawExits } from './ride/exits.js';
 import { drawZoneLights } from './lights/zone-lights.js';
 import { drawLooseStones } from './scene/loose-stones.js';
 import { drawWingShadow } from './scene/wing-shadow.js';
+import { drawOnWalls } from './wall/on-walls.js';
 
 // a drop spot's shadow falls on whatever is under the open sky in each column: a deck, or the turf
 function drawHazardsOnRoad(painter, { game, view, backdrop, cameraX }) {
@@ -62,7 +64,7 @@ function drawStanding(painter, { game, view, mission, backdrop, cameraX }) {
   drawLandings(painter, { landings, cameraX, sheets: view.lakeSheets, tick, halo, boats });
   const opened = PROP_SPRITES[mission.endWall]?.opensWithBoss && isFightOver(game);
   const props = propsShown(mission, game.wallSmashed || Boolean(opened));
-  drawProps(painter, { cameraX, props, sheets: view.propSheets });
+  drawProps(painter, { game, cameraX, props, sheets: view.propSheets });
   drawTrees(painter, view.fxSheets, { trees: game.trees, cameraX });
   drawNestTrees(painter, view.fxSheets, { nests: game.nests, backdrop, cameraX });
   drawPlatforms(painter, { cameraX, terrain: game.terrain, sheets: view.platformSheets });
@@ -104,10 +106,11 @@ export function drawWorld(painter, { game, view, cameraX, setLayer, riders = tru
   drawWaterBehind(painter, { game, view, palette, waterScene, flooded, riders });
   drawLureLight(painter, { game, backdrop, cameraX, behind: true });
   drawGround(painter, { cameraX, colors: palette.ground, tick, terrain, backdrop, mission, game });
-  drawFloodOnWalls(painter, flooded);
+  drawOnWalls(painter, flooded);
 
   const air = { game, backdrop, mission, cameraX };
   drawRoadAir(painter, air, 'road');
+  drawEclipseOnRoad(painter, air);
   drawLuresBelow(painter, { game, backdrop, cameraX });
   drawStanding(painter, { game, view, mission, backdrop, cameraX });
   drawRoadAir(painter, air, 'along');
@@ -116,6 +119,7 @@ export function drawWorld(painter, { game, view, cameraX, setLayer, riders = tru
   drawLakePropsOn('light', painter, { game, view, backdrop, cameraX });
   drawLooseStones(painter, { game, backdrop, mission, cameraX });
   drawRoadCrates(painter, { game, view, mission, backdrop, cameraX });
+  drawSwingBlocks(painter, { game, backdrop, cameraX });
   drawRoadProps(painter, { game, view, backdrop, cameraX });
   drawPickups(painter, game.pickups);
   drawHazardsOnRoad(painter, { game, view, backdrop, cameraX });

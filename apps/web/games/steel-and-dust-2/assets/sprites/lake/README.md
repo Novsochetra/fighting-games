@@ -35,6 +35,9 @@ palette of its own. Run it again after changing a cut-out.
 | `np-breakables.png` | 10 × 48×30 | Neak Pean's clay jar, roped crate, fish basket, ash pot and open crate, each whole then broken | `np_small_breakables.py` |
 | `np-fence.png` | 3 × 52×62 | Neak Pean's bamboo stake barricade: whole, leaning, stumps | the painting `barricade-break-r2b`, cut by `concepts/stages/neak-pean/scripts/np_fence.py` |
 | `np-planks.png` | 3 × 80×87 | the raiders' bamboo boardwalk that gives way: whole, cracked, snapped | `np_zone_causeway_bamboo.py` |
+| `bc-breakables.png` | 12 × 48×30 | Banteay Chhmar's breakables, the hero's food box and basket among them | `bc_dress_morning_sheets.py`, `bc_food_box.py` |
+| `bc-fence.png`, `bc-planks.png` | 3 × 44×40, 3 × 66×24 | Banteay Chhmar's barricade and planks that give way | `concepts/stages/banteay-chhmar/scripts/bc_dress_morning_sheets.py` |
+| `bc-bridge-boards.png` | 3 × 66×24 | Banteay Chhmar: the causeway's plank span | `concepts/stages/banteay-chhmar/scripts/bc_zone_causeway_raiders.py` |
 | `np-horse.png`, `np-horse-poses.png`, `np-horse-far.png` | 8 × 148×116, 18 × 148×140, 8 × 54×44 | the white horse Balaha: his gallop, his poses (standing, rearing, kneeling, turning by the front, his leap ashore) and his gallop far out | `np_gallop_horse.py`, `np_gallop_poses.py` |
 | `np-buffalo.png` | 4 × 138×90 | the buffalo that swims before a raiders' raft | `np_gallop_buffalo.py` |
 | `np-tow.png` | 4 × 140×56 | the rope he draws the raft by and the loop round his neck, one for each stroke | the cradle's painted rope, bent, `np_gallop_tow.py` |

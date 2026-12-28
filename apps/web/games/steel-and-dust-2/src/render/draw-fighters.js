@@ -3,11 +3,11 @@ import { missionOf } from '../sim/stage/mission.js';
 import { floorBelow, groundAt } from '../sim/stage/terrain.js';
 import { dimForBossUltimate, isBossUltimate } from './fighters/boss-ultimate.js';
 import { drawInDoorway, drawWallOverHero } from './fighters/doorway.js';
-import { drawFighter } from './fighters/draw-fighter.js';
 import { drawOrder } from './fighters/draw-order.js';
 import { heroSheetFor } from './fighters/hero-sheets.js';
 import { layDim } from './fighters/lay-dim.js';
 import { drawRoadDusk } from './fighters/road-dusk.js';
+import { drawPartOfPlace } from './fighters/part-of-place.js';
 import { drawSinking } from './fighters/sinking.js';
 import { drawSurfacing } from './fighters/surfacing.js';
 import { drawTrail } from './fighters/trail.js';
@@ -25,6 +25,7 @@ import { isDrawnInBoat } from './scene/boat-riders.js';
 import { isBehindCrest } from './scene/cover-crest.js';
 import { drawChests } from './scene/loot-chest.js';
 import { drawInPool } from './scene/wading/feet-in-pool.js';
+import { drawFighterOrLight } from './wall/homeward.js';
 
 // the hero's copies in light, his echoes and fire shadows and the bursts rising behind him
 function drawBehindFighters(painter, { game, view }) {
@@ -68,7 +69,7 @@ function drawOne(painter, scene) {
   const { sheet, floor } = options;
   const mission = missionOf(game);
   const pool = { fighter, mission, floor, tick: game.tickCount };
-  const drawStanding = () => drawInPool(painter, pool, () => drawFighter(painter, options));
+  const drawStanding = () => drawInPool(painter, pool, () => drawFighterOrLight(painter, options));
   const drawRising = () => drawSurfacing(painter, fighter, drawStanding);
 
   drawInDoorway(painter, { game, fighter }, () => {
@@ -81,6 +82,10 @@ function drawOne(painter, scene) {
 // over the dust (`drawAgain`)
 export function drawOneFighter(painter, { cameraX, ...scene }) {
   const { game, view, fighter } = scene;
+  if (drawPartOfPlace(painter, { game, view, fighter, cameraX })) {
+    return;
+  }
+
   if (wades(fighter)) {
     drawRoadDusk(painter, { game, view, fighter });
     drawWaderMark(painter, { game, view, fighter });

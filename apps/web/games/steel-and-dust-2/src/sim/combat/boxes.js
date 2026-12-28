@@ -44,11 +44,19 @@ function reachedShape({ state, move, moveTime }) {
   return moveTime >= from && moveTime <= until ? shape : null;
 }
 
-export function hurtBox(fighter) {
+// one whose parts stand far apart is struck on the one a blow reaches; who only aims at him gets the nearest
+const partMet = (parts, area) =>
+  (area && parts.find((box) => overlaps(area, box))) ?? parts[0] ?? null;
+
+export function hurtBox(fighter, area = null) {
   if (fighter.removed || fighter.state === 'ko' || fighter.surfacing > 0 || isOutOfReach(fighter)) {
     return null;
   }
 
+  return fighter.parts ? partMet(fighter.parts, area) : bodyBox(fighter);
+}
+
+function bodyBox(fighter) {
   const [left, top, width, height] =
     HURT_SHAPES[fighter.state] || reachedShape(fighter) || fighter.def?.hurtShape || STANDING_SHAPE;
   const scale = fighter.scale;

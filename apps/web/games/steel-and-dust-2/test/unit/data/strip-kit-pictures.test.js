@@ -14,12 +14,21 @@ const STRIP_KITS = Object.values(PAINTED_BACKDROPS).flatMap(({ folder, tileKits 
 // two kits of Beng Mealea and one of Neak Pean were painted before this check and stay as they are: the bank
 // hangs over no low gap, the one place its clear row would show, the rubble's courses meet in a joint of its
 // stones, and the causeway's two seams are a painter's to close, never a script's. Neak Pean's drain is one
-// painting over its tiles, whose own cells show nothing (neak-pean-kits.test.js)
+// painting over its tiles, whose own cells show nothing (neak-pean-kits.test.js). Banteay Chhmar's stones
+// keep the round corners they were painted with at their ends, and its courses meet in the joints of stones
 const KNOWN = {
   'bm-bank': ['fringe: a clear last row'],
   'bm-rubble': ['fill: a seam where it wraps down'],
   'np-causeway': ['fill: a seam where it wraps down', 'fringe: a seam where it wraps'],
   'np-drain': ['kit: a hole in its cells of fill', 'fill: a hole'],
+  'bc-bed': ['kit: a hole in the walk line', 'fill: a seam where it wraps down'],
+  'bc-cause': [
+    'kit: a hole in the walk line',
+    'fill: a seam where it wraps down',
+    'mat: a seam where it wraps',
+  ],
+  'bc-heart': ['kit: a hole in the walk line'],
+  'bc-yard': ['kit: a hole in the walk line'],
 };
 
 function picturesOf({ folder, kit }) {

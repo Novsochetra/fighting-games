@@ -10,6 +10,7 @@ import {
   shutCues,
   thunderNow,
 } from './weather/cues.js';
+import { chirpNow, playChirp } from './weather/crickets.js';
 import { loudestWeather, missionWeather, weatherAt } from './weather/levels.js';
 import { startNext, steerVoices, stopVoices } from './weather/voices.js';
 
@@ -22,6 +23,7 @@ export function createWeather() {
     voices: {},
     cues: null,
     nextDrip: 0,
+    nextChirp: 0,
     nextMade: 0,
     thunder: null,
     calls: createCalls(),
@@ -48,6 +50,10 @@ function playCues(audio, game, levels) {
   const start = context.currentTime;
   if (dripNow(weather, { cave: levels.cave, now: start })) {
     playOneShot(audio, (live) => playDrip(live, { destination, start, level: levels.cave }));
+  }
+
+  if (chirpNow(weather, { level: levels.crickets, now: start })) {
+    playOneShot(audio, (live) => playChirp(live, { destination, start, level: levels.crickets }));
   }
 
   for (const name of callsNow(weather, { game, every: levels.calls, now: start })) {

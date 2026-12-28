@@ -8,9 +8,18 @@ import { missionOf } from '../stage/mission.js';
 import { isPlayer } from './loadout.js';
 import { addMotionEffects } from './motion-effects.js';
 import { applyPhysics } from './physics.js';
+import { keepStride } from '../wall/stride.js';
 import { updateState } from './state-update.js';
 
-const COUNTDOWNS = ['flashTime', 'armorFlash', 'blockFlash', 'invincible', 'hpBarTime'];
+const COUNTDOWNS = [
+  'flashTime',
+  'armorFlash',
+  'blockFlash',
+  'invincible',
+  'hpBarTime',
+  'shieldRest',
+  'quickened',
+];
 
 function tickTimers(fighter) {
   fighter.hitShake = 0;
@@ -67,6 +76,10 @@ function live(game, fighter) {
   }
 
   updateState(game, fighter);
+  if (fighter.def?.goesHome) {
+    keepStride(fighter);
+  }
+
   applyPhysics(game, fighter);
 }
 

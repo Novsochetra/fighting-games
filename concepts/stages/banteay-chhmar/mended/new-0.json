@@ -1,0 +1,10 @@
+[
+  ["mt-quay", "backdrops/banteay-chhmar/dress/mt-quay.png", 5, 5, 288, 79],
+  ["bcQuayLanding160", "backdrops/banteay-chhmar/decks/bcQuayLanding160.png", 5, 89, 160, 78],
+  ["bcSunBlocks64", "backdrops/banteay-chhmar/decks/bcSunBlocks64.png", 170, 89, 72, 41],
+  ["sa-crown", "backdrops/banteay-chhmar/dress/sa-crown.png", 5, 172, 72, 38],
+  ["bc-breakables-8", "sprites/lake/bc-breakables.png", 5, 223, 48, 30, 384, 0],
+  ["bc-breakables-9", "sprites/lake/bc-breakables.png", 58, 223, 48, 30, 432, 0],
+  ["bc-breakables-10", "sprites/lake/bc-breakables.png", 111, 223, 48, 30, 480, 0],
+  ["bc-breakables-11", "sprites/lake/bc-breakables.png", 164, 223, 48, 30, 528, 0]
+]

@@ -24,7 +24,7 @@ export function strikeArea(game, summon, area) {
       continue;
     }
 
-    const body = hurtBox(target);
+    const body = hurtBox(target, area);
     if (body && overlaps(area, body) && strikeTarget(game, summon, { target })) {
       summon.hitTargets.add(target);
       struck.push(target);

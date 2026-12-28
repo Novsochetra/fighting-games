@@ -1,0 +1,28 @@
+Make seventeen pixel art pictures of one video game boss with your image generation tool, one at a time, in the order below. Save each as a PNG file in /private/tmp/claude-501/s/892901101939/scratchpad/pics/boss/ under the name given.
+Read only this file and the reference pictures in /private/tmp/claude-501/s/892901101939/scratchpad/pics/refs/ . Do not change, run or read anything else on this computer, do not use the Downloads folder and do not control any app. If a limit stops you, stop and say which pictures are done.
+
+THE BOSS is the HIVE TITAN in refs/hive-titan.png: a colossal biomechanical alien war machine that eats suns. Dark violet chitin plates, grey metal tubes and joints, six cyan sensor eyes, a jaw in four parts round an energy throat, and separate floating three-fingered claws. Use that picture as the reference for EVERY picture and keep the design, the colours, the pixel size, the light from the upper left and the dark outline exactly.
+
+RULES FOR EVERY PICTURE: crisp 1990s arcade pixel art, hard square pixels, no blur, no smooth gradients, matte. Flat solid magenta background #FF00FF and nothing else. No text. Nothing cut off at the edges: leave a clear margin on all sides. No light rays, haze or glow painted on the magenta: light stays inside the outline.
+
+HEADS, pictures 1 to 11: ONLY THE HEAD, no claws, square picture, straight from the front. The head has the same size and the same place in every one, as frames of one animation: change only what is said, and leave room for the parts that move.
+1. head-calm.png: at rest: the four jaw parts nearly shut over the throat, only a dim cyan glow between them, the six eyes a steady cyan.
+2. head-breathe.png: the same as 1, but it breathes in: the horn plates lifted a little, the jaw parts a little apart, the glow brighter.
+3. head-wrath.png: furious: the horn plates flared up and out, the eyes white-hot, the four jaw parts apart, the throat bright.
+4. head-open-1.png: furious as 3, the jaw one third open.
+5. head-open-2.png: furious, the jaw two thirds open, the ring of teeth in the throat turned.
+6. head-open-3.png: furious, the jaw thrown fully open, all four parts as far out as they go: a huge round throat, a black void in its middle with a blazing cyan-white ring round it.
+7. head-full.png: a captured sun shut inside: the jaw shut tight and bulging, blazing orange and white-gold sunlight bursting through every gap between the jaw parts, orange light reflected on the metal, eyes white-hot.
+8. head-blow.png: the four jaw parts pushed forward and together as a small round muzzle with a bright cyan-white ball of energy in it.
+9. head-stun.png: knocked out: the eyes dark but for one dim one, the four jaw parts hanging loose, the throat dark, the horn plates hanging low, a tube torn off.
+10. head-off.png: switched off: all lights dead, eyes black, jaw hanging open, horn plates down, plates dull.
+11. head-breaking.png: about to blow up: deep cracks through all the violet plates, cyan-white light bursting out of every crack, one horn plate broken off short, two eyes smashed, the jaw torn open.
+
+CLAWS, pictures 12 to 16: ONE claw only, the one on the LEFT side of the reference, with its thruster ring at the wrist but WITHOUT the flame. refs/hand-poses-a.png and refs/hand-poses-b.png show the poses, from an old design: take only the pose from them, never the look. Exactly two poses side by side in each picture, a wide gap between them, the claw at the same size in all five pictures.
+12. claws-1.png: the claw hanging relaxed, wrist up, three fingers down as in the reference; the claw clenched, its three fingers drawn tight together into one heavy fist of blades that points straight down, tendons blazing, about to fall.
+13. claws-2.png: the clenched claw driven into the ground, wide and with a flat foot line, wrist up; the claw lying open on its back on the ground, wrist to the right, fingers spread, a bare round cyan energy core burning in its palm.
+14. claws-3.png: the claw upright on its wrist, fingers straight up and close together like a wall of blades, tendons blazing; the claw low and flat, fingers first to the left, raking over the ground, wrist to the upper right.
+15. claws-4.png: the claw lying limp on the ground, palm down, fingers spread, wrist to the upper right, its lights dark; the same limp claw with its plates burst apart and cyan light breaking out of the gaps.
+16. claws-5.png: the claw palm up, fingers curled up as if it holds a ball; the claw raised, palm to us, fingers spread upwards, the round cyan energy core in its palm.
+
+17. wreck.png: twelve separate broken pieces of the boss with wide gaps: two horn plates, two jaw parts, the brow plate with dead eyes, a bent tube, a torn tube, a grey vent block, two claw fingers, a thruster ring, a cracked throat ring. All lights dead, jagged edges.

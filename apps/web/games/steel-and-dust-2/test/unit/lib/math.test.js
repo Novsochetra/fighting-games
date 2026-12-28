@@ -7,6 +7,7 @@ import {
   easeOutBack,
   easeOutCubic,
   hashInt,
+  lerp,
   randomBetween,
   shareOver,
 } from '../../../src/lib/math.js';
@@ -56,6 +57,10 @@ describe('math helpers', () => {
   it('points from one x to another', () => {
     expect(directionOf(10, 20)).toBe(1);
     expect(directionOf(20, 10)).toBe(-1);
+  });
+
+  it('goes from one value to another by a share of the way', () => {
+    expect([0, 0.25, 1, 1.5].map((share) => lerp(10, 30, share))).toEqual([10, 15, 30, 40]);
   });
 
   it('says how far a value has come from one bound to the other', () => {

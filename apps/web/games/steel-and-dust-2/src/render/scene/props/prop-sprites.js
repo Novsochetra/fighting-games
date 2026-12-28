@@ -1,11 +1,15 @@
 import { RENDER_SCALE } from '../../../config.js';
 import { PROP_SPRITES } from '../../../data/prop-sprites.js';
 import { hasOwn } from '../../../lib/objects.js';
+import { loadGatePicture } from './bc-gate.js';
 import { filesIn, loadSheets } from '../../load-sheets.js';
 
 const DIRECTORY = 'assets/sprites/props/';
 
-export const loadPropSprites = (loaders) => loadSheets(loaders, filesIn(DIRECTORY, PROP_SPRITES));
+export const loadPropSprites = (loaders) => ({
+  ...loadSheets(loaders, filesIn(DIRECTORY, PROP_SPRITES)),
+  gate: loadGatePicture(loaders),
+});
 
 export function isSpriteProp(kind) {
   return hasOwn(PROP_SPRITES, kind);

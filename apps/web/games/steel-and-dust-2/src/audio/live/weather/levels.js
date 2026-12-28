@@ -69,18 +69,19 @@ function gustNow(game) {
 export function weatherAt(game) {
   const silence = Object.fromEntries(WEATHER.map((kind) => [kind, 0]));
   if (game.mode !== 'play' || !missionWeather(game).length) {
-    return { ...silence, thunder: null, calls: null };
+    return { ...silence, crickets: 0, thunder: null, calls: null };
   }
 
   const heard = zonesHeard(game, missionAt(game.missionIndex).zones);
   const { from, to, fromX, toX, share } = heard;
-  const levels = Object.fromEntries(
-    WEATHER.map((kind) => [kind, mix(heardAt(from, kind, fromX), heardAt(to, kind, toX), share)]),
-  );
+  const between = (kind) => mix(heardAt(from, kind, fromX), heardAt(to, kind, toX), share);
+  const levels = Object.fromEntries(WEATHER.map((kind) => [kind, between(kind)]));
   const nearer = share < 0.5 ? from : to;
 
   return {
     ...levels,
+    // crickets are no loop: they are heard a chirp at a time, as a cave's drips are
+    crickets: between('crickets'),
     gust: levels.dryWind > 0 ? gustNow(game) : 0,
     thunder: nearer.ambience?.thunder ?? null,
     calls: nearer.ambience?.calls ?? null,

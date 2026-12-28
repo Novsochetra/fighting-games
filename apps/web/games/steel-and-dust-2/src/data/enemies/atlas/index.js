@@ -6,6 +6,10 @@ import { PIECES as bomber } from './bomber.js';
 import { PIECES as bulwark } from './bulwark.js';
 import { PIECES as cobra } from './cobra.js';
 import { PIECES as colossus } from './colossus.js';
+import { PIECES as crater } from './crater.js';
+import { PIECES as craterBare } from './craterBare.js';
+import { PIECES as craterCracked } from './craterCracked.js';
+import { PIECES as craterSplit } from './craterSplit.js';
 import { PIECES as crocKing } from './crocKing.js';
 import { PIECES as cutter } from './cutter.js';
 import { PIECES as diver } from './diver.js';
@@ -34,7 +38,9 @@ import { PIECES as poler } from './poler.js';
 import { PIECES as prow } from './prow.js';
 import { PIECES as queen } from './queen.js';
 import { PIECES as raider } from './raider.js';
+import { PIECES as hiveTitan } from './hiveTitan.js';
 import { PIECES as roller } from './roller.js';
+import { PIECES as sawyer } from './sawyer.js';
 import { PIECES as scavenger } from './scavenger.js';
 import { PIECES as scorpion } from './scorpion.js';
 import { PIECES as sentry } from './sentry.js';
@@ -44,6 +50,9 @@ import { PIECES as singhaMoss } from './singhaMoss.js';
 import { PIECES as slinger } from './slinger.js';
 import { PIECES as spitter } from './spitter.js';
 import { PIECES as stoker } from './stoker.js';
+import { PIECES as stonedrum } from './stonedrum.js';
+import { PIECES as stoneshield } from './stoneshield.js';
+import { PIECES as stonespear } from './stonespear.js';
 import { PIECES as tombguard } from './tombguard.js';
 import { PIECES as vineman } from './vineman.js';
 import { PIECES as vulture } from './vulture.js';
@@ -58,6 +67,10 @@ export const ENEMY_ATLAS = {
   bulwark,
   cobra,
   colossus,
+  crater,
+  craterBare,
+  craterCracked,
+  craterSplit,
   crocKing,
   cutter,
   diver,
@@ -94,7 +107,9 @@ export const ENEMY_ATLAS = {
   prow,
   queen,
   raider,
+  hiveTitan,
   roller,
+  sawyer,
   scavenger,
   scorpion,
   sentry,
@@ -104,6 +119,9 @@ export const ENEMY_ATLAS = {
   slinger,
   spitter,
   stoker,
+  stonedrum,
+  stoneshield,
+  stonespear,
   tombguard,
   vineman,
   vulture,

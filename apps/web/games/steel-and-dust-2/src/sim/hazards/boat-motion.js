@@ -121,12 +121,12 @@ export function paceOf(game, boat) {
   const swell = Math.sin(game.tickCount * BOAT.surgeRate + boat.phase * 2.1);
   const { speed = BOAT.speed, surge = BOAT.surge } = BOAT_KINDS[boat.kind] ?? {};
 
-  return (wades(boat) ? boat.wallow.speed : speed) * (1 + surge * swell);
+  return (wades(boat) ? boat.wallow.speed : (boat.speed ?? speed)) * (1 + surge * swell);
 }
 
 export function nearestConvoyBoat(game, x) {
   let best = null;
-  for (const boat of game.boats.filter(isConvoy)) {
+  for (const boat of game.boats.filter((one) => isConvoy(one) && !one.absent)) {
     if (!best || Math.abs(middleOf(boat) - x) < Math.abs(middleOf(best) - x)) {
       best = boat;
     }

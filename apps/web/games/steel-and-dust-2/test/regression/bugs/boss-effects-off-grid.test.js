@@ -5,6 +5,7 @@ import { MISSIONS } from '../../../src/data/missions/index.js';
 import { createView } from '../../../src/render/create-view.js';
 import { dimForBossUltimate, isBossUltimate } from '../../../src/render/fighters/boss-ultimate.js';
 import { drawFighter } from '../../../src/render/fighters/draw-fighter.js';
+import { drawPartOfPlace } from '../../../src/render/fighters/part-of-place.js';
 import { drawEffects } from '../../../src/render/fx/effects.js';
 import { drawGroundHazards, drawProjectiles } from '../../../src/render/fx/hazards.js';
 import { drawShockwaves } from '../../../src/render/fx/shockwaves.js';
@@ -45,6 +46,7 @@ const MISSION_OF = {
   yeak: 20,
   ap: MISSIONS.findIndex(({ theme }) => theme === 'bengMealea'),
   falseNaga: MISSIONS.findIndex(({ theme }) => theme === 'neakPean'),
+  hiveTitan: MISSIONS.findIndex(({ theme }) => theme === 'banteayChhmar'),
 };
 const PLAY_TICKS = 260;
 // off the screen-pixel grid on purpose, as fighters and the effects they leave mostly are
@@ -80,6 +82,16 @@ function createCanvas(width, height) {
   return Object.assign(new RecordingCanvas(), { width, height });
 }
 
+function drawBossBody(painter, { game, boss, view }) {
+  drawFighter(painter, {
+    fighter: boss,
+    sheet: { ready: false },
+    enemySheets: view.enemySheets,
+    tickCount: game.tickCount,
+    floor: floorBelow(game.terrain, boss.x, boss.y),
+  });
+}
+
 // the layers a boss and what it leaves are drawn on, in the order drawWorld draws them
 function drawBossLayers(view, { game, boss }) {
   const painter = view.painter;
@@ -91,13 +103,10 @@ function drawBossLayers(view, { game, boss }) {
     dimForBossUltimate(painter, boss, cameraX);
   }
 
-  drawFighter(painter, {
-    fighter: boss,
-    sheet: { ready: false },
-    enemySheets: view.enemySheets,
-    tickCount: game.tickCount,
-    floor: floorBelow(game.terrain, boss.x, boss.y),
-  });
+  if (!drawPartOfPlace(painter, { game, view, fighter: boss, cameraX })) {
+    drawBossBody(painter, { game, boss, view });
+  }
+
   drawSummons(painter, game.summons, view.fxSheets);
   drawShockwaves(painter, game.shockwaves, view.fxSheets);
   drawProjectiles(painter, game.projectiles, view.fxSheets);

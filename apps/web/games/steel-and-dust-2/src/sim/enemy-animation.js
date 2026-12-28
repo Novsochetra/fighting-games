@@ -9,6 +9,8 @@ import { beatsWings, wingFrame } from './flier-frames.js';
 import { drawnMove, moveFrame } from './move-frames.js';
 import { isReeling, lookOf, standingFrame } from './shield-frames.js';
 import { lastFrame, play } from './strip-play.js';
+import { ownFrame as soldierFrame } from './wall/stone-frames.js';
+import { strideFrame as heavyStride } from './wall/stride.js';
 
 // no sheet has a jump strip: a hop rises on the walk's knee-up frame and comes down on its stride
 const HOP_RISE_FRAME = 1;
@@ -43,6 +45,10 @@ const SPOOKED_PACE = 3;
 function strideFrame(fighter, sprite) {
   if (fighter.spooked) {
     return play(fighter, sprite, ['walk', SPOOKED_PACE, true]);
+  }
+
+  if (sprite.stride) {
+    return heavyStride(fighter, sprite);
   }
 
   const pace = fighter.walkPace ?? sprite.pace?.walk ?? 6;
@@ -132,7 +138,7 @@ function ownFrame(fighter, sprite) {
     return floatingFrame(fighter, sprite);
   }
 
-  return fighter.yielding ? yieldingFrame(fighter.yielding) : null;
+  return fighter.yielding ? yieldingFrame(fighter.yielding) : soldierFrame(fighter, sprite);
 }
 
 // [strip name, frame] for an enemy drawn from a sprite sheet

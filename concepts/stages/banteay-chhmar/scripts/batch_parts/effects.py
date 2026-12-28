@@ -2,7 +2,6 @@ from .common import BLACK, L_ALL, L_BARAY, R16, R21, job
 
 LIGHT_END = 'no objects, no sky, no land, no pink, no purple, no outlines, no text'
 WATER_FX = 'pale blue-white and white with hard pixel edges, brightest on its left side as lit from the upper left'
-LOOP = 'so the four frames loop'
 VOID = 'everything else flat solid pure black #000000'
 
 

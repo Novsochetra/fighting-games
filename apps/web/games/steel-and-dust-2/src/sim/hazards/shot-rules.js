@@ -8,9 +8,12 @@ import { isFeather } from './krut-feather-back.js';
 import { KRUT_RULES } from './krut-rules.js';
 import { MOAT_RULES } from './moat-rules.js';
 import { SAMBOR_RULES } from './sambor-rules.js';
+import { HIVE_TITAN_RULES } from './hive-titan-rules.js';
+import { QUARRY_RULES } from './stone-sack.js';
 import { STORM_RULES } from './storm-rules.js';
 import { TEMPLE_RULES } from './temple-rules.js';
 import { SPOUT_RULES } from './spouts.js';
+import { VENOM_RULES } from './venom-rules.js';
 import { WARDEN_RULES } from './warden-rules.js';
 
 const KNIFE_HIT = { knockback: [1.6, 0], hitstop: 4, hitstun: 16 };
@@ -23,8 +26,6 @@ const BOULDER_HIT = { knockback: [3, -3.2], knockdown: true, hitstop: 8, hitstun
 const SHARD_HIT = { knockback: [1.6, -1.2], hitstop: 4, hitstun: 14 };
 const SPIKE_HIT = { knockback: [1.4, -4.6], knockdown: true, hitstop: 7, hitstun: 22 };
 const BAMBOO_HIT = { knockback: [2, -3], knockdown: true, hitstop: 7, hitstun: 22 };
-const VENOM_HIT = { knockback: [1.8, -0.8], hitstop: 4, hitstun: 18 };
-const PUDDLE_HIT = { knockback: [0.4, 0], hitstop: 2, hitstun: 10 };
 const WASP_HIT = { knockback: [2.2, -2.2], hitstop: 5, hitstun: 18 };
 const atPoint = ({ x, y }) => ({ x, y, width: 0, height: 0 });
 
@@ -49,13 +50,6 @@ export const SHOT_RULES = {
     area: (shot) => ({ x: shot.x - 10, y: shot.y - 16, width: 20, height: 30 }),
     hit: SAND_HIT,
     enemyWeapon: 'none',
-  },
-  venom: {
-    range: 120,
-    area: (shot) => ({ x: shot.x - 4, y: shot.y - 4, width: 8, height: 8 }),
-    hit: VENOM_HIT,
-    enemyWeapon: 'none',
-    breaksOnHit: true,
   },
   bomb: {
     range: 200,
@@ -110,21 +104,6 @@ export const SHOT_RULES = {
     enemyWeapon: 'hammer',
     armed: (shot) => shot.time >= 18 && shot.time < 26,
   },
-  glob: {
-    range: 300,
-    area: (shot) => ({ x: shot.x - 5, y: shot.y - 5, width: 10, height: 10 }),
-    hit: VENOM_HIT,
-    enemyWeapon: 'none',
-    breaksOnHit: true,
-  },
-  // a puddle burns the feet of whoever stands in it, again every so often, until it dries
-  puddle: {
-    range: 400,
-    area: (shot) => ({ x: shot.x - 16, y: shot.y - 5, width: 32, height: 5 }),
-    hit: PUDDLE_HIT,
-    enemyWeapon: 'none',
-    rehitEvery: 40,
-  },
   // a wasp only stings once it leaves the screen's edge, after its lane has been marked
   wasp: {
     range: 200,
@@ -143,6 +122,7 @@ export const SHOT_RULES = {
     enemyWeapon: 'none',
     rehitEvery: 30,
   },
+  ...VENOM_RULES,
   ...AMBUSH_RULES,
   ...STORM_RULES,
   ...FORGE_RULES,
@@ -155,6 +135,8 @@ export const SHOT_RULES = {
   ...AP_RULES,
   ...FALSE_NAGA_RULES,
   ...KRUT_RULES,
+  ...QUARRY_RULES,
+  ...HIVE_TITAN_RULES,
 };
 
 export function isDeflectable(shot) {

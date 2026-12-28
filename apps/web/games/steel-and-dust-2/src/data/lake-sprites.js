@@ -1,3 +1,4 @@
+import { BANTEAY_CHHMAR_SPRITES } from './banteay-chhmar-sprites.js';
 import { BENG_MEALEA_SPRITES } from './beng-mealea-sprites.js';
 import { CROSSING_SPRITES } from './crossing-sprites.js';
 import { HEAP_PROP_SPRITES } from './heap-prop-sprites.js';
@@ -14,6 +15,7 @@ export const LAKE_SPRITES = {
   ...BENG_MEALEA_SPRITES,
   ...HEAP_PROP_SPRITES,
   ...NEAK_PEAN_SPRITES,
+  ...BANTEAY_CHHMAR_SPRITES,
   pierMarket: {
     file: 'pier-market.png',
     frameWidth: 280,

@@ -17,6 +17,7 @@ import { NAGA_KIT } from './naga.js';
 import { PHARAOH_KIT } from './pharaoh.js';
 import { PHEH_KIT } from './pheh.js';
 import { QUEEN_KIT } from './queen.js';
+import { HIVE_TITAN_KIT } from './hive-titan.js';
 import { SINGHA_KIT, SINGHA_MOSS_KIT } from './singha.js';
 import { YEAK_KIT } from './yeak.js';
 import { YUTTHKA_KIT } from './yutthka.js';
@@ -51,4 +52,5 @@ export const BOSS_KITS = {
   ap: AP_KIT,
   falseNaga: FALSE_NAGA_KIT,
   krut: KRUT_KIT,
+  hiveTitan: HIVE_TITAN_KIT,
 };

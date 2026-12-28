@@ -2,6 +2,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { basicDemosOf } from '../../../src/data/move-demos/basics.js';
 import { DEMO_HEROES, demosOf, pickDemo } from '../../../src/data/move-demos/index.js';
 import { moveDemosOf } from '../../../src/data/move-demos/moves.js';
+import { MISSIONS } from '../../../src/data/missions/index.js';
 import {
   missionAtPlace,
   openReleasedRoad,
@@ -84,6 +85,9 @@ function spotsAtFirstKey(heroId, demo, missionIndex) {
   return fighters.map(({ x }) => x);
 }
 
+const terracesOf = (missionIndex) =>
+  MISSIONS[missionIndex].terrain.platforms.filter(({ bare }) => bare);
+
 const PLACES = RELEASED.map((_, i) => i + 1);
 
 describe('move demos in the fight itself', () => {
@@ -143,6 +147,17 @@ describe('move demos in the fight itself', () => {
     );
 
     expect(moved.map(([heroId, title]) => `${heroId} ${title}`)).toEqual([]);
+  });
+
+  // a boy and a shrine stand on the terrace behind the start of mission 6
+  it.each(PLACES)('draws the road of mission %i whole while its fight runs', (place) => {
+    const { index: missionIndex } = missionAtPlace(place);
+    const player = openDemo('thundermaster', demoOf('thundermaster', 'falling'), { missionIndex });
+    const drawn = player.game.terrain;
+    playOnce(player);
+
+    expect(player.game.terrain).toBe(drawn);
+    expect(drawn.platforms).toEqual(expect.arrayContaining(terracesOf(missionIndex)));
   });
 
   it('starts over by itself, with the ultimate ready again', () => {

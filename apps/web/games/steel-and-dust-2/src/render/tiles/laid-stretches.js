@@ -78,6 +78,17 @@ export function laidStretch(tiles, terrain, { stretch, shade }) {
   return laid;
 }
 
+export const laidStones = (tiles) =>
+  [...(tiles?.laid.values() ?? [])]
+    .filter(({ canvas, steps }) => canvas && !steps)
+    .map(({ stretch, pieces, canvas, height }) => ({
+      from: stretch.from,
+      to: stretch.to,
+      placed: pieces.placed,
+      canvas,
+      height,
+    }));
+
 export function letGoStretches(tiles, isNeeded = () => false) {
   for (const laid of tiles.laid.values()) {
     if (laid.canvas && !isNeeded(laid.stretch)) {

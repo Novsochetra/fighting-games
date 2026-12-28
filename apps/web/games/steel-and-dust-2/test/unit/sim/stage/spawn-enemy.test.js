@@ -38,11 +38,11 @@ describe('a raider due in over a wall that stands off the screen', () => {
     expect(raider.facing).toBe(-1);
   });
 
-  it('walks in from his own side on every other road', () => {
+  it('walks in from his own side on every road that does not ask', () => {
     const asked = MISSIONS.filter((mission) => mission.noEntryOverWalls);
     const { raider, edges } = walkInFromLeft(0);
 
-    expect(asked.map((mission) => mission.theme)).toEqual(['neakPean']);
+    expect(asked.map((mission) => mission.theme)).toEqual(['neakPean', 'banteayChhmar']);
     expect(raider.x).toBeLessThan(edges.left);
   });
 });

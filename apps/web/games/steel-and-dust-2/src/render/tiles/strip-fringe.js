@@ -2,6 +2,7 @@ import { EMPTY_TILE, tileAt } from '../../../../../packages/map/src/tile-grid.js
 import { lastOf } from '../../lib/lists.js';
 import { HALF } from './auto-grid.js';
 import { wrap } from './strip-cells.js';
+import { drawFlows } from './strip-flow.js';
 import { TILE } from './tile-cells.js';
 
 // the strip starts this far up in the rim it hangs from, its root hidden there
@@ -101,6 +102,12 @@ function drawRun(context, layer, { places, room }) {
   }
 }
 
+// a kit with pictures of its strip's `ends` hangs it in one flow along an arch (strip-flow.js)
 export function drawFringes(context, layer, undersides) {
-  runsOf(layer, undersides).forEach((run) => drawRun(context, layer, run));
+  const isFlowing = ({ look }) => Boolean(look.fringe && look.ends);
+  const flowing = undersides.filter(isFlowing);
+  drawFlows(context, layer, { undersides: flowing, roomUnder, root: ROOT });
+
+  const level = undersides.filter((place) => !isFlowing(place));
+  runsOf(layer, level).forEach((run) => drawRun(context, layer, run));
 }

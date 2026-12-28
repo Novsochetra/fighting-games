@@ -64,17 +64,28 @@ export function heroTintOf(game, view, fighter, themes = PAINTED_THEMES) {
   return rim && (isStruck || isLostInCrowd(game, fighter)) ? { rim } : null;
 }
 
+// where the sun is nearly gone (`eclipse` of a backdrop) a zone's raiders stand in its tint, rimmed by the last of its
+// light; the zone's own scene may name another tint for them
+const eclipsedLook = (mission, view, zone) =>
+  view.backdrops?.[mission.theme]?.eclipse?.zones[zone.scene]?.raiders;
+
+function raiderTintOf(mission, view, zone) {
+  const lit = eclipsedLook(mission, view, zone);
+  const tint = sceneOf(mission, view, zone)?.raiderTint ?? lit?.tint;
+
+  return tint ? { tint, rim: lit?.rim } : null;
+}
+
 export function enemyTintOf(game, view, fighter, themes = PAINTED_THEMES) {
   const mission = missionOf(game);
   const zone = mission ? zoneAt(mission, fighter.x) : null;
-  const scene = zone ? sceneOf(mission, view, zone) : null;
-  const raider = !fighter.def?.boss;
-  const sunk = raider ? sunkTintOf(scene, zone, fighter) : null;
-  if (sunk) {
-    return tintFrom(mission, sunk.tint, themes, sunk.rim);
+  if (zone && !fighter.def?.boss) {
+    const sunk = sunkTintOf(sceneOf(mission, view, zone), zone, fighter);
+    const own = sunk ?? raiderTintOf(mission, view, zone);
+    if (own) {
+      return tintFrom(mission, own.tint, themes, own.rim);
+    }
   }
 
-  const own = raider && scene?.raiderTint;
-
-  return own ? tintFrom(mission, own, themes) : zoneEnemyTint(game, view, fighter.x, themes);
+  return zoneEnemyTint(game, view, fighter.x, themes);
 }

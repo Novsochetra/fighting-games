@@ -32,12 +32,16 @@ const kindsOf = ({ kinds = [], standing = [], fromNormal }) => [
 
 const waveKinds = ({ waves, exit }) => [...waves, ...(exit?.fights ?? [])].flatMap(kindsOf);
 
+// a raider whose arms break has a sheet for each state of them (`otherSprites`)
+const sheetsOf = ({ sprite, otherSprites = [] }) => [sprite, ...otherSprites];
+
 // every kind that can walk onto a mission's road: its waves (its mid-bosses and boss among them)
 // and those who come aboard its rides, the reinforcements its raiders and a war horn call, and a pack a boss howls in
 export function missionEnemyKinds(index) {
   const mission = missionAt(index);
   const waves = mission.zones.flatMap(waveKinds).flatMap(bodiesOf);
-  const kinds = new Set([...waves, ...mission.reinforcements]);
+  const carved = (mission.wallPlaces ?? []).map(({ kind }) => kind);
+  const kinds = new Set([...waves, ...mission.reinforcements, ...carved]);
   for (const kind of [...kinds]) {
     calledIn(kind).forEach((called) => kinds.add(called));
   }
@@ -50,7 +54,7 @@ const leapsAboard = ({ exit }) => (exit?.fights ?? []).some(({ leaps }) => leaps
 // the sprite sheets those kinds are drawn from: their own, and the one of the raiders who leap aboard
 // a ride
 export function missionEnemySheets(index) {
-  const sheets = [...missionEnemyKinds(index)].map((kind) => ENEMY_TYPES[kind].sprite);
+  const sheets = [...missionEnemyKinds(index)].flatMap((kind) => sheetsOf(ENEMY_TYPES[kind]));
   const leaps = missionAt(index).zones.some(leapsAboard) ? [LEAP_SHEET] : [];
 
   return new Set([...sheets, ...leaps]);

@@ -19,10 +19,18 @@ const SHOTS = {
   bolt: { speed: 5.4, damage: 10, height: 26, color: COLORS.steel, sound: 'swingSpear' },
   sand: { speed: 2.3, damage: 8, height: 20, color: FX_COLORS.mirage, sound: 'warp' },
   venom: { speed: 3.4, damage: 7, height: 30, color: FX_COLORS.venom, sound: 'warp' },
-  bomb: { speed: 0, damage: 12, height: 34, color: COLORS.orange, sound: 'swingSpear' },
+  bomb: { speed: 0, damage: 12, height: 34, color: COLORS.orange, sound: 'swingSpear', arc: true },
+  stoneSack: {
+    speed: 0,
+    damage: 8,
+    height: 44,
+    color: COLORS.cream,
+    sound: 'swingSpear',
+    arc: true,
+  },
 };
 
-// a fire pot is aimed to come down where the hero stands now
+// a lobbed shot, a fire pot or a sack, is aimed to come down where the hero stands now
 function bombSpeed(game, fighter, startY) {
   const drop = floorUnder(game.terrain, heroNear(game, fighter.x)) - startY;
   const flight =
@@ -41,12 +49,12 @@ export function fireEnemyShot(game, fighter, kind) {
   const spec = SHOTS[kind];
   const x = fighter.x + fighter.facing * 12;
   const y = fighter.y - spec.height * fighter.scale;
-  const speed = kind === 'bomb' ? bombSpeed(game, fighter, y) : spec.speed;
+  const speed = spec.arc ? bombSpeed(game, fighter, y) : spec.speed;
   game.projectiles.push({
     kind,
     x,
     y,
-    vy: kind === 'bomb' ? BOMB_LIFT : diveToward(fighter, heroNear(game, fighter.x), { x, speed }),
+    vy: spec.arc ? BOMB_LIFT : diveToward(fighter, heroNear(game, fighter.x), { x, speed }),
     direction: fighter.facing,
     side: fighter.side,
     time: 0,

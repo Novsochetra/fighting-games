@@ -63,8 +63,9 @@ describe('the autopilot on a ride', () => {
 describe('the autopilot stuck on the road', () => {
   const STUCK = 301;
 
-  function stuckAt(offset) {
+  function stuckAt(offset, changes = {}) {
     const { game, at, restore } = toppleGame({ topples: [] });
+    Object.assign(game, changes);
     currentZone(game).exit = { x: at(500), width: 80 };
     game.player.x = at(offset);
     const memory = { ...createMemory(), bestX: at(offset), still: STUCK };
@@ -83,6 +84,13 @@ describe('the autopilot stuck on the road', () => {
 
   it('waits past the way down that ends a zone, for raiders he outran', () => {
     expect(stuckAt(600).steppedFrom).toBeNull();
+  });
+
+  it('is left to walk to the door by himself once the mission is won', () => {
+    const { steppedFrom, x, now } = stuckAt(300, { clearTime: 1 });
+
+    expect(steppedFrom).toBeNull();
+    expect(now).toBe(x);
   });
 });
 

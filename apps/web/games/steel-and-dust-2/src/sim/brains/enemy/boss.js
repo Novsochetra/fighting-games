@@ -1,6 +1,7 @@
 import { BOSS_KITS } from '../../../data/enemies/boss-kits/index.js';
 import { thinkAp } from './ap.js';
 import { startMove } from '../../fighters/actions.js';
+import { thinkHiveTitan } from '../../bosses/hive-titan/think.js';
 import { thinkByBeats } from './boss-beats.js';
 import { thinkKitBoss } from './boss-kit.js';
 import { standStill, walk } from './movement.js';
@@ -23,6 +24,12 @@ function chooseAttack(game, boss, distance) {
 }
 
 export function thinkBoss(game, boss, distance) {
+  if (boss.def.apart) {
+    thinkHiveTitan(game, boss);
+
+    return;
+  }
+
   const kit = BOSS_KITS[boss.kind];
   if (kit) {
     const think = OWN_BRAINS[boss.kind] ?? thinkKitBoss;

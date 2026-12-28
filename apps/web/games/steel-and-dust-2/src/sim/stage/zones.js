@@ -3,6 +3,7 @@ import { crossesAlone } from '../../data/boats.js';
 import { ENEMY_TYPES } from '../../data/enemies/enemy-types.js';
 import { showBanner } from '../fx/effects.js';
 import { isConvoy } from '../hazards/boat-motion.js';
+import { stillCrossing as warBoatIsOut } from '../hazards/crossing.js';
 import { postRaiders } from '../hazards/posts.js';
 import { gallopCalls } from '../gallop/calls.js';
 import { pendingAmbushes, startAmbush } from './ambush.js';
@@ -18,6 +19,8 @@ import { isBeforeHisWave, manPosts, relievePosts } from './posts.js';
 import { callReinforcements } from './reinforcements.js';
 import { releaseWave } from './release-wave.js';
 import { spawnEnemy, spawnWaiting } from './spawn-enemy.js';
+import { holdsTheRoad } from '../wall/going-home.js';
+import { wakeInWall } from '../wall/places.js';
 import { leadHero } from '../coop/heroes.js';
 
 const WAVE_PAUSE = 45;
@@ -26,7 +29,7 @@ export const GO = 'Go!';
 // a raider still in the trees or under the sand stands in the zone as much as one on the road
 export function standingEnemies(game) {
   const standing = game.fighters.filter(
-    (one) => one.side === 'enemy' && one.state !== 'ko' && !isBeforeHisWave(game, one),
+    (one) => holdsTheRoad(one) && !isBeforeHisWave(game, one),
   ).length;
 
   return standing + pendingAmbushes(game);
@@ -65,6 +68,9 @@ function spawnFromQueue(game) {
   queue[0].delay--;
   if (queue[0].delay <= 0) {
     const next = queue.shift();
+    if (wakeInWall(game, next)) {
+      return;
+    }
 
     // a raider that comes down on a rope always drops in, on any road (the Vine Raider)
     if (next.ambush || ENEMY_TYPES[next.kind].dropsIn) {
@@ -103,7 +109,10 @@ const stillCrossing = (game) => {
     (boat) => isConvoy(boat) && boat.convoy === game.stage.zoneIndex,
   );
 
-  return crossesAlone(convoy.map(({ kind }) => kind)) && convoy[0].x < convoy[0].mooring;
+  const isOnItsWay =
+    crossesAlone(convoy.map(({ kind }) => kind)) && convoy[0].x < convoy[0].mooring;
+
+  return isOnItsWay || warBoatIsOut(game);
 };
 
 function advanceWaves(game, zone) {

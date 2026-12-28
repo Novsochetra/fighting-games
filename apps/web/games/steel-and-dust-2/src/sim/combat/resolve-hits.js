@@ -32,7 +32,7 @@ function hitFighters(game, { attacker, move }, area) {
       continue;
     }
 
-    const body = hurtBox(target);
+    const body = hurtBox(target, area);
     if (!body || !overlaps(area, body) || isSheltered(game.terrain, attacker, target)) {
       continue;
     }

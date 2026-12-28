@@ -419,3 +419,11 @@ What came back for Khan, and what the cleaning had to fix (worth asking for in t
     up into it, raises his arms to the cornice and is stone. His perches, niche and the stones to
     stand behind are the zone's (`perches`, `niche`, `shelters`); a road with none gives him places
     on the screen instead.
+19. **Hive Titan** (Banteay Chhmar): done, a machine from beyond the sky that has bitten the sun: a
+    head behind the terrace and two claws over it on thrusters (`apart`). It never walks and is
+    always in a move of its own (`sim/bosses/hive-titan/`), each kind once before any comes again:
+    a claw comes down where its shadow lies and sends low waves, a claw rakes the floor, both close
+    on the middle, the head pulls everything into its jaw and bites, it spits black suns. A claw
+    that has struck lies open and takes double; otherwise a blow counts half. A gong that glints,
+    struck, stuns it. At half strength it roars and joins two moves; below 35% rings of gold close
+    on the terrace, each open on one side. Beaten, it gives the sun back and bursts.

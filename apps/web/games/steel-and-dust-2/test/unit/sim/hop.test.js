@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { HOP_REACH, hopSpeed, hopTimes } from '../../../src/sim/brains/enemy/hop.js';
+import { HOP_REACH, hopSpeed, hopTimes, leap } from '../../../src/sim/brains/enemy/hop.js';
+import { spawnRaiderAt } from '../../../src/sim/stage/spawn-enemy.js';
+import { createPlayingGame, runTicks } from '../../support/test-game.js';
 
 describe('the arc of a raider hop', () => {
   it('passes over a face once it has risen to within a step of its top', () => {
@@ -38,5 +40,44 @@ describe('the speed of a raider hop', () => {
     const speed = hopSpeed({ travel: 11, faceGap: 1, rise: 30 });
     expect(speed).toBeGreaterThan(0);
     expect(speed * clear).toBeLessThan(1);
+  });
+});
+
+describe('a leap', () => {
+  // how high he goes and where he comes down, on a flat road with nobody to think for him
+  function leaping(kind, travel) {
+    const game = createPlayingGame();
+    const from = game.player.x + 100;
+    const raider = spawnRaiderAt(game, kind, { x: from, y: game.player.y });
+    leap(game, raider, from + travel);
+
+    let top = raider.y;
+    const floor = raider.y;
+    do {
+      runTicks(game, 1);
+      top = Math.min(top, raider.y);
+    } while (raider.airborne);
+
+    return { rise: floor - top, travelled: raider.x - from };
+  }
+
+  it("of a man of stone goes lower than another man's and comes down on the same spot", () => {
+    for (const travel of [50, -50]) {
+      const stone = leaping('stonespear', travel);
+      const plain = leaping('knife', travel);
+
+      expect(stone.rise).toBeLessThan(plain.rise / 2);
+      expect(stone.rise).toBeGreaterThan(0);
+      expect(Math.abs(stone.travelled - travel)).toBeLessThan(4);
+      expect(Math.abs(plain.travelled - travel)).toBeLessThan(4);
+    }
+  });
+
+  it('of a man of stone rises higher for a longer way, never past a plain one', () => {
+    const [near, far, furthest] = [10, 60, 400].map((travel) => leaping('stonespear', travel).rise);
+
+    expect(near).toBeLessThan(far);
+    expect(far).toBeLessThan(furthest);
+    expect(furthest).toBeCloseTo(leaping('knife', 400).rise);
   });
 });

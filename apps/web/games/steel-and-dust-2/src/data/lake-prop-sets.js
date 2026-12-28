@@ -26,6 +26,12 @@ export const LAKE_PROP_SETS = {
     planks: 'bmOldSpan',
   },
   neakPean: { breakables: 'npBreakables', fence: 'npFence', planks: 'npPlanks' },
+  banteayChhmar: {
+    ...{ breakables: 'bcBreakables', fence: 'bcFence', planks: 'bcPlanks' },
+    looks: { boards: 'bcBridgeBoards' },
+    crate: [8, 9],
+    lowCrate: [10, 11],
+  },
   preahKhan: {
     ...{ breakables: 'pkBreakables', fence: 'pkFence', planks: 'pkPlanks', keg: 'pkKeg' },
     looks: { slab: 'pkSlab', slabB: 'pkSlabB', gate: 'pkGate' },

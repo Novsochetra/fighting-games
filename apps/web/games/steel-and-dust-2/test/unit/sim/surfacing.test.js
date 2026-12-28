@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { ENEMY_TYPES } from '../../../src/data/enemies/enemy-types.js';
 import {
   SURFACE_TICKS,
   riseFromWater,
@@ -24,6 +25,14 @@ describe('a boss rising out of his pool', () => {
 
     expect(boss).toMatchObject({ surfacing: SURFACE_TICKS, state: 'idle', facing: -1 });
     expect(heard).toEqual(['splash']);
+  });
+
+  it('makes no splash where he comes down out of the sky instead', () => {
+    const heard = [];
+    const game = { io: { sfx: (key) => heard.push(key) } };
+    startSurfacing(game, { def: ENEMY_TYPES.hiveTitan, x: 300 });
+
+    expect(heard).toEqual([]);
   });
 
   it('rises a step a tick, and says when he is up', () => {

@@ -9,14 +9,14 @@ import { burstOnBlow } from '../summons/move-fires.js';
 import { burstMaterial } from '../fx/material-bursts.js';
 import { scatterFeathers } from '../fx/phoenix-feathers.js';
 import { afflictTarget } from './afflict.js';
-import { blockHit } from './block-hit.js';
 import { endCombo } from './combo.js';
-import { blocksHit, canBeHit, isFacing, isGuarding } from './guard.js';
+import { canBeHit, holdsShield, isFacing, isGuarding } from './guard.js';
 import { answerHit } from './hit-answer.js';
 import { damageOf } from './hit-damage.js';
 import { feelHit, showBigHit, showDamageNumber, showImpact } from './hit-feedback.js';
 import { reactToHit, standsThrough } from './hit-reaction.js';
 import { knockOut } from './knock-out.js';
+import { meetGuard } from './meet-guard.js';
 import { shout } from './sounds.js';
 import { addUltMeter, meterForHit } from './ult-bar.js';
 
@@ -29,7 +29,7 @@ function hitDirection({ attacker, target, move }) {
 }
 
 function announceGuardBreak(game, { attacker, target }) {
-  if (target.def.shield && isGuarding(target) && isFacing(target, attacker)) {
+  if (holdsShield(target) && isGuarding(target) && isFacing(target, attacker)) {
     addFloatText(game, {
       x: target.x,
       y: target.y - 44 * target.scale,
@@ -133,8 +133,9 @@ export function applyHit(game, hit) {
     return false;
   }
 
-  if (blocksHit(hit.attacker, target, move)) {
-    return blockHit(game, hit);
+  const met = meetGuard(game, hit);
+  if (met !== null) {
+    return met;
   }
 
   announceGuardBreak(game, hit);

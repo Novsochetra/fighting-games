@@ -1,4 +1,4 @@
-import { leadHero } from '../coop/heroes.js';
+import { roadReached } from '../hazards/crossing.js';
 import { isPosted } from '../hazards/posts.js';
 
 // in a wide zone the next wave comes once the hero walks up to it and at most one raider is
@@ -10,7 +10,7 @@ export function isNextWaveDue(game, standing, zone) {
   const isMetAlone = wave?.alone || zone.waves[waveIndex]?.alone;
   const mostLeft = zone.screens > 1 && !isMetAlone ? 1 : 0;
   const fighting = standing - game.fighters.filter(isPosted).length;
-  const isBy = (at, left) => leadHero(game).x >= at && fighting <= left;
+  const isBy = (at, left) => roadReached(game) >= at && fighting <= left;
 
   return (
     wave &&

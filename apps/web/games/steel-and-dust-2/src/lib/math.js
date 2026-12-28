@@ -10,6 +10,8 @@ export function clamp(value, min, max) {
   return value;
 }
 
+export const lerp = (from, to, share) => from + (to - from) * share;
+
 // how far a value has come from one bound to the other, 0 before the first and 1 past the second
 export const shareOver = ([from, to], value) => clamp((value - from) / (to - from), 0, 1);
 

@@ -6,6 +6,7 @@ import { farSideFirst, inFarLane } from './boat-pictures.js';
 import { drawBoatsReady } from './boat-ready.js';
 import { ridersInside } from './boat-riders.js';
 import { drawBoatShades } from './boat-shade.js';
+import { drawGatePanel } from './bc-boats/stone-boats.js';
 import { drawBoats } from './boats.js';
 import { drawBowSprays } from './bow-sprays.js';
 import { drawFerryRope } from './ferry-rope.js';
@@ -90,6 +91,7 @@ export function drawBoatLanes(painter, { game, cameraX, ...looks }) {
   drawBoatShades(painter, { boats: game.boats, cameraX, sheets: fxSheets, roads });
   drawBurstsUnderfoot(painter, game.summons ?? [], fxSheets);
 
+  drawGatePanel(painter, { boats: game.boats, sheets: looks.boatSheets, tick, cameraX });
   for (const raiders of [true, false]) {
     drawLane(painter, raiders, { game, cameraX, tick, wash, looks });
   }

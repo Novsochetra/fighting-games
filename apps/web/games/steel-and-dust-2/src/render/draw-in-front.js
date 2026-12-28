@@ -12,6 +12,7 @@ import { missionOf } from '../sim/stage/mission.js';
 import { groundAt } from '../sim/stage/terrain.js';
 import { drawPlayerTags } from './fighters/player-tags.js';
 import { isWrittenOnScreen } from './hud/loud-words.js';
+import { drawHomeward } from './wall/homeward.js';
 
 function drawTagsOf(painter, { game, riders }) {
   if (riders) {
@@ -37,6 +38,7 @@ function drawSparks(painter, { game, view, cameraX, setLayer }) {
 export function drawInFront(painter, { game, view, riders, cameraX, setLayer }) {
   drawLakeRaid(painter, { game, sheets: view.lakeSheets });
   drawSummons(painter, game.summons, view.fxSheets);
+  drawHomeward(painter, game);
   drawShockwaves(painter, game.shockwaves, view.fxSheets);
 
   const mission = missionOf(game);

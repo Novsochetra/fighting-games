@@ -148,4 +148,14 @@ export const DOORS = {
     shownPast: 120,
   },
   ...NEW_ROAD_DOORS,
+  // Banteay Chhmar's west gate, seen from the front, whole at the road's end; its leaves are drawn over
+  // the doorway (data/bc-gate.js; concepts/stages/banteay-chhmar/scripts/bc_door.py)
+  banteayChhmarDoor: {
+    file: 'banteay-chhmar',
+    width: 114,
+    feetY: 191,
+    opening: [45, 85, 71, 166],
+    steps: [10, 32],
+    shownPast: 43,
+  },
 };

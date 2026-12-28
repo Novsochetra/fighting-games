@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { buildChain } from '../../../src/audio/context/build-chain.js';
 import { HEAVY_SOUNDS } from '../../../src/audio/live/heavy/index.js';
 import { LIVE_SOUNDS } from '../../../src/audio/live/live-sounds.js';
+import { HIVE_TITAN_SOUNDS } from '../../../src/audio/live/hive-titan-sounds.js';
 import { HEROES } from '../../../src/data/heroes.js';
 import { click } from '../../../src/audio/live/layers.js';
 import { createFakeAudioContext, nodesOfKind, reaches } from './fake-audio-context.js';
@@ -145,6 +146,7 @@ describe('live sounds', () => {
         'blockWhoosh',
         'wetStep',
         'wetLand',
+        ...Object.keys(HIVE_TITAN_SOUNDS),
         'apArrives',
         'apBreath',
         'apSwoop',

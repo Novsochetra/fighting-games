@@ -86,10 +86,11 @@ function standBehindOthers(game, enemy) {
 }
 
 export function showBossCard(game, boss, { color = COLORS.red, x } = {}) {
-  showBanner(game, { text: boss.def.name, color, time: 140, sub: bossTitle(game, boss), x });
+  const { name, namePlace: place } = boss.def;
+  showBanner(game, { text: name, color, time: 140, sub: bossTitle(game, boss), x, place });
 }
 
-function announceBoss(game, boss) {
+export function announceBoss(game, boss) {
   showBossCard(game, boss);
   game.io.sfx('boom');
   shake(game, 3, 20);
@@ -103,7 +104,7 @@ function meetBoss(game, enemy) {
     game.boss = enemy;
     // one who `comesLate` shows her own card once she is there to see, and one who comes up out of the
     // pools is named once it is seen (bosses/false-naga-rise.js)
-    if (!enemy.def.comesLate && !enemy.def.inPools) {
+    if (!enemy.def.callsHimself && !enemy.def.comesLate && !enemy.def.inPools) {
       announceBoss(game, enemy);
     }
   }

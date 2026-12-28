@@ -172,3 +172,41 @@ describe('a low sun behind the fight', () => {
     expect(bossRimOf(game, viewWith(null), { def: { boss: true }, x: zone.left })).toBeNull();
   });
 });
+
+describe('raiders where the sun is nearly gone', () => {
+  const at = (boss = false) => ({ x: zone.left + 10, def: { boss } });
+  const viewOf = (scene, raiders = { tint: ['moonlit', 0.12], rim: 'brass' }) => ({
+    backdrops: {
+      [mission.theme]: {
+        eclipse: { zones: { [zone.scene]: { raiders } } },
+        zoneScenes: { byName: { [zone.scene]: scene } },
+      },
+    },
+  });
+
+  it('stand in the tint of the eclipse, rimmed by the last of its light', () => {
+    expect(enemyTintOf(game, viewOf({}), at(), themes)).toEqual({
+      color: 'slateblue',
+      alpha: 0.12,
+      rim: 'peru',
+    });
+  });
+
+  it("leave their boss, and the raiders of a zone it does not name, in the zone's own light", () => {
+    const own = { color: 'peru', alpha: 0.5 };
+    const scene = { enemyTint: ['brass', 0.5] };
+
+    expect(enemyTintOf(game, viewOf(scene), at(true), themes)).toEqual(own);
+    expect(enemyTintOf(game, viewOf(scene, null), at(), themes)).toEqual(own);
+  });
+
+  it("take the tint the zone's scene names for them before it", () => {
+    const view = viewOf({ raiderTint: ['brass', 0.35] });
+
+    expect(enemyTintOf(game, view, at(), themes)).toEqual({
+      color: 'peru',
+      alpha: 0.35,
+      rim: 'peru',
+    });
+  });
+});

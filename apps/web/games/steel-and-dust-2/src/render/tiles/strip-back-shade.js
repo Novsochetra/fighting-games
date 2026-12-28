@@ -1,4 +1,5 @@
 import { materialAt } from './auto-grid.js';
+import { shadeTucks } from './strip-snug.js';
 import { TILE } from './tile-cells.js';
 
 // a back wall is laid over with its kit's tone for it (`backShade`, or this much), and one in a
@@ -47,6 +48,12 @@ function shadeTucked(context, { x, hollows }, { bottom, floor }) {
   }
 }
 
+const tucksIn = (looks, { hollows, materials }) => ({
+  looks,
+  hollows,
+  materialAt: (x) => materialAt(materials, x),
+});
+
 export function shadeWalls(context, looks, spec) {
   eachColumn(context, looks, spec, ({ x, shading, isOver }) => {
     context.fillStyle = shading.backColor;
@@ -62,12 +69,17 @@ export function shadeWalls(context, looks, spec) {
       }
     });
   });
+
+  shadeTucks(context, tucksIn(looks, spec), ({ x, width, hollow }) => {
+    context.globalAlpha = HOLLOW_SHADE;
+    context.fillRect(x, hollow.bottom, width, hollow.floor - hollow.bottom);
+  });
 }
 
-function shadeUnder(context, x, underside) {
+function shadeUnder(context, x, underside, width = TILE) {
   for (let down = 0; down < CAST; down += BAND) {
     context.globalAlpha = CAST_SHADE * (1 - down / CAST);
-    context.fillRect(x, underside + down, TILE, BAND);
+    context.fillRect(x, underside + down, width, BAND);
   }
 }
 
@@ -77,4 +89,8 @@ export function castShade(context, looks, spec) {
     const undersides = new Set(over.map(({ bottom }) => bottom));
     undersides.forEach((underside) => shadeUnder(context, x, underside));
   });
+
+  shadeTucks(context, tucksIn(looks, spec), ({ x, width, hollow }) =>
+    shadeUnder(context, x, hollow.bottom, width),
+  );
 }

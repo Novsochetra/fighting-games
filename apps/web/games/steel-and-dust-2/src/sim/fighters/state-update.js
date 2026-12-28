@@ -1,7 +1,6 @@
 import { COLORS } from '../../art/colors.js';
 import { CHARGE_LEVEL1, CHARGE_MAX, CHARGE_TAP, DASH_TICKS } from '../../config.js';
 import { randomBetween } from '../../lib/math.js';
-import { updateYielding } from '../bosses/yield.js';
 import { walkHome } from '../bosses/pair-home.js';
 import { commitScore } from '../combat/combo.js';
 import { saveFall } from '../stage/checkpoint.js';
@@ -15,6 +14,8 @@ import { getupTicks } from './getup-ticks.js';
 import { themeOf } from './hero-colors.js';
 import { updateAttack } from './attack-state.js';
 import { heroFell } from '../coop/falls.js';
+import { ownEndOf } from './own-end.js';
+import { updateWaking } from '../wall/waking.js';
 
 // a hurt slide can carry a fighter off a ledge, and it must not stand idle in the air
 function updateHurt(_game, fighter) {
@@ -75,8 +76,9 @@ function updateKnockedOut(game, fighter) {
   }
 
   fighter.stateTime++;
-  if (fighter.yielding) {
-    updateYielding(game, fighter);
+  const ownEnd = ownEndOf(fighter);
+  if (ownEnd) {
+    ownEnd(game, fighter);
     return;
   }
 
@@ -153,6 +155,7 @@ const UPDATE_BY_STATE = {
   down: updateDown,
   getup: updateGetup,
   ko: updateKnockedOut,
+  waking: updateWaking,
   dash: updateDash,
   squat: updateSquat,
   charge: updateCharge,

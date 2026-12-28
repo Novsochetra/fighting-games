@@ -20,8 +20,8 @@ import { drawKrutTurning } from './krut-stone.js';
 import { drawWingLight, drawWingShadow } from './wing-light.js';
 import { isBossWindingUp, isTelegraphing } from './windup.js';
 
-// beaten, one who yields and lions that go home stay whole in sight
-const staysInSight = ({ resting, yielding }) => Boolean(resting || yielding);
+const staysInSight = ({ resting, yielding, goingHome }) =>
+  Boolean(resting || yielding || goingHome);
 
 const blinksOff = (ticks) => (ticks >> 2) % 2;
 

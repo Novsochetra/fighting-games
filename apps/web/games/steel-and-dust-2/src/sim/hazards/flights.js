@@ -6,6 +6,7 @@ import { followHero } from './curse-marks.js';
 import { flyBoulder } from './boulders.js';
 import { flyBrick } from './bricks.js';
 import { skimGround } from './crescents.js';
+import { flyStone } from './dusk-stones.js';
 import { spinDustDevil } from './dust-devils.js';
 import { holdDropMark } from './drop-marks.js';
 import { flyBomb } from './enemy-shots.js';
@@ -15,6 +16,7 @@ import { runLance } from './flame-lances.js';
 import { burnPillar } from './gaze-pillars.js';
 import { tunnelMound } from './mounds.js';
 import { lieInWait } from './lurkers.js';
+import { runWave } from './hive-titan-waves.js';
 import { crawlScarabs } from './scarabs.js';
 import { coolLava, flySlagPot } from './slag-pots.js';
 import { riseSpike } from './spikes.js';
@@ -37,6 +39,7 @@ import { moveShadow } from './krut-shadow.js';
 import { fadeMark } from './pounce-mark.js';
 import { followHeroBelow } from './perch-shadow.js';
 import { runRoarWave } from './roar-waves.js';
+import { flySack } from './stone-sack.js';
 import { flyWasp } from './wasps.js';
 
 // shots that fly their own way, and find their own floor, instead of running straight
@@ -87,4 +90,7 @@ export const FLIGHT = {
   krutShadow: moveShadow,
   krutGouge: fadeGouge,
   krutKeepsake: floatDown,
+  stoneSack: flySack,
+  dustWave: runWave,
+  duskStone: flyStone,
 };

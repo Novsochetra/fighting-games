@@ -30,4 +30,17 @@ describe("a zone's own light", () => {
 
     expect(glow).toMatchObject({ x: 436, y: GROUND_Y - 2, piece: 'pool-amber' });
   });
+
+  it('sets a pool of warm light the same way', () => {
+    const [pool] = layoutZoneLights([{ kind: 'pool', size: 'small', at: 136, rise: 40 }], 300);
+
+    expect(pool).toEqual({
+      kind: 'pool',
+      size: 'small',
+      at: 136,
+      rise: 40,
+      x: 436,
+      y: GROUND_Y - 40,
+    });
+  });
 });

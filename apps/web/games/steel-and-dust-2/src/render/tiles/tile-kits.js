@@ -42,6 +42,7 @@ function loadKits(loaders, spec) {
         cap: besides('cap', caps),
         fill: besides('fill', strip),
         fringe: besides('fringe', fringe),
+        ends: besides('ends', shading.ends),
         tops: besides('top', tops) ?? besides('mat', mat),
         low: low ? loadLow((part) => picture(loaders, spec.folder, part), name) : null,
       }),
@@ -50,9 +51,16 @@ function loadKits(loaders, spec) {
 }
 
 export const kitPictures = (kit) =>
-  [kit.block, kit.cap, kit.fill, kit.fringe, kit.tops, kit.low?.atlas, kit.low?.tops].filter(
-    Boolean,
-  );
+  [
+    kit.block,
+    kit.cap,
+    kit.fill,
+    kit.fringe,
+    kit.ends,
+    kit.tops,
+    kit.low?.atlas,
+    kit.low?.tops,
+  ].filter(Boolean);
 
 // a piece of dressing may wake (`awake`, its picture while the zone's boss is up, or a while after
 // a raider bursts out of cover with `wakes: 'flush'`) or play

@@ -628,7 +628,7 @@ finds the grid. No block sheet calls the edge of a piece its rim: that word is t
    full row. Keep E's two rounded ends: the left one closes `capL` and the right one `capR`, and
    they close the lip where it meets a rising wall at `innerL` and `innerR`.
 7. Write the cells into the 128 × 128 w kit atlas, eight cells to a row, in the rows that
-   `apps/web/games/steel-and-dust/src/render/tiles/tile-cells.js` names:
+   `apps/web/games/steel-and-dust-2/src/render/tiles/tile-cells.js` names:
 
 | Atlas row | Cells                            | From the block sheet                                                                                                                                                                                                                                                                                                                                                          |
 | --------- | -------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

@@ -11,10 +11,13 @@ export const isShed = (target) => Boolean(target.def?.shedsBlows) && !isExposed(
 // the blows it deals to one raider at a time (`inTurn`) are only shared out between them
 const bodiesStruck = ({ twin }, { inTurn }) => (twin && !inTurn && !isStone(twin) ? 2 : 1);
 
+// a body of stone takes only a share of a blow (`hard`), but all of it and more while it lies open
+const shareTaken = (target) => (isExposed(target) ? 2 : (target.def?.hard ?? 1));
+
 function enemyDamage(target, move) {
   const damage = isShed(target)
     ? Math.max(1, Math.round(move.damage * target.def.shedsBlows))
-    : move.damage * (isExposed(target) ? 2 : 1);
+    : move.damage * shareTaken(target);
 
   if (!move.ultimate || !target.def.boss) {
     return damage;

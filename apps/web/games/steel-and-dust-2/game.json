@@ -2,7 +2,7 @@
   "id": "steel-and-dust-2",
   "title": "Steel & Dust 2",
   "tagline": "Pixel brawler",
-  "description": "Fight through the monsoon flood to the old brick tower on Phnom Da, then up through Sambor Prei Kuk, a city of brick older than Angkor, into Beng Mealea, the temple that fell and was never put up again, over the water to Neak Pean, a small island temple where a machine from another world has woken in the deepest pool, and on into a dust storm at Preah Khan of Kampong Svay. Pick one of thirteen heroes and cross drowned fields, a stilt village, two old moats, a ruin held up by fig roots, the roofs of a fallen gallery, a lake on a racing raft and a dry lake on a war elephant to the boss at the end of each road, alone or with a friend beside you on one screen. More missions are on the way.",
+  "description": "Fight through the monsoon flood to the old brick tower on Phnom Da, then up through Sambor Prei Kuk, a city of brick older than Angkor, into Beng Mealea, the temple that fell and was never put up again, over the water to Neak Pean, a small island temple where a machine from another world has woken in the deepest pool, on into a dust storm at Preah Khan of Kampong Svay, and last to Banteay Chhmar, where the sun goes dark and a machine from beyond the sky comes to eat it. Pick one of thirteen heroes and cross drowned fields, a stilt village, two old moats, a ruin held up by fig roots, the roofs of a fallen gallery, a lake on a racing raft, a dry lake on a war elephant and a moat on a stone war boat to the boss at the end of each road, alone or with a friend beside you on one screen. More missions are on the way.",
   "genre": "Beat 'em up",
   "players": "1-2 players",
   "year": 2026,
@@ -27,7 +27,7 @@
       { "id": "nightviper", "name": "Night Viper" },
       { "id": "blossomronin", "name": "Blossom Ronin" }
     ],
-    "missions": 5,
+    "missions": 6,
     "difficulties": ["Easy", "Normal", "Hard"],
     "maxPointsPerSecond": 1000
   }

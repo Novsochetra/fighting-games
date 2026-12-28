@@ -1,6 +1,7 @@
 import { pickSet } from '../../lib/objects.js';
 import { layoutBossPlaces } from './boss-places.js';
 import { layoutDeckDevils } from './deck-devils-layout.js';
+import { layoutFaceHome } from './face-home.js';
 import { layoutFlood } from './floods.js';
 import { layoutPair } from './pair-layout.js';
 import { layoutZoneTiles } from './tile-layout.js';
@@ -30,6 +31,7 @@ const KEPT = [
   'gallop',
   'crate',
   'keepsIn',
+  'soldiersGoHome',
 ];
 
 // lists of places in a zone: how far its boss may go (`bossBounds`), and what stands behind the road
@@ -71,5 +73,6 @@ export function zoneExtras(spec, left) {
     ...(spec.flood && { flood: layoutFlood(spec.flood, left) }),
     ...boatExtras(spec, left),
     ...bossExtras(spec, left),
+    ...layoutFaceHome(spec, left),
   };
 }

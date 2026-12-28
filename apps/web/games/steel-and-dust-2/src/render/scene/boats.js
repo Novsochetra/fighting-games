@@ -4,6 +4,8 @@ import { BOAT_DECK_Y, BOAT_KINDS } from '../../data/boats.js';
 import { washNamed } from '../../data/lake-washes.js';
 import { picturesUnder } from '../../data/preah-khan-boats.js';
 import { filesIn, loadSheets } from '../load-sheets.js';
+import { loadStoneParts } from './bc-boats/load-parts.js';
+import { STONE_BOATS } from './bc-boats/stone-boats.js';
 import { duskShare } from './boat-dusk.js';
 import { drawFlecks, drawFounderFoam } from './boat-flecks.js';
 import { farSideFirst, goesDown, kindDrawn, placeOf } from './boat-pictures.js';
@@ -26,7 +28,10 @@ const BOAT_SPRITES = {
   ...Object.fromEntries(picturesUnder(BOAT_KINDS).map((file) => [file, { file }])),
 };
 
-export const loadBoatSprites = (loaders) => loadSheets(loaders, filesIn(DIRECTORY, BOAT_SPRITES));
+export const loadBoatSprites = (loaders) => ({
+  ...loadSheets(loaders, filesIn(DIRECTORY, BOAT_SPRITES)),
+  parts: loadStoneParts(loaders),
+});
 
 const isCutOff = ({ kind }, wash) => wash.opaque || BOAT_KINDS[kind].astern;
 
@@ -133,7 +138,10 @@ function drawDry(painter, { boat, sheets, tick }) {
 export function drawBoats(painter, { boats, cameraX, sheets, tick, wash = washNamed() }) {
   for (const boat of farSideFirst(boats ?? [])) {
     const onScreen = boat.x + boat.width + 60 > cameraX && boat.x - 60 < cameraX + VIEW_WIDTH;
-    if (onScreen && sheets.ready[kindDrawn(boat)]) {
+    const stone = STONE_BOATS[BOAT_KINDS[boat.kind].drawn];
+    if (stone) {
+      stone(painter, { boat, sheets, tick, cameraX });
+    } else if (onScreen && sheets.ready[kindDrawn(boat)]) {
       const draw = boat.dry ? drawDry : drawBoat;
       draw(painter, { boat, sheets, tick, wash });
     }

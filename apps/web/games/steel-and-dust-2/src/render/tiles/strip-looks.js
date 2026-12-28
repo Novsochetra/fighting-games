@@ -37,6 +37,7 @@ function lookOf(kit, shade) {
     atlas: kit.atlas,
     fill: pictureOf(kit.fill) ?? fillCells(kit),
     fringe: pictureOf(kit.fringe),
+    ends: pictureOf(kit.ends),
     tops: pictureOf(kit.tops),
     shading: wallShading(stretchShading(kit.shading, shade), shade),
   };

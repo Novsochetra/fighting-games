@@ -2,6 +2,7 @@ import { VIEW_WIDTH } from '../../config.js';
 import { clamp } from '../../lib/math.js';
 import { rideProgress } from '../../sim/stage/ride-motion.js';
 import { daybreakOf, daybreakShare, thinnedBy } from './daybreak.js';
+import { drawEclipseSky } from './eclipse/draw-eclipse-sky.js';
 import { drawAirBehind } from './layer-air.js';
 import { drawAmong } from './layer-among.js';
 import { byDepth, drawInDepth } from './layer-depth.js';
@@ -155,6 +156,7 @@ export function drawZoneScenes(painter, setLayer, scene, plane) {
 
   if (plane === 'back' && !isBandOnly(riding)) {
     drawZonePlates(painter, setLayer, { mission, zoneScenes, cameraX, game });
+    drawEclipseSky(painter, setLayer, scene);
   }
 
   setLayer(0, true);

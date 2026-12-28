@@ -22,11 +22,12 @@ export function createMemory() {
   return { bestX: null, still: 0, stall: 0, health: 0, jumpHeld: 0, leftUp: new Set() };
 }
 
-// only the road counts: a fight, or a wait for a lift or a falling bridge, holds the hero on purpose
+// only the road counts: a fight, a wait for a lift or a falling bridge, or his own walk to the door once
+// the mission is won, holds the hero on purpose
 function trackProgress(game, memory) {
   const hero = game.player;
   const waits = exitWaiting(game) || isRiding(game) || Boolean(toppleComing(game));
-  const held = standingFoes(game).length > 0 || waits;
+  const held = standingFoes(game).length > 0 || waits || game.clearTime > 0;
   if (
     held ||
     memory.bestX === null ||

@@ -40,6 +40,14 @@ describe('the boats on a lake', () => {
 
     expect(nearestConvoyBoat(game, 290)).toBe(near);
   });
+
+  it('are passed over while they have not come yet', () => {
+    const far = deck(0, 80);
+    const unseen = { ...deck(300, 80), absent: true };
+
+    expect(nearestConvoyBoat({ boats: [far, unseen] }, 290)).toBe(far);
+    expect(nearestConvoyBoat({ boats: [unseen] }, 290)).toBeNull();
+  });
 });
 
 describe('a deck on a beast', () => {
