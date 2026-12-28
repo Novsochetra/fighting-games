@@ -12,14 +12,14 @@ import {
 import { moveDemosOf } from '../../../src/data/move-demos/moves.js';
 import { DEMO_PRESSES } from '../../../src/data/move-demos/presses.js';
 
-const SHADES = ['moss', 'firefly', 'antler', 'blue', 'ember'];
+const SHADES_WITHOUT_DEMOS = ['moss', 'firefly', 'antler', 'blue'];
 
 describe('move demos', () => {
-  it('leaves the Shades out', () => {
+  it('leaves out the Shades with no demos yet', () => {
     const shown = DEMO_HEROES.map(({ id }) => id);
 
     expect(shown).toContain('bokator');
-    expect(shown.filter((id) => SHADES.includes(id))).toEqual([]);
+    expect(shown.filter((id) => SHADES_WITHOUT_DEMOS.includes(id))).toEqual([]);
     expect(HEROES).toEqual(expect.arrayContaining(DEMO_HEROES));
   });
 
@@ -56,7 +56,7 @@ describe('move demos', () => {
 
   it('knows which heroes have demos', () => {
     expect(hasDemos('bokator')).toBe(true);
-    expect(SHADES.some(hasDemos)).toBe(false);
+    expect(SHADES_WITHOUT_DEMOS.some(hasDemos)).toBe(false);
   });
 
   it('shows every move in the list once, and the ultimate, with keys to press', () => {

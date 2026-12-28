@@ -50,7 +50,7 @@ describe('help text', () => {
     expect(firefly).toContain('Fireflies');
     expect(firefly).toContain('Swarm Nova');
     expect(firefly).not.toContain('Thornwood Requiem');
-    const ember = movesHtml({ heroId: 'ember', touch: false });
+    const ember = movesHtml({ heroId: 'ember', demoId: 'K3', touch: false });
     expect(ember).toContain('Ember Shade: Wildfire.');
     expect(ember).toContain('Flame pillars');
     expect(ember).toContain('Burns');

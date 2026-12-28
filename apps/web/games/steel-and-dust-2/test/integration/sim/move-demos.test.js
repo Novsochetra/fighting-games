@@ -17,8 +17,9 @@ const NOT_BLOWS = new Set(['runRight', 'runLeft', 'jump', 'leap', 'follow', 'das
 // he bounces off the raider the moment a dive lands, so it never shows as a blow that has landed, and
 // the heavy before the falling technique only opens it up, high over the raider
 const LANDS_UNSEEN = { AS: ['AK'], ADK: ['ADK'], dive: ['ADK'] };
-// the heroes who bounce off the raider with their falling technique too
+// the heroes who bounce off the raider with their falling technique too, or dive in a combo
 const OWN_UNSEEN = {
+  ember: { AS: ['AK', 'AS'], sky: ['AS'], ring: ['ADK'] },
   bokator: { AS: ['AK', 'AS'] },
   breakspin: { AS: ['AK', 'AS'] },
   bluetiger: { AS: ['AK', 'AS'], comet: ['AS'] },
