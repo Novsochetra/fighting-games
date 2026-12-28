@@ -11,7 +11,7 @@ export function heroTabs(heroes, heroId) {
     )
     .join('');
 
-  return `<div class="tabs">${tabs}</div>`;
+  return `<div class="tabs hero-tabs">${tabs}</div>`;
 }
 
 function demoTab({ id, name, note }, picked) {

@@ -18,8 +18,11 @@ const NOT_BLOWS = new Set(['runRight', 'runLeft', 'jump', 'leap', 'follow', 'das
 // he bounces off the raider the moment a dive lands, so it never shows as a blow that has landed, and
 // the heavy before the falling technique only opens it up, high over the raider
 const LANDS_UNSEEN = { AS: ['AK'], ADK: ['ADK'], dive: ['ADK'] };
-// the heroes who bounce off the raider with their falling technique too
+// the heroes who bounce off the raider with their falling technique too, or dive in a combo
 const OWN_UNSEEN = {
+  moss: { AS: ['AK', 'AS'] },
+  antler: { AS: ['AK', 'AS'], sky: ['AS'] },
+  ember: { AS: ['AK', 'AS'], sky: ['AS'], ring: ['ADK'] },
   bokator: { AS: ['AK', 'AS'] },
   breakspin: { AS: ['AK', 'AS'] },
   bluetiger: { AS: ['AK', 'AS'], comet: ['AS'] },
@@ -35,11 +38,11 @@ const missedAnyway = (heroId, { id }) => OWN_UNSEEN[heroId]?.[id] ?? LANDS_UNSEE
 
 const demoOf = (heroId, demoId) => pickDemo(demosOf(heroId), demoId);
 
-function openDemo(heroId, demo, missionIndex = missionAtPlace(1).index) {
+function openDemo(heroId, demo, { missionIndex = missionAtPlace(1).index, aim = false } = {}) {
   const { settings, device } = createPlayingGame();
 
   return createDemoPlayer(
-    createDemoGame({ settings, device, missionIndex }, { heroId, demo }),
+    createDemoGame({ settings: { ...settings, aim }, device, missionIndex }, { heroId, demo }),
     demo,
   );
 }
@@ -72,7 +75,7 @@ function missedBlows({ steps }, landed) {
 
 // only the demo's own fighters: a road's sentries come onto it later
 function spotsAtFirstKey(heroId, demo, missionIndex) {
-  const { game, tick } = openDemo(heroId, demo, missionIndex);
+  const { game, tick } = openDemo(heroId, demo, { missionIndex });
   const fighters = [...game.fighters];
   for (let i = 0; i < BEFORE_FIRST_KEY; i++) {
     tick();
@@ -97,10 +100,26 @@ describe('move demos in the fight itself', () => {
     expect(player.game.arena).toBeNull();
   });
 
+  it.each(demosOf('moss'))(
+    "reaches every raider with Moss's thorns in $id, with auto-aim off and on",
+    (demo) => {
+      for (const aim of [false, true]) {
+        const player = openDemo('moss', demo, { aim });
+        const raiders = player.game.fighters.filter(({ side }) => side === 'enemy');
+        playOnce(player);
+
+        expect(
+          raiders.filter(({ hp, maxHp }) => hp === maxHp),
+          `auto-aim ${aim}`,
+        ).toEqual([]);
+      }
+    },
+  );
+
   it.each(PLACES)('lands every blow of every hero on the road of mission %i', (place) => {
-    const { index } = missionAtPlace(place);
+    const { index: missionIndex } = missionAtPlace(place);
     const played = demos.map(([heroId, title, demo]) => {
-      const { landed, order } = playOnce(openDemo(heroId, demo, index));
+      const { landed, order } = playOnce(openDemo(heroId, demo, { missionIndex }));
 
       return { heroId, title, order, missed: missedBlows(demo, landed) };
     });
