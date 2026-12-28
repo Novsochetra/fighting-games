@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { groundAt } from '../../../src/sim/stage/terrain.js';
 import { VIEW, knockOutForGood, moveDownRoad, pairOn } from '../../support/fallen-pair.js';
 import { PREAH_KHAN, walk } from '../../support/preah-khan-route.js';
+import { stand } from '../../support/ride-game.js';
 import { runTicks } from '../../support/test-game.js';
 
 const PAIR = [300, 330];
@@ -38,6 +39,16 @@ describe('a hero of two who falls for good on the road to Preah Khan', () => {
       expect([game[down].x, game[down].state]).toEqual([laid, 'ko']);
     },
   );
+
+  // Bug: a raider's blow could leave him here before he set off, and the walk down the road then ended 0.9 px early
+  it('lets the other go all the way when a blow has moved him first', () => {
+    const { game, zone } = pairOn(PREAH_KHAN, 'gallery', PAIR);
+    knockOutForGood(game, game.partner);
+    stand(game, game.player, zone.left + 309.1);
+    moveDownRoad(game, game.player, zone.left + PAIR[1] + GOES_ON);
+
+    expect(game.player.x).toBeCloseTo(zone.left + PAIR[1] + GOES_ON, 0);
+  });
 
   it.each(['baray', 'moat'])('is left on the bank of the %s as the other rides over', (scene) => {
     const { game, zone } = pairOn(PREAH_KHAN, scene, [44, 24]);

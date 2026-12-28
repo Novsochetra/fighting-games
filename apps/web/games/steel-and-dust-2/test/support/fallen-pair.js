@@ -49,7 +49,7 @@ const STEP = 60;
 // never gets there
 export function moveDownRoad(game, hero, to) {
   const steps = Math.ceil((to - hero.x) / STEP) + 1;
-  for (let i = 0; i < steps && hero.x < to - 1; i++) {
+  for (let i = 0; i < steps && hero.x < to; i++) {
     stand(game, hero, Math.min(to, hero.x + STEP));
     quietly(game, 16);
   }
