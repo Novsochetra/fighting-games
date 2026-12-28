@@ -1,9 +1,10 @@
 import { heroById } from '../heroes.js';
 import { styleOf } from '../styles/index.js';
+import { BLOSSOMRONIN_DEMOS } from './blossomronin.js';
 import { BOKATOR_DEMOS } from './bokator.js';
 import { ultimateDemo } from './ultimate.js';
 
-const DEMOS = { bokator: BOKATOR_DEMOS };
+const DEMOS = { bokator: BOKATOR_DEMOS, blossomronin: BLOSSOMRONIN_DEMOS };
 
 // every hero's own techniques answer to the same keys
 const TECHNIQUE_STEPS = {
