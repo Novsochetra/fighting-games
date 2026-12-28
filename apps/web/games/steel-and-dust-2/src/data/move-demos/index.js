@@ -1,5 +1,6 @@
 import { heroById } from '../heroes.js';
 import { styleOf } from '../styles/index.js';
+import { ANTLER_DEMOS } from './antler.js';
 import { BLOSSOMRONIN_DEMOS } from './blossomronin.js';
 import { BLUETIGER_DEMOS } from './bluetiger.js';
 import { BOKATOR_DEMOS } from './bokator.js';
@@ -10,6 +11,7 @@ import { THUNDERMASTER_DEMOS } from './thundermaster.js';
 import { ultimateDemo } from './ultimate.js';
 
 const DEMOS = {
+  antler: ANTLER_DEMOS,
   bokator: BOKATOR_DEMOS,
   breakspin: BREAKSPIN_DEMOS,
   redstorm: REDSTORM_DEMOS,

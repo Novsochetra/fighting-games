@@ -19,6 +19,7 @@ const NOT_BLOWS = new Set(['runRight', 'runLeft', 'jump', 'leap', 'follow', 'das
 const LANDS_UNSEEN = { AS: ['AK'], ADK: ['ADK'], dive: ['ADK'] };
 // the heroes who bounce off the raider with their falling technique too
 const OWN_UNSEEN = {
+  antler: { AS: ['AK', 'AS'], sky: ['AS'] },
   bokator: { AS: ['AK', 'AS'] },
   breakspin: { AS: ['AK', 'AS'] },
   bluetiger: { AS: ['AK', 'AS'], comet: ['AS'] },
