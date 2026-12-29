@@ -1,0 +1,17 @@
+FOUR PICTURES OF OLD BAMBOO AND WOOD for a pixel-art run-and-gun game (a river village in Cambodia, warm afternoon).
+
+The bamboo we have looks like shiny yellow plastic pipe. Paint it again as REAL old bamboo:
+- weathered straw grey and dull olive tan, sun-bleached on top, brown and damp near the water; no bright gold, no orange
+- no long smooth white shine down a pole; light falls from the upper left as short broken patches
+- each pole a little different in width and colour, slightly crooked; joints at uneven distances, each a small swollen ring with a dark line under it
+- a few long cracks, dark stains, a bit of green moss at the foot, frayed rope lashings of dull brown fibre at each crossing
+- the ends of cut poles show a dark hollow
+
+STYLE: true pixel art, 16-bit arcade quality, hard square pixels all of one size (about 4 picture pixels each), dark thin outlines, 6 to 8 shades per material, no blur, no smooth gradient, no glow. FLAT SIDE VIEW, straight from the side, no perspective, no top faces seen. Whole things, nothing cut off by the picture's edge. No people, no letters, no flags, no water, no ground. Background one flat magenta #FF00FF, no shadow on it. 1536 x 1024.
+
+1. bamboo-1.png : one long raised landing stage, 1150 wide and 520 tall: a straight, level deck of thick bamboo poles seen from the side, its top edge a clean straight line, on five upright posts with a few thin cross braces between them. NOTHING above the deck: no rail, no rope, no posts. Few braces, so one can see through under it. Under it in the same picture, apart from it, a small one of the same kind, 380 wide and 340 tall, on two posts.
+2. bamboo-2.png : one large old village water wheel (a noria) seen exactly from the front of its round side, a perfect circle 960 across in the middle of the picture: a thin double rim of split bamboo, sixteen equal thin spokes, sixteen short bamboo buckets tied on the rim, all leaning the same way, a dark wooden hub. The same all the way round, so it can turn. Only the wheel: no stand, no water.
+3. bamboo-3.png : separate pieces with wide clear gaps between them: a long level water trough made of a split bamboo pole on three thin forked stakes (1000 wide); a single tall post; a single short post with a frayed rope tied on; a pair of crossed poles lashed in the middle; a bundle of eight poles lying level, tied in two places.
+4. bamboo-4.png : a footbridge stretch 1300 wide and 480 tall: a straight, level deck of bamboo poles and woven split bamboo mat seen from the side, its top edge a clean straight line, on four pairs of upright posts in uneven spacing with a few cross braces. NOTHING above the deck. It must join to itself: the left and right ends of the deck are cut straight at the same height.
+
+Save them in the folder `boss` next to the other pictures, with exactly these names.

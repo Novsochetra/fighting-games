@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { buildChain } from '../../../src/audio/context/build-chain.js';
+import { GRAVITY_WARDEN_SOUNDS } from '../../../src/audio/live/gravity-warden-sounds.js';
 import { HEAVY_SOUNDS } from '../../../src/audio/live/heavy/index.js';
 import { LIVE_SOUNDS } from '../../../src/audio/live/live-sounds.js';
 import { HIVE_TITAN_SOUNDS } from '../../../src/audio/live/hive-titan-sounds.js';
@@ -182,6 +183,28 @@ describe('live sounds', () => {
         'oxCart',
         'dustBurst',
         'sandGust',
+        'gongRing',
+        'gongBeat',
+        'gongBeatTwo',
+        'gongBeatThree',
+        'batsStir',
+        'batsCross',
+        'smokePot',
+        'plankGroan',
+        'plankSplit',
+        'fallWind',
+        'fallWings',
+        'rubbleLanding',
+        'hoistStart',
+        'hoistChain',
+        'hoistCreak',
+        'weightPass',
+        'darkWings',
+        'greatWing',
+        'eveningCalm',
+        'hoistStop',
+        'tubCut',
+        ...Object.keys(GRAVITY_WARDEN_SOUNDS),
       ].sort(),
     );
   });

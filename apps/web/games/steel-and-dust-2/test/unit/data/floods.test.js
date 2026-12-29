@@ -68,6 +68,19 @@ describe("a zone's flood, laid out", () => {
     expect(surfaceAt(terrain, 700)).toBe(row(-8));
   });
 
+  it('ends at the wall it is told to, and joins nothing beyond it', () => {
+    const { mission, floods } = watersOf(
+      zone({ levels: [-8], until: 400 }),
+      zone({ levels: [40] }, { label: 'Beyond' }),
+    );
+    const [first] = floods;
+    const { left } = mission.zones[0];
+
+    expect(first.to).toBe(left + 400);
+    expect(floodAt({ floods }, left + 401)).not.toBe(first);
+    expect(surfaceAt({ ...mission.terrain, floods }, left + 399)).toBe(row(-8));
+  });
+
   it('is nothing at all on a road without one', () => {
     for (const mission of MISSIONS.slice(0, 20)) {
       expect(hasFlood(mission), mission.name).toBe(false);

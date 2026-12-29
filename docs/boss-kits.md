@@ -427,3 +427,11 @@ What came back for Khan, and what the cleaning had to fix (worth asking for in t
     that has struck lies open and takes double; otherwise a blow counts half. A gong that glints,
     struck, stuns it. At half strength it roars and joins two moves; below 35% rings of gold close
     on the terrace, each open on one side. Beaten, it gives the sun back and bursts.
+20. **Gravity Warden** (Phnom Banan): done, a floating machine from beyond the sky with two hammer arms
+    and a ball of amber force. A blow counts half while its chest is closed and double while it is
+    open (`sim/bosses/gravity-warden/`). A hammer falls on a marked place and sends one low wave; both
+    fall and four stones come down on marked spots; an arm sweeps the court at waist height; the ball
+    flies slowly to the hero, and struck, flies back and burns its owner out; the open chest pulls
+    everyone in before a ring bursts. After every third move it is burnt out and soft. At half
+    strength it is faster; below 35% it takes the weight from everyone, and the weight comes back
+    three times with marked columns of stone.

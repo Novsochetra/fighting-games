@@ -89,7 +89,15 @@ const OPEN = {
 const ownLine = ({ endsAt }, zone) =>
   endsAt === undefined ? null : { to: zone.left + endsAt, blendTo: 0 };
 
+// a layer may belong to one stretch of its zone (`within`: from and to, offsets from the zone's left wall): a cave's
+// walls begin at its mouth while the valley outside still fills the rest of the screen
+const stretchOf = ({ within: [from, to] }, { left }) => ({ from: left + from, to: left + to });
+
 export function layerCut(layer, { mission, zoneScenes, index }) {
+  if (layer.within) {
+    return stretchOf(layer, mission.zones[index]);
+  }
+
   const cut = layer.uncut === true ? null : zoneCut(mission, zoneScenes, index);
   const end = ownLine(layer, mission.zones[index]);
   if (!cut) {

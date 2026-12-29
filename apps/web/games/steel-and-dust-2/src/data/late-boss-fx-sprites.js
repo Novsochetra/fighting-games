@@ -1,0 +1,12 @@
+import { FALSE_NAGA_FX_SPRITES } from './false-naga-fx-sprites.js';
+import { BANTEAY_CHHMAR_FX_SPRITES } from './fx-sprites-banteay-chhmar.js';
+import { KRUT_FX_SPRITES } from './fx-sprites-krut.js';
+import { GRAVITY_WARDEN_FX_SPRITES } from './gravity-warden-fx-sprites.js';
+
+// the effects of the bosses who came last, each with a file of his own
+export const LATE_BOSS_FX_SPRITES = {
+  ...FALSE_NAGA_FX_SPRITES,
+  ...KRUT_FX_SPRITES,
+  ...BANTEAY_CHHMAR_FX_SPRITES,
+  ...GRAVITY_WARDEN_FX_SPRITES,
+};

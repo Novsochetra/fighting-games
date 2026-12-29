@@ -8,6 +8,7 @@ import { createFallingBlocks, updateFallingBlocks } from './falling-blocks.js';
 import { createFallingPlanks, updateFallingPlanks } from './falling-planks.js';
 import { createRootStrikes, updateRootStrikes } from './root-strikes.js';
 import { createTimberProps, updateTimberProps } from './timber-props.js';
+import { createStreamHazards, updateStreamHazards } from './stream-hazards.js';
 import { createCrumbles, updateCrumbles } from './crumbles.js';
 import { updateStorm } from '../bosses/storm-front.js';
 import { updateWind } from '../stage/wind.js';
@@ -76,6 +77,7 @@ export function createRoadHazards(mission) {
     lures: createLures(mission.lures),
     luresBelow: createLuresBelow(mission.luresBelow),
     lamps: createLamps(mission.lamps),
+    ...createStreamHazards(mission),
   };
 }
 
@@ -106,6 +108,7 @@ export function updateRoadHazards(game) {
   updateWind(game);
   updateStorm(game);
   updateWingShadow(game);
+  updateStreamHazards(game);
   updateCrumbles(game);
   updateTopples(game);
   updateCovers(game);

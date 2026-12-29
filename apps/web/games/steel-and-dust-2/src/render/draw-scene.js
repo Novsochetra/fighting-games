@@ -2,6 +2,7 @@ import { drawAgain } from './draw-fighters.js';
 import { drawWorld } from './draw-world.js';
 import { fallenOnPlates } from './fighters/fallen.js';
 import { drawAmbient } from './scene/ambient/index.js';
+import { drawStreamFar, drawStreamFront } from './scene/bat-stream/draw-stream.js';
 import { drawCanopyRustle } from './scene/canopy-rustle.js';
 import { drawCrownCover } from './scene/crown-cover.js';
 import { drawFloodBack, drawFloodNear } from './scene/clear-water/draw-water.js';
@@ -62,6 +63,7 @@ function drawFronts(painter, setLayer, scene) {
   const { game, cameraX, theme } = scene;
   setLayer(0, true);
   drawForeground(painter, cameraX, scenePalette(theme).rubble, game.tickCount);
+  drawStreamFront(painter, scene.backdrop.bats, scene);
 }
 
 function drawFarFlood(painter, setLayer, scene) {
@@ -78,6 +80,7 @@ export function drawSky(painter, setLayer, scene) {
   drawCanopyRustle(painter, setLayer, scene);
   drawFarFlood(painter, setLayer, scene);
   drawAir(painter, setLayer, scene, 'back');
+  drawStreamFar(painter, scene.backdrop.bats, scene);
 }
 
 // who runs far out on a lake goes by behind what stands nearer than this, before what is further off

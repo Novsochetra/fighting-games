@@ -6,9 +6,11 @@ import { point } from '../painter.js';
 import { DEADWOOD_PARTICLE_DRAWS } from './deadwood-particles.js';
 import { HEAVY_PARTICLE_DRAWS } from './heavy/index.js';
 import { RUBBLE_PARTICLE_DRAWS } from './rubble-particles.js';
+import { ROOF_PARTICLE_DRAWS } from './roof-bat.js';
 import { SEA_PARTICLE_DRAWS } from './sea-particles.js';
 import { drawGoodsPiece } from './goods-pieces.js';
 import { drawSolidChip, drawSolidDust, drawSolidGrain } from './solid-dust.js';
+import { SMOKE_PARTICLE_DRAWS } from './smoke-puffs.js';
 
 function spark(painter, particle) {
   const tail = point(particle.x - particle.vx * 1.5, particle.y - particle.vy * 1.5);
@@ -93,6 +95,8 @@ const DRAW_PARTICLE = {
   ...RUBBLE_PARTICLE_DRAWS,
   ...DEADWOOD_PARTICLE_DRAWS,
   piece: drawGoodsPiece,
+  ...ROOF_PARTICLE_DRAWS,
+  ...SMOKE_PARTICLE_DRAWS,
 };
 
 const SOLID_DRAWS = {

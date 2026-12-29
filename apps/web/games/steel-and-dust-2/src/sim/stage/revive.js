@@ -10,7 +10,11 @@ import { addSparks } from '../fx/particles.js';
 const RISE_GRACE = 150;
 
 const isMovable = (enemy) =>
-  enemy.side === 'enemy' && enemy.state !== 'ko' && !isStone(enemy) && !enemy.def?.wades;
+  enemy.side === 'enemy' &&
+  enemy.state !== 'ko' &&
+  !isStone(enemy) &&
+  !enemy.def?.wades &&
+  !enemy.def?.hangs;
 
 function throwBack(game, enemy, side) {
   releaseToken(game, enemy);

@@ -18,6 +18,8 @@ import { drawArrivingUnderside } from './underside.js';
 import { bandLook, drawRideFronts, drawZoneBand } from './zone-band.js';
 import { drawWash } from './ride-wash.js';
 import { arrivalRow, rideCameras, rideLayout } from './ride-layout.js';
+import { drawRideShow } from './ride-show.js';
+import { drawSkyAhead } from './ride-sky-ahead.js';
 import { drawSkyAbove } from './band-top.js';
 import { drawArrivingSky, footLine, kitLine } from './arrival-kit.js';
 import { zoneOnRide } from './zone-kit.js';
@@ -98,12 +100,14 @@ export function drawRide(painter, { view, scene }) {
   }
 
   drawArrivalUnder(painter, { view, scene, ride, layout, art });
+  drawSkyAhead(painter, { scene, ride, art, layout });
   drawShaft(painter, { art, layout, plane: 'back', below: arrivalRow(ride, art, layout) });
   drawArrivingSky(painter, { view, scene, ride, art, progress, layout });
   const road = sceneWithoutFight(scene, ride);
   const zones = drawBands(painter, { view, scene: road, ride, layout, art });
   drawShaft(painter, { art, layout, plane: 'join' });
   drawLurkers(painter, { view, scene, ride, art, layout });
+  drawRideShow(painter, { scene, ride, art, layout, plane: 'far' });
 
   drawRiders(painter, { view, scene, ride, art, layout });
   drawRideFronts(painter, { scene, ride, art, zones });
@@ -112,5 +116,6 @@ export function drawRide(painter, { view, scene }) {
 
   drawRideAir(painter, { scene, art, progress, layout });
   drawShaft(painter, { art, layout, plane: 'front' });
+  drawRideShow(painter, { scene, ride, art, layout, plane: 'near' });
   drawWash(painter, { art, progress, colors: rideColors(scene.theme) });
 }

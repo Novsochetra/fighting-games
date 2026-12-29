@@ -1,4 +1,5 @@
 import { FX_SPRITES } from '../../data/fx-sprites.js';
+import { drawHangingMark } from '../fighters/roof-rope.js';
 import { drawDropShadow } from './drop-shadow.js';
 import { drawFxFrame } from './fx-sheets.js';
 import { drawPerchedRaider } from './perched-raider.js';
@@ -15,6 +16,10 @@ export function drawDropMark(painter, mark, sheets, road) {
   }
 
   drawDropShadow(painter, mark, road.floorAt);
+  if (!mark.raider && Number.isFinite(mark.roofY)) {
+    drawHangingMark(painter, mark, road);
+  }
+
   if (mark.perch?.kind === 'ledge' && !mark.raider) {
     drawPerchedRaider(painter, mark, road);
   }

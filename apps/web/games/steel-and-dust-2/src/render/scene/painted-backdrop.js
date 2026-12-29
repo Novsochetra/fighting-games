@@ -3,6 +3,7 @@ import { loadCliff, settleOnLoad } from './backdrop-image.js';
 import { loadZoneGrounds } from './zone-grounds.js';
 import { loadZoneScenes } from './zone-scenes.js';
 import { loadEclipse } from './eclipse/load-eclipse.js';
+import { loadBatStream } from './bat-stream/stream-art.js';
 import { loadFlood } from './flood/flood-art.js';
 import { loadRides } from '../ride/ride-art.js';
 import { loadTileKits } from '../tiles/tile-kits.js';
@@ -82,6 +83,7 @@ export function loadPaintedBackdrop(loaders, spec) {
     ambient: spec.ambient,
     flood: loadFlood(loaders, spec),
     eclipse: loadEclipse(loaders, spec),
+    bats: loadBatStream(loaders, spec),
     nestTree: spec.nestTree,
     fighterLight: spec.fighterLight ?? false,
     propsInLight: spec.propsInLight ?? false,

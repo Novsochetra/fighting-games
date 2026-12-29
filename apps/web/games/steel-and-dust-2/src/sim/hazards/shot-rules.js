@@ -3,16 +3,16 @@ import { AMBUSH_RULES } from './ambush-rules.js';
 import { AP_RULES } from './ap-rules.js';
 import { BAYON_RULES } from './bayon-rules.js';
 import { FORGE_RULES } from './forge-rules.js';
-import { FALSE_NAGA_RULES } from './false-naga-hazards.js';
+import { isSun } from './gravity-warden-sun.js';
 import { isFeather } from './krut-feather-back.js';
-import { KRUT_RULES } from './krut-rules.js';
+import { LATE_BOSS_RULES } from './late-boss-rules.js';
 import { MOAT_RULES } from './moat-rules.js';
 import { SAMBOR_RULES } from './sambor-rules.js';
-import { HIVE_TITAN_RULES } from './hive-titan-rules.js';
 import { QUARRY_RULES } from './stone-sack.js';
 import { STORM_RULES } from './storm-rules.js';
 import { TEMPLE_RULES } from './temple-rules.js';
 import { SPOUT_RULES } from './spouts.js';
+import { SMOKE_RULES } from './smoke-pots.js';
 import { VENOM_RULES } from './venom-rules.js';
 import { WARDEN_RULES } from './warden-rules.js';
 
@@ -133,14 +133,13 @@ export const SHOT_RULES = {
   ...SPOUT_RULES,
   ...SAMBOR_RULES,
   ...AP_RULES,
-  ...FALSE_NAGA_RULES,
-  ...KRUT_RULES,
   ...QUARRY_RULES,
-  ...HIVE_TITAN_RULES,
+  ...SMOKE_RULES,
+  ...LATE_BOSS_RULES,
 };
 
 export function isDeflectable(shot) {
   const thrown = (shot.kind === 'knife' || shot.kind === 'bolt') && shot.side === 'enemy';
 
-  return (thrown && !shot.stuckIn) || isFeather(shot);
+  return (thrown && !shot.stuckIn) || isFeather(shot) || isSun(shot);
 }

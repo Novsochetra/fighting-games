@@ -41,6 +41,8 @@ import { followHeroBelow } from './perch-shadow.js';
 import { runRoarWave } from './roar-waves.js';
 import { flySack } from './stone-sack.js';
 import { flyWasp } from './wasps.js';
+import { flySmokePot } from './smoke-pots.js';
+import { GRAVITY_WARDEN_FLIGHT } from './gravity-warden-rules.js';
 
 // shots that fly their own way, and find their own floor, instead of running straight
 export const FLIGHT = {
@@ -93,4 +95,6 @@ export const FLIGHT = {
   stoneSack: flySack,
   dustWave: runWave,
   duskStone: flyStone,
+  smokePot: flySmokePot,
+  ...GRAVITY_WARDEN_FLIGHT,
 };

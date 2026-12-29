@@ -4,6 +4,7 @@ import { isParrying, parryHit } from '../bosses/guard-counter.js';
 import { isStone } from '../bosses/stone.js';
 import { isPlayer } from '../fighters/loadout.js';
 import { addImpact } from '../fx/effects.js';
+import { ringGong } from '../fx/gong-ring.js';
 import { addSparks } from '../fx/particles.js';
 import { showHint } from '../hints.js';
 import { isHero } from '../coop/heroes.js';
@@ -16,6 +17,11 @@ import { boardContact, wearBoard } from './wood-board.js';
 const OVER_HEAD = 42;
 
 function strikeShield(game, target, { x, y }) {
+  if (target.def.gong) {
+    ringGong(game, target, { x, y });
+    return;
+  }
+
   const color = target.def.woodBoard ? FX_COLORS.boardSpark : COLORS.ice;
   addSparks(game, { x, y, count: 7, color, speed: 2.4 });
   addImpact(game, { x, y, big: false, color, bladed: false, direction: -target.facing });

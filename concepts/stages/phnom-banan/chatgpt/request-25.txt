@@ -1,0 +1,7 @@
+ONE PICTURE, 1536 x 1024: deep-block.png again. It is very good. Keep the same layout, sizes, colours, light, crisp 4 x 4 pixels and flat magenta #FF00FF. Change only this:
+
+1. NO runs or stains on the blue rocks: no pale T-shapes, no rust T-shapes. They repeat in the game and look like stamps. In their place give the blue rocks a little more life of their own: a crack in one, a chipped corner in another, a flat broken face with a second lighter plane in a third, each one different. Still few shades and clear shapes.
+2. NO loose drips floating under the top course. Under it lie blue rocks of 30 to 100 pixels, broken up at different depths, as on the other sides. Two or three of the pale stones have one short thick drip that is joined to the stone it hangs from.
+3. The top course has SIX to SEVEN stones in place of four, from 80 to 190 pixels wide, each one a clearly different shape: only one has a hole, only one has a crack, one is a pair of small ones, one has a chipped upper shoulder. Big uneven round upper corners. All highest points on ONE level line.
+
+Save it in the folder boss as deep-block-2.png.

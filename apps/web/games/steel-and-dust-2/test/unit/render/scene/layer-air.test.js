@@ -32,6 +32,30 @@ describe('the air behind a far layer', () => {
     expect(within.alpha).toBe(1);
   });
 
+  it('stays in its own zone behind a layer that stands whole outside it', () => {
+    const wayOff = [{ ...airBehind[0], loops: [{ frames: ['haze'], x: -850, y: 60 }] }];
+
+    expect(drawnBehind({ airBehind: wayOff, fade: false }, zone.left - 900)).toEqual([]);
+  });
+
+  it('stays in its own zone behind a layer that runs up to a hard line further on', () => {
+    const cut = { from: -Infinity, to: zone.left + 900 };
+    const drawnAt = (cameraX) => {
+      const { painter, drawn } = pictureRecorder();
+      const everywhere = [
+        { ...airBehind[0], loops: [{ frames: ['haze'], parallax: 0, x: 100, y: 60 }] },
+      ];
+      const layer = { airBehind: everywhere, fade: true };
+      const look = { mission, cameraX, tick: 0, game: null, zoneScenes: { fx } };
+      drawAirBehind(painter.context, { layer, zone, index: 1, cut }, look);
+
+      return drawn;
+    };
+
+    expect(drawnAt(0)).toEqual([]);
+    expect(drawnAt(zone.left + 700)[0].alpha).toBe(1);
+  });
+
   it('is nothing for a layer that names none', () => {
     expect(drawnBehind({}, zone.left)).toEqual([]);
   });

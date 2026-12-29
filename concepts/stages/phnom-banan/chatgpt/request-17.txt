@@ -1,0 +1,15 @@
+ONE PICTURE, 1536 x 1024: two separate pieces of a ground tile set for a 2D side view game, on flat magenta #FF00FF, with wide clear gaps of at least 60 pixels and no shadow on the magenta.
+
+MATERIAL: an old Khmer temple stair. Its walls are red-brown laterite blocks with small holes. Its top is one course of pale, sand coloured stone slabs that people walked on for a thousand years.
+
+STYLE: true pixel art, 16-bit arcade quality like the best Metal Slug backgrounds, hard square pixels all of one size, exactly 4 picture pixels each, 8 to 10 shades, no blur, no gradient, no glow, no loose single pixels. FLAT SIDE VIEW, straight from the side. Rough and old, never plastic: chips, cracks, small holes; no round pillows, no clean shine line, no even row of bricks, no straight ruler edge.
+
+THE TOP SLABS, the most important part: separate worn slabs side by side, each one 90 to 180 pixels wide and 48 pixels high, no two the same width. Each slab has soft, uneven, rounded upper corners, worn down by 8 to 16 pixels, so that the line of the top dips a little between every two slabs, and the magenta shows in that small dip. A few corners are chipped off. The tops are nearly level, so that one can walk on them. Light comes from the upper left in broken patches.
+
+1. THE BLOCK, left side, 768 wide and 768 tall. One square block of ground. Its upper side is the course of pale slabs, from its left end to its right end; the first and the last slab have rounded, worn outer corners. A rim of bright laterite blocks, 50 to 64 pixels deep, runs down the left side, along the underside and up the right side, round the lower corners without a break; the outer corners of those blocks are a little rounded too. On its inner side the blocks get smaller, darker and fewer, and break up into the middle. The middle is one flat, very dark red-brown, with nothing in it. NO grass.
+
+2. THE WINDOW, right side, 448 wide and 448 tall. The same very dark middle as a square, with a square window of 192 x 192 cut through its centre: the magenta shows in the window. A rim of laterite blocks, 50 to 64 pixels deep, runs round the window, on all four sides and round its four inner corners without a break; below the window, where one could stand, the rim is a course of the same pale worn slabs. The outer sides of this square have no rim: they are just the flat dark shade.
+
+Colours: those of /Users/sochetranov/Documents/workspace/personal/fighting-games/.claude/worktrees/phnom-banan/concepts/stages/phnom-banan/chatgpt/ground/stair-edges-2.png.
+
+Save it in the folder boss as stair-block.png.

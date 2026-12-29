@@ -47,6 +47,7 @@ const MISSION_OF = {
   ap: MISSIONS.findIndex(({ theme }) => theme === 'bengMealea'),
   falseNaga: MISSIONS.findIndex(({ theme }) => theme === 'neakPean'),
   hiveTitan: MISSIONS.findIndex(({ theme }) => theme === 'banteayChhmar'),
+  warden: MISSIONS.findIndex(({ theme }) => theme === 'phnomBanan'),
 };
 const PLAY_TICKS = 260;
 // off the screen-pixel grid on purpose, as fighters and the effects they leave mostly are
@@ -88,6 +89,8 @@ function drawBossBody(painter, { game, boss, view }) {
     sheet: { ready: false },
     enemySheets: view.enemySheets,
     tickCount: game.tickCount,
+    fxSheets: view.fxSheets,
+    floorAt: (x) => floorBelow(game.terrain, x, boss.y),
     floor: floorBelow(game.terrain, boss.x, boss.y),
   });
 }

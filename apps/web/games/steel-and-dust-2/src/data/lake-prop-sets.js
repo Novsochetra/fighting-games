@@ -9,7 +9,7 @@
 // whose boards have dropped; `falls` names the looks of fences that come down frame by frame, with the
 // ticks each frame is held (`held`) and the first of them (`down`, after one for each blow before): any
 // other fence is down at once; `stores` is a second sheet of breakables that every other one of a kind
-// is drawn from
+// is drawn from; `boulder` is a road's own rolling stone
 export const LAKE_PROP_SETS = {
   lake: { breakables: 'breakables', fence: 'fence', planks: 'planks' },
   kulen: { breakables: 'kulenBreakables', fence: 'kulenFence', planks: 'kulenPlanks' },
@@ -46,5 +46,11 @@ export const LAKE_PROP_SETS = {
       sack: [6, [20, 21]],
       basket: [4, [22, 23], 4, [22, 23], [22, 23]],
     },
+  },
+  phnomBanan: {
+    ...{ breakables: 'pbBreakables', fence: 'pbBarricade', planks: 'pbPlanks' },
+    looks: { cliff: 'pbCliffPlanks', span: 'pbSpan' },
+    crate: [8, 9],
+    ...{ cracks: [1, 1, 1], boulder: 'pbBoulder', keg: 'pbKeg' },
   },
 };

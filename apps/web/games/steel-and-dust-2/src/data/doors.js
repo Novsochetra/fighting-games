@@ -156,6 +156,19 @@ export const DOORS = {
     feetY: 191,
     opening: [45, 85, 71, 166],
     steps: [10, 32],
+    // the naga beside its steps reaches further out than they do
+    turned: { steps: [108, 82] },
     shownPast: 43,
+  },
+  // Phnom Banan's gate tower on the hill's top
+  // (concepts/stages/phnom-banan/scripts/pb_door.py)
+  phnomBananDoor: {
+    file: 'phnom-banan',
+    width: 250,
+    feetY: 249,
+    opening: [97, 140, 113, 214],
+    steps: [0, 67],
+    // the whole tower and the baluster window beside it stand on the summit
+    shownPast: 103,
   },
 };

@@ -1,8 +1,6 @@
+import { LATE_BOSS_FX_SPRITES } from './late-boss-fx-sprites.js';
 import { RENDER_SCALE } from '../config.js';
 import { FACE_FX_SPRITES } from './face-fx-sprites.js';
-import { FALSE_NAGA_FX_SPRITES } from './false-naga-fx-sprites.js';
-import { BANTEAY_CHHMAR_FX_SPRITES } from './fx-sprites-banteay-chhmar.js';
-import { KRUT_FX_SPRITES } from './fx-sprites-krut.js';
 import { ROAD_SHOT_FX_SPRITES } from './fx-sprites-road-shots.js';
 import { STEP_FX_SPRITES } from './fx-sprites-steps.js';
 import { HEAVY_FX_SPRITES } from './heavy-fx-sprites/index.js';
@@ -11,6 +9,8 @@ import { TOPPLE_FX_SPRITES } from './topple-fx-sprites.js';
 // PixelLab effect strips in assets/sprites/fx/: one row of frames, drawn at the hero sprites'
 // resolution; anchor = the pixel that sits on the effect's point (ground or centre)
 export const FX_SPRITES = {
+  // the Smoke Carrier's pot turning over in the air, at his own sheet's size
+  smokePot: { frameWidth: 40, frameHeight: 40, frames: 8, ticks: 3, anchorX: 20, anchorY: 20 },
   thorns: { frameWidth: 93, frameHeight: 131, frames: 14, ticks: 3, anchorX: 45, anchorY: 100 },
   ice: { frameWidth: 70, frameHeight: 99, frames: 14, ticks: 3, anchorX: 39, anchorY: 88 },
   stag: { frameWidth: 96, frameHeight: 80, frames: 8, ticks: 4, anchorX: 47, anchorY: 75 },
@@ -126,6 +126,8 @@ export const FX_SPRITES = {
   gather: { frameWidth: 67, frameHeight: 84, frames: 8, ticks: 2, anchorX: 33, anchorY: 76 },
   sever: { frameWidth: 55, frameHeight: 55, frames: 7, ticks: 2, anchorX: 24, anchorY: 27 },
   keg: { frameWidth: 39, frameHeight: 62, frames: 3, ticks: 1, anchorX: 20, anchorY: 61 },
+  // Phnom Banan's: the same without its sign
+  pbKeg: { frameWidth: 39, frameHeight: 62, frames: 3, ticks: 1, anchorX: 20, anchorY: 61 },
   // Preah Khan's, two of its pixels to each side of a pixel of the scene, a burnt band in place of the sign; it
   // stands on a coping, not down in the grass
   pkKeg: { frameWidth: 60, frameHeight: 72, frames: 3, ticks: 1, anchorX: 30, anchorY: 80 },
@@ -147,12 +149,10 @@ export const FX_SPRITES = {
   deadTree: { frameWidth: 169, frameHeight: 117, frames: 4, ticks: 1, anchorX: 38, anchorY: 116 },
   ...TOPPLE_FX_SPRITES,
   ...HEAVY_FX_SPRITES,
-  ...FALSE_NAGA_FX_SPRITES,
   ...ROAD_SHOT_FX_SPRITES,
-  ...KRUT_FX_SPRITES,
   ...STEP_FX_SPRITES,
   ...FACE_FX_SPRITES,
-  ...BANTEAY_CHHMAR_FX_SPRITES,
+  ...LATE_BOSS_FX_SPRITES,
 };
 
 export const FX_SCALE = 1 / RENDER_SCALE;

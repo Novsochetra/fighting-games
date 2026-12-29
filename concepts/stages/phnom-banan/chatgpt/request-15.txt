@@ -1,0 +1,20 @@
+ONE PICTURE: wall-feet.png, 1536 x 1024, nine separate pieces on flat magenta #FF00FF with wide clear gaps (at least 60 picture pixels), no shadow on the magenta. They stand at the foot of a wall, in the water, and hide where the wall ends.
+
+STYLE: true pixel art, 16-bit arcade quality like the best Metal Slug backgrounds, hard square pixels all of one size, exactly 6 picture pixels each, 5 to 7 shades per material, one dark warm outline, no blur, no gradient, no glow, no loose single pixels. FLAT SIDE VIEW. Rough old stone: angular, chipped, cracked, small holes, stains, moss; every piece different; never round pillows, never smooth.
+Each heap is high on its LEFT side, where the wall is, and steps down to the RIGHT into the water, with a ragged outline. The last stones on the right are small.
+
+A. fallen red laterite blocks with one or two cream sandstone blocks, colours of /Users/sochetranov/Documents/workspace/personal/fighting-games/.claude/worktrees/phnom-banan/concepts/stages/phnom-banan/chatgpt/ground/stair-wall-2.png
+1. a heap, 260 wide, 310 tall
+2. another heap, 200 wide, 270 tall, with a fern
+B. brown earth with grey brown rocks and roots, colours of /Users/sochetranov/Documents/workspace/personal/fighting-games/.claude/worktrees/phnom-banan/concepts/stages/phnom-banan/chatgpt/ground/bank-edges-2.png
+3. a heap, 260 wide, 310 tall
+4. another heap, 200 wide, 270 tall, with grass
+C. cream and teal cave limestone, colours of /Users/sochetranov/Documents/workspace/personal/fighting-games/.claude/worktrees/phnom-banan/concepts/stages/phnom-banan/chatgpt/ground/shrine-edges-2.png
+5. a heap, 240 wide, 280 tall
+6. another heap, 190 wide, 220 tall
+D. pale limestone cliff, colours of /Users/sochetranov/Documents/workspace/personal/fighting-games/.claude/worktrees/phnom-banan/concepts/stages/phnom-banan/chatgpt/cliff-face.png
+7. a small rough ledge that sticks out of a cliff, flat above, broken below, a few leaves, 200 wide, 110 tall
+8. another ledge, 160 wide, 90 tall
+9. another ledge, 230 wide, 130 tall, with a hanging vine
+
+Save it in the folder boss with exactly this name.

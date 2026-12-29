@@ -80,6 +80,12 @@ describe('the hazards the roots hold over a tiled zone', () => {
     expect(layoutFallingBlocks([spec], [ZONE], terrain)[0].stone).toBe('long-stone');
   });
 
+  it('keeps how far under the ceiling a dripstone hangs', () => {
+    const spec = { ...SPEC, fallingBlocks: [{ at: 255, trigger: 150, hang: 48 }] };
+
+    expect(layoutFallingBlocks([spec], [ZONE], terrain)).toMatchObject([{ x: 555, hang: 48 }]);
+  });
+
   it('stands each timber prop on the road under its spot', () => {
     const props = layoutTimberProps([SPEC], [ZONE], terrain);
 

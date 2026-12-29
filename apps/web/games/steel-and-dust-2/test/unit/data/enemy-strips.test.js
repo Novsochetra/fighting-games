@@ -19,9 +19,8 @@ function leastDownFrames(type, sprite) {
 
 describe('the strips of the enemy sheets', () => {
   it('draw every enemy type with the strips it needs', () => {
-    for (const type of Object.values(ENEMY_TYPES).filter(
-      ({ inPools, apart }) => !inPools && !apart,
-    )) {
+    const onFeet = ({ inPools, hangs, apart }) => !inPools && !hangs && !apart;
+    for (const type of Object.values(ENEMY_TYPES).filter(onFeet)) {
       const sprite = ENEMY_SPRITES[type.sprite];
       expect(sprite, type.name).toBeDefined();
       for (const strip of ['idle', 'walk', 'attack', 'hurt', 'ko']) {

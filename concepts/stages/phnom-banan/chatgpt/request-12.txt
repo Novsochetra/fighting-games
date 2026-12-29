@@ -1,0 +1,20 @@
+FIVE PICTURES OF GROUND, SECOND TRY. The first ones had good rough stone, but in the game they looked like mud: too brown, too dark, blocks far too big, round lumps, and a path that could not be seen. This time MATCH OUR OWN PICTURES in colour, block size and drawing. Look at each reference first.
+
+STYLE for all: true pixel art, 16-bit arcade quality like the best Metal Slug backgrounds, hard square pixels all of one size, exactly 4 picture pixels each, 6 to 8 shades per material, no blur, no smooth gradient, no glow, no single loose pixels. FLAT SIDE VIEW, straight from the side. No people, letters, flags, carved figures, skulls or water. 1536 x 1024 each.
+Real and old, never plastic: small holes, chips, cracks, broken corners, stains; never one clean shine line along an edge; every stone a different size.
+WALLS fill the whole picture; the left and the right edge join each other without a seam.
+EDGES pictures hold four separate pieces on flat magenta #FF00FF with wide clear gaps: (a) at the top a straight level ground top, 1440 wide and 190 tall; (b) under it an underside, 1440 wide and 190 tall, flat above and broken below; (c) low left the left end face, 200 wide and 420 tall, its outer edge on its left side; (d) low right the right end face, the same size, its outer edge on its right side.
+THE PATH: the upper 40 picture pixels of every ground top are the BRIGHTEST part of the picture, light and clear, so a player sees at once where to walk. Its upper line is level.
+
+A. Reference: /Users/sochetranov/Documents/workspace/personal/fighting-games/.claude/worktrees/phnom-banan/concepts/stages/phnom-banan/chatgpt/laterite-gate.png (the same rust red laterite, the same grey sandstone, the same crisp square blocks)
+1. stair-wall-2.png : a wall of squared laterite blocks as in the gate: each 70 to 150 wide and 60 to 90 tall, in level courses, thin dark joints, small holes; a few blocks chipped, sunk or missing, a few with grey lichen, small green ferns and moss in some joints; warm rust red, darker toward the bottom
+2. stair-edges-2.png : top: old light grey-cream sandstone slabs of different lengths, 60 tall, chipped, with clear joints and small patches of bright green moss and grass, on squared laterite blocks; underside and end faces: squared laterite blocks as in the gate, broken off in steps like the arch of the gate, no round lumps; a few thin roots
+
+B. References: /Users/sochetranov/Documents/workspace/personal/fighting-games/.claude/worktrees/phnom-banan/concepts/stages/phnom-banan/chatgpt/rimstone.png and /Users/sochetranov/Documents/workspace/personal/fighting-games/.claude/worktrees/phnom-banan/concepts/stages/phnom-banan/chatgpt/drip-shrine.png (the same cream limestone with mint and teal shade)
+3. shrine-wall-2.png : cave limestone in the cream, warm sand, mint and teal of the references: flowing folds, thin ledges, pits, fine cracks, some rust stains; no grey, no brown mud
+4. shrine-edges-2.png : top: a bright cream limestone crust with small worn hollows; underside: cream stalactites of many lengths with teal shade; end faces: the same flowing rock
+
+C. Reference: /Users/sochetranov/Documents/workspace/personal/fighting-games/.claude/worktrees/phnom-banan/concepts/stages/phnom-banan/chatgpt/ground/bank-edges.png (keep its brown earth and stones, they are good)
+5. bank-edges-2.png : the same earth and stones, but the top is a clear band of short fresh yellow-green grass, 40 tall, with some trodden light sand between; a few tufts stand up; underside with thin hanging roots; stones angular and of different sizes, fewer round lumps
+
+Save them in the folder boss with exactly these names.

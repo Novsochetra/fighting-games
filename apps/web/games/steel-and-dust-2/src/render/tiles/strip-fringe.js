@@ -70,6 +70,11 @@ function endOf(layer, { index, row }) {
   return (inward) => foot + END_TIP + inward * END_SLOPE;
 }
 
+// a kit whose painted sides have hollows (`hollow`, how deep) hangs its strip on over them: where a wall
+// stands beside a run one would see through between the two
+const intoWall = (layer, { index, row }, { shading }) =>
+  isOpen(layer, index, row + 1) ? 0 : (shading.hollow ?? 0);
+
 // where there is less room than the strip is tall its tips are kept and its root goes up into the
 // rock, so nothing that hangs is ever cut across
 function drawColumn(context, fringe, { x, y, room, limit }) {
@@ -88,15 +93,17 @@ function drawRun(context, layer, { places, room }) {
     return;
   }
 
-  const [fromLeft, fromRight] = [
-    endOf(layer, { ...first, index: first.index - 1 }),
-    endOf(layer, { ...last, index: last.index + 1 }),
+  const ends = [
+    { ...first, index: first.index - 1 },
+    { ...last, index: last.index + 1 },
   ];
+  const [fromLeft, fromRight] = ends.map((end) => endOf(layer, end));
+  const [before, after] = ends.map((end) => intoWall(layer, end, first.look));
   const left = (layer.first + first.index) * TILE;
   const width = places.length * TILE;
   const y = (first.row + 1) * HALF - ROOT;
 
-  for (let i = 0; i < width; i++) {
+  for (let i = -before; i < width + after; i++) {
     const limit = Math.min(fromLeft(i), fromRight(width - 1 - i));
     drawColumn(context, fringe, { x: left + i, y, room: room + ROOT, limit });
   }

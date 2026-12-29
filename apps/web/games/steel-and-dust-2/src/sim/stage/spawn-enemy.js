@@ -153,6 +153,11 @@ export function spawnEnemy(game, kind, side) {
     comeFlying(enemy, type.flies);
   }
 
+  // one who `hangs` comes down out of the sky in his own time, and is not walked in
+  if (type.hangs) {
+    Object.assign(enemy, { entering: false, state: 'idle' });
+  }
+
   refreshPose(enemy);
   game.fighters.push(enemy);
   meetBoss(game, enemy);

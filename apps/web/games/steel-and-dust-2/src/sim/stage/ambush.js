@@ -4,6 +4,7 @@ import { onScreen, screenEdges } from '../fighters/arena-bounds.js';
 import { sendAboard, yetToBoard } from '../gallop/climbers.js';
 import { markDrop } from '../hazards/drop-marks.js';
 import { launchRaiderBoat } from '../hazards/raider-boat-launch.js';
+import { boardBridgeBoat, crewsAfloat } from '../hazards/bridge-boats.js';
 import { burrowAt } from '../hazards/mounds.js';
 import { coverTaken, hideBehind, hidersWaiting } from '../hazards/covers.js';
 import { lurkBy } from '../hazards/lurkers.js';
@@ -95,6 +96,8 @@ export function startAmbush(game, raider) {
     dropIn(game, { kind, slot });
   } else if (ambush === 'boat') {
     boardFromLake(game, { kind, side, boat });
+  } else if (ambush === 'berth') {
+    boardBridgeBoat(game, { kind, slot, side, spots });
   } else {
     burrowAt(game, { kind, x: burrowSpot(game, slot), earth: earthNear(game, earth) });
   }
@@ -107,5 +110,7 @@ const isWaiting = (shot) =>
 
 // raiders still in the trees, under the sand or the water, or behind a cover
 export function pendingAmbushes(game) {
-  return game.projectiles.filter(isWaiting).length + hidersWaiting(game) + yetToBoard(game);
+  const onRoad = game.projectiles.filter(isWaiting).length + hidersWaiting(game);
+
+  return onRoad + yetToBoard(game) + crewsAfloat(game);
 }

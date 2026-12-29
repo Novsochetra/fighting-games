@@ -1,13 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { ENEMY_TYPES } from '../../../src/data/enemies/enemy-types.js';
 import { ENEMY_MOVES } from '../../../src/data/enemies/enemy-moves.js';
-import { KRUT_MOVES } from '../../../src/data/enemies/moves/krut-moves.js';
-import { QUARRY_MOVES } from '../../../src/data/enemies/moves/quarry-moves.js';
-import { HIVE_TITAN_MOVES } from '../../../src/data/enemies/moves/hive-titan-moves.js';
-import { WALL_MOVES } from '../../../src/data/enemies/moves/wall-moves.js';
 import { MOVE_ORDER } from '../../../src/data/move-list.js';
 import { defineMove, normalizeMoves } from '../../../src/data/moves/define-move.js';
 import { WEAPONS } from '../../../src/data/weapons/index.js';
+import { NEWEST_MOVES } from '../../support/newest-moves.js';
 
 describe('defineMove', () => {
   it('derives hitstop from damage', () => {
@@ -241,8 +238,7 @@ describe('move tables', () => {
       'leapRise',
       'slabsGo',
       'overload',
-      ...Object.keys(KRUT_MOVES),
-      ...Object.keys({ ...HIVE_TITAN_MOVES, ...WALL_MOVES, ...QUARRY_MOVES }),
+      ...NEWEST_MOVES.flatMap((moves) => Object.keys(moves)),
     ]);
   });
 

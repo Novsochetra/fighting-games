@@ -25,4 +25,8 @@ export const surfaceIn = (kinds, spots = null) => ({
   ...(spots && { spots }),
 });
 
+// raiders who come up the river in pairs and leap up onto the bridge from their boats, one boat
+// moored at each of `spots`, offsets from the zone's left wall (sim/hazards/bridge-boats.js)
+export const berthIn = (kinds, spots) => ({ kinds, ambush: 'berth', spots });
+
 export const hideIn = (kinds, { cover, tell }) => ({ kinds, ambush: 'hide', cover, tell });

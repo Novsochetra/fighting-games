@@ -8,6 +8,7 @@ import { BOSS_HAZARD_DRAWERS } from './boss-hazards.js';
 import { drawSpoutMark } from './flood-hazards.js';
 import { drawFxFrame } from './fx-sheets.js';
 import { FALSE_NAGA_MARKS } from './false-naga-hazards.js';
+import { GRAVITY_WARDEN_MARKS } from './gravity-warden-hazards.js';
 import { drawKnife } from './knife.js';
 import { drawRainMark } from './krut-hazards.js';
 import { drawReed, drawRisingDiver } from './lurkers.js';
@@ -16,6 +17,7 @@ import { drawLandingShadow, drawRoadMark } from './rock-hazards.js';
 import { drawStoneSack } from './stone-sack.js';
 import { drawStoneFaceLight } from './stone-face-draw.js';
 import { drawStrikeMark } from './storm-hazards.js';
+import { drawSmokePot } from './smoke-pot.js';
 
 // the sword's slash wave: a travelling crescent that fades at the end of its flight
 function drawSlashWave(painter, wave) {
@@ -56,6 +58,7 @@ function drawPounceMark(painter, mark) {
 }
 
 const DRAW_SHOT = {
+  smokePot: drawSmokePot,
   knife: drawKnife,
   wave: drawSlashWave,
   bolt: drawBolt,
@@ -104,6 +107,7 @@ const GROUND_MARK = {
   krutRain: drawRainMark,
   boulder: drawRoadMark,
   ...AP_GROUND_MARKS,
+  ...GRAVITY_WARDEN_MARKS,
 };
 
 // the light a thing on the road throws is drawn over the fighters, with what flies

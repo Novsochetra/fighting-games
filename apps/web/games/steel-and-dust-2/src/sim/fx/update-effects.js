@@ -2,11 +2,16 @@ import { floorBelow } from '../stage/terrain.js';
 import { HEAVY_PARTICLE_MOVERS } from './heavy/index.js';
 import { RUBBLE_MOVERS } from './rubble.js';
 import { stepGear } from './loose-gear.js';
+import { ROOF_PARTICLE_MOVERS } from './roof-tell.js';
 import { SEA_PARTICLE_MOVERS } from './sea-spray.js';
+import { SMOKE_PARTICLE_MOVERS } from './smoke-puffs.js';
 
 const MAX_PARTICLES = 500;
 
 const MOVE_PARTICLE = {
+  ...ROOF_PARTICLE_MOVERS,
+  ...SMOKE_PARTICLE_MOVERS,
+
   spark(particle) {
     particle.x += particle.vx;
     particle.y += particle.vy;

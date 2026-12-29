@@ -1,0 +1,8 @@
+TWO MORE PICTURES OF REAL GROUND, in the same style and with the same rules as request-9.txt (rough old stone, no smooth plastic, no clean shine line, true pixel art with hard square pixels of exactly 3 picture pixels, flat side view, 1536 x 1024).
+
+The old stone terrace of a hilltop temple at dusk. Its top stones now look like one long smooth grey pipe. Paint them as separate old sandstone blocks.
+
+1. summit-wall.png : WALL, fills the whole picture, left and right edges join: big worn laterite blocks full of small holes, dark red brown to umber, thin dark joints, a few sunk or broken blocks, a little dark moss. No carving.
+2. summit-edges.png : EDGES, four separate pieces on flat magenta #FF00FF with wide clear gaps: (a) at the top a straight, level terrace top 1440 wide and 190 tall: thick old sandstone slabs of different lengths side by side, clear uneven joints, broken corners, pits, cracks, stains and lichen, one plain step moulding under them which is chipped and missing in places, then laterite; its upper line is flat enough to walk on; grey tan stone, a weak warm evening light only in broken spots on the upper edge, never a line that runs on; (b) under it an underside 1440 wide and 190 tall, as seen under an overhang: loose broken blocks, ragged below, a few hanging roots; (c) low left the left end face, 200 wide and 420 tall, rough on its left side; (d) low right the right end face, the same size, rough on its right side.
+
+Save them in the folder `boss` with exactly these names.

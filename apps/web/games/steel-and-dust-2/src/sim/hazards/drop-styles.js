@@ -1,9 +1,11 @@
 import { PAINTED_THEMES } from '../../art/painted-themes/index.js';
 import { DROP } from '../../data/ambush.js';
+import { ENEMY_TYPES } from '../../data/enemies/enemy-types.js';
 import { burstLeaves, shedLeaf, startleFireflies } from '../fx/canopy-fx.js';
 import { burstGrit, trickleGrit } from '../fx/grit-fx.js';
 import { soilOf } from '../fx/soil.js';
 import { missionOf } from '../stage/mission.js';
+import { ROOF } from './roof-drop.js';
 
 // the leaves rustle as the raider settles on the branch, and again as it gets ready to jump; grit
 // rattles off a ledge as it climbs on and as it shifts its feet to leap
@@ -94,5 +96,9 @@ const STYLES = { crown: leafy(crownBand), ledge: LEDGE };
 
 // how a raider waits overhead and how it lets go, by what it waits on
 export function dropStyle(mark) {
-  return mark.perch ? STYLES[mark.perch.kind] : CANOPY;
+  if (mark.perch) {
+    return STYLES[mark.perch.kind];
+  }
+
+  return ENEMY_TYPES[mark.raiderKind]?.waitsOn === 'roof' ? ROOF : CANOPY;
 }

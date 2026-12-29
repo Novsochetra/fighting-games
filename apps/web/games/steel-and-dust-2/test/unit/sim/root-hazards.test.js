@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { FX_COLORS } from '../../../src/art/fx-colors.js';
 import { FALLING_BLOCK } from '../../../src/data/falling-blocks.js';
 import { FX_SPRITES } from '../../../src/data/fx-sprites.js';
+import { createFallingBlocks } from '../../../src/sim/hazards/falling-blocks.js';
 import { createRootStrikes, updateRootStrikes } from '../../../src/sim/hazards/root-strikes.js';
 import { groundAt } from '../../../src/sim/stage/terrain.js';
 import { blockGame, runBlocks } from '../../support/block-game.js';
@@ -23,6 +24,21 @@ describe('a block the roots let go', () => {
 
     expect(game.fallingBlocks[0].state).toBe('landed');
     expect(game.terrain.platforms.at(-1)).toMatchObject({ x: 284, y: 152, width: 32 });
+  });
+
+  it('hangs down into view by its own length, a dripstone, and falls from there', () => {
+    const game = blockGame(false);
+    game.fallingBlocks = createFallingBlocks([
+      { x: 300, trigger: 200, stays: false, hang: 48, ceiling: 40, floor: 184 },
+    ]);
+
+    expect(game.fallingBlocks[0].y).toBe(88);
+
+    game.player.x = 210;
+    runBlocks(game, FALLING_BLOCK.warn + 2);
+
+    expect(game.fallingBlocks[0].y).toBeGreaterThan(88);
+    expect(game.fallingBlocks[0].y).toBeLessThan(100);
   });
 
   it('gives the warning it has of its own, with a crack', () => {

@@ -198,3 +198,35 @@ head, the floor under a claw. Its rows are `HIVE_TITAN_STRIPS` (`src/data/enemie
 looks, then the poses of one claw (the other is its mirror). `bc_hive_titan_sheet.py` cuts them from ChatGPT's paintings
 (`head-*.png`, `claws-*.png`) through Pixelize, nothing drawn.
 
+## The Roof Hanger
+
+`hanger.png` (Phnom Banan) has 192×96 frames with the feet at x = 72, y = 92: `idle` 4, `walk` 8,
+`attack` 9 (one hook), `hurt` 4, `ko` 9, `cross` 6 (both hooks), `pull` 9 (a hook thrown on its
+rope and hauled in), `land` 5 (the strike as he comes off his rope), `hop` 2, `drop` 2, `hang` 2
+(head down by his ankles), `climb` 4, `flip` 6 and `getup` 3. It is made from two ChatGPT strips of
+six poses by `concepts/stages/phnom-banan/scripts/pb_hanger.py`, which brings each pose down to
+sixteen inks in whole pixels and makes the other frames from them. The rope that holds him to the
+roof is drawn by the game (`src/render/fighters/roof-rope.js`).
+
+## The Gong Bearer
+
+`gongman.png` (Phnom Banan) has 160×96 frames with the feet at x = 72, y = 92: `idle` 4, `walk` 8,
+`attack` 9 (the mallet from overhead, 5 the blow), `hurt` 4, `ko` 9, `hop` 2, `push` 8 (the shove
+with the gong, 3 the contact), `beat` 12 (strokes on 2, 5 and 8), `getup` 3, `block` 2 and `turn` 1,
+sixteen inks. It is made from two ChatGPT strips of six poses
+(`concepts/stages/phnom-banan/chatgpt/gongman-*.png`) by
+`concepts/stages/phnom-banan/scripts/pb_gongman.py`, which shrinks each pose in whole pixels and
+moves its parts for the frames between: the upper body bobs and leans, the legs trade their light
+for the other half of the walk, and the mallet arm turns at shoulder and elbow.
+
+## The Smoke Carrier
+
+`smoker.png` (Phnom Banan) has 160×96 frames with the feet at x = 72, y = 92: `idle` 4, `walk` 8,
+`lob` 10 (two swings of the pot on its cord, far back, 6 the release), `fan` 11 (raised, then the
+sweep), `shove` 7 (the push), `hurt` 4, `ko` 9 (his fan flies from him and lies on the road),
+`getup` 3 and `hop` 2, sixteen inks. It is made from two ChatGPT strips of six poses
+(`concepts/stages/phnom-banan/chatgpt/smoker-*.png`) by
+`concepts/stages/phnom-banan/scripts/pb_smoker.py`, with `pb_smoker_pot.py` for the pot
+on its cords: they cut the pot from his hand to swing it, leaning, lifting and crouching the body by whole pixels. The pot in the air
+is drawn by the game (`src/render/fx/smoke-pot.js`) and its cloud is the bat stream's
+(`src/sim/hazards/smoke-clouds.js`).

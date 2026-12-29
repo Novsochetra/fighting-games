@@ -1,0 +1,21 @@
+ONE PICTURE, 1536 x 1024: two separate small ruined temple galleries for a 2D side view game, one above the other, on flat magenta #FF00FF, with wide clear gaps of at least 60 pixels round each and no shadow on the magenta.
+
+MATERIAL: an old Khmer temple of pale, sand coloured, carved sandstone. Each gallery is one long carved roof beam (a lintel) that lies on two short pillars. It stands FREE in the open air: there is NO wall, NO brick, NO dark back and NO rubble behind or beside it. Between the two pillars, and left and right of them, one sees only magenta.
+
+STYLE: true pixel art, 16-bit arcade quality like the best Metal Slug backgrounds, hard square pixels all of one size, exactly 7 picture pixels each, 10 to 14 shades, no blur, no gradient, no glow, no loose single pixels. FLAT SIDE VIEW, straight from the side. Old and worn, never plastic.
+
+THE OUTLINE, the most important part: clean and closed. A thin line of dark brown, one pixel wide, runs all round each gallery without a break. The sides of the pillars are smooth and straight, with clear steps only where the capital and the base stand out. No jagged edge, no comb of thin teeth, no single pixels that stick out, no black bits left at a side. The two ends of the roof beam are broken, but each as one simple, big, clean break with rounded worn corners.
+
+EACH PILLAR, from top to foot: a broad flat slab, two narrow mouldings that step in, a short block with one carved lotus leaf motif, two narrow mouldings that step out, a broad flat foot slab. Both sides of a pillar are the same, as in a mirror. The foot is one straight level line.
+
+THE ROOF BEAM: its upper side is one flat level line from end to end, as one can walk on it: a course of pale worn slabs with small rounded corners. Under it a dark groove, then a band of carved curling leaves, then a thin pale moulding. Two or three small tufts of green moss hang over the top edge, inside the outline.
+
+1. ABOVE: the big gallery, 896 wide and 448 tall. The roof beam is 210 tall. The two pillars are 294 wide at their broadest; the left one stands flush with the left end, the right one flush with the right end.
+
+2. BELOW: the small gallery, 616 wide and 336 tall. The roof beam is 161 tall. The two pillars are 231 wide at their broadest, each 28 pixels in from its end of the beam.
+
+LIGHT: low evening sun from the upper left: warm pale edges on the upper left sides, warm brown shade on the right sides. 
+
+Colours: those of the pale stone in /Users/sochetranov/Documents/workspace/personal/fighting-games/.claude/worktrees/phnom-banan/concepts/stages/phnom-banan/chatgpt/laterite-gate.png.
+
+Save it in the folder boss as galleries.png.

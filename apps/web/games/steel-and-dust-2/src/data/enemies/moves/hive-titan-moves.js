@@ -38,6 +38,7 @@ function hiveTitan(name, { startup, acts, ...extra }) {
     hitbox: null,
     armor: true,
     quiet: true,
+    whose: 'hiveTitan',
     acts,
     ...extra,
   });

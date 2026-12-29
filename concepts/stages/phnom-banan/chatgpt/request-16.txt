@@ -1,0 +1,18 @@
+For the ground block:
+
+ONE PICTURE, 1536 x 1024: three separate pieces of a ground tile set for a 2D side view game, on flat magenta #FF00FF, with wide clear gaps of at least 60 pixels and no shadow on the magenta.
+
+MATERIAL: old cave limestone: a calm, dark teal rock inside, and a rough rim of cream and pale teal dripstone, broken in natural lumps, all round its outer edge. On the underside of the block the rim hangs down in short, uneven dripstone teeth.
+
+STYLE: true pixel art, 16-bit arcade quality like the best Metal Slug backgrounds, hard square pixels all of one size, exactly 4 picture pixels each, 6 to 8 shades, no blur, no gradient, no glow, no loose single pixels. FLAT SIDE VIEW, straight from the side. Rough and old, never plastic: chips, cracks, small holes; every stone a different size and shape; no round pillows, no clean shine line, no even row of bricks, no straight ruler edge.
+
+1. THE BLOCK, left side, 768 wide and 768 tall. One square block of ground. A rim of bright stones runs round ALL FOUR sides and round the four corners without a break, as one piece. The rim is only 50 to 64 pixels deep. On its inner side the stones get smaller, darker and fewer, and break up into the middle. The middle is one flat, very dark shade of the same material, with nothing in it. The outer edge is a little rough. The stones on the upper side are the brightest. NO grass on this block.
+
+2. THE WINDOW, right side below, 448 wide and 448 tall. The same very dark middle as a square, with a square window of 192 x 192 cut through its centre: the magenta shows in the window. The same rim of stones, 50 to 64 pixels deep, runs round the window, on all four sides and round its four inner corners without a break. The outer sides of this square have no rim: they are just the flat dark shade.
+
+3. THE COVER, right side above, 640 wide and 110 tall. a pale cream crust of dripstone, worn and flat enough to walk on, with short uneven drips over its lower edge Its left and its right end are finished: they thin out. It is one long piece that will lie on top of the block.
+
+
+Colours: the cream and the teal of /Users/sochetranov/Documents/workspace/personal/fighting-games/.claude/worktrees/phnom-banan/concepts/stages/phnom-banan/chatgpt/ground/shrine-edges-2.png, with the darkest teal of /Users/sochetranov/Documents/workspace/personal/fighting-games/.claude/worktrees/phnom-banan/concepts/stages/phnom-banan/chatgpt/ground/shrine-wall-2.png for the middle.
+
+Save it in the folder boss as shrine-block.png.

@@ -1,4 +1,5 @@
 import { pickSet } from '../../lib/objects.js';
+import { layoutBatStream } from './bat-stream-layout.js';
 import { layoutBossPlaces } from './boss-places.js';
 import { layoutDeckDevils } from './deck-devils-layout.js';
 import { layoutFaceHome } from './face-home.js';
@@ -70,6 +71,7 @@ export function zoneExtras(spec, left) {
     ...(spec.tiles && { tiles: layoutZoneTiles(spec, { left }) }),
     ...(spec.lights && { lights: layoutZoneLights(spec.lights, left) }),
     ...(spec.wind && { wind: layoutWind(spec.wind, left) }),
+    ...(spec.batStream && { batStream: layoutBatStream(spec.batStream, left) }),
     ...(spec.flood && { flood: layoutFlood(spec.flood, left) }),
     ...boatExtras(spec, left),
     ...bossExtras(spec, left),

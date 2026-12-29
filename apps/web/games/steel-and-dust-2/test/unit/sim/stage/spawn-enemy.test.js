@@ -31,7 +31,7 @@ function walkInFromLeft(mission) {
 }
 
 describe('a raider due in over a wall that stands off the screen', () => {
-  it('comes in from the other side on Neak Pean, which asks it', () => {
+  it('comes in from the other side on a road that asks it', () => {
     const { raider, edges } = walkInFromLeft(NEAK_PEAN);
 
     expect(raider.x).toBeGreaterThan(edges.right);
@@ -42,7 +42,8 @@ describe('a raider due in over a wall that stands off the screen', () => {
     const asked = MISSIONS.filter((mission) => mission.noEntryOverWalls);
     const { raider, edges } = walkInFromLeft(0);
 
-    expect(asked.map((mission) => mission.theme)).toEqual(['neakPean', 'banteayChhmar']);
+    const themes = asked.map((mission) => mission.theme);
+    expect(themes).toEqual(['neakPean', 'banteayChhmar', 'phnomBanan']);
     expect(raider.x).toBeLessThan(edges.left);
   });
 });

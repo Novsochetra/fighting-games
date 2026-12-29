@@ -1,0 +1,19 @@
+ONE PICTURE: small-stones.png, 1536 x 1024, eight separate pieces on flat magenta #FF00FF with wide clear gaps (at least 60 picture pixels), no shadow on the magenta. They replace smooth round stones that look like plastic.
+
+STYLE: true pixel art, 16-bit arcade quality like the best Metal Slug backgrounds, hard square pixels all of one size, exactly 6 picture pixels each, 5 to 7 shades per material, one dark outline, no blur, no gradient, no glow, no loose single pixels. FLAT SIDE VIEW. Real rough stone: angular, chipped, cracked, small holes, stains, moss in patches; every stone different; never round pillows, never one clean shine line.
+
+Colours of A: the brown grey stones and yellow green moss of /Users/sochetranov/Documents/workspace/personal/fighting-games/.claude/worktrees/phnom-banan/concepts/stages/phnom-banan/chatgpt/ground/bank-edges-2.png. Colours of B: the cream and teal limestone of /Users/sochetranov/Documents/workspace/personal/fighting-games/.claude/worktrees/phnom-banan/concepts/stages/phnom-banan/chatgpt/ground/shrine-edges-2.png. Colours of C: the grey cream sandstone of /Users/sochetranov/Documents/workspace/personal/fighting-games/.claude/worktrees/phnom-banan/concepts/stages/phnom-banan/chatgpt/ground/stair-edges-2.png.
+
+A. river stones
+1. a low group of five wet river rocks, 350 wide, 130 tall, flat foot
+2. another low group of four, 270 wide, 110 tall, flat foot
+3. a tall rough rock face for a small waterfall to run over: stacked angular wet rocks with moss, 190 wide, 310 tall
+B. cave stones, standing on a flat foot
+4. a group of four stalagmites, the tallest 300, 210 wide
+5. a low group of three stalagmites, the tallest 170, 190 wide
+6. a hanging group of thin stalactites on a little cream rock, 170 wide, 150 tall, flat above
+C. temple stones
+7. a plain square stone water outlet in a wall: a thick chipped sandstone frame around a dark opening, wet moss hanging under it, 130 wide, 330 tall in all, no carving
+8. a fallen broken sandstone block with grass, 200 wide, 110 tall
+
+Save it in the folder boss with exactly this name.

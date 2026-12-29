@@ -81,6 +81,16 @@ describe('a road’s tile kits', () => {
     );
   });
 
+  it('load the whole stones of a kit’s corners when it has them (`corners`)', () => {
+    const { tiles, loaded } = load({
+      tileKits: [{ name: 'pb-shrine', autotile: true, strip: true, corners: true }],
+    });
+    const kit = tiles.kits['pb-shrine'];
+
+    expect(loaded.at(-1)).toBe('assets/backdrops/bokor/corner-pb-shrine.png');
+    expect(kitPictures(kit)).toEqual([kit.fill, kit.corner]);
+  });
+
   it('load a strip kit’s long tops only where it asks for them', () => {
     const { tiles, loaded } = load({
       tileKits: [{ name: 'pd-fields', autotile: true, strip: true, tops: true }],

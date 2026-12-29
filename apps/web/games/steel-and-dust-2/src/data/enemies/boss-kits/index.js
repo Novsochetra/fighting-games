@@ -6,6 +6,7 @@ import { DJINN_KIT } from './djinn.js';
 import { FALSE_NAGA_KIT } from './false-naga.js';
 import { FURNACE_KIT } from './furnace.js';
 import { GNOLL_KIT } from './gnoll.js';
+import { GRAVITY_WARDEN_KIT } from './gravity-warden.js';
 import { GUARDIAN_KIT } from './guardian.js';
 import { IRONHORN_KIT } from './ironhorn.js';
 import { KHAN_KIT } from './khan.js';
@@ -53,4 +54,5 @@ export const BOSS_KITS = {
   falseNaga: FALSE_NAGA_KIT,
   krut: KRUT_KIT,
   hiveTitan: HIVE_TITAN_KIT,
+  warden: GRAVITY_WARDEN_KIT,
 };

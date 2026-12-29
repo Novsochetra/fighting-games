@@ -9,7 +9,8 @@ import { rollOn } from '../../../src/sim/hazards/boulder-roll.js';
 // how far the hero may have run on past the spot by the time it rolls, dashing through the warning
 const RUN_ON = [0, 150, 300];
 
-const placed = MISSIONS.flatMap((mission) =>
+// Phnom Banan's stone ends in the drain it rolls down to, and its own tests watch it
+const placed = MISSIONS.filter(({ theme }) => theme !== 'phnomBanan').flatMap((mission) =>
   mission.boulders.map((boulder) => ({
     mission,
     boulder,

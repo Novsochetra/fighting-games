@@ -1,0 +1,35 @@
+FOUR PICTURES, each 1536 x 1024, separate pieces on flat magenta #FF00FF with wide clear gaps (at least 60 picture pixels), no shadow on the magenta.
+
+STYLE FOR ALL: true pixel art, 16-bit arcade quality like the best Metal Slug backgrounds, hard square pixels all of one size, exactly 6 picture pixels each, 5 to 7 shades per material, one dark warm outline (dark brown, never pure black), no blur, no gradient, no glow, no loose single pixels. FLAT SIDE VIEW. Everything old, used, rough, uneven: never smooth, never plastic, never two pieces the same.
+
+PICTURE 1: break-things.png. Things a hero breaks. Top row whole, bottom row what is left of each, right under it, on the same flat foot.
+1. an old wooden crate of rough boards with rope, one board cracked, grain and knots, 180 wide, 160 tall / a low heap of its broken boards, 220 wide, 60 tall
+2. a woven bamboo fish basket with a lid and rope handles, belly shape, broken reeds sticking out, 190 wide, 160 tall / a crushed flat basket with loose reeds, 220 wide, 60 tall
+3. a brown clay water jar with a cloth tied over the mouth, chipped rim, dry mud on it, 140 wide, 170 tall / a heap of its sherds, 200 wide, 60 tall
+4. a small tied box of old wood with a leather strap, 150 wide, 150 tall / its broken boards and strap, 190 wide, 50 tall
+Colours: the wood, reed and clay of /Users/sochetranov/Documents/workspace/personal/fighting-games/.claude/worktrees/phnom-banan/concepts/stages/phnom-banan/chatgpt/covers-day.png, but a little darker and duller.
+
+PICTURE 2: bats-asleep.png. Sleeping cave bats that hang from the roof, no rock slab over them, only their feet on a small rough strip of rock that follows an uneven roof. Dark grey brown, folded wings like leather, some heads turn, one wing half open. In each group every bat has another size, turn and height; real clumps with gaps, never rows.
+1. a clump of about 20 bats, 520 wide, 300 tall
+2. a clump of about 11 bats, 360 wide, 240 tall
+3. a clump of about 6 bats, 240 wide, 200 tall
+4. three bats, 150 wide, 150 tall
+5. two bats, one stretches a wing, 140 wide, 150 tall
+Colours: rock of /Users/sochetranov/Documents/workspace/personal/fighting-games/.claude/worktrees/phnom-banan/concepts/stages/phnom-banan/chatgpt/ground/deep-edges.png, bats of /Users/sochetranov/Documents/workspace/personal/fighting-games/.claude/worktrees/phnom-banan/concepts/stages/phnom-banan/chatgpt/bat-small.png but darker.
+
+PICTURE 3: small-falls.png. Small waterfalls that run down a wall, each shown in FOUR moments of one loop, side by side, same size and same place, only the water moves down. The water is uneven: it splits in strands, has gaps where the wall shows (magenta there), ragged sides, white foam lines, a broken lip above and foam below. Never a glass pipe, never straight sides.
+Row 1: a wide one, 4 moments, each 200 wide, 330 tall
+Row 2: a middle one, 4 moments, each 110 wide, 250 tall
+Row 3: a thin one, 4 moments, each 60 wide, 200 tall
+Colours: pale jade, soft green blue and cream white.
+
+PICTURE 4: water-rocks.png. Rough wet rocks at the water, angular, chipped, cracked, small holes, stains, moss. Never round pillows, never one clean shine line.
+A. dark slate blue cave rocks, colours of /Users/sochetranov/Documents/workspace/personal/fighting-games/.claude/worktrees/phnom-banan/concepts/stages/phnom-banan/chatgpt/ground/deep-edges.png
+1. a low long group, 560 wide, 170 tall, flat foot
+2. a low group, 380 wide, 150 tall, flat foot
+3. one broken slab with two small rocks, 300 wide, 120 tall, flat foot
+B. warm grey brown river rocks, colours of /Users/sochetranov/Documents/workspace/personal/fighting-games/.claude/worktrees/phnom-banan/concepts/stages/phnom-banan/chatgpt/ground/bank-edges-2.png
+4. a river islet: a long low heap of rocks with reeds, cattails and dry grass that grow between them, 740 wide, 480 tall, flat foot
+5. a low group of three rocks, 260 wide, 120 tall, flat foot
+
+Save all four in the folder boss with exactly these names.

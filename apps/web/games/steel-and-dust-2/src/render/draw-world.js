@@ -4,7 +4,8 @@ import { isFightOver } from '../sim/stage/loot-time.js';
 import { drawInFront } from './draw-in-front.js';
 import { drawOneFighter } from './draw-fighters.js';
 import { drawWaterBefore, drawWaterBehind } from './draw-waters.js';
-import { drawFightersOnRoad, drawRidersOnRafts } from './fighters-on-road.js';
+import { drawFightersInStream } from './fighters-in-stream.js';
+import { drawRidersOnRafts } from './fighters-on-road.js';
 import { drawGroundHazards } from './fx/hazards.js';
 import { drawFirstRank } from './fx/krut-hazards.js';
 import { shotSurface } from './fx/shot-surface.js';
@@ -130,7 +131,7 @@ export function drawWorld(painter, { game, view, cameraX, setLayer, riders = tru
     drawWingShadow(painter, { game, backdrop, cameraX });
   }
 
-  drawFightersOnRoad(painter, { game, view, backdrop, mission, cameraX, riders });
+  drawFightersInStream(painter, { game, view, backdrop, mission, cameraX, riders });
   drawWadeWater(painter, { game, backdrop, cameraX });
   drawLureNear(painter, { game, cameraX });
   if (!isPitchDark(game)) {

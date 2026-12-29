@@ -23,12 +23,12 @@ export const standsInWater = (mission, spot) =>
 // a zone's `moats` are [from, to] offsets from its left wall, cut through the road to the water,
 // or [from, to, 'air'], a gap with nothing under it but the far scenery, or [from, to, 'pool'], a
 // gap whose water is seen, just under the road; its `gullies` are cut the same way, but the hero
-// can walk off their edge (`gully`), and one written [from, to, 'pool', 'onward'] always lets him out
-// on its far bank, as the way back may be gone with its bridge
+// can walk off their edge (`gully`), and one written [from, to, 'pool', 'onward'], or 'air' in place of
+// 'pool', always lets him out on its far bank, as the way back may be gone with its bridge
 function carveSpan(left, [from, to, look, art], { gully, flooded }) {
   const span = { from: left + from, to: left + to, level: MOAT_LEVEL, gully };
   if (look === 'air') {
-    Object.assign(span, { air: true }, art && { art });
+    Object.assign(span, { air: true }, art && (art === 'onward' ? { onward: true } : { art }));
   }
 
   if (look === 'pool') {

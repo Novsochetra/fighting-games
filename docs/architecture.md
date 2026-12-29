@@ -1817,11 +1817,11 @@ length.
   long in courses of 16, cut with their caps and plants from pictures made in ChatGPT by
   `concepts/stages/ta-prohm/scripts/chatgpt_<zone>.py`.
 - An autotile kit (`autotile: true`: Koh Ker, Phnom Da, Sambor Prei Kuk, Beng Mealea, Preah Khan,
-  Banteay Chhmar)
+  Banteay Chhmar, Phnom Banan)
   lays ground, blocks and `tile` decks as one grid of half blocks and picks each cell's piece from its
   neighbours (`auto-grid.js`, `auto-pieces.js`), so a cave, a step and a ledge come out of the same
-  stone. A strip kit (`strip`, every zone of Phnom Da, Sambor Prei Kuk, Beng Mealea, Preah Khan and
-  Banteay Chhmar)
+  stone. A strip kit (`strip`, every zone of Phnom Da, Sambor Prei Kuk, Beng Mealea, Preah Khan,
+  Banteay Chhmar and Phnom Banan)
   has clear rims: its material is one tile (`fill-<name>.png`) laid in the world's own pixels under
   them, its variants are painted runs taken by their place, and `fringe`
   hangs one strip (`fringe-<name>.png`) under every underside, growing in from open ends and stopping

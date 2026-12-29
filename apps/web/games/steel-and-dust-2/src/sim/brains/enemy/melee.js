@@ -48,7 +48,7 @@ function tryAttack(game, fighter, distance) {
 }
 
 // a swing at a hero on a bank or a platform above, or on the road below, cannot land
-function isReady(game, fighter, playerDown) {
+export function isReady(game, fighter, playerDown) {
   const hero = heroToFight(game, fighter);
 
   return (

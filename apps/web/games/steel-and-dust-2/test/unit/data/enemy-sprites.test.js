@@ -60,7 +60,8 @@ describe('the temple bosses', () => {
 
   // a giant who wades is always in reach of a blade and never on his guard, so he has more to lose
   it('make the Bayon Guardian the strongest boss of all who stand on the road', () => {
-    const others = bosses.filter((type) => type !== TEMPLE_BOSSES.guardian && !type.wades);
+    const onTheRoad = ({ wades, hangs }) => !wades && !hangs;
+    const others = bosses.filter((type) => type !== TEMPLE_BOSSES.guardian && onTheRoad(type));
     expect(TEMPLE_BOSSES.guardian.hp).toBeGreaterThan(Math.max(...others.map((type) => type.hp)));
   });
 

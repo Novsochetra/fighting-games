@@ -12,6 +12,7 @@ import { drawApThornLight } from './fighters/ap-thorn-light.js';
 import { drawLooseGear } from './fighters/loose-gear.js';
 import { drawLeapsBehind } from './scene/cover-crest.js';
 import { drawCourtDusk } from './scene/court-dusk.js';
+import { drawBridgeBoats } from './scene/bridge-boats.js';
 import { drawCoversOver } from './scene/cover-stir.js';
 import { drawFighterLight } from './scene/fighter-light.js';
 import { onTheSwell } from './scene/gallop/draw-gallop.js';
@@ -22,6 +23,7 @@ function drawRoadAndFighters(painter, { game, view, backdrop, mission, cameraX }
   drawCourtDusk(painter, { game, backdrop, mission, cameraX });
   drawApOnStone(painter, { game, backdrop, mission });
   drawApThornLight(painter, { game, sheets: view.lakeSheets });
+  drawBridgeBoats(painter, { game, view, cameraX });
   drawFighterLight(painter, { game, backdrop, cameraX });
   drawFloodDrift(painter, { game, sheets: view.fxSheets });
   drawStandingBlocks(painter, { game, sheets: view.fxSheets });

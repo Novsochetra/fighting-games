@@ -4,6 +4,8 @@ const ATLAS = { width: 128, height: 176 };
 const FILL_TOP = 3 * TILE;
 const WALK_ROW = TILE;
 const TOPS_WIDTH = 6 * TILE;
+// the first and the last stone of a run are worn round where the run ends
+const ROUND = 2;
 const LEAST_FILL = { width: 384, height: 96 };
 const TALLEST_FRINGE = 48;
 // eight cells of its left side and eight of its right
@@ -45,7 +47,8 @@ const seamAcross = (picture) =>
 const seamDown = (picture) =>
   hasSeam(picture, { count: picture.height, length: picture.width, at: (y, i) => [i, y] });
 
-const openOnRow = (picture, y, width) => range(width).some((x) => !isWhole(picture, x, y));
+const openOnRow = (picture, y, width, from = 0) =>
+  range(width - from).some((x) => !isWhole(picture, from + x, y));
 
 // a kit with long runs of its own (`mat`) is walked on its stone, so its walk line has no hole; one
 // without may leave that to the blades that stand on it
@@ -57,7 +60,9 @@ function atlasProblems(atlas, { mat }) {
   const isOpenFill = range(TILE).some((y) => openOnRow(atlas, FILL_TOP + y, ATLAS.width));
 
   return [
-    Boolean(mat) && openOnRow(atlas, WALK_ROW, TOPS_WIDTH) && 'kit: a hole in the walk line',
+    Boolean(mat) &&
+      openOnRow(atlas, WALK_ROW, TOPS_WIDTH - ROUND, ROUND) &&
+      'kit: a hole in the walk line',
     isOpenFill && 'kit: a hole in its cells of fill',
   ];
 }

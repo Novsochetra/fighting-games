@@ -1,0 +1,20 @@
+TWO PICTURES, each 1536 x 1024, one after the other, without stopping between them. Both on flat magenta #FF00FF, with no shadow on the magenta. True pixel art, 16-bit arcade quality like the best Metal Slug backgrounds, hard square pixels all of one size, exactly 4 x 4 picture pixels each. As CRISP and with as much contrast as shore-block-4.png and stair-block.png: big clear shapes, few shades per shape (a light, a middle, a shade and a dark joint), no soft blends, no speckle, no line thinner than 4 pixels. FLAT SIDE VIEW, straight from the side: nothing is seen from above or at an angle, no top face of the deck.
+
+WHAT IT IS: an old village bridge of bamboo over a wide river, late golden afternoon. Made small for the game, 4 picture pixels become 1. The wood is dry, old and matt, never plastic: no shine line, no glossy tube, no two parts the same. Split ends, cracks, a missing piece, old repairs.
+
+PICTURE 1: THE DECK. Three long level strips, one under the other, each from the left picture edge to the right picture edge, with 200 pixels of clear magenta between them. Each strip is 72 pixels tall and made of three layers:
+- The upper 12 pixels: the walking mat of split bamboo, thin flat strips lying along the bridge, the brightest part. Its upper edge is ONE level line, within 4 pixels, so that one can walk on it. The mat is made of lengths of 120 to 260 pixels, with a small dark gap or a frayed end where two meet.
+- The next 28 pixels: the poles that lie across the bridge, seen from their round cut ends, side by side in one row. Each end is 20 to 32 pixels wide, round to a bit squashed, every one a little different in size, height and shade; some are split, some hollow with a small dark hole, some plugged with earth, here and there one is missing so that a dark gap stays. Each has its own light on the upper left and its own dark joint.
+- The lowest 20 to 24 pixels: one long bearer beam of bamboo lying along the bridge in the shade, clearly darker, with knots at uneven distances, its lower edge a little uneven.
+Rope lashings of dry fibre hold the layers together at uneven distances of 180 to 420 pixels, each 20 to 28 pixels wide, wound three or four times, a few with a short loose end that hangs down 12 to 24 pixels. The three strips are all different from each other. No posts, no railing, no water.
+Save it in the folder boss as bridge-deck.png.
+
+PICTURE 2: THE PARTS THAT HOLD IT, separate, with at least 50 pixels of clear magenta between them:
+- four tall upright bamboo posts, each 24 pixels wide and 640 tall, straight, with knots at uneven distances of 60 to 130 pixels, their right third in shade, all four different: one with an old split, one with a patch of dry mud low down, one mended with a rope;
+- two thinner poles for braces, upright, each 14 pixels wide and 560 tall;
+- four rope lashings for the head of a post, each about 48 wide and 40 tall: crossed windings, all different, two with loose ends;
+- a raft: 256 wide and 76 tall, seen flat from its side: a row of the same round pole ends under a thin mat, lying on three dark round clay jars;
+- two broken ends of the deck, each 150 wide, one for the left and one for the right: the same three layers as in picture 1, whose mat, poles and beam end one after the other in splinters.
+Save it in the folder boss as bridge-parts.png.
+
+COLOURS, for both: dry bamboo pale straw #DCC083, honey #BE9A5A, old brown #8C6A3E, shade #5E4730, joints #35291E; rope grey-straw #A8946A and #6F5E42; the beam in shade #6B5238 and #4A3827; a very little dull olive #7A7440 for moss. No orange, no red, no pink, no plum, no black.

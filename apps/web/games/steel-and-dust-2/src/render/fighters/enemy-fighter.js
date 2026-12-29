@@ -15,6 +15,7 @@ import { enemySheetReady } from './enemy-sheets.js';
 import { drawEnemyFrame, spriteSize } from './enemy-sprites.js';
 import { drawFalseNagaBody } from './false-naga-body.js';
 import { drawGuardianBehind, drawGuardianOver } from './guardian-light.js';
+import { drawGravityWarden } from './gravity-warden/draw-warden.js';
 import { drawHair } from './hair-at-stone.js';
 import { hitTint, washOf } from './hit-wash.js';
 import { drawMirages } from './mirages.js';
@@ -91,9 +92,12 @@ function drawFigure(painter, options, at) {
   }
 }
 
-function lookOf(sheets, fighter) {
+const isPainted = ([strip]) => strip in ENEMY_SPRITES[LEAP_SHEET].strips;
+
+// a raider with no leap painted for him stands as he does on the road
+export function lookOf(sheets, fighter) {
   const leap = leapFrame(fighter);
-  if (leap && enemySheetReady(sheets, LEAP_SHEET)) {
+  if (leap && isPainted(leap) && enemySheetReady(sheets, LEAP_SHEET)) {
     return { id: LEAP_SHEET, frame: leap };
   }
 
@@ -123,9 +127,15 @@ export function drawSpriteEnemy(painter, options) {
     ...lookOf(sheets, fighter),
     x: fighter.x + shakeX,
     y: fighter.y,
-    facing: fighter.facing,
+    facing: fighter.def.facesLeft ? -fighter.facing : fighter.facing,
     size: spriteSize(fighter),
   };
+  if (fighter.def.hangs) {
+    drawGravityWarden(painter, options, { at, drawFigure });
+
+    return;
+  }
+
   if (fighter.def.inPools) {
     drawFalseNagaBody(painter, sheets, { fighter, at, zoneTint });
     drawWindupWarning(painter, fighter, tickCount);

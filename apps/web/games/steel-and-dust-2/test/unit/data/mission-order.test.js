@@ -44,6 +44,7 @@ describe('the order of the missions', () => {
       neakPean: 23,
       preahKhan: 24,
       banteayChhmar: 25,
+      phnomBanan: 26,
     });
   });
 });

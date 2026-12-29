@@ -31,21 +31,26 @@ function layoutLook({ floats = [], rushes = [] }, left) {
 
 // what a clear water keeps just as its zone says it: whose pictures it is laid from (`look`), the light
 // on it (`glints`), how dark it is under a roof (`shade`, 0 to 1), what lies and swims under it
-// (`drowned`), and that it meets the road before it in a step, not a slope (`still`)
-const KEPT = ['look', 'glints', 'shade', 'drowned', 'still'];
+// (`drowned`), that it meets the road before it in a step, not a slope (`still`), and that the colour of
+// the water before it goes over into its own (`eases`)
+const KEPT = ['look', 'glints', 'shade', 'drowned', 'still', 'eases'];
+
+const wallAt = (until, left) => (until === undefined ? {} : { until: left + until });
 
 // a zone's `flood`, in rises over the road like its `ground`: `levels`, where the water lies as the
 // zone starts and after each of its waves; `floors`, the floor each wave is fought on where it is
 // not the ground at the wave's own place; `past`, [offset, rise] places on the way that call the
 // water up; `turned`, where a boss below half health raises it to; and `behind`, where the water
-// that shows over the road, at its back, comes up to a boss who wades there. Its `basins` are waters of
+// that shows over the road, at its back, comes up to a boss who wades there; and `until`, the offset of
+// the wall it stops at, where the road goes on over open air. Its `basins` are waters of
 // their own between two walls (basins-layout.js), which a zone may have without any `levels`
 export function layoutFlood({ levels, floors = null, past = [], ...rows }, left) {
-  const { turned = null, behind = null, basins, ...look } = rows;
+  const { turned = null, behind = null, until, basins, ...look } = rows;
 
   return {
     ...(basins && { basins: layoutBasins(basins, left) }),
     ...pickSet(look, KEPT),
+    ...wallAt(until, left),
     levels: levels && levels.map(rowOf),
     floors: floors && floors.map(rowOf),
     past: past.map(([offset, rise]) => ({ at: left + offset, row: rowOf(rise) })),

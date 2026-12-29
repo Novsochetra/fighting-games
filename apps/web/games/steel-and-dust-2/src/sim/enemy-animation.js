@@ -7,6 +7,7 @@ import { airFrame, fallenFrame, getupFrame, groundFrame } from './downed-animati
 import { isHovering } from './fighters/hover.js';
 import { beatsWings, wingFrame } from './flier-frames.js';
 import { drawnMove, moveFrame } from './move-frames.js';
+import { droppingFrame } from './rope-drop-frame.js';
 import { isReeling, lookOf, standingFrame } from './shield-frames.js';
 import { lastFrame, play } from './strip-play.js';
 import { ownFrame as soldierFrame } from './wall/stone-frames.js';
@@ -25,7 +26,7 @@ const FOLDED_TICKS = 13;
 // coming down
 function hopFrame(fighter, sprite) {
   if (fighter.dropping && fighter.def.dropStrip) {
-    return play(fighter, sprite, [fighter.def.dropStrip, 8, true]);
+    return droppingFrame(fighter, sprite);
   }
 
   if (sprite.strips[fighter.def?.airStrip]) {
@@ -126,6 +127,10 @@ const frameInLook = ({ strips }, [name, frame]) => [strips[name].drawn ?? name, 
 
 // what one who is posed, wades, floats or yields plays in place of what any other enemy would, or null
 function ownFrame(fighter, sprite) {
+  if (fighter.duel?.pose) {
+    return fighter.duel.pose;
+  }
+
   if (fighter.posed) {
     return fighter.posed;
   }

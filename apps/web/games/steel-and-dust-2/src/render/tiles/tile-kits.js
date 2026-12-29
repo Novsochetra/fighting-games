@@ -22,11 +22,12 @@ const loadLow = (load, name) => ({ atlas: load(`kit-${name}-low`), tops: load(`m
 // is laid over one tile of its material, `fill-<name>.png` (strip-ground.js), and one with
 // `fringe` hangs `fringe-<name>.png` under its undersides (strip-fringe.js); `tops` lays its tops
 // from the long `top-<name>.png` (strip-tops.js), and `mat` from a `mat-<name>.png` of the same rows;
+// and `corners` lays whole stones over its corners from `corner-<name>.png` (strip-corners.js);
 // one whose tops under a height look otherwise (`low`, in raise) has another atlas and other runs
 function loadKits(loaders, spec) {
   return spec.tileKits.map((kit) => {
     const { name, file, blocks, caps, ...shading } = typeof kit === 'string' ? { name: kit } : kit;
-    const { autotile, strip, fringe, tops, mat, low } = shading;
+    const { autotile, strip, fringe, corners, tops, mat, low } = shading;
     const own = { file: file ?? `kit-${name}`, strip };
     const piece = autotile
       ? loadAutoKit(loaders, spec.folder, own)
@@ -43,6 +44,7 @@ function loadKits(loaders, spec) {
         fill: besides('fill', strip),
         fringe: besides('fringe', fringe),
         ends: besides('ends', shading.ends),
+        corner: besides('corner', corners),
         tops: besides('top', tops) ?? besides('mat', mat),
         low: low ? loadLow((part) => picture(loaders, spec.folder, part), name) : null,
       }),
@@ -52,14 +54,8 @@ function loadKits(loaders, spec) {
 
 export const kitPictures = (kit) =>
   [
-    kit.block,
-    kit.cap,
-    kit.fill,
-    kit.fringe,
-    kit.ends,
-    kit.tops,
-    kit.low?.atlas,
-    kit.low?.tops,
+    ...[kit.block, kit.cap, kit.fill, kit.fringe, kit.ends, kit.corner],
+    ...[kit.tops, kit.low?.atlas, kit.low?.tops],
   ].filter(Boolean);
 
 // a piece of dressing may wake (`awake`, its picture while the zone's boss is up, or a while after

@@ -1,0 +1,13 @@
+ONE PICTURE, 1536 x 1024: shore-block again, for the last time. The same two pieces in the same places and sizes (THE BLOCK left, 768 x 768; THE WINDOW right, 448 x 448, with a 192 x 192 opening), on flat magenta #FF00FF, flat side view, no shadow on the magenta.
+
+WHAT WAS WRONG: made small for the game (4 picture pixels become 1), the shapes were too soft. The rim became one long smooth brown pipe, and the stones became pale and flat. So this time paint it as CRISP and with as much contrast as stair-block.png and the first shore-block.png: hard square pixels of exactly 4 x 4, big clear shapes, few shades per shape (a light, a middle, a shade and a dark joint), no soft blends, no speckle, no fine lines thinner than 4 pixels.
+
+THE TOP COURSE: worn river stones laid as a village path, each one 90 to 200 pixels wide and 44 to 56 high, every one a different long irregular shape. Big uneven round upper corners, worn down by 10 to 18 pixels. The highest points of all stones lie on ONE level line, within 4 pixels. Each stone: warm sand light on its upper left, a clear middle tone, a clear grey-brown shade along its lower third, and a few chips, one crack or a small hole. A dark umber joint of 4 to 8 pixels between every two stones, and dark under them. Olive moss lies in some joints and on the shoulders of every second stone, as clear patches of 12 to 40 pixels. No grass blades.
+
+THE RIM (left, right, below, and round the window): NOT a band of clay lumps. It is a rough bank of broken river rock and packed earth: rocks from 20 to 110 pixels, no two the same size or shape, some round, some angular, some cracked, packed without any order, each one with its own light and its own dark joint, and dark earth between them. Here and there only earth and a root for 60 to 100 pixels. Its inner side breaks up at different depths, from 36 to 84 pixels, so that it never reads as a frame of even width. Its outer line is uneven by up to 10 pixels.
+
+THE WINDOW'S OPENING is a hole that the river washed out: its two upper corners are filled with rock in a big round of 56 to 64 pixels, so that it reads as a rough arch; its lower side is the course of worn stones.
+
+COLOURS: stones warm sand #C9AE7C, #A58A5E, #7C6646; rocks grey-ochre #A08258, #7B6040, #57432E; joints and earth #3A2C20; the flat middle #2A2119; moss #8A8A3A and #5F6630. No pink, no orange, no red, no plum, no black.
+
+Save it in the folder boss as shore-block-4.png.

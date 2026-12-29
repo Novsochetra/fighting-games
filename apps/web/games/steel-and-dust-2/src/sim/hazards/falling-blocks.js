@@ -13,10 +13,10 @@ import { missionOf } from '../stage/mission.js';
 import { addPoolSplash } from '../summons/splashes.js';
 import { hazardAttacker } from './hazard-attacker.js';
 
-// where a block's foot hangs: one that stays in the grip of a root, any other in the ceiling or on
-// the prop under it
+// where a block's foot hangs: one that stays in the grip of a root, a dripstone by its own length, any
+// other in the ceiling or on the prop under it
 export const hangsAt = (block) =>
-  block.ceiling + (block.stays && !block.propped ? FALLING_BLOCK.held : 0);
+  block.ceiling + (block.hang ?? (block.stays && !block.propped ? FALLING_BLOCK.held : 0));
 
 export function createFallingBlocks(blocks = []) {
   return blocks.map((block) => ({ ...block, state: 'hanging', time: 0, y: hangsAt(block) }));

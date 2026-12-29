@@ -7,8 +7,11 @@ import { DJINN_MOVES } from './moves/djinn-moves.js';
 import { FALSE_NAGA_MOVES } from './moves/false-naga-moves.js';
 import { FURNACE_MOVES } from './moves/furnace-moves.js';
 import { GNOLL_MOVES } from './moves/gnoll-moves.js';
+import { GONG_MOVES } from './moves/gong-moves.js';
+import { GRAVITY_WARDEN_MOVES } from './moves/gravity-warden-moves.js';
 import { GUARDIAN_MOVES } from './moves/guardian-moves.js';
 import { HEAP_MOVES } from './moves/heap-moves.js';
+import { HANGER_MOVES } from './moves/hanger-moves.js';
 import { IRONHORN_MOVES } from './moves/ironhorn-moves.js';
 import { JUNGLE_MOVES } from './moves/jungle-moves.js';
 import { KHAN_MOVES } from './moves/khan-moves.js';
@@ -32,6 +35,7 @@ import { SINGHA_MOVES } from './moves/singha-moves.js';
 import { TEMPLE_MOVES } from './moves/temple-moves.js';
 import { WALL_MOVES } from './moves/wall-moves.js';
 import { YEAK_MOVES } from './moves/yeak-moves.js';
+import { SMOKE_MOVES } from './moves/smoke-moves.js';
 
 export const ENEMY_MOVES = normalizeMoves({
   ...RAIDER_MOVES,
@@ -67,4 +71,8 @@ export const ENEMY_MOVES = normalizeMoves({
   ...HIVE_TITAN_MOVES,
   ...WALL_MOVES,
   ...QUARRY_MOVES,
+  ...GONG_MOVES,
+  ...SMOKE_MOVES,
+  ...HANGER_MOVES,
+  ...GRAVITY_WARDEN_MOVES,
 });

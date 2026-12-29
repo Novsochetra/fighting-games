@@ -55,7 +55,7 @@ function land(game, mark) {
 
   Object.assign(mark, { x: raider.x, y: raider.y, dead: true });
   raider.dropping = false;
-  startMove(game, raider, 'dropSlam');
+  startMove(game, raider, raider.def.slamMove ?? 'dropSlam');
   puffWhereHeLands(game, raider);
   if (ambient.leaves) {
     kickLeaves(game, { x: raider.x, y: raider.y, colors: ambient.leaves });

@@ -1,4 +1,5 @@
 import { floorBelow, groundAt } from '../../sim/stage/terrain.js';
+import { flamesLean } from '../../sim/hazards/bat-stream.js';
 import { windState } from '../../sim/stage/wind.js';
 import { drawnSurface, drawTerrainGround } from './terrain-ground.js';
 import {
@@ -53,7 +54,7 @@ function tileLook({ backdrop, tick, colors, game, mission }) {
 function weatherLook(game, backdrop) {
   return {
     burns: game && burnsFor(game),
-    gusting: game ? windState(game).phase === 'gusting' : false,
+    gusting: game ? windState(game).phase === 'gusting' || flamesLean(game) : false,
     turned: turnShare(game) > 0,
     daybreak: daybreakLook(game, {
       zoneScenes: backdrop?.zoneScenes,

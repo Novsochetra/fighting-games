@@ -38,6 +38,7 @@ function lookOf(kit, shade) {
     fill: pictureOf(kit.fill) ?? fillCells(kit),
     fringe: pictureOf(kit.fringe),
     ends: pictureOf(kit.ends),
+    corner: pictureOf(kit.corner),
     tops: pictureOf(kit.tops),
     shading: wallShading(stretchShading(kit.shading, shade), shade),
   };

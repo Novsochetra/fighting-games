@@ -1,7 +1,7 @@
 import { VIEW_WIDTH } from '../../config.js';
 import { propReach, propTop, propWarning } from '../../sim/hazards/timber-props.js';
 import { rideColors } from '../ride/ride-colors.js';
-import { artOf, lookOf, pictureOf } from './block-art.js';
+import { artOf, lookOf, pictureNow } from './block-art.js';
 import { drawDangerMark } from './danger-mark.js';
 
 const MARGIN = 60;
@@ -69,7 +69,7 @@ export function drawTimberProps(painter, { game, backdrop, mission, cameraX }) {
 
   for (const prop of (game.timberProps ?? []).filter(inView)) {
     const name = prop.state === 'fallen' ? art.names.propFallen : art.names.prop;
-    const picture = pictureOf(art.tiles, name && lookOf(name, prop.look));
+    const picture = pictureNow(art.tiles, name && lookOf(name, prop.look), game.tickCount);
     if (!picture) {
       continue;
     }

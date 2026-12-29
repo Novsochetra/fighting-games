@@ -26,6 +26,10 @@ export const HINTS = {
     keys: 'bulwarks block light hits: use K heavy or hit them from behind',
     touch: 'Bulwarks block light hits: use HEAVY or get behind them',
   },
+  gong: {
+    keys: 'the gong turns light hits: get behind, jump it, or hit as he swings or beats',
+    touch: 'The gong turns light hits: get behind it, jump it, or hit as he swings',
+  },
   prow: {
     keys: 'the prow board stops light hits: jump over it, or hit as he swings',
     touch: 'The prow board stops light hits: jump over it, or hit as he swings',
@@ -41,6 +45,10 @@ export const HINTS = {
   feather: {
     keys: 'hit a feather to send it back at Krut, even on his perch',
     touch: 'hit a feather to send it back at Krut, even on his perch',
+  },
+  wardenSun: {
+    keys: 'hit the falling ball to send it back into his chest',
+    touch: 'hit the falling ball to send it back into his chest',
   },
   shelter: {
     keys: 'his eyes light in the dust: hide behind a stone, or jump',

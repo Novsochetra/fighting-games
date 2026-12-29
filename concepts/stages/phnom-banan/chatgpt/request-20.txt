@@ -1,0 +1,11 @@
+ONE PICTURE, 1536 x 1024: paint shore-block.png again. Keep its layout, its two pieces, their sizes and places, the flat magenta #FF00FF round them and in the window, the pixel size of 4 and the flat side view. Change only these things:
+
+1. THE CLAY is too orange and too bright. Make it river clay: dull ochre-brown and grey umber, mid dark, quiet. Its lightest shade is near #A07A4C, its middle shade near #7A5A3A, its dark shade near #4E3A2A. Lumps of many sizes, soft worn edges, a few thin roots. No orange, no red.
+
+2. THE FLAT MIDDLE is too red. Make it one flat dark umber near #2E241C.
+
+3. THE TOP STONES look like cut bricks. Make them real river stones that people laid down for a path: each one a different long, flat, irregular shape, with a softly bent upper line and big uneven round corners (worn down by 10 to 20 pixels), some thicker, some thinner, one or two with a small stone wedged beside it, all still nearly level along the top. Their undersides are uneven too, half sunk in the clay, never one straight line. Pale warm sand and grey-cream, with stains and a little olive moss in the low places. No bevel, no light line all round the edge, no even row.
+
+4. THE GRASS: more kinds. Short dry straw-gold and olive blades in every second gap, three low clumps that hang over the front of the stones, each one a different shape and width; no round palm-like tuft. No bright yellow.
+
+Save it in the folder boss as shore-block-2.png.

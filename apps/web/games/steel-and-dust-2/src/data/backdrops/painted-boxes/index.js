@@ -13,6 +13,7 @@ import { BENG_MEALEA_BOXES } from './beng-mealea.js';
 import { NEAK_PEAN_BOXES } from './neak-pean.js';
 import { PREAH_KHAN_BOXES } from './preah-khan.js';
 import { BANTEAY_CHHMAR_BOXES } from './banteay-chhmar.js';
+import { PHNOM_BANAN_BOXES } from './phnom-banan.js';
 
 // the painted part of each layer's picture, [x, y, width, height]
 export const PAINTED_BOXES = {
@@ -30,4 +31,5 @@ export const PAINTED_BOXES = {
   'neak-pean': NEAK_PEAN_BOXES,
   'preah-khan': PREAH_KHAN_BOXES,
   'banteay-chhmar': BANTEAY_CHHMAR_BOXES,
+  'phnom-banan': PHNOM_BANAN_BOXES,
 };

@@ -4,6 +4,7 @@ import { tryComeDown } from './come-down.js';
 import { comeIn } from './come-in.js';
 import { tryFlank } from './flank.js';
 import { getInLine } from './get-in-line.js';
+import { tryRopeAway } from './hanger.js';
 import { fleesHerLight } from './spooked.js';
 import { overStakes } from './stakes.js';
 import { stepOffTwin } from './twins.js';
@@ -13,6 +14,7 @@ import { tryVault } from './vault.js';
 const OWN_WAYS = [
   ['vaults', tryVault],
   ['spanMove', tryBreakingSpan],
+  ['roofRope', tryRopeAway],
 ];
 
 const changesPlace = (game, raider, distance) =>

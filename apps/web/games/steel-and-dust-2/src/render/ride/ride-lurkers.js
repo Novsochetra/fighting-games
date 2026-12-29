@@ -66,7 +66,7 @@ function drawLurker(painter, { view, game, lurker, x, sill }) {
 }
 
 // where a row of the wall is on the screen: a ride down brings it up from the foot, one up down from the top
-const rowOnScreen = (row, { direction, scroll, shaftHeight }) =>
+export const rowOnScreen = (row, { direction, scroll, shaftHeight }) =>
   direction < 0 ? VIEW_HEIGHT - scroll + row : scroll - shaftHeight + row;
 
 // they stand on the wall's own gallery floors (`lurk`: { row, spots: [left, right] }), so they cross

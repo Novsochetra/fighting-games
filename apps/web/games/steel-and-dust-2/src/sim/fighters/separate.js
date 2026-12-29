@@ -7,11 +7,14 @@ import { nudge, onOneLevel } from './terrain-motion.js';
 
 const SOLID_STATES = new Set(['idle', 'walk', 'run', 'attack', 'hurt', 'charge', 'squat']);
 
-// whoever wades, floats, is stone or is on the wing shoves nobody: the fight goes by in front of him or under him;
+const hasNoFeet = ({ wades, floats, hangs }) => Boolean(wades || floats || hangs);
+
+// whoever wades, floats, hangs in the air, is stone or is on the wing shoves nobody: the fight goes by in front of him or under him;
 // one who runs from her light (`spooked`) slips past whoever is in his way; nor is a raider at his post
 // (stage/posts.js) shoved off it on a road with `alertPosts` (on its mission)
 const isPassedBy = (fighter, road) =>
-  Boolean(fighter.def?.wades || fighter.def?.floats || fighter.spooked) ||
+  hasNoFeet(fighter.def ?? {}) ||
+  Boolean(fighter.spooked) ||
   isStone(fighter) ||
   isHovering(fighter) ||
   Boolean(road?.alertPosts && fighter.posted);

@@ -2,6 +2,7 @@ import { COLORS } from '../../art/colors.js';
 import { isHeavyMove } from '../../data/moves/heavy-moves.js';
 import { addFloatText, addRing } from '../fx/effects.js';
 import { addSparks } from '../fx/particles.js';
+import { isSun, strikeSun, sunBox } from '../hazards/gravity-warden-sun.js';
 import { isFeather, sendBack } from '../hazards/krut-feather-back.js';
 import { reverseDive } from '../hazards/shot-aim.js';
 import { SHOT_RULES, isDeflectable } from '../hazards/shot-rules.js';
@@ -23,6 +24,13 @@ function turnKnife(attacker, knife) {
   knife.hitTargets.clear();
 }
 
+const STOPS_AT_SUN = 9;
+
+function deflectSun(game, attacker, ball) {
+  attacker.hitstop = Math.max(attacker.hitstop, STOPS_AT_SUN);
+  strikeSun(game, ball);
+}
+
 function deflect(game, attacker, knife) {
   if (isFeather(knife)) {
     sendBack(game, knife, attacker);
@@ -42,12 +50,18 @@ function deflect(game, attacker, knife) {
 }
 
 // a feather is struck anywhere along what it strikes with, a knife a little round it
-const deflectBox = (shot) => (isFeather(shot) ? SHOT_RULES[shot.kind].area(shot) : knifeBox(shot));
+function deflectBox(shot) {
+  if (isSun(shot)) {
+    return sunBox(shot);
+  }
+
+  return isFeather(shot) ? SHOT_RULES[shot.kind].area(shot) : knifeBox(shot);
+}
 
 export function deflectShots(game, attacker, area) {
   for (const shot of game.projectiles) {
     if (isDeflectable(shot) && overlaps(area, deflectBox(shot))) {
-      deflect(game, attacker, shot);
+      (isSun(shot) ? deflectSun : deflect)(game, attacker, shot);
     }
   }
 }

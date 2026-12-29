@@ -1,0 +1,23 @@
+EIGHT PICTURES OF REAL GROUND for a pixel-art run-and-gun game (a hill with a cave in Cambodia).
+
+The ground we have looks like smooth plastic: round pillow bricks, each with one clean shine line, and flat clay without grain. Paint it again as REAL old stone and earth:
+- rough: small holes, chips, cracks, broken corners, grit, stains, patches of moss and lichen; never one clean highlight along each edge
+- dull natural colours, darker and quieter toward the bottom, no bright orange, no shiny parts; light falls from the upper left as broken patches
+- every stone a different size and shape, no grid and no pattern one can count
+- calm: middle contrast, so that small fighters stand out in front of it
+
+STYLE: true pixel art, 16-bit arcade quality like the best Metal Slug backgrounds, hard square pixels all of one size (exactly 3 picture pixels each), 6 to 8 shades per material, no blur, no smooth gradient, no glow. FLAT SIDE VIEW, straight from the side, no perspective, no top faces seen. No people, no letters, no flags, no carved figures, no skulls, no water. 1536 x 1024 each.
+
+WALLS: the material fills the whole picture from edge to edge, no background, no sky. The left and the right edge join each other without a seam.
+1. stair-wall.png : an old wall of weathered laterite blocks, full of small holes, rust brown to dark umber, some blocks grey with lichen, thin dark joints, a few fig roots, some blocks sunk or broken
+2. bank-wall.png : a cut river bank: layers of dark brown earth with grit, pebbles, small broken shells, thin roots, dry cracks and a few damp stains
+3. shrine-wall.png : cave limestone: pale grey tan and dull teal, rough flowstone with pits, thin cracks, mineral stains and some broken ledges
+4. deep-wall.png : deep cave rock: dark blue grey slate broken in rough plates, with brown iron stains and small cracks
+
+EDGES: each picture holds four separate pieces of the same material as its wall, on one flat magenta #FF00FF with wide clear gaps, no shadow on the magenta. (a) at the top a straight, level ground top 1440 wide and 190 tall: its upper line is flat enough to walk on, its lower side breaks up unevenly into the wall; (b) under it an underside 1440 wide and 190 tall, as seen under an overhang: flat above, ragged and hanging below; (c) low left the left end face of the ground, 200 wide and 420 tall, rough on its left side; (d) low right the right end face, the same size, rough on its right side.
+5. stair-edges.png : worn grey sandstone slabs on top, with a little moss and dry grass, laterite under them; the underside of loose blocks with a few hanging roots
+6. bank-edges.png : short dry grass and trodden pale earth on top; the underside of earth with hanging thin roots
+7. shrine-edges.png : a pale worn limestone crust on top; the underside with small stalactites of different lengths
+8. deep-edges.png : a thin pale mineral crust on dark rock on top; the underside of broken rock with a few dark stalactites
+
+Save them in the folder `boss` next to the other pictures, with exactly these names.

@@ -14,6 +14,7 @@ import { MIRAGE_TEMPLE } from './mirage-temple.js';
 import { NEAK_PEAN } from './neak-pean.js';
 import { OLD_GROVE } from './old-grove.js';
 import { PHNOM_DA } from './phnom-da.js';
+import { PHNOM_BANAN } from './phnom-banan.js';
 import { PHNOM_KULEN } from './phnom-kulen.js';
 import { PINE_RIDGE } from './pine-ridge.js';
 import { PREAH_KHAN } from './preah-khan.js';
@@ -54,4 +55,5 @@ export const PAINTED_THEMES = {
   neakPean: NEAK_PEAN,
   preahKhan: PREAH_KHAN,
   banteayChhmar: BANTEAY_CHHMAR,
+  phnomBanan: PHNOM_BANAN,
 };

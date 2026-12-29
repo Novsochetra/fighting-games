@@ -8,6 +8,7 @@ import { gatheredAir, risingAir } from './gathering-air.js';
 import { createPainter } from '../painter.js';
 import { bossTurned } from '../../sim/brains/enemy/boss-kit.js';
 import { holdsWaterBack } from '../../sim/bosses/false-naga-freed.js';
+import { isGoingOut } from '../../sim/bosses/gravity-warden/end.js';
 import { hushAir } from './boss-hush.js';
 import { isFightOver } from '../../sim/stage/loot-time.js';
 import { isCourtLit } from '../../sim/stage/lamps.js';
@@ -16,11 +17,15 @@ import { airGoesWithLight, airUnderLight } from './robbed-light.js';
 
 const litAir = (game, zone, own) => (own?.whileLit && isCourtLit(game, zone) ? own.whileLit : []);
 
+const isEndOver = (game) =>
+  isFightOver(game) && !holdsWaterBack(game.boss) && !isGoingOut(game.boss);
+
 // the air a zone adds while its court's lamps burn (`whileLit`), as its boss turns (`phaseTwo`, the
 // storm breaking) and once he is down (`afterBoss`)
 function laterAir(game, zone, own) {
-  const isDown = isFightOver(game) && !holdsWaterBack(game.boss);
-  const after = isDown ? risingAir(own?.afterBoss ?? [], airInShare(game, own?.daybreak)) : [];
+  const after = isEndOver(game)
+    ? risingAir(own?.afterBoss ?? [], airInShare(game, own?.daybreak))
+    : [];
   const turned = bossTurned(game.boss) && game.boss.state !== 'ko' ? (own?.phaseTwo ?? []) : [];
 
   return [...litAir(game, zone, own), ...turned, ...after];

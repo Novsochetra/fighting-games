@@ -1,6 +1,7 @@
 import { BOAT_KINDS } from '../../data/boats.js';
 import { LOOT_MOTION as MOTION } from '../../data/loot.js';
 import { clamp } from '../../lib/math.js';
+import { weightNow } from '../bosses/gravity-warden/weight.js';
 import { screenEdges } from '../fighters/arena-bounds.js';
 import { currentZone, missionOf } from '../stage/mission.js';
 import { floorBelow, isWall, platformUnder } from '../stage/terrain.js';
@@ -101,7 +102,7 @@ export function fallAndBounce(piece, game) {
     return false;
   }
 
-  piece.vy += MOTION.gravity;
+  piece.vy += MOTION.gravity * weightNow(game);
   piece.vx *= MOTION.airDrag;
   moveSideways(piece, game);
   const floor = floorBelow(game.terrain, piece.x, piece.y - 1);

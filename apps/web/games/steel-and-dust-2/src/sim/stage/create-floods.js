@@ -7,7 +7,7 @@ import { groundAt, highestSurfaceAt } from '../../data/missions/terrain.js';
 // along is still water, met in a step
 const joinedOf = (before, zone, after) => ({
   before: Boolean(before && !before.exit && !zone.flood.still),
-  after: Boolean(after && !zone.exit && !after.flood?.still),
+  after: Boolean(after && !zone.exit && !after.flood?.still && zone.flood.until === undefined),
 });
 
 // a zone's water lies from the middle of the road before it to the middle of the road after, as
@@ -19,7 +19,7 @@ function spanOf(zones, index) {
 
   return {
     from: before?.exit ? before.right : start,
-    to: zone.exit && after ? zone.right : end,
+    to: zone.flood.until ?? (zone.exit && after ? zone.right : end),
     joined: joinedOf(before, zone, after),
   };
 }

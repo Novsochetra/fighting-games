@@ -92,6 +92,10 @@ packs `sambor-prei-kuk-breakables.png` (a water jar, a crate, a basket of bricks
 pot, a rack of gourds, whole and then broken), `sambor-prei-kuk-fence.png` (the raiders' palisade,
 drawn by `sp_zone_moat_palisade.py`) and `sambor-prei-kuk-planks.png` (a loose length of the rope
 bridge, drawn by `sp_zone_ravine_bridge.py`).
+| `pb-breakables.png` | 8 × 48×30 | Phnom Banan's jar, crate, bamboo basket and guano sacks, each whole then broken | `concepts/stages/phnom-banan/scripts/pb_dress_day_sprites.py` |
+| `pb-fence.png` | 3 × 68×50 | the raiders' barricade of sacks, poles and a cart: whole, struck, broken | `pb_dress_day_sprites.py` |
+| `pb-planks.png` | 3 × 66×87 | a length of the cliff's plank walk: whole, shaking, coming down | `pb_dress_day_sprites.py` |
+| `pb-span.png` | 3 × 66×87 | a length of the Sangker bridge's sagging span on its ropes: whole, giving way, torn in two | `pb_span.py` |
 
 The tool also builds `../boats/speedboat-wreck.png` from `../boats/speedboat.png` itself: the
 raiders' engine boat with its planks burnt in patches, two ragged holes knocked in its side, its
@@ -110,3 +114,6 @@ fly and lie as a heap) is cut out of ChatGPT's paintings by `pk_road_painted_gat
 `pk-slab.png` and `pk-slab-b.png` (3 × 66×92 each, a weak stretch of the galleries' roof: whole, cracked, torn) are by
 `pk_hall_painted_roofs.py`, and `pk-ferry-post-near.png` (33×55) and `pk-ferry-post-far.png` (6 × 36×73, its drum winding)
 by `pk_moat_painted_posts.py`.
+
+`../boats/pb-raiders.png` (112×40) is the raiders' longtail boat that comes alongside the Sangker
+bridge, drawn pixel by pixel by `concepts/stages/phnom-banan/scripts/pb_raider_boat.py`.

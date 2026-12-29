@@ -8,7 +8,7 @@ import { drawCrackedFloor } from './cracked-floor.js';
 import { drawExitCue } from './exit-cue.js';
 import { liftedOff } from './lifted-off.js';
 import { drawBreakingFloor } from './fall.js';
-import { drawSinking } from './raft-sinks.js';
+import { drawGoingDown } from './hoist-drops.js';
 import { rideColors } from './ride-colors.js';
 import { drawLiftOpening } from './seams.js';
 
@@ -118,9 +118,9 @@ const spotOf = ({ game, exit, place }) => ({
 });
 
 // one that goes down behind the heroes is drawn on its way, and then no more
-const drawIfSinking = (painter, { game, exit, place, art, fx, decks }) =>
-  Boolean(place.arrived) &&
-  drawSinking(painter, { game, art, spot: spotOf({ game, exit, place }), fx, decks });
+const drawIfSinking = (painter, standing) =>
+  Boolean(standing.place.arrived) &&
+  drawGoingDown(painter, { ...standing, spot: spotOf(standing) });
 
 function drawExit(painter, { game, exit, place, rows, art, colors, kit, halo, fx }) {
   const spot = spotOf({ game, exit, place });

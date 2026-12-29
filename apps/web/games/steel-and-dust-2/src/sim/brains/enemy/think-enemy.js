@@ -7,22 +7,20 @@ import { isFightOver } from '../../stage/loot-time.js';
 import { tryBlink } from './blink.js';
 import { paceEntry, standBraced } from './braced.js';
 import { thinkBoss } from './boss.js';
+import { brainOf } from './brain-of.js';
 import { stepIn } from './brink.js';
-import { thinkDrummer } from './drummer.js';
 import { stopAtFace } from './face-stop.js';
 import { keepUp } from './keep-up.js';
 import { comeOutLast } from './last-one.js';
 import { tryLeap } from './leap.js';
 import { goesAboard } from './left-behind.js';
 import { makesRoom } from './make-room.js';
-import { thinkMelee } from './melee.js';
 import { standStill, walk } from './movement.js';
 import { paceIn } from './outrun.js';
 import { takeOwnWay } from './own-ways.js';
 import { keepsPost } from '../../stage/posts.js';
 import { riseFromWater } from '../../stage/surfacing.js';
 import { waitsOutside } from './one-by-one.js';
-import { thinkSlinger } from './slinger.js';
 import { overStakes } from './stakes.js';
 import { thinkThief } from './thief.js';
 import { passTurnOn } from './pass-turn.js';
@@ -111,21 +109,12 @@ function faceThePlayer(game, fighter) {
   return Math.abs(dx);
 }
 
-function brainOf({ drums, ranged }) {
-  if (drums) {
-    return thinkDrummer;
-  }
-
-  return ranged ? thinkSlinger : thinkMelee;
-}
-
 function thinkRaider(game, fighter, situation) {
   if (fighter.def.thief && thinkThief(game, fighter)) {
     return;
   }
 
-  const think = brainOf(fighter.def);
-  think(game, fighter, situation);
+  brainOf(fighter.def)(game, fighter, situation);
 }
 
 function goAbout(game, fighter, situation) {

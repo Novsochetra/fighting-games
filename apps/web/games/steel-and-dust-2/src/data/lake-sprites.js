@@ -3,6 +3,7 @@ import { BENG_MEALEA_SPRITES } from './beng-mealea-sprites.js';
 import { CROSSING_SPRITES } from './crossing-sprites.js';
 import { HEAP_PROP_SPRITES } from './heap-prop-sprites.js';
 import { NEAK_PEAN_SPRITES } from './neak-pean-sprites.js';
+import { PHNOM_BANAN_SPRITES } from './phnom-banan-sprites.js';
 import { ROAD_PROP_SPRITES } from './road-prop-sprites.js';
 import { SAMBOR_LAKE_SPRITES } from './sambor-lake-sprites.js';
 
@@ -16,6 +17,7 @@ export const LAKE_SPRITES = {
   ...HEAP_PROP_SPRITES,
   ...NEAK_PEAN_SPRITES,
   ...BANTEAY_CHHMAR_SPRITES,
+  ...PHNOM_BANAN_SPRITES,
   pierMarket: {
     file: 'pier-market.png',
     frameWidth: 280,

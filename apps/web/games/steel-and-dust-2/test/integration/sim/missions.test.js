@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { GROUND_Y, VIEW_WIDTH } from '../../../src/config.js';
 import { AP_ARRIVAL } from '../../../src/data/ap.js';
+import { ENEMY_TYPES } from '../../../src/data/enemies/enemy-types.js';
 import { MISSIONS } from '../../../src/data/missions/index.js';
 import { openReleasedRoad, openWholeRoad } from '../../../src/data/missions/road.js';
 import { knockOut } from '../../../src/sim/combat/knock-out.js';
@@ -10,7 +11,7 @@ import {
   selectMission,
   startPlay,
 } from '../../../src/sim/stage/flow.js';
-import { announceBoss, spawnEnemy } from '../../../src/sim/stage/spawn-enemy.js';
+import { showBossCard, spawnEnemy } from '../../../src/sim/stage/spawn-enemy.js';
 import { isFinalBoss, isMissionBoss } from '../../../src/sim/stage/mission.js';
 import { groundAt } from '../../../src/sim/stage/terrain.js';
 import { seededRandom } from '../../support/seeded-random.js';
@@ -143,8 +144,9 @@ describe('missions and their zones', () => {
     const last = playMission(MISSIONS.length - 1);
     spawnEnemy(last, MISSIONS.at(-1).boss, 1);
     expect(isFinalBoss(last, last.boss)).toBe(true);
-    announceBoss(last, last.boss);
-    expect(last.banner).toMatchObject({ text: 'Hive Titan', sub: 'Final boss' });
+    showBossCard(last, last.boss);
+    const { name: text } = ENEMY_TYPES[last.boss.kind];
+    expect(last.banner).toMatchObject({ text, sub: 'Final boss' });
   });
 
   it('names the False Naga only once it is seen, so the card of its mission is still up till then', () => {

@@ -3,6 +3,7 @@ import { createRng, easeOutCubic } from '../../lib/math.js';
 import { point } from '../painter.js';
 import { drawFissure } from './fissure.js';
 import { drawScreenCut } from './screen-cut.js';
+import { drawSoundRing } from './sound-ring.js';
 
 const STAR = [
   [1, 0],
@@ -121,6 +122,7 @@ const DRAW_EFFECT = {
   lines,
   impact,
   cut,
+  soundRing: drawSoundRing,
   fissure: drawFissure,
   screenCut: drawScreenCut,
   gear: () => {},

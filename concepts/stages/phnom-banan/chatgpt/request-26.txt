@@ -1,0 +1,11 @@
+ONE PICTURE, 1536 x 1024: deep-teeth.png again. The blue rock they hang from is perfect: keep it, its colours, the ten groups, their places, the crisp pixels of one size and the flat magenta #FF00FF. Change only the hanging parts:
+
+They now look like the claws or horns of an animal. They must be STALACTITES, stone that dripped down in a cave:
+- each one hangs STRAIGHT down, never bent, never leaning to a side
+- a wide lumpy foot at the rock that flows into it, then thinner, with uneven bulges and small ledges on both sides, like melted candle wax turned to stone; the tip is small and blunt or broken off, not a sharp point
+- NO even stripes across. In their place two or three long folds that run DOWN each one, one lit from the upper left, one in shade
+- colours of the pale ledge stones in deep-block-2.png: cream #E8D3A0, sand #CDB382, brown grey #8A7052, dark #4A3D3A in the folds, no orange, no pink
+- in a group they have clearly different lengths and widths; some grow together at the foot; some are only short stubs
+- group 4 stays one broad broken stump, group 6 the longest.
+
+Save it in the folder boss as deep-teeth-2.png.

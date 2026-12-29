@@ -48,6 +48,17 @@ describe('what hangs under a strip kit’s undersides', () => {
     expect(columns.get(255).rows).toBe(FRINGE);
   });
 
+  it('hangs on over the hollows of a wall beside it, where the kit says how deep they are', () => {
+    const post = { from: 160, to: 176, top: 40, bottom: 184 };
+    const hollow = stripLook('kit', { shading: { ...stripLook().shading, hollow: 3 } });
+
+    expect(hung([shelf, post]).has(160)).toBe(false);
+    expect(
+      [...hung([shelf, post], { looks: [null, hollow] }).keys()].filter((x) => x > 159),
+    ).toEqual(expect.arrayContaining([160, 161, 162]));
+    expect(hung([shelf], { looks: [null, hollow] }).has(160)).toBe(false);
+  });
+
   it('keeps its tips and stays clear of a head where a floor lies near', () => {
     const low = { from: 64, to: 160, top: 120, bottom: 136 };
 

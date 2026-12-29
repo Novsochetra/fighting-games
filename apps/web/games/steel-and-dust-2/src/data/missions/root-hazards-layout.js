@@ -17,29 +17,32 @@ const ceilingFor = (spec, { at, foot, stays }) =>
 // wall, each let go once the lead hero passes `trigger`, or with none only when a Rope Hauler pulls it down;
 // one that `stays` is left on the floor as a step, `size` ([width, height]) big if it is not a falling
 // block's own, one may have a picture of its own (`stone`), and one with `crumbs` comes down in bricks and
-// rolling dust; `foot` is how high its underside hangs over the road's line where that is not under the
-// block over it (a crane's load in the open); `warn` is how many ticks one gives of its own, with grit, a
-// crack and a shadow that darkens; `dust` names the dust it lands in where the road's stones are of another
-// colour than a root's earth
+// rolling dust; `foot` is how high its underside hangs over the road's line where that is not under the block
+// over it (a crane's load in the open), and `hang` how far under it the foot of a dripstone hangs; `warn` is
+// how many ticks one gives of its own, with grit, a crack and a shadow that darkens; `dust` names the dust it
+// lands in where the road's stones are of another colour than a root's earth
 export function layoutFallingBlocks(zoneSpecs, zones, terrain) {
   return zoneSpecs.flatMap((spec, index) =>
-    (spec.fallingBlocks ?? []).map(({ at, trigger = Infinity, stays = false, foot, ...own }) => {
-      const x = zones[index].left + at;
-      const { stone, crumbs, size, warn, dust } = own;
+    (spec.fallingBlocks ?? []).map(
+      ({ at, trigger = Infinity, stays = false, foot, hang, ...own }) => {
+        const x = zones[index].left + at;
+        const { stone, crumbs, size, warn, dust } = own;
 
-      return {
-        x,
-        trigger: zones[index].left + trigger,
-        stays,
-        ...(stone && { stone }),
-        ceiling: ceilingFor(spec, { at, foot, stays }),
-        floor: groundAt(terrain, x),
-        ...(crumbs && { crumbs }),
-        ...(size && { size }),
-        ...(warn && { warn }),
-        ...(dust && { dust }),
-      };
-    }),
+        return {
+          x,
+          trigger: zones[index].left + trigger,
+          stays,
+          ...(stone && { stone }),
+          ceiling: ceilingFor(spec, { at, foot, stays }),
+          ...(hang && { hang }),
+          floor: groundAt(terrain, x),
+          ...(crumbs && { crumbs }),
+          ...(size && { size }),
+          ...(warn && { warn }),
+          ...(dust && { dust }),
+        };
+      },
+    ),
   );
 }
 

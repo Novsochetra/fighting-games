@@ -1,17 +1,24 @@
 import { drawAmbientEffect } from './ambient/index.js';
 import { layerShare } from './layer-share.js';
 
+// a layer that runs up to a hard line stands whole however far off its zone is, but what moves behind
+// it comes in with the zone's own plate, or it would cross the sky of every zone before
+const cutOnceIn = ({ zone, cut }, cameraX) =>
+  cut?.from === -Infinity && cameraX < zone.left ? null : cut;
+
 // what moves between a zone's far layers: the effects a layer names in `airBehind` (haze behind the
 // trees, a far flock, light on the lake) are drawn just before it, and thin out at its zone's ends as
-// the plate does, whatever fades the layer has within the zone. Only pictures (`loops`, `npLife`) may
-// be asked for here
-export function drawAirBehind(context, { layer, zone, index, cut }, look) {
+// the plate does, whatever fades the layer has within the zone, and even if the layer stands whole
+// outside it. Only pictures (`loops`, `npLife`) may be asked for here
+export function drawAirBehind(context, placed, look) {
+  const { layer, zone, index } = placed;
   if (!layer.airBehind) {
     return;
   }
 
   const { mission, cameraX } = look;
-  const { share } = layerShare({ fade: layer.fade }, { mission, index, zone, cameraX, cut });
+  const cut = cutOnceIn(placed, cameraX);
+  const { share } = layerShare({ fade: true }, { mission, index, zone, cameraX, cut });
   if (share <= 0) {
     return;
   }

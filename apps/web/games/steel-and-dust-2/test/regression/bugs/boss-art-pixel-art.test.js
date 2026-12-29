@@ -62,6 +62,7 @@ const BOSS_EFFECTS = {
     'krutShadowLarge',
     'krutDustGouge',
   ],
+  warden: ['wardenSun', 'wardenWave', 'wardenRing', 'wardenStone'],
 };
 const MOST_SHEET_COLORS = 100;
 const MOST_EFFECT_COLORS = 32;

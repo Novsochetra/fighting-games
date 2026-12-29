@@ -52,7 +52,7 @@ function carryOff(game, flood, fighter) {
 }
 
 // the step taken this tick only gets part of the way through the water
-function wade(game, fighter, depth) {
+function wade(game, flood, { fighter, depth }) {
   if (fighter.hitstop > 0 || fighter.vx === 0 || FREE.has(fighter.state)) {
     return;
   }
@@ -61,7 +61,7 @@ function wade(game, fighter, depth) {
   followFloor(game.terrain, fighter);
 
   if (fighter.animTime % FLOOD.ringEvery === 0) {
-    stir(floodAt(game.terrain, fighter.x), 'ring', fighter.x);
+    stir(flood, 'ring', fighter.x);
   }
 }
 
@@ -75,7 +75,7 @@ function meetWater(game, flood, fighter) {
   if (depth > FLOOD.wade) {
     carryOff(game, flood, fighter);
   } else if (depth > 0 && !fighter.airborne) {
-    wade(game, fighter, depth);
+    wade(game, flood, { fighter, depth });
   }
 }
 

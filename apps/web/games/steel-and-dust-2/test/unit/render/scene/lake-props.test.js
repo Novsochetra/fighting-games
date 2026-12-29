@@ -3,6 +3,7 @@ import { LAKE_PROP_SETS } from '../../../../src/data/lake-prop-sets.js';
 import { LAKE_SPRITES } from '../../../../src/data/lake-sprites.js';
 import { BREAKABLE_KINDS } from '../../../../src/data/lake-hazards.js';
 import { COLORS } from '../../../../src/art/colors.js';
+import { WOOD_BREAK_COLORS } from '../../../../src/art/lake-colors.js';
 import { MISSIONS } from '../../../../src/data/missions/index.js';
 import { createPainter } from '../../../../src/render/painter.js';
 import { drawLakeProps, drawLakePropsOn } from '../../../../src/render/scene/lake-props.js';
@@ -29,6 +30,7 @@ const frameOf = (log, file) => {
     : null;
 };
 
+const BANAN = MISSIONS.find((mission) => mission.lakeProps === 'phnomBanan');
 const KULEN = MISSIONS.find((mission) => mission.lakeProps === 'kulen');
 const kulenFrameOf = (log, role) => {
   const name = LAKE_PROP_SETS.kulen[role];
@@ -71,6 +73,14 @@ describe('the lake props drawn on the road', () => {
     expect(new Set(broken).size).toBe(looks.length - 1);
     expect(broken.at(-1)).toBe(broken[0]);
     expect(whole[broken.indexOf(15)]).toBe(14);
+  });
+
+  it('draw planks that ask for a look of their road from its sheet', () => {
+    const plank = { x: 100, y: 136, state: 'whole', time: 0, look: 'span' };
+    const log = record({ missionIndex: BANAN.index, fallingPlanks: [plank] });
+
+    expect(log.some((line) => line.startsWith('drawImage(img(pb-span.png)'))).toBe(true);
+    expect(log.some((line) => line.startsWith('drawImage(img(pb-planks.png)'))).toBe(false);
   });
 
   it('draw the fence whole, half broken after a blow, and as stumps once broken', () => {
@@ -168,6 +178,17 @@ describe('the lake props drawn on the road', () => {
       expect(frameAt(5000, 500)).toBe(frames - 1);
       expect(frameAt(5000)).toBe(frames - 1);
     });
+  });
+
+  it('let planks that crack shed grit, and never blink red', () => {
+    const plank = { x: 100, y: 104, state: 'shaking', time: 30, look: 'cliff' };
+    const terrain = BANAN.terrain;
+    const log = record({ missionIndex: BANAN.index, terrain, fallingPlanks: [plank] });
+    const grit = WOOD_BREAK_COLORS.grit.map((color) => `fillStyle=${color}`);
+
+    expect(log.some((line) => line.startsWith('drawImage(img(pb-cliff-planks.png)'))).toBe(true);
+    expect(log).toEqual(expect.arrayContaining(grit));
+    expect(log).not.toContain(`fillStyle=${COLORS.red}`);
   });
 
   it("draw Phnom Kulen's obstacles from its own sheets, never the lake's", () => {

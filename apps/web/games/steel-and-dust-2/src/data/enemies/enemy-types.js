@@ -1,11 +1,13 @@
 import { BEAST_BOSSES } from './types/beast-bosses.js';
 import { BOSSES } from './types/bosses.js';
+import { CAVE_RAIDERS } from './cave-raiders.js';
 import { CITADEL_BOSSES } from './types/citadel-bosses.js';
 import { CITADEL_RAIDERS } from './types/citadel-raiders.js';
 import { FALSE_NAGA } from './types/false-naga.js';
 import { FLOOD_BOSSES } from './types/flood-bosses.js';
 import { FOOT_SOLDIERS } from './types/foot-soldiers.js';
 import { GHOST_BOSSES } from './types/ghost-bosses.js';
+import { GRAVITY_WARDEN } from './types/gravity-warden.js';
 import { HEAVIES } from './types/heavies.js';
 import { HEAP_RAIDERS } from './types/heap-raiders.js';
 import { HILL_BOSSES } from './types/hill-bosses.js';
@@ -54,4 +56,6 @@ export const ENEMY_TYPES = {
   ...HIVE_TITAN,
   ...QUARRY_RAIDERS,
   ...WALL_SOLDIERS,
+  ...CAVE_RAIDERS,
+  ...GRAVITY_WARDEN,
 };

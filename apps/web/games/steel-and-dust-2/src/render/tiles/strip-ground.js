@@ -4,6 +4,7 @@ import { groundAt } from '../../sim/stage/terrain.js';
 import { HALF } from './auto-grid.js';
 import { lipOf } from './auto-pieces.js';
 import { drawLowEnds } from './low-ends.js';
+import { drawCorners } from './strip-corners.js';
 import { shadeStrip } from './strip-depth.js';
 import { drawFringes } from './strip-fringe.js';
 import { drawJoins } from './strip-joins.js';
@@ -71,6 +72,7 @@ function* massSteps(context, { layer, looks }) {
   yield;
 
   drawFringes(context, layer, undersides);
+  drawCorners(context, { layer, looks });
 
   return lips;
 }

@@ -61,6 +61,7 @@ import { drawSwallows } from './swallows.js';
 import { drawSwimmers } from './swimmers.js';
 import { NEAK_PEAN_AMBIENT } from './np-kinds.js';
 import { drawBoatMirrors } from './boat-mirrors.js';
+import { BANAN_AIR } from './banan-air.js';
 
 export { wrapX } from './motion.js';
 
@@ -128,6 +129,7 @@ const AMBIENT_EFFECTS = {
   boatMirrors: { draw: drawBoatMirrors, color: 'glints' },
   ...NEAK_PEAN_AMBIENT,
   ...BC_AMBIENT,
+  ...BANAN_AIR,
 };
 
 const hasColor = ({ color }, colors) => color === null || Boolean(colors?.[color]);

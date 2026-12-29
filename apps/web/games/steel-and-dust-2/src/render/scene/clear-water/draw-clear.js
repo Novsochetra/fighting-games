@@ -11,7 +11,8 @@ import { catchMirrors, layMirrors, mirrorLines } from './clear-mirror.js';
 import { drawLine, linesOf } from './clear-line.js';
 import { drawNear } from './clear-near.js';
 import { isApart, openRuns, runsIn, wetRuns } from './clear-runs.js';
-import { clipTo, drawFace, drawInto, drawNotch } from './clear-sheets.js';
+import { drawInto } from './clear-into.js';
+import { clipTo, drawFace, drawNotch } from './clear-sheets.js';
 import { bedOf, drawFloor, drawThings } from './lake-bed.js';
 import { thingsAcross } from './line-cuts.js';
 import { drawShoals, drawShoalsOver } from './shoals.js';
@@ -121,7 +122,8 @@ export function drawBefore(painter, scene) {
     .filter(({ run }) => isApart(run))
     .map((water) => ({ ...water, things: acrossOf(water, scene) }));
   const panes = catchMirrors(context, mirrorLines(waters), look);
-  sheets.forEach((sheet) => drawInto(painter, sheet, look));
+  const { floods } = scene.game.terrain;
+  sheets.forEach((sheet) => drawInto(painter, sheet, { ...look, floods }));
   for (const [, under] of bedsIn(scene)) {
     drawShoalsOver(context, under.bed.shoals, { ...under, left: under.bed.left });
   }

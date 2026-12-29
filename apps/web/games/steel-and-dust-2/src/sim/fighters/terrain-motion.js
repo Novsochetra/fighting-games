@@ -67,7 +67,8 @@ function floorAfoot(terrain, { x, y }) {
 // a boss who wades, floats or is on the wing minds no floor either
 const keepsOwnHeight = (fighter) =>
   fighter.state === 'ult' ||
-  Boolean(fighter.def?.wades || fighter.def?.floats || fighter.inStone) ||
+  fighter.inStone ||
+  Boolean(fighter.def?.wades || fighter.def?.floats || fighter.def?.hangs) ||
   isHovering(fighter);
 
 // a fighter on its feet keeps them on slopes and small steps and falls off anything taller;

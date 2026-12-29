@@ -1,5 +1,7 @@
+import { PROP_KNOCKS } from '../../data/prop-knocks.js';
 import { overlaps } from '../combat/boxes.js';
 import { addDust, rubbleDust } from '../fx/particles.js';
+import { missionOf } from '../stage/mission.js';
 
 // a timber prop is this tall with the block it holds, the block's underside this far over the road,
 // and the road either side of it its block strikes as it comes down
@@ -34,7 +36,7 @@ export const propReach = ({ size, drop }) => {
 function letGo(game, prop) {
   prop.state = 'fallen';
   addDust(game, { x: prop.x, y: prop.floor, count: 6, color: rubbleDust(game) });
-  game.io.sfx('timber', false, { x: prop.x });
+  game.io.sfx(PROP_KNOCKS[missionOf(game).theme] ?? 'timber', false, { x: prop.x });
 
   game.fallingBlocks.push({
     x: prop.x + (prop.drop ?? 0),

@@ -50,7 +50,7 @@ export function drawRoadProps(painter, { game, view, backdrop, cameraX }) {
 export function drawOverheadProps(painter, { game, view, backdrop, cameraX }) {
   drawSpikesOver(painter, view.fxSheets, { spikeTraps: game.spikeTraps, cameraX });
   drawHammers(painter, view.fxSheets, { hammers: game.hammers, cameraX });
-  drawTempleBoulders(painter, view.fxSheets, { game, cameraX });
+  drawTempleBoulders(painter, view, { game, cameraX });
   drawTowerStones(painter, view.fxSheets, { towers: game.towers, cameraX });
   drawHornets(painter, view.fxSheets, { nests: game.nests, cameraX, tick: game.tickCount });
   drawFallingTopples(painter, { game, topples: backdrop?.topples, cameraX });

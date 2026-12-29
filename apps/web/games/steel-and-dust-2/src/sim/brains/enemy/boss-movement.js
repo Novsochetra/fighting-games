@@ -157,4 +157,6 @@ export const BOSS_MOVEMENT = {
   lantern,
   pools,
   soar,
+  // he glides in each of his moves, and never between them
+  hang: standStill,
 };

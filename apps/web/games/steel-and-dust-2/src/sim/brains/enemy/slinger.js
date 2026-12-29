@@ -50,7 +50,7 @@ function canThrow(game, slinger, { distance, playerDown }) {
 const mayFollow = (game, slinger, way) =>
   !hasFollowedFar(game, slinger) && !stopsAtBrink(game, slinger, way);
 
-function keepDistance(game, slinger, distance, [near, far]) {
+export function keepDistance(game, slinger, distance, [near, far]) {
   const bounds = arenaBounds(game, slinger);
   const cornered = slinger.x <= bounds.min + 2 || slinger.x >= bounds.max - 2;
   if (distance < near && !cornered && !isBackedUp(game, slinger)) {

@@ -8,6 +8,7 @@ import { refreshPose } from '../pose/refresh-pose.js';
 import { attachScarf } from '../pose/scarf.js';
 import { waterAt } from '../../data/missions/moats.js';
 import { rideActs, stepActs } from './ride-acts.js';
+import { cueRide } from './ride-cues.js';
 import { deckArena, holdForRaiders, rideFights } from './ride-fights.js';
 import { gatherAboard, leaveLoot, settleLoot } from './ride-loot.js';
 import { rideProgress } from './ride-motion.js';
@@ -157,6 +158,7 @@ export function stepRide(game) {
   }
 
   stepWaiting(game, ride);
+  cueRide(game, ride);
 
   if (ride.kind === 'fall' && ride.time === ride.brace) {
     drop(game, ride);

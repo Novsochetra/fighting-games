@@ -108,4 +108,4 @@ function playHiveTitan(game, boss, move, time) {
   }
 }
 
-export const HIVE_TITAN_CUES = [[(move) => Boolean(move.acts), playHiveTitan]];
+export const HIVE_TITAN_CUES = [[(move) => move.whose === 'hiveTitan', playHiveTitan]];

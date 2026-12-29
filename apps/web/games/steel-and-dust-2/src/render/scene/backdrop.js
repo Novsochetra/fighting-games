@@ -1,6 +1,7 @@
 import { PAINTED_BACKDROPS } from '../../data/backdrops/index.js';
 import { missionAt } from '../../data/missions/index.js';
 import { nextMission } from '../../data/missions/road.js';
+import { batStreamPieces } from './bat-stream/stream-art.js';
 import { floodPieces } from './flood/flood-art.js';
 import { loadPaintedBackdrop } from './painted-backdrop.js';
 import { zoneScenePieces } from './zone-scenes.js';
@@ -49,6 +50,7 @@ export function backdropPieces(backdrop) {
     ...tilePieces(tiles),
     ...floodPieces(backdrop.flood),
     ...topplePieces(topples),
+    ...batStreamPieces(backdrop.bats),
   ].filter(Boolean);
 }
 

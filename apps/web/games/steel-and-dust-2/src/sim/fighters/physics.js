@@ -1,4 +1,5 @@
 import { applyFloat } from '../bosses/ap-flight.js';
+import { holdUnderSky, weightOn } from '../bosses/gravity-warden/weight.js';
 import { letGo } from '../bosses/false-naga-lean.js';
 import { takeSeat } from '../bosses/false-naga-seat.js';
 import { countStagger } from '../bosses/false-naga-steady.js';
@@ -27,7 +28,7 @@ function wallHit(game, fighter, side) {
   }
 }
 
-function applyGravity(fighter, floor) {
+function applyGravity(game, fighter, floor) {
   if (isHovering(fighter)) {
     holdRow(fighter);
     return;
@@ -39,12 +40,14 @@ function applyGravity(fighter, floor) {
 
   if (fighter.airborne) {
     const tumbling = fighter.state === 'juggle' || fighter.state === 'ko';
-    fighter.vy = Math.min(7, fighter.vy + (tumbling ? TUMBLE_GRAVITY : GRAVITY));
+    const pull = (tumbling ? TUMBLE_GRAVITY : GRAVITY) * weightOn(game, fighter);
+    fighter.vy = Math.min(7, fighter.vy + pull);
     if (fighter.state === 'juggle') {
       fighter.vx *= 0.985;
     }
 
     keepUnder(fighter);
+    holdUnderSky(game, fighter);
   }
 }
 
@@ -120,7 +123,7 @@ function wade(game, fighter) {
 // before the landing check, or a scrolling camera drags a falling body into a slope.
 export function applyPhysics(game, fighter) {
   // the wall holds a soldier who is still in it or steps between it and the road (sim/wall/)
-  if (fighter.state === 'ult' || fighter.inStone) {
+  if (fighter.state === 'ult' || fighter.inStone || fighter.def?.hangs) {
     return;
   }
 
@@ -136,7 +139,7 @@ export function applyPhysics(game, fighter) {
 
   const { terrain } = game;
   const from = { x: fighter.x, y: fighter.y };
-  applyGravity(fighter, floorBelow(terrain, fighter.x, fighter.y));
+  applyGravity(game, fighter, floorBelow(terrain, fighter.x, fighter.y));
   fighter.x += fighter.vx;
   fighter.y += fighter.vy;
   bumpCeiling(terrain, fighter, from);

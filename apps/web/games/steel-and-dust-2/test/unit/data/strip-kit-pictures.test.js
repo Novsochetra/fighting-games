@@ -14,21 +14,20 @@ const STRIP_KITS = Object.values(PAINTED_BACKDROPS).flatMap(({ folder, tileKits 
 // two kits of Beng Mealea and one of Neak Pean were painted before this check and stay as they are: the bank
 // hangs over no low gap, the one place its clear row would show, the rubble's courses meet in a joint of its
 // stones, and the causeway's two seams are a painter's to close, never a script's. Neak Pean's drain is one
-// painting over its tiles, whose own cells show nothing (neak-pean-kits.test.js). Banteay Chhmar's stones
-// keep the round corners they were painted with at their ends, and its courses meet in the joints of stones
+// painting over its tiles, whose own cells show nothing (neak-pean-kits.test.js). Banteay Chhmar's courses
+// meet in the joints of stones, and one stone of its heart is worn round deeper than the check lets pass.
+// Phnom Banan's bank turns wet and green at the river and its Deep's rock dark at its foot, each once, in a fill
+// taller than the view, so where it wraps is never on the screen
 const KNOWN = {
   'bm-bank': ['fringe: a clear last row'],
   'bm-rubble': ['fill: a seam where it wraps down'],
   'np-causeway': ['fill: a seam where it wraps down', 'fringe: a seam where it wraps'],
   'np-drain': ['kit: a hole in its cells of fill', 'fill: a hole'],
-  'bc-bed': ['kit: a hole in the walk line', 'fill: a seam where it wraps down'],
-  'bc-cause': [
-    'kit: a hole in the walk line',
-    'fill: a seam where it wraps down',
-    'mat: a seam where it wraps',
-  ],
+  'bc-bed': ['fill: a seam where it wraps down'],
+  'bc-cause': ['fill: a seam where it wraps down', 'mat: a seam where it wraps'],
   'bc-heart': ['kit: a hole in the walk line'],
-  'bc-yard': ['kit: a hole in the walk line'],
+  'pb-bank': ['fill: a seam where it wraps down'],
+  'pb-deep': ['fill: a seam where it wraps down'],
 };
 
 function picturesOf({ folder, kit }) {

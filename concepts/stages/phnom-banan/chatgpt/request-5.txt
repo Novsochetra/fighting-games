@@ -1,0 +1,15 @@
+Please paint four pictures, one after the other. They are four different DESIGNS for one end boss of a 2D run and gun game in the class of Metal Slug: a futuristic science-fiction ALIEN. Original designs only.
+
+Style for all four: rich, detailed, hand-made 16-bit pixel art with clean pixel clusters, a dark outline, about 24 colours, hard edges, no blur, no smooth gradient, no plastic shine. The light comes from the upper left. One whole figure, seen exactly from the SIDE, facing LEFT, in a strong ready pose with a clear outline one can read at a small size. Flat magenta #FF00FF background, no shadow and no glow on the magenta, a wide empty edge round the figure, nothing cut off, no text. The figure is about 1000 pixels high, and one drawn pixel is a square of about 6 picture pixels.
+Colours: the boss stands before a dark blue-teal evening sky with an orange band, so the body must stand out: pale bone-white and warm grey shell plates, dark gunmetal machine parts between them, hot amber-orange light in the eyes and in the core. A little pale ice-cyan is allowed. NO purple, NO pink, NO bright green.
+Pure science fiction: no temple, no crown, no carving, no cloth, no gold ornament, nothing from any culture, no bat, no snake, no animal head.
+
+Save them in /Users/sochetranov/Documents/workspace/personal/fighting-games/.claude/worktrees/phnom-banan/concepts/stages/phnom-banan/chatgpt/boss/ .
+
+1. design-a.png, 1536x1024: THE SWARM LORD. A tall lean alien warrior, two long bent-back legs with blade feet, a narrow helmet head with one long amber eye slit. Round it fly about forty small sharp six-sided metal plates, its machine swarm: at its back they line up into two high broken wings, and at its front arm they lock together into one huge long blade.
+
+2. design-b.png, 1536x1024: THE STAR HARVESTER. A walking war machine on three very long thin jointed legs with drill feet. High up a heavy flat body like a shell, under it a round amber glass core with the shadow of a small alien pilot in it, two short cannons at its front, and one long folding claw arm under the body. Cables, vents, small lamps.
+
+3. design-c.png, 1536x1024: THE GRAVITY WARDEN. A huge broad alien that floats a little over the ground with no legs: under its waist only a cone of hanging metal ribs and an amber light drive. A heavy hunched body of thick shell plates, a small sunken head with three amber eyes, FOUR arms: the two big ones end in heavy round hammers, the two small ones hold a glowing amber ball between them. Broken metal rings float round its shoulders.
+
+4. design-d.png, 1536x1024: THE PULSE STALKER. A long low alien hunter machine that stands on four strong bent legs with claws like hooks, a long armoured back with a row of tall open heat fins that glow amber between them, an eyeless smooth wedge head that splits open in four parts round an amber cannon, and a long jointed tail arm that comes up over its back and ends in a spinning saw ring.

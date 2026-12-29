@@ -17,10 +17,12 @@ import { PIECES as djinn } from './djinn.js';
 import { PIECES as falseNaga } from './falseNaga.js';
 import { PIECES as furnace } from './furnace.js';
 import { PIECES as ghoul } from './ghoul.js';
+import { PIECES as gongman } from './gongman.js';
 import { PIECES as gnoll } from './gnoll.js';
 import { PIECES as guardian } from './guardian.js';
 import { PIECES as hauler } from './hauler.js';
 import { PIECES as hodman } from './hodman.js';
+import { PIECES as hanger } from './hanger.js';
 import { PIECES as hound } from './hound.js';
 import { PIECES as ironhorn } from './ironhorn.js';
 import { PIECES as jackal } from './jackal.js';
@@ -48,6 +50,7 @@ import { PIECES as shorer } from './shorer.js';
 import { PIECES as singha } from './singha.js';
 import { PIECES as singhaMoss } from './singhaMoss.js';
 import { PIECES as slinger } from './slinger.js';
+import { PIECES as smoker } from './smoker.js';
 import { PIECES as spitter } from './spitter.js';
 import { PIECES as stoker } from './stoker.js';
 import { PIECES as stonedrum } from './stonedrum.js';
@@ -56,6 +59,7 @@ import { PIECES as stonespear } from './stonespear.js';
 import { PIECES as tombguard } from './tombguard.js';
 import { PIECES as vineman } from './vineman.js';
 import { PIECES as vulture } from './vulture.js';
+import { PIECES as warden } from './warden.js';
 import { PIECES as witch } from './witch.js';
 import { PIECES as yeak } from './yeak.js';
 
@@ -86,10 +90,12 @@ export const ENEMY_ATLAS = {
   falseNaga,
   furnace,
   ghoul,
+  gongman,
   gnoll,
   guardian,
   hauler,
   hodman,
+  hanger,
   hound,
   ironhorn,
   jackal,
@@ -117,6 +123,7 @@ export const ENEMY_ATLAS = {
   singha,
   singhaMoss,
   slinger,
+  smoker,
   spitter,
   stoker,
   stonedrum,
@@ -125,6 +132,7 @@ export const ENEMY_ATLAS = {
   tombguard,
   vineman,
   vulture,
+  warden,
   witch,
   yeak,
 };

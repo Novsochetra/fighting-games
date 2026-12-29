@@ -11,6 +11,7 @@ import { drawBody } from './body.js';
 import { drawDangerZone } from './danger-zone.js';
 import { drawDropRope } from './drop-rope.js';
 import { drawMarks } from './enemy-markers.js';
+import { drawRoofRope } from './roof-rope.js';
 import { drawSpriteEnemy } from './enemy-fighter.js';
 import { enemySheetReady } from './enemy-sheets.js';
 import { drawShadow } from './fighter-shadow.js';
@@ -50,6 +51,13 @@ export function isBlinkedOut(fighter, tickCount) {
   }
 
   return isBlinkingHero(fighter) && blinksOff(tickCount);
+}
+
+// a raider crossing the roof on his rope is out of sight for a moment
+function isUnseen(fighter) {
+  const span = fighter.state === 'attack' && fighter.move?.unseen;
+
+  return Boolean(span) && fighter.moveTime >= span[0] && fighter.moveTime < span[1];
 }
 
 function hitShakeOffset(fighter) {
@@ -113,7 +121,7 @@ function drawUnderWings(painter, { fighter, fxSheets, floor, floorAt, ink }) {
   }
 }
 
-const castsShadow = ({ def, dropping }) => !dropping && !def?.wades && !def?.floats;
+const castsShadow = ({ def, dropping }) => !dropping && !def?.wades && !def?.floats && !def?.hangs;
 
 // a raider dropping from overhead has its shadow drawn on the spot it falls on (drop-shadow.js),
 // and one coming down on a rope hangs from it
@@ -124,7 +132,9 @@ function drawUnder(painter, options) {
     return;
   }
 
-  if (fighter.dropping && fighter.def.dropStrip) {
+  if (fighter.def.roofRope) {
+    drawRoofRope(painter, fighter);
+  } else if (fighter.dropping && fighter.def.dropStrip) {
     drawDropRope(painter, fighter);
   }
 
@@ -137,7 +147,7 @@ function drawUnder(painter, options) {
 // caller from the terrain; one who falls with none under him (`aloft`) throws no shadow
 export function drawFighter(painter, options) {
   const { fighter, sheet, enemySheets: sheets, tickCount } = options;
-  if (!fighter.joints || isBlinkedOut(fighter, tickCount)) {
+  if (!fighter.joints || isUnseen(fighter) || isBlinkedOut(fighter, tickCount)) {
     return;
   }
 
