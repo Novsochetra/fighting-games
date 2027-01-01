@@ -14,6 +14,7 @@ import { drawRainMark } from './krut-hazards.js';
 import { drawReed, drawRisingDiver } from './lurkers.js';
 import { drawDuskMark } from './hive-titan-hazards.js';
 import { drawLandingShadow, drawRoadMark } from './rock-hazards.js';
+import { SIGNAL_TYRANT_MARKS } from './signal-tyrant-hazards.js';
 import { drawStoneSack } from './stone-sack.js';
 import { drawStoneFaceLight } from './stone-face-draw.js';
 import { drawStrikeMark } from './storm-hazards.js';
@@ -108,6 +109,7 @@ const GROUND_MARK = {
   boulder: drawRoadMark,
   ...AP_GROUND_MARKS,
   ...GRAVITY_WARDEN_MARKS,
+  ...SIGNAL_TYRANT_MARKS,
 };
 
 // the light a thing on the road throws is drawn over the fighters, with what flies

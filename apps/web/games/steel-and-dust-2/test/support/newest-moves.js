@@ -4,6 +4,7 @@ import { HANGER_MOVES } from '../../src/data/enemies/moves/hanger-moves.js';
 import { KRUT_MOVES } from '../../src/data/enemies/moves/krut-moves.js';
 import { QUARRY_MOVES } from '../../src/data/enemies/moves/quarry-moves.js';
 import { HIVE_TITAN_MOVES } from '../../src/data/enemies/moves/hive-titan-moves.js';
+import { SIGNAL_TYRANT_MOVES } from '../../src/data/enemies/moves/signal-tyrant-moves.js';
 import { WALL_MOVES } from '../../src/data/enemies/moves/wall-moves.js';
 import { SMOKE_MOVES } from '../../src/data/enemies/moves/smoke-moves.js';
 
@@ -17,4 +18,5 @@ export const NEWEST_MOVES = [
   SMOKE_MOVES,
   HANGER_MOVES,
   GRAVITY_WARDEN_MOVES,
+  SIGNAL_TYRANT_MOVES,
 ];

@@ -20,6 +20,7 @@ import {
   drawSpike,
 } from './rock-hazards.js';
 import { drawDuskStone, drawDustWave } from './hive-titan-hazards.js';
+import { SIGNAL_TYRANT_DRAWERS } from './signal-tyrant-hazards.js';
 import { drawDustDevil, drawStormStrike, drawThunderBolt } from './storm-hazards.js';
 import { drawCanopic, drawCurseMark, drawMirageBolt, drawScarabs } from './temple-hazards.js';
 import { GRAVITY_WARDEN_DRAWERS } from './gravity-warden-hazards.js';
@@ -70,4 +71,5 @@ export const BOSS_HAZARD_DRAWERS = {
   dustWave: drawDustWave,
   duskStone: drawDuskStone,
   ...GRAVITY_WARDEN_DRAWERS,
+  ...SIGNAL_TYRANT_DRAWERS,
 };

@@ -3,6 +3,7 @@ import { PAINTED_THEMES } from '../../../src/art/painted-themes/index.js';
 import { VIEW_WIDTH } from '../../../src/config.js';
 import { ENEMY_TYPES } from '../../../src/data/enemies/enemy-types.js';
 import { MISSIONS } from '../../../src/data/missions/index.js';
+import { RELEASED } from '../../../src/data/missions/road.js';
 import { PROP_SPRITES } from '../../../src/data/prop-sprites.js';
 
 const FIRST_SEQUEL_ROAD = 12;
@@ -23,16 +24,18 @@ const bossTypes = Object.entries(ENEMY_TYPES).filter(
 
 const BAYON = MISSIONS.findIndex((mission) => mission.theme === 'bayon');
 
-describe('the twenty-seven missions', () => {
-  it('are twenty-seven, each with its own name and a scene theme that exists', () => {
-    expect(MISSIONS).toHaveLength(27);
-    expect(new Set(MISSIONS.map((mission) => mission.name)).size).toBe(27);
+describe('the twenty-eight missions', () => {
+  it('are twenty-eight, each with a theme of its own that exists, and no two that players have share a name', () => {
+    expect(MISSIONS).toHaveLength(28);
+    expect(new Set(MISSIONS.map((mission) => mission.theme)).size).toBe(28);
+    const names = MISSIONS.filter(({ theme }) => RELEASED.includes(theme)).map(({ name }) => name);
+    expect(new Set(names).size).toBe(RELEASED.length);
     for (const mission of MISSIONS) {
       expect(PAINTED_THEMES[mission.theme], mission.name).toBeDefined();
     }
   });
 
-  it('walk through the six forests from sunrise to night, out into the desert, to the temples, across the lake, up the holy mountain, into Ta Prohm, up the cliff to the mountain temple, up the jungle pyramid, into the fog on Bokor, over to the island of Koh Rong, into the rose-stone citadel, through the flood to Phnom Da, up through the brick city, across the moat into Beng Mealea, over the baray to Neak Pean, over a dry lake to Preah Khan, up to Banteay Chhmar under the eclipse and up the hill of Phnom Banan', () => {
+  it('walk through the six forests from sunrise to night, out into the desert, to the temples, across the lake, up the holy mountain, into Ta Prohm, up the cliff to the mountain temple, up the jungle pyramid, into the fog on Bokor, over to the island of Koh Rong, into the rose-stone citadel, through the flood to Phnom Da, up through the brick city, across the moat into Beng Mealea, over the baray to Neak Pean, over a dry lake to Preah Khan, up to Banteay Chhmar under the eclipse, up the hill of Phnom Banan and back to Banteay Srei at dawn', () => {
     expect(MISSIONS.slice(0, 6).map((mission) => mission.theme)).toEqual([
       'pineRidge',
       'oldGrove',
@@ -66,6 +69,7 @@ describe('the twenty-seven missions', () => {
       'preahKhan',
       'banteayChhmar',
       'phnomBanan',
+      'banteaySreiDawn',
     ]);
   });
 
@@ -84,15 +88,19 @@ describe('the twenty-seven missions', () => {
   });
 
   // the Steel & Dust 2 roads go on from where the road before them ended; Preah Vihear ends in open
-  // air at the cliff's edge, so Koh Ker opens on a building of its own
-  const OWN_ENTRY = { 'Koh Ker': 'kohKerEntryDoorOut' };
+  // air at the cliff's edge, so Koh Ker opens on a building of its own; the
+  // new road to Banteay Srei starts in a village, at the village's gate
+  const OWN_ENTRY = {
+    kohKer: 'kohKerEntryDoorOut',
+    banteaySreiDawn: 'banteaySreiVillageDoorOut',
+  };
 
   it("start on their own door turned round, the sequel's on the last road's way out", () => {
     for (const mission of MISSIONS) {
       const before = MISSIONS[mission.index - 1]?.endWall;
       const lastWayOut = PROP_SPRITES[before]?.doorway ? `${before}Out` : `${before}Broken`;
       const sequel = mission.index >= FIRST_SEQUEL_ROAD;
-      const wayIn = OWN_ENTRY[mission.name] ?? lastWayOut;
+      const wayIn = OWN_ENTRY[mission.theme] ?? lastWayOut;
       expect(mission.entry, mission.name).toBe(sequel ? wayIn : `${mission.endWall}Out`);
       expect(PROP_SPRITES[mission.entry], mission.name).toBeDefined();
     }
@@ -135,6 +143,7 @@ describe('the twenty-seven missions', () => {
       'krut',
       'hiveTitan',
       'warden',
+      'tyrant',
     ]);
   });
 

@@ -25,6 +25,7 @@ export const BOSS_ULT_COLORS = {
   singhaMoss: { dim: '#160e06', title: '#ffb84a', ring: '#fff0c8' },
   ap: { dim: '#04161c', title: '#d0f5d6', ring: '#f5ffee' },
   falseNaga: { dim: '#0a1c2c', title: '#ff9a5a', ring: '#ffd0a8' },
+  tyrant: { dim: '#0b2136', title: '#a6ecff', ring: '#f2fbff' },
   hiveTitan: { dim: '#0a0a22', title: '#8cecff', ring: '#fdfcf0' },
   warden: { dim: '#3a1a12', title: '#fdc104', ring: '#fbd657' },
   // his storm closes in, and in the brown of its dust a hero in black is still seen

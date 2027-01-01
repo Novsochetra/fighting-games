@@ -6,6 +6,7 @@ import { layoutFaceHome } from './face-home.js';
 import { layoutFlood } from './floods.js';
 import { layoutPair } from './pair-layout.js';
 import { layoutZoneTiles } from './tile-layout.js';
+import { layoutSignal } from './signal-layout.js';
 import { layoutWind } from './wind-layout.js';
 import { layoutZoneLights } from './zone-lights.js';
 
@@ -59,6 +60,7 @@ const boatExtras = ({ dustDevils, wingShadow, turnRaiders }, left) => ({
 
 const bossExtras = (spec, left) => ({
   ...layoutBossPlaces(spec, left),
+  ...layoutSignal(spec, left),
   ...(spec.pedestal && { pedestal: placeOf(spec.pedestal, left) }),
   ...(spec.lookout && { lookout: placeOf(spec.lookout, left) }),
   ...(spec.pair && { pair: layoutPair(spec.pair, left) }),

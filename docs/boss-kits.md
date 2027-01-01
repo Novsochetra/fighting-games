@@ -435,3 +435,14 @@ What came back for Khan, and what the cleaning had to fix (worth asking for in t
     everyone in before a ring bursts. After every third move it is burnt out and soft. At half
     strength it is faster; below 35% it takes the weight from everyone, and the weight comes back
     three times with marked columns of stone.
+21. **Signal Tyrant** (Banteay Srei at dawn): done, an armoured warrior from another star whose ship
+    lies under the temple (`sim/bosses/signal-tyrant/`). A blow counts 0.4 while his helmet is shut
+    and double while it is open. He shoots a bolt along the floor, rakes with his claw, leaps onto
+    a mark that follows the hero, calls columns of light onto marked spots, and sends blue threads
+    to a stone keeper, from whose foot low waves run: the bright knot in the threads, struck, snaps
+    them and lays him open. The slab over the dig tips under his leap, and he falls open. The dig
+    is a shelter that fills with light when a hero stays in it. After every third move he is burnt
+    out and soft. At half strength he is faster and shoots twice; below 35% comes the **Full
+    Signal**, three rows of columns with the gap in another place each time. No stone of the temple
+    is struck or broken. Beaten, his lamps go dark, and then his ship's. Over the dig every hero's
+    ultimate runs on the slab (`terrain.paved`).

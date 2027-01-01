@@ -14,6 +14,7 @@ import { TEMPLE_RULES } from './temple-rules.js';
 import { SPOUT_RULES } from './spouts.js';
 import { SMOKE_RULES } from './smoke-pots.js';
 import { VENOM_RULES } from './venom-rules.js';
+import { isKnot } from './signal-tyrant-knot.js';
 import { WARDEN_RULES } from './warden-rules.js';
 
 const KNIFE_HIT = { knockback: [1.6, 0], hitstop: 4, hitstun: 16 };
@@ -141,5 +142,5 @@ export const SHOT_RULES = {
 export function isDeflectable(shot) {
   const thrown = (shot.kind === 'knife' || shot.kind === 'bolt') && shot.side === 'enemy';
 
-  return (thrown && !shot.stuckIn) || isFeather(shot) || isSun(shot);
+  return (thrown && !shot.stuckIn) || isFeather(shot) || isSun(shot) || isKnot(shot);
 }

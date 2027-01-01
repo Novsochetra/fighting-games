@@ -41,7 +41,8 @@ function dressStands(dress, road, art) {
   }
 
   if (!dress.raise) {
-    return 'ground';
+    // a pier's own bed may lie under the screen, where the scan shows no ground
+    return isInWater(road, dress.x, groundAt(road.terrain, dress.x)) ? 'water' : 'ground';
   }
 
   return dress.on === 'ground'

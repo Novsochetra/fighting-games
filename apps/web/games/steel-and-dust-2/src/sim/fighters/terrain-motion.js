@@ -1,5 +1,6 @@
 import { depthAt, isDeep } from '../../data/missions/floods.js';
 import { isOpenRoof, walksOffOpenRoof } from '../gallop/thatch.js';
+import { deckRow } from '../stage/deck-entry.js';
 import {
   STEP_UP,
   bridgeAt,
@@ -26,7 +27,8 @@ export function floorUnder(terrain, fighter) {
   return floorBelow(terrain, fighter.x, fighter.y);
 }
 
-// a teleport lands on the ground of the spot it reaches; over a lake, on the nearest deck
+// a teleport lands on the ground of the spot it reaches; over a lake, on the nearest deck, and over the
+// deep of a flood on the deck there, if it has one
 export function placeOnGround(terrain, fighter) {
   if (isFlat(terrain)) {
     return;
@@ -38,7 +40,7 @@ export function placeOnGround(terrain, fighter) {
     return;
   }
 
-  fighter.y = groundAt(terrain, fighter.x);
+  fighter.y = deckRow(terrain, fighter.x);
 }
 
 const ON_FOOT = new Set(['idle', 'walk', 'run']);
@@ -50,8 +52,13 @@ export function leaveGround(fighter) {
   }
 }
 
-// one who comes in over a gap keeps to its bridge (stage/entry-spots.js)
-function entryFloor(terrain, { x, y, byBridge, footX = x }) {
+// one who comes in over a gap keeps to its bridge (stage/entry-spots.js), or to the decks of a flood
+// (stage/deck-entry.js)
+function entryFloor(terrain, { x, y, byBridge, byDeck, footX = x }) {
+  if (byDeck) {
+    return deckRow(terrain, footX);
+  }
+
   const bridge = byBridge ? bridgeAt(terrain, x, y) : null;
 
   return bridge?.y ?? groundAt(terrain, footX);

@@ -15,10 +15,11 @@ export function swimIn(game, fighter) {
   }
 }
 
-// held to his swimming depth, one of a road's own crew struck on his way in would hang over the water
-// for ever
+// held to his swimming depth, one struck on his way in would hang over the water for ever: on a road with
+// a crew of its own, or one that keeps its raiders dry (`raidersKeepDry`), he goes under
 export function stopStruckSwimmer(game, fighter) {
-  const struck = fighter.entering && STRUCK.has(fighter.state) && missionOf(game).crew;
+  const { crew, raidersKeepDry } = missionOf(game);
+  const struck = fighter.entering && STRUCK.has(fighter.state) && (crew || raidersKeepDry);
   if (struck && isDeep(game.terrain, fighter.x, fighter.y)) {
     Object.assign(fighter, { entering: false, swims: false });
   }

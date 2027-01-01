@@ -4,6 +4,7 @@ import { isBroken } from '../hazards/fences.js';
 import { drownedBetween } from '../hazards/flood-shore.js';
 import { propArt } from '../hazards/prop-art.js';
 import { letsRaidersBy } from '../hazards/stakes-hold.js';
+import { isDecked } from './deck-entry.js';
 import { missionOf } from './mission.js';
 import { bridgeAt, groundAt, waterAt, waterBetween } from './terrain.js';
 
@@ -46,7 +47,7 @@ export function isBarred(game, side) {
 
   return (
     waterBetween(game.terrain, from, to) ||
-    drownedBetween(game.terrain, from, to) ||
+    (drownedBetween(game.terrain, from, to) && !isDecked(game, from, to)) ||
     Boolean(missionOf(game).noEntryOverWalls && risesOffScreen(game.terrain, from, to))
   );
 }

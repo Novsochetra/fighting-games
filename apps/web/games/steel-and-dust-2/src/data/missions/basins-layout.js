@@ -10,7 +10,8 @@ const rowOf = (rise) => (rise === null ? null : GROUND_Y - rise);
 // fall is drawn where it ends over lower water, as the zone hangs a picture of its own there; `back`
 // false, no face of water is drawn behind what stands in it, as the zone's own picture shows it;
 // `within`, it is a place further in on the zone's own water, whose line is the only one drawn: it
-// lies higher on the screen as it is further off, and those in it are cut and wetted there; `bank`
+// lies higher on the screen as it is further off, and those in it are cut and wetted there; `open`, it
+// goes on past its ends as the zone's own picture shows it, so no shade closes it there; `bank`
 // 'left', whoever falls in is set down on that side of it, and never on the nearer one; `costs`, what
 // a hero loses who falls in, where it is not what every other water takes; `hidden`, so many px from its
 // left wall lie behind something of the zone's own picture, and no water is drawn over that

@@ -64,6 +64,10 @@ export function drawNotch(context, { flood, from, to, row, side }, { art, tick }
   if (frame) {
     const top = CLEAR_LINES.flood;
     drawDown(context, frame.image, { from, to, y: row, top, foot: DEPTH, shift: 0 });
+    if (flood.open) {
+      return;
+    }
+
     context.fillStyle = CLEAR_WATER_COLORS.shade;
     const x = side < 0 ? to - NOTCH_DEEP - 1 : from + NOTCH_DEEP;
     context.fillRect(x, row, 1, DEPTH - row);

@@ -4,6 +4,7 @@ import { addFloatText, addRing } from '../fx/effects.js';
 import { addSparks } from '../fx/particles.js';
 import { isSun, strikeSun, sunBox } from '../hazards/gravity-warden-sun.js';
 import { isFeather, sendBack } from '../hazards/krut-feather-back.js';
+import { isKnot, knotBox, strikeKnot } from '../hazards/signal-tyrant-knot.js';
 import { reverseDive } from '../hazards/shot-aim.js';
 import { SHOT_RULES, isDeflectable } from '../hazards/shot-rules.js';
 import { knifeBox, overlaps } from './boxes.js';
@@ -49,10 +50,29 @@ function deflect(game, attacker, knife) {
   }
 }
 
+const STOPS_AT_KNOT = 9;
+
+function snapThreads(game, attacker, knot) {
+  attacker.hitstop = Math.max(attacker.hitstop, STOPS_AT_KNOT);
+  strikeKnot(game, knot);
+}
+
+function answerTo(shot) {
+  if (isSun(shot)) {
+    return deflectSun;
+  }
+
+  return isKnot(shot) ? snapThreads : deflect;
+}
+
 // a feather is struck anywhere along what it strikes with, a knife a little round it
 function deflectBox(shot) {
   if (isSun(shot)) {
     return sunBox(shot);
+  }
+
+  if (isKnot(shot)) {
+    return knotBox(shot);
   }
 
   return isFeather(shot) ? SHOT_RULES[shot.kind].area(shot) : knifeBox(shot);
@@ -60,8 +80,8 @@ function deflectBox(shot) {
 
 export function deflectShots(game, attacker, area) {
   for (const shot of game.projectiles) {
-    if (isDeflectable(shot) && overlaps(area, deflectBox(shot))) {
-      (isSun(shot) ? deflectSun : deflect)(game, attacker, shot);
+    if (isDeflectable(shot) && !shot.dead && overlaps(area, deflectBox(shot))) {
+      answerTo(shot)(game, attacker, shot);
     }
   }
 }

@@ -1,0 +1,20 @@
+Please paint two pictures, one after the other, with your image generation tool, each 1536x1024. Leave them where the tool puts them: save nothing into my folder, and do not squeeze, paste together or repaint anything by script. Read and change nothing else on this computer.
+
+They are the INSIDE OF THE GROUND of a side-view game: an old raised Cambodian village road, cut open like a cake, seen straight from the side at first light. On top of it lie worn rust-red laterite slabs (you do not paint those). The player looks at this inside in every scene, so it must be rich and beautiful to look at, never a blank dark brown field. For both:
+- true 16-bit pixel art with hard square pixels of exactly 4 picture pixels; no blur, no gradient, no glow, no loose single pixels;
+- flat, straight from the side; soft peach-gold light from the upper left: every stone has a lit upper left edge and a shaded lower right edge, with a dark thin joint around it;
+- middle brightness, clearly lighter than chocolate: rust brown, brick red, ochre brown and grey-tan stones in warm umber clay, a few cool teal-grey stones; the joints deep umber; never black, never purple, no bright green;
+- rough old stone: small holes, cracks, chips, moss, dirt, broken corners, every stone a different size and shape; no smooth surface, no shine line, no plastic look, no stone copied twice, no even rows, no brick pattern.
+
+1. THE EARTH, filling the whole picture edge to edge with no border and no sky. It must join itself without a seam when it is laid side by side, left edge to right edge. Packed rough laterite stones and field stones of very different sizes, from 40 to 220 wide, fitted together, about two thirds of the picture; between them wandering bands and pockets of layered clay with small pebbles and thin pale silt lines. A few thin roots run down from above. In the lowest quarter the stones are larger, damper and a little cooler, with some olive moss. The same strength of detail everywhere, no big light or dark patch that would stand out when it repeats.
+
+2. THINGS IN THE EARTH, on flat magenta #FF00FF with wide magenta gaps, each free-standing with a ragged stony outline so that it can be set into the wall of picture 1:
+ a. a long fallen old lintel of rose sandstone, broken at one end, carved with leaves and lotus petals only, about 620 wide and 170 tall, clay on its lower side;
+ b. a big old clay storage jar lying buried on its side, cracked, with pale rice husks in its mouth, about 260 wide;
+ c. a wide knot of old tree roots holding three stones, about 420 wide and 380 tall;
+ d. an old stone water spout, plain, in a small frame of four laterite blocks, with a wet mossy mark below it, about 220 wide and 300 tall;
+ e. a small dark hollow framed by stones with one little oil lamp burning in it, about 220 wide and 220 tall;
+ f. a round old millstone, cracked, half set in clay, about 230 wide;
+ g. a pocket of river pebbles and shells in pale silt, about 380 wide and 130 tall;
+ h. three short broken pieces of round stone pillar lying side by side, seen from their ends and sides, about 420 wide and 150 tall.
+No gods, no faces, no letters, no bones.

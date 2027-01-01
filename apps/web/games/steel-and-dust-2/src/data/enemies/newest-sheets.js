@@ -1,4 +1,5 @@
 import { BANTEAY_CHHMAR_SHEETS } from './banteay-chhmar-sheets.js';
+import { BANTEAY_SREI_DAWN_SHEETS } from './banteay-srei-dawn-sheets.js';
 import { NEAK_PEAN_SHEETS } from './neak-pean-sheets.js';
 import { PHNOM_BANAN_SHEETS } from './phnom-banan-sheets.js';
 import { PREAH_KHAN_SHEETS } from './preah-khan-sheets.js';
@@ -8,4 +9,5 @@ export const NEWEST_SHEETS = {
   ...PREAH_KHAN_SHEETS,
   ...BANTEAY_CHHMAR_SHEETS,
   ...PHNOM_BANAN_SHEETS,
+  ...BANTEAY_SREI_DAWN_SHEETS,
 };

@@ -19,6 +19,7 @@ import { PHARAOH_KIT } from './pharaoh.js';
 import { PHEH_KIT } from './pheh.js';
 import { QUEEN_KIT } from './queen.js';
 import { HIVE_TITAN_KIT } from './hive-titan.js';
+import { SIGNAL_TYRANT_KIT } from './signal-tyrant.js';
 import { SINGHA_KIT, SINGHA_MOSS_KIT } from './singha.js';
 import { YEAK_KIT } from './yeak.js';
 import { YUTTHKA_KIT } from './yutthka.js';
@@ -55,4 +56,5 @@ export const BOSS_KITS = {
   krut: KRUT_KIT,
   hiveTitan: HIVE_TITAN_KIT,
   warden: GRAVITY_WARDEN_KIT,
+  tyrant: SIGNAL_TYRANT_KIT,
 };

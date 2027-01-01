@@ -25,4 +25,17 @@ describe('the air after a fight', () => {
     expect(risingAir([leaves, dust], 0.5)).toMatchObject([{ count: 5 }, { alpha: 0.3 }]);
     expect(risingAir([leaves, dust], 1)).toEqual([leaves, dust]);
   });
+
+  it('comes in piece by piece where it is made of pictures that play', () => {
+    const lamps = { kind: 'loops', loops: [{ x: 4 }, { x: 9, alpha: 0.5 }] };
+    expect(risingAir([lamps], 0.5)).toEqual([
+      {
+        kind: 'loops',
+        loops: [
+          { x: 4, alpha: 0.5 },
+          { x: 9, alpha: 0.25 },
+        ],
+      },
+    ]);
+  });
 });

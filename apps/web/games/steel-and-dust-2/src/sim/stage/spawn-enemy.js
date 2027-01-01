@@ -11,6 +11,7 @@ import { showBanner } from '../fx/effects.js';
 import { refreshPose } from '../pose/refresh-pose.js';
 import { isFinalBoss, isMissionBoss, missionOf } from './mission.js';
 import { joinCrew } from './crew.js';
+import { entryRow } from './deck-entry.js';
 import { isBarred, wayIn } from './entry-spots.js';
 import { asOnThisRoad } from './raider-flash.js';
 import { startSurfacing, surfaceSpot } from './surfacing.js';
@@ -82,7 +83,7 @@ function standBehindOthers(game, enemy) {
         enemy.x += short * outward;
       }
     });
-  enemy.y = groundAt(game.terrain, enemy.x);
+  enemy.y = entryRow(game, enemy.x);
 }
 
 export function showBossCard(game, boss, { color = COLORS.red, x } = {}) {
@@ -138,9 +139,10 @@ export function spawnEnemy(game, kind, side) {
   const type = ENEMY_TYPES[kind];
   const from = wayIn(game, entrySide(game, side, type), type);
   const x = type.surfaces ? surfaceSpot(game, type) : from.x;
-  const enemy = asOnThisRoad(game, createFighter('enemy', kind, x, groundAt(game.terrain, x)));
+  const enemy = asOnThisRoad(game, createFighter('enemy', kind, x, entryRow(game, x)));
   Object.assign(enemy, { facing: from.side < 0 ? 1 : -1, entering: true, state: 'walk' });
   enemy.byBridge = from.byBridge;
+  enemy.byDeck = Boolean(missionOf(game).raidersKeepDry);
   joinCrew(game, enemy);
 
   standBehindOthers(game, enemy);

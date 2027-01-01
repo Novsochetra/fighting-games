@@ -50,16 +50,25 @@ function nextDeck(terrain, { x, y }, side) {
   return null;
 }
 
+// flooded ground too wide for one leap he crosses by its decks; with none on his way he leaps short
+const overFlood = (terrain, raider, { side, landing }) =>
+  Math.abs(landing - raider.x) <= LEAP_REACH
+    ? landing
+    : (nextDeck(terrain, raider, side) ?? landing);
+
+const isWalkingOn = ({ state, walkDirection }) => state === 'walk' && walkDirection > 0;
+
 // only a raider walking toward `targetX` with a moat in the way leaps it; one backing off stops at
 // the edge. Returns the spot on the far bank it leaps to, or null
 export function planLeap(terrain, raider, targetX) {
-  if (raider.state !== 'walk' || raider.walkDirection <= 0) {
+  if (!isWalkingOn(raider)) {
     return null;
   }
 
   const side = raider.facing;
   const ahead = raider.x + side * LEAP_LOOKAHEAD;
-  const water = waterAt(terrain, ahead) ?? drownedSpan(terrain, ahead);
+  const moat = waterAt(terrain, ahead);
+  const water = moat ?? drownedSpan(terrain, ahead);
 
   if (!water || hasFloor(terrain, ahead, raider.y)) {
     return null;
@@ -71,7 +80,13 @@ export function planLeap(terrain, raider, targetX) {
 
   const [nearEdge, farEdge] = side > 0 ? [water.from, water.to] : [water.to, water.from];
 
-  return side * (targetX - nearEdge) > 0 ? farEdge + side * LAND_IN : null;
+  if (side * (targetX - nearEdge) <= 0) {
+    return null;
+  }
+
+  const landing = farEdge + side * LAND_IN;
+
+  return moat ? landing : overFlood(terrain, raider, { side, landing });
 }
 
 export function tryLeap(game, raider, targetX) {

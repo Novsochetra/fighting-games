@@ -144,16 +144,21 @@ describe("the morning's plate over a zone whose boss is down", () => {
     },
   };
 
-  function laidAt(game, tickCount) {
+  function drawnAt(game, tickCount, looks = scenes) {
     game.tickCount = tickCount;
     const { context, log } = createRecordingContext(null);
     drawZonePlates({ context }, () => {}, {
       mission: MISSION,
-      zoneScenes: scenes,
+      zoneScenes: looks,
       cameraX: 1800,
       game,
     });
 
+    return log;
+  }
+
+  function laidAt(game, tickCount) {
+    const log = drawnAt(game, tickCount);
     const index = log.findIndex((call) => call.startsWith('drawImage(img(morning)'));
 
     return index < 0
@@ -175,6 +180,17 @@ describe("the morning's plate over a zone whose boss is down", () => {
     laidAt(game, 0);
 
     expect(laidAt(game, 25)).toBeCloseTo(0.25);
+  });
+
+  it("is the zone's own where the morning brings none", () => {
+    const roof = { plate: plate('roof'), daybreak: { fade: 100 } };
+    const noPlate = { byName: { ...scenes.byName, roof } };
+    const game = { lootTime: 1, clearTime: 0 };
+    drawnAt(game, 0, noPlate);
+    const pictures = drawnAt(game, 50, noPlate).filter((call) => call.startsWith('drawImage('));
+
+    expect(pictures.length).toBeGreaterThan(0);
+    expect(pictures.every((call) => call.startsWith('drawImage(img(roof)'))).toBe(true);
   });
 });
 

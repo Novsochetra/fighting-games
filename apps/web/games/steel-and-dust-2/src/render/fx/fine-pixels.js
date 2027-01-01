@@ -23,7 +23,7 @@ export function ellipseRows(rx, ry) {
 
   return Array.from({ length: rows * 2 + 1 }, (_, i) => {
     const dy = (i - rows) * PIXEL;
-    const share = 1 - (dy / (ry + PIXEL / 2)) ** 2;
+    const share = 1 - (dy / (Math.max(0, ry) + PIXEL / 2)) ** 2;
 
     return { dy, half: snap(Math.max(0, rx) * Math.sqrt(Math.max(0, share))) };
   });

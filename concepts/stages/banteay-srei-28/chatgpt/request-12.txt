@@ -1,0 +1,10 @@
+Please paint one picture with your image generation tool, 1536x1024. Leave it where the tool puts it: save nothing into my folder, and do not squeeze, paste together or repaint anything by script. Read and change nothing else on this computer.
+
+It is the UNDERSIDE OF THE GROUND of the same side-view game: the ceiling of an arch dug through an old raised Cambodian road of red laterite, seen straight from the side at first light. It must match the earth picture you painted just before (rust brown and brick red rough stones with small holes, grey-tan stones, umber clay, thin pale roots).
+- True 16-bit pixel art with hard square pixels of exactly 4 picture pixels; no blur, no gradient, no glow, no loose single pixels. Flat magenta #FF00FF everywhere else.
+- Two long strips, one above the other, each the whole picture wide from the left edge to the right edge without a break, so that the left end meets the right end, with a wide magenta gap between and below them.
+- Each strip is about 170 tall at its solid part: rough stones of very different sizes set in clay. Its top edge is one straight line. Its LOWER EDGE is what matters: very ragged, never straight, never a comb: some stones stand out far down, some are gone and leave a small dark hole, clay crumbles between them, no two stones the same size or the same distance apart.
+- From the first strip a few things hang down: thin fine roots of different lengths (30 to 150 long), alone or in twos and threes, a small tuft of dry grass, one short fern in dull olive; long empty stretches between them.
+- From the second strip nothing hangs: only the ragged stones and three or four very short roots.
+- Light comes from the upper left, so the undersides of the stones are dark, but never black: deep umber with a thin warm reflected edge from the water below.
+- Rough old stone, small holes, cracks, moss, no smooth surface, no shine line, every stone a different size.

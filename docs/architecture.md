@@ -1817,11 +1817,12 @@ length.
   long in courses of 16, cut with their caps and plants from pictures made in ChatGPT by
   `concepts/stages/ta-prohm/scripts/chatgpt_<zone>.py`.
 - An autotile kit (`autotile: true`: Koh Ker, Phnom Da, Sambor Prei Kuk, Beng Mealea, Preah Khan,
-  Banteay Chhmar, Phnom Banan)
+  Banteay Chhmar, Phnom Banan,
+  Banteay Srei at dawn)
   lays ground, blocks and `tile` decks as one grid of half blocks and picks each cell's piece from its
   neighbours (`auto-grid.js`, `auto-pieces.js`), so a cave, a step and a ledge come out of the same
   stone. A strip kit (`strip`, every zone of Phnom Da, Sambor Prei Kuk, Beng Mealea, Preah Khan,
-  Banteay Chhmar and Phnom Banan)
+  Banteay Chhmar, Phnom Banan and Banteay Srei at dawn)
   has clear rims: its material is one tile (`fill-<name>.png`) laid in the world's own pixels under
   them, its variants are painted runs taken by their place, and `fringe`
   hangs one strip (`fringe-<name>.png`) under every underside, growing in from open ends and stopping
@@ -1913,7 +1914,8 @@ length.
   stop at its wall (`inZone`), stand on it (`anchor: 'zone'`), give way within it (`fadeOut`,
   the camera's offset into the zone, `layer-share.js`) or come in on the way (`fadeIn`: a lamp lit as
   the storm darkens). Its air may change as its boss turns
-  (`phaseTwo`) and once he is down (`afterBoss`), and may play over the fronts (plane `over`, drawn
+  (`phaseTwo`) and once he is down (`afterBoss`, with the lights that go out
+  then in `daybreak`'s `quench`), and may play over the fronts (plane `over`, drawn
   only on a road where some zone has it). A road's painted light (`fx` in its backdrop, pictures
   in `fx/` on black turned clear) reaches its air as `sprites` (`ambient/fx-sprite.js`): added onto
   the picture or laid on with a dark edge; a bolt on a mast (`strike`), sheet lightning in a cloud

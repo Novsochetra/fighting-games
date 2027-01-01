@@ -54,6 +54,16 @@ describe('the whole stones over a strip kit’s corners', () => {
     expect(fills.every(([, , , , , x]) => x >= 152 && x < 176)).toBe(true);
   });
 
+  it('leave the slabs of a floor lying on under them where the kit asks for it (`floorsRunOn`)', () => {
+    const look = { corner, shading: { ...stripLook().shading, floorsRunOn: true } };
+    const besideWall = drawn({ ground: steps(48), look }).filter(
+      ([name, , , , , x]) => name === 'kit-fill' && x < 160,
+    );
+
+    expect(besideWall).toEqual([]);
+    expect(stones({ ground: steps(48), look })).toEqual(stones({ ground: steps(48) }));
+  });
+
   it('lie under both lower corners of a block that hangs free, and under a step in a roof', () => {
     const roof = { from: 64, to: 160, top: 40, bottom: 80 };
     const lower = { from: 160, to: 256, top: 40, bottom: 104 };

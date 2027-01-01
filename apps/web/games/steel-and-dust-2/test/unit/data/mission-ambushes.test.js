@@ -7,8 +7,8 @@ const ambushesIn = (mission) =>
     .flatMap((zone) => zone.waves.filter((wave) => wave.ambush))
     .map((wave) => [mission.name, wave.ambush]);
 
-describe('the ambushes of the twenty-seven missions', () => {
-  it('ambush from overhead on every road with trees or towers to wait on, out of the sand on the desert ones, by boat on the lake, the old canal and the baray, out of the flood and the pools of Neak Pean, from behind cover on the roads from the jungle pyramid on, all three on the way to Preah Khan, from cover and off the moat at Banteay Chhmar, and from cover and out of a berth on Phnom Banan', () => {
+describe('the ambushes of the twenty-eight missions', () => {
+  it('ambush from overhead on every road with trees or towers to wait on, out of the sand on the desert ones, by boat on the lake, the old canal and the baray, out of the flood and the pools of Neak Pean, from behind cover on the roads from the jungle pyramid on, all three on the way to Preah Khan, from cover and off the moat at Banteay Chhmar, from cover and out of a berth on Phnom Banan, and out of the trees and the moat at Banteay Srei', () => {
     expect(MISSIONS.flatMap(ambushesIn)).toEqual([
       ['Pine Ridge', 'drop'],
       ['Old Grove', 'drop'],
@@ -69,15 +69,24 @@ describe('the ambushes of the twenty-seven missions', () => {
       ...Array(6).fill(['Banteay Chhmar', 'hide']),
       // the riverbank, the bridge, the stair, the shrine cave and the deep
       ...['hide', 'berth', 'hide', 'hide', 'hide', 'hide'].map((ambush) => ['Phnom Banan', ambush]),
+      // the new Banteay Srei: out of the moat's leaning tree, up out of its water, and out of the
+      // flowering tree of the courts
+      ...['drop', 'surface', 'drop'].map((ambush) => ['Banteay Srei', ambush]),
     ]);
   });
 
-  it('drop raiders only on roads whose painting gives them a canopy or perches to wait in', () => {
-    for (const mission of MISSIONS) {
-      const drops = mission.zones.some((zone) => zone.waves.some((wave) => wave.ambush === 'drop'));
-      const backdrop = PAINTED_BACKDROPS[mission.theme];
+  it('drop raiders only on roads whose painting gives them a canopy, perches or a tree of the zone to wait in', () => {
+    const isTree = ({ name }) => name.endsWith('-tree');
+    const hasTree = (zone, { scenes }) =>
+      [...(zone.tiles?.dress ?? []), ...(scenes?.[zone.scene]?.layers ?? [])].some(isTree);
 
-      expect(drops && !(backdrop.canopy || backdrop.perches), mission.name).toBe(false);
+    for (const mission of MISSIONS) {
+      const backdrop = PAINTED_BACKDROPS[mission.theme];
+      const bare = mission.zones
+        .filter((zone) => zone.waves.some((wave) => wave.ambush === 'drop'))
+        .filter((zone) => !(backdrop.canopy || backdrop.perches || hasTree(zone, backdrop)));
+
+      expect(bare, mission.name).toEqual([]);
     }
   });
 

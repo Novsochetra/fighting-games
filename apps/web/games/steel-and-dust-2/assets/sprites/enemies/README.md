@@ -230,3 +230,10 @@ sweep), `shove` 7 (the push), `hurt` 4, `ko` 9 (his fan flies from him and lies 
 on its cords: they cut the pot from his hand to swing it, leaning, lifting and crouching the body by whole pixels. The pot in the air
 is drawn by the game (`src/render/fx/smoke-pot.js`) and its cloud is the bat stream's
 (`src/sim/hazards/smoke-clouds.js`).
+
+## The Signal Tyrant
+
+`tyrant.png` (Banteay Srei at dawn) has 336×268 frames with the feet at x = 174, y = 262, at twice the game's size. Its rows
+are in `src/data/enemies/banteay-srei-dawn-sheets.js`. `tyrant_sheet.py` in `concepts/stages/banteay-srei-28/scripts/` makes
+it from ChatGPT's paintings (`tyrant-*.png`), toned to the zone's iron and sandstone and brought to 27 colours through
+Pixelize, nothing drawn; his effects (`../fx/tyrant*.png`) come from `tyrant-fx.png` the same way.

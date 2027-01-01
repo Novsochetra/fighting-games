@@ -37,7 +37,9 @@ describe('every enemy type, fighting the hero', () => {
     Math.random = originalRandom;
   });
 
-  for (const [kind, type] of Object.entries(ENEMY_TYPES)) {
+  // the Signal Tyrant fights with what stands in his own place (signal-tyrant.test.js)
+  const anywhere = Object.entries(ENEMY_TYPES).filter(([kind]) => kind !== 'tyrant');
+  for (const [kind, type] of anywhere) {
     it(`${type.name} closes in and attacks`, () => {
       const { game, enemy } = arenaWith(kind);
       const moves = new Set();

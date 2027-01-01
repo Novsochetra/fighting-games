@@ -88,7 +88,7 @@ function withDaybreak(graded, { game, byName, mission }) {
   return graded.flatMap((entry) => {
     const daybreak = byName[mission.zones[entry.index]?.scene]?.daybreak;
     const share = daybreakShare(game, daybreak);
-    if (share <= 0) {
+    if (share <= 0 || !daybreak.grade) {
       return [entry];
     }
 

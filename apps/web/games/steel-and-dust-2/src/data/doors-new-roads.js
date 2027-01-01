@@ -61,4 +61,24 @@ export const NEW_ROAD_DOORS = {
     // as much of the wall as stands before its window
     shownPast: 50,
   },
+  // Banteay Srei at dawn: the temple's small rose gate at its end, and the village's thatched gate at
+  // its start (concepts/stages/banteay-srei-28/scripts/road_gates.py)
+  banteaySreiDawnDoor: {
+    file: 'banteay-srei-dawn',
+    width: 312,
+    feetY: 219,
+    opening: [70, 108, 104, 180],
+    steps: [0, 39],
+    // as much of it as the platform's paved end holds
+    shownPast: 48,
+  },
+  banteaySreiVillageDoor: {
+    file: 'banteay-srei-village',
+    width: 310,
+    feetY: 199,
+    opening: [82, 82, 124, 160],
+    steps: [0, 39],
+    // up to the jar at its wall
+    shownPast: 38,
+  },
 };

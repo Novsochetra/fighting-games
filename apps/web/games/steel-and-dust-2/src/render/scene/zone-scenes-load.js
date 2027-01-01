@@ -30,13 +30,16 @@ function loadLayers(loaders, folder, layers = []) {
 const loadRobbed = (loaders, folder, { robbed, ...layer }) =>
   robbed ? loadLayers(loaders, folder, [{ ...layer, name: robbed }])[0] : null;
 
-// the morning's plate is loaded with the scene, so it is in before the fight it ends
+// the morning's plate is loaded with the scene, so it is in before the fight it ends; where only lamps go out the sky
+// stays as it is
 function loadDaybreak(loaders, folder, daybreak) {
   if (!daybreak) {
     return null;
   }
 
-  return { ...daybreak, plate: loadLayers(loaders, folder, [daybreak.plate])[0] };
+  const plate = daybreak.plate ? loadLayers(loaders, folder, [daybreak.plate])[0] : null;
+
+  return { ...daybreak, plate };
 }
 
 const tintsOf = ({

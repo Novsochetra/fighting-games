@@ -1,5 +1,6 @@
 import { isFlat, onOneLevel } from '../../fighters/terrain-motion.js';
 import { missionOf } from '../../stage/mission.js';
+import { isUnder } from '../../stage/deck-entry.js';
 import {
   STEP_UP,
   faceAhead,
@@ -67,9 +68,17 @@ const isOverOpenLake = (terrain, { x, y }) =>
   Boolean(waterAt(terrain, x)?.loneStones) &&
   floorBelow(terrain, x, y + 1) === groundAt(terrain, x);
 
-function dropDown(terrain, raider, hero) {
+// no raider of a road that keeps them dry (`raidersKeepDry`) lets himself down into deep water
+const isOverFlood = (terrain, { x, y }, road) =>
+  Boolean(road?.raidersKeepDry) && isUnder(terrain, x, floorBelow(terrain, x, y + 1));
+
+function dropDown(terrain, { raider, hero, road }) {
   const platform = platformUnder(terrain, raider.x, raider.y);
   if (!platform || Math.abs(hero.x - raider.x) >= DROP_RANGE) {
+    return null;
+  }
+
+  if (isOverFlood(terrain, raider, road)) {
     return null;
   }
 
@@ -123,7 +132,7 @@ function changeLevel(terrain, raider, hero, road) {
 
   return raider.y > hero.y
     ? hopUp(terrain, { raider, hero, reach: tallestFace(road) })
-    : dropDown(terrain, raider, hero);
+    : dropDown(terrain, { raider, hero, road });
 }
 
 // { action: 'hop', toX, faceX, rise }, { action: 'drop' } or null

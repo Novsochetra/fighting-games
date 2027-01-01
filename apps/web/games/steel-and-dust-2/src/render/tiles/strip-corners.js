@@ -43,7 +43,11 @@ function clearArm(context, { fill }, across, down) {
 }
 
 function clearArms(context, look, { x, y, down, across }) {
-  clearArm(context, look, [x, x - across * ARM], [y + down * RIM, y + down * TILE]);
+  // thick slabs (`floorsRunOn`) lie on under the corner's stones, where a clean cut would show a step
+  if (down < 0 || !look.shading.floorsRunOn) {
+    clearArm(context, look, [x, x - across * ARM], [y + down * RIM, y + down * TILE]);
+  }
+
   clearArm(context, look, [x + across * RIM, x + across * TILE], [y, y - down * ARM]);
 }
 

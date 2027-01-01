@@ -50,6 +50,10 @@ export const HINTS = {
     keys: 'hit the falling ball to send it back into his chest',
     touch: 'hit the falling ball to send it back into his chest',
   },
+  tyrantKnot: {
+    keys: 'hit the bright knot in the threads to snap them',
+    touch: 'hit the bright knot in the threads to snap them',
+  },
   shelter: {
     keys: 'his eyes light in the dust: hide behind a stone, or jump',
     touch: 'his eyes light in the dust: hide behind a stone, or JUMP',

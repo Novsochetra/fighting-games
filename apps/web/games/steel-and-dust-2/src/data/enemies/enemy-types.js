@@ -22,6 +22,7 @@ import { RIVER_RAIDERS } from './types/river-raiders.js';
 import { SKY_BOSSES } from './types/sky-bosses.js';
 import { STONE_BOSSES } from './types/stone-bosses.js';
 import { SUMMIT_BOSSES } from './types/summit-bosses.js';
+import { SIGNAL_TYRANT } from './types/signal-tyrant.js';
 import { TEMPLE_BOSSES } from './types/temple-bosses.js';
 import { TEMPLE_RAIDERS } from './types/temple-raiders.js';
 import { WALL_BOSSES } from './types/wall-bosses.js';
@@ -58,4 +59,5 @@ export const ENEMY_TYPES = {
   ...WALL_SOLDIERS,
   ...CAVE_RAIDERS,
   ...GRAVITY_WARDEN,
+  ...SIGNAL_TYRANT,
 };

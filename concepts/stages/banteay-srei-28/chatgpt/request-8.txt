@@ -1,0 +1,22 @@
+Please paint three pictures, one after the other, with your image generation tool. Leave them where the tool puts them: save nothing into my folder, and do not squeeze, paste together or repaint anything by script. Read and change nothing else on this computer.
+
+They belong to the village road at first light that you painted for me: the old farm house on long legs, the sugar palms, the flooded rice field, the pale teal far trees. For all three:
+- flat magenta #FF00FF background, nothing cut off by the picture's edge except where I say so, no shadow on the magenta;
+- true 16-bit pixel art with hard square pixels of exactly 4 picture pixels; no blur, no gradient, no glow, no loose single pixels;
+- flat side view, straight from the side, never from above;
+- soft peach-gold morning light from the left and upper left; shade deep umber or deep teal-brown, never purple, never pure black; muted natural colours, sage and olive green, never bright emerald;
+- rough and old: grain, holes, cracks, knots, dirt, uneven edges, every part a different size; no smooth surface, no shine line, no plastic look, no part copied twice.
+
+1. THE MIDDLE GROUND, 1536x1024: two long low strips, one over the other, each running the whole width from the left edge to the right edge, about 330 tall at its highest thing, with at least 120 pixels of magenta between them. Each is a low grassy field bank of mud, 40 to 60 tall, with a ragged lower edge, seen from the side, quite far away: hazy, few details, soft contrast, half way in colour between dusty teal and warm brown. On it, with wide empty stretches between them, stand:
+ upper strip: at the left a small farm house on short legs beside a leaning haystack built round a pole; in the middle nothing but grass, two fence posts and one low bush; at the right three slim sugar palms and a clump of bamboo.
+ lower strip: at the left a tall old kapok tree with bare open branches; in the middle a scarecrow of old cloth and a short broken fence; at the right a low field shelter with a palm-leaf roof on four thin poles and a banana clump.
+
+2. LIVING THINGS, 1536x1024. In each row the same single thing in the same size and colours, on one level line, with wide magenta gaps.
+ Row 1: ONE grey-brown water buffalo, true to nature, about 290 wide and 170 tall, standing in profile and facing right, with long swept-back horns and mud on its legs, four poses: head level, tail hanging; head level, tail swung to its back, ear turned; head half lowered, chewing; head low to the grass.
+ Row 2: ONE line of washing, about 300 wide and 130 tall: a thin bent bamboo rod held up by two thin crooked poles, on it two old checked Khmer krama scarves, one faded brick red and white, one faded indigo and white, and one small plain ochre cloth, thin and worn. Four poses as the wind goes through: hanging straight; lower edges lifted a little to the right; lifted more, with a wave in them; sinking back.
+ Row 3: ONE small old clay cooking stove on the ground, with a black sooty round pot on it and three sticks of firewood pushed in, about 130 wide and 120 tall, four poses with only the small amber fire in its mouth different. No smoke.
+
+3. THINGS TO CLIMB, 1536x1024, big and clear, with wide magenta gaps, every top edge level and flat so that a man can walk on it:
+ a. an old low bamboo resting bench of a Khmer yard, about 440 wide and 230 tall: a flat top of split bamboo slats with uneven ends, thick crooked legs, a cross pole below, one leg mended with rope;
+ b. an old wooden ox cart without oxen, about 560 wide and 300 tall, with a flat level bed of planks, one tall spoked wheel with a broken spoke, a long pole resting on the ground, some straw hanging from its bed;
+ c. a lone old palm trunk laid as a footbridge, about 900 wide and 90 tall, flattened on its upper side, with ringed bark, moss and two rope bindings, its ends split and broken.

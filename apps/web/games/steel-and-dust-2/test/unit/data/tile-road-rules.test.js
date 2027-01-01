@@ -50,7 +50,7 @@ function sailsBy(mission, deck) {
 
 // the highest footing within reach of a deck's ends: the ground there, a boat that sails by, or a
 // lower deck beside it, a deck of planks that give way among them
-function highestBeside(mission, deck) {
+function highestBeside(mission, deck, leftOut = deck) {
   const { terrain } = mission;
   const ground = [deck.x - REACH, deck.x + deck.width + REACH, deck.x].map((x) =>
     groundAt(terrain, x),
@@ -63,6 +63,7 @@ function highestBeside(mission, deck) {
   }));
   const near = (other) =>
     other !== deck &&
+    other !== leftOut &&
     other.y > deck.y &&
     other.x < deck.x + deck.width + REACH &&
     other.x + other.width > deck.x - REACH;
@@ -70,6 +71,16 @@ function highestBeside(mission, deck) {
 
   return Math.min(...ground, ...sailsBy(mission, deck), ...decks.map((other) => other.y));
 }
+
+// a deck that dips beside a higher one is stepped down onto, when that one is reached without it
+const isSteppedDownTo = (mission, deck) =>
+  mission.terrain.platforms.some(
+    (other) =>
+      other.y < deck.y &&
+      other.x <= deck.x + deck.width &&
+      other.x + other.width >= deck.x &&
+      highestBeside(mission, other, deck) - other.y <= JUMP,
+  );
 
 // the zones walked on foot, without the road a ride carries the heroes over
 function walkedSpans(mission) {
@@ -135,7 +146,9 @@ describe.skipIf(!TILE_ROADS.length)('the terrain of every road built of tiles', 
           expect(drawn, label).toBeDefined();
         }
 
-        expect(highestBeside(mission, deck) - deck.y, label).toBeLessThanOrEqual(JUMP);
+        if (!isSteppedDownTo(mission, deck)) {
+          expect(highestBeside(mission, deck) - deck.y, label).toBeLessThanOrEqual(JUMP);
+        }
       }
     }
   });

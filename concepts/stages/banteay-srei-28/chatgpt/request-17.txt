@@ -1,0 +1,8 @@
+Please paint one picture with your image generation tool, 1536x1024. Leave it where the tool puts it: save nothing into my folder, and do not repaint anything by script. Read and change nothing else on this computer.
+
+THE SKY just after sunrise, for the far back of a side-view pixel-art game, filling the whole picture edge to edge. No land, no trees, no water, no birds, no ground line, no sun disc: only sky.
+True 16-bit pixel art with hard square pixels of exactly 4 picture pixels, at most 16 colours, very calm and soft, low contrast: people fight in front of it.
+From top to bottom five or six broad flat bands of colour that step into each other: soft pale aqua, grey-green cream, cream, pale apricot, warm peach, and at the very bottom a light rose-gold. The border between two bands is a long, low, stepped edge like a very flat stair or thin flat tongues lying into each other. NO loose single pixels, NO dots, NO dither, no noise, no gradient.
+The sun is just outside the left edge, low: in the left lower quarter three wide flat arcs of slightly lighter cream spread from there, each one flat colour with a clean stepped edge.
+A few clouds: long, thin, flat streaks of different length, in the upper half two groups of broken flat streaks, near the peach band some very thin ones. Their undersides are pale peach, their tops soft blue-grey only a little darker than the sky. No round puffy clouds, no strong yellow, no white, no outline. Big empty calm areas between them.
+Its left edge need not fit its right edge.

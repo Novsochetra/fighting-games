@@ -53,7 +53,8 @@ function enterZone(game) {
   }
 
   game.goArrowTime = 0;
-  if (!zone.boss) {
+  // a boss who has his zone to himself is named, not his zone
+  if (!zone.boss || zone.waves.length > 1) {
     showBanner(game, { text: zone.label, color: COLORS.sand, time: 80 });
     game.io.sfx('go');
   }

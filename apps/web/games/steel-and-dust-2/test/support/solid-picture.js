@@ -5,6 +5,7 @@ import { surfaceOf } from '../../src/render/tiles/tile-ground.js';
 import { STEP_UP } from '../../src/sim/stage/terrain.js';
 
 const TILE = 16;
+const SCREEN = 216;
 const HALF = 8;
 // a hero's head stands under this, and at the top of a jump under this much more
 const BODY = 32;
@@ -44,7 +45,7 @@ function sceneOf(terrain, zone) {
   const layer = stripLayer(terrain, {
     fromColumn: Math.floor(Math.max(0, zone.left - ROAD) / TILE),
     toColumn: Math.ceil(zone.right / TILE),
-    height: 216,
+    height: SCREEN,
     masses,
     hollows,
   });
@@ -111,7 +112,8 @@ function looksOpen(scene, column) {
     const top = Math.max(wall, feet - BODY);
     const rows = Array.from({ length: (feet - top) / HALF }, (_, i) => top + i * HALF);
 
-    return !rows.every((y) => isDrawn(scene, column, y));
+    // the bed of deep water lies under the screen, and nothing is drawn there
+    return !rows.filter((y) => y < SCREEN).every((y) => isDrawn(scene, column, y));
   });
 }
 

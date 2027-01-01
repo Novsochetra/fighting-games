@@ -32,6 +32,7 @@ import { RANGED_MOVES } from './moves/ranged-moves.js';
 import { HIVE_TITAN_MOVES } from './moves/hive-titan-moves.js';
 import { RIVER_MOVES } from './moves/river-moves.js';
 import { SINGHA_MOVES } from './moves/singha-moves.js';
+import { SIGNAL_TYRANT_MOVES } from './moves/signal-tyrant-moves.js';
 import { TEMPLE_MOVES } from './moves/temple-moves.js';
 import { WALL_MOVES } from './moves/wall-moves.js';
 import { YEAK_MOVES } from './moves/yeak-moves.js';
@@ -75,4 +76,5 @@ export const ENEMY_MOVES = normalizeMoves({
   ...SMOKE_MOVES,
   ...HANGER_MOVES,
   ...GRAVITY_WARDEN_MOVES,
+  ...SIGNAL_TYRANT_MOVES,
 });

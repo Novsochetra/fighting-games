@@ -1,0 +1,21 @@
+Please paint three pictures, one after the other, with your image generation tool. Leave them where the tool puts them: save nothing into my folder, and do not squeeze, paste together or repaint anything by script. Read and change nothing else on this computer.
+
+They all stand on the village road you painted for me, before the flooded rice field and the pale teal far trees, at first light. For all three:
+- flat magenta #FF00FF background, every thing free-standing with at least 60 pixels of magenta round it, nothing cut off by the picture's edge, no ground under it, no shadow on the magenta;
+- true 16-bit pixel art with hard square pixels of exactly 4 picture pixels; no blur, no gradient, no glow, no loose single pixels;
+- flat side view, straight from the side, never from above;
+- soft peach-gold morning light from the left and upper left; shade deep umber or deep teal-brown, never purple, never pure black; muted natural colours, sage and olive green, never bright emerald;
+- rough and old: grain, holes, cracks, knots, dirt, uneven edges, every part a different size; no smooth surface, no shine line, no plastic look, no part copied twice.
+
+1. HOUSE AND PALMS, 1536x1024.
+ a. OLD KHMER FARM HOUSE ON HIGH LEGS, about 640 wide and 660 tall, seen flat from its long side. Six thin crooked timber posts of unlike thickness carry it, 260 pixels high, wide open space between them: people walk and fight under the house, so nothing stands or hangs between the posts but two thin crossed braces close under the floor. Over them a floor of thick old planks with uneven beam ends, a wall of weathered boards and woven palm leaf mats (some torn, one mended), one small open window with a faint warm lamp light in it, a closed plank door, a narrow front ledge. A steep thick roof of old palm-leaf thatch, ragged at its eaves, sunken a little in the middle, with darker and paler patches. No ladder, no stairs.
+ b. THREE SUGAR PALMS (Borassus) standing loosely together, about 480 wide and 900 tall: straight tall grey ringed trunks of different height and thickness, one leaning a little, round crowns of stiff fan leaves with old brown leaves hanging under them and a few dark round fruits. Different crowns.
+ 
+2. SMALL THINGS AND FRONT PLANTS, 1536x1024, in two rows.
+ Upper row, muted and matt: a. a clump of banana plants with torn leaves, about 300 tall; b. two old clay water jars of different size, one with a wooden lid and a coconut ladle, about 150 tall; c. a small heap of cut rice straw with a wooden hay fork leaning in it, about 170 tall; d. an old bamboo fish basket and a wooden mortar with its pestle, about 130 tall; e. a small old oil lamp with a sooty glass on a hook of bent wire, about 70 tall.
+ Lower row: f. to i. FOUR tufts of dry road grass and low herbs, all different, 60 to 130 wide and 30 to 70 tall, sage and straw coloured, their lowest blades hanging down as over the edge of a stone; j. a big dark front plant: wild taro and ferns, about 420 wide and 200 tall, nearly a silhouette in deep teal-brown with few details and a thin broken edge of light; k. a second dark front plant, tall reeds and grass leaning to the left, about 340 wide and 260 tall, in the same dark shades.
+
+3. ANIMALS, 1536x1024, true to nature, calm, matt feathers, small dark eyes, no outline of pure black. All face right. In each row the same single animal in the same size and colours, its feet on one level line, wide magenta gaps between the poses.
+ Row 1: ONE brown village hen, about 150 wide, six poses: standing with head up; the same with the head turned a little lower; neck bent half way down; pecking at the ground; walking with the left foot forward; walking with the right foot forward.
+ Row 2: FOUR small chicks, about 60 wide, each a different pose: standing, pecking, running, looking up.
+ Row 3: ONE white egret, about 200 wide and 260 tall, five poses: standing with a long neck; standing with the neck drawn in; one leg lifted in a slow step; bent forward to look into the water; beak in the water.

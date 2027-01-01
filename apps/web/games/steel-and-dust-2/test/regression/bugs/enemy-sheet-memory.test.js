@@ -13,9 +13,9 @@ const GAME_ROOT = join(import.meta.dirname, '../../../');
 const MEGABYTE = 1024 * 1024;
 // every road's sheets together, which no run holds at once (enemy-sheets-per-mission.test.js keeps a
 // run's at 27), so this limit rises as roads bring raiders and bosses of their own: Krut's open wings
-// alone take 11.7, the Hive Titan's face and hands with the eclipse road's five raiders 9, and Phnom
-// Banan's three raiders with its Gravity Warden 8
-const MOST_MEGABYTES = 114;
+// alone take 11.7, the Hive Titan's face and hands with the eclipse road's five raiders 9, Phnom
+// Banan's three raiders with its Gravity Warden 8, and the Signal Tyrant 5
+const MOST_MEGABYTES = 119;
 const LEAST_PAINTED = 0.25;
 
 // every sheet the game can load, whichever road asks for it

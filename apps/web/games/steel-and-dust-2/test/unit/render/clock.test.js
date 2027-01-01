@@ -49,6 +49,20 @@ describe('the wave under the clock', () => {
     expect(waveText(game)).toBe(null);
   });
 
+  it('counts the waves before a boss who shares his zone, and goes quiet on his turn', () => {
+    const game = createPlayingGame();
+    game.missionIndex = MISSIONS.findIndex(({ theme }) => theme === 'banteaySreiDawn');
+    game.stage.zoneIndex = MISSIONS[game.missionIndex].zones.length - 1;
+    game.arena = { left: 0, right: VIEW_WIDTH };
+    const texts = currentZone(game).waves.map((_, waveIndex) => {
+      game.stage.waveIndex = waveIndex;
+
+      return waveText(game);
+    });
+
+    expect(texts).toEqual(['WAVE 1/3', 'WAVE 2/3', 'WAVE 3/3', null]);
+  });
+
   it('shows nothing on the open road', () => {
     const game = createPlayingGame();
     game.arena = null;

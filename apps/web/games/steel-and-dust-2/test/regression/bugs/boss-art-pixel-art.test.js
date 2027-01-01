@@ -63,6 +63,7 @@ const BOSS_EFFECTS = {
     'krutDustGouge',
   ],
   warden: ['wardenSun', 'wardenWave', 'wardenRing', 'wardenStone'],
+  tyrant: ['tyrantBolt', 'tyrantBurst', 'tyrantWave', 'tyrantKnot'],
 };
 const MOST_SHEET_COLORS = 100;
 const MOST_EFFECT_COLORS = 32;

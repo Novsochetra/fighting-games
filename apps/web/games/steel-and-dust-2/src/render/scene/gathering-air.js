@@ -4,11 +4,16 @@ function shareAt([from, to], offset) {
   return smoothstep((offset - from) / (to - from));
 }
 
+const fainter = (pieces, share) =>
+  pieces.map((piece) => ({ ...piece, alpha: (piece.alpha ?? 1) * share }));
+
 function strengthened(effect, share) {
   if (effect.lights) {
-    const lights = effect.lights.map((light) => ({ ...light, alpha: (light.alpha ?? 1) * share }));
+    return { ...effect, lights: fainter(effect.lights, share) };
+  }
 
-    return { ...effect, lights };
+  if (effect.loops) {
+    return { ...effect, loops: fainter(effect.loops, share) };
   }
 
   return effect.count === undefined

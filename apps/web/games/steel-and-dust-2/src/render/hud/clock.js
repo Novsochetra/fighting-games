@@ -17,17 +17,18 @@ export function formatClock(ticks) {
   return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
 }
 
-// a wave with nobody in it only holds a zone open (a boat's way in to land): it is not counted
+// a wave with nobody in it only holds a zone open (a boat's way in to land): it is not counted, nor is a boss
 export function waveText(game) {
   const { waveIndex } = game.stage;
   const zone = currentZone(game);
-  if (!game.arena || !zone || zone.boss || waveIndex < 0) {
+  if (!game.arena || !zone || waveIndex < 0) {
     return null;
   }
 
-  const count = zone.waves.filter(({ kinds }) => kinds.length > 0).length;
+  const count = zone.waves.filter(({ kinds }) => kinds.length > 0).length - (zone.boss ? 1 : 0);
+  const isHisTurn = Boolean(zone.boss) && waveIndex >= count;
 
-  return count > 0 ? `WAVE ${Math.min(waveIndex + 1, count)}/${count}` : null;
+  return count > 0 && !isHisTurn ? `WAVE ${Math.min(waveIndex + 1, count)}/${count}` : null;
 }
 
 function centeredBox({ width, y, height }) {

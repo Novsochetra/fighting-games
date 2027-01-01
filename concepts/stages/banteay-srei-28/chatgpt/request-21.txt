@@ -1,0 +1,7 @@
+Please paint two pictures, one after the other, with your image generation tool, each 1536x1024. Leave them where the tool puts them: save nothing into my folder, and do not squeeze, paste together or repaint anything by script. Read and change nothing else on this computer.
+
+They continue the long far view of request-20.txt (the wide meadow, the temple in the mist, the old wood): same true 16-bit pixel art with hard square pixels of exactly 4 picture pixels, same soft misty morning colours, same low sun from the left, sky one flat magenta #FF00FF with nothing painted in it, no people, no letters. At the left and the right edge the same low pale tree line about 300 above the lower edge with flat mist under it.
+
+1. THE QUIET LAKE: the calmest of all, as a great dark tree stands before it. Far back a very low pale tree line and one long flat hill; before it a wide still shallow lake in pale aqua, cream and peach, in long flat bands; two small grass islets, one with a single small crooked tree and its mirror; a few reeds at the lower edge; a tiny far flock of birds just over the tree line. No tall tree anywhere, nothing higher than 420 above the lower edge.
+
+2. WATER ALONE, filling the whole picture edge to edge, no sky, no shore: still shallow moat water seen from the side, nearly flat on: long flat bands and lens shapes of deep olive-teal, grey-teal and a few pale peach and cream mirror strips, broken by thin dark lines; the upper third a little paler, the lower third deep and quiet. At most 12 colours. Its left edge fits its right edge.

@@ -11,9 +11,9 @@ import { sketchContext } from '../../../../support/flood-art.js';
 // the five columns a basin goes on into the wall on its left
 const rim = { flood: { level: 120 }, from: 95, to: 100, row: 120, side: -1 };
 
-function notched() {
+function notched(flood = rim.flood) {
   const context = sketchContext();
-  drawNotch(context, rim, { art: clearArt(), tick: 0 });
+  drawNotch(context, { ...rim, flood }, { art: clearArt(), tick: 0 });
 
   return context.drawn;
 }
@@ -33,6 +33,10 @@ describe('the notch a basin leaves in its wall', () => {
 
     expect(edge.name).toBe('rect');
     expect([x, y, width]).toEqual([rim.to - 4, rim.row, 1]);
+  });
+
+  it('has no shade where the basin is open at its end', () => {
+    expect(notched({ ...rim.flood, open: true }).map(({ name }) => name)).not.toContain('rect');
   });
 });
 

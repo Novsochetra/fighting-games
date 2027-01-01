@@ -16,6 +16,7 @@ import { drawEnemyFrame, spriteSize } from './enemy-sprites.js';
 import { drawFalseNagaBody } from './false-naga-body.js';
 import { drawGuardianBehind, drawGuardianOver } from './guardian-light.js';
 import { drawGravityWarden } from './gravity-warden/draw-warden.js';
+import { drawSignalTyrant } from './signal-tyrant/draw-tyrant.js';
 import { drawHair } from './hair-at-stone.js';
 import { hitTint, washOf } from './hit-wash.js';
 import { drawMirages } from './mirages.js';
@@ -116,6 +117,9 @@ function drawTells(painter, { sheets, fighter, tickCount, marks = true }, at) {
   }
 }
 
+// the bosses with a drawing of their own, from their lights to their shadow
+const WHOLE_DRAWERS = { warden: drawGravityWarden, tyrant: drawSignalTyrant };
+
 export function drawSpriteEnemy(painter, options) {
   const { sheets, fighter, shakeX, tickCount, floor, zoneTint = null } = options;
   if (isBossWindingUp(fighter) && !fighter.def.wades && !fighter.def.ownTells) {
@@ -130,8 +134,10 @@ export function drawSpriteEnemy(painter, options) {
     facing: fighter.def.facesLeft ? -fighter.facing : fighter.facing,
     size: spriteSize(fighter),
   };
-  if (fighter.def.hangs) {
-    drawGravityWarden(painter, options, { at, drawFigure });
+
+  const drawWhole = WHOLE_DRAWERS[fighter.kind];
+  if (drawWhole) {
+    drawWhole(painter, options, { at, drawFigure });
 
     return;
   }

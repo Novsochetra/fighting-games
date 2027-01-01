@@ -27,6 +27,7 @@ const CHECKED = [
   'falseNaga',
   'krut',
   'warden',
+  'tyrant',
 ];
 
 function edgePixels(sheet, { left, top, width, height }) {

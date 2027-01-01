@@ -2,6 +2,7 @@ import { FALSE_NAGA_RULES } from './false-naga-hazards.js';
 import { HIVE_TITAN_RULES } from './hive-titan-rules.js';
 import { KRUT_RULES } from './krut-rules.js';
 import { GRAVITY_WARDEN_RULES } from './gravity-warden-rules.js';
+import { SIGNAL_TYRANT_RULES } from './signal-tyrant-rules.js';
 
 // what the bosses who came last send at a hero, each with a file of his own
 export const LATE_BOSS_RULES = {
@@ -9,4 +10,5 @@ export const LATE_BOSS_RULES = {
   ...KRUT_RULES,
   ...HIVE_TITAN_RULES,
   ...GRAVITY_WARDEN_RULES,
+  ...SIGNAL_TYRANT_RULES,
 };

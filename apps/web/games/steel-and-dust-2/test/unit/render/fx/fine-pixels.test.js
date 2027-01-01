@@ -72,6 +72,13 @@ describe('a pixel ellipse', () => {
   });
 });
 
+describe('a ring that has hardly begun', () => {
+  it('has no row without a width', () => {
+    const rows = [0, 0.05, 0.1, 0.25].flatMap((share) => ringRows(30 * share, 5 * share, 3));
+    rows.forEach(({ half, hole }) => expect(Number.isNaN(half + hole)).toBe(false));
+  });
+});
+
 describe('fine lines and rects', () => {
   it('step a line one screen pixel at a time, with no gaps or overlaps along it', () => {
     const { context, log } = recordingPainter();

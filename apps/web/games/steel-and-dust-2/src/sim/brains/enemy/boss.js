@@ -1,5 +1,6 @@
 import { BOSS_KITS } from '../../../data/enemies/boss-kits/index.js';
 import { thinkGravityWarden } from '../../bosses/gravity-warden/think.js';
+import { thinkSignalTyrant } from '../../bosses/signal-tyrant/think.js';
 import { thinkAp } from './ap.js';
 import { startMove } from '../../fighters/actions.js';
 import { thinkHiveTitan } from '../../bosses/hive-titan/think.js';
@@ -9,7 +10,12 @@ import { standStill, walk } from './movement.js';
 import { heroNear } from '../../coop/heroes.js';
 import { holdAtDeckEnd } from '../../stage/boss-deck.js';
 
-const OWN_BRAINS = { ap: thinkAp, falseNaga: thinkByBeats, warden: thinkGravityWarden };
+const OWN_BRAINS = {
+  ap: thinkAp,
+  falseNaga: thinkByBeats,
+  warden: thinkGravityWarden,
+  tyrant: thinkSignalTyrant,
+};
 
 function chooseAttack(game, boss, distance) {
   if (distance < 46) {

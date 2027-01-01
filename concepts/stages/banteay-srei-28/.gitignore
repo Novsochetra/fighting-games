@@ -1,0 +1,4 @@
+# 251 MB of paintings and the screens and films shown stay out of git; chatgpt/README.md says where they are
+chatgpt/**/*.png
+shown/
+scene/

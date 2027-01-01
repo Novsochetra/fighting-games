@@ -11,7 +11,7 @@ const LIMIT = 60 * 60 * 10;
 const PATIENCE = 120000;
 
 const atBoss = (game) => game.stage.zoneIndex === mission.zones.length - 1;
-const isCleared = (game) => game.mode === 'clear';
+const isOver = (game) => game.mode === 'clear' || game.missionIndex !== mission.index;
 
 // the autopilot plays the road from its way in, with nobody at the keys
 function tour({ quickFights, until }) {
@@ -45,7 +45,7 @@ describe('the tour of Phnom Banan', () => {
   it(
     'fights through every wave, and its boss, to the end of the road',
     () => {
-      expect(tour({ quickFights: false, until: isCleared })).toMatchObject({ arrived: true });
+      expect(tour({ quickFights: false, until: isOver })).toMatchObject({ arrived: true });
     },
     PATIENCE,
   );

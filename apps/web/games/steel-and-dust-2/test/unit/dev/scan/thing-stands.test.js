@@ -10,13 +10,20 @@ const road = {
       backs: [{ from: 300, to: 360, top: 60, bottom: 150 }],
     },
   },
-  water: [{ x: 0, y: 190, width: 50, height: 26 }],
+  water: [
+    { x: 0, y: 190, width: 50, height: 26 },
+    { x: 370, y: 160, width: 30, height: 56 },
+  ],
 };
 const dress = (x, raise, on = 'ground') => standsOf.dress({ x, raise, on }, road, {});
 
 describe('what a piece of dressing stands on', () => {
   it('is the ground when it is set down on it', () => {
     expect(dress(20, 0)).toBe('ground');
+  });
+
+  it('is the water when it is set down where the ground lies under it', () => {
+    expect(dress(380, 0)).toBe('water');
   });
 
   it('is what the road has at the row it is lifted to', () => {

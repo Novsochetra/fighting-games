@@ -270,6 +270,16 @@ describe('a zone grade giving way to the morning once its boss is down', () => {
     expect(strength(log, 'white')).toBeCloseTo(0.1);
   });
 
+  it('keeps its own grade whole under a morning that brings none', () => {
+    const game = { ...bossGame(100), lootTime: 1, clearTime: 0, tickCount: 0 };
+    const plain = { grade: { multiply: ['dusk', 0.2] }, daybreak: { fade: 100 } };
+    const noGrade = { zoneScenes: { byName: { edge: plain } } };
+    washes(game, noGrade);
+    game.tickCount = 50;
+
+    expect(washes(game, noGrade)).toEqual({ navy: 0.2 });
+  });
+
   it("lifts the shadows with the day's light laid on as a screen", () => {
     const game = { ...bossGame(100), lootTime: 1, clearTime: 0 };
     drawnAt(game, 0);

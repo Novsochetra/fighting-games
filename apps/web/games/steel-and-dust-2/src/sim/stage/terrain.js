@@ -7,8 +7,16 @@ export { groundAt, waterAt, waterBetween };
 export const STEP_UP = 8;
 
 // the row a hero's ultimate runs on and its beasts, thorns and flames rise from: the ground, or over a lake
-// crossed on one deck that deck's own (`footing`), as the bed is far under it
-export const footingAt = (terrain, x) => waterAt(terrain, x)?.footing ?? groundAt(terrain, x);
+// crossed on one deck that deck's own (`footing`), as the bed is far under it, and so over a hole fought over on
+// its paving (`paved`)
+export function footingAt(terrain, x) {
+  const { paved } = terrain;
+  if (paved && x >= paved.from && x <= paved.to) {
+    return paved.y;
+  }
+
+  return waterAt(terrain, x)?.footing ?? groundAt(terrain, x);
+}
 
 function spans(platform, x) {
   return x >= platform.x && x <= platform.x + platform.width;

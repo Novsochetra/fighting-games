@@ -58,6 +58,7 @@ const lookOf = ({ look, glints, shade, pace, ...own }, flood) => ({
   bank: own.bank ?? null,
   costs: own.costs,
   hidden: own.hidden,
+  open: own.open,
   pace: pace ?? BASIN.pace,
 });
 

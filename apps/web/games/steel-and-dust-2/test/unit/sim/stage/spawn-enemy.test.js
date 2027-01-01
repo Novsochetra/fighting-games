@@ -42,8 +42,12 @@ describe('a raider due in over a wall that stands off the screen', () => {
     const asked = MISSIONS.filter((mission) => mission.noEntryOverWalls);
     const { raider, edges } = walkInFromLeft(0);
 
-    const themes = asked.map((mission) => mission.theme);
-    expect(themes).toEqual(['neakPean', 'banteayChhmar', 'phnomBanan']);
+    expect(asked.map((mission) => mission.theme)).toEqual([
+      'neakPean',
+      'banteayChhmar',
+      'phnomBanan',
+      'banteaySreiDawn',
+    ]);
     expect(raider.x).toBeLessThan(edges.left);
   });
 });

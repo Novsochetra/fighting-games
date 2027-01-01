@@ -173,7 +173,10 @@ describe('every boss effect', () => {
     Math.random = originalRandom;
   });
 
-  it.each(Object.keys(BOSS_KITS))('of the %s lands on the screen-pixel grid', (kind) => {
+  // the Signal Tyrant is drawn through every move in his own place (signal-tyrant-drawing.test.js)
+  const anywhere = Object.keys(BOSS_KITS).filter((kind) => kind !== 'tyrant');
+
+  it.each(anywhere)('of the %s lands on the screen-pixel grid', (kind) => {
     const { misses, draws } = playEveryMove(kind);
     expect(draws).toBeGreaterThan(1000);
     expect(misses).toEqual([]);

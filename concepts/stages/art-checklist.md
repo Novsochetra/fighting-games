@@ -71,3 +71,38 @@ Words for the painting: "separate worn slabs, each with soft uneven rounded top 
 1. Take new pictures and run the scene checker, with eyes that did not make the art.
 2. Mend each mark it is sure of. Say which marks are left, and why.
 3. Show the same spot before and after. Keep the new one only when it looks better and the game stays smooth.
+
+## Learned on Banteay Srei (mission file 28)
+
+- A long `top` painting is not shrunk by Pixelize as the `pattern` is: bring it to the block's scale first (0.6 there).
+- Slabs need crooked lower sides, or the row looks like bricks with a ruler line under it.
+- The back wall of a passage needs its own painting: the kit's bare wall is a smooth grey patch.
+- A deck of the ground's own tiles shows the same stones twice, one row over the other. Paint a deck of another material.
+- A deck lies on the bank at both ends (4 px over it), or light shows at its end.
+- Look through every arch: there must be something painted behind it.
+- Plants need a sheet of their own: on one sheet with the timber, Pixelize gives every colour to the brown and the green dies.
+- A leg or a wire thinner than one pixel breaks. Try the pose a few painted pixels to the side and keep the whole one.
+- Straw and other fine stuff turns into loose dots when it is small. Look at it 8 times as large; if no shape is left, leave it out.
+- A front plant stays below the path's top edge, dark, or it hides the hero's feet in a dip.
+- A still screen is dead. Give it slow life on each depth: far birds, a grazing beast, leaves that stir, smoke, cloth, a hen.
+- What lives far out goes behind the nearer trees (`airBehind` of the layer), never over them.
+- A house can be a second road: cut its floor boards out of its own finished picture and lay them as a deck.
+- A layer's picture must run past the screen's edge or end ragged. A straight cut end shows as the camera moves.
+- Leaves in front of the dark earth look like stray pixels. Keep them behind the ground.
+- Plastic check: one long smooth pipe, one clean shine line, or the same stone again and again? Then paint it new, with
+  "rough old stone, small holes, cracks, moss, no smooth surface, no shine line, every stone a different size".
+- Mess check: one big thing, few small things, pale far side, clear path, dark ground. Too messy: take away, do not add.
+- After each ground change look 3 times as large at every corner, hole and edge: no gap to see through, nothing that touches
+  nothing, no smooth part.
+- The ground's inside is seen in every scene: real painted stones, roots and bands of clay, a little darker than the path,
+  never one flat dark brown. In Pixelize keep `middle_dark` at 0. Lay it next to another mission's ground to judge it.
+- The underside of an arch is ragged, with a few roots. A straight one looks like a ruler (`underside` of the tile set).
+- A picture that fills the ground must also join itself downward: cut the join along a winding line between the stones.
+- Put a few old things into the cut earth (a jar, a carved beam, a millstone), or a long bank looks the same everywhere.
+- A door from another mission never fits: wrong stone, wrong light. Each road gets its own, on flat ground, no foot over a step.
+- A door is seen from the side: its doorway in the wall the hero comes to, its steps down to him, never straight from the front.
+- A door's picture has two pixels for each of the game's: lay each pixel down twice, or it is finer than the ground it stands on.
+- A wall behind the hero ends in a pillar, never in a cut. Its top reaches the ground beside it, at the same height.
+- What one walks on and what carries it come from one painting, so stone lies on stone.
+- The ends of steps, the underside and the inside of the ground are one stone: lay their mean colours side by side. A greyer end
+  stands on the inside like a square pasted on, and a redder underside like a strip of another wall.

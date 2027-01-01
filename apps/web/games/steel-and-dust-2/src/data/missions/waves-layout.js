@@ -44,7 +44,7 @@ export function spreadWaves(waves, { left, from, to }) {
       ...wave,
       ...placesOf(wave, left),
       at: wave.at === undefined ? spread : left + wave.at,
-      lock: i === waves.length - 1,
+      lock: wave.lock ?? i === waves.length - 1,
     };
   });
 }

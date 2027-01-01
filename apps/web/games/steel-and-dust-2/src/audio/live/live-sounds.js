@@ -17,6 +17,7 @@ import { MOAT_SOUNDS } from './moat-sounds.js';
 import { PROW_SOUNDS } from './prow-sounds.js';
 import { HIVE_TITAN_SOUNDS } from './hive-titan-sounds.js';
 import { PHNOM_BANAN_SOUNDS } from './phnom-banan-sounds.js';
+import { SIGNAL_TYRANT_SOUNDS } from './signal-tyrant-sounds.js';
 import { SIGNATURE_SOUNDS } from './signature-sounds.js';
 import { SUMMARY_SOUNDS } from './summary-sounds.js';
 import { TEMPLE_FIELD_SOUNDS } from './temple-field-sounds.js';
@@ -52,6 +53,7 @@ export const LIVE_SOUNDS = {
   ...DUST_SOUNDS,
   ...HIVE_TITAN_SOUNDS,
   ...PHNOM_BANAN_SOUNDS,
+  ...SIGNAL_TYRANT_SOUNDS,
 };
 
 export function isLiveSound(key) {

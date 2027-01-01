@@ -22,12 +22,21 @@ const LEAD_IN = 110;
 // until the zone's final screen is in view
 const FOLLOW_LEAD = Math.round(VIEW_WIDTH * 0.58);
 
+// a boss has his zone to himself, or comes after the last of its own waves, once all of them are down
+function wavesOf(spec, left) {
+  if (!spec.boss) {
+    return spec.waves;
+  }
+
+  return [...(spec.waves ?? []), { ...bossWave(spec, left), ...(spec.waves && { alone: true }) }];
+}
+
 function layoutZone(spec, { left, label }) {
-  const screens = spec.boss ? 1 : spec.screens;
+  const screens = spec.boss && !spec.waves ? 1 : spec.screens;
   const right = left + screens * VIEW_WIDTH;
   // a boss waiting on his own ground (`bossWaitsAt`) is met the moment the heroes reach his zone
   const at = left + (spec.bossWaitsAt === undefined ? LEAD_IN : 0);
-  const waves = spec.boss ? [bossWave(spec, left)] : spec.waves;
+  const waves = wavesOf(spec, left);
   const lastAt = screens > 1 ? right - FOLLOW_LEAD : at;
 
   return {

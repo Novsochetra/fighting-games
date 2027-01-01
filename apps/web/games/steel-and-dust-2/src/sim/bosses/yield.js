@@ -6,6 +6,7 @@ import { currentZone } from '../stage/mission.js';
 import { updateHiveTitanEnd } from './hive-titan/end.js';
 import { endOfAp } from './ap-end.js';
 import { endOfWarden } from './gravity-warden/end.js';
+import { endOfTyrant } from './signal-tyrant/end.js';
 import { FALSE_NAGA_END } from './false-naga-end.js';
 import { endOfKrut } from './krut/calm.js';
 import { flashStone } from './stone-light.js';
@@ -119,7 +120,7 @@ function turnToStone(game, boss, { time }) {
 const PHASES = { bow, wade, sink, climb, stone: turnToStone, rest: () => {}, ...FALSE_NAGA_END };
 
 // an end of another kind than his, by the name the type gives it (`ends`), and its first phase (`from`)
-const OWN_ENDS = { ap: endOfAp, krut: endOfKrut, warden: endOfWarden };
+const OWN_ENDS = { ap: endOfAp, krut: endOfKrut, warden: endOfWarden, tyrant: endOfTyrant };
 
 // beaten, he is not killed: he bows to the hero, wades to the pedestal he came down from, climbs it
 // and is stone again; a road with no pedestal of his takes him back under the flood

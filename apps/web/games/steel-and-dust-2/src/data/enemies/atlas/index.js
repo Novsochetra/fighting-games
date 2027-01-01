@@ -57,6 +57,7 @@ import { PIECES as stonedrum } from './stonedrum.js';
 import { PIECES as stoneshield } from './stoneshield.js';
 import { PIECES as stonespear } from './stonespear.js';
 import { PIECES as tombguard } from './tombguard.js';
+import { PIECES as tyrant } from './tyrant.js';
 import { PIECES as vineman } from './vineman.js';
 import { PIECES as vulture } from './vulture.js';
 import { PIECES as warden } from './warden.js';
@@ -130,6 +131,7 @@ export const ENEMY_ATLAS = {
   stoneshield,
   stonespear,
   tombguard,
+  tyrant,
   vineman,
   vulture,
   warden,
