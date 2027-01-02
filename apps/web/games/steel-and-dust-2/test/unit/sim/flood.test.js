@@ -100,7 +100,7 @@ describe('a body out of its depth', () => {
 
   it('is never a boss, nor a body out for good that lies where it is', () => {
     const { game } = createFloodGame(30);
-    const boss = Object.assign(spawnEnemy(game, 'pheh', 330), inTheBreach);
+    const boss = Object.assign(spawnEnemy(game, 'khan', 330), inTheBreach);
     const fallen = Object.assign(spawnEnemy(game, 'grunt', 200), { y: 184, state: 'ko' });
     updateFlood(game);
     expect(boss.state).not.toBe('ko');

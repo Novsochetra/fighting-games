@@ -1,8 +1,6 @@
 import { BEAST_BOSSES } from './types/beast-bosses.js';
 import { BOSSES } from './types/bosses.js';
 import { CAVE_RAIDERS } from './cave-raiders.js';
-import { CITADEL_BOSSES } from './types/citadel-bosses.js';
-import { CITADEL_RAIDERS } from './types/citadel-raiders.js';
 import { FALSE_NAGA } from './types/false-naga.js';
 import { FLOOD_BOSSES } from './types/flood-bosses.js';
 import { FOOT_SOLDIERS } from './types/foot-soldiers.js';
@@ -43,8 +41,6 @@ export const ENEMY_TYPES = {
   ...SUMMIT_BOSSES,
   ...HILL_BOSSES,
   ...ISLAND_BOSSES,
-  ...CITADEL_BOSSES,
-  ...CITADEL_RAIDERS,
   ...FLOOD_BOSSES,
   ...RIVER_RAIDERS,
   ...TEMPLE_RAIDERS,

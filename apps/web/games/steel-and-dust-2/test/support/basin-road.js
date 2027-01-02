@@ -82,7 +82,7 @@ const LOCKS = {
 const COURT = {
   label: 'Court',
   scene: 'island',
-  boss: 'pheh',
+  boss: 'khan',
   tiles: 'np-isle',
   ground: [
     [-300, 48],
@@ -94,7 +94,7 @@ const COURT = {
 export const BASIN_SPEC = {
   name: 'Basin Lab',
   theme: 'neakPean',
-  boss: 'pheh',
+  boss: 'khan',
   reinforcements: ['knife'],
   crates: ['ration'],
   props: [],

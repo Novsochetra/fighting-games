@@ -1,12 +1,13 @@
 import { ULT_MAX } from '../config.js';
 import { isOnRoad } from './missions/road.js';
+import { indexOfSlot, slotOf } from './missions/slots.js';
 import { START_LIVES } from './player.js';
 
 const isAmount = (value) => Number.isFinite(value) && value >= 0;
 const isWholeBetween = (value, min, max) => Number.isInteger(value) && value >= min && value <= max;
 
 function isPlayable({ mission, lives }) {
-  return isOnRoad(mission) && isWholeBetween(lives, 1, START_LIVES);
+  return isOnRoad(indexOfSlot(mission)) && isWholeBetween(lives, 1, START_LIVES);
 }
 
 function hasCarriedAmounts({ score, playTime, continues, ultMeter }) {
@@ -31,5 +32,17 @@ export function sanitizeSavedRun(stored) {
 
   const { mission, score, playTime, continues, lives, ultMeter } = stored;
 
-  return { mission, score, coins, playTime, continues, lives, ultMeter };
+  return {
+    mission: indexOfSlot(mission),
+    score,
+    coins,
+    playTime,
+    continues,
+    lives,
+    ultMeter,
+  };
+}
+
+export function storedRun(checkpoint) {
+  return checkpoint && { ...checkpoint, mission: slotOf(checkpoint.mission) };
 }

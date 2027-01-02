@@ -1,5 +1,5 @@
 import { sanitizeLeaderboard } from '../data/leaderboard.js';
-import { sanitizeSavedRun } from '../data/saved-run.js';
+import { sanitizeSavedRun, storedRun } from '../data/saved-run.js';
 import { defaultSettings, migrateSettings } from '../data/settings.js';
 import { readJson, writeJson } from '../../../../packages/host/src/json-storage.js';
 import { loadRecords, saveRecords } from './storage.js';
@@ -27,7 +27,7 @@ export function persistencePorts(storage) {
     saveSettings: (settings) => writeJson(storage, SETTINGS_KEY, settings),
     saveHints: (hintsSeen) => writeJson(storage, HINTS_KEY, hintsSeen),
     saveRecords: (records) => saveRecords(storage, records),
-    saveRun: (checkpoint) => writeJson(storage, RUN_KEY, checkpoint),
+    saveRun: (checkpoint) => writeJson(storage, RUN_KEY, storedRun(checkpoint)),
     saveLeaderboard: (board) => writeJson(storage, LEADERBOARD_KEY, board),
   };
 }

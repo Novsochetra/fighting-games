@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it } from 'vitest';
-import { PHEH_KIT } from '../../../src/data/enemies/boss-kits/pheh.js';
+import { KHAN_KIT } from '../../../src/data/enemies/boss-kits/khan.js';
 import { thinkKitBoss } from '../../../src/sim/brains/enemy/boss-kit.js';
 import { knockOut } from '../../../src/sim/combat/knock-out.js';
 import { missionAt } from '../../../src/data/missions/index.js';
@@ -69,7 +69,7 @@ describe('the banner over a fallen boss', () => {
 describe('a boss with a greeting', () => {
   it('opens the fight with it, once', () => {
     const { game, boss } = bossGame();
-    const kit = { ...PHEH_KIT, greeting: 'tigerRoar' };
+    const kit = { ...KHAN_KIT, greeting: 'tigerRoar' };
     const think = () => {
       Object.assign(boss, { state: 'idle', move: null });
       boss.ai.cooldown = 0;

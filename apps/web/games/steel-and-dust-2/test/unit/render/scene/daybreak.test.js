@@ -2,7 +2,6 @@ import { describe, expect, it } from 'vitest';
 import {
   airInShare,
   daybreakAge,
-  daybreakLook,
   daybreakShare,
   quenchAir,
   thinnedBy,
@@ -67,20 +66,6 @@ describe('the morning after the last boss falls', () => {
   it('thins only the layers it names, to a fifth', () => {
     expect(thinnedBy(DAYBREAK, { name: 'court-smoke' }, 1)).toBeCloseTo(0.2);
     expect(thinnedBy(DAYBREAK, { name: 'court-towers' }, 1)).toBe(1);
-  });
-
-  it('tells the ground what it puts out and with what picture, once a scene has a morning', () => {
-    const douse = { pieces: ['basket'], out: 'basket-out', stagger: 45 };
-    const zoneScenes = { byName: { court: { daybreak: { douse } }, moat: {} } };
-    const dress = { 'basket-out': { ready: true } };
-    const game = gameAt(10, false);
-
-    expect(daybreakLook(game, { zoneScenes, dress })).toEqual({
-      age: -1,
-      ...douse,
-      out: dress['basket-out'],
-    });
-    expect(daybreakLook(game, { zoneScenes: { byName: { moat: {} } }, dress })).toBeNull();
   });
 
   it('lets its own air in over its ticks, or at once where it names none', () => {

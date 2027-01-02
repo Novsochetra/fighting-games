@@ -6,7 +6,7 @@ import {
   openWholeRoad,
   RELEASED,
 } from '../../../src/data/missions/road.js';
-import { sanitizeSavedRun } from '../../../src/data/saved-run.js';
+import { sanitizeSavedRun, storedRun } from '../../../src/data/saved-run.js';
 import { knockOut } from '../../../src/sim/combat/knock-out.js';
 import {
   quitToTitle,
@@ -90,7 +90,7 @@ describe('a run on the released road', () => {
 
   it('goes on from a saved run, and drops one saved on a mission still being made', () => {
     const { checkpoint } = createPlayingGame();
-    const kept = sanitizeSavedRun(checkpoint);
+    const kept = sanitizeSavedRun(storedRun(checkpoint));
     const game = createTestGame({ checkpoint: kept });
     resumeCheckpoint(game);
 

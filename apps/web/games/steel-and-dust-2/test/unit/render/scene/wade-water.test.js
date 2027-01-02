@@ -14,7 +14,7 @@ import { createRecordingContext } from '../../../support/recording-canvas.js';
 import { drawnRects } from '../ambient/ambient-recorder.js';
 import { pictureRecorder, picturesOf } from '../../../support/picture-recorder.js';
 
-const THEME = 'banteaySrei';
+const THEME = 'bengMealea';
 const SPAN = { from: 100, to: 220, wade: 0.6, level: 188, foot: 201 };
 const { pool } = PAINTED_THEMES[THEME];
 const missionIndex = MISSIONS.findIndex(({ theme }) => theme === THEME);

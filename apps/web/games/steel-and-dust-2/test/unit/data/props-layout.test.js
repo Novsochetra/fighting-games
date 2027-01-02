@@ -16,10 +16,11 @@ const PROPS = fileURLToPath(new URL('../../../assets/sprites/props/', import.met
 const leftEdge = ({ kind, x }) => x - PROP_SPRITES[kind].feetX / RENDER_SCALE;
 
 describe("a road's way out and way in", () => {
-  // Preah Vihear ends in open air at the cliff's edge, so Koh Ker opens on a building of its own; the
-  // new road to Banteay Srei starts in a village, at the village's gate
+  // Preah Vihear ends in open air at the cliff's edge, so Koh Ker opens on a building of its own;
+  // Phnom Da opens on the hall of a road since taken out, and Banteay Srei at a village's gate
   const OWN_ENTRY = {
     kohKer: 'kohKerEntryDoorOut',
+    phnomDa: 'banteaySreiDoorOut',
     banteaySreiDawn: 'banteaySreiVillageDoorOut',
   };
 
@@ -167,17 +168,6 @@ describe("a road's way out and way in", () => {
     const mission = MISSIONS.find((road) => road.theme === 'tonleSap');
     expect(propsShown(mission, false)).toBe(mission.props);
     expect(propsShown(mission, true)).toEqual([mission.props[0], mission.wayOut.broken]);
-  });
-
-  it("shows Banteay Srei's sanctuary hall to its plinth's edge, its feet on the plinth", () => {
-    const mission = MISSIONS.find((road) => road.theme === 'banteaySrei');
-    const door = mission.props.at(-1);
-    const plinth = mission.zones.at(-1).left + 264;
-
-    expect(PROP_SPRITES.banteaySreiDoor.paintedRight).toBe(238);
-    expect(PROP_SPRITES.bokorDoor.paintedRight).toBe(148 + 40);
-    expect(leftEdge(door)).toBeGreaterThanOrEqual(plinth);
-    expect(door.y).toBe(GROUND_Y - 32);
   });
 
   it("ends Phnom Da at its tower, its sill on the road's own top step, its plinth run past the road's end", () => {

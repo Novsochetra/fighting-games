@@ -1164,12 +1164,13 @@ menus, the fights and the first twelve missions holds for both.
 **Released missions.** The second game holds missions still being made. `RELEASED`
 (`src/data/missions/road.js`) names those players get, in the order they are fought: they are
 numbered from 1, the last one ends the run, and a run saved on any other mission is dropped. A
-mission keeps its index in `MISSIONS`, which its boss's health and its loot go by, so it plays as it
-does in the map tour. `openRoad` (`src/boot/open-road.js`) opens the released road before anything
+mission keeps its slot (`src/data/missions/slots.js`), which saved runs hold and its boss's health
+and its loot go by, so it plays as it does in the map tour. `openRoad` (`src/boot/open-road.js`) opens the released road before anything
 else starts; the map tour (`dev/tour/`) frames the game with `?missions=all`, which opens every
 mission. The board's rules in `game.json` count the released missions only. So a new mission joins at
-the end of `MISSION_SPECS`: put in before a released one, it would move that one's index, and open
-saved runs on another road.
+the end of `MISSION_SPECS`: put in before a released one, it would move that one's slot, and open
+saved runs on another road. One taken out leaves its slot in `EMPTY_SLOTS`, so those behind it keep
+theirs.
 
 **Finding weird spots in a scene.** The scene checker is a program of its own, in the pixel-ai-engine
 repository beside this one; it reads pictures and data and writes marks. Here is what joins it to the

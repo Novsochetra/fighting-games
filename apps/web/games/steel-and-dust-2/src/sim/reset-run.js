@@ -21,7 +21,7 @@ import { createPartner, partnerStart } from './coop/partner.js';
 const START_X = 70;
 
 // each road scatters its loot its own way, the same way every time it is played
-const lootSeedFor = (missionIndex) => (0x9e3779b9 + missionIndex * 0x85ebca6b) >>> 0;
+const lootSeedFor = ({ slot }) => (0x9e3779b9 + slot * 0x85ebca6b) >>> 0;
 
 function freshPlayer(terrain) {
   const player = createFighter('player', 'player', START_X, groundAt(terrain, START_X));
@@ -87,7 +87,7 @@ function resetWorld(game, player, missionIndex) {
     loot: [],
     chests: [],
     lootFx: [],
-    lootSeed: lootSeedFor(missionIndex),
+    lootSeed: lootSeedFor(mission),
     crates: createCrates(mission.crates),
     ...hazards,
     terrain: terrainFor(mission, hazards),

@@ -69,10 +69,3 @@ export function quenchAir(effects, { daybreak, share }) {
     return share < 0.5 ? [effect] : [];
   });
 }
-
-export function daybreakLook(game, { zoneScenes, dress }) {
-  const scenes = Object.values(zoneScenes?.byName ?? {});
-  const douse = scenes.find((scene) => scene.daybreak?.douse)?.daybreak.douse;
-
-  return douse ? { age: daybreakAge(game), ...douse, out: dress?.[douse.out] ?? null } : null;
-}

@@ -82,7 +82,7 @@ describe("a zone's flood, laid out", () => {
   });
 
   it('is nothing at all on a road without one', () => {
-    for (const mission of MISSIONS.slice(0, 20)) {
+    for (const mission of MISSIONS.slice(0, 19)) {
       expect(hasFlood(mission), mission.name).toBe(false);
     }
 

@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { ENEMY_TYPES } from '../../../src/data/enemies/enemy-types.js';
+import { missionAt } from '../../../src/data/missions/index.js';
 import { bossHpOn } from '../../../src/data/boss-toughness.js';
 import { applyHit } from '../../../src/sim/combat/apply-hit.js';
 import { startCoop } from '../../../src/sim/coop/partner.js';
@@ -100,7 +101,7 @@ describe('Krut worn down too fast', () => {
   });
 
   it('has more health against two heroes', () => {
-    const alone = bossHpOn(COURT.mission, ENEMY_TYPES.krut.hp);
+    const alone = bossHpOn(missionAt(COURT.mission).slot, ENEMY_TYPES.krut.hp);
     expect(metBy(null)).toBe(alone);
     expect(metBy('ember') / alone).toBeCloseTo(1.6, 2);
   });

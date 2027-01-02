@@ -14,7 +14,7 @@ const LEVEL = [
 export const BAT_SPEC = {
   name: 'Bat Lab',
   theme: 'phnomBanan',
-  boss: 'pheh',
+  boss: 'khan',
   reinforcements: ['knife'],
   crates: ['ration'],
   props: [],

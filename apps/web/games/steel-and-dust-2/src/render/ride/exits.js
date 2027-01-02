@@ -4,7 +4,6 @@ import { windState } from '../../sim/stage/wind.js';
 import { drawBrokenFloor, feetOn } from './broken-floor.js';
 import { bracesInZone, drawCarrier } from './carrier.js';
 import { clearArrow } from './clear-arrow.js';
-import { drawCrackedFloor } from './cracked-floor.js';
 import { drawExitCue } from './exit-cue.js';
 import { liftedOff } from './lifted-off.js';
 import { drawBreakingFloor } from './fall.js';
@@ -80,15 +79,6 @@ const holeOf = (art) =>
       }
     : null;
 
-function drawCracks(painter, { art, place, spot, game, colors }) {
-  const ride = place.breaking;
-  if (!art?.cracked || place.arrived || (ride && ride.time >= ride.brace)) {
-    return;
-  }
-
-  drawCrackedFloor(painter, { spot, tick: game.tickCount, colors, shaking: Boolean(ride) });
-}
-
 // a floor about to give, or giving under the heroes: in the zone's own stone, or in pieces of its own
 function drawGiving(painter, { art, place, spot, game, kit, colors }) {
   const [ride, hole] = [place.breaking, holeOf(art)];
@@ -104,7 +94,6 @@ function drawGiving(painter, { art, place, spot, game, kit, colors }) {
     drawBreakingFloor(painter, { spot, ride, kit, colors, hole });
   }
 
-  drawCracks(painter, { art, place, spot, game, colors });
   if (ride && bracesInZone(art, ride)) {
     const look = { lit: true, bracing: true, progress: 0, skyY: 0, tick: game.tickCount };
     drawCarrier(painter, { carrier: art.carrier, spot, look, colors });

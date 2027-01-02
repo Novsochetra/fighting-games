@@ -8,8 +8,8 @@ export const BOSS_HP_GROWTH = 0.04;
 // two bodies with one health are struck twice wherever they stand together, so it is that much more
 export const PAIR_HP_SHARE = 1.25;
 
-export function bossHpOn(missionIndex, baseHp) {
-  return Math.round(baseHp * (1 + BOSS_HP_GROWTH * missionIndex));
+export function bossHpOn(missionSlot, baseHp) {
+  return Math.round(baseHp * (1 + BOSS_HP_GROWTH * missionSlot));
 }
 
 // kept exact, not rounded: most ultimate blows are 2 to 4, and rounding each one would leave a

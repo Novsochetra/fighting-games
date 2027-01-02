@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { MISSIONS } from '../../../src/data/missions/index.js';
 import { loadSaved, persistencePorts } from '../../../src/platform/persistence.js';
 import { memoryStorage } from '../../support/memory-storage.js';
 
@@ -63,5 +64,16 @@ describe('storage', () => {
     expect(loadSaved(storage, false)).toMatchObject({ checkpoint: run, leaderboard: board });
     ports.saveRun(null);
     expect(loadSaved(storage, false).checkpoint).toBeNull();
+  });
+
+  it('saves a run by the slot of its mission, and brings it back to that mission', () => {
+    const storage = memoryStorage();
+    const { index, slot } = MISSIONS.find(({ theme }) => theme === 'phnomDa');
+    const run = { mission: index, score: 0, playTime: 1, continues: 0, lives: 3, ultMeter: 0 };
+    persistencePorts(storage).saveRun(run);
+
+    expect(slot).not.toBe(index);
+    expect(JSON.parse(storage.data.get('sd2_run')).mission).toBe(slot);
+    expect(loadSaved(storage, false).checkpoint.mission).toBe(index);
   });
 });
