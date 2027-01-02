@@ -1,5 +1,4 @@
 import { AP_SCENARIO } from './ap-scenario.js';
-import { BANTEAY_SREI_SCENARIO, PHEH_SCENARIO } from './banteay-srei-scenario.js';
 import { BENG_MEALEA_SCENARIO } from './beng-mealea-scenario.js';
 import { BOKOR_SCENARIO } from './bokor-scenario.js';
 import { KOH_KER_SCENARIO } from './koh-ker-scenario.js';
@@ -23,8 +22,6 @@ export const LATE_SCENARIOS = {
   kohKer: KOH_KER_SCENARIO,
   bokor: BOKOR_SCENARIO,
   kohRong: KOH_RONG_SCENARIO,
-  banteaySrei: BANTEAY_SREI_SCENARIO,
-  pheh: PHEH_SCENARIO,
   phnomDa: PHNOM_DA_SCENARIO,
   yeak: YEAK_SCENARIO,
   samborPreiKuk: SAMBOR_PREI_KUK_SCENARIO,

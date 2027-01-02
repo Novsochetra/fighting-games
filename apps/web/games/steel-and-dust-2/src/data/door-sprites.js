@@ -54,17 +54,16 @@ const STILT_GATE = {
   doorway: { opening: [86, 82, 134, 184], steps: [236, 136], dark: true },
 };
 
-// Koh Ker's building stands behind the hero at the start of Bokor in the mountain's mist (bokor/scripts/bk_entry_door.py),
-// Bokor's at the start of Koh Rong in the beach's dusk (koh-rong/scripts/), Koh Rong's at the start
-// of Banteay Srei in the citadel's dawn, Banteay Srei's at the start of Phnom Da under the flooded
-// fields' grey sky (phnom-da/scripts/pd_entry_door.py) and Sambor Prei Kuk's at the start of Beng
-// Mealea in the moat's warm morning (beng-mealea/scripts/bm_new_door.py)
+// Koh Ker's building stands behind the hero at the start of Bokor in the mountain's mist
+// (bokor/scripts/bk_entry_door.py), Bokor's at the start of Koh Rong in the beach's dusk
+// (koh-rong/scripts/), Banteay Srei's old hall at the start of Phnom Da under the flooded fields'
+// grey sky (phnom-da/scripts/pd_entry_door.py) and Sambor Prei Kuk's at the start of Beng Mealea in
+// the moat's warm morning (beng-mealea/scripts/bm_new_door.py)
 export const DOOR_SPRITES = {
   ...BY_KIND,
   stiltGateOut: STILT_GATE,
   kohKerDoorMistOut: { ...BY_KIND.kohKerDoorOut, file: 'doors/koh-ker-out-mist.png' },
   bokorDoorDuskOut: { ...BY_KIND.bokorDoorOut, file: 'doors/bokor-out-dusk.png' },
-  kohRongDoorDawnOut: { ...BY_KIND.kohRongDoorOut, file: 'doors/koh-rong-out-dawn.png' },
   banteaySreiDoorMistOut: {
     ...BY_KIND.banteaySreiDoorOut,
     file: 'doors/banteay-srei-out-mist.png',

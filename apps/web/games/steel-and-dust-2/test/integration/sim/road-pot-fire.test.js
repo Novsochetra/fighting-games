@@ -71,7 +71,7 @@ describe.each(['phnomDa', 'samborPreiKuk', 'bengMealea', 'neakPean'])(
 
 describe('a fire pot thrown on a road with no look of its own', () => {
   it('stays the old one', () => {
-    expect(throwPot(playing('banteaySrei'))).not.toHaveProperty('look');
+    expect(throwPot(playing('kohKer'))).not.toHaveProperty('look');
   });
 });
 
@@ -85,7 +85,7 @@ describe("a raider's thrown knife", () => {
 
   it('is the painted one on the road that has it, and flies as every knife does', () => {
     const { look, ...painted } = thrown('neakPean');
-    const plain = thrown('banteaySrei');
+    const plain = thrown('kohKer');
 
     expect(look).toBe('npKnife');
     expect(plain).not.toHaveProperty('look');

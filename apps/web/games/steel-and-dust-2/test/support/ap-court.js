@@ -42,7 +42,7 @@ function courtRoad(court) {
   return layoutMission(
     {
       name: 'Court',
-      theme: 'banteaySrei',
+      theme: 'kohKer',
       boss: 'ap',
       reinforcements: ['knife'],
       crates: ['ration'],

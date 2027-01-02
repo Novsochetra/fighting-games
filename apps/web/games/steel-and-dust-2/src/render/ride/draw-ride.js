@@ -12,7 +12,6 @@ import { drawShaft } from './shaft.js';
 import { drawPlates } from './shaft-plates.js';
 import { waterRow } from './shaft-water.js';
 import { drawRideAir } from './ride-air.js';
-import { drawRideEvents } from './ride-events.js';
 import { sceneWithoutFight } from './ride-fight.js';
 import { drawArrivingUnderside } from './underside.js';
 import { bandLook, drawRideFronts, drawZoneBand } from './zone-band.js';
@@ -112,7 +111,6 @@ export function drawRide(painter, { view, scene }) {
   drawRiders(painter, { view, scene, ride, art, layout });
   drawRideFronts(painter, { scene, ride, art, zones });
   drawRideLife(painter, { scene, ride, art, progress, colors: rideColors(scene.theme) });
-  drawRideEvents(painter, { scene, art, layout });
 
   drawRideAir(painter, { scene, art, progress, layout });
   drawShaft(painter, { art, layout, plane: 'front' });

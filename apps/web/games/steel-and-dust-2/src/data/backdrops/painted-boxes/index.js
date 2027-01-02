@@ -6,7 +6,6 @@ import { PREAH_VIHEAR_BOXES } from './preah-vihear.js';
 import { KOH_KER_BOXES } from './koh-ker.js';
 import { BOKOR_BOXES } from './bokor.js';
 import { KOH_RONG_BOXES } from './koh-rong.js';
-import { BANTEAY_SREI_BOXES } from './banteay-srei.js';
 import { PHNOM_DA_BOXES } from './phnom-da.js';
 import { SAMBOR_PREI_KUK_BOXES } from './sambor-prei-kuk.js';
 import { BENG_MEALEA_BOXES } from './beng-mealea.js';
@@ -25,7 +24,6 @@ export const PAINTED_BOXES = {
   'koh-ker': KOH_KER_BOXES,
   bokor: BOKOR_BOXES,
   'koh-rong': KOH_RONG_BOXES,
-  'banteay-srei': BANTEAY_SREI_BOXES,
   'phnom-da': PHNOM_DA_BOXES,
   'sambor-prei-kuk': SAMBOR_PREI_KUK_BOXES,
   'beng-mealea': BENG_MEALEA_BOXES,

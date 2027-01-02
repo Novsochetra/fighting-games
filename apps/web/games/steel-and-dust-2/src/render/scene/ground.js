@@ -13,7 +13,6 @@ import { sheetsLap } from '../tiles/sheet-lap.js';
 import { burnsFor } from './eclipse/passed-lamps.js';
 import { groundShade } from '../tiles/stretch-shading.js';
 import { drawTileStretches, tileStretches } from '../tiles/tile-stretches.js';
-import { daybreakLook } from './daybreak.js';
 import { turnShare } from './boss-turn.js';
 import { wallHoles } from './falling-blocks.js';
 import { fallsOf, sinceFall } from './last-fall.js';
@@ -47,19 +46,15 @@ function tileLook({ backdrop, tick, colors, game, mission }) {
     holes: wallHoles({ game, backdrop, mission }),
     laps: sheetsLap(game, mission),
     falls: fallsOf(game),
-    ...weatherLook(game, backdrop),
+    ...weatherLook(game),
   };
 }
 
-function weatherLook(game, backdrop) {
+function weatherLook(game) {
   return {
     burns: game && burnsFor(game),
     gusting: game ? windState(game).phase === 'gusting' || flamesLean(game) : false,
     turned: turnShare(game) > 0,
-    daybreak: daybreakLook(game, {
-      zoneScenes: backdrop?.zoneScenes,
-      dress: backdrop?.tiles?.dress,
-    }),
   };
 }
 

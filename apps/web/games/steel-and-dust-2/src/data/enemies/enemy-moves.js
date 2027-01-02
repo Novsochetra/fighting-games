@@ -23,7 +23,6 @@ import { OX_MOVES } from './moves/ox-moves.js';
 import { NAGA_MOVES } from './moves/naga-moves.js';
 import { PAIR_MOVES } from './moves/pair-moves.js';
 import { PHARAOH_MOVES } from './moves/pharaoh-moves.js';
-import { PHEH_MOVES } from './moves/pheh-moves.js';
 import { PROW_MOVES } from './moves/prow-moves.js';
 import { QUARRY_MOVES } from './moves/quarry-moves.js';
 import { QUEEN_MOVES } from './moves/queen-moves.js';
@@ -59,7 +58,6 @@ export const ENEMY_MOVES = normalizeMoves({
   ...KHLENG_MOVES,
   ...JUNGLE_MOVES,
   ...TEMPLE_MOVES,
-  ...PHEH_MOVES,
   ...RIVER_MOVES,
   ...YEAK_MOVES,
   ...SINGHA_MOVES,

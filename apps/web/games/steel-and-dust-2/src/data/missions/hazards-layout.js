@@ -5,7 +5,6 @@ import { layoutDerricks } from './derricks-layout.js';
 import { layoutLamps } from './lamps-layout.js';
 import { layoutLures, layoutLuresBelow } from './lure-layout.js';
 import { layoutFires } from './bat-stream-layout.js';
-import { layoutOilFires } from './oil-fires-layout.js';
 import { layoutFallingPlanks } from './planks-layout.js';
 import {
   layoutFallingBlocks,
@@ -66,7 +65,7 @@ export function layoutRoadProps(zoneSpecs, zones, terrain) {
   return {
     kegs: onRoad('kegs'),
     trees: onRoad('trees'),
-    campfires: [...onRoad('campfires'), ...layoutOilFires(zoneSpecs, zones, terrain)],
+    campfires: onRoad('campfires'),
     fires: layoutFires(zoneSpecs, zones, terrain),
     hammers: onRoad('hammers'),
     conveyors: layoutConveyors(zoneSpecs, zones, terrain),

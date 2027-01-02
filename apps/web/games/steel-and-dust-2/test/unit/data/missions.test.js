@@ -24,10 +24,10 @@ const bossTypes = Object.entries(ENEMY_TYPES).filter(
 
 const BAYON = MISSIONS.findIndex((mission) => mission.theme === 'bayon');
 
-describe('the twenty-eight missions', () => {
-  it('are twenty-eight, each with a theme of its own that exists, and no two that players have share a name', () => {
-    expect(MISSIONS).toHaveLength(28);
-    expect(new Set(MISSIONS.map((mission) => mission.theme)).size).toBe(28);
+describe('the twenty-seven missions', () => {
+  it('are twenty-seven, each with a theme of its own that exists, and no two that players have share a name', () => {
+    expect(MISSIONS).toHaveLength(27);
+    expect(new Set(MISSIONS.map((mission) => mission.theme)).size).toBe(27);
     const names = MISSIONS.filter(({ theme }) => RELEASED.includes(theme)).map(({ name }) => name);
     expect(new Set(names).size).toBe(RELEASED.length);
     for (const mission of MISSIONS) {
@@ -35,7 +35,7 @@ describe('the twenty-eight missions', () => {
     }
   });
 
-  it('walk through the six forests from sunrise to night, out into the desert, to the temples, across the lake, up the holy mountain, into Ta Prohm, up the cliff to the mountain temple, up the jungle pyramid, into the fog on Bokor, over to the island of Koh Rong, into the rose-stone citadel, through the flood to Phnom Da, up through the brick city, across the moat into Beng Mealea, over the baray to Neak Pean, over a dry lake to Preah Khan, up to Banteay Chhmar under the eclipse, up the hill of Phnom Banan and back to Banteay Srei at dawn', () => {
+  it('walk through the six forests from sunrise to night, out into the desert, to the temples, across the lake, up the holy mountain, into Ta Prohm, up the cliff to the mountain temple, up the jungle pyramid, into the fog on Bokor, over to the island of Koh Rong, through the flood to Phnom Da, up through the brick city, across the moat into Beng Mealea, over the baray to Neak Pean, over a dry lake to Preah Khan, up to Banteay Chhmar under the eclipse, up the hill of Phnom Banan and back to Banteay Srei at dawn', () => {
     expect(MISSIONS.slice(0, 6).map((mission) => mission.theme)).toEqual([
       'pineRidge',
       'oldGrove',
@@ -61,7 +61,6 @@ describe('the twenty-eight missions', () => {
       'kohKer',
       'bokor',
       'kohRong',
-      'banteaySrei',
       'phnomDa',
       'samborPreiKuk',
       'bengMealea',
@@ -88,10 +87,11 @@ describe('the twenty-eight missions', () => {
   });
 
   // the Steel & Dust 2 roads go on from where the road before them ended; Preah Vihear ends in open
-  // air at the cliff's edge, so Koh Ker opens on a building of its own; the
-  // new road to Banteay Srei starts in a village, at the village's gate
+  // air at the cliff's edge, so Koh Ker opens on a building of its own;
+  // Phnom Da opens on the hall of a road since taken out, and Banteay Srei at a village's gate
   const OWN_ENTRY = {
     kohKer: 'kohKerEntryDoorOut',
+    phnomDa: 'banteaySreiDoorOut',
     banteaySreiDawn: 'banteaySreiVillageDoorOut',
     tonleSap: 'stiltGateOut',
   };
@@ -136,7 +136,6 @@ describe('the twenty-eight missions', () => {
       'thmor',
       'lamplighter',
       'yutthka',
-      'pheh',
       'yeak',
       'singha',
       'ap',

@@ -13,6 +13,9 @@ export function startDuel(game, boss) {
   return boss.duel;
 }
 
+// the left end of the dock he fights on, and its floor: where the paintings of its hot floor lie
+export const dockOf = ({ y, duel }) => ({ left: duel.left, floor: y });
+
 export const duelOf = (game, boss) => boss.duel ?? startDuel(game, boss);
 
 // what an act of his says anew each tick, or it is not so: his sign on the floor (`mark`) or through the air (`line`),

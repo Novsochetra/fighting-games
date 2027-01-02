@@ -69,7 +69,7 @@ describe('whoever stands in the bat stream', () => {
 
   it('is never the boss they belong to', () => {
     const { game, left } = streamAt(120);
-    game.boss = standAt(game, spawnEnemy(game, 'pheh', left + 140), left + 140);
+    game.boss = standAt(game, spawnEnemy(game, 'khan', left + 140), left + 140);
 
     expect(movedBy(game, game.boss)).toBe(0);
   });

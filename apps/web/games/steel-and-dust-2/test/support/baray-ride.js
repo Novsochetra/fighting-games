@@ -12,8 +12,8 @@ export const DECK = 72;
 // moat crossed on a raft with nobody to fight, and a boss
 export const RIDE_SPEC = {
   name: 'The Ride',
-  theme: 'banteaySrei',
-  boss: 'pheh',
+  theme: 'kohKer',
+  boss: 'khan',
   lootFalls: true,
   reinforcements: ['knife'],
   crates: ['ration'],
@@ -72,7 +72,7 @@ export const RIDE_SPEC = {
       boats: ['ropeRaft'],
       waves: [boatIn([])],
     },
-    { label: 'The Court', boss: 'pheh' },
+    { label: 'The Court', boss: 'khan' },
   ],
 };
 

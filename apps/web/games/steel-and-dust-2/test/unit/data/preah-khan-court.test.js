@@ -6,7 +6,7 @@ import { LAKE_PROP_SETS } from '../../../src/data/lake-prop-sets.js';
 import { LAKE_SPRITES } from '../../../src/data/lake-sprites.js';
 import { KRUT_FX_SPRITES } from '../../../src/data/fx-sprites-krut.js';
 import { MISSIONS } from '../../../src/data/missions/index.js';
-import { BANTEAY_SREI } from '../../../src/data/missions/specs/20-banteay-srei.js';
+import { KOH_KER } from '../../../src/data/missions/specs/17-koh-ker.js';
 import { layoutMission } from '../../../src/data/missions/layout.js';
 import { GROUND_Y } from '../../../src/config.js';
 import { groundAt } from '../../../src/sim/stage/terrain.js';
@@ -85,8 +85,8 @@ function edgeLight(file) {
 }
 
 const bossWave = (more) =>
-  layoutMission({ ...BANTEAY_SREI, zones: [{ boss: 'krut', ground: [[-300, 0]], ...more }] }, 0)
-    .zones[0].waves[0];
+  layoutMission({ ...KOH_KER, zones: [{ boss: 'krut', ground: [[-300, 0]], ...more }] }, 0).zones[0]
+    .waves[0];
 
 describe('the Garuda Court', () => {
   it('has Krut come out of the sun on the right, and other bosses as they always did', () => {

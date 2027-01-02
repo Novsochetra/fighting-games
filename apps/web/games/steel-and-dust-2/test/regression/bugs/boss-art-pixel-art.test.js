@@ -66,6 +66,7 @@ const BOSS_EFFECTS = {
   pressureKing: [
     ...['kingHarpoon', 'kingBomb', 'kingPilot', 'kingBubble', 'kingPlate', 'kingMoss'],
     ...['kingSteamColumn', 'kingPuff', 'kingWave', 'kingSplash'],
+    ...['kingHeat', 'kingChip', 'kingStreak'],
   ],
   siegeBrute: [
     ...['siegeBullet', 'siegeFlash', 'siegeBomb', 'siegeBlast', 'siegeWave', 'siegeSmoke'],

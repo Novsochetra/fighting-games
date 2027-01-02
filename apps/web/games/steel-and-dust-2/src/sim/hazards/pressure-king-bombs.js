@@ -32,9 +32,9 @@ export const bombBox = ({ x, y }) => ({
   ...{ width: (HALF + 7) * 2, height: (HALF + 8) * 2 },
 });
 
-export function lobBomb(game, { from, to, lasts, fuse, frame }) {
+export function lobBomb(game, { from, to, lasts, fuse, frame, dock }) {
   game.projectiles.push({
-    ...{ kind: 'kingBomb', side: 'enemy', ...from, from, to, lasts, fuse, frame },
+    ...{ kind: 'kingBomb', side: 'enemy', ...from, from, to, lasts, fuse, frame, dock },
     ...{ direction: 1, speed: 0, time: 0, damage: DAMAGE, hitTargets: new Set() },
   });
 }

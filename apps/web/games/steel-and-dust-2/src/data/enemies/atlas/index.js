@@ -82,12 +82,6 @@ export const ENEMY_ATLAS = {
   djinn,
   // the greyed copy keeps the Storm Djinn's frame layout
   djinnFog: djinn,
-  // the Ash King's recoloured copy keeps Gravel Khan's frame layout, his raiders' theirs
-  khanAsh: khan,
-  lurker: assassin,
-  firepot: bomber,
-  mantlet: bulwark,
-  breaker: ox,
   falseNaga,
   furnace,
   ghoul,

@@ -74,7 +74,7 @@ const COURT = {
 
 const SPEC = {
   name: 'Her road',
-  theme: 'banteaySrei',
+  theme: 'kohKer',
   boss: 'guardian',
   reinforcements: ['knife'],
   crates: ['ration'],

@@ -4,9 +4,9 @@ import { shake } from '../fx/camera-fx.js';
 const DAMAGE = 11;
 
 // a joint in the dock's floor, `blowsIn` ticks from letting go: it throws a hero toward those that are done
-export function openJoint(game, { x, floor, blowsIn, direction }) {
+export function openJoint(game, { x, floor, blowsIn, direction, dock }) {
   game.projectiles.push({
-    ...{ kind: 'kingSteam', side: 'enemy', x, y: floor, floor, blowsIn, direction, speed: 0 },
+    ...{ kind: 'kingSteam', side: 'enemy', x, y: floor, floor, blowsIn, direction, dock, speed: 0 },
     ...{ time: 0, damage: DAMAGE, hitTargets: new Set() },
   });
 }

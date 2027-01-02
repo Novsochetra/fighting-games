@@ -9,7 +9,7 @@ import { runTicks } from '../../support/test-game.js';
 
 const originalRandom = Math.random;
 
-describe("the Pressure King's painted steam and water", () => {
+describe("the Pressure King's painted steam, water and heat", () => {
   beforeEach(() => {
     Math.random = seededRandom(5);
   });
@@ -18,8 +18,11 @@ describe("the Pressure King's painted steam and water", () => {
   });
 
   it.each([
-    ['kingPressure', ['kingSteamColumn', 'kingPuff']],
-    ['kingCrusher', ['kingWave', 'kingSplash']],
+    ['kingPressure', ['kingSteamColumn', 'kingPuff', 'kingHeat']],
+    ['kingCrusher', ['kingWave', 'kingSplash', 'kingHeat']],
+    ['kingDrillRun', ['kingHeat', 'kingChip']],
+    ['kingBombs', ['kingHeat', 'kingChip']],
+    ['kingHarpoon', ['kingStreak']],
     ['kingFlood', ['kingSplash']],
   ])('is drawn on the pixel grid through %s', (name, strips) => {
     const game = duelWithPressureKing();

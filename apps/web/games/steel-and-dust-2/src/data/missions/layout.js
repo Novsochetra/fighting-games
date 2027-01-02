@@ -6,6 +6,7 @@ import { layoutLandings } from './landings.js';
 import { layoutBoats } from './lakes.js';
 import { waterAt } from './moats.js';
 import { layoutProps, layoutWayIn, layoutWayOut } from './props-layout.js';
+import { slotOf } from './slots.js';
 import { groundAt, layoutTerrain } from './terrain.js';
 import { bossWave, spreadWaves } from './waves-layout.js';
 import { zoneExtras } from './zone-extras.js';
@@ -112,6 +113,7 @@ export function layoutMission(spec, index) {
   return {
     ...spec,
     index,
+    slot: slotOf(index),
     number: index + 1,
     length,
     zones,

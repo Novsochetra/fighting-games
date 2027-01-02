@@ -6,6 +6,7 @@ import { lobBomb } from '../../hazards/pressure-king-bombs.js';
 import { showHint } from '../../hints.js';
 import { inside, passes } from '../duel-acts.js';
 import { hotSparks, puff } from './dust.js';
+import { dockOf } from './duel.js';
 import { floorUnder } from './place.js';
 import { breathe } from './walk.js';
 
@@ -37,7 +38,10 @@ function spotsFor(game, boss) {
 
 function lob(game, boss, { spots }, i) {
   const from = bodyPoint(boss, { ahead: AHEAD + (i - 1) * IN_BOX, up: UP });
-  lobBomb(game, { from, to: spots[i], lasts: BOMBS.flies, fuse: BOMBS.fuse, frame: i });
+  lobBomb(game, {
+    ...{ from, to: spots[i], lasts: BOMBS.flies, fuse: BOMBS.fuse, frame: i },
+    dock: dockOf(boss),
+  });
   hotSparks(game, { ...from, count: 6 });
   puff(game, from);
   game.io.sfx('kingLobs', false, { x: from.x });

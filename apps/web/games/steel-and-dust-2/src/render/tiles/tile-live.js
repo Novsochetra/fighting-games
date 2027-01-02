@@ -56,19 +56,9 @@ function drawPlaying(context, { piece, look }) {
     return;
   }
 
-  const doused = isDoused(piece, look.daybreak);
   const [dx, dy] = hoverOf(piece, look.tick);
   const y = top + dy - dartOf(piece, look);
-  context.drawImage(doused ? look.daybreak.out.image : frame.image, left + dx, y);
-}
-
-// every fire going out on the same tick would read as a switch thrown, not a morning coming
-function isDoused({ art, left, top }, daybreak) {
-  if (!daybreak?.out?.ready || !daybreak.pieces.includes(art.dressName) || daybreak.age < 0) {
-    return false;
-  }
-
-  return daybreak.age >= (tileHash(left, top) % 4) * daybreak.stagger;
+  context.drawImage(frame.image, left + dx, y);
 }
 
 // birds that burst out of the crowns as a raider bursts out of cover (`flies`: how far they go a

@@ -18,7 +18,6 @@ import { PREAH_VIHEAR } from './specs/16-preah-vihear.js';
 import { KOH_KER } from './specs/17-koh-ker.js';
 import { BOKOR } from './specs/18-bokor.js';
 import { KOH_RONG } from './specs/19-koh-rong.js';
-import { BANTEAY_SREI } from './specs/20-banteay-srei.js';
 import { PHNOM_DA } from './specs/21-phnom-da.js';
 import { SAMBOR_PREI_KUK } from './specs/22-sambor-prei-kuk.js';
 import { BENG_MEALEA } from './specs/24-beng-mealea.js';
@@ -49,7 +48,6 @@ export const MISSION_SPECS = [
   KOH_KER,
   BOKOR,
   KOH_RONG,
-  BANTEAY_SREI,
   PHNOM_DA,
   SAMBOR_PREI_KUK,
   BENG_MEALEA,

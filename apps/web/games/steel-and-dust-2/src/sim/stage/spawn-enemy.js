@@ -34,7 +34,7 @@ function bossTitle(game, boss) {
 // a kit may give its boss more health against two heroes (`hpForTwo`)
 function growBossHp(game, boss) {
   const { hp: ownHp, twin } = boss.def;
-  const alone = bossHpOn(game.missionIndex, twin ? ownHp * PAIR_HP_SHARE : ownHp);
+  const alone = bossHpOn(missionOf(game).slot, twin ? ownHp * PAIR_HP_SHARE : ownHp);
   const more = (game.partner && BOSS_KITS[boss.kind]?.hpForTwo) || 1;
   const hp = Math.round(alone * more);
   Object.assign(boss, { hp, maxHp: hp, hpLag: hp });

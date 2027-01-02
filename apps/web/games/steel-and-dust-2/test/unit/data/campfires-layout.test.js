@@ -6,18 +6,17 @@ import { groundAt } from '../../../src/data/missions/terrain.js';
 // a keg this close to a fire would read as one lit by it
 const CLEAR_OF_KEGS = 60;
 const CLEAR_OF_CRATES = 30;
-// a deck higher than this over a fire is out of its flames' reach (the decks over the burning oil
-// of Banteay Srei's galleries)
+// a deck higher than this over a fire is out of its flames' reach
 const FLAMES_REACH = CAMPFIRE.height + 16;
 
 const placed = MISSIONS.flatMap((mission) =>
   mission.campfires.map((fire) => ({ mission, fire, label: `${mission.name} fire at ${fire.x}` })),
 );
 
-const CAMPS = new Set(['Raider Camp', 'Koh Rong', 'Banteay Srei']);
+const CAMPS = new Set(['Raider Camp', 'Koh Rong']);
 
 describe('the campfires on the roads', () => {
-  it("burn only on the roads with a raiders' camp and in the citadel's burning galleries, one to each of the Raider Camp's fights", () => {
+  it("burn only on the roads with a raiders' camp, one to each of the Raider Camp's fights", () => {
     const camp = MISSIONS.find((mission) => mission.name === 'Raider Camp');
 
     expect(placed.every(({ mission }) => CAMPS.has(mission.name))).toBe(true);

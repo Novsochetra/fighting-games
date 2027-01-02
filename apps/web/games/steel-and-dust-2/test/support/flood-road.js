@@ -5,9 +5,9 @@ import { layoutMission } from '../../src/data/missions/layout.js';
 // dressing, and a court for a boss
 const FIELDS = {
   label: 'Drowned Fields',
-  scene: 'moat',
+  scene: 'fields',
   screens: 3,
-  tiles: 'bs-moat',
+  tiles: 'pd-fields',
   ground: [
     [-300, 0],
     [52, 0],
@@ -47,9 +47,9 @@ const FIELDS = {
 
 const VILLAGE = {
   label: 'Stilt Village',
-  scene: 'moat',
+  scene: 'fields',
   screens: 3,
-  tiles: 'bs-moat',
+  tiles: 'pd-fields',
   ground: [
     [-300, 32],
     [108, 32],
@@ -76,7 +76,7 @@ const VILLAGE = {
   platforms: [
     { at: 324, width: 32, top: 40, kind: 'tile', depth: 16, solid: true },
     // a raft on the flooded yard, which goes under a while after it is stood on
-    { at: 644, width: 32, top: -4, floats: 8, sinks: 45, kind: 'bsPlankBridge' },
+    { at: 644, width: 32, top: -4, floats: 8, sinks: 45, kind: 'pdBambooRaft' },
   ],
   waves: [
     { kinds: ['knife', 'grunt', 'sling'], at: 140 },
@@ -90,8 +90,8 @@ const VILLAGE = {
 const COURT = {
   label: 'Court',
   scene: 'court',
-  boss: 'pheh',
-  tiles: 'bs-terrace',
+  boss: 'khan',
+  tiles: 'pd-court',
   ground: [
     [-300, 48],
     [384, 48],
@@ -101,8 +101,8 @@ const COURT = {
 
 export const FLOOD_SPEC = {
   name: 'Flood Lab',
-  theme: 'banteaySrei',
-  boss: 'pheh',
+  theme: 'phnomDa',
+  boss: 'khan',
   reinforcements: ['knife'],
   crates: ['ration'],
   props: [],

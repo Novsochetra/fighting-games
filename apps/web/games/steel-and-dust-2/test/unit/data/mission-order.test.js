@@ -29,15 +29,15 @@ describe('the order of the missions', () => {
     expect(new Set(numbers.values()).size).toBe(names.length);
   });
 
-  // a saved run holds its mission's index, and the boss's health and the loot go by it: a mission put
-  // in before one players have would open saved runs on another road
+  // a saved run holds its mission's slot, and the boss's health and the loot go by it: a mission put in
+  // or taken out before one players have would open saved runs on another road
   it('never moves a mission that players have', () => {
-    const indexes = RELEASED.map((theme) => [
+    const slots = RELEASED.map((theme) => [
       theme,
-      MISSIONS.findIndex((mission) => mission.theme === theme),
+      MISSIONS.find((mission) => mission.theme === theme).slot,
     ]);
 
-    expect(Object.fromEntries(indexes)).toEqual({
+    expect(Object.fromEntries(slots)).toEqual({
       phnomDa: 20,
       samborPreiKuk: 21,
       bengMealea: 22,

@@ -1,6 +1,6 @@
 import { MISSIONS } from '../../src/data/missions/index.js';
 import { layoutMission } from '../../src/data/missions/layout.js';
-import { BANTEAY_SREI } from '../../src/data/missions/specs/20-banteay-srei.js';
+import { KOH_KER } from '../../src/data/missions/specs/17-koh-ker.js';
 
 // a court for Krut's fight that no road lists: two high perches, a low one before his niche, two stones
 // to stand behind and a storm at each end, on the ground of the plan's court
@@ -37,7 +37,7 @@ const COURT = {
 };
 
 const SPEC = {
-  ...BANTEAY_SREI,
+  ...KOH_KER,
   name: 'Krut court',
   boss: 'krut',
   reinforcements: ['runner', 'shield'],

@@ -7,7 +7,7 @@ const ambushesIn = (mission) =>
     .flatMap((zone) => zone.waves.filter((wave) => wave.ambush))
     .map((wave) => [mission.name, wave.ambush]);
 
-describe('the ambushes of the twenty-eight missions', () => {
+describe('the ambushes of the twenty-seven missions', () => {
   it('ambush from overhead on every road with trees or towers to wait on, out of the sand on the desert ones, by boat on the lake, the old canal and the baray, out of the flood and the pools of Neak Pean, from behind cover on the roads from the jungle pyramid on, all three on the way to Preah Khan, from cover and off the moat at Banteay Chhmar, from cover and out of a berth on Phnom Banan, and out of the trees and the moat at Banteay Srei', () => {
     expect(MISSIONS.flatMap(ambushesIn)).toEqual([
       ['Pine Ridge', 'drop'],
@@ -26,7 +26,6 @@ describe('the ambushes of the twenty-eight missions', () => {
       ...Array(12).fill(['Koh Ker', 'hide']),
       ...Array(11).fill(['Bokor Mountain', 'hide']),
       ...Array(13).fill(['Koh Rong', 'hide']),
-      ...Array(8).fill(['Banteay Srei', 'hide']),
       // the fields, the canal, the village, the cut, the cave and the terraces, zone by zone
       ...[
         ...['hide', 'surface', 'surface'],
@@ -66,7 +65,7 @@ describe('the ambushes of the twenty-eight missions', () => {
       ...Array(6).fill(['Banteay Chhmar', 'hide']),
       // the riverbank, the bridge, the stair, the shrine cave and the deep
       ...['hide', 'berth', 'hide', 'hide', 'hide', 'hide'].map((ambush) => ['Phnom Banan', ambush]),
-      // the new Banteay Srei: out of the moat's leaning tree, up out of its water, and out of the
+      // Banteay Srei: out of the moat's leaning tree, up out of its water, and out of the
       // flowering tree of the courts
       ...['drop', 'surface', 'drop'].map((ambush) => ['Banteay Srei', ambush]),
     ]);

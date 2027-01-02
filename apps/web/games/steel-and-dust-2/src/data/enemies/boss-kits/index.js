@@ -15,7 +15,6 @@ import { KRUT_KIT } from './krut.js';
 import { OX_KIT } from './ox.js';
 import { NAGA_KIT } from './naga.js';
 import { PHARAOH_KIT } from './pharaoh.js';
-import { PHEH_KIT } from './pheh.js';
 import { PRESSURE_KING_KIT } from './pressure-king.js';
 import { QUEEN_KIT } from './queen.js';
 import { HIVE_TITAN_KIT } from './hive-titan.js';
@@ -46,7 +45,6 @@ export const BOSS_KITS = {
   // the Lamplighter fights with the Storm Djinn's kit until his own moves are made
   lamplighter: DJINN_KIT,
   yutthka: YUTTHKA_KIT,
-  pheh: PHEH_KIT,
   yeak: YEAK_KIT,
   singha: SINGHA_KIT,
   singhaMoss: SINGHA_MOSS_KIT,

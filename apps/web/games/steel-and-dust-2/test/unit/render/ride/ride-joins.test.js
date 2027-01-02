@@ -11,7 +11,7 @@ const lower = { kit: kit('lower'), cameraX: 0, offsetY: 120 };
 function kitsDrawn(seams, zones = { lower, upper }) {
   const { context, log } = createRecordingContext(null);
   const art = { shaft: { seams } };
-  const scene = { theme: 'banteaySrei', game: { terrain: {} } };
+  const scene = { theme: 'samborPreiKuk', game: { terrain: {} } };
 
   drawJoins(createPainter(context), { scene, ride, ...zones, art });
 

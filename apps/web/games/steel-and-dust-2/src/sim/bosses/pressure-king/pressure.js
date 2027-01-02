@@ -3,6 +3,7 @@ import { heroNear } from '../../coop/heroes.js';
 import { shake } from '../../fx/camera-fx.js';
 import { openJoint } from '../../hazards/pressure-king-steam.js';
 import { passes, shareOf } from '../duel-acts.js';
+import { dockOf } from './duel.js';
 import { floorAt } from './place.js';
 import { breathe } from './walk.js';
 
@@ -22,7 +23,7 @@ function openJoints(game, boss, act) {
     const x = duel.left + wide * (at + 0.5);
     openJoint(game, {
       ...{ x, floor: floorAt(game, x), blowsIn: PRESSURE.first + i * every },
-      direction: isFromLeft ? -1 : 1,
+      ...{ direction: isFromLeft ? -1 : 1, dock: dockOf(boss) },
     });
   }
 

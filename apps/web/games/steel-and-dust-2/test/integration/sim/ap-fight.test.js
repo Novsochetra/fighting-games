@@ -10,8 +10,8 @@ import { runTicks } from '../../support/test-game.js';
 const originalRandom = Math.random;
 const LONGEST = 180 * 60;
 const SEEDS = [1, 2, 3, 4, 5];
-const OWN_ROAD = MISSIONS.findIndex(({ boss }) => boss === 'ap');
-const HP = bossHpOn(Math.max(OWN_ROAD, 20), ENEMY_TYPES.ap.hp);
+const OWN_ROAD = MISSIONS.find(({ boss }) => boss === 'ap');
+const HP = bossHpOn(OWN_ROAD.slot, ENEMY_TYPES.ap.hp);
 
 let leave = () => {};
 afterEach(() => {
