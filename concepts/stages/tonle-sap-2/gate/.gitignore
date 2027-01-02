@@ -1,0 +1,3 @@
+# the paintings stay out of git; chatgpt/README.md says where they are
+chatgpt/**/*.png
+shown/

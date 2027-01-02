@@ -1,0 +1,22 @@
+Please paint TWO pictures with your image tool, one after the other, each 1536x1024 (wide): two different tries of the same thing, the small gatehouse a mission of a pixel art game starts at. In this game the hero walks from left to right, so the door must face to the RIGHT SIDE, never to the viewer.
+
+First LOOK at these three pictures:
+1. /Users/sochetranov/Documents/workspace/personal/fighting-games/.claude/worktrees/tonle-sap-gate/concepts/stages/tonle-sap-2/gate/chatgpt/side-doors.png : two gates of this game. COPY THEIR VIEW EXACTLY: how the building is turned, where the door is, how the steps run down to the right. Only the view, not their look.
+2. /Users/sochetranov/Documents/workspace/personal/fighting-games/.claude/worktrees/tonle-sap-gate/concepts/stages/tonle-sap-2/gate/chatgpt/old-gate.png : the gate we have now. KEEP ITS LOOK: rough old field stones, the ragged straw roof on short posts, the worn timber, the water jar, its colours. Only its view is wrong: its door looks at the viewer.
+3. /Users/sochetranov/Documents/workspace/personal/fighting-games/.claude/worktrees/tonle-sap-gate/concepts/stages/tonle-sap-2/gate/chatgpt/start-now.png : the place in the game, a fishing village on a great lake in a golden evening. Match its light, its stone bank and its chunky pixels.
+Do not change any file. Do not repaint or paste anything by script: each picture comes whole from the image tool. Leave them where the tool puts them.
+
+THE VIEW, the most important thing: a THREE-QUARTER VIEW of the building's corner, as in picture 1. Two walls are seen:
+- LEFT, the LONG SIDE WALL, turned to the viewer: about 560 wide. It has NO DOOR. Rough stones of many sizes, one small square window with wooden bars, a fishing net hung to dry under the roof's edge, a round water jar and a woven fish trap at its foot.
+- RIGHT, the NARROW END WALL, turned away to the right, so it is seen at a slant and looks narrow: about 270 wide. It holds THE ONLY DOOR: an open doorway, about 170 wide and 390 tall, plain flat very dark brown inside (#1c130d), nothing in it, no door leaf. Crooked timber posts and a heavy timber lintel round it, turned to the right with the wall.
+- From the door three low worn stone STEPS run DOWN TO THE RIGHT, seen from the side like stairs in a side-view game, about 200 wide and 90 tall in all, and end at the far right on the ground. Someone who comes out of the door walks away to the right.
+- The building, its low stone foot and the steps stand on ONE FLAT GROUND LINE. No floor is seen, no ground, no water, no shadow on the ground.
+
+THE THING: THE LAKE VILLAGE'S OLD GATEHOUSE, one free-standing piece on flat magenta #FF00FF, about 1080 wide with its steps and 880 tall. Thick low stone walls, a big sagging straw roof over them, ragged at its edges, with two or three holes, held on short crooked posts, its ridge tied with bamboo; the roof hangs over the long wall and over the door. Dry reeds at the left corner. A coil of rope on a peg.
+
+LIGHT: warm low evening sun from the UPPER LEFT, pale straw-gold edges on the left and on top; the door wall a little darker but clear to read; shade in olive-brown and deep warm brown, never purple, never pure black. Calm, dusty colours, not orange.
+STYLE: true 16-bit pixel art with BIG CHUNKY PIXELS. One drawn pixel is a square of exactly 8 picture pixels, hard edges, big clear shapes, clean clusters, few shades with clear steps, a dark outline broken where the light falls. No blur, no soft glow, no see-through parts, no gradient, no loose single pixels, no letters, no people. About 24 colours in all. Nothing touches the picture's edge.
+
+Picture 1 exactly so. Picture 2: the same gatehouse and the same view, with the long side wall lower and partly fallen in at its left end, and the roof more worn.
+
+Before you finish, look at each picture: if the door looks straight at the viewer, or the steps come toward the viewer, paint it again.

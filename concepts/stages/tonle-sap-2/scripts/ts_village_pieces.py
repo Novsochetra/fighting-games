@@ -55,9 +55,7 @@ CUTS = {
     'lotus': ('things', (1084, 808, 1512, 1008), 6.5),
 }
 
-# the door the road starts at, painted more orange than the village
-GATE, GATE_LIGHT, GATE_COLOURS = ('gatehouse', (228, 52, 1304, 932), 9), {'multiply': (0.97, 0.99, 0.98), 'saturation': 0.74}, 26
-# its boards were painted green in the shade, which shows once there is light on them
+# the smoke house's boards were painted green in the shade, which shows once there is light on them
 ROOM, WARMER = (176, 412, 1352, 686), (1.16, 0.97, 0.86)
 
 
@@ -84,8 +82,6 @@ if __name__ == '__main__':
     plants = {name: part(name, PLANTS) for name in GREEN}
     made = {
         **dict(zip(near, pixelized('village-pieces', list(near.values()), COLOURS))),
-        # its own sheet: it came later, and the other pieces keep their colours
-        'gatehouse': pixelized('village-gate', [cut('village', *GATE, GATE_LIGHT)], GATE_COLOURS)[0],
         **dict(zip(plants, pixelized('village-plants', list(plants.values()), PLANT_COLOURS))),
     }
     OUT.mkdir(parents=True, exist_ok=True)

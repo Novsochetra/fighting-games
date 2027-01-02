@@ -43,15 +43,17 @@ function doorPair([kind, door]) {
 
 const BY_KIND = Object.fromEntries(Object.entries(DOORS).flatMap(doorPair));
 
-// the gatehouse of the Tonle Sap's village stands at the start of its road alone, seen from the front:
-// painted one pixel to one of the world's, so each is two by two here
+// the gatehouse of the Tonle Sap's village stands at the start of its road alone, painted one pixel to
+// one of the world's, so each is two by two here (concepts/stages/tonle-sap-2/gate/scripts/gate.py); the
+// screen's edge cuts the back of it, so the house goes on behind the hero
+const STILT_GATE_OFF_SCREEN = 96;
 const STILT_GATE = {
   file: 'doors/stilt-gate-out.png',
-  width: 238,
-  paintedRight: 238,
-  feetX: WAY_IN_FEET_X,
-  feetY: 196,
-  doorway: { opening: [86, 82, 134, 184], steps: [236, 136], dark: true },
+  width: 276,
+  paintedRight: 276,
+  feetX: WAY_IN_FEET_X + STILT_GATE_OFF_SCREEN,
+  feetY: 186,
+  doorway: { opening: [186, 78, 208, 152], steps: [276, 242], dark: true },
 };
 
 // Ta Prohm's old entrance stands at the start of its road alone, its great face and its door turned
