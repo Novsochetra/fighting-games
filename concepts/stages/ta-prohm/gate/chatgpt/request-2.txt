@@ -1,0 +1,25 @@
+Please paint TWO pictures with your image tool, one after the other, each 1024x1536 (tall): two different tries of the same thing, the gate a mission of a pixel art game starts at. Your last two gates were beautiful, but the door looked at the viewer. In this game the hero walks from left to right, so the door must face to the RIGHT SIDE.
+
+First LOOK at these three pictures:
+1. /Users/sochetranov/Documents/workspace/personal/fighting-games/.claude/worktrees/ta-prohm-gate/concepts/stages/ta-prohm/gate/chatgpt/side-doors.png : two gates of this game. COPY THEIR VIEW EXACTLY: how the building is turned, where the door is, how the steps run down to the right. Only the view, not their look.
+2. /Users/sochetranov/Documents/workspace/personal/fighting-games/.claude/worktrees/ta-prohm-gate/concepts/stages/ta-prohm/gate/chatgpt/gate-2.png : your last gate. KEEP ITS LOOK: the stone, the great calm face, the heavy pale roots, the ferns, the fallen lotus stones, the red laterite blocks. Only its view is wrong.
+3. /Users/sochetranov/Documents/workspace/personal/fighting-games/.claude/worktrees/ta-prohm-gate/concepts/stages/ta-prohm/gate/chatgpt/start-now.png : the place in the game. Match its light and its stone. The small temple door cut off at the far left is the old one and goes away.
+Do not change any file. Do not repaint or paste anything by script: each picture comes whole from the image tool. Leave them where the tool puts them.
+
+THE VIEW, the most important thing: a THREE-QUARTER VIEW of a building's corner, as in picture 1. Two walls are seen:
+- LEFT, the LONG SIDE WALL, turned to the viewer: about 400 wide. It has NO DOOR. Only stone blocks and one small false window with stone bars, half covered by roots.
+- RIGHT, the NARROW FRONT WALL, turned away to the right, so it is seen at a slant and looks narrow: about 300 wide. It holds THE ONLY DOOR: an open doorway, about 150 wide and 400 tall, plain flat very dark brown inside (#17120f), nothing in it, no door leaf. Carved posts, a carved lintel and a small carved gable of leaves over it, all turned to the right with the wall.
+- From the door a short flight of three or four worn stone STEPS runs DOWN TO THE RIGHT, seen from the side like stairs in a side-view game, and ends at the far right on the ground. Someone who comes out of the door walks away to the right.
+- The building, its low base and the steps stand on ONE FLAT GROUND LINE. No floor is seen, no ground, no shadow on the ground.
+
+THE THING: THE OLD ENTRANCE GATE OF TA PROHM, a free-standing ruin on flat magenta #FF00FF, about 960 wide with its steps and 1200 tall.
+- Over the walls the tower: ONE GREAT CALM STONE FACE of the old Khmer kings, eyes closed, a soft smile, built of big stone blocks whose joints run through it, a low broken crown of lotus petals on top. THE FACE LOOKS TO THE RIGHT TOO, in three-quarter view, the same way as the door: nose and mouth point to the right, one ear is seen on the left. About 420 wide.
+- A STRANGLER FIG holds the gate: thick pale cream roots run from the top down over the crown's left side, behind the ear, over the long side wall to its foot. They cover no part of the eyes, nose, mouth, doorway or steps. One thin root hangs beside the door.
+- Red-brown laterite blocks and grey sandstone in the long wall, its left end broken. Moss and small ferns in the joints, a few hanging vines.
+
+LIGHT: warm low sun from the UPPER LEFT, pale cream edges on the left and on top; the door wall a little darker but clear to read; shade in cool grey-teal and deep brown, never purple, never pure black.
+STYLE: true 16-bit pixel art. One drawn pixel is a square of exactly 4 picture pixels, hard edges, big clear shapes, clean clusters, few shades with clear steps, a dark outline broken where the light falls. No blur, no soft glow, no see-through parts, no gradient, no loose single pixels, no letters, no people. About 28 colours in all. Nothing touches the picture's edge.
+
+Picture 1 exactly so. Picture 2: the same gate and the same view, with the long side wall shorter and lower, and more fallen stones on it.
+
+Before you finish, look at each picture: if the door looks straight at the viewer, or the steps come toward the viewer, paint it again.

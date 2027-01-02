@@ -1,0 +1,17 @@
+Please paint TWO pictures with your image tool, one after the other, each 1024x1536 (tall): two different tries of the same thing, the gate a mission of a pixel art game starts at.
+
+First LOOK at this picture of the game: /Users/sochetranov/Documents/workspace/personal/fighting-games/.claude/worktrees/ta-prohm-gate/concepts/stages/ta-prohm/gate/chatgpt/start-now.png
+It is the start of the mission in Ta Prohm, the temple the forest took back, late in the afternoon. The small temple door cut off at the far left is the wrong one and goes away: your gate takes its place. Match the stone, the moss, the light and the drawing style of the pale temple and the stone naga in the middle of that picture.
+Do not change any file. Do not repaint or paste anything by script: each picture comes whole from the image tool. Leave them where the tool puts them.
+
+THE THING: THE OLD ENTRANCE GATE OF TA PROHM, one free-standing building on flat magenta #FF00FF, seen PERFECTLY FLAT FROM THE FRONT, no perspective, no side wall, no floor. About 900 wide and 1180 tall, its foot one level line. From bottom to top:
+1. One low worn stone step along the whole foot, 50 tall.
+2. In the middle an OPEN DOORWAY, 200 wide and 400 tall, plain flat very dark brown inside (#17120f), nothing in it, no door leaf. Carved sandstone posts at both sides, a carved lintel over it.
+3. Left and right of the door short thick walls of red-brown laterite blocks and grey sandstone, broken off at uneven heights, a few blocks missing, the left one taller than the right one.
+4. Over the lintel the tower, narrower than the walls: ONE GREAT CALM STONE FACE of the old Khmer kings, eyes closed, a soft smile, built of big stone blocks whose joints run through it, a low broken crown of lotus petals on top. The face is the first thing one sees: about 420 wide.
+5. A STRANGLER FIG holds the gate: from the top left thick pale cream roots run down over the crown's left side, past the face without covering its eyes or mouth, along the left post and down to the step; one thin root hangs over the right corner. Moss and small ferns in the joints, a few hanging vines.
+
+LIGHT: warm low sun from the UPPER LEFT, pale cream edges on the left and on top, shade in cool grey-teal and deep brown on the right, never purple, never pure black.
+STYLE: true 16-bit pixel art. One drawn pixel is a square of exactly 4 picture pixels, hard edges, big clear shapes, clean clusters, few shades with clear steps, a dark outline broken where the light falls. No blur, no soft glow, no see-through parts, no gradient, no loose single pixels, no letters, no people. About 28 colours in all. Nothing touches the picture's edge.
+
+Picture 1 exactly so. Picture 2: the same gate, but wider and heavier roots, and the crown has fallen on the right side.

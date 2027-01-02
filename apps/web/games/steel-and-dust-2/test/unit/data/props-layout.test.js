@@ -17,12 +17,14 @@ const leftEdge = ({ kind, x }) => x - PROP_SPRITES[kind].feetX / RENDER_SCALE;
 
 describe("a road's way out and way in", () => {
   // Preah Vihear ends in open air at the cliff's edge, so Koh Ker opens on a building of its own;
-  // Phnom Da opens on the hall of a road since taken out, and Banteay Srei at a village's gate
+  // Phnom Da opens on the hall of a road since taken out, Banteay Srei at a village's gate,
+  // and Ta Prohm at its own, as its players come from the Tonle Sap and never saw Phnom Kulen's
   const OWN_ENTRY = {
     kohKer: 'kohKerEntryDoorOut',
     phnomDa: 'banteaySreiDoorOut',
     banteaySreiDawn: 'banteaySreiVillageDoorOut',
     tonleSap: 'stiltGateOut',
+    taProhm: 'taProhmGateOut',
   };
 
   it("opens every road of the first game on its own door turned round, a sequel's on the last road's way out", () => {

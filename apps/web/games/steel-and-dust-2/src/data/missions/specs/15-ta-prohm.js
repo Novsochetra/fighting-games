@@ -17,7 +17,7 @@ export const TA_PROHM = {
   // the fallen trunk, the road from the roofs into the court
   pieces: [{ kind: 'tpTrunk', zone: 2, at: 1500 }],
   lakeProps: 'taProhm',
-  entry: 'phnomKulenDoorOut',
+  entry: 'taProhmGateOut',
   endWall: 'tpDoor',
   zones: [TEMPLE_YARD, ROOT_TUNNELS, GALLERY_ROOF, GREAT_TREE],
 };
