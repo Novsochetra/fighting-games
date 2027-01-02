@@ -2,7 +2,7 @@
   "id": "steel-and-dust-2",
   "title": "Steel & Dust 2",
   "tagline": "Pixel brawler",
-  "description": "Fight through the monsoon flood to the old brick tower on Phnom Da, then up through Sambor Prei Kuk, a city of brick older than Angkor, into Beng Mealea, the temple that fell and was never put up again, over the water to Neak Pean, a small island temple where a machine from another world has woken in the deepest pool, on into a dust storm at Preah Khan of Kampong Svay, to Banteay Chhmar, where the sun goes dark and a machine from beyond the sky comes to eat it, up the hill of Phnom Banan, through its bat caves to five towers where a machine that bends weight itself has come down, to Banteay Srei at dawn, a small temple of rose stone with something not of this earth buried under it, and last out on the great lake, the Tonle Sap, to a ship that fell from the stars and the diving machine that sleeps in its pool. Pick one of thirteen heroes and cross drowned fields, a stilt village, two old moats, a ruin held up by fig roots, the roofs of a fallen gallery, a lake on a racing raft, a dry lake on a war elephant, a moat on a stone war boat, a hanging bamboo bridge, a temple court whose floor gives way and the open lake from boat to boat to the boss at the end of each road, alone or with a friend beside you on one screen. More missions are on the way.",
+  "description": "Fight through the monsoon flood to the old brick tower on Phnom Da, then up through Sambor Prei Kuk, a city of brick older than Angkor, into Beng Mealea, the temple that fell and was never put up again, over the water to Neak Pean, a small island temple where a machine from another world has woken in the deepest pool, on into a dust storm at Preah Khan of Kampong Svay, to Banteay Chhmar, where the sun goes dark and a machine from beyond the sky comes to eat it, up the hill of Phnom Banan, through its bat caves to five towers where a machine that bends weight itself has come down, to Banteay Srei at dawn, a small temple of rose stone with something not of this earth buried under it, out on the great lake, the Tonle Sap, to a ship that fell from the stars and the diving machine that sleeps in its pool, and last into Ta Prohm, the temple the forest took back, where a war machine with a furnace on its back comes down out of the sky. Pick one of thirteen heroes and cross drowned fields, a stilt village, two old moats, a ruin held up by fig roots, the roofs of a fallen gallery, a lake on a racing raft, a dry lake on a war elephant, a moat on a stone war boat, a hanging bamboo bridge, a temple court whose floor gives way, the open lake from boat to boat and root tunnels under the great trees to the boss at the end of each road, alone or with a friend beside you on one screen. More missions are on the way.",
   "genre": "Beat 'em up",
   "players": "1-2 players",
   "year": 2026,
@@ -27,7 +27,7 @@
       { "id": "nightviper", "name": "Night Viper" },
       { "id": "blossomronin", "name": "Blossom Ronin" }
     ],
-    "missions": 9,
+    "missions": 10,
     "difficulties": ["Easy", "Normal", "Hard"],
     "maxPointsPerSecond": 1000
   }

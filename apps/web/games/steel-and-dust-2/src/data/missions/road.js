@@ -13,6 +13,7 @@ export const RELEASED = [
   'phnomBanan',
   'banteaySreiDawn',
   'tonleSap',
+  'taProhm',
 ];
 
 const indexOfTheme = (theme) => MISSIONS.findIndex((mission) => mission.theme === theme);
