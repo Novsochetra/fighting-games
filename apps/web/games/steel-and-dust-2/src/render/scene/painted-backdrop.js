@@ -85,7 +85,6 @@ export function loadPaintedBackdrop(loaders, spec) {
     eclipse: loadEclipse(loaders, spec),
     bats: loadBatStream(loaders, spec),
     nestTree: spec.nestTree,
-    fighterLight: spec.fighterLight ?? false,
     propsInLight: spec.propsInLight ?? false,
     ...loadTileRoad(loaders, spec),
   };

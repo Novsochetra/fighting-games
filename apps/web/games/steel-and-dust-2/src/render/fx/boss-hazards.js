@@ -24,6 +24,7 @@ import { SIGNAL_TYRANT_DRAWERS } from './signal-tyrant-hazards.js';
 import { drawDustDevil, drawStormStrike, drawThunderBolt } from './storm-hazards.js';
 import { drawCanopic, drawCurseMark, drawMirageBolt, drawScarabs } from './temple-hazards.js';
 import { GRAVITY_WARDEN_DRAWERS } from './gravity-warden-hazards.js';
+import { PRESSURE_KING_DRAWERS } from './pressure-king-hazards.js';
 import { drawGlob, drawPuddle } from './venom-hazards.js';
 import { drawChainHook, drawRift } from './warden-hazards.js';
 import { drawPerchShadow, drawRoarWave } from './sambor-hazards.js';
@@ -72,4 +73,5 @@ export const BOSS_HAZARD_DRAWERS = {
   duskStone: drawDuskStone,
   ...GRAVITY_WARDEN_DRAWERS,
   ...SIGNAL_TYRANT_DRAWERS,
+  ...PRESSURE_KING_DRAWERS,
 };

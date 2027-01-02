@@ -7,6 +7,7 @@ import { isSun } from './gravity-warden-sun.js';
 import { isFeather } from './krut-feather-back.js';
 import { LATE_BOSS_RULES } from './late-boss-rules.js';
 import { MOAT_RULES } from './moat-rules.js';
+import { isKingBomb } from './pressure-king-bombs.js';
 import { SAMBOR_RULES } from './sambor-rules.js';
 import { QUARRY_RULES } from './stone-sack.js';
 import { STORM_RULES } from './storm-rules.js';
@@ -142,5 +143,7 @@ export const SHOT_RULES = {
 export function isDeflectable(shot) {
   const thrown = (shot.kind === 'knife' || shot.kind === 'bolt') && shot.side === 'enemy';
 
-  return (thrown && !shot.stuckIn) || isFeather(shot) || isSun(shot) || isKnot(shot);
+  return (
+    (thrown && !shot.stuckIn) || isFeather(shot) || isSun(shot) || isKnot(shot) || isKingBomb(shot)
+  );
 }

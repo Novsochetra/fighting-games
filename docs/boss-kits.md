@@ -446,3 +446,12 @@ What came back for Khan, and what the cleaning had to fix (worth asking for in t
     Signal**, three rows of columns with the gap in another place each time. No stone of the temple
     is struck or broken. Beaten, his lamps go dark, and then his ship's. Over the dig every hero's
     ultimate runs on the slab (`terrain.paved`).
+22. **Pressure King** (the Tonle Sap): done, a diving machine from another world with a small pilot behind
+    its round window. A blow counts half while the window is shut and double while it is open
+    (`sim/bosses/pressure-king/`). It walks between three places and strikes from them, each kind once
+    before any comes again: a harpoon flies low on its cable, the claw falls on a mark and sends a wave
+    each way, it runs the whole floor and sticks fast with its window open, three depth bombs fall on
+    marks and one struck flies back into the window, the joints of the floor blow steam one after
+    another. Under half strength it is faster and throws two harpoons; below 35% the lake comes over
+    the floor and lightning strikes it three times, which only the two ledges are out of, and where
+    there is no ledge it never does so. Beaten, it sits down dark and the pilot flies off in a bubble.

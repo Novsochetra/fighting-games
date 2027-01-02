@@ -5,8 +5,10 @@ import { createFighter } from '../fighters/create-fighter.js';
 import { refreshPose } from '../pose/refresh-pose.js';
 import { groundAt } from '../stage/terrain.js';
 import { selectMission } from '../stage/flow.js';
+import { missionOf } from '../stage/mission.js';
 
-// the road before a mission's first fight: flat, and no raider of its own comes there
+// on the road before a mission's first fight, or from where the mission says (`demoFrom`): flat, and no
+// raider of its own comes there
 const HERO_X = 96;
 const NEAR = [22];
 const TOUGH = 9999;
@@ -31,6 +33,16 @@ const withoutTerraces = (terrain) => ({
   platforms: terrain.platforms.filter(({ bare }) => !bare),
 });
 
+// the zones behind the place are over, so none of them starts a fight there
+function standAt(game, from) {
+  const { player, camera, stage, terrain } = game;
+  const { zones } = missionOf(game);
+  player.x = from + HERO_X;
+  player.y = groundAt(terrain, player.x);
+  camera.x = from;
+  Object.assign(stage, { roadFrom: from, zoneIndex: zones.findIndex(({ at }) => at > player.x) });
+}
+
 export function setUpDemo(game, demo) {
   selectMission(game, game.missionIndex);
   Object.assign(game, {
@@ -39,10 +51,10 @@ export function setUpDemo(game, demo) {
     ultMeter: ULT_MAX,
     openGround: withoutTerraces(game.terrain),
   });
-  game.player.x = HERO_X;
+  standAt(game, missionOf(game).demoFrom ?? 0);
 
   const { raiders = NEAR } = demo;
-  raiders.forEach((offset) => placeRaider(game, HERO_X + offset));
+  raiders.forEach((offset) => placeRaider(game, game.player.x + offset));
 }
 
 // a game of its own beside the player's, on the same road, that makes no sound and saves nothing

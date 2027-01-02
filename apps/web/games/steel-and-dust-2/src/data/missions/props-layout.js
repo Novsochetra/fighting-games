@@ -8,7 +8,6 @@ const ENTRY_X = 10;
 
 // a road whose light is far from the last one's lays its way in in its own light
 const ENTRY_LIGHTS = {
-  entryAtNight: 'NightOut',
   entryInMist: 'MistOut',
   entryAtDusk: 'DuskOut',
   entryAtDawn: 'DawnOut',
@@ -66,12 +65,11 @@ function stepsOf(wall, [foot, head], sill) {
 // a door's steps up to it
 export function doorwayOf(wall) {
   const sprite = PROP_SPRITES[wall.kind];
-  const { opening, dark = false, side = false, steps } = sprite.doorway;
+  const { opening, dark = false, steps } = sprite.doorway;
   const [left, top, right, bottom] = opening.map((pixels) => pixels / RENDER_SCALE);
   const x = leftOf(wall) + left;
   const shown = { x, y: topOf(wall) + top, width: right - left, height: bottom - top };
-  const rise = side ? sprite.feetY / RENDER_SCALE - bottom : 0;
-  const doorway = { wall, dark, side, rise, left: x, right: x + shown.width, opening: shown };
+  const doorway = { wall, dark, left: x, right: x + shown.width, opening: shown };
 
   return steps ? { ...doorway, steps: stepsOf(wall, steps, shown.y + shown.height) } : doorway;
 }
@@ -93,9 +91,8 @@ export function layoutWayOut(wall) {
   }
 
   const broken = brokenOpen(wall);
-  const face = leftOf(wall) + (PROP_SPRITES[wall.kind].face ?? 0) / RENDER_SCALE;
 
-  return { face, broken, doorway: doorwayOf(broken), standsOpen: false };
+  return { face: leftOf(wall), broken, doorway: doorwayOf(broken), standsOpen: false };
 }
 
 // and comes onto the next road out of the doorway of its way in, standing at its start

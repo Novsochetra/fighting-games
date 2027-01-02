@@ -52,12 +52,8 @@ describe('the moats of every mission', () => {
     }
   });
 
-  it('are on the Angkor causeway, between the boardwalks and rafts of the Tonle Sap and in the Kulen gully', () => {
+  it('are on the Angkor causeway and in the Kulen gully', () => {
     const moats = MISSIONS.flatMap(moatsOf).map(({ label }) => label.replace(/ at .*/, ''));
-    expect(moats).toEqual([
-      'Angkor Wat moat',
-      ...Array(3).fill('Tonle Sap moat'),
-      'Phnom Kulen moat',
-    ]);
+    expect(moats).toEqual(['Angkor Wat moat', 'Phnom Kulen moat']);
   });
 });

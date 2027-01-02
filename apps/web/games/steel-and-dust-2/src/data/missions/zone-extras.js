@@ -24,6 +24,7 @@ const KEPT = [
   'raiderBoat',
   'crateAt',
   'crateLow',
+  'crateKind',
   'posted',
   'throwsDown',
   'storm',
@@ -44,6 +45,10 @@ const placesOf = (spec, left) =>
   Object.fromEntries(
     PLACES.filter((key) => spec[key]).map((key) => [key, spec[key].map((at) => left + at)]),
   );
+
+// where a zone's scenery takes over from the last one's (`sceneFrom`), if not half way along the road between them
+const sceneExtras = ({ sceneFrom }, left) =>
+  sceneFrom === undefined ? {} : { sceneFrom: left + sceneFrom };
 
 const placeOf = (place, left) => ({ ...place, x: left + place.at });
 
@@ -70,6 +75,7 @@ export function zoneExtras(spec, left) {
   return {
     ...pickSet(spec, KEPT),
     ...placesOf(spec, left),
+    ...sceneExtras(spec, left),
     ...(spec.tiles && { tiles: layoutZoneTiles(spec, { left }) }),
     ...(spec.lights && { lights: layoutZoneLights(spec.lights, left) }),
     ...(spec.wind && { wind: layoutWind(spec.wind, left) }),

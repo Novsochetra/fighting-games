@@ -16,6 +16,7 @@ import { zoneExtras } from './zone-extras.js';
 const WEAPON_CRATES = false;
 
 const FIRST_ZONE = 300;
+// the road a zone is walked into over, unless it says its own (`road`)
 const ROAD = 300;
 // a zone starts once the hero is this far past its left wall
 const LEAD_IN = 110;
@@ -60,10 +61,11 @@ function layoutZones(spec, number) {
   let left = FIRST_ZONE;
   let fights = 0;
 
-  return spec.zones.map((zoneSpec) => {
+  return spec.zones.map((zoneSpec, i) => {
     fights += zoneSpec.boss ? 0 : 1;
+    left += i > 0 ? (zoneSpec.road ?? ROAD) : 0;
     const zone = layoutZone(zoneSpec, { left, label: `Zone ${number}-${fights}` });
-    left = zone.right + ROAD;
+    left = zone.right;
 
     return zone;
   });
@@ -74,29 +76,37 @@ function layoutZones(spec, number) {
 const crateSpot = ({ left, gallop, crate = gallop ? -252 : -120 }) => left + crate;
 
 // a crate on the road before every zone a hero walks into (`crateLow`: in a low bowl, where a crate would
-// hide what is painted behind it) and one more inside the wide ones, never out on the water
+// hide what is painted behind it) and one more inside the wide ones, never out on the water; `crateKind` is the
+// kind of breakable they are where they are not the road's own crate
 function layoutCrates(zones, items, terrain) {
   const spots = zones.flatMap((zone, index) => {
-    const before = reachedByRide(zones, index) ? [] : [{ x: crateSpot(zone), low: zone.crateLow }];
+    const { crateKind: kind } = zone;
+    const before = reachedByRide(zones, index)
+      ? []
+      : [{ x: crateSpot(zone), low: zone.crateLow, kind }];
 
     return zone.screens > 1
-      ? [...before, { x: zone.left + (zone.crateAt ?? VIEW_WIDTH + 60) }]
+      ? [...before, { x: zone.left + (zone.crateAt ?? VIEW_WIDTH + 60), kind }]
       : before;
   });
 
   return spots
-    .map(({ x, low }, i) => ({
+    .map(({ x, low, kind }, i) => ({
       ...{ x, y: groundAt(terrain, x), item: items[i % items.length] },
       ...(low && { low }),
+      ...(kind && { kind }),
     }))
     .filter((crate) => WEAPON_CRATES || crate.item === 'ration')
     .filter((crate) => !waterAt(terrain, crate.x));
 }
 
+// a last zone may have road past it (`roadPast`), where the door stands behind a boss's one screen
+const lengthOf = (zoneSpecs, zones) => lastOf(zones).right + (lastOf(zoneSpecs).roadPast ?? 0);
+
 // turns a mission's list of zones into places on the road
 export function layoutMission(spec, index) {
   const zones = layoutExits(spec.zones, layoutZones(spec, index + 1));
-  const length = lastOf(zones).right;
+  const length = lengthOf(spec.zones, zones);
   const terrain = layoutTerrain(spec.zones, zones, length);
   const props = layoutProps(spec, { length, terrain, zones });
 

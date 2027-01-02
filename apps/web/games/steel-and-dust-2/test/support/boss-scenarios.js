@@ -148,16 +148,15 @@ export const BOSS_SCENARIOS = {
     spawnBossAt: 30,
     scheduled: { 600: ['fill'], 1200: ['w3'], 2400: ['w2'], 3600: ['fill'] },
   },
-  // the Crocodile King in his pool at the Tonle Sap's end: his jaws rush (in pairs below half
-  // health) and the daze when it misses, the tail whip, and below 40% the death roll
-  crocKing: {
+  // the Pressure King on the dock at the Tonle Sap's end: his waking, his moves before and after half his strength,
+  // and his end, as the storm breaks
+  pressureKing: {
     mission: 12,
-    boss: 'crocKing',
-    seed: 13,
-    ticks: 3600,
+    zone: 5,
+    seed: 11,
+    ticks: 5700,
     sampleEvery: 30,
     renderEvery: 120,
-    spawnBossAt: 30,
-    scheduled: { 600: ['fill'], 1200: ['w3'], 2400: ['w2'] },
+    scheduled: { 600: ['fill'], 1200: ['w3'], 2400: ['w2'], 3600: ['fill'] },
   },
 };

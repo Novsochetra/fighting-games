@@ -10,10 +10,6 @@ function zoneLandings(spec, zone) {
     });
   }
 
-  if (spec.raft) {
-    landings.push({ kind: spec.raft, x: (zone.left + zone.right) / 2, y: GROUND_Y });
-  }
-
   return landings;
 }
 

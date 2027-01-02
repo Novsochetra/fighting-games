@@ -1,5 +1,4 @@
 import { describe, expect, it } from 'vitest';
-import { MISSIONS } from '../../../src/data/missions/index.js';
 import { createPainter } from '../../../src/render/painter.js';
 import { drawBoatLanes } from '../../../src/render/scene/boat-lanes.js';
 import { loadBoatSprites } from '../../../src/render/scene/boats.js';
@@ -7,13 +6,13 @@ import { loadLakeSprites } from '../../../src/render/scene/lake-sprites.js';
 import { launchRaiderBoat } from '../../../src/sim/hazards/raider-boat-launch.js';
 import { selectMission, startPlay } from '../../../src/sim/stage/flow.js';
 import { waterAt } from '../../../src/sim/stage/terrain.js';
+import { LAKE_ROAD } from '../../support/lake-road.js';
 import { FakeImage } from '../../support/fake-image.js';
 import { createChaseGame } from '../../support/lake-game.js';
 import { createRecordingContext } from '../../support/recording-canvas.js';
 import { createTestGame } from '../../support/test-game.js';
 
-const TONLE_SAP = MISSIONS.findIndex((mission) => mission.theme === 'tonleSap');
-const CHASE = MISSIONS[TONLE_SAP].zones.findIndex((zone) => zone.lake);
+const CHASE = LAKE_ROAD.zones.findIndex((zone) => zone.lake);
 
 const overLake = (game, x, width) => {
   const water = waterAt(game.terrain, x);
@@ -28,7 +27,7 @@ const OUT_FROM_THE_PIER = 50;
 
 function leavingThePier() {
   const game = createTestGame();
-  selectMission(game, TONLE_SAP);
+  selectMission(game, LAKE_ROAD.index);
   startPlay(game);
 
   const convoy = game.boats.filter((boat) => !boat.raiders);
@@ -39,7 +38,7 @@ function leavingThePier() {
   const [rear] = convoy;
   Object.assign(game.player, { x: rear.x + 20, y: rear.y, facing: 1 });
 
-  const zone = MISSIONS[TONLE_SAP].zones[CHASE];
+  const zone = LAKE_ROAD.zones[CHASE];
   Object.assign(game.stage, { zoneIndex: CHASE, waveIndex: 0, spawnQueue: [] });
   game.arena = { left: zone.left, right: zone.right };
   game.camera.x = rear.x - 60;

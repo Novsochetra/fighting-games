@@ -12,9 +12,6 @@ palette of its own. Run it again after changing a cut-out.
 
 | Sprite            | Frames      | Use                                                                   | From                                                    |
 | ----------------- | ----------- | --------------------------------------------------------------------- | ------------------------------------------------------- |
-| `pier-market.png` | 1 × 280×154 | the pier the hero boards from, its deck end on the lake's near bank; its hut, sliced by the painting's edge, completed from its own right half, and the hole the key left in its window filled | `r4/r4-pier-market.png`                                 |
-| `pier-forest.png` | 1 × 274×154 | the pier where the lake ends; the fig the painting was sliced on is cut away, and a crumb under a piling's foot | `r4/r4-pier-forest.png`                          |
-| `pool-raft.png`   | 1 × 353×151 | the floor of Croc's Pool, its lanterns turned warm, the left one moved along the deck into the arena, where its glow shows whole | `r4/r4-pool-raft.png` at 0.9                            |
 | `log.png`         | 1 × 90×23   | the log drifting toward the convoy                                    | `obstacles2.png`, the log                               |
 | `fence.png`       | 3 × 40×42   | the stake fence: whole, half broken, stumps                           | `fence-break.png`                                       |
 | `breakables.png`  | 8 × 48×30   | jar, mango crate, fish basket, barrel, each whole then broken         | `pod-shards.png` (jar, crate), `breakables.png` (basket, barrel; their shards settled into a pile) |
@@ -29,7 +26,7 @@ palette of its own. Run it again after changing a cut-out.
 | `wake.png`        | 1 × 121×17  | the foam a sailing boat leaves behind                                 | `splash-fx.png`                                         |
 | `water-blast.png` | 6 × 48×64 | a bomb that misses every deck: the spout, its fall and the rings it leaves | `r5/r5-water-blast.png` |
 | `bomb-ring.png` | 3 × 34×34 | the warning ring under a falling bomb, wide and faint to small and bright; light on black, drawn adding it and squashed flat | `r5/r5-bomb-mark-glow.png`, one scale for all three |
-| `torch.png` | 4 × 16×22 | the flame burning on the forest pier's torch, in place of the still one painted on it (`pier-forest.png` has it taken off); its fire cut off the black and the wooden frame it was painted in | `r5/r5-torch-flame-loose.png` |
+| `torch.png` | 4 × 16×22 | the flame burning on a landing's torch, in place of the still one painted on it; its fire cut off the black and the wooden frame it was painted in | `r5/r5-torch-flame-loose.png` |
 | `egret.png` | 4 × 23×22 | an egret flapping, a flock crossing the lake's sky | `r4/r4-life-egret.png`, cut at fixed columns (its frames touch) |
 | `fish.png` | 4 × 26×27 | a fish leaping from a ring of water and diving back, between the hulls | `r4/r4-life-fish.png` |
 | `np-breakables.png` | 10 × 48×30 | Neak Pean's clay jar, roped crate, fish basket, ash pot and open crate, each whole then broken | `np_small_breakables.py` |
@@ -96,6 +93,7 @@ bridge, drawn by `sp_zone_ravine_bridge.py`).
 | `pb-fence.png` | 3 × 68×50 | the raiders' barricade of sacks, poles and a cart: whole, struck, broken | `pb_dress_day_sprites.py` |
 | `pb-planks.png` | 3 × 66×87 | a length of the cliff's plank walk: whole, shaking, coming down | `pb_dress_day_sprites.py` |
 | `pb-span.png` | 3 × 66×87 | a length of the Sangker bridge's sagging span on its ropes: whole, giving way, torn in two | `pb_span.py` |
+| `ts-breakables.png` | 16 × 48×30 | Tonle Sap's drowned forest (jar, crate, basket, food chest) and its ship (tank, food box, canister, case), each whole then broken | ChatGPT paintings through Pixelize, `concepts/stages/tonle-sap-2/scripts/ts_breakables.py` |
 
 The tool also builds `../boats/speedboat-wreck.png` from `../boats/speedboat.png` itself: the
 raiders' engine boat with its planks burnt in patches, two ragged holes knocked in its side, its

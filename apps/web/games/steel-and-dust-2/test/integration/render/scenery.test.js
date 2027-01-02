@@ -36,10 +36,8 @@ function renderMission(index, ticks = 2) {
   return { view, log, game, mission: MISSIONS[index] };
 }
 
-// roads laid from tile kits have zone plates and kits in place of a road's far plate and cross-section
-const PAINTED = MISSIONS.filter(
-  (mission) => PAINTED_BACKDROPS[mission.theme].crossSection !== false,
-);
+// roads laid from tile kits (or that start on one, as the Tonle Sap's village does) have zone plates and kits in place of a road's far plate and cross-section
+const PAINTED = MISSIONS.filter((mission) => !mission.zones[0].tiles);
 
 describe('the scenery of each mission', () => {
   it('paints every road with layers of its own, and lets go of the road before it', () => {

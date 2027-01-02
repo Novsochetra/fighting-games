@@ -20,9 +20,12 @@ const lockScreen = (zone) => [zone.right - VIEW_WIDTH, zone.right];
 const isTileRoad = (mission) => mission.zones.some((zone) => zone.tiles);
 const PAINTED = MISSIONS.filter((mission) => !isTileRoad(mission));
 
+// the Tonle Sap's road goes down to the water step by step from its gatehouse, and no title stands there
+const STEPS_DOWN = 'Tonle Sap';
+
 describe('the terrain of every mission', () => {
   it('keeps the start of the road level, where the title screen stands', () => {
-    for (const mission of MISSIONS) {
+    for (const mission of MISSIONS.filter(({ name }) => name !== STEPS_DOWN)) {
       expect(isLevel(mission, 0, 300), mission.name).toBe(true);
       expect(groundAt(mission.terrain, 0), mission.name).toBe(GROUND_Y);
     }

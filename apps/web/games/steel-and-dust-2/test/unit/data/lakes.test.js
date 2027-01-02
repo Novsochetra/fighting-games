@@ -90,15 +90,13 @@ describe('a lake on the road', () => {
     expect(boats.map(({ convoy }) => convoy)).toEqual([0, 0, 2, 2]);
   });
 
-  it('lies on the Tonle Sap, the old canal of Phnom Da, round Sambor Prei Kuk, before Beng Mealea, on the baray of Neak Pean, twice on the road to Preah Khan and round Banteay Chhmar, its boats on decks level with the road', () => {
+  it('lies on the old canal of Phnom Da, round Sambor Prei Kuk, before Beng Mealea, on the baray of Neak Pean, twice on the road to Preah Khan and round Banteay Chhmar, its boats on decks level with the road', () => {
     const lakes = MISSIONS.filter((mission) => mission.terrain.water.some((span) => span.lake));
 
     expect(lakes.map((mission) => mission.theme)).toEqual([
-      ...['tonleSap', 'phnomDa', 'samborPreiKuk', 'bengMealea', 'neakPean', 'preahKhan'],
-      'banteayChhmar',
+      ...['phnomDa', 'samborPreiKuk', 'bengMealea', 'neakPean', 'preahKhan', 'banteayChhmar'],
     ]);
-    expect(lakes[0].boats.length).toBeGreaterThan(1);
-    expect(lakes[2].boats.length).toBeGreaterThan(1);
-    expect(lakes[5].boats.map(({ kind }) => kind)).toEqual(['elephant', 'ropeRaft']);
+    expect(lakes[1].boats.length).toBeGreaterThan(1);
+    expect(lakes[4].boats.map(({ kind }) => kind)).toEqual(['elephant', 'ropeRaft']);
   });
 });

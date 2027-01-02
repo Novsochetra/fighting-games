@@ -64,6 +64,7 @@ describe('a painted crate', () => {
 });
 
 const OWN = MISSIONS.findIndex(({ lakeProps }) => LAKE_PROP_SETS[lakeProps]?.crate);
+const LOW = MISSIONS.findIndex(({ lakeProps }) => LAKE_PROP_SETS[lakeProps]?.lowCrate);
 const PLAIN = MISSIONS.findIndex(({ lakeProps }) => !lakeProps);
 
 function drawnOn(missionIndex, broken, low = false) {
@@ -104,9 +105,9 @@ describe('a crate on the road', () => {
   });
 
   it('is a low bowl where the zone asks for one', () => {
-    const [whole, broken] = LAKE_PROP_SETS[MISSIONS[OWN].lakeProps].lowCrate;
+    const [whole, broken] = LAKE_PROP_SETS[MISSIONS[LOW].lakeProps].lowCrate;
 
-    expect(drawnOn(OWN, false, true)).toEqual({ frames: [whole], filled: 0 });
-    expect(drawnOn(OWN, true, true)).toEqual({ frames: [broken], filled: 0 });
+    expect(drawnOn(LOW, false, true)).toEqual({ frames: [whole], filled: 0 });
+    expect(drawnOn(LOW, true, true)).toEqual({ frames: [broken], filled: 0 });
   });
 });

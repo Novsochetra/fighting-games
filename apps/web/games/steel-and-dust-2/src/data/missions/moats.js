@@ -24,7 +24,8 @@ export const standsInWater = (mission, spot) =>
 // or [from, to, 'air'], a gap with nothing under it but the far scenery, or [from, to, 'pool'], a
 // gap whose water is seen, just under the road; its `gullies` are cut the same way, but the hero
 // can walk off their edge (`gully`), and one written [from, to, 'pool', 'onward'], or 'air' in place of
-// 'pool', always lets him out on its far bank, as the way back may be gone with its bridge
+// 'pool', always lets him out on its far bank, as the way back may be gone with its bridge; any
+// other word there on a pool is the color of its water (lake-washes.js)
 function carveSpan(left, [from, to, look, art], { gully, flooded }) {
   const span = { from: left + from, to: left + to, level: MOAT_LEVEL, gully };
   if (look === 'air') {
@@ -32,7 +33,11 @@ function carveSpan(left, [from, to, look, art], { gully, flooded }) {
   }
 
   if (look === 'pool') {
-    Object.assign(span, { pool: true, level: POOL_LEVEL }, art === 'onward' && { onward: true });
+    Object.assign(
+      span,
+      { pool: true, level: POOL_LEVEL },
+      art && (art === 'onward' ? { onward: true } : { wash: art }),
+    );
   }
 
   // in a flooded zone a gap has no water of its own: the flood fills it and has rules of its own

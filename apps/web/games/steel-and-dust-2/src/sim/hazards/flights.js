@@ -44,6 +44,7 @@ import { flyWasp } from './wasps.js';
 import { flySmokePot } from './smoke-pots.js';
 import { GRAVITY_WARDEN_FLIGHT } from './gravity-warden-rules.js';
 import { SIGNAL_TYRANT_FLIGHT } from './signal-tyrant-rules.js';
+import { PRESSURE_KING_FLIGHT } from './pressure-king-rules.js';
 
 // shots that fly their own way, and find their own floor, instead of running straight
 export const FLIGHT = {
@@ -99,4 +100,5 @@ export const FLIGHT = {
   smokePot: flySmokePot,
   ...GRAVITY_WARDEN_FLIGHT,
   ...SIGNAL_TYRANT_FLIGHT,
+  ...PRESSURE_KING_FLIGHT,
 };

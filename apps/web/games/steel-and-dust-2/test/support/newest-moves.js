@@ -2,6 +2,7 @@ import { GONG_MOVES } from '../../src/data/enemies/moves/gong-moves.js';
 import { GRAVITY_WARDEN_MOVES } from '../../src/data/enemies/moves/gravity-warden-moves.js';
 import { HANGER_MOVES } from '../../src/data/enemies/moves/hanger-moves.js';
 import { KRUT_MOVES } from '../../src/data/enemies/moves/krut-moves.js';
+import { PRESSURE_KING_MOVES } from '../../src/data/enemies/moves/pressure-king-moves.js';
 import { QUARRY_MOVES } from '../../src/data/enemies/moves/quarry-moves.js';
 import { HIVE_TITAN_MOVES } from '../../src/data/enemies/moves/hive-titan-moves.js';
 import { SIGNAL_TYRANT_MOVES } from '../../src/data/enemies/moves/signal-tyrant-moves.js';
@@ -19,4 +20,5 @@ export const NEWEST_MOVES = [
   HANGER_MOVES,
   GRAVITY_WARDEN_MOVES,
   SIGNAL_TYRANT_MOVES,
+  PRESSURE_KING_MOVES,
 ];

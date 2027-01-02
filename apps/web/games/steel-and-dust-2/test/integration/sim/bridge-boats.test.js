@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { BRIDGE_BOATS } from '../../../src/data/bridge-boats.js';
+import { BRIDGE_BOAT_KINDS } from '../../../src/data/bridge-boats.js';
 import { MISSIONS } from '../../../src/data/missions/index.js';
 import { crewsAfloat } from '../../../src/sim/hazards/bridge-boats.js';
 import { pendingAmbushes, startAmbush } from '../../../src/sim/stage/ambush.js';
@@ -70,7 +70,7 @@ describe("the raiders' boats under the bridge", () => {
     for (const raider of raiders(game)) {
       expect(raider.state).not.toBe('ko');
       expect(raider.y).toBeLessThanOrEqual(groundAt(game.terrain, raider.x));
-      expect(raider.y).toBeLessThan(BRIDGE_BOATS.deckY);
+      expect(raider.y).toBeLessThan(BRIDGE_BOAT_KINDS.pbRaiders.deckY);
     }
   });
 

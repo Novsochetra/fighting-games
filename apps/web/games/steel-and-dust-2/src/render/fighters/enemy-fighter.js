@@ -20,6 +20,7 @@ import { drawSignalTyrant } from './signal-tyrant/draw-tyrant.js';
 import { drawHair } from './hair-at-stone.js';
 import { hitTint, washOf } from './hit-wash.js';
 import { drawMirages } from './mirages.js';
+import { drawPressureKing } from './pressure-king/draw-king.js';
 import { drawStoneGlow } from '../wall/stone-glow.js';
 import { isBossWindingUp, isTelegraphing } from './windup.js';
 
@@ -118,7 +119,11 @@ function drawTells(painter, { sheets, fighter, tickCount, marks = true }, at) {
 }
 
 // the bosses with a drawing of their own, from their lights to their shadow
-const WHOLE_DRAWERS = { warden: drawGravityWarden, tyrant: drawSignalTyrant };
+const WHOLE_DRAWERS = {
+  warden: drawGravityWarden,
+  tyrant: drawSignalTyrant,
+  pressureKing: drawPressureKing,
+};
 
 export function drawSpriteEnemy(painter, options) {
   const { sheets, fighter, shakeX, tickCount, floor, zoneTint = null } = options;

@@ -73,17 +73,20 @@ describe('painted backdrops', () => {
   });
 
   it('load a lake road its two water strips, and each of its zone scenes with their lamp halo', () => {
+    const moat = loadPaintedBackdrop(loaders, PAINTED_BACKDROPS.bengMealea);
     const lake = loadPaintedBackdrop(loaders, PAINTED_BACKDROPS.tonleSap);
 
-    expect(lake.lake.water.image.name).toBe('lake.png');
-    expect(lake.lake.front.image.name).toBe('lake-front.png');
+    expect(moat.lake.water.image.name).toBe('lake.png');
+    expect(moat.lake.front.image.name).toBe('lake-front.png');
     expect(Object.keys(lake.zoneScenes.byName).sort()).toEqual([
-      'lake',
+      'chase',
+      'forest',
       'market',
       'pool',
       'village',
+      'wreck',
     ]);
-    expect(lake.zoneScenes.byName.village.layers[0]).toMatchObject({ ready: true, parallax: 0.45 });
+    expect(lake.zoneScenes.byName.village.layers[0]).toMatchObject({ ready: true, parallax: 0.3 });
     expect(lake.zoneScenes.halo.image.name).toBe('glow-halo.png');
     expect(loadPaintedBackdrop(loaders, PAINTED_BACKDROPS.bayon)).toMatchObject({
       lake: null,

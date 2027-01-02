@@ -3,8 +3,12 @@ const CEILING = 92;
 const HELD_BACK = 0.72;
 
 // what all things weigh now: less in his ultimate alone, so it ends with it, however it ends
-export const weightNow = ({ boss }) =>
-  boss?.duel && boss.state === 'attack' && boss.move?.bossUltimate ? boss.duel.weight : 1;
+export function weightNow({ boss }) {
+  const isInUltimate = boss?.state === 'attack' && boss.move?.bossUltimate;
+
+  // another boss with a duel and an ultimate of his own sets no weight
+  return (isInUltimate && boss.duel?.weight) || 1;
+}
 
 // the heroes' share of the fall, on their feet or thrown; one who lies beaten falls as ever
 export function weightOn(game, fighter) {

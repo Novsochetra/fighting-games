@@ -19,7 +19,6 @@ const CHECKED = [
   'pharaoh',
   'ox',
   'khla',
-  'crocKing',
   'yeak',
   'singha',
   'singhaMoss',
@@ -28,6 +27,7 @@ const CHECKED = [
   'krut',
   'warden',
   'tyrant',
+  'pressureKing',
 ];
 
 function edgePixels(sheet, { left, top, width, height }) {

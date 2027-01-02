@@ -1,4 +1,5 @@
 import { VIEW_WIDTH } from '../../config.js';
+import { bobOf } from '../../data/bob.js';
 import { clamp } from '../../lib/math.js';
 import { rideProgress } from '../../sim/stage/ride-motion.js';
 import { daybreakOf, daybreakShare, thinnedBy } from './daybreak.js';
@@ -22,14 +23,17 @@ import { insideCut, layerCut } from './zone-cut.js';
 export { layerTiles };
 export { loadZoneScenes, zoneScenePieces } from './zone-scenes-load.js';
 
+// the scenery of two zones meets half way along the road between them, or where the second says so
+const borderOf = (before, after) => after.sceneFrom ?? (before.right + after.left) / 2;
+
 export function sceneSpan(mission, index) {
   const zone = mission.zones[index];
   const before = mission.zones[index - 1];
   const after = mission.zones[index + 1];
 
   return {
-    from: before ? (before.right + zone.left) / 2 : -VIEW_WIDTH,
-    to: after ? (zone.right + after.left) / 2 : mission.length + VIEW_WIDTH,
+    from: before ? borderOf(before, zone) : -VIEW_WIDTH,
+    to: after ? borderOf(zone, after) : mission.length + VIEW_WIDTH,
   };
 }
 
@@ -76,8 +80,9 @@ function drawLayer(context, placed, look) {
 
   const alpha = share * thinnedOnLook(layer, zone, look) * layerStrength(layer, look.game);
 
-  // a canopy hanging into the view bobs a pixel in the wind (`bob`)
-  const bob = layer.bob ? Math.round(layer.bob * Math.sin(tick / 55)) : 0;
+  // a canopy hanging into the view bobs a pixel in the wind (`bob`), and a raft on the water, each
+  // at a time of its own (`bobAt`)
+  const bob = layer.bob ? bobOf(layer, look.game?.bobTick ?? tick) : 0;
   const carried = sinkOf(layer, zone, look) + floodShift(layer, look.game, cameraX);
   const offsetY = (layer.offsetY ?? 0) + carried + bob;
   const tiles = placedTiles(placed, look);

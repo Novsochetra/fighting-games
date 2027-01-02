@@ -3,10 +3,10 @@
     python3 tools/tonle_sap_sprites.py [<concepts> [<out>]]
 
 reads the keyed game-size cut-outs in concepts/stages/tonle-sap/game-size/ and writes
-apps/web/games/steel-and-dust-2/assets/sprites/lake/: the two piers, the boss raft, the drifting
-log, the stake fence, the breakables, the collapsing planks, the gyrocopter and its bomb, and the
-blast, water blast, fire, ring, warning ring, torch and spray strips. Each piece is cut from its sheet, scaled with hard edges,
-tinted toward the stage's night (warm lamp and fire colours keep their own light), folded to a
+apps/web/games/steel-and-dust-2/assets/sprites/lake/: the drifting log, the
+stake fence, the breakables, the collapsing planks, the gyrocopter and its bomb, and the blast, water
+blast, fire, ring, warning ring, torch and spray strips. Each piece is cut from its sheet, scaled with
+hard edges, tinted toward the stage's night (warm lamp and fire colours keep their own light), folded to a
 small palette of its own, and the gyrocopter gets the 1 px near-black outline every fighter has.
 Each strip is one row of frames of one size; src/data/lake-sprites.js holds the sizes.
 """
@@ -22,13 +22,6 @@ OUTLINE = (4, 0, 0, 255)
 # the stage's night: what the raiders and boats were tinted with
 NIGHT_MUL = (0.74, 0.80, 0.96)
 NIGHT_ADD = (2, 4, 12)
-# the round 4 forest pier ends on a strangler fig sliced off by the edge of the painting: these
-# boxes keep only the pier, and inside the seams only the brown wood and pale skulls, not the bark
-FOREST_PIER = [(0, 28, 160, 96), (160, 28, 207, 96), (0, 96, 192, 104), (0, 104, 176, 118), (0, 118, 166, 154)]
-FOREST_SEAMS = [(207, 28, 213, 72), (207, 72, 215, 96)]
-# the raft's lanterns were painted with cold glass; they burn warm like every lamp on the lake
-LANTERN = [(255, 214, 120), (246, 168, 72), (214, 118, 46)]
-MARKET_HUT = {'room': 6, 'middle': 24, 'right': 44, 'post': 9}
 # round 6's gyrocopter sheet: the whole machine in the first cell, scorched in the third, each
 # GYRO_CELL wide from GYRO_TOP; its rotor is one tilted blade, its hub over the mast's top, and below
 # the hub down to GYRO_BLADE_BOTTOM only what lies left of the mast is blade
@@ -37,26 +30,11 @@ GYRO_CELLS = {
     'gyro.png': {'left': 0, 'hub': (36, 13), 'mast': 29, 'mend': True},
     'gyro-hit.png': {'left': 152, 'hub': (33, 13), 'mast': 27, 'mend': False},
 }
-# fixes after the fold, found by the Fable review: the market pier's paper lanterns had grey cores,
-# a pale dash of the fig's bark floated by the forest pier's skulls, and the planks' tops read as
-# frost beside the road's grey boards
-MARKET_LANTERN_CORES = ({(97, 82, 103): (255, 214, 140)}, (79, 30, 148, 50))
-FOREST_DASH = ({(171, 192, 203): None, (105, 105, 111): None}, (210, 92, 216, 97))
+# the planks' tops read as frost beside the road's grey boards
 PLANK_FROST = ({(173, 194, 240): (168, 160, 150), (137, 162, 216): (140, 134, 128), (134, 142, 174): (122, 116, 110)}, (0, 0, 198, 16))
 # the planks' warm wood read as a table laid over the gap beside the boardwalk's grey boards: above
 # this row it weathers to their grey, and the lip under it stays warm, the tell that they give way
 PLANK_LIP = 21
-# the forest pier's torch was painted burning, a still flame with a cold core: the game burns its
-# own flame on it instead
-FOREST_TORCH_FLAME = (148, 26, 164, 53)
-RAFT_LANTERNS = [(8, 40, 44, 80), (348, 40, 384, 80)]
-# the raft runs off the boss arena's left edge, and its left lantern stood on that edge, its glow
-# cut in half: it is moved along the deck, whose top is row 78, into the arena
-RAFT_LEFT_LANTERN = ((10, 36, 32, 78), 18)
-# the key took a few pixels out of the market hut's dark window, and the water line left a crumb
-# under a forest piling's foot; the gaps in the pier's bracing are water seen through, kept open
-MARKET_WINDOW = (14, 34, 46, 54)
-FOREST_CRUMB = (58, 147)
 
 
 def is_warm(red, green, blue):
@@ -169,18 +147,6 @@ def shifted(image, box, columns):
     return out
 
 
-def warm_lanterns(image, boxes):
-    for x0, y0, x1, y1 in boxes:
-        for x in range(x0, x1):
-            for y in range(y0, y1):
-                red, green, blue, alpha = image.getpixel((x, y))
-                if alpha and blue > red and (red + green + blue) / 3 > 150:
-                    level = 0 if red > 215 else 1 if red > 170 else 2
-                    image.putpixel((x, y), LANTERN[level] + (255,))
-
-    return image
-
-
 def neighbours(image, x, y):
     for near_x in (x - 1, x, x + 1):
         for near_y in (y - 1, y, y + 1):
@@ -230,95 +196,6 @@ def without_specks(image, smallest=4):
         if len(part) < smallest:
             for spot in part:
                 out.putpixel(spot, (0, 0, 0, 0))
-
-    return out
-
-
-def without_part_at(image, point):
-    out = image.copy()
-    for spot in next((part for part in connected_parts(image) if point in part), []):
-        out.putpixel(spot, (0, 0, 0, 0))
-
-    return out
-
-
-def clear_regions(image):
-    seen, regions = set(), []
-    for start in ((x, y) for x in range(image.width) for y in range(image.height)):
-        if start in seen or image.getpixel(start)[3]:
-            continue
-
-        seen.add(start)
-        region, open_spots = [], [start]
-        while open_spots:
-            spot = open_spots.pop()
-            region.append(spot)
-            for near in side_by_side(image, spot):
-                if near not in seen and not image.getpixel(near)[3]:
-                    seen.add(near)
-                    open_spots.append(near)
-
-        regions.append(region)
-
-    return regions
-
-
-def side_by_side(image, spot):
-    x, y = spot
-    near = ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1))
-
-    return [(near_x, near_y) for near_x, near_y in near if 0 <= near_x < image.width and 0 <= near_y < image.height]
-
-
-def without_holes(image, box):
-    # clear pixels walled in by the window's paint are a slip of the key
-    out = image.copy()
-    left_x, top, right_x, bottom = box
-    inside = lambda region: all(left_x <= x < right_x and top <= y < bottom for x, y in region)
-    for hole in filter(inside, clear_regions(image)):
-        unfilled = set(hole)
-        while unfilled:
-            for spot in [spot for spot in unfilled if any(near not in unfilled for near in side_by_side(out, spot))]:
-                painted = [out.getpixel(near) for near in side_by_side(out, spot) if near not in unfilled]
-                out.putpixel(spot, max(set(painted), key=painted.count))
-                unfilled.discard(spot)
-
-    return out
-
-
-def without_tree(image, keep, seams):
-    out = Image.new('RGBA', image.size)
-    for x0, y0, x1, y1 in keep:
-        out.alpha_composite(image.crop((x0, y0, x1, y1)), (x0, y0))
-
-    for x0, y0, x1, y1 in seams:
-        for x in range(x0, x1):
-            for y in range(y0, y1):
-                red, green, blue, alpha = image.getpixel((x, y))
-                if alpha and (red >= blue or red + green + blue > 450):
-                    out.putpixel((x, y), (red, green, blue, alpha))
-
-    return without_specks(out)
-
-
-def with_whole_hut(image, room, middle, right, post):
-    # the market pier's painting sliced its shop hut and its beams down the left edge: the hut is
-    # completed from its own right half, mirrored round its middle, and the beams end at the first
-    # post, all moved `room` columns right to make space
-    out = Image.new('RGBA', (image.width + room, image.height))
-    out.alpha_composite(image, (room, 0))
-
-    left = 2 * middle - right
-    for y in range(15, 85):
-        for x in range(room + left):
-            out.putpixel((x, y), (0, 0, 0, 0))
-
-        for x in range(middle, right):
-            out.putpixel((room + 2 * middle - x - 1, y), image.getpixel((x, y)))
-
-    for y in range(85, image.height):
-        for x in range(room + post):
-            out.putpixel((x, y), (0, 0, 0, 0))
 
     return out
 
@@ -459,19 +336,6 @@ def save(image, name, colours, warm=6, strength=0.5, after=None):
     return out
 
 
-def build_landings(sheet):
-    market = with_whole_hut(solid(sheet('r4/r4-pier-market.png')), **MARKET_HUT)
-    save(market, 'pier-market.png', 28, 6, 0.45,
-         lambda out: without_holes(recoloured(out, *MARKET_LANTERN_CORES), MARKET_WINDOW))
-
-    forest = without_tree(solid(sheet('r4/r4-pier-forest.png')), FOREST_PIER, FOREST_SEAMS)
-    save(forest, 'pier-forest.png', 28, 6, 0.45,
-         lambda out: without_part_at(unlit(recoloured(out, *FOREST_DASH)), FOREST_CRUMB))
-
-    raft = warm_lanterns(solid(sheet('r4/r4-pool-raft.png')), RAFT_LANTERNS)
-    save(scaled(raft, 0.9), 'pool-raft.png', 24, 6, 0.4, lambda out: shifted(out, *RAFT_LEFT_LANTERN))
-
-
 def build_breakables(sheet):
     jars, goods = sheet('pod-shards.png'), sheet('breakables.png')
     frames = [
@@ -605,13 +469,6 @@ def without_edge_crumbs(image, largest=2):
     return out
 
 
-def unlit(image):
-    out = image.copy()
-    out.paste((0, 0, 0, 0), FOREST_TORCH_FLAME)
-
-    return out
-
-
 def weathered(image, lip):
     out = image.copy()
     for x in range(image.width):
@@ -640,7 +497,6 @@ def build(concepts):
     def sheet(name):
         return Image.open(concepts / name).convert('RGBA')
 
-    build_landings(sheet)
     build_obstacles(sheet)
     build_raid(sheet)
     # imported here: the wreck's module builds on this one's own steps

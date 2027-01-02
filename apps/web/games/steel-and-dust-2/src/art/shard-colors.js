@@ -1,0 +1,36 @@
+import { LAKE_COLORS } from './lake-colors.js';
+
+// what flies off a breakable of each kind as it goes: its light side and its dark one
+export const SHARD_COLORS = {
+  jar: [LAKE_COLORS.clay, LAKE_COLORS.clayDark],
+  rainJar: [LAKE_COLORS.clay, LAKE_COLORS.clayDark],
+  finial: [LAKE_COLORS.stone, LAKE_COLORS.stoneDark],
+  crate: [LAKE_COLORS.plank, LAKE_COLORS.stakeDark],
+  openCrate: [LAKE_COLORS.plank, LAKE_COLORS.stakeDark],
+  basket: [LAKE_COLORS.wicker, LAKE_COLORS.stakeDark],
+  fishTraps: [LAKE_COLORS.wicker, LAKE_COLORS.stakeDark],
+  jarRack: [LAKE_COLORS.clay, LAKE_COLORS.stakeDark],
+  toolRack: [LAKE_COLORS.wicker, LAKE_COLORS.stakeDark],
+  trough: [LAKE_COLORS.clay, LAKE_COLORS.clayDark],
+  wedges: [LAKE_COLORS.clay, LAKE_COLORS.stakeDark],
+  charcoal: [LAKE_COLORS.wicker, LAKE_COLORS.stakeDark],
+  bowlCrates: [LAKE_COLORS.plank, LAKE_COLORS.stakeDark],
+  raftCrate: [LAKE_COLORS.plank, LAKE_COLORS.stakeDark],
+  barrel: [LAKE_COLORS.stake, LAKE_COLORS.stakeDark],
+  sack: [LAKE_COLORS.wicker, LAKE_COLORS.plank],
+  riceSacks: [LAKE_COLORS.wicker, LAKE_COLORS.plank],
+  riceRail: [LAKE_COLORS.wicker, LAKE_COLORS.stakeDark],
+  seedBaskets: [LAKE_COLORS.wicker, LAKE_COLORS.plank],
+  sackBasket: [LAKE_COLORS.wicker, LAKE_COLORS.plank],
+  pot: [LAKE_COLORS.clay, LAKE_COLORS.clayDark],
+  gourds: [LAKE_COLORS.wicker, LAKE_COLORS.stakeDark],
+  // wet and grey out of the forest, and the ship's pale bone
+  forestJar: ['#968c78', '#5c554a'],
+  forestCrate: ['#867e6c', '#433f37'],
+  forestBasket: ['#968c78', '#554e44'],
+  forestChest: ['#867e6c', '#3d3932'],
+  shipTank: ['#a7a183', '#635d4c'],
+  shipBox: ['#ada889', '#6e6754'],
+  shipCanister: ['#a7a183', '#5c5747'],
+  shipCase: ['#ada889', '#635d4c'],
+};

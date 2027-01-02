@@ -93,6 +93,7 @@ describe('the twenty-seven missions', () => {
     kohKer: 'kohKerEntryDoorOut',
     phnomDa: 'banteaySreiDoorOut',
     banteaySreiDawn: 'banteaySreiVillageDoorOut',
+    tonleSap: 'stiltGateOut',
   };
 
   it("start on their own door turned round, the sequel's on the last road's way out", () => {
@@ -128,7 +129,7 @@ describe('the twenty-seven missions', () => {
     expect(new Set(ownBosses).size).toBe(bossTypes.length);
     expect(MISSIONS[BAYON].boss).toBe('guardian');
     expect(MISSIONS.slice(BAYON + 1).map((mission) => mission.boss)).toEqual([
-      'crocKing',
+      'pressureKing',
       'khla',
       'neakta',
       'khleng',

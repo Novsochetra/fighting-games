@@ -9,7 +9,7 @@ import { groundAt } from '../../stage/terrain.js';
 import { inside, passes, shareOf } from './duel.js';
 import { clearRow, faceHero, glideTo } from './place.js';
 import { columnOver, pebbles } from './dust.js';
-import { strikeHeroes } from './strikes.js';
+import { strikeHeroes } from '../strike-heroes.js';
 
 const CHEST_UP = 55;
 // under half of a hero's run, so he can always walk out of it

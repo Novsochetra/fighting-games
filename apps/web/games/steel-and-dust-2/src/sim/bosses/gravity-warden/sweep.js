@@ -5,7 +5,7 @@ import { shake } from '../../fx/camera-fx.js';
 import { groundAt } from '../../stage/terrain.js';
 import { passes, shareOf } from './duel.js';
 import { glideTo, keepInside, sideOf } from './place.js';
-import { strikeHeroes } from './strikes.js';
+import { strikeHeroes } from '../strike-heroes.js';
 
 // he sets out from this far off the hero, so the arm comes through the middle of its way
 const FROM = 106;

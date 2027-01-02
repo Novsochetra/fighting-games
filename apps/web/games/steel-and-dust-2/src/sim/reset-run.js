@@ -7,6 +7,7 @@ import { createFighter } from './fighters/create-fighter.js';
 import { takeOwnWeapon } from './fighters/loadout.js';
 import { clearStorm } from './bosses/storm-front.js';
 import { plankPlatforms } from './hazards/falling-planks.js';
+import { bobbingDecks } from './hazards/bobbing-decks.js';
 import { floatingDecks } from './hazards/flood-decks.js';
 import { createRoadHazards } from './hazards/road-hazards.js';
 import { slabDecks } from './hazards/roof-slabs.js';
@@ -41,6 +42,12 @@ const gainsDecks = ({ fallingBlocks, timberProps = [], topples = [] }) =>
   [...fallingBlocks, ...timberProps].some((block) => block.stays) ||
   topples.some((topple) => topple.deck);
 
+function ownDecks({ terrain }) {
+  const platforms = bobbingDecks(terrain.platforms);
+
+  return platforms === terrain.platforms ? terrain : { ...terrain, platforms };
+}
+
 // a road with boats, planks or roof stones that give way or things that fall and stay gets its own set
 // of platforms for the run, as its boats move, its planks fall and its blocks and towers land, and one
 // with a flood its own waters, as they rise
@@ -51,7 +58,7 @@ export function terrainFor(mission, hazards) {
         platforms: floatingDecks(mission.terrain.platforms),
         floods: withBasins(mission, createFloods(mission)),
       }
-    : mission.terrain;
+    : ownDecks(mission);
 
   const { boats, fallingPlanks, slabs, topples } = hazards;
   const runOwn = [

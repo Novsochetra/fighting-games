@@ -1,4 +1,5 @@
 import { COLORS } from '../../art/colors.js';
+import { SHARD_COLORS } from '../../art/shard-colors.js';
 import { randomBetween } from '../../lib/math.js';
 import { crateBox, overlaps } from '../combat/boxes.js';
 import { shake } from '../fx/camera-fx.js';
@@ -16,6 +17,7 @@ export function createCrates(crates) {
     broken: false,
     hit: 0,
     ...(crate.low && { low: true }),
+    ...(crate.kind && { kind: crate.kind }),
   }));
 }
 
@@ -27,6 +29,7 @@ function scatterBoards(game, crate) {
     return;
   }
 
+  const [light, dark] = SHARD_COLORS[crate.kind] ?? [COLORS.crateWood, COLORS.crateDark];
   for (let i = 0; i < 14; i++) {
     game.particles.push({
       kind: 'chunk',
@@ -36,7 +39,7 @@ function scatterBoards(game, crate) {
       vy: randomBetween(-3.6, -1),
       life: 60,
       maxLife: 60,
-      color: i % 3 ? COLORS.crateWood : COLORS.crateDark,
+      color: i % 3 ? light : dark,
     });
   }
 }

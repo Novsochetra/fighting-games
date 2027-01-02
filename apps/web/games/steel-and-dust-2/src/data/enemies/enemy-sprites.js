@@ -29,8 +29,6 @@ const VAULTING_RAIDER = { frameWidth: 176, frameHeight: 128, feetX: 80, feetY: 9
 // the Shore Man swings a timber as long as he is, and the Rope Hauler his hook over his head
 const TIMBER_RAIDER = { frameWidth: 160, frameHeight: 104, feetX: 80, feetY: 100 };
 const HOOK_RAIDER = { frameWidth: 128, frameHeight: 112, feetX: 64, feetY: 108 };
-// the Crocodile King's sheet too, so his eye, teeth and scale rows survive: long and low
-const LONG_BOSS = { frameWidth: 404, frameHeight: 168, feetX: 202, feetY: 162, density: 1.5 };
 
 export const ENEMY_SPRITES = {
   raider: sheet('raider.png', 'idle 4, walk 8, attack 9/4, hurt 4, ko 9'),
@@ -112,11 +110,6 @@ export const ENEMY_SPRITES = {
     'naga.png',
     'idle 4, walk 8, attack 9/4, hurt 4, ko 9, slam 9/5, charge 8, tidalCoil 9/5, sevenHeads 8/4, rainbowNaga 12/3',
     HUGE_BOSS,
-  ),
-  crocKing: sheet(
-    'croc-king.png',
-    `${bossStrips(5, 5)}, jawsRush 10/4, tailWhip 8/4, dazed 6, deathRoll 12`,
-    LONG_BOSS,
   ),
   guardian: sheet(
     'guardian.png',

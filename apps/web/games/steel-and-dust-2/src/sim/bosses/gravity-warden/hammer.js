@@ -6,7 +6,7 @@ import { throwStones } from '../../hazards/gravity-warden-stones.js';
 import { inside, passes, shareOf } from './duel.js';
 import { aimAt, glideTo } from './place.js';
 import { columnOver, pound } from './dust.js';
-import { strikeHeroes } from './strikes.js';
+import { strikeHeroes } from '../strike-heroes.js';
 
 // he draws himself up over the mark, and all of him comes down with the blow
 const DRAWS_UP = 10;

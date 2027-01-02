@@ -1,11 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { ENEMY_TYPES } from '../../../src/data/enemies/enemy-types.js';
-import {
-  SURFACE_TICKS,
-  riseFromWater,
-  startSurfacing,
-  surfaceSpot,
-} from '../../../src/sim/stage/surfacing.js';
+import { riseFromWater, startSurfacing, surfaceSpot } from '../../../src/sim/stage/surfacing.js';
 import { createPlayingGame } from '../../support/test-game.js';
 
 describe('a boss rising out of his pool', () => {
@@ -19,11 +14,11 @@ describe('a boss rising out of his pool', () => {
   it('starts still, facing the hero, with the splash of his coming up', () => {
     const heard = [];
     const game = { io: { sfx: (key) => heard.push(key) } };
-    const boss = { state: 'walk', facing: 1, x: 300 };
+    const boss = { def: ENEMY_TYPES.yeak, state: 'walk', facing: 1, x: 300 };
 
     startSurfacing(game, boss);
 
-    expect(boss).toMatchObject({ surfacing: SURFACE_TICKS, state: 'idle', facing: -1 });
+    expect(boss).toMatchObject({ surfacing: boss.def.surfaces.ticks, state: 'idle', facing: -1 });
     expect(heard).toEqual(['splash']);
   });
 

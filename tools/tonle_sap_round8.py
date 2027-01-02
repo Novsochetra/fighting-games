@@ -4,9 +4,7 @@
 
 reads the round 8 paintings (`scripts/batch21.json` and the rerolls in `scripts/batch22.json`,
 made on the RunPod pod; they stay off the repository like every round's) and writes the keyed
-cut-outs of the ones kept to concepts/stages/tonle-sap/game-size/r8/. `tools/croc_king_sheet.py`
-builds his sheet from them, and `tools/pool_door.py` the door that closes Croc's Pool from the door's
-cut-out.
+cut-outs of the ones kept to concepts/stages/tonle-sap/game-size/r8/.
 """
 import sys
 from pathlib import Path

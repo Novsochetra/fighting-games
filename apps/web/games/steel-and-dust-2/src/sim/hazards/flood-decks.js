@@ -29,7 +29,7 @@ function settle(deck, laden) {
 }
 
 // whoever stands on it goes with it, and a body just about to land on it is not passed by
-function moveTo(deck, y, fighters) {
+export function moveTo(deck, y, fighters) {
   for (const fighter of fighters) {
     const landing = fighter.airborne && fighter.y > y && fighter.y <= deck.y;
     if (standsOn(deck, fighter) || (landing && over(deck, fighter))) {

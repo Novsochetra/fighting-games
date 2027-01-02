@@ -5,6 +5,7 @@ import { addSparks } from '../fx/particles.js';
 import { isSun, strikeSun, sunBox } from '../hazards/gravity-warden-sun.js';
 import { isFeather, sendBack } from '../hazards/krut-feather-back.js';
 import { isKnot, knotBox, strikeKnot } from '../hazards/signal-tyrant-knot.js';
+import { bombBox, isKingBomb, strikeBomb } from '../hazards/pressure-king-bombs.js';
 import { reverseDive } from '../hazards/shot-aim.js';
 import { SHOT_RULES, isDeflectable } from '../hazards/shot-rules.js';
 import { knifeBox, overlaps } from './boxes.js';
@@ -25,11 +26,20 @@ function turnKnife(attacker, knife) {
   knife.hitTargets.clear();
 }
 
-const STOPS_AT_SUN = 9;
+const STOPS_AT_HEAVY = 9;
 
-function deflectSun(game, attacker, ball) {
-  attacker.hitstop = Math.max(attacker.hitstop, STOPS_AT_SUN);
-  strikeSun(game, ball);
+// what flies home into the boss it came from, wherever he is, or snaps his threads
+const HEAVY = [
+  { is: isSun, strike: strikeSun, box: sunBox },
+  { is: isKnot, strike: strikeKnot, box: knotBox },
+  { is: isKingBomb, strike: strikeBomb, box: bombBox },
+];
+
+const heavyOf = (shot) => HEAVY.find(({ is }) => is(shot));
+
+function strikeHeavy(game, attacker, shot) {
+  attacker.hitstop = Math.max(attacker.hitstop, STOPS_AT_HEAVY);
+  heavyOf(shot).strike(game, shot);
 }
 
 function deflect(game, attacker, knife) {
@@ -50,29 +60,11 @@ function deflect(game, attacker, knife) {
   }
 }
 
-const STOPS_AT_KNOT = 9;
-
-function snapThreads(game, attacker, knot) {
-  attacker.hitstop = Math.max(attacker.hitstop, STOPS_AT_KNOT);
-  strikeKnot(game, knot);
-}
-
-function answerTo(shot) {
-  if (isSun(shot)) {
-    return deflectSun;
-  }
-
-  return isKnot(shot) ? snapThreads : deflect;
-}
-
 // a feather is struck anywhere along what it strikes with, a knife a little round it
 function deflectBox(shot) {
-  if (isSun(shot)) {
-    return sunBox(shot);
-  }
-
-  if (isKnot(shot)) {
-    return knotBox(shot);
+  const heavy = heavyOf(shot);
+  if (heavy) {
+    return heavy.box(shot);
   }
 
   return isFeather(shot) ? SHOT_RULES[shot.kind].area(shot) : knifeBox(shot);
@@ -81,7 +73,7 @@ function deflectBox(shot) {
 export function deflectShots(game, attacker, area) {
   for (const shot of game.projectiles) {
     if (isDeflectable(shot) && !shot.dead && overlaps(area, deflectBox(shot))) {
-      answerTo(shot)(game, attacker, shot);
+      (heavyOf(shot) ? strikeHeavy : deflect)(game, attacker, shot);
     }
   }
 }

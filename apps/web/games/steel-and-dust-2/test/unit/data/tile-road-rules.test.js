@@ -137,7 +137,10 @@ describe.skipIf(!TILE_ROADS.length)('the terrain of every road built of tiles', 
     for (const mission of TILE_ROADS) {
       for (const deck of mission.terrain.platforms) {
         const label = `${mission.name} ${deck.kind} at ${deck.x}`;
-        if (deck.kind === 'tile') {
+        // one that is painted in the scene (`bare`) is as long as its picture
+        if (deck.bare) {
+          expect(deck.width, label).toBeGreaterThan(0);
+        } else if (deck.kind === 'tile') {
           expect(deck.width % (STEP_UP * 2), label).toBe(0);
         } else {
           const decks = PAINTED_BACKDROPS[mission.theme].decks ?? {};

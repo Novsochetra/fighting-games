@@ -17,7 +17,7 @@ const SPEC = {
   boss: 'khan',
   reinforcements: ['grunt'],
   crates: [],
-  endWall: 'poolDoor',
+  endWall: 'tpDoor',
   zones: [
     {
       screens: 2,

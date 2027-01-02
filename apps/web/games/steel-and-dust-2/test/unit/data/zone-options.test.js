@@ -9,7 +9,7 @@ const missionWith = (zone, boss = {}) =>
       boss: 'khan',
       reinforcements: ['grunt'],
       crates: [],
-      endWall: 'poolDoor',
+      endWall: 'tpDoor',
       zones: [
         { screens: 1, waves: [['grunt']], ...zone },
         { boss: 'khan', label: 'Camp', ...boss },

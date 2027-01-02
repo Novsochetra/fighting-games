@@ -10,7 +10,6 @@ import { PIECES as crater } from './crater.js';
 import { PIECES as craterBare } from './craterBare.js';
 import { PIECES as craterCracked } from './craterCracked.js';
 import { PIECES as craterSplit } from './craterSplit.js';
-import { PIECES as crocKing } from './crocKing.js';
 import { PIECES as cutter } from './cutter.js';
 import { PIECES as diver } from './diver.js';
 import { PIECES as djinn } from './djinn.js';
@@ -37,6 +36,7 @@ import { PIECES as oarsman } from './oarsman.js';
 import { PIECES as ox } from './ox.js';
 import { PIECES as pharaoh } from './pharaoh.js';
 import { PIECES as poler } from './poler.js';
+import { PIECES as pressureKing } from './pressureKing.js';
 import { PIECES as prow } from './prow.js';
 import { PIECES as queen } from './queen.js';
 import { PIECES as raider } from './raider.js';
@@ -76,7 +76,6 @@ export const ENEMY_ATLAS = {
   craterBare,
   craterCracked,
   craterSplit,
-  crocKing,
   cutter,
   diver,
   djinn,
@@ -105,6 +104,7 @@ export const ENEMY_ATLAS = {
   ox,
   pharaoh,
   poler,
+  pressureKing,
   prow,
   queen,
   raider,

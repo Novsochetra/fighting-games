@@ -13,7 +13,6 @@ export const BOSS_ULT_COLORS = {
   guardian: { dim: '#0d0818', title: '#ffd85a', ring: '#fff3c0' },
   naga: { dim: '#02101a', title: '#7ff0ff', ring: '#e6fbff' },
   khla: { dim: '#0a1206', title: '#ffb43a', ring: '#ffe2a8' },
-  crocKing: { dim: '#040e08', title: '#e4c25a', ring: '#f0e2b0' },
   neakta: { dim: '#0d0a06', title: '#ffd27a', ring: '#fff3c4' },
   khleng: { dim: '#1c0a08', title: '#ffb050', ring: '#ffe6a8' },
   thmor: { dim: '#0c141a', title: '#f8e8a0', ring: '#dcd8c0' },
@@ -27,6 +26,7 @@ export const BOSS_ULT_COLORS = {
   tyrant: { dim: '#0b2136', title: '#a6ecff', ring: '#f2fbff' },
   hiveTitan: { dim: '#0a0a22', title: '#8cecff', ring: '#fdfcf0' },
   warden: { dim: '#3a1a12', title: '#fdc104', ring: '#fbd657' },
+  pressureKing: { dim: '#0b1a24', title: '#ffb765', ring: '#bfe2f2' },
   // his storm closes in, and in the brown of its dust a hero in black is still seen
   krut: { dim: '#5c3726', title: '#ffc050', ring: '#ffe6b0' },
 };

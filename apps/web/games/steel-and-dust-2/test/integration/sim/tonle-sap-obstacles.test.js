@@ -1,11 +1,10 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { FALLING_PLANKS, FENCE, GYRO } from '../../../src/data/lake-hazards.js';
-import { isBroken } from '../../../src/sim/hazards/fences.js';
+import { GYRO } from '../../../src/data/lake-hazards.js';
 import { dropBomb } from '../../../src/sim/hazards/gyro-bombs.js';
 import { launchGyro } from '../../../src/sim/hazards/gyro.js';
 import { updateLakeRaid } from '../../../src/sim/hazards/lake-raid.js';
 import { launchRaiderBoat } from '../../../src/sim/hazards/raider-boat-launch.js';
-import { waterAt } from '../../../src/sim/stage/terrain.js';
+import { groundAt, waterAt } from '../../../src/sim/stage/terrain.js';
 import {
   createChaseGame,
   createLakeGame,
@@ -15,7 +14,7 @@ import {
   zoneNamed,
 } from '../../support/lake-game.js';
 import { seededRandom } from '../../support/seeded-random.js';
-import { press, release, runTicks, tap } from '../../support/test-game.js';
+import { tap } from '../../support/test-game.js';
 
 const originalRandom = Math.random;
 
@@ -35,59 +34,33 @@ describe('the Tonle Sap obstacles in play', () => {
     Math.random = originalRandom;
   });
 
-  it('drop the hero into the gap when the planks give way, and haul it out on a bank', () => {
+  it('haul a hero out on a bank, a little hurt, when he falls between two boats', () => {
     const { game } = createLakeGame();
-    const [plank] = game.fallingPlanks;
-    Object.assign(game.player, { x: plank.x, y: plank.y });
+    const gap = game.terrain.water.find((span) => !span.lake);
+    const middle = (gap.from + gap.to) / 2;
+    Object.assign(game.player, { x: middle, y: gap.level - 20, airborne: true });
     keepZone(game, 'Stilt Village');
-    const hp = game.player.hp;
+    const { hp } = game.player;
 
-    hold(game, FALLING_PLANKS.shake + 2);
-    expect(plank.state).toBe('falling');
-    for (let i = 0; i < 60; i++) {
-      runTicks(game, 1);
-      game.stage.spawnQueue = [];
-    }
+    hold(game, 90);
 
     expect(game.player.hp).toBeLessThan(hp);
+    expect(game.player.hp).toBeGreaterThan(hp / 2);
     expect(waterAt(game.terrain, game.player.x)).toBe(null);
   });
 
-  it('take a raider standing on the planks down with them', () => {
+  it('ring out a raider knocked in between two boats', () => {
     const { game } = createLakeGame();
-    const [plank] = game.fallingPlanks;
-    Object.assign(game.player, { x: plank.x - 12, y: plank.y });
-    const raider = raiderOn(game, 'grunt', { x: plank.x + 12, y: plank.y });
+    const gap = game.terrain.water.find((span) => !span.lake);
+    const middle = (gap.from + gap.to) / 2;
+    Object.assign(game.player, { x: gap.from - 60, y: groundAt(game.terrain, gap.from - 60) });
+    const raider = raiderOn(game, 'grunt', { x: middle, y: gap.level - 20 });
+    Object.assign(raider, { airborne: true, state: 'hurt' });
     keepZone(game, 'Stilt Village');
 
-    holdAlive(game, FALLING_PLANKS.shake - 1);
-    Object.assign(raider, { x: plank.x + 12, y: plank.y, vx: 0, airborne: false, state: 'idle' });
-    holdAlive(game, 60);
+    holdAlive(game, 90);
 
-    expect(plank.state).not.toBe('whole');
     expect(raider.state === 'ko' || raider.removed).toBe(true);
-  });
-
-  it('hold the hero at the fence until three blows break it, then let it by', () => {
-    const { game } = createLakeGame();
-    const [fence] = game.fences;
-    Object.assign(game.player, { x: fence.x - 40, facing: 1 });
-    keepZone(game, 'Floating Market');
-
-    press(game, 'right');
-    holdAlive(game, 60);
-    release(game, 'right');
-    expect(game.player.x).toBeLessThanOrEqual(fence.x - FENCE.halfWidth);
-
-    for (let i = 0; i < 12 && !isBroken(fence); i++) {
-      tap(game, 'light');
-      hold(game, 30);
-    }
-
-    expect(isBroken(fence)).toBe(true);
-    press(game, 'right');
-    hold(game, 20);
-    expect(game.player.x).toBeGreaterThan(fence.x);
   });
 
   it('send logs and the gyrocopter at the convoy while it sails, the gyrocopter bombing', () => {
@@ -202,7 +175,7 @@ describe('the Tonle Sap obstacles in play', () => {
     const jar = game.breakables.find(
       (thing) => thing.kind === 'jar' && zoneNamed('Floating Market').left < thing.x,
     );
-    Object.assign(game.player, { x: jar.x - 20, facing: 1 });
+    Object.assign(game.player, { x: jar.x - 20, y: jar.y, facing: 1 });
     keepZone(game, 'Floating Market');
 
     tap(game, 'light');

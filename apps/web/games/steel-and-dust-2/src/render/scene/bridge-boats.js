@@ -1,6 +1,6 @@
 import { FX_COLORS } from '../../art/fx-colors.js';
 import { VIEW_WIDTH } from '../../config.js';
-import { BRIDGE_BOAT_KINDS, BRIDGE_BOATS } from '../../data/bridge-boats.js';
+import { BRIDGE_BOAT_KINDS } from '../../data/bridge-boats.js';
 import { ENEMY_SPRITES } from '../../data/enemies/enemy-sprites.js';
 import { ENEMY_TYPES } from '../../data/enemies/enemy-types.js';
 import { seatX } from '../../sim/hazards/bridge-boats.js';
@@ -8,8 +8,6 @@ import { drawEnemyFrame } from '../fighters/enemy-sprites.js';
 import { enemySheetReady } from '../fighters/enemy-sheets.js';
 import { drawSprite, drawUnderWay, drawWaterline } from './boat-water.js';
 
-const { kind: KIND, deckY, waterline } = BRIDGE_BOATS;
-const { width, deckLeft, topY } = BRIDGE_BOAT_KINDS[KIND];
 const FOAM = 'jadeFoam';
 const BREATH = 12;
 
@@ -35,12 +33,13 @@ function drawMan(painter, { boat, man, enemySheets, tick }) {
     id,
     frame: stripOf(id, man, tick),
     x: man.leap?.x ?? seatX(boat, man.seat),
-    y: man.leap?.y ?? deckY + bobOf(boat, tick),
+    y: man.leap?.y ?? BRIDGE_BOAT_KINDS[boat.kind].deckY + bobOf(boat, tick),
     facing: -boat.side,
   });
 }
 
 function drawBoat(painter, { boat, image, tick }) {
+  const { width, deckLeft, topY, deckY, waterline, rides } = BRIDGE_BOAT_KINDS[boat.kind];
   const turned = boat.side > 0;
   const left = turned ? image.width - deckLeft - width : deckLeft;
   const place = {
@@ -52,9 +51,17 @@ function drawBoat(painter, { boat, image, tick }) {
 
   drawSprite(painter.context, image, place);
   drawWaterline(painter, water);
-  if (!turned && boat.state === 'racing') {
-    drawUnderWay(painter, water);
+  if ((rides || !turned) && boat.state === 'racing') {
+    drawUnderWay(painter, { ...water, fromRight: turned });
   }
+}
+
+// its picture goes on past its deck, astern with the engine and ahead with the bow
+function isSeen({ x, kind }, cameraX) {
+  const { width, deckLeft } = BRIDGE_BOAT_KINDS[kind];
+  const past = deckLeft + 12;
+
+  return x + width + past > cameraX && x - past < cameraX + VIEW_WIDTH;
 }
 
 // the raiders' boats lie on the near side of the bridge, before its posts and under its floor, their
@@ -65,11 +72,10 @@ export function drawBridgeBoats(painter, { game, view, cameraX }) {
   }
 
   const tick = game.tickCount;
-  const image = view.boatSheets.images[KIND];
+  const { images, ready } = view.boatSheets;
   for (const boat of game.bridgeBoats) {
-    const seen = boat.x + width + 40 > cameraX && boat.x - 40 < cameraX + VIEW_WIDTH;
-    if (seen && view.boatSheets.ready[KIND]) {
-      drawBoat(painter, { boat, image, tick });
+    if (isSeen(boat, cameraX) && ready[boat.kind]) {
+      drawBoat(painter, { boat, image: images[boat.kind], tick });
       for (const man of boat.crew) {
         drawMan(painter, { boat, man, enemySheets: view.enemySheets, tick });
       }

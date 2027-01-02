@@ -6,6 +6,7 @@ import { NEAK_PEAN_SPRITES } from './neak-pean-sprites.js';
 import { PHNOM_BANAN_SPRITES } from './phnom-banan-sprites.js';
 import { ROAD_PROP_SPRITES } from './road-prop-sprites.js';
 import { SAMBOR_LAKE_SPRITES } from './sambor-lake-sprites.js';
+import { TONLE_SAP_SPRITES } from './tonle-sap-sprites.js';
 
 // made by tools/tonle_sap_sprites.py; unlike the fx strips these are drawn one pixel to one world
 // pixel, like the boats, but for a sheet that says its own `density`, in sheet pixels to a world pixel
@@ -18,43 +19,8 @@ export const LAKE_SPRITES = {
   ...NEAK_PEAN_SPRITES,
   ...BANTEAY_CHHMAR_SPRITES,
   ...PHNOM_BANAN_SPRITES,
-  pierMarket: {
-    file: 'pier-market.png',
-    frameWidth: 280,
-    frameHeight: 154,
-    anchorX: 248,
-    anchorY: 72,
-    lights: [
-      [81, 39],
-      [101, 39],
-      [124, 39],
-      [145, 39],
-    ],
-  },
-  pierForest: {
-    file: 'pier-forest.png',
-    frameWidth: 274,
-    frameHeight: 154,
-    anchorX: 59,
-    anchorY: 96,
-    lights: [
-      [156, 48],
-      [184, 60],
-    ],
-    flames: [[156, 52]],
-  },
-  poolRaft: {
-    file: 'pool-raft.png',
-    frameWidth: 353,
-    frameHeight: 151,
-    // its right-hand lantern stands clear of the closing gate's own
-    anchorX: 206,
-    anchorY: 79,
-    lights: [
-      [39, 58],
-      [331, 58],
-    ],
-  },
+  ...TONLE_SAP_SPRITES,
+  torch: { file: 'torch.png', frameWidth: 16, frameHeight: 22, frames: 4, anchorX: 8, anchorY: 21 },
   log: { file: 'log.png', frameWidth: 90, frameHeight: 23, anchorX: 45, anchorY: 17 },
   fence: {
     file: 'fence.png',
@@ -137,5 +103,4 @@ export const LAKE_SPRITES = {
     anchorX: 17,
     anchorY: 17,
   },
-  torch: { file: 'torch.png', frameWidth: 16, frameHeight: 22, frames: 4, anchorX: 8, anchorY: 21 },
 };

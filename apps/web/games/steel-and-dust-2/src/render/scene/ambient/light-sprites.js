@@ -23,6 +23,11 @@ function strengthAt(light, { tick, index }) {
     return light.alpha * (1 - depth + depth * breath);
   }
 
+  // a lamp in pixel art goes from one whole tone to the next
+  if (light.tones) {
+    return light.alpha * light.tones[Math.floor(tick / light.period + index) % light.tones.length];
+  }
+
   const swing = light.flicker ?? 0.12;
 
   return light.alpha * (1 - swing + swing * Math.sin(tick * 0.07 + index * 1.7));

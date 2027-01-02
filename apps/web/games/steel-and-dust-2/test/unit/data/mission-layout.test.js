@@ -10,7 +10,7 @@ const SPEC = {
   boss: 'khan',
   reinforcements: ['grunt'],
   crates: ['ration', 'sword'],
-  endWall: 'poolDoor',
+  endWall: 'tpDoor',
   zones: [
     { screens: 1, waves: [['grunt'], ['grunt', 'knife']] },
     { screens: 3, waves: [['grunt'], ['knife'], ['grunt', 'grunt']] },
@@ -100,7 +100,7 @@ describe('laying out a mission', () => {
       [wide.left + VIEW_WIDTH + 60, 'ration'],
       [camp.left - 120, 'ration'],
     ]);
-    expect(mission.props).toEqual([{ kind: 'poolDoor', x: mission.length - 99, y: GROUND_Y }]);
+    expect(mission.props).toEqual([{ kind: 'tpDoor', x: mission.length - 61, y: GROUND_Y }]);
   });
 
   it('stands the crate before a zone where the zone says, if it does', () => {
@@ -130,6 +130,13 @@ describe('laying out a mission', () => {
     expect(cratesOf({ ...wide, crateLow: true })).toEqual([{ ...before, low: true }, inside]);
   });
 
+  it('has the food of a zone in a breakable of the kind it asks for', () => {
+    const wide = { ...SPEC.zones[1], crateKind: 'shipBox' };
+    const { crates } = layoutMission({ ...SPEC, zones: [wide], crates: ['ration'] }, 4);
+
+    expect(crates.map(({ kind }) => kind)).toEqual(['shipBox', 'shipBox']);
+  });
+
   it('stands every crate and prop on the ground of a hilly road', () => {
     const hilly = layoutMission(
       {
@@ -155,16 +162,10 @@ describe('laying out a mission', () => {
   });
 
   it("stands the way in from the last mission behind the hero's start, first of the props", () => {
-    const entered = layoutMission({ ...SPEC, entry: 'poolDoorBroken' }, 6);
-    expect(entered.props[0]).toEqual({ kind: 'poolDoorBroken', x: 10, y: GROUND_Y });
+    const entered = layoutMission({ ...SPEC, entry: 'tpDoorBroken' }, 6);
+    expect(entered.props[0]).toEqual({ kind: 'tpDoorBroken', x: 10, y: GROUND_Y });
     expect(entered.props.slice(1)).toEqual(mission.props);
-    expect(mission.props.some((prop) => prop.kind === 'poolDoorBroken')).toBe(false);
-  });
-
-  it("stands the way in in the new road's night where the road is entered at night", () => {
-    const entered = layoutMission({ ...SPEC, entry: 'bayonDoorOut', entryAtNight: true }, 6);
-    expect(entered.props[0].kind).toBe('bayonDoorNightOut');
-    expect(entered.wayIn.wall).toBe(entered.props[0]);
+    expect(mission.props.some((prop) => prop.kind === 'tpDoorBroken')).toBe(false);
   });
 
   it("stands the way in in the new road's mist where the road is entered in mist", () => {
@@ -185,5 +186,22 @@ describe('laying out a mission', () => {
 
     expect(entered.props[0].kind).toBe('samborPreiKukDoorDawnOut');
     expect(entered.wayIn.wall).toBe(entered.props[0]);
+  });
+
+  it('walks into a zone over a road of its own length (`road`), its scene from where it says', () => {
+    const zones = SPEC.zones.with(1, { ...SPEC.zones[1], road: 96, sceneFrom: -96 });
+    const near = layoutMission({ ...SPEC, zones }, 4);
+
+    expect(near.zones[1].left).toBe(near.zones[0].right + 96);
+    expect(near.zones[1].sceneFrom).toBe(near.zones[0].right);
+    expect(near.length).toBe(mission.length - 300 + 96);
+  });
+
+  it("goes on past the last boss's one screen where his zone says so, its door at the road's end", () => {
+    const zones = SPEC.zones.with(-1, { ...SPEC.zones.at(-1), roadPast: 120 });
+    const longer = layoutMission({ ...SPEC, zones }, 4);
+
+    expect(longer.length).toBe(longer.zones.at(-1).right + 120);
+    expect(longer.props.at(-1).x).toBe(mission.props.at(-1).x + 120);
   });
 });

@@ -1,13 +1,12 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { LAKE } from '../../../src/data/boats.js';
-import { MISSIONS } from '../../../src/data/missions/index.js';
 import { MOAT } from '../../../src/data/moat.js';
 import { selectMission, startPlay } from '../../../src/sim/stage/flow.js';
+import { LAKE_ROAD } from '../../support/lake-road.js';
 import { seededRandom } from '../../support/seeded-random.js';
 import { createTestGame, press, runTicks } from '../../support/test-game.js';
 
-const TONLE_SAP = MISSIONS.findIndex((mission) => mission.theme === 'tonleSap');
-const CHASE = MISSIONS[TONLE_SAP].zones.findIndex((zone) => zone.lake);
+const CHASE = LAKE_ROAD.zones.findIndex((zone) => zone.lake);
 const originalRandom = Math.random;
 
 const convoyOf = (game) => game.boats.filter((boat) => !boat.raiders);
@@ -16,7 +15,7 @@ const raiderBoatsOf = (game) => game.boats.filter((boat) => boat.raiders);
 // the hero on the near bank, the Stilt Village behind them, at the first boat's stern
 function chaseGame() {
   const game = createTestGame();
-  selectMission(game, TONLE_SAP);
+  selectMission(game, LAKE_ROAD.index);
   startPlay(game);
   game.stage.zoneIndex = CHASE;
   const [first] = convoyOf(game);

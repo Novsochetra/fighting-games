@@ -1,5 +1,5 @@
 import { VIEW_WIDTH } from '../../config.js';
-import { breakableLook } from '../../data/breakable-looks.js';
+import { breakableLook, ownSheet } from '../../data/breakable-looks.js';
 import { FENCE } from '../../data/lake-hazards.js';
 import { LAKE_PROP_SETS } from '../../data/lake-prop-sets.js';
 import { LAKE_SPRITES } from '../../data/lake-sprites.js';
@@ -34,10 +34,11 @@ function fenceFrame(fence, { down = DOWN, ...fall }) {
 }
 
 // a road with a second sheet of stores draws every other thing of a kind from that, so two alike are
-// never close together; one may name a sheet of its own (`sheet`)
+// never close together; one may have a sheet of its own
 function storesSheet(game, thing, names) {
-  if (thing.sheet) {
-    return thing.sheet;
+  const own = ownSheet(thing);
+  if (own) {
+    return own;
   }
 
   const alike = game.breakables.filter(({ kind }) => kind === thing.kind);

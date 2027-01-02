@@ -2,9 +2,10 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { BOAT, BOAT_KINDS } from '../../../src/data/boats.js';
 import { launchRaiderBoat } from '../../../src/sim/hazards/raider-boat-launch.js';
 import { updateRaiderBoat } from '../../../src/sim/hazards/raider-boats.js';
-import { CHASE, TONLE_SAP, createChaseGame, convoyOf } from '../../support/lake-game.js';
+import { CHASE, createChaseGame, convoyOf } from '../../support/lake-game.js';
+import { LAKE_ROAD } from '../../support/lake-road.js';
 
-const CHASE_ZONE = TONLE_SAP.zones[CHASE];
+const CHASE_ZONE = LAKE_ROAD.zones[CHASE];
 const boatsOf = (game) => game.boats.filter((boat) => boat.raiders);
 
 function chaseWith(raiderBoat) {

@@ -9,6 +9,7 @@ import { endOfWarden } from './gravity-warden/end.js';
 import { endOfTyrant } from './signal-tyrant/end.js';
 import { FALSE_NAGA_END } from './false-naga-end.js';
 import { endOfKrut } from './krut/calm.js';
+import { endOfKing } from './pressure-king/end.js';
 import { flashStone } from './stone-light.js';
 import { BREAKS_AT, CLIMB_TICKS, STONE_LASTS, climbAt, isInGold } from './yield-frames.js';
 
@@ -120,7 +121,13 @@ function turnToStone(game, boss, { time }) {
 const PHASES = { bow, wade, sink, climb, stone: turnToStone, rest: () => {}, ...FALSE_NAGA_END };
 
 // an end of another kind than his, by the name the type gives it (`ends`), and its first phase (`from`)
-const OWN_ENDS = { ap: endOfAp, krut: endOfKrut, warden: endOfWarden, tyrant: endOfTyrant };
+const OWN_ENDS = {
+  ap: endOfAp,
+  krut: endOfKrut,
+  warden: endOfWarden,
+  tyrant: endOfTyrant,
+  king: endOfKing,
+};
 
 // beaten, he is not killed: he bows to the hero, wades to the pedestal he came down from, climbs it
 // and is stone again; a road with no pedestal of his takes him back under the flood

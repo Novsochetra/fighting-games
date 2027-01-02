@@ -54,6 +54,14 @@ export const HINTS = {
     keys: 'hit the bright knot in the threads to snap them',
     touch: 'hit the bright knot in the threads to snap them',
   },
+  kingBomb: {
+    keys: 'hit a bomb before it bursts to send it back at him',
+    touch: 'hit a bomb before it bursts to send it back at him',
+  },
+  kingFlood: {
+    keys: 'lightning strikes the water: get up on a ledge',
+    touch: 'lightning strikes the water: get up on a ledge',
+  },
   shelter: {
     keys: 'his eyes light in the dust: hide behind a stone, or jump',
     touch: 'his eyes light in the dust: hide behind a stone, or JUMP',

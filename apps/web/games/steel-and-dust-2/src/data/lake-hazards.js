@@ -1,3 +1,5 @@
+import { TONLE_SAP_KINDS } from './tonle-sap-breakables.js';
+
 export const DRIFT_LOG = {
   speed: -1.3,
   first: 300,
@@ -37,7 +39,7 @@ const JAR = { hits: 1, halfWidth: 9, height: 26, loot: ['coin', 'coin', 'coin'] 
 const SACK = { hits: 1, halfWidth: 12, height: 18, loot: ['apple', 'coin', 'coin'] };
 const BASKET = { hits: 1, halfWidth: 15, height: 22, loot: ['coin', 'coin', 'apple'] };
 
-// `frame` is the whole one in breakables.png; the broken one follows it
+// `frame` is the whole one in breakables.png, or in the kind's own `sheet`; the broken one follows it
 export const BREAKABLE_KINDS = {
   jar: { frame: 0, ...JAR },
   // the same jar out in the rain, wet and dull; only Phnom Da's sheet has it
@@ -75,6 +77,7 @@ export const BREAKABLE_KINDS = {
   gourds: { frame: 10, hits: 1, halfWidth: 16, height: 28, loot: ['apple', 'apple', 'coin'] },
   // only Neak Pean's sheet has this second crate, so that no two alike stand on one screen
   openCrate: { frame: 8, hits: 1, halfWidth: 15, height: 24, loot: ['apple', 'coin', 'coin'] },
+  ...TONLE_SAP_KINDS,
 };
 
 export const BREAKABLE = { cooldown: 10, shake: 8, score: 50 };

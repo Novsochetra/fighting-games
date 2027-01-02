@@ -58,7 +58,7 @@ function smash(game, player, run) {
     smashWall(game);
   }
 
-  Object.assign(run, { phase: 'through', free: true, runUpFrom: player.x });
+  Object.assign(run, { phase: 'through', free: true });
 }
 
 const isFencedOff = ({ fences }, { x }) =>

@@ -22,6 +22,7 @@ describe("a road's way out and way in", () => {
     kohKer: 'kohKerEntryDoorOut',
     phnomDa: 'banteaySreiDoorOut',
     banteaySreiDawn: 'banteaySreiVillageDoorOut',
+    tonleSap: 'stiltGateOut',
   };
 
   it("opens every road of the first game on its own door turned round, a sequel's on the last road's way out", () => {
@@ -36,8 +37,8 @@ describe("a road's way out and way in", () => {
   const doors = MISSIONS.filter((mission) => mission.wayOut.standsOpen);
   const gates = MISSIONS.filter((mission) => !mission.wayOut.standsOpen);
 
-  it('closes every road on a door but the Tonle Sap, Ta Prohm and Preah Vihear, which close on a gate or the cliff edge', () => {
-    expect(gates.map((mission) => mission.theme)).toEqual(['tonleSap', 'taProhm', 'preahVihear']);
+  it('closes every road on a door but Ta Prohm and Preah Vihear, which close on a gate or the cliff edge', () => {
+    expect(gates.map((mission) => mission.theme)).toEqual(['taProhm', 'preahVihear']);
   });
 
   for (const mission of doors) {
@@ -88,7 +89,7 @@ describe("a road's way out and way in", () => {
     it(`smashes ${mission.name}'s ${wall.kind} open over the same columns it stood on`, () => {
       const { broken, face } = mission.wayOut;
       expect(broken.kind).toBe(`${wall.kind}Broken`);
-      expect(face).toBe(leftEdge(wall) + (PROP_SPRITES[wall.kind].face ?? 0) / RENDER_SCALE);
+      expect(face).toBe(leftEdge(wall));
       expect(leftEdge(broken)).toBe(leftEdge(wall));
       expect(broken.y).toBe(wall.y);
       const whole = pngSize(join(PROPS, PROP_SPRITES[wall.kind].file));
@@ -115,7 +116,7 @@ describe("a road's way out and way in", () => {
       const png = readPngAlpha(join(PROPS, sprite.file));
       const painted = (x) => Array.from({ length: png.height }, (_, y) => png.alpha(x, y) > 40);
       expect(png.width).toBe(sprite.width);
-      const paintEnds = sprite.paintedRight + (sprite.bleed ?? 0);
+      const paintEnds = sprite.paintedRight;
       expect(painted(paintEnds - 1).some(Boolean)).toBe(true);
 
       if (!DOOR_SPRITES[kind]) {
@@ -153,21 +154,13 @@ describe("a road's way out and way in", () => {
     });
   });
 
-  it("sets the pool tower's door, seen from the side, up its sill's step from the road", () => {
-    const { feetY, doorway } = PROP_SPRITES.poolDoorBroken;
-    const door = doorwayOf({ kind: 'poolDoorBroken', x: 100, y: 180 });
-
-    expect(door).toMatchObject({ side: true, rise: (feetY - doorway.opening[3]) / RENDER_SCALE });
-    expect(doorwayOf({ kind: 'pineRidgeDoorOut', x: 100, y: 180 })).toMatchObject({
-      side: false,
-      rise: 0,
-    });
-  });
-
   it('shows the closing gate whole until it is smashed, and the way in all along', () => {
-    const mission = MISSIONS.find((road) => road.theme === 'tonleSap');
+    const mission = MISSIONS.find((road) => road.theme === 'taProhm');
     expect(propsShown(mission, false)).toBe(mission.props);
-    expect(propsShown(mission, true)).toEqual([mission.props[0], mission.wayOut.broken]);
+    expect(propsShown(mission, true)).toEqual([
+      ...mission.props.slice(0, -1),
+      mission.wayOut.broken,
+    ]);
   });
 
   it("ends Phnom Da at its tower, its sill on the road's own top step, its plinth run past the road's end", () => {
