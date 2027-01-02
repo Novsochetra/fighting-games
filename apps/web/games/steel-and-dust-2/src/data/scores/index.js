@@ -1,3 +1,4 @@
+import { BANTEAY_CHHMAR_SCORE } from './banteay-chhmar.js';
 import { BENG_MEALEA_SCORE } from './beng-mealea.js';
 import { NEAK_PEAN_SCORE } from './neak-pean.js';
 import { PHNOM_DA_SCORE } from './phnom-da.js';
@@ -11,4 +12,5 @@ export const SCORES = {
   bengMealea: BENG_MEALEA_SCORE,
   neakPean: NEAK_PEAN_SCORE,
   preahKhan: PREAH_KHAN_SCORE,
+  banteayChhmar: BANTEAY_CHHMAR_SCORE,
 };

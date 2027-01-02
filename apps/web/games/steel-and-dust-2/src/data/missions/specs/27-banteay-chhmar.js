@@ -10,6 +10,7 @@ export const BANTEAY_CHHMAR = {
   name: 'Banteay Chhmar',
   theme: 'banteayChhmar',
   boss: 'hiveTitan',
+  score: 'banteayChhmar',
   reinforcements: ['sawyer', 'knife', 'crater'],
   crates: ['ration', 'sword', 'ration', 'spear', 'ration', 'axe'],
   props: [],
