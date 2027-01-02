@@ -9,6 +9,7 @@ import { buzz } from '../fx/haptics.js';
 import { addDust } from '../fx/particles.js';
 import { lowerFences } from '../hazards/low-fences.js';
 import { missionOf } from './mission.js';
+import { roadGoesOn } from './road-goes-on.js';
 
 // the clear holds on the tick before its summary opens, its card down, while the hero runs off the
 // road through its closing wall; nothing is cued on this tick, so holding it sounds nothing twice.
@@ -17,10 +18,11 @@ export const WAY_OUT_AT = SUMMARY.openAt - 1;
 
 const DEBRIS_COUNT = 22;
 
-// a road's boss falls on its last screen, in sight of the closing wall; a clear anywhere short of
-// it goes on with the hero in triumph rather than send it running down the whole road
-function wallOnScreen(game) {
-  return missionOf(game).wayOut.face < game.camera.x + VIEW_WIDTH;
+// a road's boss falls on its last screen, in sight of the closing wall, or a walk short of it where the
+// road goes on past his ground; a clear anywhere else goes on with the hero in triumph rather than send it
+// running down the whole road
+function isNearWall(game) {
+  return missionOf(game).wayOut.face < game.camera.x + VIEW_WIDTH || roadGoesOn(game);
 }
 
 // a door stands open, so the hero runs straight for it; a wall is smashed first
@@ -39,7 +41,7 @@ export function holdForWayOut(game) {
     return false;
   }
 
-  if (!game.gateRun && wallOnScreen(game)) {
+  if (!game.gateRun && isNearWall(game)) {
     game.gateRun = setOff(missionOf(game).wayOut);
     // the hero has no time to break what still stands between him and the door, so he jumps it (gate-run.js)
     lowerFences(game, { left: game.camera.x, right: game.camera.x + VIEW_WIDTH });

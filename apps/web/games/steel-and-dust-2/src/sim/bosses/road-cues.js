@@ -1,5 +1,6 @@
 import { AP_CUES } from './ap-cues.js';
 import { BAYON_CUES } from './bayon-cues.js';
+import { BEAST_CUES } from './beast-cues.js';
 import { HEAP_CUES } from './heap-cues.js';
 import { KRUT_CUES } from './krut/cues.js';
 import { KULEN_CUES } from './kulen-cues.js';
@@ -13,6 +14,7 @@ import { WALL_CUES } from '../wall/drum.js';
 // read with the first bosses' beats in move-cues.js
 export const ROAD_CUES = [
   ...BAYON_CUES,
+  ...BEAST_CUES,
   ...KULEN_CUES,
   ...YEAK_CUES,
   ...SAMBOR_CUES,

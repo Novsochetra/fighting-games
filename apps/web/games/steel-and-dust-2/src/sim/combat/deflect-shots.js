@@ -4,6 +4,8 @@ import { addFloatText, addRing } from '../fx/effects.js';
 import { addSparks } from '../fx/particles.js';
 import { isSun, strikeSun, sunBox } from '../hazards/gravity-warden-sun.js';
 import { isFeather, sendBack } from '../hazards/krut-feather-back.js';
+import { isDart, strikeDart } from '../hazards/prism-hunter-dart.js';
+import { isMirror, mirrorBox, strikeMirror } from '../hazards/prism-hunter-mirror.js';
 import { isKnot, knotBox, strikeKnot } from '../hazards/signal-tyrant-knot.js';
 import { bombBox, isKingBomb, strikeBomb } from '../hazards/pressure-king-bombs.js';
 import { reverseDive } from '../hazards/shot-aim.js';
@@ -28,18 +30,21 @@ function turnKnife(attacker, knife) {
 
 const STOPS_AT_HEAVY = 9;
 
-// what flies home into the boss it came from, wherever he is, or snaps his threads
+// what flies home into the boss it came from, wherever he is, snaps his threads or cracks his glass
 const HEAVY = [
   { is: isSun, strike: strikeSun, box: sunBox },
   { is: isKnot, strike: strikeKnot, box: knotBox },
   { is: isKingBomb, strike: strikeBomb, box: bombBox },
+  { is: isMirror, strike: strikeMirror, box: mirrorBox },
+  { is: isDart, strike: strikeDart, box: (dart) => SHOT_RULES[dart.kind].area(dart), stops: 4 },
 ];
 
 const heavyOf = (shot) => HEAVY.find(({ is }) => is(shot));
 
 function strikeHeavy(game, attacker, shot) {
-  attacker.hitstop = Math.max(attacker.hitstop, STOPS_AT_HEAVY);
-  heavyOf(shot).strike(game, shot);
+  const { strike, stops = STOPS_AT_HEAVY } = heavyOf(shot);
+  attacker.hitstop = Math.max(attacker.hitstop, stops);
+  strike(game, shot);
 }
 
 function deflect(game, attacker, knife) {

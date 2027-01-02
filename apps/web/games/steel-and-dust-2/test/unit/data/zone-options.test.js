@@ -47,4 +47,25 @@ describe('what a zone may say of itself', () => {
     expect(waveOf({ bossWaitsAt: 200 })).not.toHaveProperty('wakes');
     expect(waveOf({ bossWakes: 90 })).not.toHaveProperty('wakes');
   });
+
+  it('lets its boss be met after waves of its own, on a screen further on', () => {
+    const waves = [{ kinds: ['grunt'], at: 200, lock: true }];
+    const boss = { waves, screens: 3, bossWaitsAt: 700, bossMetFrom: 0, bossLocksAt: 500 };
+    const [, camp] = missionWith({}, boss).zones;
+
+    expect(camp.waves.map(({ kinds }) => kinds)).toEqual([['grunt'], ['khan']]);
+    expect(camp.waves[1]).toMatchObject({
+      at: camp.left,
+      lockAt: camp.left + 500,
+      waitsAt: camp.left + 700,
+      lock: true,
+    });
+  });
+
+  it("says where its scenery takes over from the last zone's, and that its road goes on", () => {
+    const [, camp] = missionWith({}, { sceneFrom: -40, roadGoesOn: true }).zones;
+
+    expect(camp).toMatchObject({ sceneFrom: camp.left - 40, roadGoesOn: true });
+    expect(missionWith({}).zones[1]).not.toHaveProperty('sceneFrom');
+  });
 });

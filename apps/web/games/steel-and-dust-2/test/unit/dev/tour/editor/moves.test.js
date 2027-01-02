@@ -98,7 +98,7 @@ describe('dragging a thing in the scene', () => {
       zones: [
         {
           covers: [[232, 'cover-lintel', { width: 41, height: 40 }]],
-          platforms: [{ at: 60, width: 80, rise: 30, kind: 'oldtimber' }],
+          platforms: [{ at: 60, width: 80, rise: 30, kind: 'planks' }],
         },
       ],
     };
@@ -110,7 +110,7 @@ describe('dragging a thing in the scene', () => {
       at: 60,
       width: 80,
       rise: 50,
-      kind: 'oldtimber',
+      kind: 'planks',
       legsUp: 20,
     });
   });

@@ -65,6 +65,8 @@ export const BREAKABLE_KINDS = {
   barrel: { frame: 6, hits: 2, halfWidth: 9, height: 22, loot: ['coin', 'coin', 'coin', 'gem'] },
   // the rice sack sits where a road's own sheet has the barrel
   sack: { frame: 6, ...SACK },
+  // a bundle of split wood, only on Phnom Kulen's sheet
+  firewood: { frame: 6, ...SACK, halfWidth: 14, height: 21 },
   // the raiders' own, their cloth dyed in bands; only Phnom Da's sheet has them
   riceSacks: { frame: 10, ...SACK },
   // sheaves of ripe rice and gourds hung over the fields' watch rail; only Phnom Da's sheet has it

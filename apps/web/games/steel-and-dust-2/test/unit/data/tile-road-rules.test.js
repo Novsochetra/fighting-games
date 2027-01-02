@@ -50,7 +50,7 @@ function sailsBy(mission, deck) {
 
 // the highest footing within reach of a deck's ends: the ground there, a boat that sails by, or a
 // lower deck beside it, a deck of planks that give way among them
-function highestBeside(mission, deck, leftOut = deck) {
+function highestBeside(mission, deck, leftOut = []) {
   const { terrain } = mission;
   const ground = [deck.x - REACH, deck.x + deck.width + REACH, deck.x].map((x) =>
     groundAt(terrain, x),
@@ -63,7 +63,7 @@ function highestBeside(mission, deck, leftOut = deck) {
   }));
   const near = (other) =>
     other !== deck &&
-    other !== leftOut &&
+    !leftOut.includes(other) &&
     other.y > deck.y &&
     other.x < deck.x + deck.width + REACH &&
     other.x + other.width > deck.x - REACH;
@@ -79,8 +79,32 @@ const isSteppedDownTo = (mission, deck) =>
       other.y < deck.y &&
       other.x <= deck.x + deck.width &&
       other.x + other.width >= deck.x &&
-      highestBeside(mission, other, deck) - other.y <= JUMP,
+      highestBeside(mission, other, [deck]) - other.y <= JUMP,
   );
+
+const stepsOn = (one, other) =>
+  one.tread &&
+  other.tread &&
+  Math.abs(one.y - other.y) <= STEP_UP &&
+  other.x <= one.x + one.width &&
+  other.x + other.width >= one.x;
+
+// short decks side by side that feet step along (`tread`), as over the back of a rock: the run is
+// reached where one of them is, from a footing outside it
+function runOf({ terrain }, deck) {
+  const run = [deck];
+  for (const one of run) {
+    run.push(...terrain.platforms.filter((other) => !run.includes(other) && stepsOn(one, other)));
+  }
+
+  return run;
+}
+
+const isReachedAlong = (mission, deck) => {
+  const run = runOf(mission, deck);
+
+  return run.some((one) => highestBeside(mission, one, run) - one.y <= JUMP);
+};
 
 // the zones walked on foot, without the road a ride carries the heroes over
 function walkedSpans(mission) {
@@ -149,7 +173,7 @@ describe.skipIf(!TILE_ROADS.length)('the terrain of every road built of tiles', 
           expect(drawn, label).toBeDefined();
         }
 
-        if (!isSteppedDownTo(mission, deck)) {
+        if (!isSteppedDownTo(mission, deck) && !isReachedAlong(mission, deck)) {
           expect(highestBeside(mission, deck) - deck.y, label).toBeLessThanOrEqual(JUMP);
         }
       }

@@ -1,6 +1,7 @@
 import { BOSS_KITS } from '../../../data/enemies/boss-kits/index.js';
 import { thinkGravityWarden } from '../../bosses/gravity-warden/think.js';
 import { thinkSiegeBrute } from '../../bosses/siege-brute/think.js';
+import { thinkPrismHunter } from '../../bosses/prism-hunter/think.js';
 import { thinkSignalTyrant } from '../../bosses/signal-tyrant/think.js';
 import { thinkAp } from './ap.js';
 import { startMove } from '../../fighters/actions.js';
@@ -19,6 +20,7 @@ const OWN_BRAINS = {
   tyrant: thinkSignalTyrant,
   pressureKing: thinkPressureKing,
   siegeBrute: thinkSiegeBrute,
+  prismHunter: thinkPrismHunter,
 };
 
 function chooseAttack(game, boss, distance) {

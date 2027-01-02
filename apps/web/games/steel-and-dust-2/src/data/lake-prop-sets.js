@@ -13,7 +13,11 @@
 export const LAKE_PROP_SETS = {
   lake: { breakables: 'breakables', fence: 'fence', planks: 'planks' },
   tonleSap: { breakables: 'pbBreakables', fence: 'fence', planks: 'planks', crate: [8, 9] },
-  kulen: { breakables: 'kulenBreakables', fence: 'kulenFence', planks: 'kulenPlanks' },
+  kulen: {
+    ...{ breakables: 'kulenBreakables', fence: 'kulenFence', planks: 'kulenPlanks' },
+    crate: [4, 5],
+    wholes: { basket: [[0, 1]], jar: [[2, 3]], crate: [[4, 5]] },
+  },
   kohKer: { breakables: 'kkBreakables', fence: 'fence', planks: 'planks' },
   bokor: { breakables: 'bokorBreakables', fence: 'kulenFence', planks: 'kulenPlanks' },
   kohRong: { breakables: 'krBreakables', fence: 'fence', planks: 'planks' },

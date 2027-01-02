@@ -18,6 +18,7 @@ export const SHARD_COLORS = {
   raftCrate: [LAKE_COLORS.plank, LAKE_COLORS.stakeDark],
   barrel: [LAKE_COLORS.stake, LAKE_COLORS.stakeDark],
   sack: [LAKE_COLORS.wicker, LAKE_COLORS.plank],
+  firewood: [LAKE_COLORS.plank, LAKE_COLORS.stakeDark],
   riceSacks: [LAKE_COLORS.wicker, LAKE_COLORS.plank],
   riceRail: [LAKE_COLORS.wicker, LAKE_COLORS.stakeDark],
   seedBaskets: [LAKE_COLORS.wicker, LAKE_COLORS.plank],

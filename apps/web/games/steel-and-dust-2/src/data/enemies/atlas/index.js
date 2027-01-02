@@ -27,7 +27,6 @@ import { PIECES as ironhorn } from './ironhorn.js';
 import { PIECES as jackal } from './jackal.js';
 import { PIECES as juggernaut } from './juggernaut.js';
 import { PIECES as khan } from './khan.js';
-import { PIECES as khla } from './khla.js';
 import { PIECES as krut } from './krut.js';
 import { PIECES as macaque } from './macaque.js';
 import { PIECES as monk } from './monk.js';
@@ -37,6 +36,7 @@ import { PIECES as ox } from './ox.js';
 import { PIECES as pharaoh } from './pharaoh.js';
 import { PIECES as poler } from './poler.js';
 import { PIECES as pressureKing } from './pressureKing.js';
+import { PIECES as prismHunter } from './prismHunter.js';
 import { PIECES as prow } from './prow.js';
 import { PIECES as queen } from './queen.js';
 import { PIECES as raider } from './raider.js';
@@ -96,7 +96,6 @@ export const ENEMY_ATLAS = {
   jackal,
   juggernaut,
   khan,
-  khla,
   krut,
   macaque,
   monk,
@@ -106,6 +105,7 @@ export const ENEMY_ATLAS = {
   pharaoh,
   poler,
   pressureKing,
+  prismHunter,
   prow,
   queen,
   raider,

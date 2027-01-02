@@ -93,7 +93,7 @@ export const SINGHA_MOVES = {
     knockdown: true,
     quiet: true,
     perched: [0, 34],
-    skyDive: { markAt: 4, at: 34, fromHere: true },
+    skyDive: { markAt: 4, at: 34 },
     landing: true,
     strip: 'dive',
     frameAt: [0, 10, 34, 40, 47, 56, 66, 84],

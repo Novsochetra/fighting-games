@@ -132,15 +132,18 @@ describe('weak stones of a roof', () => {
 });
 
 describe('every road that names none of these', () => {
+  // a river and a cave pool are waded there, and nothing else of this
+  const WADED = ['phnomKulen'];
+
   it('has none of them', () => {
     const plain = MISSIONS.filter(({ theme }) => theme !== 'bengMealea');
 
-    for (const { name, derricks, lures, luresBelow, lamps, shallows, slabs } of plain) {
+    for (const { name, theme, derricks, lures, luresBelow, lamps, shallows, slabs } of plain) {
       expect([derricks, lures, luresBelow, lamps], name).toEqual([[], [], [], []]);
       expect(
         shallows.some((span) => 'wade' in span),
         name,
-      ).toBe(false);
+      ).toBe(WADED.includes(theme));
       expect(
         slabs.some((slab) => 'art' in slab),
         name,

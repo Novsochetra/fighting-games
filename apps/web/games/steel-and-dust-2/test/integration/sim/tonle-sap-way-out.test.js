@@ -35,7 +35,7 @@ describe("the door past the Tonle Sap's boss", () => {
     expect(mission.wayOut.doorway.left).toBeGreaterThan(pool.left + VIEW_WIDTH);
   });
 
-  it('comes into view with the hero who runs out to it, and the next road opens on it', () => {
+  it('comes into view with the hero who runs out to it, and the next road opens', () => {
     const game = atTheDock();
     stageClear(game);
     runUntil(game, () => game.gateRun?.phase === 'gone');
@@ -44,6 +44,6 @@ describe("the door past the Tonle Sap's boss", () => {
     expect(game.player.x).toBeLessThan(mission.wayOut.doorway.right);
 
     runUntil(game, () => game.missionIndex === mission.index + 1);
-    expect(game.gateRun.doorway.wall.kind).toBe('tonleSapDoorOut');
+    expect(game.gateRun.doorway).toBe(MISSIONS[mission.index + 1].wayIn);
   });
 });

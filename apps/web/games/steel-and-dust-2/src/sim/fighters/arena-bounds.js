@@ -56,10 +56,11 @@ const isFarOut = ({ x, def }, { min, max }) =>
 
 // between two roads the hero runs off screen and back on, a raider stays aboard its engine boat until
 // the boat is alongside, one on a wall top (stage/posts.js) at his post until his wave comes, and a hero
-// left behind lies where he fell
+// left behind, or a boss at rest, lies where he fell
 const runsFree = (game, fighter) =>
   (fighter === game.player && game.gateRun?.free) ||
   Boolean(fighter.aboard || fighter.posted || fighter.leftBehind) ||
+  fighter.yielding?.phase === 'rest' ||
   isRoaming(fighter);
 
 // a raider on a lake is held to the zone, not the screen, whose edge scrolls on with the boats

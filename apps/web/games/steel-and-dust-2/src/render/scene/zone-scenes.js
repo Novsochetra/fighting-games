@@ -15,6 +15,7 @@ import { layerTiles, placedTiles } from './layer-tiles.js';
 import { isBandOnly, shownOnRide } from './ride-layers.js';
 import { drawLayerTones } from './robbed-light.js';
 import { drawLights } from './scene-lights.js';
+import { scenePalette } from './scene-palette.js';
 import { layerShare } from './layer-share.js';
 import { turnShare } from './boss-turn.js';
 import { drawZonePlates } from './zone-plates.js';
@@ -152,6 +153,8 @@ function drawPlaced(context, placed, look) {
   drawAmong(context, placed, look);
 }
 
+const airColorsOf = ({ theme }) => (theme ? scenePalette(theme).ambient : null);
+
 export function drawZoneScenes(painter, setLayer, scene, plane) {
   const { game, backdrop, cameraX, mission, riding = false } = scene;
   const zoneScenes = backdrop.zoneScenes;
@@ -168,7 +171,8 @@ export function drawZoneScenes(painter, setLayer, scene, plane) {
   const rideShare = riding === true && game.stage?.exit ? rideProgress(game.stage.exit) : 0;
   const halo = zoneScenes.halo;
   const [tick, turn] = [game.tickCount, turnShare(game)];
-  const look = { cameraX, tick, turn, halo, mission, rideShare, game, zoneScenes };
+  const colors = airColorsOf(scene);
+  const look = { cameraX, tick, turn, halo, mission, rideShare, game, zoneScenes, colors };
   const ride = { riding, hung: scene.hung };
   const shown = layersOfPlane(mission, zoneScenes, plane).filter((each) => shownOnRide(each, ride));
   const draw = (placed) => drawPlaced(painter.context, placed, look);

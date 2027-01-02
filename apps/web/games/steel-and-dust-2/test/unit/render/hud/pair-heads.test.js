@@ -68,6 +68,6 @@ describe("the pair's heads on their one bar", () => {
   });
 
   it('are not there for a boss who stands alone', () => {
-    expect(colorsOf(lion('khla'))).not.toContain(LION_HEAD_COLORS.singha.M);
+    expect(colorsOf(lion('yeak'))).not.toContain(LION_HEAD_COLORS.singha.M);
   });
 });

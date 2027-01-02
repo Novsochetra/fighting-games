@@ -21,6 +21,7 @@ import { SKY_BOSSES } from './types/sky-bosses.js';
 import { STONE_BOSSES } from './types/stone-bosses.js';
 import { SUMMIT_BOSSES } from './types/summit-bosses.js';
 import { SIEGE_BRUTE } from './types/siege-brute.js';
+import { PRISM_HUNTER } from './types/prism-hunter.js';
 import { SIGNAL_TYRANT } from './types/signal-tyrant.js';
 import { TEMPLE_BOSSES } from './types/temple-bosses.js';
 import { TEMPLE_RAIDERS } from './types/temple-raiders.js';
@@ -58,4 +59,5 @@ export const ENEMY_TYPES = {
   ...SIGNAL_TYRANT,
   ...PRESSURE_KING,
   ...SIEGE_BRUTE,
+  ...PRISM_HUNTER,
 };

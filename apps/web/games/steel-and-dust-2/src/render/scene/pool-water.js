@@ -12,7 +12,7 @@ import { drawPoolStrokes, drawWaterEdge } from './pool-strokes.js';
 // theme names `strokes`, light to dark, still water with a lapping edge
 const ALPHA = 0.85;
 // waded water (its `foot` is the floor under it) is clear, as its nearer half lies over whoever stands
-// in it (wade-water.js)
+// in it (wade-water.js); colours may say how clear it is (`clear`, and the nearer half `veil`)
 const CLEAR = 0.42;
 const GLINT_EVERY = 11;
 const GLINT_LENGTH = 3;
@@ -81,7 +81,7 @@ function drawSurface(painter, span, { colors, tick, cameraX, ripples }) {
 function drawWater(painter, span, look) {
   const rows = span.foot ? span.foot - span.level : VIEW_HEIGHT;
 
-  painter.alpha(span.foot ? CLEAR : ALPHA);
+  painter.alpha(span.foot ? (look.colors.clear ?? CLEAR) : ALPHA);
   drawBody(painter, { ...span, rows }, look.colors);
   drawSurface(painter, span, look);
 }

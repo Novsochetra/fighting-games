@@ -12,14 +12,14 @@ const isPinned = ({ left, right }) => right - left <= VIEW_WIDTH;
 const pinAt = (left) => ({ left, right: left + VIEW_WIDTH });
 
 // a lock wave pins the camera to the screen the hero is on until the wave is beaten, or to one of its
-// own (`lockAt`), past the zone's end if need be, which the screen slides on to; on a lake the boats
-// carry the fight on down the zone, so the screen goes with them
+// own (`lockAt`), past the zone's end if need be, which the screen slides on to, also from the one the wave
+// before it was fought on; on a lake the boats carry the fight on down the zone, so the screen goes with them
 export function lockScreen(game, { lockAt }) {
-  if (isPinned(game.arena) || currentZone(game).lake) {
+  if (currentZone(game).lake) {
     return;
   }
 
-  const pinned = pinAt(Math.round(cameraTarget(game)));
+  const pinned = isPinned(game.arena) ? game.arena : pinAt(Math.round(cameraTarget(game)));
   game.arena = lockAt > pinned.left ? { ...pinned, slidesTo: lockAt } : pinned;
 }
 

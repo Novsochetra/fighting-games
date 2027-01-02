@@ -23,6 +23,7 @@ describe('the ambushes of the twenty-seven missions', () => {
       ['Angkor Wat', 'drop'],
       ['Bayon', 'drop'],
       ...Array(5).fill(['Tonle Sap', 'berth']),
+      ...Array(3).fill(['Phnom Kulen', 'drop']),
       ...Array(12).fill(['Koh Ker', 'hide']),
       ...Array(11).fill(['Bokor Mountain', 'hide']),
       ...Array(13).fill(['Koh Rong', 'hide']),

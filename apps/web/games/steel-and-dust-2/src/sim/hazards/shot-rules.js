@@ -15,6 +15,8 @@ import { TEMPLE_RULES } from './temple-rules.js';
 import { SPOUT_RULES } from './spouts.js';
 import { SMOKE_RULES } from './smoke-pots.js';
 import { VENOM_RULES } from './venom-rules.js';
+import { isDart, isFalling } from './prism-hunter-dart.js';
+import { isMirror } from './prism-hunter-mirror.js';
 import { isKnot } from './signal-tyrant-knot.js';
 import { WARDEN_RULES } from './warden-rules.js';
 
@@ -140,10 +142,17 @@ export const SHOT_RULES = {
   ...LATE_BOSS_RULES,
 };
 
+// what of a boss's own hangs or falls where a blade may strike it
+const isOwnTarget = (shot) =>
+  isFeather(shot) ||
+  isSun(shot) ||
+  isKnot(shot) ||
+  isKingBomb(shot) ||
+  isMirror(shot) ||
+  (isDart(shot) && isFalling(shot));
+
 export function isDeflectable(shot) {
   const thrown = (shot.kind === 'knife' || shot.kind === 'bolt') && shot.side === 'enemy';
 
-  return (
-    (thrown && !shot.stuckIn) || isFeather(shot) || isSun(shot) || isKnot(shot) || isKingBomb(shot)
-  );
+  return (thrown && !shot.stuckIn) || isOwnTarget(shot);
 }

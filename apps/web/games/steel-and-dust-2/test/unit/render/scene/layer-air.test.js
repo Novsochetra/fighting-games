@@ -56,6 +56,27 @@ describe('the air behind a far layer', () => {
     expect(drawnAt(zone.left + 700)[0].alpha).toBe(1);
   });
 
+  it("may be mist, in the colour of the road's air, which thins out at its zone's ends as well", () => {
+    const mistAt = (cameraX) => {
+      const fills = [];
+      const context = {
+        globalAlpha: 1,
+        fillRect: () => fills.push({ color: context.fillStyle, alpha: context.globalAlpha }),
+      };
+      const layer = { airBehind: [{ kind: 'mist', y: 140, height: 40 }], fade: true };
+      const look = { mission, cameraX, tick: 0, game: null, zoneScenes: { fx } };
+      drawAirBehind(context, { layer, zone, index: 1 }, { ...look, colors: { mist: 'pale jade' } });
+
+      return fills;
+    };
+
+    const within = mistAt(zone.left + 300);
+    const atTheDoor = mistAt(850 - 192 - 60);
+    expect(new Set(within.map(({ color }) => color))).toEqual(new Set(['pale jade']));
+    expect(atTheDoor.length).toBe(within.length);
+    expect(atTheDoor[0].alpha).toBeLessThan(within[0].alpha);
+  });
+
   it('is nothing for a layer that names none', () => {
     expect(drawnBehind({}, zone.left)).toEqual([]);
   });

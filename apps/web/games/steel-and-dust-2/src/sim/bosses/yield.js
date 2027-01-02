@@ -8,6 +8,7 @@ import { endOfAp } from './ap-end.js';
 import { endOfWarden } from './gravity-warden/end.js';
 import { endOfSiegeBrute } from './siege-brute/end.js';
 import { endOfTyrant } from './signal-tyrant/end.js';
+import { endOfHunter } from './prism-hunter/end.js';
 import { FALSE_NAGA_END } from './false-naga-end.js';
 import { endOfKrut } from './krut/calm.js';
 import { endOfKing } from './pressure-king/end.js';
@@ -129,6 +130,7 @@ const OWN_ENDS = {
   tyrant: endOfTyrant,
   king: endOfKing,
   siegeBrute: endOfSiegeBrute,
+  prismHunter: endOfHunter,
 };
 
 // beaten, he is not killed: he bows to the hero, wades to the pedestal he came down from, climbs it

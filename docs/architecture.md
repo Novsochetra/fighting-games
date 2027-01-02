@@ -1740,9 +1740,9 @@ length.
   of its last zone): the camera goes on with the hero who runs out to it (`camera.js`). A road entered in another light lays its way in in its own: Bokor's in the mountain's mist and
   Phnom Da's under the flooded fields' grey sky (`entryInMist`, `MistOut`), Koh Rong's in the
   beach's dusk (`entryAtDusk`, `DuskOut`). `test/unit/data/props-layout.test.js` keeps every
-  entry the last road's door plus `Out` or its gate plus `Broken`, but for the three roads that
-  start at a door of their own: Koh Ker's rest house, the village gate of Banteay Srei at dawn and
-  the Tonle Sap's gatehouse.
+  entry the last road's door plus `Out` or its gate plus `Broken`, but for the five roads that
+  start at a door of their own: Koh Ker's rest house, the village gate of Banteay Srei at dawn, the
+  Tonle Sap's gatehouse, Phnom Kulen's pickers' house and Ta Prohm's stone-face gate.
 - The roads rise and fall: a zone's spec lists its `ground` as shapes from
   `src/data/missions/ground-shapes.js` (`mound`, `bank`, `ramp`, `terrace`, `ledge`, `stairs`,
   `dais` for temple steps walked up and down, and `contour` for any outline walked leg by leg) and
@@ -1926,14 +1926,17 @@ length.
   go with its flood (`floods`: a moored boat lifts, reeds go under, `layer-float.js`),
   stop at its wall (`inZone`), stand on it (`anchor: 'zone'`), give way within it (`fadeOut`,
   the camera's offset into the zone, `layer-share.js`) or come in on the way (`fadeIn`: a lamp lit as
-  the storm darkens). Its air may change as its boss turns
+  the storm darkens). Water painted in a plate runs in its
+  own strips (`pours`, `plate-pours.js`). Its air may change as its boss turns
   (`phaseTwo`) and once he is down (`afterBoss`, with the lights that go out
   then in `daybreak`'s `quench`), and may play over the fronts (plane `over`, drawn
   only on a road where some zone has it). A road's painted light (`fx` in its backdrop, pictures
   in `fx/` on black turned clear) reaches its air as `sprites` (`ambient/fx-sprite.js`): added onto
   the picture or laid on with a dark edge; a bolt on a mast (`strike`), sheet lightning in a cloud
   (`cloudFlash`) and rain splashing on the walk line (`splashes`) draw with it, and with plain
-  shapes where it is missing. A dressing piece may wake as a raider bursts out of cover
+  shapes where it is missing. Light that
+  keeps its place may hang on something in the fight (`power`, `still-lights.js`): round painted lamps
+  and lines (`softLights`), and the first stars (`firstStars`). A dressing piece may wake as a raider bursts out of cover
   (`wakes: 'flush'`, `src/render/tiles/tile-live.js`) instead of with the boss. Two zones' scenes meet half
   way along the road between them (300 pixels, or the second zone's `road`), or where the second says
   (`sceneFrom`). A scene may end on
@@ -1948,7 +1951,8 @@ length.
   lists `basins` (`[from, to, level]`, the level a rise, one for the start and each wave, or `null` for
   a dry one; `src/data/missions/basins.js`, `src/sim/hazards/basins.js`), each held by walls, or by a
   sill it falls over to the water below. A road whose backdrop says `clearWater` shows what lies under
-  the line, dimmer the deeper (`src/render/scene/clear-water/`). A raider whose type `dives` waits in
+  the line, dimmer the deeper (`src/render/scene/clear-water/`). A pool that is waded through is as clear
+  as its theme's `pool` colours say (`clear`, `veil`, `src/render/scene/pool-water.js`). A raider whose type `dives` waits in
   that water and bursts out of it (`surfaceIn(kinds, spots)`, `src/sim/hazards/lurkers.js`), and
   `test/integration/sim/neak-pean-ways.test.js` walks both ways, over and through, of every place there
   that has two.
@@ -1997,7 +2001,10 @@ length.
   (`join`); a carrier may sag as it braces (`braced`), and the fronts of the zone left may be shaken
   down out of sight first (`carryFronts: 'clear'`). A boss
   may wait for the heroes on his own ground (`bossWaitsAt`, `spawnWaiting`), and is seen there as a
-  ride brings them up to him; his arena may let
+  ride brings them up to him. On a zone with waves of its own he may be met from a place further back
+  (`bossMetFrom`), the screen sliding on to his ground (`bossLocksAt`, its left edge), and where the gate
+  stands past that ground the screen lets go of the heroes once he has been seen to fall
+  (`roadGoesOn`, `src/sim/stage/road-goes-on.js`); his arena may let
   raiders out as he turns (`turnRaiders`, `src/sim/stage/boss-deck.js`) and raise its own dust (`dust`, a
   colour of `FX_COLORS`), and the first raider he calls may leap in onto boards over the road
   (`lookout`, `src/sim/stage/lookout.js`); a sea boss's stomped line comes up as water (`fxStyle: 'sea'`,
@@ -2216,7 +2223,7 @@ glides at the middle distance and, crowded, steps out of the sand at the far end
 `glider` glides in bursts at the middle distance and glides back from a hero who crowds her; the
 Bayon Guardian's `colossus` stomps in, never steps back, and shakes the road at each footfall,
 `src/sim/bosses/stomp.js`; the Warden Ox's `warden` comes on in measured strides and never gives
-ground; the Kulen Tiger's `stalker`, `stalker.js`, paces to and fro at the edge of its pounce and
+ground; the Lion Pair's Watcher is a `stalker`, `stalker.js`: it paces to and fro at the edge of its pounce and
 stops to watch; Krut's `soar`, `soar.js`, drifts round the hero on the wing), swings its
 `close` moves in reach, picks its `skills` by range, chance and cooldown, and on its own road (never as
 a mid-boss) looses its `ultimate` below a share of its health, again every so often. Below half
@@ -2299,14 +2306,10 @@ and ends in a `cleave` (`src/sim/bosses/executioner.js`) whose crack runs off bo
 pace, each running end a `rift` read from the same reach as the drawn fissure (`rifts.js`; rules in
 `warden-rules.js`). Sambor Prei Kuk's Rope Hauler throws the same hook on his rope, its look, its
 bite and its sound his own (`hook` on his type), or tugs loose brick down over a hero with it
-(`block-hook.js`). The Kulen Tiger's beats are in `src/sim/bosses/khla.js` (gathered with Phnom
-Kulen's raiders' in `kulen-cues.js`): its pounce is the Gnoll's `leapAt`; its roar rings out of its
-jaws and holds a hero standing on the ground within its reach `hurt` for a while, stars round their
-head (a hero in the air or far off goes free, and a "Jump!" warns of it); its Ledge Ambush springs
-it straight up off the screen's top, holds it there out of reach (`ledge`, `vanish`), marks the
-spot under the hero and drops it onto the mark along a line from above the side of the arena with
-more room (`skyDive`), three
-times through `then`, the last leaving it crouched and spent. The Lion Pair of Sambor Prei Kuk is a
+(`block-hook.js`). A beast's beats are in
+`src/sim/bosses/beast-cues.js`: rings out of its open jaws as it roars (`roar`, with a word over the
+hero before), a drop onto the spot marked under the hero from where it waits over him (`skyDive`), and
+a heavy landing (`landing`). The Lion Pair of Sambor Prei Kuk is a
 boss of two bodies: the leader's type names its `twin`, whose health is the leader's own
 (`src/sim/bosses/pair.js`), so either lion wounds the one bar and the last blow on either ends the
 fight. One mind directs the two (`pair-director.js`, `pair-plan.js`, `pair-orders.js`): above half

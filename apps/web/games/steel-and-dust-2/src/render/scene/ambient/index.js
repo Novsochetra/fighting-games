@@ -30,6 +30,7 @@ import { drawSmoke } from './smoke.js';
 import { drawSplashes } from './splashes.js';
 import { drawSparks } from './sparks.js';
 import { drawSteam } from './steam.js';
+import { STILL_LIGHTS } from './still-lights.js';
 import { drawSheen } from './sheen.js';
 import { drawStrike } from './strike.js';
 import { drawTrickle } from './trickle.js';
@@ -127,6 +128,7 @@ const AMBIENT_EFFECTS = {
   swallows: { draw: drawSwallows, color: null },
   dropRings: { draw: drawDropRings, color: 'rain' },
   boatMirrors: { draw: drawBoatMirrors, color: 'glints' },
+  ...STILL_LIGHTS,
   ...NEAK_PEAN_AMBIENT,
   ...BC_AMBIENT,
   ...BANAN_AIR,

@@ -12,7 +12,7 @@ import {
 import { sheetsLap } from '../tiles/sheet-lap.js';
 import { burnsFor } from './eclipse/passed-lamps.js';
 import { groundShade } from '../tiles/stretch-shading.js';
-import { drawTileStretches, tileStretches } from '../tiles/tile-stretches.js';
+import { drawTileStretches, roadStretches, tileStretches } from '../tiles/tile-stretches.js';
 import { turnShare } from './boss-turn.js';
 import { wallHoles } from './falling-blocks.js';
 import { fallsOf, sinceFall } from './last-fall.js';
@@ -58,19 +58,25 @@ function weatherLook(game) {
   };
 }
 
+// the screen rests at a zone's wall, and where the next zone's scene begins right there its tiles, just out of
+// view, cover the road as well
+const beginsAtAWall = ({ zone }) => zone.sceneFrom !== undefined;
+
 function stretchesOf(mission, { zoneGrounds, tiles, cameraX }) {
   if (!mission) {
-    return { stretches: [], tiled: [] };
+    return { stretches: [], tiled: [], atTheWall: [] };
   }
 
   return {
     stretches: zoneGroundStretches(mission, zoneGrounds, cameraX),
     tiled: tileStretches(mission, tiles, cameraX),
+    atTheWall: roadStretches(mission, tiles).filter(beginsAtAWall),
   };
 }
 
-function drawRoadBetween(painter, { stretches, tiled, road, colors, texture }) {
-  if (coversView([...stretches.map(insideEdges), ...tiled], road.cameraX)) {
+function drawRoadBetween(painter, { grounds, road, colors, texture }) {
+  const { stretches, tiled, atTheWall } = grounds;
+  if (coversView([...stretches.map(insideEdges), ...tiled, ...atTheWall], road.cameraX)) {
     return;
   }
 
@@ -89,18 +95,15 @@ export function drawGround(painter, { cameraX, colors, tick, terrain, backdrop, 
   const surfaceAt = (x) => groundAt(terrain, x);
   const { ground: texture, cliff, deep, zoneGrounds } = backdrop ?? {};
   const road = { cameraX, tick, surfaceAt, cliff, deep };
-  const { stretches, tiled } = stretchesOf(mission, {
-    zoneGrounds,
-    tiles: backdrop?.tiles,
-    cameraX,
-  });
+  const grounds = stretchesOf(mission, { zoneGrounds, tiles: backdrop?.tiles, cameraX });
+  const { stretches, tiled } = grounds;
   if (!stretches.length && !tiled.length) {
     drawTerrainGround(painter, { ...road, colors, texture });
 
     return;
   }
 
-  drawRoadBetween(painter, { stretches, tiled, road, colors, texture });
+  drawRoadBetween(painter, { grounds, road, colors, texture });
 
   const { context } = painter;
   for (const stretch of stretches) {

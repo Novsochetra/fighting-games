@@ -119,16 +119,18 @@ describe("the things of Preah Khan's scene the editor can pick", () => {
 
 describe("the things of Phnom Kulen's scene the editor can pick", () => {
   it('boxes a fence of a finer sheet as large as the road shows it, read at its own pixels', () => {
-    const mission = MISSIONS[PHNOM_KULEN];
+    const [first, ...rest] = MISSION_SPECS[PHNOM_KULEN].zones;
+    const fenced = { ...first, fences: [200, 420] };
+    const spec = { ...MISSION_SPECS[PHNOM_KULEN], zones: [fenced, ...rest] };
+    const mission = layoutMission(spec, PHNOM_KULEN);
     const image = { width: 240, height: 84 };
     const view = {
       backdrops: {},
       lakeSheets: { ready: { kulenFence: true }, images: { kulenFence: image } },
     };
-    const spec = MISSION_SPECS[PHNOM_KULEN];
     const fences = sceneObjects({ spec, mission, view, picks: new Set(['fences']) });
 
-    expect(fences).toHaveLength(mission.fences.length);
+    expect(fences).toHaveLength(2);
     fences.forEach(({ box, mask }, index) => {
       const { x, y } = mission.fences[index];
       expect(box).toEqual({ left: x - 20, top: y - 41, width: 40, height: 42 });

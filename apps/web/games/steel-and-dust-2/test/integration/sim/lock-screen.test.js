@@ -51,6 +51,18 @@ describe('the screen the last raiders of a zone are fought on', () => {
     expect(slide(game).at(-1)).toBe(end + 84);
   });
 
+  it('slides on from the one the wave before was fought on, and never back to one behind it', () => {
+    const { game, end } = atTheLastWave('wall');
+    const fought = { left: end - 60, right: end - 60 + VIEW_WIDTH };
+    game.arena = fought;
+    lockScreen(game, { lockAt: fought.left - 30 });
+    expect(game.arena).toEqual(fought);
+
+    lockScreen(game, { lockAt: end });
+    expect(game.arena).toEqual({ ...fought, slidesTo: end });
+    expect(slide(game)[SLIDE - 1]).toBe(end);
+  });
+
   it('is the one he is on where the wave names none', () => {
     const { game, zone, end } = atTheLastWave('wall');
     game.arena = { left: zone.left, right: zone.right };

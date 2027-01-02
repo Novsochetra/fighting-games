@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it } from 'vitest';
 import { PAINTED_BACKDROPS } from '../../../../src/data/backdrops/index.js';
 import { MISSIONS } from '../../../../src/data/missions/index.js';
 import { PAINTED_THEMES } from '../../../../src/art/painted-themes/index.js';
@@ -36,6 +36,11 @@ function rectsOf(game, cameraX = 0) {
 }
 
 describe('waded water', () => {
+  afterEach(() => {
+    delete pool.clear;
+    delete pool.veil;
+  });
+
   it('lies over the feet of whoever is in it, all along the span, down to its floor', () => {
     const [veil] = rectsOf(gameWith()).filter(({ color }) => color === pool.body);
 
@@ -91,6 +96,16 @@ describe('waded water', () => {
 
     expect(body).toMatchObject({ y: 188, height: 13 });
     expect(body.alpha).toBeLessThan(0.6);
+  });
+
+  it('is as clear as its colours say, behind whoever is in it and before him', () => {
+    Object.assign(pool, { clear: 0.2, veil: 0.1 });
+    const { context, log } = createRecordingContext(null);
+    drawPools(createPainter(context), { shallows: [SPAN], theme: THEME, cameraX: 0, tick: 0 });
+    const inBody = ({ color }) => color === pool.body;
+
+    expect(drawnRects(log).find(inBody).alpha).toBe(0.2);
+    expect(rectsOf(gameWith()).find(inBody).alpha).toBe(0.1);
   });
 });
 

@@ -70,11 +70,6 @@ export const BOSS_BODIES = {
     hurtShape: [17, 48, 34, 48],
     reach: { swipe: [0, -14, 57, 6], slam: [8, -16, 50, 16] },
   },
-  // on all fours, its tail left out: the paw strikes low and far, the slam crashes both paws down
-  khla: {
-    hurtShape: [22, 40, 54, 40],
-    reach: { swipe: [4, -28, 37, 28], slam: [0, -30, 34, 30] },
-  },
   // it stands in the pools behind the paving: its boxes are measured from the top of its coil
   falseNaga: {
     halfWidth: 14,

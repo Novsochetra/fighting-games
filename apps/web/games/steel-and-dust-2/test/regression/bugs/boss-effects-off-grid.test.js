@@ -42,13 +42,13 @@ const MISSION_OF = {
   brute: 9,
   naga: 10,
   guardian: 11,
-  khla: 13,
   yeak: 20,
   ap: MISSIONS.findIndex(({ theme }) => theme === 'bengMealea'),
   falseNaga: MISSIONS.findIndex(({ theme }) => theme === 'neakPean'),
   hiveTitan: MISSIONS.findIndex(({ theme }) => theme === 'banteayChhmar'),
   warden: MISSIONS.findIndex(({ theme }) => theme === 'phnomBanan'),
   pressureKing: MISSIONS.findIndex(({ theme }) => theme === 'tonleSap'),
+  prismHunter: MISSIONS.findIndex(({ theme }) => theme === 'phnomKulen'),
 };
 const PLAY_TICKS = 260;
 // off the screen-pixel grid on purpose, as fighters and the effects they leave mostly are

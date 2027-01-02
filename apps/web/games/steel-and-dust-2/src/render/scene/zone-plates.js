@@ -46,7 +46,7 @@ function drawCutPair(context, { mission, zoneScenes, spans, cameraX, cut, game }
   const fillLeft = Boolean(cut.blend);
   for (const { index, ...edges } of sides) {
     const zone = mission.zones[index];
-    const where = { span: spans[index], cameraX, fillLeft };
+    const where = { span: spans[index], cameraX, fillLeft, tick: game?.tickCount };
     insideCut(context, { cut: edges, cameraX }, (target) => {
       drawPlateTones(target, { zoneScenes, zone, game }, where);
       drawLaterPlates(target, { zoneScenes, zone }, where);
@@ -122,7 +122,7 @@ const turnOf = ({ turnAt }, { zone, span, middle }) =>
 
 export const zonePlate = (zoneScenes, zone) => zoneScenes?.byName[zone?.scene]?.plate ?? null;
 
-function drawNextPlate(context, { mission, zoneScenes, spans, index, cameraX }) {
+function drawNextPlate(context, { mission, zoneScenes, spans, index, cameraX, tick }) {
   const next = zonePlate(zoneScenes, mission.zones[index + 1]);
   if (!next) {
     return;
@@ -132,7 +132,7 @@ function drawNextPlate(context, { mission, zoneScenes, spans, index, cameraX }) 
   const zone = mission.zones[index];
   const here = zonePlate(zoneScenes, zone) ?? {};
   const alpha = turnOf(here, { zone, span: spans[index], middle });
-  drawPlate(context, next, { span: spans[index + 1], cameraX, alpha });
+  drawPlate(context, next, { span: spans[index + 1], cameraX, tick, alpha });
 }
 
 // the plate of the zone the middle of the screen is in; walking on along the road, the next
@@ -143,13 +143,14 @@ export function drawZonePlates(painter, setLayer, { mission, zoneScenes, cameraX
   const spans = mission.zones.map((_, index) => sceneSpan(mission, index));
   const found = spans.findIndex((span) => middle < span.to);
   const index = found < 0 ? count - 1 : found;
+  const tick = game?.tickCount;
   const cut = cutAround(mission, zoneScenes, index, middle);
   if (cut) {
     setLayer(0, false);
     drawCutPair(painter.context, { mission, zoneScenes, spans, cameraX, cut, game });
     // past the line, a zone that ends on its own gives way to the next as one with no cut does
     if (cut.left < index && endsOnItsOwn(mission, zoneScenes, index)) {
-      drawNextPlate(painter.context, { mission, zoneScenes, spans, index, cameraX });
+      drawNextPlate(painter.context, { mission, zoneScenes, spans, index, cameraX, tick });
     }
 
     return;
@@ -161,11 +162,11 @@ export function drawZonePlates(painter, setLayer, { mission, zoneScenes, cameraX
   }
 
   setLayer(0, false);
-  const where = { span: spans[index], cameraX };
+  const where = { span: spans[index], cameraX, tick };
   const shown = { zoneScenes, zone: mission.zones[index], game, theme: mission.theme };
   drawPlateTones(painter.context, shown, where);
   drawDaybreakPlate(painter.context, shown, where);
-  drawNextPlate(painter.context, { mission, zoneScenes, spans, index, cameraX });
+  drawNextPlate(painter.context, { mission, zoneScenes, spans, index, cameraX, tick });
 }
 
 // how much of a zone's own scenery shows with the screen's middle at `cameraX`, as its plate does:

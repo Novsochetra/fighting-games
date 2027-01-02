@@ -18,6 +18,7 @@ import { isNextWaveDue } from './next-wave.js';
 import { isBeforeHisWave, manPosts, relievePosts } from './posts.js';
 import { callReinforcements } from './reinforcements.js';
 import { releaseWave } from './release-wave.js';
+import { openRoadOn } from './road-goes-on.js';
 import { spawnEnemy, spawnWaiting } from './spawn-enemy.js';
 import { holdsTheRoad } from '../wall/going-home.js';
 import { wakeInWall } from '../wall/places.js';
@@ -159,6 +160,7 @@ export function updateZones(game) {
   slideLock(game);
   spawnFromQueue(game);
   if (isFightOver(game)) {
+    openRoadOn(game);
     return;
   }
 

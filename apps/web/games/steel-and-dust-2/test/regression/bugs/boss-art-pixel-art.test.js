@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { ENEMY_SPRITES } from '../../../src/data/enemies/enemy-sprites.js';
 import { FX_SPRITES } from '../../../src/data/fx-sprites.js';
+import { PRISM_HUNTER_FX_SPRITES } from '../../../src/data/prism-hunter-fx-sprites.js';
 import { readPngAlpha } from '../../support/png-alpha.js';
 
 // Bug: the bosses and their effects were shrunk paintings, not pixel art: a boss sheet held some
@@ -21,7 +22,6 @@ const BOSS_EFFECTS = {
   ox: ['hook', 'chain', 'parry', 'axeWhirl'],
   guardian: ['gazePillar', 'figRoot', 'rockBurst', 'stoneFace'],
   naga: ['tide', 'splash', 'serpentRise', 'spiritNaga', 'rainbowOrb', 'nagaBolt'],
-  khla: ['howl', 'stars'],
   yeak: [
     'floodSplash',
     'floodSpout',
@@ -72,6 +72,7 @@ const BOSS_EFFECTS = {
     ...['siegeBullet', 'siegeFlash', 'siegeBomb', 'siegeBlast', 'siegeWave', 'siegeSmoke'],
     ...['siegeMark', 'siegeSmash', 'siegeTrail', 'siegeDust', 'siegeHit', 'siegeVent'],
   ],
+  prismHunter: Object.keys(PRISM_HUNTER_FX_SPRITES),
 };
 const MOST_SHEET_COLORS = 100;
 const MOST_EFFECT_COLORS = 32;

@@ -13,9 +13,6 @@ const BIG_BOSS = { frameWidth: 256, frameHeight: 160, feetX: 128, feetY: 156 };
 // the Naga Raja's sheet is drawn half as fine again (`density`: sheet pixels per world pixel at
 // scale 1, over the usual two), so she stays sharp drawn big
 const HUGE_BOSS = { frameWidth: 384, frameHeight: 240, feetX: 192, feetY: 236, density: 1.5 };
-// the Kulen Tiger is long rather than tall, drawn as fine as the Naga Raja, with room ahead for the
-// paw it strikes out and the pounce it stretches into
-const TIGER_BOSS = { frameWidth: 320, frameHeight: 192, feetX: 160, feetY: 186, density: 1.5 };
 // the two stone lions stand as wide as they are tall, with room for the leap they stretch into; their
 // art is drawn by concepts/stages/sambor-prei-kuk/scripts/sp_lions.py
 const LION_BOSS = { frameWidth: 256, frameHeight: 160, feetX: 128, feetY: 154, density: 1.5 };
@@ -134,11 +131,6 @@ export const ENEMY_SPRITES = {
     ...REACHING_RAIDER,
     feetX: 68,
   }),
-  khla: sheet(
-    'khla.png',
-    'idle 4, walk 8, attack 8/3, hurt 4, ko 9, slam 8/5, pounce 13, roar 9, charge 8, leap 9, dive 6',
-    TIGER_BOSS,
-  ),
   singha: sheet('singha.png', LION_STRIPS, LION_BOSS),
   singhaMoss: sheet('singha-moss.png', LION_STRIPS, LION_BOSS),
   ...HEAP_SHEETS,

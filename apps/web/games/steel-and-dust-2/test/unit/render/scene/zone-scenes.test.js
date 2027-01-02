@@ -28,6 +28,14 @@ describe("a zone's own scene", () => {
     expect(sceneSpan(MISSION, 2)).toEqual({ from: 2670, to: 3000 + VIEW_WIDTH });
   });
 
+  it('begins where its zone says instead, and the one before it ends there', () => {
+    const [first, second, third] = MISSION.zones;
+    const zones = [first, { ...second, sceneFrom: 1100 }, third];
+
+    expect(sceneSpan({ ...MISSION, zones }, 0).to).toBe(1100);
+    expect(sceneSpan({ ...MISSION, zones }, 1)).toEqual({ from: 1100, to: 2670 });
+  });
+
   it('lays only whole copies of a layer, never past the end of its span', () => {
     const near = layer(200, 0.5);
     const span = { from: 1000, to: 2000 };

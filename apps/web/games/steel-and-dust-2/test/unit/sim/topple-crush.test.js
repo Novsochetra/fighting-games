@@ -81,7 +81,7 @@ describe('whoever is under it as it lands', () => {
   });
 
   it('is a boss who takes a wound of his own size and lives', () => {
-    const { targets } = fallenOn([['khla', 460]]);
+    const { targets } = fallenOn([['brute', 460]]);
     const [boss] = targets;
 
     expect(boss.maxHp - boss.hp).toBeGreaterThan(0);

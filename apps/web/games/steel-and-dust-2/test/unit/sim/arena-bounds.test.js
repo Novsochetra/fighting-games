@@ -63,6 +63,15 @@ describe('the edges a fighter is held inside', () => {
     expect(long.entering).toBe(false);
   });
 
+  it('let a boss at rest lie where he fell when the screen goes on', () => {
+    const game = lockedScreen();
+    const fallen = { ...enemy({ boss: true }), x: 60, yielding: { phase: 'rest' } };
+    expect(arenaBounds(game, fallen).min).toBeLessThan(0);
+
+    fallen.yielding.phase = 'glide';
+    expect(arenaBounds(game, fallen).min).toBeGreaterThan(100);
+  });
+
   it('keep a boss rising out of the water coming in until he is up, inside the screen or not', () => {
     const game = lockedScreen();
     const rising = { ...enemy({ boss: true, halfWidth: 60 }, 1.25), entering: true, surfacing: 3 };

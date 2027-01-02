@@ -50,8 +50,13 @@ export function spreadWaves(waves, { left, from, to }) {
 }
 
 // a boss may sleep on (`bossWakes`, ticks) before he is met, or come in from a side of his own
-// (`bossFrom`, 'left' or 'right')
-export const bossWave = ({ boss, bossWaitsAt, bossWakes, bossFrom }, left) =>
-  bossWaitsAt === undefined
-    ? { kinds: [boss], ...(bossFrom && { from: bossFrom }) }
-    : { kinds: [boss], waitsAt: left + bossWaitsAt, ...(bossWakes && { wakes: bossWakes }) };
+// (`bossFrom`, 'left' or 'right'). After waves of his zone's own he may be met from a place further back
+// (`bossMetFrom`), and the screen goes on to his ground (`bossLocksAt`, its left edge)
+export const bossWave = ({ boss, bossWaitsAt, bossWakes, bossFrom, ...spec }, left) => ({
+  kinds: [boss],
+  ...(bossWaitsAt === undefined && bossFrom && { from: bossFrom }),
+  ...(bossWaitsAt !== undefined && { waitsAt: left + bossWaitsAt }),
+  ...(bossWaitsAt !== undefined && bossWakes && { wakes: bossWakes }),
+  ...(spec.bossMetFrom !== undefined && { at: spec.bossMetFrom }),
+  ...(spec.bossLocksAt !== undefined && { lockAt: spec.bossLocksAt }),
+});

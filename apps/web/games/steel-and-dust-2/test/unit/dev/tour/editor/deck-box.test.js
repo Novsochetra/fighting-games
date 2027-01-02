@@ -6,11 +6,11 @@ import { buildTerrain } from '../../../../support/terrain-game.js';
 
 const terrain = buildTerrain({ ground: [[0, 0]] });
 const LAYERS = { art: 5, line: 2 };
-const sheets = { ready: { oldtimber: true }, images: { oldtimber: { width: 160, height: 20 } } };
+const sheets = { ready: { planks: true }, images: { planks: { width: 160, height: 20 } } };
 
 describe('the box a deck is picked by', () => {
   it('runs from a deck on legs down to the end of its legs, so a leg picks it too', () => {
-    const deck = { x: 300, y: GROUND_Y - 30, width: 80, kind: 'oldtimber' };
+    const deck = { x: 300, y: GROUND_Y - 30, width: 80, kind: 'planks' };
 
     expect(deckBox(deck, { sheets, terrain, layers: LAYERS }).box).toEqual({
       left: 300,
@@ -24,8 +24,8 @@ describe('the box a deck is picked by', () => {
   });
 
   it('ends at the ground where the road is higher than the picture is long', () => {
-    const deck = { x: 300, y: GROUND_Y - 30, width: 80, kind: 'oldtimber' };
-    const long = { ready: { oldtimber: true }, images: { oldtimber: { width: 160, height: 100 } } };
+    const deck = { x: 300, y: GROUND_Y - 30, width: 80, kind: 'planks' };
+    const long = { ready: { planks: true }, images: { planks: { width: 160, height: 100 } } };
     const { box } = deckBox(deck, { sheets: long, terrain, layers: LAYERS });
 
     expect(box.top + box.height).toBe(GROUND_Y);

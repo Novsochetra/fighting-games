@@ -15,8 +15,8 @@ const onScreen = (x, cameraX) => x > cameraX - 30 && x < cameraX + VIEW_WIDTH + 
 
 // the near half of the water, over the feet of whoever stands in it and all along, so it shows no edge
 // round any of them
-function drawVeil(painter, { from, to, level, foot }, color) {
-  painter.use(color).alpha(VEIL);
+function drawVeil(painter, { from, to, level, foot }, { body, veil = VEIL }) {
+  painter.use(body).alpha(veil);
   painter.rect(from, level + 1, to - from, foot - level - 1);
 }
 
@@ -87,7 +87,7 @@ const colorsOf = (look, { water }) => look[water] ?? look.pool;
 
 function drawVeils(painter, spans, { look, cameraX }) {
   for (const span of spans.filter(({ from, to }) => to > cameraX && from < cameraX + VIEW_WIDTH)) {
-    drawVeil(painter, span, colorsOf(look, span).body);
+    drawVeil(painter, span, colorsOf(look, span));
   }
 }
 

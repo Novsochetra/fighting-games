@@ -48,6 +48,7 @@ describe('the order of the missions', () => {
       banteaySreiDawn: 27,
       tonleSap: 12,
       taProhm: 14,
+      phnomKulen: 13,
     });
   });
 });

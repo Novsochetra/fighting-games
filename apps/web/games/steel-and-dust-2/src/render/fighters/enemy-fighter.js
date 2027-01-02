@@ -17,6 +17,7 @@ import { drawFalseNagaBody } from './false-naga-body.js';
 import { drawGuardianBehind, drawGuardianOver } from './guardian-light.js';
 import { drawGravityWarden } from './gravity-warden/draw-warden.js';
 import { drawSiegeBrute } from './siege-brute/draw-brute.js';
+import { drawPrismHunter } from './prism-hunter/draw-hunter.js';
 import { drawSignalTyrant } from './signal-tyrant/draw-tyrant.js';
 import { drawHair } from './hair-at-stone.js';
 import { hitTint, washOf } from './hit-wash.js';
@@ -125,6 +126,7 @@ const WHOLE_DRAWERS = {
   tyrant: drawSignalTyrant,
   pressureKing: drawPressureKing,
   siegeBrute: drawSiegeBrute,
+  prismHunter: drawPrismHunter,
 };
 
 export function drawSpriteEnemy(painter, options) {

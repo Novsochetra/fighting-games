@@ -302,22 +302,19 @@ What came back for Khan, and what the cleaning had to fix (worth asking for in t
     in its place; its frames 4-6 were drawn bigger than the rest and are shrunk one by one, and
     its frames 7-8, drawn smaller and turned to the viewer, are left out (frame 6's prayer holds); a redrawn ritual came out about a fifth slimmer than his walk, so the first one
     stays, matching his bulk.
-13. **Kulen Tiger** (ខ្លា, Phnom Kulen, mission 14): done, after the twelve, a beast the raiders caged
-    on the holy mountain, loose with its broken iron collar and a length of chain. A `stalker`, it
-    paces to and fro at the edge of its pounce and stops to watch, and springs back from a hero who
-    closes on it. Up close it strikes out a paw (`clawSwipe`) or rears and crashes both front paws
-    down (`pawSlam`, a shockwave). Its skills: a **Pounce** onto the spot the hero stands on, marked
-    as it leaves the ground (the Gnoll's `leapAt`), and a **Roar** that holds a hero standing on the
-    ground near it stunned, with a "Jump!" a beat before (jump it, or keep away). Its ultimate, the
-    **Ledge Ambush**: it roars, springs straight up out of sight onto a ledge, and drops on the hero
-    three times from above, each spot marked first, then lies crouched and spent. In
-    phase two it pounces twice in a row. Its sheet is its own, 320×192 frames drawn half as fine
-    again (`density` 1.5, at scale 1.5, so a sheet pixel is a screen pixel), made in PixelLab: a
-    side-view tiger converted from the RunPod concept (`image_to_pixelart`), then each strip a
-    PixMiniMax animation of it on a 256×192 canvas, cut by script: the slash arcs, hit sparks, blood
-    and dust the model painted over its body were peeled off, every frame stood on its feet line and
-    every frame off the ground (the pounce, the dive) kept where its body stood, as the leap itself
-    carries it. Its `charge` strip, which only the shared brain would play, is its walk.
+13. **Prism Hunter** (Phnom Kulen, mission 14): done, an alien hunter with a lance for an arm, who slept in his
+    broken ship on the mountain's crown (`sim/bosses/prism-hunter/`). A blow counts 0.4, and double
+    while he kneels. His light always shows first as a thin line, and three mirrors beside him send
+    it on: along the whole floor (jump it), or in a zigzag over the screen (stand in a gap, or strike
+    a low mirror before he fires, and it comes back to him and throws him onto his knee). He thrusts
+    at the height the hero stands at, leaps onto a mark that follows the hero (of two, the one he does
+    not look at) with a wave of dust to each side, and hangs six darts that fall one after another
+    and break under a blade. After every third move he kneels. At half strength a mirror cracks, he is faster, and a
+    second beam goes over the floor at his lance's height; below 35% comes the **Prism Cage**, three
+    rows of upright beams with a gap for each hero, in another place each time, after which he kneels
+    for long. Beaten, his mirrors fall, his plates come off and his ship goes dark. The ledges are
+    read from the road (`footingOf`), and `boss.duel.shipLight` and `boss.duel.stars` tell the scene
+    how bright his ship and the first stars are.
 14. **Yeak Phnom Da** (យក្សភ្នំដា, Phnom Da, mission 21): done, after the twelve, the giant who
     guards the tower's door, woken by the flood. He wades beside the causeway the hero fights on
     (`wades`: he stands on the hero's own floor line in the simulation and is drawn behind the road,

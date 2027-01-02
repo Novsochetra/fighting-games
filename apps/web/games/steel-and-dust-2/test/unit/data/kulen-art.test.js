@@ -2,7 +2,6 @@ import { describe, expect, it } from 'vitest';
 import { RENDER_SCALE } from '../../../src/config.js';
 import { ENEMY_SPRITES } from '../../../src/data/enemies/enemy-sprites.js';
 import { ROPE_END_UP } from '../../../src/render/fighters/drop-rope.js';
-import { MOUTH } from '../../../src/sim/bosses/khla.js';
 import { ROCK } from '../../../src/sim/bosses/kulen-cues.js';
 import { readPngAlpha } from '../../support/png-alpha.js';
 
@@ -10,8 +9,6 @@ const GAME = new URL('../../../', import.meta.url);
 const RAIDERS = ['vineman', 'roller', 'macaque'];
 const sheetOf = (id) =>
   readPngAlpha(new URL(`assets/sprites/enemies/${ENEMY_SPRITES[id].file}`, GAME));
-// sheet pixels per unit of a fighter's own (body-point.js)
-const unitOf = (id) => RENDER_SCALE * (ENEMY_SPRITES[id].density ?? 1);
 
 function cellOf(id, strip, frame) {
   const sprite = ENEMY_SPRITES[id];
@@ -63,54 +60,6 @@ function highestRow(sheet, cell) {
 
   return -1;
 }
-
-describe("the Kulen Tiger's sheet", () => {
-  const sprite = ENEMY_SPRITES.khla;
-  const sheet = sheetOf('khla');
-
-  // a fighter's feet are drawn two sheet pixels under its feet line; a frame off the ground is drawn
-  // on it too, as the leap itself carries the tiger
-  it('stands every frame on its feet line', () => {
-    for (const { strip, frame } of framesOf('khla')) {
-      expect(lowestRow(sheet, cellOf('khla', strip, frame)), `${strip} ${frame}`).toBe(
-        sprite.feetY + 2,
-      );
-    }
-  });
-
-  it('keeps its hind paws planted where they stand while it swipes, flinches, rears and roars', () => {
-    const planted = ['idle', 'attack', 'hurt', 'slam', 'roar'].flatMap((strip) =>
-      framesOf('khla').filter((each) => each.strip === strip),
-    );
-    for (const { strip, frame } of planted) {
-      const cell = cellOf('khla', strip, frame);
-      const feet = [-1, 0, 1, 2].flatMap((row) => paintedIn(sheet, cell, sprite.feetY + row));
-      const hindmost = Math.min(...feet);
-      expect(hindmost, `${strip} ${frame}`).toBeGreaterThanOrEqual(93);
-      expect(hindmost, `${strip} ${frame}`).toBeLessThanOrEqual(95);
-    }
-  });
-
-  // the point lies between its jaws: its head is drawn over it and under it
-  it('roars its rings out of its open jaws', () => {
-    const unit = unitOf('khla');
-    const painted = (x, y) => sheet.alpha(x, y) > 0;
-    for (const frame of [3, 4, 5, 6, 7]) {
-      const cell = cellOf('khla', 'roar', frame);
-      const x = cell.left + sprite.feetX + Math.round(MOUTH.ahead * unit);
-      const y = cell.top + sprite.feetY - Math.round(MOUTH.up * unit);
-      const near = Array.from({ length: 12 }, (_, i) => i + 1);
-      expect(
-        near.some((dy) => painted(x, y - dy)),
-        `roar ${frame}`,
-      ).toBe(true);
-      expect(
-        near.some((dy) => painted(x, y + dy)),
-        `roar ${frame}`,
-      ).toBe(true);
-    }
-  });
-});
 
 describe("Phnom Kulen's raiders' sheets", () => {
   for (const id of RAIDERS) {

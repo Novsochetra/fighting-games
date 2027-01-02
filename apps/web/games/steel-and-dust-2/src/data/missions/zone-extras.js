@@ -14,7 +14,8 @@ import { layoutZoneLights } from './zone-lights.js';
 // end a boss's dust front covers (storm-front.js), `heroMargin` how far from the screen's edges the
 // heroes are kept, `nameX` where on the screen the middle of its name stands, `footDust` its own strips of dust
 // under feet (foot-dust.js), `burstLooks` its own bursts by the usual one's name (bursts.js), `litter` the
-// spans, from its left wall, where fallen leaves lie to be thrown up
+// spans, from its left wall, where fallen leaves lie to be thrown up, `roadGoesOn` that its gate stands past its
+// boss's ground (road-goes-on.js)
 const KEPT = [
   'dust',
   'footDust',
@@ -35,6 +36,7 @@ const KEPT = [
   'crate',
   'keepsIn',
   'soldiersGoHome',
+  'roadGoesOn',
 ];
 
 // lists of places in a zone: how far its boss may go (`bossBounds`), and what stands behind the road

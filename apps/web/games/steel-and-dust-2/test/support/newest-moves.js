@@ -6,6 +6,7 @@ import { PRESSURE_KING_MOVES } from '../../src/data/enemies/moves/pressure-king-
 import { QUARRY_MOVES } from '../../src/data/enemies/moves/quarry-moves.js';
 import { HIVE_TITAN_MOVES } from '../../src/data/enemies/moves/hive-titan-moves.js';
 import { SIEGE_BRUTE_MOVES } from '../../src/data/enemies/moves/siege-brute-moves.js';
+import { PRISM_HUNTER_MOVES } from '../../src/data/enemies/moves/prism-hunter-moves.js';
 import { SIGNAL_TYRANT_MOVES } from '../../src/data/enemies/moves/signal-tyrant-moves.js';
 import { WALL_MOVES } from '../../src/data/enemies/moves/wall-moves.js';
 import { SMOKE_MOVES } from '../../src/data/enemies/moves/smoke-moves.js';
@@ -23,4 +24,5 @@ export const NEWEST_MOVES = [
   SIGNAL_TYRANT_MOVES,
   PRESSURE_KING_MOVES,
   SIEGE_BRUTE_MOVES,
+  PRISM_HUNTER_MOVES,
 ];

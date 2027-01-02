@@ -1,0 +1,16 @@
+Please paint ONE picture with your image generation tool, landscape 1536x1024. It comes whole from the image tool: paste together and repaint nothing by script, and change no other file on this computer.
+
+First LOOK at these two pictures:
+concepts/stages/phnom-kulen-2/chatgpt/boss/hunter-6-call.png (the boss: an alien hunter with plates like pale old stone; he calls this attack)
+concepts/stages/phnom-kulen-2/shown/game-6-crown.png (the game: see how the stone floor is seen flat from the side, and the size of things)
+
+RULES. Flat magenta #FF00FF background. True 16-bit pixel art like the best effects of Metal Slug: one drawn pixel is a square of exactly 4 picture pixels, hard edges, big clear shapes first and small detail second, clean clusters, no blur, no soft glow, no see-through parts, no smooth gradient, no loose single pixels, no text. Seen perfectly flat, straight from the side: no ring, no circle and no oval lying on the floor. Nothing geometric, nothing mirrored, nothing evenly spaced, no star shape: every piece has its own size, lean and broken edge, as if an artist drew each by hand.
+THE CRYSTAL is the light of the boss turned to glass: thick, heavy, sharp, chipped. Lit side cream-white #fffdf0 and pale yellow #fcf7b0, body gold #fbc840 and #ec9a2c, deep inside amber #c0661f and rust #7c3a18, outline dark brown #3a1710; its shaded facets mirror the dusk sky in dull lilac #b9a6c8 and #7d6f9c. Only these colours, and for stones of the floor the greys #8f8a86 #5f5c5e #3a383c. Few big facets with clear flat steps, not many small ones. Pictures of one row are at the same scale with clear magenta between them; nothing touches the edge of the picture or its neighbour.
+
+Look at one more picture first and keep to its glass, its colours and its way of drawing: concepts/stages/phnom-kulen-2/chatgpt/boss/fx-towers.png.
+
+TWO ROWS.
+
+ROW 1, upper half, THE BEAM LEAVES THE POINT OF HIS LANCE. Five pictures over time, left to right, each about 290 wide and up to 440 high. The point of the lance is at the left middle of each, the light goes to the RIGHT (do not paint the lance). 1: a small hard cream-white flash. 2: the largest: a torn burst, long uneven blades of light to the right, short ones back to the left. 3: it opens, glass splinters fly to the right. 4: a smaller torn burst as it goes on burning. 5: the same, other tongues.
+
+ROW 2, lower half. Pictures 1 to 3: THE LIGHT BREAKS ON A MIRROR: a torn burst of cream-white and gold slivers to all sides, uneven, about 300 wide, three moments of the same burning. Pictures 4 and 5: THE LIGHT HITS THE STONE FLOOR: it splashes up from one line at the bottom to both sides, about 420 wide and 260 high, stones of the floor tilt and glow at the edge, splinters jump; two moments.

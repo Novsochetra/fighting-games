@@ -62,6 +62,10 @@ export const HINTS = {
     keys: 'lightning strikes the water: get up on a ledge',
     touch: 'lightning strikes the water: get up on a ledge',
   },
+  hunterMirror: {
+    keys: 'stand where no line runs, or hit a low mirror before he fires',
+    touch: 'stand where no line runs, or hit a low mirror before he fires',
+  },
   shelter: {
     keys: 'his eyes light in the dust: hide behind a stone, or jump',
     touch: 'his eyes light in the dust: hide behind a stone, or JUMP',

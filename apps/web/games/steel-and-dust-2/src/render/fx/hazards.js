@@ -16,6 +16,7 @@ import { drawReed, drawRisingDiver } from './lurkers.js';
 import { drawDuskMark } from './hive-titan-hazards.js';
 import { drawLandingShadow, drawRoadMark } from './rock-hazards.js';
 import { SIEGE_BRUTE_MARKS } from './siege-brute-hazards.js';
+import { PRISM_HUNTER_MARKS } from './prism-hunter-hazards.js';
 import { SIGNAL_TYRANT_MARKS } from './signal-tyrant-hazards.js';
 import { drawStoneSack } from './stone-sack.js';
 import { drawStoneFaceLight } from './stone-face-draw.js';
@@ -114,6 +115,7 @@ const GROUND_MARK = {
   ...SIGNAL_TYRANT_MARKS,
   ...PRESSURE_KING_MARKS,
   ...SIEGE_BRUTE_MARKS,
+  ...PRISM_HUNTER_MARKS,
 };
 
 // the light a thing on the road throws is drawn over the fighters, with what flies

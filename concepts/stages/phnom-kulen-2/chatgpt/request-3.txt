@@ -1,0 +1,10 @@
+Please paint one picture with your image generation tool, landscape 1536x1024. Leave it where the tool puts it, and read and change nothing else on this computer.
+
+It is GROUND INSIDE for the same game place as the ground block in the file trail-block.png in the folder ground beside this file (look at it first): a sandstone hill cut open, filling the whole picture edge to edge, no magenta. It lies under the block's pale slabs and between its side stones, so it must look like the same stone, only darker and quieter.
+
+- True 16-bit pixel art with hard square pixels of exactly 4 picture pixels, few shades with clear steps, no blur, no gradient, no glow, no loose single pixels.
+- Perfectly flat front view: every stone shows only its front face. No top sides, no tilted boxes, no 3D blocks, no cast light from above.
+- Lying layers: long low stones of weathered sandstone, nearly level, some a little crooked, of very different size, 50 to 220 wide and 24 to 80 tall, with chipped ends, pits, cracks. Between them dark leaf earth, small broken stones and a few thin roots that run mostly sideways.
+- Colours: dull grey-brown and umber, main stone tone about RGB 104, 84, 64, lighter chips about 128, 106, 82, joints and earth about 48, 35, 27. NO orange, NO red, NO yellow, no pale spots, no lichen.
+- The same quiet strength of detail everywhere, no single thing that catches the eye: no jar, no carving, no round ball.
+- Its left edge fits its right edge and its upper edge fits its lower edge when it is repeated.

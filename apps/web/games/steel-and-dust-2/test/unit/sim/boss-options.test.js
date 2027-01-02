@@ -69,7 +69,7 @@ describe('the banner over a fallen boss', () => {
 describe('a boss with a greeting', () => {
   it('opens the fight with it, once', () => {
     const { game, boss } = bossGame();
-    const kit = { ...KHAN_KIT, greeting: 'tigerRoar' };
+    const kit = { ...KHAN_KIT, greeting: 'guardianRoar' };
     const think = () => {
       Object.assign(boss, { state: 'idle', move: null });
       boss.ai.cooldown = 0;
@@ -78,8 +78,8 @@ describe('a boss with a greeting', () => {
       return boss.move?.id;
     };
 
-    expect(think()).toBe('tigerRoar');
-    expect(think()).not.toBe('tigerRoar');
+    expect(think()).toBe('guardianRoar');
+    expect(think()).not.toBe('guardianRoar');
   });
 });
 

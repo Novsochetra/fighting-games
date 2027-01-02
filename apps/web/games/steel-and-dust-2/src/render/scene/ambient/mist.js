@@ -11,14 +11,14 @@ function waveAt(column, band) {
 }
 
 // the stepped top edge is keyed to whole columns so it slides with the mist instead of shimmering
-function drawBand(painter, { band, effect, tick, cameraX }) {
+function drawBand(painter, { band, effect, tick, cameraX, share = 1 }) {
   const bottom = effect.y + effect.height;
   const rise = (band * effect.height) / (BANDS + 1) + Math.sin(tick * 0.01 + band) * 2;
   const top = effect.y + Math.round(rise);
   const offset = tick * (0.05 + band * 0.04) + cameraX * (effect.drift ?? 0);
   const firstColumn = Math.floor(offset / STEP);
   const shift = offset - firstColumn * STEP;
-  painter.alpha((0.1 + band * 0.04) * (effect.strength ?? 1));
+  painter.alpha((0.1 + band * 0.04) * (effect.strength ?? 1) * share);
   if (bottom > top + WAVE) {
     painter.rect(0, top + WAVE, VIEW_WIDTH, bottom - top - WAVE);
   }
@@ -31,10 +31,11 @@ function drawBand(painter, { band, effect, tick, cameraX }) {
   }
 }
 
-export function drawMist(painter, { effect, tick, cameraX, colors }) {
+// `share` is how much of it is left where its zone ends, for mist between a zone's layers (../layer-air.js)
+export function drawMist(painter, { effect, tick, cameraX, colors, share }) {
   painter.use(colors.mist);
   for (let band = 0; band < BANDS; band++) {
-    drawBand(painter, { band, effect, tick, cameraX });
+    drawBand(painter, { band, effect, tick, cameraX, share });
   }
 
   painter.alpha(1);

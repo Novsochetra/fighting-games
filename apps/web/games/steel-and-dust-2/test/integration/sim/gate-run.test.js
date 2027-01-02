@@ -211,11 +211,11 @@ describe('the hero coming onto the next road', () => {
     expect(game.player.state).toBe('idle');
   });
 
-  it("comes onto the Kulen road out of the Tonle Sap's round door, turned round", () => {
+  it("comes onto the Kulen road out of the pickers' house", () => {
     const { game } = clearedAt(TONLE_SAP);
     runUntil(game, () => game.missionIndex === TONLE_SAP + 1);
     const { wayIn } = MISSIONS[TONLE_SAP + 1];
-    expect(wayIn.wall.kind).toBe('tonleSapDoorOut');
+    expect(wayIn.wall.kind).toBe('phnomKulenEntryDoorOut');
     expect(game.gateRun.doorway).toBe(wayIn);
     runUntil(game, () => !game.gateRun);
     expect(game.player.x).toBeGreaterThan(wayIn.right);

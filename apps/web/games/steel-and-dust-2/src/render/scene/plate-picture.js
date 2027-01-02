@@ -1,4 +1,5 @@
 import { VIEW_HEIGHT } from '../../config.js';
+import { drawPours } from './plate-pours.js';
 
 export const plateLeft = (plate, { span, cameraX }) =>
   Math.round((span.from - cameraX) * plate.parallax) + (plate.shiftX ?? 0);
@@ -6,7 +7,7 @@ export const plateLeft = (plate, { span, cameraX }) =>
 // a zone's far plate (`plate` in its scene) fills the screen behind its layers, its left edge on
 // the screen's left as its stretch starts (or `shiftX` along), drifting at its own `parallax`,
 // `offsetY` rows down
-export function drawPlate(context, plate, { span, cameraX, alpha = 1, fillLeft = false }) {
+export function drawPlate(context, plate, { span, cameraX, tick, alpha = 1, fillLeft = false }) {
   if (!plate?.ready || plate.image.width <= 0 || alpha <= 0) {
     return;
   }
@@ -14,6 +15,7 @@ export function drawPlate(context, plate, { span, cameraX, alpha = 1, fillLeft =
   context.globalAlpha = alpha;
   const x = plateLeft(plate, { span, cameraX });
   context.drawImage(plate.image, x, plate.offsetY ?? 0);
+  drawPours(context, plate, { x, tick });
   drawPlateTop(context, plate, x);
   if (fillLeft && x > 0) {
     drawPlateLeft(context, plate, x);

@@ -21,6 +21,7 @@ import {
 } from './rock-hazards.js';
 import { drawDuskStone, drawDustWave } from './hive-titan-hazards.js';
 import { SIEGE_BRUTE_DRAWERS } from './siege-brute-hazards.js';
+import { PRISM_HUNTER_DRAWERS } from './prism-hunter-hazards.js';
 import { SIGNAL_TYRANT_DRAWERS } from './signal-tyrant-hazards.js';
 import { drawDustDevil, drawStormStrike, drawThunderBolt } from './storm-hazards.js';
 import { drawCanopic, drawCurseMark, drawMirageBolt, drawScarabs } from './temple-hazards.js';
@@ -76,4 +77,5 @@ export const BOSS_HAZARD_DRAWERS = {
   ...SIGNAL_TYRANT_DRAWERS,
   ...PRESSURE_KING_DRAWERS,
   ...SIEGE_BRUTE_DRAWERS,
+  ...PRISM_HUNTER_DRAWERS,
 };

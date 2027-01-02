@@ -7,7 +7,7 @@ import { addRing } from '../fx/effects.js';
 import { addDust, addSparks } from '../fx/particles.js';
 import { castShadow } from '../hazards/perch-shadow.js';
 import { spawnRoarWaves } from '../hazards/roar-waves.js';
-import { landHeavily } from './khla.js';
+import { landHeavily } from './beast-cues.js';
 import { perchSpot, sittingFace } from './pair-ground.js';
 import { orderOf } from './pair-orders.js';
 import { pairOf } from './pair-state.js';

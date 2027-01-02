@@ -1,4 +1,5 @@
 import { NEW_ROAD_DOORS } from './doors-new-roads.js';
+import { PHNOM_KULEN_DOORS } from './doors-phnom-kulen.js';
 
 // every road but Ta Prohm's and Preah Vihear's ends at a building seen three-quarters on from the left, in
 // assets/sprites/props/doors/: steps rise from the road to a black doorway in its left wall, which
@@ -97,13 +98,7 @@ export const DOORS = {
     opening: [95, 58, 115, 138],
     steps: [0, 62],
   },
-  phnomKulenDoor: {
-    file: 'phnom-kulen',
-    width: 338,
-    feetY: 359,
-    opening: [129, 215, 146, 284],
-    steps: [0, 75],
-  },
+  ...PHNOM_KULEN_DOORS,
   // Koh Ker opens on a laterite rest house of its own (turned round, `kohKerEntryDoorOut`) and
   // ends at the summit's sanctuary
   kohKerEntryDoor: {

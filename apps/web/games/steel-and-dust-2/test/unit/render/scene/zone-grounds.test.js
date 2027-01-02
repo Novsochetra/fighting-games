@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest';
 import { VIEW_HEIGHT, VIEW_WIDTH } from '../../../../src/config.js';
-import { MISSIONS } from '../../../../src/data/missions/index.js';
 import {
   clipInside,
   clipOutside,
@@ -11,24 +10,31 @@ import {
 import { sceneSpan } from '../../../../src/render/scene/zone-scenes.js';
 import { createRecordingContext } from '../../../support/recording-canvas.js';
 
-const KULEN = MISSIONS.find((mission) => mission.theme === 'phnomKulen');
-const RIVER = KULEN.zones.findIndex((zone) => zone.scene === 'river');
+const ROAD = {
+  length: 4000,
+  zones: [
+    { left: 300, right: 1068, scene: 'trail' },
+    { left: 1368, right: 2520, scene: 'river' },
+    { left: 2820, right: 3588, scene: 'pool' },
+  ],
+};
+const RIVER = 1;
 const strip = (ready = true) => ({ ready, image: {}, top: 0 });
 
 describe("a zone's own ground", () => {
   it('paves its zone from the middle of the road before it to the middle of the road after', () => {
-    const span = sceneSpan(KULEN, RIVER);
-    const [stretch] = zoneGroundStretches(KULEN, { river: strip() }, span.from);
+    const span = sceneSpan(ROAD, RIVER);
+    const [stretch] = zoneGroundStretches(ROAD, { river: strip() }, span.from);
 
     expect(stretch).toMatchObject({ from: span.from, to: span.to });
   });
 
   it('is laid only once it has loaded, and only while its stretch is in view', () => {
-    const span = sceneSpan(KULEN, RIVER);
+    const span = sceneSpan(ROAD, RIVER);
 
-    expect(zoneGroundStretches(KULEN, { river: strip(false) }, span.from)).toEqual([]);
-    expect(zoneGroundStretches(KULEN, { river: strip() }, span.to + 20)).toEqual([]);
-    expect(zoneGroundStretches(KULEN, { river: strip() }, span.from - VIEW_WIDTH - 20)).toEqual([]);
+    expect(zoneGroundStretches(ROAD, { river: strip(false) }, span.from)).toEqual([]);
+    expect(zoneGroundStretches(ROAD, { river: strip() }, span.to + 20)).toEqual([]);
+    expect(zoneGroundStretches(ROAD, { river: strip() }, span.from - VIEW_WIDTH - 20)).toEqual([]);
   });
 
   it('meets the road on a ragged edge, never more than a few pixels off its line', () => {

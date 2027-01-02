@@ -44,6 +44,7 @@ import { flyWasp } from './wasps.js';
 import { flySmokePot } from './smoke-pots.js';
 import { GRAVITY_WARDEN_FLIGHT } from './gravity-warden-rules.js';
 import { SIEGE_BRUTE_FLIGHT } from './siege-brute-rules.js';
+import { PRISM_HUNTER_FLIGHT } from './prism-hunter-rules.js';
 import { SIGNAL_TYRANT_FLIGHT } from './signal-tyrant-rules.js';
 import { PRESSURE_KING_FLIGHT } from './pressure-king-rules.js';
 
@@ -103,4 +104,5 @@ export const FLIGHT = {
   ...SIGNAL_TYRANT_FLIGHT,
   ...PRESSURE_KING_FLIGHT,
   ...SIEGE_BRUTE_FLIGHT,
+  ...PRISM_HUNTER_FLIGHT,
 };

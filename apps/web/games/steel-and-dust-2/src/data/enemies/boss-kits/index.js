@@ -9,7 +9,6 @@ import { GRAVITY_WARDEN_KIT } from './gravity-warden.js';
 import { GUARDIAN_KIT } from './guardian.js';
 import { IRONHORN_KIT } from './ironhorn.js';
 import { KHAN_KIT } from './khan.js';
-import { KHLA_KIT } from './khla.js';
 import { KHLENG_KIT } from './khleng.js';
 import { KRUT_KIT } from './krut.js';
 import { OX_KIT } from './ox.js';
@@ -19,6 +18,7 @@ import { PRESSURE_KING_KIT } from './pressure-king.js';
 import { QUEEN_KIT } from './queen.js';
 import { HIVE_TITAN_KIT } from './hive-titan.js';
 import { SIEGE_BRUTE_KIT } from './siege-brute.js';
+import { PRISM_HUNTER_KIT } from './prism-hunter.js';
 import { SIGNAL_TYRANT_KIT } from './signal-tyrant.js';
 import { SINGHA_KIT, SINGHA_MOSS_KIT } from './singha.js';
 import { YEAK_KIT } from './yeak.js';
@@ -38,7 +38,6 @@ export const BOSS_KITS = {
   brute: OX_KIT,
   guardian: GUARDIAN_KIT,
   naga: NAGA_KIT,
-  khla: KHLA_KIT,
   khleng: KHLENG_KIT,
   // Me Thmor fights with the Rust Colossus's kit until his own moves are made
   thmor: COLOSSUS_KIT,
@@ -56,4 +55,5 @@ export const BOSS_KITS = {
   tyrant: SIGNAL_TYRANT_KIT,
   pressureKing: PRESSURE_KING_KIT,
   siegeBrute: SIEGE_BRUTE_KIT,
+  prismHunter: PRISM_HUNTER_KIT,
 };

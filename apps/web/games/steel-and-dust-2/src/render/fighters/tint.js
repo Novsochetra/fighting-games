@@ -1,3 +1,4 @@
+import { layFrame } from './lay-frame.js';
 import { paintRecoloured } from './recolour.js';
 
 const MAX_TINTED_FRAMES = 64;
@@ -6,37 +7,51 @@ export function createTintCache(createCanvas) {
   return { createCanvas, frames: new Map() };
 }
 
-// a frame lies in its sheet as one piece, or as `parts` put together at their places in it
-function paintTint(canvas, { image, sx, sy, width, height, color, parts }) {
+function paintTint(canvas, frame) {
+  const { width, height, color } = frame;
   const context = canvas.getContext('2d');
   context.globalCompositeOperation = 'source-over';
   context.clearRect(0, 0, width, height);
-  for (const part of parts ?? [{ sx, sy, width, height, x: 0, y: 0 }]) {
-    const { width: wide, height: tall } = part;
-    context.drawImage(image, part.sx, part.sy, wide, tall, part.x, part.y, wide, tall);
-  }
-
+  layFrame(context, frame);
   context.globalCompositeOperation = 'source-in';
   context.fillStyle = color;
   context.fillRect(0, 0, width, height);
   context.globalCompositeOperation = 'source-over';
 }
 
+function paintPiece(context, piece, { blend, color }) {
+  const { x, y, width, height } = piece;
+  layFrame(context, piece);
+  context.globalCompositeOperation = blend;
+  context.fillStyle = color;
+  context.fillRect(x, y, width, height);
+  context.globalCompositeOperation = 'destination-in';
+  layFrame(context, piece);
+  context.globalCompositeOperation = 'source-over';
+}
+
+// cutting the colour to one piece would take away all of the others but for the clip
+function paintClipped(context, piece, paint) {
+  context.save();
+  context.beginPath();
+  context.rect(piece.x, piece.y, piece.width, piece.height);
+  context.clip();
+  paintPiece(context, piece, paint);
+  context.restore();
+}
+
 // the frame's own light and shade under a colour, laid on in one of the canvas's own ways
-const paintUnder =
-  (blend) =>
-  (canvas, { image, sx, sy, width, height, color }) => {
-    const context = canvas.getContext('2d');
-    context.globalCompositeOperation = 'source-over';
-    context.clearRect(0, 0, width, height);
-    context.drawImage(image, sx, sy, width, height, 0, 0, width, height);
-    context.globalCompositeOperation = blend;
-    context.fillStyle = color;
-    context.fillRect(0, 0, width, height);
-    context.globalCompositeOperation = 'destination-in';
-    context.drawImage(image, sx, sy, width, height, 0, 0, width, height);
-    context.globalCompositeOperation = 'source-over';
-  };
+const paintUnder = (blend) => (canvas, frame) => {
+  const { image, width, height, color, parts } = frame;
+  const context = canvas.getContext('2d');
+  context.globalCompositeOperation = 'source-over';
+  context.clearRect(0, 0, width, height);
+  if (parts) {
+    parts.forEach((part) => paintClipped(context, { ...part, image }, { blend, color }));
+  } else {
+    paintPiece(context, { ...frame, x: 0, y: 0 }, { blend, color });
+  }
+};
 
 // `relief`: a carved copy, the stone's color over every line of the figure it was cut from. `lit`: a copy in
 // brighter light, each tone raised by as much as the light has of its colour and the black lines left black.

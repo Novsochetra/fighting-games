@@ -17,9 +17,10 @@ const leftEdge = ({ kind, x }) => x - PROP_SPRITES[kind].feetX / RENDER_SCALE;
 
 describe("a road's way out and way in", () => {
   // Preah Vihear ends in open air at the cliff's edge, so Koh Ker opens on a building of its own;
-  // Phnom Da opens on the hall of a road since taken out, Banteay Srei at a village's gate,
-  // and Ta Prohm at its own, as its players come from the Tonle Sap and never saw Phnom Kulen's
+  // Phnom Da opens on the hall of a road since taken out, Banteay Srei at a village's gate, Phnom
+  // Kulen's trail at its own gate, and Ta Prohm at its own, as players reach it from the Tonle Sap
   const OWN_ENTRY = {
+    phnomKulen: 'phnomKulenEntryDoorOut',
     kohKer: 'kohKerEntryDoorOut',
     phnomDa: 'banteaySreiDoorOut',
     banteaySreiDawn: 'banteaySreiVillageDoorOut',
@@ -203,15 +204,5 @@ describe("a road's way out and way in", () => {
     expect(steps.rise).toBe(16.5);
     expect(steps.head).toBeGreaterThan(right);
     expect(steps.foot).toBe(steps.head + 16);
-  });
-
-  it("stands Phnom Kulen's log dam with its deck on the dam's walkway, between the way in and the wall", () => {
-    const kulen = MISSIONS.find((mission) => mission.theme === 'phnomKulen');
-    const dam = kulen.props.find((prop) => prop.kind === 'kulenDam');
-
-    expect(dam.x).toBe(kulen.zones[1].left + 627);
-    expect(dam.y).toBe(GROUND_Y - 24);
-    expect(kulen.props[0].kind).toBe(kulen.entry);
-    expect(kulen.props.at(-1).kind).toBe(kulen.endWall);
   });
 });

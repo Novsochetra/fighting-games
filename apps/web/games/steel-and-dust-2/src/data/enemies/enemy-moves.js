@@ -15,7 +15,6 @@ import { HANGER_MOVES } from './moves/hanger-moves.js';
 import { IRONHORN_MOVES } from './moves/ironhorn-moves.js';
 import { JUNGLE_MOVES } from './moves/jungle-moves.js';
 import { KHAN_MOVES } from './moves/khan-moves.js';
-import { KHLA_MOVES } from './moves/khla-moves.js';
 import { KHLENG_MOVES } from './moves/khleng-moves.js';
 import { KRUT_MOVES } from './moves/krut-moves.js';
 import { MELEE_MOVES } from './moves/melee-moves.js';
@@ -32,6 +31,7 @@ import { HIVE_TITAN_MOVES } from './moves/hive-titan-moves.js';
 import { RIVER_MOVES } from './moves/river-moves.js';
 import { SINGHA_MOVES } from './moves/singha-moves.js';
 import { SIEGE_BRUTE_MOVES } from './moves/siege-brute-moves.js';
+import { PRISM_HUNTER_MOVES } from './moves/prism-hunter-moves.js';
 import { SIGNAL_TYRANT_MOVES } from './moves/signal-tyrant-moves.js';
 import { TEMPLE_MOVES } from './moves/temple-moves.js';
 import { WALL_MOVES } from './moves/wall-moves.js';
@@ -54,7 +54,6 @@ export const ENEMY_MOVES = normalizeMoves({
   ...OX_MOVES,
   ...GUARDIAN_MOVES,
   ...NAGA_MOVES,
-  ...KHLA_MOVES,
   ...KHLENG_MOVES,
   ...JUNGLE_MOVES,
   ...TEMPLE_MOVES,
@@ -77,4 +76,5 @@ export const ENEMY_MOVES = normalizeMoves({
   ...SIGNAL_TYRANT_MOVES,
   ...PRESSURE_KING_MOVES,
   ...SIEGE_BRUTE_MOVES,
+  ...PRISM_HUNTER_MOVES,
 });

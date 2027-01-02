@@ -57,12 +57,12 @@ export const ROAD_PROP_SPRITES = {
     anchorY: 41,
   },
   kulenBreakables: {
-    file: 'kulen-breakables.png',
+    file: 'pk2-breakables.png',
     frameWidth: 48,
-    frameHeight: 30,
+    frameHeight: 32,
     frames: 8,
     anchorX: 24,
-    anchorY: 29,
+    anchorY: 31,
   },
   kulenFence: {
     file: 'kulen-fence.png',

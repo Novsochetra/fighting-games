@@ -31,7 +31,7 @@ function strengthAt(wash, x, lit) {
     return base;
   }
 
-  const share = (x - wash.from) / Math.max(1, wash.to - wash.from);
+  const share = Math.min(1, (x - wash.from) / Math.max(1, wash.to - wash.from));
   const end = lit && wash.litAlphaTo !== undefined ? wash.litAlphaTo : wash.alphaTo;
 
   return base + (end - base) * share;

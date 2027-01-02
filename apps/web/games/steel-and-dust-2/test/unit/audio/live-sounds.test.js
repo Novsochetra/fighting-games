@@ -5,6 +5,7 @@ import { HEAVY_SOUNDS } from '../../../src/audio/live/heavy/index.js';
 import { LIVE_SOUNDS } from '../../../src/audio/live/live-sounds.js';
 import { HIVE_TITAN_SOUNDS } from '../../../src/audio/live/hive-titan-sounds.js';
 import { SIEGE_BRUTE_SOUNDS } from '../../../src/audio/live/siege-brute-sounds.js';
+import { PRISM_HUNTER_SOUNDS } from '../../../src/audio/live/prism-hunter-sounds.js';
 import { SIGNAL_TYRANT_SOUNDS } from '../../../src/audio/live/signal-tyrant-sounds.js';
 import { PRESSURE_KING_SOUNDS } from '../../../src/audio/live/pressure-king-sounds.js';
 import { HEROES } from '../../../src/data/heroes.js';
@@ -153,6 +154,7 @@ describe('live sounds', () => {
         ...Object.keys(HIVE_TITAN_SOUNDS),
         ...Object.keys(SIGNAL_TYRANT_SOUNDS),
         ...Object.keys(SIEGE_BRUTE_SOUNDS),
+        ...Object.keys(PRISM_HUNTER_SOUNDS),
         'apArrives',
         'apBreath',
         'apSwoop',

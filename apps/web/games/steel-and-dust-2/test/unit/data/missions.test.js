@@ -88,9 +88,10 @@ describe('the twenty-seven missions', () => {
 
   // the Steel & Dust 2 roads go on from where the road before them ended; Preah Vihear ends in open
   // air at the cliff's edge, so Koh Ker opens on a building of its own;
-  // Phnom Da opens on the hall of a road since taken out, Banteay Srei at a village's gate,
-  // and Ta Prohm at its own, as its players come from the Tonle Sap and never saw Phnom Kulen's
+  // Phnom Da opens on the hall of a road since taken out, Banteay Srei at a village's gate, Phnom
+  // Kulen's trail at its own gate, and Ta Prohm at its own, as players reach it from the Tonle Sap
   const OWN_ENTRY = {
+    phnomKulen: 'phnomKulenEntryDoorOut',
     kohKer: 'kohKerEntryDoorOut',
     phnomDa: 'banteaySreiDoorOut',
     banteaySreiDawn: 'banteaySreiVillageDoorOut',
@@ -132,7 +133,7 @@ describe('the twenty-seven missions', () => {
     expect(MISSIONS[BAYON].boss).toBe('guardian');
     expect(MISSIONS.slice(BAYON + 1).map((mission) => mission.boss)).toEqual([
       'pressureKing',
-      'khla',
+      'prismHunter',
       'siegeBrute',
       'khleng',
       'thmor',

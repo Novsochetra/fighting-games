@@ -29,6 +29,7 @@ palette of its own. Run it again after changing a cut-out.
 | `torch.png` | 4 × 16×22 | the flame burning on a landing's torch, in place of the still one painted on it; its fire cut off the black and the wooden frame it was painted in | `r5/r5-torch-flame-loose.png` |
 | `egret.png` | 4 × 23×22 | an egret flapping, a flock crossing the lake's sky | `r4/r4-life-egret.png`, cut at fixed columns (its frames touch) |
 | `fish.png` | 4 × 26×27 | a fish leaping from a ring of water and diving back, between the hulls | `r4/r4-life-fish.png` |
+| `pk2-breakables.png` | 8 × 48×32 | Phnom Kulen's picking basket, water jar, crate and bundle of firewood, each whole then broken | `concepts/stages/phnom-kulen-2/scripts/pk_gate_pieces.py` |
 | `np-breakables.png` | 10 × 48×30 | Neak Pean's clay jar, roped crate, fish basket, ash pot and open crate, each whole then broken | `np_small_breakables.py` |
 | `np-fence.png` | 3 × 52×62 | Neak Pean's bamboo stake barricade: whole, leaning, stumps | the painting `barricade-break-r2b`, cut by `concepts/stages/neak-pean/scripts/np_fence.py` |
 | `np-planks.png` | 3 × 80×87 | the raiders' bamboo boardwalk that gives way: whole, cracked, snapped | `np_zone_causeway_bamboo.py` |

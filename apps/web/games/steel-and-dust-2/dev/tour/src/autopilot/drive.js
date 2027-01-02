@@ -1,4 +1,5 @@
 import { pressAction, releaseAction } from '../../../../../../packages/input/src/actions.js';
+import { isYielding } from '../../../../src/sim/bosses/yield.js';
 import { heroesOf } from '../../../../src/sim/coop/heroes.js';
 import { keptIn } from '../../../../src/sim/fighters/arena-bounds.js';
 import { releaseAll } from '../../../../src/sim/input/create-input.js';
@@ -22,9 +23,14 @@ export function createMemory() {
   return { bestX: null, still: 0, stall: 0, health: 0, jumpHeld: 0, leftUp: new Set() };
 }
 
-// a lift, a falling bridge, or the end of the road, which the game itself runs him off
+// a lift, a falling bridge, a boss's end seen out on his screen, or the end of the road, which the game
+// itself runs him off
 const isKeptWaiting = (game) =>
-  exitWaiting(game) || isRiding(game) || Boolean(toppleComing(game)) || game.clearTime > 0;
+  exitWaiting(game) ||
+  isRiding(game) ||
+  Boolean(toppleComing(game)) ||
+  isYielding(game) ||
+  game.clearTime > 0;
 
 // only the road counts: a fight, or a wait, holds the hero on purpose
 function trackProgress(game, memory) {

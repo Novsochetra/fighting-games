@@ -1,0 +1,14 @@
+Please paint ONE picture with your image generation tool, landscape 1536x1024. It comes whole from the image tool: paste together and repaint nothing by script, and change no other file on this computer.
+
+First LOOK at these two pictures:
+concepts/stages/phnom-kulen-2/chatgpt/boss/hunter-6-call.png (the boss: an alien hunter with plates like pale old stone; he calls this attack)
+concepts/stages/phnom-kulen-2/shown/game-6-crown.png (the game: see how the stone floor is seen flat from the side, and the size of things)
+
+RULES. Flat magenta #FF00FF background. True 16-bit pixel art like the best effects of Metal Slug: one drawn pixel is a square of exactly 4 picture pixels, hard edges, big clear shapes first and small detail second, clean clusters, no blur, no soft glow, no see-through parts, no smooth gradient, no loose single pixels, no text. Seen perfectly flat, straight from the side: no ring, no circle and no oval lying on the floor. Nothing geometric, nothing mirrored, nothing evenly spaced, no star shape: every piece has its own size, lean and broken edge, as if an artist drew each by hand.
+THE CRYSTAL is the light of the boss turned to glass: thick, heavy, sharp, chipped. Lit side cream-white #fffdf0 and pale yellow #fcf7b0, body gold #fbc840 and #ec9a2c, deep inside amber #c0661f and rust #7c3a18, outline dark brown #3a1710; its shaded facets mirror the dusk sky in dull lilac #b9a6c8 and #7d6f9c. Only these colours, and for stones of the floor the greys #8f8a86 #5f5c5e #3a383c. Few big facets with clear flat steps, not many small ones. Pictures of one row are at the same scale with clear magenta between them; nothing touches the edge of the picture or its neighbour.
+
+TWO ROWS.
+
+ROW 1, upper third, THE WARNING: the floor splits open where a crystal will come. Six pictures over time, left to right, each about 220 wide and at most 260 high, all on one line. 1: a thin crooked crack of gold light between two grey stones. 2: the crack is wider, a few crumbs jump. 3: three small crystal tips poke out, as high as a hand. 4: the tips are twice as high, the stones tilt up. 5: the same with cream-white light bursting up out of the crack in torn tongues. 6: the brightest, tips nearly white, light tongues highest.
+
+ROW 2, lower two thirds, THE CRYSTAL BREAKS OUT: the burst at the foot of a crystal tower, without the tower. Five pictures over time, each about 290 wide and up to 560 high, all on one line. 1: a hot cream-white burst, a low torn crown of light. 2: grey stones and glass splinters fly up and out, light at the bottom. 3: the stones at their highest, turning, brown-grey dust curls at the foot. 4: stones fall, the dust rolls out to both sides. 5: last torn dust and a few crumbs.

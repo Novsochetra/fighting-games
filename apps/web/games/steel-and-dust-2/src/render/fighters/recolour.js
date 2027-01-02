@@ -1,3 +1,5 @@
+import { layFrame } from './lay-frame.js';
+
 const numberOf = (hex) => parseInt(hex.slice(1), 16);
 
 const bytesOf = (hex) => {
@@ -31,11 +33,12 @@ export function recolourPixels(data, { inks }) {
 }
 
 // a copy of one frame in other inks: a blend would move every tone of it the same way, her pale skin too
-export function paintRecoloured(canvas, { image, sx, sy, width, height, recolour }) {
+export function paintRecoloured(canvas, frame) {
+  const { width, height, recolour } = frame;
   const context = canvas.getContext('2d');
   context.globalCompositeOperation = 'source-over';
   context.clearRect(0, 0, width, height);
-  context.drawImage(image, sx, sy, width, height, 0, 0, width, height);
+  layFrame(context, frame);
 
   const pixels = context.getImageData(0, 0, width, height);
   recolourPixels(pixels.data, recolour);

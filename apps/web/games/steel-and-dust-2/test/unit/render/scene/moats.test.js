@@ -2,16 +2,15 @@ import { describe, expect, it } from 'vitest';
 import { GROUND_Y, VIEW_HEIGHT } from '../../../../src/config.js';
 import { createPainter } from '../../../../src/render/painter.js';
 import { drawMoats } from '../../../../src/render/scene/moats.js';
-import { scenePalette } from '../../../../src/render/scene/scene-palette.js';
 import { FakeImage } from '../../../support/fake-image.js';
 import { createRecordingContext } from '../../../support/recording-canvas.js';
 
 const SPAN = { from: 200, to: 240, level: GROUND_Y + 20 };
-const { gully: colors } = scenePalette('phnomKulen');
+const colors = { earth: 'umber', shade: 'dusk' };
 
 function loaded(file) {
   const image = new FakeImage();
-  image.src = `assets/backdrops/phnom-kulen/${file}`;
+  image.src = `assets/backdrops/old-grove/${file}`;
 
   return image;
 }
@@ -95,7 +94,8 @@ describe('a breach in the road', () => {
   });
 
   it("cuts the ravine from the road's own paving, its shade over it across the whole breach", () => {
-    const picture = { ready: true, image: loaded('gully.png') };
+    const shade = Object.assign(new FakeImage(), { name: 'gully.png', width: 40, height: 40 });
+    const picture = { ready: true, image: shade };
     const log = drawn({ colors, ground, deep, cliff, picture });
     const paving = images(log, 'ground.png');
     const [ravine] = images(log, 'gully.png');
