@@ -1,8 +1,8 @@
-import { designOf, dressOf } from './14-phnom-kulen-design.js';
+import { allPainted, designOf, dressOf } from './14-phnom-kulen-design.js';
 import { BOUGHS, BRIDGE, HIGH_WAYS, ROCK } from './14-phnom-kulen-trail-ways.js';
 
 const design = designOf(-300);
-const { at, floors, blocks, backs, painted, highWays, highSteps, boards, standing } = design;
+const { at, floors, painted, highWays, highSteps, boards, standing } = design;
 
 const GROUND = [
   // from the gate up to the lychee terrace
@@ -45,11 +45,6 @@ const CAMP = [
   [464, 70, 172],
 ];
 
-const PAINTED = [
-  [272, 288, 184, 192],
-  [288, 544, 176, 192],
-];
-
 const DRESS = [
   ['fern', 120, 154],
   ['fern-small', 250, 177],
@@ -76,15 +71,7 @@ export const LYCHEE_TRAIL = {
   screens: 4,
   tiles: 'pk2-trail',
   ground: floors({ to: 1840, row: 160 }, GROUND),
-  hollows: painted(PAINTED),
-  blocks: blocks([
-    [1056, 1136, 96, 136],
-    [1136, 1168, 104, 128],
-  ]),
-  backs: backs([
-    [1072, 1136, 136, 184],
-    [1136, 1152, 128, 184],
-  ]),
+  hollows: painted([allPainted(1840)]),
   platforms: [
     ...boards(CAMP),
     ...highSteps([...BOUGHS, ...ROCK, ...BRIDGE]),

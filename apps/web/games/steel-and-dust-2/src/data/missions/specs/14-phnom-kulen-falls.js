@@ -1,8 +1,8 @@
 import { dropIn } from '../ambushes.js';
-import { designOf, dressOf } from './14-phnom-kulen-design.js';
+import { allPainted, designOf, dressOf } from './14-phnom-kulen-design.js';
 
 const design = designOf(-296);
-const { at, floors, blocks, backs, highWays, highSteps, standing } = design;
+const { at, floors, painted, highWays, highSteps, standing } = design;
 
 const GROUND = [
   // out of the cave, and up to the long ledge over the ravine
@@ -21,22 +21,6 @@ const GROUND = [
   [752, 168],
 ];
 
-// the last of the cave's roof, which goes on up past the screen's top
-const SKY = -32;
-const CAVE_ROOF = [
-  // from behind the cave's own stones, or the sky shows between the two
-  [-16, 0, SKY, 40],
-  [0, 48, SKY, 72],
-  [48, 96, SKY, 48],
-  [96, 112, SKY, 24],
-];
-
-const CLIFF = [
-  [736, 768, 88, 120],
-  [768, 896, 88, 112],
-  [896, 912, 96, 112],
-];
-
 const LEDGE = [[204, 168, 150]];
 
 // the boards of the stage, the lowest first, and the cliff one leaps to from the highest
@@ -51,11 +35,9 @@ const CLIFF_TOP = [
 ];
 
 const DRESS = [
-  ['hanging-bush', 30, 100],
   ['hanging-bush-small', 740, 146],
   ['crates', 216, 194],
   ['lantern-post', 262, 194],
-  ['awning', 396, 154],
   ['sacks', 412, 154],
   ['barrels', 700, 186],
   ['reel', 660, 186],
@@ -69,8 +51,7 @@ export const GREAT_FALLS = {
   screens: 852 / 384,
   tiles: 'pk2-falls',
   ground: floors({ to: 1152, row: 168 }, GROUND.slice(1)),
-  blocks: blocks([...CAVE_ROOF, ...CLIFF]),
-  backs: backs([[752, 896, 112, 168]]),
+  hollows: painted([allPainted(1152)]),
   platforms: [...highSteps(LEDGE), ...highWays([...STAGE, ...CLIFF_TOP])],
   crateAt: at(880),
   breakables: [

@@ -1,5 +1,5 @@
 import { CAVE_AIR, FALLS_MIST } from './phnom-kulen-air-cave.js';
-import { kulenScene, withAirBehind } from './phnom-kulen-scene-make.js';
+import { CAVE_ROCK_ORDER, kulenScene, withAirBehind } from './phnom-kulen-scene-make.js';
 
 const LEFT = -296;
 const { standing, halfWay, far } = kulenScene({ left: LEFT, art: 'cave' });
@@ -36,6 +36,21 @@ const HALF_WAY = [
   ['haze-spire', 330, 115],
 ];
 
+// they hang from behind the roof's edge, which covers where each was cut
+const HANGING = [
+  ['roots-long', 70, 49],
+  ['drip-2', 92, 49],
+  ['drip-3', 456, 32],
+  ['drip-4', 520, 16],
+  ['drip-1', 590, 21],
+  ['drip-3-turned', 640, 28],
+  ['drip-1', 748, 36],
+  ['drip-5', 830, 32],
+  ['drip-4', 880, 20],
+  ['roots', 1000, 24],
+  ['drip-2-turned', 1024, 37],
+];
+
 // the nearest last
 const BEHIND = [
   ['tower', 150, 17],
@@ -47,11 +62,21 @@ const BEHIND = [
   ['spire-3', 620, 178],
 ];
 
+// the rock itself, whose broken ends stand before the last of the river and the first of the falls
+const WHOLE = { within: [LEFT - 69, LEFT + 1270] };
+const ROCK = [
+  ['tunnel-wall', 848, 104],
+  ['floor', -69, 0, WHOLE],
+  ['tunnel-roof', 832, 77],
+  ['roof', -65, 0, WHOLE],
+];
+
 export const CAVE_SCENE = {
   plate: far({ parallax: 0.028, shiftX: -12, pours: FALLS }),
   layers: [
     ...withAirBehind(halfWay(HALF_WAY, { within: INSIDE }), FALLS_MIST),
-    ...standing(BEHIND, { within: INSIDE }),
+    ...standing([...HANGING, ...BEHIND], { within: INSIDE }),
+    ...standing(ROCK, { within: INSIDE, order: CAVE_ROCK_ORDER }),
   ],
   fronts: [],
   // the day begins under the last of its roof

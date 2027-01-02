@@ -1,6 +1,7 @@
 import { existsSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { VIEW_HEIGHT } from '../../../src/config.js';
 import { PAINTED_THEMES } from '../../../src/art/painted-themes/index.js';
 import { PHNOM_KULEN_KITS } from '../../../src/data/backdrops/phnom-kulen-tiles.js';
 import { PHNOM_KULEN } from '../../../src/data/backdrops/phnom-kulen.js';
@@ -10,6 +11,8 @@ import { readPngAlpha } from '../../support/png-alpha.js';
 
 const FOLDER = join(import.meta.dirname, '../../../assets/backdrops/phnom-kulen');
 const SHARED = ['glow-halo'];
+// columns, far less than a foot
+const CHIPPED = 4;
 const TILES = ['kit', 'fill', 'fringe', 'mat', 'corner'];
 const mission = MISSIONS.find(({ theme }) => theme === 'phnomKulen');
 
@@ -50,10 +53,6 @@ const isPainted = (pieces, x, y) =>
     return isInside && picture.alpha(column, row) > 0;
   });
 
-// stone that hangs is laid of tiles, and is its own floor
-const isOnABlock = ({ blocks = [] }, deck) =>
-  blocks.some(({ from, to, top }) => deck.x >= from && deck.x < to && top === deck.y);
-
 describe("Phnom Kulen's pictures", () => {
   it('are all there: every layer, and every light and animal', () => {
     for (const name of named) {
@@ -92,12 +91,43 @@ describe.each(mission.zones.filter(({ boss }) => !boss))('the high ways of $labe
   const decks = mission.terrain.platforms.filter(({ x }) => x >= zone.left - 300 && x < zone.right);
 
   it('carry a hero only where something is painted under his feet', () => {
-    for (const deck of decks.filter((one) => !isOnABlock(zone.tiles, one))) {
+    for (const deck of decks) {
       const columns = Array.from({ length: deck.width }, (_, i) => deck.x + i);
       const bare = columns.filter(
         (x) => ![0, 1, 2, 3].some((under) => isPainted(pieces, x, deck.y + under)),
       );
       expect(bare.length / deck.width, `at ${deck.x}, ${deck.y}`).toBeLessThanOrEqual(0.2);
+    }
+  });
+});
+
+describe.each(mission.zones)('the painted ground of $label', (zone) => {
+  // a cave's broken end lies on into the zones beside it
+  const pieces = mission.zones.flatMap(besideTheFight);
+  const [{ from, to, bottom, floor }] = zone.tiles.hollows;
+  const columns = Array.from({ length: to - from }, (_, i) => from + i);
+
+  it('has rock under every step of the road, but for the chipped corner of a ledge', () => {
+    const inTheAir = columns.filter((x) => !isPainted(pieces, x, groundAt(mission.terrain, x) + 1));
+    const tooWide = inTheAir.filter((x) => inTheAir.includes(x + CHIPPED));
+
+    expect(tooWide).toEqual([]);
+  });
+
+  it('leaves no tile to see round it', () => {
+    const highest = Math.min(...columns.map((x) => groundAt(mission.terrain, x)));
+
+    expect(highest).toBeGreaterThan(bottom);
+    expect(floor).toBeGreaterThan(VIEW_HEIGHT);
+    expect(zone.tiles.blocks.every(({ bare }) => bare)).toBe(true);
+    expect(zone.tiles.backs).toEqual([]);
+  });
+
+  it('stops a head no higher than in the dark of its roof', () => {
+    for (const { from: left, to: right, bottom: foot } of zone.tiles.blocks) {
+      const under = Array.from({ length: right - left }, (_, i) => left + i);
+      const open = under.filter((x) => !isPainted(pieces, x, foot - 4));
+      expect(open.length / under.length, `over ${left - zone.left}`).toBeLessThanOrEqual(0.2);
     }
   });
 });

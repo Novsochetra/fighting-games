@@ -1,8 +1,8 @@
-import { designOf, dressOf } from './14-phnom-kulen-design.js';
+import { allPainted, designOf, dressOf } from './14-phnom-kulen-design.js';
 import { dropIn } from '../ambushes.js';
 
 const design = designOf(-296);
-const { at, floors, blocks, backs, highWays, highSteps, standing, waters } = design;
+const { at, floors, painted, highWays, highSteps, standing, waters } = design;
 
 const GROUND = [
   // the bank under the leaning tree, and down into the carved bed
@@ -92,13 +92,7 @@ export const CARVED_RIVER = {
   screens: 852 / 384,
   tiles: 'pk2-river',
   ground: floors({ to: 1152, row: 152 }, GROUND.slice(1)),
-  blocks: blocks([
-    [1024, 1040, 112, 128],
-    [1040, 1056, 96, 128],
-    [1056, 1104, 88, 128],
-    [1104, 1120, 104, 128],
-  ]),
-  backs: backs([[1040, 1104, 128, 168]]),
+  hollows: painted([allPainted(1152)]),
   platforms: [
     ...highSteps([...LOTUS, ...ARCH, ...STONES, ...LOG]),
     ...highWays([...LEDGES, ...BOULDER, ...ROOF]),

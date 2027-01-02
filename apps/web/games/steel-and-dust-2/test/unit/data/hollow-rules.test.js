@@ -8,11 +8,14 @@ const HOLLOW_ROADS = MISSIONS.filter((mission) =>
   mission.zones.some((zone) => zone.tiles?.hollows.length),
 );
 
+// a hollow from over the screen down leaves no tile to look at: the zone's rock is its scene's paintings
+const isLaidOfTiles = ({ tiles }) => tiles && !tiles.hollows.some(({ bottom }) => bottom < 0);
+
 describe.skipIf(!HOLLOW_ROADS.length)('the picture of a road with hollows in it', () => {
   it('shows stone where its fighters meet it, and air where they do not', () => {
     for (const mission of HOLLOW_ROADS) {
       const found = mission.zones
-        .filter((zone) => zone.tiles)
+        .filter(isLaidOfTiles)
         .flatMap((zone) =>
           solidPictureProblems(mission, zone).map((problem) => `${zone.label}: ${problem}`),
         );

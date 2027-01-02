@@ -13,7 +13,8 @@ export const SPRAY = [
 ];
 
 const ANIMALS = [
-  { x: 20, foot: 90, frames: [SWALLOW] },
+  // on a twig of the bush under the cave's roof
+  { x: 82, foot: 66, faces: 'left', frames: [SWALLOW] },
   { x: 770, foot: 90, frames: [SQUIRREL] },
 ];
 

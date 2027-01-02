@@ -1,5 +1,5 @@
 import { FALLS_AIR, OVER_THE_VALLEY, SPRAY } from './phnom-kulen-air-falls.js';
-import { kulenScene, withAirBehind } from './phnom-kulen-scene-make.js';
+import { ROCK_ORDER, kulenScene, withAirBehind } from './phnom-kulen-scene-make.js';
 
 const LEFT = -296;
 const { standing, halfWay, far } = kulenScene({ left: LEFT, art: 'falls' });
@@ -31,13 +31,22 @@ const PINE = { stir: [[0, 0, 88, 52]] };
 
 // the nearest last
 const BEHIND = [
-  ['ledge-long', 184, 134],
   ['stage', 486, 3],
   // it grows out of the needle, which hides where its rock was cut
   ['twisted-tree', 842, 16, PINE],
   ['needle', 896, 35],
   ['crane', 954, 89],
   ['lift-floor', 1026, 97],
+  // its posts go down behind the edge of the rock
+  ['awning', 393, 110],
+];
+
+// the bush hangs from behind the last edge of the cave's roof
+const ROCK = [
+  ['cliff', 734, 84],
+  ['ledge', 160, 136],
+  ['floor', 0, 0],
+  ['hanging-bush', 34, 38],
 ];
 
 export const FALLS_SCENE = {
@@ -45,6 +54,7 @@ export const FALLS_SCENE = {
   layers: [
     ...withAirBehind(halfWay(HALF_WAY, OUTSIDE), SPRAY),
     ...withAirBehind(standing(BEHIND, OUTSIDE), OVER_THE_VALLEY),
+    ...standing(ROCK, { order: ROCK_ORDER }),
   ],
   fronts: [],
   ambient: FALLS_AIR,

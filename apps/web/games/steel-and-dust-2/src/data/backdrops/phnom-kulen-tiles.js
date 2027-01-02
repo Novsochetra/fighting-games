@@ -40,14 +40,10 @@ const DRESS = {
     ...['shard', 'fish-trap', 'net'],
   ],
   cave: [
-    ...['drip-1', 'drip-2', 'drip-2-turned', 'drip-3', 'drip-3-turned', 'drip-4', 'drip-5'],
-    ...['roots', 'roots-long', 'pale-fern', 'pale-fern-low', 'pale-fern-tall', 'shelf-mushrooms'],
-    ...['spire-3', 'rubble', 'lamp', 'rope', 'seam', 'frame', 'frame-turned'],
+    ...['pale-fern', 'pale-fern-low', 'pale-fern-tall', 'shelf-mushrooms', 'spire-3'],
+    ...['rubble', 'lamp', 'rope', 'frame', 'frame-turned'],
   ],
-  falls: [
-    ...['hanging-bush', 'hanging-bush-small', 'crates', 'lantern-post', 'awning', 'sacks'],
-    ...['barrels', 'reel', 'winch'],
-  ],
+  falls: [...['hanging-bush-small', 'crates', 'lantern-post', 'sacks', 'barrels', 'reel', 'winch']],
   elephant: [
     ...['root-wall', 'fern', 'fern-low', 'lion', 'lion-turned', 'basin', 'roof-tiles'],
     ...['bush', 'grass', 'stone-frog'],

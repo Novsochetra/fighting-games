@@ -1,6 +1,6 @@
-import { designOf, dressOf } from './14-phnom-kulen-design.js';
+import { allPainted, designOf, dressOf } from './14-phnom-kulen-design.js';
 
-const { at, floors, blocks, roofs, backs, highWays, highSteps, standing, waters } = designOf(-296);
+const { at, floors, painted, ceilings, highWays, highSteps, standing, waters } = designOf(-296);
 
 const GROUND = [
   // in at the mouth, and down to the foot of the stone tower
@@ -24,29 +24,23 @@ const GROUND = [
   [1104, 168],
 ];
 
-// the roof goes on up past the screen's top
+// how far up a head gets under the painted roof, a little into its dark folds, and in the tunnel
 const SKY = -32;
 const upToTheSky = ([from, to, foot]) => [from, to, SKY, foot];
-const OUT_OF_REACH = [
-  [0, 64, 56],
-  [512, 704, 24],
-];
 const OVERHEAD = [
-  [64, 144, 40],
+  [0, 64, 72],
+  [64, 144, 46],
   [144, 432, 24],
-  [432, 512, 40],
-  [704, 800, 40],
-  [800, 864, 24],
-  [864, 960, 16],
-  [960, 1024, 24],
-  // on into the next zone's roof, or the sky shows between the two
-  [1024, 1168, 40],
+  [432, 480, 34],
+  [480, 512, 24],
+  [512, 656, 18],
+  [656, 768, 40],
+  [768, 864, 32],
+  [864, 976, 14],
+  [976, 1024, 24],
+  // on into the next zone's roof
+  [1024, 1168, 44],
 ];
-const TUNNEL = [
-  [832, 864, 88, 104],
-  [864, 976, 80, 104],
-];
-// its last stones, a little under the timber that is walked on there
 const TUNNEL_END = [[976, 1008, 96, 104]];
 
 // the stone tower: its broad ledge, and over it the two of its upper floor with a fallen stone
@@ -74,28 +68,16 @@ const TUNNEL_ROOF = [
 ];
 
 const DRESS = [
-  ['roots-long', 70, 96],
-  ['drip-2', 92, 78],
-  ['drip-3', 456, 80],
-  ['drip-4', 520, 46],
-  ['drip-1', 737, 138],
-  ['drip-5', 830, 36],
-  ['drip-4', 880, 38],
-  ['drip-2-turned', 1024, 80],
-  ['roots', 1000, 54],
   ['pale-fern', 40, 146],
   ['rubble', 110, 194],
   ['lamp', 372, 194],
   ['rope', 404, 194],
   ['pale-fern-low', 300, 194],
   ['pale-fern-tall', 752, 146],
-  ['seam', 884, 162],
   ['frame', 832, 162],
   ['frame-turned', 929, 162],
   ['spire-3', 1034, 178],
   ['shelf-mushrooms', 1100, 178],
-  ['drip-1', 590, 120],
-  ['drip-3-turned', 640, 62],
   ['pale-fern', 1120, 170],
 ];
 
@@ -120,11 +102,8 @@ export const BEHIND_THE_FALLS = {
   screens: 852 / 384,
   tiles: 'pk2-cave',
   ground: floors({ to: 1152, row: 144 }, GROUND.slice(1)),
-  blocks: [
-    ...blocks([...OUT_OF_REACH.map(upToTheSky), ...TUNNEL]),
-    ...roofs([...OVERHEAD.map(upToTheSky), ...TUNNEL_END]),
-  ],
-  backs: backs([[848, 992, 104, 160]]),
+  hollows: painted([allPainted(1152)]),
+  blocks: ceilings([...OVERHEAD.map(upToTheSky), ...TUNNEL_END]),
   platforms: [...highSteps([...TOWER, ...PLANKS]), ...highWays(TUNNEL_ROOF)],
   shallows: waters([[512, 640, 184]]),
   lights: LIGHTS,

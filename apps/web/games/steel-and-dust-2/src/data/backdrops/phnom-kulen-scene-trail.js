@@ -1,5 +1,5 @@
 import { AIR_UNDER_THE_TREES, TRAIL_AIR } from './phnom-kulen-air-trail.js';
-import { kulenScene, withAirBehind } from './phnom-kulen-scene-make.js';
+import { ROCK_ORDER, kulenScene, withAirBehind } from './phnom-kulen-scene-make.js';
 
 const LEFT = -300;
 const { standing, halfWay, far } = kulenScene({ left: LEFT, art: 'trail' });
@@ -22,7 +22,6 @@ const BAMBOO = { stir: [[0, 0, 61, 62]] };
 // the nearest last
 const BEHIND = [
   ['lychee', 130, -6, LYCHEE],
-  ['rock', 270, 21],
   ['pale-tree', 612, -39],
   ['bridge', 640, 98],
   ['pale-tree-turned', 890, -39],
@@ -36,10 +35,21 @@ const BEHIND = [
   ['lychee-turned', 1560, 2, LYCHEE],
 ];
 
+// the rock itself: the camp's slab lies let into the ground before it
+const ROCK = [
+  ['old-rock', 1054, 92],
+  ['floor', 0, 0],
+  ['camp', 270, 21],
+];
+
 export const TRAIL_SCENE = {
   // as far off as it goes without an end of it in the view on the zone's last screen
   plate: far({ parallax: 0.026, shiftX: 10 }),
-  layers: [...halfWay(MIST), ...withAirBehind(standing(BEHIND), AIR_UNDER_THE_TREES)],
+  layers: [
+    ...halfWay(MIST),
+    ...withAirBehind(standing(BEHIND), AIR_UNDER_THE_TREES),
+    ...standing(ROCK, { order: ROCK_ORDER }),
+  ],
   fronts: [],
   ambient: TRAIL_AIR,
   airBlend: 160,

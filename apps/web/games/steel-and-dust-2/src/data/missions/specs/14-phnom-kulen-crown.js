@@ -1,7 +1,7 @@
-import { designOf, dressOf } from './14-phnom-kulen-design.js';
+import { allPainted, designOf, dressOf } from './14-phnom-kulen-design.js';
 
 const design = designOf(-296);
-const { at, floors, highWays, standing } = design;
+const { at, floors, painted, highWays, standing } = design;
 
 const GROUND = [
   // over the crown's rim and down into its bowl, where the ship lies
@@ -44,6 +44,7 @@ export const OPEN_CROWN = {
   screens: 956 / 384,
   tiles: 'pk2-crown',
   ground: floors({ to: 1264, row: 120 }, GROUND.slice(1)),
+  hollows: painted([allPainted(1264)]),
   platforms: highWays(BEAMS),
   crateAt: at(416),
   breakables: [

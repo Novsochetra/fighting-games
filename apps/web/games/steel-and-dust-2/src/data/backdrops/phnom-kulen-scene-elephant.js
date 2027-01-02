@@ -1,5 +1,5 @@
 import { ELEPHANT_AIR, HONEY_HAZE } from './phnom-kulen-air-elephant.js';
-import { kulenScene, withAirBehind } from './phnom-kulen-scene-make.js';
+import { ROCK_ORDER, kulenScene, withAirBehind } from './phnom-kulen-scene-make.js';
 
 const { standing, halfWay, far } = kulenScene({ left: -296, art: 'elephant' });
 
@@ -26,7 +26,11 @@ const BEHIND = [
 export const ELEPHANT_SCENE = {
   // its picture is narrower than the others', so it goes by a little slower
   plate: far({ parallax: 0.023, shiftX: -9 }),
-  layers: [...halfWay(HALF_WAY), ...withAirBehind(standing(BEHIND), HONEY_HAZE)],
+  layers: [
+    ...halfWay(HALF_WAY),
+    ...withAirBehind(standing(BEHIND), HONEY_HAZE),
+    ...standing([['floor', 0, 0]], { order: ROCK_ORDER }),
+  ],
   fronts: [],
   ambient: ELEPHANT_AIR,
   airBlend: 160,

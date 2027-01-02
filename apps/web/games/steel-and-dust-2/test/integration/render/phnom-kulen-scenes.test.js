@@ -82,7 +82,7 @@ describe('the Lychee Trail', () => {
 
     expect(placeOf('mist-lychee')).toBeGreaterThan(-1);
     expect(placeOf('lychee')).toBeGreaterThan(placeOf('mist-lychee'));
-    expect(placeOf('rock')).toBeGreaterThan(placeOf('lychee'));
-    expect(drawsOf(log, 'pk2-trail-rock')).toEqual([270 - (TRAIL.left - 130)]);
+    expect(placeOf('camp')).toBeGreaterThan(placeOf('lychee'));
+    expect(drawsOf(log, 'pk2-trail-camp')).toEqual([270 - (TRAIL.left - 130)]);
   });
 });

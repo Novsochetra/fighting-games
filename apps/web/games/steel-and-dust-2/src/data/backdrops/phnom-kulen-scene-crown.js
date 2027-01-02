@@ -1,5 +1,5 @@
 import { CROWN_AIR, DUSK_HAZE, FIRST_STARS } from './phnom-kulen-air-crown.js';
-import { kulenScene, withAirBehind } from './phnom-kulen-scene-make.js';
+import { ROCK_ORDER, kulenScene, withAirBehind } from './phnom-kulen-scene-make.js';
 
 const { standing, halfWay, far } = kulenScene({ left: -296, art: 'crown' });
 
@@ -25,6 +25,7 @@ export const CROWN_SCENE = {
   layers: [
     ...withAirBehind(halfWay(HALF_WAY), FIRST_STARS),
     ...withAirBehind(standing(BEHIND), DUSK_HAZE),
+    ...standing([['floor', 0, 0]], { order: ROCK_ORDER }),
   ],
   fronts: [],
   ambient: CROWN_AIR,

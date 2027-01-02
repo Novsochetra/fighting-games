@@ -25,10 +25,8 @@ describe('Phnom Kulen laid in the columns and rows of its designs', () => {
     ]);
   });
 
-  it('reads hanging stone, back walls and painted floors off the screen', () => {
-    for (const read of [design.blocks, design.backs, design.painted]) {
-      expect(read([[1056, 1136, 96, 136]])).toEqual([[756, 836, 88, 48]]);
-    }
+  it('reads a painted floor off the screen', () => {
+    expect(design.painted([[1056, 1136, 96, 136]])).toEqual([[756, 836, 88, 48]]);
   });
 
   it('gives what is stood on no picture, as the scene has it painted', () => {
@@ -41,7 +39,9 @@ describe('Phnom Kulen laid in the columns and rows of its designs', () => {
   });
 
   it('hangs a roof that stops a head, and lays water waded from its line down', () => {
-    expect(design.roofs([[1056, 1136, 96, 136]])).toEqual([[756, 836, 88, 48, { solid: true }]]);
+    expect(design.ceilings([[1056, 1136, -32, 46]])).toEqual([
+      [756, 836, 216, 138, { solid: true, bare: true }],
+    ]);
     expect(design.waters([[480, 700, 176]])).toEqual([[180, 400, { wade: 0.84, rise: 8 }]]);
   });
 

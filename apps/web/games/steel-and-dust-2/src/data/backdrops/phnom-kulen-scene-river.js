@@ -1,5 +1,5 @@
 import { FALL_BEHIND, RIVER_AIR } from './phnom-kulen-air-river.js';
-import { kulenScene } from './phnom-kulen-scene-make.js';
+import { ROCK_ORDER, kulenScene } from './phnom-kulen-scene-make.js';
 
 const LEFT = -296;
 const MOUTH = LEFT + 1152 + 20;
@@ -32,9 +32,18 @@ const BEHIND = [
   ['boulder-turned', 1074, 128],
 ];
 
+const ROCK = [
+  ['low-way', 1021, 84],
+  ['floor', 0, 0],
+];
+
 export const RIVER_SCENE = {
   plate: far({ parallax: 0.028, shiftX: -12 }),
-  layers: [...halfWay(HALF_WAY, { endsAt: MOUTH }), ...standing(BEHIND, { endsAt: MOUTH })],
+  layers: [
+    ...halfWay(HALF_WAY, { endsAt: MOUTH }),
+    ...standing(BEHIND, { endsAt: MOUTH }),
+    ...standing(ROCK, { order: ROCK_ORDER }),
+  ],
   fronts: [],
   // the sky ends in the cave's mouth, under the edge of its roof
   cutAt: MOUTH,

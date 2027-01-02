@@ -12,7 +12,7 @@ export const FALLS_MIST = [{ kind: 'mist', y: 138, height: 34, drift: 0.1, stren
 const ANIMALS = [
   {
     x: 264,
-    foot: 46,
+    foot: 49,
     frames: [HANGING_BAT],
     flees: { near: 60, frames: BATS, period: 6, vx: 2, vy: -0.35, ticks: 190 },
   },
@@ -49,7 +49,7 @@ const SHAFTS = [
 ].map(([x, width]) => ({ x: LEFT + x, width }));
 
 // the line that shines in the tunnel's wall
-const SEAM = [{ x: LEFT + 919, y: 149, rx: 30, ry: 12, ink: 'amber', pulse: 260, alpha: 0.6 }];
+const SEAM = [{ x: LEFT + 922, y: 142, rx: 50, ry: 10, ink: 'amber', pulse: 260, alpha: 0.4 }];
 
 export const CAVE_AIR = [
   { kind: 'bcPerch', plane: 'road', perches: perchesOn(LEFT, [...ANIMALS, ...FISHES]) },

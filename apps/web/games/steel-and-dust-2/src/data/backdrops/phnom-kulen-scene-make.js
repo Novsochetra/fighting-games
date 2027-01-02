@@ -3,6 +3,11 @@
 // design has it, and what else its layer does
 const HALF_WAY = 0.3;
 
+// a zone's painted rock goes over all that stands behind the fight, and the cave's two broken ends over the rock
+// of the zones beside it
+export const ROCK_ORDER = 1.01;
+export const CAVE_ROCK_ORDER = 1.02;
+
 export function kulenScene({ left, art }) {
   const named = (name) => `pk2-${art}-${name}`;
 

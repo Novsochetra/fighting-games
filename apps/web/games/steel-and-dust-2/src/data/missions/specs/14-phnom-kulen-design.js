@@ -5,6 +5,11 @@ const WADE = 0.84;
 
 const riseOf = (row) => GROUND_Y - row;
 
+// for `painted`, a zone whose rock is whole paintings of the scene, where no tile is laid from over the screen
+// to under it
+const [OVER, UNDER] = [-32, 648];
+export const allPainted = (wide) => [0, wide, OVER, UNDER];
+
 // every zone is written in the columns and the screen rows of its design
 // (concepts/stages/phnom-kulen-2/scene/); `left` is where the design's first column lies from the
 // zone's left wall, which keeps its blocks on the world's own columns
@@ -38,11 +43,8 @@ export function designOf(left) {
   return {
     at,
     floors,
-    // [from, to, top row, foot row] of hanging stone and of a passage's back wall
-    blocks: (rows) => rows.map(span),
-    backs: (rows) => rows.map(span),
-    // hanging stone nobody gets on top of, which stops a head; raiders leap up through a roof that is walked on
-    roofs: (rows) => rows.map((row) => [...span(row), { solid: true }]),
+    // where a painted roof stops a head: [from, to, top row, foot row]
+    ceilings: (rows) => rows.map((row) => [...span(row), { solid: true, bare: true }]),
     // where the floor is a painting: [from, to, its row, the row the tiles under it begin on]
     painted: (rows) => rows.map(span),
     // a high way raiders leap up to from under it, and one feet step along, as over a rock's back

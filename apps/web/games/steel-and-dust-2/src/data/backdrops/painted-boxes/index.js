@@ -1,5 +1,6 @@
 // written by tools/painted_boxes.js
 import { TONLE_SAP_BOXES } from './tonle-sap.js';
+import { PHNOM_KULEN_BOXES } from './phnom-kulen.js';
 import { TA_PROHM_BOXES } from './ta-prohm.js';
 import { PREAH_VIHEAR_BOXES } from './preah-vihear.js';
 import { KOH_KER_BOXES } from './koh-ker.js';
@@ -17,6 +18,7 @@ import { BANTEAY_SREI_DAWN_BOXES } from './banteay-srei-dawn.js';
 // the painted part of each layer's picture, [x, y, width, height]
 export const PAINTED_BOXES = {
   'tonle-sap': TONLE_SAP_BOXES,
+  'phnom-kulen': PHNOM_KULEN_BOXES,
   'ta-prohm': TA_PROHM_BOXES,
   'preah-vihear': PREAH_VIHEAR_BOXES,
   'koh-ker': KOH_KER_BOXES,
