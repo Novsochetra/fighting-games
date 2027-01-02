@@ -38,6 +38,18 @@ export const NEW_ROAD_DOORS = {
     // the gate behind the next road's start is a painting of its own, narrower than this one's mirror
     turned: { opening: [116, 168, 142, 248], steps: [226, 182] },
   },
+  // the round hatch of the ship on the lake's floor, seen from the front past the boss's screen: painted one pixel
+  // to one of the world's, so each is two by two here. Its leaf's rust hangs under its sill
+  tonleSapDoor: {
+    file: 'tonle-sap',
+    width: 266,
+    feetY: 286,
+    baseY: 288,
+    opening: [70, 132, 150, 276],
+    steps: [50, 68],
+    turned: { steps: [260, 204] },
+    shownPast: 116,
+  },
   // Preah Khan's rest house, the last door of its road: its lit room is laid behind its open doorway
   // (concepts/stages/preah-khan-kampong-svay/scripts/pk_court_painted_house.py)
   preahKhanDoor: {

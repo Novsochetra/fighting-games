@@ -61,7 +61,8 @@ describe.each(STRIP_KITS)('the strip kit $name', (kit) => {
     const fill = read('fill');
     const all = { x: 0, y: 0, width: fill.width, height: fill.height };
 
-    expect([fill.width % TILE, fill.height % TILE]).toEqual([0, 0]);
+    expect(fill.width % TILE).toBe(0);
+    expect(fill.height % TILE).toBe(0);
     expect(isOpaque(fill, all)).toBe(name !== PAINTED_OVER);
   });
 

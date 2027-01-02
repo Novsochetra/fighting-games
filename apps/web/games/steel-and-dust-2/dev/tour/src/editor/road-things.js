@@ -1,4 +1,5 @@
 import { BREAKABLE_KINDS } from '../../../../src/data/lake-hazards.js';
+import { ownSheet } from '../../../../src/data/breakable-looks.js';
 import { LAKE_PROP_SETS } from '../../../../src/data/lake-prop-sets.js';
 import { LAKE_SPRITES } from '../../../../src/data/lake-sprites.js';
 import { propPicture } from '../../../../src/data/prop-picture.js';
@@ -56,7 +57,7 @@ export function roadThings(spec, { mission, view, tiles }) {
   const breakables = byZone(spec, 'breakables', mission.breakables).map((found) =>
     spriteThing(spec, found, {
       sheets,
-      name: found.laid.sheet ?? names.breakables,
+      name: ownSheet(found.laid) ?? names.breakables,
       frame: BREAKABLE_KINDS[found.laid.kind]?.frame ?? 0,
       layer: LAYERS.breakable,
     }),

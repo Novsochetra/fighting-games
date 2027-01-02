@@ -5,7 +5,7 @@
 reads the round 7 paintings (`scripts/batch20.json`, made on the RunPod pod; they stay off the
 repository like every round's) and writes the keyed cut-outs of the ones kept to
 concepts/stages/tonle-sap/game-size/r7/, at round 6's crocodile scale, so every pose of him swaps
-with the others at one size. `tools/croc_king_sheet.py` builds his sheet from them.
+with the others at one size.
 """
 import sys
 from pathlib import Path

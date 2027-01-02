@@ -6,29 +6,35 @@ import { spawnEnemy, spawnRaiderAt } from '../stage/spawn-enemy.js';
 import { groundAt } from '../stage/terrain.js';
 import { strikeAsHeLands } from './leap-down.js';
 
-const { width: WIDTH, seats: SEATS } = BRIDGE_BOAT_KINDS[BOATS.kind];
+const lookOf = ({ kind }) => BRIDGE_BOAT_KINDS[kind];
+// how far past the screen's edge it lies with nothing of it in sight
+const clearOf = ({ bow = 0 }) => BOATS.offScreen + bow;
 
 export const createBridgeBoats = () => ({ bridgeBoats: [] });
 
 // where a man stands on the deck; a boat in from the right is turned round, and its seats with it
-export function seatX({ x, side }, seat) {
-  return x + (side > 0 ? WIDTH - SEATS[seat] : SEATS[seat]);
+export function seatX(boat, seat) {
+  const { width, seats } = lookOf(boat);
+
+  return boat.x + (boat.side > 0 ? width - seats[seat] : seats[seat]);
 }
 
-function offScreenX(game, side) {
+function offScreenX(game, boat) {
   const { left, right } = screenEdges(game);
+  const look = lookOf(boat);
 
-  return side < 0 ? left - WIDTH - BOATS.offScreen : right + BOATS.offScreen;
+  return boat.side < 0 ? left - look.width - clearOf(look) : right + clearOf(look);
 }
 
 // the first boat comes from ahead, where the hero looks, the second from behind him
-function launch(game, moorAt, index) {
+function launch(game, { kind, moorAt, index }) {
   const side = index % 2 ? -1 : 1;
   const boat = {
+    kind,
     index,
     side,
     moorAt,
-    x: offScreenX(game, side),
+    x: offScreenX(game, { kind, side }),
     state: 'mustering',
     time: 0,
     crew: [],
@@ -41,18 +47,19 @@ function launch(game, moorAt, index) {
 
 // the `slot`-th raider of a wave goes aboard the boat his pair is in, moored at one of `spots`; a
 // wave with more men than seats, or one whose boat has gone in without him, walks the rest in
-export function boardBridgeBoat(game, { kind, slot, side, spots }) {
-  const index = Math.floor(slot / SEATS.length);
+export function boardBridgeBoat(game, { kind, slot, side, spots, boat: own = BOATS.kind }) {
+  const aboard = BRIDGE_BOAT_KINDS[own].seats.length;
+  const index = Math.floor(slot / aboard);
   const waiting = game.bridgeBoats.find(
     (boat) => boat.index === index && boat.state === 'mustering',
   );
-  const boat = waiting ?? (slot % SEATS.length === 0 && spots[index] !== undefined);
+  const boat = waiting ?? (slot % aboard === 0 && spots[index] !== undefined);
   if (!boat) {
     spawnEnemy(game, kind, side);
     return;
   }
 
-  const { crew } = waiting ?? launch(game, spots[index], index);
+  const { crew } = waiting ?? launch(game, { kind: own, moorAt: spots[index], index });
   crew.push({ kind, seat: crew.length, leap: null });
 }
 
@@ -61,8 +68,8 @@ function moveTo(boat, state) {
 }
 
 function muster(game, boat) {
-  boat.x = offScreenX(game, boat.side);
-  if (boat.time >= BOATS.muster) {
+  boat.x = offScreenX(game, boat);
+  if (boat.time >= (lookOf(boat).muster ?? BOATS.muster)) {
     moveTo(boat, 'racing');
     game.io.sfx('splash', false, { x: boat.x, vol: 0.5 });
   }
@@ -81,12 +88,13 @@ function comeAlongside(game, boat) {
 
 function leapUp(game, boat, man) {
   const x = seatX(boat, man.seat);
+  const { deckY } = lookOf(boat);
   const floor = groundAt(game.terrain, x);
-  const height = BOATS.deckY - floor + BOATS.over;
+  const height = deckY - floor + BOATS.over;
 
   man.leap = {
     x,
-    y: BOATS.deckY,
+    y: deckY,
     vx: heroNear(game, x).x >= x ? 0.4 : -0.4,
     vy: -Math.sqrt(2 * GRAVITY * Math.max(BOATS.over, height)),
     floor,
@@ -125,7 +133,8 @@ function landCrew(game, boat) {
     }
   }
 
-  if (!boat.crew.length && boat.time > BOATS.first + SEATS.length * BOATS.between + BOATS.wait) {
+  const away = BOATS.first + lookOf(boat).seats.length * BOATS.between + BOATS.wait;
+  if (!boat.crew.length && boat.time > away) {
     moveTo(boat, 'leaving');
   }
 }
@@ -134,7 +143,8 @@ function goOff(game, boat) {
   const { left, right } = screenEdges(game);
 
   boat.x += boat.side * BOATS.leave;
-  boat.gone = boat.x > right + BOATS.offScreen || boat.x + WIDTH < left - BOATS.offScreen;
+  const look = lookOf(boat);
+  boat.gone = boat.x > right + clearOf(look) || boat.x + look.width < left - clearOf(look);
 }
 
 const STATES = { mustering: muster, racing: comeAlongside, docked: landCrew, leaving: goOff };

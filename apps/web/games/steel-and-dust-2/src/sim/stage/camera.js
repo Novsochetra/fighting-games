@@ -20,9 +20,10 @@ function heroesMiddle(game) {
 }
 
 // a zone may let the screen look on past its end (`looksOn`), so the bank ahead comes into view while a boat still
-// carries the heroes to it, not all at once as it lands
+// carries the heroes to it, not all at once as it lands; and it goes with a hero who runs on to a door that stands
+// past his boss's screen
 function endOf(game, road) {
-  const looksOn = game.stage && currentZone(game)?.looksOn;
+  const looksOn = game.gateRun?.way === 'out' || (game.stage && currentZone(game)?.looksOn);
 
   return game.arena && !looksOn ? game.arena.right : road.right;
 }

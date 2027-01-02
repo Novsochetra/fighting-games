@@ -77,6 +77,10 @@ function deckExtras({ depth, solid, bare, hung, legsUp, roof, floats, sinks, tre
   };
 }
 
+// one that `bob`s lifts and sinks with the boat it is the deck of, `bobAt` its time
+// (sim/hazards/bobbing-decks.js)
+const bobExtras = ({ bob, bobAt }) => (bob ? { bob, bobAt } : {});
+
 // a platform's rise is measured from the ground under its left end, or its `top` from the road; its
 // `art` is the picture it shows, where that is not its kind's own
 function layoutPlatforms(zoneSpecs, zones, heights) {
@@ -85,7 +89,7 @@ function layoutPlatforms(zoneSpecs, zones, heights) {
       const x = zones[index].left + at;
       const y = deck.top === undefined ? heights[x] - rise : GROUND_Y - deck.top;
 
-      return { x, y, width, kind, ...deckExtras(deck), ...(art && { art }) };
+      return { x, y, width, kind, ...deckExtras(deck), ...bobExtras(deck), ...(art && { art }) };
     }),
   );
 }

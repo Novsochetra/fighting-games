@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { MISSIONS } from '../../../src/data/missions/index.js';
-import { breakableBox } from '../../../src/sim/hazards/breakables.js';
+import { breakableBox } from '../../../src/sim/combat/boxes.js';
 import { fenceBox } from '../../../src/sim/hazards/fences.js';
 import { kegBox } from '../../../src/sim/hazards/kegs.js';
 import { strikeRoad } from '../../../src/sim/hazards/road-props.js';

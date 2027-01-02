@@ -17,7 +17,8 @@ const STRIP_KITS = Object.values(PAINTED_BACKDROPS).flatMap(({ folder, tileKits 
 // painting over its tiles, whose own cells show nothing (neak-pean-kits.test.js). Banteay Chhmar's courses
 // meet in the joints of stones, and one stone of its heart is worn round deeper than the check lets pass.
 // Phnom Banan's bank turns wet and green at the river and its Deep's rock dark at its foot, each once, in a fill
-// taller than the view, so where it wraps is never on the screen
+// taller than the view, so where it wraps is never on the screen. The Tonle Sap's bank is packed earth and
+// stones whose rows wrap in a joint of them
 const KNOWN = {
   'bm-bank': ['fringe: a clear last row'],
   'bm-rubble': ['fill: a seam where it wraps down'],
@@ -28,6 +29,7 @@ const KNOWN = {
   'bc-heart': ['kit: a hole in the walk line'],
   'pb-bank': ['fill: a seam where it wraps down'],
   'pb-deep': ['fill: a seam where it wraps down'],
+  'ts-bank': ['fill: a seam where it wraps down'],
 };
 
 function picturesOf({ folder, kit }) {

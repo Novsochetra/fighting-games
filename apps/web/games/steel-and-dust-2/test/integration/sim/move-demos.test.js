@@ -78,15 +78,15 @@ function missedBlows({ steps }, landed) {
 function spotsAtFirstKey(heroId, demo, missionIndex) {
   const { game, tick } = openDemo(heroId, demo, { missionIndex });
   const fighters = [...game.fighters];
+  const from = MISSIONS[game.missionIndex].demoFrom ?? 0;
   for (let i = 0; i < BEFORE_FIRST_KEY; i++) {
     tick();
   }
 
-  return fighters.map(({ x }) => x);
+  return fighters.map(({ x }) => x - from);
 }
 
-const terracesOf = (missionIndex) =>
-  MISSIONS[missionIndex].terrain.platforms.filter(({ bare }) => bare);
+const terracesOf = ({ platforms }) => platforms.filter(({ bare }) => bare).map(({ x }) => x);
 
 const PLACES = RELEASED.map((_, i) => i + 1);
 
@@ -157,7 +157,7 @@ describe('move demos in the fight itself', () => {
     playOnce(player);
 
     expect(player.game.terrain).toBe(drawn);
-    expect(drawn.platforms).toEqual(expect.arrayContaining(terracesOf(missionIndex)));
+    expect(terracesOf(drawn)).toEqual(terracesOf(MISSIONS[missionIndex].terrain));
   });
 
   it('starts over by itself, with the ultimate ready again', () => {

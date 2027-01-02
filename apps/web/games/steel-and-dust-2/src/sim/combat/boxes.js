@@ -1,3 +1,5 @@
+import { BREAKABLE_KINDS } from '../../data/lake-hazards.js';
+
 const HURT_SHAPES = {
   down: [12, 8, 24, 8],
   getup: [12, 8, 24, 8],
@@ -89,7 +91,17 @@ export function overlapCenter(first, second) {
   };
 }
 
+export function breakableBox({ x, y, kind }) {
+  const { halfWidth, height } = BREAKABLE_KINDS[kind];
+
+  return { x: x - halfWidth, y: y - height, width: halfWidth * 2, height };
+}
+
 export function crateBox(crate) {
+  if (crate.kind) {
+    return breakableBox(crate);
+  }
+
   return { x: crate.x - 8, y: crate.y - 15, width: 16, height: 15 };
 }
 

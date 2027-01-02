@@ -108,7 +108,7 @@ const AMBIENT_EFFECTS = {
   lampIntro: { draw: drawLampIntro, color: 'lamps' },
   ghostLights: { draw: drawGhostLights, color: 'ghostLights' },
   waterStrip: { draw: drawWaterStrip, color: 'cisternWater' },
-  lightSprites: { draw: drawLightSprites, color: 'shaft' },
+  lightSprites: { draw: drawLightSprites, color: null },
   steamPuffs: { draw: drawSteamPuffs, color: 'steam' },
   hideTell: { draw: drawHideTell, color: 'bird' },
   fogDevils: { draw: drawFogDevils, color: 'steam' },

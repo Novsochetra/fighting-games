@@ -1,7 +1,6 @@
 import { AP_KIT } from './ap.js';
 import { COBRA_KIT } from './cobra.js';
 import { COLOSSUS_KIT } from './colossus.js';
-import { CROC_KING_KIT } from './croc-king.js';
 import { DJINN_KIT } from './djinn.js';
 import { FALSE_NAGA_KIT } from './false-naga.js';
 import { FURNACE_KIT } from './furnace.js';
@@ -17,6 +16,7 @@ import { OX_KIT } from './ox.js';
 import { NAGA_KIT } from './naga.js';
 import { PHARAOH_KIT } from './pharaoh.js';
 import { PHEH_KIT } from './pheh.js';
+import { PRESSURE_KING_KIT } from './pressure-king.js';
 import { QUEEN_KIT } from './queen.js';
 import { HIVE_TITAN_KIT } from './hive-titan.js';
 import { SIGNAL_TYRANT_KIT } from './signal-tyrant.js';
@@ -40,7 +40,6 @@ export const BOSS_KITS = {
   neakta: GUARDIAN_KIT,
   naga: NAGA_KIT,
   khla: KHLA_KIT,
-  crocKing: CROC_KING_KIT,
   khleng: KHLENG_KIT,
   // Me Thmor fights with the Rust Colossus's kit until his own moves are made
   thmor: COLOSSUS_KIT,
@@ -57,4 +56,5 @@ export const BOSS_KITS = {
   hiveTitan: HIVE_TITAN_KIT,
   warden: GRAVITY_WARDEN_KIT,
   tyrant: SIGNAL_TYRANT_KIT,
+  pressureKing: PRESSURE_KING_KIT,
 };

@@ -16,12 +16,16 @@ function expectKitAtlas(folder, kit) {
   expect(kit.autotile ? [128, 144, 176] : [128], kit.name ?? kit).toContain(height);
 }
 
+// the lake and the pool of the Tonle Sap are crossed on boats and a raft, over the painted boardwalk
+const isLaid = (mission, zone) =>
+  PAINTED_BACKDROPS[mission.theme].crossSection === false || Boolean(zone.tiles);
+
 describe.skipIf(!TILE_ROADS.length)('the scenes of a road built of tiles', () => {
   it('give every zone a scene with a far plate, and a kit', () => {
     for (const mission of TILE_ROADS) {
       const { scenes, tileKits } = PAINTED_BACKDROPS[mission.theme];
       const kits = tileKits.map((kit) => kit.name ?? kit);
-      for (const zone of mission.zones) {
+      for (const zone of mission.zones.filter((one) => isLaid(mission, one))) {
         const label = `${mission.name} ${zone.label}`;
         expect(scenes[zone.scene]?.plate, label).toBeDefined();
         expect(kits, label).toContain(zone.tiles?.kit);

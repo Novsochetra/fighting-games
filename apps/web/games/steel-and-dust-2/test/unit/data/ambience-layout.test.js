@@ -8,7 +8,7 @@ const SPEC = {
   boss: 'khan',
   reinforcements: ['grunt'],
   crates: ['ration'],
-  endWall: 'poolDoor',
+  endWall: 'tpDoor',
   zones: [{ ...zone, ambience: { rain: 0.5, thunder: 900 } }, zone],
 };
 

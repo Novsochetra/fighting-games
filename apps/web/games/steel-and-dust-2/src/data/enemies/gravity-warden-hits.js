@@ -1,4 +1,4 @@
-// what each blow of the Gravity Warden's own body does to a hero (sim/bosses/gravity-warden/strikes.js)
+// what each blow of the Gravity Warden's own body does to a hero (sim/bosses/strike-heroes.js)
 const THROWN = { knockdown: true, hitstop: 7, hitstun: 22, knockAway: true };
 
 export const HAMMER_HIT = { ...THROWN, damage: 14, knockback: [2.6, -4.2], hitstop: 9 };

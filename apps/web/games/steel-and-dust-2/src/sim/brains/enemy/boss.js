@@ -4,6 +4,7 @@ import { thinkSignalTyrant } from '../../bosses/signal-tyrant/think.js';
 import { thinkAp } from './ap.js';
 import { startMove } from '../../fighters/actions.js';
 import { thinkHiveTitan } from '../../bosses/hive-titan/think.js';
+import { thinkPressureKing } from '../../bosses/pressure-king/think.js';
 import { thinkByBeats } from './boss-beats.js';
 import { thinkKitBoss } from './boss-kit.js';
 import { standStill, walk } from './movement.js';
@@ -15,6 +16,7 @@ const OWN_BRAINS = {
   falseNaga: thinkByBeats,
   warden: thinkGravityWarden,
   tyrant: thinkSignalTyrant,
+  pressureKing: thinkPressureKing,
 };
 
 function chooseAttack(game, boss, distance) {

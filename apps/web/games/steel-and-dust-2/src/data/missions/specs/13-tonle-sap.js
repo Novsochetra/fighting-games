@@ -1,92 +1,28 @@
-import { boatIn } from '../ambushes.js';
+import { FLOATING_MARKET } from './13-tonle-sap-market.js';
+import { BOAT_CHASE } from './13-tonle-sap-chase.js';
+import { DROWNED_FOREST } from './13-tonle-sap-forest.js';
+import { CRASH_POOL } from './13-tonle-sap-pool.js';
+import { STILT_VILLAGE } from './13-tonle-sap-village.js';
+import { THE_WRECK } from './13-tonle-sap-wreck.js';
 
-// south from the Bayon to the great lake in the rainy season: a floating village on its stilts and
-// its market on moored rafts, then a chase across the open water on the village's own boats, the
-// raiders racing in on engine boats from both sides, and the Crocodile King waiting in his pool at
-// the lake's end
+// from a gatehouse on the great lake in the rainy season: a village on its stilts in a golden
+// evening and its market on moored rafts as the lanterns are lit, a chase over the open water from
+// boat to boat in the last light, the raiders racing in on engine boats of their own, a forest
+// that stands drowned in the mist, the broken hull of the ship that fell from the stars, its engine
+// still warm, and in the pool it crashed into, under a storm, the one who came with it
 export const TONLE_SAP = {
   name: 'Tonle Sap',
   theme: 'tonleSap',
-  boss: 'crocKing',
+  boss: 'pressureKing',
   reinforcements: ['assassin', 'sling', 'knife'],
-  crates: ['sword', 'ration', 'spear', 'ration', 'axe', 'ration'],
+  // one in the middle of every zone, and one on the quiet way to the boss
+  crates: [...Array(5).fill(['sword', 'ration']).flat(), 'ration'],
   props: [],
-  entry: 'bayonDoorOut',
-  // the Bayon's door stands behind the hero in the lake's night, not the temple's daylight
-  entryAtNight: true,
-  endWall: 'poolDoor',
-  zones: [
-    {
-      label: 'Stilt Village',
-      scene: 'village',
-      screens: 2,
-      // a gap in the boardwalk down to the lake: a raider knocked into it is out at once. The gaps
-      // stay clear of the screen each zone's last wave locks
-      moats: [[300, 344]],
-      fallingPlanks: [322],
-      breakables: [
-        [250, 'jar'],
-        [520, 'basket'],
-        [700, 'barrel'],
-      ],
-      platforms: [
-        { at: 150, width: 80, rise: 28, kind: 'planks-night' },
-        { at: 420, width: 80, rise: 30, kind: 'planks-night' },
-        { at: 600, width: 80, rise: 26, kind: 'planks-night' },
-      ],
-      waves: [
-        ['knife', 'sling', 'assassin'],
-        ['scrapper', 'bomber', 'knife', 'assassin'],
-        ['shield', 'sling', 'scrapper', 'jackal'],
-      ],
-    },
-    {
-      label: 'Floating Market',
-      scene: 'market',
-      screens: 3,
-      moats: [
-        [260, 300],
-        [640, 676],
-      ],
-      // stakes across the deck's end before the second gap: break them to jump it
-      fences: [612],
-      breakables: [
-        [96, 'crate'],
-        [384, 'jar'],
-        [560, 'barrel'],
-        [772, 'basket'],
-        [1000, 'crate'],
-      ],
-      platforms: [
-        { at: 120, width: 80, rise: 26, kind: 'planks-night' },
-        { at: 460, width: 80, rise: 32, kind: 'planks-night' },
-        { at: 820, width: 80, rise: 28, kind: 'planks-night' },
-      ],
-      waves: [
-        ['sling', 'knife', 'jackal', 'assassin'],
-        ['shield', 'bomber', 'scrapper'],
-        ['assassin', 'sling', 'knife', 'jackal'],
-        ['shield', 'scrapper', 'bomber', 'assassin'],
-      ],
-    },
-    {
-      label: 'Boat Chase',
-      scene: 'lake',
-      screens: 4,
-      // open water from bank to bank, crossed on the village's boats; every raider comes by boat
-      lake: [60, 1476],
-      piers: ['pierMarket', 'pierForest'],
-      // logs drift down on the convoy and a gyrocopter bombs its decks
-      drift: true,
-      gyro: true,
-      boats: ['longboat', 'ferry', 'longboat', 'ferry'],
-      waves: [
-        boatIn(['knife', 'assassin']),
-        boatIn(['sling', 'scrapper', 'knife']),
-        boatIn(['assassin', 'bomber', 'jackal', 'knife']),
-        boatIn(['shield', 'sling', 'assassin', 'scrapper']),
-      ],
-    },
-    { boss: 'crocKing', label: "Croc's Pool", scene: 'pool', raft: 'poolRaft' },
-  ],
+  lakeProps: 'tonleSap',
+  raidersFindAWay: true,
+  entry: 'stiltGateOut',
+  endWall: 'tonleSapDoor',
+  // the jetty's first steps are broken by water, so moves are shown on the market's quiet pier
+  demoFrom: 3186,
+  zones: [STILT_VILLAGE, FLOATING_MARKET, BOAT_CHASE, DROWNED_FOREST, THE_WRECK, CRASH_POOL],
 };

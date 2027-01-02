@@ -1,0 +1,23 @@
+Please paint seven pictures, one after the other, with your image generation tool, each 1536x1024. Leave them where the tool puts them: save nothing into my folder, and do not squeeze, paste together or repaint anything by script. Read and change nothing else on this computer. If a limit stops you, stop and say which pictures are done.
+
+They are for the second place of a side-view run and gun game with the richness of Metal Slug, original designs only: A FLOATING MARKET ON A GREAT CAMBODIAN LAKE, just after sunset, lanterns already lit. For all seven:
+- true 16-bit pixel art with hard square pixels of exactly 4 picture pixels, crisp shapes, few shades with clear steps; no blur, no gradient, no soft glow, no loose single pixels;
+- seen perfectly flat, straight from the side: no top side visible, no perspective;
+- soft coral evening light from the left, warm amber spots only close to lanterns; shade is deep wine-brown to dark teal, never black, never purple; greens are dull olive;
+- old and used, never plastic: bamboo is split, grey-straw, stained, tied with frayed rope; planks are uneven and cracked; barrels are dented and rusty; cloth is patched and faded; no smooth surface, no long shine line, no two parts alike;
+- no letters, no signs with words, no flags, no people, no gods; nothing may look like a ladder;
+- pictures 2 to 6 are free-standing on flat magenta #FF00FF, no shadow on the magenta, wide gaps, nothing cut off.
+
+1. THE FAR SIDE, filling the whole picture, no magenta: a pale, soft, flat view over the lake after sunset, low contrast, at most 16 colours. Upper part: dusty rose sky turning to coral and a thin peach line near the water, three long thin slate-rose clouds, one small pale evening star. At three quarters of the height the water line, straight and level. On it far away a low dusty blue hill line, a row of tiny floating houses in pale tones, some with one tiny amber window. Below it calm rose-grey water with few short coral glints. Left and right edge meet.
+
+2. THE MARKET BARGE, the one big thing of the screen, 1350 wide and 930 tall: an old wide wooden river barge turned into a market with TWO open floors one can run through. The hull is low, faded brick-red and bare wood. Lower floor: a strong level plank deck 50 thick, open at the front, 300 tall inside, with a quiet dark back wall of boards and hanging mats, sacks and crates only against that wall. Upper floor: a second strong level deck 50 thick, 300 tall inside, open at both ends, with a light roof of patched faded coral and straw awning cloth on thin crooked poles. The upper deck has a gap 200 wide in it at the right third, where one can drop down. Six lit amber lanterns hang high up. Magenta shows through the open ends.
+
+3. RAFTS, wide gaps, each with a strong level deck on old drums, barrels and bamboo bundles: a long one 760 wide and 150 tall; a short one 420 wide and 170 tall; a high one 420 wide and 330 tall, its deck on crossed bamboo legs above a float; one broken and sloping into the water at its right end, 480 wide.
+
+4. STALLS AND AWNINGS, wide gaps: a stall with a strong stretched awning of patched cloth, nearly level on top, faded coral and straw, 480 wide and 400 tall, with empty middle; a narrow noodle boat with a small roof, a clay stove and pots, 620 wide and 330 tall; a stack of crates and sacks one can stand on, 300 wide and 260 tall; a crooked pole with a lit lantern, 90 wide and 420 tall.
+
+5. SMALL THINGS, natural bodies, no cartoon eyes: a basket of mangoes; a basket of lake crabs; a hanging bunch of green bananas; three hanging clay and glass lanterns, lit; a string of five small lanterns, slightly sagging, 700 wide; a sleeping grey cat; a cat sitting; a small dog standing; two hens in a cane cage; a heap of straw hats; two stacked clay pots; a rolled mat; an oil drum; lotus flowers in a tin bucket; a floating patch of water plants.
+
+6. A THING THAT DOES NOT BELONG HERE: a torn hull plate of a fallen alien space ship, used by the market people as a wall, leaning, 620 wide and 520 tall: pale chalk-grey and bone-white worn ceramic metal, matte, scratched, with dents, lake mud and mineral crust, a broken edge with dark gunmetal ribs, and one thin seam that still shines hot orange. Ropes and two fish hooks are tied to it. Pure science fiction, no sign, no culture. And beside it a smaller broken piece, 300 wide.
+
+7. MIDDLE DISTANCE on magenta: pale and soft as if 300 metres away in rose haze, at most 14 colours, low contrast: one long row, 1480 wide, its lower edge level: five moored market boats of different shape with arched mat roofs, two floating houses, thin crooked poles with tiny amber lanterns, wide empty gaps between the groups. Nothing below the level line.

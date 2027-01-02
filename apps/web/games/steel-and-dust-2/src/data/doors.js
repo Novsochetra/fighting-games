@@ -1,6 +1,6 @@
 import { NEW_ROAD_DOORS } from './doors-new-roads.js';
 
-// every road but the Tonle Sap's ends at a building seen three-quarters on from the left, in
+// every road but Ta Prohm's and Preah Vihear's ends at a building seen three-quarters on from the left, in
 // assets/sprites/props/doors/: steps rise from the road to a black doorway in its left wall, which
 // faces them and stands open, and the hero climbs them and runs straight in, with nothing to smash.
 // Each road opens on its own building turned round, its doorway and steps on the right, which the

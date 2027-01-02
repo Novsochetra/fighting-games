@@ -9,7 +9,6 @@ import { layDim } from './fighters/lay-dim.js';
 import { drawRoadDusk } from './fighters/road-dusk.js';
 import { drawPartOfPlace } from './fighters/part-of-place.js';
 import { drawSinking } from './fighters/sinking.js';
-import { drawSurfacing } from './fighters/surfacing.js';
 import { drawTrail } from './fighters/trail.js';
 import { drawWaderMark } from './fighters/wader-mark.js';
 import { wades } from './fighters/wading.js';
@@ -70,10 +69,9 @@ function drawOne(painter, scene) {
   const mission = missionOf(game);
   const pool = { fighter, mission, floor, tick: game.tickCount };
   const drawStanding = () => drawInPool(painter, pool, () => drawFighterOrLight(painter, options));
-  const drawRising = () => drawSurfacing(painter, fighter, drawStanding);
 
   drawInDoorway(painter, { game, fighter }, () => {
-    drawSinking(painter, fighter, drawRising);
+    drawSinking(painter, fighter, drawStanding);
     drawTrail(painter, { fighter, sheet, drawnBlows: mission.drawnBlows });
   });
 }

@@ -20,25 +20,25 @@ function record(landings, cameraX = 0, tick = 0, boats = undefined) {
 
 describe('the landings drawn on the road', () => {
   it("lay a pier's deck end on its spot, its deck three rows above the road's level", () => {
-    const log = record([{ kind: 'pierMarket', x: 400, y: GROUND_Y }]);
-    const { anchorX, anchorY, frameWidth, frameHeight } = LAKE_SPRITES.pierMarket;
+    const log = record([{ kind: 'spStageNear', x: 400, y: GROUND_Y }]);
+    const { anchorX, anchorY, frameWidth, frameHeight } = LAKE_SPRITES.spStageNear;
 
     expect(log).toContain(
-      `drawImage(img(pier-market.png),0,0,${frameWidth},${frameHeight},${400 - anchorX},${GROUND_Y - anchorY},${frameWidth},${frameHeight})`,
+      `drawImage(img(sp-stage-near.png),0,0,${frameWidth},${frameHeight},${400 - anchorX},${GROUND_Y - anchorY},${frameWidth},${frameHeight})`,
     );
   });
 
   it('light every lamp the sprite has with the halo, added onto the paint', () => {
-    const log = record([{ kind: 'poolRaft', x: 300, y: GROUND_Y }]);
+    const log = record([{ kind: 'spStageNear', x: 300, y: GROUND_Y }]);
     const halos = log.filter((call) => call.startsWith('drawImage(img(halo)'));
 
-    expect(halos).toHaveLength(LAKE_SPRITES.poolRaft.lights.length);
+    expect(halos).toHaveLength(LAKE_SPRITES.spStageNear.lights.length);
     expect(log).toContain('globalCompositeOperation=lighter');
   });
 
-  it("burn a flame on the forest pier's painted torch, at the spot the sprite gives", () => {
-    const log = record([{ kind: 'pierForest', x: 400, y: GROUND_Y }]);
-    const { anchorX, anchorY, flames } = LAKE_SPRITES.pierForest;
+  it("burn a flame on a near bank's painted torch, at the spot the sprite gives", () => {
+    const log = record([{ kind: 'spStageNear', x: 400, y: GROUND_Y }]);
+    const { anchorX, anchorY, flames } = LAKE_SPRITES.spStageNear;
     const torch = LAKE_SPRITES.torch;
     const [flameX, flameY] = flames[0];
 
@@ -49,7 +49,7 @@ describe('the landings drawn on the road', () => {
 
   it('turn the torch flame now and then, so it licks', () => {
     const turned = [0, 9].map((tick) => {
-      const log = record([{ kind: 'pierForest', x: 400, y: GROUND_Y }], 0, tick);
+      const log = record([{ kind: 'spStageNear', x: 400, y: GROUND_Y }], 0, tick);
       const torch = log.findIndex((line) => line.startsWith('drawImage(img(torch.png)'));
 
       return log[torch - 1] === 'scale(-1,1)';
@@ -59,7 +59,7 @@ describe('the landings drawn on the road', () => {
   });
 
   it('skip a landing out of sight', () => {
-    expect(record([{ kind: 'pierForest', x: 2000, y: GROUND_Y }], 0)).toEqual([]);
+    expect(record([{ kind: 'spStageFar', x: 2000, y: GROUND_Y }], 0)).toEqual([]);
   });
 
   it('play the frames of a landing with a flame painted on it, one each period', () => {

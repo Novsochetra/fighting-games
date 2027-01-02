@@ -2,8 +2,10 @@ import { VIEW_WIDTH } from '../../config.js';
 import { clamp, shareOver } from '../../lib/math.js';
 import { cutBlend, cutLine, endsOnItsOwn, insideCut } from './zone-cut.js';
 import { daybreakOf, daybreakShare } from './daybreak.js';
+import { drawFirstLight } from './first-light.js';
 import { drawPlate } from './plate-picture.js';
 import { tonesOf } from './robbed-light.js';
+import { drawSkyLift } from './sky-lift.js';
 import { sceneSpan } from './zone-scenes.js';
 
 // how far before the end of a zone's stretch the next zone's plate starts to show through
@@ -48,7 +50,7 @@ function drawCutPair(context, { mission, zoneScenes, spans, cameraX, cut, game }
     insideCut(context, { cut: edges, cameraX }, (target) => {
       drawPlateTones(target, { zoneScenes, zone, game }, where);
       drawLaterPlates(target, { zoneScenes, zone }, where);
-      drawDaybreakPlate(target, { zoneScenes, zone, game }, where);
+      drawDaybreakPlate(target, { zoneScenes, zone, game, theme: mission.theme }, where);
     });
   }
 }
@@ -76,16 +78,20 @@ function drawTurningPair(context, { mission, zoneScenes, spans, cameraX, cut }) 
 
 // the zone's plate, in the tones the light of the place has now
 function drawPlateTones(context, { zoneScenes, zone, game }, where) {
+  const storm = 1 - daybreakShare(game, daybreakOf(zoneScenes, zone));
   for (const { piece, alpha } of tonesOf(zonePlate(zoneScenes, zone), game)) {
     drawPlate(context, piece, { ...where, alpha });
+    drawSkyLift(context, piece, { ...where, alpha: alpha * storm, tick: game?.tickCount });
   }
 }
 
-function drawDaybreakPlate(context, { zoneScenes, zone, game }, where) {
+function drawDaybreakPlate(context, { zoneScenes, zone, game, theme }, where) {
   const daybreak = daybreakOf(zoneScenes, zone);
   const alpha = daybreakShare(game, daybreak);
   if (alpha > 0) {
+    const plate = zonePlate(zoneScenes, zone);
     drawPlate(context, daybreak.plate, { ...where, alpha });
+    drawFirstLight(context, { daybreak, plate, theme, share: alpha, where });
   }
 }
 
@@ -156,7 +162,7 @@ export function drawZonePlates(painter, setLayer, { mission, zoneScenes, cameraX
 
   setLayer(0, false);
   const where = { span: spans[index], cameraX };
-  const shown = { zoneScenes, zone: mission.zones[index], game };
+  const shown = { zoneScenes, zone: mission.zones[index], game, theme: mission.theme };
   drawPlateTones(painter.context, shown, where);
   drawDaybreakPlate(painter.context, shown, where);
   drawNextPlate(painter.context, { mission, zoneScenes, spans, index, cameraX });

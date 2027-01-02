@@ -2,13 +2,13 @@ import { normalizeMoves } from '../moves/define-move.js';
 import { AP_MOVES } from './moves/ap-moves.js';
 import { COBRA_MOVES } from './moves/cobra-moves.js';
 import { COLOSSUS_MOVES } from './moves/colossus-moves.js';
-import { CROC_KING_MOVES } from './moves/croc-king-moves.js';
 import { DJINN_MOVES } from './moves/djinn-moves.js';
 import { FALSE_NAGA_MOVES } from './moves/false-naga-moves.js';
 import { FURNACE_MOVES } from './moves/furnace-moves.js';
 import { GNOLL_MOVES } from './moves/gnoll-moves.js';
 import { GONG_MOVES } from './moves/gong-moves.js';
 import { GRAVITY_WARDEN_MOVES } from './moves/gravity-warden-moves.js';
+import { PRESSURE_KING_MOVES } from './moves/pressure-king-moves.js';
 import { GUARDIAN_MOVES } from './moves/guardian-moves.js';
 import { HEAP_MOVES } from './moves/heap-moves.js';
 import { HANGER_MOVES } from './moves/hanger-moves.js';
@@ -58,7 +58,6 @@ export const ENEMY_MOVES = normalizeMoves({
   ...KHLENG_MOVES,
   ...JUNGLE_MOVES,
   ...TEMPLE_MOVES,
-  ...CROC_KING_MOVES,
   ...PHEH_MOVES,
   ...RIVER_MOVES,
   ...YEAK_MOVES,
@@ -77,4 +76,5 @@ export const ENEMY_MOVES = normalizeMoves({
   ...HANGER_MOVES,
   ...GRAVITY_WARDEN_MOVES,
   ...SIGNAL_TYRANT_MOVES,
+  ...PRESSURE_KING_MOVES,
 });

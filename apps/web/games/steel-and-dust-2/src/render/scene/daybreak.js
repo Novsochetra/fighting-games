@@ -1,4 +1,5 @@
 import { clamp } from '../../lib/math.js';
+import { isStormGoing } from '../../sim/bosses/pressure-king/end.js';
 import { isFightOver } from '../../sim/stage/loot-time.js';
 
 const brokeAt = new WeakMap();
@@ -6,7 +7,7 @@ const FADE = 150;
 const THIN = 0.8;
 
 export function daybreakAge(game) {
-  if (!game || !isFightOver(game)) {
+  if (!game || !isFightOver(game) || isStormGoing(game.boss)) {
     if (game) {
       brokeAt.delete(game);
     }
@@ -47,6 +48,16 @@ export function thinnedBy(daybreak, layer, share) {
 
   return daybreak?.thin?.includes(layer.name) ? 1 - THIN * share : 1;
 }
+
+// rain does not stop at once: drop by drop there is less of it (`eases`, the kinds of air that do)
+export const easedAir = (effects, { daybreak, share }) =>
+  daybreak?.eases && share > 0
+    ? effects.map((effect) =>
+        daybreak.eases.includes(effect.kind)
+          ? { ...effect, count: Math.round(effect.count * (1 - share)) }
+          : effect,
+      )
+    : effects;
 
 // sparks are drawn at full strength by their own effect and cannot be faded, so they stop at once
 export function quenchAir(effects, { daybreak, share }) {

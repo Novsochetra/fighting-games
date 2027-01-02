@@ -19,8 +19,8 @@ const layersOf = (scene) => [
 ];
 
 describe('the zone scenes of a road', () => {
-  it('give the Tonle Sap and Phnom Kulen a scene of their own in every zone', () => {
-    expect(withScenes.map((mission) => mission.theme)).toEqual(['tonleSap', 'phnomKulen']);
+  it('give Phnom Kulen a scene of its own in every zone', () => {
+    expect(withScenes.map((mission) => mission.theme)).toEqual(['phnomKulen']);
     for (const mission of withScenes) {
       const { scenes } = PAINTED_BACKDROPS[mission.theme];
       for (const zone of mission.zones) {

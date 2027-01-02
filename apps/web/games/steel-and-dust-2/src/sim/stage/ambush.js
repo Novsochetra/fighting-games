@@ -97,7 +97,7 @@ export function startAmbush(game, raider) {
   } else if (ambush === 'boat') {
     boardFromLake(game, { kind, side, boat });
   } else if (ambush === 'berth') {
-    boardBridgeBoat(game, { kind, slot, side, spots });
+    boardBridgeBoat(game, { kind, slot, side, spots, boat });
   } else {
     burrowAt(game, { kind, x: burrowSpot(game, slot), earth: earthNear(game, earth) });
   }

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { BREAKABLE, BREAKABLE_KINDS } from '../../../src/data/lake-hazards.js';
+import { breakableBox } from '../../../src/sim/combat/boxes.js';
 import {
-  breakableBox,
   createBreakables,
   strikeBreakable,
   updateBreakables,

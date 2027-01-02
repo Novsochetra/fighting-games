@@ -1,16 +1,15 @@
-import { MISSIONS } from '../../src/data/missions/index.js';
 import { createFighter } from '../../src/sim/fighters/create-fighter.js';
 import { selectMission, startPlay } from '../../src/sim/stage/flow.js';
+import { LAKE_ROAD } from './lake-road.js';
 import { createTestGame, runTicks } from './test-game.js';
 
-export const TONLE_SAP = MISSIONS.find((mission) => mission.theme === 'tonleSap');
-export const zoneNamed = (label) => TONLE_SAP.zones.find((zone) => zone.label === label);
-export const CHASE = TONLE_SAP.zones.findIndex((zone) => zone.lake);
+export const zoneNamed = (label) => LAKE_ROAD.zones.find((zone) => zone.label === label);
+export const CHASE = LAKE_ROAD.zones.findIndex((zone) => zone.lake);
 
 export function createLakeGame() {
   const sounds = [];
   const game = createTestGame({ io: { sfx: (key) => sounds.push(key) } });
-  selectMission(game, TONLE_SAP.index);
+  selectMission(game, LAKE_ROAD.index);
   startPlay(game);
   game.fighters = [game.player];
   sounds.length = 0;
@@ -22,7 +21,7 @@ export const convoyOf = (game) => game.boats.filter((boat) => !boat.raiders);
 
 export function createChaseGame() {
   const { game, sounds } = createLakeGame();
-  const zone = TONLE_SAP.zones[CHASE];
+  const zone = LAKE_ROAD.zones[CHASE];
   const [, second] = convoyOf(game);
   convoyOf(game).forEach((boat) => Object.assign(boat, { sailing: true }));
   Object.assign(game.player, { x: second.x + 30, y: second.y, facing: 1 });

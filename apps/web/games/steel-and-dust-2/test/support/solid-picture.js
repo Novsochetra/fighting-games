@@ -95,6 +95,17 @@ const isDrawn = ({ layer }, column, y) =>
 const isPaintedApart = ({ terrain, hollows }, column) =>
   hollows.find(isOver(column))?.bottom === surfaceOf(terrain, column);
 
+// boards laid a little over a floor are what is walked on there
+function feetAt({ terrain }, column) {
+  const x = middleOf(column);
+  const floor = surfaceOf(terrain, column);
+  const boards = terrain.platforms.filter(
+    (deck) => deck.tread && x >= deck.x && x < deck.x + deck.width && floor - deck.y < HALF,
+  );
+
+  return Math.min(floor, ...boards.map((deck) => deck.y));
+}
+
 // a face too tall to walk up is drawn whole, from the feet of whoever stands before it to his head
 function looksOpen(scene, column) {
   if (isPaintedApart(scene, column)) {
@@ -104,13 +115,13 @@ function looksOpen(scene, column) {
   const wall = surfaceOf(scene.terrain, column);
 
   return [-1, 1].some((side) => {
-    const feet = surfaceOf(scene.terrain, column + side);
+    const feet = feetAt(scene, column + side);
     if (!Number.isFinite(feet) || feet - wall <= STEP_UP) {
       return false;
     }
 
     const top = Math.max(wall, feet - BODY);
-    const rows = Array.from({ length: (feet - top) / HALF }, (_, i) => top + i * HALF);
+    const rows = Array.from({ length: Math.floor((feet - top) / HALF) }, (_, i) => top + i * HALF);
 
     // the bed of deep water lies under the screen, and nothing is drawn there
     return !rows.filter((y) => y < SCREEN).every((y) => isDrawn(scene, column, y));

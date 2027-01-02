@@ -10,6 +10,9 @@ import { picturesUnder, PREAH_KHAN_BOATS } from './preah-khan-boats.js';
 // (`shotLook` on a mission), and the knife and the reeds are Neak Pean's
 const NOT_PREAH_KHANS = new Set(['pkPot', 'pkFlame', 'pkEmber', 'npKnife', 'npReed']);
 
+// the small blast of the False Naga's plates is the Pressure King's bombs' too
+const NOT_NEAK_PEANS = new Set(['falseNagaFlash']);
+
 const PREAH_KHAN_FX = [
   'pkKeg',
   ...Object.keys({ ...ROAD_SHOT_FX_SPRITES, ...KRUT_FX_SPRITES, ...STEP_FX_SPRITES }),
@@ -28,7 +31,7 @@ export const ROAD_SHEETS = {
     ...Object.keys(GALLOP_BOATS),
     ...Object.keys(FALSE_NAGA_FX_SPRITES),
     ...['jadeSplash', 'npKnife', 'npReed'],
-  ],
+  ].filter((name) => !NOT_NEAK_PEANS.has(name)),
   preahKhan: [
     ...PREAH_KHAN_FX,
     ...PREAH_KHAN_PROPS,

@@ -1,8 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { join } from 'node:path';
 import { VIEW_WIDTH } from '../../../src/config.js';
 import { BOAT, RAIDER_LANE, BOAT_DECK_Y } from '../../../src/data/boats.js';
-import { PAINTED_BACKDROPS } from '../../../src/data/backdrops/index.js';
 import { MISSIONS } from '../../../src/data/missions/index.js';
 import { arenaBounds } from '../../../src/sim/fighters/arena-bounds.js';
 import { createFighter } from '../../../src/sim/fighters/create-fighter.js';
@@ -10,13 +8,11 @@ import { dropThrough, placeOnGround } from '../../../src/sim/fighters/terrain-mo
 import { launchRaiderBoat } from '../../../src/sim/hazards/raider-boat-launch.js';
 import { selectMission, startPlay } from '../../../src/sim/stage/flow.js';
 import { waterAt } from '../../../src/sim/stage/terrain.js';
-import { pngSize } from '../../support/png-size.js';
+import { LAKE_ROAD } from '../../support/lake-road.js';
 import { seededRandom } from '../../support/seeded-random.js';
 import { createTestGame, runTicks } from '../../support/test-game.js';
 
-const TONLE_SAP = MISSIONS.findIndex((mission) => mission.theme === 'tonleSap');
-const CHASE = MISSIONS[TONLE_SAP].zones.findIndex((zone) => zone.lake);
-const GAME_ROOT = join(import.meta.dirname, '../../..');
+const CHASE = LAKE_ROAD.zones.findIndex((zone) => zone.lake);
 const originalRandom = Math.random;
 
 const convoyOf = (game) => game.boats.filter((boat) => !boat.raiders);
@@ -24,9 +20,9 @@ const convoyOf = (game) => game.boats.filter((boat) => !boat.raiders);
 // the convoy already under way with the hero on its second boat, and no raider about
 function sailingGame() {
   const game = createTestGame();
-  selectMission(game, TONLE_SAP);
+  selectMission(game, LAKE_ROAD.index);
   startPlay(game);
-  const zone = MISSIONS[TONLE_SAP].zones[CHASE];
+  const zone = LAKE_ROAD.zones[CHASE];
   const [, ferry] = convoyOf(game);
   Object.assign(game.player, { x: ferry.x + 30, y: ferry.y, facing: 1 });
   Object.assign(game.stage, { zoneIndex: CHASE, waveIndex: 0, spawnQueue: [] });
@@ -148,14 +144,5 @@ describe('the boat chase, as play-tested', () => {
         expect(waterAt(mission.terrain, crate.x), `${mission.name} ${crate.x}`).toBeNull();
       }
     }
-  });
-
-  it("never wraps the lake's sky at a seam", () => {
-    const mission = MISSIONS[TONLE_SAP];
-    const { folder, layers } = PAINTED_BACKDROPS[mission.theme];
-    const back = layers.find((layer) => layer.name === 'back');
-    const { width } = pngSize(join(GAME_ROOT, `assets/backdrops/${folder}/back.png`));
-
-    expect((mission.length - VIEW_WIDTH) * back.parallax + VIEW_WIDTH).toBeLessThanOrEqual(width);
   });
 });

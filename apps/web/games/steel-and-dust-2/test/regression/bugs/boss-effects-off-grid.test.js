@@ -48,6 +48,7 @@ const MISSION_OF = {
   falseNaga: MISSIONS.findIndex(({ theme }) => theme === 'neakPean'),
   hiveTitan: MISSIONS.findIndex(({ theme }) => theme === 'banteayChhmar'),
   warden: MISSIONS.findIndex(({ theme }) => theme === 'phnomBanan'),
+  pressureKing: MISSIONS.findIndex(({ theme }) => theme === 'tonleSap'),
 };
 const PLAY_TICKS = 260;
 // off the screen-pixel grid on purpose, as fighters and the effects they leave mostly are

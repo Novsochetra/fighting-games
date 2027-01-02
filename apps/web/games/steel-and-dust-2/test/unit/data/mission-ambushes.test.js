@@ -22,10 +22,7 @@ describe('the ambushes of the twenty-eight missions', () => {
       ["Warden's Fortress", 'drop'],
       ['Angkor Wat', 'drop'],
       ['Bayon', 'drop'],
-      ['Tonle Sap', 'boat'],
-      ['Tonle Sap', 'boat'],
-      ['Tonle Sap', 'boat'],
-      ['Tonle Sap', 'boat'],
+      ...Array(5).fill(['Tonle Sap', 'berth']),
       ...Array(12).fill(['Koh Ker', 'hide']),
       ...Array(11).fill(['Bokor Mountain', 'hide']),
       ...Array(13).fill(['Koh Rong', 'hide']),
@@ -98,7 +95,9 @@ describe('the ambushes of the twenty-eight missions', () => {
         const byBoat = zone.waves.filter((wave) => wave.ambush === 'boat');
         expect(zone.boss && ambushes.length, mission.name).toBeFalsy();
         expect(
-          ambushes.some((wave) => wave.lock && !['boat', 'hide', 'surface'].includes(wave.ambush)),
+          ambushes.some(
+            (wave) => wave.lock && !['boat', 'berth', 'hide', 'surface'].includes(wave.ambush),
+          ),
           mission.name,
         ).toBe(false);
         expect(byBoat.length, mission.name).toBe(zone.lake ? zone.waves.length : 0);

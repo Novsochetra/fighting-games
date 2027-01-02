@@ -4,7 +4,7 @@ import { FX_SPRITES } from '../../../src/data/fx-sprites.js';
 import { LAKE_SPRITES } from '../../../src/data/lake-sprites.js';
 import { washNamed, washOf } from '../../../src/data/lake-washes.js';
 
-const NAMES = [undefined, 'silt', 'teal', 'jade'];
+const NAMES = [undefined, 'silt', 'teal', 'jade', 'grey'];
 
 describe("what a lake's water throws up", () => {
   it('is drawn from sheets and colors the game has, whatever the water', () => {

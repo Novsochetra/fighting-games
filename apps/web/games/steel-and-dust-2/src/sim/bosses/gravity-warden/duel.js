@@ -1,6 +1,7 @@
-import { clamp, shareOver } from '../../../lib/math.js';
 import { screenEdges } from '../../fighters/arena-bounds.js';
 import { makeRing } from './ring.js';
+
+export { inside, passes, shareOf } from '../duel-acts.js';
 
 // all of the fight is on the boss himself, so it goes with him
 export function startDuel(game, boss) {
@@ -26,10 +27,3 @@ export function beginTick(duel) {
     ...{ eyes: null, blinks: false, amber: 0, weight: 1, mood: 'calm', sways: false },
   });
 }
-
-export const inside = ({ left, right }, x, margin) => clamp(x, left + margin, right - margin);
-
-// whether an act comes to this beat of it on this tick, however fast he has become
-export const passes = ({ last, age }, beat) => last < beat && age >= beat;
-
-export const shareOf = ({ age }, from, to) => shareOver([from, to], age);

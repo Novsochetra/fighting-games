@@ -1,5 +1,5 @@
-// the thirteenth mission, the Tonle Sap at night: the stilt village's planks that give way, the
-// jars, crates and barrels on the boardwalk, and the market's stake fence
+// the thirteenth mission, the Tonle Sap: the stilt village's bank, house, boats and smoke house, with
+// its raiders on the ground and over it, and what stands about to be broken
 export const TONLE_SAP_SCENARIO = {
   mission: 12,
   seed: 1313,

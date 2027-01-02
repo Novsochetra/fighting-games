@@ -8,12 +8,12 @@ import { FLOOD_BOSSES } from './types/flood-bosses.js';
 import { FOOT_SOLDIERS } from './types/foot-soldiers.js';
 import { GHOST_BOSSES } from './types/ghost-bosses.js';
 import { GRAVITY_WARDEN } from './types/gravity-warden.js';
+import { PRESSURE_KING } from './types/pressure-king.js';
 import { HEAVIES } from './types/heavies.js';
 import { HEAP_RAIDERS } from './types/heap-raiders.js';
 import { HILL_BOSSES } from './types/hill-bosses.js';
 import { ISLAND_BOSSES } from './types/island-bosses.js';
 import { JUNGLE_RAIDERS } from './types/jungle-raiders.js';
-import { LAKE_BOSSES } from './types/lake-bosses.js';
 import { PROW_RAIDERS } from './types/prow-raiders.js';
 import { QUARRY_RAIDERS } from './types/quarry-raiders.js';
 import { RANGED } from './types/ranged.js';
@@ -38,7 +38,6 @@ export const ENEMY_TYPES = {
   ...WARLORD_BOSSES,
   ...TEMPLE_BOSSES,
   ...JUNGLE_RAIDERS,
-  ...LAKE_BOSSES,
   ...SKY_BOSSES,
   ...SUMMIT_BOSSES,
   ...HILL_BOSSES,
@@ -60,4 +59,5 @@ export const ENEMY_TYPES = {
   ...CAVE_RAIDERS,
   ...GRAVITY_WARDEN,
   ...SIGNAL_TYRANT,
+  ...PRESSURE_KING,
 };

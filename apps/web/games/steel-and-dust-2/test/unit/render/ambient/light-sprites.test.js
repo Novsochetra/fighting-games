@@ -236,4 +236,20 @@ describe('a light that breathes, or sits on a far plate', () => {
 
     expect(alphas.map(({ alpha }) => Math.round(alpha * 100))).toEqual([40, 30, 20]);
   });
+
+  it('goes from one whole tone to the next (`tones`), each light on a step of its own', () => {
+    const tones = [1, 0.8, 0.6, 0.8];
+    const effect = { lights: [0, 100].map((x) => ({ ...ring, x, alpha: 1, tones, period: 50 })) };
+    const alphasAt = (tick) => {
+      alphas.length = 0;
+      drawLightSprites({ context }, { effect, tick, cameraX: 0, sprites });
+
+      return alphas.map(({ alpha }) => alpha);
+    };
+
+    expect(alphasAt(0)).toEqual([1, 0.8]);
+    expect(alphasAt(49)).toEqual([1, 0.8]);
+    expect(alphasAt(50)).toEqual([0.8, 0.6]);
+    expect(alphasAt(150)).toEqual([0.8, 1]);
+  });
 });

@@ -1,39 +1,14 @@
-import { LAKE_COLORS } from '../../art/lake-colors.js';
+import { SHARD_COLORS } from '../../art/shard-colors.js';
 import { breakableLook } from '../../data/breakable-looks.js';
 import { wareOf } from '../../data/goods-pieces.js';
 import { BREAKABLE, BREAKABLE_KINDS } from '../../data/lake-hazards.js';
 import { LAKE_PROP_SETS } from '../../data/lake-prop-sets.js';
 import { randomBetween } from '../../lib/math.js';
-import { overlaps } from '../combat/boxes.js';
+import { breakableBox, overlaps } from '../combat/boxes.js';
 import { shake } from '../fx/camera-fx.js';
 import { breaksInPieces, throwPieces } from '../fx/goods-pieces.js';
 import { spillPieces } from '../items/loot-pieces.js';
 import { missionOf } from '../stage/mission.js';
-
-const SHARD_COLORS = {
-  jar: [LAKE_COLORS.clay, LAKE_COLORS.clayDark],
-  rainJar: [LAKE_COLORS.clay, LAKE_COLORS.clayDark],
-  finial: [LAKE_COLORS.stone, LAKE_COLORS.stoneDark],
-  crate: [LAKE_COLORS.plank, LAKE_COLORS.stakeDark],
-  openCrate: [LAKE_COLORS.plank, LAKE_COLORS.stakeDark],
-  basket: [LAKE_COLORS.wicker, LAKE_COLORS.stakeDark],
-  fishTraps: [LAKE_COLORS.wicker, LAKE_COLORS.stakeDark],
-  jarRack: [LAKE_COLORS.clay, LAKE_COLORS.stakeDark],
-  toolRack: [LAKE_COLORS.wicker, LAKE_COLORS.stakeDark],
-  trough: [LAKE_COLORS.clay, LAKE_COLORS.clayDark],
-  wedges: [LAKE_COLORS.clay, LAKE_COLORS.stakeDark],
-  charcoal: [LAKE_COLORS.wicker, LAKE_COLORS.stakeDark],
-  bowlCrates: [LAKE_COLORS.plank, LAKE_COLORS.stakeDark],
-  raftCrate: [LAKE_COLORS.plank, LAKE_COLORS.stakeDark],
-  barrel: [LAKE_COLORS.stake, LAKE_COLORS.stakeDark],
-  sack: [LAKE_COLORS.wicker, LAKE_COLORS.plank],
-  riceSacks: [LAKE_COLORS.wicker, LAKE_COLORS.plank],
-  riceRail: [LAKE_COLORS.wicker, LAKE_COLORS.stakeDark],
-  seedBaskets: [LAKE_COLORS.wicker, LAKE_COLORS.plank],
-  sackBasket: [LAKE_COLORS.wicker, LAKE_COLORS.plank],
-  pot: [LAKE_COLORS.clay, LAKE_COLORS.clayDark],
-  gourds: [LAKE_COLORS.wicker, LAKE_COLORS.stakeDark],
-};
 
 export function createBreakables(breakables = []) {
   return breakables.map((thing) => ({
@@ -43,12 +18,6 @@ export function createBreakables(breakables = []) {
     cooldown: 0,
     shake: 0,
   }));
-}
-
-export function breakableBox({ x, y, kind }) {
-  const { halfWidth, height } = BREAKABLE_KINDS[kind];
-
-  return { x: x - halfWidth, y: y - height, width: halfWidth * 2, height };
 }
 
 function scatterShards(game, thing) {

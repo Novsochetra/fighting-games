@@ -20,6 +20,7 @@ import { addBurst } from '../summons/bursts.js';
 import { announceBossUltimate } from './announce.js';
 import { PHNOM_BANAN_CUES } from './phnom-banan-cues.js';
 import { SIGNAL_TYRANT_CUES } from './signal-tyrant/play.js';
+import { PRESSURE_KING_CUES } from './pressure-king/play.js';
 import {
   digIn,
   erupt,
@@ -143,6 +144,7 @@ const CUES = [
   ...ROAD_CUES,
   ...PHNOM_BANAN_CUES,
   ...SIGNAL_TYRANT_CUES,
+  ...PRESSURE_KING_CUES,
 ];
 
 export function playMoveCues(game, fighter, move, time) {

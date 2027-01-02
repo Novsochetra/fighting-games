@@ -5,6 +5,7 @@ import { HEAVY_SOUNDS } from '../../../src/audio/live/heavy/index.js';
 import { LIVE_SOUNDS } from '../../../src/audio/live/live-sounds.js';
 import { HIVE_TITAN_SOUNDS } from '../../../src/audio/live/hive-titan-sounds.js';
 import { SIGNAL_TYRANT_SOUNDS } from '../../../src/audio/live/signal-tyrant-sounds.js';
+import { PRESSURE_KING_SOUNDS } from '../../../src/audio/live/pressure-king-sounds.js';
 import { HEROES } from '../../../src/data/heroes.js';
 import { click } from '../../../src/audio/live/layers.js';
 import { createFakeAudioContext, nodesOfKind, reaches } from './fake-audio-context.js';
@@ -207,6 +208,7 @@ describe('live sounds', () => {
         'hoistStop',
         'tubCut',
         ...Object.keys(GRAVITY_WARDEN_SOUNDS),
+        ...Object.keys(PRESSURE_KING_SOUNDS),
       ].sort(),
     );
   });

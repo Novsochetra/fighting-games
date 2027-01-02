@@ -1701,7 +1701,7 @@ length.
   light under the feet of whoever walks the wet ground (`glow-steps.js`), trails of light crossing
   under the water, a boat's wake only while the hero comes up to its wave (`near`,
   `sea-trails.js`) and the lighthouse's beam swinging round (`beam-sweep.js`); a painted light may
-  breathe (`pulse`) or sit on a far plate (`parallax`, `light-sprites.js`). A hiding wave may name
+  breathe (`pulse`), go from one whole tone to the next (`tones`) or sit on a far plate (`parallax`, `light-sprites.js`). A hiding wave may name
   several covers (`cover: [a, b]`) and hides behind one of them, picked each play (`covers.js`), and
   any wave the ticks each raider comes in after the one before him (`gaps`, `zones.js`) and raiders
   who stand at their posts from before the zone comes into view (`standing`,
@@ -1723,18 +1723,17 @@ length.
   and chain, ruins, spikes).
 - A road carries no loose props, since the painted strips dress it: the only pieces set on it
   (`src/data/missions/props-layout.js`, sprites in `assets/sprites/props/`) are what closes it
-  (`endWall`) and its `entry`, standing behind the hero's start. Every road but the Tonle Sap's
-  closes on a door (`src/data/doors.js`, made sprites in `src/data/door-sprites.js`): a building seen three-quarters on, steps up to a
+  (`endWall`) and its `entry`, standing behind the hero's start. Every road but Ta Prohm's and
+  Preah Vihear's, whose wall the hero smashes (`Broken`), closes on a door (`src/data/doors.js`, made sprites in `src/data/door-sprites.js`): a building seen three-quarters on, steps up to a
   black doorway in its left wall that stands open, which the hero climbs into with no smash (`liftOn` in
   `src/sim/brains/player/doorway-steps.js` lifts it up the steps); the next road's entry is the same
-  door turned round (`Out`). The Tonle Sap closes on its gate tower over Croc's Pool, its door
-  smashed in and gone into up its sill's step (`side`), and the Kulen road opens on it burst in
-  (`Broken`). A road entered in another light lays its way in in its own: the Tonle Sap's at
-  night (`entryAtNight`, `NightOut`), Bokor's in the mountain's mist and Phnom Da's under the
-  flooded fields' grey sky (`entryInMist`, `MistOut`), Koh Rong's in the beach's dusk
-  (`entryAtDusk`, `DuskOut`).
-  `test/unit/data/props-layout.test.js` keeps every
-  entry the last road's door plus `Out` or its gate plus `Broken`.
+  door turned round (`Out`). The Tonle Sap's stands on a bank past its boss's one screen (`roadPast`
+  of its last zone): the camera goes on with the hero who runs out to it (`camera.js`). A road entered in another light lays its way in in its own: Bokor's in the mountain's mist and
+  Phnom Da's under the flooded fields' grey sky (`entryInMist`, `MistOut`), Koh Rong's in the
+  beach's dusk (`entryAtDusk`, `DuskOut`). `test/unit/data/props-layout.test.js` keeps every
+  entry the last road's door plus `Out` or its gate plus `Broken`, but for the three roads that
+  start at a door of their own: Koh Ker's rest house, the village gate of Banteay Srei at dawn and
+  the Tonle Sap's gatehouse.
 - The roads rise and fall: a zone's spec lists its `ground` as shapes from
   `src/data/missions/ground-shapes.js` (`mound`, `bank`, `ramp`, `terrace`, `ledge`, `stairs`,
   `dais` for temple steps walked up and down, and `contour` for any outline walked leg by leg) and
@@ -1878,7 +1877,9 @@ length.
   over a floor still to be fought on. Wading slows a fighter (`src/data/flood.js`); out of his depth a
   hero is set down on the nearest shore, a little hurt, and a raider is swept off (`flood.js`,
   `flood-shore.js`). A platform that `floats` rides the water, and one that `sinks` goes under a while
-  after it is stood on (`flood-decks.js`); a gap has no water of its own there. Where two flooded
+  after it is stood on (`flood-decks.js`); a gap has no water of its own there. On a road with no flood a
+  platform that `bob`s lifts and sinks a pixel with the painted boat it is the deck of, in the same
+  time (`src/data/bob.js`, `src/sim/hazards/bobbing-decks.js`), whoever and whatever lies on it with it. Where two flooded
   zones meet on foot the higher water runs down to the lower. `floodLevelAt`
   (`src/sim/stage/flood-level.js`) tells everything else where it stands, `src/render/scene/flood/`
   draws it before the road, over the feet of what stands in it, and
@@ -1906,7 +1907,10 @@ length.
   its own (`sea-trails.js`) may beat its wings through `frames`, and a scene's layer may be thinned
   (`alpha`) or added as light (`blend`, `layer-laying.js`).
 - A zone's scene may carry its own far plate (`plate`, cross-fading into the next zone's over the
-  last half screen of its stretch, `zone-plates.js`), its own air (`ambient`, drawn over its
+  last half screen of its stretch, `zone-plates.js`; `lifts` has a storm far off make it a tone
+  lighter now and then, `sky-lift.js`; with its boss down a `daybreak` changes it, to a plate of its own
+  or by light alone, the sky lighter, `clearsUp`, and a low warm light, `lowLight`, `first-light.js`, as
+  its rain thins out, `eases`, `daybreak.js`), its own air (`ambient`, drawn over its
   stretch alone, `scene-air.js`; a shaft may stand on the world, `world`, and glow, `fade`), a grade
   over the whole picture (`grade`: a multiply wash and a low sun along the right edge,
   `zone-grade.js`), and layers that `fade` with it, sink as the camera crosses the zone (`sinkY`),
@@ -1921,7 +1925,9 @@ length.
   the picture or laid on with a dark edge; a bolt on a mast (`strike`), sheet lightning in a cloud
   (`cloudFlash`) and rain splashing on the walk line (`splashes`) draw with it, and with plain
   shapes where it is missing. A dressing piece may wake as a raider bursts out of cover
-  (`wakes: 'flush'`, `src/render/tiles/tile-live.js`) instead of with the boss. A scene may end on
+  (`wakes: 'flush'`, `src/render/tiles/tile-live.js`) instead of with the boss. Two zones' scenes meet half
+  way along the road between them (300 pixels, or the second zone's `road`), or where the second says
+  (`sceneFrom`). A scene may end on
   a line instead of fading into the next (`cutAt`, `zone-cut.js`): its plate and layers stop there
   and the next zone's start there, whole, behind something standing on the line (a layer drawn
   `once`, `uncut`). A scene may lay its own light over the raiders standing in its zone

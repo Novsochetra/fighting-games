@@ -9,6 +9,7 @@ import { drawSpoutMark } from './flood-hazards.js';
 import { drawFxFrame } from './fx-sheets.js';
 import { FALSE_NAGA_MARKS } from './false-naga-hazards.js';
 import { GRAVITY_WARDEN_MARKS } from './gravity-warden-hazards.js';
+import { PRESSURE_KING_MARKS } from './pressure-king-hazards.js';
 import { drawKnife } from './knife.js';
 import { drawRainMark } from './krut-hazards.js';
 import { drawReed, drawRisingDiver } from './lurkers.js';
@@ -110,6 +111,7 @@ const GROUND_MARK = {
   ...AP_GROUND_MARKS,
   ...GRAVITY_WARDEN_MARKS,
   ...SIGNAL_TYRANT_MARKS,
+  ...PRESSURE_KING_MARKS,
 };
 
 // the light a thing on the road throws is drawn over the fighters, with what flies

@@ -18,8 +18,8 @@ function createCanvas(width, height) {
   return Object.assign(new RecordingCanvas(), { width, height });
 }
 
-// the road drawn with the camera parked over the middle of one zone
-function renderZone(index, prepare = () => {}) {
+// the road drawn with the camera parked over the middle of one zone, or so far from its left wall
+function renderZone(index, prepare = () => {}, from = null) {
   const screen = createCanvas(768, 432);
   const view = createView({
     context: screen.getContext('2d'),
@@ -32,7 +32,10 @@ function renderZone(index, prepare = () => {}) {
   startPlay(game);
   runTicks(game, 2);
   const zone = mission.zones[index];
-  game.camera.x = Math.min((zone.left + zone.right) / 2, mission.length) - VIEW_WIDTH / 2;
+  game.camera.x =
+    from === null
+      ? Math.min((zone.left + zone.right) / 2, mission.length) - VIEW_WIDTH / 2
+      : zone.left + from;
   prepare(game);
   screen.recording.log.length = 0;
   renderFrame(game, view);
@@ -48,48 +51,41 @@ const drawn = (log, name) => drawsOf(log, name).length > 0;
 const widthOf = (name) =>
   pngSize(join(import.meta.dirname, `../../../assets/backdrops/tonle-sap/${name}.png`)).width;
 
+// a screen at a time from the road before a zone, where its scene begins, to the road after it
+const viewsAlong = ({ left, right, sceneFrom = left }) =>
+  Array.from(
+    { length: Math.ceil((right - sceneFrom) / VIEW_WIDTH) + 2 },
+    (_, i) => sceneFrom - left + (i - 0.9) * VIEW_WIDTH,
+  );
+
 describe('the Tonle Sap, zone by zone', () => {
   mission.zones.forEach((zone, index) => {
     // a slow layer of the zone next door may show at the screen's edge, never across its middle
     it(`shows ${zone.label} its own scene, and no other zone's across the middle`, () => {
       const log = renderZone(index);
-      const own = scenes[zone.scene];
-
-      for (const layer of [...own.layers, ...own.fronts]) {
-        expect(drawn(log, layer.name), layer.name).toBe(true);
-      }
 
       for (const [name, scene] of Object.entries(scenes).filter(([key]) => key !== zone.scene)) {
-        const near = scene.layers[0].name;
-        for (const x of drawsOf(log, near)) {
-          expect(x > VIEW_WIDTH / 2 || x + widthOf(near) < VIEW_WIDTH / 2, name).toBe(true);
+        for (const near of scene.layers.map((layer) => layer.name)) {
+          for (const x of drawsOf(log, near)) {
+            expect(x > VIEW_WIDTH / 2 || x + widthOf(near) < VIEW_WIDTH / 2, name).toBe(true);
+          }
         }
       }
     });
-  });
 
-  it('lays the lake and its boats on the boat chase, the swell over the hulls', () => {
-    const log = renderZone(mission.zones.findIndex((zone) => zone.lake));
-    const first = (name) => log.findIndex((call) => call.startsWith(`drawImage(img(${name})`));
+    it(`draws every layer of ${zone.label} somewhere along it`, () => {
+      const own = scenes[zone.scene];
+      const views = zone.tiles ? viewsAlong(zone) : [null];
+      const logs = views.map((from) => renderZone(index, undefined, from)).flat();
 
-    expect(first('lake.png')).toBeGreaterThan(-1);
-    expect(first('longboat.png')).toBeGreaterThan(first('lake.png'));
-    expect(first('lake-front.png')).toBeGreaterThan(first('longboat.png'));
-  });
-
-  it("trails each boat's wake under the hulls, so it never veils the boat behind it", () => {
-    const lake = mission.zones.findIndex((zone) => zone.lake);
-    const log = renderZone(lake, (game) => {
-      game.boats.forEach((boat) => Object.assign(boat, { sailing: true }));
+      for (const layer of [...own.layers, ...own.fronts]) {
+        expect(drawn(logs, layer.name), layer.name).toBe(true);
+      }
     });
-    const first = (name) => log.findIndex((call) => call.startsWith(`drawImage(img(${name})`));
-
-    expect(first('wake.png')).toBeGreaterThan(-1);
-    expect(first('wake.png')).toBeLessThan(first('longboat.png'));
   });
 
   it('lights the lamps of a lit scene with a glow added onto the paint', () => {
-    const log = renderZone(0);
+    const log = renderZone(mission.zones.findIndex((zone) => zone.scene === 'market'));
     const lit = log.indexOf('globalCompositeOperation=lighter');
 
     expect(lit).toBeGreaterThan(-1);

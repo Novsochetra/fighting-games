@@ -17,7 +17,7 @@ function roadOf(carriesOn) {
       boss: 'khan',
       reinforcements: ['grunt'],
       crates: [],
-      endWall: 'poolDoor',
+      endWall: 'tpDoor',
       zones: [
         { ...zone, exit: lift({ carriesOn }) },
         { ...zone, exit: lift() },

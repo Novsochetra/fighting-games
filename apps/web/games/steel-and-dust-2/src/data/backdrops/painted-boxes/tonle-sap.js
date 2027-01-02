@@ -1,12 +1,9 @@
 // written by tools/painted_boxes.js
 export const TONLE_SAP_BOXES = {
-  'lake-near': [199, 122, 60, 38],
-  'lake-posts': [596, 144, 68, 72],
-  'market-front': [40, 0, 653, 114],
-  'market-near': [3, 74, 568, 120],
-  'pool-front': [8, 164, 489, 52],
-  'pool-near': [70, 2, 252, 183],
-  'pool-water': [93, 192, 825, 24],
-  'village-front': [12, 111, 76, 105],
-  'village-near': [16, 66, 658, 126],
+  'ts-chase-middle': [2, 1, 527, 46],
+  'ts-forest-plants': [2, 0, 49, 16],
+  'ts-forest-plants-turned': [0, 0, 49, 16],
+  'ts-market-middle': [2, 2, 526, 47],
+  'ts-pool-middle': [30, 0, 567, 149],
+  'ts-village-middle': [1, 2, 498, 48],
 };

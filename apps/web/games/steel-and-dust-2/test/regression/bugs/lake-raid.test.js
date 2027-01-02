@@ -4,7 +4,6 @@ import { LAKE } from '../../../src/data/boats.js';
 import { HUD_BOTTOM } from '../../../src/render/hud/top-bar.js';
 import { GYRO } from '../../../src/data/lake-hazards.js';
 import { LAKE_SPRITES } from '../../../src/data/lake-sprites.js';
-import { MISSIONS } from '../../../src/data/missions/index.js';
 import { createFences, strikeFence, updateFences } from '../../../src/sim/hazards/fences.js';
 import { batBomb, dropBomb, updateBombs } from '../../../src/sim/hazards/gyro-bombs.js';
 import { launchGyro, updateGyro } from '../../../src/sim/hazards/gyro.js';
@@ -65,18 +64,6 @@ describe('the lake raid, as first built', () => {
 
   it('flies the gyrocopter below the HUD', () => {
     expect(GYRO.y - LAKE_SPRITES.gyro.anchorY).toBeGreaterThanOrEqual(HUD_BOTTOM);
-  });
-
-  it('lays the market pier with its deck, not its mooring post, on the bank', () => {
-    const tonleSap = MISSIONS.find((mission) => mission.theme === 'tonleSap');
-    const lake = tonleSap.terrain.water.find((span) => span.lake);
-    const pier = tonleSap.landings.find((landing) => landing.kind === 'pierMarket');
-    const { anchorX, anchorY } = LAKE_SPRITES.pierMarket;
-    const art = readPngAlpha(join(LAKE_ART, LAKE_SPRITES.pierMarket.file));
-
-    expect(art.alpha(anchorX, anchorY - 2)).toBe(255);
-    expect(art.alpha(anchorX + 2, anchorY - 2)).toBe(0);
-    expect(pier.x).toBe(lake.from);
   });
 
   it('breaks the fence only after three separate blows, not three ticks of one swing', () => {

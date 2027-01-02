@@ -1,9 +1,11 @@
 import { describe, expect, it } from 'vitest';
+import { END } from '../../../../src/data/enemies/pressure-king-beats.js';
 import {
   airInShare,
   daybreakAge,
   daybreakLook,
   daybreakShare,
+  easedAir,
   quenchAir,
   thinnedBy,
 } from '../../../../src/render/scene/daybreak.js';
@@ -46,6 +48,31 @@ describe('the morning after the last boss falls', () => {
     game.tickCount = 400;
 
     expect(daybreakShare(game, DAYBREAK)).toBe(1);
+  });
+
+  it("waits for the Pressure King's storm, which breaks a while after his fall", () => {
+    const yielding = { phase: 'ends', time: END.breaks - 1 };
+    const game = { ...gameAt(100, true), boss: { def: { yields: { ends: 'king' } }, yielding } };
+
+    expect(daybreakAge(game)).toBe(-1);
+
+    yielding.time = END.breaks;
+
+    expect(daybreakAge(game)).toBe(0);
+
+    game.tickCount = 130;
+
+    expect(daybreakAge(game)).toBe(30);
+  });
+
+  it('lets the rain thin out drop by drop, and none of the other air', () => {
+    const rain = { kind: 'rain', count: 40, alpha: 0.4 };
+    const daybreak = { eases: ['rain'] };
+    const countAt = (share) => easedAir([rain], { daybreak, share })[0].count;
+
+    expect([0, 0.25, 0.5, 1].map(countAt)).toEqual([40, 30, 20, 0]);
+    expect(easedAir([BIRDS], { daybreak, share: 0.5 })).toEqual([BIRDS]);
+    expect(easedAir([rain], { daybreak: null, share: 0.5 })).toEqual([rain]);
   });
 
   it("fades the fires' light, stops their sparks half way and leaves the rest of the air", () => {

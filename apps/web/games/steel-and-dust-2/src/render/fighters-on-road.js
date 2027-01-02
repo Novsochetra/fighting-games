@@ -14,7 +14,6 @@ import { drawLeapsBehind } from './scene/cover-crest.js';
 import { drawCourtDusk } from './scene/court-dusk.js';
 import { drawBridgeBoats } from './scene/bridge-boats.js';
 import { drawCoversOver } from './scene/cover-stir.js';
-import { drawFighterLight } from './scene/fighter-light.js';
 import { onTheSwell } from './scene/gallop/draw-gallop.js';
 
 // a raider leaping from cover rises from behind it, so the cover is drawn again over him, and the
@@ -24,7 +23,6 @@ function drawRoadAndFighters(painter, { game, view, backdrop, mission, cameraX }
   drawApOnStone(painter, { game, backdrop, mission });
   drawApThornLight(painter, { game, sheets: view.lakeSheets });
   drawBridgeBoats(painter, { game, view, cameraX });
-  drawFighterLight(painter, { game, backdrop, cameraX });
   drawFloodDrift(painter, { game, sheets: view.fxSheets });
   drawStandingBlocks(painter, { game, sheets: view.fxSheets });
   drawLooseGear(painter, game.effects, view.enemySheets);
