@@ -117,7 +117,7 @@ describe('a raider who sees her light', () => {
     const { game } = scene;
 
     expect(fleesHerLight(game, raiderAt(game, 340 - 90))).toBe(false);
-    for (const kind of ['juggernaut', 'shield', 'neakta']) {
+    for (const kind of ['juggernaut', 'shield', 'guardian']) {
       expect(fleesHerLight(game, raiderAt(game, 335, kind)), kind).toBe(false);
     }
   });

@@ -1,5 +1,6 @@
 import { SIGNAL_TYRANT_KIT } from '../../../data/enemies/boss-kits/signal-tyrant.js';
 import { moveLength } from '../../../data/moves/define-move.js';
+import { allOver, beginActs, playActs } from '../duel-acts.js';
 import { lightShip, mindTheDig } from './crown.js';
 import { beginTick, duelOf } from './duel.js';
 import { playFull } from './full-signal.js';
@@ -29,22 +30,7 @@ const ACTS = {
   slip: playSlip,
   wrath: playWrath,
 };
-const ROUSED = SIGNAL_TYRANT_KIT.phaseTwo.pace;
-
-const beginActs = (duel, { acts }) => {
-  duel.acts = acts.map(({ at = 0, ...act }) => ({ ...act, age: -at, last: -at - 1 }));
-};
-
-function playAct(game, boss, act) {
-  if (act.age >= 0 && act.age < act.over) {
-    ACTS[act.kind](game, boss, act);
-  }
-
-  act.last = act.age;
-  act.age += boss.duel.roused ? ROUSED : 1;
-}
-
-const allOver = ({ acts }) => acts.every(({ age, over }) => age >= over);
+const PLAYED = { kinds: ACTS, roused: SIGNAL_TYRANT_KIT.phaseTwo.pace };
 
 function playTyrant(game, boss, move, time) {
   const duel = duelOf(game, boss);
@@ -55,11 +41,8 @@ function playTyrant(game, boss, move, time) {
   }
 
   beginTick(duel);
-  for (const act of duel.acts) {
-    playAct(game, boss, act);
-    if (boss.move !== move) {
-      return;
-    }
+  if (!playActs(game, boss, PLAYED)) {
+    return;
   }
 
   turnSlab(duel.slab);

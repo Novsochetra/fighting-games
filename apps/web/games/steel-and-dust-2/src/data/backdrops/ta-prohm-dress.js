@@ -131,7 +131,7 @@ const OWN_FILES = {
   'monkey-sit': { bolts: true },
   'monkey-sit2': { bolts: true },
   'monkey-stand': { bolts: true },
-  // the stone face in the court's wall opens its amber eyes while the Root Guardian is up
+  // the stone face in the court's wall opens its amber eyes while the Siege Brute is up
   face: { file: 'face', awake: 'face-lit' },
 };
 

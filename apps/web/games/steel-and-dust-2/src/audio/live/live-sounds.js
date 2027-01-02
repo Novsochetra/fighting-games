@@ -17,6 +17,7 @@ import { MOAT_SOUNDS } from './moat-sounds.js';
 import { PROW_SOUNDS } from './prow-sounds.js';
 import { HIVE_TITAN_SOUNDS } from './hive-titan-sounds.js';
 import { PHNOM_BANAN_SOUNDS } from './phnom-banan-sounds.js';
+import { SIEGE_BRUTE_SOUNDS } from './siege-brute-sounds.js';
 import { SIGNAL_TYRANT_SOUNDS } from './signal-tyrant-sounds.js';
 import { PRESSURE_KING_SOUNDS } from './pressure-king-sounds.js';
 import { SIGNATURE_SOUNDS } from './signature-sounds.js';
@@ -56,6 +57,7 @@ export const LIVE_SOUNDS = {
   ...PHNOM_BANAN_SOUNDS,
   ...SIGNAL_TYRANT_SOUNDS,
   ...PRESSURE_KING_SOUNDS,
+  ...SIEGE_BRUTE_SOUNDS,
 };
 
 export function isLiveSound(key) {

@@ -27,7 +27,7 @@ const SPRITES = {
     feetY: 187,
   },
   // the Great Tree's court is closed by a doorway its roots have sealed, which draw back once the
-  // Root Guardian sleeps; the fallen trunk is the road to the court
+  // Siege Brute is beaten; the fallen trunk is the road to the court
   tpDoor: {
     file: 'tp-door.png',
     width: 122,

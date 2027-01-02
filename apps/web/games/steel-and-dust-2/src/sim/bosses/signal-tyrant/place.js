@@ -1,13 +1,13 @@
 import { clamp } from '../../../lib/math.js';
-import { heroNear } from '../../coop/heroes.js';
 import { floorBelow } from '../../stage/terrain.js';
 import { inside } from './duel.js';
+
+export { faceHero } from '../duel-place.js';
 
 // half of him with his cannon out, and how near the screen's edge the middle of him comes
 const EDGE = 58;
 // a gap in the upper floor no wider than this is nothing to him, nor to the light he sends along it
 const SPANS = 11;
-const TURNS_PAST = 16;
 const DROPS = 20;
 
 export const keepInside = (duel, x) => inside(duel, x, EDGE);
@@ -35,19 +35,4 @@ export function glideTo(boss, { x = boss.x, y = boss.y }, { share = 0.1, most = 
 export function standOnFloor(game, boss) {
   const row = rowAt(game, boss.x);
   boss.y += clamp(row - boss.y, -2, 3);
-}
-
-export function faceHero(game, boss) {
-  const gap = heroNear(game, boss.x).x - boss.x;
-  if (Math.abs(gap) > TURNS_PAST) {
-    boss.facing = Math.sign(gap);
-  }
-}
-
-// which side of the hero he strikes from: the one he is on, unless the screen's edge leaves no room there
-export function sideOf({ duel, x }, heroX, reach) {
-  const side = x < heroX ? -1 : 1;
-  const spot = heroX + side * reach;
-
-  return Math.abs(spot - keepInside(duel, spot)) < 12 ? side : -side;
 }

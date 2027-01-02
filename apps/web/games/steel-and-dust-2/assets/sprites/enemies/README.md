@@ -245,3 +245,13 @@ of the sheet to one of the world (`density` 0.5): `idle` 2, `walk` 2, `harpoon` 
 one painting of him, looking left. `concepts/stages/tonle-sap-2/scripts/ts_king_sheet.py` sets them by their soles and their
 window and measures where his lamps, muzzle, claw and drill are (`src/data/enemies/pressure-king-spots.js`); it draws nothing.
 How he breathes, leans and bounds is the game moving the whole picture by whole pixels.
+
+## The Siege Brute
+
+`siege-brute.png` (Ta Prohm) has 240×152 frames with the feet at x = 128, y = 146, looking left, one pixel of the sheet to one
+of the world (`density` 0.5): `idle` 2, `walk` 4, `fist` 2 (up, down), `swing` 4
+(lifts, strikes, pressed in the stone, pulled out), `stride` 2 (steps with the fist up), `gun` 2 (aims, fires), `ram` 2 (ready, running), `tank` 1,
+`fall` 1, `hot` 1, `hurt` 1 and `ko` 2 (kneels, lies dead). Each is a plain cut of a painting by ChatGPT
+(`concepts/stages/ta-prohm/boss-2/chatgpt/`), given the colours of the great tree's bark and brought to 24 colours through
+Pixelize; nothing is drawn. `brute_poses.py` and `brute_sheet.py` in `concepts/stages/ta-prohm/boss-2/scripts/` make it, and
+`brute_effects.py` makes his effects (`../fx/siege*.png`) from `brute-fx.png` and the `fx-*.png` paintings the same way.

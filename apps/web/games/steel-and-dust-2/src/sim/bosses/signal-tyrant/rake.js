@@ -1,11 +1,13 @@
 import { RAKE, RAKE_AT } from '../../../data/enemies/signal-tyrant-beats.js';
 import { RAKE_HIT } from '../../../data/enemies/signal-tyrant-hits.js';
 import { heroNear } from '../../coop/heroes.js';
+import { columnOver } from '../duel-dust.js';
+import { sideWithRoom } from '../duel-place.js';
+import { strikeHeroes } from '../strike-heroes.js';
 import { passes, shareOf } from './duel.js';
-import { columnOver, pound } from './dust.js';
-import { keepInside, rowAt, sideOf, standOnFloor } from './place.js';
+import { pound } from './dust.js';
+import { keepInside, rowAt, standOnFloor } from './place.js';
 import { atRest } from './stand.js';
-import { strikeHeroes } from './strikes.js';
 
 const STRIKES_FOR = 4;
 const STAYS = 20;
@@ -35,7 +37,7 @@ function poseOf(duel, { age }) {
 function aim(game, boss, act) {
   const { ahead, lunges } = RAKE_AT;
   const hero = heroNear(game, boss.x);
-  act.side ??= sideOf(boss, hero.x, ahead);
+  act.side ??= sideWithRoom(boss, hero.x, { reach: ahead, keepInside });
   boss.facing = -act.side;
   const wanted = keepInside(boss.duel, hero.x + act.side * ahead);
   const gap = Math.max(-lunges, Math.min(lunges, wanted - boss.x));

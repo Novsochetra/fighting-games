@@ -149,10 +149,10 @@ describe('roots that strike through the road', () => {
 
   it('wait for the boss to turn when they say so', () => {
     const fighting = { waveIndex: 2, arena: { left: 0, right: 384 } };
-    const neakta = (hp) => ({ kind: 'neakta', hp, maxHp: 100 });
+    const guardian = (hp) => ({ kind: 'guardian', hp, maxHp: 100 });
 
-    expect(rootsOf({ turned: true }, { ...fighting, boss: neakta(90) })).toBe(0);
-    expect(rootsOf({ turned: true }, { ...fighting, boss: neakta(10) })).toBe(1);
+    expect(rootsOf({ turned: true }, { ...fighting, boss: guardian(90) })).toBe(0);
+    expect(rootsOf({ turned: true }, { ...fighting, boss: guardian(10) })).toBe(1);
     expect(rootsOf({ turned: true }, fighting)).toBe(0);
   });
 

@@ -1,0 +1,23 @@
+Please paint TWO separate pictures with your image tool, one after the other, each 1536x1024.
+
+First LOOK at these three pictures of a science-fiction alien boss, the SIEGE BRUTE, and use them as the reference images:
+/Users/sochetranov/Documents/workspace/personal/fighting-games/.claude/worktrees/ta-prohm-boss/concepts/stages/ta-prohm/boss-2/chatgpt/brute-1.png
+/Users/sochetranov/Documents/workspace/personal/fighting-games/.claude/worktrees/ta-prohm-boss/concepts/stages/ta-prohm/boss-2/chatgpt/brute-7.png
+/Users/sochetranov/Documents/workspace/personal/fighting-games/.claude/worktrees/ta-prohm-boss/concepts/stages/ta-prohm/boss-2/chatgpt/brute-8.png
+Do not change any file. Do not repaint or paste anything by script: both pictures come whole from the image tool.
+
+RULES FOR BOTH. Flat magenta #FF00FF background. The same pixel art as in the three pictures: one drawn pixel is a square of exactly 4 picture pixels, hard edges, clean clusters, no blur, no smooth gradient, no text, no grid lines, no shadow on the ground. Nothing touches the picture's edge or the thing beside it.
+
+PICTURE A. Two poses side by side, same scale as in the reference pictures, with EXACTLY the same alien, gear and colours (low head with four yellow-green eyes, bone-grey jaw armour and plates, dull purple-grey hide, dark iron, huge hammer fist with its ring, short gun with a bundle of barrels, glowing belt to the drum on his back, two crooked exhaust stacks, green fuel tank, round core in the belly). Both face LEFT and are seen exactly from the side. Their lowest parts are on one level line.
+Left: HE FALLS TO HIS KNEES: both knees on the ground, body sunk forward on the hammer fist, head hanging low, gun hanging to the ground.
+Right: HE LIES DEAD: flat on his belly, head on the ground at the left, the hammer fist stretched out before him, the drum, the two stacks and the tank on top of his back, gun arm beside him. In the RIGHT pose all his green lights are OFF: eyes, core, tank, belt and rings are dark grey glass.
+
+PICTURE B. His shots and blasts WITHOUT him, in the same yellow-green light, dark iron and bone-grey stone, in SIX rows with clear magenta between all things.
+Row 1: four pictures of one short fat energy bullet flying LEFT, bright round head at the left, short flickering tail at the right, each about 90 picture pixels long.
+Row 2: three pictures of the muzzle flash of his gun, blowing to the LEFT: small, large, fading.
+Row 3: four pictures of one fuel bomb: a small round iron shell with green glass and green flame around it, turned a quarter each time, each about 90 picture pixels.
+Row 4: five pictures of its blast on the ground, all flat at the bottom: first flash; wide round fire ball; taller one with flying stones; smoke with a little fire; last smoke.
+Row 5: four pictures of a low wave of broken stone and green light that runs along the ground to the LEFT, flat at the bottom: small; full; full with other stones; falling apart.
+Row 6: four pictures of a puff of dark exhaust smoke with a few green sparks: small; larger; large and thin; almost gone.
+
+Paint picture A, then picture B.

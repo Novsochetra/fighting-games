@@ -1,0 +1,11 @@
+Please paint ONE picture, 1536x1024, with your image tool. It is a design for the end boss of a 2D side-view run and gun game in the class of Metal Slug: a futuristic science-fiction ALIEN. Original design only.
+
+Style: true 16-bit pixel art made by hand, one drawn pixel is a square of exactly 4 picture pixels, hard edges, clean pixel clusters, one dark outline, about 24 colours, no blur, no smooth gradient, no loose single pixels. The surface is matte and rough: scratches, dents, dust, worn edges, stains. No plastic shine, no long clean highlight, no smooth round toy shapes. Light comes from the upper left.
+
+View: one whole figure, seen exactly from the SIDE, facing LEFT, in a strong ready pose, with a clear outline that one can read at a small size. Flat magenta #FF00FF background. No ground, no shadow and no glow on the magenta, a wide empty edge round the figure, nothing cut off, no text. The figure is about 850 picture pixels high.
+
+Colours: he fights in front of pale cream tree roots and blue-green stone in warm afternoon light, so he must stand out as DARK: blackened iron, charcoal and very dark bronze, a few worn bone-grey armour plates, and strong acid yellow-green light in eyes, seams and core. NO purple, NO pink, NO blue, NO orange, NO gold.
+
+Pure science fiction: nothing from any culture, no temple, no crown, no carving, no cloth, no jewel, no god, no demon face, no snake, no bird.
+
+The design: THE OVERMIND. A huge living alien brain, grey-green and folded, in a thick cracked glass dome held by dark armour ribs. Under the dome a narrow face plate with three tall acid-green eyes. He has no legs: below him hangs a skirt of eight thick armoured machine tentacles of different lengths, some carry him on the ground, the two front ones are raised and end in a three-part grabbing claw and in a round beam gun. Hoses with green fluid run from the dome into the body.

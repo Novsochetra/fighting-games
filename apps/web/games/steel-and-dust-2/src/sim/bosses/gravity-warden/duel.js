@@ -8,7 +8,7 @@ export function startDuel(game, boss) {
   const { left, right } = screenEdges(game);
   boss.duel = {
     ...{ left, right, middle: (left + right) / 2 },
-    ...{ time: 0, acts: [], bag: [], lastSkill: null, sinceRest: 0, roused: false, zeroAt: 0 },
+    ...{ time: 0, acts: [], bag: [], lastSkill: null, sinceRest: 0, roused: false, ultimateAt: 0 },
     ...{ pose: ['idle', 0], hidden: true, sway: 0, ring: makeRing(), light: null },
   };
   beginTick(boss.duel);

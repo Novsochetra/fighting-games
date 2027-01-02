@@ -1,11 +1,11 @@
 // the court of the Great Tree, one fixed picture: the trunk comes down onto the roots in three
-// hops, a stone face carved in the wall watches, and the Root Guardian rises on the paving
+// hops, a stone face carved in the wall watches, and the Siege Brute comes down on the paving
 export const GREAT_TREE = {
-  boss: 'neakta',
+  boss: 'siegeBrute',
   label: 'The Great Tree',
   scene: 'tree',
   tiles: 'tpTree',
-  // the altar's paving, a slab the roots have lifted where the Guardian rises, and the door's plinth
+  // the altar's paving, a slab the roots have lifted where he comes down, and the door's plinth
   ground: [
     [-300, 48],
     [56, 48],

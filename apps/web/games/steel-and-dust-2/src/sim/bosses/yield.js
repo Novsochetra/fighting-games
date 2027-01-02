@@ -6,6 +6,7 @@ import { currentZone } from '../stage/mission.js';
 import { updateHiveTitanEnd } from './hive-titan/end.js';
 import { endOfAp } from './ap-end.js';
 import { endOfWarden } from './gravity-warden/end.js';
+import { endOfSiegeBrute } from './siege-brute/end.js';
 import { endOfTyrant } from './signal-tyrant/end.js';
 import { FALSE_NAGA_END } from './false-naga-end.js';
 import { endOfKrut } from './krut/calm.js';
@@ -127,6 +128,7 @@ const OWN_ENDS = {
   warden: endOfWarden,
   tyrant: endOfTyrant,
   king: endOfKing,
+  siegeBrute: endOfSiegeBrute,
 };
 
 // beaten, he is not killed: he bows to the hero, wades to the pedestal he came down from, climbs it

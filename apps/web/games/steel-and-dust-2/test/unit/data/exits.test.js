@@ -9,11 +9,11 @@ function missionWith(exit) {
     {
       name: 'Test',
       theme: 'taProhm',
-      boss: 'neakta',
+      boss: 'guardian',
       crates: ['ration'],
       props: [],
       endWall: 'angkorWatDoor',
-      zones: [flat({ exit }), flat(), { boss: 'neakta' }],
+      zones: [flat({ exit }), flat(), { boss: 'guardian' }],
     },
     0,
   );
@@ -66,7 +66,7 @@ describe('a wave with a place of its own', () => {
     const spec = {
       name: 'Test',
       theme: 'taProhm',
-      boss: 'neakta',
+      boss: 'guardian',
       crates: [],
       props: [],
       endWall: 'angkorWatDoor',

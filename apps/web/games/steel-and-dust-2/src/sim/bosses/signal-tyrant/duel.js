@@ -1,7 +1,8 @@
-import { clamp, shareOver } from '../../../lib/math.js';
 import { screenEdges } from '../../fighters/arena-bounds.js';
 import { missionOf } from '../../stage/mission.js';
 import { ownSlab } from './slab.js';
+
+export { inside, passes, shareOf } from '../duel-acts.js';
 
 // all of the fight is on the boss himself, so it goes with him
 export function startDuel(game, boss) {
@@ -9,7 +10,7 @@ export function startDuel(game, boss) {
   const places = missionOf(game).zones.find(({ signal }) => signal).signal;
   boss.duel = {
     ...{ left, right, middle: (places.slab.from + places.slab.to) / 2, places },
-    ...{ time: 0, acts: [], bag: [], lastSkill: null, sinceRest: 0, roused: false, fullAt: 0 },
+    ...{ time: 0, acts: [], bag: [], lastSkill: null, sinceRest: 0, roused: false, ultimateAt: 0 },
     ...{ pose: ['idle', 0], hidden: true, above: 0, gone: 0, slab: ownSlab(game, places) },
     ...{ digTime: 0, surge: null, crown: 0, masts: 0, silent: false, eyes: 0 },
   };
@@ -30,10 +31,3 @@ export function beginTick(duel) {
     ...{ lit: null, roar: 0, steams: false },
   });
 }
-
-export const inside = ({ left, right }, x, margin) => clamp(x, left + margin, right - margin);
-
-// whether an act comes to this beat of it on this tick, however fast he has become
-export const passes = ({ last, age }, beat) => last < beat && age >= beat;
-
-export const shareOf = ({ age }, from, to) => shareOver([from, to], age);

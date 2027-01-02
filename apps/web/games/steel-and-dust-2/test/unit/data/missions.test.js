@@ -131,7 +131,7 @@ describe('the twenty-eight missions', () => {
     expect(MISSIONS.slice(BAYON + 1).map((mission) => mission.boss)).toEqual([
       'pressureKing',
       'khla',
-      'neakta',
+      'siegeBrute',
       'khleng',
       'thmor',
       'lamplighter',

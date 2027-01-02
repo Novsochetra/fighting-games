@@ -1187,6 +1187,14 @@ second game, all of it under `npm run dev` only:
 - The map tour draws the marks over the running game (`dev/tour/src/marks/`). "Check this zone" scans
   and checks the zone in view, "Fixed" and "It is fine" settle a mark, and a note (N) becomes one too.
 
+**Looking at a boss frame by frame.** The boss lab (`dev/boss-lab/`, at
+`games/steel-and-dust-2/dev/boss-lab/`) plays each move of a boss in the real game, one scene for
+each case of it, and keeps every frame: a step forward or back, slow play, zoom, where a blow counts,
+and all frames at once. A scene is data (`src/scenes/<boss>/`): where the boss and the heroes stand,
+which keys are held when, and how long it lasts. "To change" writes a ticket with the frame's picture,
+as the map tour's note does, so it needs `npm run dev`. Another boss needs a folder of scenes and a
+line in `src/main.js`.
+
 The game keeps a strict split:
 
 | Folder        | Job                                                                    | May touch the DOM, canvas or audio? |

@@ -67,6 +67,10 @@ const BOSS_EFFECTS = {
     ...['kingHarpoon', 'kingBomb', 'kingPilot', 'kingBubble', 'kingPlate', 'kingMoss'],
     ...['kingSteamColumn', 'kingPuff', 'kingWave', 'kingSplash'],
   ],
+  siegeBrute: [
+    ...['siegeBullet', 'siegeFlash', 'siegeBomb', 'siegeBlast', 'siegeWave', 'siegeSmoke'],
+    ...['siegeMark', 'siegeSmash', 'siegeTrail', 'siegeDust', 'siegeHit', 'siegeVent'],
+  ],
 };
 const MOST_SHEET_COLORS = 100;
 const MOST_EFFECT_COLORS = 32;

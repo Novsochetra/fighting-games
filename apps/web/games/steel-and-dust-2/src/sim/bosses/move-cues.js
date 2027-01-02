@@ -41,6 +41,7 @@ import { ROAD_CUES } from './road-cues.js';
 import { dropRockfall, rockfallIndex } from './rockfall.js';
 import { castCurse, curseReleases, cursingNow, releaseCurse, watchJars } from './sun-curse.js';
 import { cleave, spinWhirl, whirlsAt, whoosh, whooshesAt } from './executioner.js';
+import { SIEGE_BRUTE_CUES } from './siege-brute/play.js';
 import { raiseGuard } from './guard-counter.js';
 import { blowWarHorn } from './war-horn.js';
 
@@ -145,6 +146,7 @@ const CUES = [
   ...PHNOM_BANAN_CUES,
   ...SIGNAL_TYRANT_CUES,
   ...PRESSURE_KING_CUES,
+  ...SIEGE_BRUTE_CUES,
 ];
 
 export function playMoveCues(game, fighter, move, time) {

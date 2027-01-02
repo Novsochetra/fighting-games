@@ -4,6 +4,7 @@ import { GRAVITY_WARDEN_SOUNDS } from '../../../src/audio/live/gravity-warden-so
 import { HEAVY_SOUNDS } from '../../../src/audio/live/heavy/index.js';
 import { LIVE_SOUNDS } from '../../../src/audio/live/live-sounds.js';
 import { HIVE_TITAN_SOUNDS } from '../../../src/audio/live/hive-titan-sounds.js';
+import { SIEGE_BRUTE_SOUNDS } from '../../../src/audio/live/siege-brute-sounds.js';
 import { SIGNAL_TYRANT_SOUNDS } from '../../../src/audio/live/signal-tyrant-sounds.js';
 import { PRESSURE_KING_SOUNDS } from '../../../src/audio/live/pressure-king-sounds.js';
 import { HEROES } from '../../../src/data/heroes.js';
@@ -151,6 +152,7 @@ describe('live sounds', () => {
         'wetLand',
         ...Object.keys(HIVE_TITAN_SOUNDS),
         ...Object.keys(SIGNAL_TYRANT_SOUNDS),
+        ...Object.keys(SIEGE_BRUTE_SOUNDS),
         'apArrives',
         'apBreath',
         'apSwoop',

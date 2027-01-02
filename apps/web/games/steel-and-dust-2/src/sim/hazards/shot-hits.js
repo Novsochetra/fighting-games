@@ -30,6 +30,7 @@ export function hitArea(game, { shot, area, hit }) {
     ) {
       shot.hitTargets.add(target);
       shot.dead = shot.dead || Boolean(rules.breaksOnHit);
+      rules.breaks?.(game, shot);
     }
   }
 }

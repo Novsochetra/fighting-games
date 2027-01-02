@@ -62,7 +62,7 @@ const TERRACE = {
 };
 
 const COURT = {
-  boss: 'neakta',
+  boss: 'guardian',
   lamps: [
     [60, 40],
     [130, 40],
@@ -75,7 +75,7 @@ const COURT = {
 const SPEC = {
   name: 'Her road',
   theme: 'banteaySrei',
-  boss: 'neakta',
+  boss: 'guardian',
   reinforcements: ['knife'],
   crates: ['ration'],
   props: [],

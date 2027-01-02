@@ -28,6 +28,7 @@ const CHECKED = [
   'warden',
   'tyrant',
   'pressureKing',
+  'siegeBrute',
 ];
 
 function edgePixels(sheet, { left, top, width, height }) {

@@ -1,0 +1,11 @@
+Please paint ONE picture, 1536x1024, with your image tool. It is a design for the end boss of a 2D side-view run and gun game in the class of Metal Slug: a futuristic science-fiction ALIEN. Original design only.
+
+Style: true 16-bit pixel art made by hand, one drawn pixel is a square of exactly 4 picture pixels, hard edges, clean pixel clusters, one dark outline, about 24 colours, no blur, no smooth gradient, no loose single pixels. The surface is matte and rough: scratches, dents, dust, worn edges, stains. No plastic shine, no long clean highlight, no smooth round toy shapes. Light comes from the upper left.
+
+View: one whole figure, seen exactly from the SIDE, facing LEFT, in a strong ready pose, with a clear outline that one can read at a small size. Flat magenta #FF00FF background. No ground, no shadow and no glow on the magenta, a wide empty edge round the figure, nothing cut off, no text. The figure is about 850 picture pixels high.
+
+Colours: he fights in front of pale cream tree roots and blue-green stone in warm afternoon light, so he must stand out as DARK: blackened iron, charcoal and very dark bronze, a few worn bone-grey armour plates, and strong acid yellow-green light in eyes, seams and core. NO purple, NO pink, NO blue, NO orange, NO gold.
+
+Pure science fiction: nothing from any culture, no temple, no crown, no carving, no cloth, no jewel, no god, no demon face, no snake, no bird.
+
+The design: THE SEED COLOSSUS. An alien that fell to earth in an armoured pod and grew out of it. The pod is broken open: four thick curved plates of burnt, pitted metal stand round his back and shoulders like a broken shell. Out of it leans a broad, strong alien body of dark ribbed muscle and machine parts, with a small flat armoured head with one wide acid-green eye slit, and two very long heavy arms with three-fingered hands that reach the ground. In place of legs the pod stands on a mass of thick black living cables that grip the ground like roots. In his open chest burns an acid-green reactor behind ribs.

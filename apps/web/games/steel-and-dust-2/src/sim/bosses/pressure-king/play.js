@@ -1,5 +1,6 @@
 import { PRESSURE_KING_KIT } from '../../../data/enemies/boss-kits/pressure-king.js';
 import { moveLength } from '../../../data/moves/define-move.js';
+import { allOver, beginActs } from '../duel-acts.js';
 import { playBombs } from './bombs.js';
 import { playCrusher } from './crusher.js';
 import { playDrillRun } from './drill.js';
@@ -30,10 +31,6 @@ const ACTS = {
 };
 const ROUSED = PRESSURE_KING_KIT.phaseTwo.pace;
 
-const beginActs = (duel, { acts }) => {
-  duel.acts = acts.map(({ at = 0, ...act }) => ({ ...act, age: -at, last: -at - 1 }));
-};
-
 // an act that goes by the steam or the water (`steady`) keeps their time, however fast he has become
 function playAct(game, boss, act) {
   if (act.age >= 0 && act.age < act.over) {
@@ -43,8 +40,6 @@ function playAct(game, boss, act) {
   act.last = act.age;
   act.age += boss.duel.roused && !act.steady ? ROUSED : 1;
 }
-
-const allOver = ({ acts }) => acts.every(({ age, over }) => age >= over);
 
 function playKing(game, boss, move, time) {
   const duel = duelOf(game, boss);

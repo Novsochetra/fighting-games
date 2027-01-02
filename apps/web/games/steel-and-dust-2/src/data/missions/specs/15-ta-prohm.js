@@ -6,11 +6,11 @@ import { TEMPLE_YARD } from './15-ta-prohm-yard.js';
 // the temple the forest took back, late in the afternoon: across its yard among the silk-cotton
 // trunks, down through the yard's floor into the galleries under it, up the shaft on the root lift
 // onto the roofs among the crowns, and along a fallen trunk into the court of the Great Tree, where
-// the Root Guardian wakes. The looters stripping the carvings fight in every zone
+// the Siege Brute comes down out of the sky. The looters stripping the carvings fight in every zone
 export const TA_PROHM = {
   name: 'Ta Prohm',
   theme: 'taProhm',
-  boss: 'neakta',
+  boss: 'siegeBrute',
   reinforcements: ['knife', 'vineman', 'assassin'],
   crates: ['ration', 'sword', 'ration', 'axe', 'ration', 'spear'],
   props: [],

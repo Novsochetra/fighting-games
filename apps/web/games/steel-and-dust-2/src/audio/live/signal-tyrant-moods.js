@@ -1,4 +1,4 @@
-import { crackle, hum, light, step } from './signal-tyrant-layers.js';
+import { crackle, hum, light, step } from './machine-layers.js';
 import { crunch, metal, thump } from './layers.js';
 
 // his ship and its masts, what wears him out and how he ends

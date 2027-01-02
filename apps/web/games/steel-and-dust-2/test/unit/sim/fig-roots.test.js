@@ -17,7 +17,7 @@ function rootsOf(kind) {
 
 describe("a boss's fig roots", () => {
   it("glow in the boss's own colour when it names one, and gold otherwise", () => {
-    const amber = rootsOf('neakta');
+    const amber = rootsOf('singha');
     const gold = rootsOf('guardian');
 
     expect(amber.length).toBeGreaterThan(1);

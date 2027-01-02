@@ -57,7 +57,10 @@ export function showImpact(game, hit, { direction, hitstop }) {
 
 export function showBigHit(game, hit, { direction, hitstop, color }) {
   const huge = hitstop >= 11;
-  addRing(game, { x: hit.x, y: hit.y, color });
+  if (!hit.move.hasOwnLight) {
+    addRing(game, { x: hit.x, y: hit.y, color });
+  }
+
   if (huge || hit.move.launch) {
     addSpeedLines(game, hit.x, hit.y);
   }

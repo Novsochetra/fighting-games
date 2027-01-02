@@ -7,7 +7,7 @@ import { ALL_COLORS } from '../ambient/ambient-recorder.js';
 const fireflies = { kind: 'fireflies', plane: 'front', count: 12, drift: 1, top: 90, bottom: 190 };
 const MISSION = {
   length: 1200,
-  zones: [{ left: 300, right: 1068, scene: 'court', boss: 'neakta' }],
+  zones: [{ left: 300, right: 1068, scene: 'court', boss: 'guardian' }],
 };
 const backdrop = { zoneScenes: { byName: { court: { ambient: [], afterBoss: [fireflies] } } } };
 

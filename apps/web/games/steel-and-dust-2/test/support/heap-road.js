@@ -17,7 +17,7 @@ const PIT = -16;
 const SPEC = {
   name: 'Heap',
   theme: 'tonleSap',
-  boss: 'neakta',
+  boss: 'guardian',
   lakeProps: 'bengMealea',
   entersDry: true,
   reinforcements: ['knife'],
@@ -47,7 +47,7 @@ const SPEC = {
       fences: [FENCE_AT],
       waves: [['knife']],
     },
-    { boss: 'neakta' },
+    { boss: 'guardian' },
   ],
 };
 

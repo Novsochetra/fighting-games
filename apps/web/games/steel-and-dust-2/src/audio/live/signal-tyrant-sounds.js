@@ -1,4 +1,4 @@
-import { crackle, hum, light, step } from './signal-tyrant-layers.js';
+import { crackle, hum, light, step } from './machine-layers.js';
 import { SIGNAL_TYRANT_MOODS } from './signal-tyrant-moods.js';
 import { crunch, metal, thump } from './layers.js';
 

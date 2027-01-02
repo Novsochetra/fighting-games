@@ -3,12 +3,13 @@ import { LEAP_HIT } from '../../../data/enemies/signal-tyrant-hits.js';
 import { heroNear, heroesOf, inFight } from '../../coop/heroes.js';
 import { startMove } from '../../fighters/actions.js';
 import { releaseWave } from '../../hazards/signal-tyrant-wave.js';
+import { columnOver } from '../duel-dust.js';
+import { strikeHeroes } from '../strike-heroes.js';
 import { passes, shareOf } from './duel.js';
-import { columnOver, pound } from './dust.js';
+import { pound } from './dust.js';
 import { faceHero, keepInside, rowAt, standOnFloor } from './place.js';
 import { isOnSlab, tipSlab } from './slab.js';
 import { atRest } from './stand.js';
-import { strikeHeroes } from './strikes.js';
 
 // so far over the floor all of him is out of the picture
 const SKY = 210;

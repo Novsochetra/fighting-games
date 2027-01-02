@@ -1,0 +1,17 @@
+Please paint THREE separate pictures with your image tool, one after the other, each 1536x1024.
+
+First LOOK at these three pictures of a science-fiction alien boss, the SIEGE BRUTE, and use them as the reference images:
+/Users/sochetranov/Documents/workspace/personal/fighting-games/.claude/worktrees/ta-prohm-boss/concepts/stages/ta-prohm/boss-2/chatgpt/brute-4.png
+/Users/sochetranov/Documents/workspace/personal/fighting-games/.claude/worktrees/ta-prohm-boss/concepts/stages/ta-prohm/boss-2/chatgpt/brute-2.png
+/Users/sochetranov/Documents/workspace/personal/fighting-games/.claude/worktrees/ta-prohm-boss/concepts/stages/ta-prohm/boss-2/chatgpt/brute-1.png
+Do not change any file. Do not repaint or paste anything by script: each picture comes whole from the image tool.
+
+RULES FOR ALL THREE. Two poses side by side, one in the left half, one in the right half, at the SAME scale as in brute-4.png, with a clear gap between them. EXACTLY the same alien, gear and colours as in the references: low head with four yellow-green eyes, bone-grey jaw armour and plates, dull purple-grey hide, dark iron, huge hammer fist with its glowing ring, short gun with a bundle of barrels, glowing belt to the drum on his back, two crooked exhaust stacks, green fuel tank, round core in the belly. He faces LEFT and is seen exactly from the side. The HAMMER FIST is always his far, front arm at the left, the GUN always his near arm. Both poses stand on one level line near the bottom. Flat magenta #FF00FF background, no ground, no shadow, no glow, no fire, no speed lines, no text. Nothing touches the picture's edge. True 16-bit pixel art: one drawn pixel is a square of exactly 4 picture pixels, hard edges, clean clusters, no blur, no smooth gradient, no loose single pixels, about 24 colours.
+
+These are the missing pictures of ONE move: he lifts his hammer fist, STEPS at his enemy with the fist held high, and smashes it down.
+
+PICTURE 1. Left: HE LIFTS THE FIST: body turning back, weight on the rear leg, the hammer fist on its way up, now at the height of his head in front of his face, elbow bent. Right: HE STRIKES DOWN: the fist half way down, arm stretched far forward to the left at the height of his chest, body thrown forward, front knee bent deep, rear leg stretched, mouth open.
+PICTURE 2, he walks with the fist held HIGH over his head exactly as in the left pose of brute-4.png. Left: the front leg far forward to the left, heel just down, rear leg stretched back. Right: the rear leg passes the standing leg, its foot lifted, body a little higher.
+PICTURE 3. Left: JUST AFTER THE BLOW: as the right pose of brute-4.png but pressed even lower, the fist sunk a little deeper, shoulders under the head, back plates sprung wide open. Right: HE PULLS THE FIST OUT: fist just off the ground and drawn back toward his knee, body half way up, back plates closing.
+
+Now paint picture 1, then 2, then 3.

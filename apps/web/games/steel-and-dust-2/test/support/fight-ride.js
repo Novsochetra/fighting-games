@@ -32,12 +32,12 @@ export function fightRoad(exit = FIGHT_LIFT) {
     {
       name: 'Lift',
       theme: 'taProhm',
-      boss: 'neakta',
+      boss: 'guardian',
       reinforcements: ['knife'],
       crates: ['ration'],
       props: [],
       endWall: 'angkorWatDoor',
-      zones: [{ ...zone, exit }, zone, { boss: 'neakta' }],
+      zones: [{ ...zone, exit }, zone, { boss: 'guardian' }],
     },
     0,
   );

@@ -19,6 +19,7 @@ import { PHEH_KIT } from './pheh.js';
 import { PRESSURE_KING_KIT } from './pressure-king.js';
 import { QUEEN_KIT } from './queen.js';
 import { HIVE_TITAN_KIT } from './hive-titan.js';
+import { SIEGE_BRUTE_KIT } from './siege-brute.js';
 import { SIGNAL_TYRANT_KIT } from './signal-tyrant.js';
 import { SINGHA_KIT, SINGHA_MOSS_KIT } from './singha.js';
 import { YEAK_KIT } from './yeak.js';
@@ -37,7 +38,6 @@ export const BOSS_KITS = {
   pharaoh: PHARAOH_KIT,
   brute: OX_KIT,
   guardian: GUARDIAN_KIT,
-  neakta: GUARDIAN_KIT,
   naga: NAGA_KIT,
   khla: KHLA_KIT,
   khleng: KHLENG_KIT,
@@ -57,4 +57,5 @@ export const BOSS_KITS = {
   warden: GRAVITY_WARDEN_KIT,
   tyrant: SIGNAL_TYRANT_KIT,
   pressureKing: PRESSURE_KING_KIT,
+  siegeBrute: SIEGE_BRUTE_KIT,
 };

@@ -47,14 +47,11 @@ describe('the Naga Raja', () => {
 });
 
 describe('the temple bosses', () => {
-  // the Root Guardian of Ta Prohm stands in the Bayon Guardian's sheet until it has frames of its own
-  it('are bosses, each drawn from its own sheet or a stand-in', () => {
-    const standIns = { neakta: 'guardian' };
-
+  it('are bosses, each drawn from its own sheet', () => {
     for (const [kind, type] of Object.entries(TEMPLE_BOSSES)) {
       expect(ENEMY_TYPES[kind], kind).toBe(type);
       expect(type.boss, kind).toBe(true);
-      expect(ENEMY_SPRITES[type.sprite].file, kind).toBe(`${standIns[kind] ?? kind}.png`);
+      expect(ENEMY_SPRITES[type.sprite].file, kind).toBe(`${kind}.png`);
     }
   });
 

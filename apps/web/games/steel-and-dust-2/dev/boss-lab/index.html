@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Steel &amp; Dust 2 · Boss lab</title>
+    <link rel="stylesheet" href="../../styles/fonts.css" />
+    <link rel="stylesheet" href="../../styles/tokens.css" />
+    <link rel="stylesheet" href="lab.css" />
+    <script type="module" src="src/main.js"></script>
+  </head>
+  <body>
+    <main class="lab">
+      <nav class="lab-list" aria-label="Scenes">
+        <h1 data-lab="boss">Loading…</h1>
+        <p data-lab="count"></p>
+        <div data-lab="scenes"></div>
+      </nav>
+      <section class="lab-main" aria-label="The scene">
+        <header class="lab-bar">
+          <h2 data-lab="title"></h2>
+          <span data-lab="status" role="status"></span>
+        </header>
+        <div class="lab-screen">
+          <canvas data-lab="screen" width="1536" height="864"></canvas>
+          <div data-lab="sheet" class="lab-sheet" hidden></div>
+        </div>
+        <div class="lab-time">
+          <input data-lab="slide" type="range" min="0" max="0" value="0" aria-label="Frame" />
+          <div data-lab="marks" class="lab-marks"></div>
+        </div>
+        <div class="lab-bar" data-lab="buttons">
+          <button type="button" data-do="back" title="One frame back (←)">◀ Back</button>
+          <button type="button" data-do="play" class="lab-first" title="Play or stop (Space)">
+            Play
+          </button>
+          <button type="button" data-do="ahead" title="One frame on (→)">Next ▶</button>
+          <output data-lab="frame" class="lab-frame"></output>
+          <button type="button" data-do="speed" title="How fast it plays (S)"></button>
+          <button type="button" data-do="zoom" title="Closer, then back to all (Z)"></button>
+          <button type="button" data-do="boxes" title="Where a blow counts (B)">Hit boxes</button>
+          <button type="button" data-do="sheet" title="All frames at once (A)">All frames</button>
+          <button type="button" data-do="good" title="Mark this scene as good (G)">Good</button>
+          <button type="button" data-do="note" title="Write what to change (N)">To change</button>
+        </div>
+        <form data-lab="form" class="lab-note" hidden>
+          <label for="words">What must change on this frame?</label>
+          <textarea id="words" data-lab="words" rows="2"></textarea>
+          <button type="submit" class="lab-first">Save to the tracker</button>
+        </form>
+        <p data-lab="tell" class="lab-tell"></p>
+        <p class="lab-key" data-lab="key">
+          <span data-kind="hero">hero</span><span data-kind="boss">boss, hard</span
+          ><span data-kind="open">boss, open</span><span data-kind="waits">not hot yet</span
+          ><span data-kind="blow">hurts now</span><span data-kind="swing">hero's blow</span>
+        </p>
+      </section>
+    </main>
+  </body>
+</html>
