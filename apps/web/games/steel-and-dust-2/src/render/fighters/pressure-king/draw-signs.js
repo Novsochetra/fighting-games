@@ -1,80 +1,69 @@
-import { KING_COLORS } from '../../../art/king-colors.js';
+import { HARPOON_AT } from '../../../data/enemies/pressure-king-beats.js';
+import { FX_SPRITES, WORLD_SIZE } from '../../../data/fx-sprites.js';
 import { harpoonRow } from '../../../sim/hazards/pressure-king-harpoon.js';
+import { drawFxFrame } from '../../fx/fx-sheets.js';
+import { drawHeat } from '../../fx/pressure-king-heat.js';
 import { drawFloorMark } from '../../fx/pressure-king-marks.js';
-import { fillBar } from '../../fx/whole-pixels.js';
 
-const { heart, glow, light, ember, shade } = KING_COLORS;
-const DASH = { long: 9, step: 14, runs: 2 };
-const HURTS = 8;
-const LANE = { step: 26, arm: 7, runs: 2.2 };
+const STREAKS = { step: 54, runs: 2.4, shownBy: 2.4 };
 
-const isBright = (share, tick) => share < 0.7 || (tick >> 1) % 2 === 0;
+// how far from his muzzle the point of each streak is by now, the first first
+export function streaksOn({ from, to, share }, time) {
+  const shown = Math.abs(to - from.x) * Math.min(1, share * STREAKS.shownBy);
+  const streaks = [];
+  for (let far = (time * STREAKS.runs) % STREAKS.step; far < shown; far += STREAKS.step) {
+    streaks.push(Math.round(far));
+  }
 
-// the row the harpoon will fly along, from his muzzle down to it and on to the wall, as high as it strikes
-function drawLine({ context }, { from, to, row, share }, tick) {
-  const way = Math.sign(to - from.x);
-  const long = Math.abs(to - from.x);
-  const shown = long * Math.min(1, share * 2.4);
-  const rowAt = (far) => harpoonRow({ from, row }, far);
+  return streaks;
+}
 
-  context.fillStyle = light;
-  context.globalAlpha = 0.1 + 0.12 * share;
-  const level = { x: way < 0 ? to : from.x + 50, y: row - HURTS, height: HURTS * 2 };
-  fillBar(context, { ...level, width: Math.max(0, shown - 50) });
-  context.globalAlpha = 1;
+// on its way down a streak is laid in upright slices, its point first, so that it bends as the harpoon's way does
+function bendStreak({ context }, sheets, { line, way, far, frame }) {
+  const { frameWidth, frameHeight, anchorY } = FX_SPRITES.kingStreak;
+  for (let i = 0; i < Math.min(frameWidth, far); i++) {
+    const x = Math.round(line.from.x) + way * (far - i);
+    const y = Math.round(harpoonRow(line, far - i)) - anchorY;
+    context.drawImage(
+      ...[sheets.images.kingStreak, frame * frameWidth + i, 0, 1, frameHeight],
+      ...[x, y, 1, frameHeight],
+    );
+  }
+}
 
-  for (let far = (tick * DASH.runs) % DASH.step; far < shown; far += DASH.step) {
-    for (let i = 0; i < DASH.long && far + i < shown; i++) {
-      const [x, y] = [from.x + way * (far + i), rowAt(far + i)];
-      context.fillStyle = shade;
-      fillBar(context, { x, y: y - 1, width: 1, height: 3 });
-      context.fillStyle = isBright(share, tick) ? glow : ember;
-      fillBar(context, { x, y, width: 1 });
+function drawHarpoonWay(painter, sheets, line, time) {
+  if (!sheets.ready.kingStreak) {
+    return;
+  }
+
+  const way = Math.sign(line.to - line.from.x);
+  const { frameWidth, frames } = FX_SPRITES.kingStreak;
+  streaksOn(line, time).forEach((far, i) => {
+    const frame = i % frames;
+    if (far < HARPOON_AT.drops + frameWidth) {
+      bendStreak(painter, sheets, { line, way, far, frame });
+      return;
     }
-  }
 
-  if (shown >= long) {
-    context.fillStyle = isBright(share, tick) ? heart : light;
-    fillBar(context, { x: to - (way > 0 ? 3 : 0), y: row - HURTS, width: 3, height: HURTS * 2 });
-  }
+    const at = { x: Math.round(line.from.x) + way * far, y: Math.round(line.row) };
+    drawFxFrame(painter, sheets, {
+      ...at,
+      ...{ name: 'kingStreak', frame, facing: -way, scale: WORLD_SIZE },
+    });
+  });
 }
 
-function drawArrow(context, { x, floor, way, arm }) {
-  for (let i = 0; i < arm; i++) {
-    const back = x - way * i;
-    fillBar(context, { x: back - 1, y: floor - 6 - i, width: 3 });
-    fillBar(context, { x: back - 1, y: floor - 6 + i, width: 3 });
-  }
-}
-
-function drawLane({ context }, { from, to, floor, share }, tick) {
-  const way = Math.sign(to - from);
-  const long = Math.abs(to - from);
-  context.fillStyle = light;
-  context.globalAlpha = 0.14 + 0.14 * share;
-  fillBar(context, { x: Math.min(from, to), y: floor - 2, width: long, height: 4 });
-  context.globalAlpha = 1;
-  const shown = long * Math.min(1, share * 2.4);
-  for (let far = (tick * LANE.runs) % LANE.step; far < shown; far += LANE.step) {
-    const arrow = { x: from + way * far, floor, way, arm: LANE.arm };
-    context.fillStyle = shade;
-    drawArrow(context, { ...arrow, floor: floor + 1 });
-    context.fillStyle = isBright(share, tick) ? glow : ember;
-    drawArrow(context, arrow);
-  }
-}
-
-export function drawSigns(painter, { duel }) {
+export function drawSigns(painter, sheets, { duel }) {
   const { mark, line, run, time } = duel;
   if (mark) {
-    drawFloorMark(painter, { ...mark, tick: time });
+    drawFloorMark(painter, sheets, { ...mark, time });
   }
 
   if (line) {
-    drawLine(painter, line, time);
+    drawHarpoonWay(painter, sheets, line, time);
   }
 
   if (run) {
-    drawLane(painter, run, time);
+    drawHeat(painter, sheets, { ...run, time });
   }
 }

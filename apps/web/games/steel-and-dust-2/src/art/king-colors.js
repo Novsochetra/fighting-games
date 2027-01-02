@@ -6,7 +6,6 @@ export const KING_COLORS = {
   glow: '#ffb765',
   light: '#ff8426',
   ember: '#ef5f0c',
-  coal: '#b13310',
   shade: '#10080a',
   // steam under pressure, and as it thins
   steam: ['#f4f8f6', '#d3dddd', '#a3b2b6', '#74858c'],

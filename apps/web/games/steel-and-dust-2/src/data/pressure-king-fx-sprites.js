@@ -20,5 +20,10 @@ export const PRESSURE_KING_FX_SPRITES = {
   kingPuff: { frameWidth: 38, frameHeight: 36, frames: 5, ticks: 6, anchorX: 19, anchorY: 18 },
   // it runs to the left, held by the middle of its crest, which is what strikes; its low back trails behind
   kingWave: { frameWidth: 50, frameHeight: 20, frames: 4, ticks: 4, anchorX: 9, anchorY: 19 },
+  // the floor of his dock and its two ledges cracked, warm and red-hot, from the dock's left end and held by its floor
+  // (fx/pressure-king-heat.js); the stones that hop on it; and a streak of his harpoon's way, its point at the left
+  kingHeat: { frameWidth: 384, frameHeight: 88, frames: 3, ticks: 1, anchorX: 0, anchorY: 64 },
+  kingChip: { frameWidth: 9, frameHeight: 9, frames: 3, ticks: 1, anchorX: 4, anchorY: 8 },
+  kingStreak: { frameWidth: 48, frameHeight: 7, frames: 4, ticks: 1, anchorX: 0, anchorY: 3 },
   kingSplash: { frameWidth: 48, frameHeight: 34, frames: 5, ticks: 3, anchorX: 24, anchorY: 33 },
 };

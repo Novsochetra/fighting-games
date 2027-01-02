@@ -50,7 +50,7 @@ export function drawPressureKing(painter, options, { at: placed, drawFigure }) {
   }
 
   drawShadow(painter, { boss, x });
-  drawSigns(painter, boss);
+  drawSigns(painter, fxSheets, boss);
   drawValves(painter, fxSheets, { boss, at });
   drawFigure(painter, options, at);
   inLight(painter.context, () => drawLamps(painter, { boss, at }));

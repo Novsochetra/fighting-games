@@ -66,6 +66,7 @@ const BOSS_EFFECTS = {
   pressureKing: [
     ...['kingHarpoon', 'kingBomb', 'kingPilot', 'kingBubble', 'kingPlate', 'kingMoss'],
     ...['kingSteamColumn', 'kingPuff', 'kingWave', 'kingSplash'],
+    ...['kingHeat', 'kingChip', 'kingStreak'],
   ],
 };
 const MOST_SHEET_COLORS = 100;

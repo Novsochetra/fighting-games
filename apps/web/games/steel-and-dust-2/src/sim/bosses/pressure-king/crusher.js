@@ -5,6 +5,7 @@ import { releaseKingWave } from '../../hazards/pressure-king-wave.js';
 import { passes, shareOf } from '../duel-acts.js';
 import { strikeHeroes } from '../strike-heroes.js';
 import { bits, hotSparks, pound } from './dust.js';
+import { dockOf } from './duel.js';
 import { breathe } from './walk.js';
 
 const [AHEAD] = KING_AT.clawDown;
@@ -33,8 +34,14 @@ export function playCrusher(game, boss, act) {
   const [x, floor] = [boss.x + boss.facing * AHEAD, boss.y];
   act.struck ??= new Set();
   duel.pose = poseOf(duel, act);
+
+  duel.mark = {
+    ...{ x, floor, half: CLAW_AT.half, dock: dockOf(boss) },
+    share: shareOf(act, 0, CRUSHER.lands),
+    cools: shareOf(act, CRUSHER.lands, CRUSHER.lifts),
+  };
+
   if (act.age < CRUSHER.lands) {
-    duel.mark = { x, floor, half: CLAW_AT.half, share: shareOf(act, 0, CRUSHER.lands) };
     duel.burns = shareOf(act, CRUSHER.up, CRUSHER.falls);
     // all of him gathers, then goes up and over with it
     const isStraining = act.age > CRUSHER.falls - SHAKES_FROM;

@@ -4,6 +4,7 @@ import { KING_AT } from '../../../data/enemies/pressure-king-spots.js';
 import { shake } from '../../fx/camera-fx.js';
 import { passes, shareOf } from '../duel-acts.js';
 import { strikeHeroes } from '../strike-heroes.js';
+import { dockOf } from './duel.js';
 import { bits, hotSparks, pound } from './dust.js';
 import { standsOf } from './place.js';
 
@@ -57,12 +58,6 @@ function crouch(game, boss, act) {
   duel.spins = shareOf(act, 0, DRILL.goes);
   duel.burns = duel.spins;
   duel.aside = Math.floor(act.age / 2) % 2 ? boss.facing : 0;
-  duel.run = {
-    from: boss.x + boss.facing * READY_AHEAD,
-    to: boss.facing < 0 ? duel.left : duel.right,
-    floor: boss.y,
-    share: duel.spins,
-  };
   if (passes(act, DRILL.crouches)) {
     game.io.sfx('kingSpins', false, { x: boss.x });
   }
@@ -82,12 +77,25 @@ function driveIn(game, boss) {
   game.io.sfx('kingDrives', false, { x });
 }
 
+// the floor he will run over heats up from him to the wall, and cools behind him as he goes
+function heatFloor(boss, act, stops) {
+  const { duel } = boss;
+  const from = act.from + boss.facing * READY_AHEAD;
+  const to = boss.facing < 0 ? duel.left : duel.right;
+  const cools = shareOf(act, DRILL.goes, stops);
+  duel.run = {
+    ...{ from, to, floor: boss.y, dock: dockOf(boss) },
+    ...{ start: cools > 0 ? to : from, share: shareOf(act, 0, DRILL.goes), cools },
+  };
+}
+
 export function playDrillRun(game, boss, act) {
   const { duel } = boss;
   act.from ??= boss.x;
   act.to ??= boss.facing < 0 ? standsOf(duel)[0] : standsOf(duel)[2];
   act.struck ??= new Set();
   const stops = DRILL.goes + DRILL.bound * DRILL.bounds;
+  heatFloor(boss, act, stops);
   if (act.age < DRILL.goes) {
     crouch(game, boss, act);
     return;
